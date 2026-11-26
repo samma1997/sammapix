@@ -277,6 +277,22 @@ export default function ColorMatchPage() {
         </div>
       </section>
 
+      {/* ============================================================ */}
+      {/*  Quick answer — AI citation hook                             */}
+      {/* ============================================================ */}
+      <section className="py-10 px-4 sm:px-6 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
+        <div className="max-w-2xl mx-auto">
+          <h3 id="quick-answer" className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+            Quick answer
+          </h3>
+          <div data-tts-skip className="bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] rounded-md p-5">
+            <p className="text-sm text-[#525252] dark:text-[#E5E5E5] leading-relaxed">
+              SammaPix Color Match is a free, browser-based LUT generator that extracts a 3D LUT from a single reference photo and applies it to a batch of up to 50 photos in one click. You can also upload an existing .cube file from Lightroom, Premiere, or VSCO to apply it to the batch. The LUT uses a 17x17x17 grid with trilinear interpolation and can be downloaded as a standard .cube file compatible with Lightroom, Premiere, DaVinci Resolve, and Final Cut Pro. No photos are uploaded to any server — everything runs in your browser.
+            </p>
+          </div>
+        </div>
+      </section>
+
       {/* FAQ */}
       <section className="max-w-3xl mx-auto px-4 sm:px-6 py-10 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
         <h2 className="text-xl font-semibold text-[#171717] dark:text-[#E5E5E5] mb-5">

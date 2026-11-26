@@ -280,6 +280,22 @@ export default function ApkExtractorPage() {
           </div>
         </section>
 
+        {/* ============================================================ */}
+        {/*  Quick answer — AI citation hook                             */}
+        {/* ============================================================ */}
+        <section className="py-10 px-4 sm:px-6 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
+          <div className="max-w-2xl mx-auto">
+            <h3 id="quick-answer" className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+              Quick answer
+            </h3>
+            <div data-tts-skip className="bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] rounded-md p-5">
+              <p className="text-sm text-[#525252] dark:text-[#E5E5E5] leading-relaxed">
+                SammaPix APK Extractor lets you open and extract an Android .apk or .xapk file online for free without installing any tools or an Android device. An APK is a standard ZIP archive — drop it and the tool opens it in your browser using JSZip, showing the full file tree including AndroidManifest.xml, classes.dex, resources, assets, and native libraries. Your file never leaves your device. You can download individual files for free; exporting everything as a ZIP requires a Day Pass or Pro plan. Note: this tool extracts raw files only and does not decompile bytecode.
+              </p>
+            </div>
+          </div>
+        </section>
+
         {/* ── Related tools ── */}
         <section className="max-w-3xl mx-auto px-4 sm:px-6 pb-16">
           <RelatedTools toolId="apk-extractor" />

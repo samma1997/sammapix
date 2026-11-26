@@ -230,6 +230,22 @@ export default function GifToMp4Page() {
         </div>
       </section>
 
+      {/* ============================================================ */}
+      {/*  Quick answer — AI citation hook                             */}
+      {/* ============================================================ */}
+      <section className="py-10 px-4 sm:px-6 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
+        <div className="max-w-2xl mx-auto">
+          <h3 id="quick-answer" className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+            Quick answer
+          </h3>
+          <div data-tts-skip className="bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] rounded-md p-5">
+            <p className="text-sm text-[#525252] dark:text-[#E5E5E5] leading-relaxed">
+              SammaPix GIF to MP4 converts animated GIF files to MP4 (or WebM) for free, entirely in your browser using the ImageDecoder and MediaRecorder APIs — your files never leave your device. MP4 files produced by modern H.264 encoding are typically 80-90% smaller than the source GIF while keeping the same visuals. The free tier supports up to 10 GIFs per batch (100 on Pro) with three quality presets: High (8 Mbps), Balanced (3.5 Mbps), and Small (1.5 Mbps). The resulting MP4 auto-plays silently on Twitter, Discord, Reddit, and all major platforms just like a GIF.
+            </p>
+          </div>
+        </div>
+      </section>
+
       <RelatedTools toolId="gif-to-mp4" />
 
       {/* HowTo Schema */}

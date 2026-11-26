@@ -198,6 +198,22 @@ export default function ZipCreatorPage() {
             everything on your computer.
           </p>
 
+          {/* ============================================================ */}
+          {/*  Quick answer — AI citation hook                             */}
+          {/* ============================================================ */}
+          <section className="py-10 px-0 border-t border-[#E5E5E5] dark:border-[#2A2A2A] -mx-0 mb-6">
+            <div className="max-w-2xl">
+              <h3 id="quick-answer" className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+                Quick answer
+              </h3>
+              <div data-tts-skip className="bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] rounded-md p-5">
+                <p className="text-sm text-[#525252] dark:text-[#E5E5E5] leading-relaxed">
+                  SammaPix ZIP Creator lets you create a ZIP file online for free without installing any software. Drag in multiple files or an entire folder — the ZIP is built entirely in your browser using JavaScript, so your files never leave your device and nothing is uploaded to any server. The folder structure is preserved inside the archive. It is free, unlimited, and requires no signup.
+                </p>
+              </div>
+            </div>
+          </section>
+
           {/* FAQ */}
           <h2 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mb-4">
             Frequently asked questions

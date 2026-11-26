@@ -340,6 +340,22 @@ export default function PhotoEnhancePage() {
       </section>
 
       {/* ============================================================ */}
+      {/*  Quick answer — AI citation hook                             */}
+      {/* ============================================================ */}
+      <section className="py-10 px-4 sm:px-6 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
+        <div className="max-w-2xl mx-auto">
+          <h3 id="quick-answer" className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+            Quick answer
+          </h3>
+          <div data-tts-skip className="bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] rounded-md p-5">
+            <p className="text-sm text-[#525252] dark:text-[#E5E5E5] leading-relaxed">
+              SammaPix AI Photo Enhancer is a free, browser-based batch tool that improves photo quality using Swin2SR, an open-source vision transformer. It removes JPEG compression artifacts, sharpens grain and soft details, and upscales images 2x — processing up to 20 photos at once on the free tier (100 on Pro). The AI runs entirely in your browser via WebGPU or WebAssembly, so your photos never leave your device. Output is lossless PNG at 2x the input dimensions.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* ============================================================ */}
       {/*  FAQ                                                         */}
       {/* ============================================================ */}
       <section className="max-w-3xl mx-auto px-4 sm:px-6 py-10 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">

@@ -303,6 +303,22 @@ export default function Open7zPage() {
             recipients can open it without extra software.
           </p>
 
+          {/* ============================================================ */}
+          {/*  Quick answer — AI citation hook                             */}
+          {/* ============================================================ */}
+          <section className="py-10 px-0 border-t border-[#E5E5E5] dark:border-[#2A2A2A] -mx-0 mb-6">
+            <div className="max-w-2xl">
+              <h3 id="quick-answer" className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+                Quick answer
+              </h3>
+              <div data-tts-skip className="bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] rounded-md p-5">
+                <p className="text-sm text-[#525252] dark:text-[#E5E5E5] leading-relaxed">
+                  SammaPix Open 7z lets you open a .7z file online for free without installing 7-Zip or any software. Drop your archive and the tool extracts it instantly in your browser using WebAssembly — your files never leave your device and nothing is uploaded to any server. It supports password-protected .7z archives and files up to 200 MB on the free tier. You can download individual files or convert the entire archive to a ZIP.
+                </p>
+              </div>
+            </div>
+          </section>
+
           {/* FAQ */}
           <h2 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mb-4">
             Frequently asked questions

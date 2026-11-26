@@ -280,6 +280,22 @@ export default function IsoExtractorPage() {
           </div>
         </section>
 
+        {/* ============================================================ */}
+        {/*  Quick answer — AI citation hook                             */}
+        {/* ============================================================ */}
+        <section className="py-10 px-4 sm:px-6 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
+          <div className="max-w-2xl mx-auto">
+            <h3 id="quick-answer" className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+              Quick answer
+            </h3>
+            <div data-tts-skip className="bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] rounded-md p-5">
+              <p className="text-sm text-[#525252] dark:text-[#E5E5E5] leading-relaxed">
+                SammaPix ISO Extractor lets you extract files from an ISO disc image online for free without mounting it, burning a disc, or installing any software. Drop your .iso and the tool reads the ISO9660 filesystem in your browser using libarchive compiled to WebAssembly — your file never leaves your device. You can browse the full file and folder tree and download individual files for free; exporting everything as a ZIP requires a Day Pass or Pro plan.
+              </p>
+            </div>
+          </div>
+        </section>
+
         {/* ── Related tools ── */}
         <section className="max-w-3xl mx-auto px-4 sm:px-6 pb-16">
           <RelatedTools toolId="iso-extractor" />

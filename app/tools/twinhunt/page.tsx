@@ -256,6 +256,22 @@ export default function TwinHuntPage() {
         </div>
       </section>
 
+      {/* ============================================================ */}
+      {/*  Quick answer — AI citation hook                             */}
+      {/* ============================================================ */}
+      <section className="py-10 px-4 sm:px-6 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
+        <div className="max-w-2xl mx-auto">
+          <h3 id="quick-answer" className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+            Quick answer
+          </h3>
+          <div data-tts-skip className="bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] rounded-md p-5">
+            <p className="text-sm text-[#525252] dark:text-[#E5E5E5] leading-relaxed">
+              SammaPix TwinHunt finds duplicate and near-duplicate photos in your library for free using pHash (perceptual hashing with Discrete Cosine Transform). Unlike byte-level comparison, it detects copies even after resizing, re-saving, or minor edits. Everything runs 100% in your browser using the Canvas API — no photos are uploaded to any server, and the tool works offline once the page is loaded. The free tier supports up to 50 photos per session; Pro supports up to 500.
+            </p>
+          </div>
+        </div>
+      </section>
+
       {/* FAQ */}
       <section className="py-12 px-4 sm:px-6 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
         <div className="max-w-2xl mx-auto">
