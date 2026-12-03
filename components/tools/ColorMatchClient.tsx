@@ -15,6 +15,7 @@ import {
   Play,
   FileText,
   ChevronDown,
+  Palette,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { trackEvent } from "@/lib/analytics";
@@ -26,6 +27,7 @@ import {
   type Lut3D,
   type LUTApplyResult,
 } from "@/lib/lut-engine";
+import { CINEMATIC_LOOKS, generateLookLut, type CinematicLook } from "@/lib/lut-looks";
 import { useSession } from "next-auth/react";
 import { recordBatchRun, shouldShowUpsell } from "@/lib/session-tracking";
 import ProUpsellModal, { type UpsellTrigger } from "@/components/ui/ProUpsellModal";
@@ -71,7 +73,8 @@ export default function ColorMatchClient() {
   const isAuthenticated = Boolean(session?.user);
   const maxFiles = resolveFileLimit({ isPro, isAuthenticated, freeCap: MAX_FILES_FREE, proCap: MAX_FILES_PRO });
 
-  const [refSource, setRefSource] = useState<"photo" | "cube">("photo");
+  const [refSource, setRefSource] = useState<"look" | "photo" | "cube">("look");
+  const [selectedLookId, setSelectedLookId] = useState<string | null>(null);
   const [refFile, setRefFile] = useState<File | null>(null);
   const [refPreviewUrl, setRefPreviewUrl] = useState<string>("");
   const [cubeFile, setCubeFile] = useState<File | null>(null);
@@ -134,9 +137,19 @@ export default function ColorMatchClient() {
     [refPreviewUrl]
   );
 
+  // Pick a built-in cinematic look (our own, baked to a 33³ LUT on the fly).
+  const selectLook = useCallback((look: CinematicLook) => {
+    setSelectedLookId(look.id);
+    setRefError("");
+    setLut(generateLookLut(look.params, look.name, 33));
+    trackEvent("color_match_look_selected", { look: look.id });
+  }, []);
+
   const handleDownloadCube = useCallback(() => {
-    if (!lut || !refFile) return;
-    const base = refFile.name.replace(/\.[^.]+$/, "");
+    if (!lut) return;
+    const base = refFile
+      ? refFile.name.replace(/\.[^.]+$/, "")
+      : (lut.title || "look").replace(/[^a-z0-9]+/gi, "-").toLowerCase().replace(/^-+|-+$/g, "");
     downloadCubeFile(lut, `sammapix-${base}.cube`);
     trackEvent("color_match_cube_downloaded");
     // Soft upsell: show once per session for free users after the download completes.
@@ -184,13 +197,14 @@ export default function ColorMatchClient() {
   });
 
   const switchRefSource = useCallback(
-    (source: "photo" | "cube") => {
+    (source: "look" | "photo" | "cube") => {
       if (source === refSource) return;
       // Clear current state
       if (refPreviewUrl) URL.revokeObjectURL(refPreviewUrl);
       setRefFile(null);
       setRefPreviewUrl("");
       setCubeFile(null);
+      setSelectedLookId(null);
       setLut(null);
       setRefError("");
       setRefProgress(0);
@@ -378,13 +392,26 @@ export default function ColorMatchClient() {
                 1. Look source
               </p>
               <p className="text-[11px] text-[#737373] dark:text-[#A3A3A3]">
-                From a photo or a .cube file
+                Pick a cinematic look, a photo, or a .cube
               </p>
             </div>
           </div>
 
           {/* Source toggle */}
           <div className="flex p-0.5 rounded-md bg-[#F5F5F5] dark:bg-[#252525] mb-3">
+            <button
+              type="button"
+              onClick={() => switchRefSource("look")}
+              className={cn(
+                "flex-1 inline-flex items-center justify-center gap-1.5 px-2 py-1.5 text-[11px] font-medium rounded transition-colors",
+                refSource === "look"
+                  ? "bg-white dark:bg-[#191919] text-[#171717] dark:text-[#E5E5E5] shadow-sm"
+                  : "text-[#737373] dark:text-[#A3A3A3] hover:text-[#171717] dark:hover:text-[#E5E5E5]"
+              )}
+            >
+              <Palette className="h-3 w-3" strokeWidth={1.8} />
+              Looks
+            </button>
             <button
               type="button"
               onClick={() => switchRefSource("photo")}
@@ -565,6 +592,56 @@ export default function ColorMatchClient() {
             )
           )}
 
+          {/* LOOK LIBRARY MODE */}
+          {refSource === "look" && (
+            <div className="flex-1 flex flex-col">
+              <div className="grid grid-cols-2 gap-1.5">
+                {CINEMATIC_LOOKS.map((look) => {
+                  const active = selectedLookId === look.id;
+                  return (
+                    <button
+                      key={look.id}
+                      type="button"
+                      onClick={() => selectLook(look)}
+                      className={cn(
+                        "text-left px-2.5 py-2 rounded-lg border transition-colors",
+                        active
+                          ? "border-[#F59E0B] bg-[#FFFBEB] dark:bg-[#3B2814]"
+                          : "border-[#E5E5E5] dark:border-[#2A2A2A] bg-[#FAFAFA] dark:bg-[#1E1E1E] hover:border-[#F59E0B]"
+                      )}
+                    >
+                      <p className={cn(
+                        "text-[11px] font-medium truncate",
+                        active ? "text-[#92400E] dark:text-[#FCD34D]" : "text-[#171717] dark:text-[#E5E5E5]"
+                      )}>
+                        {look.name}
+                      </p>
+                      <p className="text-[10px] text-[#A3A3A3] dark:text-[#737373]">
+                        {look.category}
+                      </p>
+                    </button>
+                  );
+                })}
+              </div>
+              {lut && selectedLookId && (
+                <div className="mt-2">
+                  <p className="inline-flex items-center gap-1 text-[11px] text-[#16A34A]">
+                    <CheckCircle2 className="h-3 w-3" strokeWidth={2} />
+                    Look ready ({lut.size}×{lut.size}×{lut.size})
+                  </p>
+                  <button
+                    onClick={handleDownloadCube}
+                    className="block inline-flex items-center gap-1 text-[11px] font-medium text-[#92400E] dark:text-[#FCD34D] hover:underline mt-0.5"
+                    title="Download as standard .cube for Lightroom / Premiere / DaVinci"
+                  >
+                    <Download className="h-3 w-3" strokeWidth={2} />
+                    Download .cube
+                  </button>
+                </div>
+              )}
+            </div>
+          )}
+
           {/* Advanced toggle */}
           <div className="mt-auto pt-3">
             <button
@@ -665,6 +742,10 @@ export default function ColorMatchClient() {
                 <p className="text-[11px] text-[#92400E] dark:text-[#FCD34D] mt-0.5">
                   {refLoading
                     ? "Building LUT from your reference, hold on…"
+                    : refSource === "look"
+                    ? "Pick a cinematic look on the left to start."
+                    : refSource === "cube"
+                    ? "Drop a .cube file on the left to start."
                     : "Drop a reference photo on the left to start matching."}
                 </p>
               )}
