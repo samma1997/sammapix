@@ -195,6 +195,7 @@ export default function ColorMatchClient() {
   const [upsellTrigger, setUpsellTrigger] = useState<UpsellTrigger>("daily");
   const lutUpsellShown = useRef(false);
   const cancelRef = useRef(false);
+  const resultRef = useRef<HTMLDivElement>(null);
 
   // Cleanup on unmount
   useEffect(() => {
@@ -361,6 +362,11 @@ export default function ColorMatchClient() {
     setCubeFile(null);
     setLut(generateLookLut(look.params, look.name, 33));
     trackEvent("color_match_look_selected", { look: look.id });
+    // On narrow screens the result is below — bring it into view so the user
+    // sees the before/after instead of thinking nothing happened.
+    if (typeof window !== "undefined" && window.matchMedia("(max-width: 1023px)").matches) {
+      requestAnimationFrame(() => resultRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
+    }
   }, []);
 
   const handleDownloadCube = useCallback(() => {
@@ -591,7 +597,10 @@ export default function ColorMatchClient() {
       onClose={() => setShowUpsell(false)}
       trigger={upsellTrigger}
     />
-    <section className="max-w-3xl mx-auto px-4 sm:px-6 pt-6 sm:pt-8 pb-8 sm:pb-10 space-y-4">
+    <section className="max-w-5xl mx-auto px-4 sm:px-6 pt-6 sm:pt-8 pb-8 sm:pb-10">
+      <div className="grid lg:grid-cols-2 gap-4 lg:items-start">
+      {/* LEFT column: controls */}
+      <div className="space-y-4">
 
       {/* ══ STEP 1 — Add your photos ══════════════════════════════ */}
       <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-xl p-4 bg-white dark:bg-[#191919]">
@@ -898,6 +907,19 @@ export default function ColorMatchClient() {
           )}
         </div>
       </div>
+      </div>
+      {/* RIGHT column: live result — sticky so it stays visible while picking looks */}
+      <div className="lg:sticky lg:top-20 space-y-4" ref={resultRef}>
+
+      {/* Placeholder until there's something to preview */}
+      {!(lut && files.length > 0) && (
+        <div className="border border-dashed border-[#E5E5E5] dark:border-[#2A2A2A] rounded-xl p-8 bg-[#FAFAFA] dark:bg-[#1E1E1E] text-center">
+          <p className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5] mb-1">Your result appears here</p>
+          <p className="text-[11px] text-[#737373] dark:text-[#A3A3A3]">
+            {files.length === 0 ? "Add a photo in step 1" : "Pick a look in step 2"} to see the before / after.
+          </p>
+        </div>
+      )}
 
       {/* ══ STEP 3 — Preview & download ═══════════════════════════ */}
       {lut && files.length > 0 && (
@@ -1004,7 +1026,8 @@ export default function ColorMatchClient() {
           )}
         </div>
       )}
-
+      </div>
+      </div>
     </section>
     </>
   );
