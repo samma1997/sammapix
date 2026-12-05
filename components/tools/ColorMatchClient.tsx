@@ -7,15 +7,12 @@ import {
   Download,
   Trash2,
   Loader2,
-  Sparkles,
-  Image as ImageLucide,
   CheckCircle2,
   AlertCircle,
   X,
   Play,
   FileText,
   ChevronDown,
-  Palette,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { trackEvent } from "@/lib/analytics";
@@ -68,13 +65,64 @@ function formatBytes(bytes: number): string {
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 }
 
+// Draggable before/after comparison. `before` and `after` are the SAME photo
+// (original vs graded) so they share dimensions and align pixel-perfect; the
+// top image is revealed left-to-right via clip-path driven by a draggable handle.
+function BeforeAfter({ before, after }: { before: string; after: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [pos, setPos] = useState(55);
+  const move = (clientX: number) => {
+    const el = ref.current;
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    setPos(Math.max(0, Math.min(100, ((clientX - r.left) / r.width) * 100)));
+  };
+  return (
+    <div
+      ref={ref}
+      className="relative w-full select-none touch-none cursor-ew-resize rounded-lg overflow-hidden bg-black"
+      onPointerDown={(e) => {
+        (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+        move(e.clientX);
+      }}
+      onPointerMove={(e) => {
+        if (e.buttons === 1) move(e.clientX);
+      }}
+    >
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={after} alt="After" className="block w-full" draggable={false} />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={before}
+        alt="Before"
+        draggable={false}
+        className="absolute inset-0 w-full h-full"
+        style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}
+      />
+      {/* labels */}
+      <span className="absolute top-2 left-2 px-1.5 py-0.5 rounded bg-black/55 text-white text-[10px] font-medium">
+        Before
+      </span>
+      <span className="absolute top-2 right-2 px-1.5 py-0.5 rounded bg-[#6366F1] text-white text-[10px] font-medium">
+        After
+      </span>
+      {/* divider + handle */}
+      <div className="absolute inset-y-0 w-0.5 bg-white/90 pointer-events-none" style={{ left: `${pos}%` }}>
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-7 w-7 rounded-full bg-white shadow flex items-center justify-center">
+          <ChevronDown className="h-3.5 w-3.5 text-[#6366F1] -rotate-90" strokeWidth={2.5} />
+          <ChevronDown className="h-3.5 w-3.5 text-[#6366F1] rotate-90 -ml-1" strokeWidth={2.5} />
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function ColorMatchClient() {
   const { data: session } = useSession();
   const isPro = (session?.user as { plan?: string })?.plan === "pro";
   const isAuthenticated = Boolean(session?.user);
   const maxFiles = resolveFileLimit({ isPro, isAuthenticated, freeCap: MAX_FILES_FREE, proCap: MAX_FILES_PRO });
 
-  const [refSource, setRefSource] = useState<"look" | "photo" | "cube">("look");
   const [selectedLookId, setSelectedLookId] = useState<string | null>(null);
   const [refFile, setRefFile] = useState<File | null>(null);
   const [refPreviewUrl, setRefPreviewUrl] = useState<string>("");
@@ -95,6 +143,8 @@ export default function ColorMatchClient() {
   // through each look so the library shows the actual result on the user's image.
   const [baseThumb, setBaseThumb] = useState<ImageData | null>(null);
   const [lookPreviews, setLookPreviews] = useState<Record<string, string>>({});
+  // Large preview of the first photo with the current look applied (for the before/after).
+  const [heroAfter, setHeroAfter] = useState<string | null>(null);
 
   const [intensity, setIntensity] = useState(100);
   const [running, setRunning] = useState(false);
@@ -179,6 +229,42 @@ export default function ColorMatchClient() {
     };
   }, [baseThumb]);
 
+  // Large preview of the first photo graded with the current look + intensity.
+  const intensityNorm = intensity / 100;
+  useEffect(() => {
+    const first = filesRef.current[0];
+    if (!first || !lut) {
+      setHeroAfter(null);
+      return;
+    }
+    let cancelled = false;
+    (async () => {
+      try {
+        const bmp = await createImageBitmap(first.file);
+        const MAX = 760;
+        const scale = Math.min(MAX / bmp.width, MAX / bmp.height, 1);
+        const w = Math.max(1, Math.round(bmp.width * scale));
+        const h = Math.max(1, Math.round(bmp.height * scale));
+        const c = document.createElement("canvas");
+        c.width = w;
+        c.height = h;
+        const ctx = c.getContext("2d", { willReadFrequently: true })!;
+        ctx.drawImage(bmp, 0, 0, w, h);
+        bmp.close();
+        const id = ctx.getImageData(0, 0, w, h);
+        applyLUTToImageData(id.data, lut, intensityNorm);
+        ctx.putImageData(id, 0, 0);
+        if (!cancelled) setHeroAfter(c.toDataURL("image/jpeg", 0.9));
+      } catch {
+        if (!cancelled) setHeroAfter(null);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [lut, firstFileId, intensityNorm]);
+
   // ── Reference dropzone ─────────────────────────────────────────────────
   const onDropRef = useCallback(
     async (accepted: File[]) => {
@@ -187,6 +273,7 @@ export default function ColorMatchClient() {
       if (f.size > MAX_FILE_SIZE) return;
 
       if (refPreviewUrl) URL.revokeObjectURL(refPreviewUrl);
+      setSelectedLookId(null);
       setRefFile(f);
       setRefPreviewUrl(URL.createObjectURL(f));
       setLut(null);
@@ -211,6 +298,12 @@ export default function ColorMatchClient() {
   const selectLook = useCallback((look: CinematicLook) => {
     setSelectedLookId(look.id);
     setRefError("");
+    // A look overrides any reference-photo / .cube source for coherence.
+    setRefFile((prev) => {
+      if (prev) setRefPreviewUrl("");
+      return null;
+    });
+    setCubeFile(null);
     setLut(generateLookLut(look.params, look.name, 33));
     trackEvent("color_match_look_selected", { look: look.id });
   }, []);
@@ -241,6 +334,7 @@ export default function ColorMatchClient() {
       setRefError("File too large (max 10 MB).");
       return;
     }
+    setSelectedLookId(null);
     setCubeFile(f);
     setRefLoading(true);
     setRefError("");
@@ -265,23 +359,6 @@ export default function ColorMatchClient() {
     multiple: false,
     maxFiles: 1,
   });
-
-  const switchRefSource = useCallback(
-    (source: "look" | "photo" | "cube") => {
-      if (source === refSource) return;
-      // Clear current state
-      if (refPreviewUrl) URL.revokeObjectURL(refPreviewUrl);
-      setRefFile(null);
-      setRefPreviewUrl("");
-      setCubeFile(null);
-      setSelectedLookId(null);
-      setLut(null);
-      setRefError("");
-      setRefProgress(0);
-      setRefSource(source);
-    },
-    [refSource, refPreviewUrl]
-  );
 
   const refDz = useDropzone({
     onDrop: onDropRef,
@@ -449,567 +526,353 @@ export default function ColorMatchClient() {
       onClose={() => setShowUpsell(false)}
       trigger={upsellTrigger}
     />
-    <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-6 sm:pt-8 pb-8 sm:pb-10">
-      <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.6fr] gap-5 mb-6 items-stretch">
-        {/* ─── REFERENCE ZONE ──────────────────────────────────────── */}
-        <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-xl p-4 bg-white dark:bg-[#191919] flex flex-col">
-          <div className="flex items-center gap-2 mb-3">
-            <div className="w-7 h-7 rounded-md bg-[#6366F115] flex items-center justify-center flex-shrink-0">
-              <Sparkles className="h-4 w-4 text-[#6366F1]" strokeWidth={1.5} />
-            </div>
-            <div className="min-w-0">
-              <p className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5]">
-                1. Look source
-              </p>
-              <p className="text-[11px] text-[#737373] dark:text-[#A3A3A3]">
-                Pick a cinematic look, a photo, or a .cube
-              </p>
-            </div>
-          </div>
+    <section className="max-w-3xl mx-auto px-4 sm:px-6 pt-6 sm:pt-8 pb-8 sm:pb-10 space-y-4">
 
-          {/* Source toggle */}
-          <div className="flex p-0.5 rounded-md bg-[#F5F5F5] dark:bg-[#252525] mb-3">
-            <button
-              type="button"
-              onClick={() => switchRefSource("look")}
-              className={cn(
-                "flex-1 inline-flex items-center justify-center gap-1.5 px-2 py-1.5 text-[11px] font-medium rounded transition-colors",
-                refSource === "look"
-                  ? "bg-white dark:bg-[#191919] text-[#171717] dark:text-[#E5E5E5] shadow-sm"
-                  : "text-[#737373] dark:text-[#A3A3A3] hover:text-[#171717] dark:hover:text-[#E5E5E5]"
-              )}
-            >
-              <Palette className="h-3 w-3" strokeWidth={1.8} />
-              Looks
-            </button>
-            <button
-              type="button"
-              onClick={() => switchRefSource("photo")}
-              className={cn(
-                "flex-1 inline-flex items-center justify-center gap-1.5 px-2 py-1.5 text-[11px] font-medium rounded transition-colors",
-                refSource === "photo"
-                  ? "bg-white dark:bg-[#191919] text-[#171717] dark:text-[#E5E5E5] shadow-sm"
-                  : "text-[#737373] dark:text-[#A3A3A3] hover:text-[#171717] dark:hover:text-[#E5E5E5]"
-              )}
-            >
-              <ImageLucide className="h-3 w-3" strokeWidth={1.8} />
-              From photo
-            </button>
-            <button
-              type="button"
-              onClick={() => switchRefSource("cube")}
-              className={cn(
-                "flex-1 inline-flex items-center justify-center gap-1.5 px-2 py-1.5 text-[11px] font-medium rounded transition-colors",
-                refSource === "cube"
-                  ? "bg-white dark:bg-[#191919] text-[#171717] dark:text-[#E5E5E5] shadow-sm"
-                  : "text-[#737373] dark:text-[#A3A3A3] hover:text-[#171717] dark:hover:text-[#E5E5E5]"
-              )}
-            >
-              <FileText className="h-3 w-3" strokeWidth={1.8} />
-              From .cube
-            </button>
-          </div>
-
-          {/* CUBE MODE */}
-          {refSource === "cube" && (
-            <>
-              {!cubeFile ? (
-                <div
-                  {...cubeDz.getRootProps()}
-                  className={cn(
-                    "border border-dashed rounded-lg p-5 text-center cursor-pointer transition-colors flex-1 flex flex-col items-center justify-center",
-                    "border-[#E5E5E5] dark:border-[#333] bg-[#FAFAFA] dark:bg-[#1E1E1E] hover:border-[#6366F1] hover:bg-[#EEF2FF] dark:hover:bg-[#312E81]",
-                    cubeDz.isDragActive && "border-[#6366F1] bg-[#EEF2FF] dark:bg-[#312E81]"
-                  )}
-                >
-                  <input {...cubeDz.getInputProps()} />
-                  <FileText className="h-5 w-5 text-[#6366F1] mb-1.5" strokeWidth={1.5} />
-                  <p className="text-xs font-medium text-[#171717] dark:text-[#E5E5E5]">
-                    Drop .cube file
-                  </p>
-                  <p className="text-[11px] text-[#737373] dark:text-[#A3A3A3] mt-0.5">
-                    From Lightroom / Premiere / VSCO / etc.
-                  </p>
-                </div>
-              ) : (
-                <div className="flex-1 flex flex-col gap-2">
-                  <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg p-3 bg-[#FAFAFA] dark:bg-[#1E1E1E]">
-                    <div className="flex items-start justify-between gap-2">
-                      <div className="min-w-0 flex-1">
-                        <p className="text-xs font-medium text-[#171717] dark:text-[#E5E5E5] truncate">
-                          {cubeFile.name}
-                        </p>
-                        <p className="text-[11px] text-[#737373] dark:text-[#A3A3A3]">
-                          {formatBytes(cubeFile.size)}
-                          {lut && ` · ${lut.size}×${lut.size}×${lut.size}`}
-                        </p>
-                      </div>
-                      <button
-                        onClick={() => {
-                          setCubeFile(null);
-                          setLut(null);
-                          setRefError("");
-                        }}
-                        className="text-[#A3A3A3] hover:text-[#DC2626]"
-                        title="Remove"
-                      >
-                        <X className="h-3.5 w-3.5" strokeWidth={2} />
-                      </button>
-                    </div>
-                    {refLoading && (
-                      <p className="text-[11px] text-[#4338CA] dark:text-[#A5B4FC] mt-1 inline-flex items-center gap-1.5">
-                        <Loader2 className="h-3 w-3 animate-spin" strokeWidth={2} />
-                        Parsing…
-                      </p>
-                    )}
-                    {lut && !refLoading && (
-                      <p className="text-[11px] text-[#16A34A] mt-1 inline-flex items-center gap-1">
-                        <CheckCircle2 className="h-3 w-3" strokeWidth={2} />
-                        LUT loaded, ready
-                      </p>
-                    )}
-                    {refError && (
-                      <p className="text-[11px] text-[#DC2626] mt-1">{refError}</p>
-                    )}
-                  </div>
-                </div>
-              )}
-            </>
-          )}
-
-          {/* PHOTO MODE */}
-          {refSource === "photo" && (
-            !refFile ? (
-              <div
-                {...refDz.getRootProps()}
-                className={cn(
-                  "border border-dashed rounded-lg p-5 text-center cursor-pointer transition-colors flex-1 flex flex-col items-center justify-center",
-                  "border-[#E5E5E5] dark:border-[#333] bg-[#FAFAFA] dark:bg-[#1E1E1E] hover:border-[#6366F1] hover:bg-[#EEF2FF] dark:hover:bg-[#312E81]",
-                  refDz.isDragActive && "border-[#6366F1] bg-[#EEF2FF] dark:bg-[#312E81]"
-                )}
-              >
-                <input {...refDz.getInputProps()} />
-                <Upload className="h-5 w-5 text-[#6366F1] mb-1.5" strokeWidth={1.5} />
-                <p className="text-xs font-medium text-[#171717] dark:text-[#E5E5E5]">
-                  Drop reference image
-                </p>
-                <p className="text-[11px] text-[#737373] dark:text-[#A3A3A3] mt-0.5">
-                  JPG, PNG, WebP
-                </p>
-              </div>
-            ) : (
-              <div className="space-y-2">
-                <div className="relative">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={refPreviewUrl}
-                    alt="Reference"
-                    className="w-full aspect-video object-cover rounded-lg bg-[#FAFAFA] dark:bg-[#1E1E1E]"
-                  />
-                  {refLoading && (
-                    <div className="absolute inset-0 flex items-center justify-center bg-black/40 rounded-lg">
-                      <Loader2 className="h-5 w-5 animate-spin text-white" strokeWidth={1.5} />
-                    </div>
-                  )}
-                  <button
-                    onClick={() => {
-                      if (refPreviewUrl) URL.revokeObjectURL(refPreviewUrl);
-                      setRefFile(null);
-                      setRefPreviewUrl("");
-                      setLut(null);
-                      setRefProgress(0);
-                    }}
-                    className="absolute top-1.5 right-1.5 bg-black/60 hover:bg-black/80 text-white rounded-full p-1"
-                    title="Remove"
-                  >
-                    <X className="h-3.5 w-3.5" strokeWidth={2} />
-                  </button>
-                </div>
-                <p className="text-[11px] text-[#737373] dark:text-[#A3A3A3] truncate">
-                  {refFile.name} · {formatBytes(refFile.size)}
-                </p>
-                {refLoading && (
-                  <div className="text-[11px] text-[#4338CA] dark:text-[#A5B4FC]">
-                    <p className="inline-flex items-center gap-1.5">
-                      <Loader2 className="h-3 w-3 animate-spin" strokeWidth={2} />
-                      Building 3D LUT ({refProgress}%)
-                    </p>
-                    <div className="h-0.5 w-full bg-[#E0E7FF] dark:bg-[#312E81] rounded mt-1 overflow-hidden">
-                      <div
-                        className="h-0.5 bg-[#6366F1] rounded transition-all"
-                        style={{ width: `${refProgress}%` }}
-                      />
-                    </div>
-                  </div>
-                )}
-                {lut && (
-                  <>
-                    <p className="inline-flex items-center gap-1 text-[11px] text-[#16A34A]">
-                      <CheckCircle2 className="h-3 w-3" strokeWidth={2} />
-                      LUT extracted ({lut.size}×{lut.size}×{lut.size})
-                    </p>
-                    <button
-                      onClick={handleDownloadCube}
-                      className="inline-flex items-center gap-1 text-[11px] font-medium text-[#4338CA] dark:text-[#A5B4FC] hover:underline mt-0.5"
-                      title="Download as standard .cube for Lightroom / Premiere / DaVinci"
-                    >
-                      <Download className="h-3 w-3" strokeWidth={2} />
-                      Download .cube
-                    </button>
-                  </>
-                )}
-              </div>
-            )
-          )}
-
-          {/* LOOK LIBRARY MODE */}
-          {refSource === "look" && (
-            <div className="flex-1 flex flex-col">
-              {baseThumb && (
-                <p className="text-[10px] text-[#A3A3A3] dark:text-[#737373] mb-1.5">
-                  Live preview on your photo
-                </p>
-              )}
-              <div className={cn("grid gap-1.5", baseThumb ? "grid-cols-3" : "grid-cols-2")}>
-                {CINEMATIC_LOOKS.map((look) => {
-                  const active = selectedLookId === look.id;
-                  const thumb = lookPreviews[look.id];
-                  if (baseThumb) {
-                    // Thumbnail card: the look applied to the user's own photo.
-                    return (
-                      <button
-                        key={look.id}
-                        type="button"
-                        onClick={() => selectLook(look)}
-                        title={`${look.name} · ${look.category}`}
-                        className={cn(
-                          "relative aspect-square rounded-lg overflow-hidden border transition-all",
-                          active
-                            ? "border-[#6366F1] ring-2 ring-[#6366F1]/40"
-                            : "border-[#E5E5E5] dark:border-[#2A2A2A] hover:border-[#6366F1]"
-                        )}
-                      >
-                        {thumb ? (
-                          // eslint-disable-next-line @next/next/no-img-element
-                          <img src={thumb} alt={look.name} className="w-full h-full object-cover" />
-                        ) : (
-                          <div className="w-full h-full bg-[#F5F5F5] dark:bg-[#252525] animate-pulse" />
-                        )}
-                        <span className="absolute inset-x-0 bottom-0 px-1.5 py-1 text-[9px] font-medium text-white leading-tight bg-gradient-to-t from-black/75 to-transparent truncate text-left">
-                          {look.name}
-                        </span>
-                        {active && (
-                          <span className="absolute top-1 right-1 bg-[#6366F1] text-white rounded-full p-0.5">
-                            <CheckCircle2 className="h-3 w-3" strokeWidth={2.5} />
-                          </span>
-                        )}
-                      </button>
-                    );
-                  }
-                  // No photo yet: compact text cards.
-                  return (
-                    <button
-                      key={look.id}
-                      type="button"
-                      onClick={() => selectLook(look)}
-                      className={cn(
-                        "text-left px-2.5 py-2 rounded-lg border transition-colors",
-                        active
-                          ? "border-[#6366F1] bg-[#EEF2FF] dark:bg-[#312E81]"
-                          : "border-[#E5E5E5] dark:border-[#2A2A2A] bg-[#FAFAFA] dark:bg-[#1E1E1E] hover:border-[#6366F1]"
-                      )}
-                    >
-                      <p className={cn(
-                        "text-[11px] font-medium truncate",
-                        active ? "text-[#4338CA] dark:text-[#A5B4FC]" : "text-[#171717] dark:text-[#E5E5E5]"
-                      )}>
-                        {look.name}
-                      </p>
-                      <p className="text-[10px] text-[#A3A3A3] dark:text-[#737373]">
-                        {look.category}
-                      </p>
-                    </button>
-                  );
-                })}
-              </div>
-              {!baseThumb && (
-                <p className="text-[10px] text-[#A3A3A3] dark:text-[#737373] mt-2">
-                  Add a photo on the right to preview each look live.
-                </p>
-              )}
-              {lut && selectedLookId && (
-                <div className="mt-2">
-                  <p className="inline-flex items-center gap-1 text-[11px] text-[#16A34A]">
-                    <CheckCircle2 className="h-3 w-3" strokeWidth={2} />
-                    Look ready ({lut.size}×{lut.size}×{lut.size})
-                  </p>
-                  <button
-                    onClick={handleDownloadCube}
-                    className="block inline-flex items-center gap-1 text-[11px] font-medium text-[#4338CA] dark:text-[#A5B4FC] hover:underline mt-0.5"
-                    title="Download as standard .cube for Lightroom / Premiere / DaVinci"
-                  >
-                    <Download className="h-3 w-3" strokeWidth={2} />
-                    Download .cube
-                  </button>
-                </div>
-              )}
-            </div>
-          )}
-
-          {/* Advanced toggle */}
-          <div className="mt-auto pt-3">
-            <button
-              type="button"
-              onClick={() => setShowAdvanced((v) => !v)}
-              className="inline-flex items-center gap-1 text-[11px] text-[#737373] dark:text-[#A3A3A3] hover:text-[#171717] dark:hover:text-[#E5E5E5]"
-            >
-              <ChevronDown
-                className={cn(
-                  "h-3 w-3 transition-transform",
-                  showAdvanced ? "rotate-180" : ""
-                )}
-                strokeWidth={2}
-              />
-              Advanced
-            </button>
-            {showAdvanced && (
-              <div className="mt-2">
-                <div className="flex items-center justify-between text-[11px] text-[#737373] dark:text-[#A3A3A3] mb-1">
-                  <span>Match intensity</span>
-                  <span className="font-mono">{intensity}%</span>
-                </div>
-                <input
-                  type="range"
-                  min={0}
-                  max={100}
-                  value={intensity}
-                  onChange={(e) => setIntensity(Number(e.target.value))}
-                  className="w-full accent-[#6366F1]"
-                />
-                <p className="text-[10px] text-[#A3A3A3] dark:text-[#737373] mt-1">
-                  0% = no change · 100% = full match
-                </p>
-              </div>
-            )}
+      {/* ══ STEP 1 — Add your photos ══════════════════════════════ */}
+      <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-xl p-4 bg-white dark:bg-[#191919]">
+        <div className="flex items-center gap-2.5 mb-3">
+          <span className="flex-shrink-0 w-6 h-6 rounded-full bg-[#6366F1] text-white text-xs font-semibold flex items-center justify-center">1</span>
+          <div>
+            <p className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5]">Add your photos</p>
+            <p className="text-[11px] text-[#737373] dark:text-[#A3A3A3]">
+              {files.length === 0 ? `Up to ${maxFiles} at once · JPG, PNG, WebP` : `${files.length}/${maxFiles} loaded`}
+            </p>
           </div>
         </div>
 
-        {/* ─── BATCH ZONE ─────────────────────────────────────────── */}
-        <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-xl p-4 bg-white dark:bg-[#191919] flex flex-col">
-          <div className="flex items-center gap-2 mb-3">
-            <div className="w-7 h-7 rounded-md bg-[#6366F115] flex items-center justify-center">
-              <ImageLucide className="h-4 w-4 text-[#6366F1]" strokeWidth={1.5} />
-            </div>
-            <div>
-              <p className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5]">
-                2. Photos to match
-              </p>
-              <p className="text-[11px] text-[#737373] dark:text-[#A3A3A3]">
-                {files.length === 0
-                  ? `Up to ${maxFiles}. They inherit the reference look.`
-                  : `${files.length}/${maxFiles} loaded`}
-                {!isPro && files.length === 0 && " · Pro: 300"}
-              </p>
-            </div>
-          </div>
-
-          <div
-            {...batchDz.getRootProps()}
-            className={cn(
-              "border border-dashed rounded-lg text-center transition-colors flex-1 flex items-center justify-center cursor-pointer",
-              "border-[#E5E5E5] dark:border-[#333] bg-[#FAFAFA] dark:bg-[#1E1E1E] hover:border-[#6366F1] hover:bg-[#EEF2FF] dark:hover:bg-[#312E81]",
-              batchDz.isDragActive && "border-[#6366F1] bg-[#EEF2FF] dark:bg-[#312E81]",
-              files.length === 0 ? "min-h-[200px]" : "min-h-[80px]"
-            )}
-          >
-            <input {...batchDz.getInputProps()} />
-            <div className="flex flex-col items-center gap-1.5 py-4">
-              <ImageLucide className="h-5 w-5 text-[#6366F1]" strokeWidth={1.5} />
-              <div>
-                <p className="text-xs font-medium text-[#171717] dark:text-[#E5E5E5]">
-                  {files.length === 0 ? "Drop photos here" : `Add more (${maxFiles - files.length} slots left)`}
-                </p>
-                <p className="text-[11px] text-[#737373] dark:text-[#A3A3A3] mt-0.5">
-                  JPG, PNG, WebP · multi-select OK
-                </p>
-              </div>
-            </div>
+        <div
+          {...batchDz.getRootProps()}
+          className={cn(
+            "border border-dashed rounded-lg text-center transition-colors flex items-center justify-center cursor-pointer",
+            "border-[#E5E5E5] dark:border-[#333] bg-[#FAFAFA] dark:bg-[#1E1E1E] hover:border-[#6366F1] hover:bg-[#EEF2FF] dark:hover:bg-[#312E81]",
+            batchDz.isDragActive && "border-[#6366F1] bg-[#EEF2FF] dark:bg-[#312E81]",
+            files.length === 0 ? "min-h-[150px]" : "min-h-[64px]"
+          )}
+        >
+          <input {...batchDz.getInputProps()} />
+          <div className="flex flex-col items-center gap-1.5 py-4">
+            <Upload className="h-5 w-5 text-[#6366F1]" strokeWidth={1.5} />
+            <p className="text-xs font-medium text-[#171717] dark:text-[#E5E5E5]">
+              {files.length === 0 ? "Drop photos here or click to choose" : `Add more (${maxFiles - files.length} slots left)`}
+            </p>
           </div>
         </div>
-      </div>
 
-      {/* ─── ACTIONS BAR ────────────────────────────────────────── */}
-      {files.length > 0 && (
-        <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-xl p-4 bg-white dark:bg-[#191919] mb-4">
-          <div className="flex items-center justify-between gap-4 flex-wrap mb-3">
-            <div className="min-w-0">
-              <p className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5]">
-                {stats.total} {stats.total === 1 ? "photo" : "photos"}
-                {stats.done > 0 && (
-                  <span className="text-[#16A34A]"> · {stats.done} matched</span>
-                )}
-                {stats.errored > 0 && (
-                  <span className="text-[#DC2626]"> · {stats.errored} failed</span>
-                )}
-              </p>
-              {!lut && files.length > 0 && (
-                <p className="text-[11px] text-[#4338CA] dark:text-[#A5B4FC] mt-0.5">
-                  {refLoading
-                    ? "Building LUT from your reference, hold on…"
-                    : refSource === "look"
-                    ? "Pick a cinematic look on the left to start."
-                    : refSource === "cube"
-                    ? "Drop a .cube file on the left to start."
-                    : "Drop a reference photo on the left to start matching."}
-                </p>
-              )}
-            </div>
-
-            <div className="flex items-center gap-2 flex-shrink-0">
-              {canRun && (
-                <button
-                  onClick={runBatch}
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium bg-[#6366F1] text-white hover:bg-[#4F46E5] transition-colors"
-                >
-                  <Play className="h-4 w-4" strokeWidth={1.5} />
-                  Match {stats.idle} photos
-                </button>
-              )}
-              {running && (
-                <span className="inline-flex items-center gap-2 px-3 py-2 text-sm text-[#737373] dark:text-[#A3A3A3]">
-                  <Loader2 className="h-4 w-4 animate-spin" strokeWidth={1.5} />
-                  Matching…
-                </span>
-              )}
-              {stats.done > 0 && (
-                <button
-                  onClick={downloadZip}
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium bg-[#171717] text-white dark:bg-[#E5E5E5] dark:text-[#171717] hover:bg-[#404040] dark:hover:bg-white transition-colors"
-                >
-                  <Download className="h-4 w-4" strokeWidth={1.5} />
-                  Download ZIP ({stats.done})
-                </button>
-              )}
-              {!running && (
-                <button
-                  onClick={clearAll}
-                  className="inline-flex items-center gap-1.5 text-xs text-[#737373] dark:text-[#A3A3A3] hover:text-[#171717] dark:hover:text-[#E5E5E5]"
-                >
-                  <Trash2 className="h-3.5 w-3.5" strokeWidth={1.5} />
-                  Clear
-                </button>
-              )}
-            </div>
-          </div>
-          <div className="h-1.5 w-full bg-[#F5F5F5] dark:bg-[#252525] rounded overflow-hidden">
-            <div
-              className="h-1.5 bg-gradient-to-r from-[#6366F1] to-[#EF4444] rounded transition-all"
-              style={{ width: `${stats.pct}%` }}
-            />
-          </div>
-        </div>
-      )}
-
-      {/* ─── FILE GRID ──────────────────────────────────────────── */}
-      {files.length > 0 && (
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3">
-          {files.map((f) => (
-            <div
-              key={f.id}
-              className="relative border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg overflow-hidden bg-white dark:bg-[#191919]"
-            >
-              <div className="relative aspect-square bg-[#FAFAFA] dark:bg-[#1E1E1E]">
+        {files.length > 0 && (
+          <div className="mt-3 flex items-center gap-2 flex-wrap">
+            {files.slice(0, 10).map((f) => (
+              <div key={f.id} className="relative w-12 h-12 rounded-md overflow-hidden border border-[#E5E5E5] dark:border-[#2A2A2A]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={f.resultUrl || f.previewUrl}
-                  alt=""
-                  className="w-full h-full object-cover"
-                />
-                {f.status === "processing" && (
-                  <div className="absolute inset-0 flex items-center justify-center bg-black/40">
-                    <Loader2 className="h-5 w-5 animate-spin text-white" strokeWidth={1.5} />
-                  </div>
-                )}
-                {f.status === "done" && (
-                  <div className="absolute top-1.5 left-1.5 bg-[#16A34A] text-white rounded-full p-0.5">
-                    <CheckCircle2 className="h-3.5 w-3.5" strokeWidth={2} />
-                  </div>
-                )}
-                {f.status === "error" && (
-                  <div className="absolute top-1.5 left-1.5 bg-[#DC2626] text-white rounded-full p-0.5">
-                    <AlertCircle className="h-3.5 w-3.5" strokeWidth={2} />
-                  </div>
-                )}
+                <img src={f.previewUrl} alt="" className="w-full h-full object-cover" />
                 {!running && (
                   <button
                     onClick={() => removeFile(f.id)}
-                    className="absolute top-1.5 right-1.5 bg-black/60 hover:bg-black/80 text-white rounded-full p-1"
+                    className="absolute top-0 right-0 bg-black/60 hover:bg-black/80 text-white rounded-bl p-0.5"
                     title="Remove"
                   >
-                    <X className="h-3.5 w-3.5" strokeWidth={2} />
-                  </button>
-                )}
-                {f.status === "done" && (
-                  <button
-                    onClick={() => downloadOne(f)}
-                    className="absolute bottom-1.5 right-1.5 bg-black/60 hover:bg-black/80 text-white rounded-md p-1.5"
-                    title="Download"
-                  >
-                    <Download className="h-3 w-3" strokeWidth={2} />
+                    <X className="h-2.5 w-2.5" strokeWidth={2.5} />
                   </button>
                 )}
               </div>
-              <p className="text-[11px] text-[#737373] dark:text-[#A3A3A3] truncate px-2 py-1.5">
-                {f.file.name}
-              </p>
+            ))}
+            {files.length > 10 && (
+              <span className="text-xs text-[#737373] dark:text-[#A3A3A3]">+{files.length - 10} more</span>
+            )}
+            {!running && (
+              <button
+                onClick={clearAll}
+                className="ml-auto inline-flex items-center gap-1 text-[11px] text-[#737373] dark:text-[#A3A3A3] hover:text-[#DC2626]"
+              >
+                <Trash2 className="h-3 w-3" strokeWidth={1.8} />
+                Clear all
+              </button>
+            )}
+          </div>
+        )}
+      </div>
+
+      {/* ══ STEP 2 — Pick a look ══════════════════════════════════ */}
+      <div className={cn(
+        "border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-xl p-4 bg-white dark:bg-[#191919] transition-opacity",
+        files.length === 0 && "opacity-70"
+      )}>
+        <div className="flex items-center gap-2.5 mb-3">
+          <span className="flex-shrink-0 w-6 h-6 rounded-full bg-[#6366F1] text-white text-xs font-semibold flex items-center justify-center">2</span>
+          <div>
+            <p className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5]">Pick a look</p>
+            <p className="text-[11px] text-[#737373] dark:text-[#A3A3A3]">
+              {baseThumb ? "Previewed on your photo · tap one" : "14 cinematic looks · tap one"}
+            </p>
+          </div>
+        </div>
+
+        <div className={cn("grid gap-1.5", baseThumb ? "grid-cols-3 sm:grid-cols-4" : "grid-cols-2 sm:grid-cols-3")}>
+          {CINEMATIC_LOOKS.map((look) => {
+            const active = selectedLookId === look.id;
+            const thumb = lookPreviews[look.id];
+            if (baseThumb) {
+              return (
+                <button
+                  key={look.id}
+                  type="button"
+                  onClick={() => selectLook(look)}
+                  title={`${look.name} · ${look.category}`}
+                  className={cn(
+                    "relative aspect-square rounded-lg overflow-hidden border transition-all",
+                    active
+                      ? "border-[#6366F1] ring-2 ring-[#6366F1]/40"
+                      : "border-[#E5E5E5] dark:border-[#2A2A2A] hover:border-[#6366F1]"
+                  )}
+                >
+                  {thumb ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={thumb} alt={look.name} className="w-full h-full object-cover" />
+                  ) : (
+                    <div className="w-full h-full bg-[#F5F5F5] dark:bg-[#252525] animate-pulse" />
+                  )}
+                  <span className="absolute inset-x-0 bottom-0 px-1.5 py-1 text-[9px] font-medium text-white leading-tight bg-gradient-to-t from-black/75 to-transparent truncate text-left">
+                    {look.name}
+                  </span>
+                  {active && (
+                    <span className="absolute top-1 right-1 bg-[#6366F1] text-white rounded-full p-0.5">
+                      <CheckCircle2 className="h-3 w-3" strokeWidth={2.5} />
+                    </span>
+                  )}
+                </button>
+              );
+            }
+            return (
+              <button
+                key={look.id}
+                type="button"
+                onClick={() => selectLook(look)}
+                className={cn(
+                  "text-left px-2.5 py-2 rounded-lg border transition-colors",
+                  active
+                    ? "border-[#6366F1] bg-[#EEF2FF] dark:bg-[#312E81]"
+                    : "border-[#E5E5E5] dark:border-[#2A2A2A] bg-[#FAFAFA] dark:bg-[#1E1E1E] hover:border-[#6366F1]"
+                )}
+              >
+                <p className={cn(
+                  "text-[11px] font-medium truncate",
+                  active ? "text-[#4338CA] dark:text-[#A5B4FC]" : "text-[#171717] dark:text-[#E5E5E5]"
+                )}>
+                  {look.name}
+                </p>
+                <p className="text-[10px] text-[#A3A3A3] dark:text-[#737373]">{look.category}</p>
+              </button>
+            );
+          })}
+        </div>
+        {!baseThumb && (
+          <p className="text-[11px] text-[#737373] dark:text-[#A3A3A3] mt-2.5">
+            Add a photo in step 1 to preview each look live on your own image.
+          </p>
+        )}
+
+        {/* Advanced sources: reference photo / .cube */}
+        <div className="mt-3 pt-3 border-t border-[#F0F0F0] dark:border-[#242424]">
+          <button
+            type="button"
+            onClick={() => setShowAdvanced((v) => !v)}
+            className="inline-flex items-center gap-1 text-[11px] text-[#737373] dark:text-[#A3A3A3] hover:text-[#171717] dark:hover:text-[#E5E5E5]"
+          >
+            <ChevronDown className={cn("h-3 w-3 transition-transform", showAdvanced ? "rotate-180" : "")} strokeWidth={2} />
+            Advanced: use a reference photo or import a .cube
+          </button>
+          {showAdvanced && (
+            <div className="mt-3 space-y-3">
+              {/* Reference photo */}
+              <div>
+                <p className="text-[11px] font-medium text-[#525252] dark:text-[#A3A3A3] mb-1">Match colors from a reference photo</p>
+                {!refFile ? (
+                  <div
+                    {...refDz.getRootProps()}
+                    className={cn(
+                      "border border-dashed rounded-lg p-3 text-center cursor-pointer transition-colors",
+                      "border-[#E5E5E5] dark:border-[#333] bg-[#FAFAFA] dark:bg-[#1E1E1E] hover:border-[#6366F1] hover:bg-[#EEF2FF] dark:hover:bg-[#312E81]",
+                      refDz.isDragActive && "border-[#6366F1] bg-[#EEF2FF] dark:bg-[#312E81]"
+                    )}
+                  >
+                    <input {...refDz.getInputProps()} />
+                    <p className="text-[11px] text-[#737373] dark:text-[#A3A3A3]">Drop a photo whose colors you want to copy</p>
+                  </div>
+                ) : (
+                  <div className="flex items-center gap-2 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg p-2 bg-[#FAFAFA] dark:bg-[#1E1E1E]">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={refPreviewUrl} alt="Reference" className="w-10 h-10 object-cover rounded" />
+                    <div className="min-w-0 flex-1">
+                      <p className="text-[11px] text-[#171717] dark:text-[#E5E5E5] truncate">{refFile.name}</p>
+                      {refLoading ? (
+                        <p className="text-[10px] text-[#4338CA] dark:text-[#A5B4FC] inline-flex items-center gap-1">
+                          <Loader2 className="h-2.5 w-2.5 animate-spin" strokeWidth={2} /> Building LUT ({refProgress}%)
+                        </p>
+                      ) : lut ? (
+                        <p className="text-[10px] text-[#16A34A] inline-flex items-center gap-1">
+                          <CheckCircle2 className="h-2.5 w-2.5" strokeWidth={2} /> Ready
+                        </p>
+                      ) : null}
+                    </div>
+                    <button
+                      onClick={() => {
+                        if (refPreviewUrl) URL.revokeObjectURL(refPreviewUrl);
+                        setRefFile(null);
+                        setRefPreviewUrl("");
+                        setLut(null);
+                        setRefProgress(0);
+                      }}
+                      className="text-[#A3A3A3] hover:text-[#DC2626]"
+                      title="Remove"
+                    >
+                      <X className="h-3.5 w-3.5" strokeWidth={2} />
+                    </button>
+                  </div>
+                )}
+              </div>
+              {/* .cube import */}
+              <div>
+                <p className="text-[11px] font-medium text-[#525252] dark:text-[#A3A3A3] mb-1">Import a .cube LUT</p>
+                {!cubeFile ? (
+                  <div
+                    {...cubeDz.getRootProps()}
+                    className={cn(
+                      "border border-dashed rounded-lg p-3 text-center cursor-pointer transition-colors",
+                      "border-[#E5E5E5] dark:border-[#333] bg-[#FAFAFA] dark:bg-[#1E1E1E] hover:border-[#6366F1] hover:bg-[#EEF2FF] dark:hover:bg-[#312E81]",
+                      cubeDz.isDragActive && "border-[#6366F1] bg-[#EEF2FF] dark:bg-[#312E81]"
+                    )}
+                  >
+                    <input {...cubeDz.getInputProps()} />
+                    <p className="text-[11px] text-[#737373] dark:text-[#A3A3A3]">Drop a .cube from Lightroom / Premiere / VSCO</p>
+                  </div>
+                ) : (
+                  <div className="flex items-center gap-2 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg p-2 bg-[#FAFAFA] dark:bg-[#1E1E1E]">
+                    <FileText className="h-4 w-4 text-[#6366F1] flex-shrink-0" strokeWidth={1.5} />
+                    <div className="min-w-0 flex-1">
+                      <p className="text-[11px] text-[#171717] dark:text-[#E5E5E5] truncate">{cubeFile.name}</p>
+                      {lut && !refLoading && <p className="text-[10px] text-[#16A34A]">Loaded</p>}
+                      {refError && <p className="text-[10px] text-[#DC2626]">{refError}</p>}
+                    </div>
+                    <button
+                      onClick={() => { setCubeFile(null); setLut(null); setRefError(""); }}
+                      className="text-[#A3A3A3] hover:text-[#DC2626]"
+                      title="Remove"
+                    >
+                      <X className="h-3.5 w-3.5" strokeWidth={2} />
+                    </button>
+                  </div>
+                )}
+              </div>
             </div>
-          ))}
+          )}
+        </div>
+      </div>
+
+      {/* ══ STEP 3 — Preview & download ═══════════════════════════ */}
+      {lut && files.length > 0 && (
+        <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-xl p-4 bg-white dark:bg-[#191919]">
+          <div className="flex items-center gap-2.5 mb-3">
+            <span className="flex-shrink-0 w-6 h-6 rounded-full bg-[#6366F1] text-white text-xs font-semibold flex items-center justify-center">3</span>
+            <div>
+              <p className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5]">Preview &amp; download</p>
+              <p className="text-[11px] text-[#737373] dark:text-[#A3A3A3]">Drag the slider to compare · then download</p>
+            </div>
+          </div>
+
+          {/* Big before/after of the first photo */}
+          {heroAfter && files[0] ? (
+            <BeforeAfter before={files[0].previewUrl} after={heroAfter} />
+          ) : (
+            <div className="w-full aspect-video rounded-lg bg-[#FAFAFA] dark:bg-[#1E1E1E] flex items-center justify-center">
+              <Loader2 className="h-5 w-5 animate-spin text-[#6366F1]" strokeWidth={1.5} />
+            </div>
+          )}
+
+          {/* Intensity */}
+          <div className="mt-3">
+            <div className="flex items-center justify-between text-[11px] text-[#737373] dark:text-[#A3A3A3] mb-1">
+              <span>Intensity</span>
+              <span className="font-mono">{intensity}%</span>
+            </div>
+            <input
+              type="range"
+              min={0}
+              max={100}
+              value={intensity}
+              onChange={(e) => setIntensity(Number(e.target.value))}
+              className="w-full accent-[#6366F1]"
+            />
+          </div>
+
+          {/* Actions */}
+          <div className="mt-3 flex items-center gap-2 flex-wrap">
+            {canRun && (
+              <button
+                onClick={runBatch}
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold bg-[#6366F1] text-white hover:bg-[#4F46E5] transition-colors"
+              >
+                <Play className="h-4 w-4" strokeWidth={1.5} />
+                Apply to all {stats.total} {stats.total === 1 ? "photo" : "photos"}
+              </button>
+            )}
+            {running && (
+              <span className="inline-flex items-center gap-2 px-3 py-2.5 text-sm text-[#737373] dark:text-[#A3A3A3]">
+                <Loader2 className="h-4 w-4 animate-spin" strokeWidth={1.5} />
+                Applying… {stats.pct}%
+              </span>
+            )}
+            {stats.done > 0 && (
+              <button
+                onClick={stats.done === 1 ? () => { const f = files.find((x) => x.status === "done"); if (f) downloadOne(f); } : downloadZip}
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold bg-[#171717] text-white dark:bg-[#E5E5E5] dark:text-[#171717] hover:bg-[#404040] dark:hover:bg-white transition-colors"
+              >
+                <Download className="h-4 w-4" strokeWidth={1.5} />
+                {stats.done === 1 ? "Download photo" : `Download all (${stats.done}) as ZIP`}
+              </button>
+            )}
+            <button
+              onClick={handleDownloadCube}
+              className="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-lg text-sm font-medium border border-[#E5E5E5] dark:border-[#2A2A2A] text-[#4338CA] dark:text-[#A5B4FC] hover:bg-[#EEF2FF] dark:hover:bg-[#312E81] transition-colors"
+              title="Download this look as a standard .cube for Lightroom / Premiere / DaVinci"
+            >
+              <FileText className="h-4 w-4" strokeWidth={1.5} />
+              Download .cube
+            </button>
+          </div>
+
+          {stats.errored > 0 && (
+            <p className="text-[11px] text-[#DC2626] mt-2">{stats.errored} photo(s) failed.</p>
+          )}
+
+          {/* Results grid (after applying) */}
+          {stats.done > 0 && (
+            <div className="mt-4 grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-2">
+              {files.map((f) => (
+                <div key={f.id} className="relative rounded-md overflow-hidden border border-[#E5E5E5] dark:border-[#2A2A2A] bg-[#FAFAFA] dark:bg-[#1E1E1E]">
+                  <div className="relative aspect-square">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={f.resultUrl || f.previewUrl} alt="" className="w-full h-full object-cover" />
+                    {f.status === "done" && (
+                      <button
+                        onClick={() => downloadOne(f)}
+                        className="absolute bottom-1 right-1 bg-black/60 hover:bg-black/80 text-white rounded p-1"
+                        title="Download"
+                      >
+                        <Download className="h-3 w-3" strokeWidth={2} />
+                      </button>
+                    )}
+                    {f.status === "error" && (
+                      <div className="absolute top-1 left-1 bg-[#DC2626] text-white rounded-full p-0.5">
+                        <AlertCircle className="h-3 w-3" strokeWidth={2} />
+                      </div>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       )}
 
-      {/* ─── TIP for first use ──────────────────────────────────── */}
-      {lut && files.length > 0 && stats.done === 0 && (
-        <div className="mt-3 mb-3 p-3 bg-[#EEF2FF] dark:bg-[#312E81] border border-[#C7D2FE] dark:border-[#3730A3] rounded-md text-xs text-[#4338CA] dark:text-[#A5B4FC] leading-relaxed">
-          <strong>Tip:</strong> color match works best when the reference and the batch
-          have <strong>similar content</strong> (all outdoor, all food, all portraits, etc.).
-          Mixing very different scenes — e.g. a beach selfie as reference for animal photos —
-          will produce stylized but unrealistic results. Use the intensity slider (40-60%)
-          for a softer blend.
-        </div>
-      )}
-
-      {/* ─── EMPTY STATE HINTS ──────────────────────────────────── */}
-      {files.length === 0 && (
-        <div className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <div className="p-4 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg">
-            <Sparkles className="h-4 w-4 text-[#6366F1] mb-2" strokeWidth={1.5} />
-            <p className="text-xs font-medium text-[#171717] dark:text-[#E5E5E5] mb-0.5">
-              1. Pick the look
-            </p>
-            <p className="text-[11px] text-[#737373] dark:text-[#A3A3A3] leading-relaxed">
-              Drop the one photo with the color palette you love.
-            </p>
-          </div>
-          <div className="p-4 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg">
-            <ImageLucide className="h-4 w-4 text-[#6366F1] mb-2" strokeWidth={1.5} />
-            <p className="text-xs font-medium text-[#171717] dark:text-[#E5E5E5] mb-0.5">
-              2. Drop the batch
-            </p>
-            <p className="text-[11px] text-[#737373] dark:text-[#A3A3A3] leading-relaxed">
-              Up to 50 photos. They&apos;ll all inherit the reference&apos;s color profile.
-            </p>
-          </div>
-          <div className="p-4 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg">
-            <Download className="h-4 w-4 text-[#16A34A] mb-2" strokeWidth={1.5} />
-            <p className="text-xs font-medium text-[#171717] dark:text-[#E5E5E5] mb-0.5">
-              3. Download ZIP
-            </p>
-            <p className="text-[11px] text-[#737373] dark:text-[#A3A3A3] leading-relaxed">
-              Color-matched in milliseconds per photo. Get them all in a zip.
-            </p>
-          </div>
-        </div>
-      )}
     </section>
     </>
   );
