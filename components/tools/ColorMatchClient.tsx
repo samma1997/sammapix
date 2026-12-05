@@ -454,8 +454,8 @@ export default function ColorMatchClient() {
         {/* ─── REFERENCE ZONE ──────────────────────────────────────── */}
         <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-xl p-4 bg-white dark:bg-[#191919] flex flex-col">
           <div className="flex items-center gap-2 mb-3">
-            <div className="w-7 h-7 rounded-md bg-[#F59E0B15] flex items-center justify-center flex-shrink-0">
-              <Sparkles className="h-4 w-4 text-[#F59E0B]" strokeWidth={1.5} />
+            <div className="w-7 h-7 rounded-md bg-[#6366F115] flex items-center justify-center flex-shrink-0">
+              <Sparkles className="h-4 w-4 text-[#6366F1]" strokeWidth={1.5} />
             </div>
             <div className="min-w-0">
               <p className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5]">
@@ -518,12 +518,12 @@ export default function ColorMatchClient() {
                   {...cubeDz.getRootProps()}
                   className={cn(
                     "border border-dashed rounded-lg p-5 text-center cursor-pointer transition-colors flex-1 flex flex-col items-center justify-center",
-                    "border-[#E5E5E5] dark:border-[#333] bg-[#FAFAFA] dark:bg-[#1E1E1E] hover:border-[#F59E0B] hover:bg-[#FFFBEB] dark:hover:bg-[#3B2814]",
-                    cubeDz.isDragActive && "border-[#F59E0B] bg-[#FFFBEB] dark:bg-[#3B2814]"
+                    "border-[#E5E5E5] dark:border-[#333] bg-[#FAFAFA] dark:bg-[#1E1E1E] hover:border-[#6366F1] hover:bg-[#EEF2FF] dark:hover:bg-[#312E81]",
+                    cubeDz.isDragActive && "border-[#6366F1] bg-[#EEF2FF] dark:bg-[#312E81]"
                   )}
                 >
                   <input {...cubeDz.getInputProps()} />
-                  <FileText className="h-5 w-5 text-[#F59E0B] mb-1.5" strokeWidth={1.5} />
+                  <FileText className="h-5 w-5 text-[#6366F1] mb-1.5" strokeWidth={1.5} />
                   <p className="text-xs font-medium text-[#171717] dark:text-[#E5E5E5]">
                     Drop .cube file
                   </p>
@@ -557,7 +557,7 @@ export default function ColorMatchClient() {
                       </button>
                     </div>
                     {refLoading && (
-                      <p className="text-[11px] text-[#92400E] dark:text-[#FCD34D] mt-1 inline-flex items-center gap-1.5">
+                      <p className="text-[11px] text-[#4338CA] dark:text-[#A5B4FC] mt-1 inline-flex items-center gap-1.5">
                         <Loader2 className="h-3 w-3 animate-spin" strokeWidth={2} />
                         Parsing…
                       </p>
@@ -584,12 +584,12 @@ export default function ColorMatchClient() {
                 {...refDz.getRootProps()}
                 className={cn(
                   "border border-dashed rounded-lg p-5 text-center cursor-pointer transition-colors flex-1 flex flex-col items-center justify-center",
-                  "border-[#E5E5E5] dark:border-[#333] bg-[#FAFAFA] dark:bg-[#1E1E1E] hover:border-[#F59E0B] hover:bg-[#FFFBEB] dark:hover:bg-[#3B2814]",
-                  refDz.isDragActive && "border-[#F59E0B] bg-[#FFFBEB] dark:bg-[#3B2814]"
+                  "border-[#E5E5E5] dark:border-[#333] bg-[#FAFAFA] dark:bg-[#1E1E1E] hover:border-[#6366F1] hover:bg-[#EEF2FF] dark:hover:bg-[#312E81]",
+                  refDz.isDragActive && "border-[#6366F1] bg-[#EEF2FF] dark:bg-[#312E81]"
                 )}
               >
                 <input {...refDz.getInputProps()} />
-                <Upload className="h-5 w-5 text-[#F59E0B] mb-1.5" strokeWidth={1.5} />
+                <Upload className="h-5 w-5 text-[#6366F1] mb-1.5" strokeWidth={1.5} />
                 <p className="text-xs font-medium text-[#171717] dark:text-[#E5E5E5]">
                   Drop reference image
                 </p>
@@ -629,14 +629,14 @@ export default function ColorMatchClient() {
                   {refFile.name} · {formatBytes(refFile.size)}
                 </p>
                 {refLoading && (
-                  <div className="text-[11px] text-[#92400E] dark:text-[#FCD34D]">
+                  <div className="text-[11px] text-[#4338CA] dark:text-[#A5B4FC]">
                     <p className="inline-flex items-center gap-1.5">
                       <Loader2 className="h-3 w-3 animate-spin" strokeWidth={2} />
                       Building 3D LUT ({refProgress}%)
                     </p>
-                    <div className="h-0.5 w-full bg-[#FEF3C7] dark:bg-[#3B2814] rounded mt-1 overflow-hidden">
+                    <div className="h-0.5 w-full bg-[#E0E7FF] dark:bg-[#312E81] rounded mt-1 overflow-hidden">
                       <div
-                        className="h-0.5 bg-[#F59E0B] rounded transition-all"
+                        className="h-0.5 bg-[#6366F1] rounded transition-all"
                         style={{ width: `${refProgress}%` }}
                       />
                     </div>
@@ -650,7 +650,7 @@ export default function ColorMatchClient() {
                     </p>
                     <button
                       onClick={handleDownloadCube}
-                      className="inline-flex items-center gap-1 text-[11px] font-medium text-[#92400E] dark:text-[#FCD34D] hover:underline mt-0.5"
+                      className="inline-flex items-center gap-1 text-[11px] font-medium text-[#4338CA] dark:text-[#A5B4FC] hover:underline mt-0.5"
                       title="Download as standard .cube for Lightroom / Premiere / DaVinci"
                     >
                       <Download className="h-3 w-3" strokeWidth={2} />
@@ -685,8 +685,8 @@ export default function ColorMatchClient() {
                         className={cn(
                           "relative aspect-square rounded-lg overflow-hidden border transition-all",
                           active
-                            ? "border-[#F59E0B] ring-2 ring-[#F59E0B]/40"
-                            : "border-[#E5E5E5] dark:border-[#2A2A2A] hover:border-[#F59E0B]"
+                            ? "border-[#6366F1] ring-2 ring-[#6366F1]/40"
+                            : "border-[#E5E5E5] dark:border-[#2A2A2A] hover:border-[#6366F1]"
                         )}
                       >
                         {thumb ? (
@@ -699,7 +699,7 @@ export default function ColorMatchClient() {
                           {look.name}
                         </span>
                         {active && (
-                          <span className="absolute top-1 right-1 bg-[#F59E0B] text-white rounded-full p-0.5">
+                          <span className="absolute top-1 right-1 bg-[#6366F1] text-white rounded-full p-0.5">
                             <CheckCircle2 className="h-3 w-3" strokeWidth={2.5} />
                           </span>
                         )}
@@ -715,13 +715,13 @@ export default function ColorMatchClient() {
                       className={cn(
                         "text-left px-2.5 py-2 rounded-lg border transition-colors",
                         active
-                          ? "border-[#F59E0B] bg-[#FFFBEB] dark:bg-[#3B2814]"
-                          : "border-[#E5E5E5] dark:border-[#2A2A2A] bg-[#FAFAFA] dark:bg-[#1E1E1E] hover:border-[#F59E0B]"
+                          ? "border-[#6366F1] bg-[#EEF2FF] dark:bg-[#312E81]"
+                          : "border-[#E5E5E5] dark:border-[#2A2A2A] bg-[#FAFAFA] dark:bg-[#1E1E1E] hover:border-[#6366F1]"
                       )}
                     >
                       <p className={cn(
                         "text-[11px] font-medium truncate",
-                        active ? "text-[#92400E] dark:text-[#FCD34D]" : "text-[#171717] dark:text-[#E5E5E5]"
+                        active ? "text-[#4338CA] dark:text-[#A5B4FC]" : "text-[#171717] dark:text-[#E5E5E5]"
                       )}>
                         {look.name}
                       </p>
@@ -745,7 +745,7 @@ export default function ColorMatchClient() {
                   </p>
                   <button
                     onClick={handleDownloadCube}
-                    className="block inline-flex items-center gap-1 text-[11px] font-medium text-[#92400E] dark:text-[#FCD34D] hover:underline mt-0.5"
+                    className="block inline-flex items-center gap-1 text-[11px] font-medium text-[#4338CA] dark:text-[#A5B4FC] hover:underline mt-0.5"
                     title="Download as standard .cube for Lightroom / Premiere / DaVinci"
                   >
                     <Download className="h-3 w-3" strokeWidth={2} />
@@ -784,7 +784,7 @@ export default function ColorMatchClient() {
                   max={100}
                   value={intensity}
                   onChange={(e) => setIntensity(Number(e.target.value))}
-                  className="w-full accent-[#F59E0B]"
+                  className="w-full accent-[#6366F1]"
                 />
                 <p className="text-[10px] text-[#A3A3A3] dark:text-[#737373] mt-1">
                   0% = no change · 100% = full match
@@ -797,8 +797,8 @@ export default function ColorMatchClient() {
         {/* ─── BATCH ZONE ─────────────────────────────────────────── */}
         <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-xl p-4 bg-white dark:bg-[#191919] flex flex-col">
           <div className="flex items-center gap-2 mb-3">
-            <div className="w-7 h-7 rounded-md bg-[#F59E0B15] flex items-center justify-center">
-              <ImageLucide className="h-4 w-4 text-[#F59E0B]" strokeWidth={1.5} />
+            <div className="w-7 h-7 rounded-md bg-[#6366F115] flex items-center justify-center">
+              <ImageLucide className="h-4 w-4 text-[#6366F1]" strokeWidth={1.5} />
             </div>
             <div>
               <p className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5]">
@@ -817,14 +817,14 @@ export default function ColorMatchClient() {
             {...batchDz.getRootProps()}
             className={cn(
               "border border-dashed rounded-lg text-center transition-colors flex-1 flex items-center justify-center cursor-pointer",
-              "border-[#E5E5E5] dark:border-[#333] bg-[#FAFAFA] dark:bg-[#1E1E1E] hover:border-[#F59E0B] hover:bg-[#FFFBEB] dark:hover:bg-[#3B2814]",
-              batchDz.isDragActive && "border-[#F59E0B] bg-[#FFFBEB] dark:bg-[#3B2814]",
+              "border-[#E5E5E5] dark:border-[#333] bg-[#FAFAFA] dark:bg-[#1E1E1E] hover:border-[#6366F1] hover:bg-[#EEF2FF] dark:hover:bg-[#312E81]",
+              batchDz.isDragActive && "border-[#6366F1] bg-[#EEF2FF] dark:bg-[#312E81]",
               files.length === 0 ? "min-h-[200px]" : "min-h-[80px]"
             )}
           >
             <input {...batchDz.getInputProps()} />
             <div className="flex flex-col items-center gap-1.5 py-4">
-              <ImageLucide className="h-5 w-5 text-[#F59E0B]" strokeWidth={1.5} />
+              <ImageLucide className="h-5 w-5 text-[#6366F1]" strokeWidth={1.5} />
               <div>
                 <p className="text-xs font-medium text-[#171717] dark:text-[#E5E5E5]">
                   {files.length === 0 ? "Drop photos here" : `Add more (${maxFiles - files.length} slots left)`}
@@ -853,7 +853,7 @@ export default function ColorMatchClient() {
                 )}
               </p>
               {!lut && files.length > 0 && (
-                <p className="text-[11px] text-[#92400E] dark:text-[#FCD34D] mt-0.5">
+                <p className="text-[11px] text-[#4338CA] dark:text-[#A5B4FC] mt-0.5">
                   {refLoading
                     ? "Building LUT from your reference, hold on…"
                     : refSource === "look"
@@ -869,7 +869,7 @@ export default function ColorMatchClient() {
               {canRun && (
                 <button
                   onClick={runBatch}
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium bg-[#F59E0B] text-white hover:bg-[#D97706] transition-colors"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium bg-[#6366F1] text-white hover:bg-[#4F46E5] transition-colors"
                 >
                   <Play className="h-4 w-4" strokeWidth={1.5} />
                   Match {stats.idle} photos
@@ -903,7 +903,7 @@ export default function ColorMatchClient() {
           </div>
           <div className="h-1.5 w-full bg-[#F5F5F5] dark:bg-[#252525] rounded overflow-hidden">
             <div
-              className="h-1.5 bg-gradient-to-r from-[#F59E0B] to-[#EF4444] rounded transition-all"
+              className="h-1.5 bg-gradient-to-r from-[#6366F1] to-[#EF4444] rounded transition-all"
               style={{ width: `${stats.pct}%` }}
             />
           </div>
@@ -969,7 +969,7 @@ export default function ColorMatchClient() {
 
       {/* ─── TIP for first use ──────────────────────────────────── */}
       {lut && files.length > 0 && stats.done === 0 && (
-        <div className="mt-3 mb-3 p-3 bg-[#FFFBEB] dark:bg-[#3B2814] border border-[#FDE68A] dark:border-[#78350F] rounded-md text-xs text-[#92400E] dark:text-[#FCD34D] leading-relaxed">
+        <div className="mt-3 mb-3 p-3 bg-[#EEF2FF] dark:bg-[#312E81] border border-[#C7D2FE] dark:border-[#3730A3] rounded-md text-xs text-[#4338CA] dark:text-[#A5B4FC] leading-relaxed">
           <strong>Tip:</strong> color match works best when the reference and the batch
           have <strong>similar content</strong> (all outdoor, all food, all portraits, etc.).
           Mixing very different scenes — e.g. a beach selfie as reference for animal photos —
@@ -982,7 +982,7 @@ export default function ColorMatchClient() {
       {files.length === 0 && (
         <div className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div className="p-4 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg">
-            <Sparkles className="h-4 w-4 text-[#F59E0B] mb-2" strokeWidth={1.5} />
+            <Sparkles className="h-4 w-4 text-[#6366F1] mb-2" strokeWidth={1.5} />
             <p className="text-xs font-medium text-[#171717] dark:text-[#E5E5E5] mb-0.5">
               1. Pick the look
             </p>
@@ -991,7 +991,7 @@ export default function ColorMatchClient() {
             </p>
           </div>
           <div className="p-4 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg">
-            <ImageLucide className="h-4 w-4 text-[#F59E0B] mb-2" strokeWidth={1.5} />
+            <ImageLucide className="h-4 w-4 text-[#6366F1] mb-2" strokeWidth={1.5} />
             <p className="text-xs font-medium text-[#171717] dark:text-[#E5E5E5] mb-0.5">
               2. Drop the batch
             </p>

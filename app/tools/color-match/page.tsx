@@ -187,14 +187,14 @@ export default function ColorMatchPage() {
               <div
                 className="flex-shrink-0 w-9 h-9 rounded-lg flex items-center justify-center mt-0.5"
                 style={{
-                  backgroundColor: "#F59E0B15",
-                  border: "1px solid #F59E0B30",
+                  backgroundColor: "#6366F115",
+                  border: "1px solid #6366F130",
                 }}
                 aria-hidden="true"
               >
                 <Sparkles
                   className="h-[18px] w-[18px]"
-                  style={{ color: "#F59E0B" }}
+                  style={{ color: "#6366F1" }}
                   strokeWidth={1.5}
                 />
               </div>
@@ -206,7 +206,7 @@ export default function ColorMatchPage() {
             <p className="text-[15px] text-[#737373] dark:text-[#A3A3A3] leading-relaxed mb-4">
               Two ways to color-match a batch of 50 photos: <strong>extract</strong> a 3D LUT
               from a single reference photo, or <strong>upload</strong> your existing{" "}
-              <code className="text-[#F59E0B] font-mono text-sm">.cube</code> file from
+              <code className="text-[#6366F1] font-mono text-sm">.cube</code> file from
               Lightroom, Premiere, VSCO, Mastin Labs, etc. Apply to the whole batch
               with trilinear interpolation. Browser-based, free, no upload, no signup.
             </p>
