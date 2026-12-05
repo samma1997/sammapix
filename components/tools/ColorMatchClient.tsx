@@ -159,7 +159,7 @@ export default function ColorMatchClient() {
   const [selectedLookId, setSelectedLookId] = useState<string | null>(null);
   // Custom look designer (sliders → live LUT).
   const [customMode, setCustomMode] = useState(false);
-  const [customUI, setCustomUI] = useState({
+  const [customUI, setCustomUI] = useState<CustomUI>({
     warmth: 0,       // -100..100
     contrast: 12,    // -50..50
     saturation: 6,   // -100..100
@@ -167,6 +167,11 @@ export default function ColorMatchClient() {
     shadowTone: -20, // -100 (teal) .. 100 (orange)
     highlightTone: 20, // -100 (cool) .. 100 (warm)
   });
+  // Saved custom looks (the user's reusable "signature" grades), persisted in the
+  // browser — no account needed, zero server cost, fits the anonymous audience.
+  const [savedLooks, setSavedLooks] = useState<{ id: string; name: string; ui: CustomUI }[]>([]);
+  const [namingOpen, setNamingOpen] = useState(false);
+  const [nameDraft, setNameDraft] = useState("");
   const [refFile, setRefFile] = useState<File | null>(null);
   const [refPreviewUrl, setRefPreviewUrl] = useState<string>("");
   const [cubeFile, setCubeFile] = useState<File | null>(null);
@@ -368,6 +373,50 @@ export default function ColorMatchClient() {
       requestAnimationFrame(() => resultRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
     }
   }, []);
+
+  // Load saved looks once on mount.
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem("sammapix_saved_looks");
+      if (raw) setSavedLooks(JSON.parse(raw));
+    } catch {
+      /* ignore corrupt storage */
+    }
+  }, []);
+
+  const persistLooks = useCallback((next: { id: string; name: string; ui: CustomUI }[]) => {
+    setSavedLooks(next);
+    try {
+      localStorage.setItem("sammapix_saved_looks", JSON.stringify(next));
+    } catch {
+      /* storage full / disabled — keep in memory for this session */
+    }
+  }, []);
+
+  const saveCurrentLook = useCallback(
+    (name: string) => {
+      const clean = (name.trim() || `My Look ${savedLooks.length + 1}`).slice(0, 40);
+      persistLooks([...savedLooks, { id: uid(), name: clean, ui: customUI }]);
+      setNamingOpen(false);
+      setNameDraft("");
+      trackEvent("color_match_look_saved");
+    },
+    [savedLooks, customUI, persistLooks]
+  );
+
+  const applySavedLook = useCallback((l: { id: string; name: string; ui: CustomUI }) => {
+    setCustomMode(true);
+    setCustomUI(l.ui);
+    trackEvent("color_match_saved_look_applied");
+    if (typeof window !== "undefined" && window.matchMedia("(max-width: 1023px)").matches) {
+      requestAnimationFrame(() => resultRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
+    }
+  }, []);
+
+  const deleteSavedLook = useCallback(
+    (id: string) => persistLooks(savedLooks.filter((l) => l.id !== id)),
+    [savedLooks, persistLooks]
+  );
 
   const handleDownloadCube = useCallback(() => {
     if (!lut) return;
@@ -680,6 +729,28 @@ export default function ColorMatchClient() {
           </div>
         </div>
 
+        {/* Your saved looks */}
+        {savedLooks.length > 0 && (
+          <div className="mb-3">
+            <p className="text-[10px] font-medium text-[#737373] dark:text-[#A3A3A3] mb-1.5 uppercase tracking-wide">Your saved looks</p>
+            <div className="flex flex-wrap gap-1.5">
+              {savedLooks.map((l) => (
+                <span
+                  key={l.id}
+                  className="inline-flex items-center gap-1 pl-2.5 pr-1 py-1 rounded-full border border-[#C7D2FE] dark:border-[#3730A3] bg-[#EEF2FF] dark:bg-[#312E81] text-[11px] text-[#4338CA] dark:text-[#A5B4FC]"
+                >
+                  <button type="button" onClick={() => applySavedLook(l)} className="font-medium hover:underline max-w-[140px] truncate" title={`Apply "${l.name}"`}>
+                    {l.name}
+                  </button>
+                  <button type="button" onClick={() => deleteSavedLook(l.id)} className="opacity-60 hover:opacity-100 hover:text-[#DC2626]" title="Delete">
+                    <X className="h-3 w-3" strokeWidth={2.5} />
+                  </button>
+                </span>
+              ))}
+            </div>
+          </div>
+        )}
+
         {/* Presets vs. custom toggle */}
         <div className="flex p-0.5 rounded-md bg-[#F5F5F5] dark:bg-[#252525] mb-3 max-w-[280px]">
           <button
@@ -801,13 +872,42 @@ export default function ColorMatchClient() {
                 />
               </div>
             ))}
-            <button
-              type="button"
-              onClick={() => setCustomUI({ warmth: 0, contrast: 12, saturation: 6, fade: 0, shadowTone: -20, highlightTone: 20 })}
-              className="text-[11px] text-[#737373] dark:text-[#A3A3A3] hover:text-[#171717] dark:hover:text-[#E5E5E5] underline"
-            >
-              Reset sliders
-            </button>
+            <div className="flex items-center gap-3 pt-1">
+              {!namingOpen ? (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => { setNameDraft(""); setNamingOpen(true); }}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-medium bg-[#EEF2FF] dark:bg-[#312E81] text-[#4338CA] dark:text-[#A5B4FC] hover:bg-[#E0E7FF] dark:hover:bg-[#3730A3] transition-colors"
+                  >
+                    <CheckCircle2 className="h-3.5 w-3.5" strokeWidth={2} />
+                    Save this look
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setCustomUI({ warmth: 0, contrast: 12, saturation: 6, fade: 0, shadowTone: -20, highlightTone: 20 })}
+                    className="text-[11px] text-[#737373] dark:text-[#A3A3A3] hover:text-[#171717] dark:hover:text-[#E5E5E5] underline"
+                  >
+                    Reset
+                  </button>
+                </>
+              ) : (
+                <div className="flex items-center gap-1.5 w-full">
+                  <input
+                    autoFocus
+                    type="text"
+                    value={nameDraft}
+                    onChange={(e) => setNameDraft(e.target.value)}
+                    onKeyDown={(e) => { if (e.key === "Enter") saveCurrentLook(nameDraft); if (e.key === "Escape") setNamingOpen(false); }}
+                    placeholder="Name your look (e.g. My Wedding)"
+                    maxLength={40}
+                    className="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg text-[11px] border border-[#E5E5E5] dark:border-[#2A2A2A] bg-white dark:bg-[#1E1E1E] text-[#171717] dark:text-[#E5E5E5] outline-none focus:border-[#6366F1]"
+                  />
+                  <button type="button" onClick={() => saveCurrentLook(nameDraft)} className="px-3 py-1.5 rounded-lg text-[11px] font-medium bg-[#6366F1] text-white hover:bg-[#4F46E5]">Save</button>
+                  <button type="button" onClick={() => setNamingOpen(false)} className="px-2 py-1.5 text-[11px] text-[#737373] dark:text-[#A3A3A3]">Cancel</button>
+                </div>
+              )}
+            </div>
           </div>
         )}
 
