@@ -99,16 +99,16 @@ const faqs = [
 
 const howToSteps = [
   {
-    title: "Drop a reference photo",
-    desc: "We extract a 3D LUT from it in 2-3 seconds. The LUT is ready to download as .cube or apply to other photos.",
+    title: "Add your photos",
+    desc: "Drop up to 50 photos (JPG, PNG, WebP). Everything stays in your browser, nothing is uploaded.",
   },
   {
-    title: "Drop the batch",
-    desc: "Up to 50 photos. They all inherit the reference's color profile via trilinear LUT interpolation.",
+    title: "Pick a look",
+    desc: "Choose one of 14 cinematic looks — previewed live on your own photo — or match colors from a reference photo / import a .cube.",
   },
   {
-    title: "Click Match (and/or Download .cube)",
-    desc: "Get the batch as ZIP, or download the standalone .cube file to use the LUT in Lightroom, Premiere or DaVinci.",
+    title: "Preview & download",
+    desc: "Compare before/after, then download the graded photos (ZIP) or the standalone .cube for Lightroom, Premiere or DaVinci.",
   },
 ];
 
@@ -204,11 +204,11 @@ export default function ColorMatchPage() {
             </div>
 
             <p className="text-[15px] text-[#737373] dark:text-[#A3A3A3] leading-relaxed mb-4">
-              Two ways to color-match a batch of 50 photos: <strong>extract</strong> a 3D LUT
-              from a single reference photo, or <strong>upload</strong> your existing{" "}
-              <code className="text-[#6366F1] font-mono text-sm">.cube</code> file from
-              Lightroom, Premiere, VSCO, Mastin Labs, etc. Apply to the whole batch
-              with trilinear interpolation. Browser-based, free, no upload, no signup.
+              Give a batch of 50 photos a cinematic color grade in one click. Pick from{" "}
+              <strong>14 built-in looks</strong> (Teal &amp; Orange, Kodak, Noir, Golden Hour…),
+              or <strong>extract</strong> a 3D LUT from a reference photo, or <strong>upload</strong>{" "}
+              your existing <code className="text-[#6366F1] font-mono text-sm">.cube</code> from
+              Lightroom, Premiere, VSCO. Export as .cube. Browser-based, free, no upload, no signup.
             </p>
 
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-[#525252] dark:text-[#A3A3A3]">
