@@ -22,6 +22,7 @@ import { trackEvent } from "@/lib/analytics";
 import {
   extractLUTFromReference,
   applyLUTToFile,
+  applyLUTToImageData,
   downloadCubeFile,
   loadLUTFromCubeFile,
   type Lut3D,
@@ -90,6 +91,11 @@ export default function ColorMatchClient() {
     filesRef.current = files;
   }, [files]);
 
+  // Live look previews: a small thumbnail of the first uploaded photo, graded
+  // through each look so the library shows the actual result on the user's image.
+  const [baseThumb, setBaseThumb] = useState<ImageData | null>(null);
+  const [lookPreviews, setLookPreviews] = useState<Record<string, string>>({});
+
   const [intensity, setIntensity] = useState(100);
   const [running, setRunning] = useState(false);
   const [showUpsell, setShowUpsell] = useState(false);
@@ -108,6 +114,70 @@ export default function ColorMatchClient() {
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  // Build a small baseline thumbnail of the first uploaded photo (for look previews).
+  const firstFileId = files[0]?.id;
+  useEffect(() => {
+    const first = filesRef.current[0];
+    if (!first) {
+      setBaseThumb(null);
+      return;
+    }
+    let cancelled = false;
+    (async () => {
+      try {
+        const bmp = await createImageBitmap(first.file);
+        const MAX = 120;
+        const scale = Math.min(MAX / bmp.width, MAX / bmp.height, 1);
+        const w = Math.max(1, Math.round(bmp.width * scale));
+        const h = Math.max(1, Math.round(bmp.height * scale));
+        const c = document.createElement("canvas");
+        c.width = w;
+        c.height = h;
+        const ctx = c.getContext("2d", { willReadFrequently: true })!;
+        ctx.drawImage(bmp, 0, 0, w, h);
+        bmp.close();
+        if (!cancelled) setBaseThumb(ctx.getImageData(0, 0, w, h));
+      } catch {
+        if (!cancelled) setBaseThumb(null);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [firstFileId]);
+
+  // Grade the baseline thumbnail through every look → live preview images.
+  useEffect(() => {
+    if (!baseThumb) {
+      setLookPreviews({});
+      return;
+    }
+    let cancelled = false;
+    setLookPreviews({});
+    (async () => {
+      for (const look of CINEMATIC_LOOKS) {
+        if (cancelled) return;
+        const lut = generateLookLut(look.params, look.name, 17);
+        const data = new Uint8ClampedArray(baseThumb.data);
+        applyLUTToImageData(data, lut, 1);
+        const c = document.createElement("canvas");
+        c.width = baseThumb.width;
+        c.height = baseThumb.height;
+        const ctx = c.getContext("2d")!;
+        ctx.putImageData(new ImageData(data, baseThumb.width, baseThumb.height), 0, 0);
+        const url = c.toDataURL("image/jpeg", 0.82);
+        if (cancelled) return;
+        setLookPreviews((prev) => ({ ...prev, [look.id]: url }));
+        // Yield so the UI stays responsive while thumbnails fill in.
+        await new Promise((r) => setTimeout(r, 0));
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [baseThumb]);
 
   // ── Reference dropzone ─────────────────────────────────────────────────
   const onDropRef = useCallback(
@@ -595,9 +665,48 @@ export default function ColorMatchClient() {
           {/* LOOK LIBRARY MODE */}
           {refSource === "look" && (
             <div className="flex-1 flex flex-col">
-              <div className="grid grid-cols-2 gap-1.5">
+              {baseThumb && (
+                <p className="text-[10px] text-[#A3A3A3] dark:text-[#737373] mb-1.5">
+                  Live preview on your photo
+                </p>
+              )}
+              <div className={cn("grid gap-1.5", baseThumb ? "grid-cols-3" : "grid-cols-2")}>
                 {CINEMATIC_LOOKS.map((look) => {
                   const active = selectedLookId === look.id;
+                  const thumb = lookPreviews[look.id];
+                  if (baseThumb) {
+                    // Thumbnail card: the look applied to the user's own photo.
+                    return (
+                      <button
+                        key={look.id}
+                        type="button"
+                        onClick={() => selectLook(look)}
+                        title={`${look.name} · ${look.category}`}
+                        className={cn(
+                          "relative aspect-square rounded-lg overflow-hidden border transition-all",
+                          active
+                            ? "border-[#F59E0B] ring-2 ring-[#F59E0B]/40"
+                            : "border-[#E5E5E5] dark:border-[#2A2A2A] hover:border-[#F59E0B]"
+                        )}
+                      >
+                        {thumb ? (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img src={thumb} alt={look.name} className="w-full h-full object-cover" />
+                        ) : (
+                          <div className="w-full h-full bg-[#F5F5F5] dark:bg-[#252525] animate-pulse" />
+                        )}
+                        <span className="absolute inset-x-0 bottom-0 px-1.5 py-1 text-[9px] font-medium text-white leading-tight bg-gradient-to-t from-black/75 to-transparent truncate text-left">
+                          {look.name}
+                        </span>
+                        {active && (
+                          <span className="absolute top-1 right-1 bg-[#F59E0B] text-white rounded-full p-0.5">
+                            <CheckCircle2 className="h-3 w-3" strokeWidth={2.5} />
+                          </span>
+                        )}
+                      </button>
+                    );
+                  }
+                  // No photo yet: compact text cards.
                   return (
                     <button
                       key={look.id}
@@ -623,6 +732,11 @@ export default function ColorMatchClient() {
                   );
                 })}
               </div>
+              {!baseThumb && (
+                <p className="text-[10px] text-[#A3A3A3] dark:text-[#737373] mt-2">
+                  Add a photo on the right to preview each look live.
+                </p>
+              )}
               {lut && selectedLookId && (
                 <div className="mt-2">
                   <p className="inline-flex items-center gap-1 text-[11px] text-[#16A34A]">
