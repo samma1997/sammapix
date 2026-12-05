@@ -495,6 +495,15 @@ export default function ColorMatchClient() {
   const downloadZip = useCallback(async () => {
     const done = files.filter((f) => f.status === "done" && f.resultBlob);
     if (done.length === 0) return;
+    // Bulk "download all as ZIP" is the Pro / Day Pass moment (same proven gate
+    // that converts on unrar/ipa/compress). Per-photo downloads stay free, so a
+    // casual 1-photo user is never blocked and SEO/UX is unchanged.
+    if (!isPro) {
+      trackEvent("color_match_zip_gate", { count: done.length });
+      setUpsellTrigger("zip");
+      setShowUpsell(true);
+      return;
+    }
     const JSZip = (await import("jszip")).default;
     const { saveAs } = await import("file-saver");
     const zip = new JSZip();
@@ -506,7 +515,7 @@ export default function ColorMatchClient() {
     const blob = await zip.generateAsync({ type: "blob" });
     saveAs(blob, `sammapix-color-matched-${Date.now()}.zip`);
     trackEvent("color_match_zip_downloaded", { count: done.length });
-  }, [files]);
+  }, [files, isPro]);
 
   const stats = (() => {
     const total = files.length;
