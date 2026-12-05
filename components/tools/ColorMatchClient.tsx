@@ -25,7 +25,7 @@ import {
   type Lut3D,
   type LUTApplyResult,
 } from "@/lib/lut-engine";
-import { CINEMATIC_LOOKS, generateLookLut, type CinematicLook } from "@/lib/lut-looks";
+import { CINEMATIC_LOOKS, generateLookLut, type CinematicLook, type LookParams } from "@/lib/lut-looks";
 import { useSession } from "next-auth/react";
 import { recordBatchRun, shouldShowUpsell } from "@/lib/session-tracking";
 import ProUpsellModal, { type UpsellTrigger } from "@/components/ui/ProUpsellModal";
@@ -63,6 +63,39 @@ function formatBytes(bytes: number): string {
   if (bytes < 1024) return `${bytes} B`;
   if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+}
+
+// Custom-look designer: intuitive slider values → grade parameters.
+interface CustomUI {
+  warmth: number;        // -100 (cool) .. 100 (warm)
+  contrast: number;      // -50 .. 50
+  saturation: number;    // -100 .. 100
+  fade: number;          // 0 .. 100 (lifts/milks the blacks)
+  shadowTone: number;    // -100 (teal) .. 100 (orange)
+  highlightTone: number; // -100 (cool) .. 100 (warm)
+}
+
+function deriveCustomParams(ui: CustomUI): LookParams {
+  const sTone = ui.shadowTone / 100;
+  const hTone = ui.highlightTone / 100;
+  const teal: [number, number, number] = [0.15, 0.55, 0.62];
+  const orange: [number, number, number] = [0.95, 0.68, 0.38];
+  const cool: [number, number, number] = [0.45, 0.55, 0.85];
+  const warm: [number, number, number] = [1.0, 0.78, 0.5];
+  const fade = (ui.fade / 100) * 0.12;
+  return {
+    temp: (ui.warmth / 100) * 0.13,
+    tint: 0,
+    lift: [fade, fade * 0.92, fade * 0.85],
+    gamma: [1, 1, 1],
+    gain: [1, 1, 1],
+    contrast: 1 + (ui.contrast / 100) * 0.9,
+    saturation: Math.max(0, 1 + (ui.saturation / 100) * 0.6),
+    shadowColor: sTone < 0 ? teal : orange,
+    shadowStrength: Math.abs(sTone) * 0.24,
+    highlightColor: hTone < 0 ? cool : warm,
+    highlightStrength: Math.abs(hTone) * 0.22,
+  };
 }
 
 // Draggable before/after comparison. `before` and `after` are the SAME photo
@@ -124,6 +157,16 @@ export default function ColorMatchClient() {
   const maxFiles = resolveFileLimit({ isPro, isAuthenticated, freeCap: MAX_FILES_FREE, proCap: MAX_FILES_PRO });
 
   const [selectedLookId, setSelectedLookId] = useState<string | null>(null);
+  // Custom look designer (sliders → live LUT).
+  const [customMode, setCustomMode] = useState(false);
+  const [customUI, setCustomUI] = useState({
+    warmth: 0,       // -100..100
+    contrast: 12,    // -50..50
+    saturation: 6,   // -100..100
+    fade: 0,         // 0..100
+    shadowTone: -20, // -100 (teal) .. 100 (orange)
+    highlightTone: 20, // -100 (cool) .. 100 (warm)
+  });
   const [refFile, setRefFile] = useState<File | null>(null);
   const [refPreviewUrl, setRefPreviewUrl] = useState<string>("");
   const [cubeFile, setCubeFile] = useState<File | null>(null);
@@ -265,6 +308,16 @@ export default function ColorMatchClient() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lut, firstFileId, intensityNorm]);
 
+  // Custom look designer: rebuild the LUT live from the sliders (debounced).
+  useEffect(() => {
+    if (!customMode) return;
+    const t = setTimeout(() => {
+      setSelectedLookId("__custom__");
+      setLut(generateLookLut(deriveCustomParams(customUI), "Custom Look", 33));
+    }, 60);
+    return () => clearTimeout(t);
+  }, [customMode, customUI]);
+
   // ── Reference dropzone ─────────────────────────────────────────────────
   const onDropRef = useCallback(
     async (accepted: File[]) => {
@@ -273,6 +326,7 @@ export default function ColorMatchClient() {
       if (f.size > MAX_FILE_SIZE) return;
 
       if (refPreviewUrl) URL.revokeObjectURL(refPreviewUrl);
+      setCustomMode(false);
       setSelectedLookId(null);
       setRefFile(f);
       setRefPreviewUrl(URL.createObjectURL(f));
@@ -296,6 +350,7 @@ export default function ColorMatchClient() {
 
   // Pick a built-in cinematic look (our own, baked to a 33³ LUT on the fly).
   const selectLook = useCallback((look: CinematicLook) => {
+    setCustomMode(false);
     setSelectedLookId(look.id);
     setRefError("");
     // A look overrides any reference-photo / .cube source for coherence.
@@ -334,6 +389,7 @@ export default function ColorMatchClient() {
       setRefError("File too large (max 10 MB).");
       return;
     }
+    setCustomMode(false);
     setSelectedLookId(null);
     setCubeFile(f);
     setRefLoading(true);
@@ -615,6 +671,32 @@ export default function ColorMatchClient() {
           </div>
         </div>
 
+        {/* Presets vs. custom toggle */}
+        <div className="flex p-0.5 rounded-md bg-[#F5F5F5] dark:bg-[#252525] mb-3 max-w-[280px]">
+          <button
+            type="button"
+            onClick={() => setCustomMode(false)}
+            className={cn(
+              "flex-1 px-2 py-1.5 text-[11px] font-medium rounded transition-colors",
+              !customMode ? "bg-white dark:bg-[#191919] text-[#171717] dark:text-[#E5E5E5] shadow-sm" : "text-[#737373] dark:text-[#A3A3A3]"
+            )}
+          >
+            Presets
+          </button>
+          <button
+            type="button"
+            onClick={() => setCustomMode(true)}
+            className={cn(
+              "flex-1 px-2 py-1.5 text-[11px] font-medium rounded transition-colors",
+              customMode ? "bg-white dark:bg-[#191919] text-[#171717] dark:text-[#E5E5E5] shadow-sm" : "text-[#737373] dark:text-[#A3A3A3]"
+            )}
+          >
+            Create your own
+          </button>
+        </div>
+
+        {!customMode && (
+        <>
         <div className={cn("grid gap-1.5", baseThumb ? "grid-cols-3 sm:grid-cols-4" : "grid-cols-2 sm:grid-cols-3")}>
           {CINEMATIC_LOOKS.map((look) => {
             const active = selectedLookId === look.id;
@@ -677,6 +759,47 @@ export default function ColorMatchClient() {
           <p className="text-[11px] text-[#737373] dark:text-[#A3A3A3] mt-2.5">
             Add a photo in step 1 to preview each look live on your own image.
           </p>
+        )}
+        </>
+        )}
+
+        {/* Custom look designer */}
+        {customMode && (
+          <div className="space-y-3">
+            <p className="text-[11px] text-[#737373] dark:text-[#A3A3A3]">
+              {baseThumb ? "Drag the sliders — your photo updates live in step 3." : "Add a photo in step 1 to see your look live."}
+            </p>
+            {([
+              { key: "warmth", label: "Warmth", min: -100, max: 100, left: "Cool", right: "Warm" },
+              { key: "contrast", label: "Contrast", min: -50, max: 50, left: "Flat", right: "Punchy" },
+              { key: "saturation", label: "Saturation", min: -100, max: 100, left: "B&W", right: "Vivid" },
+              { key: "fade", label: "Fade", min: 0, max: 100, left: "None", right: "Milky" },
+              { key: "shadowTone", label: "Shadows", min: -100, max: 100, left: "Teal", right: "Warm" },
+              { key: "highlightTone", label: "Highlights", min: -100, max: 100, left: "Cool", right: "Warm" },
+            ] as const).map((s) => (
+              <div key={s.key}>
+                <div className="flex items-center justify-between text-[11px] mb-0.5">
+                  <span className="font-medium text-[#171717] dark:text-[#E5E5E5]">{s.label}</span>
+                  <span className="text-[10px] text-[#A3A3A3] dark:text-[#737373]">{s.left} · {s.right}</span>
+                </div>
+                <input
+                  type="range"
+                  min={s.min}
+                  max={s.max}
+                  value={customUI[s.key]}
+                  onChange={(e) => setCustomUI((prev) => ({ ...prev, [s.key]: Number(e.target.value) }))}
+                  className="w-full accent-[#6366F1]"
+                />
+              </div>
+            ))}
+            <button
+              type="button"
+              onClick={() => setCustomUI({ warmth: 0, contrast: 12, saturation: 6, fade: 0, shadowTone: -20, highlightTone: 20 })}
+              className="text-[11px] text-[#737373] dark:text-[#A3A3A3] hover:text-[#171717] dark:hover:text-[#E5E5E5] underline"
+            >
+              Reset sliders
+            </button>
+          </div>
         )}
 
         {/* Advanced sources: reference photo / .cube */}
