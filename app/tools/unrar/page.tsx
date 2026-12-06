@@ -15,9 +15,9 @@ const LAST_UPDATED_LABEL = "August 2026";
 // ── Metadata ──────────────────────────────────────────────────────────────────
 
 export const metadata: Metadata = {
-  title: "Open RAR Online Free: Extract & View RAR Files",
+  title: "Unrar Online Free — Open & Extract RAR Files",
   description:
-    "Open and view RAR files directly in your browser. A free WinRAR online alternative: preview the file list, download files individually, or convert the archive to ZIP. No install, files never leave your device.",
+    "Unrar RAR files online, free. Open and extract RAR archives right in your browser — a WinRAR online alternative: preview the file list, download files individually, or convert to ZIP. No install, files never leave your device.",
   keywords: [
     "open rar online",
     "unrar online",
@@ -36,16 +36,16 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: `${APP_URL}/tools/unrar`,
-    title: "Open RAR Online Free: Extract & View RAR Files",
+    title: "Unrar Online Free — Open & Extract RAR Files",
     description:
-      "Open and view RAR files directly in your browser. A free WinRAR online alternative: preview the file list, download files individually, or convert the archive to ZIP. No install, files never leave your device.",
+      "Unrar RAR files online, free. Open and extract RAR archives right in your browser — a WinRAR online alternative: preview the file list, download files individually, or convert to ZIP. No install, files never leave your device.",
     siteName: "SammaPix",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Open RAR Online Free: Extract & View RAR Files",
+    title: "Unrar Online Free — Open & Extract RAR Files",
     description:
-      "Open and view RAR files directly in your browser. A free WinRAR online alternative: preview the file list, download files individually, or convert the archive to ZIP. No install, files never leave your device.",
+      "Unrar RAR files online, free. Open and extract RAR archives right in your browser — a WinRAR online alternative: preview the file list, download files individually, or convert to ZIP. No install, files never leave your device.",
   },
 };
 
@@ -54,7 +54,7 @@ export const metadata: Metadata = {
 const softwareSchema = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
-  name: "Open RAR Online · SammaPix",
+  name: "Unrar Online · SammaPix",
   description:
     "Free browser-based RAR extractor. Open RAR files, view contents, download files individually, and convert to ZIP. 100% in-browser, files never uploaded.",
   url: `${APP_URL}/tools/unrar`,
