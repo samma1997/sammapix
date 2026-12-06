@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useSession, signOut } from "next-auth/react";
 import { counterpartPath, localeFromPath } from "@/lib/i18n-routes";
@@ -41,100 +42,14 @@ export default function Navbar() {
           className="flex items-center gap-2 group select-none"
           aria-label="SammaPix- home"
         >
-          <style>{`
-            /*
-             * Pixel compression animation- 4x4 grid collapses inward toward center.
-             * Each pixel ring (outer → inner) is staggered so the collapse reads
-             * as a wave moving inward, then snapping back out.
-             * steps() timing gives the authentic pixel/digital feel.
-             */
-
-            /* Outer ring- 12 pixels along the perimeter */
-            @keyframes sp-outer {
-              0%        { transform: translate(0, 0);    opacity: 1; }
-              30%       { transform: translate(0, 0);    opacity: 1; }
-              55%       { transform: translate(var(--sp-dx), var(--sp-dy)) scale(0.01); opacity: 0; }
-              80%       { transform: translate(var(--sp-dx), var(--sp-dy)) scale(0.01); opacity: 0; }
-              100%      { transform: translate(0, 0);    opacity: 1; }
-            }
-
-            /* Inner ring- 4 pixels (the 2x2 center block) */
-            @keyframes sp-inner {
-              0%        { transform: scale(1);    opacity: 1; }
-              50%       { transform: scale(1);    opacity: 1; }
-              70%       { transform: scale(0.01); opacity: 0; }
-              85%       { transform: scale(0.01); opacity: 0; }
-              100%      { transform: scale(1);    opacity: 1; }
-            }
-
-            .sp-pixel-outer {
-              animation: sp-outer 2.4s steps(6, end) infinite;
-              transform-box: fill-box;
-              transform-origin: center;
-            }
-            .sp-pixel-inner {
-              animation: sp-inner 2.4s steps(6, end) infinite;
-              transform-box: fill-box;
-              transform-origin: center;
-            }
-
-            /* Stagger: inner fires slightly after outer starts collapsing */
-            .sp-pixel-inner { animation-delay: 0.15s; }
-
-            @media (prefers-reduced-motion: reduce) {
-              .sp-pixel-outer,
-              .sp-pixel-inner {
-                animation: none !important;
-              }
-            }
-          `}</style>
-
-          {/*
-           * SVG icon: 4x4 pixel grid.
-           * viewBox 0 0 20 20. Each pixel is a 3x3 rect with 1px gap.
-           * Grid starts at x=2, y=2. Cell size = 4 (3px rect + 1px gap).
-           *
-           * Layout (col, row)- 0-indexed:
-           *   Outer ring: all cells where col=0|3 OR row=0|3  (12 cells)
-           *   Inner 2x2:  (1,1) (2,1) (1,2) (2,2)            (4 cells)
-           *
-           * Each outer pixel has a CSS custom property --sp-dx/dy pointing
-           * toward the grid center (pixel 9.5, 9.5) so it collapses inward.
-           */}
-          <svg
-            width="20"
-            height="20"
-            viewBox="0 0 20 20"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            aria-hidden="true"
-            focusable="false"
-            className="[--sp-fill:#171717] dark:[--sp-fill:#E5E5E5]"
-          >
-            {/* ── Outer ring ── */}
-            {/* row 0 */}
-            <rect className="sp-pixel-outer" style={{"--sp-dx":"3px","--sp-dy":"3px"} as React.CSSProperties}  x="2"  y="2"  width="3" height="3" fill="var(--sp-fill,#171717)" />
-            <rect className="sp-pixel-outer" style={{"--sp-dx":"0px","--sp-dy":"3px"} as React.CSSProperties}  x="6"  y="2"  width="3" height="3" fill="var(--sp-fill,#171717)" />
-            <rect className="sp-pixel-outer" style={{"--sp-dx":"0px","--sp-dy":"3px"} as React.CSSProperties}  x="10" y="2"  width="3" height="3" fill="var(--sp-fill,#171717)" />
-            <rect className="sp-pixel-outer" style={{"--sp-dx":"-3px","--sp-dy":"3px"} as React.CSSProperties} x="14" y="2"  width="3" height="3" fill="var(--sp-fill,#171717)" />
-            {/* row 1- sides only */}
-            <rect className="sp-pixel-outer" style={{"--sp-dx":"3px","--sp-dy":"0px"} as React.CSSProperties}  x="2"  y="6"  width="3" height="3" fill="var(--sp-fill,#171717)" />
-            <rect className="sp-pixel-outer" style={{"--sp-dx":"-3px","--sp-dy":"0px"} as React.CSSProperties} x="14" y="6"  width="3" height="3" fill="var(--sp-fill,#171717)" />
-            {/* row 2- sides only */}
-            <rect className="sp-pixel-outer" style={{"--sp-dx":"3px","--sp-dy":"0px"} as React.CSSProperties}  x="2"  y="10" width="3" height="3" fill="var(--sp-fill,#171717)" />
-            <rect className="sp-pixel-outer" style={{"--sp-dx":"-3px","--sp-dy":"0px"} as React.CSSProperties} x="14" y="10" width="3" height="3" fill="var(--sp-fill,#171717)" />
-            {/* row 3 */}
-            <rect className="sp-pixel-outer" style={{"--sp-dx":"3px","--sp-dy":"-3px"} as React.CSSProperties}  x="2"  y="14" width="3" height="3" fill="var(--sp-fill,#171717)" />
-            <rect className="sp-pixel-outer" style={{"--sp-dx":"0px","--sp-dy":"-3px"} as React.CSSProperties}  x="6"  y="14" width="3" height="3" fill="var(--sp-fill,#171717)" />
-            <rect className="sp-pixel-outer" style={{"--sp-dx":"0px","--sp-dy":"-3px"} as React.CSSProperties}  x="10" y="14" width="3" height="3" fill="var(--sp-fill,#171717)" />
-            <rect className="sp-pixel-outer" style={{"--sp-dx":"-3px","--sp-dy":"-3px"} as React.CSSProperties} x="14" y="14" width="3" height="3" fill="var(--sp-fill,#171717)" />
-
-            {/* ── Inner 2x2 ── */}
-            <rect className="sp-pixel-inner" x="6"  y="6"  width="3" height="3" fill="var(--sp-fill,#171717)" />
-            <rect className="sp-pixel-inner" x="10" y="6"  width="3" height="3" fill="var(--sp-fill,#171717)" />
-            <rect className="sp-pixel-inner" x="6"  y="10" width="3" height="3" fill="var(--sp-fill,#171717)" />
-            <rect className="sp-pixel-inner" x="10" y="10" width="3" height="3" fill="var(--sp-fill,#171717)" />
-          </svg>
+          <Image
+            src="/icon-512.png"
+            alt="SammaPix logo"
+            width={26}
+            height={26}
+            priority
+            className="rounded-[7px]"
+          />
 
           <span className="font-semibold text-gray-900 dark:text-[#E5E5E5] text-base tracking-tight group-hover:text-gray-700 dark:group-hover:text-white transition-colors duration-150">
             SammaPix
