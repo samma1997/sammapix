@@ -5,6 +5,7 @@ import { ArrowLeft, Layers, FileImage, Lock, CheckCircle2, ImageDown } from "luc
 import OpenTiffClient from "@/components/tools/OpenTiffClient";
 import HowToUse from "@/components/tools/HowToUse";
 import RelatedTools from "@/components/tools/RelatedTools";
+import OpenFileHeroDemo from "@/components/tools/OpenFileHeroDemo";
 import { APP_URL } from "@/lib/constants";
 import MetaViewContent from "@/components/tracking/MetaViewContent";
 
@@ -129,6 +130,8 @@ export default function OpenTiffPage() {
           <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.5} /> All tools
         </Link>
 
+        <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_1fr] gap-4 lg:gap-8 items-center">
+        <div>
         <div className="flex items-start gap-3 mb-2">
           <div className="flex-shrink-0 w-8 h-8 rounded-lg flex items-center justify-center mt-0.5" style={{ backgroundColor: "#6366F115", border: "1px solid #6366F130" }} aria-hidden="true">
             <ImageDown className="h-4 w-4" style={{ color: "#6366F1" }} strokeWidth={1.5} />
@@ -149,6 +152,11 @@ export default function OpenTiffPage() {
           <span className="inline-flex items-center gap-1"><CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} /> TIFF → PNG / JPG</span>
           <span className="inline-flex items-center gap-1"><CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} /> Batch + ZIP</span>
           <span className="inline-flex items-center gap-1"><CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} /> 100% private, no upload</span>
+        </div>
+        </div>
+        <div className="max-w-[380px] w-full mx-auto lg:mx-0 lg:ml-auto">
+          <OpenFileHeroDemo ext="TIFF" fileName="scan.tiff" demoSrc="/demo/cull-japan.webp" caption="TIFF → PNG / JPG · no upload" />
+        </div>
         </div>
       </section>
 
