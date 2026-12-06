@@ -940,9 +940,9 @@ const ALL_PLATFORMS: ResizePlatform[] = [
     name: "WhatsApp",
     displayName: "WhatsApp",
     titleKeyword: "WhatsApp",
-    seoTitle: "WhatsApp Image & Profile Pic Size (2026) + Free Resizer",
+    seoTitle: "WhatsApp DP Size & Profile Pic (2026) — Free Resizer",
     metaDescription:
-      "WhatsApp profile pic 500×500, Status 1080×1920, group icon 192×192. Resize to the exact size in your browser with no quality loss. Free, no upload, no signup.",
+      "WhatsApp DP / profile pic 500×500, Status 1080×1920, group icon 192×192. Resize to the exact size in your browser with no quality loss. Free, no upload, no signup.",
     ogDescription:
       "WhatsApp Status 1080×1920, Profile 500×500, Group Icon 192×192. Resize in browser, no upload required.",
     keywords: [

@@ -10,7 +10,7 @@ const ZipCreatorClient = dynamic(() => import("@/components/tools/ZipCreatorClie
 // ── Metadata ──────────────────────────────────────────────────────────────────
 
 export const metadata: Metadata = {
-  title: "Create a ZIP File Online Free — No Upload, No Signup",
+  title: "ZIP File Maker — Folder to ZIP Online Free, No Upload",
   description:
     "Zip files online in your browser. Drag in files or a whole folder, name it, and download a single .zip. 100% in-browser — your files never leave your device.",
   keywords: [
@@ -31,14 +31,14 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: `${APP_URL}/tools/zip-creator`,
-    title: "Create a ZIP File Online Free — No Upload, No Signup",
+    title: "ZIP File Maker — Folder to ZIP Online Free, No Upload",
     description:
       "Zip files online in your browser. Drag in files or a folder and download a single .zip. 100% in-browser — files never leave your device.",
     siteName: "SammaPix",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Create a ZIP File Online Free — No Upload, No Signup",
+    title: "ZIP File Maker — Folder to ZIP Online Free, No Upload",
     description:
       "Zip files online in your browser. Drag in files or a folder and download a single .zip. Files never leave your device.",
   },
