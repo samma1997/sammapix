@@ -238,6 +238,7 @@ const TOOL_MAP: Record<string, React.ComponentType<any>> = {
   unrar: UnrarClient,
   "open-7z": dynamic(() => import("@/components/tools/Open7zClient")),
   "open-psd": dynamic(() => import("@/components/tools/OpenPsdClient")),
+  "open-tiff": dynamic(() => import("@/components/tools/OpenTiffClient")),
   "pdf-compress": PdfCompressClient,
   "pdf-rotate":   PdfRotateClient,
   "pdf-unlock":   PdfUnlockClient,
@@ -882,6 +883,16 @@ const TOOL_DATA: Record<string, ToolData> = {
     steps: [
       { title: "Drop a .psd file", desc: "Drag & drop one or more Photoshop files. They render instantly in your browser." },
       { title: "View image + layers", desc: "See the composited Photoshop image and how many layers the file has." },
+      { title: "Download PNG or JPG", desc: "Export each image, or grab the whole batch as a single ZIP." },
+    ],
+    proTip: { text: "Compress the exported images to make them web-ready.", linkLabel: "Compress images", linkHref: "/dashboard/tools/compress" },
+  },
+  "open-tiff": {
+    label: "Open TIFF Online",
+    tagline: "View .tif / .tiff files and export PNG/JPG. Files never leave your device.",
+    steps: [
+      { title: "Drop a .tif / .tiff file", desc: "Drag & drop one or more TIFF files. They render instantly in your browser." },
+      { title: "View the image", desc: "See the TIFF full size, plus the page count for multi-page scans." },
       { title: "Download PNG or JPG", desc: "Export each image, or grab the whole batch as a single ZIP." },
     ],
     proTip: { text: "Compress the exported images to make them web-ready.", linkLabel: "Compress images", linkHref: "/dashboard/tools/compress" },

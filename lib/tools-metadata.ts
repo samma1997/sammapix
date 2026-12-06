@@ -459,7 +459,18 @@ export const TOOLS: Record<string, ToolMeta> = {
     shortDesc: "View Photoshop .psd files & export PNG/JPG, no Photoshop",
     slug: "/tools/open-psd",
     category: "edit",
-    relatedTools: ["unrar", "heic", "compress", "croproatio"],
+    relatedTools: ["open-tiff", "heic", "compress", "croproatio"],
+    relatedBlogSlugs: [
+      "browser-based-image-tools-privacy-guide",
+    ],
+  },
+  "open-tiff": {
+    id: "open-tiff",
+    name: "Open TIFF Online",
+    shortDesc: "View .tif / .tiff files & export PNG/JPG in-browser",
+    slug: "/tools/open-tiff",
+    category: "edit",
+    relatedTools: ["open-psd", "heic", "compress", "webp-to-jpg"],
     relatedBlogSlugs: [
       "browser-based-image-tools-privacy-guide",
     ],
