@@ -97,6 +97,26 @@ const faqSchema = {
   })),
 };
 
+const howToSchema = {
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  name: "How to open an AI file without Illustrator",
+  step: [
+    { "@type": "HowToStep", name: "Add your .ai files", text: "Drop one or more Illustrator .ai files into the tool. They render instantly in your browser." },
+    { "@type": "HowToStep", name: "View the artwork", text: "See the first artboard full size, plus how many artboards the file has." },
+    { "@type": "HowToStep", name: "Download PNG or JPG", text: "Export the image, or grab the whole batch as a single ZIP. Nothing is uploaded." },
+  ],
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Tools", item: `${APP_URL}/tools` },
+    { "@type": "ListItem", position: 2, name: "Open AI File Online", item: `${APP_URL}/tools/open-ai` },
+  ],
+};
+
 const features = [
   {
     icon: <PenTool className="h-5 w-5 text-gray-700 dark:text-gray-400" strokeWidth={1.5} />,
@@ -124,6 +144,8 @@ export default function OpenAiPage() {
       <MetaViewContent contentName="Open AI File" contentId="open-ai" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
 
       <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-4 sm:pt-5 pb-6">
         <Link href="/tools" className="inline-flex items-center gap-1.5 text-xs text-[#A3A3A3] dark:text-[#737373] hover:text-[#171717] dark:hover:text-[#E5E5E5] transition-colors mb-2">

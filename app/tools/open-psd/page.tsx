@@ -98,6 +98,26 @@ const faqSchema = {
   })),
 };
 
+const howToSchema = {
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  name: "How to open a PSD file without Photoshop",
+  step: [
+    { "@type": "HowToStep", name: "Add your photos", text: "Drop one or more .psd files into the tool. They render instantly in your browser." },
+    { "@type": "HowToStep", name: "View image and layers", text: "See the composited Photoshop image and how many layers the file has." },
+    { "@type": "HowToStep", name: "Download PNG or JPG", text: "Export the image, or grab the whole batch as a single ZIP. Nothing is uploaded." },
+  ],
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Tools", item: `${APP_URL}/tools` },
+    { "@type": "ListItem", position: 2, name: "Open PSD Online", item: `${APP_URL}/tools/open-psd` },
+  ],
+};
+
 const features = [
   {
     icon: <FileImage className="h-5 w-5 text-gray-700 dark:text-gray-400" strokeWidth={1.5} />,
@@ -125,6 +145,8 @@ export default function OpenPsdPage() {
       <MetaViewContent contentName="Open PSD" contentId="open-psd" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
 
       {/* Hero */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-4 sm:pt-5 pb-6">

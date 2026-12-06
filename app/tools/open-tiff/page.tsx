@@ -97,6 +97,26 @@ const faqSchema = {
   })),
 };
 
+const howToSchema = {
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  name: "How to open a TIFF file online",
+  step: [
+    { "@type": "HowToStep", name: "Add your TIFF files", text: "Drop one or more .tif / .tiff files into the tool. They render instantly in your browser." },
+    { "@type": "HowToStep", name: "View the image", text: "See the TIFF full size, plus the page count for multi-page scans." },
+    { "@type": "HowToStep", name: "Download PNG or JPG", text: "Export the image, or grab the whole batch as a single ZIP. Nothing is uploaded." },
+  ],
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Tools", item: `${APP_URL}/tools` },
+    { "@type": "ListItem", position: 2, name: "Open TIFF Online", item: `${APP_URL}/tools/open-tiff` },
+  ],
+};
+
 const features = [
   {
     icon: <FileImage className="h-5 w-5 text-gray-700 dark:text-gray-400" strokeWidth={1.5} />,
@@ -124,6 +144,8 @@ export default function OpenTiffPage() {
       <MetaViewContent contentName="Open TIFF" contentId="open-tiff" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
 
       <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-4 sm:pt-5 pb-6">
         <Link href="/tools" className="inline-flex items-center gap-1.5 text-xs text-[#A3A3A3] dark:text-[#737373] hover:text-[#171717] dark:hover:text-[#E5E5E5] transition-colors mb-2">
