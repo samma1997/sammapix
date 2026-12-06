@@ -61,6 +61,16 @@ export const metadata: Metadata = {
 
 const faqs = [
   {
+    question: "What cinematic looks are included, and are they free?",
+    answer:
+      "14 built-in looks, all free: Teal & Orange, Cinematic Cold, Cinematic Warm, Blockbuster, Kodak Gold, Portra Soft, Faded Vintage, Bleach Bypass, Noir, Moody Green, Night Blue, Golden Hour, Crisp Clean and Pastel Soft. Each one is a real 3D LUT that previews live on your own photo, applies to the whole batch, and exports as a standard .cube. There's no pack to download and no signup.",
+  },
+  {
+    question: "Can I create and save my own LUT?",
+    answer:
+      "Yes. Switch to 'Create your own' and use the sliders (warmth, contrast, saturation, fade, shadow tone, highlight tone) to design a look — it updates live on your photo. Save it with a name and it stays in your browser so you can reuse your signature look on every future shoot, and export it as a .cube anytime.",
+  },
+  {
     question: "How does extracting a LUT from one photo actually work?",
     answer:
       "We sample 3000 colors from your reference image, then build a 17×17×17 3D LUT (4913 grid points) where each grid point is the weighted average of the 24 nearest reference colors. The result is a real 3D LUT that, when applied to any photo, pulls its colors toward the reference's palette. We then smooth the LUT with a 3D box blur to remove noise and apply trilinear interpolation when running it on your photos — same math the pros use.",
@@ -68,7 +78,7 @@ const faqs = [
   {
     question: "Can I export the LUT to use in Lightroom or Premiere?",
     answer:
-      "Yes. Once the LUT is generated, click 'Download .cube' on the reference card. The file follows the standard Adobe .cube spec (LUT_3D_SIZE 17, domain 0-1) and works in Lightroom, Premiere, DaVinci Resolve, Photoshop, Final Cut Pro, FFmpeg, OBS, and basically every color-grading tool. No upload to our servers — the file is generated locally in your browser.",
+      "Yes. Once a look is active, click 'Download .cube' in the preview panel. The file follows the standard Adobe .cube spec and works in Lightroom, Premiere, DaVinci Resolve, Photoshop, Final Cut Pro, FFmpeg, OBS, and basically every color-grading tool. No upload to our servers — the file is generated locally in your browser.",
   },
   {
     question: "Will my photo's subject and composition be preserved?",
@@ -93,7 +103,7 @@ const faqs = [
   {
     question: "What format is the output for the batch photos?",
     answer:
-      "Output matches the input format: JPEG for JPG/WebP, PNG for PNG. Full resolution preserved. Download individually or as a single ZIP.",
+      "Output matches the input format: JPEG for JPG/WebP, PNG for PNG. Full resolution preserved. Downloading photos one by one is free; downloading the whole batch as a single ZIP is a Pro / Day Pass feature.",
   },
 ];
 
@@ -241,6 +251,43 @@ export default function ColorMatchPage() {
 
       <HowToUse steps={howToSteps} toolName="AI Color Match" />
 
+      {/* CINEMATIC LOOKS INCLUDED — free LUT pack, crawlable */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-10 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
+        <h2 className="text-xl font-semibold text-[#171717] dark:text-[#E5E5E5] mb-2">
+          14 free cinematic looks included
+        </h2>
+        <p className="text-sm text-[#737373] dark:text-[#A3A3A3] mb-5 max-w-2xl leading-relaxed">
+          Every look is a real 3D LUT you can preview live on your own photo, apply to a
+          whole batch, and export as a <code className="text-[#6366F1] font-mono text-xs">.cube</code> for
+          Lightroom, Premiere, DaVinci Resolve or Final Cut. No pack to download, no signup.
+          Prefer to build your own? Use the <strong>Create your own</strong> sliders to design and
+          save a custom LUT.
+        </p>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2.5">
+          {[
+            ["Teal & Orange", "The classic Hollywood blockbuster grade — teal shadows, warm skin tones."],
+            ["Cinematic Cold", "Cool blue tone with lifted shadows for a moody, filmic feel."],
+            ["Cinematic Warm", "Warm golden grade with gentle contrast for a flattering look."],
+            ["Blockbuster", "High-contrast, saturated teal-and-orange for maximum punch."],
+            ["Kodak Gold", "Warm vintage film emulation with golden highlights."],
+            ["Portra Soft", "Soft, low-contrast portrait film look with natural skin tones."],
+            ["Faded Vintage", "Milky, low-contrast faded film with washed shadows."],
+            ["Bleach Bypass", "Desaturated, high-contrast silver-retention film look."],
+            ["Noir", "High-contrast black & white with a subtle cool tint."],
+            ["Moody Green", "Dark green-tinted grade for a cinematic, melancholic mood."],
+            ["Night Blue", "Cool deep-blue night grade that keeps highlights clean."],
+            ["Golden Hour", "Warm sunset glow that keeps greens and detail intact."],
+            ["Crisp Clean", "Natural look with a touch of contrast and clarity."],
+            ["Pastel Soft", "Light, airy pastel grade for a soft modern aesthetic."],
+          ].map(([name, desc]) => (
+            <div key={name} className="flex gap-2 text-sm">
+              <span className="font-medium text-[#171717] dark:text-[#E5E5E5] whitespace-nowrap">{name}</span>
+              <span className="text-[#737373] dark:text-[#A3A3A3]">— {desc}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+
       {/* USE CASES */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 py-10 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
         <h2 className="text-xl font-semibold text-[#171717] dark:text-[#E5E5E5] mb-5">
@@ -287,7 +334,7 @@ export default function ColorMatchPage() {
           </h3>
           <div data-tts-skip className="bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] rounded-md p-5">
             <p className="text-sm text-[#525252] dark:text-[#E5E5E5] leading-relaxed">
-              SammaPix Color Match is a free, browser-based LUT generator that extracts a 3D LUT from a single reference photo and applies it to a batch of up to 50 photos in one click. You can also upload an existing .cube file from Lightroom, Premiere, or VSCO to apply it to the batch. The LUT uses a 17x17x17 grid with trilinear interpolation and can be downloaded as a standard .cube file compatible with Lightroom, Premiere, DaVinci Resolve, and Final Cut Pro. No photos are uploaded to any server — everything runs in your browser.
+              SammaPix Color Match is a free, browser-based LUT generator and cinematic look tool. You can grade a batch of up to 50 photos in one click three ways: pick from 14 built-in cinematic looks (Teal &amp; Orange, Kodak, Noir, Golden Hour and more), design your own look with sliders, or extract a 3D LUT from a reference photo. You can also upload an existing .cube file from Lightroom, Premiere, or VSCO. Every look previews live on your own photo and exports as a standard .cube compatible with Lightroom, Premiere, DaVinci Resolve, and Final Cut Pro. Custom looks can be saved for reuse, and no photos are uploaded to any server — everything runs in your browser.
             </p>
           </div>
         </div>
