@@ -237,6 +237,7 @@ const TOOL_MAP: Record<string, React.ComponentType<any>> = {
   "photo-enhance": PhotoEnhanceClient,
   unrar: UnrarClient,
   "open-7z": dynamic(() => import("@/components/tools/Open7zClient")),
+  "open-psd": dynamic(() => import("@/components/tools/OpenPsdClient")),
   "pdf-compress": PdfCompressClient,
   "pdf-rotate":   PdfRotateClient,
   "pdf-unlock":   PdfUnlockClient,
@@ -874,6 +875,16 @@ const TOOL_DATA: Record<string, ToolData> = {
       { title: "Export as ZIP (optional)", desc: "Click \"Download all as .zip\" to convert the entire RAR archive to ZIP." },
     ],
     proTip: { text: "Use EXIF Viewer after extracting to strip metadata from photos before sharing.", linkLabel: "EXIF Viewer", linkHref: "/dashboard/tools/exif" },
+  },
+  "open-psd": {
+    label: "Open PSD Online",
+    tagline: "View Photoshop .psd files and export PNG/JPG. Files never leave your device.",
+    steps: [
+      { title: "Drop a .psd file", desc: "Drag & drop one or more Photoshop files. They render instantly in your browser." },
+      { title: "View image + layers", desc: "See the composited Photoshop image and how many layers the file has." },
+      { title: "Download PNG or JPG", desc: "Export each image, or grab the whole batch as a single ZIP." },
+    ],
+    proTip: { text: "Compress the exported images to make them web-ready.", linkLabel: "Compress images", linkHref: "/dashboard/tools/compress" },
   },
   "open-7z": {
     label: "Open 7z Online",

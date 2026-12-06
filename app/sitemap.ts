@@ -158,6 +158,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/tools/jxl",
     "/tools/unrar",
     "/tools/open-7z",
+    "/tools/open-psd",
     "/tools/zip-creator",
     "/tools/tar-gz",
     "/tools/minecraft-extractor",

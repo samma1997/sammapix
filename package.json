@@ -47,6 +47,7 @@
     "@vercel/analytics": "^1.6.1",
     "@xyflow/react": "^12.11.5",
     "@zxing/library": "^0.21.3",
+    "ag-psd": "^34.2.4",
     "browser-image-compression": "^2.0.2",
     "canvas-confetti": "^1.9.4",
     "class-variance-authority": "^0.7.1",

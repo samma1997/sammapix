@@ -453,6 +453,17 @@ export const TOOLS: Record<string, ToolMeta> = {
       "merge-pdfs-privately-no-upload",
     ],
   },
+  "open-psd": {
+    id: "open-psd",
+    name: "Open PSD Online",
+    shortDesc: "View Photoshop .psd files & export PNG/JPG, no Photoshop",
+    slug: "/tools/open-psd",
+    category: "edit",
+    relatedTools: ["unrar", "heic", "compress", "croproatio"],
+    relatedBlogSlugs: [
+      "browser-based-image-tools-privacy-guide",
+    ],
+  },
   "open-7z": {
     id: "open-7z",
     name: "Open 7z Online",
