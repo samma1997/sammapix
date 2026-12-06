@@ -459,7 +459,7 @@ export const TOOLS: Record<string, ToolMeta> = {
     shortDesc: "View Photoshop .psd files & export PNG/JPG, no Photoshop",
     slug: "/tools/open-psd",
     category: "edit",
-    relatedTools: ["open-tiff", "heic", "compress", "croproatio"],
+    relatedTools: ["open-tiff", "open-ai", "heic", "croproatio"],
     relatedBlogSlugs: [
       "browser-based-image-tools-privacy-guide",
     ],
@@ -470,7 +470,18 @@ export const TOOLS: Record<string, ToolMeta> = {
     shortDesc: "View .tif / .tiff files & export PNG/JPG in-browser",
     slug: "/tools/open-tiff",
     category: "edit",
-    relatedTools: ["open-psd", "heic", "compress", "webp-to-jpg"],
+    relatedTools: ["open-psd", "open-ai", "heic", "webp-to-jpg"],
+    relatedBlogSlugs: [
+      "browser-based-image-tools-privacy-guide",
+    ],
+  },
+  "open-ai": {
+    id: "open-ai",
+    name: "Open AI File Online",
+    shortDesc: "View Illustrator .ai files & export PNG/JPG, no Illustrator",
+    slug: "/tools/open-ai",
+    category: "edit",
+    relatedTools: ["open-psd", "open-tiff", "svg-to-png", "pdf-to-image"],
     relatedBlogSlugs: [
       "browser-based-image-tools-privacy-guide",
     ],

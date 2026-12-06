@@ -239,6 +239,7 @@ const TOOL_MAP: Record<string, React.ComponentType<any>> = {
   "open-7z": dynamic(() => import("@/components/tools/Open7zClient")),
   "open-psd": dynamic(() => import("@/components/tools/OpenPsdClient")),
   "open-tiff": dynamic(() => import("@/components/tools/OpenTiffClient")),
+  "open-ai": dynamic(() => import("@/components/tools/OpenAiClient")),
   "pdf-compress": PdfCompressClient,
   "pdf-rotate":   PdfRotateClient,
   "pdf-unlock":   PdfUnlockClient,
@@ -893,6 +894,16 @@ const TOOL_DATA: Record<string, ToolData> = {
     steps: [
       { title: "Drop a .tif / .tiff file", desc: "Drag & drop one or more TIFF files. They render instantly in your browser." },
       { title: "View the image", desc: "See the TIFF full size, plus the page count for multi-page scans." },
+      { title: "Download PNG or JPG", desc: "Export each image, or grab the whole batch as a single ZIP." },
+    ],
+    proTip: { text: "Compress the exported images to make them web-ready.", linkLabel: "Compress images", linkHref: "/dashboard/tools/compress" },
+  },
+  "open-ai": {
+    label: "Open AI File Online",
+    tagline: "View Illustrator .ai files and export PNG/JPG. Files never leave your device.",
+    steps: [
+      { title: "Drop a .ai file", desc: "Drag & drop one or more Illustrator files. They render instantly in your browser." },
+      { title: "View the artwork", desc: "See the first artboard full size, plus how many artboards the file has." },
       { title: "Download PNG or JPG", desc: "Export each image, or grab the whole batch as a single ZIP." },
     ],
     proTip: { text: "Compress the exported images to make them web-ready.", linkLabel: "Compress images", linkHref: "/dashboard/tools/compress" },
