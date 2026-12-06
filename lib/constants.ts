@@ -222,6 +222,7 @@ export const APP_DESCRIPTION =
 
 // Blog post slugs - must match actual directories
 export const BLOG_SLUGS = [
+  "how-to-open-psd-without-photoshop",
   "best-free-topaz-photo-ai-alternative",
   "best-free-optimizilla-alternative",
   "sammapix-vs-squoosh",
