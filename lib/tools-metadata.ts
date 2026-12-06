@@ -171,7 +171,7 @@ export const TOOLS: Record<string, ToolMeta> = {
     shortDesc: "Drop 20+ photos, AI enhances in batch, download ZIP",
     slug: "/tools/photo-enhance",
     category: "ai",
-    relatedTools: ["upscale", "compress", "remove-bg", "webp"],
+    relatedTools: ["upscale", "color-match", "compress", "remove-bg", "webp"],
     relatedBlogSlugs: [
       "compress-images-without-losing-quality",
       "best-free-topaz-gigapixel-alternatives-2026",
@@ -217,7 +217,7 @@ export const TOOLS: Record<string, ToolMeta> = {
     shortDesc: "Resize for social media & web",
     slug: "/tools/resizepack",
     category: "optimize",
-    relatedTools: ["croproatio", "compress", "webp", "weblift", "photo-enhance"],
+    relatedTools: ["croproatio", "color-match", "compress", "webp", "weblift", "photo-enhance"],
     relatedBlogSlugs: [
       "resize-images-for-social-media",
       "compress-images-without-losing-quality",
@@ -256,7 +256,7 @@ export const TOOLS: Record<string, ToolMeta> = {
     shortDesc: "AI-powered photo selection",
     slug: "/tools/cull",
     category: "ai",
-    relatedTools: ["twinhunt", "smartsort", "compress", "ai-rename"],
+    relatedTools: ["twinhunt", "smartsort", "color-match", "compress", "ai-rename"],
     relatedBlogSlugs: [],
   },
   batchname: {
@@ -369,7 +369,7 @@ export const TOOLS: Record<string, ToolMeta> = {
     shortDesc: "Crop images to exact aspect ratios",
     slug: "/tools/croproatio",
     category: "edit",
-    relatedTools: ["resizepack", "compress", "webp", "filmlab", "photo-enhance"],
+    relatedTools: ["resizepack", "color-match", "compress", "webp", "filmlab", "photo-enhance"],
     relatedBlogSlugs: [
       "resize-images-for-social-media",
     ],
