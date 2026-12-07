@@ -336,7 +336,7 @@ const ALL_HOMEPAGE_TOOLS: HomepageTool[] = [
   { name: "Crop & Ratio", href: "/tools/croproatio", tagline: "Crop to exact ratios.", accent: "#EC4899", badge: "Free", Icon: IconCropRatio, category: "Optimize" },
 
   // AI-Powered
-  { name: "LUT Generator", href: "/tools/color-match", tagline: "Extract a 3D LUT from any photo + batch apply + export .cube.", accent: "#F59E0B", badge: "Free", Icon: IconColorMatch, category: "AI-Powered", isNew: true },
+  { name: "Cinematic Looks & LUT", href: "/tools/color-match", tagline: "14 cinematic looks + build your own + batch apply + export .cube for DaVinci/Premiere.", accent: "#6366F1", badge: "Free", Icon: IconColorMatch, category: "AI-Powered", isNew: true },
   { name: "Batch Photo Enhancer", href: "/tools/photo-enhance", tagline: "Drop 20+ photos. AI cleans + upscales 2x in batch. Download ZIP.", accent: "#8B5CF6", badge: "Free", Icon: IconPhotoEnhance, category: "AI-Powered", isNew: true },
   { name: "AI Organize", href: "/tools/ai-organize", tagline: "Drop 100+ photos. AI sorts into folders, finds duplicates, renames for SEO.", accent: "#8B5CF6", badge: "Login required", Icon: IconAiOrganize, category: "AI-Powered", isNew: true },
   { name: "AI Rename", href: "/tools/ai-rename", tagline: "SEO-optimized filenames with AI.", accent: "#8B5CF6", badge: "Login required", Icon: IconAIRename, category: "AI-Powered" },
@@ -427,6 +427,9 @@ const ALL_HOMEPAGE_TOOLS: HomepageTool[] = [
   { name: "GZ File Opener", href: "/tools/open-gz", tagline: "Open and extract .gz and .gzip files in your browser. Plain GZ and tar.gz supported. No upload.", accent: "#0EA5E9", badge: "Free", Icon: IconOpenGz, category: "Optimize", isNew: true },
   { name: "XZ File Opener", href: "/tools/open-xz", tagline: "Open and extract .xz files (LZMA2) in your browser. Plain XZ and tar.xz supported. No upload.", accent: "#0EA5E9", badge: "Free", Icon: IconOpenXz, category: "Optimize", isNew: true },
   { name: "Word to PDF", href: "/tools/word-to-pdf", tagline: "Convert .docx files to PDF in your browser. Nothing uploaded, free for single files. Batch with Day Pass.", accent: "#6366F1", badge: "Free", Icon: IconWordToPdf, category: "Optimize", isNew: true },
+  { name: "Open PSD", href: "/tools/open-psd", tagline: "View Photoshop .psd files in your browser and export PNG/JPG. No Photoshop, no upload.", accent: "#6366F1", badge: "Free", Icon: IconPdfToImage, category: "Optimize", isNew: true },
+  { name: "Open TIFF", href: "/tools/open-tiff", tagline: "Browsers can't show .tif / .tiff — this does. View and convert TIFF to PNG/JPG. No upload.", accent: "#10B981", badge: "Free", Icon: IconPdfToImage, category: "Optimize", isNew: true },
+  { name: "Open AI File", href: "/tools/open-ai", tagline: "View Illustrator .ai files and export PNG/JPG in your browser. No Illustrator needed.", accent: "#F97316", badge: "Free", Icon: IconPdfToImage, category: "Optimize", isNew: true },
 ];
 
 const TAB_CATEGORIES: TabCategory[] = ["Optimize", "AI-Powered", "Creative", "Organize"];
