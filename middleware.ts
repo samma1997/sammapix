@@ -398,7 +398,14 @@ export async function middleware(request: NextRequest, event: NextFetchEvent) {
   }
 
   if (!token) {
-    // Redirect unauthenticated users to sign-in
+    // Anonymous users who want to upgrade should NOT hit a sign-in wall first —
+    // send them straight to the public pricing page (guest checkout: Stripe
+    // collects the email). This is the money moment; don't add friction.
+    if (pathname === "/dashboard/upgrade") {
+      const pricing = NextResponse.redirect(new URL("/pricing", request.url));
+      return attachRefCookie(pricing, referralCookieResponse);
+    }
+    // Redirect other unauthenticated users to sign-in
     const signInUrl = new URL("/auth/signin", request.url);
     signInUrl.searchParams.set("callbackUrl", pathname);
     const redirect = NextResponse.redirect(signInUrl);

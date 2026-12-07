@@ -12,8 +12,11 @@ export const metadata = {
 export default async function UpgradePage() {
   const session = await getServerSession(authOptions);
 
+  // Anonymous users shouldn't hit a sign-in wall before they can pay — send them
+  // straight to the public pricing page, which supports guest checkout (Stripe
+  // collects the email). This fixes every "Upgrade" CTA site-wide at once.
   if (!session) {
-    redirect("/api/auth/signin?callbackUrl=/dashboard/upgrade");
+    redirect("/pricing");
   }
 
   const user = session.user as {
