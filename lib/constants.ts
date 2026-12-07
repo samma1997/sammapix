@@ -79,6 +79,7 @@ export const ACCEPTED_EXTENSIONS = [".jpg", ".jpeg", ".png", ".webp", ".gif", ".
 //
 // Must match the folder name under `app/tools/<slug>/page.tsx`.
 export const TOOL_SLUGS = [
+  "resize-compress",
   "open-psd",
   "open-tiff",
   "open-ai",

@@ -453,6 +453,17 @@ export const TOOLS: Record<string, ToolMeta> = {
       "merge-pdfs-privately-no-upload",
     ],
   },
+  "resize-compress": {
+    id: "resize-compress",
+    name: "Resize and Compress",
+    shortDesc: "Resize + compress in one click — web-friendly size, up to 80% smaller",
+    slug: "/tools/resize-compress",
+    category: "optimize",
+    relatedTools: ["resizepack", "compress", "webp", "weblift"],
+    relatedBlogSlugs: [
+      "browser-based-image-tools-privacy-guide",
+    ],
+  },
   "open-psd": {
     id: "open-psd",
     name: "Open PSD Online",
