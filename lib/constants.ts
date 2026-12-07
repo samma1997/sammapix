@@ -97,6 +97,8 @@ export const TOOL_SLUGS = [
   "sepia-compress",
   "youtube-thumbnail",
   "pinterest-pin",
+  "whatsapp-dp",
+  "tiktok-pfp",
   "open-psd",
   "open-tiff",
   "open-ai",

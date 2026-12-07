@@ -1043,6 +1043,114 @@ export const COMBOS: Record<string, ComboDef> = {
     related: ["instagram-ready", "crop-resize", "resize-compress"],
   },
 
+  "whatsapp-dp": {
+    slug: "whatsapp-dp",
+    name: "WhatsApp DP Maker",
+    h1: "WhatsApp DP Size. One Click",
+    metaTitle: "WhatsApp DP Size Maker — Perfect Square Profile Picture Free (No Upload)",
+    metaDescription:
+      "Make a perfect WhatsApp DP (display picture) in one click — crop to a square and resize to 640×640. Drag to frame your face. Free, batch, 100% in-browser, no upload.",
+    ogDescription:
+      "Crop square + resize to 640×640 for a crisp WhatsApp DP. Drag-to-frame, free, in-browser.",
+    keywords: [
+      "whatsapp dp size",
+      "whatsapp profile picture size",
+      "whatsapp dp maker",
+      "resize image for whatsapp dp",
+      "whatsapp pp size",
+      "640x640 profile picture",
+    ],
+    lede:
+      "Get a crisp WhatsApp DP in one pass: **crop** to a perfect square (drag to frame your face), then **resize** to 640×640 — the size WhatsApp wants. No signup, no upload, everything runs in your browser.",
+    pills: ["1. Crop 1:1", "2. Resize 640px"],
+    checks: ["2 steps · 1 click", "640×640", "Drag-to-frame", "100% private, no upload"],
+    demoNodes: [
+      { label: "Crop", icon: "crop" },
+      { label: "Resize", icon: "resize" },
+    ],
+    demoSrc: "/demo/cull-japan.webp",
+    steps: [
+      { kind: "crop", config: { ratio: "1:1" } },
+      { kind: "resize", config: { maxPx: 640 } },
+    ],
+    howTo: [
+      { title: "Drop your photo", desc: "Drag in any JPG, PNG or WebP. Everything runs in your browser — nothing is uploaded." },
+      { title: "Frame and run", desc: "Drag the square crop frame over your face, then it's resized to 640×640, in one pass." },
+      { title: "Download", desc: "Download your WhatsApp DP, or a whole batch as a ZIP." },
+    ],
+    quickAnswer:
+      "A WhatsApp DP (display picture) looks best as a 640×640 square. The SammaPix WhatsApp DP Maker crops any photo to a square — drag the frame to center your face — then resizes it to 640×640 in a single pass. WhatsApp shows it as a circle, so keep your face centered. Free, batch, in your browser, nothing uploaded.",
+    howToSchemaName: "How to make a WhatsApp DP the right size",
+    howToSchemaSteps: [
+      { name: "Add your photo", text: "Drop any JPG, PNG or WebP. Everything runs in your browser." },
+      { name: "Run the combo", text: "The photo is cropped to a square, then resized to 640×640 — in one pass." },
+      { name: "Download", text: "Download the DP or a batch as a ZIP. Nothing is uploaded." },
+    ],
+    schemaDescription:
+      "Free browser-based combo that crops to a square and resizes photos to 640×640 for a WhatsApp DP. 100% in-browser, no upload.",
+    faqs: [
+      { question: "What is the best WhatsApp DP size?", answer: "640×640 pixels, a square. WhatsApp displays it as a circle, so keep the subject centered. This combo produces exactly that." },
+      { question: "Can I choose what's in frame?", answer: "Yes — drag the crop frame on your photo to center your face before it's resized." },
+      { question: "Is it free, and is my photo private?", answer: "Yes, free with no signup, and everything runs in your browser — nothing is uploaded." },
+      { question: "Can I make it round?", answer: "WhatsApp rounds it automatically. If you want a round PNG for elsewhere, use the Round Profile Picture combo." },
+    ],
+    related: ["profile-picture", "instagram-ready", "crop-resize"],
+  },
+
+  "tiktok-pfp": {
+    slug: "tiktok-pfp",
+    name: "TikTok Profile Picture Maker",
+    h1: "TikTok Profile Picture Size. One Click",
+    metaTitle: "TikTok Profile Picture Size Maker — Perfect Square PFP Free (No Upload)",
+    metaDescription:
+      "Make a crisp TikTok profile picture in one click — crop to a square and resize to 720×720. Drag to frame your face. Free, batch, 100% in-browser, no upload.",
+    ogDescription:
+      "Crop square + resize to 720×720 for a sharp TikTok PFP. Drag-to-frame, free, in-browser.",
+    keywords: [
+      "tiktok profile picture size",
+      "tiktok pfp size",
+      "tiktok profile picture maker",
+      "resize image for tiktok profile",
+      "tiktok pfp maker",
+      "square profile picture tiktok",
+    ],
+    lede:
+      "Get a sharp TikTok profile picture in one pass: **crop** to a perfect square (drag to frame your face), then **resize** to 720×720 so it stays crisp. No signup, no upload, everything runs in your browser.",
+    pills: ["1. Crop 1:1", "2. Resize 720px"],
+    checks: ["2 steps · 1 click", "720×720", "Drag-to-frame", "100% private, no upload"],
+    demoNodes: [
+      { label: "Crop", icon: "crop" },
+      { label: "Resize", icon: "resize" },
+    ],
+    demoSrc: "/demo/smartsort-animal-dog.webp",
+    steps: [
+      { kind: "crop", config: { ratio: "1:1" } },
+      { kind: "resize", config: { maxPx: 720 } },
+    ],
+    howTo: [
+      { title: "Drop your photo", desc: "Drag in any JPG, PNG or WebP. Everything runs in your browser — nothing is uploaded." },
+      { title: "Frame and run", desc: "Drag the square crop frame over your face, then it's resized to 720×720, in one pass." },
+      { title: "Download", desc: "Download your TikTok PFP, or a whole batch as a ZIP." },
+    ],
+    quickAnswer:
+      "A TikTok profile picture is shown as a circle but should be uploaded as a square — 720×720 keeps it crisp. The SammaPix TikTok Profile Picture Maker crops any photo to a square — drag the frame to center your face — then resizes it to 720×720 in a single pass. Free, batch, in your browser, nothing uploaded.",
+    howToSchemaName: "How to make a TikTok profile picture the right size",
+    howToSchemaSteps: [
+      { name: "Add your photo", text: "Drop any JPG, PNG or WebP. Everything runs in your browser." },
+      { name: "Run the combo", text: "The photo is cropped to a square, then resized to 720×720 — in one pass." },
+      { name: "Download", text: "Download the PFP or a batch as a ZIP. Nothing is uploaded." },
+    ],
+    schemaDescription:
+      "Free browser-based combo that crops to a square and resizes photos to 720×720 for a TikTok profile picture. 100% in-browser, no upload.",
+    faqs: [
+      { question: "What size is a TikTok profile picture?", answer: "Upload a square at least 200×200; 720×720 keeps it crisp. TikTok displays it as a circle, so keep your face centered. This combo makes a clean 720×720 square." },
+      { question: "Can I choose what's in frame?", answer: "Yes — drag the crop frame to center your face before it's resized." },
+      { question: "Is it free, and is my photo private?", answer: "Yes, free with no signup, and everything runs in your browser — nothing is uploaded." },
+      { question: "Can I make it round?", answer: "TikTok rounds it automatically. For a round PNG to use elsewhere, try the Round Profile Picture combo." },
+    ],
+    related: ["profile-picture", "whatsapp-dp", "instagram-ready"],
+  },
+
 };
 
 export const COMBO_SLUGS = Object.keys(COMBOS);
