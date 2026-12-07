@@ -866,6 +866,39 @@ const ALL_DASH_TOOLS: DashToolEntry[] = [
     keywords: ["open 7z", "extract 7z", "7z to zip", "open 7z mac", "7z extractor", "7z opener", "view 7z", "7z file", "7zip online", "7z extractor online"],
   },
   {
+    name: "Open PSD",
+    slug: "open-psd",
+    href: "/dashboard/tools/open-psd",
+    tagline: "View Photoshop .psd files in-browser. Export PNG/JPG, no Photoshop. Batch + ZIP.",
+    accent: "#6366F1",
+    badges: ["Free", "Privacy", "No upload"],
+    Icon: IconPdfToImage,
+    category: ["Optimize"],
+    keywords: ["open psd", "psd viewer", "view psd without photoshop", "psd to png", "psd to jpg", "open photoshop file", "psd opener"],
+  },
+  {
+    name: "Open TIFF",
+    slug: "open-tiff",
+    href: "/dashboard/tools/open-tiff",
+    tagline: "View .tif / .tiff files in-browser and convert to PNG/JPG. Browsers can't show TIFF — this can.",
+    accent: "#10B981",
+    badges: ["Free", "Privacy", "No upload"],
+    Icon: IconPdfToImage,
+    category: ["Optimize"],
+    keywords: ["open tiff", "tiff viewer", "view tiff", "open tif file", "tiff to jpg", "tiff to png", "multipage tiff"],
+  },
+  {
+    name: "Open AI File",
+    slug: "open-ai",
+    href: "/dashboard/tools/open-ai",
+    tagline: "View Illustrator .ai files in-browser and export PNG/JPG. No Illustrator needed.",
+    accent: "#F97316",
+    badges: ["Free", "Privacy", "No upload"],
+    Icon: IconPdfToImage,
+    category: ["Optimize"],
+    keywords: ["open ai file", "ai file viewer", "view ai file", "open illustrator file", "ai to png", "ai to jpg", "illustrator viewer"],
+  },
+  {
     name: "CAB File Opener",
     slug: "open-cab",
     href: "/dashboard/tools/open-cab",
@@ -1783,6 +1816,15 @@ export default function DashboardHome({ userName, userPlan }: DashboardHomeProps
     [favSlugs]
   );
 
+  // Newest tools to surface on the home (discovery, independent of history).
+  const featuredTools = useMemo(
+    () =>
+      ["color-match", "open-psd", "open-tiff", "open-ai"]
+        .map((s) => ALL_DASH_TOOLS.find((t) => t.slug === s))
+        .filter((t): t is DashToolEntry => t !== undefined),
+    []
+  );
+
   // ─── Star toggle handler (does NOT need state — event dispatches re-render) ──
   function handleToggleFav(e: React.MouseEvent, slug: string) {
     e.preventDefault();
@@ -1984,6 +2026,20 @@ export default function DashboardHome({ userName, userPlan }: DashboardHomeProps
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
             {favoriteTools.map((tool) => (
+              <ToolCardWithStar key={tool.slug} tool={tool} />
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* ── New & fresh — discovery, independent of history ── */}
+      {featuredTools.length > 0 && (
+        <section>
+          <p className="text-[10px] font-semibold uppercase tracking-widest text-[#6366F1] mb-3">
+            ✨ New &amp; Fresh — just added
+          </p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            {featuredTools.map((tool) => (
               <ToolCardWithStar key={tool.slug} tool={tool} />
             ))}
           </div>
