@@ -1,0 +1,687 @@
+import type { Metadata } from "next";
+import type { ComboStudioStep } from "@/components/tools/ComboStudio";
+import type { IconKey } from "@/components/tools/ComboFlowDemo";
+import { APP_URL } from "@/lib/constants";
+
+/**
+ * Combo landing pages — config-driven. One entry here = one public /tools/<slug>
+ * page that embeds the REAL Node Studio canvas with a preset pipeline.
+ * Adding a combo is a single object; the page file stays a 3-line shell.
+ *
+ * Keep each combo targeting a query people actually search, and distinct from
+ * the others (avoid cannibalisation). Steps use the existing 15 Studio nodes.
+ */
+
+export interface ComboFaq {
+  question: string;
+  answer: string;
+}
+
+export interface ComboDef {
+  /** URL slug + tool id. Must match app/tools/<slug>/page.tsx and TOOL_SLUGS. */
+  slug: string;
+  /** Short product name, e.g. "Resize and Compress". */
+  name: string;
+  /** H1 on the page. */
+  h1: string;
+  /** <title>. */
+  metaTitle: string;
+  /** Meta + OG description. */
+  metaDescription: string;
+  /** Shorter OG/twitter description. */
+  ogDescription: string;
+  keywords: string[];
+  /** Hero paragraph. Wrap key words in **double asterisks** to bold them. */
+  lede: string;
+  /** Step pills shown in the hero, e.g. ["1. Resize 1920px", "2. Compress 80%"]. The arrows + "Download ZIP" are added automatically. */
+  pills: string[];
+  /** Trust check items under the pills. */
+  checks: string[];
+  /** Nodes for the hero node-flow visual (label + icon key). */
+  demoNodes: { label: string; icon: IconKey }[];
+  /** Hero demo image from /public. */
+  demoSrc: string;
+  /** The real pipeline run by ComboStudio. */
+  steps: ComboStudioStep[];
+  /** HowToUse steps. */
+  howTo: { title: string; desc: string }[];
+  /** Plain-text answer block for AI/snippets. */
+  quickAnswer: string;
+  faqs: ComboFaq[];
+  /** HowTo schema name. */
+  howToSchemaName: string;
+  /** HowTo schema steps (name + text). */
+  howToSchemaSteps: { name: string; text: string }[];
+  /** softwareSchema description. */
+  schemaDescription: string;
+  /** Related tool ids (cross-link). */
+  related: string[];
+}
+
+export const COMBOS: Record<string, ComboDef> = {
+  "resize-compress": {
+    slug: "resize-compress",
+    name: "Resize and Compress",
+    h1: "Resize and Compress. One Click, Two Steps",
+    metaTitle: "Resize and Compress Images Online Free (Batch, No Upload)",
+    metaDescription:
+      "Resize and compress your images in one click — two steps, one upload. Shrink dimensions to web-friendly size and cut file weight up to 80%. Batch, free, 100% in-browser, no upload.",
+    ogDescription:
+      "Resize + compress your images in one click. Web-friendly dimensions and up to 80% smaller files. Batch, free, in-browser.",
+    keywords: [
+      "resize and compress image",
+      "resize and compress online",
+      "compress and resize image",
+      "reduce image size online",
+      "resize compress batch",
+      "shrink image dimensions and file size",
+    ],
+    lede:
+      "A combo that does both at once: **resize** your images to a web-friendly size, then **compress** them up to 80% smaller — in a single pass, in batch. No signup, no upload, everything runs in your browser.",
+    pills: ["1. Resize 1920px", "2. Compress 80%"],
+    checks: ["2 steps · 1 click", "Batch", "Up to 80% smaller", "100% private, no upload"],
+    demoNodes: [
+      { label: "Resize", icon: "resize" },
+      { label: "Compress", icon: "compress" },
+    ],
+    demoSrc: "/demo/cull-italy.webp",
+    steps: [
+      { kind: "resize", config: { maxPx: 1920 } },
+      { kind: "compress", config: { quality: 80 } },
+    ],
+    howTo: [
+      { title: "Drop your images", desc: "Drag in JPG, PNG or WebP files. Everything runs in your browser — nothing is uploaded." },
+      { title: "Run the combo", desc: "Each image is resized to a web-friendly 1920px, then compressed to 80% quality, in one pass." },
+      { title: "Download", desc: "Download each image or the whole batch as a single ZIP." },
+    ],
+    quickAnswer:
+      "To resize and compress images in one step, use SammaPix Resize and Compress — a free combo that runs both operations in a single pass. It resizes each image to a web-friendly 1920px, then compresses it to about 80% quality, cutting file size dramatically while keeping it sharp. It works in batch, runs entirely in your browser (nothing is uploaded), and needs no signup. For exact sizes or custom pipelines, use Node Studio.",
+    howToSchemaName: "How to resize and compress images online",
+    howToSchemaSteps: [
+      { name: "Add your images", text: "Drop JPG, PNG or WebP files. Everything runs in your browser." },
+      { name: "Run the combo", text: "The images are resized to a web-friendly 1920px, then compressed to 80% quality — in one pass." },
+      { name: "Download", text: "Download each image or the whole batch as a ZIP. Nothing is uploaded." },
+    ],
+    schemaDescription:
+      "Free browser-based combo tool that resizes images to a web-friendly size and compresses them in one step. 100% in-browser, no upload.",
+    faqs: [
+      { question: "What does 'resize and compress' do in one step?", answer: "It runs two operations in a single pass: first it resizes each image down to a web-friendly size (max 1920px on the longest side), then it compresses it to about 80% quality. The result is a much smaller file that still looks great — ideal for websites, email and sharing." },
+      { question: "Is it free, and are my images private?", answer: "Yes, it's free with no signup, and everything runs in your browser — your images are never uploaded to a server. For very large batches you may be prompted to grab a Day Pass or Pro." },
+      { question: "Can I choose the exact size or quality?", answer: "This combo uses a web-friendly preset (1920px, 80%). To pick exact dimensions, quality, or to build your own multi-step pipeline (crop, watermark, WebP, rename…), use Node Studio with a Pro or Day Pass." },
+      { question: "What formats can I use?", answer: "JPG, PNG and WebP images. HEIC files from iPhone are converted automatically before the combo runs." },
+    ],
+    related: ["optimize-images", "resize-webp", "strip-exif-compress"],
+  },
+
+  "optimize-images": {
+    slug: "optimize-images",
+    name: "Optimize Images for Web",
+    h1: "Optimize Images for Web. One Click, Three Steps",
+    metaTitle: "Optimize Images for Web Online Free (Resize + Compress + WebP)",
+    metaDescription:
+      "Optimize your images for the web in one click — resize to a web-friendly size, compress up to 80%, and convert to WebP. Batch, free, 100% in-browser, no upload.",
+    ogDescription:
+      "Resize, compress and convert to WebP in one click. Up to 80% smaller, web-ready. Batch, free, in-browser.",
+    keywords: [
+      "optimize images for web",
+      "image optimizer online",
+      "optimize images online free",
+      "resize compress convert webp",
+      "web image optimizer",
+      "batch image optimizer",
+    ],
+    lede:
+      "The full web-ready combo: **resize** to a web-friendly size, **compress** up to 80%, then convert to **WebP** — in a single pass, in batch. No signup, no upload, everything runs in your browser.",
+    pills: ["1. Resize 1920px", "2. Compress 80%", "3. WebP"],
+    checks: ["3 steps · 1 click", "Batch", "Smaller + WebP", "100% private, no upload"],
+    demoNodes: [
+      { label: "Resize", icon: "resize" },
+      { label: "Compress", icon: "compress" },
+      { label: "WebP", icon: "webp" },
+    ],
+    demoSrc: "/demo/cull-thailand.webp",
+    steps: [
+      { kind: "resize", config: { maxPx: 1920 } },
+      { kind: "compress", config: { quality: 80 } },
+      { kind: "webp", config: { quality: 85 } },
+    ],
+    howTo: [
+      { title: "Drop your images", desc: "Drag in JPG, PNG or WebP files. Everything runs in your browser — nothing is uploaded." },
+      { title: "Run the combo", desc: "Each image is resized to 1920px, compressed to 80%, then converted to WebP, in one pass." },
+      { title: "Download", desc: "Download each WebP or the whole batch as a single ZIP." },
+    ],
+    quickAnswer:
+      "To optimize images for the web, use SammaPix Optimize Images — a free combo that resizes to a web-friendly 1920px, compresses to about 80% quality, and converts to WebP in a single pass. WebP alone is 25-35% smaller than JPEG, so the three steps together give the biggest page-speed win. It works in batch, runs entirely in your browser (nothing is uploaded), and needs no signup.",
+    howToSchemaName: "How to optimize images for the web online",
+    howToSchemaSteps: [
+      { name: "Add your images", text: "Drop JPG, PNG or WebP files. Everything runs in your browser." },
+      { name: "Run the combo", text: "Each image is resized to a web-friendly 1920px, compressed to 80%, then converted to WebP — in one pass." },
+      { name: "Download", text: "Download each WebP or the whole batch as a ZIP. Nothing is uploaded." },
+    ],
+    schemaDescription:
+      "Free browser-based combo that resizes, compresses and converts images to WebP for the web in one step. 100% in-browser, no upload.",
+    faqs: [
+      { question: "What does 'optimize images for web' do here?", answer: "It runs three operations in a single pass: it resizes each image to a web-friendly size (max 1920px on the longest side), compresses it to about 80% quality, then converts it to WebP — the most efficient web format. The result is a dramatically lighter file that still looks sharp, ready to drop into a website." },
+      { question: "Why WebP?", answer: "WebP is typically 25-35% smaller than JPEG at the same quality and is supported by every modern browser. Combined with resizing and compression, it's the single biggest win for page-speed and Core Web Vitals." },
+      { question: "Is it free, and are my images private?", answer: "Yes, it's free with no signup, and everything runs in your browser — your images are never uploaded to a server. For very large batches you may be prompted to grab a Day Pass or Pro." },
+      { question: "Can I change the size, quality or format?", answer: "Yes — each node on the canvas has its own settings. To add more steps (crop, watermark, strip EXIF, AI rename…) or build your own pipeline, use Node Studio with a Pro or Day Pass." },
+    ],
+    related: ["resize-compress", "resize-webp", "strip-exif-compress"],
+  },
+
+  "resize-webp": {
+    slug: "resize-webp",
+    name: "Resize and Convert to WebP",
+    h1: "Resize and Convert to WebP. One Click, Two Steps",
+    metaTitle: "Resize and Convert to WebP Online Free (Batch, No Upload)",
+    metaDescription:
+      "Resize your images and convert them to WebP in one click — web-friendly dimensions and the most efficient web format. Batch, free, 100% in-browser, no upload.",
+    ogDescription:
+      "Resize + convert to WebP in one click. Web-friendly dimensions, smallest web format. Batch, free, in-browser.",
+    keywords: [
+      "resize and convert to webp",
+      "resize webp online",
+      "resize image to webp",
+      "convert to webp and resize",
+      "webp resize batch",
+      "image to webp online free",
+    ],
+    lede:
+      "A combo that does both at once: **resize** your images to a web-friendly size, then convert them to **WebP** — the smallest modern web format. Single pass, in batch. No signup, no upload, everything runs in your browser.",
+    pills: ["1. Resize 1440px", "2. WebP"],
+    checks: ["2 steps · 1 click", "Batch", "Smallest web format", "100% private, no upload"],
+    demoNodes: [
+      { label: "Resize", icon: "resize" },
+      { label: "WebP", icon: "webp" },
+    ],
+    demoSrc: "/demo/cull-france.webp",
+    steps: [
+      { kind: "resize", config: { maxPx: 1440 } },
+      { kind: "webp", config: { quality: 85 } },
+    ],
+    howTo: [
+      { title: "Drop your images", desc: "Drag in JPG, PNG or WebP files. Everything runs in your browser — nothing is uploaded." },
+      { title: "Run the combo", desc: "Each image is resized to a web-friendly 1440px, then converted to WebP, in one pass." },
+      { title: "Download", desc: "Download each WebP or the whole batch as a single ZIP." },
+    ],
+    quickAnswer:
+      "To resize and convert images to WebP, use SammaPix Resize and WebP — a free combo that resizes each image to a web-friendly 1440px, then re-encodes it as WebP in a single pass. WebP is 25-35% smaller than JPEG or PNG at the same quality. It works in batch, runs entirely in your browser (nothing is uploaded), and needs no signup.",
+    howToSchemaName: "How to resize and convert images to WebP online",
+    howToSchemaSteps: [
+      { name: "Add your images", text: "Drop JPG, PNG or WebP files. Everything runs in your browser." },
+      { name: "Run the combo", text: "Each image is resized to a web-friendly 1440px, then converted to WebP — in one pass." },
+      { name: "Download", text: "Download each WebP or the whole batch as a ZIP. Nothing is uploaded." },
+    ],
+    schemaDescription:
+      "Free browser-based combo that resizes images to a web-friendly size and converts them to WebP in one step. 100% in-browser, no upload.",
+    faqs: [
+      { question: "What does 'resize and convert to WebP' do?", answer: "It runs two operations in a single pass: first it resizes each image down to a web-friendly size (max 1440px on the longest side), then it re-encodes it as WebP. You get correctly-sized images in the smallest modern web format, ready for a website." },
+      { question: "Why convert to WebP?", answer: "WebP is typically 25-35% smaller than JPEG or PNG at the same visual quality, and every modern browser supports it. Resizing first means you're not shipping oversized images either." },
+      { question: "Is it free, and are my images private?", answer: "Yes, it's free with no signup, and everything runs in your browser — your images are never uploaded to a server. For very large batches you may be prompted to grab a Day Pass or Pro." },
+      { question: "Can I change the size or quality?", answer: "Yes — each node on the canvas has its own settings. To add more steps or build your own pipeline (crop, compress, watermark, strip EXIF…), use Node Studio with a Pro or Day Pass." },
+    ],
+    related: ["optimize-images", "resize-compress", "strip-exif-compress"],
+  },
+
+  "strip-exif-compress": {
+    slug: "strip-exif-compress",
+    name: "Strip EXIF and Compress",
+    h1: "Remove Metadata and Compress. One Click, Two Steps",
+    metaTitle: "Remove Metadata and Compress Images Online Free (No Upload)",
+    metaDescription:
+      "Strip EXIF metadata and compress your images in one click — remove GPS, camera and date data, then shrink the file up to 80%. Batch, free, 100% in-browser, no upload.",
+    ogDescription:
+      "Strip EXIF + compress in one click. Remove GPS/camera data and cut file size up to 80%. Batch, free, in-browser.",
+    keywords: [
+      "remove metadata and compress image",
+      "strip exif and compress",
+      "remove exif compress online",
+      "delete metadata compress photo",
+      "strip gps data and compress",
+      "clean metadata image online free",
+    ],
+    lede:
+      "A privacy combo that does both at once: **strip all EXIF** metadata (GPS, camera, date), then **compress** up to 80% smaller — single pass, in batch. No signup, no upload, everything runs in your browser.",
+    pills: ["1. Strip EXIF", "2. Compress 80%"],
+    checks: ["2 steps · 1 click", "Batch", "GPS + camera data removed", "100% private, no upload"],
+    demoNodes: [
+      { label: "Strip EXIF", icon: "exif" },
+      { label: "Compress", icon: "compress" },
+    ],
+    demoSrc: "/demo/cull-japan.webp",
+    steps: [
+      { kind: "exif-strip" },
+      { kind: "compress", config: { quality: 80 } },
+    ],
+    howTo: [
+      { title: "Drop your images", desc: "Drag in JPG, PNG or WebP files. Everything runs in your browser — nothing is uploaded." },
+      { title: "Run the combo", desc: "All EXIF metadata is stripped, then each image is compressed to 80%, in one pass." },
+      { title: "Download", desc: "Download each clean image or the whole batch as a single ZIP." },
+    ],
+    quickAnswer:
+      "To remove metadata and compress images, use SammaPix Strip EXIF and Compress — a free combo that strips all EXIF data (GPS, camera, date) and then compresses each image to about 80% in a single pass. Because everything runs in your browser and nothing is uploaded, it's genuinely private — the safest way to scrub location data before sharing. It works in batch and needs no signup.",
+    howToSchemaName: "How to remove metadata and compress images online",
+    howToSchemaSteps: [
+      { name: "Add your images", text: "Drop JPG, PNG or WebP files. Everything runs in your browser." },
+      { name: "Run the combo", text: "All EXIF metadata (GPS, camera, date) is stripped, then each image is compressed to 80% — in one pass." },
+      { name: "Download", text: "Download each clean image or the whole batch as a ZIP. Nothing is uploaded." },
+    ],
+    schemaDescription:
+      "Free browser-based combo that removes all EXIF metadata and compresses images in one step. 100% in-browser, no upload.",
+    faqs: [
+      { question: "What does 'remove metadata and compress' do?", answer: "It runs two operations in a single pass: first it strips all EXIF metadata — GPS location, camera model, serial number, date and time — from every image, then it compresses the file to about 80% quality. You get privacy-safe, lighter images ready to share." },
+      { question: "Which metadata gets removed?", answer: "All embedded EXIF data: GPS coordinates, camera make/model, lens, exposure settings, software, and timestamps. The visible image is untouched; only the hidden data is cleared." },
+      { question: "Is it free, and are my images private?", answer: "Yes, it's free with no signup, and everything runs in your browser — your images are never uploaded to a server, which is exactly what you want when scrubbing private metadata. For very large batches you may be prompted to grab a Day Pass or Pro." },
+      { question: "Can I add more steps?", answer: "Yes — each node on the canvas has its own settings. To add resize, WebP, watermark or your own pipeline, use Node Studio with a Pro or Day Pass." },
+    ],
+    related: ["resize-compress", "optimize-images", "resize-webp"],
+  },
+
+  // ── Batch 2 (targeted combos with real search demand) ───────────────────────
+
+  "crop-resize": {
+    slug: "crop-resize",
+    name: "Crop and Resize",
+    h1: "Crop and Resize. One Click, Two Steps",
+    metaTitle: "Crop and Resize Images Online Free (Batch, No Upload)",
+    metaDescription:
+      "Crop your images to a clean aspect ratio and resize them in one click — square, 4:5, 16:9 and more, then scale to the size you need. Batch, free, 100% in-browser, no upload.",
+    ogDescription:
+      "Crop to a ratio + resize in one click. Square, 4:5, 16:9. Batch, free, in-browser.",
+    keywords: [
+      "crop and resize image",
+      "crop and resize online",
+      "resize and crop image",
+      "crop resize batch",
+      "crop image to size online",
+      "crop and scale image free",
+    ],
+    lede:
+      "A combo that does both at once: **crop** every image to a clean aspect ratio (square by default), then **resize** it to the size you need — single pass, in batch. No signup, no upload, everything runs in your browser.",
+    pills: ["1. Crop 1:1", "2. Resize 1080px"],
+    checks: ["2 steps · 1 click", "Batch", "Clean aspect ratio", "100% private, no upload"],
+    demoNodes: [
+      { label: "Crop", icon: "crop" },
+      { label: "Resize", icon: "resize" },
+    ],
+    demoSrc: "/demo/geosort-italy.webp",
+    steps: [
+      { kind: "crop", config: { ratio: "1:1" } },
+      { kind: "resize", config: { maxPx: 1080 } },
+    ],
+    howTo: [
+      { title: "Drop your images", desc: "Drag in JPG, PNG or WebP files. Everything runs in your browser — nothing is uploaded." },
+      { title: "Run the combo", desc: "Each image is center-cropped to a 1:1 square, then resized to 1080px, in one pass." },
+      { title: "Download", desc: "Download each image or the whole batch as a single ZIP." },
+    ],
+    quickAnswer:
+      "To crop and resize images in one step, use SammaPix Crop and Resize — a free combo that center-crops each image to a clean aspect ratio (1:1 by default, or 4:5, 16:9, 4:3, 3:2) then resizes it to your target size, all in a single pass. It works in batch, runs entirely in your browser (nothing is uploaded), and needs no signup. Change the ratio or size directly on the canvas.",
+    howToSchemaName: "How to crop and resize images online",
+    howToSchemaSteps: [
+      { name: "Add your images", text: "Drop JPG, PNG or WebP files. Everything runs in your browser." },
+      { name: "Run the combo", text: "Each image is center-cropped to a 1:1 square, then resized to 1080px — in one pass." },
+      { name: "Download", text: "Download each image or the whole batch as a ZIP. Nothing is uploaded." },
+    ],
+    schemaDescription:
+      "Free browser-based combo that crops images to an aspect ratio and resizes them in one step. 100% in-browser, no upload.",
+    faqs: [
+      { question: "What does 'crop and resize' do in one step?", answer: "It center-crops each image to a chosen aspect ratio (1:1 by default), then resizes it to a target size — in a single pass. You get consistently-shaped, correctly-sized images, ideal for grids, thumbnails and social feeds." },
+      { question: "Which ratios can I use?", answer: "1:1 (square), 4:5, 16:9, 4:3, 3:2, or keep the original. Pick it right on the crop node; the resize node sets the final size." },
+      { question: "Is it free, and are my images private?", answer: "Yes, it's free with no signup, and everything runs in your browser — your images are never uploaded to a server. For very large batches you may be prompted to grab a Day Pass or Pro." },
+      { question: "Can I build a longer pipeline?", answer: "Yes — add compress, WebP, watermark or your own steps on the canvas, or open Node Studio for a full custom pipeline with a Pro or Day Pass." },
+    ],
+    related: ["resize-compress", "crop-webp", "instagram-ready"],
+  },
+
+  "crop-webp": {
+    slug: "crop-webp",
+    name: "Crop and Convert to WebP",
+    h1: "Crop and Convert to WebP. One Click, Two Steps",
+    metaTitle: "Crop and Convert to WebP Online Free (Batch, No Upload)",
+    metaDescription:
+      "Crop your images to a clean ratio and convert them to WebP in one click — square, 4:5, 16:9, then the smallest modern web format. Batch, free, 100% in-browser, no upload.",
+    ogDescription:
+      "Crop to a ratio + convert to WebP in one click. Batch, free, in-browser.",
+    keywords: [
+      "crop and convert to webp",
+      "crop image to webp",
+      "crop webp online",
+      "crop and webp batch",
+      "square crop webp",
+      "crop to ratio webp free",
+    ],
+    lede:
+      "A combo that does both at once: **crop** every image to a clean aspect ratio, then convert it to **WebP** — the smallest modern web format. Single pass, in batch. No signup, no upload, everything runs in your browser.",
+    pills: ["1. Crop 1:1", "2. WebP"],
+    checks: ["2 steps · 1 click", "Batch", "Clean ratio + WebP", "100% private, no upload"],
+    demoNodes: [
+      { label: "Crop", icon: "crop" },
+      { label: "WebP", icon: "webp" },
+    ],
+    demoSrc: "/demo/geosort-japan.webp",
+    steps: [
+      { kind: "crop", config: { ratio: "1:1" } },
+      { kind: "webp", config: { quality: 85 } },
+    ],
+    howTo: [
+      { title: "Drop your images", desc: "Drag in JPG, PNG or WebP files. Everything runs in your browser — nothing is uploaded." },
+      { title: "Run the combo", desc: "Each image is center-cropped to a 1:1 square, then converted to WebP, in one pass." },
+      { title: "Download", desc: "Download each WebP or the whole batch as a single ZIP." },
+    ],
+    quickAnswer:
+      "To crop and convert images to WebP, use SammaPix Crop and WebP — a free combo that center-crops each image to a clean aspect ratio (1:1 by default) then re-encodes it as WebP in a single pass. WebP is 25-35% smaller than JPEG or PNG. It works in batch, runs entirely in your browser (nothing is uploaded), and needs no signup.",
+    howToSchemaName: "How to crop and convert images to WebP online",
+    howToSchemaSteps: [
+      { name: "Add your images", text: "Drop JPG, PNG or WebP files. Everything runs in your browser." },
+      { name: "Run the combo", text: "Each image is center-cropped to a 1:1 square, then converted to WebP — in one pass." },
+      { name: "Download", text: "Download each WebP or the whole batch as a ZIP. Nothing is uploaded." },
+    ],
+    schemaDescription:
+      "Free browser-based combo that crops images to an aspect ratio and converts them to WebP in one step. 100% in-browser, no upload.",
+    faqs: [
+      { question: "What does 'crop and convert to WebP' do?", answer: "It center-crops each image to a chosen aspect ratio (1:1 by default), then re-encodes it as WebP — in a single pass. You get consistently-shaped images in the smallest modern web format." },
+      { question: "Which ratios can I use?", answer: "1:1 (square), 4:5, 16:9, 4:3, 3:2, or keep the original. Choose it on the crop node." },
+      { question: "Is it free, and are my images private?", answer: "Yes, it's free with no signup, and everything runs in your browser — your images are never uploaded to a server. For very large batches you may be prompted to grab a Day Pass or Pro." },
+      { question: "Can I add resize or compression?", answer: "Yes — add more steps on the canvas, or open Node Studio for a full custom pipeline with a Pro or Day Pass." },
+    ],
+    related: ["crop-resize", "resize-webp", "optimize-images"],
+  },
+
+  "compress-webp": {
+    slug: "compress-webp",
+    name: "Compress and Convert to WebP",
+    h1: "Compress and Convert to WebP. One Click, Two Steps",
+    metaTitle: "Compress and Convert to WebP Online Free (Batch, No Upload)",
+    metaDescription:
+      "Compress your images and convert them to WebP in one click — cut quality weight, then switch to the smallest modern format. Batch, free, 100% in-browser, no upload.",
+    ogDescription:
+      "Compress + convert to WebP in one click. Smallest files. Batch, free, in-browser.",
+    keywords: [
+      "compress and convert to webp",
+      "compress to webp online",
+      "webp compressor",
+      "compress webp image",
+      "reduce webp size",
+      "compress image to webp free",
+    ],
+    lede:
+      "A combo for the lightest possible files: **compress** each image, then convert it to **WebP** — the smallest modern web format. Single pass, in batch. No signup, no upload, everything runs in your browser.",
+    pills: ["1. Compress 80%", "2. WebP"],
+    checks: ["2 steps · 1 click", "Batch", "Smallest files", "100% private, no upload"],
+    demoNodes: [
+      { label: "Compress", icon: "compress" },
+      { label: "WebP", icon: "webp" },
+    ],
+    demoSrc: "/demo/geosort-france.webp",
+    steps: [
+      { kind: "compress", config: { quality: 80 } },
+      { kind: "webp", config: { quality: 82 } },
+    ],
+    howTo: [
+      { title: "Drop your images", desc: "Drag in JPG, PNG or WebP files. Everything runs in your browser — nothing is uploaded." },
+      { title: "Run the combo", desc: "Each image is compressed to 80%, then converted to WebP, in one pass." },
+      { title: "Download", desc: "Download each WebP or the whole batch as a single ZIP." },
+    ],
+    quickAnswer:
+      "To compress images and convert them to WebP, use SammaPix Compress and WebP — a free combo that compresses each image then re-encodes it as WebP in a single pass, giving you the lightest possible files. WebP is 25-35% smaller than JPEG at the same quality. It works in batch, runs entirely in your browser (nothing is uploaded), and needs no signup.",
+    howToSchemaName: "How to compress and convert images to WebP online",
+    howToSchemaSteps: [
+      { name: "Add your images", text: "Drop JPG, PNG or WebP files. Everything runs in your browser." },
+      { name: "Run the combo", text: "Each image is compressed to 80%, then converted to WebP — in one pass." },
+      { name: "Download", text: "Download each WebP or the whole batch as a ZIP. Nothing is uploaded." },
+    ],
+    schemaDescription:
+      "Free browser-based combo that compresses images and converts them to WebP in one step. 100% in-browser, no upload.",
+    faqs: [
+      { question: "What does 'compress and convert to WebP' do?", answer: "It compresses each image, then re-encodes it as WebP — in a single pass. Combining compression with WebP gives you the smallest possible files while keeping the image sharp." },
+      { question: "Is WebP smaller than JPEG?", answer: "Yes — typically 25-35% smaller at the same visual quality, and supported by every modern browser. Compressing first squeezes out even more weight." },
+      { question: "Is it free, and are my images private?", answer: "Yes, it's free with no signup, and everything runs in your browser — your images are never uploaded to a server. For very large batches you may be prompted to grab a Day Pass or Pro." },
+      { question: "Can I resize too?", answer: "Yes — add a resize step on the canvas, or use the Optimize Images combo (resize + compress + WebP) for the full web-ready pipeline." },
+    ],
+    related: ["optimize-images", "resize-webp", "resize-compress"],
+  },
+
+  "convert-compress": {
+    slug: "convert-compress",
+    name: "Convert and Compress",
+    h1: "Convert and Compress. One Click, Two Steps",
+    metaTitle: "Convert and Compress Images Online Free (JPG/PNG/WebP, No Upload)",
+    metaDescription:
+      "Convert your images to JPG, PNG or WebP and compress them in one click — change format, then cut file weight up to 80%. Batch, free, 100% in-browser, no upload.",
+    ogDescription:
+      "Convert format + compress in one click. JPG, PNG, WebP. Batch, free, in-browser.",
+    keywords: [
+      "convert and compress image",
+      "convert to jpg and compress",
+      "png to jpg and compress",
+      "convert compress online",
+      "change format and reduce size",
+      "convert image and compress free",
+    ],
+    lede:
+      "A combo that does both at once: **convert** your images to JPG, PNG or WebP, then **compress** them up to 80% smaller — single pass, in batch. No signup, no upload, everything runs in your browser.",
+    pills: ["1. Convert JPG", "2. Compress 80%"],
+    checks: ["2 steps · 1 click", "Batch", "Change format + shrink", "100% private, no upload"],
+    demoNodes: [
+      { label: "Convert", icon: "convert" },
+      { label: "Compress", icon: "compress" },
+    ],
+    demoSrc: "/demo/geosort-thailand.webp",
+    steps: [
+      { kind: "convert", config: { format: "jpg" } },
+      { kind: "compress", config: { quality: 80 } },
+    ],
+    howTo: [
+      { title: "Drop your images", desc: "Drag in JPG, PNG, WebP or HEIC files. Everything runs in your browser — nothing is uploaded." },
+      { title: "Run the combo", desc: "Each image is converted to JPG, then compressed to 80%, in one pass." },
+      { title: "Download", desc: "Download each image or the whole batch as a single ZIP." },
+    ],
+    quickAnswer:
+      "To convert and compress images in one step, use SammaPix Convert and Compress — a free combo that re-encodes each image to JPG, PNG or WebP then compresses it to about 80% in a single pass. Useful for turning PNG or HEIC into lighter JPGs. It works in batch, runs entirely in your browser (nothing is uploaded), and needs no signup. Pick the target format on the convert node.",
+    howToSchemaName: "How to convert and compress images online",
+    howToSchemaSteps: [
+      { name: "Add your images", text: "Drop JPG, PNG, WebP or HEIC files. Everything runs in your browser." },
+      { name: "Run the combo", text: "Each image is converted to JPG, then compressed to 80% — in one pass." },
+      { name: "Download", text: "Download each image or the whole batch as a ZIP. Nothing is uploaded." },
+    ],
+    schemaDescription:
+      "Free browser-based combo that converts images to JPG, PNG or WebP and compresses them in one step. 100% in-browser, no upload.",
+    faqs: [
+      { question: "What does 'convert and compress' do?", answer: "It re-encodes each image to a chosen format (JPG by default, or PNG / WebP), then compresses it to about 80% — in a single pass. It's the quickest way to turn heavy PNGs or iPhone HEICs into light, shareable JPGs." },
+      { question: "Which formats can I target?", answer: "JPG, PNG or WebP. Choose on the convert node. JPG flattens transparency onto white." },
+      { question: "Is it free, and are my images private?", answer: "Yes, it's free with no signup, and everything runs in your browser — your images are never uploaded to a server. For very large batches you may be prompted to grab a Day Pass or Pro." },
+      { question: "Can I resize as well?", answer: "Yes — add a resize step on the canvas, or open Node Studio for a full custom pipeline with a Pro or Day Pass." },
+    ],
+    related: ["resize-compress", "compress-webp", "optimize-images"],
+  },
+
+  "watermark-resize": {
+    slug: "watermark-resize",
+    name: "Watermark and Resize",
+    h1: "Watermark and Resize. One Click, Two Steps",
+    metaTitle: "Add Watermark and Resize Images Online Free (Batch, No Upload)",
+    metaDescription:
+      "Add a text watermark and resize your images in one click — protect your photos, then scale them for the web. Batch, free, 100% in-browser, no upload.",
+    ogDescription:
+      "Add watermark + resize in one click. Protect and scale your photos. Batch, free, in-browser.",
+    keywords: [
+      "add watermark and resize",
+      "watermark and resize image",
+      "batch watermark resize",
+      "watermark photos online",
+      "add text watermark resize",
+      "watermark resize free",
+    ],
+    lede:
+      "A combo for photographers: **add a text watermark** to every image, then **resize** it for the web — single pass, in batch. No signup, no upload, everything runs in your browser.",
+    pills: ["1. Watermark", "2. Resize 1920px"],
+    checks: ["2 steps · 1 click", "Batch", "Protect + scale", "100% private, no upload"],
+    demoNodes: [
+      { label: "Watermark", icon: "watermark" },
+      { label: "Resize", icon: "resize" },
+    ],
+    demoSrc: "/demo/smartsort-food-italian.webp",
+    steps: [
+      { kind: "watermark", config: { text: "SammaPix", position: "bottom-right", opacity: 60 } },
+      { kind: "resize", config: { maxPx: 1920 } },
+    ],
+    howTo: [
+      { title: "Drop your images", desc: "Drag in JPG, PNG or WebP files. Everything runs in your browser — nothing is uploaded." },
+      { title: "Run the combo", desc: "A text watermark is added to each image, then it's resized to 1920px, in one pass." },
+      { title: "Download", desc: "Download each image or the whole batch as a single ZIP." },
+    ],
+    quickAnswer:
+      "To add a watermark and resize images in one step, use SammaPix Watermark and Resize — a free combo that overlays a text watermark on every image then resizes it for the web, in a single pass. Set your own watermark text, position and opacity on the node. It works in batch, runs entirely in your browser (nothing is uploaded), and needs no signup.",
+    howToSchemaName: "How to add a watermark and resize images online",
+    howToSchemaSteps: [
+      { name: "Add your images", text: "Drop JPG, PNG or WebP files. Everything runs in your browser." },
+      { name: "Run the combo", text: "A text watermark is added to each image, then it's resized to 1920px — in one pass." },
+      { name: "Download", text: "Download each image or the whole batch as a ZIP. Nothing is uploaded." },
+    ],
+    schemaDescription:
+      "Free browser-based combo that adds a text watermark and resizes images in one step. 100% in-browser, no upload.",
+    faqs: [
+      { question: "What does 'watermark and resize' do?", answer: "It overlays a text watermark on each image, then resizes it to a web-friendly size — in a single pass. Ideal for photographers sharing proofs or protecting images before posting." },
+      { question: "Can I change the watermark text and position?", answer: "Yes — set your own text, position (top-left, center, bottom-right) and opacity directly on the watermark node." },
+      { question: "Is it free, and are my images private?", answer: "Yes, it's free with no signup, and everything runs in your browser — your images are never uploaded to a server. For very large batches you may be prompted to grab a Day Pass or Pro." },
+      { question: "Can I add compression or WebP?", answer: "Yes — add more steps on the canvas, or open Node Studio for a full custom pipeline with a Pro or Day Pass." },
+    ],
+    related: ["resize-compress", "optimize-images", "crop-resize"],
+  },
+
+  "instagram-ready": {
+    slug: "instagram-ready",
+    name: "Resize Image for Instagram",
+    h1: "Resize for Instagram. One Click, Three Steps",
+    metaTitle: "Resize Image for Instagram Online Free (Square, Batch, No Upload)",
+    metaDescription:
+      "Get your photos Instagram-ready in one click — crop to a square, resize to 1080px, and compress. Perfect feed size, batch, free, 100% in-browser, no upload.",
+    ogDescription:
+      "Crop square + resize 1080 + compress in one click. Instagram-ready. Batch, free, in-browser.",
+    keywords: [
+      "resize image for instagram",
+      "instagram photo size",
+      "crop image for instagram",
+      "instagram square resize",
+      "resize photo instagram 1080",
+      "instagram image resizer free",
+    ],
+    lede:
+      "Get your photos Instagram-ready in one pass: **crop** to a perfect square, **resize** to 1080px, then **compress** for a fast upload — in batch. No signup, no upload, everything runs in your browser.",
+    pills: ["1. Crop 1:1", "2. Resize 1080px", "3. Compress 80%"],
+    checks: ["3 steps · 1 click", "Batch", "Perfect feed size", "100% private, no upload"],
+    demoNodes: [
+      { label: "Crop", icon: "crop" },
+      { label: "Resize", icon: "resize" },
+      { label: "Compress", icon: "compress" },
+    ],
+    demoSrc: "/demo/smartsort-animal-dog.webp",
+    steps: [
+      { kind: "crop", config: { ratio: "1:1" } },
+      { kind: "resize", config: { maxPx: 1080 } },
+      { kind: "compress", config: { quality: 80 } },
+    ],
+    howTo: [
+      { title: "Drop your photos", desc: "Drag in JPG, PNG or WebP files. Everything runs in your browser — nothing is uploaded." },
+      { title: "Run the combo", desc: "Each photo is cropped to a 1:1 square, resized to 1080px, then compressed, in one pass." },
+      { title: "Download", desc: "Download each image or the whole batch as a single ZIP, ready to post." },
+    ],
+    quickAnswer:
+      "To resize a photo for Instagram, use SammaPix Resize for Instagram — a free combo that crops each photo to a perfect 1:1 square, resizes it to Instagram's 1080px feed size, then compresses it for a fast upload, all in a single pass. Prefer a portrait post? Switch the crop node to 4:5. It works in batch, runs entirely in your browser (nothing is uploaded), and needs no signup.",
+    howToSchemaName: "How to resize a photo for Instagram online",
+    howToSchemaSteps: [
+      { name: "Add your photos", text: "Drop JPG, PNG or WebP files. Everything runs in your browser." },
+      { name: "Run the combo", text: "Each photo is cropped to a 1:1 square, resized to 1080px, then compressed — in one pass." },
+      { name: "Download", text: "Download each image or the whole batch as a ZIP, ready to post. Nothing is uploaded." },
+    ],
+    schemaDescription:
+      "Free browser-based combo that crops photos to a square, resizes them to 1080px and compresses them for Instagram in one step. 100% in-browser, no upload.",
+    faqs: [
+      { question: "What size does this make for Instagram?", answer: "It crops to a 1:1 square and resizes to 1080px on the longest side — Instagram's recommended feed resolution — then compresses for a quick upload. For a portrait post switch the crop node to 4:5." },
+      { question: "Can I do portrait (4:5) instead of square?", answer: "Yes — change the crop node ratio to 4:5. The resize and compress steps stay the same." },
+      { question: "Is it free, and are my photos private?", answer: "Yes, it's free with no signup, and everything runs in your browser — your photos are never uploaded to a server. For very large batches you may be prompted to grab a Day Pass or Pro." },
+      { question: "Can I add a watermark?", answer: "Yes — add a watermark step on the canvas, or open Node Studio for a full custom pipeline with a Pro or Day Pass." },
+    ],
+    related: ["crop-resize", "resize-compress", "watermark-resize"],
+  },
+
+  "grayscale-compress": {
+    slug: "grayscale-compress",
+    name: "Black & White and Compress",
+    h1: "Black & White and Compress. One Click, Two Steps",
+    metaTitle: "Convert to Black and White and Compress Online Free (No Upload)",
+    metaDescription:
+      "Turn your images black and white and compress them in one click — a clean grayscale look, then a lighter file. Batch, free, 100% in-browser, no upload.",
+    ogDescription:
+      "Grayscale + compress in one click. Clean black & white, lighter files. Batch, free, in-browser.",
+    keywords: [
+      "convert to black and white and compress",
+      "grayscale and compress image",
+      "black and white image online",
+      "make image grayscale and smaller",
+      "batch grayscale compress",
+      "black white photo converter free",
+    ],
+    lede:
+      "A combo that does both at once: convert every image to **black & white** (grayscale), then **compress** it to a lighter file — single pass, in batch. No signup, no upload, everything runs in your browser.",
+    pills: ["1. Grayscale", "2. Compress 80%"],
+    checks: ["2 steps · 1 click", "Batch", "Clean B&W + lighter", "100% private, no upload"],
+    demoNodes: [
+      { label: "Grayscale", icon: "filter" },
+      { label: "Compress", icon: "compress" },
+    ],
+    demoSrc: "/demo/cull-france.webp",
+    steps: [
+      { kind: "filter", config: { preset: "grayscale" } },
+      { kind: "compress", config: { quality: 80 } },
+    ],
+    howTo: [
+      { title: "Drop your images", desc: "Drag in JPG, PNG or WebP files. Everything runs in your browser — nothing is uploaded." },
+      { title: "Run the combo", desc: "Each image is converted to grayscale, then compressed to 80%, in one pass." },
+      { title: "Download", desc: "Download each image or the whole batch as a single ZIP." },
+    ],
+    quickAnswer:
+      "To convert images to black and white and compress them, use SammaPix Black & White and Compress — a free combo that applies a clean grayscale filter then compresses each image to about 80%, in a single pass. Prefer a warm tone? Switch the filter node to sepia. It works in batch, runs entirely in your browser (nothing is uploaded), and needs no signup.",
+    howToSchemaName: "How to convert images to black and white and compress online",
+    howToSchemaSteps: [
+      { name: "Add your images", text: "Drop JPG, PNG or WebP files. Everything runs in your browser." },
+      { name: "Run the combo", text: "Each image is converted to grayscale, then compressed to 80% — in one pass." },
+      { name: "Download", text: "Download each image or the whole batch as a ZIP. Nothing is uploaded." },
+    ],
+    schemaDescription:
+      "Free browser-based combo that converts images to black and white and compresses them in one step. 100% in-browser, no upload.",
+    faqs: [
+      { question: "What does this combo do?", answer: "It applies a grayscale (black & white) filter to each image, then compresses it to about 80% — in a single pass. You get a clean monochrome look in a lighter file." },
+      { question: "Can I do sepia instead?", answer: "Yes — switch the filter node preset to sepia (or invert) right on the canvas." },
+      { question: "Is it free, and are my images private?", answer: "Yes, it's free with no signup, and everything runs in your browser — your images are never uploaded to a server. For very large batches you may be prompted to grab a Day Pass or Pro." },
+      { question: "Can I resize or convert too?", answer: "Yes — add more steps on the canvas, or open Node Studio for a full custom pipeline with a Pro or Day Pass." },
+    ],
+    related: ["resize-compress", "convert-compress", "optimize-images"],
+  },
+};
+
+export const COMBO_SLUGS = Object.keys(COMBOS);
+
+/** Build Next.js Metadata for a combo page from its config. */
+export function buildComboMetadata(def: ComboDef): Metadata {
+  const url = `${APP_URL}/tools/${def.slug}`;
+  return {
+    title: def.metaTitle,
+    description: def.metaDescription,
+    keywords: def.keywords,
+    alternates: { canonical: url },
+    openGraph: {
+      title: def.metaTitle,
+      description: def.ogDescription,
+      url,
+      siteName: "SammaPix",
+      type: "website",
+      images: [{ url: "/og-image.png", width: 1200, height: 630, alt: `SammaPix ${def.name}` }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: def.metaTitle,
+      description: def.ogDescription,
+    },
+  };
+}

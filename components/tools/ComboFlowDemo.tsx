@@ -1,7 +1,11 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowRight, Image as ImageIcon, Scaling, Minimize2, Download, Plus, Lock, FileImage, ShieldOff, Sparkles } from "lucide-react";
+import {
+  ArrowRight, Image as ImageIcon, Scaling, Minimize2, Download, Plus, Lock,
+  FileImage, ShieldOff, Sparkles, Crop, Type, RefreshCw, Contrast, Circle,
+  Square, RotateCw, FlipHorizontal2, SlidersHorizontal, Frame,
+} from "lucide-react";
 
 /**
  * ComboFlowDemo — a small Node-Studio-style visual of a combo pipeline for the
@@ -13,7 +17,10 @@ import { ArrowRight, Image as ImageIcon, Scaling, Minimize2, Download, Plus, Loc
  * page can configure the nodes without crossing the server→client boundary.
  */
 
-type IconKey = "resize" | "compress" | "webp" | "exif" | "rename";
+export type IconKey =
+  | "resize" | "compress" | "webp" | "exif" | "rename"
+  | "crop" | "watermark" | "convert" | "filter" | "round"
+  | "background" | "rotate" | "flip" | "adjust" | "border";
 
 const NODE_ICONS: Record<IconKey, typeof Scaling> = {
   resize: Scaling,
@@ -21,6 +28,16 @@ const NODE_ICONS: Record<IconKey, typeof Scaling> = {
   webp: FileImage,
   exif: ShieldOff,
   rename: Sparkles,
+  crop: Crop,
+  watermark: Type,
+  convert: RefreshCw,
+  filter: Contrast,
+  round: Circle,
+  background: Square,
+  rotate: RotateCw,
+  flip: FlipHorizontal2,
+  adjust: SlidersHorizontal,
+  border: Frame,
 };
 
 interface Node {
