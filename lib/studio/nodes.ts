@@ -125,7 +125,7 @@ export const NODE_SPECS: Record<NodeKind, NodeSpec> = {
     description: "Center-crop images to a common aspect ratio.",
     inputs: ["image"],
     outputs: ["image"],
-    defaultConfig: { ratio: "1:1" },
+    defaultConfig: { ratio: "1:1", anchor: "center" },
     accent: "#EC4899",
   },
   border: {
@@ -353,9 +353,14 @@ function flipBlob(blob: Blob, direction: "horizontal" | "vertical"): Promise<Blo
 
 // ── Canvas crop helper ─────────────────────────────────────────────────────────
 
-type CropRatio = "1:1" | "4:5" | "16:9" | "4:3" | "3:2" | "original";
+type CropRatio =
+  | "1:1" | "4:5" | "16:9" | "9:16" | "4:3" | "3:4" | "3:2" | "2:3" | "original";
+type CropAnchor = "center" | "top" | "bottom" | "left" | "right";
 
-function cropBlob(blob: Blob, ratio: CropRatio): Promise<Blob> {
+const CROP_RATIOS: CropRatio[] = ["1:1", "4:5", "9:16", "16:9", "3:4", "4:3", "2:3", "3:2", "original"];
+const CROP_ANCHORS: CropAnchor[] = ["center", "top", "bottom", "left", "right"];
+
+function cropBlob(blob: Blob, ratio: CropRatio, anchor: CropAnchor = "center"): Promise<Blob> {
   return (async () => {
     if (ratio === "original") return blob;
 
@@ -369,13 +374,17 @@ function cropBlob(blob: Blob, ratio: CropRatio): Promise<Blob> {
 
     let sx = 0, sy = 0, sw = iw, sh = ih;
     if (sourceRatio > targetRatio) {
-      // wider than target: crop sides
+      // wider than target: crop width → horizontal anchor matters
       sw = Math.round(ih * targetRatio);
-      sx = Math.round((iw - sw) / 2);
+      if (anchor === "left") sx = 0;
+      else if (anchor === "right") sx = iw - sw;
+      else sx = Math.round((iw - sw) / 2); // center / top / bottom → horizontally centered
     } else {
-      // taller than target: crop top/bottom
+      // taller than target: crop height → vertical anchor matters
       sh = Math.round(iw / targetRatio);
-      sy = Math.round((ih - sh) / 2);
+      if (anchor === "top") sy = 0;
+      else if (anchor === "bottom") sy = ih - sh;
+      else sy = Math.round((ih - sh) / 2); // center / left / right → vertically centered
     }
 
     const canvas = document.createElement("canvas");
@@ -688,13 +697,12 @@ export async function runNode(
 
       case "crop": {
         const ratio = (
-          ["1:1", "4:5", "16:9", "4:3", "3:2", "original"].includes(
-            config.ratio as string
-          )
-            ? config.ratio
-            : "1:1"
+          CROP_RATIOS.includes(config.ratio as CropRatio) ? config.ratio : "1:1"
         ) as CropRatio;
-        const blob = await cropBlob(img.blob, ratio);
+        const anchor = (
+          CROP_ANCHORS.includes(config.anchor as CropAnchor) ? config.anchor : "center"
+        ) as CropAnchor;
+        const blob = await cropBlob(img.blob, ratio, anchor);
         return { blob, name: img.name, originalSize: img.originalSize };
       }
 

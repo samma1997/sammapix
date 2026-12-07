@@ -294,7 +294,15 @@ function CropConfig({
   onChange: (patch: Record<string, unknown>) => void;
 }) {
   const current = typeof config.ratio === "string" ? config.ratio : "1:1";
-  const options = ["1:1", "4:5", "16:9", "4:3", "3:2", "original"];
+  const options = ["1:1", "4:5", "9:16", "16:9", "3:4", "4:3", "2:3", "3:2", "original"];
+  const anchor = typeof config.anchor === "string" ? config.anchor : "center";
+  const anchorOptions: { value: string; label: string }[] = [
+    { value: "center", label: "Center" },
+    { value: "top", label: "Top" },
+    { value: "bottom", label: "Bottom" },
+    { value: "left", label: "Left" },
+    { value: "right", label: "Right" },
+  ];
   return (
     <div className="space-y-2">
       <p className="text-[10px] font-medium text-[#737373] dark:text-[#A3A3A3] uppercase tracking-wide">
@@ -307,6 +315,20 @@ function CropConfig({
           </PillBtn>
         ))}
       </div>
+      {current !== "original" && (
+        <>
+          <p className="text-[10px] font-medium text-[#737373] dark:text-[#A3A3A3] uppercase tracking-wide pt-1">
+            Crop from
+          </p>
+          <div className="flex flex-wrap gap-1.5">
+            {anchorOptions.map((a) => (
+              <PillBtn key={a.value} active={anchor === a.value} onClick={() => onChange({ anchor: a.value })}>
+                {a.label}
+              </PillBtn>
+            ))}
+          </div>
+        </>
+      )}
     </div>
   );
 }
