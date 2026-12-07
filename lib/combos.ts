@@ -1475,6 +1475,102 @@ export const COMBOS: Record<string, ComboDef> = {
     related: ["linkedin-profile-picture", "x-header", "youtube-banner"],
   },
 
+  "pixelate-image": {
+    slug: "pixelate-image",
+    name: "Pixelate Image",
+    h1: "Pixelate an Image. One Click",
+    metaTitle: "Pixelate an Image Online Free (Censor, Batch, No Upload)",
+    metaDescription:
+      "Pixelate any image in one click — block out faces, plates or sensitive info, or get a retro pixel look. Adjustable block size. Batch, free, 100% in-browser, no upload.",
+    ogDescription:
+      "Pixelate images to censor or stylize. Adjustable blocks, batch, free, in-browser.",
+    keywords: [
+      "pixelate image online",
+      "pixelate photo",
+      "pixelate image free",
+      "censor image online",
+      "pixelate picture",
+      "blur out faces pixelate",
+    ],
+    lede:
+      "**Pixelate** any image into blocks in one pass — great to **censor** faces, plates or sensitive info, or for a retro pixel look. Set the block size on the node. No signup, no upload, everything runs in your browser.",
+    pills: ["1. Pixelate"],
+    checks: ["1 click", "Adjustable blocks", "Batch", "100% private, no upload"],
+    demoNodes: [{ label: "Pixelate", icon: "pixelate" }],
+    demoSrc: "/demo/cull-japan.webp",
+    steps: [{ kind: "pixelate", config: { size: 16 } }],
+    howTo: [
+      { title: "Drop your images", desc: "Drag in JPG, PNG or WebP files. Everything runs in your browser — nothing is uploaded." },
+      { title: "Set blocks and run", desc: "Choose the block size, and each image is pixelated in one pass." },
+      { title: "Download", desc: "Download each image or the whole batch as a single ZIP." },
+    ],
+    quickAnswer:
+      "To pixelate an image, use SammaPix Pixelate Image — a free tool that turns any photo into adjustable blocks in one pass. It's ideal for censoring faces, licence plates or sensitive details before sharing, or for a retro pixel-art look. It works in batch, runs entirely in your browser (nothing is uploaded), and needs no signup.",
+    howToSchemaName: "How to pixelate an image online",
+    howToSchemaSteps: [
+      { name: "Add your images", text: "Drop JPG, PNG or WebP files. Everything runs in your browser." },
+      { name: "Run", text: "Choose the block size; each image is pixelated into blocks." },
+      { name: "Download", text: "Download each image or the whole batch as a ZIP. Nothing is uploaded." },
+    ],
+    schemaDescription:
+      "Free browser-based tool that pixelates images into adjustable blocks to censor or stylize. 100% in-browser, no upload.",
+    faqs: [
+      { question: "How do I pixelate an image?", answer: "Drop it here, set the block size on the Pixelate node, and download. Bigger blocks = stronger censoring. It runs in your browser, so nothing is uploaded." },
+      { question: "Can I pixelate just a face?", answer: "This tool pixelates the whole image. For a retro look or a fully censored image it's perfect; to pixelate only a region, crop that part first or use a region-based editor." },
+      { question: "Is it free and private?", answer: "Yes — free, no signup, and the image never leaves your device." },
+      { question: "Can I compress it too?", answer: "Yes — add a Compress node on the canvas, or open Node Studio for a full custom pipeline." },
+    ],
+    related: ["blur-image", "strip-exif-compress", "crop-resize"],
+  },
+
+  "blur-image": {
+    slug: "blur-image",
+    name: "Blur Image",
+    h1: "Blur an Image. One Click",
+    metaTitle: "Blur an Image Online Free (Soften or Censor, Batch, No Upload)",
+    metaDescription:
+      "Blur any image in one click — soften a background, obscure faces or sensitive info. Adjustable strength. Batch, free, 100% in-browser, no upload.",
+    ogDescription:
+      "Blur images to soften or obscure. Adjustable strength, batch, free, in-browser.",
+    keywords: [
+      "blur image online",
+      "blur photo online",
+      "blur image free",
+      "blur background image",
+      "blur picture online",
+      "obscure image blur",
+    ],
+    lede:
+      "**Blur** any image in one pass — soften a background or **obscure** faces and sensitive info. Set the blur strength on the node. No signup, no upload, everything runs in your browser.",
+    pills: ["1. Blur"],
+    checks: ["1 click", "Adjustable strength", "Batch", "100% private, no upload"],
+    demoNodes: [{ label: "Blur", icon: "blur" }],
+    demoSrc: "/demo/cull-france.webp",
+    steps: [{ kind: "blur", config: { amount: 12 } }],
+    howTo: [
+      { title: "Drop your images", desc: "Drag in JPG, PNG or WebP files. Everything runs in your browser — nothing is uploaded." },
+      { title: "Set strength and run", desc: "Choose the blur amount, and each image is blurred in one pass." },
+      { title: "Download", desc: "Download each image or the whole batch as a single ZIP." },
+    ],
+    quickAnswer:
+      "To blur an image, use SammaPix Blur Image — a free tool that applies an adjustable Gaussian blur to any photo in one pass. Use it to soften a background or obscure faces and sensitive details before sharing. It works in batch, runs entirely in your browser (nothing is uploaded), and needs no signup.",
+    howToSchemaName: "How to blur an image online",
+    howToSchemaSteps: [
+      { name: "Add your images", text: "Drop JPG, PNG or WebP files. Everything runs in your browser." },
+      { name: "Run", text: "Choose the blur strength; each image is blurred." },
+      { name: "Download", text: "Download each image or the whole batch as a ZIP. Nothing is uploaded." },
+    ],
+    schemaDescription:
+      "Free browser-based tool that applies an adjustable blur to images to soften or obscure them. 100% in-browser, no upload.",
+    faqs: [
+      { question: "How do I blur an image?", answer: "Drop it here, set the blur strength on the Blur node, and download. It runs in your browser, so nothing is uploaded." },
+      { question: "Can I blur just part of the image?", answer: "This tool blurs the whole image. To obscure only a region, crop it first or use a region-based editor; for full-image softening or censoring it's ideal." },
+      { question: "Is it free and private?", answer: "Yes — free, no signup, and the image never leaves your device." },
+      { question: "Can I pixelate instead?", answer: "Yes — try the Pixelate Image tool, or add a Pixelate node on the canvas." },
+    ],
+    related: ["pixelate-image", "strip-exif-compress", "crop-resize"],
+  },
+
 };
 
 export const COMBO_SLUGS = Object.keys(COMBOS);

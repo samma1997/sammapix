@@ -105,6 +105,8 @@ export const TOOL_SLUGS = [
   "youtube-banner",
   "x-header",
   "linkedin-banner",
+  "pixelate-image",
+  "blur-image",
   "open-psd",
   "open-tiff",
   "open-ai",

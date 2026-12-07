@@ -752,6 +752,8 @@ export default function StudioCanvas({ initialGraph, disableOnboarding }: Studio
     "flip",
     "adjust",
     "filter",
+    "blur",
+    "pixelate",
     "convert",
     "compress",
     "webp",

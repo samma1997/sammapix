@@ -621,6 +621,56 @@ function FilterConfig({
   );
 }
 
+// ── Blur config ────────────────────────────────────────────────────────────────
+
+function BlurConfig({
+  config,
+  onChange,
+}: {
+  config: Record<string, unknown>;
+  onChange: (patch: Record<string, unknown>) => void;
+}) {
+  const amount = typeof config.amount === "number" ? config.amount : 8;
+  return (
+    <div className="space-y-2">
+      <div className="flex justify-between items-center">
+        <p className="text-[10px] font-medium text-[#737373] dark:text-[#A3A3A3] uppercase tracking-wide">Blur</p>
+        <span className="text-[11px] font-semibold text-[#6366F1]">{amount}px</span>
+      </div>
+      <input
+        type="range" min={1} max={40} value={amount}
+        onChange={(e) => onChange({ amount: Number(e.target.value) })}
+        className="w-full h-1.5 accent-[#6366F1] cursor-pointer"
+      />
+    </div>
+  );
+}
+
+// ── Pixelate config ──────────────────────────────────────────────────────────────
+
+function PixelateConfig({
+  config,
+  onChange,
+}: {
+  config: Record<string, unknown>;
+  onChange: (patch: Record<string, unknown>) => void;
+}) {
+  const size = typeof config.size === "number" ? config.size : 12;
+  return (
+    <div className="space-y-2">
+      <div className="flex justify-between items-center">
+        <p className="text-[10px] font-medium text-[#737373] dark:text-[#A3A3A3] uppercase tracking-wide">Block size</p>
+        <span className="text-[11px] font-semibold text-[#6366F1]">{size}px</span>
+      </div>
+      <input
+        type="range" min={2} max={60} value={size}
+        onChange={(e) => onChange({ size: Number(e.target.value) })}
+        className="w-full h-1.5 accent-[#6366F1] cursor-pointer"
+      />
+    </div>
+  );
+}
+
 // ── Watermark config ───────────────────────────────────────────────────────────
 
 function WatermarkConfig({
@@ -1245,6 +1295,12 @@ function StudioNodeInner({ id, data }: NodeProps<StudioFlowNode>) {
         )}
         {kind === "filter" && (
           <FilterConfig config={config} onChange={handleConfigChange} />
+        )}
+        {kind === "blur" && (
+          <BlurConfig config={config} onChange={handleConfigChange} />
+        )}
+        {kind === "pixelate" && (
+          <PixelateConfig config={config} onChange={handleConfigChange} />
         )}
         {kind === "watermark" && (
           <WatermarkConfig config={config} onChange={handleConfigChange} />

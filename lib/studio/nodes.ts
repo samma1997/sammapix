@@ -21,6 +21,8 @@ export type NodeKind =
   | "webp"
   | "convert"
   | "filter"
+  | "blur"
+  | "pixelate"
   | "border"
   | "background"
   | "round"
@@ -55,7 +57,7 @@ export interface NodeSpec {
 /** Kinds that count toward the free plan 3-step limit. */
 const PROCESSING_KINDS: Set<NodeKind> = new Set([
   "resize", "crop", "rotate", "flip", "adjust",
-  "compress", "webp", "convert", "filter", "border",
+  "compress", "webp", "convert", "filter", "blur", "pixelate", "border",
   "background", "round", "watermark", "exif-strip", "ai-rename",
 ]);
 
@@ -154,6 +156,24 @@ export const NODE_SPECS: Record<NodeKind, NodeSpec> = {
     outputs: ["image"],
     defaultConfig: { preset: "grayscale" },
     accent: "#F59E0B",
+  },
+  blur: {
+    kind: "blur",
+    label: "Blur",
+    description: "Apply a Gaussian blur — soften or obscure the image.",
+    inputs: ["image"],
+    outputs: ["image"],
+    defaultConfig: { amount: 8 },
+    accent: "#06B6D4",
+  },
+  pixelate: {
+    kind: "pixelate",
+    label: "Pixelate",
+    description: "Pixelate the image into blocks — censor or stylize.",
+    inputs: ["image"],
+    outputs: ["image"],
+    defaultConfig: { size: 12 },
+    accent: "#EC4899",
   },
   adjust: {
     kind: "adjust",
@@ -514,6 +534,49 @@ function filterBlob(blob: Blob, preset: FilterPreset): Promise<Blob> {
   })();
 }
 
+// ── Canvas blur helper ──────────────────────────────────────────────────────────
+
+function blurBlob(blob: Blob, amount: number): Promise<Blob> {
+  return (async () => {
+    const img = await blobToImage(blob);
+    const canvas = document.createElement("canvas");
+    canvas.width = img.naturalWidth;
+    canvas.height = img.naturalHeight;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) throw new Error("Canvas unavailable");
+    ctx.filter = `blur(${Math.max(1, amount)}px)`;
+    ctx.drawImage(img, 0, 0);
+    return canvasToBlob(canvas, blob.type || "image/jpeg");
+  })();
+}
+
+// ── Canvas pixelate helper ────────────────────────────────────────────────────
+
+function pixelateBlob(blob: Blob, size: number): Promise<Blob> {
+  return (async () => {
+    const img = await blobToImage(blob);
+    const w = img.naturalWidth;
+    const h = img.naturalHeight;
+    const block = Math.max(2, Math.min(100, Math.round(size)));
+
+    const canvas = document.createElement("canvas");
+    canvas.width = w;
+    canvas.height = h;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) throw new Error("Canvas unavailable");
+
+    // Downscale to a tiny size, then scale back up with smoothing off = blocks.
+    const sw = Math.max(1, Math.round(w / block));
+    const sh = Math.max(1, Math.round(h / block));
+    ctx.imageSmoothingEnabled = true;
+    ctx.drawImage(img, 0, 0, sw, sh);
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(canvas, 0, 0, sw, sh, 0, 0, w, h);
+
+    return canvasToBlob(canvas, blob.type || "image/jpeg");
+  })();
+}
+
 // ── Canvas watermark helper ────────────────────────────────────────────────────
 
 type WatermarkPosition = "top-left" | "center" | "bottom-right";
@@ -747,6 +810,18 @@ export async function runNode(
             : "grayscale"
         ) as FilterPreset;
         const blob = await filterBlob(img.blob, preset);
+        return { blob, name: img.name, originalSize: img.originalSize };
+      }
+
+      case "blur": {
+        const amount = typeof config.amount === "number" ? config.amount : 8;
+        const blob = await blurBlob(img.blob, amount);
+        return { blob, name: img.name, originalSize: img.originalSize };
+      }
+
+      case "pixelate": {
+        const size = typeof config.size === "number" ? config.size : 12;
+        const blob = await pixelateBlob(img.blob, size);
         return { blob, name: img.name, originalSize: img.originalSize };
       }
 

@@ -4,7 +4,7 @@ import Image from "next/image";
 import {
   ArrowRight, Image as ImageIcon, Scaling, Minimize2, Download, Plus, Lock,
   FileImage, ShieldOff, Sparkles, Crop, Type, RefreshCw, Contrast, Circle,
-  Square, RotateCw, FlipHorizontal2, SlidersHorizontal, Frame,
+  Square, RotateCw, FlipHorizontal2, SlidersHorizontal, Frame, Droplet, Grid3x3,
 } from "lucide-react";
 
 /**
@@ -20,7 +20,8 @@ import {
 export type IconKey =
   | "resize" | "compress" | "webp" | "exif" | "rename"
   | "crop" | "watermark" | "convert" | "filter" | "round"
-  | "background" | "rotate" | "flip" | "adjust" | "border";
+  | "background" | "rotate" | "flip" | "adjust" | "border"
+  | "blur" | "pixelate";
 
 const NODE_ICONS: Record<IconKey, typeof Scaling> = {
   resize: Scaling,
@@ -38,6 +39,8 @@ const NODE_ICONS: Record<IconKey, typeof Scaling> = {
   flip: FlipHorizontal2,
   adjust: SlidersHorizontal,
   border: Frame,
+  blur: Droplet,
+  pixelate: Grid3x3,
 };
 
 interface Node {

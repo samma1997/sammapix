@@ -185,6 +185,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/tools/youtube-banner",
     "/tools/x-header",
     "/tools/linkedin-banner",
+    "/tools/pixelate-image",
+    "/tools/blur-image",
     "/tools/open-psd",
     "/tools/open-tiff",
     "/tools/open-ai",
