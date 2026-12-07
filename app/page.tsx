@@ -1,9 +1,10 @@
 import React from "react";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Layers } from "lucide-react";
 import dynamic from "next/dynamic";
 import HeroSection from "@/components/layout/HeroSection";
 import { TOOL_COUNT } from "@/lib/constants";
+import { COMBOS } from "@/lib/combos";
 
 const HomepageToolGrid = dynamic(
   () => import("@/components/home/HomepageToolGrid").then((mod) => ({ default: mod.HomepageToolGrid })),
@@ -220,6 +221,52 @@ export default function HomePage() {
 
       {/* -- All Tools Grid (client component with tabs) -- */}
       <HomepageToolGrid />
+
+      {/* -- One-click combos (pre-built node pipelines) -- */}
+      <section className="py-14 px-4 sm:px-6 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
+        <div className="max-w-5xl mx-auto">
+          <div className="flex items-end justify-between gap-4 mb-6">
+            <div>
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#6366F1]/12 text-[#4338CA] dark:text-[#A5B4FC] mb-2">
+                <Layers className="h-3 w-3" strokeWidth={2} /> New · one-click combos
+              </span>
+              <h2 className="text-xl font-semibold text-[#171717] dark:text-[#E5E5E5] mb-1.5">
+                Pre-built pipelines. Drop, run, download
+              </h2>
+              <p className="text-sm text-[#737373] dark:text-[#A3A3A3] leading-relaxed max-w-2xl">
+                Chained tools that run in one pass, right in your browser. Drop your images, the pipeline does the rest.
+                Want your own? Build it on the visual canvas with{" "}
+                <Link href="/dashboard/studio" className="text-[#6366F1] hover:underline">Node Studio</Link>.
+              </p>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            {Object.values(COMBOS).map((combo) => (
+              <Link
+                key={combo.slug}
+                href={`/tools/${combo.slug}`}
+                className="group p-4 bg-white dark:bg-[#191919] border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-xl hover:border-[#6366F1] dark:hover:border-[#6366F1] transition-colors"
+              >
+                <p className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-2 group-hover:text-[#6366F1] transition-colors">
+                  {combo.name}
+                </p>
+                <div className="flex flex-wrap items-center gap-1 text-[10px] font-medium text-[#525252] dark:text-[#A3A3A3]">
+                  {combo.pills.map((pill, i) => (
+                    <React.Fragment key={i}>
+                      <span className="inline-block px-1.5 py-0.5 rounded bg-[#F5F5F5] dark:bg-[#252525] border border-[#E5E5E5] dark:border-[#333]">
+                        {pill.replace(/^\d+\.\s*/, "")}
+                      </span>
+                      <ArrowRight className="h-2.5 w-2.5 text-[#A3A3A3]" strokeWidth={2.5} />
+                    </React.Fragment>
+                  ))}
+                  <span className="inline-block px-1.5 py-0.5 rounded bg-[#16A34A]/10 text-[#16A34A]">ZIP</span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
 
 
       {/* -- Start here — pick your workflow -- */}
