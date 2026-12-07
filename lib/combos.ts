@@ -1151,6 +1151,168 @@ export const COMBOS: Record<string, ComboDef> = {
     related: ["profile-picture", "whatsapp-dp", "instagram-ready"],
   },
 
+  "linkedin-profile-picture": {
+    slug: "linkedin-profile-picture",
+    name: "LinkedIn Profile Picture Maker",
+    h1: "LinkedIn Profile Picture Size. One Click",
+    metaTitle: "LinkedIn Profile Picture Size Maker — Perfect 400×400 Free (No Upload)",
+    metaDescription:
+      "Make a sharp LinkedIn profile picture in one click — crop to a square and resize to 400×400 (the recommended size). Drag to frame your headshot. Free, batch, in-browser.",
+    ogDescription:
+      "Crop square + resize to the LinkedIn 400×400 size. Drag-to-frame your headshot. Free, in-browser.",
+    keywords: [
+      "linkedin profile picture size",
+      "linkedin profile photo size",
+      "linkedin headshot size",
+      "resize photo for linkedin",
+      "linkedin pfp maker",
+      "400x400 profile picture",
+    ],
+    lede:
+      "Get the right LinkedIn profile picture in one pass: **crop** to a perfect square (drag to frame your headshot), then **resize** to a crisp 800×800 (well above LinkedIn's 400×400 minimum). No signup, no upload, everything runs in your browser.",
+    pills: ["1. Crop 1:1", "2. Resize 800px"],
+    checks: ["2 steps · 1 click", "Sharp headshot", "Drag-to-frame", "100% private, no upload"],
+    demoNodes: [
+      { label: "Crop", icon: "crop" },
+      { label: "Resize", icon: "resize" },
+    ],
+    demoSrc: "/demo/cull-italy.webp",
+    steps: [
+      { kind: "crop", config: { ratio: "1:1" } },
+      { kind: "resize", config: { maxPx: 800 } },
+    ],
+    howTo: [
+      { title: "Drop your photo", desc: "Drag in any JPG, PNG or WebP. Everything runs in your browser — nothing is uploaded." },
+      { title: "Frame and run", desc: "Drag the square crop frame over your headshot, then it's resized to a sharp 800×800, in one pass." },
+      { title: "Download", desc: "Download your LinkedIn photo, or a whole batch as a ZIP." },
+    ],
+    quickAnswer:
+      "LinkedIn recommends a 400×400 square profile picture (and accepts up to larger). The SammaPix LinkedIn Profile Picture Maker crops any photo to a square — drag the frame to center your headshot — then resizes it to a crisp 800×800 so it looks sharp on every screen. Free, batch, in your browser, nothing uploaded.",
+    howToSchemaName: "How to make a LinkedIn profile picture the right size",
+    howToSchemaSteps: [
+      { name: "Add your photo", text: "Drop any JPG, PNG or WebP. Everything runs in your browser." },
+      { name: "Run the combo", text: "The photo is cropped to a square, then resized to 800×800 — in one pass." },
+      { name: "Download", text: "Download the photo or a batch as a ZIP. Nothing is uploaded." },
+    ],
+    schemaDescription:
+      "Free browser-based combo that crops to a square and resizes photos for a LinkedIn profile picture. 100% in-browser, no upload.",
+    faqs: [
+      { question: "What size is a LinkedIn profile picture?", answer: "LinkedIn recommends 400×400 pixels, square. Uploading a larger square (like 800×800) keeps it sharp on high-resolution screens. This combo makes a clean square at that size." },
+      { question: "Can I choose what's in frame?", answer: "Yes — drag the crop frame to center your headshot before it's resized." },
+      { question: "Is it free, and is my photo private?", answer: "Yes, free with no signup, and everything runs in your browser — nothing is uploaded." },
+      { question: "Can I add a background or border?", answer: "Yes — add a Background or Border node on the canvas, or open Node Studio for a full custom pipeline." },
+    ],
+    related: ["profile-picture", "whatsapp-dp", "tiktok-pfp"],
+  },
+
+  "facebook-profile-picture": {
+    slug: "facebook-profile-picture",
+    name: "Facebook Profile Picture Maker",
+    h1: "Facebook Profile Picture Size. One Click",
+    metaTitle: "Facebook Profile Picture Size Maker — Perfect Square Free (No Upload)",
+    metaDescription:
+      "Make a crisp Facebook profile picture in one click — crop to a square and resize to 720×720. Drag to frame your face. Free, batch, 100% in-browser, no upload.",
+    ogDescription:
+      "Crop square + resize to 720×720 for a sharp Facebook profile picture. Drag-to-frame, free, in-browser.",
+    keywords: [
+      "facebook profile picture size",
+      "facebook pfp size",
+      "facebook profile photo size",
+      "resize photo for facebook",
+      "facebook profile picture maker",
+      "square profile picture facebook",
+    ],
+    lede:
+      "Get a sharp Facebook profile picture in one pass: **crop** to a perfect square (drag to frame your face), then **resize** to 720×720 so it stays crisp. No signup, no upload, everything runs in your browser.",
+    pills: ["1. Crop 1:1", "2. Resize 720px"],
+    checks: ["2 steps · 1 click", "720×720", "Drag-to-frame", "100% private, no upload"],
+    demoNodes: [
+      { label: "Crop", icon: "crop" },
+      { label: "Resize", icon: "resize" },
+    ],
+    demoSrc: "/demo/geosort-italy.webp",
+    steps: [
+      { kind: "crop", config: { ratio: "1:1" } },
+      { kind: "resize", config: { maxPx: 720 } },
+    ],
+    howTo: [
+      { title: "Drop your photo", desc: "Drag in any JPG, PNG or WebP. Everything runs in your browser — nothing is uploaded." },
+      { title: "Frame and run", desc: "Drag the square crop frame over your face, then it's resized to 720×720, in one pass." },
+      { title: "Download", desc: "Download your Facebook photo, or a whole batch as a ZIP." },
+    ],
+    quickAnswer:
+      "A Facebook profile picture displays at 170×170 on desktop but should be uploaded as a larger square so it stays sharp — 720×720 is ideal. The SammaPix Facebook Profile Picture Maker crops any photo to a square — drag the frame to center your face — then resizes it to 720×720 in a single pass. Free, batch, in your browser, nothing uploaded.",
+    howToSchemaName: "How to make a Facebook profile picture the right size",
+    howToSchemaSteps: [
+      { name: "Add your photo", text: "Drop any JPG, PNG or WebP. Everything runs in your browser." },
+      { name: "Run the combo", text: "The photo is cropped to a square, then resized to 720×720 — in one pass." },
+      { name: "Download", text: "Download the photo or a batch as a ZIP. Nothing is uploaded." },
+    ],
+    schemaDescription:
+      "Free browser-based combo that crops to a square and resizes photos to 720×720 for a Facebook profile picture. 100% in-browser, no upload.",
+    faqs: [
+      { question: "What size is a Facebook profile picture?", answer: "It displays at 170×170 on desktop and 128×128 on mobile, but upload a larger square (720×720) so it stays sharp. This combo makes a clean 720×720 square." },
+      { question: "Can I choose what's in frame?", answer: "Yes — drag the crop frame to center your face before it's resized." },
+      { question: "Is it free, and is my photo private?", answer: "Yes, free with no signup, and everything runs in your browser — nothing is uploaded." },
+      { question: "Can I make it round?", answer: "Facebook rounds it automatically. For a round PNG to use elsewhere, try the Round Profile Picture combo." },
+    ],
+    related: ["profile-picture", "linkedin-profile-picture", "whatsapp-dp"],
+  },
+
+  "discord-pfp": {
+    slug: "discord-pfp",
+    name: "Discord PFP Maker",
+    h1: "Discord PFP Size. One Click",
+    metaTitle: "Discord PFP Size Maker — Perfect Square Avatar Free (No Upload)",
+    metaDescription:
+      "Make a clean Discord PFP (avatar) in one click — crop to a square and resize to 512×512. Drag to frame it. Free, batch, 100% in-browser, no upload.",
+    ogDescription:
+      "Crop square + resize to 512×512 for a crisp Discord PFP. Drag-to-frame, free, in-browser.",
+    keywords: [
+      "discord pfp size",
+      "discord profile picture size",
+      "discord avatar size",
+      "resize image for discord pfp",
+      "discord pfp maker",
+      "512x512 avatar",
+    ],
+    lede:
+      "Get a crisp Discord PFP in one pass: **crop** to a perfect square (drag to frame it), then **resize** to 512×512 — the ideal avatar size. No signup, no upload, everything runs in your browser.",
+    pills: ["1. Crop 1:1", "2. Resize 512px"],
+    checks: ["2 steps · 1 click", "512×512", "Drag-to-frame", "100% private, no upload"],
+    demoNodes: [
+      { label: "Crop", icon: "crop" },
+      { label: "Resize", icon: "resize" },
+    ],
+    demoSrc: "/demo/smartsort-animal-dog.webp",
+    steps: [
+      { kind: "crop", config: { ratio: "1:1" } },
+      { kind: "resize", config: { maxPx: 512 } },
+    ],
+    howTo: [
+      { title: "Drop your image", desc: "Drag in any JPG, PNG or WebP. Everything runs in your browser — nothing is uploaded." },
+      { title: "Frame and run", desc: "Drag the square crop frame over the subject, then it's resized to 512×512, in one pass." },
+      { title: "Download", desc: "Download your Discord PFP, or a whole batch as a ZIP." },
+    ],
+    quickAnswer:
+      "A Discord PFP (avatar) is displayed as a circle but should be uploaded as a square — 512×512 keeps it crisp. The SammaPix Discord PFP Maker crops any image to a square — drag the frame to position it — then resizes it to 512×512 in a single pass. Free, batch, in your browser, nothing uploaded.",
+    howToSchemaName: "How to make a Discord PFP the right size",
+    howToSchemaSteps: [
+      { name: "Add your image", text: "Drop any JPG, PNG or WebP. Everything runs in your browser." },
+      { name: "Run the combo", text: "The image is cropped to a square, then resized to 512×512 — in one pass." },
+      { name: "Download", text: "Download the PFP or a batch as a ZIP. Nothing is uploaded." },
+    ],
+    schemaDescription:
+      "Free browser-based combo that crops to a square and resizes images to 512×512 for a Discord PFP. 100% in-browser, no upload.",
+    faqs: [
+      { question: "What size is a Discord PFP?", answer: "Upload a square at least 128×128; 512×512 keeps it crisp. Discord shows it as a circle, so keep the subject centered. This combo makes a clean 512×512 square." },
+      { question: "Can I choose what's in frame?", answer: "Yes — drag the crop frame to position the subject before it's resized." },
+      { question: "Is it free, and is my image private?", answer: "Yes, free with no signup, and everything runs in your browser — nothing is uploaded." },
+      { question: "Can I make it round?", answer: "Discord rounds it automatically. For a round PNG to use elsewhere, try the Round Profile Picture combo." },
+    ],
+    related: ["profile-picture", "tiktok-pfp", "whatsapp-dp"],
+  },
+
 };
 
 export const COMBO_SLUGS = Object.keys(COMBOS);
