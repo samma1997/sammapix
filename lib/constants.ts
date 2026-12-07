@@ -95,6 +95,8 @@ export const TOOL_SLUGS = [
   "profile-picture",
   "resize-watermark-compress",
   "sepia-compress",
+  "youtube-thumbnail",
+  "pinterest-pin",
   "open-psd",
   "open-tiff",
   "open-ai",

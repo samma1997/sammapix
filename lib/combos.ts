@@ -930,6 +930,119 @@ export const COMBOS: Record<string, ComboDef> = {
     ],
     related: ["grayscale-compress", "convert-compress", "resize-compress"],
   },
+
+  "youtube-thumbnail": {
+    slug: "youtube-thumbnail",
+    name: "YouTube Thumbnail Maker",
+    h1: "YouTube Thumbnail Size. One Click",
+    metaTitle: "YouTube Thumbnail Size Maker — Resize to 1280×720 Free (No Upload)",
+    metaDescription:
+      "Make a perfect 1280×720 YouTube thumbnail in one click — crop to 16:9, resize and compress under the 2MB limit. Batch, free, 100% in-browser, no upload.",
+    ogDescription:
+      "Crop 16:9 + resize to 1280×720 + compress under 2MB. Perfect YouTube thumbnails, free, in-browser.",
+    keywords: [
+      "youtube thumbnail size",
+      "youtube thumbnail maker",
+      "resize image for youtube thumbnail",
+      "1280x720 thumbnail",
+      "youtube thumbnail dimensions",
+      "crop image 16:9 youtube",
+    ],
+    lede:
+      "Get the exact YouTube thumbnail size in one pass: **crop** to 16:9, **resize** to 1280×720, then **compress** under YouTube's 2MB limit. Drag the crop frame to pick the shot. No signup, no upload, in your browser.",
+    pills: ["1. Crop 16:9", "2. Resize 1280", "3. Compress 85%"],
+    checks: ["3 steps · 1 click", "1280×720", "Under 2MB", "100% private, no upload"],
+    demoNodes: [
+      { label: "Crop", icon: "crop" },
+      { label: "Resize", icon: "resize" },
+      { label: "Compress", icon: "compress" },
+    ],
+    demoSrc: "/demo/crop-16-9.jpg",
+    steps: [
+      { kind: "crop", config: { ratio: "16:9" } },
+      { kind: "resize", config: { maxPx: 1280 } },
+      { kind: "compress", config: { quality: 85 } },
+    ],
+    howTo: [
+      { title: "Drop your image", desc: "Drag in any JPG, PNG or WebP. Everything runs in your browser — nothing is uploaded." },
+      { title: "Frame and run", desc: "Drag the crop frame over the key part, then it's sized to 1280×720 and compressed under 2MB, in one pass." },
+      { title: "Download", desc: "Download the thumbnail, or a whole batch as a ZIP." },
+    ],
+    quickAnswer:
+      "A YouTube thumbnail should be 1280×720 pixels (16:9), under 2MB. The SammaPix YouTube Thumbnail Maker crops any image to 16:9, resizes it to 1280×720, and compresses it under the limit in a single pass — drag the crop frame to choose the shot. Free, batch, in your browser, nothing uploaded.",
+    howToSchemaName: "How to make a YouTube thumbnail the right size",
+    howToSchemaSteps: [
+      { name: "Add your image", text: "Drop any JPG, PNG or WebP. Everything runs in your browser." },
+      { name: "Run the combo", text: "The image is cropped to 16:9, resized to 1280×720, then compressed under 2MB — in one pass." },
+      { name: "Download", text: "Download the thumbnail or a batch as a ZIP. Nothing is uploaded." },
+    ],
+    schemaDescription:
+      "Free browser-based combo that crops to 16:9, resizes to 1280×720 and compresses images into YouTube thumbnails. 100% in-browser, no upload.",
+    faqs: [
+      { question: "What size is a YouTube thumbnail?", answer: "1280×720 pixels, a 16:9 ratio, and under 2MB. This combo hits all three automatically." },
+      { question: "Can I choose what's in frame?", answer: "Yes — drag the crop frame on your image before it's resized, so the important part stays centered." },
+      { question: "Is it free, and is my image private?", answer: "Yes, free with no signup, and everything runs in your browser — nothing is uploaded." },
+      { question: "Can I do a batch of thumbnails?", answer: "Yes — drop several images and download them all as a ZIP." },
+    ],
+    related: ["instagram-ready", "crop-resize", "resize-compress"],
+  },
+
+  "pinterest-pin": {
+    slug: "pinterest-pin",
+    name: "Pinterest Pin Maker",
+    h1: "Pinterest Pin Size. One Click",
+    metaTitle: "Pinterest Pin Size Maker — Resize to 1000×1500 (2:3) Free, No Upload",
+    metaDescription:
+      "Make a perfect 1000×1500 (2:3) Pinterest pin in one click — crop to 2:3, resize and compress. Batch, free, 100% in-browser, no upload.",
+    ogDescription:
+      "Crop 2:3 + resize to 1000×1500 + compress. Perfect Pinterest pins, free, in-browser.",
+    keywords: [
+      "pinterest pin size",
+      "pinterest image size",
+      "resize image for pinterest",
+      "1000x1500 pin",
+      "pinterest pin dimensions",
+      "crop image 2:3 pinterest",
+    ],
+    lede:
+      "Get the ideal Pinterest pin size in one pass: **crop** to 2:3, **resize** to 1000×1500, then **compress**. Drag the crop frame to pick the shot. No signup, no upload, everything runs in your browser.",
+    pills: ["1. Crop 2:3", "2. Resize 1500", "3. Compress 85%"],
+    checks: ["3 steps · 1 click", "1000×1500 (2:3)", "Batch", "100% private, no upload"],
+    demoNodes: [
+      { label: "Crop", icon: "crop" },
+      { label: "Resize", icon: "resize" },
+      { label: "Compress", icon: "compress" },
+    ],
+    demoSrc: "/demo/crop-4-5.jpg",
+    steps: [
+      { kind: "crop", config: { ratio: "2:3" } },
+      { kind: "resize", config: { maxPx: 1500 } },
+      { kind: "compress", config: { quality: 85 } },
+    ],
+    howTo: [
+      { title: "Drop your image", desc: "Drag in any JPG, PNG or WebP. Everything runs in your browser — nothing is uploaded." },
+      { title: "Frame and run", desc: "Drag the crop frame to pick the shot, then it's sized to 1000×1500 and compressed, in one pass." },
+      { title: "Download", desc: "Download the pin, or a whole batch as a ZIP." },
+    ],
+    quickAnswer:
+      "The ideal Pinterest pin is 1000×1500 pixels, a 2:3 ratio. The SammaPix Pinterest Pin Maker crops any image to 2:3, resizes it to 1000×1500, and compresses it in a single pass — drag the crop frame to choose the shot. Free, batch, in your browser, nothing uploaded.",
+    howToSchemaName: "How to make a Pinterest pin the right size",
+    howToSchemaSteps: [
+      { name: "Add your image", text: "Drop any JPG, PNG or WebP. Everything runs in your browser." },
+      { name: "Run the combo", text: "The image is cropped to 2:3, resized to 1000×1500, then compressed — in one pass." },
+      { name: "Download", text: "Download the pin or a batch as a ZIP. Nothing is uploaded." },
+    ],
+    schemaDescription:
+      "Free browser-based combo that crops to 2:3, resizes to 1000×1500 and compresses images into Pinterest pins. 100% in-browser, no upload.",
+    faqs: [
+      { question: "What size is a Pinterest pin?", answer: "The recommended size is 1000×1500 pixels, a 2:3 aspect ratio. This combo produces exactly that." },
+      { question: "Can I choose what's in frame?", answer: "Yes — drag the crop frame on your image before it's resized." },
+      { question: "Is it free, and is my image private?", answer: "Yes, free with no signup, and everything runs in your browser — nothing is uploaded." },
+      { question: "Can I make several pins at once?", answer: "Yes — drop a batch and download them all as a ZIP." },
+    ],
+    related: ["instagram-ready", "crop-resize", "resize-compress"],
+  },
+
 };
 
 export const COMBO_SLUGS = Object.keys(COMBOS);

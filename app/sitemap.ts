@@ -174,6 +174,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/tools/profile-picture",
     "/tools/resize-watermark-compress",
     "/tools/sepia-compress",
+    "/tools/youtube-thumbnail",
+    "/tools/pinterest-pin",
     "/tools/open-psd",
     "/tools/open-tiff",
     "/tools/open-ai",
