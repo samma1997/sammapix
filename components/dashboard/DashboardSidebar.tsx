@@ -454,32 +454,7 @@ export default function DashboardSidebar({
           aria-label="SammaPix -- dashboard"
           onClick={() => setMobileOpen(false)}
         >
-          <svg
-            width="18"
-            height="18"
-            viewBox="0 0 20 20"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            aria-hidden="true"
-            className="[--sp-fill:#171717] dark:[--sp-fill:#E5E5E5]"
-          >
-            <rect x="2" y="2" width="3" height="3" fill="var(--sp-fill,#171717)" />
-            <rect x="6" y="2" width="3" height="3" fill="var(--sp-fill,#171717)" />
-            <rect x="10" y="2" width="3" height="3" fill="var(--sp-fill,#171717)" />
-            <rect x="14" y="2" width="3" height="3" fill="var(--sp-fill,#171717)" />
-            <rect x="2" y="6" width="3" height="3" fill="var(--sp-fill,#171717)" />
-            <rect x="14" y="6" width="3" height="3" fill="var(--sp-fill,#171717)" />
-            <rect x="2" y="10" width="3" height="3" fill="var(--sp-fill,#171717)" />
-            <rect x="14" y="10" width="3" height="3" fill="var(--sp-fill,#171717)" />
-            <rect x="2" y="14" width="3" height="3" fill="var(--sp-fill,#171717)" />
-            <rect x="6" y="14" width="3" height="3" fill="var(--sp-fill,#171717)" />
-            <rect x="10" y="14" width="3" height="3" fill="var(--sp-fill,#171717)" />
-            <rect x="14" y="14" width="3" height="3" fill="var(--sp-fill,#171717)" />
-            <rect x="6" y="6" width="3" height="3" fill="var(--sp-fill,#171717)" />
-            <rect x="10" y="6" width="3" height="3" fill="var(--sp-fill,#171717)" />
-            <rect x="6" y="10" width="3" height="3" fill="var(--sp-fill,#171717)" />
-            <rect x="10" y="10" width="3" height="3" fill="var(--sp-fill,#171717)" />
-          </svg>
+          <img src="/icon-512.png" alt="SammaPix" width={20} height={20} className="rounded-[6px]" />
           <span className="font-semibold text-[#171717] dark:text-[#E5E5E5] text-sm tracking-tight">
             SammaPix
           </span>
@@ -787,16 +762,7 @@ export default function DashboardSidebar({
           aria-label="SammaPix — dashboard"
           onClick={() => setMobileOpen(false)}
         >
-          <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true" className="[--sp-fill:#171717] dark:[--sp-fill:#E5E5E5]">
-            <rect x="2" y="2" width="3" height="3" fill="var(--sp-fill)"/><rect x="6" y="2" width="3" height="3" fill="var(--sp-fill)"/>
-            <rect x="10" y="2" width="3" height="3" fill="var(--sp-fill)"/><rect x="14" y="2" width="3" height="3" fill="var(--sp-fill)"/>
-            <rect x="2" y="6" width="3" height="3" fill="var(--sp-fill)"/><rect x="14" y="6" width="3" height="3" fill="var(--sp-fill)"/>
-            <rect x="2" y="10" width="3" height="3" fill="var(--sp-fill)"/><rect x="14" y="10" width="3" height="3" fill="var(--sp-fill)"/>
-            <rect x="2" y="14" width="3" height="3" fill="var(--sp-fill)"/><rect x="6" y="14" width="3" height="3" fill="var(--sp-fill)"/>
-            <rect x="10" y="14" width="3" height="3" fill="var(--sp-fill)"/><rect x="14" y="14" width="3" height="3" fill="var(--sp-fill)"/>
-            <rect x="6" y="6" width="3" height="3" fill="var(--sp-fill)"/><rect x="10" y="6" width="3" height="3" fill="var(--sp-fill)"/>
-            <rect x="6" y="10" width="3" height="3" fill="var(--sp-fill)"/><rect x="10" y="10" width="3" height="3" fill="var(--sp-fill)"/>
-          </svg>
+          <img src="/icon-512.png" alt="SammaPix" width={20} height={20} className="rounded-[6px]" />
           <span className="font-semibold text-[#171717] dark:text-[#E5E5E5] text-sm tracking-tight">SammaPix</span>
         </Link>
         <button
