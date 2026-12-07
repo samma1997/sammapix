@@ -13,6 +13,7 @@ import TableOfContents from "./TableOfContents";
 import TextToSpeech from "./TextToSpeech";
 import ArticleSummary from "./ArticleSummary";
 import ArticleAd from "@/components/ads/ArticleAd";
+import AdUnit from "@/components/ads/AdUnit";
 import ShareBar from "./ShareBar";
 import RelatedArticles from "./RelatedArticles";
 import ItRelatedArticles from "./ItRelatedArticles";
@@ -153,6 +154,12 @@ export default function BlogArticleLayout({
           <aside className="hidden xl:block py-12">
             <div className="sticky top-24">
               <TableOfContents headings={headings} />
+              {/* Sticky desktop ad below the TOC — content page, no Day Pass to
+                  protect, and desktop drives ~94% of ad revenue. Anonymous-only
+                  (AdUnit gates it) and self-hides if unfilled. */}
+              <div className="mt-8">
+                <AdUnit adSlot="2928846393" adFormat="vertical" className="rounded-lg overflow-hidden" />
+              </div>
             </div>
           </aside>
         </div>
