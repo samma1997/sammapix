@@ -1,7 +1,8 @@
 import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import ComboNodeRunner from "@/components/tools/ComboNodeRunner";
+import ComboStudio from "@/components/tools/ComboStudio";
+import ComboFlowDemo from "@/components/tools/ComboFlowDemo";
 import HowToUse from "@/components/tools/HowToUse";
 import RelatedTools from "@/components/tools/RelatedTools";
 import { APP_URL } from "@/lib/constants";
@@ -111,47 +112,61 @@ export default function ResizeCompressPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
 
       <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-4 sm:pt-5 pb-6">
-        <Link href="/tools" className="inline-flex items-center gap-1.5 text-xs text-[#A3A3A3] dark:text-[#737373] hover:text-[#171717] dark:hover:text-[#E5E5E5] transition-colors mb-2">
+        <Link href="/tools" className="inline-flex items-center gap-1.5 text-xs text-[#A3A3A3] dark:text-[#737373] hover:text-[#171717] dark:hover:text-[#E5E5E5] transition-colors mb-3">
           <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.5} /> All tools
         </Link>
 
-        <div className="flex items-start gap-3 mb-2">
-          <div className="flex-shrink-0 w-8 h-8 rounded-lg flex items-center justify-center mt-0.5" style={{ backgroundColor: "#6366F115", border: "1px solid #6366F130" }} aria-hidden="true">
-            <Layers className="h-4 w-4" style={{ color: "#6366F1" }} strokeWidth={1.5} />
+        <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_1fr] gap-5 lg:gap-8 items-center">
+          {/* Left: copy */}
+          <div>
+            <div className="flex items-start gap-3 mb-2">
+              <div className="flex-shrink-0 w-8 h-8 rounded-lg flex items-center justify-center mt-0.5" style={{ backgroundColor: "#6366F115", border: "1px solid #6366F130" }} aria-hidden="true">
+                <Layers className="h-4 w-4" style={{ color: "#6366F1" }} strokeWidth={1.5} />
+              </div>
+              <h1 className="text-xl sm:text-[26px] font-semibold text-[#171717] dark:text-[#E5E5E5] tracking-tight leading-tight">
+                Resize and Compress. One Click, Two Steps
+              </h1>
+            </div>
+
+            <p className="text-sm text-[#737373] dark:text-[#A3A3A3] leading-relaxed mb-3 max-w-2xl">
+              A combo that does both at once: <strong className="text-[#171717] dark:text-[#E5E5E5]">resize</strong> your
+              images to a web-friendly size, then <strong className="text-[#171717] dark:text-[#E5E5E5]">compress</strong>{" "}
+              them up to 80% smaller — in a single pass, in batch. No signup, no upload, everything runs in your browser.
+            </p>
+
+            {/* Visual of the combo steps */}
+            <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-[#525252] dark:text-[#A3A3A3] mb-3">
+              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#EEF2FF] dark:bg-[#312E81] text-[#4338CA] dark:text-[#A5B4FC]">1. Resize 1920px</span>
+              <ArrowRight className="h-3.5 w-3.5 text-[#A3A3A3]" strokeWidth={2} />
+              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#EEF2FF] dark:bg-[#312E81] text-[#4338CA] dark:text-[#A5B4FC]">2. Compress 80%</span>
+              <ArrowRight className="h-3.5 w-3.5 text-[#A3A3A3]" strokeWidth={2} />
+              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#16A34A]/10 text-[#16A34A]">Download ZIP</span>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#525252] dark:text-[#A3A3A3]">
+              <span className="inline-flex items-center gap-1"><CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} /> 2 steps · 1 click</span>
+              <span className="inline-flex items-center gap-1"><CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} /> Batch</span>
+              <span className="inline-flex items-center gap-1"><CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} /> Up to 80% smaller</span>
+              <span className="inline-flex items-center gap-1"><CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} /> 100% private, no upload</span>
+            </div>
           </div>
-          <h1 className="text-xl sm:text-[26px] font-semibold text-[#171717] dark:text-[#E5E5E5] tracking-tight leading-tight">
-            Resize and Compress. One Click, Two Steps
-          </h1>
-        </div>
 
-        <p className="text-sm text-[#737373] dark:text-[#A3A3A3] leading-relaxed mb-3 max-w-2xl">
-          A combo that does both at once: <strong className="text-[#171717] dark:text-[#E5E5E5]">resize</strong> your
-          images to a web-friendly size, then <strong className="text-[#171717] dark:text-[#E5E5E5]">compress</strong>{" "}
-          them up to 80% smaller — in a single pass, in batch. No signup, no upload, everything runs in your browser.
-        </p>
-
-        {/* Visual of the combo steps */}
-        <div className="flex items-center gap-2 text-xs font-medium text-[#525252] dark:text-[#A3A3A3] mb-3">
-          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#EEF2FF] dark:bg-[#312E81] text-[#4338CA] dark:text-[#A5B4FC]">1. Resize 1920px</span>
-          <ArrowRight className="h-3.5 w-3.5 text-[#A3A3A3]" strokeWidth={2} />
-          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#EEF2FF] dark:bg-[#312E81] text-[#4338CA] dark:text-[#A5B4FC]">2. Compress 80%</span>
-          <ArrowRight className="h-3.5 w-3.5 text-[#A3A3A3]" strokeWidth={2} />
-          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#16A34A]/10 text-[#16A34A]">Download ZIP</span>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#525252] dark:text-[#A3A3A3]">
-          <span className="inline-flex items-center gap-1"><CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} /> 2 steps · 1 click</span>
-          <span className="inline-flex items-center gap-1"><CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} /> Batch</span>
-          <span className="inline-flex items-center gap-1"><CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} /> Up to 80% smaller</span>
-          <span className="inline-flex items-center gap-1"><CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} /> 100% private, no upload</span>
+          {/* Right: node-flow visual */}
+          <ComboFlowDemo
+            nodes={[
+              { label: "Resize", icon: "resize" },
+              { label: "Compress", icon: "compress" },
+            ]}
+            demoSrc="/demo/cull-italy.webp"
+          />
         </div>
       </section>
 
-      <ComboNodeRunner
+      <ComboStudio
         toolName="Resize and Compress"
-        nodes={[
-          { id: "resize", label: "Resize", icon: "resize", settings: { maxWidthOrHeight: 1920 } },
-          { id: "compress", label: "Compress", icon: "compress", settings: { quality: 80 } },
+        steps={[
+          { kind: "resize", config: { maxPx: 1080 } },
+          { kind: "compress", config: { quality: 80 } },
         ]}
       />
 

@@ -57,6 +57,61 @@ function nextNodeId(): string {
   return `n${++_nodeIdCounter}`;
 }
 
+// ── Combo graph builder ─────────────────────────────────────────────────────
+//
+// Builds a linear Input -> ...steps... -> Output graph from a list of node
+// kinds, laid out horizontally. Used by the public combo landing pages so they
+// render the exact same Node Studio engine with a preset pipeline.
+
+export function buildComboGraph(
+  steps: { kind: NodeKind; config?: Record<string, unknown> }[]
+): { nodes: StudioFlowNode[]; edges: Edge[] } {
+  const y = 160;
+  const gap = 280;
+  let x = 40;
+
+  const nodes: StudioFlowNode[] = [];
+  const edges: Edge[] = [];
+
+  const inputId = "n1";
+  nodes.push({
+    id: inputId,
+    type: "studioNode",
+    position: { x, y },
+    data: { kind: "input", config: {}, status: "idle", files: [] },
+  });
+  let prevId = inputId;
+  x += gap;
+
+  steps.forEach((s, i) => {
+    const id = `s${i + 1}`;
+    nodes.push({
+      id,
+      type: "studioNode",
+      position: { x, y },
+      data: {
+        kind: s.kind,
+        config: s.config ?? { ...NODE_SPECS[s.kind].defaultConfig },
+        status: "idle",
+      },
+    });
+    edges.push({ id: `e-${prevId}-${id}`, source: prevId, target: id, ...DEFAULT_EDGE_OPTIONS });
+    prevId = id;
+    x += gap;
+  });
+
+  const outputId = "nout";
+  nodes.push({
+    id: outputId,
+    type: "studioNode",
+    position: { x, y },
+    data: { kind: "output", config: {}, status: "idle", results: [] },
+  });
+  edges.push({ id: `e-${prevId}-${outputId}`, source: prevId, target: outputId, ...DEFAULT_EDGE_OPTIONS });
+
+  return { nodes, edges };
+}
+
 // ── Initial graph (Input -> Resize -> Compress -> Output) ──────────────────────
 
 function buildInitialGraph() {
@@ -252,13 +307,20 @@ function GlobalHandleStyles() {
 
 // ── Main canvas ────────────────────────────────────────────────────────────────
 
-export default function StudioCanvas() {
+export interface StudioCanvasProps {
+  /** Preset graph to start with (e.g. a combo pipeline). Defaults to Input→Resize→Compress→Output. */
+  initialGraph?: { nodes: StudioFlowNode[]; edges: Edge[] };
+  /** When true, skip the first-visit onboarding overlay (used on combo landing pages). */
+  disableOnboarding?: boolean;
+}
+
+export default function StudioCanvas({ initialGraph, disableOnboarding }: StudioCanvasProps = {}) {
   const { data: session, status: sessionStatus } = useSession();
   const user = session?.user as { plan?: string } | undefined;
   const isPro = user?.plan === "pro";
   const isAuthenticated = sessionStatus === "authenticated";
 
-  const { nodes: initNodes, edges: initEdges } = buildInitialGraph();
+  const { nodes: initNodes, edges: initEdges } = initialGraph ?? buildInitialGraph();
   const [nodes, setNodes, onNodesChangeRaw] = useNodesState<StudioFlowNode>(initNodes);
   const [edges, setEdges, onEdgesChangeRaw] = useEdgesState(initEdges);
 
@@ -278,6 +340,7 @@ export default function StudioCanvas() {
   // Show only on the very first visit; localStorage key guards it.
   const ONBOARDING_KEY = "sammapix-studio-welcomed";
   const [showOnboarding, setShowOnboarding] = useState<boolean>(() => {
+    if (disableOnboarding) return false;
     if (typeof window === "undefined") return false;
     return !localStorage.getItem(ONBOARDING_KEY);
   });
