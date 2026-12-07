@@ -354,9 +354,10 @@ function flipBlob(blob: Blob, direction: "horizontal" | "vertical"): Promise<Blo
 // ── Canvas crop helper ─────────────────────────────────────────────────────────
 
 type CropRatio =
-  | "1:1" | "4:5" | "16:9" | "9:16" | "4:3" | "3:4" | "3:2" | "2:3" | "original";
+  | "1:1" | "4:5" | "16:9" | "9:16" | "4:3" | "3:4" | "3:2" | "2:3"
+  | "3:1" | "4:1" | "2:1" | "original";
 
-const CROP_RATIOS: CropRatio[] = ["1:1", "4:5", "9:16", "16:9", "3:4", "4:3", "2:3", "3:2", "original"];
+const CROP_RATIOS: CropRatio[] = ["1:1", "4:5", "9:16", "16:9", "3:4", "4:3", "2:3", "3:2", "3:1", "4:1", "2:1", "original"];
 
 const clamp01 = (n: number) => Math.max(0, Math.min(1, n));
 

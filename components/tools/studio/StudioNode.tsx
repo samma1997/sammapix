@@ -300,7 +300,7 @@ function CropConfig({
   onChange: (patch: Record<string, unknown>) => void;
 }) {
   const current = typeof config.ratio === "string" ? config.ratio : "1:1";
-  const options = ["1:1", "4:5", "9:16", "16:9", "3:4", "4:3", "2:3", "3:2", "original"];
+  const options = ["1:1", "4:5", "9:16", "16:9", "3:4", "4:3", "2:3", "3:2", "3:1", "4:1", "2:1", "original"];
   const offsetX = typeof config.offsetX === "number" ? config.offsetX : 0.5;
   const offsetY = typeof config.offsetY === "number" ? config.offsetY : 0.5;
   const scale = typeof config.scale === "number" ? config.scale : 1;

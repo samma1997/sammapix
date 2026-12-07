@@ -1313,6 +1313,168 @@ export const COMBOS: Record<string, ComboDef> = {
     related: ["profile-picture", "tiktok-pfp", "whatsapp-dp"],
   },
 
+  "youtube-banner": {
+    slug: "youtube-banner",
+    name: "YouTube Banner Maker",
+    h1: "YouTube Banner Size. One Click",
+    metaTitle: "YouTube Banner Size Maker — Channel Art 2560×1440 Free (No Upload)",
+    metaDescription:
+      "Make YouTube channel art the right size in one click — crop to 16:9 and resize to 2560×1440. Drag to frame the safe area. Free, batch, 100% in-browser, no upload.",
+    ogDescription:
+      "Crop 16:9 + resize to 2560×1440 for YouTube channel art. Drag-to-frame, free, in-browser.",
+    keywords: [
+      "youtube banner size",
+      "youtube channel art size",
+      "youtube banner maker",
+      "youtube channel banner dimensions",
+      "2560x1440 banner",
+      "resize image for youtube banner",
+    ],
+    lede:
+      "Get YouTube channel art the right size in one pass: **crop** to 16:9, then **resize** to 2560×1440 — YouTube's recommended banner size. Drag the crop frame to keep the key part in the safe area. No signup, no upload, in your browser.",
+    pills: ["1. Crop 16:9", "2. Resize 2560px"],
+    checks: ["2 steps · 1 click", "2560×1440", "Drag-to-frame", "100% private, no upload"],
+    demoNodes: [
+      { label: "Crop", icon: "crop" },
+      { label: "Resize", icon: "resize" },
+    ],
+    demoSrc: "/demo/crop-16-9.jpg",
+    steps: [
+      { kind: "crop", config: { ratio: "16:9" } },
+      { kind: "resize", config: { maxPx: 2560 } },
+    ],
+    howTo: [
+      { title: "Drop your image", desc: "Drag in any JPG, PNG or WebP. Everything runs in your browser — nothing is uploaded." },
+      { title: "Frame and run", desc: "Drag the 16:9 crop frame to keep the key content centered, then it's resized to 2560×1440, in one pass." },
+      { title: "Download", desc: "Download your banner, or a whole batch as a ZIP." },
+    ],
+    quickAnswer:
+      "YouTube channel art should be 2560×1440 pixels (16:9), with the important content inside the 1546×423 safe area. The SammaPix YouTube Banner Maker crops any image to 16:9 and resizes it to 2560×1440 in one pass — drag the crop frame to keep your subject in the center. Free, batch, in your browser, nothing uploaded.",
+    howToSchemaName: "How to make a YouTube banner the right size",
+    howToSchemaSteps: [
+      { name: "Add your image", text: "Drop any JPG, PNG or WebP. Everything runs in your browser." },
+      { name: "Run the combo", text: "The image is cropped to 16:9, then resized to 2560×1440 — in one pass." },
+      { name: "Download", text: "Download the banner or a batch as a ZIP. Nothing is uploaded." },
+    ],
+    schemaDescription:
+      "Free browser-based combo that crops to 16:9 and resizes images to 2560×1440 for YouTube channel art. 100% in-browser, no upload.",
+    faqs: [
+      { question: "What size is a YouTube banner?", answer: "2560×1440 pixels, a 16:9 ratio. Keep key content inside the 1546×423 safe area so it shows on every device. This combo outputs exactly 2560×1440." },
+      { question: "Can I choose what's in frame?", answer: "Yes — drag the crop frame to center the important part before it's resized." },
+      { question: "Is it free, and is my image private?", answer: "Yes, free with no signup, and everything runs in your browser — nothing is uploaded." },
+      { question: "Can I compress it too?", answer: "Yes — add a compress node on the canvas, or open Node Studio for a full custom pipeline." },
+    ],
+    related: ["youtube-thumbnail", "x-header", "linkedin-banner"],
+  },
+
+  "x-header": {
+    slug: "x-header",
+    name: "Twitter / X Header Maker",
+    h1: "Twitter / X Header Size. One Click",
+    metaTitle: "Twitter / X Header Size Maker — 1500×500 Banner Free (No Upload)",
+    metaDescription:
+      "Make a Twitter / X header the right size in one click — crop to 3:1 and resize to 1500×500. Drag to frame it. Free, batch, 100% in-browser, no upload.",
+    ogDescription:
+      "Crop 3:1 + resize to 1500×500 for a Twitter/X header. Drag-to-frame, free, in-browser.",
+    keywords: [
+      "twitter header size",
+      "x header size",
+      "twitter banner size",
+      "x banner maker",
+      "1500x500 header",
+      "resize image for twitter header",
+    ],
+    lede:
+      "Get a Twitter / X header the right size in one pass: **crop** to 3:1, then **resize** to 1500×500. Drag the crop frame to pick what stays. No signup, no upload, everything runs in your browser.",
+    pills: ["1. Crop 3:1", "2. Resize 1500px"],
+    checks: ["2 steps · 1 click", "1500×500", "Drag-to-frame", "100% private, no upload"],
+    demoNodes: [
+      { label: "Crop", icon: "crop" },
+      { label: "Resize", icon: "resize" },
+    ],
+    demoSrc: "/demo/crop-16-9.jpg",
+    steps: [
+      { kind: "crop", config: { ratio: "3:1" } },
+      { kind: "resize", config: { maxPx: 1500 } },
+    ],
+    howTo: [
+      { title: "Drop your image", desc: "Drag in any JPG, PNG or WebP. Everything runs in your browser — nothing is uploaded." },
+      { title: "Frame and run", desc: "Drag the 3:1 crop frame to pick the strip you want, then it's resized to 1500×500, in one pass." },
+      { title: "Download", desc: "Download your header, or a whole batch as a ZIP." },
+    ],
+    quickAnswer:
+      "A Twitter / X header is 1500×500 pixels, a 3:1 ratio. The SammaPix Twitter / X Header Maker crops any image to 3:1 and resizes it to 1500×500 in one pass — drag the crop frame to choose the strip. Free, batch, in your browser, nothing uploaded.",
+    howToSchemaName: "How to make a Twitter / X header the right size",
+    howToSchemaSteps: [
+      { name: "Add your image", text: "Drop any JPG, PNG or WebP. Everything runs in your browser." },
+      { name: "Run the combo", text: "The image is cropped to 3:1, then resized to 1500×500 — in one pass." },
+      { name: "Download", text: "Download the header or a batch as a ZIP. Nothing is uploaded." },
+    ],
+    schemaDescription:
+      "Free browser-based combo that crops to 3:1 and resizes images to 1500×500 for a Twitter / X header. 100% in-browser, no upload.",
+    faqs: [
+      { question: "What size is a Twitter / X header?", answer: "1500×500 pixels, a 3:1 ratio. This combo outputs exactly that." },
+      { question: "Can I choose what's in frame?", answer: "Yes — drag the 3:1 crop frame to pick the strip you want before it's resized." },
+      { question: "Is it free, and is my image private?", answer: "Yes, free with no signup, and everything runs in your browser — nothing is uploaded." },
+      { question: "Can I compress it too?", answer: "Yes — add a compress node on the canvas, or open Node Studio for a full custom pipeline." },
+    ],
+    related: ["youtube-banner", "linkedin-banner", "pinterest-pin"],
+  },
+
+  "linkedin-banner": {
+    slug: "linkedin-banner",
+    name: "LinkedIn Banner Maker",
+    h1: "LinkedIn Banner Size. One Click",
+    metaTitle: "LinkedIn Banner Size Maker — Cover 1584×396 Free (No Upload)",
+    metaDescription:
+      "Make a LinkedIn banner the right size in one click — crop to 4:1 and resize to 1584×396. Drag to frame it. Free, batch, 100% in-browser, no upload.",
+    ogDescription:
+      "Crop 4:1 + resize to 1584×396 for a LinkedIn banner. Drag-to-frame, free, in-browser.",
+    keywords: [
+      "linkedin banner size",
+      "linkedin cover photo size",
+      "linkedin background photo size",
+      "linkedin banner maker",
+      "1584x396 banner",
+      "resize image for linkedin banner",
+    ],
+    lede:
+      "Get a LinkedIn banner the right size in one pass: **crop** to 4:1, then **resize** to 1584×396 — LinkedIn's cover size. Drag the crop frame to pick what stays. No signup, no upload, in your browser.",
+    pills: ["1. Crop 4:1", "2. Resize 1584px"],
+    checks: ["2 steps · 1 click", "1584×396", "Drag-to-frame", "100% private, no upload"],
+    demoNodes: [
+      { label: "Crop", icon: "crop" },
+      { label: "Resize", icon: "resize" },
+    ],
+    demoSrc: "/demo/crop-16-9.jpg",
+    steps: [
+      { kind: "crop", config: { ratio: "4:1" } },
+      { kind: "resize", config: { maxPx: 1584 } },
+    ],
+    howTo: [
+      { title: "Drop your image", desc: "Drag in any JPG, PNG or WebP. Everything runs in your browser — nothing is uploaded." },
+      { title: "Frame and run", desc: "Drag the 4:1 crop frame to pick the strip, then it's resized to 1584×396, in one pass." },
+      { title: "Download", desc: "Download your banner, or a whole batch as a ZIP." },
+    ],
+    quickAnswer:
+      "A LinkedIn banner (background/cover photo) is 1584×396 pixels, a 4:1 ratio. The SammaPix LinkedIn Banner Maker crops any image to 4:1 and resizes it to 1584×396 in one pass — drag the crop frame to choose the strip. Free, batch, in your browser, nothing uploaded.",
+    howToSchemaName: "How to make a LinkedIn banner the right size",
+    howToSchemaSteps: [
+      { name: "Add your image", text: "Drop any JPG, PNG or WebP. Everything runs in your browser." },
+      { name: "Run the combo", text: "The image is cropped to 4:1, then resized to 1584×396 — in one pass." },
+      { name: "Download", text: "Download the banner or a batch as a ZIP. Nothing is uploaded." },
+    ],
+    schemaDescription:
+      "Free browser-based combo that crops to 4:1 and resizes images to 1584×396 for a LinkedIn banner. 100% in-browser, no upload.",
+    faqs: [
+      { question: "What size is a LinkedIn banner?", answer: "1584×396 pixels, roughly a 4:1 ratio. This combo outputs exactly that." },
+      { question: "Can I choose what's in frame?", answer: "Yes — drag the 4:1 crop frame to pick the strip before it's resized." },
+      { question: "Is it free, and is my image private?", answer: "Yes, free with no signup, and everything runs in your browser — nothing is uploaded." },
+      { question: "Can I compress it too?", answer: "Yes — add a compress node on the canvas, or open Node Studio for a full custom pipeline." },
+    ],
+    related: ["linkedin-profile-picture", "x-header", "youtube-banner"],
+  },
+
 };
 
 export const COMBO_SLUGS = Object.keys(COMBOS);
