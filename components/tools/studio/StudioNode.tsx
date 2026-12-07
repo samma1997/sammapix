@@ -65,6 +65,12 @@ export interface StudioCallbacks {
 
 export const StudioCallbacksContext = createContext<StudioCallbacks | null>(null);
 
+/**
+ * The first image uploaded in the Input node, shared so Crop nodes can show a
+ * live, draggable crop preview before the pipeline even runs.
+ */
+export const StudioSourceContext = createContext<File | null>(null);
+
 // Port colour
 const PORT_COLOR = "#10B981";
 
@@ -297,6 +303,7 @@ function CropConfig({
   const options = ["1:1", "4:5", "9:16", "16:9", "3:4", "4:3", "2:3", "3:2", "original"];
   const offsetX = typeof config.offsetX === "number" ? config.offsetX : 0.5;
   const offsetY = typeof config.offsetY === "number" ? config.offsetY : 0.5;
+  const source = useContext(StudioSourceContext);
   // 3×3 position pad → each cell maps to an (x, y) offset in {0, 0.5, 1}
   const cells = [0, 0.5, 1];
   return (
@@ -311,7 +318,16 @@ function CropConfig({
           </PillBtn>
         ))}
       </div>
-      {current !== "original" && (
+      {current !== "original" && source && (
+        <CropPreview
+          src={source}
+          ratio={current}
+          offsetX={offsetX}
+          offsetY={offsetY}
+          onChange={onChange}
+        />
+      )}
+      {current !== "original" && !source && (
         <div className="flex items-center gap-2 pt-1">
           <div className="grid grid-cols-3 gap-0.5 p-0.5 rounded-md bg-[#F5F5F5] dark:bg-[#2A2A2A]">
             {cells.map((y) =>
@@ -334,11 +350,123 @@ function CropConfig({
               })
             )}
           </div>
-          <p className="text-[10px] text-[#A3A3A3] leading-snug">
-            Crop position
-          </p>
+          <p className="text-[10px] text-[#A3A3A3] leading-snug">Crop position</p>
         </div>
       )}
+    </div>
+  );
+}
+
+// ── Draggable crop preview ──────────────────────────────────────────────────
+//
+// Shows the source image with a crop frame sized to the ratio. The user drags
+// the frame along its free axis; the position is stored as a continuous
+// offsetX/offsetY (0..1) that the executor reads. Only one axis is ever free
+// (the crop fills the other dimension), so single-axis drag is complete.
+
+function CropPreview({
+  src,
+  ratio,
+  offsetX,
+  offsetY,
+  onChange,
+}: {
+  src: File;
+  ratio: string;
+  offsetX: number;
+  offsetY: number;
+  onChange: (patch: Record<string, unknown>) => void;
+}) {
+  const [url, setUrl] = useState("");
+  const [dims, setDims] = useState<{ w: number; h: number } | null>(null);
+  const boxRef = useRef<HTMLDivElement>(null);
+  const dragging = useRef(false);
+
+  React.useEffect(() => {
+    const u = URL.createObjectURL(src);
+    setUrl(u);
+    const img = new Image();
+    img.onload = () => setDims({ w: img.naturalWidth, h: img.naturalHeight });
+    img.src = u;
+    return () => URL.revokeObjectURL(u);
+  }, [src]);
+
+  if (!url || !dims) return null;
+
+  const [rw, rh] = ratio.split(":").map(Number);
+  const targetRatio = rw / rh;
+  const sourceRatio = dims.w / dims.h;
+
+  let cropWpct = 100;
+  let cropHpct = 100;
+  let freeAxis: "x" | "y" = "x";
+  if (sourceRatio > targetRatio) {
+    cropWpct = (targetRatio / sourceRatio) * 100;
+    freeAxis = "x";
+  } else {
+    cropHpct = (sourceRatio / targetRatio) * 100;
+    freeAxis = "y";
+  }
+
+  const leftPct = freeAxis === "x" ? (100 - cropWpct) * offsetX : 0;
+  const topPct = freeAxis === "y" ? (100 - cropHpct) * offsetY : 0;
+  const locked = (freeAxis === "x" ? cropWpct : cropHpct) >= 99.9;
+
+  const clamp = (n: number) => Math.max(0, Math.min(1, n));
+
+  const apply = (clientX: number, clientY: number) => {
+    const box = boxRef.current;
+    if (!box) return;
+    const r = box.getBoundingClientRect();
+    if (freeAxis === "x") {
+      const cropAbs = (cropWpct / 100) * r.width;
+      const avail = r.width - cropAbs;
+      if (avail <= 0) return;
+      onChange({ offsetX: clamp((clientX - r.left - cropAbs / 2) / avail) });
+    } else {
+      const cropAbs = (cropHpct / 100) * r.height;
+      const avail = r.height - cropAbs;
+      if (avail <= 0) return;
+      onChange({ offsetY: clamp((clientY - r.top - cropAbs / 2) / avail) });
+    }
+  };
+
+  return (
+    <div className="space-y-1 pt-1">
+      <div
+        ref={boxRef}
+        className="nodrag relative w-full rounded-md overflow-hidden border border-[#E5E5E5] dark:border-[#2A2A2A] select-none"
+        style={{ aspectRatio: `${dims.w} / ${dims.h}`, cursor: locked ? "default" : freeAxis === "x" ? "ew-resize" : "ns-resize", touchAction: "none" }}
+        onPointerDown={(e) => {
+          if (locked) return;
+          dragging.current = true;
+          (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId);
+          apply(e.clientX, e.clientY);
+        }}
+        onPointerMove={(e) => {
+          if (!dragging.current) return;
+          apply(e.clientX, e.clientY);
+        }}
+        onPointerUp={() => (dragging.current = false)}
+        onPointerCancel={() => (dragging.current = false)}
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={url} alt="crop source" className="absolute inset-0 w-full h-full object-fill pointer-events-none" draggable={false} />
+        {/* Crop frame — clear window, everything outside dimmed via a huge spread shadow */}
+        <div
+          className="absolute border-2 border-white"
+          style={{
+            left: `${leftPct}%`,
+            top: `${topPct}%`,
+            width: `${cropWpct}%`,
+            height: `${cropHpct}%`,
+            boxShadow: "0 0 0 9999px rgba(0,0,0,0.5)",
+          }}
+        />
+      </div>
+      <p className="text-[9px] text-[#A3A3A3] leading-snug">
+        {locked ? "Full frame at this ratio" : "Drag the frame to choose what to keep"}
+      </p>
     </div>
   );
 }

@@ -28,6 +28,7 @@ import { STUDIO_TEMPLATES, expandTemplate } from "@/lib/studio/templates";
 import {
   studioNodeTypes,
   StudioCallbacksContext,
+  StudioSourceContext,
   type StudioCallbacks,
   type StudioNodeData,
   type StudioFlowNode,
@@ -506,6 +507,12 @@ export default function StudioCanvas({ initialGraph, disableOnboarding }: Studio
     [handleConfigChange, handleFilesChange, handleDelete]
   );
 
+  // First uploaded image — shared with Crop nodes for a live draggable preview.
+  const firstInputFile = useMemo<File | null>(() => {
+    const input = nodes.find((n) => n.data.kind === "input");
+    return input?.data.files?.[0] ?? null;
+  }, [nodes]);
+
   // Set the flowing-green animation on edges entering a node.
   const animateEdgesInto = useCallback(
     (nodeId: string, animated: boolean) => {
@@ -978,6 +985,7 @@ export default function StudioCanvas({ initialGraph, disableOnboarding }: Studio
         {/* ReactFlow */}
         <div className="flex-1 min-h-0">
           <StudioCallbacksContext.Provider value={callbacks}>
+           <StudioSourceContext.Provider value={firstInputFile}>
             <ReactFlow
               nodes={nodes}
               edges={edges}
@@ -1007,6 +1015,7 @@ export default function StudioCanvas({ initialGraph, disableOnboarding }: Studio
                 showInteractive={false}
               />
             </ReactFlow>
+           </StudioSourceContext.Provider>
           </StudioCallbacksContext.Provider>
         </div>
       </div>
