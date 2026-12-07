@@ -125,7 +125,7 @@ export const NODE_SPECS: Record<NodeKind, NodeSpec> = {
     description: "Center-crop images to a common aspect ratio.",
     inputs: ["image"],
     outputs: ["image"],
-    defaultConfig: { ratio: "1:1", anchor: "center" },
+    defaultConfig: { ratio: "1:1", offsetX: 0.5, offsetY: 0.5 },
     accent: "#EC4899",
   },
   border: {
@@ -355,12 +355,22 @@ function flipBlob(blob: Blob, direction: "horizontal" | "vertical"): Promise<Blo
 
 type CropRatio =
   | "1:1" | "4:5" | "16:9" | "9:16" | "4:3" | "3:4" | "3:2" | "2:3" | "original";
-type CropAnchor = "center" | "top" | "bottom" | "left" | "right";
 
 const CROP_RATIOS: CropRatio[] = ["1:1", "4:5", "9:16", "16:9", "3:4", "4:3", "2:3", "3:2", "original"];
-const CROP_ANCHORS: CropAnchor[] = ["center", "top", "bottom", "left", "right"];
 
-function cropBlob(blob: Blob, ratio: CropRatio, anchor: CropAnchor = "center"): Promise<Blob> {
+const clamp01 = (n: number) => Math.max(0, Math.min(1, n));
+
+/**
+ * Center-crop to a ratio, but position the crop window freely with offsetX/offsetY
+ * (0 = left/top, 0.5 = center, 1 = right/bottom). Continuous, so a 3×3 position pad
+ * or a future drag handle both just feed these two numbers.
+ */
+function cropBlob(
+  blob: Blob,
+  ratio: CropRatio,
+  offsetX = 0.5,
+  offsetY = 0.5
+): Promise<Blob> {
   return (async () => {
     if (ratio === "original") return blob;
 
@@ -372,19 +382,18 @@ function cropBlob(blob: Blob, ratio: CropRatio, anchor: CropAnchor = "center"): 
     const targetRatio = rw / rh;
     const sourceRatio = iw / ih;
 
+    const ox = clamp01(offsetX);
+    const oy = clamp01(offsetY);
+
     let sx = 0, sy = 0, sw = iw, sh = ih;
     if (sourceRatio > targetRatio) {
-      // wider than target: crop width → horizontal anchor matters
+      // wider than target: crop width → horizontal offset positions the window
       sw = Math.round(ih * targetRatio);
-      if (anchor === "left") sx = 0;
-      else if (anchor === "right") sx = iw - sw;
-      else sx = Math.round((iw - sw) / 2); // center / top / bottom → horizontally centered
+      sx = Math.round((iw - sw) * ox);
     } else {
-      // taller than target: crop height → vertical anchor matters
+      // taller than target: crop height → vertical offset positions the window
       sh = Math.round(iw / targetRatio);
-      if (anchor === "top") sy = 0;
-      else if (anchor === "bottom") sy = ih - sh;
-      else sy = Math.round((ih - sh) / 2); // center / left / right → vertically centered
+      sy = Math.round((ih - sh) * oy);
     }
 
     const canvas = document.createElement("canvas");
@@ -699,10 +708,9 @@ export async function runNode(
         const ratio = (
           CROP_RATIOS.includes(config.ratio as CropRatio) ? config.ratio : "1:1"
         ) as CropRatio;
-        const anchor = (
-          CROP_ANCHORS.includes(config.anchor as CropAnchor) ? config.anchor : "center"
-        ) as CropAnchor;
-        const blob = await cropBlob(img.blob, ratio, anchor);
+        const offsetX = typeof config.offsetX === "number" ? config.offsetX : 0.5;
+        const offsetY = typeof config.offsetY === "number" ? config.offsetY : 0.5;
+        const blob = await cropBlob(img.blob, ratio, offsetX, offsetY);
         return { blob, name: img.name, originalSize: img.originalSize };
       }
 

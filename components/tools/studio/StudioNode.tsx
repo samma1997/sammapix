@@ -295,14 +295,10 @@ function CropConfig({
 }) {
   const current = typeof config.ratio === "string" ? config.ratio : "1:1";
   const options = ["1:1", "4:5", "9:16", "16:9", "3:4", "4:3", "2:3", "3:2", "original"];
-  const anchor = typeof config.anchor === "string" ? config.anchor : "center";
-  const anchorOptions: { value: string; label: string }[] = [
-    { value: "center", label: "Center" },
-    { value: "top", label: "Top" },
-    { value: "bottom", label: "Bottom" },
-    { value: "left", label: "Left" },
-    { value: "right", label: "Right" },
-  ];
+  const offsetX = typeof config.offsetX === "number" ? config.offsetX : 0.5;
+  const offsetY = typeof config.offsetY === "number" ? config.offsetY : 0.5;
+  // 3×3 position pad → each cell maps to an (x, y) offset in {0, 0.5, 1}
+  const cells = [0, 0.5, 1];
   return (
     <div className="space-y-2">
       <p className="text-[10px] font-medium text-[#737373] dark:text-[#A3A3A3] uppercase tracking-wide">
@@ -316,18 +312,32 @@ function CropConfig({
         ))}
       </div>
       {current !== "original" && (
-        <>
-          <p className="text-[10px] font-medium text-[#737373] dark:text-[#A3A3A3] uppercase tracking-wide pt-1">
-            Crop from
-          </p>
-          <div className="flex flex-wrap gap-1.5">
-            {anchorOptions.map((a) => (
-              <PillBtn key={a.value} active={anchor === a.value} onClick={() => onChange({ anchor: a.value })}>
-                {a.label}
-              </PillBtn>
-            ))}
+        <div className="flex items-center gap-2 pt-1">
+          <div className="grid grid-cols-3 gap-0.5 p-0.5 rounded-md bg-[#F5F5F5] dark:bg-[#2A2A2A]">
+            {cells.map((y) =>
+              cells.map((x) => {
+                const active = Math.abs(offsetX - x) < 0.01 && Math.abs(offsetY - y) < 0.01;
+                return (
+                  <button
+                    key={`${x}-${y}`}
+                    type="button"
+                    aria-label={`Crop position ${x},${y}`}
+                    onClick={() => onChange({ offsetX: x, offsetY: y })}
+                    className={[
+                      "h-4 w-4 rounded-sm transition-colors",
+                      active
+                        ? "bg-[#6366F1]"
+                        : "bg-white dark:bg-[#1E1E1E] hover:bg-[#6366F1]/30",
+                    ].join(" ")}
+                  />
+                );
+              })
+            )}
           </div>
-        </>
+          <p className="text-[10px] text-[#A3A3A3] leading-snug">
+            Crop position
+          </p>
+        </div>
       )}
     </div>
   );
@@ -822,8 +832,10 @@ function OutputDisplay({
             <div className="flex items-center justify-between px-2 py-1 rounded-md bg-[#F0FDF4] dark:bg-[#052E16] border border-[#BBF7D0] dark:border-[#166534]">
               <span className="text-[10px] text-[#166534] dark:text-[#4ADE80] font-medium">
                 {count} {count === 1 ? "image" : "images"} &middot; {fmtMB(totalBefore)} &rarr; {fmtMB(totalAfter)}
-                {savedPct !== null && (
+                {savedPct !== null ? (
                   <span className="ml-1 font-semibold">(-{savedPct}%)</span>
+                ) : (
+                  <span className="ml-1 text-[#A3A3A3] font-normal">(already optimized)</span>
                 )}
               </span>
             </div>
