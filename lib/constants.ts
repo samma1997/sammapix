@@ -243,6 +243,9 @@ export const APP_DESCRIPTION =
 export const BLOG_SLUGS = [
   "how-to-optimize-images-for-web",
   "how-to-resize-a-photo-for-instagram",
+  "how-to-compress-an-image-without-losing-quality",
+  "how-to-remove-exif-data-from-photos",
+  "how-to-crop-a-photo-into-a-circle",
   "how-to-open-psd-without-photoshop",
   "how-to-open-tiff-files-online",
   "how-to-open-ai-file-without-illustrator",

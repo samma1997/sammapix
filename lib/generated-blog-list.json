@@ -1,5 +1,33 @@
 [
   {
+    "slug": "how-to-compress-an-image-without-losing-quality",
+    "title": "How to Compress an Image Without Losing Quality (2026)",
+    "description": "The real way to shrink a JPG or PNG without visible quality loss: resize to the right size, compress at ~80%, and let a guard keep the original if it ",
+    "keywords": [
+      "compress image without losing quality",
+      "reduce image file size without losing quality",
+      "compress jpeg without quality loss",
+      "compress png without losing quality",
+      "shrink image file size"
+    ],
+    "publishedDate": "2026-12-07",
+    "url": "/blog/how-to-compress-an-image-without-losing-quality"
+  },
+  {
+    "slug": "how-to-crop-a-photo-into-a-circle",
+    "title": "How to Crop a Photo Into a Circle (Free, 2026)",
+    "description": "Make a round profile picture in seconds: crop to a square, apply a circle mask, keep a transparent background. Free, batch, in your browser — nothing ",
+    "keywords": [
+      "crop photo into circle",
+      "circle crop image",
+      "round profile picture",
+      "make image round online",
+      "circle crop transparent background"
+    ],
+    "publishedDate": "2026-12-07",
+    "url": "/blog/how-to-crop-a-photo-into-a-circle"
+  },
+  {
     "slug": "how-to-optimize-images-for-web",
     "title": "How to Optimize Images for the Web (Free, 2026)",
     "description": "The three levers that actually shrink web images — resize, compress, WebP — and the fastest free way to apply all three in one click, in your browser,",
@@ -12,6 +40,20 @@
     ],
     "publishedDate": "2026-12-07",
     "url": "/blog/how-to-optimize-images-for-web"
+  },
+  {
+    "slug": "how-to-remove-exif-data-from-photos",
+    "title": "How to Remove EXIF Data (and GPS) From Photos (2026)",
+    "description": "Your photos carry hidden data — GPS location, camera, date. Here",
+    "keywords": [
+      "remove exif data",
+      "remove gps from photo",
+      "strip metadata from image",
+      "delete exif data online",
+      "remove location from photo"
+    ],
+    "publishedDate": "2026-12-07",
+    "url": "/blog/how-to-remove-exif-data-from-photos"
   },
   {
     "slug": "how-to-resize-a-photo-for-instagram",
