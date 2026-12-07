@@ -90,6 +90,8 @@ export const TOOL_SLUGS = [
   "watermark-resize",
   "instagram-ready",
   "grayscale-compress",
+  "crop-compress",
+  "watermark-compress",
   "open-psd",
   "open-tiff",
   "open-ai",

@@ -658,6 +658,114 @@ export const COMBOS: Record<string, ComboDef> = {
     ],
     related: ["resize-compress", "convert-compress", "optimize-images"],
   },
+
+  "crop-compress": {
+    slug: "crop-compress",
+    name: "Crop and Compress",
+    h1: "Crop and Compress. One Click, Two Steps",
+    metaTitle: "Crop and Compress Images Online Free (Batch, No Upload)",
+    metaDescription:
+      "Crop your images to a clean ratio and compress them in one click — square, 4:5, 9:16 and more, then cut file weight up to 80%. Batch, free, 100% in-browser, no upload.",
+    ogDescription:
+      "Crop to a ratio + compress in one click. Clean shape, lighter files. Batch, free, in-browser.",
+    keywords: [
+      "crop and compress image",
+      "crop and compress online",
+      "crop compress batch",
+      "crop image and reduce size",
+      "crop and shrink photo",
+      "crop compress free",
+    ],
+    lede:
+      "A combo that does both at once: **crop** every image to a clean aspect ratio, then **compress** it up to 80% smaller — single pass, in batch. Drag the crop frame to choose exactly what to keep. No signup, no upload, everything runs in your browser.",
+    pills: ["1. Crop 1:1", "2. Compress 80%"],
+    checks: ["2 steps · 1 click", "Batch", "Drag-to-crop", "100% private, no upload"],
+    demoNodes: [
+      { label: "Crop", icon: "crop" },
+      { label: "Compress", icon: "compress" },
+    ],
+    demoSrc: "/demo/cull-thailand.webp",
+    steps: [
+      { kind: "crop", config: { ratio: "1:1" } },
+      { kind: "compress", config: { quality: 80 } },
+    ],
+    howTo: [
+      { title: "Drop your images", desc: "Drag in JPG, PNG or WebP files. Everything runs in your browser — nothing is uploaded." },
+      { title: "Set the crop, run", desc: "Pick a ratio and drag the frame to choose what to keep, then it's compressed to 80%, in one pass." },
+      { title: "Download", desc: "Download each image or the whole batch as a single ZIP." },
+    ],
+    quickAnswer:
+      "To crop and compress images in one step, use SammaPix Crop and Compress — a free combo that crops each image to a chosen aspect ratio (drag the frame to position it exactly) then compresses it to about 80%, in a single pass. It works in batch, runs entirely in your browser (nothing is uploaded), and needs no signup.",
+    howToSchemaName: "How to crop and compress images online",
+    howToSchemaSteps: [
+      { name: "Add your images", text: "Drop JPG, PNG or WebP files. Everything runs in your browser." },
+      { name: "Run the combo", text: "Each image is cropped to your chosen ratio and position, then compressed to 80% — in one pass." },
+      { name: "Download", text: "Download each image or the whole batch as a ZIP. Nothing is uploaded." },
+    ],
+    schemaDescription:
+      "Free browser-based combo that crops images to an aspect ratio and compresses them in one step. 100% in-browser, no upload.",
+    faqs: [
+      { question: "What does 'crop and compress' do?", answer: "It crops each image to a chosen aspect ratio — with a draggable frame so you pick exactly what to keep — then compresses it to about 80%, in a single pass. Perfect for consistently-shaped, lighter images." },
+      { question: "Can I choose where it crops?", answer: "Yes — drag the crop frame directly on your image, or use the ratios (1:1, 4:5, 9:16, 16:9 and more) on the crop node." },
+      { question: "Is it free, and are my images private?", answer: "Yes, it's free with no signup, and everything runs in your browser — your images are never uploaded to a server. For very large batches you may be prompted to grab a Day Pass or Pro." },
+      { question: "Can I add resize or WebP?", answer: "Yes — add more steps on the canvas, or open Node Studio for a full custom pipeline with a Pro or Day Pass." },
+    ],
+    related: ["crop-resize", "resize-compress", "instagram-ready"],
+  },
+
+  "watermark-compress": {
+    slug: "watermark-compress",
+    name: "Watermark and Compress",
+    h1: "Watermark and Compress. One Click, Two Steps",
+    metaTitle: "Add Watermark and Compress Images Online Free (Batch, No Upload)",
+    metaDescription:
+      "Add a text watermark and compress your images in one click — protect your photos, then cut file weight up to 80%. Batch, free, 100% in-browser, no upload.",
+    ogDescription:
+      "Add watermark + compress in one click. Protect and shrink your photos. Batch, free, in-browser.",
+    keywords: [
+      "add watermark and compress",
+      "watermark and compress image",
+      "batch watermark compress",
+      "watermark and reduce size",
+      "protect and compress photos",
+      "watermark compress free",
+    ],
+    lede:
+      "A combo for sharing safely: **add a text watermark** to every image, then **compress** it up to 80% smaller — single pass, in batch. No signup, no upload, everything runs in your browser.",
+    pills: ["1. Watermark", "2. Compress 80%"],
+    checks: ["2 steps · 1 click", "Batch", "Protect + shrink", "100% private, no upload"],
+    demoNodes: [
+      { label: "Watermark", icon: "watermark" },
+      { label: "Compress", icon: "compress" },
+    ],
+    demoSrc: "/demo/smartsort-food-italian.webp",
+    steps: [
+      { kind: "watermark", config: { text: "SammaPix", position: "bottom-right", opacity: 60 } },
+      { kind: "compress", config: { quality: 80 } },
+    ],
+    howTo: [
+      { title: "Drop your images", desc: "Drag in JPG, PNG or WebP files. Everything runs in your browser — nothing is uploaded." },
+      { title: "Run the combo", desc: "A text watermark is added to each image, then it's compressed to 80%, in one pass." },
+      { title: "Download", desc: "Download each image or the whole batch as a single ZIP." },
+    ],
+    quickAnswer:
+      "To add a watermark and compress images in one step, use SammaPix Watermark and Compress — a free combo that overlays a text watermark on every image then compresses it to about 80%, in a single pass. Set your own watermark text, position and opacity on the node. It works in batch, runs entirely in your browser (nothing is uploaded), and needs no signup.",
+    howToSchemaName: "How to add a watermark and compress images online",
+    howToSchemaSteps: [
+      { name: "Add your images", text: "Drop JPG, PNG or WebP files. Everything runs in your browser." },
+      { name: "Run the combo", text: "A text watermark is added to each image, then it's compressed to 80% — in one pass." },
+      { name: "Download", text: "Download each image or the whole batch as a ZIP. Nothing is uploaded." },
+    ],
+    schemaDescription:
+      "Free browser-based combo that adds a text watermark and compresses images in one step. 100% in-browser, no upload.",
+    faqs: [
+      { question: "What does 'watermark and compress' do?", answer: "It overlays a text watermark on each image, then compresses it to about 80% — in a single pass. Ideal for sharing protected, lightweight images or proofs." },
+      { question: "Can I change the watermark text and position?", answer: "Yes — set your own text, position (top-left, center, bottom-right) and opacity directly on the watermark node." },
+      { question: "Is it free, and are my images private?", answer: "Yes, it's free with no signup, and everything runs in your browser — your images are never uploaded to a server. For very large batches you may be prompted to grab a Day Pass or Pro." },
+      { question: "Can I resize too?", answer: "Yes — add a resize step on the canvas, or use the Watermark and Resize combo, or open Node Studio for a full custom pipeline." },
+    ],
+    related: ["watermark-resize", "resize-compress", "optimize-images"],
+  },
 };
 
 export const COMBO_SLUGS = Object.keys(COMBOS);

@@ -169,6 +169,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/tools/watermark-resize",
     "/tools/instagram-ready",
     "/tools/grayscale-compress",
+    "/tools/crop-compress",
+    "/tools/watermark-compress",
     "/tools/open-psd",
     "/tools/open-tiff",
     "/tools/open-ai",
