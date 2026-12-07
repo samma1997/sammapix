@@ -2085,33 +2085,23 @@ export default function DashboardHome({ userName, userPlan }: DashboardHomeProps
       ───────────────────────────────────────────────────────────────────────── */}
       {showPersonaSelector && (
         <section>
-          <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-xl p-5 bg-[#FAFAFA] dark:bg-[#1E1E1E]">
-            <h2 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-1">
-              What do you use SammaPix for?
-            </h2>
-            <p className="text-xs text-[#737373] dark:text-[#A3A3A3] mb-4">
-              Optional — pick your role and we highlight the most relevant tools first.
-            </p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              {PERSONAS.map(({ id, label, description, Icon }) => (
-                <button
-                  key={id}
-                  onClick={() => handlePersonaSelect(id)}
-                  className="flex items-start gap-3 px-4 py-3 rounded-lg border border-[#E5E5E5] dark:border-[#2A2A2A] bg-white dark:bg-[#191919] text-left hover:border-[#A3A3A3] dark:hover:border-[#444] hover:shadow-[0_1px_4px_rgba(0,0,0,0.06)] transition-all duration-150"
-                >
-                  <Icon className="h-4 w-4 text-[#737373] dark:text-[#A3A3A3] mt-0.5 shrink-0" strokeWidth={1.5} />
-                  <div>
-                    <p className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5] leading-snug">{label}</p>
-                    <p className="text-xs text-[#737373] dark:text-[#A3A3A3] mt-0.5 leading-snug">{description}</p>
-                  </div>
-                </button>
-              ))}
-            </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-xs font-medium text-[#737373] dark:text-[#A3A3A3] mr-0.5">I use SammaPix for:</span>
+            {PERSONAS.map(({ id, label, Icon }) => (
+              <button
+                key={id}
+                onClick={() => handlePersonaSelect(id)}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[#E5E5E5] dark:border-[#2A2A2A] bg-white dark:bg-[#191919] text-xs font-medium text-[#171717] dark:text-[#E5E5E5] hover:border-[#6366F1] hover:text-[#6366F1] transition-colors"
+              >
+                <Icon className="h-3.5 w-3.5 shrink-0" strokeWidth={1.5} />
+                {label}
+              </button>
+            ))}
             <button
               onClick={handleSkipSurvey}
-              className="mt-3 text-xs text-[#A3A3A3] hover:text-[#737373] transition-colors underline-offset-2 hover:underline"
+              className="text-xs text-[#A3A3A3] hover:text-[#737373] transition-colors ml-0.5"
             >
-              Skip for now
+              Skip
             </button>
           </div>
         </section>
