@@ -1,7 +1,7 @@
 import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import ComboClient from "@/components/tools/ComboClient";
+import ComboNodeRunner from "@/components/tools/ComboNodeRunner";
 import ComboFlowDemo from "@/components/tools/ComboFlowDemo";
 import HowToUse from "@/components/tools/HowToUse";
 import RelatedTools from "@/components/tools/RelatedTools";
@@ -39,12 +39,6 @@ export const metadata: Metadata = {
     description: "Resize + compress your images in one click. Batch, free, in-browser.",
   },
 };
-
-// The preset combo pipeline (no AI → fully public, no login).
-const STEPS = [
-  { id: "resize", label: "Resize (max 1920px)", enabled: true, isAi: false, settings: { maxWidthOrHeight: 1920 } },
-  { id: "compress", label: "Compress (80%)", enabled: true, isAi: false, settings: { quality: 80 } },
-];
 
 const softwareSchema = {
   "@context": "https://schema.org",
@@ -164,11 +158,12 @@ export default function ResizeCompressPage() {
         </div>
       </section>
 
-      <ComboClient
+      <ComboNodeRunner
         toolName="Resize and Compress"
-        steps={STEPS}
-        requiresLogin={false}
-        hasAiSteps={false}
+        nodes={[
+          { id: "resize", label: "Resize", icon: "resize", settings: { maxWidthOrHeight: 1920 } },
+          { id: "compress", label: "Compress", icon: "compress", settings: { quality: 80 } },
+        ]}
       />
 
       {/* Upgrade nudge: custom pipelines → Node Studio (subscription path) */}
