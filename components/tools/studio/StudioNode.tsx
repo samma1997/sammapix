@@ -108,7 +108,7 @@ function ResizeConfig({
   onChange: (patch: Record<string, unknown>) => void;
 }) {
   const current = typeof config.maxPx === "number" ? config.maxPx : 1080;
-  const options = [720, 1080, 1440, 2048];
+  const options = [720, 1080, 1440, 1920, 2048];
 
   return (
     <div className="space-y-2">

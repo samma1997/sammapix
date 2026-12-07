@@ -165,7 +165,7 @@ export default function ResizeCompressPage() {
       <ComboStudio
         toolName="Resize and Compress"
         steps={[
-          { kind: "resize", config: { maxPx: 1080 } },
+          { kind: "resize", config: { maxPx: 1920 } },
           { kind: "compress", config: { quality: 80 } },
         ]}
       />

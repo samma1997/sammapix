@@ -459,7 +459,40 @@ export const TOOLS: Record<string, ToolMeta> = {
     shortDesc: "Resize + compress in one click — web-friendly size, up to 80% smaller",
     slug: "/tools/resize-compress",
     category: "optimize",
-    relatedTools: ["resizepack", "compress", "webp", "weblift"],
+    relatedTools: ["optimize-images", "resize-webp", "strip-exif-compress"],
+    relatedBlogSlugs: [
+      "browser-based-image-tools-privacy-guide",
+    ],
+  },
+  "optimize-images": {
+    id: "optimize-images",
+    name: "Optimize Images for Web",
+    shortDesc: "Resize + compress + WebP in one click — the full web-ready combo",
+    slug: "/tools/optimize-images",
+    category: "optimize",
+    relatedTools: ["resize-compress", "resize-webp", "strip-exif-compress"],
+    relatedBlogSlugs: [
+      "browser-based-image-tools-privacy-guide",
+    ],
+  },
+  "resize-webp": {
+    id: "resize-webp",
+    name: "Resize and Convert to WebP",
+    shortDesc: "Resize + WebP in one click — web-friendly size, smallest format",
+    slug: "/tools/resize-webp",
+    category: "optimize",
+    relatedTools: ["optimize-images", "resize-compress", "strip-exif-compress"],
+    relatedBlogSlugs: [
+      "browser-based-image-tools-privacy-guide",
+    ],
+  },
+  "strip-exif-compress": {
+    id: "strip-exif-compress",
+    name: "Strip EXIF and Compress",
+    shortDesc: "Remove metadata + compress in one click — GPS/camera data gone",
+    slug: "/tools/strip-exif-compress",
+    category: "optimize",
+    relatedTools: ["resize-compress", "optimize-images", "resize-webp"],
     relatedBlogSlugs: [
       "browser-based-image-tools-privacy-guide",
     ],
