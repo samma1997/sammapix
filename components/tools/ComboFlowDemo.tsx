@@ -55,6 +55,14 @@ interface ComboFlowDemoProps {
 export default function ComboFlowDemo({ nodes, demoSrc }: ComboFlowDemoProps) {
   return (
     <div className="relative">
+      <style>{`
+        @keyframes cfdArrow { 0%,100% { opacity:.35; transform:translateX(-1px); } 50% { opacity:1; transform:translateX(2px); } }
+        @keyframes cfdFloat { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-3px); } }
+        @keyframes cfdShimmer { 0% { transform:translateX(-120%); } 100% { transform:translateX(220%); } }
+        .cfd-arrow { animation: cfdArrow 1.4s ease-in-out infinite; }
+        .cfd-float { animation: cfdFloat 3.6s ease-in-out infinite; }
+        @media (prefers-reduced-motion: reduce) { .cfd-arrow, .cfd-float, .cfd-shimmer { animation: none !important; } }
+      `}</style>
       <div
         className="relative rounded-md overflow-hidden shadow-sm border border-[#E5E5E5] dark:border-[#2A2A2A] bg-white dark:bg-[#171717]"
         style={{ aspectRatio: "4/3" }}
@@ -82,8 +90,13 @@ export default function ComboFlowDemo({ nodes, demoSrc }: ComboFlowDemoProps) {
                 <ImageIcon className="h-2.5 w-2.5 text-[#6366F1]" strokeWidth={2} />
                 <span className="text-[8px] font-medium text-[#171717] dark:text-[#E5E5E5]">Input</span>
               </div>
-              <div className="relative aspect-square">
+              <div className="relative aspect-square overflow-hidden">
                 <Image src={demoSrc} alt="input" fill sizes="70px" className="object-cover" />
+                {/* processing shimmer sweep */}
+                <span
+                  className="cfd-shimmer pointer-events-none absolute inset-y-0 w-1/2"
+                  style={{ background: "linear-gradient(90deg,transparent,rgba(255,255,255,0.45),transparent)", animation: "cfdShimmer 2.6s ease-in-out infinite" }}
+                />
               </div>
             </div>
 
@@ -92,8 +105,8 @@ export default function ComboFlowDemo({ nodes, demoSrc }: ComboFlowDemoProps) {
               const NodeIcon = NODE_ICONS[n.icon];
               return (
                 <div key={i} className="flex items-center gap-1.5 shrink-0">
-                  <ArrowRight className="h-3 w-3 text-[#6366F1]/60" strokeWidth={2.5} />
-                  <div className="w-[62px] rounded-lg border border-[#E5E5E5] dark:border-[#2A2A2A] bg-white dark:bg-[#1E1E1E] px-1.5 py-2 flex flex-col items-center gap-1">
+                  <ArrowRight className="cfd-arrow h-3 w-3 text-[#6366F1]" strokeWidth={2.5} style={{ animationDelay: `${i * 0.18}s` }} />
+                  <div className="cfd-float w-[62px] rounded-lg border border-[#E5E5E5] dark:border-[#2A2A2A] bg-white dark:bg-[#1E1E1E] px-1.5 py-2 flex flex-col items-center gap-1" style={{ animationDelay: `${i * 0.3}s` }}>
                     <span className="flex h-5 w-5 items-center justify-center rounded-md bg-[#6366F1]/12">
                       <NodeIcon className="h-3 w-3 text-[#6366F1]" strokeWidth={2} />
                     </span>
@@ -105,8 +118,8 @@ export default function ComboFlowDemo({ nodes, demoSrc }: ComboFlowDemoProps) {
 
             {/* Output node */}
             <div className="flex items-center gap-1.5 shrink-0">
-              <ArrowRight className="h-3 w-3 text-[#6366F1]/60" strokeWidth={2.5} />
-              <div className="w-[62px] rounded-lg border border-[#16A34A]/40 bg-[#16A34A]/[0.06] px-1.5 py-2 flex flex-col items-center gap-1">
+              <ArrowRight className="cfd-arrow h-3 w-3 text-[#16A34A]" strokeWidth={2.5} style={{ animationDelay: "0.5s" }} />
+              <div className="cfd-float w-[62px] rounded-lg border border-[#16A34A]/40 bg-[#16A34A]/[0.06] px-1.5 py-2 flex flex-col items-center gap-1" style={{ animationDelay: "0.6s" }}>
                 <span className="flex h-5 w-5 items-center justify-center rounded-md bg-[#16A34A]/15">
                   <Download className="h-3 w-3 text-[#16A34A]" strokeWidth={2} />
                 </span>
