@@ -239,6 +239,9 @@ export default function HomePage() {
                 <Link href="/dashboard/studio" className="text-[#6366F1] hover:underline">Node Studio</Link>.
               </p>
             </div>
+            <Link href="/combos" className="shrink-0 hidden sm:inline-flex items-center gap-1.5 text-xs font-medium text-[#6366F1] hover:underline self-end">
+              See all combos <ArrowRight className="h-3.5 w-3.5" strokeWidth={2} />
+            </Link>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
