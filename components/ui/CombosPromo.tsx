@@ -51,7 +51,7 @@ export default function CombosPromo() {
 
   return (
     <div
-      className="fixed bottom-4 left-4 z-40 max-w-[300px] rounded-xl border border-[#E5E5E5] dark:border-[#2A2A2A] bg-white dark:bg-[#1A1A1A] shadow-lg p-3.5"
+      className="hidden sm:block fixed bottom-4 left-4 z-40 max-w-[300px] rounded-xl border border-[#E5E5E5] dark:border-[#2A2A2A] bg-white dark:bg-[#1A1A1A] shadow-lg p-3.5"
       style={{ animation: "combosPromoIn 0.4s cubic-bezier(0.32,0.72,0,1)" }}
       role="complementary"
       aria-label="Try one-click combos"
