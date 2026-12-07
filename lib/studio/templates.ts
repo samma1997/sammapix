@@ -4,6 +4,7 @@ import type { Edge } from "@xyflow/react";
 import { MarkerType } from "@xyflow/react";
 import type { NodeKind } from "./nodes";
 import type { StudioFlowNode, StudioNodeData } from "@/components/tools/studio/StudioNode";
+import { COMBOS } from "@/lib/combos";
 
 // ── Template definition ────────────────────────────────────────────────────────
 
@@ -21,28 +22,19 @@ export interface StudioTemplate {
 }
 
 // ── Template catalogue ─────────────────────────────────────────────────────────
+//
+// Every public combo is also a loadable template inside Node Studio (one source
+// of truth: lib/combos). A few studio-only recipes that aren't public pages are
+// appended after them.
 
-export const STUDIO_TEMPLATES: StudioTemplate[] = [
-  {
-    id: "web-ready",
-    label: "Web Ready",
-    description: "Resize, compress and convert to WebP for fast loading.",
-    steps: [
-      { kind: "resize", config: { maxPx: 1080 } },
-      { kind: "compress", config: { quality: 80 } },
-      { kind: "webp", config: { quality: 85 } },
-    ],
-  },
-  {
-    id: "social-post",
-    label: "Social Post",
-    description: "4:5 crop, watermark and compress for Instagram.",
-    steps: [
-      { kind: "crop", config: { ratio: "4:5" } },
-      { kind: "watermark", config: { text: "SammaPix", position: "bottom-right", opacity: 60 } },
-      { kind: "compress", config: { quality: 82 } },
-    ],
-  },
+const COMBO_TEMPLATES: StudioTemplate[] = Object.values(COMBOS).map((c) => ({
+  id: c.slug,
+  label: c.name,
+  description: c.pills.map((p) => p.replace(/^\d+\.\s*/, "")).join(" → "),
+  steps: c.steps.map((s) => ({ kind: s.kind, config: s.config ?? {} })),
+}));
+
+const STUDIO_ONLY_TEMPLATES: StudioTemplate[] = [
   {
     id: "profile-picture",
     label: "Profile Picture",
@@ -50,15 +42,6 @@ export const STUDIO_TEMPLATES: StudioTemplate[] = [
     steps: [
       { kind: "crop", config: { ratio: "1:1" } },
       { kind: "round", config: { mode: "circle" } },
-    ],
-  },
-  {
-    id: "privacy-clean",
-    label: "Privacy Clean",
-    description: "Strip all EXIF metadata then compress.",
-    steps: [
-      { kind: "exif-strip", config: {} },
-      { kind: "compress", config: { quality: 85 } },
     ],
   },
   {
@@ -70,6 +53,11 @@ export const STUDIO_TEMPLATES: StudioTemplate[] = [
       { kind: "resize", config: { maxPx: 2048 } },
     ],
   },
+];
+
+export const STUDIO_TEMPLATES: StudioTemplate[] = [
+  ...COMBO_TEMPLATES,
+  ...STUDIO_ONLY_TEMPLATES,
 ];
 
 // ── Edge style (mirrors StudioCanvas constants) ────────────────────────────────

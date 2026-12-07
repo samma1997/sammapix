@@ -799,7 +799,7 @@ export default function StudioCanvas({ initialGraph, disableOnboarding }: Studio
             <div className="grid grid-cols-3 gap-3 mb-4">
               {/* Web Ready */}
               <button
-                onClick={() => loadTemplateAndPick("web-ready")}
+                onClick={() => loadTemplateAndPick("optimize-images")}
                 className="flex flex-col items-start gap-2 rounded-xl border border-[#2A2A2A] hover:border-[#6366F1] bg-[#1E1E1E] hover:bg-[#6366F1]/10 px-3 py-3 text-left transition-colors group"
               >
                 <span className="text-lg">🌐</span>
@@ -813,7 +813,7 @@ export default function StudioCanvas({ initialGraph, disableOnboarding }: Studio
 
               {/* Social Post */}
               <button
-                onClick={() => loadTemplateAndPick("social-post")}
+                onClick={() => loadTemplateAndPick("instagram-ready")}
                 className="flex flex-col items-start gap-2 rounded-xl border border-[#2A2A2A] hover:border-[#10B981] bg-[#1E1E1E] hover:bg-[#10B981]/10 px-3 py-3 text-left transition-colors group"
               >
                 <span className="text-lg">📸</span>
