@@ -238,6 +238,8 @@ export const APP_DESCRIPTION =
 
 // Blog post slugs - must match actual directories
 export const BLOG_SLUGS = [
+  "how-to-optimize-images-for-web",
+  "how-to-resize-a-photo-for-instagram",
   "how-to-open-psd-without-photoshop",
   "how-to-open-tiff-files-online",
   "how-to-open-ai-file-without-illustrator",
