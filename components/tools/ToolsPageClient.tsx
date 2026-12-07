@@ -91,8 +91,20 @@ import {
   IconAspectRatio,
   type ToolCardData,
 } from "@/components/ui/ToolCard";
+import { COMBOS } from "@/lib/combos";
 
 // ─── Local icons ─────────────────────────────────────────────────────────────
+
+const IconCombo: React.FC<{ accent: string }> = ({ accent }) => (
+  <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <rect x="5" y="19" width="11" height="10" rx="2" fill={accent} fillOpacity="0.12" stroke={accent} strokeWidth="1.25" />
+    <rect x="18.5" y="19" width="11" height="10" rx="2" fill={accent} fillOpacity="0.18" stroke={accent} strokeWidth="1.25" />
+    <rect x="32" y="19" width="11" height="10" rx="2" fill={accent} fillOpacity="0.1" stroke={accent} strokeWidth="1.25" />
+    <path d="M16 24 H18.5 M29.5 24 H32" stroke={accent} strokeWidth="1.5" strokeLinecap="round" />
+    <circle cx="16" cy="24" r="1.4" fill={accent} />
+    <circle cx="32" cy="24" r="1.4" fill={accent} />
+  </svg>
+);
 
 const IconAltText: React.FC<{ accent: string }> = ({ accent }) => (
   <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -325,7 +337,22 @@ interface ToolWithCategory extends ToolCardData {
 
 // ─── Tool data ────────────────────────────────────────────────────────────────
 
+// One-click combo pages (pre-built node pipelines), generated from the combo
+// config so the catalog stays in sync as combos are added.
+const COMBO_TOOL_ENTRIES: ToolWithCategory[] = Object.values(COMBOS).map((c) => ({
+  name: c.name,
+  href: `/tools/${c.slug}`,
+  tagline: c.pills.map((p) => p.replace(/^\d+\.\s*/, "")).join(" → ") + " → ZIP",
+  accent: "#6366F1",
+  badges: ["Free", "1-click combo"],
+  Icon: IconCombo,
+  category: ["Optimize", "Workflows"],
+  isCombo: true,
+  isNew: true,
+}));
+
 const TOOLS: ToolWithCategory[] = [
+  ...COMBO_TOOL_ENTRIES,
   // ── Optimize ──
   {
     name: "Compress",

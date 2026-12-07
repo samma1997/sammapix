@@ -20,7 +20,9 @@ import {
   Star,
   ChevronDown,
   ChevronUp,
+  Layers,
 } from "lucide-react";
+import { COMBOS } from "@/lib/combos";
 import {
   getRecentSlugs,
   getFavoriteSlugs,
@@ -1997,6 +1999,46 @@ export default function DashboardHome({ userName, userPlan }: DashboardHomeProps
               </>
             )}
           </span>
+        </div>
+      </section>
+
+      {/* ─────────────────────────────────────────────────────────────────────────
+          1.5 ONE-CLICK COMBOS — pre-built node pipelines
+      ───────────────────────────────────────────────────────────────────────── */}
+      <section>
+        <div className="flex items-center justify-between gap-3 mb-3">
+          <div className="flex items-center gap-2">
+            <Layers className="h-4 w-4 text-[#6366F1]" strokeWidth={1.75} />
+            <h2 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5]">One-click combos</h2>
+            <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded-full bg-[#6366F1]/12 text-[#4338CA] dark:text-[#A5B4FC]">New</span>
+          </div>
+          <Link href="/dashboard/studio" className="text-xs font-medium text-[#6366F1] hover:underline shrink-0">
+            Build your own →
+          </Link>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+          {Object.values(COMBOS).slice(0, 6).map((combo) => (
+            <Link
+              key={combo.slug}
+              href={`/tools/${combo.slug}`}
+              className="group p-3 bg-white dark:bg-[#1E1E1E] border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg hover:border-[#6366F1] dark:hover:border-[#6366F1] transition-colors"
+            >
+              <p className="text-xs font-semibold text-[#171717] dark:text-[#E5E5E5] mb-1.5 group-hover:text-[#6366F1] transition-colors">
+                {combo.name}
+              </p>
+              <div className="flex flex-wrap items-center gap-1 text-[9px] font-medium text-[#525252] dark:text-[#A3A3A3]">
+                {combo.pills.map((pill, i) => (
+                  <React.Fragment key={i}>
+                    <span className="inline-block px-1.5 py-0.5 rounded bg-[#F5F5F5] dark:bg-[#252525] border border-[#E5E5E5] dark:border-[#333]">
+                      {pill.replace(/^\d+\.\s*/, "")}
+                    </span>
+                    <ArrowRight className="h-2.5 w-2.5 text-[#A3A3A3]" strokeWidth={2.5} />
+                  </React.Fragment>
+                ))}
+                <span className="inline-block px-1.5 py-0.5 rounded bg-[#16A34A]/10 text-[#16A34A]">ZIP</span>
+              </div>
+            </Link>
+          ))}
         </div>
       </section>
 
