@@ -36,15 +36,6 @@ const COMBO_TEMPLATES: StudioTemplate[] = Object.values(COMBOS).map((c) => ({
 
 const STUDIO_ONLY_TEMPLATES: StudioTemplate[] = [
   {
-    id: "profile-picture",
-    label: "Profile Picture",
-    description: "Square crop then circle mask, ready for any avatar.",
-    steps: [
-      { kind: "crop", config: { ratio: "1:1" } },
-      { kind: "round", config: { mode: "circle" } },
-    ],
-  },
-  {
     id: "print-border",
     label: "Print Border",
     description: "Add a white border and upscale for print quality.",

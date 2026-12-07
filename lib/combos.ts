@@ -766,6 +766,170 @@ export const COMBOS: Record<string, ComboDef> = {
     ],
     related: ["watermark-resize", "resize-compress", "optimize-images"],
   },
+
+  "profile-picture": {
+    slug: "profile-picture",
+    name: "Round Profile Picture Maker",
+    h1: "Round Profile Picture. One Click, Two Steps",
+    metaTitle: "Round Profile Picture Maker — Circle Crop Online Free (No Upload)",
+    metaDescription:
+      "Make a round profile picture in one click — square crop then a perfect circle mask with a transparent background. Batch, free, 100% in-browser, no upload.",
+    ogDescription:
+      "Circle-crop any photo into a round profile picture. Transparent PNG, batch, free, in-browser.",
+    keywords: [
+      "round profile picture",
+      "circle crop image",
+      "circle profile picture maker",
+      "crop image into circle",
+      "round image online",
+      "make profile picture round free",
+    ],
+    lede:
+      "Turn any photo into a **round profile picture**: **crop** to a square (drag to frame your face), then apply a perfect **circle** mask with a transparent background — single pass, in batch. No signup, no upload, everything runs in your browser.",
+    pills: ["1. Crop 1:1", "2. Circle"],
+    checks: ["2 steps · 1 click", "Transparent PNG", "Drag-to-crop", "100% private, no upload"],
+    demoNodes: [
+      { label: "Crop", icon: "crop" },
+      { label: "Circle", icon: "round" },
+    ],
+    demoSrc: "/demo/cull-japan.webp",
+    steps: [
+      { kind: "crop", config: { ratio: "1:1" } },
+      { kind: "round", config: { mode: "circle" } },
+    ],
+    howTo: [
+      { title: "Drop your photos", desc: "Drag in JPG, PNG or WebP files. Everything runs in your browser — nothing is uploaded." },
+      { title: "Frame and run", desc: "Drag the crop frame over the face, then a circle mask is applied with a transparent background, in one pass." },
+      { title: "Download", desc: "Download each round PNG or the whole batch as a single ZIP." },
+    ],
+    quickAnswer:
+      "To make a round profile picture, use SammaPix Round Profile Picture — a free combo that crops each photo to a square (drag the frame to position the face) then applies a circle mask with a transparent background, in a single pass. The result is a ready-to-use round PNG. It works in batch, runs entirely in your browser (nothing is uploaded), and needs no signup.",
+    howToSchemaName: "How to make a round profile picture online",
+    howToSchemaSteps: [
+      { name: "Add your photos", text: "Drop JPG, PNG or WebP files. Everything runs in your browser." },
+      { name: "Run the combo", text: "Each photo is cropped to a square, then masked into a circle with a transparent background — in one pass." },
+      { name: "Download", text: "Download each round PNG or the whole batch as a ZIP. Nothing is uploaded." },
+    ],
+    schemaDescription:
+      "Free browser-based combo that crops photos to a square and masks them into a circle for round profile pictures. 100% in-browser, no upload.",
+    faqs: [
+      { question: "How do I crop a photo into a circle?", answer: "Drop it here: the combo crops to a square (drag the frame to center the face) then applies a circle mask. You get a round PNG with a transparent background, ready for any avatar." },
+      { question: "Does it keep a transparent background?", answer: "Yes — the circle mask outputs a PNG with transparency, so the corners outside the circle are clear, not white." },
+      { question: "Is it free, and are my photos private?", answer: "Yes, it's free with no signup, and everything runs in your browser — your photos are never uploaded to a server." },
+      { question: "Can I resize it too?", answer: "Yes — add a resize step on the canvas, or open Node Studio for a full custom pipeline with a Pro or Day Pass." },
+    ],
+    related: ["crop-resize", "instagram-ready", "resize-compress"],
+  },
+
+  "resize-watermark-compress": {
+    slug: "resize-watermark-compress",
+    name: "Resize, Watermark and Compress",
+    h1: "Resize, Watermark and Compress. One Click, Three Steps",
+    metaTitle: "Resize, Watermark and Compress Photos Online Free (Batch, No Upload)",
+    metaDescription:
+      "Deliver proofs in one click — resize to a web size, add a text watermark, and compress. Perfect for photographers. Batch, free, 100% in-browser, no upload.",
+    ogDescription:
+      "Resize + watermark + compress in one click. Photographer proofs, batch, free, in-browser.",
+    keywords: [
+      "resize watermark compress photos",
+      "watermark and resize and compress",
+      "batch watermark photos for web",
+      "photographer proof watermark tool",
+      "add watermark resize compress free",
+      "protect photos for web",
+    ],
+    lede:
+      "The proof-delivery combo for photographers: **resize** to a web size, add a **watermark**, then **compress** — single pass, in batch. No signup, no upload, everything runs in your browser.",
+    pills: ["1. Resize 1920px", "2. Watermark", "3. Compress 80%"],
+    checks: ["3 steps · 1 click", "Batch", "Protect + web-ready", "100% private, no upload"],
+    demoNodes: [
+      { label: "Resize", icon: "resize" },
+      { label: "Watermark", icon: "watermark" },
+      { label: "Compress", icon: "compress" },
+    ],
+    demoSrc: "/demo/filmlab-cinematic.jpg",
+    steps: [
+      { kind: "resize", config: { maxPx: 1920 } },
+      { kind: "watermark", config: { text: "SammaPix", position: "bottom-right", opacity: 60 } },
+      { kind: "compress", config: { quality: 80 } },
+    ],
+    howTo: [
+      { title: "Drop your photos", desc: "Drag in JPG, PNG or WebP files. Everything runs in your browser — nothing is uploaded." },
+      { title: "Run the combo", desc: "Each photo is resized to 1920px, watermarked, then compressed to 80%, in one pass." },
+      { title: "Download", desc: "Download each image or the whole batch as a single ZIP, ready to send." },
+    ],
+    quickAnswer:
+      "To resize, watermark and compress photos in one step, use SammaPix Resize, Watermark and Compress — a free combo that resizes each photo to a web size, overlays your text watermark, then compresses it, in a single pass. It's the fastest way to deliver protected, web-ready proofs. Set your own watermark text and position on the node. It works in batch, runs entirely in your browser (nothing is uploaded), and needs no signup.",
+    howToSchemaName: "How to resize, watermark and compress photos online",
+    howToSchemaSteps: [
+      { name: "Add your photos", text: "Drop JPG, PNG or WebP files. Everything runs in your browser." },
+      { name: "Run the combo", text: "Each photo is resized to 1920px, watermarked, then compressed to 80% — in one pass." },
+      { name: "Download", text: "Download each image or the whole batch as a ZIP. Nothing is uploaded." },
+    ],
+    schemaDescription:
+      "Free browser-based combo that resizes, watermarks and compresses photos in one step. 100% in-browser, no upload.",
+    faqs: [
+      { question: "What is this combo for?", answer: "It's the classic photographer proof-delivery pipeline: resize to a web size, add a visible watermark so proofs can't be used unpaid, then compress for easy sending — all in one pass on a whole batch." },
+      { question: "Can I change the watermark?", answer: "Yes — set your own text, position and opacity on the watermark node." },
+      { question: "Is it free, and are my photos private?", answer: "Yes, it's free with no signup, and everything runs in your browser — your photos are never uploaded to a server, which matters for unpublished client work." },
+      { question: "Can I convert to WebP instead?", answer: "Yes — swap the compress node for WebP on the canvas, or open Node Studio for a full custom pipeline." },
+    ],
+    related: ["watermark-resize", "watermark-compress", "optimize-images"],
+  },
+
+  "sepia-compress": {
+    slug: "sepia-compress",
+    name: "Sepia and Compress",
+    h1: "Sepia and Compress. One Click, Two Steps",
+    metaTitle: "Sepia Filter and Compress Images Online Free (Batch, No Upload)",
+    metaDescription:
+      "Apply a warm sepia filter and compress your images in one click — a vintage tone, then a lighter file. Batch, free, 100% in-browser, no upload.",
+    ogDescription:
+      "Sepia filter + compress in one click. Warm vintage tone, lighter files. Batch, free, in-browser.",
+    keywords: [
+      "sepia filter online",
+      "sepia and compress image",
+      "add sepia to photo online",
+      "vintage filter batch",
+      "sepia photo converter free",
+      "warm tone filter image",
+    ],
+    lede:
+      "A combo that does both at once: apply a warm **sepia** filter to every image, then **compress** it to a lighter file — single pass, in batch. No signup, no upload, everything runs in your browser.",
+    pills: ["1. Sepia", "2. Compress 80%"],
+    checks: ["2 steps · 1 click", "Batch", "Warm vintage tone", "100% private, no upload"],
+    demoNodes: [
+      { label: "Sepia", icon: "filter" },
+      { label: "Compress", icon: "compress" },
+    ],
+    demoSrc: "/demo/filmlab-faded.jpg",
+    steps: [
+      { kind: "filter", config: { preset: "sepia" } },
+      { kind: "compress", config: { quality: 80 } },
+    ],
+    howTo: [
+      { title: "Drop your images", desc: "Drag in JPG, PNG or WebP files. Everything runs in your browser — nothing is uploaded." },
+      { title: "Run the combo", desc: "Each image gets a sepia filter, then it's compressed to 80%, in one pass." },
+      { title: "Download", desc: "Download each image or the whole batch as a single ZIP." },
+    ],
+    quickAnswer:
+      "To add a sepia filter and compress images, use SammaPix Sepia and Compress — a free combo that applies a warm sepia tone then compresses each image to about 80%, in a single pass. Prefer black & white? Switch the filter node to grayscale. It works in batch, runs entirely in your browser (nothing is uploaded), and needs no signup.",
+    howToSchemaName: "How to apply a sepia filter and compress images online",
+    howToSchemaSteps: [
+      { name: "Add your images", text: "Drop JPG, PNG or WebP files. Everything runs in your browser." },
+      { name: "Run the combo", text: "Each image gets a sepia filter, then it's compressed to 80% — in one pass." },
+      { name: "Download", text: "Download each image or the whole batch as a ZIP. Nothing is uploaded." },
+    ],
+    schemaDescription:
+      "Free browser-based combo that applies a sepia filter and compresses images in one step. 100% in-browser, no upload.",
+    faqs: [
+      { question: "What does this combo do?", answer: "It applies a warm sepia (vintage) tone to each image, then compresses it to about 80% — in a single pass, giving you a styled, lighter file." },
+      { question: "Can I do black & white instead?", answer: "Yes — switch the filter node preset to grayscale (or invert) right on the canvas." },
+      { question: "Is it free, and are my images private?", answer: "Yes, it's free with no signup, and everything runs in your browser — your images are never uploaded to a server." },
+      { question: "Can I resize too?", answer: "Yes — add a resize step on the canvas, or open Node Studio for a full custom pipeline with a Pro or Day Pass." },
+    ],
+    related: ["grayscale-compress", "convert-compress", "resize-compress"],
+  },
 };
 
 export const COMBO_SLUGS = Object.keys(COMBOS);
