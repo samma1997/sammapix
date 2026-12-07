@@ -125,7 +125,7 @@ export const NODE_SPECS: Record<NodeKind, NodeSpec> = {
     description: "Center-crop images to a common aspect ratio.",
     inputs: ["image"],
     outputs: ["image"],
-    defaultConfig: { ratio: "1:1", offsetX: 0.5, offsetY: 0.5 },
+    defaultConfig: { ratio: "1:1", offsetX: 0.5, offsetY: 0.5, scale: 1 },
     accent: "#EC4899",
   },
   border: {
@@ -361,15 +361,18 @@ const CROP_RATIOS: CropRatio[] = ["1:1", "4:5", "9:16", "16:9", "3:4", "4:3", "2
 const clamp01 = (n: number) => Math.max(0, Math.min(1, n));
 
 /**
- * Center-crop to a ratio, but position the crop window freely with offsetX/offsetY
- * (0 = left/top, 0.5 = center, 1 = right/bottom). Continuous, so a 3×3 position pad
- * or a future drag handle both just feed these two numbers.
+ * Crop to an aspect ratio with a freely positioned and sizable window.
+ * - scale (0.15..1): 1 = largest crop that fits the ratio; smaller = zoom in.
+ * - offsetX/offsetY (0..1): position of the crop window within the leftover slack.
+ * When scale is 1 only one axis has slack (classic ratio crop); when scale < 1
+ * both axes are free, so the frame can be dragged anywhere and resized.
  */
 function cropBlob(
   blob: Blob,
   ratio: CropRatio,
   offsetX = 0.5,
-  offsetY = 0.5
+  offsetY = 0.5,
+  scale = 1
 ): Promise<Blob> {
   return (async () => {
     if (ratio === "original") return blob;
@@ -384,17 +387,21 @@ function cropBlob(
 
     const ox = clamp01(offsetX);
     const oy = clamp01(offsetY);
+    const s = Math.max(0.15, Math.min(1, scale));
 
-    let sx = 0, sy = 0, sw = iw, sh = ih;
+    // Largest crop box for this ratio (fills one axis), then shrink by scale.
+    let baseW: number, baseH: number;
     if (sourceRatio > targetRatio) {
-      // wider than target: crop width → horizontal offset positions the window
-      sw = Math.round(ih * targetRatio);
-      sx = Math.round((iw - sw) * ox);
+      baseH = ih;
+      baseW = ih * targetRatio;
     } else {
-      // taller than target: crop height → vertical offset positions the window
-      sh = Math.round(iw / targetRatio);
-      sy = Math.round((ih - sh) * oy);
+      baseW = iw;
+      baseH = iw / targetRatio;
     }
+    const sw = Math.max(1, Math.min(iw, Math.round(baseW * s)));
+    const sh = Math.max(1, Math.min(ih, Math.round(baseH * s)));
+    const sx = Math.round((iw - sw) * ox);
+    const sy = Math.round((ih - sh) * oy);
 
     const canvas = document.createElement("canvas");
     canvas.width = sw;
@@ -710,7 +717,8 @@ export async function runNode(
         ) as CropRatio;
         const offsetX = typeof config.offsetX === "number" ? config.offsetX : 0.5;
         const offsetY = typeof config.offsetY === "number" ? config.offsetY : 0.5;
-        const blob = await cropBlob(img.blob, ratio, offsetX, offsetY);
+        const scale = typeof config.scale === "number" ? config.scale : 1;
+        const blob = await cropBlob(img.blob, ratio, offsetX, offsetY, scale);
         return { blob, name: img.name, originalSize: img.originalSize };
       }
 

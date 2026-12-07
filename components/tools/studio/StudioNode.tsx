@@ -303,6 +303,7 @@ function CropConfig({
   const options = ["1:1", "4:5", "9:16", "16:9", "3:4", "4:3", "2:3", "3:2", "original"];
   const offsetX = typeof config.offsetX === "number" ? config.offsetX : 0.5;
   const offsetY = typeof config.offsetY === "number" ? config.offsetY : 0.5;
+  const scale = typeof config.scale === "number" ? config.scale : 1;
   const source = useContext(StudioSourceContext);
   // 3×3 position pad → each cell maps to an (x, y) offset in {0, 0.5, 1}
   const cells = [0, 0.5, 1];
@@ -324,6 +325,7 @@ function CropConfig({
           ratio={current}
           offsetX={offsetX}
           offsetY={offsetY}
+          scale={scale}
           onChange={onChange}
         />
       )}
@@ -369,18 +371,20 @@ function CropPreview({
   ratio,
   offsetX,
   offsetY,
+  scale,
   onChange,
 }: {
   src: File;
   ratio: string;
   offsetX: number;
   offsetY: number;
+  scale: number;
   onChange: (patch: Record<string, unknown>) => void;
 }) {
   const [url, setUrl] = useState("");
   const [dims, setDims] = useState<{ w: number; h: number } | null>(null);
   const boxRef = useRef<HTMLDivElement>(null);
-  const dragging = useRef(false);
+  const mode = useRef<"none" | "move" | "resize">("none");
 
   React.useEffect(() => {
     const u = URL.createObjectURL(src);
@@ -393,42 +397,50 @@ function CropPreview({
 
   if (!url || !dims) return null;
 
+  const clamp = (n: number) => Math.max(0, Math.min(1, n));
   const [rw, rh] = ratio.split(":").map(Number);
   const targetRatio = rw / rh;
   const sourceRatio = dims.w / dims.h;
+  const s = Math.max(0.15, Math.min(1, scale));
 
-  let cropWpct = 100;
-  let cropHpct = 100;
-  let freeAxis: "x" | "y" = "x";
-  if (sourceRatio > targetRatio) {
-    cropWpct = (targetRatio / sourceRatio) * 100;
-    freeAxis = "x";
-  } else {
-    cropHpct = (sourceRatio / targetRatio) * 100;
-    freeAxis = "y";
-  }
+  // Base crop (scale 1) as a fraction of each display axis, then shrink by scale.
+  let baseWfrac = 1;
+  let baseHfrac = 1;
+  if (sourceRatio > targetRatio) baseWfrac = targetRatio / sourceRatio;
+  else baseHfrac = sourceRatio / targetRatio;
 
-  const leftPct = freeAxis === "x" ? (100 - cropWpct) * offsetX : 0;
-  const topPct = freeAxis === "y" ? (100 - cropHpct) * offsetY : 0;
-  const locked = (freeAxis === "x" ? cropWpct : cropHpct) >= 99.9;
+  const cropWpct = baseWfrac * s * 100;
+  const cropHpct = baseHfrac * s * 100;
+  const leftPct = (100 - cropWpct) * clamp(offsetX);
+  const topPct = (100 - cropHpct) * clamp(offsetY);
 
-  const clamp = (n: number) => Math.max(0, Math.min(1, n));
-
-  const apply = (clientX: number, clientY: number) => {
+  const moveTo = (clientX: number, clientY: number) => {
     const box = boxRef.current;
     if (!box) return;
     const r = box.getBoundingClientRect();
-    if (freeAxis === "x") {
-      const cropAbs = (cropWpct / 100) * r.width;
-      const avail = r.width - cropAbs;
-      if (avail <= 0) return;
-      onChange({ offsetX: clamp((clientX - r.left - cropAbs / 2) / avail) });
-    } else {
-      const cropAbs = (cropHpct / 100) * r.height;
-      const avail = r.height - cropAbs;
-      if (avail <= 0) return;
-      onChange({ offsetY: clamp((clientY - r.top - cropAbs / 2) / avail) });
-    }
+    const cropW = (cropWpct / 100) * r.width;
+    const cropH = (cropHpct / 100) * r.height;
+    const availX = r.width - cropW;
+    const availY = r.height - cropH;
+    const patch: Record<string, unknown> = {};
+    if (availX > 0.5) patch.offsetX = clamp((clientX - r.left - cropW / 2) / availX);
+    if (availY > 0.5) patch.offsetY = clamp((clientY - r.top - cropH / 2) / availY);
+    if (Object.keys(patch).length) onChange(patch);
+  };
+
+  const resizeTo = (clientX: number, clientY: number) => {
+    const box = boxRef.current;
+    if (!box) return;
+    const r = box.getBoundingClientRect();
+    // Frame's top-left anchor in px; grow so the bottom-right corner follows the pointer.
+    const anchorX = (leftPct / 100) * r.width;
+    const anchorY = (topPct / 100) * r.height;
+    const baseWpx = baseWfrac * r.width;
+    const baseHpx = baseHfrac * r.height;
+    const sByW = (clientX - r.left - anchorX) / baseWpx;
+    const sByH = (clientY - r.top - anchorY) / baseHpx;
+    const next = Math.max(0.15, Math.min(1, Math.max(sByW, sByH)));
+    onChange({ scale: next });
   };
 
   return (
@@ -436,19 +448,18 @@ function CropPreview({
       <div
         ref={boxRef}
         className="nodrag relative w-full rounded-md overflow-hidden border border-[#E5E5E5] dark:border-[#2A2A2A] select-none"
-        style={{ aspectRatio: `${dims.w} / ${dims.h}`, cursor: locked ? "default" : freeAxis === "x" ? "ew-resize" : "ns-resize", touchAction: "none" }}
+        style={{ aspectRatio: `${dims.w} / ${dims.h}`, cursor: "move", touchAction: "none" }}
         onPointerDown={(e) => {
-          if (locked) return;
-          dragging.current = true;
+          mode.current = "move";
           (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId);
-          apply(e.clientX, e.clientY);
+          moveTo(e.clientX, e.clientY);
         }}
         onPointerMove={(e) => {
-          if (!dragging.current) return;
-          apply(e.clientX, e.clientY);
+          if (mode.current === "move") moveTo(e.clientX, e.clientY);
+          else if (mode.current === "resize") resizeTo(e.clientX, e.clientY);
         }}
-        onPointerUp={() => (dragging.current = false)}
-        onPointerCancel={() => (dragging.current = false)}
+        onPointerUp={() => (mode.current = "none")}
+        onPointerCancel={() => (mode.current = "none")}
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={url} alt="crop source" className="absolute inset-0 w-full h-full object-fill pointer-events-none" draggable={false} />
@@ -462,10 +473,25 @@ function CropPreview({
             height: `${cropHpct}%`,
             boxShadow: "0 0 0 9999px rgba(0,0,0,0.5)",
           }}
-        />
+        >
+          {/* Resize handle (bottom-right corner) */}
+          <span
+            role="slider"
+            aria-label="Resize crop"
+            aria-valuenow={Math.round(s * 100)}
+            tabIndex={0}
+            onPointerDown={(e) => {
+              e.stopPropagation();
+              mode.current = "resize";
+              (e.currentTarget.parentElement?.parentElement as HTMLElement)?.setPointerCapture?.(e.pointerId);
+            }}
+            className="absolute right-0.5 bottom-0.5 h-3 w-3 rounded-full bg-white border-2 border-[#6366F1] cursor-nwse-resize shadow"
+            style={{ touchAction: "none" }}
+          />
+        </div>
       </div>
       <p className="text-[9px] text-[#A3A3A3] leading-snug">
-        {locked ? "Full frame at this ratio" : "Drag the frame to choose what to keep"}
+        Drag to move · drag the corner dot to zoom
       </p>
     </div>
   );
