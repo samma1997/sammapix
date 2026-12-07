@@ -12,7 +12,7 @@
 import React, { useState, useCallback, useEffect, useRef } from "react";
 import { useDropzone } from "react-dropzone";
 import {
-  Upload, Download, Loader2, CheckCircle2, X, Trash2, Play,
+  Upload, Download, Loader2, CheckCircle2, Trash2, Play, Plus, Lock,
   Image as ImageIcon, Scaling, Minimize2, FileImage, ShieldOff, Sparkles, ArrowRight,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -167,131 +167,164 @@ export default function ComboNodeRunner({ toolName, nodes, accept }: ComboNodeRu
   const doneCount = files.filter((f) => f.status === "done").length;
   const canRun = files.some((f) => f.status === "idle" || f.status === "error") && !running;
 
+  const pending = files.filter((f) => f.status !== "done").length;
+
   return (
     <>
       <ProUpsellModal open={showUpsell} onClose={() => setShowUpsell(false)} trigger={upsellTrigger} />
       <section className="max-w-5xl mx-auto px-4 sm:px-6 pt-4 pb-6">
-        {/* Node canvas */}
-        <div
-          className="rounded-xl border border-[#E5E5E5] dark:border-[#2A2A2A] bg-white dark:bg-[#171717] p-4 sm:p-6"
-          style={{ backgroundImage: "radial-gradient(rgba(120,120,120,0.18) 0.7px, transparent 0.7px)", backgroundSize: "14px 14px" }}
-        >
-          <div className="flex items-stretch gap-2 sm:gap-3 overflow-x-auto pb-1">
-            {/* Input node = dropzone */}
-            <div className="shrink-0 w-[160px] sm:w-[190px]">
-              <div className="flex items-center gap-1.5 mb-1.5 px-1">
-                <ImageIcon className="h-3.5 w-3.5 text-[#6366F1]" strokeWidth={2} />
-                <span className="text-[11px] font-semibold text-[#171717] dark:text-[#E5E5E5]">Input</span>
-                {files.length > 0 && <span className="text-[10px] text-[#737373] ml-auto">{files.length}/{maxFiles}</span>}
-              </div>
-              <div
-                {...dz.getRootProps()}
-                className={cn(
-                  "rounded-lg border border-dashed cursor-pointer transition-colors flex flex-col items-center justify-center text-center p-3 min-h-[150px]",
-                  "border-[#6366F1]/40 bg-[#6366F1]/[0.04] hover:border-[#6366F1] hover:bg-[#EEF2FF] dark:hover:bg-[#312E81]",
-                  dz.isDragActive && "border-[#6366F1] bg-[#EEF2FF] dark:bg-[#312E81]"
-                )}
-              >
-                <input {...dz.getInputProps()} />
-                {files.length === 0 ? (
-                  <>
-                    <Upload className="h-5 w-5 text-[#6366F1] mb-1.5" strokeWidth={1.5} />
-                    <p className="text-[11px] font-medium text-[#171717] dark:text-[#E5E5E5]">Drop images</p>
-                    <p className="text-[10px] text-[#737373] dark:text-[#A3A3A3] mt-0.5">or click · no upload</p>
-                  </>
-                ) : (
-                  <div className="grid grid-cols-3 gap-1 w-full">
-                    {files.slice(0, 6).map((f) => (
-                      <div key={f.id} className="relative aspect-square rounded overflow-hidden border border-[#E5E5E5] dark:border-[#2A2A2A]">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={f.resultUrl || URL.createObjectURL(f.file)} alt="" className="w-full h-full object-cover" />
-                      </div>
-                    ))}
-                    {files.length > 6 && <div className="aspect-square rounded bg-[#F5F5F5] dark:bg-[#252525] flex items-center justify-center text-[10px] text-[#737373]">+{files.length - 6}</div>}
-                  </div>
-                )}
-              </div>
+        <div className="rounded-xl overflow-hidden border border-[#E5E5E5] dark:border-[#2A2A2A] bg-white dark:bg-[#171717] shadow-sm">
+          {/* Window chrome */}
+          <div className="flex items-center gap-2 px-3 py-2 border-b border-[#E5E5E5] dark:border-[#2A2A2A] bg-[#F5F5F5] dark:bg-[#1E1E1E]">
+            <div className="flex gap-1.5">
+              <span className="w-2.5 h-2.5 rounded-full bg-[#FF5F57]" />
+              <span className="w-2.5 h-2.5 rounded-full bg-[#FEBC2E]" />
+              <span className="w-2.5 h-2.5 rounded-full bg-[#28C840]" />
             </div>
+            <span className="text-[11px] font-medium text-[#737373] ml-1">Combo pipeline</span>
+            <div className="ml-auto flex items-center gap-2">
+              {files.length > 0 && !running && (
+                <button onClick={clearAll} className="text-[11px] text-[#A3A3A3] hover:text-[#DC2626] transition-colors">Clear</button>
+              )}
+              {running ? (
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#6366F1]">
+                  <Loader2 className="h-3 w-3 animate-spin" strokeWidth={2.5} /> Running…
+                </span>
+              ) : canRun ? (
+                <button onClick={run} className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-[11px] font-semibold bg-[#6366F1] text-white hover:bg-[#4F46E5] transition-colors">
+                  <Play className="h-3 w-3" strokeWidth={2} /> Run ({pending})
+                </button>
+              ) : doneCount > 0 ? (
+                <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#16A34A]"><CheckCircle2 className="h-3 w-3" strokeWidth={2.5} /> Done</span>
+              ) : (
+                <span className="text-[11px] font-semibold text-[#6366F1]">1 click</span>
+              )}
+            </div>
+          </div>
 
-            {/* Step nodes */}
-            {nodes.map((n, i) => {
-              const NodeIcon = NODE_ICONS[n.icon];
-              const lit = running && activeNode === i;
-              const passed = running && activeNode > i;
-              return (
-                <div key={i} className="shrink-0 flex items-center gap-2 sm:gap-3 self-center">
-                  <ArrowRight className={cn("h-4 w-4 transition-colors", lit || passed ? "text-[#6366F1]" : "text-[#A3A3A3]/50")} strokeWidth={2.5} />
-                  <div className="w-[120px]">
-                    <div className="flex items-center gap-1.5 mb-1.5 px-1">
-                      <span className="text-[11px] font-semibold text-[#171717] dark:text-[#E5E5E5]">{n.label}</span>
-                    </div>
-                    <div className={cn(
-                      "rounded-lg border bg-white dark:bg-[#1E1E1E] p-4 flex flex-col items-center justify-center gap-2 min-h-[150px] transition-all",
-                      lit ? "border-[#6366F1] ring-2 ring-[#6366F1]/30 shadow-[0_2px_12px_rgba(99,102,241,0.18)]" : "border-[#E5E5E5] dark:border-[#2A2A2A]"
-                    )}>
-                      <span className={cn("flex h-9 w-9 items-center justify-center rounded-lg transition-colors", lit ? "bg-[#6366F1]/20" : "bg-[#6366F1]/10")}>
-                        {lit ? <Loader2 className="h-4 w-4 text-[#6366F1] animate-spin" strokeWidth={2} /> : <NodeIcon className="h-4 w-4 text-[#6366F1]" strokeWidth={1.8} />}
-                      </span>
-                      <span className="text-[10px] text-[#737373] dark:text-[#A3A3A3] text-center leading-tight">{n.id === "resize" ? "max 1920px" : n.id === "compress" ? "80% quality" : ""}</span>
-                    </div>
+          {/* Canvas */}
+          <div
+            className="relative px-4 py-6 sm:px-6 overflow-x-auto"
+            style={{ backgroundImage: "radial-gradient(rgba(140,140,160,0.22) 0.7px, transparent 0.7px)", backgroundSize: "16px 16px" }}
+          >
+            <div className="flex items-center gap-2 sm:gap-2.5 min-w-max">
+              {/* Input node */}
+              <div className="shrink-0 w-[150px]">
+                <div
+                  {...dz.getRootProps()}
+                  className={cn(
+                    "rounded-xl border overflow-hidden cursor-pointer transition-colors",
+                    "border-[#6366F1]/40 bg-white dark:bg-[#1E1E1E] hover:border-[#6366F1]",
+                    dz.isDragActive && "border-[#6366F1] ring-2 ring-[#6366F1]/30"
+                  )}
+                >
+                  <input {...dz.getInputProps()} />
+                  <div className="px-2.5 py-1.5 flex items-center gap-1.5 border-b border-[#E5E5E5] dark:border-[#2A2A2A]">
+                    <ImageIcon className="h-3 w-3 text-[#6366F1]" strokeWidth={2} />
+                    <span className="text-[10px] font-semibold text-[#171717] dark:text-[#E5E5E5]">Input</span>
+                    {files.length > 0 && <span className="text-[9px] text-[#737373] ml-auto">{files.length}/{maxFiles}</span>}
+                  </div>
+                  <div className="p-2.5 min-h-[120px] flex items-center justify-center">
+                    {files.length === 0 ? (
+                      <div className="flex flex-col items-center text-center">
+                        <Upload className="h-5 w-5 text-[#6366F1] mb-1" strokeWidth={1.5} />
+                        <p className="text-[10px] font-medium text-[#171717] dark:text-[#E5E5E5]">Drop images</p>
+                        <p className="text-[9px] text-[#737373] dark:text-[#A3A3A3]">or click</p>
+                      </div>
+                    ) : (
+                      <div className="grid grid-cols-3 gap-1 w-full">
+                        {files.slice(0, 6).map((f) => (
+                          <div key={f.id} className="relative aspect-square rounded overflow-hidden border border-[#E5E5E5] dark:border-[#2A2A2A]">
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img src={f.resultUrl || URL.createObjectURL(f.file)} alt="" className="w-full h-full object-cover" />
+                          </div>
+                        ))}
+                        {files.length > 6 && <div className="aspect-square rounded bg-[#F5F5F5] dark:bg-[#252525] flex items-center justify-center text-[9px] text-[#737373]">+{files.length - 6}</div>}
+                      </div>
+                    )}
                   </div>
                 </div>
-              );
-            })}
+              </div>
 
-            {/* Output node */}
-            <div className="shrink-0 flex items-center gap-2 sm:gap-3 self-center">
-              <ArrowRight className={cn("h-4 w-4", doneCount > 0 ? "text-[#16A34A]" : "text-[#A3A3A3]/50")} strokeWidth={2.5} />
-              <div className="w-[160px] sm:w-[180px]">
-                <div className="flex items-center gap-1.5 mb-1.5 px-1">
-                  <Download className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                  <span className="text-[11px] font-semibold text-[#171717] dark:text-[#E5E5E5]">Output</span>
-                  {doneCount > 0 && <span className="text-[10px] text-[#16A34A] ml-auto">{doneCount} ready</span>}
-                </div>
-                <div className="rounded-lg border border-[#16A34A]/40 bg-[#16A34A]/[0.05] p-3 min-h-[150px] flex flex-col">
-                  {doneCount === 0 ? (
-                    <div className="flex-1 flex items-center justify-center text-center">
-                      <p className="text-[10px] text-[#737373] dark:text-[#A3A3A3]">Results appear here</p>
-                    </div>
-                  ) : (
-                    <>
-                      <div className="grid grid-cols-3 gap-1 mb-2">
-                        {files.filter((f) => f.status === "done").slice(0, 6).map((f) => (
-                          <button key={f.id} onClick={() => downloadOne(f)} title="Download" className="relative aspect-square rounded overflow-hidden border border-[#16A34A]/40 group">
-                            {/* eslint-disable-next-line @next/next/no-img-element */}
-                            <img src={f.resultUrl} alt="" className="w-full h-full object-cover" />
-                            <span className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity"><Download className="h-3 w-3 text-white" strokeWidth={2} /></span>
-                          </button>
-                        ))}
+              {/* Step nodes */}
+              {nodes.map((n, i) => {
+                const NodeIcon = NODE_ICONS[n.icon];
+                const lit = running && activeNode === i;
+                const passed = running && activeNode > i;
+                return (
+                  <div key={i} className="shrink-0 flex items-center gap-2 sm:gap-2.5">
+                    <ArrowRight className={cn("h-4 w-4 transition-colors shrink-0", lit || passed ? "text-[#6366F1]" : "text-[#6366F1]/40")} strokeWidth={2.5} />
+                    <div className={cn(
+                      "w-[110px] rounded-xl border bg-white dark:bg-[#1E1E1E] overflow-hidden transition-all",
+                      lit ? "border-[#6366F1] ring-2 ring-[#6366F1]/30 shadow-[0_2px_14px_rgba(99,102,241,0.2)]" : "border-[#E5E5E5] dark:border-[#2A2A2A]"
+                    )}>
+                      <div className="px-2.5 py-1.5 flex items-center gap-1.5 border-b border-[#E5E5E5] dark:border-[#2A2A2A]">
+                        <span className="text-[10px] font-semibold text-[#171717] dark:text-[#E5E5E5]">{n.label}</span>
                       </div>
-                      <button onClick={downloadZip} className="mt-auto w-full inline-flex items-center justify-center gap-1.5 px-2 py-1.5 rounded-md text-[11px] font-semibold bg-[#171717] text-white dark:bg-[#E5E5E5] dark:text-[#171717] hover:opacity-90">
-                        <Download className="h-3 w-3" strokeWidth={2} /> ZIP ({doneCount})
-                      </button>
-                    </>
-                  )}
+                      <div className="p-2.5 min-h-[120px] flex flex-col items-center justify-center gap-2">
+                        <span className={cn("flex h-8 w-8 items-center justify-center rounded-lg transition-colors", lit ? "bg-[#6366F1]/20" : "bg-[#6366F1]/10")}>
+                          {lit ? <Loader2 className="h-4 w-4 text-[#6366F1] animate-spin" strokeWidth={2} /> : <NodeIcon className="h-4 w-4 text-[#6366F1]" strokeWidth={1.8} />}
+                        </span>
+                        <span className="text-[9px] text-[#737373] dark:text-[#A3A3A3] text-center leading-tight">{n.id === "resize" ? "max 1920px" : n.id === "compress" ? "80% quality" : ""}</span>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+
+              {/* Output node */}
+              <div className="shrink-0 flex items-center gap-2 sm:gap-2.5">
+                <ArrowRight className={cn("h-4 w-4 shrink-0", doneCount > 0 ? "text-[#16A34A]" : "text-[#6366F1]/40")} strokeWidth={2.5} />
+                <div className="w-[150px] rounded-xl border border-[#16A34A]/40 bg-[#16A34A]/[0.05] overflow-hidden">
+                  <div className="px-2.5 py-1.5 flex items-center gap-1.5 border-b border-[#16A34A]/20">
+                    <Download className="h-3 w-3 text-[#16A34A]" strokeWidth={2} />
+                    <span className="text-[10px] font-semibold text-[#171717] dark:text-[#E5E5E5]">Output</span>
+                    {doneCount > 0 && <span className="text-[9px] text-[#16A34A] ml-auto">{doneCount} ready</span>}
+                  </div>
+                  <div className="p-2.5 min-h-[120px] flex flex-col">
+                    {doneCount === 0 ? (
+                      <div className="flex-1 flex items-center justify-center text-center">
+                        <p className="text-[9px] text-[#737373] dark:text-[#A3A3A3]">Results appear here</p>
+                      </div>
+                    ) : (
+                      <>
+                        <div className="grid grid-cols-3 gap-1 mb-2">
+                          {files.filter((f) => f.status === "done").slice(0, 6).map((f) => (
+                            <button key={f.id} onClick={() => downloadOne(f)} title="Download" className="relative aspect-square rounded overflow-hidden border border-[#16A34A]/40 group">
+                              {/* eslint-disable-next-line @next/next/no-img-element */}
+                              <img src={f.resultUrl} alt="" className="w-full h-full object-cover" />
+                              <span className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity"><Download className="h-3 w-3 text-white" strokeWidth={2} /></span>
+                            </button>
+                          ))}
+                        </div>
+                        <button onClick={downloadZip} className="mt-auto w-full inline-flex items-center justify-center gap-1 px-2 py-1.5 rounded-md text-[10px] font-semibold bg-[#171717] text-white dark:bg-[#E5E5E5] dark:text-[#171717] hover:opacity-90">
+                          <Download className="h-3 w-3" strokeWidth={2} /> ZIP ({doneCount})
+                        </button>
+                      </>
+                    )}
+                  </div>
                 </div>
+              </div>
+
+              {/* Ghost "add node" — upgrade ladder */}
+              <div className="shrink-0 flex items-center gap-2 sm:gap-2.5">
+                <ArrowRight className="h-4 w-4 text-[#A3A3A3]/40 shrink-0" strokeWidth={2.5} />
+                <a href="/dashboard/studio" className="w-[88px] rounded-xl border border-dashed border-[#A3A3A3]/50 hover:border-[#6366F1] min-h-[150px] flex flex-col items-center justify-center gap-1.5 transition-colors group" title="Add your own nodes in Node Studio">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#F5F5F5] dark:bg-[#252525] group-hover:bg-[#6366F1]/10">
+                    <Plus className="h-4 w-4 text-[#A3A3A3] group-hover:text-[#6366F1]" strokeWidth={2.5} />
+                  </span>
+                  <span className="inline-flex items-center gap-0.5 text-[9px] font-medium text-[#A3A3A3] group-hover:text-[#6366F1]">
+                    <Lock className="h-2.5 w-2.5" strokeWidth={2.5} /> add node
+                  </span>
+                </a>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Run bar */}
-        {files.length > 0 && (
-          <div className="flex items-center gap-2 mt-3 flex-wrap">
-            {canRun && (
-              <button onClick={run} className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold bg-[#6366F1] text-white hover:bg-[#4F46E5] transition-colors">
-                <Play className="h-4 w-4" strokeWidth={1.5} /> Run combo on {files.filter((f) => f.status !== "done").length} {files.filter((f) => f.status !== "done").length === 1 ? "image" : "images"}
-              </button>
-            )}
-            {running && <span className="inline-flex items-center gap-2 px-3 py-2.5 text-sm text-[#737373]"><Loader2 className="h-4 w-4 animate-spin" strokeWidth={1.5} /> Running…</span>}
-            {!running && (
-              <button onClick={clearAll} className="inline-flex items-center gap-1.5 text-xs text-[#737373] dark:text-[#A3A3A3] hover:text-[#DC2626]">
-                <Trash2 className="h-3.5 w-3.5" strokeWidth={1.5} /> Clear
-              </button>
-            )}
-            <span className="ml-auto text-[11px] text-[#A3A3A3]">Free: {MAX_FILES_FREE} files · Pro: {MAX_FILES_PRO}</span>
-          </div>
-        )}
+        <p className="text-[11px] text-[#A3A3A3] mt-2 text-center">
+          Preset combo · drop, run, download · Free {MAX_FILES_FREE} files · build your own pipeline with an account / Pro
+        </p>
       </section>
     </>
   );

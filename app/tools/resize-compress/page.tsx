@@ -2,7 +2,6 @@ import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import ComboNodeRunner from "@/components/tools/ComboNodeRunner";
-import ComboFlowDemo from "@/components/tools/ComboFlowDemo";
 import HowToUse from "@/components/tools/HowToUse";
 import RelatedTools from "@/components/tools/RelatedTools";
 import { APP_URL } from "@/lib/constants";
@@ -116,8 +115,6 @@ export default function ResizeCompressPage() {
           <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.5} /> All tools
         </Link>
 
-        <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_1fr] gap-4 lg:gap-8 items-center">
-        <div>
         <div className="flex items-start gap-3 mb-2">
           <div className="flex-shrink-0 w-8 h-8 rounded-lg flex items-center justify-center mt-0.5" style={{ backgroundColor: "#6366F115", border: "1px solid #6366F130" }} aria-hidden="true">
             <Layers className="h-4 w-4" style={{ color: "#6366F1" }} strokeWidth={1.5} />
@@ -147,14 +144,6 @@ export default function ResizeCompressPage() {
           <span className="inline-flex items-center gap-1"><CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} /> Batch</span>
           <span className="inline-flex items-center gap-1"><CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} /> Up to 80% smaller</span>
           <span className="inline-flex items-center gap-1"><CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} /> 100% private, no upload</span>
-        </div>
-        </div>
-        <div className="max-w-[400px] w-full mx-auto lg:mx-0 lg:ml-auto">
-          <ComboFlowDemo
-            nodes={[{ label: "Resize", icon: "resize" }, { label: "Compress", icon: "compress" }]}
-            demoSrc="/demo/cull-italy.webp"
-          />
-        </div>
         </div>
       </section>
 
