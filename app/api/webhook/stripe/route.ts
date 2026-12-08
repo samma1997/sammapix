@@ -194,6 +194,15 @@ export async function POST(req: NextRequest) {
         await grantDayPass(userEmail);
         console.log(`[stripe/webhook] Day Pass granted: ${userEmail} (session ${session.id})`);
 
+        // Lead capture: add the buyer to the Resend audience (even guests who
+        // paid without an account). Paying buyers are our highest-value leads.
+        try {
+          const { addToAudience } = await import("@/lib/resend");
+          await addToAudience(userEmail, session.customer_details?.name ?? null);
+        } catch (err) {
+          console.error("[stripe/webhook] Day Pass: addToAudience failed", err);
+        }
+
         // GA4 purchase event for Day Pass
         const dpGaClientId = parseGAClientId(metadata.ga_cookie) ?? userEmail;
         sendGA4Event({
@@ -216,6 +225,16 @@ export async function POST(req: NextRequest) {
         // ----------------------------------------------------------------
         console.log("[stripe/webhook] ✅ New Pro subscription for:", session.customer_email);
         // Plan is detected via Stripe API at next login- no DB needed.
+
+        // Lead capture: add the Pro buyer to the Resend audience too.
+        if (session.customer_email) {
+          try {
+            const { addToAudience } = await import("@/lib/resend");
+            await addToAudience(session.customer_email, session.customer_details?.name ?? null);
+          } catch (err) {
+            console.error("[stripe/webhook] Pro: addToAudience failed", err);
+          }
+        }
 
         // Track referral conversion — grant referrer a free Pro month
         if (session.customer_email) {
