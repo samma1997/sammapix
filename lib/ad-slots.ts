@@ -10,16 +10,9 @@ export const AD_SLOTS = {
   /** Existing display unit ("SammaPix Blog") — reused for banner/sidebar/in-content. */
   display: "2928846393",
 
-  /**
-   * In-article unit (AdSense → Ads → By ad unit → "In-article").
-   * Until you create it, this falls back to the display unit (still works).
-   */
-  inArticle: "2928846393",
+  /** In-article native unit "SammaPix In-Article" (created 8 Dec 2026). */
+  inArticle: "7221585597",
 
-  /**
-   * Multiplex / "Related content" unit (AdSense → Ads → By ad unit → "Multiplex").
-   * Leave EMPTY until the unit exists — the Multiplex block stays hidden so we
-   * never render a broken/empty grid. Paste the slot number to switch it on.
-   */
-  multiplex: "",
+  /** Multiplex "related content" unit "SammaPix Multiplex" (created 8 Dec 2026). */
+  multiplex: "7740073305",
 } as const;

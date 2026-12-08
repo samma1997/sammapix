@@ -38,7 +38,7 @@ export default function ArticleAd() {
       <p className="text-[10px] uppercase tracking-wide text-[#A3A3A3] dark:text-[#525252] mb-1.5">
         Pubblicità
       </p>
-      <AdUnit adSlot={AD_SLOTS.inArticle} className="rounded-lg overflow-hidden" />
+      <AdUnit adSlot={AD_SLOTS.inArticle} layout="in-article" className="rounded-lg overflow-hidden" />
       <p className="text-xs text-[#737373] dark:text-[#A3A3A3] mt-2">
         Vedi questa pubblicità perché non hai un account.{" "}
         <a

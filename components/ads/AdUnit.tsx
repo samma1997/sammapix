@@ -6,8 +6,10 @@ import { useSession } from "next-auth/react";
 
 interface AdUnitProps {
   adSlot: string;
-  adFormat?: "auto" | "rectangle" | "horizontal" | "vertical" | "autorelaxed";
+  adFormat?: "auto" | "rectangle" | "horizontal" | "vertical" | "autorelaxed" | "fluid";
   className?: string;
+  /** For native in-article units: renders data-ad-layout="in-article". */
+  layout?: "in-article";
 }
 
 declare global {
@@ -20,6 +22,7 @@ export default function AdUnit({
   adSlot,
   adFormat = "auto",
   className = "",
+  layout,
 }: AdUnitProps) {
   const pathname = usePathname();
   const { status } = useSession();
@@ -50,6 +53,20 @@ export default function AdUnit({
 
   // In sviluppo: niente annuncio nè placeholder (fastidiosi mentre si sviluppa).
   if (!isProd) return null;
+
+  // Native in-article unit uses a specific layout + fluid format.
+  if (layout === "in-article") {
+    return (
+      <ins
+        className={`adsbygoogle block ${className}`}
+        style={{ display: "block", textAlign: "center" }}
+        data-ad-client={(process.env.NEXT_PUBLIC_ADSENSE_PUB_ID || "ca-pub-4145672488138909").trim()}
+        data-ad-slot={adSlot}
+        data-ad-layout="in-article"
+        data-ad-format="fluid"
+      />
+    );
+  }
 
   return (
     <ins
