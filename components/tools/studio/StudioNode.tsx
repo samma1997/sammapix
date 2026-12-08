@@ -15,8 +15,11 @@ import {
   Loader2,
   AlertCircle,
   X,
+  Lock,
 } from "lucide-react";
 import JSZip from "jszip";
+import { useSession } from "next-auth/react";
+import ProUpsellModal from "@/components/ui/ProUpsellModal";
 import { NODE_SPECS, type NodeKind, type StudioImage } from "@/lib/studio/nodes";
 
 // ── Types ─────────────────────────────────────────────────────────────────────
@@ -974,6 +977,12 @@ function OutputDisplay({
   outdated?: boolean;
 }) {
   const [downloading, setDownloading] = useState(false);
+  const [zipUpsellOpen, setZipUpsellOpen] = useState(false);
+
+  // Day Pass gate: single file downloads free; the batch ZIP (the convenience)
+  // needs Pro / Day Pass. The Day Pass "pro" plan is set on the session.
+  const { data: session } = useSession();
+  const isPro = (session?.user as { plan?: string } | undefined)?.plan === "pro";
 
   const [previews, setPreviews] = useState<{ url: string; name: string }[]>([]);
   React.useEffect(() => {
@@ -989,8 +998,28 @@ function OutputDisplay({
     return () => made.forEach((p) => URL.revokeObjectURL(p.url));
   }, [results]);
 
+  // Download one image directly (always free — preserves the free value prop).
+  const downloadOne = (img: StudioImage) => {
+    const url = URL.createObjectURL(img.blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = img.name || "sammapix-image.jpg";
+    a.click();
+    URL.revokeObjectURL(url);
+    try { window.dispatchEvent(new CustomEvent("sx:file-downloaded")); } catch {}
+  };
+
   const handleDownload = async () => {
     if (!results || results.length === 0) return;
+    // Single image = free. Batch ZIP = Pro / Day Pass.
+    if (results.length === 1) {
+      downloadOne(results[0]);
+      return;
+    }
+    if (!isPro) {
+      setZipUpsellOpen(true);
+      return;
+    }
     setDownloading(true);
     try {
       const zip = new JSZip();
@@ -1007,6 +1036,7 @@ function OutputDisplay({
       a.download = "sammapix-output.zip";
       a.click();
       URL.revokeObjectURL(url);
+      try { window.dispatchEvent(new CustomEvent("sx:file-downloaded")); } catch {}
     } finally {
       setDownloading(false);
     }
@@ -1051,9 +1081,12 @@ function OutputDisplay({
             style={{ opacity: outdated ? 0.45 : 1, transition: "opacity 0.25s cubic-bezier(0.32,0.72,0,1)" }}
           >
             {previews.map((p, i) => (
-              <div
+              <button
                 key={i}
-                className="relative aspect-square rounded-md overflow-hidden border border-[#E5E5E5] dark:border-[#2A2A2A] bg-[#F5F5F5] dark:bg-[#2A2A2A]"
+                type="button"
+                onClick={() => results && results[i] && downloadOne(results[i])}
+                title="Download this image (free)"
+                className="nodrag group relative aspect-square rounded-md overflow-hidden border border-[#E5E5E5] dark:border-[#2A2A2A] bg-[#F5F5F5] dark:bg-[#2A2A2A]"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
@@ -1061,7 +1094,10 @@ function OutputDisplay({
                   alt={p.name}
                   className="w-full h-full object-cover"
                 />
-              </div>
+                <span className="absolute inset-0 flex items-center justify-center bg-black/0 group-hover:bg-black/35 transition-colors">
+                  <Download className="h-4 w-4 text-white opacity-0 group-hover:opacity-100 transition-opacity" strokeWidth={2} />
+                </span>
+              </button>
             ))}
           </div>
           <p className="text-[11px] text-center text-[#525252] dark:text-[#A3A3A3]">
@@ -1083,19 +1119,28 @@ function OutputDisplay({
           <button
             onClick={handleDownload}
             disabled={downloading}
-            className="w-full flex items-center justify-center gap-1.5 px-3 py-1.5 bg-[#6366F1] hover:bg-[#4F46E5] text-white text-xs font-medium rounded-lg transition-colors disabled:opacity-60"
+            className="nodrag w-full flex items-center justify-center gap-1.5 px-3 py-1.5 bg-[#6366F1] hover:bg-[#4F46E5] text-white text-xs font-medium rounded-lg transition-colors disabled:opacity-60"
           >
             {downloading ? (
               <Loader2 className="h-3 w-3 animate-spin" strokeWidth={1.5} />
+            ) : count > 1 && !isPro ? (
+              <Lock className="h-3 w-3" strokeWidth={2} />
             ) : (
               <Download className="h-3 w-3" strokeWidth={1.5} />
             )}
             {downloading
               ? "Zipping..."
               : count > 1
-              ? `Download ZIP (${count} files)`
-              : "Download ZIP"}
+              ? `Download ZIP (${count})`
+              : "Download"}
           </button>
+          {count > 1 && !isPro && (
+            <p className="text-[9px] text-center text-[#A3A3A3] leading-snug">
+              Tap an image to save it free · ZIP all {count} with a Day Pass
+            </p>
+          )}
+
+          <ProUpsellModal open={zipUpsellOpen} onClose={() => setZipUpsellOpen(false)} trigger="zip" />
         </>
       ) : (
         <p className="text-[11px] text-center text-[#A3A3A3]">
