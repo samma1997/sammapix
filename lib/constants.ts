@@ -253,6 +253,9 @@ export const APP_DESCRIPTION =
 
 // Blog post slugs - must match actual directories
 export const BLOG_SLUGS = [
+  "youtube-thumbnail-size-guide",
+  "how-to-pixelate-an-image",
+  "whatsapp-dp-size-guide",
   "how-to-optimize-images-for-web",
   "how-to-resize-a-photo-for-instagram",
   "how-to-compress-an-image-without-losing-quality",
