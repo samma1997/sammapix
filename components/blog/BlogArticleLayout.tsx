@@ -106,6 +106,10 @@ export default function BlogArticleLayout({
               {/* Hero image (rendered above controls for visual impact) */}
               {heroImage && <div className="my-8">{heroImage}</div>}
 
+              {/* In-content ad (anonymous only) — high-viewability spot after the
+                  hero, on content pages (no Day Pass to protect). Self-hides if unfilled. */}
+              <ArticleAd />
+
               {/* Text-to-Speech bar */}
               <TextToSpeech slug={slug} articleRef={articleRef} locale={locale === "it" ? "it" : "en"} />
 
