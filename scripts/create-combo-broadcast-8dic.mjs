@@ -29,7 +29,7 @@ const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewp
       <li><a href="${BASE}/tools/youtube-thumbnail" style="color:#6366F1">YouTube thumbnail</a>: exact 1280&times;720, under 2MB.</li>
       <li><a href="${BASE}/tools/profile-picture" style="color:#6366F1">Round profile picture</a> &amp; <a href="${BASE}/tools/pixelate-image" style="color:#6366F1">pixelate / censor</a> a face or plate.</li>
     </ul>
-    <p style="font-size:15px;line-height:1.6;color:#404040;margin:0 0 16px">See all 28 &rarr; <a href="${BASE}/combos" style="color:#6366F1">one-click combos</a>. Want a different recipe? Build your own on the visual <a href="${BASE}/dashboard/studio" style="color:#6366F1">Node Studio</a> &mdash; drag nodes, connect, run.</p>
+    <p style="font-size:15px;line-height:1.6;color:#404040;margin:0 0 16px">See all 28 &rarr; <a href="${BASE}/combos" style="color:#6366F1">one-click combos</a>. Want a different recipe? You can build your own pipeline on a visual canvas &mdash; drag nodes, connect, run. <a href="${BASE}/combos" style="color:#6366F1">Start here</a>.</p>
     <p style="font-size:14px;line-height:1.6;color:#737373;margin:0 0 16px">Single images are free to download. If you process a whole batch and want it all as one .zip, that is a <a href="${BASE}/pricing" style="color:#6366F1">Day Pass</a> thing &mdash; one-time, no subscription. No pressure though.</p>
     <p style="font-size:14px;line-height:1.6;margin:24px 0 0">Luca</p>
     <hr style="border:none;border-top:1px solid #eee;margin:28px 0 12px">
