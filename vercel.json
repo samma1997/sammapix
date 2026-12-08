@@ -31,6 +31,10 @@
       "schedule": "0 10 * * *"
     },
     {
+      "path": "/api/cron/combo-newsletter",
+      "schedule": "0 15 * * *"
+    },
+    {
       "path": "/api/cron/growth-youtube",
       "schedule": "0 7 * * 1"
     },
