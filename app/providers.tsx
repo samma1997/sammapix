@@ -4,6 +4,7 @@ import { SessionProvider } from "next-auth/react";
 import DayPassSuccessModal from "@/components/ui/DayPassSuccessModal";
 import DayPassBadge from "@/components/ui/DayPassBadge";
 import CombosPromo from "@/components/ui/CombosPromo";
+import CombosLaunchModal from "@/components/ui/CombosLaunchModal";
 
 export function Providers({ children }: { children: React.ReactNode }) {
   return (
@@ -13,7 +14,9 @@ export function Providers({ children }: { children: React.ReactNode }) {
       <DayPassSuccessModal />
       {/* Badge "Pro · Xh rimaste" durante il Day Pass attivo */}
       <DayPassBadge />
-      {/* Nudge discreto alle combo (1 volta, dismissibile, non su dashboard/combo) */}
+      {/* Popup visivo "28 combo" alla prima visita (desktop, 1 volta) */}
+      <CombosLaunchModal />
+      {/* Nudge discreto alle combo al momento del download */}
       <CombosPromo />
     </SessionProvider>
   );

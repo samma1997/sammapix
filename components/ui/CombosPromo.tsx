@@ -34,15 +34,12 @@ export default function CombosPromo() {
     }
     if (typeof window === "undefined") return;
     if (localStorage.getItem(LS_KEY)) return;
-    // Show after a short dwell, OR immediately at the download moment — when the
-    // user just got their file (highest intent). lib/zip.ts fires this event.
-    const t = setTimeout(() => setShow(true), 8000);
+    // Show at the download moment — when the user just got their file (highest
+    // intent). lib/zip.ts fires this event. (The first-visit announcement is
+    // handled by CombosLaunchModal, so no dwell-timer here to avoid overlap.)
     const onDownloaded = () => setShow(true);
     window.addEventListener("sx:file-downloaded", onDownloaded);
-    return () => {
-      clearTimeout(t);
-      window.removeEventListener("sx:file-downloaded", onDownloaded);
-    };
+    return () => window.removeEventListener("sx:file-downloaded", onDownloaded);
   }, [hiddenHere]);
 
   const dismiss = () => {
