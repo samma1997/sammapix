@@ -14,6 +14,7 @@ import TextToSpeech from "./TextToSpeech";
 import ArticleSummary from "./ArticleSummary";
 import ArticleAd from "@/components/ads/ArticleAd";
 import AdUnit from "@/components/ads/AdUnit";
+import MultiplexAd from "@/components/ads/MultiplexAd";
 import ShareBar from "./ShareBar";
 import RelatedArticles from "./RelatedArticles";
 import ItRelatedArticles from "./ItRelatedArticles";
@@ -132,6 +133,10 @@ export default function BlogArticleLayout({
 
             {/* Annuncio a fine articolo (solo utenti non loggati) */}
             <ArticleAd />
+
+            {/* Multiplex "related content" ad — alto RPM, a fondo pagina.
+                Resta invisibile finché AD_SLOTS.multiplex non è impostato. */}
+            <MultiplexAd />
 
             {/* Share - desktop */}
             <div className="hidden sm:block">
