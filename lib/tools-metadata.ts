@@ -752,7 +752,7 @@ export const TOOLS: Record<string, ToolMeta> = {
     shortDesc: "Extract & view .7z files in-browser, convert to ZIP",
     slug: "/tools/open-7z",
     category: "optimize",
-    relatedTools: ["unrar", "pdf-merge", "exif", "compress"],
+    relatedTools: ["unrar", "zip-creator", "7z-to-zip", "compress"],
     relatedBlogSlugs: [
       "browser-based-image-tools-privacy-guide",
       "merge-pdfs-privately-no-upload",
@@ -1145,7 +1145,7 @@ export const TOOLS: Record<string, ToolMeta> = {
     shortDesc: "Open & extract Android APK files in-browser — view contents, no upload",
     slug: "/tools/apk-extractor",
     category: "optimize",
-    relatedTools: ["unrar", "open-7z", "minecraft-extractor"],
+    relatedTools: ["unrar", "open-7z", "zip-creator"],
     relatedBlogSlugs: ["extract-apk-online", "open-apk-file-online"],
   },
   "ipa-extractor": {
@@ -1163,7 +1163,7 @@ export const TOOLS: Record<string, ToolMeta> = {
     shortDesc: "Browse and extract files from an ISO disc image — no upload, no mount needed",
     slug: "/tools/iso-extractor",
     category: "optimize",
-    relatedTools: ["open-7z", "unrar", "7z-to-zip"],
+    relatedTools: ["open-7z", "unrar", "zip-creator"],
     relatedBlogSlugs: ["extract-iso-online", "open-iso-file-online"],
   },
   "rar-to-zip": {
