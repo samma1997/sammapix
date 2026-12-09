@@ -19,7 +19,7 @@ import * as pdf from "@/lib/server-ops/pdf";
 import * as ai from "@/lib/server-ops/ai";
 import { isImageOp, runImageOp, optimizeForWeb, type ImageOp } from "@/lib/server-ops/run";
 import { assertFileSize, contentLengthExceeded, PayloadTooLarge } from "@/lib/api/limits";
-import { rateLimit, clientIp, IP_LIMIT, KEY_LIMIT } from "@/lib/api/ratelimit";
+import { rateLimit, rateLimitHeaders, clientIp, IP_LIMIT, KEY_LIMIT } from "@/lib/api/ratelimit";
 import { fetchRemoteFile, UnsafeUrlError } from "@/lib/api/fetch-image";
 import { KEYLESS_OPS, KEYLESS_MAX_BYTES, UPGRADE_HINT, consumeKeylessFree } from "@/lib/api/freetrial";
 
@@ -103,7 +103,7 @@ export async function POST(req: NextRequest, ctx: { params: Promise<{ op: string
   // Rate limit per-IP (anti-DoS floor, applies before auth)
   const ip = clientIp(req.headers);
   const ipRL = await rateLimit("ip", ip, IP_LIMIT.limit, IP_LIMIT.windowSec);
-  if (!ipRL.ok) return json({ error: "rate_limited" }, 429, { "retry-after": String(ipRL.retryAfter) });
+  if (!ipRL.ok) return json({ error: "rate_limited" }, 429, { "retry-after": String(ipRL.retryAfter), ...rateLimitHeaders(ipRL) });
 
   // Auth — with a keyless free trial so an agent can try instantly, no account.
   const key = extractKey(req.headers);
@@ -116,7 +116,7 @@ export async function POST(req: NextRequest, ctx: { params: Promise<{ op: string
     // Rate limit per-key (trusted but must not saturate the fleet)
     const keyId = createHash("sha256").update(key).digest("hex").slice(0, 16);
     const keyRL = await rateLimit("key", keyId, KEY_LIMIT.limit, KEY_LIMIT.windowSec);
-    if (!keyRL.ok) return json({ error: "rate_limited" }, 429, { "retry-after": String(keyRL.retryAfter) });
+    if (!keyRL.ok) return json({ error: "rate_limited" }, 429, { "retry-after": String(keyRL.retryAfter), ...rateLimitHeaders(keyRL) });
   } else {
     // Keyless free trial: only cheap deterministic ops, capped per IP per day.
     if (!KEYLESS_OPS.has(apiOp)) {
@@ -162,6 +162,7 @@ export async function POST(req: NextRequest, ctx: { params: Promise<{ op: string
   let billHeaders: Record<string, string>;
   if (keyless) {
     billHeaders = {
+      ...rateLimitHeaders(ipRL),
       "x-op": apiOp,
       "x-sammapix-free": "1",
       "x-sammapix-free-remaining": String(keylessRemaining),
@@ -176,7 +177,7 @@ export async function POST(req: NextRequest, ctx: { params: Promise<{ op: string
     if (!bill.ok) {
       return json({ error: "insufficient_credits", cost: bill.cost, remaining: bill.remaining, op: apiOp }, 402);
     }
-    billHeaders = { "x-op": apiOp, "x-op-cost": String(bill.cost), "x-credits-remaining": String(bill.remaining) };
+    billHeaders = { ...rateLimitHeaders(ipRL), "x-op": apiOp, "x-op-cost": String(bill.cost), "x-credits-remaining": String(bill.remaining) };
   }
 
   try {

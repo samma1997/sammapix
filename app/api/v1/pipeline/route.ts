@@ -24,7 +24,7 @@ import { chargeUnits, refundBill } from "@/lib/api/meter";
 import { runPipeline, pipelineCost, isImageOp, type PipelineStep } from "@/lib/server-ops/run";
 import { ApiOpError } from "@/lib/server-ops/image";
 import { assertFileSize, contentLengthExceeded, PayloadTooLarge, MAX_PIPELINE_STEPS } from "@/lib/api/limits";
-import { rateLimit, clientIp, IP_LIMIT, KEY_LIMIT } from "@/lib/api/ratelimit";
+import { rateLimit, rateLimitHeaders, clientIp, IP_LIMIT, KEY_LIMIT } from "@/lib/api/ratelimit";
 
 export const runtime = "nodejs";
 export const maxDuration = 120;
@@ -82,7 +82,7 @@ export async function POST(req: NextRequest) {
   // Rate limit per-IP
   const ip = clientIp(req.headers);
   const ipRL = await rateLimit("ip", ip, IP_LIMIT.limit, IP_LIMIT.windowSec);
-  if (!ipRL.ok) return json({ error: "rate_limited" }, 429, { "retry-after": String(ipRL.retryAfter) });
+  if (!ipRL.ok) return json({ error: "rate_limited" }, 429, { "retry-after": String(ipRL.retryAfter), ...rateLimitHeaders(ipRL) });
 
   // Auth
   const key = extractKey(req.headers);
@@ -93,7 +93,7 @@ export async function POST(req: NextRequest) {
   // Rate limit per-key
   const keyId = createHash("sha256").update(key).digest("hex").slice(0, 16);
   const keyRL = await rateLimit("key", keyId, KEY_LIMIT.limit, KEY_LIMIT.windowSec);
-  if (!keyRL.ok) return json({ error: "rate_limited" }, 429, { "retry-after": String(keyRL.retryAfter) });
+  if (!keyRL.ok) return json({ error: "rate_limited" }, 429, { "retry-after": String(keyRL.retryAfter), ...rateLimitHeaders(keyRL) });
 
   // Read + FULLY validate steps (before any charge)
   let input: { buffer: Buffer; steps: PipelineStep[] };
@@ -123,6 +123,7 @@ export async function POST(req: NextRequest) {
       status: 200,
       headers: {
         "content-type": result.contentType,
+        ...rateLimitHeaders(keyRL),
         "x-op": "pipeline",
         "x-op-cost": String(bill.cost),
         "x-credits-remaining": String(bill.remaining),

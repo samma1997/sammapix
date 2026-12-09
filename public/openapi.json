@@ -63,11 +63,22 @@
                 "properties": {
                   "image": { "type": "string", "description": "Base64 or data URL of the input image." },
                   "url": { "type": "string", "description": "Public URL of the input image (fetched securely)." },
-                  "format": { "type": "string" },
-                  "quality": { "type": "integer" },
-                  "width": { "type": "integer" },
+                  "format": { "type": "string", "example": "webp" },
+                  "quality": { "type": "integer", "example": 80 },
+                  "width": { "type": "integer", "example": 1200 },
                   "height": { "type": "integer" },
-                  "ratio": { "type": "string" }
+                  "ratio": { "type": "string", "example": "16:9" }
+                },
+                "example": { "url": "https://example.com/photo.jpg", "format": "webp", "quality": 80 }
+              },
+              "examples": {
+                "convert-from-url": {
+                  "summary": "Convert a remote image to WebP",
+                  "value": { "url": "https://example.com/photo.jpg", "format": "webp", "quality": 80 }
+                },
+                "resize-base64": {
+                  "summary": "Resize a base64 image to 1200px wide",
+                  "value": { "image": "data:image/jpeg;base64,/9j/4AAQSkZJRg...", "width": 1200 }
                 }
               }
             }
@@ -75,17 +86,41 @@
         },
         "responses": {
           "200": {
-            "description": "Processed file (binary) or JSON result. Response headers include x-op-cost and x-credits-remaining.",
+            "description": "Processed file (binary) or JSON result. Response headers include billing (x-op-cost, x-credits-remaining) and rate-limit signalling (X-RateLimit-*).",
+            "headers": {
+              "X-RateLimit-Limit": { "schema": { "type": "integer" }, "description": "Request ceiling for the current window." },
+              "X-RateLimit-Remaining": { "schema": { "type": "integer" }, "description": "Requests remaining in the current window." },
+              "X-RateLimit-Reset": { "schema": { "type": "integer" }, "description": "Unix time (seconds) when the window resets." },
+              "x-op-cost": { "schema": { "type": "integer" }, "description": "Credits charged for this call." },
+              "x-credits-remaining": { "schema": { "type": "integer" }, "description": "Credits left on the account." }
+            },
             "content": {
               "application/octet-stream": { "schema": { "type": "string", "format": "binary" } },
-              "application/json": { "schema": { "type": "object" } }
+              "application/json": {
+                "schema": { "type": "object" },
+                "examples": {
+                  "describe": {
+                    "summary": "AI describe result",
+                    "value": { "description": "A golden retriever puppy sitting on green grass in soft daylight.", "model": "gemini" }
+                  }
+                }
+              }
             }
           },
           "401": { "description": "Missing or invalid API key." },
           "402": { "description": "Insufficient credits. Body includes cost and remaining." },
           "413": { "description": "Payload too large (max 20MB per file)." },
           "422": { "description": "Operation failed on valid input (credits refunded)." },
-          "429": { "description": "Rate limited." }
+          "429": {
+            "description": "Rate limited. Retry after the window resets.",
+            "headers": {
+              "Retry-After": { "schema": { "type": "integer" }, "description": "Seconds to wait before retrying." },
+              "X-RateLimit-Limit": { "schema": { "type": "integer" } },
+              "X-RateLimit-Remaining": { "schema": { "type": "integer" } },
+              "X-RateLimit-Reset": { "schema": { "type": "integer" } }
+            },
+            "content": { "application/json": { "example": { "error": "rate_limited" } } }
+          }
         }
       }
     },
@@ -101,7 +136,7 @@
                 "type": "object",
                 "properties": {
                   "file": { "type": "string", "format": "binary" },
-                  "steps": { "type": "string", "description": "JSON array of { op, params }, e.g. [{\"op\":\"resize\",\"params\":{\"width\":1200}},{\"op\":\"convert\",\"params\":{\"format\":\"webp\",\"quality\":80}}]. Max 12 steps." }
+                  "steps": { "type": "string", "example": "[{\"op\":\"resize\",\"params\":{\"width\":1200}},{\"op\":\"convert\",\"params\":{\"format\":\"webp\",\"quality\":80}}]", "description": "JSON array of { op, params }, e.g. [{\"op\":\"resize\",\"params\":{\"width\":1200}},{\"op\":\"convert\",\"params\":{\"format\":\"webp\",\"quality\":80}}]. Max 12 steps." }
                 },
                 "required": ["file", "steps"]
               }
@@ -109,9 +144,29 @@
           }
         },
         "responses": {
-          "200": { "description": "Final image (binary).", "content": { "application/octet-stream": { "schema": { "type": "string", "format": "binary" } } } },
+          "200": {
+            "description": "Final image (binary). Headers include per-step billing and rate-limit signalling.",
+            "headers": {
+              "X-RateLimit-Limit": { "schema": { "type": "integer" } },
+              "X-RateLimit-Remaining": { "schema": { "type": "integer" } },
+              "X-RateLimit-Reset": { "schema": { "type": "integer" } },
+              "x-op-cost": { "schema": { "type": "integer" }, "description": "Credits charged (1 per step)." },
+              "x-credits-remaining": { "schema": { "type": "integer" } },
+              "x-pipeline-executed": { "schema": { "type": "string" }, "description": "JSON array of the ops actually run." }
+            },
+            "content": { "application/octet-stream": { "schema": { "type": "string", "format": "binary" } } }
+          },
           "401": { "description": "Missing or invalid API key." },
-          "402": { "description": "Insufficient credits." }
+          "402": { "description": "Insufficient credits." },
+          "429": {
+            "description": "Rate limited.",
+            "headers": {
+              "Retry-After": { "schema": { "type": "integer" } },
+              "X-RateLimit-Limit": { "schema": { "type": "integer" } },
+              "X-RateLimit-Remaining": { "schema": { "type": "integer" } },
+              "X-RateLimit-Reset": { "schema": { "type": "integer" } }
+            }
+          }
         }
       }
     }

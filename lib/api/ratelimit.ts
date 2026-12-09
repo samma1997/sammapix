@@ -72,6 +72,16 @@ export function clientIp(headers: Headers): string {
   return headers.get("x-real-ip") ?? "unknown";
 }
 
+/** Standard rate-limit response headers (IETF draft style) from a verdict.
+ *  Emit on every API response so clients/agents can self-throttle. */
+export function rateLimitHeaders(v: RateVerdict): Record<string, string> {
+  return {
+    "X-RateLimit-Limit": String(v.limit),
+    "X-RateLimit-Remaining": String(v.remaining),
+    "X-RateLimit-Reset": String(Math.floor(Date.now() / 1000) + v.retryAfter),
+  };
+}
+
 // Default limits (tune later). Per-IP is the anti-DoS floor; per-key is higher
 // because a paying key is trusted but must not saturate the fleet.
 export const IP_LIMIT = { limit: 60, windowSec: 60 }; // 60 req/min/IP
