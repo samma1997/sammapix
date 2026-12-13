@@ -18,10 +18,34 @@ export async function createZipFromFiles(
     throw new Error("No processed files to zip");
   }
 
-  // Add each file to the zip
+  // Add each file to the zip.
+  // IMPORTANT: JSZip.file(name, data) OVERWRITES an existing entry with the same
+  // name, so two files sharing a filename would silently collapse into one (e.g.
+  // AI rename giving two similar photos the same descriptive name → N files in,
+  // N-1 out). We de-duplicate here: on a name clash we append -1, -2, … before
+  // the extension so every input file ends up in the ZIP.
+  const usedNames = new Set<string>();
+  const uniqueName = (name: string): string => {
+    if (!usedNames.has(name)) {
+      usedNames.add(name);
+      return name;
+    }
+    const dot = name.lastIndexOf(".");
+    const stem = dot > 0 ? name.slice(0, dot) : name;
+    const ext = dot > 0 ? name.slice(dot) : "";
+    let n = 1;
+    let candidate = `${stem}-${n}${ext}`;
+    while (usedNames.has(candidate)) {
+      n += 1;
+      candidate = `${stem}-${n}${ext}`;
+    }
+    usedNames.add(candidate);
+    return candidate;
+  };
+
   doneFiles.forEach((file, index) => {
-    const filename = sanitizeFilename(
-      file.compressedName || file.originalName
+    const filename = uniqueName(
+      sanitizeFilename(file.compressedName || file.originalName)
     );
     zip.file(filename, file.compressedBlob!);
     onProgress?.(Math.round(((index + 1) / doneFiles.length) * 70));
