@@ -180,6 +180,14 @@ const faqSchema = {
     },
     {
       "@type": "Question",
+      name: "How do I decompress a RAR file online?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Decompressing (or uncompressing) a RAR file is the same as extracting it. Drop your .rar onto this page and it decompresses instantly in your browser: the full file list appears and you can download the files individually or all at once as a ZIP. There is no WinRAR to install, nothing to pay for, and your files are never uploaded to a server.",
+      },
+    },
+    {
+      "@type": "Question",
       name: "Can I open a RAR file without installing any software?",
       acceptedAnswer: {
         "@type": "Answer",
