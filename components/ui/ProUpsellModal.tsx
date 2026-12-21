@@ -13,7 +13,7 @@ import DayPassExpressCheckout from "@/components/ui/DayPassExpressCheckout";
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 
-export type UpsellTrigger = "files" | "ai_rename" | "batch" | "file_size" | "video_size" | "steps" | "daily" | "zip" | "upscale_daily" | "power_user" | "lut_export" | "success";
+export type UpsellTrigger = "files" | "ai_rename" | "batch" | "file_size" | "video_size" | "steps" | "daily" | "zip" | "upscale_daily" | "power_user" | "lut_export" | "success" | "extract_limit";
 
 interface ProUpsellModalProps {
   open: boolean;
@@ -38,6 +38,7 @@ function getHeadline(trigger: UpsellTrigger, isIt = false): string {
       case "steps": return "Limite di passaggi raggiunto";
       case "daily": return "Limite giornaliero raggiunto";
       case "zip": return "Il download in ZIP è una funzione Pro";
+      case "extract_limit": return "Hai usato i 3 file gratis";
       case "upscale_daily": return "Limite di upscale giornaliero raggiunto";
       case "power_user": return "Stai usando SammaPix alla grande";
       case "lut_export": return "Ti piace quel LUT? Portalo oltre con Pro";
@@ -61,6 +62,8 @@ function getHeadline(trigger: UpsellTrigger, isIt = false): string {
       return "Daily limit reached";
     case "zip":
       return "ZIP download is a Pro feature";
+    case "extract_limit":
+      return "You've used your 3 free files";
     case "upscale_daily":
       return "Daily upscale limit reached";
     case "power_user":
@@ -89,6 +92,7 @@ function getSubtext(
       case "steps": return "Il gratis permette 2 passaggi attivi per flusso. Pro li rende illimitati.";
       case "daily": return "Piano gratis: 50 immagini al giorno. Pro toglie il limite giornaliero.";
       case "zip": return "Il download in ZIP è una funzione Pro. Un clic, tutti i file in un unico archivio.";
+      case "extract_limit": return "Sblocca tutti i file di questo archivio, più il download in ZIP con un clic, con il Day Pass di 24h. Una tantum, nessun abbonamento. Tutto resta nel tuo browser.";
       case "upscale_daily": return "Il gratis limita gli upscale giornalieri. Pro toglie il limite e aggiunge la scala 4x e 8x.";
       case "power_user": return `Hai già provato ${toolsExplored ?? 3} strumenti, ce ne sono ${TOOL_COUNT} in totale. Pro sblocca uso illimitato, nessun limite giornaliero e batch da 500 file.`;
       case "lut_export": return "Pro applica il tuo LUT fino a 500 foto insieme ed esporta file .cube illimitati. Il gratis include sempre l'export su singola foto.";
@@ -115,6 +119,8 @@ function getSubtext(
       return "Free plan: 50 images per day. Pro removes the daily cap.";
     case "zip":
       return "ZIP batch download is a Pro feature. One click, all files in a single archive.";
+    case "extract_limit":
+      return "Unlock every file in this archive, plus one-click ZIP, with a 24h Day Pass. One-time, no subscription. Everything stays in your browser.";
     case "upscale_daily":
       return "Free plan limits daily upscales. Pro removes the cap and adds 4x/8x scale.";
     case "power_user":
@@ -186,7 +192,7 @@ export default function ProUpsellModal({
   // revenue. At these points the anonymous visitor has concrete value in hand
   // (files to zip / over the limit) and converts on a one-time Day Pass, not a
   // registration — so lead with the Day Pass here (clean, no subscription anchor).
-  const dayPassMoment = trigger === "zip" || trigger === "files" || trigger === "batch";
+  const dayPassMoment = trigger === "zip" || trigger === "extract_limit" || trigger === "files" || trigger === "batch";
 
   // Founding deal — show $5 price + spots-left urgency in CTA.
   // Gated on real discount so stale cached responses don't show "lock $9".

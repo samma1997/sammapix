@@ -20,6 +20,7 @@ import {
 import Link from "next/link";
 import FreeSignupAdBar from "@/components/ads/FreeSignupAdBar";
 import ProUpsellModal from "@/components/ui/ProUpsellModal";
+import { canUseFreeSingle, recordFreeSingle } from "@/lib/free-extract-quota";
 import JSZip from "jszip";
 import { saveAs } from "file-saver";
 import { useSession } from "next-auth/react";
@@ -130,6 +131,7 @@ export default function Open7zClient() {
   const [dragOver, setDragOver]           = useState(false);
   const [zipBuilding, setZipBuilding]     = useState(false);
   const [zipUpsellOpen, setZipUpsellOpen] = useState(false);
+  const [limitUpsellOpen, setLimitUpsellOpen] = useState(false);
   const [pollTimedOut, setPollTimedOut]   = useState(false);
   const [guestEmail, setGuestEmail]       = useState("");
 
@@ -472,6 +474,12 @@ export default function Open7zClient() {
             stopPolling();
             if (data.email) setGuestEmail(data.email);
             trackEvent("open7z_daypass_unlocked_poll");
+            // Guest Day Pass: no session plan yet, so mark it locally (24h) to
+            // lift the free single-file quota for this buyer.
+            try {
+              localStorage.setItem("sammapix_daypass_had", String(Date.now()));
+              localStorage.setItem("sammapix_daypass_expires", String(Date.now() + 24 * 60 * 60 * 1000));
+            } catch { /* storage off */ }
             startExtraction(file, pwd);
           }
         } catch {
@@ -534,9 +542,15 @@ export default function Open7zClient() {
   const downloadFile = useCallback((entry: SevenZEntry) => {
     if (!entry.buffer) return;
     const blob = new Blob([entry.buffer]);
+    if (!isPro && !canUseFreeSingle("open7z")) {
+      trackEvent("open7z_single_gate");
+      setLimitUpsellOpen(true);
+      return;
+    }
+    if (!isPro) recordFreeSingle("open7z");
     saveAs(blob, basename(entry.name));
     trackEvent("open7z_download_single", { name: entry.name });
-  }, []);
+  }, [isPro]);
 
   const downloadAllAsZip = useCallback(async () => {
     const ready = entries.filter((e) => e.status === "ready" && e.buffer);
@@ -1096,6 +1110,12 @@ export default function Open7zClient() {
         open={zipUpsellOpen}
         onClose={() => setZipUpsellOpen(false)}
         trigger="zip"
+      />
+      {/* Free single-file quota reached (3 per 24h) */}
+      <ProUpsellModal
+        open={limitUpsellOpen}
+        onClose={() => setLimitUpsellOpen(false)}
+        trigger="extract_limit"
       />
     </div>
   );

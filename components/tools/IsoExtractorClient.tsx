@@ -24,6 +24,7 @@ import {
 } from "@/lib/success-upsell";
 import FreeSignupAdBar from "@/components/ads/FreeSignupAdBar";
 import ProUpsellModal from "@/components/ui/ProUpsellModal";
+import { canUseFreeSingle, recordFreeSingle } from "@/lib/free-extract-quota";
 import Link from "next/link";
 
 // ── Constants ─────────────────────────────────────────────────────────────────
@@ -104,6 +105,7 @@ export default function IsoExtractorClient() {
   const [dragOver, setDragOver]   = useState(false);
   const [zipBuilding, setZipBuilding] = useState(false);
   const [zipUpsellOpen, setZipUpsellOpen] = useState(false);
+  const [limitUpsellOpen, setLimitUpsellOpen] = useState(false);
   const [successUpsellOpen, setSuccessUpsellOpen] = useState(false);
 
   const cancelRef  = useRef(false);
@@ -304,11 +306,17 @@ export default function IsoExtractorClient() {
   const downloadSingle = useCallback(
     (entry: IsoEntry) => {
       if (!entry.buffer) return;
+      if (!isPro && !canUseFreeSingle("iso")) {
+        trackEvent("iso_extractor_single_gate");
+        setLimitUpsellOpen(true);
+        return;
+      }
+      if (!isPro) recordFreeSingle("iso");
       saveAs(new Blob([entry.buffer]), basename(entry.name));
       trackEvent("iso_extractor_download_single", { name: entry.name });
       handleDownloadSuccess();
     },
-    [handleDownloadSuccess]
+    [handleDownloadSuccess, isPro]
   );
 
   // ── Download all as ZIP (Pro-gated) ───────────────────────────────────────
@@ -629,6 +637,12 @@ export default function IsoExtractorClient() {
         open={zipUpsellOpen}
         onClose={() => setZipUpsellOpen(false)}
         trigger="zip"
+      />
+      {/* Free single-file quota reached (3 per 24h) */}
+      <ProUpsellModal
+        open={limitUpsellOpen}
+        onClose={() => setLimitUpsellOpen(false)}
+        trigger="extract_limit"
       />
 
       {/* Moment-of-value upsell */}

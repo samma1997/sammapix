@@ -24,6 +24,7 @@ import {
 } from "@/lib/success-upsell";
 import FreeSignupAdBar from "@/components/ads/FreeSignupAdBar";
 import ProUpsellModal from "@/components/ui/ProUpsellModal";
+import { canUseFreeSingle, recordFreeSingle } from "@/lib/free-extract-quota";
 import Link from "next/link";
 
 // ── Constants ─────────────────────────────────────────────────────────────────
@@ -92,6 +93,7 @@ export default function MinecraftExtractorClient() {
   const [dragOver, setDragOver] = useState(false);
   const [zipBuilding, setZipBuilding] = useState(false);
   const [zipUpsellOpen, setZipUpsellOpen] = useState(false);
+  const [limitUpsellOpen, setLimitUpsellOpen] = useState(false);
   const [successUpsellOpen, setSuccessUpsellOpen] = useState(false);
 
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -192,11 +194,17 @@ export default function MinecraftExtractorClient() {
   const downloadSingle = useCallback(
     (entry: PackEntry) => {
       if (!entry.blob) return;
+      if (!isPro && !canUseFreeSingle("minecraft")) {
+        trackEvent("minecraft_extractor_single_gate");
+        setLimitUpsellOpen(true);
+        return;
+      }
+      if (!isPro) recordFreeSingle("minecraft");
       saveAs(entry.blob, basename(entry.name));
       trackEvent("minecraft_extractor_download_single", { name: entry.name });
       handleDownloadSuccess();
     },
-    [handleDownloadSuccess]
+    [handleDownloadSuccess, isPro]
   );
 
   // ── Download all as ZIP ───────────────────────────────────────────────────
@@ -494,6 +502,12 @@ export default function MinecraftExtractorClient() {
         open={zipUpsellOpen}
         onClose={() => setZipUpsellOpen(false)}
         trigger="zip"
+      />
+      {/* Free single-file quota reached (3 per 24h) */}
+      <ProUpsellModal
+        open={limitUpsellOpen}
+        onClose={() => setLimitUpsellOpen(false)}
+        trigger="extract_limit"
       />
 
       {/* Moment-of-value upsell */}
