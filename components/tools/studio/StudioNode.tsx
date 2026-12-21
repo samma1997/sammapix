@@ -18,6 +18,7 @@ import {
   Lock,
 } from "lucide-react";
 import JSZip from "jszip";
+import { trackEvent } from "@/lib/analytics";
 import { useSession } from "next-auth/react";
 import ProUpsellModal from "@/components/ui/ProUpsellModal";
 import { NODE_SPECS, type NodeKind, type StudioImage } from "@/lib/studio/nodes";
@@ -1017,6 +1018,7 @@ function OutputDisplay({
       return;
     }
     if (!isPro) {
+      trackEvent("studio_zip_gate", { files: results.length, path: window.location.pathname });
       setZipUpsellOpen(true);
       return;
     }

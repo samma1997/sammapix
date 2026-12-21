@@ -160,7 +160,9 @@ export async function POST(req: NextRequest) {
         // GA4 purchase event for credit pack
         const gaClientId = parseGAClientId(metadata.ga_cookie) ?? userEmail;
         const amountTotal = (session.amount_total ?? 0) / 100;
-        sendGA4Event({
+        // Awaited: on Vercel an un-awaited fetch is killed when the handler returns
+        // (GA4 showed 7 purchases vs ~17 in Stripe, 23 nov–20 dic 2026).
+        await sendGA4Event({
           clientId: gaClientId,
           userId: userEmail,
           events: [{
@@ -205,14 +207,16 @@ export async function POST(req: NextRequest) {
 
         // GA4 purchase event for Day Pass
         const dpGaClientId = parseGAClientId(metadata.ga_cookie) ?? userEmail;
-        sendGA4Event({
+        // Awaited: on Vercel an un-awaited fetch is killed when the handler returns
+        // (GA4 showed 7 purchases vs ~17 in Stripe, 23 nov–20 dic 2026).
+        await sendGA4Event({
           clientId: dpGaClientId,
           userId: userEmail,
           events: [{
             name: "purchase",
             params: {
-              currency: "USD",
-              value: 2.99,
+              currency: (session.currency ?? "usd").toUpperCase(),
+              value: (session.amount_total ?? 299) / 100,
               transaction_id: session.id,
               item_category: "day_pass",
               item_name: "day_pass_24h",
@@ -321,7 +325,9 @@ export async function POST(req: NextRequest) {
         // purchase on invoice.paid when the trial converts.
         const gaClientId = parseGAClientId(metadata.ga_cookie) ?? session.customer_email ?? "anonymous";
         const subValue = isTrial ? 0 : (metadata.plan === "annual" ? 65 : 9);
-        sendGA4Event({
+        // Awaited: on Vercel an un-awaited fetch is killed when the handler returns
+        // (GA4 showed 7 purchases vs ~17 in Stripe, 23 nov–20 dic 2026).
+        await sendGA4Event({
           clientId: gaClientId,
           userId: session.customer_email ?? undefined,
           events: [{
@@ -381,7 +387,9 @@ export async function POST(req: NextRequest) {
         invoice.customer_email ??
         (expandedCustomer && !expandedCustomer.deleted ? expandedCustomer.email ?? null : null);
       const value = (invoice.amount_paid ?? 0) / 100;
-      sendGA4Event({
+      // Awaited: on Vercel an un-awaited fetch is killed when the handler returns
+      // (GA4 showed 7 purchases vs ~17 in Stripe, 23 nov–20 dic 2026).
+      await sendGA4Event({
         clientId: paidCustomerEmail ?? `cus_${invoice.customer}`,
         userId: paidCustomerEmail ?? undefined,
         events: [{
@@ -513,15 +521,17 @@ export async function POST(req: NextRequest) {
       const isVideoVariant = piMeta.variant === "video";
       const dpPiGaClientId =
         parseGAClientId(piMeta.ga_cookie) ?? piEmail;
-      sendGA4Event({
+      // Awaited: on Vercel an un-awaited fetch is killed when the handler returns
+      // (GA4 showed 7 purchases vs ~17 in Stripe, 23 nov–20 dic 2026).
+      await sendGA4Event({
         clientId: dpPiGaClientId,
         userId: piEmail,
         events: [
           {
             name: "purchase",
             params: {
-              currency: "USD",
-              value: isVideoVariant ? 4.99 : 2.99,
+              currency: (paymentIntent.currency ?? "usd").toUpperCase(),
+              value: paymentIntent.amount_received ? paymentIntent.amount_received / 100 : (isVideoVariant ? 4.99 : 2.99),
               transaction_id: paymentIntent.id,
               item_category: "day_pass",
               item_name: "day_pass_24h",

@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useMemo } from "react";
+import React, { useEffect, useMemo } from "react";
+import { trackEvent } from "@/lib/analytics";
 import StudioCanvas, { buildComboGraph } from "./studio/StudioCanvas";
 import type { NodeKind } from "@/lib/studio/nodes";
 
@@ -24,6 +25,15 @@ interface ComboStudioProps {
 
 export default function ComboStudio({ toolName, steps }: ComboStudioProps) {
   const graph = useMemo(() => buildComboGraph(steps), [steps]);
+
+  // Combo pages had no analytics of their own (Dec 2026): we could not tell if
+  // the 26 combo pages were used at all. combo_view / combo_download fix that.
+  useEffect(() => {
+    trackEvent("combo_view", { combo: toolName });
+    const onDownload = () => trackEvent("combo_download", { combo: toolName });
+    window.addEventListener("sx:file-downloaded", onDownload);
+    return () => window.removeEventListener("sx:file-downloaded", onDownload);
+  }, [toolName]);
 
   return (
     <section className="max-w-6xl mx-auto px-4 sm:px-6 pb-8">
