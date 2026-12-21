@@ -222,6 +222,11 @@ export default function ProUpsellModal({
   const [tracked, setTracked] = useState(false);
   if (open && !tracked) {
     trackEvent("upsell_shown", { trigger });
+    // One ask at a time: tell the coffee popup an upsell was shown this session.
+    if (typeof window !== "undefined") {
+      try { sessionStorage.setItem("sx_upsell_shown", "1"); } catch { /* storage off */ }
+      window.dispatchEvent(new Event("sx:upsell-shown"));
+    }
     setTracked(true);
   }
   if (!open && tracked) {

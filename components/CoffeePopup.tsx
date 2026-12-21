@@ -12,6 +12,8 @@
  */
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
+import { isMoneyPage } from "@/components/ads/MoneyPageAdGuard";
 import { useSession } from "next-auth/react";
 import { trackEvent } from "@/lib/analytics";
 
@@ -40,6 +42,7 @@ export default function CoffeePopup() {
   const [open, setOpen] = useState(false);
   const [closing, setClosing] = useState(false);
   const { data: session } = useSession();
+  const pathname = usePathname();
   const isPro = (session?.user as { plan?: string } | undefined)?.plan === "pro";
 
   useEffect(() => {
@@ -47,6 +50,10 @@ export default function CoffeePopup() {
 
     const canShow = () => {
       try {
+        // Never compete with the Day Pass: no coffee on money pages, and none
+        // after a paid offer was shown in this session.
+        if (isMoneyPage(window.location.pathname)) return false;
+        if (sessionStorage.getItem("sx_upsell_shown")) return false;
         if (localStorage.getItem(KEY_COFFEE_DONE)) return false;
         const snooze = parseInt(localStorage.getItem(KEY_COFFEE_SNOOZE) ?? "0", 10);
         if (snooze && Date.now() < snooze) return false;
@@ -72,16 +79,29 @@ export default function CoffeePopup() {
     // Show ONLY after the user actually downloaded their result (task done,
     // value delivered). Fired by downloadBlob(). Never for paying users.
     let shown = false;
+    let pending: ReturnType<typeof setTimeout> | null = null;
     const onDownload = async () => {
       if (shown || !canShow()) return;
       if (await isPayingUser()) return;
       if (shown || !canShow()) return; // re-check after the async gap
       shown = true;
-      setTimeout(() => { setOpen(true); track("shown"); }, AFTER_DOWNLOAD_MS);
+      pending = setTimeout(() => {
+        pending = null;
+        if (!canShow()) return; // an upsell may have opened meanwhile
+        setOpen(true);
+        track("shown");
+      }, AFTER_DOWNLOAD_MS);
     };
+    // A paid offer just opened: cancel a queued coffee popup.
+    const onUpsell = () => { if (pending) { clearTimeout(pending); pending = null; } };
     window.addEventListener("sx:file-downloaded", onDownload);
-    return () => window.removeEventListener("sx:file-downloaded", onDownload);
-  }, [isPro]);
+    window.addEventListener("sx:upsell-shown", onUpsell);
+    return () => {
+      window.removeEventListener("sx:file-downloaded", onDownload);
+      window.removeEventListener("sx:upsell-shown", onUpsell);
+      if (pending) clearTimeout(pending);
+    };
+  }, [isPro, pathname]);
 
   const permanentDone = () => {
     try { localStorage.setItem(KEY_COFFEE_DONE, "1"); } catch {}

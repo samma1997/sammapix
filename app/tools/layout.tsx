@@ -1,6 +1,7 @@
 import ArticleAd from "@/components/ads/ArticleAd";
 import SidebarAds from "@/components/ads/SidebarAds";
 import TopLeaderboardAd from "@/components/ads/TopLeaderboardAd";
+import MoneyPageAdGuard from "@/components/ads/MoneyPageAdGuard";
 
 /**
  * Layout condiviso di tutte le pagine /tools/*.
@@ -16,12 +17,17 @@ export default function ToolsLayout({
 }) {
   return (
     <>
-      <SidebarAds />
-      <TopLeaderboardAd />
+      {/* No ads on Day Pass money pages: one ask only (see MoneyPageAdGuard) */}
+      <MoneyPageAdGuard>
+        <SidebarAds />
+        <TopLeaderboardAd />
+      </MoneyPageAdGuard>
       {children}
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 pb-10">
-        <ArticleAd />
-      </div>
+      <MoneyPageAdGuard>
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 pb-10">
+          <ArticleAd />
+        </div>
+      </MoneyPageAdGuard>
     </>
   );
 }
