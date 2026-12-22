@@ -398,3 +398,14 @@
   .hero-fmt, .hero-try { animation: none; }
   .hero-fmt[data-first], .hero-try:first-child { opacity: 1; }
 }
+
+/* ── Rebrand 2026 · Home 03 (tavola "Lo schema") ── */
+@keyframes why-trip { 0%, 8% { transform: translateX(0); } 38%, 62% { transform: translateX(var(--tx)); } 92%, 100% { transform: translateX(0); } }
+@keyframes why-a { 0%, 40% { opacity: 1; } 45%, 95% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes why-b { 0%, 40% { opacity: 0; } 45%, 95% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes why-blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: .2; } }
+.why-trip { animation: why-trip 5s cubic-bezier(.32,.72,0,1) infinite; }
+.why-a { animation: why-a 5s linear infinite; }
+.why-b { opacity: 0; animation: why-b 5s linear infinite; }
+.why-blink { animation: why-blink 1.2s steps(1) infinite; }
+@media (prefers-reduced-motion: reduce) { .why-trip, .why-a, .why-b, .why-blink { animation: none; } .why-b { opacity: 0; } }

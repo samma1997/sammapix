@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight, Layers } from "lucide-react";
 import HeroFile from "@/components/home/HeroFile";
 import HomeTools from "@/components/home/HomeTools";
+import HomeWhy from "@/components/home/HomeWhy";
 import { TOOL_COUNT } from "@/lib/constants";
 import { COMBOS } from "@/lib/combos";
 
@@ -203,6 +204,9 @@ export default function HomePage() {
 
       {/* -- 02 · Tool: ricerca + filtri (rebrand) -- */}
       <HomeTools />
+
+      {/* -- 03 · Perché: lo schema (rebrand) -- */}
+      <HomeWhy />
 
       {/* -- One-click combos (pre-built node pipelines) -- */}
       <section
