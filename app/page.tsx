@@ -6,6 +6,8 @@ import HomeTools from "@/components/home/HomeTools";
 import HomeWhy from "@/components/home/HomeWhy";
 import HomeCombos from "@/components/home/HomeCombos";
 import HomePass from "@/components/home/HomePass";
+import HomeFaq from "@/components/home/HomeFaq";
+import { HOME_FAQ } from "@/lib/home-faq";
 import { TOOL_COUNT } from "@/lib/constants";
 
 // ─── Metadata ─────────────────────────────────────────────────────────────────
@@ -13,7 +15,7 @@ import { TOOL_COUNT } from "@/lib/constants";
 export const metadata = {
   title: "SammaPix — Free AI Photo Tools, Image Compressor & Optimizer",
   description:
-    `Compress, rename with AI, resize, convert -- all in one pipeline. ${TOOL_COUNT} free browser-based tools. No uploads. No account needed. HEIC and video support included.`,
+    `Compress, rename with AI, resize, convert -- all in one pipeline. ${TOOL_COUNT} free tools, most of them run right in your browser. HEIC and video support included.`,
   keywords: [
     "ai photo workflow",
     "free image tools",
@@ -25,7 +27,7 @@ export const metadata = {
   openGraph: {
     title: "SammaPix -- AI Photo Workflow for Content Creators",
     description:
-      `Compress, rename with AI, resize, convert -- all in one pipeline. ${TOOL_COUNT} free tools. No uploads.`,
+      `Compress, rename with AI, resize, convert -- all in one pipeline. ${TOOL_COUNT} free tools, most run in your browser.`,
     url: "https://www.sammapix.com",
     type: "website",
     images: [
@@ -45,48 +47,8 @@ export const metadata = {
 // Tool-specific FAQs (HEIC, WebP, EXIF, Find Duplicates, Film Filters, AI Rename,
 // AI Photo Sort, Web Optimize, image compression, batch Instagram) have been moved
 // to the dedicated tool pages to avoid SEO cannibalization of high-intent queries.
-const FAQ_ITEMS: { question: string; answer: string }[] = [
-  {
-    question: "Is SammaPix really free?",
-    answer:
-      `Yes. All ${TOOL_COUNT} tools are free forever with no watermarks. The free plan includes 20 files per batch and 10 AI credits per day. Pro ($9/month) unlocks unlimited AI features, 500 files per batch, ZIP download, and the AI Workflow Pipeline. No credit card required for the free plan.`,
-  },
-  {
-    question: "How does SammaPix protect my privacy?",
-    answer:
-      "Your privacy is our top priority. All processing happens 100% in your browser -- your images never leave your device. For AI tools, only a small thumbnail (max 512px) is temporarily sent to Google Gemini, while full-resolution originals remain completely local. Your files are never uploaded. Site analytics and ads run only with your cookie consent, and never touch your images.",
-  },
-  {
-    question: "Do I need to create an account?",
-    answer:
-      "No account is needed for most tools. Only AI-powered tools (AI Rename, AI Alt Text, Transcribe) and AI combo tools require a free account to prevent API abuse.",
-  },
-  {
-    question: "Can I use SammaPix on mobile?",
-    answer:
-      "Yes. SammaPix is fully responsive and works on iPhone, iPad, Android, and all mobile devices. All tools run directly in your mobile browser -- no app download needed.",
-  },
-  {
-    question: "What's the difference between Free and Pro?",
-    answer:
-      `Free tier includes all ${TOOL_COUNT} tools with limits: 20 files per batch, 10 AI credits daily, no ZIP downloads. Pro ($9/month) removes all limits: 500 files per batch, 200 AI operations daily, ZIP downloads, no ads, and AI Workflow Pipeline access. Both plans offer zero uploads and full browser-based processing.`,
-  },
-  {
-    question: "Is there a file size limit?",
-    answer:
-      "Individual files up to 100MB are supported. For batch processing, the total size can reach 1GB on Free tier (20 files) and 2GB on Pro tier (500 files). Processing happens in your browser's memory, so very large batches may slow down older devices.",
-  },
-  {
-    question: "Does SammaPix work offline?",
-    answer:
-      "Core processing tools work offline once the page loads. AI-powered tools require internet since they connect to Google Gemini. You'll get a clear error if offline on AI tools.",
-  },
-  {
-    question: "Is my data stored on your servers?",
-    answer:
-      "No. Your images are never uploaded to any server. All processing happens in your browser using your device's processing power. Your images are never stored or backed up. (Site analytics run only with your cookie consent.)",
-  },
-];
+// Le domande vengono da components/home/HomeFaq (stesse per pagina e schema FAQPage).
+const FAQ_ITEMS = HOME_FAQ.map(({ question, answer }) => ({ question, answer }));
 
 
 // ─── Blog guides data ─────────────────────────────────────────────────────────
@@ -588,31 +550,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* -- FAQ -- */}
-      <section className="py-16 px-4 sm:px-6 border-t border-[#E5E5E5] dark:border-[#2A2A2A] bg-[#FAFAFA] dark:bg-[#1E1E1E]">
-        <div className="max-w-5xl mx-auto">
-          <div className="mb-8">
-            <h2 className="text-xs text-[#A3A3A3] dark:text-[#737373] uppercase tracking-widest mb-2">
-              FAQ
-            </h2>
-            <p className="text-sm text-[#737373] dark:text-[#A3A3A3]">
-              Common questions about SammaPix.
-            </p>
-          </div>
-          <dl className="divide-y divide-[#E5E5E5] dark:divide-[#2A2A2A]">
-            {FAQ_ITEMS.map((item) => (
-              <div key={item.question} className="py-5">
-                <dt className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-1.5">
-                  {item.question}
-                </dt>
-                <dd className="text-sm text-[#737373] dark:text-[#A3A3A3] leading-relaxed">
-                  {item.answer}
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </section>
+      {/* -- 06 · Domande (rebrand) -- */}
+      <HomeFaq />
     </>
   );
 }
