@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { APP_URL } from "@/lib/constants";
+import { APP_URL, AI_OPS_FREE_PER_DAY, AI_OPS_PRO_PER_DAY, MAX_FILES_PRO, PRICE_PRO_MONTHLY } from "@/lib/constants";
 import BlogArticleLayout from "@/components/blog/BlogArticleLayout";
 
 export const metadata: Metadata = {
@@ -144,7 +144,7 @@ const faqSchema = {
       name: "Is batch renaming with AI free?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "SammaPix AI Rename is free for up to 5 renames per day on the free plan. For unlimited batch renaming, upgrade to SammaPix Pro for $7/month. This gives you 200 AI renames per day, batch processing for up to 100 images at once, and ZIP download.",
+        text: `SammaPix AI Rename is free for up to ${AI_OPS_FREE_PER_DAY} renames per day with a free account. For more, upgrade to SammaPix Pro for $${PRICE_PRO_MONTHLY}/month. This gives you ${AI_OPS_PRO_PER_DAY} AI renames per day, batch processing for up to ${MAX_FILES_PRO} images at once, and ZIP download.`,
       },
     },
   ],
@@ -197,8 +197,9 @@ export default function BatchRenamePhotosAIPage() {
             </h3>
             <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-4">
               Transform generic filenames like IMG_0001.jpg into SEO-friendly
-              names instantly. Free for 5 renames per day. Pro plan $7/month
-              for unlimited renaming and larger batches.
+              names instantly. Free for {AI_OPS_FREE_PER_DAY} renames per day with a free
+              account. Pro plan ${PRICE_PRO_MONTHLY}/month for {AI_OPS_PRO_PER_DAY} renames
+              per day and larger batches.
             </p>
             <Link
               href="/tools/ai-rename"
@@ -654,10 +655,10 @@ export default function BatchRenamePhotosAIPage() {
           Is batch renaming with AI free?
         </h3>
         <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
-          SammaPix AI Rename is free for up to 5 renames per day on the free
-          plan. For unlimited batch renaming and larger batches, upgrade to
-          SammaPix Pro for $7/month. Pro gives you 200 AI renames per day,
-          batch processing for up to 100 images at once, and ZIP download
+          SammaPix AI Rename is free for up to {AI_OPS_FREE_PER_DAY} renames per day with
+          a free account. For more renames and larger batches, upgrade to
+          SammaPix Pro for ${PRICE_PRO_MONTHLY}/month. Pro gives you {AI_OPS_PRO_PER_DAY} AI
+          renames per day, batch processing for up to {MAX_FILES_PRO} images at once, and ZIP download
           support.
         </p>
 

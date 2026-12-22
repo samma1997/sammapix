@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { APP_URL } from "@/lib/constants";
+import { APP_URL, AI_OPS_PRO_PER_DAY, PRICE_PRO_MONTHLY } from "@/lib/constants";
 import BlogArticleLayout from "@/components/blog/BlogArticleLayout";
 
 export const metadata: Metadata = {
@@ -320,8 +320,8 @@ export default function FreeImageOptimizationToolsOnlinePage() {
 
             <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
               <strong className="text-gray-800 dark:text-[#E5E5E5]">Best for:</strong> anyone who values privacy, needs HEIC or AVIF support, or wants bulk
-              optimization without daily limits. Pro plan unlocks ZIP downloads
-              and unlimited AI renames for $7/month.
+              optimization in the browser. Pro plan unlocks ZIP downloads
+              and {AI_OPS_PRO_PER_DAY} AI renames a day for ${PRICE_PRO_MONTHLY}/month.
             </p>
 
             <div className="my-5">
@@ -805,9 +805,9 @@ export default function FreeImageOptimizationToolsOnlinePage() {
                 href="/pricing"
                 className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors"
               >
-                SammaPix Pro plan at $7/month
+                SammaPix Pro plan at ${PRICE_PRO_MONTHLY}/month
               </Link>{" "}
-              unlocks ZIP downloads, unlimited AI renaming, and batch limits
+              unlocks ZIP downloads, {AI_OPS_PRO_PER_DAY} AI renames a day, and batch limits
               up to 500 files per session, still less than most competing paid
               plans.
             </p>

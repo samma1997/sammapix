@@ -18,7 +18,7 @@ import Link from "next/link";
 import ImageToTextClient from "@/components/tools/ImageToTextClient";
 import ImageToTextHeroDemo from "@/components/tools/ImageToTextHeroDemo";
 import RelatedTools from "@/components/tools/RelatedTools";
-import { APP_URL } from "@/lib/constants";
+import { APP_URL, AI_OPS_FREE_PER_DAY, AI_OPS_PRO_PER_DAY, PRICE_PRO_MONTHLY } from "@/lib/constants";
 import MetaViewContent from "@/components/tracking/MetaViewContent";
 
 export const metadata: Metadata = {
@@ -93,7 +93,7 @@ const faqs = [
   {
     question: "Is this free?",
     answer:
-      "Yes. Free accounts get 10 AI operations per day after signing in, which is enough for casual use. Pro accounts ($7/month) get 200 AI operations per day. Each image-to-text extraction uses one AI operation from your daily allowance.",
+      `Yes. Free accounts get ${AI_OPS_FREE_PER_DAY} AI operations per day after signing in, which is enough for casual use. Pro accounts ($${PRICE_PRO_MONTHLY}/month) get ${AI_OPS_PRO_PER_DAY} AI operations per day. Each image-to-text extraction uses one AI operation from your daily allowance.`,
   },
 ];
 

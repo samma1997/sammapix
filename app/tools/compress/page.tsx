@@ -15,7 +15,7 @@ import Link from "next/link";
 import CompressClient from "@/components/tools/CompressClient";
 import CompressHeroDemo from "@/components/tools/CompressHeroDemo";
 import RelatedTools from "@/components/tools/RelatedTools";
-import { APP_URL, PRICE_PRO_MONTHLY } from "@/lib/constants";
+import { APP_URL, PRICE_PRO_MONTHLY, MAX_FILES_FREE, MAX_FILES_REGISTERED, MAX_FILES_PRO, MAX_FILE_SIZE_FREE, DAILY_IMAGES_FREE } from "@/lib/constants";
 import MetaViewContent from "@/components/tracking/MetaViewContent";
 
 export const metadata: Metadata = {
@@ -75,7 +75,7 @@ const faqs = [
   {
     question: "SammaPix vs TinyPNG: which is more private?",
     answer:
-      "SammaPix is significantly more private. TinyPNG uploads every image to its servers in San Francisco for compression. SammaPix compresses 100% in your browser using the Canvas API. Your photos never leave your device. If your images contain client work, faces, GPS data, or anything sensitive, browser-side compression is the only safe choice. TinyPNG also has a 5MB free-tier file limit; SammaPix has no per-file limit on free.",
+      "SammaPix is significantly more private. TinyPNG uploads every image to its servers for compression (its terms say uploads are deleted within 48 hours). SammaPix compresses 100% in your browser. Your photos never leave your device. If your images contain client work, faces, GPS data, or anything sensitive, browser-side compression is the only safe choice. TinyPNG also has a 5MB free-tier file limit; SammaPix has no per-file limit on free.",
   },
   {
     question: "How does SammaPix compare to Squoosh?",
@@ -90,17 +90,17 @@ const faqs = [
   {
     question: "Is SammaPix really free?",
     answer:
-      `Yes. Image compression on SammaPix is 100% free with no limits on file count or size. The Pro plan ($${PRICE_PRO_MONTHLY}/month) adds batch ZIP downloads, 500-image batches, and AI-powered features, but standard compression is free forever.`,
+      `Yes. Image compression on SammaPix is 100% free: ${MAX_FILES_FREE} files at a time (${MAX_FILES_REGISTERED} with a free account), up to ${MAX_FILE_SIZE_FREE / (1024 * 1024)} MB each, ${DAILY_IMAGES_FREE} images a day. The Pro plan ($${PRICE_PRO_MONTHLY}/month) adds batch ZIP downloads, ${MAX_FILES_PRO}-image batches, and AI-powered features, but standard compression is free forever.`,
   },
   {
     question: "Do my images get uploaded to a server?",
     answer:
-      "No. SammaPix compresses images entirely inside your browser using JavaScript and the Canvas API. Your files never leave your device. Nothing is uploaded or stored. Tested by inspecting network traffic: zero outbound image data.",
+      "No. SammaPix compresses images entirely inside your browser using JavaScript and WebAssembly (MozJPEG for JPEG). Your files never leave your device. Nothing is uploaded or stored. Tested by inspecting network traffic: zero outbound image data.",
   },
   {
     question: "What image formats are supported?",
     answer:
-      "SammaPix Compress supports JPEG/JPG, PNG, WebP, GIF, BMP, TIFF, AVIF, and HEIC. Output formats: JPEG, PNG, WebP. You can convert between any of these formats while compressing in a single pass. For JPEG XL (.jxl), use the dedicated /tools/jxl converter.",
+      "SammaPix Compress accepts JPEG/JPG, PNG, WebP, GIF, AVIF and HEIC (HEIC is converted to JPEG in your browser). You can also convert to WebP while compressing. For JPEG XL (.jxl), use the dedicated /tools/jxl converter.",
   },
   {
     question: "How much can I compress without losing quality?",
@@ -157,8 +157,8 @@ export default function CompressPage() {
             <p className="text-[15px] text-[#737373] dark:text-[#A3A3A3] leading-relaxed mb-4">
               Reduce image file size up to 90% without visible quality loss.
               Adjust quality from 60 to 95 to find your sweet spot. Supports
-              JPG, PNG, WebP, GIF, AVIF and HEIC with batch processing for
-              500 files at once. Everything runs in your browser. No upload,
+              JPG, PNG, WebP, GIF, AVIF and HEIC, {MAX_FILES_FREE} files at a time free
+              ({MAX_FILES_PRO} with Pro). Everything runs in your browser. No upload,
               no signup.
             </p>
 
@@ -326,7 +326,7 @@ export default function CompressPage() {
                 Batch Processing
               </h3>
               <p className="text-sm text-[#737373] leading-relaxed">
-                Compress up to 500 images at once with Pro. Free users can
+                Compress up to {MAX_FILES_PRO} images at once with Pro. Free users can
                 process multiple files with single downloads.
               </p>
             </div>
@@ -423,7 +423,7 @@ export default function CompressPage() {
           </h3>
           <div data-tts-skip className="bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] rounded-md p-5">
             <p className="text-sm text-[#525252] dark:text-[#E5E5E5] leading-relaxed">
-              SammaPix Compress is a free, browser-based image compressor that processes images locally using the Canvas API. No uploads, no server. At quality 80%, it reduces file size by an average of 67% across 100 test images while keeping <a href="/blog/image-compression-benchmark-2026" className="underline underline-offset-2 hover:text-[#171717] dark:hover:text-white">SSIMULACRA 2 visual quality scores above 65</a> (no visible quality loss). Supports JPEG, PNG, WebP, AVIF, HEIC, GIF, BMP, TIFF. Free tier: unlimited single-file compression. Pro (${PRICE_PRO_MONTHLY}/mo): batch up to 500 images + ZIP download. Tested on Chrome, Safari, Firefox, Edge.
+              SammaPix Compress is a free, browser-based image compressor that processes images locally (MozJPEG via WebAssembly for JPEG). Your photo is not uploaded. At quality 80%, it reduces file size by an average of 67% across 100 test images while keeping <a href="/blog/image-compression-benchmark-2026" className="underline underline-offset-2 hover:text-[#171717] dark:hover:text-white">SSIMULACRA 2 visual quality scores above 65</a> (no visible quality loss). Supports JPEG, PNG, WebP, AVIF, HEIC, GIF. Free tier: {MAX_FILES_FREE} files at a time, {DAILY_IMAGES_FREE} images a day. Pro (${PRICE_PRO_MONTHLY}/mo): batch up to {MAX_FILES_PRO} images + ZIP download. Tested on Chrome, Safari, Firefox, Edge.
             </p>
           </div>
         </div>

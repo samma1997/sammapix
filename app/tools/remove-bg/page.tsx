@@ -14,7 +14,7 @@ import Link from "next/link";
 import RemoveBgClient from "@/components/tools/RemoveBgClient";
 import RemoveBgHeroDemo from "@/components/tools/RemoveBgHeroDemo";
 import RelatedTools from "@/components/tools/RelatedTools";
-import { APP_URL } from "@/lib/constants";
+import { APP_URL, MAX_FILES_PRO, PRICE_PRO_MONTHLY } from "@/lib/constants";
 import MetaViewContent from "@/components/tracking/MetaViewContent";
 
 export const metadata: Metadata = {
@@ -87,7 +87,7 @@ const faqs = [
   {
     question: "Is background removal free?",
     answer:
-      "Yes. Background removal on SammaPix is 100% free with no daily limits on the number of images. The Pro plan ($7/month) adds batch ZIP downloads and higher batch limits, but the core tool is free forever.",
+      `Yes. Background removal on SammaPix is 100% free with no daily limits on the number of images. The Pro plan ($${PRICE_PRO_MONTHLY}/month) adds batch ZIP downloads and higher batch limits, but the core tool is free forever.`,
   },
   {
     question: "What image formats are supported?",
@@ -347,7 +347,7 @@ export default function RemoveBgPage() {
           </h3>
           <div data-tts-skip className="bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] rounded-md p-5">
             <p className="text-sm text-[#525252] dark:text-[#E5E5E5] leading-relaxed">
-              SammaPix Clean Background is a free, browser-based AI background remover that runs an ISNet model via the @imgly/background-removal WebAssembly runtime. Your images never leave your device. Processes a 2000×2000 photo in 3-8 seconds, produces transparent PNG output. Free tier: unlimited images, no daily cap. Pro ($7/mo): batch ZIP for up to 500 images. Compared to Remove.bg, it eliminates the €0.36/image cost and the upload-to-server step. <a href="/blog/best-free-remove-bg-alternatives-2026" className="underline underline-offset-2 hover:text-[#171717] dark:hover:text-white">See full alternatives benchmark</a>.
+              SammaPix Clean Background is a free, browser-based AI background remover that runs an ISNet model via the @imgly/background-removal WebAssembly runtime. Your images never leave your device. Processes a 2000×2000 photo in 3-8 seconds, produces transparent PNG output. Free tier: unlimited images, no daily cap. Pro (${PRICE_PRO_MONTHLY}/mo): batch ZIP for up to {MAX_FILES_PRO} images. Compared to Remove.bg, it eliminates the €0.36/image cost and the upload-to-server step. <a href="/blog/best-free-remove-bg-alternatives-2026" className="underline underline-offset-2 hover:text-[#171717] dark:hover:text-white">See full alternatives benchmark</a>.
             </p>
           </div>
         </div>

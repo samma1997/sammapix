@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { APP_URL } from "@/lib/constants";
+import { APP_URL, PRICE_PRO_MONTHLY } from "@/lib/constants";
 import BlogArticleLayout from "@/components/blog/BlogArticleLayout";
 
 export const metadata: Metadata = {
@@ -418,7 +418,7 @@ export default function SammaPixVsTinyPNGPage() {
                   <tr>
                     <td className="px-4 py-2.5 text-gray-800 dark:text-[#E5E5E5] font-medium text-xs">Pro pricing</td>
                     <td className="px-4 py-2.5 text-gray-600 dark:text-[#A3A3A3] text-xs">$39/year</td>
-                    <td className="px-4 py-2.5 text-gray-700 dark:text-[#E5E5E5] text-xs font-medium">$7/month</td>
+                    <td className="px-4 py-2.5 text-gray-700 dark:text-[#E5E5E5] text-xs font-medium">${PRICE_PRO_MONTHLY}/month</td>
                   </tr>
                 </tbody>
               </table>
