@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useCallback, useRef } from "react";
+import React, { useState, useCallback, useRef, useEffect } from "react";
 import {
   RotateCcw,
   Download,
@@ -204,6 +204,9 @@ export default function GifToMp4Client() {
   const fileLimit = resolveFileLimit({ isPro, isAuthenticated, freeCap: MAX_FILES_FREE, proCap: MAX_FILES_PRO });
 
   const [items, setItems] = useState<ConvertItem[]>([]);
+  // Checked after mount so server and browser render the same HTML.
+  const [noDecoder, setNoDecoder] = useState(false);
+  useEffect(() => { setNoDecoder(!hasImageDecoder()); }, []);
   const [isDragOver, setIsDragOver] = useState(false);
   const [uiState, setUiState] = useState<UIState>("idle");
   const [quality, setQuality] = useState<Quality>("balanced");
@@ -464,7 +467,7 @@ export default function GifToMp4Client() {
           </div>
 
           {/* Browser support note */}
-          {!hasImageDecoder() && (
+          {noDecoder && (
             <div className="mt-3 flex items-start gap-2 px-4 py-3 border border-[#FDE68A] bg-[#FFFBEB] dark:bg-[#1C1700] dark:border-[#854D0E] rounded-md">
               <AlertCircle className="h-4 w-4 text-[#D97706] shrink-0 mt-0.5" strokeWidth={1.5} />
               <p className="text-xs text-[#B45309] dark:text-[#D97706]">

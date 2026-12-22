@@ -516,8 +516,13 @@ export default function ExifLens() {
 
   // Step 2: Build ZIP from already-cleaned blobs and trigger download
   const handleDownload = useCallback(async () => {
+    // Free: each cleaned file on its own (ZIP stays a Pro feature).
     if (!isPro) {
-      setZipUpsellOpen(true);
+      for (let i = 0; i < files.length; i++) {
+        const f = files[i];
+        saveAs(f.currentBlob ?? f.original, downloadName(f));
+        if (i < files.length - 1) await new Promise((r) => setTimeout(r, 400));
+      }
       return;
     }
     setUiState("downloading");
@@ -534,7 +539,7 @@ export default function ExifLens() {
       // silently continue
     }
     setUiState("results");
-  }, [files]);
+  }, [files, isPro]);
 
   const handleReset = useCallback(() => {
     setFiles([]);

@@ -94,7 +94,16 @@ export default function JxlConverterClient() {
 
   const addFiles = useCallback(
     (files: FileList | File[]) => {
-      const arr = Array.from(files);
+      const isJxl = (f: File) => /\.jxl$/i.test(f.name) || f.type === "image/jxl";
+      let arr = Array.from(files);
+      // First drop picks the direction from the files themselves (a JPG dropped
+      // while "JXL → Image" is selected would otherwise fail to decode).
+      let dir = direction;
+      if (items.length === 0 && arr.length > 0) {
+        dir = arr.every(isJxl) ? "from-jxl" : arr.some(isJxl) ? direction : "to-jxl";
+        if (dir !== direction) setDirection(dir);
+      }
+      arr = arr.filter((f) => (dir === "from-jxl" ? isJxl(f) : !isJxl(f)));
       const remaining = fileLimit - items.length;
       if (arr.length > remaining && !isPro) setShowProBanner(true);
 
@@ -112,7 +121,7 @@ export default function JxlConverterClient() {
 
       if (toAdd.length > 0) setItems((prev) => [...prev, ...toAdd]);
     },
-    [items.length, fileLimit, isPro]
+    [items.length, fileLimit, isPro, direction]
   );
 
   const handleDrop = useCallback(

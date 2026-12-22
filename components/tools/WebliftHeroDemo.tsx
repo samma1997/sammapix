@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState, useEffect } from "react";
+import { Fragment, useState, useEffect } from "react";
 import { Globe, Sparkles, Minimize2, FileImage, Tag, CheckCircle2, Download, ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -148,9 +148,8 @@ export default function WebliftHeroDemo() {
               const done = i < stepDone;
               const active = i === stepDone && !isDone;
               return (
-                <>
+                <Fragment key={s.id}>
                   <div
-                    key={s.id}
                     className={cn(
                       "flex items-center gap-1.5 px-1.5 py-1.5 rounded border transition-all duration-300",
                       done
@@ -174,7 +173,7 @@ export default function WebliftHeroDemo() {
                   {i < STEPS.length - 1 && (
                     <ArrowRight key={`arrow-${i}`} className={cn("h-3 w-3 transition-colors", done ? "text-[#16A34A]" : "text-[#A3A3A3]")} strokeWidth={2.5} />
                   )}
-                </>
+                </Fragment>
               );
             })}
           </div>

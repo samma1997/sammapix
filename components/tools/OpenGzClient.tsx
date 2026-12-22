@@ -68,6 +68,24 @@ function totalBytes(entries: GzEntry[]): number {
   return entries.reduce((sum, e) => sum + e.size, 0);
 }
 
+// Plain .gz (one compressed file, no tar inside): libarchive can't read it,
+// so the browser's own gzip decoder does it.
+async function isGzip(file: File): Promise<boolean> {
+  const head = new Uint8Array(await file.slice(0, 2).arrayBuffer());
+  return head[0] === 0x1f && head[1] === 0x8b;
+}
+
+async function gunzipSingle(file: File): Promise<GzEntry | null> {
+  if (typeof DecompressionStream === "undefined" || !(await isGzip(file))) return null;
+  try {
+    const buf = await new Response(file.stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
+    const name = basename(file.name).replace(/\.(gz|gzip)$/i, "") || "file";
+    return { name, size: buf.byteLength, buffer: buf, status: "ready" };
+  } catch {
+    return null;
+  }
+}
+
 // libarchive types
 
 interface LibArchiveFile {
@@ -187,6 +205,14 @@ export default function OpenGzClient() {
 
       if (filteredTotal === 0) {
         await archive.close();
+        const single = await gunzipSingle(file);
+        if (single && !cancelRef.current) {
+          setEntries([single]);
+          setProgress(100);
+          setUiState("results");
+          trackEvent("open_gz_extracted", { files: 1 });
+          return;
+        }
         setErrorMsg("No files found in the archive.");
         setUiState("error");
         return;
@@ -225,6 +251,14 @@ export default function OpenGzClient() {
     } catch (err: unknown) {
       try { await archive?.close(); } catch { /* ignore */ }
       if (cancelRef.current) return;
+      const single = await gunzipSingle(file);
+      if (single && !cancelRef.current) {
+        setEntries([single]);
+        setProgress(100);
+        setUiState("results");
+        trackEvent("open_gz_extracted", { files: 1 });
+        return;
+      }
       const msg = err instanceof Error ? err.message : "Extraction failed.";
       setErrorMsg(msg);
       setUiState("error");
@@ -267,12 +301,22 @@ export default function OpenGzClient() {
           status: "pending",
         }));
 
+      if (list.length === 0 && (await isGzip(file))) {
+        const name = basename(file.name).replace(/\.(gz|gzip)$/i, "") || "file";
+        list.push({ name, size: file.size, status: "pending" });
+      }
       setEntries(list);
       setUiState("filelist_gate");
 
     } catch (err: unknown) {
       try { await archive?.close(); } catch { /* ignore */ }
       if (cancelRef.current) return;
+      if (await isGzip(file)) {
+        const name = basename(file.name).replace(/\.(gz|gzip)$/i, "") || "file";
+        setEntries([{ name, size: file.size, status: "pending" }]);
+        setUiState("filelist_gate");
+        return;
+      }
       const msg = err instanceof Error ? err.message : "Could not read archive.";
       setErrorMsg(msg);
       setUiState("error");

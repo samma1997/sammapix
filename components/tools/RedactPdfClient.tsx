@@ -106,8 +106,10 @@ export default function RedactPdfClient() {
       setCurrentPage(1);
 
       try {
-        // Mirror the exact pdfjs setup from PdfToImageClient.tsx
-        const pdfjsLib = await import("pdfjs-dist");
+        // pdfjs-dist v5 ESM breaks under webpack ("Object.defineProperty on non-object"):
+        // load the native build from /public, as PdfToImageClient does.
+        const pdfjsUrl = "/pdf.min.mjs";
+        const pdfjsLib = (await import(/* webpackIgnore: true */ pdfjsUrl)) as unknown as typeof import("pdfjs-dist");
         pdfjsLib.GlobalWorkerOptions.workerSrc = "/pdf.worker.min.mjs";
 
         const arrayBuffer = await file.arrayBuffer();
@@ -137,7 +139,8 @@ export default function RedactPdfClient() {
         if (capped && !isPro) setShowPageLimitBanner(true);
 
         setUiState("edit");
-      } catch {
+      } catch (err) {
+        console.error("redact-pdf: load failed", err);
         setUiState("idle");
         alert(
           "Failed to load PDF. The file may be corrupted. Please try again."
@@ -365,7 +368,8 @@ export default function RedactPdfClient() {
     setProgressMessage("Preparing redaction...");
 
     try {
-      const pdfjsLib = await import("pdfjs-dist");
+      const pdfjsUrl = "/pdf.min.mjs";
+      const pdfjsLib = (await import(/* webpackIgnore: true */ pdfjsUrl)) as unknown as typeof import("pdfjs-dist");
       pdfjsLib.GlobalWorkerOptions.workerSrc = "/pdf.worker.min.mjs";
 
       const { PDFDocument } = await import("pdf-lib");
