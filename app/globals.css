@@ -409,3 +409,34 @@
 .why-b { opacity: 0; animation: why-b 5s linear infinite; }
 .why-blink { animation: why-blink 1.2s steps(1) infinite; }
 @media (prefers-reduced-motion: reduce) { .why-trip, .why-a, .why-b, .why-blink { animation: none; } .why-b { opacity: 0; } }
+
+/* ── Rebrand 2026 · Home 04 (tavola "La catena" + foto che cambia) ── */
+@keyframes cmb-run { 0% { left: 0%; opacity: 0; } 6% { opacity: 1; } 88% { left: calc(100% - 14px); opacity: 1; } 100% { left: calc(100% - 14px); opacity: 0; } }
+.cmb-run { position: absolute; top: -6px; width: 14px; height: 14px; background: #CCFF4D; box-shadow: inset 0 0 0 2px #0A0A0A; animation: cmb-run 3.2s cubic-bezier(.32,.72,0,1) infinite; }
+.cmb-node { transition: transform .3s cubic-bezier(.32,.72,0,1); }
+.cmb-node:hover { transform: translateY(-3px); }
+@keyframes cmb-pop { 0%, 20% { transform: none; } 26% { transform: translateY(-8px) scale(1.08); } 34%, 100% { transform: none; } }
+.cmb-pop { animation: cmb-pop 3.2s cubic-bezier(.32,.72,0,1) infinite; transform-origin: 50% 100%; }
+@keyframes cmb-shr { 0%, 18% { transform: scale(1); } 32%, 92% { transform: scale(.62); } 100% { transform: scale(1); } }
+@keyframes cmb-crp { 0%, 18% { clip-path: inset(0 0 0 0); } 32%, 92% { clip-path: inset(0 12.5% 0 12.5%); } 100% { clip-path: inset(0 0 0 0); } }
+@keyframes cmb-shrcrp { 0%, 18% { transform: scale(1); clip-path: inset(0 0 0 0); } 32%, 92% { transform: scale(.62); clip-path: inset(0 12.5% 0 12.5%); } 100% { transform: scale(1); clip-path: inset(0 0 0 0); } }
+@keyframes cmb-lig { 0%, 40% { width: 100%; } 56%, 92% { width: 30%; } 100% { width: 100%; } }
+@keyframes cmb-swA { 0%, 64% { opacity: 1; } 68%, 94% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes cmb-swB { 0%, 64% { opacity: 0; } 68%, 94% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes cmb-szA { 0%, 22% { opacity: 1; } 26%, 94% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes cmb-szB { 0%, 22% { opacity: 0; } 26%, 94% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes cmb-gps { 0%, 22% { opacity: 1; } 30%, 92% { opacity: .15; } 100% { opacity: 1; } }
+@keyframes cmb-strike { 0%, 22% { width: 0; } 30%, 92% { width: 100%; } 100% { width: 0; } }
+.cmb-stg .cmb-ph { transform-origin: 50% 100%; }
+.cmb-stg.r .cmb-ph { animation: cmb-shr 7s cubic-bezier(.32,.72,0,1) infinite; }
+.cmb-stg.k .cmb-ph { animation: cmb-crp 7s cubic-bezier(.32,.72,0,1) infinite; }
+.cmb-stg.r.k .cmb-ph { animation: cmb-shrcrp 7s cubic-bezier(.32,.72,0,1) infinite; }
+.cmb-stg.c .cmb-wb { animation: cmb-lig 7s cubic-bezier(.32,.72,0,1) infinite; }
+.cmb-stg .cmb-f-b, .cmb-stg .cmb-z-b { opacity: 0; }
+.cmb-stg.v .cmb-f-a { animation: cmb-swA 7s linear infinite; }
+.cmb-stg.v .cmb-f-b { animation: cmb-swB 7s linear infinite; }
+.cmb-stg.r .cmb-z-a, .cmb-stg.k .cmb-z-a { animation: cmb-szA 7s linear infinite; }
+.cmb-stg.r .cmb-z-b, .cmb-stg.k .cmb-z-b { animation: cmb-szB 7s linear infinite; }
+.cmb-stg.x .cmb-gp { animation: cmb-gps 7s linear infinite; }
+.cmb-stg.x .cmb-gs { animation: cmb-strike 7s cubic-bezier(.32,.72,0,1) infinite; }
+@media (prefers-reduced-motion: reduce) { .cmb-run, .cmb-pop, .cmb-stg * { animation: none !important; } .cmb-node { transition: none; } }

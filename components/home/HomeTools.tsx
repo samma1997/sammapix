@@ -9,7 +9,7 @@ import PixelIcon, { type PixelKind } from "@/components/brand/PixelIcon";
 import { ITEMS, searchTools, type Item } from "@/components/layout/NavSearch";
 import { TOOL_COUNT } from "@/lib/constants";
 
-type Kind = PixelKind;
+type Kind = Extract<PixelKind, "arch" | "img" | "pdf" | "vid" | "app">;
 const TAG: Record<Kind, string> = { arch: "ARCHIVE", img: "IMAGE", pdf: "PDF", vid: "VIDEO", app: "APP / DISK" };
 const FILTERS: { k: Kind | "all"; label: string }[] = [
   { k: "all", label: "All" },
