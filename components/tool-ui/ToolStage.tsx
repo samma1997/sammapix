@@ -1,0 +1,177 @@
+"use client";
+
+// Pagina tool · il tool (rebrand 2026, tavola "Pagina tool · B · Passo 1 e passo 2 affiancati").
+// Sopra i 3 passi numerati; sotto, finché non c'è un file: a sinistra il passo 1 (riquadro lime
+// dove mettere il file), a destra il passo 2 già disegnato in grigio ("your files will show up here").
+// Il lavoro vero lo fa il tool che c'era già (children): resta montato ma nascosto, e il file
+// scelto qui gli viene passato nel suo <input type="file">. Così ogni tool tiene la sua logica
+// (già provata) e la pagina ha un solo modo di cominciare. accept e multiple si leggono dal tool.
+import { useCallback, useEffect, useRef, useState } from "react";
+import PixelIcon from "@/components/brand/PixelIcon";
+import type { ToolKind } from "@/lib/tool-kind";
+
+export type StageText = {
+  steps: [string, string, string];
+  noun: string; // ".rar file", "photos", "PDF"
+  button: string; // "Choose a RAR file"
+  note: string; // riga sotto il bottone: solo cose vere
+  ghost: string; // "Your files will show up here"
+  ghostText: string; // "Then download one file, or all of them as ZIP."
+};
+
+const GHOST: Record<ToolKind, { k: "img" | "pdf" | "vid" | "arch" | "app"; w: number }[]> = {
+  arch: [{ k: "img", w: 160 }, { k: "pdf", w: 120 }, { k: "vid", w: 140 }],
+  img: [{ k: "img", w: 160 }, { k: "img", w: 120 }, { k: "img", w: 140 }],
+  pdf: [{ k: "pdf", w: 160 }, { k: "pdf", w: 120 }, { k: "pdf", w: 140 }],
+  vid: [{ k: "vid", w: 160 }, { k: "vid", w: 120 }, { k: "vid", w: 140 }],
+  app: [{ k: "app", w: 160 }, { k: "img", w: 120 }, { k: "arch", w: 140 }],
+};
+
+function Stepper({ steps, cur }: { steps: [string, string, string]; cur: number }) {
+  return (
+    <ol className="m-0 flex list-none p-0 shadow-[inset_0_0_0_1.5px_#0A0A0A]">
+      {steps.map((t, i) => {
+        const tone = i === cur ? "bg-lime text-ink" : i < cur ? "bg-ink text-white" : "bg-white text-[#A3A3A3]";
+        return (
+          <li
+            key={t}
+            aria-current={i === cur ? "step" : undefined}
+            className={`flex flex-1 items-center gap-2 px-2.5 py-2.5 transition-colors duration-300 ease-[cubic-bezier(.32,.72,0,1)] md:gap-3 md:px-[18px] md:py-3.5 ${tone} ${i < 2 ? "border-r-[1.5px] border-ink" : ""}`}
+          >
+            <span className="inline-flex h-[22px] w-[22px] shrink-0 items-center justify-center font-display text-xs font-bold shadow-[inset_0_0_0_1.5px_currentColor] md:h-7 md:w-7 md:text-[15px]">{i + 1}</span>
+            <span className="text-[11px] font-bold leading-[1.15] md:text-base">{t}</span>
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
+
+export default function ToolStage({ kind, text, children }: { kind: ToolKind; text: StageText; children: React.ReactNode }) {
+  const toolRef = useRef<HTMLDivElement>(null);
+  const pickRef = useRef<HTMLInputElement>(null);
+  const [phase, setPhase] = useState<0 | 1 | 2>(0); // 0 vuoto · 1 file dato al tool · 2 scaricato
+  const [run, setRun] = useState(0); // cambia per rimontare il tool ("Open another file")
+  const [over, setOver] = useState(false);
+  const [input, setInput] = useState<{ accept: string; multiple: boolean }>({ accept: "", multiple: false });
+
+  // accept / multiple dal tool vero, così il bottone sceglie gli stessi file.
+  useEffect(() => {
+    const el = toolRef.current?.querySelector<HTMLInputElement>('input[type="file"]');
+    if (el) setInput({ accept: el.accept, multiple: el.multiple });
+  }, [run]);
+
+  const hand = useCallback((files: FileList | File[]) => {
+    const list = Array.from(files);
+    if (!list.length) return;
+    const el = toolRef.current?.querySelector<HTMLInputElement>('input[type="file"]');
+    if (!el) return;
+    const dt = new DataTransfer();
+    (el.multiple ? list : list.slice(0, 1)).forEach((f) => dt.items.add(f));
+    el.files = dt.files;
+    el.dispatchEvent(new Event("change", { bubbles: true }));
+    setPhase(1);
+    setOver(false);
+    requestAnimationFrame(() => toolRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" }));
+  }, []);
+
+  // Il file si può lasciare cadere su tutta la pagina, finché il tool è vuoto.
+  useEffect(() => {
+    if (phase !== 0) return;
+    const hasFiles = (e: DragEvent) => Array.from(e.dataTransfer?.types ?? []).includes("Files");
+    const onOver = (e: DragEvent) => { if (hasFiles(e)) { e.preventDefault(); setOver(true); } };
+    const onLeave = (e: DragEvent) => { if (!e.relatedTarget) setOver(false); };
+    const onDrop = (e: DragEvent) => { if (hasFiles(e)) { e.preventDefault(); hand(e.dataTransfer!.files); } };
+    window.addEventListener("dragover", onOver);
+    window.addEventListener("dragleave", onLeave);
+    window.addEventListener("drop", onDrop);
+    return () => {
+      window.removeEventListener("dragover", onOver);
+      window.removeEventListener("dragleave", onLeave);
+      window.removeEventListener("drop", onDrop);
+    };
+  }, [phase, hand]);
+
+  // Passo 3: quando nel tool si preme un bottone o un link per scaricare.
+  const onToolClick = (e: React.MouseEvent) => {
+    const t = (e.target as HTMLElement).closest("a, button");
+    if (!t) return;
+    if (t instanceof HTMLAnchorElement && t.hasAttribute("download")) return setPhase(2);
+    const label = `${t.textContent ?? ""} ${t.getAttribute("aria-label") ?? ""} ${t.getAttribute("title") ?? ""}`;
+    if (/\b(download|save)\b/i.test(label)) setPhase(2);
+  };
+
+  const reset = () => { setPhase(0); setRun((r) => r + 1); };
+
+  const drop = over
+    ? "bg-ink text-white"
+    : "bg-lime text-ink hover:bg-ink hover:text-white";
+
+  return (
+    <div className="flex flex-col gap-3 md:gap-4">
+      <Stepper steps={text.steps} cur={phase} />
+
+      {phase === 0 && (
+        <div className="grid gap-3 md:min-h-[380px] md:grid-cols-[1.1fr_0.9fr] md:gap-5">
+          <button
+            type="button"
+            onClick={() => pickRef.current?.click()}
+            className={`group flex flex-col items-center gap-3.5 rounded-2xl px-[18px] py-7 text-center shadow-[inset_0_0_0_2px_#0A0A0A] transition-colors duration-[250ms] ease-[cubic-bezier(.32,.72,0,1)] md:items-start md:justify-center md:gap-[18px] md:rounded-[18px] md:p-10 md:text-left md:shadow-[inset_0_0_0_2.5px_#0A0A0A] ${drop}`}
+          >
+            <span className="font-mono text-[11px] font-bold tracking-[0.06em] md:text-[13px]">STEP 1 · START HERE</span>
+            <span className="flex items-center gap-5">
+              <PixelIcon kind={kind} size={54} className="hidden md:block [&_path]:transition-colors group-hover:[&_path:first-child]:fill-white" />
+              <span className="font-display text-[19px] font-bold leading-[1.05] tracking-[-0.03em] md:text-[34px]">
+                <span className="md:hidden">Pick your {text.noun}</span>
+                <span className="hidden md:inline">{over ? "Let go — it opens right away" : <>Drop your {text.noun}<br />here</>}</span>
+              </span>
+            </span>
+            <span className="flex items-center gap-3.5 text-base font-semibold">
+              <span className="hidden md:inline">or</span>
+              <span className="inline-flex h-14 items-center justify-center whitespace-nowrap rounded-xl bg-ink px-7 text-[17px] font-bold text-white transition-colors duration-[250ms] group-hover:bg-lime group-hover:text-ink md:h-16 md:text-lg">
+                {text.button}
+              </span>
+            </span>
+            <span className="text-[13px] md:text-sm">{text.note}</span>
+          </button>
+
+          <div className="flex flex-col gap-1.5 px-1 md:rounded-[18px] md:px-8 md:py-7 md:shadow-[inset_0_0_0_1.5px_#D4D4CF]">
+            <span className="font-mono text-[10px] font-bold uppercase tracking-[0.06em] text-grey md:text-xs">Step 2 · {text.ghost}</span>
+            {GHOST[kind].map((g, i) => (
+              <div key={i} className="flex items-center gap-3 border-b border-hair px-1 py-3 opacity-35" aria-hidden="true">
+                <PixelIcon kind={g.k} size={18} className="md:hidden" />
+                <PixelIcon kind={g.k} size={27} className="hidden md:block" />
+                <span className="h-2.5 bg-[#D4D4CF]" style={{ width: g.w }} />
+                <span className="flex-1" />
+                <span className="h-2.5 w-12 bg-[#D4D4CF]" />
+              </div>
+            ))}
+            <p className="m-0 pt-3 text-[13px] text-grey md:text-[15px]">{text.ghostText}</p>
+          </div>
+
+          <input
+            ref={pickRef}
+            type="file"
+            accept={input.accept || undefined}
+            multiple={input.multiple}
+            className="hidden"
+            onChange={(e) => { if (e.target.files) hand(e.target.files); e.target.value = ""; }}
+          />
+        </div>
+      )}
+
+      {phase > 0 && (
+        <div className="flex items-center justify-end">
+          <button type="button" onClick={reset} className="text-[13px] font-semibold text-ink underline underline-offset-4 hover:text-grey">
+            Start over with another file
+          </button>
+        </div>
+      )}
+
+      {/* Il tool vero: sempre montato, visibile solo dopo il file. */}
+      <div key={run} ref={toolRef} onClickCapture={onToolClick} className={phase === 0 ? "hidden" : "tool-run"}>
+        {children}
+      </div>
+    </div>
+  );
+}
