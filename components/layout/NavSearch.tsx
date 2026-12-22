@@ -7,9 +7,9 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { useRouter } from "next/navigation";
 import { TOOLS } from "@/lib/tools-metadata";
 
-type Item = { name: string; desc: string; href: string; hay: string };
+export type Item = { name: string; desc: string; href: string; hay: string };
 
-const ITEMS: Item[] = Object.values(TOOLS).map((t) => ({
+export const ITEMS: Item[] = Object.values(TOOLS).map((t) => ({
   name: t.name,
   desc: t.shortDesc,
   href: t.slug,
@@ -30,6 +30,12 @@ const SYNONYMS: Record<string, string> = {
   metadata: "exif",
   gps: "exif",
   bigger: "upscale",
+  combine: "merge",
+  join: "merge",
+  android: "apk",
+  signature: "sign",
+  movie: "video",
+  clip: "video",
 };
 
 function lev(a: string, b: string) {
@@ -49,11 +55,13 @@ const STOP = new Set(
   "a an the my me i to of in on and or for with from into want need how do can make get online free photo photos image images picture pictures pic pics file files".split(" ")
 );
 
-function search(q: string): { list: Item[]; fixed?: string } {
+export function searchTools(q: string, limit = 6): { list: Item[]; fixed?: string; understood: string[] } {
   const query = q.toLowerCase().trim();
-  if (!query) return { list: [] };
+  if (!query) return { list: [], understood: [] };
   const boost: string[] = [];
-  for (const [k, v] of Object.entries(SYNONYMS)) if (query.includes(k)) boost.push(...v.split(" "));
+  const understood: string[] = [];
+  for (const [k, v] of Object.entries(SYNONYMS))
+    if (query.includes(k)) { boost.push(...v.split(" ")); understood.push(`${k} → ${v}`); }
   let fixed: string | undefined;
   const words = query
     .split(/[^a-z0-9]+/)
@@ -83,7 +91,7 @@ function search(q: string): { list: Item[]; fixed?: string } {
   })
     .filter((x) => x.s > 0)
     .sort((a, b) => b.s - a.s || a.it.name.length - b.it.name.length);
-  return { list: scored.slice(0, 6).map((x) => x.it), fixed };
+  return { list: scored.slice(0, limit).map((x) => x.it), fixed, understood };
 }
 
 function forFile(name: string): Item[] {
@@ -111,7 +119,7 @@ export default function NavSearch({ placeholder, variant = "nav" }: { placeholde
   const inputRef = useRef<HTMLInputElement>(null);
   const boxRef = useRef<HTMLDivElement>(null);
 
-  const res = useMemo(() => (file ? { list: forFile(file.name) } : search(q)), [q, file]);
+  const res = useMemo(() => (file ? { list: forFile(file.name), fixed: undefined } : searchTools(q)), [q, file]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {

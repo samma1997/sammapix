@@ -1,28 +1,10 @@
 import React from "react";
 import Link from "next/link";
 import { ArrowRight, Layers } from "lucide-react";
-import dynamic from "next/dynamic";
 import HeroFile from "@/components/home/HeroFile";
+import HomeTools from "@/components/home/HomeTools";
 import { TOOL_COUNT } from "@/lib/constants";
 import { COMBOS } from "@/lib/combos";
-
-const HomepageToolGrid = dynamic(
-  () => import("@/components/home/HomepageToolGrid").then((mod) => ({ default: mod.HomepageToolGrid })),
-  {
-    loading: () => (
-      <div className="py-14 px-4 sm:px-6 bg-white dark:bg-[#191919]">
-        <div className="max-w-5xl mx-auto">
-          <div className="h-8 w-32 bg-[#F5F5F5] dark:bg-[#2A2A2A] rounded mb-6 animate-pulse" />
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3">
-            {Array.from({ length: 6 }).map((_, i) => (
-              <div key={i} className="h-24 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg bg-[#FAFAFA] dark:bg-[#1E1E1E] animate-pulse" />
-            ))}
-          </div>
-        </div>
-      </div>
-    ),
-  }
-);
 
 // ─── Metadata ─────────────────────────────────────────────────────────────────
 
@@ -219,8 +201,8 @@ export default function HomePage() {
       {/* Hero */}
       <HeroFile />
 
-      {/* -- All Tools Grid (client component with tabs) -- */}
-      <HomepageToolGrid />
+      {/* -- 02 · Tool: ricerca + filtri (rebrand) -- */}
+      <HomeTools />
 
       {/* -- One-click combos (pre-built node pipelines) -- */}
       <section
