@@ -13,7 +13,7 @@
  *                | { type: "error", message: string }
  */
 
-import { pipeline, env } from "@huggingface/transformers";
+import { pipeline, env, RawImage } from "@huggingface/transformers";
 
 declare const self: DedicatedWorkerGlobalScope;
 
@@ -61,40 +61,73 @@ self.addEventListener("message", async (e: MessageEvent<EnhanceMessage>) => {
     workCtx.imageSmoothingQuality = "high";
     workCtx.drawImage(imageBitmap, 0, 0, workWidth, workHeight);
     imageBitmap.close();
-    const workBlob = await workCanvas.convertToBlob({ type: "image/png" });
-    const workUrl = URL.createObjectURL(workBlob);
+    // Run inference tile by tile: the whole image at once runs out of WASM
+    // memory (std::bad_alloc) even at 768px. Each tile gets a small overlap
+    // that is cut away when stitching, so no seams show.
+    const full = workCtx.getImageData(0, 0, workWidth, workHeight).data;
+    const TILE = 192;
+    const PAD = 12;
+    const SCALE = 2;
+    const outW = workWidth * SCALE;
+    const outH = workHeight * SCALE;
+    const rgba = new Uint8ClampedArray(outW * outH * 4);
+    const tilesX = Math.ceil(workWidth / TILE);
+    const tilesY = Math.ceil(workHeight / TILE);
+    const totalTiles = tilesX * tilesY;
+    let doneTiles = 0;
     self.postMessage({ type: "progress", value: 45 });
 
-    // Run inference. This is the heavy step.
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const output: any = await upscaler(workUrl);
-    URL.revokeObjectURL(workUrl);
-    self.postMessage({ type: "progress", value: 85 });
+    for (let ty = 0; ty < tilesY; ty++) {
+      for (let tx = 0; tx < tilesX; tx++) {
+        const x0 = tx * TILE;
+        const y0 = ty * TILE;
+        const w = Math.min(TILE, workWidth - x0);
+        const h = Math.min(TILE, workHeight - y0);
+        const px0 = Math.max(0, x0 - PAD);
+        const py0 = Math.max(0, y0 - PAD);
+        const px1 = Math.min(workWidth, x0 + w + PAD);
+        const py1 = Math.min(workHeight, y0 + h + PAD);
+        const pw = px1 - px0;
+        const ph = py1 - py0;
 
-    const raw = Array.isArray(output) ? output[0] : output;
-    const outW: number = raw.width;
-    const outH: number = raw.height;
-    const channels: number = raw.channels;
-    const src: Uint8Array = raw.data;
+        const rgb = new Uint8ClampedArray(pw * ph * 3);
+        for (let y = 0; y < ph; y++) {
+          for (let x = 0; x < pw; x++) {
+            const si = ((py0 + y) * workWidth + (px0 + x)) * 4;
+            const di = (y * pw + x) * 3;
+            rgb[di] = full[si];
+            rgb[di + 1] = full[si + 1];
+            rgb[di + 2] = full[si + 2];
+          }
+        }
 
-    // RGB → RGBA so we can return ImageData directly.
-    const rgba = new Uint8ClampedArray(outW * outH * 4);
-    const pixelCount = outW * outH;
-    if (channels === 3) {
-      for (let i = 0; i < pixelCount; i++) {
-        rgba[i * 4] = src[i * 3];
-        rgba[i * 4 + 1] = src[i * 3 + 1];
-        rgba[i * 4 + 2] = src[i * 3 + 2];
-        rgba[i * 4 + 3] = 255;
-      }
-    } else if (channels === 4) {
-      rgba.set(src);
-    } else {
-      for (let i = 0; i < pixelCount; i++) {
-        rgba[i * 4] = src[i];
-        rgba[i * 4 + 1] = src[i];
-        rgba[i * 4 + 2] = src[i];
-        rgba[i * 4 + 3] = 255;
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        const output: any = await upscaler(new RawImage(rgb, pw, ph, 3));
+        const raw = Array.isArray(output) ? output[0] : output;
+        const rw: number = raw.width;
+        const ch: number = raw.channels;
+        const src: Uint8Array = raw.data;
+
+        // Copy the tile's own area (without the overlap) into the result.
+        const offX = (x0 - px0) * SCALE;
+        const offY = (y0 - py0) * SCALE;
+        for (let y = 0; y < h * SCALE; y++) {
+          for (let x = 0; x < w * SCALE; x++) {
+            const si = ((offY + y) * rw + (offX + x)) * ch;
+            const di = ((y0 * SCALE + y) * outW + (x0 * SCALE + x)) * 4;
+            if (ch >= 3) {
+              rgba[di] = src[si];
+              rgba[di + 1] = src[si + 1];
+              rgba[di + 2] = src[si + 2];
+            } else {
+              rgba[di] = rgba[di + 1] = rgba[di + 2] = src[si];
+            }
+            rgba[di + 3] = 255;
+          }
+        }
+
+        doneTiles++;
+        self.postMessage({ type: "progress", value: 45 + Math.round((doneTiles / totalTiles) * 45) });
       }
     }
 

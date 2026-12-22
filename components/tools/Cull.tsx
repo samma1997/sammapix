@@ -16,7 +16,6 @@ import {
   Image as ImageIcon,
   Flag,
   Camera,
-  Lock,
 } from "lucide-react";
 import Link from "next/link";
 import { useSession } from "next-auth/react";
@@ -286,12 +285,24 @@ export default function CullClient() {
   // ── ZIP download ──────────────────────────────────────────────────────────
 
   const handleDownloadZip = useCallback(async () => {
-    if (!isPro) {
-      setZipUpsellOpen(true);
-      return;
-    }
     const keptPhotos = photos.filter((_, i) => decisions[i] === "keep");
     if (keptPhotos.length === 0) return;
+
+    // Free: kept photos one by one (ZIP stays a Pro feature).
+    if (!isPro) {
+      for (let i = 0; i < keptPhotos.length; i++) {
+        const url = URL.createObjectURL(keptPhotos[i].file);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = keptPhotos[i].file.name;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        if (i < keptPhotos.length - 1) await new Promise((r) => setTimeout(r, 400));
+      }
+      return;
+    }
 
     const JSZip = (await import("jszip")).default;
 
@@ -309,7 +320,7 @@ export default function CullClient() {
     a.click();
     document.body.removeChild(a);
     setTimeout(() => URL.revokeObjectURL(url), 1000);
-  }, [photos, decisions]);
+  }, [photos, decisions, isPro]);
 
   // ── Computed values ───────────────────────────────────────────────────────
 
@@ -637,12 +648,8 @@ export default function CullClient() {
                 onClick={handleDownloadZip}
                 className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 bg-[#171717] dark:bg-white text-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-[#262626] dark:hover:bg-[#E5E5E5] transition-colors"
               >
-                {isPro ? (
-                  <Download className="h-4 w-4" strokeWidth={1.5} />
-                ) : (
-                  <Lock className="h-4 w-4" strokeWidth={1.5} />
-                )}
-                Download {keptCount} kept photo{keptCount !== 1 ? "s" : ""} as ZIP
+                <Download className="h-4 w-4" strokeWidth={1.5} />
+                Download {keptCount} kept photo{keptCount !== 1 ? "s" : ""}{isPro ? " as ZIP" : ""}
               </button>
             ) : (
               <div className="flex-1 px-5 py-3 text-sm text-[#737373] border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md text-center bg-[#FAFAFA] dark:bg-[#1E1E1E]">

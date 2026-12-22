@@ -581,6 +581,17 @@ export default function GeoSortClient() {
                 <p className="text-center text-xs text-[#A3A3A3]">
                   ZIP contains folders for each country + _unsorted for photos without GPS
                 </p>
+                {/* Free: the sorting guide is always available (ZIP is Pro) */}
+                {!isPro && (
+                  <button
+                    onClick={handleDownloadCsv}
+                    disabled={uiState === "downloading"}
+                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-white dark:bg-[#252525] border border-[#E5E5E5] dark:border-[#333] text-[#171717] dark:text-[#E5E5E5] text-sm font-medium rounded-md hover:bg-[#F5F5F5] dark:hover:bg-[#2A2A2A] disabled:opacity-60 disabled:cursor-not-allowed transition-colors"
+                  >
+                    <FileText className="h-4 w-4" strokeWidth={1.5} />
+                    Download sorting guide (.csv), free
+                  </button>
+                )}
               </>
             )}
           </div>
