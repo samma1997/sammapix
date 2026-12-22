@@ -5,6 +5,7 @@ import HeroFile from "@/components/home/HeroFile";
 import HomeTools from "@/components/home/HomeTools";
 import HomeWhy from "@/components/home/HomeWhy";
 import HomeCombos from "@/components/home/HomeCombos";
+import HomePass from "@/components/home/HomePass";
 import { TOOL_COUNT } from "@/lib/constants";
 
 // ─── Metadata ─────────────────────────────────────────────────────────────────
@@ -210,6 +211,9 @@ export default function HomePage() {
 
       {/* -- 04 · Combo: la catena (rebrand) -- */}
       <HomeCombos />
+
+      {/* -- 05 · Gratis o Day Pass (rebrand) -- */}
+      <HomePass />
 
       {/* -- Start here — pick your workflow -- */}
       <section className="py-14 px-4 sm:px-6 border-t border-[#E5E5E5] dark:border-[#2A2A2A] bg-[#FAFAFA] dark:bg-[#1E1E1E]">
