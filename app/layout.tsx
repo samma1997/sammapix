@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import { Inter, Space_Grotesk, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { Providers } from "./providers";
 import LayoutShell from "@/components/layout/LayoutShell";
@@ -18,6 +18,23 @@ const inter = Inter({
   variable: "--font-inter",
   display: "swap",
 });
+
+// Rebrand: titoli in Space Grotesk, etichette in JetBrains Mono.
+const display = Space_Grotesk({
+  subsets: ["latin"],
+  weight: ["500", "700"],
+  variable: "--font-display",
+  display: "swap",
+});
+
+const mono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  variable: "--font-mono",
+  display: "swap",
+});
+
+const fontVars = `${inter.variable} ${display.variable} ${mono.variable}`;
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -119,7 +136,7 @@ export default async function RootLayout({
 
   if (isGrowthSubdomain) {
     return (
-      <html lang="en" className={inter.variable} suppressHydrationWarning>
+      <html lang="en" className={fontVars} suppressHydrationWarning>
         <head>
           <script
             dangerouslySetInnerHTML={{
@@ -135,7 +152,7 @@ export default async function RootLayout({
   }
 
   return (
-    <html lang={htmlLang} className={inter.variable} suppressHydrationWarning>
+    <html lang={htmlLang} className={fontVars} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: `try{var t=localStorage.getItem('theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.classList.add('dark');}}catch(e){}` }} />
         {/* Font is self-hosted via next/font/google — no external preconnect needed */}

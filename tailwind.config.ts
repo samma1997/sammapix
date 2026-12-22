@@ -12,8 +12,16 @@ const config: Config = {
       fontFamily: {
         sans: ["Inter", "system-ui", "-apple-system", "sans-serif"],
         inter: ["Inter", "system-ui", "-apple-system", "sans-serif"],
+        display: ["var(--font-display)", "Inter", "system-ui", "sans-serif"],
+        mono: ["var(--font-mono)", "ui-monospace", "SFMono-Regular", "monospace"],
       },
       colors: {
+        // Rebrand 2026: nero, lime (mai come testo su bianco), carta, grigio.
+        ink: "#0A0A0A",
+        lime: { DEFAULT: "#CCFF4D" },
+        paper: "#F6F6F1",
+        grey: "#525252",
+        hair: "#E5E5E0",
         background: "var(--background)",
         foreground: "var(--foreground)",
         gray: {
