@@ -11,14 +11,12 @@ import {
   ArrowRight,
   Shield,
   Palette,
-  RefreshCw,
   BarChart2,
   Coins,
 } from "lucide-react";
 import type { Persona } from "@/types/persona";
 
 const LS_PERSONA_KEY = "sammapix-persona";
-const LS_THEME_KEY = "theme";
 
 // ─── UsageBar sub-component ───────────────────────────────────────────────────
 
@@ -90,7 +88,6 @@ export default function DashboardSettings({
   const isPro = userPlan === "pro";
 
   const [persona, setPersona] = useState<Persona | "skipped" | null>(null);
-  const [theme, setTheme] = useState<string | null>(null);
   const [portalLoading, setPortalLoading] = useState(false);
   const [portalError, setPortalError] = useState<string | null>(null);
   const [aiUsage, setAiUsage] = useState<{ used: number; limit: number } | null>(null);
@@ -100,8 +97,6 @@ export default function DashboardSettings({
     if (typeof window === "undefined") return;
     const storedPersona = localStorage.getItem(LS_PERSONA_KEY) as Persona | "skipped" | null;
     setPersona(storedPersona);
-    const storedTheme = localStorage.getItem(LS_THEME_KEY);
-    setTheme(storedTheme ?? "system");
 
     // Fetch real AI usage from Redis-backed endpoint
     fetch("/api/ai/usage", { credentials: "include" })
@@ -131,16 +126,7 @@ export default function DashboardSettings({
     setShowPersonaSelect(false);
   };
 
-  const handleToggleTheme = () => {
-    const next = theme === "dark" ? "light" : theme === "light" ? "dark" : "dark";
-    localStorage.setItem(LS_THEME_KEY, next);
-    setTheme(next);
-    if (next === "dark") {
-      document.documentElement.classList.add("dark");
-    } else {
-      document.documentElement.classList.remove("dark");
-    }
-  };
+
 
   const handleOpenPortal = async () => {
     setPortalLoading(true);
@@ -171,8 +157,6 @@ export default function DashboardSettings({
       ? PERSONA_LABELS[persona as Persona] ?? persona
       : null;
 
-  const themeLabel =
-    theme === "dark" ? "Dark" : theme === "light" ? "Light" : "System default";
 
   return (
     <div className="py-10 px-4 sm:px-8">
@@ -390,19 +374,6 @@ export default function DashboardSettings({
               )}
             </div>
 
-            {/* Theme toggle */}
-            <div className="pt-3 border-t border-[#F5F5F5] dark:border-[#252525]">
-              <div className="flex items-center justify-between">
-                <span className="text-xs text-[#737373]">Theme</span>
-                <button
-                  onClick={handleToggleTheme}
-                  className="inline-flex items-center gap-2 px-3 py-1.5 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md text-xs font-medium text-[#525252] dark:text-[#A3A3A3] hover:bg-[#F5F5F5] dark:hover:bg-[#252525] transition-colors"
-                >
-                  {theme === "dark" ? "Dark" : theme === "light" ? "Light" : "System"}
-                  <RefreshCw className="h-3 w-3" strokeWidth={1.5} />
-                </button>
-              </div>
-            </div>
           </div>
         </section>
 

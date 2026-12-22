@@ -138,11 +138,6 @@ export default async function RootLayout({
     return (
       <html lang="en" className={fontVars} suppressHydrationWarning>
         <head>
-          <script
-            dangerouslySetInnerHTML={{
-              __html: `try{var t=localStorage.getItem('theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme:dark)').matches)){document.documentElement.classList.add('dark');}}catch(e){}`,
-            }}
-          />
         </head>
         <body className="font-sans antialiased bg-white dark:bg-[#191919] text-gray-900 dark:text-[#E5E5E5] min-h-screen">
           {children}
@@ -154,7 +149,6 @@ export default async function RootLayout({
   return (
     <html lang={htmlLang} className={fontVars} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: `try{var t=localStorage.getItem('theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.classList.add('dark');}}catch(e){}` }} />
         {/* Font is self-hosted via next/font/google — no external preconnect needed */}
         {/* Tracker preconnects removed: scripts are deferred via requestIdleCallback so preconnect is wasteful (Lighthouse: unused preconnect) */}
         {/* iOS PWA support */}
