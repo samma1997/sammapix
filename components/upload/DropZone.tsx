@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useCallback, useMemo } from "react";
+import React, { useCallback, useMemo, useState } from "react";
 import { useDropzone } from "react-dropzone";
 import { usePathname } from "next/navigation";
 import { Upload, ImageIcon } from "lucide-react";
@@ -11,6 +11,7 @@ import { useImageStore } from "@/store/imageStore";
 import { useSession } from "next-auth/react";
 import ImportSourceButtons from "@/components/ui/ImportSourceButtons";
 import { trackEvent } from "@/lib/analytics";
+import { isHeicFile, heicToJpegFile } from "@/lib/heic";
 
 interface DropZoneProps {
   onFilesAdded?: (files: File[]) => void;
@@ -32,9 +33,42 @@ export default function DropZone({ onFilesAdded, className, toolName = "compress
   const maxFileSize = limits.maxFileSizeBytes;
   const isIt = usePathname().startsWith("/it");
 
+  // iPhone HEIC photos are converted to JPEG locally before being added,
+  // instead of being silently dropped by isValidImageFile.
+  const [heicNote, setHeicNote] = useState<string | null>(null);
+  const prepareFiles = useCallback(
+    async (files: File[]): Promise<File[]> => {
+      const heic = files.filter(isHeicFile);
+      if (heic.length === 0) return files.filter(isValidImageFile);
+      setHeicNote(isIt ? `Converto ${heic.length} foto HEIC…` : `Converting ${heic.length} HEIC photo${heic.length > 1 ? "s" : ""}…`);
+      const out: File[] = [];
+      let failed = 0;
+      for (const f of files) {
+        if (!isHeicFile(f)) {
+          if (isValidImageFile(f)) out.push(f);
+          continue;
+        }
+        try {
+          out.push(await heicToJpegFile(f));
+        } catch {
+          failed++;
+        }
+      }
+      setHeicNote(
+        failed > 0
+          ? isIt
+            ? `${failed} foto HEIC non leggibile. Prova con il convertitore HEIC.`
+            : `${failed} HEIC photo${failed > 1 ? "s" : ""} couldn't be read. Try the HEIC converter.`
+          : null
+      );
+      return out;
+    },
+    [isIt]
+  );
+
   const onDrop = useCallback(
-    (acceptedFiles: File[]) => {
-      const valid = acceptedFiles.filter(isValidImageFile);
+    async (acceptedFiles: File[]) => {
+      const valid = await prepareFiles(acceptedFiles);
       if (valid.length > 0) {
         const currentCount = useImageStore.getState().items.length;
         addFiles(valid, maxFiles);
@@ -46,7 +80,7 @@ export default function DropZone({ onFilesAdded, className, toolName = "compress
         onFilesAdded?.(valid);
       }
     },
-    [addFiles, onFilesAdded, maxFiles, toolName]
+    [addFiles, onFilesAdded, maxFiles, toolName, prepareFiles]
   );
 
   const { getRootProps, getInputProps, isDragActive, isDragReject } = useDropzone({
@@ -136,12 +170,17 @@ export default function DropZone({ onFilesAdded, className, toolName = "compress
               </span>
             </p>
             <p className="text-xs text-gray-400 dark:text-[#737373] mt-1">
-              {isIt ? `PNG, JPG, WebP, GIF, fino a ${Math.round(maxFileSize / (1024 * 1024))}MB ciascuno` : `PNG, JPG, WebP, GIF- up to ${Math.round(maxFileSize / (1024 * 1024))}MB each`}
+              {isIt ? `PNG, JPG, WebP, GIF, HEIC, fino a ${Math.round(maxFileSize / (1024 * 1024))}MB ciascuno` : `PNG, JPG, WebP, GIF, HEIC- up to ${Math.round(maxFileSize / (1024 * 1024))}MB each`}
             </p>
+            {heicNote && (
+              <p className="text-xs font-medium text-gray-600 dark:text-[#a3a3a3] mt-1" role="status">
+                {heicNote}
+              </p>
+            )}
             <div onClick={(e) => e.stopPropagation()}>
             <ImportSourceButtons
-              onFilesImported={(files) => {
-                const valid = files.filter(isValidImageFile);
+              onFilesImported={async (files) => {
+                const valid = await prepareFiles(files);
                 if (valid.length > 0) {
                   addFiles(valid, maxFiles);
                   onFilesAdded?.(valid);
