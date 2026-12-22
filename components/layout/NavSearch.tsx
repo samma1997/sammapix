@@ -89,10 +89,20 @@ function search(q: string): { list: Item[]; fixed?: string } {
 function forFile(name: string): Item[] {
   const ext = (name.split(".").pop() || "").toLowerCase();
   const key = ext === "jpeg" ? "jpg" : ext;
-  return ITEMS.filter((i) => i.hay.includes(key)).slice(0, 6);
+  const list = ITEMS.filter((i) => i.hay.includes(key));
+  // Per le immagini il gesto più comune è comprimere: lo metto per primo.
+  if (["jpg", "png", "webp", "heic", "avif", "gif"].includes(key)) {
+    const c = ITEMS.find((i) => i.href === "/tools/compress");
+    if (c) return [c, ...list.filter((i) => i !== c)].slice(0, 6);
+  }
+  return list.slice(0, 6);
 }
 
-export default function NavSearch({ placeholder }: { placeholder: string }) {
+const TRY = ["open rar", "compress jpg", "merge pdf"];
+
+export default function NavSearch({ placeholder, variant = "nav" }: { placeholder: string; variant?: "nav" | "hero" }) {
+  const hero = variant === "hero";
+  const fileRef = useRef<HTMLInputElement>(null);
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [q, setQ] = useState("");
@@ -105,7 +115,7 @@ export default function NavSearch({ placeholder }: { placeholder: string }) {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+      if (!hero && (e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
         setOpen(true);
         inputRef.current?.focus();
@@ -120,7 +130,7 @@ export default function NavSearch({ placeholder }: { placeholder: string }) {
       window.removeEventListener("keydown", onKey);
       window.removeEventListener("mousedown", onDown);
     };
-  }, []);
+  }, [hero]);
 
   useEffect(() => setSel(0), [q, file]);
 
@@ -142,8 +152,14 @@ export default function NavSearch({ placeholder }: { placeholder: string }) {
   };
 
   return (
-    <div ref={boxRef} className="relative w-full max-w-[520px]" onDragOver={(e) => e.preventDefault()} onDrop={onDrop}>
-      <label className="flex h-11 items-center gap-2.5 rounded-[10px] bg-paper px-3.5 text-sm text-[#8A8A85] focus-within:shadow-[inset_0_0_0_1.5px_#0A0A0A]">
+    <div ref={boxRef} className={`relative w-full ${hero ? "flex max-w-[760px] flex-col" : "max-w-[520px]"}`} onDragOver={(e) => e.preventDefault()} onDrop={onDrop}>
+      <label
+        className={
+          hero
+            ? "group flex h-[58px] items-center gap-3 rounded-[14px] bg-white pl-4 pr-2 text-ink shadow-[inset_0_0_0_2px_#0A0A0A] transition-shadow duration-200 hover:shadow-[inset_0_0_0_2px_#0A0A0A,0_0_0_4px_#CCFF4D] focus-within:shadow-[inset_0_0_0_2px_#0A0A0A,0_0_0_4px_#CCFF4D] md:h-[72px] md:pl-[22px]"
+            : "flex h-11 items-center gap-2.5 rounded-[10px] bg-paper px-3.5 text-sm text-[#8A8A85] focus-within:shadow-[inset_0_0_0_1.5px_#0A0A0A]"
+        }
+      >
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg>
         <input
           ref={inputRef}
@@ -158,17 +174,56 @@ export default function NavSearch({ placeholder }: { placeholder: string }) {
           }}
           placeholder={placeholder}
           aria-label="Search tools"
-          className="min-w-0 flex-1 bg-transparent text-ink outline-none placeholder:text-[#8A8A85]"
+          className={`min-w-0 flex-1 bg-transparent text-ink outline-none ${hero ? "text-base font-medium placeholder:text-ink md:text-lg" : "placeholder:text-[#8A8A85]"}`}
         />
-        <kbd className="hidden rounded-[5px] bg-white px-1.5 py-0.5 font-mono text-[11px] font-bold text-grey shadow-[inset_0_0_0_1px_#DADAD2] lg:inline">⌘K</kbd>
+        {hero && !q && !file && (
+          <span aria-hidden="true" className="relative hidden h-[22px] w-[150px] font-mono text-sm text-[#8A8A85] lg:block">
+            {TRY.map((t, i) => (
+              <span key={t} className="hero-try absolute left-0 top-0 whitespace-nowrap" style={{ animationDelay: `${i * 3}s` }}>try “{t}”</span>
+            ))}
+          </span>
+        )}
+        {hero && (
+          <>
+            <input
+              ref={fileRef}
+              type="file"
+              className="hidden"
+              onChange={(e) => {
+                const f = e.target.files?.[0];
+                if (f) { setFile({ name: f.name, size: f.size }); setOpen(true); }
+                e.target.value = "";
+              }}
+            />
+            <button
+              type="button"
+              onClick={() => fileRef.current?.click()}
+              className="hidden h-14 shrink-0 items-center gap-2 rounded-[10px] bg-ink px-[22px] text-base font-bold text-white transition-transform duration-200 [transition-timing-function:cubic-bezier(.32,.72,0,1)] active:scale-[.97] md:inline-flex"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true"><path d="M12 16V4M6 10l6-6 6 6M4 20h16" /></svg>
+              Choose file
+            </button>
+          </>
+        )}
+        <kbd className={hero ? "hidden" : "hidden rounded-[5px] bg-white px-1.5 py-0.5 font-mono text-[11px] font-bold text-grey shadow-[inset_0_0_0_1px_#DADAD2] lg:inline"}>⌘K</kbd>
       </label>
 
+      {hero && (
+        <button
+          type="button"
+          onClick={() => fileRef.current?.click()}
+          className="order-first mb-2.5 flex h-[58px] w-full items-center justify-center gap-2.5 rounded-xl bg-ink text-[17px] font-bold text-white md:hidden"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true"><path d="M12 16V4M6 10l6-6 6 6M4 20h16" /></svg>
+          Choose a file
+        </button>
+      )}
       {open && (q || file) && (
-        <div className="absolute left-0 right-0 top-[52px] z-50 overflow-hidden rounded-2xl bg-white shadow-[inset_0_0_0_2px_#0A0A0A,0_18px_40px_rgba(0,0,0,0.12)]">
+        <div className={`absolute left-0 right-0 z-50 text-left ${hero ? "top-[134px] md:top-[80px]" : "top-[52px]"} overflow-hidden rounded-2xl bg-white shadow-[inset_0_0_0_2px_#0A0A0A,0_18px_40px_rgba(0,0,0,0.12)]`}>
           {file && (
             <p className="border-b border-hair px-4 py-3 text-sm text-grey">
               <span className="font-mono text-[11px] font-bold uppercase text-ink">{file.name.split(".").pop()}</span>{" "}
-              · {(file.size / 1048576).toFixed(1)} MB. Pick what to do with it.
+              · {file.size < 1048576 ? `${Math.max(1, Math.round(file.size / 1024))} KB` : `${(file.size / 1048576).toFixed(1)} MB`}. Pick a tool, then drop the file there: nothing has been sent anywhere.
             </p>
           )}
           {res.fixed && (

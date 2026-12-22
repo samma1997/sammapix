@@ -2,7 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { ArrowRight, Layers } from "lucide-react";
 import dynamic from "next/dynamic";
-import HeroSection from "@/components/layout/HeroSection";
+import HeroFile from "@/components/home/HeroFile";
 import { TOOL_COUNT } from "@/lib/constants";
 import { COMBOS } from "@/lib/combos";
 
@@ -217,7 +217,7 @@ export default function HomePage() {
       />
 
       {/* Hero */}
-      <HeroSection />
+      <HeroFile />
 
       {/* -- All Tools Grid (client component with tabs) -- */}
       <HomepageToolGrid />

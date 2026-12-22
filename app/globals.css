@@ -377,3 +377,24 @@
   margin-left: -0.75rem;
   transition: background-color 0.2s ease;
 }
+
+/* ── Rebrand 2026 · Home hero (tavola "il file che si aggiusta") ── */
+@keyframes hero-px {
+  0% { transform: translate(var(--dx), var(--dy)); opacity: 0; }
+  16%, 80% { transform: none; opacity: 1; }
+  96%, 100% { transform: translate(var(--dx), var(--dy)); opacity: 0; }
+}
+.hero-px { animation: hero-px 2.4s cubic-bezier(.32,.72,0,1) infinite both; }
+@keyframes hero-fmt { 0%, 3% { opacity: 0; } 6%, 16% { opacity: 1; } 19%, 100% { opacity: 0; } }
+.hero-fmt { opacity: 0; animation: hero-fmt 12s linear infinite backwards; }
+@keyframes hero-try {
+  0% { opacity: 0; transform: translateY(6px); }
+  5%, 28% { opacity: 1; transform: none; }
+  33%, 100% { opacity: 0; transform: translateY(-6px); }
+}
+.hero-try { opacity: 0; animation: hero-try 9s cubic-bezier(.32,.72,0,1) infinite backwards; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-px { animation: none; opacity: 1; }
+  .hero-fmt, .hero-try { animation: none; }
+  .hero-fmt[data-first], .hero-try:first-child { opacity: 1; }
+}
