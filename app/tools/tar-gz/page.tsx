@@ -1,11 +1,14 @@
 import { Metadata } from "next";
 import { APP_URL } from "@/lib/constants";
 import { TOOLS } from "@/lib/tools-metadata";
-import RelatedTools from "@/components/tools/RelatedTools";
+import ToolHero from "@/components/tool-ui/ToolHero";
+import { ToolGuide, ToolRelated } from "@/components/tool-ui/ToolLower";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 
 const TarGzClient = dynamic(() => import("@/components/tools/TarGzClient"));
+const ToolStage = dynamic(() => import("@/components/tool-ui/ToolStage"));
+const ToolFaq = dynamic(() => import("@/components/tool-ui/ToolFaq"));
 
 export const metadata: Metadata = {
   title: "Open tar.gz Online Free — Extract & View tar.gz Files",
@@ -156,60 +159,56 @@ export default function TarGzPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }} />
 
-      <main className="min-h-screen bg-white dark:bg-[#191919]">
-        <section className="px-4 sm:px-6 pt-10 pb-4 max-w-3xl mx-auto text-center">
-          <h1 className="text-2xl sm:text-3xl font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
-            Open tar.gz Online · Free
-          </h1>
-          <p className="text-sm sm:text-base text-[#737373] dark:text-[#A3A3A3] max-w-xl mx-auto mb-2">
-            View and extract .tar.gz, .tgz, .tar and .gz files instantly in your browser. Download
-            individual files or convert to ZIP.{" "}
-            <strong className="text-[#171717] dark:text-[#E5E5E5]">Files never leave your device.</strong>
-          </p>
-          <p className="text-xs text-[#A3A3A3] dark:text-[#525252]">Works on Windows, Mac and Chromebook · Up to 200 MB free</p>
+      <main className="min-h-screen bg-white text-ink">
+        <section className="flex flex-col gap-3 px-4 pb-7 pt-5 md:gap-5 md:px-14 md:pb-16 md:pt-10">
+          <ToolHero
+            kind="arch"
+            name="Open tar.gz"
+            title="Open tar.gz files online."
+            sub="See what’s inside .tar.gz, .tgz and .tar files and download them, right in your browser. Free, no app, nothing uploaded."
+            chips={[".tar.gz · .tgz · .tar", "ZIP download free", "Up to 200 MB free", "Windows · Mac · Chromebook"]}
+          />
+          <ToolStage
+            kind="arch"
+            text={{
+              steps: ["Choose your file", "See what’s inside", "Download"],
+              noun: ".tar.gz file",
+              button: "Choose a tar.gz file",
+              note: "Stays on your device · free up to 200 MB",
+              ghost: "Your files will show up here",
+              ghostText: "Then download one file, or all of them as one ZIP.",
+            }}
+          >
+            <TarGzClient />
+          </ToolStage>
         </section>
 
-        <TarGzClient />
+        <ToolGuide
+          blocks={[
+            {
+              h: "What is a tar.gz file?",
+              body: (
+                <p>A .tar.gz combines two steps: tar bundles many files and folders into a single archive, and gzip compresses that bundle. It is the default packaging format across Linux, open-source projects and server tooling, which is why you meet it when downloading source code, software releases or backups.</p>
+              ),
+            },
+            {
+              h: "Why nothing gets uploaded",
+              body: (
+                <>
+                  <p>The libarchive engine runs in your browser through WebAssembly. The archive is read on your device: no server, no upload. That makes it safe for source code, backups and private datasets.</p>
+                  <p>Got a different archive? Use <Link href="/tools/unrar">Open RAR</Link> or <Link href="/tools/open-7z">Open 7z</Link>. Full walkthrough: <Link href="/blog/how-to-open-tar-gz-files-online-no-upload">How to open tar.gz files</Link>.</p>
+                </>
+              ),
+            },
+          ]}
+        />
 
-        <section className="px-4 sm:px-6 py-10 max-w-3xl mx-auto">
-          <h2 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">How it works</h2>
-          <p className="text-sm text-[#737373] dark:text-[#A3A3A3] mb-4 leading-relaxed">
-            This tool uses{" "}
-            <strong className="text-[#525252] dark:text-[#A3A3A3]">WebAssembly</strong> (the libarchive engine)
-            to read tar.gz archives directly in your browser. There is no server: your file is
-            processed locally and never uploaded. That makes it safe for source code, backups, and
-            private datasets.
-          </p>
-          <p className="text-sm text-[#737373] dark:text-[#A3A3A3] mb-6 leading-relaxed">
-            Got a different archive? Use{" "}
-            <Link href="/tools/unrar" className="text-[#6366F1] hover:underline">Open RAR Online</Link>{" "}for .rar or{" "}
-            <Link href="/tools/open-7z" className="text-[#6366F1] hover:underline">Open 7z Online</Link>{" "}for .7z. Need to make an archive instead? Use the{" "}
-            <Link href="/tools/zip-creator" className="text-[#6366F1] hover:underline">ZIP Creator</Link>. For a full walkthrough, read{" "}
-            <Link href="/blog/how-to-open-tar-gz-files-online-no-upload" className="text-[#6366F1] hover:underline">
-              How to Open tar.gz Files (Windows, Mac &amp; Online)
-            </Link>.
-          </p>
+        <ToolFaq
+          title="Questions about tar.gz"
+          items={faqSchema.mainEntity.map((q) => ({ q: q.name, a: q.acceptedAnswer.text }))}
+        />
 
-          <h2 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">What is a tar.gz file?</h2>
-          <p className="text-sm text-[#737373] dark:text-[#A3A3A3] mb-6 leading-relaxed">
-            A .tar.gz combines two steps: tar bundles many files and folders into a single archive,
-            and gzip compresses that bundle. It is the default packaging format across Linux,
-            open-source projects, and server tooling, which is why you most often meet it when
-            downloading source code, software releases, or backups.
-          </p>
-
-          <h2 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mb-4">Frequently asked questions</h2>
-          <div className="space-y-4">
-            {faqSchema.mainEntity.map((q) => (
-              <div key={q.name} className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-xl p-4">
-                <p className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5] mb-1">{q.name}</p>
-                <p className="text-sm text-[#737373] dark:text-[#A3A3A3]">{q.acceptedAnswer.text}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {tool && <RelatedTools toolId="tar-gz" />}
+        {tool && <ToolRelated toolId="tar-gz" />}
       </main>
     </>
   );
