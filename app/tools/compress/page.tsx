@@ -15,7 +15,7 @@ import Link from "next/link";
 import CompressClient from "@/components/tools/CompressClient";
 import CompressHeroDemo from "@/components/tools/CompressHeroDemo";
 import RelatedTools from "@/components/tools/RelatedTools";
-import { APP_URL } from "@/lib/constants";
+import { APP_URL, PRICE_PRO_MONTHLY } from "@/lib/constants";
 import MetaViewContent from "@/components/tracking/MetaViewContent";
 
 export const metadata: Metadata = {
@@ -90,7 +90,7 @@ const faqs = [
   {
     question: "Is SammaPix really free?",
     answer:
-      "Yes. Image compression on SammaPix is 100% free with no limits on file count or size. The Pro plan ($7/month) adds batch ZIP downloads, 500-image batches, and AI-powered features, but standard compression is free forever.",
+      `Yes. Image compression on SammaPix is 100% free with no limits on file count or size. The Pro plan ($${PRICE_PRO_MONTHLY}/month) adds batch ZIP downloads, 500-image batches, and AI-powered features, but standard compression is free forever.`,
   },
   {
     question: "Do my images get uploaded to a server?",
@@ -423,7 +423,7 @@ export default function CompressPage() {
           </h3>
           <div data-tts-skip className="bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] rounded-md p-5">
             <p className="text-sm text-[#525252] dark:text-[#E5E5E5] leading-relaxed">
-              SammaPix Compress is a free, browser-based image compressor that processes images locally using the Canvas API. No uploads, no server. At quality 80%, it reduces file size by an average of 67% across 100 test images while keeping <a href="/blog/image-compression-benchmark-2026" className="underline underline-offset-2 hover:text-[#171717] dark:hover:text-white">SSIMULACRA 2 visual quality scores above 65</a> (no visible quality loss). Supports JPEG, PNG, WebP, AVIF, HEIC, GIF, BMP, TIFF. Free tier: unlimited single-file compression. Pro ($7/mo): batch up to 500 images + ZIP download. Tested on Chrome, Safari, Firefox, Edge.
+              SammaPix Compress is a free, browser-based image compressor that processes images locally using the Canvas API. No uploads, no server. At quality 80%, it reduces file size by an average of 67% across 100 test images while keeping <a href="/blog/image-compression-benchmark-2026" className="underline underline-offset-2 hover:text-[#171717] dark:hover:text-white">SSIMULACRA 2 visual quality scores above 65</a> (no visible quality loss). Supports JPEG, PNG, WebP, AVIF, HEIC, GIF, BMP, TIFF. Free tier: unlimited single-file compression. Pro (${PRICE_PRO_MONTHLY}/mo): batch up to 500 images + ZIP download. Tested on Chrome, Safari, Firefox, Edge.
             </p>
           </div>
         </div>
