@@ -75,7 +75,7 @@ const GLOSSARY_TERMS = [
     term: "Batch Processing",
     letter: "B",
     definition:
-      "Batch processing applies the same operation- compression, format conversion, renaming, resizing- to a group of images simultaneously rather than one at a time. It is essential for photographers managing post-shoot workflows where hundreds of files need to be processed consistently. SammaPix performs all batch operations directly in the browser, so no files are uploaded to a server.",
+      "Batch processing applies the same operation- compression, format conversion, renaming, resizing- to a group of images simultaneously rather than one at a time. It is essential for photographers managing post-shoot workflows where hundreds of files need to be processed consistently. On SammaPix most batch operations (compression, resizing, most conversions) run in your browser; AI tools and HEIC photos up to 4.4 MB are processed on our server.",
     links: [{ label: "Batch compress images", href: "/tools/compress" }],
   },
   {
@@ -405,101 +405,47 @@ export default function GlossaryPage() {
   }, {});
 
   return (
-    <div className="min-h-screen bg-white dark:bg-[#191919]">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(definedTermSetSchema),
-        }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-      />
+    <div className="min-h-screen bg-white text-ink">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(definedTermSetSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
 
-      <main className="max-w-2xl mx-auto px-4 sm:px-6 py-16">
-
-        {/* ── Header ── */}
-        <header className="mb-12">
-          <p className="text-xs text-gray-400 dark:text-[#525252] uppercase tracking-widest mb-3">
-            Reference
-          </p>
-          <h1 className="text-2xl font-semibold text-[#171717] dark:text-[#E5E5E5] leading-snug mb-4">
-            Image Optimization Glossary
+      <main className="mx-auto max-w-[1100px] px-4 pb-16 pt-8 md:px-14 md:pt-14">
+        <header>
+          <p className="m-0 font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-grey">Reference · {GLOSSARY_TERMS.length} terms · Updated March 2026</p>
+          <h1 className="m-0 mt-3 font-display text-[40px] font-bold leading-[1.02] tracking-[-0.05em] md:text-[64px]">
+            Image Optimization <span className="bg-lime px-1.5">Glossary</span>
           </h1>
-          <p className="text-sm text-gray-500 dark:text-[#737373] leading-relaxed mb-6">
-            Plain-English definitions for every image format, compression concept,
-            and metadata term you will encounter while working with digital photos
-            and web images. {GLOSSARY_TERMS.length} terms, arranged alphabetically.
+          <p className="m-0 mt-4 max-w-[640px] text-[16px] leading-[1.5] text-grey md:text-[18px]">
+            Plain-English definitions for every image format, compression concept, and metadata term you will encounter while working with digital photos and web images.
           </p>
 
-          {/* Quick stats */}
-          <div className="flex flex-wrap gap-4 text-xs text-gray-400 dark:text-[#525252] mb-8">
-            <span>{GLOSSARY_TERMS.length} terms defined</span>
-            <span>·</span>
-            <span>Formats, compression, metadata, color</span>
-            <span>·</span>
-            <span>Updated March 2026</span>
-          </div>
-
-          {/* ── Alphabet jump nav ── */}
-          <nav
-            aria-label="Alphabet navigation"
-            className="flex flex-wrap gap-1.5 p-3 bg-[#FAFAFA] dark:bg-[#1E1E1E] border border-gray-100 dark:border-[#2A2A2A] rounded-md"
-          >
+          <nav aria-label="Alphabet navigation" className="sticky top-14 z-10 md:top-[72px] -mx-4 mt-8 flex gap-1.5 overflow-x-auto md:flex-wrap md:overflow-visible border-y border-hair bg-white/95 px-4 py-3 backdrop-blur md:mx-0 md:rounded-xl md:border md:border-ink md:px-3">
             {NAV_LETTERS.map((letter) => (
               <a
                 key={letter}
                 href={`#letter-${letter}`}
-                className="inline-flex items-center justify-center w-7 h-7 text-xs font-medium text-gray-500 dark:text-[#737373] hover:text-[#171717] dark:hover:text-[#E5E5E5] hover:bg-white dark:hover:bg-[#2A2A2A] rounded transition-colors"
+                className="grid h-8 w-8 shrink-0 place-items-center rounded-[6px] font-mono text-[13px] font-bold shadow-[inset_0_0_0_1px_#E5E5E0] transition-colors duration-150 hover:bg-lime hover:shadow-[inset_0_0_0_1.5px_#0A0A0A]"
               >
                 {letter}
               </a>
             ))}
           </nav>
-
-          <div className="mt-8 h-px bg-gray-100 dark:bg-[#2A2A2A]" />
         </header>
 
-        {/* ── Terms ── */}
-        <div className="space-y-12">
+        <div className="mt-10">
           {LETTERS_WITH_TERMS.map((letter) => (
-            <section key={letter} id={`letter-${letter}`}>
-
-              {/* Letter heading */}
-              <div className="flex items-center gap-3 mb-6">
-                <span className="text-xs font-mono font-semibold text-gray-300 dark:text-[#404040] select-none w-4">
-                  {letter}
-                </span>
-                <div className="flex-1 h-px bg-gray-100 dark:bg-[#2A2A2A]" />
-              </div>
-
-              {/* Terms in this letter group */}
-              <div className="space-y-8">
+            <section key={letter} id={`letter-${letter}`} className="grid scroll-mt-32 gap-4 border-t-[1.5px] border-ink py-8 md:grid-cols-[120px_minmax(0,1fr)] md:gap-8">
+              <h2 className="m-0 font-display text-[44px] font-bold leading-none tracking-[-0.05em] md:text-[64px]">{letter}</h2>
+              <div className="grid gap-8">
                 {termsByLetter[letter].map((entry) => (
-                  <article
-                    key={entry.id}
-                    id={entry.id}
-                    className="scroll-mt-6"
-                  >
-                    <h3 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-2">
-                      {entry.term}
-                    </h3>
-                    <p className="text-sm text-gray-500 dark:text-[#737373] leading-relaxed mb-3">
-                      {entry.definition}
-                    </p>
+                  <article key={entry.id} id={entry.id} className="scroll-mt-32">
+                    <h3 className="m-0 font-display text-[22px] font-bold tracking-[-0.03em] md:text-[26px]">{entry.term}</h3>
+                    <p className="m-0 mt-2 max-w-[720px] text-[16px] leading-[1.6] text-ink/80">{entry.definition}</p>
                     {entry.links.length > 0 && (
-                      <div className="flex flex-wrap gap-2">
+                      <div className="mt-3 flex flex-wrap gap-2">
                         {entry.links.map((link) => (
-                          <Link
-                            key={link.href}
-                            href={link.href}
-                            className="inline-flex items-center gap-1 text-xs text-gray-400 dark:text-[#525252] hover:text-[#171717] dark:hover:text-[#E5E5E5] transition-colors border border-gray-200 dark:border-[#2A2A2A] px-2.5 py-1 rounded hover:border-gray-400 dark:hover:border-[#525252]"
-                          >
-                            {link.label}
-                            <span className="text-gray-300 dark:text-[#404040]">
-                              →
-                            </span>
+                          <Link key={link.href} href={link.href} className="rounded-full px-3 py-1.5 text-[13px] font-bold shadow-[inset_0_0_0_1.5px_#0A0A0A] transition-colors duration-150 hover:bg-lime">
+                            {link.label} →
                           </Link>
                         ))}
                       </div>
@@ -511,92 +457,42 @@ export default function GlossaryPage() {
           ))}
         </div>
 
-        {/* ── Back to top ── */}
-        <div className="mt-16 pt-8 border-t border-gray-100 dark:border-[#2A2A2A]">
-          <a
-            href="#"
-            className="text-xs text-gray-400 dark:text-[#525252] hover:text-[#171717] dark:hover:text-[#E5E5E5] transition-colors"
-          >
-            Back to top
-          </a>
-        </div>
+        <a href="#" className="font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-grey hover:text-ink">↑ Back to top</a>
 
-        {/* ── CTA ── */}
-        <div className="mt-10 p-5 bg-[#FAFAFA] dark:bg-[#1E1E1E] border border-gray-100 dark:border-[#2A2A2A] rounded-md">
-          <p className="text-xs text-gray-400 dark:text-[#525252] uppercase tracking-widest mb-2">
-            Put the theory to work
+        <section className="mt-12 rounded-2xl bg-ink p-6 text-white md:p-10">
+          <p className="m-0 font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-lime">Put the theory to work</p>
+          <p className="m-0 mt-3 max-w-[640px] font-display text-[24px] font-bold leading-[1.15] tracking-[-0.03em] md:text-[32px]">
+            Every term here maps to something you can do right now.
           </p>
-          <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-4">
-            Every term in this glossary maps to something you can do right now.
-            Compress, convert, strip EXIF data, or find duplicates- all free,
-            all in the browser, no upload required.
+          <p className="m-0 mt-3 max-w-[560px] text-[15px] leading-[1.5] text-white/70">
+            Compress, convert to WebP or strip EXIF data: free, and these three run in your browser.
           </p>
-          <div className="flex flex-wrap gap-3">
-            <Link
-              href="/tools/compress"
-              className="inline-flex items-center gap-1.5 text-sm font-medium bg-[#171717] dark:bg-[#E5E5E5] text-white dark:text-[#171717] px-4 py-2 rounded hover:bg-[#262626] dark:hover:bg-white transition-colors"
-            >
-              Compress images
-            </Link>
-            <Link
-              href="/tools/webp"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#171717] dark:text-[#E5E5E5] border border-gray-200 dark:border-[#2A2A2A] px-4 py-2 rounded hover:bg-[#F5F5F5] dark:hover:bg-[#2A2A2A] transition-colors"
-            >
-              Convert to WebP
-            </Link>
-            <Link
-              href="/tools/exif"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#171717] dark:text-[#E5E5E5] border border-gray-200 dark:border-[#2A2A2A] px-4 py-2 rounded hover:bg-[#F5F5F5] dark:hover:bg-[#2A2A2A] transition-colors"
-            >
-              Remove EXIF
-            </Link>
-          </div>
-        </div>
-
-        {/* ── Related reading ── */}
-        <section className="mt-10">
-          <h2 className="text-xs font-semibold text-gray-400 dark:text-[#525252] uppercase tracking-widest mb-4">
-            Related reading
-          </h2>
-          <div className="space-y-2">
-            {[
-              {
-                label: "The complete guide to WebP format",
-                href: "/blog/complete-guide-webp-format",
-              },
-              {
-                label: "How to compress images without losing quality",
-                href: "/blog/compress-images-without-losing-quality",
-              },
-              {
-                label: "How to remove EXIF data and protect your privacy",
-                href: "/blog/remove-exif-protect-privacy",
-              },
-              {
-                label: "Best image format for the web in 2026",
-                href: "/blog/best-image-format-for-web-2026",
-              },
-              {
-                label: "How to convert iPhone HEIC photos to JPG",
-                href: "/blog/iphone-heic-to-jpg-guide",
-              },
-            ].map((post) => (
-              <Link
-                key={post.href}
-                href={post.href}
-                className="flex items-center justify-between group py-2.5 border-b border-gray-100 dark:border-[#2A2A2A] last:border-0"
-              >
-                <span className="text-sm text-gray-500 dark:text-[#737373] group-hover:text-[#171717] dark:group-hover:text-[#E5E5E5] transition-colors">
-                  {post.label}
-                </span>
-                <span className="text-gray-300 dark:text-[#404040] group-hover:text-gray-500 dark:group-hover:text-[#737373] transition-colors text-sm ml-4 flex-shrink-0">
-                  →
-                </span>
-              </Link>
-            ))}
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Link href="/tools/compress" className="inline-flex h-11 items-center rounded-[10px] bg-lime px-5 text-[15px] font-bold text-ink">Compress images</Link>
+            <Link href="/tools/webp" className="inline-flex h-11 items-center rounded-[10px] px-5 text-[15px] font-bold shadow-[inset_0_0_0_1.5px_#FFFFFF] hover:bg-white hover:text-ink">Convert to WebP</Link>
+            <Link href="/tools/exif" className="inline-flex h-11 items-center rounded-[10px] px-5 text-[15px] font-bold shadow-[inset_0_0_0_1.5px_#FFFFFF] hover:bg-white hover:text-ink">Remove EXIF</Link>
           </div>
         </section>
 
+        <section className="mt-12" aria-labelledby="reading">
+          <h2 id="reading" className="m-0 font-display text-[28px] font-bold tracking-[-0.045em] md:text-[36px]">Related reading</h2>
+          <ul className="m-0 mt-4 list-none p-0">
+            {[
+              { label: "The complete guide to WebP format", href: "/blog/complete-guide-webp-format" },
+              { label: "How to compress images without losing quality", href: "/blog/compress-images-without-losing-quality" },
+              { label: "How to remove EXIF data and protect your privacy", href: "/blog/remove-exif-protect-privacy" },
+              { label: "Best image format for the web in 2026", href: "/blog/best-image-format-for-web-2026" },
+              { label: "How to convert iPhone HEIC photos to JPG", href: "/blog/iphone-heic-to-jpg-guide" },
+            ].map((post) => (
+              <li key={post.href} className="border-b border-hair">
+                <Link href={post.href} className="flex items-center justify-between gap-4 py-3.5 text-[16px] font-bold hover:bg-paper">
+                  {post.label}
+                  <span aria-hidden="true">→</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
       </main>
     </div>
   );
