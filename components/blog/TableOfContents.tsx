@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useCallback } from "react";
 import { ChevronDown } from "lucide-react";
+import PixelIcon from "@/components/brand/PixelIcon";
 
 export type TOCHeading = {
   id: string;
@@ -10,9 +11,10 @@ export type TOCHeading = {
 
 interface TableOfContentsProps {
   headings: TOCHeading[];
+  title?: string;
 }
 
-export default function TableOfContents({ headings }: TableOfContentsProps) {
+export default function TableOfContents({ headings, title = "In this article" }: TableOfContentsProps) {
   const [activeId, setActiveId] = useState<string>("");
   const [isOpen, setIsOpen] = useState(false);
 
@@ -58,17 +60,15 @@ export default function TableOfContents({ headings }: TableOfContentsProps) {
 
   return (
     <>
-      {/* Desktop */}
-      <nav className="hidden xl:block" aria-label="Table of contents">
-        <ul className="space-y-1">
+      <nav className="hidden lg:block" aria-label={title}>
+        <p className="m-0 mb-2 font-mono text-[10px] font-bold uppercase tracking-[0.08em] text-grey">{title}</p>
+        <ul className="m-0 list-none p-0">
           {headings.map(({ id, title }) => (
             <li key={id}>
               <button
                 onClick={() => handleClick(id)}
-                className={`block w-full text-left text-[13px] py-1.5 pl-3 border-l-2 transition-colors ${
-                  activeId === id
-                    ? "border-[#6366F1] text-[#6366F1]"
-                    : "border-[#E5E5E5] text-[#737373] hover:text-[#525252]"
+                className={`block w-full border-l-2 py-2 pl-3.5 text-left text-[14px] leading-[1.35] transition-colors duration-150 ${
+                  activeId === id ? "border-lime font-bold text-ink" : "border-hair text-grey hover:text-ink"
                 }`}
               >
                 {title}
@@ -77,30 +77,22 @@ export default function TableOfContents({ headings }: TableOfContentsProps) {
           ))}
         </ul>
       </nav>
-
-      {/* Mobile */}
       <details
-        className="xl:hidden border border-[#E5E5E5] rounded-[6px] bg-[#FAFAFA] dark:bg-[#1E1E1E]"
+        className="rounded-xl bg-white shadow-[inset_0_0_0_1.5px_#0A0A0A] lg:hidden"
         open={isOpen}
         onToggle={(e) => setIsOpen((e.target as HTMLDetailsElement).open)}
       >
-        <summary className="flex items-center justify-between cursor-pointer px-4 py-3 text-sm font-medium text-[#171717] dark:text-white select-none list-none">
-          <span>Table of Contents</span>
-          <ChevronDown
-            size={16}
-            strokeWidth={1.5}
-            className={`text-[#737373] transition-transform ${isOpen ? "rotate-180" : ""}`}
-          />
+        <summary className="flex cursor-pointer list-none items-center justify-between px-4 py-3 text-[14px] font-bold select-none">
+          <span className="flex items-center gap-2"><PixelIcon kind="list" size={16} />{title}</span>
+          <ChevronDown size={16} strokeWidth={2} className={`transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`} />
         </summary>
-        <ul className="px-4 pb-3 space-y-1">
+        <ul className="m-0 list-none px-4 pb-3">
           {headings.map(({ id, title }) => (
             <li key={id}>
               <button
                 onClick={() => handleClick(id)}
-                className={`block w-full text-left text-[13px] py-1.5 pl-3 border-l-2 transition-colors ${
-                  activeId === id
-                    ? "border-[#6366F1] text-[#6366F1]"
-                    : "border-[#E5E5E5] text-[#737373] hover:text-[#525252]"
+                className={`block w-full border-l-2 py-2 pl-3.5 text-left text-[14px] leading-[1.35] transition-colors duration-150 ${
+                  activeId === id ? "border-lime font-bold text-ink" : "border-hair text-grey hover:text-ink"
                 }`}
               >
                 {title}

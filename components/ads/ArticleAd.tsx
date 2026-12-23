@@ -2,6 +2,7 @@
 
 import { useSession } from "next-auth/react";
 import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import AdUnit from "@/components/ads/AdUnit";
 import { AD_SLOTS } from "@/lib/ad-slots";
 
@@ -17,6 +18,7 @@ import { AD_SLOTS } from "@/lib/ad-slots";
  */
 export default function ArticleAd() {
   const { status } = useSession();
+  const it = (usePathname() ?? "").startsWith("/it");
   const ref = useRef<HTMLDivElement>(null);
   const [hidden, setHidden] = useState(false);
 
@@ -35,19 +37,16 @@ export default function ArticleAd() {
 
   return (
     <div ref={ref} className="my-10">
-      <p className="text-[10px] uppercase tracking-wide text-[#A3A3A3] dark:text-[#525252] mb-1.5">
-        Pubblicità
+      <p className="mb-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.08em] text-grey">
+        {it ? "Pubblicità" : "Ad"}
       </p>
       <AdUnit adSlot={AD_SLOTS.inArticle} layout="in-article" className="rounded-lg overflow-hidden" />
-      <p className="text-xs text-[#737373] dark:text-[#A3A3A3] mt-2">
-        Vedi questa pubblicità perché non hai un account.{" "}
-        <a
-          href="/auth/signin"
-          className="text-[#6366F1] hover:underline font-medium"
-        >
-          Registrati gratis
+      <p className="mt-2 text-xs text-grey">
+        {it ? "Vedi questa pubblicità perché non hai un account. " : "You see this ad because you're not signed in. "}
+        <a href="/auth/signin" className="font-bold text-ink underline decoration-lime decoration-[3px] underline-offset-2">
+          {it ? "Registrati gratis" : "Sign up free"}
         </a>{" "}
-        per navigare senza annunci.
+        {it ? "per navigare senza annunci." : "to browse without ads."}
       </p>
     </div>
   );

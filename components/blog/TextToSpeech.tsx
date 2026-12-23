@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useRef, useEffect, useCallback } from "react";
-import { Headphones, Play, Pause } from "lucide-react";
+import { Play, Pause } from "lucide-react";
 
 type TTSState = "idle" | "playing" | "paused" | "error";
 
@@ -170,24 +170,23 @@ export default function TextToSpeech({ slug, articleRef, locale = "en" }: TextTo
   if (exists === null || exists === false) return null;
 
   return (
-    <div className="my-6">
-      <div className="inline-flex items-center gap-3 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-[6px] px-4 py-2.5 bg-[#FAFAFA] dark:bg-[#1E1E1E]">
-        <Headphones size={16} strokeWidth={1.5} className="text-[#737373] shrink-0" />
+    <div className="mt-5">
+      <div className="flex items-center gap-3 rounded-xl bg-white px-3 py-2.5 shadow-[inset_0_0_0_1.5px_#0A0A0A]">
 
         <button
           onClick={handlePlayPause}
-          className="p-1.5 rounded-full bg-[#171717] dark:bg-white text-white dark:text-[#171717] hover:bg-[#262626] dark:hover:bg-[#E5E5E5] transition-colors"
+          className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-ink text-lime transition-transform duration-150 ease-[cubic-bezier(.32,.72,0,1)] active:scale-95"
           aria-label={state === "playing" ? L.pause : L.play}
         >
           {state === "playing" ? (
-            <Pause size={14} strokeWidth={2} />
+            <Pause size={16} strokeWidth={2.5} fill="currentColor" />
           ) : (
-            <Play size={14} strokeWidth={2} className="ml-0.5" />
+            <Play size={16} strokeWidth={2.5} fill="currentColor" className="ml-0.5" />
           )}
         </button>
 
         {state === "idle" && (
-          <span className="text-[13px] text-[#737373]">{L.listen}</span>
+          <span className="text-[13px] font-bold">{L.listen}</span>
         )}
 
         {(state === "playing" || state === "paused") && (
@@ -197,10 +196,10 @@ export default function TextToSpeech({ slug, articleRef, locale = "en" }: TextTo
             </span>
             <div
               onClick={handleSeek}
-              className="w-24 sm:w-36 h-1.5 bg-[#E5E5E5] dark:bg-[#2A2A2A] rounded-full overflow-hidden cursor-pointer"
+              className="w-24 sm:w-48 h-1.5 bg-hair rounded-full overflow-hidden cursor-pointer"
             >
               <div
-                className="h-full bg-[#6366F1] rounded-full transition-[width] duration-200"
+                className="h-full bg-ink rounded-full transition-[width] duration-200"
                 style={{ width: `${progress}%` }}
               />
             </div>

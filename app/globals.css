@@ -475,3 +475,49 @@
 /* Il tool occupa tutta la larghezza del riquadro, come nella tavola (prima era stretto al centro). */
 .tool-run > section, .tool-run > div > section { padding-left: 0; padding-right: 0; }
 .tool-run > section > [class~="mx-auto"], .tool-run > div > section > [class~="mx-auto"] { max-width: none; }
+
+/* ============================================
+   Blog article body (rebrand 2026 · tavola «Articolo blog · C»).
+   I 199 articoli hanno classi vecchie scritte a mano (viola, grigio):
+   qui le riportiamo tutte allo stile nuovo, in un posto solo.
+   ============================================ */
+.blog-art { font-size: 17px; line-height: 1.7; color: #0A0A0A; }
+.blog-art > * + * { margin-top: 0; }
+.blog-art p { margin: 0 0 1.15em; }
+.blog-art h2 { font-family: var(--font-display), Inter, sans-serif; font-weight: 700; font-size: 26px; line-height: 1.12; letter-spacing: -0.04em; margin: 2.2em 0 0.7em; scroll-margin-top: 96px; }
+.blog-art h3 { font-family: var(--font-display), Inter, sans-serif; font-weight: 700; font-size: 20px; line-height: 1.2; letter-spacing: -0.02em; margin: 1.8em 0 0.6em; scroll-margin-top: 96px; }
+.blog-art h2:first-child, .blog-art h3:first-child { margin-top: 0; }
+@media (min-width: 768px) { .blog-art h2 { font-size: 34px; } .blog-art h3 { font-size: 22px; } }
+.blog-art ul { list-style: none; padding: 0; margin: 0 0 1.2em; }
+.blog-art ul > li { position: relative; padding-left: 22px; margin-bottom: 0.45em; }
+.blog-art ul > li::before { content: ""; position: absolute; left: 2px; top: 0.62em; width: 7px; height: 7px; background: #0A0A0A; }
+.blog-art ol { counter-reset: step; list-style: none; padding: 0; margin: 0 0 1.4em; }
+.blog-art ol > li { counter-increment: step; position: relative; padding: 12px 0 12px 44px; border-top: 1px solid #E5E5E0; }
+.blog-art ol > li::before { content: counter(step); position: absolute; left: 0; top: 11px; display: grid; place-items: center; width: 28px; height: 28px; background: #CCFF4D; box-shadow: inset 0 0 0 1.5px #0A0A0A; font: 700 13px/1 var(--font-mono), ui-monospace, monospace; }
+.blog-art strong { font-weight: 700; }
+/* Links: ink + lime underline (old #6366F1 / indigo) */
+.blog-art a, .blog-art .text-\[\#6366F1\], .blog-art [class*="text-indigo-"], .blog-art [class*="text-blue-"] { color: #0A0A0A !important; }
+.blog-art a { font-weight: 600; text-decoration: underline; text-decoration-color: #CCFF4D; text-decoration-thickness: 3px; text-underline-offset: 3px; }
+.blog-art a:hover { text-decoration-color: #0A0A0A; }
+/* Tables: ink header, ink frame */
+.blog-art table { width: 100%; border-collapse: separate; border-spacing: 0; border: 1.5px solid #0A0A0A; border-radius: 12px; overflow: hidden; font-size: 15px; line-height: 1.45; }
+.blog-art thead th, .blog-art thead td { background: #0A0A0A; color: #fff; font: 700 11px/1.2 var(--font-mono), ui-monospace, monospace; text-transform: uppercase; letter-spacing: 0.06em; padding: 12px 14px !important; text-align: left; }
+.blog-art tbody td, .blog-art tbody th { padding: 11px 14px !important; border-top: 1px solid #E5E5E0; text-align: left; vertical-align: top; }
+.blog-art tbody tr:first-child td, .blog-art tbody tr:first-child th { border-top: 0; }
+.blog-art tbody td:first-child { color: #525252; font-weight: 500; }
+.blog-art tbody td:not(:first-child) { font-weight: 600; }
+.blog-art tr { border: 0 !important; }
+/* Quick answer (left bar box) → ink box */
+.blog-art :is(.border-l-4[class*="6366F1"], .border-l-4[class*="indigo"]) { background: #0A0A0A !important; color: #fff !important; border: 0 !important; border-radius: 12px !important; padding: 20px 24px !important; }
+.blog-art :is(.border-l-4[class*="6366F1"], .border-l-4[class*="indigo"]) > p:first-child { color: #CCFF4D !important; font: 700 10px/1.2 var(--font-mono), ui-monospace, monospace !important; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 10px; }
+.blog-art :is(.border-l-4[class*="6366F1"], .border-l-4[class*="indigo"]) p, .blog-art :is(.border-l-4[class*="6366F1"], .border-l-4[class*="indigo"]) strong { color: #fff !important; font-size: 17px; }
+.blog-art :is(.border-l-4[class*="6366F1"], .border-l-4[class*="indigo"]) > p:first-child { font-size: 10px !important; }
+.blog-art :is(.border-l-4[class*="6366F1"], .border-l-4[class*="indigo"]) a { color: #CCFF4D !important; text-decoration-color: #CCFF4D; }
+/* Old tinted boxes → paper with ink frame */
+.blog-art .bg-indigo-50, .blog-art .bg-gray-50, .blog-art [class*="bg-gray-50/"], .blog-art .bg-indigo-100 { background: #F6F6F1 !important; }
+.blog-art .bg-indigo-50, .blog-art .border-indigo-200 { border-color: #0A0A0A !important; border-radius: 14px; }
+.blog-art [class*="border-gray-"] { border-color: #E5E5E0 !important; }
+.blog-art .bg-\[\#6366F1\], .blog-art .bg-indigo-600 { background: #CCFF4D !important; color: #0A0A0A !important; }
+.blog-art img { border-radius: 12px; }
+.blog-art figure { margin: 1.6em 0; }
+.blog-art figcaption { font-size: 13px; color: #525252; text-align: left !important; }
