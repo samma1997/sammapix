@@ -2,6 +2,7 @@
 
 // Cornice della dashboard (rebrand 2026, tavola "Dash · B · Banco"): riga in alto con ricerca,
 // Node Studio, tutti i tool e profilo; sul telefono, quattro voci fisse in basso.
+import { setOwnKey } from "@/lib/own-key-client";
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -61,7 +62,7 @@ function AccountMenu({ user }: { user: DashUser }) {
           </div>
           {items.map(([t, h]) => <Link key={h} href={h} className={row}>{t}</Link>)}
           {!pro && <Link href="/dashboard/upgrade" className="flex w-full items-center bg-lime px-4 py-2.5 text-left text-sm font-bold text-ink hover:bg-ink hover:text-lime focus-visible:bg-ink focus-visible:text-lime focus-visible:outline-none">Go Pro</Link>}
-          <button type="button" onClick={() => signOut({ callbackUrl: "/" })} className={`${row} border-t border-hair`}>Sign out</button>
+          <button type="button" onClick={() => { setOwnKey(null); signOut({ callbackUrl: "/" }); }} className={`${row} border-t border-hair`}>Sign out</button>
         </div>
       )}
     </div>

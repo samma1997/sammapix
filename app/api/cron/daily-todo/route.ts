@@ -58,7 +58,7 @@ export async function GET(request: NextRequest) {
 
   const apiKey = process.env.GEMINI_API_KEY;
   const genAI = apiKey ? new GoogleGenerativeAI(apiKey) : null;
-  const model = genAI?.getGenerativeModel({ model: "gemini-2.5-flash" });
+  const model = genAI?.getGenerativeModel({ model: "gemini-3.5-flash-lite" });
 
   try {
     // ═══════════════════════════════════════════════════════════════

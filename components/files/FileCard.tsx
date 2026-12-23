@@ -115,7 +115,9 @@ export default function FileCard({ file, onAiRename, onDownloadSuccess }: FileCa
           {/* AI rename error */}
           {file.aiRenameStatus === "error" && (
             <p className="text-xs text-warning mt-0.5">
-              {file.aiRenameError?.includes("UNAUTHENTICATED") || file.aiRenameError?.includes("Authentication")
+              {/^(Google did|Your Google|Today)/.test(file.aiRenameError ?? "")
+                ? file.aiRenameError
+                : file.aiRenameError?.includes("UNAUTHENTICATED") || file.aiRenameError?.includes("Authentication")
                 ? "AI rename requires login, sign in and retry"
                 : file.aiRenameError?.includes("429") || file.aiRenameError?.includes("quota") || file.aiRenameError?.includes("RESOURCE_EXHAUSTED")
                 ? "AI rename quota exceeded, try again later"

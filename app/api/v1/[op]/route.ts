@@ -13,7 +13,8 @@
 import { NextRequest } from "next/server";
 import { createHash } from "crypto";
 import { extractKey, resolveApiKey } from "@/lib/api/keys";
-import { charge, refundBill, type ApiOp } from "@/lib/api/meter";
+import { withAiKey } from "@/lib/ai-own-key";
+import { charge, chargeUnits, ownKeyFor, refundBill, type ApiOp } from "@/lib/api/meter";
 import * as img from "@/lib/server-ops/image";
 import * as pdf from "@/lib/server-ops/pdf";
 import * as ai from "@/lib/server-ops/ai";
@@ -33,6 +34,7 @@ const SUPPORTED: ApiOp[] = [
   "pdf-compress", "pdf-merge", "pdf-split", "pdf-rotate", "image-to-pdf", "pdf-info",
   "describe", "alt-text", "suggest-filename", "ocr", "tags", "extract-document",
 ];
+const AI_OPS: ApiOp[] = ["describe", "alt-text", "suggest-filename", "ocr", "tags", "extract-document"];
 // Ops that accept multiple files (repeated "file" fields)
 const MULTI_FILE: ApiOp[] = ["pdf-merge", "image-to-pdf"];
 
@@ -157,6 +159,9 @@ export async function POST(req: NextRequest, ctx: { params: Promise<{ op: string
     return json({ error: "payload_too_large", op: apiOp, hint: `Keyless trial is limited to ${Math.round(KEYLESS_MAX_BYTES / 1024 / 1024)}MB per file. ${UPGRADE_HINT}` }, 413);
   }
 
+  // Own Google AI key (x-gemini-key header): AI ops then cost no credits.
+  const own = email && AI_OPS.includes(apiOp) ? await ownKeyFor(email, req.headers) : null;
+
   // Charge (paid path only; keyless runs free). Refund on op failure.
   let bill: Awaited<ReturnType<typeof charge>> | null = null;
   let billHeaders: Record<string, string>;
@@ -170,7 +175,7 @@ export async function POST(req: NextRequest, ctx: { params: Promise<{ op: string
     };
   } else {
     try {
-      bill = await charge(email!, apiOp);
+      bill = own ? await chargeUnits(email!, 0) : await charge(email!, apiOp);
     } catch {
       return json({ error: "billing_unavailable" }, 503);
     }
@@ -207,12 +212,12 @@ export async function POST(req: NextRequest, ctx: { params: Promise<{ op: string
     }
 
     // ── AI vision ops (JSON out) ────────────────────────────────────────────
-    if (apiOp === "describe") return json({ ok: true, op: apiOp, ...(await ai.describeImage(buffer, { detail: str(params.detail) })) }, 200, billHeaders);
-    if (apiOp === "alt-text") return json({ ok: true, op: apiOp, ...(await ai.altText(buffer)) }, 200, billHeaders);
-    if (apiOp === "suggest-filename") return json({ ok: true, op: apiOp, ...(await ai.suggestFilename(buffer)) }, 200, billHeaders);
-    if (apiOp === "ocr") return json({ ok: true, op: apiOp, ...(await ai.extractText(buffer)) }, 200, billHeaders);
-    if (apiOp === "tags") return json({ ok: true, op: apiOp, ...(await ai.imageTags(buffer, { max: num(params.max) })) }, 200, billHeaders);
-    if (apiOp === "extract-document") return json({ ok: true, op: apiOp, ...(await ai.extractDocument(buffer)) }, 200, billHeaders);
+    if (apiOp === "describe") return json({ ok: true, op: apiOp, ...(await withAiKey(own, () => ai.describeImage(buffer, { detail: str(params.detail) }))) }, 200, billHeaders);
+    if (apiOp === "alt-text") return json({ ok: true, op: apiOp, ...(await withAiKey(own, () => ai.altText(buffer))) }, 200, billHeaders);
+    if (apiOp === "suggest-filename") return json({ ok: true, op: apiOp, ...(await withAiKey(own, () => ai.suggestFilename(buffer))) }, 200, billHeaders);
+    if (apiOp === "ocr") return json({ ok: true, op: apiOp, ...(await withAiKey(own, () => ai.extractText(buffer))) }, 200, billHeaders);
+    if (apiOp === "tags") return json({ ok: true, op: apiOp, ...(await withAiKey(own, () => ai.imageTags(buffer, { max: num(params.max) }))) }, 200, billHeaders);
+    if (apiOp === "extract-document") return json({ ok: true, op: apiOp, ...(await withAiKey(own, () => ai.extractDocument(buffer))) }, 200, billHeaders);
 
     if (isImageOp(apiOp)) {
       const out = await runImageOp(apiOp as ImageOp, buffer, params);

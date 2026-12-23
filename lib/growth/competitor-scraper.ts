@@ -92,7 +92,7 @@ async function analyzeChanges(
   if (!apiKey) return "Gemini API key not configured.";
 
   const genAI = new GoogleGenerativeAI(apiKey);
-  const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash" });
+  const model = genAI.getGenerativeModel({ model: "gemini-3.5-flash-lite" });
 
   const prompt = `You are analyzing changes to a competitor website (${competitorName}).
 

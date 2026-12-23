@@ -1,3 +1,4 @@
+import { OWN_QUOTA, ownAiKey, ownKeyResponse } from "@/lib/ai-own-key";
 import { NextRequest, NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth/options";
@@ -79,16 +80,17 @@ export async function POST(req: NextRequest) {
   }
 
   const email = session.user.email;
+  const isPro = (session.user as { plan?: string }).plan === "pro";
+  const own = ownAiKey(req.headers, isPro);
 
   // "Pro without AI" grants: AI endpoints are off-limits (they cost money).
   const { aiBlockedForEmail } = await import("@/lib/ai-access");
-  if (aiBlockedForEmail(email)) {
+  if (!own && aiBlockedForEmail(email)) {
     return NextResponse.json(
       { error: "AI tools are not included in your plan.", code: "AI_NOT_INCLUDED" },
       { status: 403 }
     );
   }
-  const isPro = (session.user as { plan?: string }).plan === "pro";
   const dailyLimit = isPro ? AI_OPS_PRO_PER_DAY : AI_OPS_FREE_PER_DAY;
 
   // 2. Origin check in production
@@ -122,7 +124,7 @@ export async function POST(req: NextRequest) {
   const { imageBase64 } = parsed.data;
 
   // 4. Gemini API key guard
-  const apiKey = process.env.GEMINI_API_KEY;
+  const apiKey = own ?? process.env.GEMINI_API_KEY;
   if (!apiKey) {
     return NextResponse.json(
       { error: "AI service unavailable", code: "SERVICE_UNAVAILABLE" },
@@ -131,7 +133,7 @@ export async function POST(req: NextRequest) {
   }
 
   // 5. Rate limit check - BEFORE calling Gemini
-  const rateCheck = await checkAndIncrement(email, dailyLimit);
+  const rateCheck = own ? OWN_QUOTA : await checkAndIncrement(email, dailyLimit);
 
   // 5a. If daily limit exceeded, attempt credit deduction instead of blocking
   let creditsUsed = 0;
@@ -220,6 +222,8 @@ export async function POST(req: NextRequest) {
       }
     );
   } catch (error) {
+    const ownKeyError = ownKeyResponse(own, error);
+    if (ownKeyError) return ownKeyError;
     const message = error instanceof Error ? error.message : "Unknown error";
     console.error("[ai/alt-text] Error:", message);
     return NextResponse.json(

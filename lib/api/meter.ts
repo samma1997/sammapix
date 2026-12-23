@@ -13,6 +13,7 @@
 import { deductCreditsAtomic, getCreditBalance, addCredits } from "@/lib/credits";
 import { consumeDailyFree, restoreDailyFree, FREE_API_OPS_PER_DAY, PRO_API_OPS_PER_DAY } from "@/lib/api/daily";
 import { getUserPlanCached } from "@/lib/user-plan";
+import { OWN_KEY_HEADER, ownAiKey } from "@/lib/ai-own-key";
 
 export type ApiOp =
   | "compress" | "resize" | "crop" | "convert" | "rotate" | "metadata"
@@ -71,6 +72,11 @@ async function billUnits(email: string, cost: number): Promise<Bill> {
     return { ok: false, cost: c, remaining: res.remaining, freeUsed: 0, creditsCharged: 0 };
   }
   return { ok: true, cost: c, remaining: res.remaining, freeUsed: free, creditsCharged: toCharge };
+}
+
+/** La chiave Google dell'utente vale solo con Pro, come sul sito. */
+export async function ownKeyFor(email: string, headers: Headers): Promise<string | null> {
+  return headers.has(OWN_KEY_HEADER) ? ownAiKey(headers, (await getUserPlanCached(email)) === "pro") : null;
 }
 
 export async function charge(email: string, op: ApiOp): Promise<Bill> {

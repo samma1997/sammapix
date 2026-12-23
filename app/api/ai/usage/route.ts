@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth/options";
+import { ownAiKey } from "@/lib/ai-own-key";
 import { getInt } from "@/lib/redis";
 import { AI_OPS_FREE_PER_DAY, AI_OPS_PRO_PER_DAY } from "@/lib/constants";
 import { validateOrigin } from "@/lib/api-security";
@@ -22,6 +23,8 @@ export async function GET(request: NextRequest) {
 
   const email = session.user.email;
   const isPro = (session.user as { plan?: string })?.plan === "pro";
+  // Con la chiave propria non c'è un tetto nostro.
+  if (ownAiKey(request.headers, isPro)) return NextResponse.json({ used: 0, remaining: 1_000_000, limit: 1_000_000, ownKey: true });
   const limit = isPro ? AI_OPS_PRO_PER_DAY : AI_OPS_FREE_PER_DAY;
 
   const key = `ai_ops:${email}:${todayStr()}`;

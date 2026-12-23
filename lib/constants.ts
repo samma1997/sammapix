@@ -462,7 +462,7 @@ export const STORAGE_AI_RENAME_DATE = "sammapix_ai_rename_date";
 export const ADBLOCK_DISMISS_DAYS = 7;
 
 // Gemini model
-export const GEMINI_MODEL = "gemini-2.5-flash";
+export const GEMINI_MODEL = "gemini-3.5-flash-lite";
 
 // Admin emails- allowed to access /admin/* routes
 export const ADMIN_EMAILS = [

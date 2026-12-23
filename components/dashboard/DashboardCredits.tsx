@@ -2,6 +2,8 @@
 
 // Crediti AI (rebrand 2026, tavola "Credits · A · Banco"). I pacchetti devono restare uguali a lib/credits.ts.
 import React, { useState } from "react";
+import { useSession } from "next-auth/react";
+import OwnKeyCard from "@/components/dashboard/OwnKeyCard";
 import { DashPage } from "@/components/dashboard/shell/DashAside";
 import { useCredits } from "@/components/dashboard/shell/dash-data";
 import { BTN_LIME, CARD, CreditsBar, EASE, H2, MONO, PageHead } from "@/components/dashboard/shell/dash-ui";
@@ -28,6 +30,7 @@ const FAQ = [
 
 export default function DashboardCredits({ purchased, canceled }: { purchased: number | null; canceled: boolean }) {
   const balance = useCredits();
+  const pro = (useSession().data?.user as { plan?: string } | undefined)?.plan === "pro";
   const [sel, setSel] = useState<PackId>("credits_5000");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -117,6 +120,8 @@ export default function DashboardCredits({ purchased, canceled }: { purchased: n
           {USES.map((u) => <li key={u} className="flex items-center justify-between border-b border-hair py-3 text-[15px]"><span>{u}</span><span className={MONO}>1 credit</span></li>)}
         </ul>
       </section>
+
+      <OwnKeyCard pro={pro} />
 
       <section className="flex flex-col gap-[18px]">
         <h2 className={H2}>Questions</h2>

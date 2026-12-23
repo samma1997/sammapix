@@ -1,5 +1,6 @@
 "use client";
 
+import { aiFetch } from "@/lib/own-key-client";
 export interface AiRenameStepOptions {
   locale?: string;
   /** Optional PRO-only directive — biases the AI toward a specific naming style. */
@@ -61,7 +62,7 @@ export async function runAiRenameStep(
   const thumbFile = new File([blob], originalFile.name, { type: "image/jpeg" });
   const { base64, mimeType } = await fileToBase64(thumbFile);
 
-  const res = await fetch("/api/ai/rename", {
+  const res = await aiFetch("/api/ai/rename", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     credentials: "include",

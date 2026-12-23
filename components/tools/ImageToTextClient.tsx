@@ -1,5 +1,6 @@
 "use client";
 
+import { aiFetch } from "@/lib/own-key-client";
 import React, { useState, useCallback, useRef } from "react";
 import { useSession, signIn } from "next-auth/react";
 import {
@@ -149,7 +150,7 @@ export default function ImageToTextClient() {
       const controller = new AbortController();
       const timeoutId = setTimeout(() => controller.abort(), 60_000); // 1 min timeout
 
-      const res = await fetch("/api/ai/image-to-text", {
+      const res = await aiFetch("/api/ai/image-to-text", {
         method: "POST",
         body: formData,
         credentials: "include",

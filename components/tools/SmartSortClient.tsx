@@ -1,5 +1,6 @@
 "use client";
 
+import { aiFetch } from "@/lib/own-key-client";
 import React, { useState, useCallback, useRef, useEffect } from "react";
 import { useSession, signIn } from "next-auth/react";
 import { useDropzone } from "react-dropzone";
@@ -119,7 +120,7 @@ export default function SmartSortClient() {
     async function fetchUsage() {
       try {
         const [aiRes, imgRes] = await Promise.all([
-          fetch("/api/ai/usage"),
+          aiFetch("/api/ai/usage"),
           fetch("/api/usage/images"),
         ]);
         if (aiRes.ok) {
@@ -171,7 +172,7 @@ export default function SmartSortClient() {
 
     try {
       const [aiRes, imgRes] = await Promise.all([
-        fetch("/api/ai/usage"),
+        aiFetch("/api/ai/usage"),
         fetch("/api/usage/images"),
       ]);
       if (aiRes.ok) {
@@ -246,7 +247,7 @@ export default function SmartSortClient() {
         const form = new FormData();
         form.append("file", await smallCopy(entry.file), entry.name);
 
-        const res = await fetch("/api/ai/smart-sort", { method: "POST", body: form });
+        const res = await aiFetch("/api/ai/smart-sort", { method: "POST", body: form });
 
         if (!res.ok) {
           const errorData = await res.json().catch(() => ({}));

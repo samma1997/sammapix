@@ -5,6 +5,7 @@
 
 // ─── Types ──────────────────────────────────────────────────────────────────
 
+import { aiFetch } from "@/lib/own-key-client";
 export type FileKind =
   | "image"
   | "document"
@@ -356,7 +357,7 @@ export async function analyzeFileWithAI(
 
   if (isVisual && thumbnailUrl) {
     const base64 = thumbnailUrl.split(",")[1] ?? "";
-    const res = await fetch("/api/ai/organize", {
+    const res = await aiFetch("/api/ai/organize", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -394,7 +395,7 @@ export async function analyzeFileWithAI(
     }
   }
 
-  const res = await fetch("/api/ai/organize", {
+  const res = await aiFetch("/api/ai/organize", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({

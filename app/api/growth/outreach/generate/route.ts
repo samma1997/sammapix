@@ -22,7 +22,7 @@ async function generateEmailWithGemini(
   if (!apiKey) throw new Error("GEMINI_API_KEY not configured");
 
   const genAI = new GoogleGenerativeAI(apiKey);
-  const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash" });
+  const model = genAI.getGenerativeModel({ model: "gemini-3.5-flash-lite" });
 
   const articleLabel = articleTitle ?? "your article";
   const contactLabel = contactName ?? "there";

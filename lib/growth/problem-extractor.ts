@@ -25,7 +25,7 @@ export async function extractProblemsFromThread(
   if (!apiKey) return [];
 
   const genAI = new GoogleGenerativeAI(apiKey);
-  const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash" });
+  const model = genAI.getGenerativeModel({ model: "gemini-3.5-flash-lite" });
 
   const commentsText = comments.slice(0, 15).join("\n---\n");
 
@@ -88,7 +88,7 @@ export async function generateBlogOutline(
   if (!apiKey) return "";
 
   const genAI = new GoogleGenerativeAI(apiKey);
-  const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash" });
+  const model = genAI.getGenerativeModel({ model: "gemini-3.5-flash-lite" });
 
   const prompt = `Create a blog post outline for SammaPix (an AI-powered image tool platform).
 

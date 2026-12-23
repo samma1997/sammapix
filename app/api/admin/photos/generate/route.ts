@@ -50,7 +50,7 @@ export async function POST(req: NextRequest) {
   const language = langMap[locale] ?? "English";
 
   const genAI = new GoogleGenerativeAI(GEMINI_KEY);
-  const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash" });
+  const model = genAI.getGenerativeModel({ model: "gemini-3.5-flash-lite" });
 
   try {
     const imageResp = await fetch(imageUrl);

@@ -18,9 +18,10 @@ import { createHash } from "crypto";
 import { APP_URL } from "@/lib/constants";
 import { extractKey, resolveApiKey } from "@/lib/api/keys";
 import { resolveAccessToken } from "@/lib/oauth/store";
-import { chargeUnits, refundBill } from "@/lib/api/meter";
+import { withAiKey } from "@/lib/ai-own-key";
+import { chargeUnits, ownKeyFor, refundBill } from "@/lib/api/meter";
 import { rateLimit, clientIp, IP_LIMIT } from "@/lib/api/ratelimit";
-import { MCP_TOOLS, findTool } from "@/lib/mcp/tools";
+import { AI_TOOLS, MCP_TOOLS, findTool } from "@/lib/mcp/tools";
 import { ApiOpError } from "@/lib/server-ops/image";
 import { PayloadTooLarge } from "@/lib/api/limits";
 import { logDiscovery } from "@/lib/api/discovery-log";
@@ -72,17 +73,20 @@ function toolList() {
   }));
 }
 
-async function handleCall(email: string, id: unknown, params: Record<string, unknown> | undefined) {
+async function handleCall(email: string, headers: Headers, id: unknown, params: Record<string, unknown> | undefined) {
   const name = params?.name;
   const args = (params?.arguments ?? {}) as Record<string, unknown>;
   if (typeof name !== "string") return rpcError(id, -32602, "missing tool name");
   const tool = findTool(name);
   if (!tool) return rpcError(id, -32602, `unknown tool: ${name}`);
 
+  // Own Google AI key (x-gemini-key header): AI tools then cost no credits.
+  const own = AI_TOOLS.has(name) ? await ownKeyFor(email, headers) : null;
+
   // Cost + charge (refund on failure)
   let cost: number;
   try {
-    cost = tool.cost(args);
+    cost = own ? 0 : tool.cost(args);
   } catch {
     cost = 1;
   }
@@ -102,20 +106,20 @@ async function handleCall(email: string, id: unknown, params: Record<string, unk
 
   // Run
   try {
-    const out = await tool.run(args);
+    const out = await withAiKey(own, () => tool.run(args));
     const content: Record<string, unknown>[] = [];
     if (out.base64 && out.mimeType) content.push({ type: "image", data: out.base64, mimeType: out.mimeType });
-    content.push({ type: "text", text: `${name} ok · ${JSON.stringify(out.info)} · ${bill.remaining} credits left` });
+    content.push({ type: "text", text: `${name} ok · ${JSON.stringify(out.info)} · ${own ? "your own Google AI key, no credits used" : `${bill.remaining} credits left`}` });
     return rpcResult(id, { content, structuredContent: { ...out.info, creditsCost: cost, creditsRemaining: bill.remaining } });
   } catch (e) {
     await refundBill(email, bill);
     const userFacing = e instanceof ApiOpError || e instanceof PayloadTooLarge;
     const msg = userFacing ? (e as Error).message : "processing failed";
-    return rpcResult(id, { isError: true, content: [{ type: "text", text: `${name} failed: ${msg} (credits refunded)` }] });
+    return rpcResult(id, { isError: true, content: [{ type: "text", text: `${name} failed: ${msg}${cost ? " (credits refunded)" : ""}` }] });
   }
 }
 
-async function dispatch(email: string, msg: Rpc): Promise<object | null> {
+async function dispatch(email: string, headers: Headers, msg: Rpc): Promise<object | null> {
   switch (msg.method) {
     case "initialize":
       return rpcResult(msg.id, { protocolVersion: PROTOCOL_VERSION, capabilities: { tools: { listChanged: false } }, serverInfo: SERVER_INFO });
@@ -127,7 +131,7 @@ async function dispatch(email: string, msg: Rpc): Promise<object | null> {
     case "tools/list":
       return rpcResult(msg.id, { tools: toolList() });
     case "tools/call":
-      return handleCall(email, msg.id, msg.params);
+      return handleCall(email, headers, msg.id, msg.params);
     default:
       return rpcError(msg.id, -32601, `method not found: ${msg.method}`);
   }
@@ -161,10 +165,10 @@ export async function POST(req: NextRequest) {
   // Support JSON-RPC batches (bounded, to avoid mass concurrent billing writes)
   if (Array.isArray(body)) {
     if (body.length > 20) return Response.json(rpcError(null, -32600, "batch too large (max 20)"), { status: 400 });
-    const out = (await Promise.all(body.map((m) => dispatch(email, m as Rpc)))).filter(Boolean);
+    const out = (await Promise.all(body.map((m) => dispatch(email, req.headers, m as Rpc)))).filter(Boolean);
     return Response.json(out);
   }
-  const res = await dispatch(email, body as Rpc);
+  const res = await dispatch(email, req.headers, body as Rpc);
   if (res === null) return new Response(null, { status: 202 }); // notification
   return Response.json(res);
 }

@@ -2,6 +2,7 @@
 
 // Impostazioni (rebrand 2026, tavola "Settings · C · Tessera"): tessera del membro in alto,
 // poi lavoro, piano, uso di oggi e privacy.
+import { setOwnKey } from "@/lib/own-key-client";
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { signOut } from "next-auth/react";
@@ -138,7 +139,7 @@ export default function DashboardSettings({ userName, userEmail, userImage, user
           </div>
           <a href="mailto:support@sammapix.com?subject=Delete%20my%20account" className={LINK}>Email support</a>
         </div>
-        <button type="button" onClick={() => signOut({ callbackUrl: "/" })} className="self-start text-sm font-bold underline-offset-4 hover:underline">Sign out</button>
+        <button type="button" onClick={() => { setOwnKey(null); signOut({ callbackUrl: "/" }); }} className="self-start text-sm font-bold underline-offset-4 hover:underline">Sign out</button>
       </section>
     </DashPage>
   );

@@ -1,5 +1,6 @@
 "use client";
 
+import { aiFetch } from "@/lib/own-key-client";
 import React, { useState, useCallback, useRef } from "react";
 import { useSession, signIn } from "next-auth/react";
 import { Copy, Download, Sparkles, AlertCircle, CheckCircle2, Loader2, Upload, X } from "lucide-react";
@@ -177,7 +178,7 @@ export default function AltTextClient() {
       try {
         const { base64, mimeType } = await fileToBase64Thumbnail(item.file);
 
-        const res = await fetch("/api/ai/alt-text", {
+        const res = await aiFetch("/api/ai/alt-text", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({

@@ -52,6 +52,7 @@ export default function DashToolView({ slug, label, tagline, steps, proTip, chil
   proTip?: { text: string; linkLabel: string; linkHref: string };
   children: React.ReactNode;
 }) {
+  const pro = useIsPro();
   const [fav, setFav] = useState(false);
   // Le abitudini di chi usa il tool: cosa apre dopo, e la catena che fa a mano.
   const [next, setNext] = useState<string | null>(null);
@@ -105,7 +106,7 @@ export default function DashToolView({ slug, label, tagline, steps, proTip, chil
           ))}
         </section>
       )}
-      {proTip && (
+      {proTip && !(pro && proTip.linkHref === "/dashboard/upgrade") && (
         <section className="flex flex-col items-start gap-1.5 rounded-[14px] bg-paper p-[18px]">
           <span className={`text-grey ${MONO}`}>Tip</span>
           <p className="m-0 text-sm leading-normal">{proTip.text}</p>

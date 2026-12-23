@@ -1,5 +1,6 @@
 "use client";
 
+import { setOwnKey } from "@/lib/own-key-client";
 import React, { useState } from "react";
 import { useSession, signOut } from "next-auth/react";
 import { useRouter } from "next/navigation";
@@ -196,7 +197,7 @@ export default function AccountPage() {
         {/* Sign out */}
         <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md p-5 bg-white dark:bg-[#1E1E1E]">
           <button
-            onClick={() => signOut({ callbackUrl: "/" })}
+            onClick={() => { setOwnKey(null); signOut({ callbackUrl: "/" }); }}
             className="flex items-center gap-2 text-sm text-[#737373] hover:text-[#DC2626] transition-colors"
           >
             <LogOut className="h-4 w-4" strokeWidth={1.5} />

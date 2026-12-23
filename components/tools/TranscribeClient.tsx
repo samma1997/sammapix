@@ -1,5 +1,6 @@
 "use client";
 
+import { aiFetch } from "@/lib/own-key-client";
 import React, { useState, useCallback, useRef, useEffect } from "react";
 import { useSession, signIn } from "next-auth/react";
 import {
@@ -260,7 +261,7 @@ export default function TranscribeClient() {
       const controller = new AbortController();
       const timeoutId = setTimeout(() => controller.abort(), 120_000); // 2 min timeout
 
-      const res = await fetch("/api/ai/transcribe", {
+      const res = await aiFetch("/api/ai/transcribe", {
         method: "POST",
         body: formData,
         credentials: "include",

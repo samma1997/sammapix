@@ -34,7 +34,7 @@ export async function POST(request: NextRequest) {
   }
 
   const genAI = new GoogleGenerativeAI(apiKey);
-  const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash" });
+  const model = genAI.getGenerativeModel({ model: "gemini-3.5-flash-lite" });
 
   try {
     const prompt = `Sei l'assistente operativo di SammaPix.com (tool gratuito per ottimizzare immagini: compress, convert, resize, HEIC, EXIF, AI rename. Modello freemium $7/mese. Competitor: TinyPNG, Squoosh, iLoveIMG, ShortPixel).

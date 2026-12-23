@@ -223,7 +223,7 @@ async function analyzeWithGemini(item: RadarItem): Promise<string> {
   if (!apiKey) return "";
 
   const genAI = new GoogleGenerativeAI(apiKey);
-  const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash" });
+  const model = genAI.getGenerativeModel({ model: "gemini-3.5-flash-lite" });
 
   const prompt = `This is a new tool/article in the image optimization space:
 Title: ${item.title}

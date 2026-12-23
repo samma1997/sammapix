@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { Sparkles, Zap } from "lucide-react";
 import { useImageStore } from "@/store/imageStore";
@@ -9,7 +9,8 @@ import { Badge } from "@/components/ui/badge";
 import { Slider } from "@/components/ui/slider";
 import { cn } from "@/lib/utils";
 import { useSession } from "next-auth/react";
-import { AI_OPS_FREE_PER_DAY } from "@/lib/constants";
+import { AI_OPS_FREE_PER_DAY, AI_OPS_PRO_PER_DAY } from "@/lib/constants";
+import { getOwnKey } from "@/lib/own-key-client";
 import { Globe } from "lucide-react";
 
 const AI_RENAME_LANGUAGES = [
@@ -45,7 +46,13 @@ export default function SettingsToolbar({ onAiRenameClick, showWebPToggle = fals
   const isIt = (usePathname() || "").startsWith("/it");
   const hasQueuedItems = items.some((i) => i.status === "queued");
   const allDone = items.length > 0 && items.every((i) => i.status === "done" || i.status === "error");
-  const remaining = Math.max(0, AI_OPS_FREE_PER_DAY - aiRenameUsedToday);
+  const isPro = (session?.user as { plan?: string } | undefined)?.plan === "pro";
+  // Con la chiave Google propria (solo Pro) non c'è un limite nostro da mostrare.
+  const [ownKey, setOwnKeyOn] = useState(false);
+  useEffect(() => { setOwnKeyOn(isPro && !!getOwnKey()); }, [isPro]);
+  const dailyLimit = isPro ? AI_OPS_PRO_PER_DAY : AI_OPS_FREE_PER_DAY;
+  const remaining = ownKey ? Infinity : Math.max(0, dailyLimit - aiRenameUsedToday);
+  const left = ownKey ? (isIt ? "La tua chiave" : "Your key") : `${remaining}/${dailyLimit}`;
 
   const handleAiRenameToggle = () => {
     if (!session) {
@@ -95,7 +102,7 @@ export default function SettingsToolbar({ onAiRenameClick, showWebPToggle = fals
             </select>
             {session && (
               <span className="text-xs text-grey ml-2">
-                {remaining}/{AI_OPS_FREE_PER_DAY} {isIt ? "rimaste" : "remaining"}
+                {left}{ownKey ? "" : isIt ? " rimaste" : " remaining"}
               </span>
             )}
           </div>
@@ -156,7 +163,7 @@ export default function SettingsToolbar({ onAiRenameClick, showWebPToggle = fals
                       : "bg-paper text-grey"
                   )}
                 >
-                  {remaining}/{AI_OPS_FREE_PER_DAY}
+                  {left}
                 </span>
               ) : (
                 <Badge variant="default">{isIt ? "Accedi" : "Login"}</Badge>
@@ -184,7 +191,7 @@ export default function SettingsToolbar({ onAiRenameClick, showWebPToggle = fals
           {showAiToggle && remaining === 0 && session && (
             <span className="text-[10px] text-[#B42318]">
               {isIt ? "Limite raggiunto" : "Limit reached"} &middot;{" "}
-              <a href={isIt ? "/it/prezzi" : "/dashboard/upgrade"} className="underline">{isIt ? "Passa a Pro" : "Go Pro"}</a>
+              <a href={isPro ? "/dashboard/credits" : isIt ? "/it/prezzi" : "/dashboard/upgrade"} className="underline">{isPro ? (isIt ? "Altri crediti" : "More credits") : isIt ? "Passa a Pro" : "Go Pro"}</a>
             </span>
           )}
         </div>

@@ -363,6 +363,9 @@ export const MCP_TOOLS: McpTool[] = [
   },
 ];
 
+// Tool che chiamano Google AI: con la chiave dell'utente non consumano crediti.
+export const AI_TOOLS = new Set(["describe", "alt_text", "suggest_filename", "extract_text", "extract_document", "tags"].map((t) => `sammapix_${t}`));
+
 export function findTool(name: string): McpTool | undefined {
   return MCP_TOOLS.find((t) => t.name === name);
 }

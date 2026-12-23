@@ -1,3 +1,4 @@
+import { OWN_QUOTA, ownAiKey, ownKeyResponse } from "@/lib/ai-own-key";
 import { NextRequest, NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth/options";
@@ -66,16 +67,17 @@ export async function POST(req: NextRequest) {
   }
 
   const email = session.user.email;
+  const isPro = (session.user as { plan?: string }).plan === "pro";
+  const own = ownAiKey(req.headers, isPro);
 
   // "Pro without AI" grants: AI endpoints are off-limits (they cost money).
   const { aiBlockedForEmail } = await import("@/lib/ai-access");
-  if (aiBlockedForEmail(email)) {
+  if (!own && aiBlockedForEmail(email)) {
     return NextResponse.json(
       { error: "AI tools are not included in your plan.", code: "AI_NOT_INCLUDED" },
       { status: 403 }
     );
   }
-  const isPro = (session.user as { plan?: string }).plan === "pro";
 
   // 2. Origin check in production
   if (process.env.NODE_ENV === "production") {
@@ -120,7 +122,7 @@ export async function POST(req: NextRequest) {
   }
 
   // 6. Gemini API key guard
-  const apiKey = process.env.GEMINI_API_KEY;
+  const apiKey = own ?? process.env.GEMINI_API_KEY;
   if (!apiKey) {
     return NextResponse.json(
       { error: "AI service unavailable", code: "SERVICE_UNAVAILABLE" },
@@ -143,7 +145,10 @@ export async function POST(req: NextRequest) {
   let rateAllowed = true;
   let rateUsed = usedBefore;
 
-  if (usedBefore >= dailyLimit) {
+  if (own) {
+    // Paga la chiave dell'utente: contatore e crediti restano fermi.
+    creditsRemaining = await getCreditBalance(email);
+  } else if (usedBefore >= dailyLimit) {
     rateAllowed = false;
     const creditResult = await deductCredit(email, 1);
     if (!creditResult.success) {
@@ -263,7 +268,7 @@ Rules:
     const actualDurationSeconds =
       segments.length > 0 ? segments[segments.length - 1].end : 60;
 
-    const remaining = rateAllowed ? Math.max(0, dailyLimit - rateUsed) : 0;
+    const remaining = own ? OWN_QUOTA.remaining : rateAllowed ? Math.max(0, dailyLimit - rateUsed) : 0;
 
     return NextResponse.json(
       {
@@ -288,6 +293,8 @@ Rules:
       }
     );
   } catch (error) {
+    const ownKeyError = ownKeyResponse(own, error);
+    if (ownKeyError) return ownKeyError;
     const message = error instanceof Error ? error.message : "Unknown error";
     console.error("[ai/transcribe] Error:", message);
 

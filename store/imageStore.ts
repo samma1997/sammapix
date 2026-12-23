@@ -7,6 +7,7 @@ import { ProcessedFile, CompressOptions, FileStatus } from "@/types/image";
 import { generateId, sanitizeFilename, calculateSavings, getFilenameWithoutExtension } from "@/lib/utils";
 import { compressImage } from "@/lib/compress";
 import { downloadSingleFile, downloadAllAsZip } from "@/lib/zip";
+import { aiFetch } from "@/lib/own-key-client";
 import { DEFAULT_QUALITY, DEFAULT_CONVERT_WEBP, DEFAULT_AI_RENAME, MAX_FILES_FREE } from "@/lib/constants";
 import { getUsedToday, setUsedToday } from "@/lib/aiRenameCounter";
 import { trackEvent } from "@/lib/analytics";
@@ -368,7 +369,7 @@ export const useImageStore = create<ImageStoreState>()(
         const locale = get().settings.aiRenameLocale || "en";
         const directive = get().settings.aiRenameDirective?.trim() || "";
 
-        const response = await fetch("/api/ai/rename", {
+        const response = await aiFetch("/api/ai/rename", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           credentials: "include", // ensure session cookies are sent
@@ -385,7 +386,7 @@ export const useImageStore = create<ImageStoreState>()(
           const errJson = await response.json().catch(() => ({})) as { error?: string; code?: string };
           console.error("[aiRenameFile] API error:", response.status, errJson);
           throw new Error(
-            (errJson.code ? `${errJson.code}: ` : "") + (errJson.error || `HTTP ${response.status}`)
+            (errJson.code && errJson.code !== "OWN_KEY" ? `${errJson.code}: ` : "") + (errJson.error || `HTTP ${response.status}`)
           );
         }
 
@@ -397,7 +398,8 @@ export const useImageStore = create<ImageStoreState>()(
         if (!filename) throw new Error("No filename in response");
 
         // Update client-side counter from server's authoritative remaining value
-        const remaining = json.remaining as number | undefined;
+        // null = chiave propria: nessun contatore da aggiornare.
+        const remaining = json.remaining ?? undefined;
         const limit = (json as { limit?: number }).limit;
         if (remaining !== undefined && limit !== undefined) {
           // Server returned authoritative values- use them directly
@@ -432,7 +434,7 @@ export const useImageStore = create<ImageStoreState>()(
         const errMsg = err instanceof Error ? err.message : String(err);
         // Handle daily limit specifically
         if (errMsg.includes("DAILY_LIMIT_REACHED") || errMsg.includes("Daily limit")) {
-          updateItem(id, { aiRenameStatus: "error", aiRenameError: "Daily limit reached- upgrade to Pro for 200/day" });
+          updateItem(id, { aiRenameStatus: "error", aiRenameError: "Today’s AI credits are used up. Get more in Dashboard, Credits." });
           return;
         }
         updateItem(id, { aiRenameStatus: "error", aiRenameError: errMsg });

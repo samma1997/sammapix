@@ -13,11 +13,12 @@
 import { GoogleGenerativeAI } from "@google/generative-ai";
 import sharp from "sharp";
 import { GEMINI_MODEL } from "@/lib/constants";
+import { currentOwnKey, ownKeyProblem } from "@/lib/ai-own-key";
 import { SAFE_SHARP } from "@/lib/api/limits";
 import { ApiOpError } from "@/lib/server-ops/image";
 
 function client(): GoogleGenerativeAI {
-  const key = process.env.GEMINI_API_KEY;
+  const key = currentOwnKey() ?? process.env.GEMINI_API_KEY;
   if (!key) throw new ApiOpError("AI features are not configured on this server");
   return new GoogleGenerativeAI(key);
 }
@@ -38,9 +39,9 @@ async function toJpegPart(input: Buffer): Promise<{ inlineData: { data: string; 
 }
 
 async function ask(input: Buffer, prompt: string, maxOutputTokens = 512): Promise<string> {
-  // Disable "thinking" (default-on for 2.5 flash): these are short, deterministic
+  // Disable "thinking" (can be on by default): these are short, deterministic
   // tasks, and thinking would eat the output-token budget, truncating answers.
-  const generationConfig = { maxOutputTokens, temperature: 0.4, thinkingConfig: { thinkingBudget: 0 } } as Record<string, unknown>;
+  const generationConfig = { maxOutputTokens, temperature: 0.4, thinkingConfig: { thinkingLevel: "minimal" } } as Record<string, unknown>;
   const model = client().getGenerativeModel({ model: GEMINI_MODEL, generationConfig });
   const part = await toJpegPart(input);
   let text: string;
@@ -49,8 +50,10 @@ async function ask(input: Buffer, prompt: string, maxOutputTokens = 512): Promis
     text = result.response.text();
   } catch (e) {
     // Surface a safe, actionable message; hide provider internals.
+    const mine = currentOwnKey() ? ownKeyProblem(e) : null;
+    if (mine) throw new ApiOpError(mine);
     const m = (e as Error)?.message ?? "";
-    if (/quota|rate|429/i.test(m)) throw new ApiOpError("AI provider is rate limited, please retry shortly");
+    if (/quota|\b429\b|RESOURCE_EXHAUSTED/i.test(m)) throw new ApiOpError("AI provider is rate limited, please retry shortly");
     throw new ApiOpError("AI could not process this image");
   }
   return text.trim();
@@ -122,7 +125,7 @@ export async function extractDocument(input: Buffer): Promise<{ data: Record<str
     maxOutputTokens: 2048,
     temperature: 0.1,
     responseMimeType: "application/json",
-    thinkingConfig: { thinkingBudget: 0 },
+    thinkingConfig: { thinkingLevel: "minimal" },
   } as Record<string, unknown>;
   const model = client().getGenerativeModel({ model: GEMINI_MODEL, generationConfig });
 
@@ -142,8 +145,10 @@ export async function extractDocument(input: Buffer): Promise<{ data: Record<str
     const result = await model.generateContent([prompt, part]);
     text = result.response.text();
   } catch (e) {
+    const mine = currentOwnKey() ? ownKeyProblem(e) : null;
+    if (mine) throw new ApiOpError(mine);
     const m = (e as Error)?.message ?? "";
-    if (/quota|rate|429/i.test(m)) throw new ApiOpError("AI provider is rate limited, please retry shortly");
+    if (/quota|\b429\b|RESOURCE_EXHAUSTED/i.test(m)) throw new ApiOpError("AI provider is rate limited, please retry shortly");
     throw new ApiOpError("AI could not read this document");
   }
   try {

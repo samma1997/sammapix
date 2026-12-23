@@ -2,6 +2,7 @@
 
 // API e MCP (rebrand 2026, tavola "Api · A · Banco"): chiavi, come si usa, regole e costi.
 import React, { useCallback, useEffect, useState } from "react";
+import Link from "next/link";
 import { DashPage } from "@/components/dashboard/shell/DashAside";
 import { BTN_LIME, CARD, EASE, H2, MONO, PageHead, useCopy } from "@/components/dashboard/shell/dash-ui";
 import { APP_URL } from "@/lib/constants";
@@ -22,6 +23,7 @@ export default function DashboardApi({ costs }: { costs: { label: string; ops: s
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [ask, setAsk] = useState<string | null>(null); // chiave da revocare: si chiede conferma sulla riga
+  const [own, setOwn] = useState(false); // esempio con la chiave Google dell'utente
   const [tab, setTab] = useState<"mcp" | "rest">("mcp");
   const [copied, copy] = useCopy();
 
@@ -60,10 +62,17 @@ export default function DashboardApi({ costs }: { costs: { label: string; ops: s
   "mcpServers": {
     "sammapix": {
       "url": "${APP_URL}/api/mcp",
-      "headers": { "Authorization": "Bearer ${k}" }
+      "headers": {
+        "Authorization": "Bearer ${k}"${own ? `,
+        "x-gemini-key": "YOUR_GOOGLE_AI_KEY"` : ""}
+      }
     }
   }
 }`
+    : own ? `curl -X POST ${APP_URL}/api/v1/alt-text \\
+  -H "Authorization: Bearer ${k}" \\
+  -H "x-gemini-key: YOUR_GOOGLE_AI_KEY" \\
+  -F "file=@photo.jpg"`
     : `curl -X POST ${APP_URL}/api/v1/pipeline \\
   -H "Authorization: Bearer ${k}" \\
   -F "file=@photo.jpg" \\
@@ -128,7 +137,11 @@ export default function DashboardApi({ costs }: { costs: { label: string; ops: s
             <button type="button" onClick={() => copy(code, "code")} className="px-4 text-[13px] font-bold text-lime hover:underline">{copied === "code" ? "Copied" : "Copy"}</button>
           </div>
           <pre className="m-0 whitespace-pre-wrap break-all p-5 font-mono text-[13px] leading-[1.6]">{code}</pre>
-          <p className="m-0 px-5 pb-5 text-[13px] text-[#A3A3A3]">{tab === "mcp" ? "Add this to your agent’s MCP config. It finds the tools by itself." : "Resize to 1200 px, then WebP at 80. 2 steps = 2 units."}</p>
+          <label className="mx-5 mb-4 flex cursor-pointer items-start gap-2.5 text-sm">
+            <input type="checkbox" checked={own} onChange={(e) => setOwn(e.target.checked)} className="mt-0.5 h-4 w-4 shrink-0 accent-[#CCFF4D]" />
+            <span><b>Use my own Google AI key</b> <span className="text-[#A3A3A3]">Pro. AI calls then cost 0 credits here, Google bills you. Works where you can set headers, not with one-click sign-in. </span><Link href="/dashboard/credits#own-key" className="font-bold text-lime hover:underline">How it works</Link></span>
+          </label>
+          <p className="m-0 px-5 pb-5 text-[13px] text-[#A3A3A3]">{own && tab === "rest" ? "Alt text for one photo, on your own key." : tab === "mcp" ? "Add this to your agent’s MCP config. It finds the tools by itself." : "Resize to 1200 px, then WebP at 80. 2 steps = 2 units."}</p>
         </div>
       </section>
 

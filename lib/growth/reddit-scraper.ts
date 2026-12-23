@@ -301,7 +301,7 @@ export async function generateRedditDraftComment(
   if (!apiKey) return "";
 
   const genAI = new GoogleGenerativeAI(apiKey);
-  const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash" });
+  const model = genAI.getGenerativeModel({ model: "gemini-3.5-flash-lite" });
 
   const prompt = `You must write a Reddit comment that is INDISTINGUISHABLE from a real human.
 
@@ -346,7 +346,7 @@ export async function generateHNDraftComment(
   if (!apiKey) return "";
 
   const genAI = new GoogleGenerativeAI(apiKey);
-  const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash" });
+  const model = genAI.getGenerativeModel({ model: "gemini-3.5-flash-lite" });
 
   const prompt = `Write a Hacker News comment. You're a developer who's dealt with this topic before.
 
@@ -380,7 +380,7 @@ export async function generateDevToDraftComment(
   if (!apiKey) return "";
 
   const genAI = new GoogleGenerativeAI(apiKey);
-  const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash" });
+  const model = genAI.getGenerativeModel({ model: "gemini-3.5-flash-lite" });
 
   const prompt = `Write a Dev.to comment on this article. You're a developer who found the article useful.
 
@@ -681,7 +681,7 @@ async function generateBlogAwareQueries(): Promise<string[]> {
   if (apiKey) {
     // Use Gemini to generate natural Reddit search queries from each blog title
     const genAI = new GoogleGenerativeAI(apiKey);
-    const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash" });
+    const model = genAI.getGenerativeModel({ model: "gemini-3.5-flash-lite" });
 
     for (const post of latestPosts) {
       if (dynamicQueries.length >= 10) break;

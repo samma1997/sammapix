@@ -1,5 +1,6 @@
 "use client";
 
+import { aiFetch } from "@/lib/own-key-client";
 import React, { useState, useCallback, useRef } from "react";
 import { useSession, signIn } from "next-auth/react";
 import { incrementDownloadCount, markSuccessUpsellShown, shouldShowSuccessUpsell } from "@/lib/success-upsell";
@@ -212,7 +213,7 @@ export default function ExtractDocumentClient() {
 
       const fileBase64 = await fileToBase64(item.file);
 
-      const res = await fetch("/api/ai/extract-document", {
+      const res = await aiFetch("/api/ai/extract-document", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ fileBase64, mimeType, filename: item.file.name }),
