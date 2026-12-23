@@ -24,7 +24,7 @@ const ToolStage = dynamic(() => import("@/components/tool-ui/ToolStage"));
 export const metadata: Metadata = {
   title: "Compress Images Online Free",
   description:
-    "Reduce image size by up to 90% without quality loss. Browser-based JPG, PNG & WebP compressor. No upload to servers, free, unlimited. Try it now.",
+    "Reduce image size by up to 90% without quality loss. Browser-based JPG, PNG & WebP compressor. No upload to servers, free, no signup. Try it now.",
   keywords: [
     "compress image online",
     "image compressor",
@@ -50,7 +50,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Compress Images Online Free",
     description:
-      "Reduce image size by up to 90% without quality loss. Browser-based JPG, PNG & WebP compressor. No upload to servers, free, unlimited. Try it now.",
+      "Reduce image size by up to 90% without quality loss. Browser-based JPG, PNG & WebP compressor. No upload to servers, free, no signup. Try it now.",
     url: `${APP_URL}/tools/compress`,
     siteName: "SammaPix",
     type: "website",
@@ -67,7 +67,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Compress Images Online Free",
     description:
-      "Reduce image size by up to 90% without quality loss. Browser-based JPG, PNG & WebP compressor. No upload to servers, free, unlimited. Try it now.",
+      "Reduce image size by up to 90% without quality loss. Browser-based JPG, PNG & WebP compressor. No upload to servers, free, no signup. Try it now.",
   },
 };
 

@@ -176,7 +176,7 @@ export default function PdfMergeHeroDemo() {
       {/* Caption */}
       <div className="hidden md:flex items-center justify-center gap-1.5 mt-1.5 text-[10px] text-[#737373] dark:text-[#A3A3A3]">
         <FileText className="h-2.5 w-2.5 text-[#DC2626]" strokeWidth={2} />
-        <span>Drag to reorder · No upload · Unlimited files</span>
+        <span>Drag to reorder · No upload · Many files at once</span>
       </div>
 
       <style jsx>{`

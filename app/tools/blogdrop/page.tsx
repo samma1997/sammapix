@@ -195,7 +195,7 @@ export default function BlogDropPage() {
                 name: "Is BlogDrop free?",
                 acceptedAnswer: {
                   "@type": "Answer",
-                  text: "Yes, BlogDrop is free. Since it includes AI Rename, a free account is required. Free users get 10 AI credits per day. Pro users get unlimited credits.",
+                  text: "Yes, BlogDrop is free. Since it includes AI Rename, a free account is required. Free users get 10 AI credits per day. Pro users get 200 per day.",
                 },
               },
               {

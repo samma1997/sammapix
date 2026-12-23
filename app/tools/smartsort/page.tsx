@@ -60,7 +60,7 @@ const howToSteps = [
 ];
 
 const proTip = {
-  text: "Unlimited AI categorization on Pro. Free gets 10/day.",
+  text: "200 AI credits a day on Pro. Free gets 10.",
   linkLabel: "Upgrade to Pro",
   linkHref: "/pricing",
 };
@@ -77,7 +77,7 @@ const faqItems = [
   },
   {
     q: "Do I need an account?",
-    a: "Yes. SmartSort uses AI and requires a free account. Free plan includes 10 AI credits per day. Pro is unlimited.",
+    a: "Yes. SmartSort uses AI and requires a free account. Free plan includes 10 AI credits per day. Pro includes 200 per day.",
   },
   {
     q: "Is my data safe?",
@@ -158,7 +158,7 @@ export default function SmartSortPage() {
                 name: "Is SmartSort free?",
                 acceptedAnswer: {
                   "@type": "Answer",
-                  text: "Yes, SmartSort is free. A free account is required since it uses AI. Free users get 10 AI credits per day. Pro users get unlimited categorization.",
+                  text: "Yes, SmartSort is free. A free account is required since it uses AI. Free users get 10 AI credits per day. Pro users get 200 per day.",
                 },
               },
               {

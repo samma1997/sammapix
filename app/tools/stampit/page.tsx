@@ -88,7 +88,7 @@ export default function StampItPage() {
           kind={toolKind("stampit")}
           name="StampIt"
           title="Watermark Photos."
-          sub={"Add text or logo watermark to your photos with 9 position presets. Use tiled diagonal mode for maximum copyright protection: impossible to crop out. Batch process unlimited photos in your browser. No upload, no signup."}
+          sub={"Add text or logo watermark to your photos with 9 position presets. Use tiled diagonal mode for maximum copyright protection: impossible to crop out. Batch process up to 500 photos on Pro in your browser. No upload, no signup."}
           chips={["9 positions", "Tiled anti-crop", "Text or logo", "Batch ZIP"]}
         />
         <ToolStage kind={toolKind("stampit")} text={stageText("stampit")}>

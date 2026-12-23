@@ -41,7 +41,7 @@ export default function AdBlockBanner() {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center gap-4">
         <Heart className="h-4 w-4 text-grey shrink-0" strokeWidth={1.5} />
         <p className="flex-1 text-sm text-grey">
-          Enjoying SammaPix? Go Pro for unlimited files, AI tools, and zero ads.
+          Enjoying SammaPix? Go Pro for 500 files at once, 200 AI credits a day and zero ads.
         </p>
         <div className="flex items-center gap-2 shrink-0">
           <Link href="/pricing">

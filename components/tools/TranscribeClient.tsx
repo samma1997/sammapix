@@ -370,7 +370,7 @@ export default function TranscribeClient() {
               Sign in to use AI Transcription
             </p>
             <p className="text-xs text-grey mb-3">
-              Free accounts get 10 minutes/day. No credit card required.
+              Free accounts get 10 AI credits a day. One file is one credit. No credit card required.
             </p>
             <button
               onClick={() => signIn(undefined, { callbackUrl: "/tools/transcribe" })}
@@ -648,11 +648,11 @@ export default function TranscribeClient() {
       {/* Limit info */}
       {isLoggedIn && (
         <p className="text-xs text-grey text-center">
-          Free: 10 min/day &middot;{" "}
+          Free: 10 files a day &middot;{" "}
           <a href="/dashboard/upgrade" className="text-ink hover:underline">
             Pro
           </a>{" "}
-          unlocks 60 min/month &middot; 1 credit per extra minute
+          200 files a day &middot; shared with the other AI tools
         </p>
       )}
 

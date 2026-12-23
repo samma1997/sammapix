@@ -889,7 +889,7 @@ export default function WorkflowBuilderClient() {
       {/* ── AI daily limit note ───────────────────────────────────────────── */}
       {hasAiStep && isAuthenticated && (
         <p className="text-[11px] text-grey text-center">
-          AI Rename uses your daily limit ({AI_OPS_FREE_PER_DAY}/day free, unlimited Pro).
+          AI Rename uses your daily limit ({AI_OPS_FREE_PER_DAY}/day free, 200/day Pro).
         </p>
       )}
 
@@ -1011,7 +1011,7 @@ export default function WorkflowBuilderClient() {
           {!isPro && (
             <div className="border-t border-hair pt-3 flex items-center justify-between gap-3 flex-wrap">
               <p className="text-[11px] text-grey">
-                Run unlimited files and unlock all 5 pipeline steps with a Day Pass.
+                Run up to 500 files and unlock all 5 pipeline steps with a Day Pass.
               </p>
               <button
                 type="button"

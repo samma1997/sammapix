@@ -44,7 +44,28 @@ function useGet<T>(url: string): { data: T | null; done: boolean } {
 /** Azioni AI usate oggi. null finché non si sa (o se il server non risponde). */
 export function useAiUsage(): { used: number | null; limit: number } {
   const pro = useIsPro();
-  const { data } = useGet<{ used?: number; limit?: number }>("/api/ai/usage");
+  const first = useGet<{ used?: number; limit?: number }>("/api/ai/usage").data;
+  const [fresh, setFresh] = useState<{ used?: number; limit?: number } | null>(null);
+  // Appena un tool finisce una richiesta AI, il contatore si rilegge da solo.
+  useEffect(() => {
+    if (typeof PerformanceObserver === "undefined") return;
+    let alive = true;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const observer = new PerformanceObserver((list) => {
+      const spent = list.getEntries().some((e) => /\/api\/ai\/(?!usage)/.test(e.name));
+      if (!spent) return;
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        cache.delete("/api/ai/usage");
+        getOnce<{ used?: number; limit?: number }>("/api/ai/usage").then((d) => {
+          if (alive && d) setFresh(d);
+        });
+      }, 400);
+    });
+    observer.observe({ entryTypes: ["resource"] });
+    return () => { alive = false; clearTimeout(timer); observer.disconnect(); };
+  }, []);
+  const data = fresh ?? first;
   const limit = data?.limit ?? (pro ? AI_OPS_PRO_PER_DAY : AI_OPS_FREE_PER_DAY);
   return { used: typeof data?.used === "number" ? Math.min(data.used, limit) : null, limit };
 }

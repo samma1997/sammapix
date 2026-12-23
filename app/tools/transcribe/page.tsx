@@ -238,7 +238,7 @@ Today we are going to cover video transcription.`}
                 name: "Is the transcription free?",
                 acceptedAnswer: {
                   "@type": "Answer",
-                  text: "Yes. Free accounts get 5 minutes of transcription per day after signing in. Pro accounts get 60 minutes per month. Additional usage can be purchased with credits.",
+                  text: "Yes. Free accounts get 10 AI credits per day after signing in, and one file uses one credit. Pro accounts get 200 per day. More credits can be bought.",
                 },
               },
               {
@@ -287,7 +287,7 @@ Today we are going to cover video transcription.`}
             "@type": "SoftwareApplication",
             name: "SammaPix AI Video Transcription",
             description:
-              "Transcribe any video or audio file with AI using Google Gemini. Get a full timestamped transcript and download subtitles in SRT format. Free tier- 5 minutes per day.",
+              "Transcribe any video or audio file with AI using Google Gemini. Get a full timestamped transcript and download subtitles in SRT format. Free: 10 AI credits per day, one per file.",
             url: `${APP_URL}/tools/transcribe`,
             applicationCategory: "MultimediaApplication",
             operatingSystem: "Web Browser",

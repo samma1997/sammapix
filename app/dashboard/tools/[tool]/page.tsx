@@ -365,7 +365,7 @@ const TOOL_DATA: Record<string, ToolData> = {
       { title: "AI analyzes", desc: "Gemini AI generates descriptive filenames." },
       { title: "Download renamed", desc: "Get SEO-ready filenames + alt text." },
     ],
-    proTip: { text: "Unlimited renames on Pro. Free gets 10/day.", linkLabel: "Upgrade to Pro", linkHref: "/dashboard/upgrade" },
+    proTip: { text: "200 AI credits a day on Pro. Free gets 10.", linkLabel: "Upgrade to Pro", linkHref: "/dashboard/upgrade" },
   },
   "alt-text": {
     label: "AI Alt Text",
@@ -505,7 +505,7 @@ const TOOL_DATA: Record<string, ToolData> = {
       { title: "AI transcribes", desc: "Gemini Flash generates text with timestamps." },
       { title: "Export SRT or TXT", desc: "Download subtitles or plain transcription." },
     ],
-    proTip: { text: "Unlimited AI transcriptions on Pro. Free gets 10/day.", linkLabel: "Upgrade to Pro", linkHref: "/dashboard/upgrade" },
+    proTip: { text: "200 AI credits a day on Pro. Free gets 10. One file is one credit.", linkLabel: "Upgrade to Pro", linkHref: "/dashboard/upgrade" },
   },
   // Combo tools
   weblift: {
@@ -532,7 +532,7 @@ const TOOL_DATA: Record<string, ToolData> = {
     label: "Batch Rename",
     tagline: "13 pattern tokens, EXIF dates, find & replace, case conversion.",
     steps: [
-      { title: "Drop your files", desc: "Add unlimited files. EXIF metadata reads automatically for photos." },
+      { title: "Drop your files", desc: "Add as many files as you need. EXIF metadata reads automatically for photos." },
       { title: "Pick mode + pattern", desc: "Pattern (e.g. {exif:date}-trip-{n:3}), Find & Replace (with regex), or Case Convert." },
       { title: "Preview & download", desc: "Sort by date or name, preview every rename, then download single file or ZIP." },
     ],

@@ -538,7 +538,7 @@ export default function ComboClient({ toolName, steps: initialSteps, requiresLog
         {/* AI rename daily limit note */}
         {enabledAiSteps.length > 0 && isAuthenticated && (
           <p className="text-[11px] text-grey text-center">
-            AI features use your daily limit ({AI_OPS_FREE_PER_DAY}/day free, unlimited Pro)
+            AI features use your daily limit ({AI_OPS_FREE_PER_DAY}/day free, 200/day Pro)
           </p>
         )}
 

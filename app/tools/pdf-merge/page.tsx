@@ -88,7 +88,7 @@ export default function PdfMergePage() {
           name="PDF Merge"
           title="Merge PDF."
           sub={"Combine multiple PDF files into one document instantly. Drag to reorder before merging, no page limits, runs entirely in your browser. No upload, no signup."}
-          chips={["Drag to reorder", "Unlimited files", "100% private", "No watermark"]}
+          chips={["Drag to reorder", "Up to 500 files on Pro", "100% private", "No watermark"]}
         />
         <ToolStage kind={toolKind("pdf-merge")} text={stageText("pdf-merge")}>
           <PdfMergeClient />
