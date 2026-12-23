@@ -22,30 +22,16 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
   return (
-    <div className="max-w-3xl mx-auto px-4 sm:px-6 py-12">
-
-      {/* Back link */}
-      <div className="mb-8">
-        <Link
-          href="/"
-          className="text-sm text-[#A3A3A3] dark:text-[#737373] hover:text-[#525252] dark:hover:text-[#A3A3A3] transition-colors"
-        >
-          &larr; Back to SammaPix
-        </Link>
-      </div>
-
-      {/* Page header */}
-      <div className="mb-10 pb-8 border-b border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <h1 className="text-2xl font-semibold text-[#171717] dark:text-[#E5E5E5] tracking-tight mb-2">
-          Terms of Service
+    <div className="mx-auto max-w-[800px] px-4 pb-16 pt-8 text-ink sm:px-6 md:pt-14">
+      <header className="mb-10 border-b-[1.5px] border-ink pb-8">
+        <p className="m-0 font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-grey">Legal · Last updated March 20, 2026</p>
+        <h1 className="m-0 mt-3 font-display text-[40px] font-bold leading-[1.02] tracking-[-0.05em] md:text-[60px]">
+          Terms <span className="bg-lime px-1.5">of Service</span>
         </h1>
-        <p className="text-sm text-[#A3A3A3] dark:text-[#737373]">
-          Last updated: March 20, 2026
-        </p>
-      </div>
+      </header>
 
       {/* Body */}
-      <div className="space-y-10 text-sm text-[#525252] dark:text-[#A3A3A3] leading-relaxed">
+      <div className="blog-art legal space-y-10">
 
         {/* 1. Acceptance */}
         <section>

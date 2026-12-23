@@ -524,3 +524,8 @@
 
 /* 404 Snake: the page is the game, no footer (tavola «404 · C»). */
 body:has(main[data-nf]) footer { display: none; }
+
+/* Legal pages reuse the article body; sections are separated by an ink hairline. */
+.blog-art.legal > section + section { border-top: 1px solid #E5E5E0; padding-top: 2rem; }
+.blog-art.legal h2 { margin-top: 0; }
+.blog-art.legal code, .blog-art.legal .bg-\[\#F5F5F5\] { background: #F6F6F1; font-family: var(--font-mono), ui-monospace, monospace; font-size: 0.85em; }
