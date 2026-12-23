@@ -62,25 +62,25 @@ const FAQ_ITEMS = [
 
 function BalanceDisplay({ balance, loading }: { balance: number | null; loading: boolean }) {
   return (
-    <div className="mb-8 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg p-6 bg-[#FAFAFA] dark:bg-[#1E1E1E]">
+    <div className="mb-8 border border-hair rounded-lg p-6 bg-paper">
       <div className="flex items-center gap-3">
-        <div className="h-10 w-10 rounded-full bg-[#6366F1]/10 dark:bg-[#6366F1]/15 flex items-center justify-center shrink-0">
-          <Coins className="h-5 w-5 text-[#6366F1]" strokeWidth={1.5} />
+        <div className="h-10 w-10 rounded-full bg-lime/50 flex items-center justify-center shrink-0">
+          <Coins className="h-5 w-5 text-ink" strokeWidth={1.5} />
         </div>
         <div>
           {loading ? (
             <div className="flex items-center gap-2">
-              <Loader2 className="h-4 w-4 text-[#A3A3A3] animate-spin" strokeWidth={1.5} />
-              <span className="text-sm text-[#A3A3A3]">Loading balance…</span>
+              <Loader2 className="h-4 w-4 text-grey/70 animate-spin" strokeWidth={1.5} />
+              <span className="text-sm text-grey/70">Loading balance…</span>
             </div>
           ) : balance === null || balance === 0 ? (
-            <p className="text-sm text-[#525252] dark:text-[#A3A3A3]">
+            <p className="text-sm text-grey">
               No credits- buy some below.
             </p>
           ) : (
-            <p className="text-sm text-[#525252] dark:text-[#A3A3A3]">
+            <p className="text-sm text-grey">
               You have{" "}
-              <span className="text-2xl font-bold text-[#171717] dark:text-[#E5E5E5] mx-1">
+              <span className="text-2xl font-bold text-ink mx-1">
                 {balance.toLocaleString()}
               </span>{" "}
               credit{balance !== 1 ? "s" : ""} remaining.
@@ -108,33 +108,33 @@ function PackageCard({
       className={[
         "relative flex flex-col border rounded-lg p-5 transition-shadow",
         pkg.highlighted
-          ? "border-[#6366F1] shadow-[0_0_0_1px_#6366F1] bg-white dark:bg-[#191919]"
-          : "border-[#E5E5E5] dark:border-[#2A2A2A] bg-white dark:bg-[#191919] hover:border-[#A3A3A3] dark:hover:border-[#444]",
+          ? "border-ink shadow-[0_0_0_1px_#0A0A0A] bg-white"
+          : "border-hair bg-white hover:border-ink",
       ].join(" ")}
     >
       {/* Best value badge */}
       {pkg.highlighted && (
         <div className="absolute -top-3 left-1/2 -translate-x-1/2">
-          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-widest bg-[#6366F1] text-white">
+          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-widest bg-ink text-white">
             Best value
           </span>
         </div>
       )}
 
       <div className="mb-4 mt-1">
-        <h3 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-0.5">
+        <h3 className="font-display text-sm font-semibold text-ink mb-0.5">
           {pkg.name}
         </h3>
-        <p className="text-2xl font-bold text-[#171717] dark:text-[#E5E5E5] mt-3">
+        <p className="text-2xl font-bold text-ink mt-3">
           {pkg.credits.toLocaleString()}
-          <span className="text-sm font-normal text-[#737373] dark:text-[#A3A3A3] ml-1">
+          <span className="text-sm font-normal text-grey ml-1">
             credits
           </span>
         </p>
-        <p className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-1">
+        <p className="text-lg font-semibold text-ink mt-1">
           ${pkg.priceUsd}
         </p>
-        <p className="text-xs text-[#737373] dark:text-[#A3A3A3] mt-0.5">
+        <p className="text-xs text-grey mt-0.5">
           {pkg.perCredit} per credit
         </p>
       </div>
@@ -145,8 +145,8 @@ function PackageCard({
         className={[
           "mt-auto flex items-center justify-center gap-1.5 w-full px-4 py-2 rounded-md text-sm font-medium transition-colors",
           pkg.highlighted
-            ? "bg-[#6366F1] hover:bg-[#4F46E5] text-white disabled:opacity-60"
-            : "bg-[#171717] dark:bg-[#E5E5E5] hover:bg-[#262626] dark:hover:bg-white text-white dark:text-[#171717] disabled:opacity-60",
+            ? "bg-ink hover:bg-ink/85 text-white disabled:opacity-60"
+            : "bg-ink hover:bg-ink/85 text-white disabled:opacity-60",
         ].join(" ")}
       >
         {isBuying ? (
@@ -168,20 +168,20 @@ function PackageCard({
 function FaqItem({ q, a }: { q: string; a: string }) {
   const [open, setOpen] = useState(false);
   return (
-    <div className="border-b border-[#E5E5E5] dark:border-[#2A2A2A] last:border-b-0">
+    <div className="border-b border-hair last:border-b-0">
       <button
         onClick={() => setOpen((v) => !v)}
         className="w-full flex items-center justify-between gap-4 py-3 text-left"
       >
-        <span className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5]">{q}</span>
+        <span className="text-sm font-medium text-ink">{q}</span>
         {open ? (
-          <ChevronUp className="h-4 w-4 text-[#A3A3A3] shrink-0" strokeWidth={1.5} />
+          <ChevronUp className="h-4 w-4 text-grey/70 shrink-0" strokeWidth={1.5} />
         ) : (
-          <ChevronDown className="h-4 w-4 text-[#A3A3A3] shrink-0" strokeWidth={1.5} />
+          <ChevronDown className="h-4 w-4 text-grey/70 shrink-0" strokeWidth={1.5} />
         )}
       </button>
       {open && (
-        <p className="pb-3 text-sm text-[#737373] dark:text-[#A3A3A3] leading-relaxed">{a}</p>
+        <p className="pb-3 text-sm text-grey leading-relaxed">{a}</p>
       )}
     </div>
   );
@@ -239,25 +239,25 @@ export default function DashboardCredits({ purchased, canceled }: DashboardCredi
     <div className="max-w-2xl mx-auto px-6 py-8 pb-16">
       {/* Header */}
       <div className="mb-6">
-        <h1 className="text-2xl font-bold text-[#171717] dark:text-[#E5E5E5] tracking-tight mb-1.5">
+        <h1 className="font-display text-2xl font-bold text-ink tracking-tight mb-1.5">
           AI Credits
         </h1>
-        <p className="text-sm text-[#737373] dark:text-[#A3A3A3]">
+        <p className="text-sm text-grey">
           Buy AI credits. Credits never expire.
         </p>
       </div>
 
       {/* Purchase success / cancel banners */}
       {purchased != null && purchased > 0 && (
-        <div className="mb-6 flex items-center gap-3 border border-[#16A34A]/30 bg-[#16A34A]/5 dark:bg-[#16A34A]/10 rounded-lg px-4 py-3">
+        <div className="mb-6 flex items-center gap-3 border border-[#16A34A]/30 bg-[#16A34A]/5 rounded-lg px-4 py-3">
           <span className="text-sm text-[#16A34A] font-medium">
             {purchased.toLocaleString()} credits added to your account.
           </span>
         </div>
       )}
       {canceled && (
-        <div className="mb-6 flex items-center gap-3 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg px-4 py-3 bg-[#FAFAFA] dark:bg-[#1E1E1E]">
-          <span className="text-sm text-[#737373] dark:text-[#A3A3A3]">
+        <div className="mb-6 flex items-center gap-3 border border-hair rounded-lg px-4 py-3 bg-paper">
+          <span className="text-sm text-grey">
             Purchase canceled. No charge was made.
           </span>
         </div>
@@ -268,7 +268,7 @@ export default function DashboardCredits({ purchased, canceled }: DashboardCredi
 
       {/* Package cards */}
       <div className="mb-8">
-        <h2 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-4">
+        <h2 className="font-display text-sm font-semibold text-ink mb-4">
           Choose a package
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -287,8 +287,8 @@ export default function DashboardCredits({ purchased, canceled }: DashboardCredi
       </div>
 
       {/* What uses credits */}
-      <div className="mb-8 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg p-5">
-        <h2 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+      <div className="mb-8 border border-hair rounded-lg p-5">
+        <h2 className="font-display text-sm font-semibold text-ink mb-3">
           What uses credits
         </h2>
         <ul className="space-y-2 mb-3">
@@ -299,24 +299,24 @@ export default function DashboardCredits({ purchased, canceled }: DashboardCredi
             { label: "Workflow step (AI)", cost: "2 credits" },
           ].map(({ label, cost }) => (
             <li key={label} className="flex items-center justify-between">
-              <span className="text-sm text-[#525252] dark:text-[#A3A3A3]">{label}</span>
-              <span className="text-xs font-medium text-[#737373] dark:text-[#525252] bg-[#F5F5F5] dark:bg-[#252525] border border-[#E5E5E5] dark:border-[#2A2A2A] px-2 py-0.5 rounded">
+              <span className="text-sm text-grey">{label}</span>
+              <span className="text-xs font-medium text-grey bg-paper border border-hair px-2 py-0.5 rounded">
                 {cost}
               </span>
             </li>
           ))}
         </ul>
-        <p className="text-xs text-[#737373] dark:text-[#A3A3A3] border-t border-[#E5E5E5] dark:border-[#2A2A2A] pt-3 leading-relaxed">
+        <p className="text-xs text-grey border-t border-hair pt-3 leading-relaxed">
           Pro users get 200 free AI credits/day. Credits are for when you need more.{" "}
-          <Link href="/dashboard/upgrade" className="text-[#6366F1] hover:underline underline-offset-2">
+          <Link href="/dashboard/upgrade" className="text-ink hover:underline underline-offset-2">
             View plans
           </Link>
         </p>
       </div>
 
       {/* FAQ */}
-      <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg px-5">
-        <h2 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] py-4 border-b border-[#E5E5E5] dark:border-[#2A2A2A]">
+      <div className="border border-hair rounded-lg px-5">
+        <h2 className="font-display text-sm font-semibold text-ink py-4 border-b border-hair">
           Frequently asked questions
         </h2>
         <div>

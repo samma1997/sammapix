@@ -395,8 +395,8 @@ export default function DashboardSidebar({
   const linkClasses = (href: string, prefix?: boolean) => [
     "flex items-center gap-2.5 px-2.5 py-1.5 rounded-md text-sm transition-colors duration-150",
     (prefix ? pathname.startsWith(href) : pathname === href)
-      ? "bg-[#F5F5F5] dark:bg-[#2A2A2A] text-[#171717] dark:text-[#E5E5E5] font-medium"
-      : "text-[#525252] dark:text-[#A3A3A3] hover:bg-[#F5F5F5] dark:hover:bg-[#2A2A2A] hover:text-[#171717] dark:hover:text-[#E5E5E5]",
+      ? "bg-paper text-ink font-medium"
+      : "text-grey hover:bg-paper hover:text-ink",
   ].join(" ");
 
   // Render one collapsible tool category (used for both core and "More" groups)
@@ -409,21 +409,21 @@ export default function DashboardSidebar({
       <div key={category.label}>
         <button
           onClick={() => toggleCategory(category.label)}
-          className="flex items-center gap-2 w-full px-2.5 py-1.5 rounded-md text-sm transition-colors duration-150 text-[#525252] dark:text-[#A3A3A3] hover:bg-[#F5F5F5] dark:hover:bg-[#2A2A2A] hover:text-[#171717] dark:hover:text-[#E5E5E5]"
+          className="flex items-center gap-2 w-full px-2.5 py-1.5 rounded-md text-sm transition-colors duration-150 text-grey hover:bg-paper hover:text-ink"
         >
           <span className="shrink-0">{category.icon}</span>
           <span className="flex-1 text-left font-medium">{category.label}</span>
-          <span className="text-[9px] font-medium text-[#A3A3A3] dark:text-[#525252] mr-1">
+          <span className="text-[9px] font-medium text-grey/70 mr-1">
             {tools.length}
           </span>
           {isOpen ? (
-            <ChevronUp className="h-3 w-3 shrink-0 text-[#A3A3A3]" strokeWidth={2} />
+            <ChevronUp className="h-3 w-3 shrink-0 text-grey/70" strokeWidth={2} />
           ) : (
-            <ChevronDown className="h-3 w-3 shrink-0 text-[#A3A3A3]" strokeWidth={2} />
+            <ChevronDown className="h-3 w-3 shrink-0 text-grey/70" strokeWidth={2} />
           )}
         </button>
         {isOpen && (
-          <div className="ml-3 border-l border-[#E5E5E5] dark:border-[#2A2A2A] pl-1 mb-0.5">
+          <div className="ml-3 border-l border-hair pl-1 mb-0.5">
             {tools.map((tool) => (
               <Link
                 key={tool.slug}
@@ -434,7 +434,7 @@ export default function DashboardSidebar({
                 <span className="shrink-0">{tool.icon}</span>
                 {tool.name}
                 {AI_TOOL_SLUGS.has(tool.slug) && (
-                  <span className="ml-auto text-[8px] font-bold uppercase tracking-wider text-[#6366F1] bg-[#6366F1]/10 px-1.5 py-0.5 rounded">AI</span>
+                  <span className="ml-auto text-[8px] font-bold uppercase tracking-wider text-ink bg-lime/50 px-1.5 py-0.5 rounded">AI</span>
                 )}
               </Link>
             ))}
@@ -447,7 +447,7 @@ export default function DashboardSidebar({
   const sidebarContent = (
     <div className="flex flex-col h-full">
       {/* Logo */}
-      <div className="flex items-center justify-between px-4 h-14 border-b border-[#E5E5E5] dark:border-[#2A2A2A] shrink-0">
+      <div className="flex items-center justify-between px-4 h-14 border-b border-hair shrink-0">
         <Link
           href="/dashboard"
           className="flex items-center gap-2 group select-none"
@@ -455,12 +455,12 @@ export default function DashboardSidebar({
           onClick={() => setMobileOpen(false)}
         >
           <img src="/icon-512.png" alt="SammaPix" width={20} height={20} className="rounded-[6px]" />
-          <span className="font-semibold text-[#171717] dark:text-[#E5E5E5] text-sm tracking-tight">
+          <span className="font-semibold text-ink text-sm tracking-tight">
             SammaPix
           </span>
         </Link>
         <button
-          className="md:hidden p-1 text-[#A3A3A3] hover:text-[#525252] rounded"
+          className="md:hidden p-1 text-grey/70 hover:text-grey rounded"
           onClick={() => setMobileOpen(false)}
           aria-label="Close sidebar"
         >
@@ -493,7 +493,7 @@ export default function DashboardSidebar({
 
         {/* Multi-step — always visible, separate section */}
         <div className="pt-3">
-          <p className="px-2.5 mb-1 text-[10px] font-semibold uppercase tracking-widest text-[#A3A3A3] dark:text-[#525252]">
+          <p className="px-2.5 mb-1 text-[10px] font-semibold uppercase tracking-widest text-grey/70">
             Multi-step
           </p>
           {(["node-studio"] as const).map((slug) => {
@@ -516,18 +516,18 @@ export default function DashboardSidebar({
         {/* Search bar */}
         <div className="pt-4 pb-1">
           <div className="relative">
-            <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[#A3A3A3] pointer-events-none" strokeWidth={1.5} />
+            <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-grey/70 pointer-events-none" strokeWidth={1.5} />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search tools..."
-              className="w-full pl-8 pr-8 py-1.5 text-sm bg-[#F5F5F5] dark:bg-[#252525] text-[#171717] dark:text-[#E5E5E5] placeholder-[#A3A3A3] border border-[#E5E5E5] dark:border-[#333] rounded-md focus:outline-none focus:ring-1 focus:ring-[#6366F1]/40"
+              className="w-full pl-8 pr-8 py-1.5 text-sm bg-paper text-ink placeholder-grey/70 border border-hair rounded-md focus:outline-none focus:ring-1 focus:ring-ink"
             />
             {searchQuery && (
               <button
                 onClick={() => setSearchQuery("")}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#A3A3A3] hover:text-[#525252] transition-colors"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-grey/70 hover:text-grey transition-colors"
                 aria-label="Clear search"
               >
                 <X className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -540,7 +540,7 @@ export default function DashboardSidebar({
         {isSearching ? (
           <div className="pt-1">
             {searchResults.length === 0 ? (
-              <p className="px-2.5 py-3 text-xs text-[#A3A3A3]">No tools found.</p>
+              <p className="px-2.5 py-3 text-xs text-grey/70">No tools found.</p>
             ) : (
               searchResults.map((tool) => (
                 <Link
@@ -552,7 +552,7 @@ export default function DashboardSidebar({
                   <span className="shrink-0">{tool.icon}</span>
                   {tool.name}
                   {AI_TOOL_SLUGS.has(tool.slug) && (
-                    <span className="ml-auto text-[8px] font-bold uppercase tracking-wider text-[#6366F1] bg-[#6366F1]/10 px-1.5 py-0.5 rounded">AI</span>
+                    <span className="ml-auto text-[8px] font-bold uppercase tracking-wider text-ink bg-lime/50 px-1.5 py-0.5 rounded">AI</span>
                   )}
                 </Link>
               ))
@@ -563,7 +563,7 @@ export default function DashboardSidebar({
             {/* ── FOR YOU ── (persona-based, MAX 3, only if persona set) */}
             {forYouTools.length > 0 && (
               <div className="pt-3">
-                <p className="px-2.5 mb-1 text-[10px] font-semibold uppercase tracking-widest text-[#A3A3A3] dark:text-[#525252]">
+                <p className="px-2.5 mb-1 text-[10px] font-semibold uppercase tracking-widest text-grey/70">
                   For You
                 </p>
                 {forYouTools.map((tool) => (
@@ -576,7 +576,7 @@ export default function DashboardSidebar({
                     <span className="shrink-0">{tool.icon}</span>
                     {tool.name}
                     {AI_TOOL_SLUGS.has(tool.slug) && (
-                      <span className="ml-auto text-[8px] font-bold uppercase tracking-wider text-[#6366F1] bg-[#6366F1]/10 px-1.5 py-0.5 rounded">AI</span>
+                      <span className="ml-auto text-[8px] font-bold uppercase tracking-wider text-ink bg-lime/50 px-1.5 py-0.5 rounded">AI</span>
                     )}
                   </Link>
                 ))}
@@ -585,7 +585,7 @@ export default function DashboardSidebar({
 
             {/* ── ALL TOOLS — core categories + collapsed "More" group ── */}
             <div className="pt-3">
-              <p className="px-2.5 mb-1 text-[10px] font-semibold uppercase tracking-widest text-[#A3A3A3] dark:text-[#525252]">
+              <p className="px-2.5 mb-1 text-[10px] font-semibold uppercase tracking-widest text-grey/70">
                 All Tools
               </p>
 
@@ -595,7 +595,7 @@ export default function DashboardSidebar({
               {/* More: niche categories, collapsed by default */}
               <button
                 onClick={() => setShowMore((v) => !v)}
-                className="flex items-center gap-2 w-full px-2.5 py-1.5 mt-1 rounded-md text-sm transition-colors duration-150 text-[#A3A3A3] dark:text-[#525252] hover:bg-[#F5F5F5] dark:hover:bg-[#2A2A2A] hover:text-[#171717] dark:hover:text-[#E5E5E5]"
+                className="flex items-center gap-2 w-full px-2.5 py-1.5 mt-1 rounded-md text-sm transition-colors duration-150 text-grey/70 hover:bg-paper hover:text-ink"
               >
                 <span className="flex-1 text-left font-medium">More</span>
                 {showMore ? (
@@ -612,7 +612,7 @@ export default function DashboardSidebar({
       </nav>
 
       {/* Bottom fixed section */}
-      <div className="shrink-0 border-t border-[#E5E5E5] dark:border-[#2A2A2A] px-2 py-2 space-y-0.5">
+      <div className="shrink-0 border-t border-hair px-2 py-2 space-y-0.5">
         {/* Referral badge */}
         <SidebarReferralBadge />
 
@@ -620,7 +620,7 @@ export default function DashboardSidebar({
         {!isPro && (
           <button
             onClick={() => mobileNav("/dashboard/upgrade")}
-            className="flex items-center justify-center gap-2 w-full px-3 py-2 bg-[#6366F1] hover:bg-[#4F46E5] text-white text-sm font-medium rounded-md transition-colors duration-150"
+            className="flex items-center justify-center gap-2 w-full px-3 py-2 bg-ink hover:bg-ink/85 text-white text-sm font-medium rounded-md transition-colors duration-150"
           >
             <Crown className="h-3.5 w-3.5" strokeWidth={1.5} />
             Upgrade to Pro
@@ -649,32 +649,32 @@ export default function DashboardSidebar({
       </div>
 
       {/* User profile section with hover menu */}
-      <div ref={profileRef} className="shrink-0 border-t border-[#E5E5E5] dark:border-[#2A2A2A] relative pb-[max(env(safe-area-inset-bottom,0px),32px)] md:pb-2">
+      <div ref={profileRef} className="shrink-0 border-t border-hair relative pb-[max(env(safe-area-inset-bottom,0px),32px)] md:pb-2">
         <button
           onClick={() => setProfileMenuOpen((v) => !v)}
-          className="w-full px-3 py-3 flex items-center gap-2.5 hover:bg-[#F5F5F5] dark:hover:bg-[#252525] transition-colors duration-150"
+          className="w-full px-3 py-3 flex items-center gap-2.5 hover:bg-paper transition-colors duration-150"
         >
           {userImage ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
               src={userImage}
               alt={userName ?? ""}
-              className="h-7 w-7 rounded-full border border-[#E5E5E5] dark:border-[#2A2A2A] shrink-0"
+              className="h-7 w-7 rounded-full border border-hair shrink-0"
             />
           ) : (
-            <div className="h-7 w-7 rounded-full bg-[#F5F5F5] dark:bg-[#252525] border border-[#E5E5E5] dark:border-[#2A2A2A] flex items-center justify-center shrink-0">
-              <User className="h-3.5 w-3.5 text-[#737373]" strokeWidth={1.5} />
+            <div className="h-7 w-7 rounded-full bg-paper border border-hair flex items-center justify-center shrink-0">
+              <User className="h-3.5 w-3.5 text-grey" strokeWidth={1.5} />
             </div>
           )}
           <div className="flex-1 min-w-0 text-left">
-            <p className="text-xs font-medium text-[#171717] dark:text-[#E5E5E5] truncate">
+            <p className="text-xs font-medium text-ink truncate">
               {userName ?? userEmail ?? "User"}
             </p>
-            <p className="text-[10px] text-[#A3A3A3] truncate">{userEmail ?? ""}</p>
+            <p className="text-[10px] text-grey/70 truncate">{userEmail ?? ""}</p>
           </div>
           <ChevronUp
             className={[
-              "h-3.5 w-3.5 text-[#A3A3A3] shrink-0 transition-transform duration-150",
+              "h-3.5 w-3.5 text-grey/70 shrink-0 transition-transform duration-150",
               profileMenuOpen ? "" : "rotate-180",
             ].join(" ")}
             strokeWidth={1.5}
@@ -683,11 +683,11 @@ export default function DashboardSidebar({
 
         {/* Profile popover menu */}
         {profileMenuOpen && (
-          <div className="absolute bottom-full left-2 right-2 mb-1 bg-white dark:bg-[#1E1E1E] border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg shadow-[0_4px_16px_rgba(0,0,0,0.08)] dark:shadow-[0_4px_16px_rgba(0,0,0,0.3)] py-1 z-50">
+          <div className="absolute bottom-full left-2 right-2 mb-1 bg-white border border-hair rounded-lg shadow-[0_4px_16px_rgba(0,0,0,0.08)] py-1 z-50">
             {userEmail && ADMIN_EMAILS.includes(userEmail) && (
               <button
                 onClick={() => mobileNav("/admin")}
-                className="flex items-center gap-2.5 px-3 py-2 text-sm text-[#10b981] hover:bg-[#F5F5F5] dark:hover:bg-[#252525] transition-colors duration-150 w-full text-left font-medium"
+                className="flex items-center gap-2.5 px-3 py-2 text-sm text-[#10b981] hover:bg-paper transition-colors duration-150 w-full text-left font-medium"
               >
                 <svg className="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5}><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
                 Admin Panel
@@ -695,36 +695,36 @@ export default function DashboardSidebar({
             )}
             <button
               onClick={() => mobileNav("/dashboard/settings")}
-              className="flex items-center gap-2.5 px-3 py-2 text-sm text-[#525252] dark:text-[#A3A3A3] hover:bg-[#F5F5F5] dark:hover:bg-[#252525] hover:text-[#171717] dark:hover:text-[#E5E5E5] transition-colors duration-150 w-full text-left"
+              className="flex items-center gap-2.5 px-3 py-2 text-sm text-grey hover:bg-paper hover:text-ink transition-colors duration-150 w-full text-left"
             >
               <Settings className="h-4 w-4" strokeWidth={1.5} />
               Settings
             </button>
             <button
               onClick={() => mobileNav("/dashboard/upgrade")}
-              className="flex items-center gap-2.5 px-3 py-2 text-sm text-[#525252] dark:text-[#A3A3A3] hover:bg-[#F5F5F5] dark:hover:bg-[#252525] hover:text-[#171717] dark:hover:text-[#E5E5E5] transition-colors duration-150 w-full text-left"
+              className="flex items-center gap-2.5 px-3 py-2 text-sm text-grey hover:bg-paper hover:text-ink transition-colors duration-150 w-full text-left"
             >
               <Crown className="h-4 w-4" strokeWidth={1.5} />
               Upgrade Plan
             </button>
             <button
               onClick={() => mobileNav("/dashboard/gifts")}
-              className="flex items-center gap-2.5 px-3 py-2 text-sm text-[#525252] dark:text-[#A3A3A3] hover:bg-[#F5F5F5] dark:hover:bg-[#252525] hover:text-[#171717] dark:hover:text-[#E5E5E5] transition-colors duration-150 w-full text-left"
+              className="flex items-center gap-2.5 px-3 py-2 text-sm text-grey hover:bg-paper hover:text-ink transition-colors duration-150 w-full text-left"
             >
               <Gift className="h-4 w-4" strokeWidth={1.5} />
               Gift a subscription
             </button>
             <button
               onClick={() => mobileNav("/glossary")}
-              className="flex items-center gap-2.5 px-3 py-2 text-sm text-[#525252] dark:text-[#A3A3A3] hover:bg-[#F5F5F5] dark:hover:bg-[#252525] hover:text-[#171717] dark:hover:text-[#E5E5E5] transition-colors duration-150 w-full text-left"
+              className="flex items-center gap-2.5 px-3 py-2 text-sm text-grey hover:bg-paper hover:text-ink transition-colors duration-150 w-full text-left"
             >
               <HelpCircle className="h-4 w-4" strokeWidth={1.5} />
               Help
             </button>
-            <div className="my-1 border-t border-[#E5E5E5] dark:border-[#2A2A2A]" />
+            <div className="my-1 border-t border-hair" />
             <button
               onClick={() => signOut({ callbackUrl: "/" })}
-              className="flex items-center gap-2.5 px-3 py-2 w-full text-sm text-[#737373] hover:bg-[#F5F5F5] dark:hover:bg-[#252525] hover:text-[#DC2626] transition-colors duration-150"
+              className="flex items-center gap-2.5 px-3 py-2 w-full text-sm text-grey hover:bg-paper hover:text-[#DC2626] transition-colors duration-150"
             >
               <LogOut className="h-4 w-4" strokeWidth={1.5} />
               Sign Out
@@ -738,7 +738,7 @@ export default function DashboardSidebar({
   return (
     <>
       {/* Mobile top bar — logo left, hamburger right */}
-      <div className="md:hidden fixed top-0 left-0 right-0 z-40 h-12 flex items-center justify-between px-3 bg-white dark:bg-[#191919] border-b border-[#E5E5E5] dark:border-[#333]">
+      <div className="md:hidden fixed top-0 left-0 right-0 z-40 h-12 flex items-center justify-between px-3 bg-white border-b border-hair">
         <Link
           href="/dashboard"
           className="flex items-center gap-1.5 select-none"
@@ -746,10 +746,10 @@ export default function DashboardSidebar({
           onClick={() => setMobileOpen(false)}
         >
           <img src="/icon-512.png" alt="SammaPix" width={20} height={20} className="rounded-[6px]" />
-          <span className="font-semibold text-[#171717] dark:text-[#E5E5E5] text-sm tracking-tight">SammaPix</span>
+          <span className="font-semibold text-ink text-sm tracking-tight">SammaPix</span>
         </Link>
         <button
-          className="p-2 rounded-md text-[#525252] dark:text-[#A3A3A3] hover:bg-[#F5F5F5] dark:hover:bg-[#252525] transition-colors"
+          className="p-2 rounded-md text-grey hover:bg-paper transition-colors"
           onClick={() => setMobileOpen(true)}
           aria-label="Open menu"
         >
@@ -771,8 +771,8 @@ export default function DashboardSidebar({
           "fixed md:static inset-y-0 z-50",
           "right-0 md:right-auto md:left-0",
           "w-[240px] shrink-0",
-          "bg-[#FAFAFA] dark:bg-[#1E1E1E]",
-          "border-l md:border-l-0 md:border-r border-[#E5E5E5] dark:border-[#2A2A2A]",
+          "bg-paper",
+          "border-l md:border-l-0 md:border-r border-hair",
           "flex flex-col h-screen",
           "transition-transform duration-200 ease-in-out",
           mobileOpen ? "translate-x-0" : "translate-x-full md:translate-x-0",

@@ -124,16 +124,16 @@ export default function CoffeePopup() {
         @keyframes sx-coffee-out { to { opacity:0; transform: translateY(18px) scale(0.96) } }
       `}</style>
 
-      <div className="relative rounded-2xl border border-[#E5E5E5] dark:border-[#2A2A2A] bg-white dark:bg-[#1B1B1B] shadow-2xl shadow-black/10 overflow-hidden">
+      <div className="relative rounded-2xl border border-hair bg-white shadow-2xl shadow-black/10 overflow-hidden">
         {/* Top accent bar */}
-        <div className="h-1 w-full bg-gradient-to-r from-[#6366F1] via-[#DD2A7B] to-[#F58529]" />
+        <div className="h-1 w-full bg-lime" />
 
         <div className="p-5">
           {/* Close (X) — soft snooze */}
           <button
             onClick={close}
             aria-label="Close"
-            className="absolute top-3 right-3 h-7 w-7 flex items-center justify-center rounded-lg text-[#A3A3A3] hover:text-[#525252] hover:bg-[#F5F5F5] dark:hover:bg-[#262626] transition-colors"
+            className="absolute top-3 right-3 h-7 w-7 flex items-center justify-center rounded-lg text-grey/70 hover:text-grey hover:bg-paper transition-colors"
           >
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
           </button>
@@ -145,17 +145,17 @@ export default function CoffeePopup() {
               alt="Luca Sammarco"
               width={48}
               height={48}
-              className="h-12 w-12 rounded-full object-cover shrink-0 ring-2 ring-[#EEF0FF] dark:ring-[#2A2A2A]"
+              className="h-12 w-12 rounded-full object-cover shrink-0 ring-2 ring-[#EEF0FF]"
             />
             <div>
-              <p className="text-[15px] font-semibold text-[#171717] dark:text-[#E5E5E5] leading-tight">
+              <p className="text-[15px] font-semibold text-ink leading-tight">
                 Hey, I&apos;m Luca 👋
               </p>
-              <p className="text-[12px] text-[#A3A3A3] leading-tight mt-0.5">maker of SammaPix</p>
+              <p className="text-[12px] text-grey/70 leading-tight mt-0.5">maker of SammaPix</p>
             </div>
           </div>
 
-          <p className="text-[13.5px] leading-relaxed text-[#525252] dark:text-[#A3A3A3] mb-4">
+          <p className="text-[13.5px] leading-relaxed text-grey mb-4">
             All 90+ tools are free and run in your browser, nothing uploaded. If SammaPix helps you, pick one, either one makes my day:
           </p>
 
@@ -163,7 +163,7 @@ export default function CoffeePopup() {
           <div className="flex flex-col gap-2.5">
             <button
               onClick={onCoffee}
-              className="group flex items-center gap-3 w-full bg-[#6366F1] hover:bg-[#5457E5] text-white text-sm font-semibold px-4 py-3 rounded-xl transition-colors"
+              className="group flex items-center gap-3 w-full bg-ink hover:bg-[#5457E5] text-white text-sm font-semibold px-4 py-3 rounded-xl transition-colors"
             >
               <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/15 text-lg shrink-0">☕</span>
               <span className="flex-1 text-left leading-tight">Buy me a coffee<br/><span className="text-[11px] font-normal text-white/80">any amount, one time</span></span>
@@ -188,7 +188,7 @@ export default function CoffeePopup() {
           {/* Bottom dismiss — permanent, friendly */}
           <button
             onClick={dontShow}
-            className="mt-3.5 block w-full text-center text-[12px] text-[#A3A3A3] hover:text-[#525252] dark:hover:text-[#C4C4C4] transition-colors"
+            className="mt-3.5 block w-full text-center text-[12px] text-grey/70 hover:text-grey transition-colors"
           >
             Don&apos;t show again, take me to my files
           </button>

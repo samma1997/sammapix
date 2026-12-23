@@ -143,7 +143,7 @@ function CopyButton({
     return (
       <button
         onClick={handleCopy}
-        className={`inline-flex items-center gap-1 text-xs text-[#8B5CF6] hover:text-[#7C3AED] transition-colors ${className ?? ""}`}
+        className={`inline-flex items-center gap-1 text-xs text-ink hover:text-ink transition-colors ${className ?? ""}`}
       >
         {copied ? <Check className="h-3 w-3" strokeWidth={2} /> : <Copy className="h-3 w-3" strokeWidth={1.5} />}
         {copied ? "Copied" : label ?? "Copy"}
@@ -155,7 +155,7 @@ function CopyButton({
     return (
       <button
         onClick={handleCopy}
-        className={`inline-flex items-center gap-2 px-4 py-2 bg-[#8B5CF6] hover:bg-[#7C3AED] text-white text-sm font-medium rounded-lg transition-colors ${className ?? ""}`}
+        className={`inline-flex items-center gap-2 px-4 py-2 bg-ink hover:bg-[#7C3AED] text-white text-sm font-medium rounded-lg transition-colors ${className ?? ""}`}
       >
         {copied ? <Check className="h-4 w-4" strokeWidth={2} /> : <Copy className="h-4 w-4" strokeWidth={1.5} />}
         {copied ? "Copied!" : label ?? "Copy Link"}
@@ -166,7 +166,7 @@ function CopyButton({
   return (
     <button
       onClick={handleCopy}
-      className={`inline-flex items-center gap-1.5 px-3 py-1.5 border border-[#E5E5E5] dark:border-[#333] rounded-lg text-sm text-[#525252] dark:text-[#A3A3A3] hover:bg-[#F5F5F5] dark:hover:bg-[#252525] transition-colors ${className ?? ""}`}
+      className={`inline-flex items-center gap-1.5 px-3 py-1.5 border border-hair rounded-lg text-sm text-grey hover:bg-paper transition-colors ${className ?? ""}`}
     >
       {copied ? <Check className="h-3.5 w-3.5 text-green-500" strokeWidth={2} /> : <Copy className="h-3.5 w-3.5" strokeWidth={1.5} />}
       {copied ? "Copied!" : label ?? "Copy"}
@@ -189,7 +189,7 @@ function ShareButtons({ link }: { link: string }) {
 
       <button
         onClick={() => shareTwitter(link)}
-        className="inline-flex items-center gap-1.5 px-3 py-2 border border-[#E5E5E5] dark:border-[#333] rounded-lg text-sm text-[#525252] dark:text-[#A3A3A3] hover:bg-[#F5F5F5] dark:hover:bg-[#252525] transition-colors"
+        className="inline-flex items-center gap-1.5 px-3 py-2 border border-hair rounded-lg text-sm text-grey hover:bg-paper transition-colors"
         aria-label="Share on Twitter"
       >
         <svg className="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -200,7 +200,7 @@ function ShareButtons({ link }: { link: string }) {
 
       <button
         onClick={() => shareLinkedIn(link)}
-        className="inline-flex items-center gap-1.5 px-3 py-2 border border-[#E5E5E5] dark:border-[#333] rounded-lg text-sm text-[#525252] dark:text-[#A3A3A3] hover:bg-[#F5F5F5] dark:hover:bg-[#252525] transition-colors"
+        className="inline-flex items-center gap-1.5 px-3 py-2 border border-hair rounded-lg text-sm text-grey hover:bg-paper transition-colors"
         aria-label="Share on LinkedIn"
       >
         <svg className="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -211,7 +211,7 @@ function ShareButtons({ link }: { link: string }) {
 
       <button
         onClick={() => shareWhatsApp(link)}
-        className="inline-flex items-center gap-1.5 px-3 py-2 border border-[#E5E5E5] dark:border-[#333] rounded-lg text-sm text-[#525252] dark:text-[#A3A3A3] hover:bg-[#F5F5F5] dark:hover:bg-[#252525] transition-colors"
+        className="inline-flex items-center gap-1.5 px-3 py-2 border border-hair rounded-lg text-sm text-grey hover:bg-paper transition-colors"
         aria-label="Share on WhatsApp"
       >
         <svg className="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -222,7 +222,7 @@ function ShareButtons({ link }: { link: string }) {
 
       <button
         onClick={() => shareEmail(link)}
-        className="inline-flex items-center gap-1.5 px-3 py-2 border border-[#E5E5E5] dark:border-[#333] rounded-lg text-sm text-[#525252] dark:text-[#A3A3A3] hover:bg-[#F5F5F5] dark:hover:bg-[#252525] transition-colors"
+        className="inline-flex items-center gap-1.5 px-3 py-2 border border-hair rounded-lg text-sm text-grey hover:bg-paper transition-colors"
         aria-label="Share via Email"
       >
         <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -235,7 +235,7 @@ function ShareButtons({ link }: { link: string }) {
       {canShare && (
         <button
           onClick={() => shareNative(link)}
-          className="sm:hidden inline-flex items-center gap-1.5 px-3 py-2 border border-[#E5E5E5] dark:border-[#333] rounded-lg text-sm text-[#525252] dark:text-[#A3A3A3] hover:bg-[#F5F5F5] dark:hover:bg-[#252525] transition-colors"
+          className="sm:hidden inline-flex items-center gap-1.5 px-3 py-2 border border-hair rounded-lg text-sm text-grey hover:bg-paper transition-colors"
           aria-label="Share using device share menu"
         >
           <Share2 className="h-4 w-4" strokeWidth={1.5} />
@@ -320,7 +320,7 @@ export default function ReferralPage() {
   if (status === "loading" || loading) {
     return (
       <div className="flex items-center justify-center h-full min-h-[60vh]">
-        <div className="h-5 w-5 rounded-full border-2 border-[#171717] dark:border-[#E5E5E5] border-t-transparent animate-spin" />
+        <div className="h-5 w-5 rounded-full border-2 border-ink border-t-transparent animate-spin" />
       </div>
     );
   }
@@ -335,24 +335,24 @@ export default function ReferralPage() {
 
       {/* ─── A. Hero ─────────────────────────────────────────────────────── */}
       <section className="text-center">
-        <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-[#8B5CF6]/10 dark:bg-[#8B5CF6]/20 mb-5">
-          <Gift className="h-7 w-7 text-[#8B5CF6]" strokeWidth={1.5} />
+        <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-lime/50 mb-5">
+          <Gift className="h-7 w-7 text-ink" strokeWidth={1.5} />
         </div>
-        <h1 className="text-2xl sm:text-3xl font-bold text-[#171717] dark:text-[#E5E5E5] tracking-tight mb-2">
+        <h1 className="font-display text-2xl sm:text-3xl font-bold text-ink tracking-tight mb-2">
           Give 50 credits, get 25 back
         </h1>
-        <p className="text-sm sm:text-base text-[#737373] dark:text-[#A3A3A3] max-w-md mx-auto leading-relaxed mb-8">
+        <p className="text-sm sm:text-base text-grey max-w-md mx-auto leading-relaxed mb-8">
           Share your link with friends. They get 50 free AI credits when they sign up, and you earn 25 bonus credits for each signup.
         </p>
 
         {/* Referral link input */}
         <div className="max-w-lg mx-auto mb-5">
-          <div className="flex items-center gap-2 p-1.5 bg-[#FAFAFA] dark:bg-[#1E1E1E] border border-[#E5E5E5] dark:border-[#333] rounded-xl">
+          <div className="flex items-center gap-2 p-1.5 bg-paper border border-hair rounded-xl">
             <input
               type="text"
               readOnly
               value={referralLink}
-              className="flex-1 min-w-0 px-3 py-2 text-sm text-[#171717] dark:text-[#E5E5E5] bg-transparent border-none outline-none select-all font-mono"
+              className="flex-1 min-w-0 px-3 py-2 text-sm text-ink bg-transparent border-none outline-none select-all font-mono"
               onClick={(e) => (e.target as HTMLInputElement).select()}
               aria-label="Your referral link"
             />
@@ -376,19 +376,19 @@ export default function ReferralPage() {
         </div>
 
         {/* Referral history table */}
-        <div className="mt-6 border border-[#E5E5E5] dark:border-[#333] rounded-xl overflow-hidden">
-          <div className="px-4 py-3 bg-[#FAFAFA] dark:bg-[#1E1E1E] border-b border-[#E5E5E5] dark:border-[#333]">
-            <h3 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5]">Referral history</h3>
+        <div className="mt-6 border border-hair rounded-xl overflow-hidden">
+          <div className="px-4 py-3 bg-paper border-b border-hair">
+            <h3 className="font-display text-sm font-semibold text-ink">Referral history</h3>
           </div>
           {stats.recentReferrals.length > 0 ? (
-            <div className="divide-y divide-[#E5E5E5] dark:divide-[#333]">
+            <div className="divide-y divide-hair">
               {stats.recentReferrals.map((ref) => (
                 <div key={ref.id} className="flex items-center justify-between px-4 py-3">
                   <div className="min-w-0">
-                    <p className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5] truncate">
+                    <p className="text-sm font-medium text-ink truncate">
                       {ref.name ?? ref.email}
                     </p>
-                    <p className="text-xs text-[#A3A3A3]">
+                    <p className="text-xs text-grey/70">
                       {new Date(ref.date).toLocaleDateString("en-US", {
                         month: "short",
                         day: "numeric",
@@ -402,9 +402,9 @@ export default function ReferralPage() {
             </div>
           ) : (
             <div className="px-4 py-10 text-center">
-              <Users className="h-8 w-8 text-[#D4D4D4] dark:text-[#404040] mx-auto mb-3" strokeWidth={1.5} />
-              <p className="text-sm text-[#737373] dark:text-[#737373]">No referrals yet</p>
-              <p className="text-xs text-[#A3A3A3] mt-1">Share your link above to get started</p>
+              <Users className="h-8 w-8 text-[#D4D4D4] mx-auto mb-3" strokeWidth={1.5} />
+              <p className="text-sm text-grey">No referrals yet</p>
+              <p className="text-xs text-grey/70 mt-1">Share your link above to get started</p>
             </div>
           )}
         </div>
@@ -412,7 +412,7 @@ export default function ReferralPage() {
 
       {/* ─── C. How it works ─────────────────────────────────────────────── */}
       <section>
-        <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mb-5">How it works</h2>
+        <h2 className="font-display text-lg font-semibold text-ink mb-5">How it works</h2>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <HowItWorksStep
             step={1}
@@ -434,7 +434,7 @@ export default function ReferralPage() {
 
       {/* ─── D. Milestones ───────────────────────────────────────────────── */}
       <section>
-        <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mb-5">Milestones</h2>
+        <h2 className="font-display text-lg font-semibold text-ink mb-5">Milestones</h2>
         <div className="space-y-3">
           {MILESTONES.map((milestone, idx) => {
             const achieved = totalReferrals >= milestone.count;
@@ -451,36 +451,36 @@ export default function ReferralPage() {
                 key={milestone.count}
                 className={`flex items-center gap-4 p-4 rounded-xl border transition-colors ${
                   achieved
-                    ? "border-[#8B5CF6]/30 bg-[#8B5CF6]/5 dark:bg-[#8B5CF6]/10"
-                    : "border-[#E5E5E5] dark:border-[#333] bg-white dark:bg-[#191919]"
+                    ? "border-ink bg-lime/50"
+                    : "border-hair bg-white"
                 }`}
               >
                 <div
                   className={`flex items-center justify-center w-10 h-10 rounded-xl shrink-0 ${
                     achieved
-                      ? "bg-[#8B5CF6] text-white"
-                      : "bg-[#F5F5F5] dark:bg-[#252525] text-[#A3A3A3]"
+                      ? "bg-ink text-white"
+                      : "bg-paper text-grey/70"
                   }`}
                 >
                   <MilestoneIcon className="h-5 w-5" strokeWidth={1.5} />
                 </div>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between gap-2 mb-1">
-                    <p className={`text-sm font-medium ${achieved ? "text-[#8B5CF6]" : "text-[#171717] dark:text-[#E5E5E5]"}`}>
+                    <p className={`text-sm font-medium ${achieved ? "text-ink" : "text-ink"}`}>
                       {milestone.label}
-                      <span className="text-xs text-[#A3A3A3] font-normal ml-2">
+                      <span className="text-xs text-grey/70 font-normal ml-2">
                         {milestone.count} referral{milestone.count !== 1 ? "s" : ""}
                       </span>
                     </p>
                     {achieved && (
-                      <Check className="h-4 w-4 text-[#8B5CF6] shrink-0" strokeWidth={2} />
+                      <Check className="h-4 w-4 text-ink shrink-0" strokeWidth={2} />
                     )}
                   </div>
-                  <p className="text-xs text-[#737373] dark:text-[#A3A3A3] mb-2">{milestone.reward}</p>
+                  <p className="text-xs text-grey mb-2">{milestone.reward}</p>
                   {!achieved && (
-                    <div className="w-full h-1.5 bg-[#F5F5F5] dark:bg-[#252525] rounded-full overflow-hidden">
+                    <div className="w-full h-1.5 bg-paper rounded-full overflow-hidden">
                       <div
-                        className="h-full bg-[#8B5CF6] rounded-full transition-all duration-500"
+                        className="h-full bg-ink rounded-full transition-all duration-500"
                         style={{ width: `${Math.min(100, progressInSegment)}%` }}
                       />
                     </div>
@@ -498,13 +498,13 @@ export default function ReferralPage() {
           onClick={() => setMessagesOpen(!messagesOpen)}
           className="flex items-center justify-between w-full text-left group"
         >
-          <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5]">
+          <h2 className="font-display text-lg font-semibold text-ink">
             Pre-written share messages
           </h2>
           {messagesOpen ? (
-            <ChevronUp className="h-5 w-5 text-[#A3A3A3] group-hover:text-[#737373] transition-colors" strokeWidth={1.5} />
+            <ChevronUp className="h-5 w-5 text-grey/70 group-hover:text-grey transition-colors" strokeWidth={1.5} />
           ) : (
-            <ChevronDown className="h-5 w-5 text-[#A3A3A3] group-hover:text-[#737373] transition-colors" strokeWidth={1.5} />
+            <ChevronDown className="h-5 w-5 text-grey/70 group-hover:text-grey transition-colors" strokeWidth={1.5} />
           )}
         </button>
 
@@ -547,15 +547,15 @@ function StatCard({
   accent?: boolean;
 }) {
   return (
-    <div className="border border-[#E5E5E5] dark:border-[#333] rounded-xl p-4 bg-white dark:bg-[#191919]">
+    <div className="border border-hair rounded-xl p-4 bg-white">
       <div className="flex items-center gap-2 mb-2">
         <Icon
-          className={`h-4 w-4 ${accent ? "text-[#8B5CF6]" : "text-[#A3A3A3]"}`}
+          className={`h-4 w-4 ${accent ? "text-ink" : "text-grey/70"}`}
           strokeWidth={1.5}
         />
-        <span className="text-xs text-[#737373] dark:text-[#A3A3A3]">{label}</span>
+        <span className="text-xs text-grey">{label}</span>
       </div>
-      <p className={`text-2xl font-bold ${accent ? "text-[#8B5CF6]" : "text-[#171717] dark:text-[#E5E5E5]"}`}>
+      <p className={`text-2xl font-bold ${accent ? "text-ink" : "text-ink"}`}>
         {value}
       </p>
     </div>
@@ -572,21 +572,21 @@ function HowItWorksStep({
   description: string;
 }) {
   return (
-    <div className="border border-[#E5E5E5] dark:border-[#333] rounded-xl p-5 bg-white dark:bg-[#191919]">
-      <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-[#8B5CF6]/10 dark:bg-[#8B5CF6]/20 text-[#8B5CF6] text-sm font-bold mb-3">
+    <div className="border border-hair rounded-xl p-5 bg-white">
+      <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-lime/50 text-ink text-sm font-bold mb-3">
         {step}
       </div>
-      <h3 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-1">{title}</h3>
-      <p className="text-xs text-[#737373] dark:text-[#A3A3A3] leading-relaxed">{description}</p>
+      <h3 className="font-display text-sm font-semibold text-ink mb-1">{title}</h3>
+      <p className="text-xs text-grey leading-relaxed">{description}</p>
     </div>
   );
 }
 
 function StatusBadge({ status }: { status: "signed_up" | "active" | "converted" }) {
   const config = {
-    signed_up: { label: "Signed up", bg: "bg-[#F5F5F5] dark:bg-[#252525]", text: "text-[#737373]" },
-    active: { label: "Active", bg: "bg-blue-50 dark:bg-blue-500/10", text: "text-blue-600 dark:text-blue-400" },
-    converted: { label: "Pro", bg: "bg-[#8B5CF6]/10", text: "text-[#8B5CF6]" },
+    signed_up: { label: "Signed up", bg: "bg-paper", text: "text-grey" },
+    active: { label: "Active", bg: "bg-blue-50", text: "text-blue-600" },
+    converted: { label: "Pro", bg: "bg-lime/50", text: "text-ink" },
   };
   const c = config[status];
   return (
@@ -604,12 +604,12 @@ function ShareMessageCard({
   message: string;
 }) {
   return (
-    <div className="border border-[#E5E5E5] dark:border-[#333] rounded-xl p-4 bg-white dark:bg-[#191919]">
+    <div className="border border-hair rounded-xl p-4 bg-white">
       <div className="flex items-center justify-between mb-2">
-        <p className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5]">{platform}</p>
+        <p className="text-sm font-medium text-ink">{platform}</p>
         <CopyButton text={message} variant="small" />
       </div>
-      <p className="text-xs text-[#737373] dark:text-[#A3A3A3] leading-relaxed whitespace-pre-line">{message}</p>
+      <p className="text-xs text-grey leading-relaxed whitespace-pre-line">{message}</p>
     </div>
   );
 }

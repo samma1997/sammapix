@@ -89,14 +89,14 @@ export default function SmartTrialPrompt() {
     <Dialog.Root open={open} onOpenChange={(v) => { if (!v) dismiss(); }}>
       <Dialog.Portal>
         {/* Overlay */}
-        <Dialog.Overlay className="fixed inset-0 z-50 bg-black/40 dark:bg-black/70 backdrop-blur-[2px] data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0" />
+        <Dialog.Overlay className="fixed inset-0 z-50 bg-black/40 backdrop-blur-[2px] data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0" />
 
         {/* Content */}
         <Dialog.Content
           className={[
             "fixed left-1/2 top-1/2 z-50 w-full max-w-sm -translate-x-1/2 -translate-y-1/2",
-            "rounded-lg border border-[#E5E5E5] dark:border-[#2A2A2A]",
-            "bg-white dark:bg-[#1E1E1E] p-6 shadow-lg",
+            "rounded-lg border border-hair",
+            "bg-white p-6 shadow-lg",
             "data-[state=open]:animate-in data-[state=closed]:animate-out",
             "data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
             "data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95",
@@ -109,22 +109,22 @@ export default function SmartTrialPrompt() {
           {/* Close button */}
           <Dialog.Close asChild>
             <button
-              className="absolute right-4 top-4 rounded-sm opacity-60 ring-offset-white transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-[#6366F1] focus:ring-offset-2 dark:ring-offset-[#1E1E1E]"
+              className="absolute right-4 top-4 rounded-sm opacity-60 ring-offset-white transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ink focus:ring-offset-2"
               aria-label="Close"
             >
-              <X className="h-4 w-4 text-[#737373]" strokeWidth={1.5} />
+              <X className="h-4 w-4 text-grey" strokeWidth={1.5} />
             </button>
           </Dialog.Close>
 
           {/* Headline */}
-          <Dialog.Title className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mb-2 pr-6">
+          <Dialog.Title className="text-base font-semibold text-ink mb-2 pr-6">
             You&apos;re hitting your limits
           </Dialog.Title>
 
           {/* Body */}
           <p
             id="trial-prompt-description"
-            className="text-sm text-[#737373] dark:text-[#A3A3A3] mb-6 leading-relaxed"
+            className="text-sm text-grey mb-6 leading-relaxed"
           >
             You&apos;ve used all your free AI renames {HITS_THRESHOLD} times this week. Pro gives
             you 200/day plus the full AI Workflow pipeline.
@@ -132,13 +132,13 @@ export default function SmartTrialPrompt() {
 
           {/* Primary CTA */}
           <Link href="/pricing" onClick={dismiss}>
-            <button className="w-full inline-flex items-center justify-center px-4 py-2.5 bg-[#171717] dark:bg-white text-white dark:text-[#171717] text-sm font-semibold rounded-md hover:bg-[#262626] dark:hover:bg-[#E5E5E5] transition-colors mb-3">
+            <button className="w-full inline-flex items-center justify-center px-4 py-2.5 bg-ink text-white text-sm font-semibold rounded-md hover:bg-ink/85 transition-colors mb-3">
               Try Pro free
             </button>
           </Link>
 
           {/* Fine print */}
-          <p className="text-center text-[11px] text-[#A3A3A3] dark:text-[#525252] mb-4">
+          <p className="text-center text-[11px] text-grey/70 mb-4">
             7-day free trial &middot; Cancel anytime
           </p>
 
@@ -146,7 +146,7 @@ export default function SmartTrialPrompt() {
           <div className="flex justify-end">
             <button
               onClick={dismiss}
-              className="text-sm text-[#737373] dark:text-[#A3A3A3] hover:text-[#171717] dark:hover:text-[#E5E5E5] transition-colors"
+              className="text-sm text-grey hover:text-ink transition-colors"
             >
               Maybe later
             </button>

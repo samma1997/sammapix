@@ -44,7 +44,7 @@ export default async function DashboardLayout({
   };
 
   return (
-    <div className="flex h-screen overflow-hidden bg-white dark:bg-[#191919]">
+    <div className="flex h-screen overflow-hidden bg-white">
       <DashboardSidebar
         userName={user.name ?? null}
         userEmail={user.email ?? null}

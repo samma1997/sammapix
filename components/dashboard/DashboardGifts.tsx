@@ -33,7 +33,7 @@ interface ReceivedGift {
 
 function SectionLabel({ children }: { children: React.ReactNode }) {
   return (
-    <p className="px-0.5 mb-2 text-[10px] font-semibold uppercase tracking-widest text-[#A3A3A3] dark:text-[#525252]">
+    <p className="px-0.5 mb-2 text-[10px] font-semibold uppercase tracking-widest text-grey/70">
       {children}
     </p>
   );
@@ -50,7 +50,7 @@ function StatusBadge({ status }: { status: SentGift["status"] }) {
   }
   if (status === "paid") {
     return (
-      <span className="inline-flex items-center gap-1 text-xs text-[#525252] dark:text-[#A3A3A3]">
+      <span className="inline-flex items-center gap-1 text-xs text-grey">
         <Clock className="h-3 w-3" strokeWidth={1.5} />
         Paid
       </span>
@@ -91,7 +91,7 @@ function CopyRedeemButton({ code }: { code: string }) {
   return (
     <button
       onClick={handleCopy}
-      className="inline-flex items-center gap-1 text-xs text-[#6366F1] hover:text-[#4F46E5] transition-colors duration-150"
+      className="inline-flex items-center gap-1 text-xs text-ink hover:text-ink transition-colors duration-150"
     >
       {copied ? (
         <>
@@ -110,26 +110,26 @@ function CopyRedeemButton({ code }: { code: string }) {
 
 function SentGiftCard({ gift }: { gift: SentGift }) {
   return (
-    <div className="flex items-start gap-3 px-4 py-3 border-b border-[#E5E5E5] dark:border-[#2A2A2A] last:border-b-0">
-      <div className="h-8 w-8 rounded-full bg-[#F5F5F5] dark:bg-[#252525] flex items-center justify-center shrink-0 mt-0.5">
-        <Gift className="h-4 w-4 text-[#737373]" strokeWidth={1.5} />
+    <div className="flex items-start gap-3 px-4 py-3 border-b border-hair last:border-b-0">
+      <div className="h-8 w-8 rounded-full bg-paper flex items-center justify-center shrink-0 mt-0.5">
+        <Gift className="h-4 w-4 text-grey" strokeWidth={1.5} />
       </div>
       <div className="flex-1 min-w-0">
         <div className="flex items-start justify-between gap-2">
           <div className="min-w-0">
-            <p className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5] truncate">
+            <p className="text-sm font-medium text-ink truncate">
               To: {gift.recipientName}
             </p>
             {gift.recipientEmail && (
-              <p className="text-xs text-[#A3A3A3] truncate">{gift.recipientEmail}</p>
+              <p className="text-xs text-grey/70 truncate">{gift.recipientEmail}</p>
             )}
             {!gift.recipientEmail && (
-              <p className="text-xs text-[#D4D4D4] dark:text-[#404040]">&mdash;</p>
+              <p className="text-xs text-[#D4D4D4]">&mdash;</p>
             )}
           </div>
           <div className="text-right shrink-0">
-            <p className="text-xs font-medium text-[#525252] dark:text-[#A3A3A3]">{gift.plan}</p>
-            <p className="text-[11px] text-[#A3A3A3] dark:text-[#525252]">
+            <p className="text-xs font-medium text-grey">{gift.plan}</p>
+            <p className="text-[11px] text-grey/70">
               {gift.status === "paid" || gift.status === "redeemed" ? "Paid" : "Pending"} &middot; {gift.date}
             </p>
           </div>
@@ -145,25 +145,25 @@ function SentGiftCard({ gift }: { gift: SentGift }) {
 
 function ReceivedGiftCard({ gift }: { gift: ReceivedGift }) {
   return (
-    <div className="flex items-start gap-3 px-4 py-3 border-b border-[#E5E5E5] dark:border-[#2A2A2A] last:border-b-0">
-      <div className="h-8 w-8 rounded-full bg-[#F5F5F5] dark:bg-[#252525] flex items-center justify-center shrink-0 mt-0.5">
-        <Gift className="h-4 w-4 text-[#6366F1]" strokeWidth={1.5} />
+    <div className="flex items-start gap-3 px-4 py-3 border-b border-hair last:border-b-0">
+      <div className="h-8 w-8 rounded-full bg-paper flex items-center justify-center shrink-0 mt-0.5">
+        <Gift className="h-4 w-4 text-ink" strokeWidth={1.5} />
       </div>
       <div className="flex-1 min-w-0">
         <div className="flex items-start justify-between gap-2">
           <div className="min-w-0">
-            <p className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5] truncate">
+            <p className="text-sm font-medium text-ink truncate">
               From: {gift.senderName}
             </p>
             {gift.message && (
-              <p className="text-xs text-[#737373] dark:text-[#A3A3A3] italic truncate">
+              <p className="text-xs text-grey italic truncate">
                 &ldquo;{gift.message}&rdquo;
               </p>
             )}
           </div>
           <div className="text-right shrink-0">
-            <p className="text-xs font-medium text-[#525252] dark:text-[#A3A3A3]">{gift.plan}</p>
-            <p className="text-[11px] text-[#A3A3A3] dark:text-[#525252]">{gift.date}</p>
+            <p className="text-xs font-medium text-grey">{gift.plan}</p>
+            <p className="text-[11px] text-grey/70">{gift.date}</p>
           </div>
         </div>
         {gift.activeUntil && (
@@ -185,11 +185,11 @@ function EmptyState({
 }) {
   return (
     <div className="px-4 py-8 text-center">
-      <p className="text-sm text-[#A3A3A3] dark:text-[#525252]">{message}</p>
+      <p className="text-sm text-grey/70">{message}</p>
       {cta && (
         <Link
           href={cta.href}
-          className="inline-flex items-center gap-1.5 mt-3 text-sm font-medium text-[#171717] dark:text-[#E5E5E5] hover:text-[#6366F1] dark:hover:text-[#6366F1] transition-colors duration-150"
+          className="inline-flex items-center gap-1.5 mt-3 text-sm font-medium text-ink hover:text-ink transition-colors duration-150"
         >
           {cta.label}
           <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -247,28 +247,28 @@ export default function DashboardGifts() {
       {/* Header */}
       <div className="flex items-start justify-between gap-4 mb-8">
         <div>
-          <h1 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5]">
+          <h1 className="font-display text-lg font-semibold text-ink">
             Gift SammaPix Pro
           </h1>
-          <p className="mt-1 text-sm text-[#737373] dark:text-[#A3A3A3]">
+          <p className="mt-1 text-sm text-grey">
             Send a Pro subscription to a friend or colleague.
           </p>
         </div>
         <Link
           href="/dashboard/gift"
-          className="inline-flex items-center gap-1.5 shrink-0 px-4 py-2 bg-[#171717] dark:bg-[#E5E5E5] text-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-[#262626] dark:hover:bg-[#D4D4D4] transition-colors duration-150"
+          className="inline-flex items-center gap-1.5 shrink-0 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink/85 transition-colors duration-150"
         >
           Gift a subscription
           <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
         </Link>
       </div>
 
-      <div className="border-t border-[#E5E5E5] dark:border-[#2A2A2A] mb-8" />
+      <div className="border-t border-hair mb-8" />
 
       {/* Loading state */}
       {loading && (
         <div className="flex items-center justify-center py-16">
-          <Loader2 className="h-5 w-5 text-[#A3A3A3] animate-spin" strokeWidth={1.5} />
+          <Loader2 className="h-5 w-5 text-grey/70 animate-spin" strokeWidth={1.5} />
         </div>
       )}
 
@@ -280,7 +280,7 @@ export default function DashboardGifts() {
             <SectionLabel>
               Gifts Sent{sentGifts.length > 0 ? ` (${sentGifts.length})` : ""}
             </SectionLabel>
-            <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg overflow-hidden bg-white dark:bg-[#1E1E1E]">
+            <div className="border border-hair rounded-lg overflow-hidden bg-white">
               {sentGifts.length === 0 ? (
                 <EmptyState
                   message="You haven't sent any gifts yet."
@@ -297,7 +297,7 @@ export default function DashboardGifts() {
             <SectionLabel>
               Gifts Received{receivedGifts.length > 0 ? ` (${receivedGifts.length})` : ""}
             </SectionLabel>
-            <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg overflow-hidden bg-white dark:bg-[#1E1E1E]">
+            <div className="border border-hair rounded-lg overflow-hidden bg-white">
               {receivedGifts.length === 0 ? (
                 <EmptyState message="No gifts received yet." />
               ) : (

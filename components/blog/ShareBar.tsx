@@ -58,13 +58,13 @@ export default function ShareBar({ url, title }: ShareBarProps) {
   const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(`${title} ${url}`)}`;
 
   const buttonBase =
-    "inline-flex items-center justify-center gap-2 border border-[#E5E5E5] dark:border-[#404040] rounded-[6px] p-2.5 hover:bg-[#F5F5F5] dark:hover:bg-[#262626] transition-colors text-[#525252] dark:text-[#A3A3A3]";
+    "inline-flex items-center justify-center gap-2 border border-hair rounded-[6px] p-2.5 hover:bg-paper transition-colors text-grey";
 
   return (
     <>
       {/* Desktop */}
-      <div className="hidden sm:flex items-center gap-2 border-t border-[#E5E5E5] dark:border-[#404040] pt-6 mt-8">
-        <span className="text-[13px] text-[#737373] mr-2 flex items-center gap-1.5">
+      <div className="hidden sm:flex items-center gap-2 border-t border-hair pt-6 mt-8">
+        <span className="text-[13px] text-grey mr-2 flex items-center gap-1.5">
           <Share2 size={14} strokeWidth={1.5} />
           Share
         </span>
@@ -95,7 +95,7 @@ export default function ShareBar({ url, title }: ShareBarProps) {
       </div>
 
       {/* Mobile fixed bar */}
-      <div className="sm:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/90 dark:bg-[#191919]/90 backdrop-blur-sm border-t border-[#E5E5E5] dark:border-[#404040] px-4 py-2.5 flex justify-center gap-3">
+      <div className="sm:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/90 backdrop-blur-sm border-t border-hair px-4 py-2.5 flex justify-center gap-3">
         <button onClick={handleCopy} className={buttonBase}>
           {copied ? (
             <Check size={16} strokeWidth={1.5} className="text-[#16A34A]" />

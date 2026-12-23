@@ -37,10 +37,10 @@ export default function AdBlockBanner() {
   if (!visible || pathname?.startsWith("/dashboard")) return null;
 
   return (
-    <div className="fixed bottom-0 inset-x-0 z-50 border-t border-gray-200 dark:border-[#2A2A2A] bg-white dark:bg-[#1E1E1E] animate-slide-up">
+    <div className="fixed bottom-0 inset-x-0 z-50 border-t border-gray-200 bg-white animate-slide-up">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center gap-4">
         <Heart className="h-4 w-4 text-gray-400 shrink-0" strokeWidth={1.5} />
-        <p className="flex-1 text-sm text-gray-600 dark:text-[#A3A3A3]">
+        <p className="flex-1 text-sm text-gray-600">
           Enjoying SammaPix? Go Pro for unlimited files, AI tools, and zero ads.
         </p>
         <div className="flex items-center gap-2 shrink-0">
@@ -51,7 +51,7 @@ export default function AdBlockBanner() {
           </Link>
           <button
             onClick={handleDismiss}
-            className="p-1 text-gray-400 dark:text-[#737373] hover:text-gray-700 dark:hover:text-[#A3A3A3] rounded transition-colors"
+            className="p-1 text-gray-400 hover:text-gray-700 rounded transition-colors"
             aria-label="Dismiss"
           >
             <X className="h-4 w-4" strokeWidth={1.5} />

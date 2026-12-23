@@ -78,28 +78,28 @@ export default function PWAInstallPrompt() {
   };
 
   return (
-    <div className="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-4 sm:w-80 z-50 bg-white dark:bg-[#1E1E1E] border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-xl shadow-lg p-4 animate-in fade-in slide-in-from-bottom-4">
+    <div className="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-4 sm:w-80 z-50 bg-white border border-hair rounded-xl shadow-lg p-4 animate-in fade-in slide-in-from-bottom-4">
       <button
         onClick={handleDismiss}
-        className="absolute top-3 right-3 text-[#A3A3A3] hover:text-[#525252] dark:hover:text-[#E5E5E5]"
+        className="absolute top-3 right-3 text-grey/70 hover:text-grey"
         aria-label="Dismiss"
       >
         <X className="h-4 w-4" strokeWidth={1.5} />
       </button>
       <div className="flex items-start gap-3">
-        <div className="flex-shrink-0 w-10 h-10 bg-[#F5F5F5] dark:bg-[#252525] rounded-lg flex items-center justify-center">
-          <Download className="h-5 w-5 text-[#6366F1]" strokeWidth={1.5} />
+        <div className="flex-shrink-0 w-10 h-10 bg-paper rounded-lg flex items-center justify-center">
+          <Download className="h-5 w-5 text-ink" strokeWidth={1.5} />
         </div>
         <div className="flex-1 min-w-0">
-          <p className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-0.5">
+          <p className="text-sm font-semibold text-ink mb-0.5">
             Install SammaPix
           </p>
-          <p className="text-xs text-[#737373] dark:text-[#A3A3A3] mb-3">
+          <p className="text-xs text-grey mb-3">
             Add to your desktop for faster access. Works offline.
           </p>
           <button
             onClick={handleInstall}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#171717] dark:bg-white text-white dark:text-[#171717] text-xs font-medium rounded-md hover:bg-[#262626] dark:hover:bg-[#E5E5E5] transition-colors"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-ink text-white text-xs font-medium rounded-md hover:bg-ink/85 transition-colors"
           >
             <Download className="h-3.5 w-3.5" strokeWidth={1.5} />
             Install app

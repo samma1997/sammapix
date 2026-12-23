@@ -77,13 +77,13 @@ export default function DayPassSuccessModal() {
   return (
     <Dialog.Root open={open} onOpenChange={setOpen}>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-50 bg-black/40 dark:bg-black/70 backdrop-blur-[2px] data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0" />
+        <Dialog.Overlay className="fixed inset-0 z-50 bg-black/40 backdrop-blur-[2px] data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0" />
         <Dialog.Content
           aria-describedby="daypass-success-desc"
           className={[
             "fixed left-1/2 top-1/2 z-50 w-full max-w-sm -translate-x-1/2 -translate-y-1/2",
-            "max-h-[90vh] overflow-y-auto rounded-2xl border border-[#E5E5E5] dark:border-[#2A2A2A]",
-            "bg-white dark:bg-[#1E1E1E] p-7 shadow-2xl text-center",
+            "max-h-[90vh] overflow-y-auto rounded-2xl border border-hair",
+            "bg-white p-7 shadow-2xl text-center",
             "data-[state=open]:animate-in data-[state=closed]:animate-out",
             "data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
             "data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95",
@@ -92,14 +92,14 @@ export default function DayPassSuccessModal() {
           ].join(" ")}
         >
           {/* Icona celebrativa */}
-          <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-[#6366F1] to-[#8B5CF6] shadow-lg shadow-[#6366F1]/30">
-            <Sparkles className="h-7 w-7 text-white" strokeWidth={1.75} />
+          <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-lime">
+            <Sparkles className="h-7 w-7 text-ink" strokeWidth={1.75} />
           </div>
 
-          <Dialog.Title className="text-xl font-semibold text-[#171717] dark:text-[#E5E5E5] tracking-tight">
+          <Dialog.Title className="text-xl font-semibold text-ink tracking-tight">
             {t("Sei Pro per 24 ore! 🎉", "You're Pro for 24 hours! 🎉")}
           </Dialog.Title>
-          <p id="daypass-success-desc" className="mt-1.5 text-sm text-[#737373] dark:text-[#A3A3A3] leading-relaxed">
+          <p id="daypass-success-desc" className="mt-1.5 text-sm text-grey leading-relaxed">
             {t(
               "Pagamento riuscito. Hai sbloccato tutto, qui sotto cosa puoi fare adesso:",
               "Payment successful. Everything's unlocked — here's what you can do now:",
@@ -110,18 +110,18 @@ export default function DayPassSuccessModal() {
           <div className="mt-5 space-y-2.5 text-left">
             {perks.map((p, i) => (
               <div key={i} className="flex items-center gap-3">
-                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#6366F1]/10 dark:bg-[#6366F1]/15">
-                  <p.icon className="h-4 w-4 text-[#6366F1]" strokeWidth={1.75} />
+                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-lime/50">
+                  <p.icon className="h-4 w-4 text-ink" strokeWidth={1.75} />
                 </div>
-                <span className="text-sm text-[#171717] dark:text-[#E5E5E5]">{p.text}</span>
+                <span className="text-sm text-ink">{p.text}</span>
               </div>
             ))}
           </div>
 
           {/* Rassicurazione: pass salvato + scadenza */}
-          <div className="mt-5 flex items-start gap-2 rounded-lg bg-[#FAFAFA] dark:bg-[#252525] px-3 py-2.5 text-left">
-            <Clock className="h-4 w-4 shrink-0 mt-0.5 text-[#737373]" strokeWidth={1.5} />
-            <p className="text-xs text-[#737373] dark:text-[#A3A3A3] leading-relaxed">
+          <div className="mt-5 flex items-start gap-2 rounded-lg bg-paper px-3 py-2.5 text-left">
+            <Clock className="h-4 w-4 shrink-0 mt-0.5 text-grey" strokeWidth={1.5} />
+            <p className="text-xs text-grey leading-relaxed">
               {t(
                 "Il tuo pass è attivo e salvato: continui dove avevi lasciato. Ti avvisiamo prima che scada.",
                 "Your pass is active and saved — pick up right where you left off. We'll remind you before it expires.",
@@ -132,7 +132,7 @@ export default function DayPassSuccessModal() {
           {/* CTA: torna a usare il tool (sei già sulla pagina giusta) */}
           <button
             onClick={() => setOpen(false)}
-            className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#171717] dark:bg-white px-4 py-2.5 text-sm font-medium text-white dark:text-[#171717] transition-colors hover:bg-[#2A2A2A] dark:hover:bg-gray-100"
+            className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-ink px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#2A2A2A]"
           >
             {t("Inizia a usarlo", "Start using it")}
             <ArrowRight className="h-4 w-4" strokeWidth={1.75} />

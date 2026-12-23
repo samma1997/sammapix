@@ -37,13 +37,13 @@ function UsageBar({
   return (
     <div>
       <div className="flex items-center justify-between mb-1.5">
-        <span className="text-xs font-medium text-[#525252] dark:text-[#A3A3A3]">{label}</span>
+        <span className="text-xs font-medium text-grey">{label}</span>
         {unlimited ? (
-          <span className="text-xs text-[#6366F1] font-medium">Unlimited</span>
+          <span className="text-xs text-ink font-medium">Unlimited</span>
         ) : (
           <span
             className={`text-xs font-medium ${
-              isAtLimit ? "text-[#DC2626]" : "text-[#737373] dark:text-[#A3A3A3]"
+              isAtLimit ? "text-[#DC2626]" : "text-grey"
             }`}
           >
             {used}/{max}
@@ -51,10 +51,10 @@ function UsageBar({
         )}
       </div>
       {!unlimited && (
-        <div className="h-1.5 bg-[#F5F5F5] dark:bg-[#2A2A2A] rounded-full overflow-hidden">
+        <div className="h-1.5 bg-paper rounded-full overflow-hidden">
           <div
             className={`h-full rounded-full transition-all duration-300 ${
-              isAtLimit ? "bg-[#DC2626]" : "bg-[#171717] dark:bg-[#E5E5E5]"
+              isAtLimit ? "bg-[#DC2626]" : "bg-ink"
             }`}
             style={{ width: `${pct}%` }}
           />
@@ -163,19 +163,19 @@ export default function DashboardSettings({
       <div className="max-w-2xl mx-auto space-y-5">
         {/* Page header */}
         <div className="mb-6">
-          <h1 className="text-xl font-semibold text-[#171717] dark:text-[#E5E5E5] tracking-tight">
+          <h1 className="font-display text-xl font-semibold text-ink tracking-tight">
             Settings
           </h1>
-          <p className="text-sm text-[#737373] mt-0.5">
+          <p className="text-sm text-grey mt-0.5">
             Manage your profile, subscription and preferences.
           </p>
         </div>
 
         {/* ── Section 1: Profile ─────────────────────────────────── */}
-        <section className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md bg-white dark:bg-[#1E1E1E]">
-          <div className="flex items-center gap-2 px-5 py-3.5 border-b border-[#E5E5E5] dark:border-[#2A2A2A]">
-            <User className="h-4 w-4 text-[#525252]" strokeWidth={1.5} />
-            <h2 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5]">
+        <section className="border border-hair rounded-md bg-white">
+          <div className="flex items-center gap-2 px-5 py-3.5 border-b border-hair">
+            <User className="h-4 w-4 text-grey" strokeWidth={1.5} />
+            <h2 className="font-display text-sm font-semibold text-ink">
               Profile
             </h2>
           </div>
@@ -188,25 +188,25 @@ export default function DashboardSettings({
                 <img
                   src={userImage}
                   alt={userName ?? ""}
-                  className="h-12 w-12 rounded-full border border-[#E5E5E5] dark:border-[#2A2A2A] shrink-0"
+                  className="h-12 w-12 rounded-full border border-hair shrink-0"
                 />
               ) : (
-                <div className="h-12 w-12 rounded-full bg-[#F5F5F5] dark:bg-[#252525] border border-[#E5E5E5] dark:border-[#2A2A2A] flex items-center justify-center shrink-0">
-                  <User className="h-5 w-5 text-[#737373]" strokeWidth={1.5} />
+                <div className="h-12 w-12 rounded-full bg-paper border border-hair flex items-center justify-center shrink-0">
+                  <User className="h-5 w-5 text-grey" strokeWidth={1.5} />
                 </div>
               )}
               <div className="flex-1 min-w-0">
-                <p className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5] truncate">
+                <p className="text-sm font-medium text-ink truncate">
                   {userName ?? " - "}
                 </p>
-                <p className="text-xs text-[#737373] truncate">{userEmail ?? " - "}</p>
+                <p className="text-xs text-grey truncate">{userEmail ?? " - "}</p>
               </div>
               <div
                 className={[
                   "flex items-center gap-1.5 px-2.5 py-1 rounded text-xs font-semibold shrink-0",
                   isPro
-                    ? "bg-[#171717] text-white dark:bg-white dark:text-[#171717]"
-                    : "bg-[#F5F5F5] dark:bg-[#252525] text-[#737373] border border-[#E5E5E5] dark:border-[#2A2A2A]",
+                    ? "bg-ink text-white"
+                    : "bg-paper text-grey border border-hair",
                 ].join(" ")}
               >
                 {isPro && <Crown className="h-3 w-3" />}
@@ -215,7 +215,7 @@ export default function DashboardSettings({
             </div>
 
             {/* Meta rows */}
-            <div className="divide-y divide-[#F5F5F5] dark:divide-[#252525]">
+            <div className="divide-y divide-hair">
               <Row label="Signed in with" value={providerLabel} />
               <Row label="Email" value={userEmail ?? " - "} />
             </div>
@@ -223,10 +223,10 @@ export default function DashboardSettings({
         </section>
 
         {/* ── Section 2: Subscription ────────────────────────────── */}
-        <section className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md bg-white dark:bg-[#1E1E1E]">
-          <div className="flex items-center gap-2 px-5 py-3.5 border-b border-[#E5E5E5] dark:border-[#2A2A2A]">
-            <CreditCard className="h-4 w-4 text-[#525252]" strokeWidth={1.5} />
-            <h2 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5]">
+        <section className="border border-hair rounded-md bg-white">
+          <div className="flex items-center gap-2 px-5 py-3.5 border-b border-hair">
+            <CreditCard className="h-4 w-4 text-grey" strokeWidth={1.5} />
+            <h2 className="font-display text-sm font-semibold text-ink">
               Subscription
             </h2>
           </div>
@@ -234,7 +234,7 @@ export default function DashboardSettings({
           <div className="px-5 py-4 space-y-4">
             {isPro ? (
               <>
-                <div className="divide-y divide-[#F5F5F5] dark:divide-[#252525]">
+                <div className="divide-y divide-hair">
                   <Row label="Current plan" value="Pro" />
                   <Row label="Status" value="Active" />
                   <Row label="Billing" value="Managed via Stripe" />
@@ -247,23 +247,23 @@ export default function DashboardSettings({
                 <button
                   onClick={handleOpenPortal}
                   disabled={portalLoading}
-                  className="inline-flex items-center gap-2 px-4 py-2 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md text-sm font-medium text-[#525252] dark:text-[#A3A3A3] bg-white dark:bg-[#1E1E1E] hover:bg-[#F5F5F5] dark:hover:bg-[#252525] transition-colors disabled:opacity-60"
+                  className="inline-flex items-center gap-2 px-4 py-2 border border-hair rounded-md text-sm font-medium text-grey bg-white hover:bg-paper transition-colors disabled:opacity-60"
                 >
                   {portalLoading ? (
-                    <div className="h-4 w-4 rounded-full border-2 border-[#525252] border-t-transparent animate-spin" />
+                    <div className="h-4 w-4 rounded-full border-2 border-ink border-t-transparent animate-spin" />
                   ) : (
                     <CreditCard className="h-4 w-4" strokeWidth={1.5} />
                   )}
                   Manage subscription
                 </button>
 
-                <p className="text-[11px] text-[#A3A3A3]">
+                <p className="text-[11px] text-grey/70">
                   Cancel anytime- you keep Pro access until the end of the billing period.
                 </p>
               </>
             ) : (
               <>
-                <div className="divide-y divide-[#F5F5F5] dark:divide-[#252525]">
+                <div className="divide-y divide-hair">
                   <Row label="Current plan" value="Free" />
                   <Row label="AI Renames" value="10 / day" />
                   <Row label="Batch limit" value="20 files" />
@@ -271,7 +271,7 @@ export default function DashboardSettings({
 
                 <Link
                   href="/dashboard/upgrade"
-                  className="inline-flex items-center gap-2 px-4 py-2 bg-[#171717] dark:bg-white text-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-[#262626] dark:hover:bg-[#E5E5E5] transition-colors"
+                  className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink/85 transition-colors"
                 >
                   <Crown className="h-4 w-4" strokeWidth={1.5} />
                   Upgrade to Pro- $9/mo
@@ -283,10 +283,10 @@ export default function DashboardSettings({
         </section>
 
         {/* ── Section 3: Usage ───────────────────────────────────── */}
-        <section className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md bg-white dark:bg-[#1E1E1E]">
-          <div className="flex items-center gap-2 px-5 py-3.5 border-b border-[#E5E5E5] dark:border-[#2A2A2A]">
-            <BarChart2 className="h-4 w-4 text-[#525252]" strokeWidth={1.5} />
-            <h2 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5]">
+        <section className="border border-hair rounded-md bg-white">
+          <div className="flex items-center gap-2 px-5 py-3.5 border-b border-hair">
+            <BarChart2 className="h-4 w-4 text-grey" strokeWidth={1.5} />
+            <h2 className="font-display text-sm font-semibold text-ink">
               Usage today
             </h2>
           </div>
@@ -294,33 +294,33 @@ export default function DashboardSettings({
           <div className="px-5 py-4 space-y-4">
             {aiUsage === null ? (
               <div className="flex items-center gap-2">
-                <div className="h-4 w-4 rounded-full border-2 border-[#525252] border-t-transparent animate-spin" />
-                <span className="text-xs text-[#A3A3A3]">Loading usage...</span>
+                <div className="h-4 w-4 rounded-full border-2 border-ink border-t-transparent animate-spin" />
+                <span className="text-xs text-grey/70">Loading usage...</span>
               </div>
             ) : (
               <UsageBar label="AI Usage" used={aiUsage.used} max={aiUsage.limit} unlimited={isPro} />
             )}
 
             {/* Credit balance row */}
-            <div className="pt-1 border-t border-[#F5F5F5] dark:border-[#252525]">
+            <div className="pt-1 border-t border-hair">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-1.5">
-                  <Coins className="h-3.5 w-3.5 text-[#A3A3A3]" strokeWidth={1.5} />
-                  <span className="text-xs font-medium text-[#525252] dark:text-[#A3A3A3]">Credits</span>
+                  <Coins className="h-3.5 w-3.5 text-grey/70" strokeWidth={1.5} />
+                  <span className="text-xs font-medium text-grey">Credits</span>
                 </div>
                 {creditBalance === null ? (
-                  <span className="text-xs text-[#A3A3A3]">…</span>
+                  <span className="text-xs text-grey/70">…</span>
                 ) : creditBalance === 0 ? (
                   <Link
                     href="/dashboard/credits"
-                    className="text-xs text-[#6366F1] hover:underline underline-offset-2"
+                    className="text-xs text-ink hover:underline underline-offset-2"
                   >
                     Buy credits
                   </Link>
                 ) : (
                   <Link
                     href="/dashboard/credits"
-                    className="text-xs font-medium text-[#525252] dark:text-[#A3A3A3] hover:text-[#6366F1] transition-colors"
+                    className="text-xs font-medium text-grey hover:text-ink transition-colors"
                   >
                     {creditBalance.toLocaleString()} remaining
                   </Link>
@@ -331,10 +331,10 @@ export default function DashboardSettings({
         </section>
 
         {/* ── Section 5: Persona / Preferences ──────────────────── */}
-        <section className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md bg-white dark:bg-[#1E1E1E]">
-          <div className="flex items-center gap-2 px-5 py-3.5 border-b border-[#E5E5E5] dark:border-[#2A2A2A]">
-            <Palette className="h-4 w-4 text-[#525252]" strokeWidth={1.5} />
-            <h2 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5]">
+        <section className="border border-hair rounded-md bg-white">
+          <div className="flex items-center gap-2 px-5 py-3.5 border-b border-hair">
+            <Palette className="h-4 w-4 text-grey" strokeWidth={1.5} />
+            <h2 className="font-display text-sm font-semibold text-ink">
               Preferences
             </h2>
           </div>
@@ -343,10 +343,10 @@ export default function DashboardSettings({
             {/* Role */}
             <div>
               <div className="flex items-center justify-between mb-2">
-                <span className="text-xs text-[#737373]">Role</span>
+                <span className="text-xs text-grey">Role</span>
                 <button
                   onClick={handleClearPersona}
-                  className="text-xs text-[#6366F1] hover:underline"
+                  className="text-xs text-ink hover:underline"
                 >
                   {showPersonaSelect ? "Cancel" : "Change"}
                 </button>
@@ -359,8 +359,8 @@ export default function DashboardSettings({
                       onClick={() => handleSelectPersona(key)}
                       className={`px-3 py-2 text-xs font-medium rounded-md border transition-colors text-left ${
                         persona === key
-                          ? "border-[#6366F1] bg-[#6366F1]/5 text-[#6366F1]"
-                          : "border-[#E5E5E5] dark:border-[#2A2A2A] text-[#525252] dark:text-[#A3A3A3] hover:bg-[#F5F5F5] dark:hover:bg-[#252525]"
+                          ? "border-ink bg-lime/50 text-ink"
+                          : "border-hair text-grey hover:bg-paper"
                       }`}
                     >
                       {label}
@@ -368,7 +368,7 @@ export default function DashboardSettings({
                   ))}
                 </div>
               ) : (
-                <p className="text-xs text-[#171717] dark:text-[#E5E5E5]">
+                <p className="text-xs text-ink">
                   {personaLabel ?? "Not set"}
                 </p>
               )}
@@ -378,10 +378,10 @@ export default function DashboardSettings({
         </section>
 
         {/* ── Section 4: Data & Privacy ──────────────────────────── */}
-        <section className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md bg-white dark:bg-[#1E1E1E]">
-          <div className="flex items-center gap-2 px-5 py-3.5 border-b border-[#E5E5E5] dark:border-[#2A2A2A]">
-            <Shield className="h-4 w-4 text-[#525252]" strokeWidth={1.5} />
-            <h2 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5]">
+        <section className="border border-hair rounded-md bg-white">
+          <div className="flex items-center gap-2 px-5 py-3.5 border-b border-hair">
+            <Shield className="h-4 w-4 text-grey" strokeWidth={1.5} />
+            <h2 className="font-display text-sm font-semibold text-ink">
               Data &amp; Privacy
             </h2>
           </div>
@@ -396,12 +396,12 @@ export default function DashboardSettings({
               text="AI Rename sends thumbnails to Google Gemini for analysis. No images are stored."
             />
 
-            <div className="pt-2 border-t border-[#F5F5F5] dark:border-[#252525]">
-              <p className="text-xs text-[#737373]">
+            <div className="pt-2 border-t border-hair">
+              <p className="text-xs text-grey">
                 To delete your account, contact{" "}
                 <a
                   href="mailto:support@sammapix.com"
-                  className="text-[#525252] dark:text-[#A3A3A3] underline underline-offset-2 hover:text-[#171717] dark:hover:text-[#E5E5E5] transition-colors"
+                  className="text-grey underline underline-offset-2 hover:text-ink transition-colors"
                 >
                   support@sammapix.com
                 </a>
@@ -411,11 +411,11 @@ export default function DashboardSettings({
         </section>
 
         {/* ── Section 6: Sign Out ────────────────────────────────── */}
-        <section className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md bg-white dark:bg-[#1E1E1E]">
+        <section className="border border-hair rounded-md bg-white">
           <div className="px-5 py-4">
             <button
               onClick={() => signOut({ callbackUrl: "/" })}
-              className="flex items-center gap-2 text-sm text-[#737373] hover:text-[#DC2626] transition-colors"
+              className="flex items-center gap-2 text-sm text-grey hover:text-[#DC2626] transition-colors"
             >
               <LogOut className="h-4 w-4" strokeWidth={1.5} />
               Sign out
@@ -432,8 +432,8 @@ export default function DashboardSettings({
 function Row({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex items-center justify-between py-2.5 gap-4">
-      <span className="text-xs text-[#737373] shrink-0">{label}</span>
-      <span className="text-xs text-[#171717] dark:text-[#E5E5E5] text-right truncate">
+      <span className="text-xs text-grey shrink-0">{label}</span>
+      <span className="text-xs text-ink text-right truncate">
         {value}
       </span>
     </div>
@@ -443,14 +443,14 @@ function Row({ label, value }: { label: string; value: string }) {
 function PrivacyItem({ icon, text }: { icon: "lock" | "ai"; text: string }) {
   return (
     <div className="flex items-start gap-2.5">
-      <div className="h-5 w-5 rounded bg-[#F5F5F5] dark:bg-[#252525] border border-[#E5E5E5] dark:border-[#2A2A2A] flex items-center justify-center shrink-0 mt-0.5">
+      <div className="h-5 w-5 rounded bg-paper border border-hair flex items-center justify-center shrink-0 mt-0.5">
         {icon === "lock" ? (
           <svg
             width="10"
             height="10"
             viewBox="0 0 12 12"
             fill="none"
-            className="text-[#525252]"
+            className="text-grey"
           >
             <rect
               x="2"
@@ -473,7 +473,7 @@ function PrivacyItem({ icon, text }: { icon: "lock" | "ai"; text: string }) {
             height="10"
             viewBox="0 0 12 12"
             fill="none"
-            className="text-[#525252]"
+            className="text-grey"
           >
             <circle cx="6" cy="6" r="4.5" stroke="currentColor" strokeWidth="1.2" />
             <path
@@ -485,7 +485,7 @@ function PrivacyItem({ icon, text }: { icon: "lock" | "ai"; text: string }) {
           </svg>
         )}
       </div>
-      <p className="text-xs text-[#737373] leading-relaxed">{text}</p>
+      <p className="text-xs text-grey leading-relaxed">{text}</p>
     </div>
   );
 }

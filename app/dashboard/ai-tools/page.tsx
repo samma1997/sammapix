@@ -160,28 +160,28 @@ const SINGLE_TOOLS: AiTool[] = [
     name: "AI Rename",
     slug: "ai-rename",
     description: "SEO-optimized filenames with AI.",
-    accent: "#8B5CF6",
+    accent: "#0A0A0A",
     Icon: IconAIRename,
   },
   {
     name: "AI Alt Text",
     slug: "alt-text",
     description: "Accessibility alt text with AI.",
-    accent: "#8B5CF6",
+    accent: "#0A0A0A",
     Icon: IconAltText,
   },
   {
     name: "Transcribe",
     slug: "transcribe",
     description: "AI transcription with timestamps.",
-    accent: "#0891B2",
+    accent: "#0A0A0A",
     Icon: IconTranscribe,
   },
   {
     name: "AI Photo Sort",
     slug: "smartsort",
     description: "AI sorts images into categories.",
-    accent: "#22C55E",
+    accent: "#0A0A0A",
     Icon: IconSmartSort,
   },
 ];
@@ -191,14 +191,14 @@ const MULTI_TOOLS: AiTool[] = [
     name: "Web Optimize",
     slug: "weblift",
     description: "Compress + WebP + AI rename in one click.",
-    accent: "#3B82F6",
+    accent: "#0A0A0A",
     Icon: IconWebLift,
   },
   {
     name: "Blog Ready",
     slug: "blogdrop",
     description: "Blog-ready images in one drop.",
-    accent: "#8B5CF6",
+    accent: "#0A0A0A",
     Icon: IconBlogDrop,
   },
 ];
@@ -210,7 +210,7 @@ function ToolGridCard({ tool }: { tool: AiTool }) {
   return (
     <Link
       href={`/dashboard/tools/${tool.slug}`}
-      className="group border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg p-4 bg-white dark:bg-[#1E1E1E] hover:border-[#A3A3A3] dark:hover:border-[#404040] hover:shadow-sm transition-all"
+      className="group border border-hair rounded-lg p-4 bg-white hover:border-ink hover:shadow-sm transition-all"
     >
       <div className="flex items-start gap-3">
         <div
@@ -223,12 +223,12 @@ function ToolGridCard({ tool }: { tool: AiTool }) {
           <IconComp accent={tool.accent} />
         </div>
         <div className="flex-1 min-w-0">
-          <span className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5]">
+          <span className="text-sm font-semibold text-ink">
             {tool.name}
           </span>
-          <p className="text-xs text-[#737373] mt-0.5">{tool.description}</p>
+          <p className="text-xs text-grey mt-0.5">{tool.description}</p>
         </div>
-        <ArrowRight className="h-4 w-4 text-[#D4D4D4] group-hover:text-[#737373] transition-colors shrink-0 mt-1" strokeWidth={1.5} />
+        <ArrowRight className="h-4 w-4 text-[#D4D4D4] group-hover:text-grey transition-colors shrink-0 mt-1" strokeWidth={1.5} />
       </div>
     </Link>
   );
@@ -241,18 +241,18 @@ export default function AiToolsPage() {
     <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-8">
       {/* Header */}
       <div>
-        <h1 className="text-2xl font-semibold text-[#171717] dark:text-[#E5E5E5] tracking-tight flex items-center gap-2">
-          <Sparkles className="h-5 w-5 text-[#8B5CF6]" strokeWidth={1.5} />
+        <h1 className="font-display text-2xl font-semibold text-ink tracking-tight flex items-center gap-2">
+          <Sparkles className="h-5 w-5 text-ink" strokeWidth={1.5} />
           AI Tools
         </h1>
-        <p className="text-sm text-[#737373] mt-1">
+        <p className="text-sm text-grey mt-1">
           Powered by Google Gemini. Free: 10 AI uses/day &middot; Multi-step: 2 free batches/day.
         </p>
       </div>
 
       {/* Single AI Tools */}
       <div className="space-y-3">
-        <h2 className="text-xs font-medium uppercase tracking-widest text-[#A3A3A3] dark:text-[#525252]">
+        <h2 className="font-display text-xs font-medium uppercase tracking-widest text-grey/70">
           AI Tools
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
@@ -265,15 +265,15 @@ export default function AiToolsPage() {
       {/* Multi-step AI Tools */}
       <div className="space-y-3">
         <div className="flex items-center gap-2">
-          <h2 className="text-xs font-medium uppercase tracking-widest text-[#A3A3A3] dark:text-[#525252]">
+          <h2 className="font-display text-xs font-medium uppercase tracking-widest text-grey/70">
             Multi-step AI Tools
           </h2>
-          <span className="text-[9px] font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded bg-[#525252]/10 dark:bg-[#737373]/20 text-[#525252] dark:text-[#A3A3A3] border border-[#525252]/20 dark:border-[#737373]/30">
+          <span className="text-[9px] font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded bg-[#525252]/10 text-grey border border-ink/20">
             <Layers className="inline h-2.5 w-2.5 mr-0.5 -mt-px" strokeWidth={1.5} />
             MULTI
           </span>
         </div>
-        <p className="text-xs text-[#A3A3A3] dark:text-[#525252] -mt-1">
+        <p className="text-xs text-grey/70 -mt-1">
           Chain multiple operations in a single batch.
         </p>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">

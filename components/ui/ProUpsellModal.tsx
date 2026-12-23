@@ -393,13 +393,13 @@ export default function ProUpsellModal({
 
   // Shared button styles
   const btnPrimary =
-    "w-full inline-flex items-center justify-center gap-2 px-4 py-3 bg-[#6366F1] text-white text-sm font-semibold rounded-md hover:bg-[#4F46E5] transition-colors mb-1 focus:outline-none focus:ring-2 focus:ring-[#6366F1] focus:ring-offset-2 dark:focus:ring-offset-[#1E1E1E] disabled:opacity-60";
+    "w-full inline-flex items-center justify-center gap-2 px-4 py-3 bg-ink text-white text-sm font-semibold rounded-md hover:bg-ink/85 transition-colors mb-1 focus:outline-none focus:ring-2 focus:ring-ink focus:ring-offset-2 disabled:opacity-60";
   const btnDark =
-    "w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-[#171717] dark:bg-white text-white dark:text-[#171717] text-sm font-semibold rounded-md hover:bg-[#262626] dark:hover:bg-[#E5E5E5] transition-colors mb-2 disabled:opacity-60";
+    "w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-ink text-white text-sm font-semibold rounded-md hover:bg-ink/85 transition-colors mb-2 disabled:opacity-60";
   const btnSubtle =
-    "w-full inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs font-medium text-[#525252] dark:text-[#A3A3A3] border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md hover:border-[#A3A3A3] hover:text-[#171717] dark:hover:text-[#E5E5E5] bg-white dark:bg-[#1E1E1E] transition-colors mb-2 disabled:opacity-60";
+    "w-full inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs font-medium text-grey border border-hair rounded-md hover:border-ink hover:text-ink bg-white transition-colors mb-2 disabled:opacity-60";
   const btnLink =
-    "w-full inline-flex items-center justify-center gap-1 px-4 py-1.5 text-[11px] font-medium text-[#6366F1] hover:text-[#4F46E5] transition-colors mb-2 disabled:opacity-60";
+    "w-full inline-flex items-center justify-center gap-1 px-4 py-1.5 text-[11px] font-medium text-ink hover:text-ink transition-colors mb-2 disabled:opacity-60";
 
   // Reusable CTA snippets
   const proTrialLabel = loading
@@ -424,15 +424,15 @@ export default function ProUpsellModal({
     <Dialog.Root open={open} onOpenChange={(v) => { if (!v) onClose(); }}>
       <Dialog.Portal>
         {/* Overlay */}
-        <Dialog.Overlay className="fixed inset-0 z-50 bg-black/40 dark:bg-black/70 backdrop-blur-[2px] data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0" />
+        <Dialog.Overlay className="fixed inset-0 z-50 bg-black/40 backdrop-blur-[2px] data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0" />
 
         {/* Content */}
         <Dialog.Content
           className={[
             "fixed left-1/2 top-1/2 z-50 w-full max-w-sm -translate-x-1/2 -translate-y-1/2",
             "max-h-[90vh] overflow-y-auto",
-            "rounded-lg border border-[#E5E5E5] dark:border-[#2A2A2A]",
-            "bg-white dark:bg-[#1E1E1E] p-6 shadow-lg",
+            "rounded-lg border border-hair",
+            "bg-white p-6 shadow-lg",
             "data-[state=open]:animate-in data-[state=closed]:animate-out",
             "data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
             "data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95",
@@ -445,20 +445,20 @@ export default function ProUpsellModal({
           {/* Close button */}
           <Dialog.Close asChild>
             <button
-              className="absolute right-4 top-4 rounded-sm opacity-60 ring-offset-white transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-[#6366F1] focus:ring-offset-2 dark:ring-offset-[#1E1E1E]"
+              className="absolute right-4 top-4 rounded-sm opacity-60 ring-offset-white transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ink focus:ring-offset-2"
               aria-label="Close"
             >
-              <X className="h-4 w-4 text-[#737373]" strokeWidth={1.5} />
+              <X className="h-4 w-4 text-grey" strokeWidth={1.5} />
             </button>
           </Dialog.Close>
 
           {/* Icon */}
-          <div className="w-12 h-12 rounded-full bg-[#6366F1]/10 dark:bg-[#6366F1]/20 flex items-center justify-center mx-auto mb-4">
-            <Zap className="h-6 w-6 text-[#6366F1]" strokeWidth={1.5} />
+          <div className="w-12 h-12 rounded-full bg-lime/50 flex items-center justify-center mx-auto mb-4">
+            <Zap className="h-6 w-6 text-ink" strokeWidth={1.5} />
           </div>
 
           {/* Headline — re-sell a caldo se il Day Pass è già stato usato ed è scaduto */}
-          <Dialog.Title className="text-center text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mb-2">
+          <Dialog.Title className="text-center text-base font-semibold text-ink mb-2">
             {hadPass && trigger !== "success"
               ? (isIt ? "Le tue 24h di Pro sono finite" : "Your 24h of Pro has ended")
               : getHeadline(trigger, isIt)}
@@ -467,7 +467,7 @@ export default function ProUpsellModal({
           {/* Subtext */}
           <p
             id="upsell-description"
-            className="text-center text-sm text-[#737373] dark:text-[#A3A3A3] mb-5 leading-relaxed"
+            className="text-center text-sm text-grey mb-5 leading-relaxed"
           >
             {hadPass && trigger !== "success"
               ? (isIt
@@ -480,18 +480,18 @@ export default function ProUpsellModal({
           <ul className="space-y-2 mb-4">
             {featureList.map((feature) => (
               <li key={feature} className="flex items-center gap-2.5">
-                <span className="flex-shrink-0 h-4 w-4 rounded-full bg-[#6366F1]/10 dark:bg-[#6366F1]/20 flex items-center justify-center">
-                  <Check className="h-2.5 w-2.5 text-[#6366F1]" strokeWidth={2.5} />
+                <span className="flex-shrink-0 h-4 w-4 rounded-full bg-lime/50 flex items-center justify-center">
+                  <Check className="h-2.5 w-2.5 text-ink" strokeWidth={2.5} />
                 </span>
-                <span className="text-xs text-[#525252] dark:text-[#A3A3A3]">{feature}</span>
+                <span className="text-xs text-grey">{feature}</span>
               </li>
             ))}
           </ul>
 
           {/* Founding urgency line — visible only while spots remain */}
           {isFounding && (
-            <div className="mb-3 px-2.5 py-1.5 rounded bg-[#FEF2F2] dark:bg-red-950/30 border border-red-200 dark:border-red-900/40 text-center">
-              <p className="text-[11px] font-medium text-red-700 dark:text-red-400">
+            <div className="mb-3 px-2.5 py-1.5 rounded bg-[#FEF2F2] border border-red-200 text-center">
+              <p className="text-[11px] font-medium text-red-700">
                 <span className="font-bold">{founding!.spotsLeft}</span>{" "}
                 {isIt
                   ? `di ${founding!.totalSpots} posti fondatori rimasti`
@@ -534,11 +534,11 @@ export default function ProUpsellModal({
                       present (it handles its own visibility, so the divider is
                       always in the DOM but visually harmless when hidden above). */}
                   <div className="flex items-center gap-2 my-1">
-                    <div className="flex-1 h-px bg-[#E5E5E5] dark:bg-[#2A2A2A]" />
-                    <span className="text-[10px] font-medium text-[#A3A3A3] uppercase tracking-wider">
+                    <div className="flex-1 h-px bg-[#E5E5E5]" />
+                    <span className="text-[10px] font-medium text-grey/70 uppercase tracking-wider">
                       {isIt ? "oppure" : "or"}
                     </span>
-                    <div className="flex-1 h-px bg-[#E5E5E5] dark:bg-[#2A2A2A]" />
+                    <div className="flex-1 h-px bg-[#E5E5E5]" />
                   </div>
 
                   {/* Money moment (ZIP / file-limit): redirect Day Pass button.
@@ -557,7 +557,7 @@ export default function ProUpsellModal({
                     )}
                     {dayPassLabel}
                   </button>
-                  <p className="text-center text-[11px] text-[#737373] dark:text-[#A3A3A3] mb-4 leading-relaxed">
+                  <p className="text-center text-[11px] text-grey mb-4 leading-relaxed">
                     {isIt
                       ? "Una tantum, nessun abbonamento · tutto resta nel browser"
                       : "One-time, no subscription · everything stays in your browser"}
@@ -580,7 +580,7 @@ export default function ProUpsellModal({
                   </button>
 
                   {/* Benefit line directly under primary to reinforce the value */}
-                  <p className="text-center text-[11px] text-[#737373] dark:text-[#A3A3A3] mb-4 leading-relaxed">
+                  <p className="text-center text-[11px] text-grey mb-4 leading-relaxed">
                     {isIt
                       ? `${SIGNUP_BONUS_CREDITS} crediti AI gratis + ${MAX_FILES_REGISTERED} file per batch, senza pubblicità`
                       : `${SIGNUP_BONUS_CREDITS} free AI credits + ${MAX_FILES_REGISTERED} files per batch, no ads`}
@@ -607,7 +607,7 @@ export default function ProUpsellModal({
               {showContinue && freeLimit && (
                 <button
                   onClick={onClose}
-                  className="w-full inline-flex items-center justify-center px-4 py-2 text-sm text-[#737373] dark:text-[#A3A3A3] hover:text-[#171717] dark:hover:text-[#E5E5E5] transition-colors"
+                  className="w-full inline-flex items-center justify-center px-4 py-2 text-sm text-grey hover:text-ink transition-colors"
                 >
                   {isIt ? `Continua con i primi ${freeLimit} file` : `Continue with first ${freeLimit} files`}
                 </button>
@@ -635,11 +635,11 @@ export default function ProUpsellModal({
                         }}
                       />
                       <div className="flex items-center gap-2 my-1">
-                        <div className="flex-1 h-px bg-[#E5E5E5] dark:bg-[#2A2A2A]" />
-                        <span className="text-[10px] font-medium text-[#A3A3A3] uppercase tracking-wider">
+                        <div className="flex-1 h-px bg-[#E5E5E5]" />
+                        <span className="text-[10px] font-medium text-grey/70 uppercase tracking-wider">
                           {isIt ? "oppure" : "or"}
                         </span>
-                        <div className="flex-1 h-px bg-[#E5E5E5] dark:bg-[#2A2A2A]" />
+                        <div className="flex-1 h-px bg-[#E5E5E5]" />
                       </div>
                     </>
                   )}
@@ -700,11 +700,11 @@ export default function ProUpsellModal({
                         }}
                       />
                       <div className="flex items-center gap-2 my-1">
-                        <div className="flex-1 h-px bg-[#E5E5E5] dark:bg-[#2A2A2A]" />
-                        <span className="text-[10px] font-medium text-[#A3A3A3] uppercase tracking-wider">
+                        <div className="flex-1 h-px bg-[#E5E5E5]" />
+                        <span className="text-[10px] font-medium text-grey/70 uppercase tracking-wider">
                           {isIt ? "oppure" : "or"}
                         </span>
-                        <div className="flex-1 h-px bg-[#E5E5E5] dark:bg-[#2A2A2A]" />
+                        <div className="flex-1 h-px bg-[#E5E5E5]" />
                       </div>
                     </>
                   )}
@@ -768,7 +768,7 @@ export default function ProUpsellModal({
                   {showContinue && freeLimit && (
                     <button
                       onClick={onClose}
-                      className="w-full inline-flex items-center justify-center px-4 py-2 text-sm text-[#737373] dark:text-[#A3A3A3] hover:text-[#171717] dark:hover:text-[#E5E5E5] transition-colors"
+                      className="w-full inline-flex items-center justify-center px-4 py-2 text-sm text-grey hover:text-ink transition-colors"
                     >
                       {isIt ? `Continua con i primi ${freeLimit} file` : `Continue with first ${freeLimit} files`}
                     </button>
@@ -782,7 +782,7 @@ export default function ProUpsellModal({
           {isPro && null}
 
           {/* Trust line */}
-          <p className="text-center text-xs text-[#737373] dark:text-[#A3A3A3] mt-3">
+          <p className="text-center text-xs text-grey mt-3">
             {isIt ? "Rimborso entro 30 giorni · Disdici quando vuoi" : "30-day money-back · Cancel anytime"}
           </p>
         </Dialog.Content>

@@ -100,25 +100,25 @@ export default function CrossToolToast() {
       aria-live="polite"
       className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 w-[calc(100%-2rem)] sm:w-auto sm:max-w-sm animate-in slide-in-from-bottom-4 fade-in duration-300"
     >
-      <div className="rounded-xl border border-[#E5E5E5] dark:border-[#333] bg-white dark:bg-[#1E1E1E] shadow-[0_8px_30px_rgba(0,0,0,0.12)] p-4 pr-3">
+      <div className="rounded-xl border border-hair bg-white shadow-[0_8px_30px_rgba(0,0,0,0.12)] p-4 pr-3">
         <div className="flex items-start gap-3">
-          <div className="flex-shrink-0 mt-0.5 h-8 w-8 rounded-full bg-[#EEF2FF] dark:bg-[#312E81] flex items-center justify-center text-base">
+          <div className="flex-shrink-0 mt-0.5 h-8 w-8 rounded-full bg-lime flex items-center justify-center text-base">
             🎉
           </div>
           <div className="flex-1 min-w-0">
             <p className="text-xs font-semibold uppercase tracking-wide text-[#10B981] mb-1">
               Done!
             </p>
-            <p className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5] mb-1">
+            <p className="text-sm font-medium text-ink mb-1">
               Now try {toolName}
             </p>
-            <p className="text-xs text-[#737373] dark:text-[#A3A3A3] mb-2.5 line-clamp-2">
+            <p className="text-xs text-grey mb-2.5 line-clamp-2">
               {toolDesc}
             </p>
             <Link
               href={toolSlug}
               onClick={() => setOpen(false)}
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-[#6366F1] hover:text-[#4F46E5] transition-colors"
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-ink hover:text-ink transition-colors"
             >
               Open {toolName}
               <ArrowRight className="h-3.5 w-3.5" />
@@ -128,7 +128,7 @@ export default function CrossToolToast() {
             type="button"
             onClick={() => setOpen(false)}
             aria-label="Dismiss"
-            className="flex-shrink-0 -mt-1 -mr-1 p-1.5 rounded-md text-[#A3A3A3] hover:text-[#525252] hover:bg-[#F5F5F5] dark:hover:bg-[#2A2A2A] transition-colors"
+            className="flex-shrink-0 -mt-1 -mr-1 p-1.5 rounded-md text-grey/70 hover:text-grey hover:bg-paper transition-colors"
           >
             <X className="h-4 w-4" />
           </button>

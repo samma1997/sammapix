@@ -304,7 +304,7 @@ export function Lightbox({ photos, initialIndex, onClose }: LightboxProps) {
             e.stopPropagation();
             onDownloadClick();
           }}
-          className="flex h-10 items-center gap-2 rounded-lg bg-[#6366F1] px-4 text-sm font-medium text-white shadow-lg shadow-[#6366F1]/25 transition-all duration-150 hover:bg-[#5457E5] active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          className="flex h-10 items-center gap-2 rounded-lg bg-lime px-4 text-sm font-medium text-ink transition-all duration-150 hover:bg-white active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           aria-label="Download photo in high resolution for personal use"
           title="Download (high-res, personal use)"
         >
@@ -437,7 +437,7 @@ export function Lightbox({ photos, initialIndex, onClose }: LightboxProps) {
             )}
 
             {/* Social counters (download / like) — discreet social proof */}
-            <div className="flex items-center justify-center gap-4 mt-2 text-[#A3A3A3] text-xs select-none">
+            <div className="flex items-center justify-center gap-4 mt-2 text-grey/70 text-xs select-none">
               <span className="inline-flex items-center gap-1" aria-label={`${stat.downloads} downloads`}>
                 <svg
                   width="13"
@@ -536,7 +536,7 @@ export function Lightbox({ photos, initialIndex, onClose }: LightboxProps) {
             <button
               type="button"
               onClick={() => setShowGate(false)}
-              className="absolute top-3 right-3 flex h-8 w-8 items-center justify-center rounded-full text-[#737373] hover:bg-white/5 hover:text-[#E5E5E5] transition-colors duration-150"
+              className="absolute top-3 right-3 flex h-8 w-8 items-center justify-center rounded-full text-grey hover:bg-white/5 hover:text-[#E5E5E5] transition-colors duration-150"
               aria-label="Cancel download"
             >
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -546,7 +546,7 @@ export function Lightbox({ photos, initialIndex, onClose }: LightboxProps) {
             </button>
 
             {/* Brand-tinted download icon as the dialog's visual anchor */}
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#6366F1]/15 text-[#818CF8]">
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-lime text-ink">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
                 <polyline points="7 10 12 15 17 10" />
@@ -562,7 +562,7 @@ export function Lightbox({ photos, initialIndex, onClose }: LightboxProps) {
             </h2>
             <p
               id="pf-gate-desc"
-              className="text-[#A3A3A3] text-sm mt-2 leading-relaxed"
+              className="text-grey/70 text-sm mt-2 leading-relaxed"
             >
               Print it, frame it, or set it as your wallpaper. Just keep it
               personal: no commercial use. &copy; Luca Sammarco.
@@ -572,7 +572,7 @@ export function Lightbox({ photos, initialIndex, onClose }: LightboxProps) {
               type="button"
               autoFocus
               onClick={onAcceptLicense}
-              className="mt-5 flex w-full items-center justify-center gap-2 rounded-lg bg-[#6366F1] px-4 py-2.5 text-sm font-medium text-white shadow-lg shadow-[#6366F1]/25 transition-all duration-150 hover:bg-[#5457E5] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2"
+              className="mt-5 flex w-full items-center justify-center gap-2 rounded-lg bg-lime px-4 py-2.5 text-sm font-medium text-ink transition-all duration-150 hover:bg-white active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2"
             >
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
@@ -584,7 +584,7 @@ export function Lightbox({ photos, initialIndex, onClose }: LightboxProps) {
             <button
               type="button"
               onClick={() => setShowGate(false)}
-              className="mt-2 w-full text-center text-[#737373] hover:text-[#E5E5E5] text-sm transition-colors duration-150 py-1.5"
+              className="mt-2 w-full text-center text-grey hover:text-[#E5E5E5] text-sm transition-colors duration-150 py-1.5"
             >
               Maybe later
             </button>

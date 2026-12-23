@@ -422,7 +422,7 @@ const ALL_DASH_TOOLS: DashToolEntry[] = [
     slug: "compress",
     href: "/dashboard/tools/compress",
     tagline: "Shrink JPG, PNG, WebP, GIF -- no quality loss. Up to 90% smaller.",
-    accent: "#6366F1",
+    accent: "#0A0A0A",
     badges: ["Free", "Up to 90% smaller"],
     Icon: IconCompress,
     category: ["Optimize"],
@@ -433,7 +433,7 @@ const ALL_DASH_TOOLS: DashToolEntry[] = [
     slug: "webp",
     href: "/dashboard/tools/webp",
     tagline: "Convert any image to WebP. 25-34% smaller than JPEG.",
-    accent: "#10B981",
+    accent: "#0A0A0A",
     badges: ["Free", "25-34% smaller"],
     Icon: IconWebP,
     category: ["Optimize"],
@@ -444,7 +444,7 @@ const ALL_DASH_TOOLS: DashToolEntry[] = [
     slug: "png-to-jpg",
     href: "/dashboard/tools/png-to-jpg",
     tagline: "Convert PNG to JPG. 70-90% smaller for photos. Batch up to 20 files.",
-    accent: "#6366F1",
+    accent: "#0A0A0A",
     badges: ["Free", "70-90% smaller"],
     Icon: IconPngToJpg,
     category: ["Optimize"],
@@ -455,7 +455,7 @@ const ALL_DASH_TOOLS: DashToolEntry[] = [
     slug: "webp-to-jpg",
     href: "/dashboard/tools/webp-to-jpg",
     tagline: "Convert WebP to JPG for universal compatibility. Batch up to 20 files.",
-    accent: "#10B981",
+    accent: "#0A0A0A",
     badges: ["Free", "Compatibility"],
     Icon: IconWebpToJpg,
     category: ["Optimize"],
@@ -466,7 +466,7 @@ const ALL_DASH_TOOLS: DashToolEntry[] = [
     slug: "webp-to-png",
     href: "/dashboard/tools/webp-to-png",
     tagline: "Convert WebP to PNG — lossless, transparency preserved.",
-    accent: "#8B5CF6",
+    accent: "#0A0A0A",
     badges: ["Free", "Transparency", "Lossless"],
     Icon: IconWebpToPng,
     category: ["Optimize"],
@@ -477,7 +477,7 @@ const ALL_DASH_TOOLS: DashToolEntry[] = [
     slug: "svg-to-png",
     href: "/dashboard/tools/svg-to-png",
     tagline: "Rasterize SVG vectors to PNG — 1x-4x or custom resolution.",
-    accent: "#F97316",
+    accent: "#0A0A0A",
     badges: ["Free", "Any size", "Transparency"],
     Icon: IconSvgToPng,
     category: ["Optimize"],
@@ -488,7 +488,7 @@ const ALL_DASH_TOOLS: DashToolEntry[] = [
     slug: "gif-to-mp4",
     href: "/dashboard/tools/gif-to-mp4",
     tagline: "Convert animated GIF to MP4/WebM — 80-90% smaller files.",
-    accent: "#EC4899",
+    accent: "#0A0A0A",
     badges: ["Free", "Video", "Batch"],
     Icon: IconGifToMp4,
     category: ["Optimize"],
@@ -499,7 +499,7 @@ const ALL_DASH_TOOLS: DashToolEntry[] = [
     slug: "ico-generator",
     href: "/dashboard/tools/ico-generator",
     tagline: "Build multi-size favicon.ico from PNG, SVG, JPG, WebP or GIF.",
-    accent: "#0EA5E9",
+    accent: "#0A0A0A",
     badges: ["Free", "Dev"],
     Icon: IconIcoGenerator,
     category: ["Optimize"],
@@ -510,7 +510,7 @@ const ALL_DASH_TOOLS: DashToolEntry[] = [
     slug: "pdf-merge",
     href: "/dashboard/tools/pdf-merge",
     tagline: "Combine multiple PDFs into one — drag to reorder.",
-    accent: "#DC2626",
+    accent: "#0A0A0A",
     badges: ["Free", "Privacy", "Batch"],
     Icon: IconPdfMerge,
     category: ["Optimize"],
@@ -521,7 +521,7 @@ const ALL_DASH_TOOLS: DashToolEntry[] = [
     slug: "color-picker",
     href: "/dashboard/tools/color-picker",
     tagline: "Eyedrop HEX/RGB/HSL from any image + auto 6-color palette.",
-    accent: "#A855F7",
+    accent: "#0A0A0A",
     badges: ["Free", "Design"],
     Icon: IconColorPicker,
     category: ["Creative"],
@@ -532,7 +532,7 @@ const ALL_DASH_TOOLS: DashToolEntry[] = [
     slug: "heic",
     href: "/dashboard/tools/heic",
     tagline: "Convert iPhone HEIC photos to JPG or WebP. Free, no upload limit.",
-    accent: "#6366F1",
+    accent: "#0A0A0A",
     badges: ["Free", "iPhone", "Batch"],
     Icon: IconHEIC,
     category: ["Optimize"],
@@ -543,7 +543,7 @@ const ALL_DASH_TOOLS: DashToolEntry[] = [
     slug: "pdf-to-image",
     href: "/dashboard/tools/pdf-to-image",
     tagline: "Convert each PDF page to JPG, PNG, or WebP. Adjustable resolution. ZIP download.",
-    accent: "#6366F1",
+    accent: "#0A0A0A",
     badges: ["Free", "No upload"],
     Icon: IconPdfToImage,
     category: ["Optimize"],
@@ -554,7 +554,7 @@ const ALL_DASH_TOOLS: DashToolEntry[] = [
     slug: "resizepack",
     href: "/dashboard/tools/resizepack",
     tagline: "Resize for Instagram, Twitter, LinkedIn with one click.",
-    accent: "#14B8A6",
+    accent: "#0A0A0A",
     badges: ["Free", "Social presets"],
     Icon: IconResizePack,
     category: ["Optimize"],
@@ -565,7 +565,7 @@ const ALL_DASH_TOOLS: DashToolEntry[] = [
     slug: "croproatio",
     href: "/dashboard/tools/croproatio",
     tagline: "Crop to exact ratios -- 1:1, 16:9, 4:3, A4 and more.",
-    accent: "#EC4899",
+    accent: "#0A0A0A",
     badges: ["Free", "9 ratios"],
     Icon: IconCropRatio,
     category: ["Optimize"],
@@ -578,7 +578,7 @@ const ALL_DASH_TOOLS: DashToolEntry[] = [
     slug: "color-match",
     href: "/dashboard/tools/color-match",
     tagline: "Extract 3D LUT from any photo, batch-apply to 50 photos, export .cube for Lightroom.",
-    accent: "#F59E0B",
+    accent: "#0A0A0A",
     badges: ["Free", "NEW"],
     Icon: IconColorPicker,
     category: ["AI"],
@@ -589,7 +589,7 @@ const ALL_DASH_TOOLS: DashToolEntry[] = [
     slug: "photo-enhance",
     href: "/dashboard/tools/photo-enhance",
     tagline: "AI clean compressed photos + 2x super-resolution on a batch. Runs in browser.",
-    accent: "#8B5CF6",
+    accent: "#0A0A0A",
     badges: ["Free", "NEW"],
     Icon: IconUpscale,
     category: ["AI"],
@@ -600,7 +600,7 @@ const ALL_DASH_TOOLS: DashToolEntry[] = [
     slug: "ai-rename",
     href: "/dashboard/tools/ai-rename",
     tagline: "AI generates SEO-optimized filenames and alt text in under 3 seconds.",
-    accent: "#8B5CF6",
+    accent: "#0A0A0A",
     badges: ["Login required", "Gemini Flash"],
     Icon: IconAIRename,
     category: ["AI"],
@@ -611,7 +611,7 @@ const ALL_DASH_TOOLS: DashToolEntry[] = [
     slug: "alt-text",
     href: "/dashboard/tools/alt-text",
     tagline: "Generate accessibility-compliant alt text for images using Gemini AI.",
-    accent: "#8B5CF6",
+    accent: "#0A0A0A",
     badges: ["Login required", "Gemini Flash"],
     Icon: IconAltText,
     category: ["AI"],
@@ -622,7 +622,7 @@ const ALL_DASH_TOOLS: DashToolEntry[] = [
     slug: "extract-document",
     href: "/dashboard/tools/extract-document",
     tagline: "Extract data from receipts & invoices with AI — JSON & CSV export.",
-    accent: "#6366F1",
+    accent: "#0A0A0A",
     badges: ["Login required", "Gemini Flash"],
     Icon: IconExtractDocument,
     category: ["AI"],
@@ -633,7 +633,7 @@ const ALL_DASH_TOOLS: DashToolEntry[] = [
     slug: "transcribe",
     href: "/dashboard/tools/transcribe",
     tagline: "AI transcription with timestamps. SRT subtitles in seconds.",
-    accent: "#0891B2",
+    accent: "#0A0A0A",
     badges: ["Login required", "Gemini Flash"],
     Icon: IconTranscribe,
     category: ["AI"],
@@ -644,7 +644,7 @@ const ALL_DASH_TOOLS: DashToolEntry[] = [
     slug: "weblift",
     href: "/dashboard/tools/weblift",
     tagline: "Compress, convert to WebP, and AI-rename in one click.",
-    accent: "#3B82F6",
+    accent: "#0A0A0A",
     badges: ["Login required", "Multi-step"],
     Icon: IconWebLift,
     category: ["AI"],
@@ -656,7 +656,7 @@ const ALL_DASH_TOOLS: DashToolEntry[] = [
     slug: "smartsort",
     href: "/dashboard/tools/smartsort",
     tagline: "AI analyzes images and sorts them into categories automatically.",
-    accent: "#22C55E",
+    accent: "#0A0A0A",
     badges: ["AI-powered", "Login required"],
     Icon: IconSmartSort,
     category: ["AI"],
@@ -667,7 +667,7 @@ const ALL_DASH_TOOLS: DashToolEntry[] = [
     slug: "ai-organize",
     href: "/dashboard/tools/ai-organize",
     tagline: "Drop 100+ photos. AI sorts into folders, finds duplicates, renames for SEO.",
-    accent: "#8B5CF6",
+    accent: "#0A0A0A",
     badges: ["Login required", "Gemini Flash", "NEW"],
     Icon: IconAiOrganize,
     category: ["AI"],
@@ -680,7 +680,7 @@ const ALL_DASH_TOOLS: DashToolEntry[] = [
     slug: "blogdrop",
     href: "/dashboard/tools/blogdrop",
     tagline: "Blog-ready images in one drop. Compress, resize, WebP, SEO names.",
-    accent: "#8B5CF6",
+    accent: "#0A0A0A",
     badges: ["Login required", "Multi-step"],
     Icon: IconBlogDrop,
     category: ["Workflows"],
@@ -694,7 +694,7 @@ const ALL_DASH_TOOLS: DashToolEntry[] = [
     slug: "filmlab",
     href: "/dashboard/tools/filmlab",
     tagline: "14 analog film presets -- Kodak Gold, Fuji, Ilford and 8 Samma originals.",
-    accent: "#F59E0B",
+    accent: "#0A0A0A",
     badges: ["Free", "14 presets"],
     Icon: IconFilmLab,
     category: ["Creative"],
@@ -705,7 +705,7 @@ const ALL_DASH_TOOLS: DashToolEntry[] = [
     slug: "stampit",
     href: "/dashboard/tools/stampit",
     tagline: "Batch watermark with text or logo. 9 positions + tiled filigrana.",
-    accent: "#06B6D4",
+    accent: "#0A0A0A",
     badges: ["Free", "Batch"],
     Icon: IconStampIt,
     category: ["Creative"],
@@ -718,7 +718,7 @@ const ALL_DASH_TOOLS: DashToolEntry[] = [
     slug: "exif",
     href: "/dashboard/tools/exif",
     tagline: "Strip GPS, camera data and all metadata from photos.",
-    accent: "#EF4444",
+    accent: "#0A0A0A",
     badges: ["Free", "Privacy"],
     Icon: IconEXIF,
     category: ["Organize"],
@@ -729,7 +729,7 @@ const ALL_DASH_TOOLS: DashToolEntry[] = [
     slug: "twinhunt",
     href: "/dashboard/tools/twinhunt",
     tagline: "Perceptual hashing finds exact and near-duplicate photos.",
-    accent: "#F97316",
+    accent: "#0A0A0A",
     badges: ["Free", "pHash"],
     Icon: IconTwinHunt,
     category: ["Organize"],
@@ -740,7 +740,7 @@ const ALL_DASH_TOOLS: DashToolEntry[] = [
     slug: "geosort",
     href: "/dashboard/tools/geosort",
     tagline: "Sort photos by country using GPS EXIF data.",
-    accent: "#22C55E",
+    accent: "#0A0A0A",
     badges: ["Free", "GPS"],
     Icon: IconGeoSort,
     category: ["Organize"],
@@ -751,7 +751,7 @@ const ALL_DASH_TOOLS: DashToolEntry[] = [
     slug: "travelmap",
     href: "/dashboard/tools/travelmap",
     tagline: "Generate an interactive map from your travel photos.",
-    accent: "#3B82F6",
+    accent: "#0A0A0A",
     badges: ["Free", "GPS"],
     Icon: IconTravelMap,
     category: ["Organize"],
@@ -762,7 +762,7 @@ const ALL_DASH_TOOLS: DashToolEntry[] = [
     slug: "cull",
     href: "/dashboard/tools/cull",
     tagline: "Rate and cull a shoot in minutes. Star rating system.",
-    accent: "#F43F5E",
+    accent: "#0A0A0A",
     badges: ["Free", "Star rating"],
     Icon: IconCull,
     category: ["Organize"],
@@ -773,7 +773,7 @@ const ALL_DASH_TOOLS: DashToolEntry[] = [
     slug: "batchname",
     href: "/dashboard/tools/batchname",
     tagline: "Rename files with a custom pattern. No AI, 100% client-side, unlimited.",
-    accent: "#F59E0B",
+    accent: "#0A0A0A",
     badges: ["Free", "Unlimited"],
     Icon: IconBatchName,
     category: ["Organize"],
@@ -784,7 +784,7 @@ const ALL_DASH_TOOLS: DashToolEntry[] = [
     slug: "remove-bg",
     href: "/dashboard/tools/remove-bg",
     tagline: "Remove image background instantly with AI. Get transparent PNG or white background.",
-    accent: "#EC4899",
+    accent: "#0A0A0A",
     badges: ["Free", "AI-powered"],
     Icon: IconRemoveBg,
     category: ["AI"],
@@ -795,7 +795,7 @@ const ALL_DASH_TOOLS: DashToolEntry[] = [
     slug: "upscale",
     href: "/dashboard/tools/upscale",
     tagline: "AI upscale images 2x or 4x without losing quality.",
-    accent: "#8B5CF6",
+    accent: "#0A0A0A",
     badges: ["Login required", "AI"],
     Icon: IconUpscale,
     category: ["AI"],
@@ -806,7 +806,7 @@ const ALL_DASH_TOOLS: DashToolEntry[] = [
     slug: "passport-photo",
     href: "/dashboard/tools/passport-photo",
     tagline: "AI passport & visa photo maker for 140+ countries. Auto background removal.",
-    accent: "#3B82F6",
+    accent: "#0A0A0A",
     badges: ["Free", "140+ countries"],
     Icon: IconPassportPhoto,
     category: ["AI"],
@@ -817,7 +817,7 @@ const ALL_DASH_TOOLS: DashToolEntry[] = [
     slug: "image-to-text",
     href: "/dashboard/tools/image-to-text",
     tagline: "Extract text from images with AI-powered OCR. 50+ languages.",
-    accent: "#F59E0B",
+    accent: "#0A0A0A",
     badges: ["Login required", "Gemini Flash"],
     Icon: IconAIRename,
     category: ["AI"],
@@ -828,7 +828,7 @@ const ALL_DASH_TOOLS: DashToolEntry[] = [
     slug: "jpg-to-pdf",
     href: "/dashboard/tools/jpg-to-pdf",
     tagline: "Merge multiple images into a single PDF. Reorder pages, choose page size.",
-    accent: "#DC2626",
+    accent: "#0A0A0A",
     badges: ["Free", "No upload"],
     Icon: IconJpgToPdf,
     category: ["Optimize"],
@@ -839,7 +839,7 @@ const ALL_DASH_TOOLS: DashToolEntry[] = [
     slug: "jxl",
     href: "/dashboard/tools/jxl",
     tagline: "Convert JPEG XL to JPG/PNG/WebP or vice versa. Next-gen format.",
-    accent: "#F59E0B",
+    accent: "#0A0A0A",
     badges: ["Free", "Next-Gen"],
     Icon: IconJxl,
     category: ["Optimize"],
@@ -850,7 +850,7 @@ const ALL_DASH_TOOLS: DashToolEntry[] = [
     slug: "unrar",
     href: "/dashboard/tools/unrar",
     tagline: "Extract RAR files in-browser. View list, download files, convert to ZIP.",
-    accent: "#0EA5E9",
+    accent: "#0A0A0A",
     badges: ["Free", "Privacy", "No upload"],
     Icon: IconUnrar,
     category: ["Optimize"],
@@ -861,7 +861,7 @@ const ALL_DASH_TOOLS: DashToolEntry[] = [
     slug: "open-7z",
     href: "/dashboard/tools/open-7z",
     tagline: "Extract .7z files in-browser. View list, download files, convert to ZIP.",
-    accent: "#8B5CF6",
+    accent: "#0A0A0A",
     badges: ["Free", "Privacy", "No upload"],
     Icon: IconOpen7z,
     category: ["Optimize"],
@@ -872,7 +872,7 @@ const ALL_DASH_TOOLS: DashToolEntry[] = [
     slug: "open-psd",
     href: "/dashboard/tools/open-psd",
     tagline: "View Photoshop .psd files in-browser. Export PNG/JPG, no Photoshop. Batch + ZIP.",
-    accent: "#6366F1",
+    accent: "#0A0A0A",
     badges: ["Free", "Privacy", "No upload"],
     Icon: IconPdfToImage,
     category: ["Optimize"],
@@ -883,7 +883,7 @@ const ALL_DASH_TOOLS: DashToolEntry[] = [
     slug: "open-tiff",
     href: "/dashboard/tools/open-tiff",
     tagline: "View .tif / .tiff files in-browser and convert to PNG/JPG. Browsers can't show TIFF — this can.",
-    accent: "#10B981",
+    accent: "#0A0A0A",
     badges: ["Free", "Privacy", "No upload"],
     Icon: IconPdfToImage,
     category: ["Optimize"],
@@ -894,7 +894,7 @@ const ALL_DASH_TOOLS: DashToolEntry[] = [
     slug: "open-ai",
     href: "/dashboard/tools/open-ai",
     tagline: "View Illustrator .ai files in-browser and export PNG/JPG. No Illustrator needed.",
-    accent: "#F97316",
+    accent: "#0A0A0A",
     badges: ["Free", "Privacy", "No upload"],
     Icon: IconPdfToImage,
     category: ["Optimize"],
@@ -905,7 +905,7 @@ const ALL_DASH_TOOLS: DashToolEntry[] = [
     slug: "open-cab",
     href: "/dashboard/tools/open-cab",
     tagline: "Extract Windows Cabinet .cab files in-browser. View drivers, installers, and update packages. No upload.",
-    accent: "#8B5CF6",
+    accent: "#0A0A0A",
     badges: ["Free", "Privacy", "No upload"],
     Icon: IconOpenCab,
     category: ["Optimize"],
@@ -916,7 +916,7 @@ const ALL_DASH_TOOLS: DashToolEntry[] = [
     slug: "aspect-ratio",
     href: "/dashboard/tools/aspect-ratio",
     tagline: "Convert any aspect ratio to exact pixels (9:16, 16:9, 4:3) and back. No upload needed.",
-    accent: "#6366F1",
+    accent: "#0A0A0A",
     badges: ["Free", "No upload"],
     Icon: IconAspectRatio,
     category: ["Creative"],
@@ -927,7 +927,7 @@ const ALL_DASH_TOOLS: DashToolEntry[] = [
     slug: "pdf-compress",
     href: "/dashboard/tools/pdf-compress",
     tagline: "Reduce PDF file size with Low/Medium/High quality presets. See before/after. No upload.",
-    accent: "#EF4444",
+    accent: "#0A0A0A",
     badges: ["Free", "Privacy", "No upload"],
     Icon: IconPdfCompress,
     category: ["Optimize"],
@@ -938,7 +938,7 @@ const ALL_DASH_TOOLS: DashToolEntry[] = [
     slug: "pdf-rotate",
     href: "/dashboard/tools/pdf-rotate",
     tagline: "Rotate PDF pages per-page or all at once. Text stays selectable. No upload.",
-    accent: "#EF4444",
+    accent: "#0A0A0A",
     badges: ["Free", "Privacy", "No upload"],
     Icon: IconPdfRotate,
     category: ["Optimize"],
@@ -949,7 +949,7 @@ const ALL_DASH_TOOLS: DashToolEntry[] = [
     slug: "pdf-unlock",
     href: "/dashboard/tools/pdf-unlock",
     tagline: "Remove PDF usage restrictions (printing, copying, editing) in your browser. No upload.",
-    accent: "#EF4444",
+    accent: "#0A0A0A",
     badges: ["Free", "Privacy", "No upload"],
     Icon: IconPdfUnlock,
     category: ["Optimize"],
@@ -960,7 +960,7 @@ const ALL_DASH_TOOLS: DashToolEntry[] = [
     slug: "pdf-page-numbers",
     href: "/dashboard/tools/pdf-page-numbers",
     tagline: "Add page numbers to every page of a PDF in your browser. 6 positions, 3 formats. No upload.",
-    accent: "#EF4444",
+    accent: "#0A0A0A",
     badges: ["Free", "Privacy", "No upload"],
     Icon: IconPdfPageNumbers,
     category: ["Optimize"],
@@ -971,7 +971,7 @@ const ALL_DASH_TOOLS: DashToolEntry[] = [
     slug: "pdf-protect",
     href: "/dashboard/tools/pdf-protect",
     tagline: "Add a password to any PDF in your browser. Encrypted locally — never uploaded. Free, instant.",
-    accent: "#EF4444",
+    accent: "#0A0A0A",
     badges: ["Free", "Privacy", "No upload"],
     Icon: IconPdfProtect,
     category: ["Optimize"],
@@ -982,7 +982,7 @@ const ALL_DASH_TOOLS: DashToolEntry[] = [
     slug: "rotate-image",
     href: "/dashboard/tools/rotate-image",
     tagline: "Rotate JPG, PNG and WebP 90°, 180° or any custom angle. Batch rotate up to 200 files on Pro. No upload.",
-    accent: "#0EA5E9",
+    accent: "#0A0A0A",
     badges: ["Free", "Batch", "No upload"],
     Icon: IconRotateImage,
     category: ["Optimize", "Creative"],
@@ -993,7 +993,7 @@ const ALL_DASH_TOOLS: DashToolEntry[] = [
     slug: "flip-image",
     href: "/dashboard/tools/flip-image",
     tagline: "Mirror JPG, PNG and WebP horizontally or vertically. Batch flip up to 200 files on Pro. No upload.",
-    accent: "#0EA5E9",
+    accent: "#0A0A0A",
     badges: ["Free", "Batch", "No upload"],
     Icon: IconFlipImage,
     category: ["Optimize", "Creative"],
@@ -1004,7 +1004,7 @@ const ALL_DASH_TOOLS: DashToolEntry[] = [
     slug: "add-border",
     href: "/dashboard/tools/add-border",
     tagline: "Add a colored border or frame to photos. Custom color, width 1-200 px, per-side mode. Batch + ZIP. No upload.",
-    accent: "#0EA5E9",
+    accent: "#0A0A0A",
     badges: ["Free", "Batch", "No upload"],
     Icon: IconAddBorder,
     category: ["Optimize", "Creative"],
@@ -1015,7 +1015,7 @@ const ALL_DASH_TOOLS: DashToolEntry[] = [
     slug: "round-image",
     href: "/dashboard/tools/round-image",
     tagline: "Circle crop or rounded corners with transparent PNG output. Batch + ZIP. No upload.",
-    accent: "#0EA5E9",
+    accent: "#0A0A0A",
     badges: ["Free", "Batch", "No upload"],
     Icon: IconRoundImage,
     category: ["Optimize", "Creative"],
@@ -1026,7 +1026,7 @@ const ALL_DASH_TOOLS: DashToolEntry[] = [
     slug: "add-text-to-image",
     href: "/dashboard/tools/add-text-to-image",
     tagline: "Write text on any photo. Font, size, color, outline, 9-position grid, live preview. No upload.",
-    accent: "#0EA5E9",
+    accent: "#0A0A0A",
     badges: ["Free", "No upload"],
     Icon: IconAddText,
     category: ["Optimize", "Creative"],
@@ -1037,7 +1037,7 @@ const ALL_DASH_TOOLS: DashToolEntry[] = [
     slug: "image-to-base64",
     href: "/dashboard/tools/image-to-base64",
     tagline: "Encode any image to a Base64 Data URI — or decode a base64 string back to an image. Copy as CSS, HTML or plain string. No upload.",
-    accent: "#6366F1",
+    accent: "#0A0A0A",
     badges: ["Free", "Dev", "No upload"],
     Icon: IconImageToBase64,
     category: ["Optimize", "Creative"],
@@ -1048,7 +1048,7 @@ const ALL_DASH_TOOLS: DashToolEntry[] = [
     slug: "collage-maker",
     href: "/dashboard/tools/collage-maker",
     tagline: "Combine 2-9 photos into a grid collage. 8 layouts, custom gap, color. Download JPG or PNG. No upload.",
-    accent: "#0EA5E9",
+    accent: "#0A0A0A",
     badges: ["Free", "No upload"],
     Icon: IconCollageMaker,
     category: ["Creative"],
@@ -1059,7 +1059,7 @@ const ALL_DASH_TOOLS: DashToolEntry[] = [
     slug: "remove-pdf-pages",
     href: "/dashboard/tools/remove-pdf-pages",
     tagline: "Remove specific pages from a PDF. Click thumbnails to mark, range input supported. No upload.",
-    accent: "#EF4444",
+    accent: "#0A0A0A",
     badges: ["Free", "No upload"],
     Icon: IconRemovePdfPages,
     category: ["Optimize"],
@@ -1070,7 +1070,7 @@ const ALL_DASH_TOOLS: DashToolEntry[] = [
     slug: "pdf-watermark",
     href: "/dashboard/tools/pdf-watermark",
     tagline: "Stamp CONFIDENTIAL, DRAFT or your logo on every PDF page. Opacity, rotation, tile. No upload.",
-    accent: "#EF4444",
+    accent: "#0A0A0A",
     badges: ["Free", "Privacy", "No upload"],
     Icon: IconPdfWatermark,
     category: ["Optimize"],
@@ -1081,7 +1081,7 @@ const ALL_DASH_TOOLS: DashToolEntry[] = [
     slug: "pdf-sign",
     href: "/dashboard/tools/pdf-sign",
     tagline: "Draw or upload a signature and embed it on any PDF page. No upload, no account.",
-    accent: "#EF4444",
+    accent: "#0A0A0A",
     badges: ["Free", "Privacy", "No Signup"],
     Icon: IconPdfSign,
     category: ["Optimize"],
@@ -1092,7 +1092,7 @@ const ALL_DASH_TOOLS: DashToolEntry[] = [
     slug: "pdf-organize",
     href: "/dashboard/tools/pdf-organize",
     tagline: "Drag thumbnails or use arrow buttons to reorder PDF pages. No upload, no quality loss.",
-    accent: "#EF4444",
+    accent: "#0A0A0A",
     badges: ["Free", "Privacy", "No Signup"],
     Icon: IconPdfOrganize,
     category: ["Optimize"],
@@ -1103,7 +1103,7 @@ const ALL_DASH_TOOLS: DashToolEntry[] = [
     slug: "crop-pdf",
     href: "/dashboard/tools/crop-pdf",
     tagline: "Trim Top/Right/Bottom/Left margins from every PDF page. Live preview. Points or %. No upload.",
-    accent: "#EF4444",
+    accent: "#0A0A0A",
     badges: ["Free", "Privacy", "No Signup"],
     Icon: IconCropPdf,
     category: ["Optimize"],
@@ -1114,7 +1114,7 @@ const ALL_DASH_TOOLS: DashToolEntry[] = [
     slug: "flatten-pdf",
     href: "/dashboard/tools/flatten-pdf",
     tagline: "Merge form fields into the page — filled values become permanent and non-editable. No upload.",
-    accent: "#EF4444",
+    accent: "#0A0A0A",
     badges: ["Free", "Privacy", "No upload"],
     Icon: IconFlattenPdf,
     category: ["Optimize"],
@@ -1125,7 +1125,7 @@ const ALL_DASH_TOOLS: DashToolEntry[] = [
     slug: "txt-to-pdf",
     href: "/dashboard/tools/txt-to-pdf",
     tagline: "Convert .txt files or pasted text to PDF in your browser. Word-wrap, A4/Letter, Courier or Helvetica. No upload.",
-    accent: "#EF4444",
+    accent: "#0A0A0A",
     badges: ["Free", "Privacy", "No upload"],
     Icon: IconTxtToPdf,
     category: ["Optimize"],
@@ -1136,7 +1136,7 @@ const ALL_DASH_TOOLS: DashToolEntry[] = [
     slug: "word-to-pdf",
     href: "/dashboard/tools/word-to-pdf",
     tagline: "Convert .docx files to PDF in your browser. Preserves headings, paragraphs, lists and images. Nothing uploaded. Free for single files.",
-    accent: "#6366F1",
+    accent: "#0A0A0A",
     badges: ["Free", "Privacy", "No upload"],
     Icon: IconWordToPdf,
     category: ["Optimize"],
@@ -1147,7 +1147,7 @@ const ALL_DASH_TOOLS: DashToolEntry[] = [
     slug: "rar-to-zip",
     href: "/dashboard/tools/rar-to-zip",
     tagline: "Convert RAR archives to ZIP in your browser. Extract + repackage, folder structure preserved, no upload.",
-    accent: "#0EA5E9",
+    accent: "#0A0A0A",
     badges: ["Free", "Privacy", "No upload"],
     Icon: IconRarToZip,
     category: ["Optimize"],
@@ -1158,7 +1158,7 @@ const ALL_DASH_TOOLS: DashToolEntry[] = [
     slug: "7z-to-zip",
     href: "/dashboard/tools/7z-to-zip",
     tagline: "Convert 7Z archives to ZIP in your browser. Extract + repackage, folder structure preserved, no upload.",
-    accent: "#0EA5E9",
+    accent: "#0A0A0A",
     badges: ["Free", "Privacy", "No upload"],
     Icon: IconSevenZToZip,
     category: ["Optimize"],
@@ -1169,7 +1169,7 @@ const ALL_DASH_TOOLS: DashToolEntry[] = [
     slug: "tar-to-zip",
     href: "/dashboard/tools/tar-to-zip",
     tagline: "Convert TAR archives (.tar, .tar.gz, .tgz, .tar.bz2, .tar.xz) to ZIP in your browser. Extract + repackage, folder structure preserved, no upload.",
-    accent: "#0EA5E9",
+    accent: "#0A0A0A",
     badges: ["Free", "Privacy", "No upload"],
     Icon: IconTarToZip,
     category: ["Optimize"],
@@ -1180,7 +1180,7 @@ const ALL_DASH_TOOLS: DashToolEntry[] = [
     slug: "minecraft-extractor",
     href: "/dashboard/tools/minecraft-extractor",
     tagline: "Open .mcpack, .mcworld and .mctemplate files in your browser. View contents, download files or export as ZIP. No upload.",
-    accent: "#0EA5E9",
+    accent: "#0A0A0A",
     badges: ["Free", "Privacy", "No upload"],
     Icon: IconMinecraftExtractor,
     category: ["Optimize"],
@@ -1191,7 +1191,7 @@ const ALL_DASH_TOOLS: DashToolEntry[] = [
     slug: "apk-extractor",
     href: "/dashboard/tools/apk-extractor",
     tagline: "An APK is a ZIP archive. Open and extract its contents in your browser — no upload, no tools to install.",
-    accent: "#0EA5E9",
+    accent: "#0A0A0A",
     badges: ["Free", "Privacy", "No upload"],
     Icon: IconApkExtractor,
     category: ["Optimize"],
@@ -1202,7 +1202,7 @@ const ALL_DASH_TOOLS: DashToolEntry[] = [
     slug: "ipa-extractor",
     href: "/dashboard/tools/ipa-extractor",
     tagline: "An IPA is a ZIP archive. Open and extract the contents of an iOS .ipa app package in your browser — no upload, no install.",
-    accent: "#0EA5E9",
+    accent: "#0A0A0A",
     badges: ["Free", "Privacy", "No upload"],
     Icon: IconIpaExtractor,
     category: ["Optimize"],
@@ -1213,7 +1213,7 @@ const ALL_DASH_TOOLS: DashToolEntry[] = [
     slug: "iso-extractor",
     href: "/dashboard/tools/iso-extractor",
     tagline: "Browse and extract files from an ISO disc image in your browser — no upload, no need to mount or burn it.",
-    accent: "#0EA5E9",
+    accent: "#0A0A0A",
     badges: ["Free", "Privacy", "No upload"],
     Icon: IconIsoExtractor,
     category: ["Optimize"],
@@ -1224,7 +1224,7 @@ const ALL_DASH_TOOLS: DashToolEntry[] = [
     slug: "extract-jar",
     href: "/dashboard/tools/extract-jar",
     tagline: "Open and extract Java .jar and .war archives in your browser. View class files and resources. No Java install, no upload.",
-    accent: "#6366F1",
+    accent: "#0A0A0A",
     badges: ["Free", "Privacy", "No upload"],
     Icon: IconExtractJar,
     category: ["Optimize"],
@@ -1235,7 +1235,7 @@ const ALL_DASH_TOOLS: DashToolEntry[] = [
     slug: "open-gz",
     href: "/dashboard/tools/open-gz",
     tagline: "Open and extract .gz and .gzip files in your browser. Plain GZ and tar.gz both supported. No upload, no software to install.",
-    accent: "#0EA5E9",
+    accent: "#0A0A0A",
     badges: ["Free", "Privacy", "No upload"],
     Icon: IconOpenGz,
     category: ["Optimize"],
@@ -1246,7 +1246,7 @@ const ALL_DASH_TOOLS: DashToolEntry[] = [
     slug: "open-xz",
     href: "/dashboard/tools/open-xz",
     tagline: "Open and extract .xz files (LZMA2) in your browser. Plain XZ and tar.xz both supported. No upload, no software to install.",
-    accent: "#0EA5E9",
+    accent: "#0A0A0A",
     badges: ["Free", "Privacy", "No upload"],
     Icon: IconOpenXz,
     category: ["Optimize"],
@@ -1257,7 +1257,7 @@ const ALL_DASH_TOOLS: DashToolEntry[] = [
     slug: "barcode-generator",
     href: "/dashboard/tools/barcode-generator",
     tagline: "Generate CODE128, EAN-13, UPC-A, CODE39, ITF-14 and more barcodes. Download PNG or SVG. 100% in your browser — no upload, no account.",
-    accent: "#6366F1",
+    accent: "#0A0A0A",
     badges: ["Free", "PNG + SVG", "No upload"],
     Icon: IconBarcodeGenerator,
     category: ["Optimize", "Creative"],
@@ -1268,7 +1268,7 @@ const ALL_DASH_TOOLS: DashToolEntry[] = [
     slug: "qr-code-generator",
     href: "/dashboard/tools/qr-code-generator",
     tagline: "Generate QR codes for URL, text, Wi-Fi and email. Download PNG or SVG. 100% in your browser — no upload, no account.",
-    accent: "#6366F1",
+    accent: "#0A0A0A",
     badges: ["Free", "PNG + SVG", "No upload"],
     Icon: IconQrCodeGenerator,
     category: ["Optimize", "Creative"],
@@ -1279,7 +1279,7 @@ const ALL_DASH_TOOLS: DashToolEntry[] = [
     slug: "qr-code-reader",
     href: "/dashboard/tools/qr-code-reader",
     tagline: "Decode any QR code from an image or your camera. URL, Wi-Fi, text and more — 100% in your browser, no upload, no app.",
-    accent: "#6366F1",
+    accent: "#0A0A0A",
     badges: ["Free", "Image or Camera", "No upload"],
     Icon: IconQrCodeReader,
     category: ["Optimize", "Creative"],
@@ -1290,7 +1290,7 @@ const ALL_DASH_TOOLS: DashToolEntry[] = [
     slug: "barcode-reader",
     href: "/dashboard/tools/barcode-reader",
     tagline: "Decode EAN-13, UPC-A, CODE128, CODE39, QR and more from an image or camera — 100% in your browser, no upload, no app.",
-    accent: "#6366F1",
+    accent: "#0A0A0A",
     badges: ["Free", "EAN / UPC / CODE128", "No upload"],
     Icon: IconBarcodeReader,
     category: ["Optimize", "Creative"],
@@ -1301,7 +1301,7 @@ const ALL_DASH_TOOLS: DashToolEntry[] = [
     slug: "hash-generator",
     href: "/dashboard/tools/hash-generator",
     tagline: "Generate MD5, SHA-1, SHA-256, SHA-384, SHA-512 hashes from text or any file — 100% in your browser, no upload.",
-    accent: "#6366F1",
+    accent: "#0A0A0A",
     badges: ["Free", "SHA-256 / MD5", "No upload"],
     Icon: IconHashGenerator,
     category: ["Optimize", "Creative"],
@@ -1312,7 +1312,7 @@ const ALL_DASH_TOOLS: DashToolEntry[] = [
     slug: "url-encode-decode",
     href: "/dashboard/tools/url-encode-decode",
     tagline: "Encode or decode URL percent-encoded text instantly in your browser. encodeURIComponent + encodeURI. No upload.",
-    accent: "#6366F1",
+    accent: "#0A0A0A",
     badges: ["Free", "encodeURIComponent", "No upload"],
     Icon: IconUrlEncodeDecode,
     category: ["Optimize", "Creative"],
@@ -1323,7 +1323,7 @@ const ALL_DASH_TOOLS: DashToolEntry[] = [
     slug: "password-generator",
     href: "/dashboard/tools/password-generator",
     tagline: "Generate strong, random passwords using CSPRNG (crypto.getRandomValues). Choose length, character sets, see entropy in bits. Nothing is ever sent anywhere.",
-    accent: "#6366F1",
+    accent: "#0A0A0A",
     badges: ["Free", "CSPRNG", "No upload"],
     Icon: IconPasswordGenerator,
     category: ["Optimize", "Creative"],
@@ -1334,7 +1334,7 @@ const ALL_DASH_TOOLS: DashToolEntry[] = [
     slug: "ai-label",
     href: "/dashboard/tools/ai-label",
     tagline: "Add a visible AI disclosure label to images. EU AI Act Article 50(4) compliant. Custom text, 5 positions, 3 styles. Browser-based, no upload.",
-    accent: "#6366F1",
+    accent: "#0A0A0A",
     badges: ["Free", "EU AI Act", "No upload"],
     Icon: IconAiLabel,
     category: ["AI", "Creative"],
@@ -1345,7 +1345,7 @@ const ALL_DASH_TOOLS: DashToolEntry[] = [
     slug: "ai-label-video",
     href: "/dashboard/tools/ai-label-video",
     tagline: "Burn a visible Made with AI disclosure label into every frame of AI-generated video. Sora, Veo, Kling. EU AI Act Article 50 compliant. No upload.",
-    accent: "#6366F1",
+    accent: "#0A0A0A",
     badges: ["Free", "EU AI Act", "No upload"],
     Icon: IconAiLabelVideo,
     category: ["AI", "Creative"],
@@ -1356,7 +1356,7 @@ const ALL_DASH_TOOLS: DashToolEntry[] = [
     slug: "avif-to-jpg",
     href: "/dashboard/tools/avif-to-jpg",
     tagline: "Convert AVIF to JPG in your browser — open any .avif file without software. Batch up to 20, quality control, no upload.",
-    accent: "#6366F1",
+    accent: "#0A0A0A",
     badges: ["Free", "No upload", "Batch"],
     Icon: IconAvifToJpg,
     category: ["Optimize"],
@@ -1367,7 +1367,7 @@ const ALL_DASH_TOOLS: DashToolEntry[] = [
     slug: "convert-to-avif",
     href: "/dashboard/tools/convert-to-avif",
     tagline: "Convert JPG, PNG, WebP to AVIF — 40-60% smaller than JPEG at the same quality. Better Core Web Vitals, no upload.",
-    accent: "#6366F1",
+    accent: "#0A0A0A",
     badges: ["Free", "No upload", "Web"],
     Icon: IconConvertToAvif,
     category: ["Optimize"],
@@ -1378,7 +1378,7 @@ const ALL_DASH_TOOLS: DashToolEntry[] = [
     slug: "json-formatter",
     href: "/dashboard/tools/json-formatter",
     tagline: "Beautify, minify and validate JSON in your browser. Error line and column shown. Drag a .json file or paste — 100% client-side, no upload.",
-    accent: "#6366F1",
+    accent: "#0A0A0A",
     badges: ["Free", "No upload", "Developer"],
     Icon: IconJsonFormatter,
     category: ["Optimize"],
@@ -1389,7 +1389,7 @@ const ALL_DASH_TOOLS: DashToolEntry[] = [
     slug: "3d-viewer",
     href: "/dashboard/tools/3d-viewer",
     tagline: "View STL, OBJ, GLB, GLTF and PLY files in WebGL. Orbit controls, mesh stats (triangles, bounding box, volume), export to STL/OBJ/GLB/PLY. No upload.",
-    accent: "#6366F1",
+    accent: "#0A0A0A",
     badges: ["Free", "No upload", "WebGL"],
     Icon: Icon3dViewer,
     category: ["Optimize"],
@@ -1401,7 +1401,7 @@ const ALL_DASH_TOOLS: DashToolEntry[] = [
     slug: "compress-video",
     href: "/dashboard/tools/compress-video",
     tagline: "Shrink MP4, MOV, WebM and MKV up to 80% — WebCodecs-fast, live size preview. 100% in your browser, no upload.",
-    accent: "#7C3AED",
+    accent: "#0A0A0A",
     badges: ["Free", "Privacy", "No upload"],
     Icon: IconCompressVideo,
     category: ["Optimize"],
@@ -1412,7 +1412,7 @@ const ALL_DASH_TOOLS: DashToolEntry[] = [
     slug: "convert-video",
     href: "/dashboard/tools/convert-video",
     tagline: "Convert MOV, AVI, MKV and WebM to MP4 (and back) — WebCodecs-fast with instant remux. 100% in your browser, no upload.",
-    accent: "#0891B2",
+    accent: "#0A0A0A",
     badges: ["Free", "Privacy", "No upload"],
     Icon: IconConvertVideo,
     category: ["Optimize"],
@@ -1423,7 +1423,7 @@ const ALL_DASH_TOOLS: DashToolEntry[] = [
     slug: "video-to-gif",
     href: "/dashboard/tools/video-to-gif",
     tagline: "Turn MP4, MOV or WebM into a crisp animated GIF — width and frame-rate control, no watermark. 100% in your browser, no upload.",
-    accent: "#E11D48",
+    accent: "#0A0A0A",
     badges: ["Free", "Privacy", "No upload"],
     Icon: IconVideoToGif,
     category: ["Creative"],
@@ -1434,7 +1434,7 @@ const ALL_DASH_TOOLS: DashToolEntry[] = [
     slug: "mute-video",
     href: "/dashboard/tools/mute-video",
     tagline: "Remove the audio track from any video — instant, no quality loss because the video is not re-encoded. 100% in your browser, no upload.",
-    accent: "#64748B",
+    accent: "#0A0A0A",
     badges: ["Free", "Privacy", "No upload"],
     Icon: IconMuteVideo,
     category: ["Creative"],
@@ -1445,7 +1445,7 @@ const ALL_DASH_TOOLS: DashToolEntry[] = [
     slug: "resize-video",
     href: "/dashboard/tools/resize-video",
     tagline: "Change a video's resolution to 1080p, 720p, 480p or 360p with the aspect ratio preserved. 100% in your browser, no upload.",
-    accent: "#2563EB",
+    accent: "#0A0A0A",
     badges: ["Free", "Privacy", "No upload"],
     Icon: IconResizeVideo,
     category: ["Optimize"],
@@ -1456,7 +1456,7 @@ const ALL_DASH_TOOLS: DashToolEntry[] = [
     slug: "trim-video",
     href: "/dashboard/tools/trim-video",
     tagline: "Cut a clip from any video — set start and end with a live preview, export MP4. No watermark, 100% in your browser, no upload.",
-    accent: "#D97706",
+    accent: "#0A0A0A",
     badges: ["Free", "Privacy", "No upload"],
     Icon: IconTrimVideo,
     category: ["Creative"],
@@ -1467,7 +1467,7 @@ const ALL_DASH_TOOLS: DashToolEntry[] = [
     slug: "extract-audio",
     href: "/dashboard/tools/extract-audio",
     tagline: "Pull the audio out of any video as MP3 or M4A, 128 to 320 kbps. No watermark, 100% in your browser, no upload.",
-    accent: "#059669",
+    accent: "#0A0A0A",
     badges: ["Free", "Privacy", "No upload"],
     Icon: IconExtractAudio,
     category: ["Creative"],
@@ -1479,7 +1479,7 @@ const ALL_DASH_TOOLS: DashToolEntry[] = [
     slug: "blur-censor",
     href: "/dashboard/tools/blur-censor",
     tagline: "Blur or pixelate faces, license plates and sensitive data in a photo. 100% in your browser, nothing uploaded.",
-    accent: "#475569",
+    accent: "#0A0A0A",
     badges: ["Free", "Privacy", "No upload"],
     Icon: IconBlurCensor,
     category: ["Creative"],
@@ -1490,7 +1490,7 @@ const ALL_DASH_TOOLS: DashToolEntry[] = [
     slug: "redact-pdf",
     href: "/dashboard/tools/redact-pdf",
     tagline: "Permanently black out names, account numbers and sensitive text in a PDF. The hidden text is truly removed. No upload.",
-    accent: "#334155",
+    accent: "#0A0A0A",
     badges: ["Free", "Privacy", "No upload"],
     Icon: IconRedactPdf,
     category: ["Optimize"],
@@ -1501,7 +1501,7 @@ const ALL_DASH_TOOLS: DashToolEntry[] = [
     slug: "pdf-split",
     href: "/dashboard/tools/pdf-split",
     tagline: "Extract pages or split a PDF into multiple files. Drag, drop, done. 100% in your browser, no upload.",
-    accent: "#EF4444",
+    accent: "#0A0A0A",
     badges: ["Free", "Privacy", "No upload"],
     Icon: IconPdfMerge,
     category: ["Optimize"],
@@ -1512,7 +1512,7 @@ const ALL_DASH_TOOLS: DashToolEntry[] = [
     slug: "raw-converter",
     href: "/dashboard/tools/raw-converter",
     tagline: "Convert camera RAW (CR2, NEF, ARW, DNG, RAF and more) to JPG or WebP. 100% in your browser, nothing uploaded.",
-    accent: "#0D9488",
+    accent: "#0A0A0A",
     badges: ["Free", "Privacy", "No upload"],
     Icon: IconRawConverter,
     category: ["Optimize"],
@@ -1523,7 +1523,7 @@ const ALL_DASH_TOOLS: DashToolEntry[] = [
     slug: "instagram-grid-splitter",
     href: "/dashboard/tools/instagram-grid-splitter",
     tagline: "Split a photo into a 3×3 puzzle grid, tiles numbered for posting.",
-    accent: "#EC4899",
+    accent: "#0A0A0A",
     badges: ["Free", "No upload"],
     Icon: IconInstagramGrid,
     category: ["Creative"],
@@ -1534,7 +1534,7 @@ const ALL_DASH_TOOLS: DashToolEntry[] = [
     slug: "zip-creator",
     href: "/dashboard/tools/zip-creator",
     tagline: "Bundle files or a whole folder into one .zip. 100% in-browser, files never uploaded.",
-    accent: "#8B5CF6",
+    accent: "#0A0A0A",
     badges: ["Free", "Privacy", "No upload"],
     Icon: IconZipCreator,
     category: ["Optimize"],
@@ -1545,7 +1545,7 @@ const ALL_DASH_TOOLS: DashToolEntry[] = [
     slug: "tar-gz",
     href: "/dashboard/tools/tar-gz",
     tagline: "Extract & view .tar.gz, .tgz, .tar and .gz files in-browser. Download files or export as ZIP.",
-    accent: "#8B5CF6",
+    accent: "#0A0A0A",
     badges: ["Free", "Privacy", "No upload"],
     Icon: IconTarGz,
     category: ["Optimize"],
@@ -1839,7 +1839,7 @@ export default function DashboardHome({ userName, userPlan }: DashboardHomeProps
   if (!mounted) {
     return (
       <div className="flex items-center justify-center h-full min-h-[60vh]">
-        <div className="h-5 w-5 rounded-full border-2 border-[#171717] dark:border-[#E5E5E5] border-t-transparent animate-spin" />
+        <div className="h-5 w-5 rounded-full border-2 border-ink border-t-transparent animate-spin" />
       </div>
     );
   }
@@ -1853,7 +1853,7 @@ export default function DashboardHome({ userName, userPlan }: DashboardHomeProps
         {tool.isCombo && (
           <span
             className="absolute top-3 left-3 z-10 text-[9px] font-bold uppercase tracking-widest
-                       bg-[#525252] dark:bg-[#737373] text-white px-2 py-0.5 rounded-full pointer-events-none"
+                       bg-[#525252] text-white px-2 py-0.5 rounded-full pointer-events-none"
           >
             MULTI-STEP
           </span>
@@ -1867,9 +1867,9 @@ export default function DashboardHome({ userName, userPlan }: DashboardHomeProps
             transition-all duration-150
             ${fav
               ? "opacity-100 text-[#F59E0B]"
-              : "opacity-0 group-hover/card:opacity-100 text-[#A3A3A3] dark:text-[#525252] hover:text-[#F59E0B]"
+              : "opacity-0 group-hover/card:opacity-100 text-grey/70 hover:text-[#F59E0B]"
             }
-            bg-white/80 dark:bg-[#1E1E1E]/80 backdrop-blur-sm
+            bg-white/80 backdrop-blur-sm
             hover:scale-110 active:scale-95
           `}
         >
@@ -1892,8 +1892,8 @@ export default function DashboardHome({ userName, userPlan }: DashboardHomeProps
 
       {/* ── Day Pass active banner ── */}
       {showDayPassBanner && (
-        <div className="flex items-start gap-3 rounded-md border border-[#6366F1]/30 dark:border-[#6366F1]/20 bg-[#EEF2FF]/60 dark:bg-[#6366F1]/10 px-4 py-3 text-sm text-[#4338CA] dark:text-[#A5B4FC]">
-          <Clock className="h-4 w-4 shrink-0 mt-0.5 text-[#6366F1]" strokeWidth={1.5} />
+        <div className="flex items-start gap-3 rounded-md border border-ink bg-lime/30 px-4 py-3 text-sm text-ink">
+          <Clock className="h-4 w-4 shrink-0 mt-0.5 text-ink" strokeWidth={1.5} />
           <span>
             <span className="font-semibold">Day Pass active</span> — all Pro tools unlocked for 24 hours.
             Enjoy the full experience.
@@ -1910,7 +1910,7 @@ export default function DashboardHome({ userName, userPlan }: DashboardHomeProps
 
       {/* ── Day Pass canceled banner ── */}
       {dayPassCanceled && (
-        <div className="flex items-start gap-3 rounded-md border border-[#E5E5E5] dark:border-[#2A2A2A] bg-[#FAFAFA] dark:bg-[#252525] px-4 py-3 text-sm text-[#737373] dark:text-[#A3A3A3]">
+        <div className="flex items-start gap-3 rounded-md border border-hair bg-paper px-4 py-3 text-sm text-grey">
           <span>Payment canceled. Your free plan is still active.</span>
           <button
             onClick={() => setDayPassCanceled(false)}
@@ -1927,17 +1927,17 @@ export default function DashboardHome({ userName, userPlan }: DashboardHomeProps
       ───────────────────────────────────────────────────────────────────────── */}
       <section>
         <div className="flex items-center justify-between gap-4 mb-2">
-          <h1 className="text-xl font-bold text-[#171717] dark:text-[#E5E5E5] tracking-tight">
+          <h1 className="font-display text-xl font-bold text-ink tracking-tight">
             Welcome back, {firstName}
           </h1>
           <div className="flex items-center gap-2 shrink-0">
             {isPro ? (
-              <span className="flex items-center gap-1 text-[11px] font-semibold bg-[#171717] dark:bg-white text-white dark:text-[#171717] px-2 py-0.5 rounded">
+              <span className="flex items-center gap-1 text-[11px] font-semibold bg-ink text-white px-2 py-0.5 rounded">
                 <Crown className="h-3 w-3" strokeWidth={1.5} />
                 PRO
               </span>
             ) : (
-              <span className="flex items-center gap-1 text-[11px] font-medium text-[#737373] bg-[#F5F5F5] dark:bg-[#252525] px-2 py-0.5 rounded border border-[#E5E5E5] dark:border-[#2A2A2A]">
+              <span className="flex items-center gap-1 text-[11px] font-medium text-grey bg-paper px-2 py-0.5 rounded border border-hair">
                 Free
               </span>
             )}
@@ -1950,13 +1950,13 @@ export default function DashboardHome({ userName, userPlan }: DashboardHomeProps
             const { label, Icon } = PERSONA_LABELS[persona];
             return (
               <>
-                <span className="inline-flex items-center gap-1 text-[11px] font-medium uppercase tracking-widest text-[#6366F1] bg-[#6366F1]/8 dark:bg-[#6366F1]/15 px-2 py-0.5 rounded">
+                <span className="inline-flex items-center gap-1 text-[11px] font-medium uppercase tracking-widest text-ink bg-lime px-2 py-0.5 rounded">
                   <Icon className="h-3 w-3" strokeWidth={1.5} />
                   {label}
                 </span>
                 <button
                   onClick={handleChangeRole}
-                  className="text-[11px] text-[#A3A3A3] hover:text-[#525252] dark:hover:text-[#A3A3A3] underline-offset-2 hover:underline transition-colors"
+                  className="text-[11px] text-grey/70 hover:text-grey underline-offset-2 hover:underline transition-colors"
                 >
                   Change
                 </button>
@@ -1966,7 +1966,7 @@ export default function DashboardHome({ userName, userPlan }: DashboardHomeProps
           {personaSkipped && !showPersonaSelector && (
             <button
               onClick={handleChangeRole}
-              className="text-[11px] text-[#A3A3A3] hover:text-[#525252] dark:hover:text-[#A3A3A3] underline-offset-2 hover:underline transition-colors"
+              className="text-[11px] text-grey/70 hover:text-grey underline-offset-2 hover:underline transition-colors"
             >
               Set your role to get recommendations
             </button>
@@ -1974,14 +1974,14 @@ export default function DashboardHome({ userName, userPlan }: DashboardHomeProps
         </div>
 
         {/* AI limits row */}
-        <div className="flex items-center gap-2 text-xs text-[#737373]">
-          <Sparkles className="h-3.5 w-3.5 text-[#8B5CF6]" strokeWidth={1.5} />
+        <div className="flex items-center gap-2 text-xs text-grey">
+          <Sparkles className="h-3.5 w-3.5 text-ink" strokeWidth={1.5} />
           <span>
             AI tools: {isPro ? "unlimited" : "10/day"}
             {credits !== null && credits > 0 && (
               <>
                 {" · "}
-                <Link href="/dashboard/credits" className="text-[#8B5CF6] font-medium hover:underline">
+                <Link href="/dashboard/credits" className="text-ink font-medium hover:underline">
                   {credits} AI credits
                 </Link>
               </>
@@ -1992,7 +1992,7 @@ export default function DashboardHome({ userName, userPlan }: DashboardHomeProps
                 <button
                   onClick={handleUpgradeClick}
                   disabled={checkoutLoading}
-                  className="text-[#6366F1] hover:underline"
+                  className="text-ink hover:underline"
                 >
                   {checkoutLoading ? "Redirecting..." : "Upgrade for unlimited"}
                 </button>
@@ -2008,11 +2008,11 @@ export default function DashboardHome({ userName, userPlan }: DashboardHomeProps
       <section>
         <div className="flex items-center justify-between gap-3 mb-3">
           <div className="flex items-center gap-2">
-            <Layers className="h-4 w-4 text-[#6366F1]" strokeWidth={1.75} />
-            <h2 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5]">One-click combos</h2>
-            <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded-full bg-[#6366F1]/12 text-[#4338CA] dark:text-[#A5B4FC]">New</span>
+            <Layers className="h-4 w-4 text-ink" strokeWidth={1.75} />
+            <h2 className="font-display text-sm font-semibold text-ink">One-click combos</h2>
+            <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded-full bg-lime text-ink">New</span>
           </div>
-          <Link href="/dashboard/studio" className="text-xs font-medium text-[#6366F1] hover:underline shrink-0">
+          <Link href="/dashboard/studio" className="text-xs font-medium text-ink hover:underline shrink-0">
             Build your own →
           </Link>
         </div>
@@ -2021,18 +2021,18 @@ export default function DashboardHome({ userName, userPlan }: DashboardHomeProps
             <Link
               key={combo.slug}
               href={`/tools/${combo.slug}`}
-              className="group p-3 bg-white dark:bg-[#1E1E1E] border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg hover:border-[#6366F1] dark:hover:border-[#6366F1] transition-colors"
+              className="group p-3 bg-white border border-hair rounded-lg hover:border-ink transition-colors"
             >
-              <p className="text-xs font-semibold text-[#171717] dark:text-[#E5E5E5] mb-1.5 group-hover:text-[#6366F1] transition-colors">
+              <p className="text-xs font-semibold text-ink mb-1.5 group-hover:text-ink transition-colors">
                 {combo.name}
               </p>
-              <div className="flex flex-wrap items-center gap-1 text-[9px] font-medium text-[#525252] dark:text-[#A3A3A3]">
+              <div className="flex flex-wrap items-center gap-1 text-[9px] font-medium text-grey">
                 {combo.pills.map((pill, i) => (
                   <React.Fragment key={i}>
-                    <span className="inline-block px-1.5 py-0.5 rounded bg-[#F5F5F5] dark:bg-[#252525] border border-[#E5E5E5] dark:border-[#333]">
+                    <span className="inline-block px-1.5 py-0.5 rounded bg-paper border border-hair">
                       {pill.replace(/^\d+\.\s*/, "")}
                     </span>
-                    <ArrowRight className="h-2.5 w-2.5 text-[#A3A3A3]" strokeWidth={2.5} />
+                    <ArrowRight className="h-2.5 w-2.5 text-grey/70" strokeWidth={2.5} />
                   </React.Fragment>
                 ))}
                 <span className="inline-block px-1.5 py-0.5 rounded bg-[#16A34A]/10 text-[#16A34A]">ZIP</span>
@@ -2047,7 +2047,7 @@ export default function DashboardHome({ userName, userPlan }: DashboardHomeProps
       ───────────────────────────────────────────────────────────────────────── */}
       {recentTools.length > 0 && (
         <section>
-          <p className="text-[10px] font-semibold uppercase tracking-widest text-[#A3A3A3] dark:text-[#525252] mb-3">
+          <p className="text-[10px] font-semibold uppercase tracking-widest text-grey/70 mb-3">
             Recently Used
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
@@ -2077,7 +2077,7 @@ export default function DashboardHome({ userName, userPlan }: DashboardHomeProps
       {/* ── New & fresh — discovery, independent of history ── */}
       {featuredTools.length > 0 && (
         <section>
-          <p className="text-[10px] font-semibold uppercase tracking-widest text-[#6366F1] mb-3">
+          <p className="text-[10px] font-semibold uppercase tracking-widest text-ink mb-3">
             ✨ New &amp; Fresh — just added
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
@@ -2095,7 +2095,7 @@ export default function DashboardHome({ userName, userPlan }: DashboardHomeProps
         <section>
           {persona ? (
             <>
-              <p className="text-[10px] font-semibold uppercase tracking-widest text-[#6366F1] mb-3">
+              <p className="text-[10px] font-semibold uppercase tracking-widest text-ink mb-3">
                 Recommended for you
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
@@ -2106,13 +2106,13 @@ export default function DashboardHome({ userName, userPlan }: DashboardHomeProps
             </>
           ) : (
             /* No persona set yet — quiet invite */
-            <div className="flex items-center gap-3 rounded-xl border border-dashed border-[#E5E5E5] dark:border-[#2A2A2A] px-4 py-3">
-              <Sparkles className="h-4 w-4 text-[#A3A3A3] shrink-0" strokeWidth={1.5} />
-              <span className="text-sm text-[#737373] dark:text-[#A3A3A3]">
+            <div className="flex items-center gap-3 rounded-xl border border-dashed border-hair px-4 py-3">
+              <Sparkles className="h-4 w-4 text-grey/70 shrink-0" strokeWidth={1.5} />
+              <span className="text-sm text-grey">
                 Set your role for tailored picks.{" "}
                 <button
                   onClick={handleChangeRole}
-                  className="text-[#6366F1] hover:underline font-medium"
+                  className="text-ink hover:underline font-medium"
                 >
                   Set role
                 </button>
@@ -2128,12 +2128,12 @@ export default function DashboardHome({ userName, userPlan }: DashboardHomeProps
       {showPersonaSelector && (
         <section>
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs font-medium text-[#737373] dark:text-[#A3A3A3] mr-0.5">I use SammaPix for:</span>
+            <span className="text-xs font-medium text-grey mr-0.5">I use SammaPix for:</span>
             {PERSONAS.map(({ id, label, Icon }) => (
               <button
                 key={id}
                 onClick={() => handlePersonaSelect(id)}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[#E5E5E5] dark:border-[#2A2A2A] bg-white dark:bg-[#191919] text-xs font-medium text-[#171717] dark:text-[#E5E5E5] hover:border-[#6366F1] hover:text-[#6366F1] transition-colors"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-hair bg-white text-xs font-medium text-ink hover:border-ink hover:text-ink transition-colors"
               >
                 <Icon className="h-3.5 w-3.5 shrink-0" strokeWidth={1.5} />
                 {label}
@@ -2141,7 +2141,7 @@ export default function DashboardHome({ userName, userPlan }: DashboardHomeProps
             ))}
             <button
               onClick={handleSkipSurvey}
-              className="text-xs text-[#A3A3A3] hover:text-[#737373] transition-colors ml-0.5"
+              className="text-xs text-grey/70 hover:text-grey transition-colors ml-0.5"
             >
               Skip
             </button>
@@ -2153,28 +2153,28 @@ export default function DashboardHome({ userName, userPlan }: DashboardHomeProps
           5. NODE STUDIO — single card in evidenza
       ───────────────────────────────────────────────────────────────────────── */}
       <section>
-        <p className="text-[10px] font-semibold uppercase tracking-widest text-[#6366F1] mb-3">
+        <p className="text-[10px] font-semibold uppercase tracking-widest text-ink mb-3">
           Node Studio
         </p>
         <Link
           href="/dashboard/studio"
-          className="group relative flex items-center gap-4 rounded-xl border border-[#6366F1]/40 bg-gradient-to-r from-[#6366F1]/6 to-transparent dark:from-[#6366F1]/12 p-4 hover:border-[#6366F1]/70 hover:shadow-[0_2px_16px_rgba(99,102,241,0.12)] transition-all duration-200"
+          className="group relative flex items-center gap-4 rounded-xl border border-ink bg-gradient-to-r from-lime/30 to-transparent p-4 hover:border-ink hover:shadow-[0_2px_16px_rgba(99,102,241,0.12)] transition-all duration-200"
         >
-          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#6366F1]/15">
-            <Wand2 className="h-5 w-5 text-[#6366F1]" strokeWidth={1.5} />
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-lime">
+            <Wand2 className="h-5 w-5 text-ink" strokeWidth={1.5} />
           </span>
           <div className="min-w-0">
             <div className="flex items-center gap-2 mb-0.5">
-              <span className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5]">Node Studio</span>
-              <span className="text-[9px] font-bold uppercase tracking-widest bg-[#6366F1] text-white px-2 py-0.5 rounded-full">
+              <span className="text-sm font-semibold text-ink">Node Studio</span>
+              <span className="text-[9px] font-bold uppercase tracking-widest bg-ink text-white px-2 py-0.5 rounded-full">
                 Multi-step
               </span>
             </div>
-            <p className="text-xs text-[#737373] dark:text-[#A3A3A3] leading-snug">
+            <p className="text-xs text-grey leading-snug">
               Connect tools on a visual canvas. Output of one block feeds the next.
             </p>
           </div>
-          <ArrowRight className="h-4 w-4 text-[#6366F1] ml-auto shrink-0 opacity-60 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all duration-200" strokeWidth={1.5} />
+          <ArrowRight className="h-4 w-4 text-ink ml-auto shrink-0 opacity-60 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all duration-200" strokeWidth={1.5} />
         </Link>
       </section>
 
@@ -2188,22 +2188,22 @@ export default function DashboardHome({ userName, userPlan }: DashboardHomeProps
           className="w-full flex items-center justify-between gap-3 group mb-3"
           aria-expanded={browseOpen}
         >
-          <p className="text-[10px] font-semibold uppercase tracking-widest text-[#A3A3A3] dark:text-[#525252] group-hover:text-[#737373] dark:group-hover:text-[#A3A3A3] transition-colors">
+          <p className="text-[10px] font-semibold uppercase tracking-widest text-grey/70 group-hover:text-grey transition-colors">
             Browse all {gridTools.length} tools
           </p>
           {browseOpen
-            ? <ChevronUp className="h-3.5 w-3.5 text-[#A3A3A3] dark:text-[#525252]" strokeWidth={1.5} />
-            : <ChevronDown className="h-3.5 w-3.5 text-[#A3A3A3] dark:text-[#525252]" strokeWidth={1.5} />
+            ? <ChevronUp className="h-3.5 w-3.5 text-grey/70" strokeWidth={1.5} />
+            : <ChevronDown className="h-3.5 w-3.5 text-grey/70" strokeWidth={1.5} />
           }
         </button>
 
         {browseOpen && (
           <>
             {/* ── Sticky search bar + Category tabs (inside Browse All) ── */}
-            <div className="fixed top-12 left-0 right-0 md:sticky md:top-0 md:left-auto md:right-auto z-30 bg-white dark:bg-[#191919] md:bg-white/95 md:dark:bg-[#191919]/95 md:backdrop-blur-sm px-4 sm:px-6 md:-mx-6 pt-2 pb-2 border-b border-[#E5E5E5] dark:border-[#333] md:border-b-0">
+            <div className="fixed top-12 left-0 right-0 md:sticky md:top-0 md:left-auto md:right-auto z-30 bg-white md:bg-white/95 md:dark:bg-[#191919]/95 md:backdrop-blur-sm px-4 sm:px-6 md:-mx-6 pt-2 pb-2 border-b border-hair md:border-b-0">
               <div className="flex flex-col gap-2.5">
                 <div className="relative">
-                  <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#A3A3A3] dark:text-[#525252] pointer-events-none">
+                  <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-grey/70 pointer-events-none">
                     <SearchIcon />
                   </span>
                   <input
@@ -2212,10 +2212,10 @@ export default function DashboardHome({ userName, userPlan }: DashboardHomeProps
                     onChange={(e) => setQuery(e.target.value)}
                     placeholder={searchPlaceholder}
                     aria-label="Search tools — describe what you want to do"
-                    className="w-full pl-10 pr-4 py-2.5 text-sm rounded-xl border border-gray-200 dark:border-[#2A2A2A]
-                               bg-[#FAFAFA] dark:bg-[#1E1E1E] text-[#171717] dark:text-[#E5E5E5]
-                               placeholder-[#A3A3A3] dark:placeholder-[#525252]
-                               focus:outline-none focus:ring-2 focus:ring-[#6366F1] focus:border-transparent
+                    className="w-full pl-10 pr-4 py-2.5 text-sm rounded-xl border border-gray-200
+                               bg-paper text-ink
+                               placeholder-grey/70
+                               focus:outline-none focus:ring-2 focus:ring-ink focus:border-transparent
                                shadow-sm transition-all"
                   />
                 </div>
@@ -2234,8 +2234,8 @@ export default function DashboardHome({ userName, userPlan }: DashboardHomeProps
                       className={`
                         flex-shrink-0 px-3 py-1.5 rounded-full text-xs font-medium transition-all
                         ${activeCategory === cat
-                          ? "bg-[#171717] dark:bg-[#E5E5E5] text-white dark:text-[#171717]"
-                          : "bg-transparent text-gray-500 dark:text-[#737373] hover:bg-gray-100 dark:hover:bg-[#2A2A2A] hover:text-[#171717] dark:hover:text-[#E5E5E5]"
+                          ? "bg-ink text-white"
+                          : "bg-transparent text-gray-500 hover:bg-gray-100 hover:text-ink"
                         }
                       `}
                     >
@@ -2252,7 +2252,7 @@ export default function DashboardHome({ userName, userPlan }: DashboardHomeProps
             {/* Grid */}
             {isFiltering ? (
               <div>
-                <p className="text-xs text-gray-400 dark:text-[#525252] mb-4">
+                <p className="text-xs text-gray-400 mb-4">
                   {isSearching
                     ? `${filteredTools.length} result${filteredTools.length !== 1 ? "s" : ""} for "${query}"`
                     : `${filteredTools.length} tool${filteredTools.length !== 1 ? "s" : ""} in ${activeCategory}`}
@@ -2265,10 +2265,10 @@ export default function DashboardHome({ userName, userPlan }: DashboardHomeProps
                   </div>
                 ) : (
                   <div className="py-12 text-center">
-                    <p className="text-sm text-gray-500 dark:text-[#737373]">No tools found. Try a different search.</p>
+                    <p className="text-sm text-gray-500">No tools found. Try a different search.</p>
                     <button
                       onClick={() => { setQuery(""); setActiveCategory("All"); }}
-                      className="mt-4 text-xs text-[#6366F1] hover:underline"
+                      className="mt-4 text-xs text-ink hover:underline"
                     >
                       Clear search
                     </button>
@@ -2277,7 +2277,7 @@ export default function DashboardHome({ userName, userPlan }: DashboardHomeProps
               </div>
             ) : (
               <div>
-                <p className="text-xs text-gray-400 dark:text-[#525252] mb-4">
+                <p className="text-xs text-gray-400 mb-4">
                   {gridTools.length} tools
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
@@ -2294,20 +2294,20 @@ export default function DashboardHome({ userName, userPlan }: DashboardHomeProps
       {/* ─────────────────────────────────────────────────────────────────────────
           7. FOOTER — install + referral + upgrade
       ───────────────────────────────────────────────────────────────────────── */}
-      <div className="pt-2 space-y-4 border-t border-[#F0F0F0] dark:border-[#222]">
+      <div className="pt-2 space-y-4 border-t border-[#F0F0F0]">
         {showInstallBanner && (
-          <div className="flex items-start gap-3 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg px-4 py-3 bg-[#FAFAFA] dark:bg-[#1E1E1E]">
-            <Download className="h-4 w-4 text-[#A3A3A3] dark:text-[#525252] shrink-0 mt-0.5" strokeWidth={1.5} />
+          <div className="flex items-start gap-3 border border-hair rounded-lg px-4 py-3 bg-paper">
+            <Download className="h-4 w-4 text-grey/70 shrink-0 mt-0.5" strokeWidth={1.5} />
             <div className="flex-1 min-w-0">
-              <p className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5] leading-snug">Install SammaPix app</p>
-              <p className="text-xs text-[#737373] dark:text-[#A3A3A3] mt-0.5 leading-snug">
+              <p className="text-sm font-medium text-ink leading-snug">Install SammaPix app</p>
+              <p className="text-xs text-grey mt-0.5 leading-snug">
                 Add to your desktop for instant access. Click the install icon in your browser&apos;s address bar.
               </p>
             </div>
             <button
               onClick={() => { localStorage.setItem(LS_INSTALL_DISMISSED_KEY, "1"); setShowInstallBanner(false); }}
               aria-label="Dismiss install banner"
-              className="shrink-0 p-1 rounded text-[#A3A3A3] hover:text-[#525252] dark:hover:text-[#E5E5E5] hover:bg-[#F5F5F5] dark:hover:bg-[#2A2A2A] transition-colors"
+              className="shrink-0 p-1 rounded text-grey/70 hover:text-grey hover:bg-paper transition-colors"
             >
               <X className="h-3.5 w-3.5" strokeWidth={1.5} />
             </button>
@@ -2319,16 +2319,16 @@ export default function DashboardHome({ userName, userPlan }: DashboardHomeProps
 
       {!isPro && (
         <section>
-          <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg p-4">
+          <div className="border border-hair rounded-lg p-4">
             <div className="flex items-center justify-between gap-4">
               <div>
-                <h3 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-1">Upgrade to Pro</h3>
-                <p className="text-xs text-[#737373] dark:text-[#A3A3A3]">Unlimited AI, no ads, ZIP downloads. Go annual and save ~40%.</p>
+                <h3 className="font-display text-sm font-semibold text-ink mb-1">Upgrade to Pro</h3>
+                <p className="text-xs text-grey">Unlimited AI, no ads, ZIP downloads. Go annual and save ~40%.</p>
               </div>
               <Link
                 href="/dashboard/upgrade"
                 prefetch={false}
-                className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border border-[#6366F1] text-[#6366F1] rounded-md hover:bg-[#6366F1]/5 dark:hover:bg-[#6366F1]/10 transition-colors shrink-0"
+                className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border border-ink text-ink rounded-md hover:bg-lime/50 transition-colors shrink-0"
               >
                 Upgrade to Pro
                 <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />

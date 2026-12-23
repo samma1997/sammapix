@@ -107,10 +107,10 @@ export default function DashboardUpgrade({ userEmail }: DashboardUpgradeProps) {
       <div className="max-w-2xl mx-auto">
         {/* Auto-checkout banner — visible when arriving from /pricing or upsell with ?plan=X */}
         {autoStarting && (
-          <div className="mb-6 flex items-center justify-between gap-3 px-4 py-3 rounded-lg border border-[#6366F1]/30 bg-[#EEF2FF] dark:bg-[#6366F1]/10">
+          <div className="mb-6 flex items-center justify-between gap-3 px-4 py-3 rounded-lg border border-ink bg-lime/30">
             <div className="flex items-center gap-3 min-w-0">
-              <div className="h-4 w-4 shrink-0 rounded-full border-2 border-[#6366F1] border-t-transparent animate-spin" />
-              <p className="text-sm text-[#171717] dark:text-[#E5E5E5] truncate">
+              <div className="h-4 w-4 shrink-0 rounded-full border-2 border-ink border-t-transparent animate-spin" />
+              <p className="text-sm text-ink truncate">
                 Resuming your{" "}
                 <span className="font-semibold">
                   {autoStarting === "annual" ? "Annual" : "Monthly"}
@@ -120,7 +120,7 @@ export default function DashboardUpgrade({ userEmail }: DashboardUpgradeProps) {
             </div>
             <button
               onClick={handleCancelAuto}
-              className="shrink-0 inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium text-[#525252] dark:text-[#A3A3A3] hover:text-[#171717] dark:hover:text-[#E5E5E5] border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md bg-white dark:bg-[#1E1E1E] transition-colors"
+              className="shrink-0 inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium text-grey hover:text-ink border border-hair rounded-md bg-white transition-colors"
               aria-label="Cancel auto-checkout"
             >
               <XIcon className="h-3 w-3" strokeWidth={2} />
@@ -131,23 +131,23 @@ export default function DashboardUpgrade({ userEmail }: DashboardUpgradeProps) {
 
         {/* Header */}
         <div className="text-center mb-8">
-          <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#6366F1]/10 dark:bg-[#6366F1]/20 text-[#6366F1] rounded-full text-xs font-medium mb-4">
+          <div className="inline-flex items-center gap-2 px-3 py-1 bg-lime/50 text-ink rounded-full text-xs font-medium mb-4">
             <Crown className="h-3.5 w-3.5" strokeWidth={2} />
             Pro Plan
           </div>
-          <h1 className="text-2xl font-bold text-[#171717] dark:text-[#E5E5E5] tracking-tight mb-2">
+          <h1 className="font-display text-2xl font-bold text-ink tracking-tight mb-2">
             Upgrade to Pro
           </h1>
-          <p className="text-sm text-[#737373] dark:text-[#A3A3A3] max-w-md mx-auto">
+          <p className="text-sm text-grey max-w-md mx-auto">
             Unlock the full AI workflow. Cancel anytime, no questions asked.
           </p>
         </div>
 
         {/* Current plan indicator */}
-        <div className="mb-6 p-4 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg bg-[#FAFAFA] dark:bg-[#1E1E1E] text-center">
-          <p className="text-sm text-[#525252] dark:text-[#A3A3A3]">
+        <div className="mb-6 p-4 border border-hair rounded-lg bg-paper text-center">
+          <p className="text-sm text-grey">
             You are on the{" "}
-            <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-[#F5F5F5] dark:bg-[#252525] border border-[#E5E5E5] dark:border-[#333] rounded text-xs font-semibold text-[#171717] dark:text-[#E5E5E5]">
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-paper border border-hair rounded text-xs font-semibold text-ink">
               Free
             </span>{" "}
             plan
@@ -156,16 +156,16 @@ export default function DashboardUpgrade({ userEmail }: DashboardUpgradeProps) {
 
         {/* Founding Member banner — shows live counter when active */}
         {isFounding && (
-          <div className="mb-8 border-2 border-[#6366F1]/30 dark:border-[#6366F1]/20 rounded-xl px-6 py-5 bg-[#EEF2FF]/50 dark:bg-[#6366F1]/5 text-center">
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 bg-[#6366F1] text-white rounded-full text-[10px] font-bold uppercase tracking-widest mb-3">
+          <div className="mb-8 border-2 border-ink rounded-xl px-6 py-5 bg-lime/30 text-center">
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 bg-ink text-white rounded-full text-[10px] font-bold uppercase tracking-widest mb-3">
               Limited offer
             </div>
-            <p className="text-lg font-bold text-[#171717] dark:text-[#E5E5E5] mb-1">
+            <p className="text-lg font-bold text-ink mb-1">
               Founding Member Deal
             </p>
-            <p className="text-sm text-[#737373] dark:text-[#A3A3A3]">
+            <p className="text-sm text-grey">
               Lock in{" "}
-              <span className="font-bold text-[#6366F1] text-base">${monthlyFinal}/month forever</span>
+              <span className="font-bold text-ink text-base">${monthlyFinal}/month forever</span>
               {" "}— {founding!.percentOff}% off, never expires.
             </p>
             <FoundingSpotsCounter />
@@ -174,13 +174,13 @@ export default function DashboardUpgrade({ userEmail }: DashboardUpgradeProps) {
 
         {/* Toggle */}
         <div className="flex justify-center mb-8">
-          <div className="inline-flex items-center gap-1 p-1 bg-[#F5F5F5] dark:bg-[#252525] rounded-lg border border-[#E5E5E5] dark:border-[#333]">
+          <div className="inline-flex items-center gap-1 p-1 bg-paper rounded-lg border border-hair">
             <button
               className={[
                 "px-4 py-2 text-sm font-medium rounded-md transition-all duration-150",
                 !annual
-                  ? "bg-white dark:bg-[#1E1E1E] text-[#171717] dark:text-[#E5E5E5] shadow-sm border border-[#E5E5E5] dark:border-[#444]"
-                  : "text-[#737373] hover:text-[#525252]",
+                  ? "bg-white text-ink shadow-sm border border-hair"
+                  : "text-grey hover:text-grey",
               ].join(" ")}
               onClick={() => setAnnual(false)}
             >
@@ -190,8 +190,8 @@ export default function DashboardUpgrade({ userEmail }: DashboardUpgradeProps) {
               className={[
                 "px-4 py-2 text-sm font-medium rounded-md transition-all duration-150 flex items-center gap-1.5",
                 annual
-                  ? "bg-white dark:bg-[#1E1E1E] text-[#171717] dark:text-[#E5E5E5] shadow-sm border border-[#E5E5E5] dark:border-[#444]"
-                  : "text-[#737373] hover:text-[#525252]",
+                  ? "bg-white text-ink shadow-sm border border-hair"
+                  : "text-grey hover:text-grey",
               ].join(" ")}
               onClick={() => setAnnual(true)}
             >
@@ -204,28 +204,28 @@ export default function DashboardUpgrade({ userEmail }: DashboardUpgradeProps) {
         </div>
 
         {/* Price card */}
-        <div className="border-2 border-[#6366F1]/30 rounded-xl p-8 bg-white dark:bg-[#1E1E1E] ring-1 ring-[#6366F1]/10 mb-8">
+        <div className="border-2 border-ink rounded-xl p-8 bg-white ring-1 ring-ink mb-8">
           <div className="text-center mb-8">
             {isFounding && (
-              <div className="inline-flex items-center gap-1.5 px-2 py-0.5 bg-[#6366F1]/10 text-[#6366F1] rounded-full text-[10px] font-bold uppercase tracking-widest mb-3">
+              <div className="inline-flex items-center gap-1.5 px-2 py-0.5 bg-lime/50 text-ink rounded-full text-[10px] font-bold uppercase tracking-widest mb-3">
                 Founding member price
               </div>
             )}
             <div className="flex items-baseline justify-center gap-1.5">
               {isFounding && (
-                <span className="text-2xl font-medium text-[#A3A3A3] line-through mr-1">
+                <span className="text-2xl font-medium text-grey/70 line-through mr-1">
                   ${annual ? "65" : "9"}
                 </span>
               )}
               {!isFounding && annual && (
-                <span className="text-2xl font-medium text-[#A3A3A3] line-through mr-1">
+                <span className="text-2xl font-medium text-grey/70 line-through mr-1">
                   $108
                 </span>
               )}
-              <span className="text-5xl font-bold text-[#171717] dark:text-[#E5E5E5] tracking-tight">
+              <span className="text-5xl font-bold text-ink tracking-tight">
                 ${annual ? annualFinal : monthlyFinal}
               </span>
-              <span className="text-sm text-[#A3A3A3]">
+              <span className="text-sm text-grey/70">
                 / {annual ? "year" : "month"}
               </span>
             </div>
@@ -239,7 +239,7 @@ export default function DashboardUpgrade({ userEmail }: DashboardUpgradeProps) {
                 Save $29 vs monthly billing
               </p>
             )}
-            <p className="mt-2 text-sm text-[#6366F1] font-medium">
+            <p className="mt-2 text-sm text-ink font-medium">
               7 days free trial · no charge during trial
             </p>
           </div>
@@ -256,10 +256,10 @@ export default function DashboardUpgrade({ userEmail }: DashboardUpgradeProps) {
               { icon: Crown, text: "Priority support", sub: "Get help when you need it" },
             ].map(({ icon: Icon, text, sub }) => (
               <div key={text} className="flex items-start gap-3">
-                <Icon className="h-4 w-4 text-[#6366F1] shrink-0 mt-0.5" strokeWidth={1.5} />
+                <Icon className="h-4 w-4 text-ink shrink-0 mt-0.5" strokeWidth={1.5} />
                 <div>
-                  <p className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5]">{text}</p>
-                  <p className="text-xs text-[#737373] dark:text-[#A3A3A3]">{sub}</p>
+                  <p className="text-sm font-medium text-ink">{text}</p>
+                  <p className="text-xs text-grey">{sub}</p>
                 </div>
               </div>
             ))}
@@ -269,7 +269,7 @@ export default function DashboardUpgrade({ userEmail }: DashboardUpgradeProps) {
           <button
             onClick={() => handleCheckout()}
             disabled={loading}
-            className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[#6366F1] hover:bg-[#4F46E5] text-white text-base font-semibold rounded-lg transition-colors duration-150 disabled:opacity-60 shadow-sm"
+            className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-ink hover:bg-ink/85 text-white text-base font-semibold rounded-lg transition-colors duration-150 disabled:opacity-60 shadow-sm"
           >
             {loading ? (
               <div className="h-4 w-4 rounded-full border-2 border-white border-t-transparent animate-spin" />
@@ -287,21 +287,21 @@ export default function DashboardUpgrade({ userEmail }: DashboardUpgradeProps) {
           </button>
 
           {error && (
-            <p className="mt-3 text-center text-sm text-red-600 dark:text-red-400">{error}</p>
+            <p className="mt-3 text-center text-sm text-red-600">{error}</p>
           )}
 
-          <p className="mt-3 text-center text-xs text-[#A3A3A3]">
+          <p className="mt-3 text-center text-xs text-grey/70">
             Cancel anytime &middot; 30-day money-back guarantee &middot; No charge during trial
           </p>
         </div>
 
         {/* What you're missing -- comparison table */}
-        <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-xl p-6 bg-[#FAFAFA] dark:bg-[#1E1E1E] mb-6">
-          <h2 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-4">
+        <div className="border border-hair rounded-xl p-6 bg-paper mb-6">
+          <h2 className="font-display text-sm font-semibold text-ink mb-4">
             Free vs Pro -- what changes
           </h2>
           {/* Column headers */}
-          <div className="grid grid-cols-3 text-[10px] font-semibold uppercase tracking-widest text-[#A3A3A3] dark:text-[#525252] pb-2 mb-2 border-b border-[#E5E5E5] dark:border-[#2A2A2A]">
+          <div className="grid grid-cols-3 text-[10px] font-semibold uppercase tracking-widest text-grey/70 pb-2 mb-2 border-b border-hair">
             <span>Feature</span>
             <span className="text-center">Free (current)</span>
             <span className="text-center">Pro</span>
@@ -317,16 +317,16 @@ export default function DashboardUpgrade({ userEmail }: DashboardUpgradeProps) {
               { feature: "Ads", free: "Yes", pro: "None" },
               { feature: "Support", free: "Community", pro: "Priority" },
             ].map(({ feature, free, pro }) => (
-              <div key={feature} className="grid grid-cols-3 text-xs py-2 border-b border-[#F5F5F5] dark:border-[#252525] last:border-0">
-                <span className="text-[#525252] dark:text-[#A3A3A3]">{feature}</span>
-                <span className="text-center text-[#A3A3A3] flex items-center justify-center">
+              <div key={feature} className="grid grid-cols-3 text-xs py-2 border-b border-hair last:border-0">
+                <span className="text-grey">{feature}</span>
+                <span className="text-center text-grey/70 flex items-center justify-center">
                   {free === null ? (
                     <XIcon className="h-3.5 w-3.5 text-[#D4D4D4]" strokeWidth={1.5} />
                   ) : (
                     free
                   )}
                 </span>
-                <span className="text-center font-medium text-[#171717] dark:text-[#E5E5E5] flex items-center justify-center">
+                <span className="text-center font-medium text-ink flex items-center justify-center">
                   {pro === true ? (
                     <Check className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
                   ) : (
@@ -340,12 +340,12 @@ export default function DashboardUpgrade({ userEmail }: DashboardUpgradeProps) {
 
         {/* Credits teaser */}
         <div className="text-center">
-          <p className="text-xs text-[#A3A3A3]">
+          <p className="text-xs text-grey/70">
             Pro users can also buy extra AI credits when needed.
           </p>
           <Link
             href="/dashboard/credits"
-            className="text-xs text-[#6366F1] hover:underline"
+            className="text-xs text-ink hover:underline"
           >
             View credit packages
           </Link>

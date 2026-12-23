@@ -46,11 +46,11 @@ export default function DayPassBadge() {
 
   return (
     <div
-      className="fixed bottom-4 right-4 z-40 flex items-center gap-1.5 rounded-full border border-[#6366F1]/30 bg-white/90 dark:bg-[#1E1E1E]/90 px-3 py-1.5 text-xs font-medium text-[#4338CA] dark:text-[#A5B4FC] shadow-lg backdrop-blur-sm"
+      className="fixed bottom-4 right-4 z-40 flex items-center gap-1.5 rounded-full border border-ink bg-white/90 px-3 py-1.5 text-xs font-medium text-ink shadow-lg backdrop-blur-sm"
       role="status"
       aria-label={`Day Pass Pro active, ${label} ${word}`}
     >
-      <Zap className="h-3.5 w-3.5 text-[#6366F1]" strokeWidth={2} fill="currentColor" />
+      <Zap className="h-3.5 w-3.5 text-ink" strokeWidth={2} fill="currentColor" />
       <span>Pro · {label} {word}</span>
     </div>
   );

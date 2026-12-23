@@ -87,7 +87,7 @@ export default function ApiKeysPage() {
   -o out.webp`;
 
   if (status === "loading" || (loading && status === "authenticated")) {
-    return <div className="p-8 text-sm text-[#737373]">Loading…</div>;
+    return <div className="p-8 text-sm text-grey">Loading…</div>;
   }
 
   return (
@@ -95,32 +95,32 @@ export default function ApiKeysPage() {
       {/* Header */}
       <div className="flex items-start justify-between gap-4 mb-6">
         <div>
-          <h1 className="text-xl font-semibold text-[#171717] dark:text-[#E5E5E5] flex items-center gap-2">
-            <Bot className="h-5 w-5 text-[#6366F1]" strokeWidth={1.5} /> API &amp; MCP for AI Agents
+          <h1 className="font-display text-xl font-semibold text-ink flex items-center gap-2">
+            <Bot className="h-5 w-5 text-ink" strokeWidth={1.5} /> API &amp; MCP for AI Agents
           </h1>
-          <p className="text-sm text-[#737373] dark:text-[#A3A3A3] mt-1 max-w-xl">
+          <p className="text-sm text-grey mt-1 max-w-xl">
             Let AI agents run SammaPix image &amp; PDF tools directly. Generate a key, drop it into your agent, and it can compress, convert, resize, crop and chain operations. Files are processed and discarded (zero-retention).
           </p>
         </div>
         <div className="flex-shrink-0 text-right">
-          <div className="text-xs text-[#A3A3A3] uppercase tracking-wide">Credits</div>
-          <div className="text-2xl font-semibold text-[#171717] dark:text-[#E5E5E5]">{balance ?? "—"}</div>
-          <Link href="/dashboard/credits" className="text-xs text-[#6366F1] hover:underline">Buy more</Link>
+          <div className="text-xs text-grey/70 uppercase tracking-wide">Credits</div>
+          <div className="text-2xl font-semibold text-ink">{balance ?? "—"}</div>
+          <Link href="/dashboard/credits" className="text-xs text-ink hover:underline">Buy more</Link>
         </div>
       </div>
 
       {/* Newly created key banner */}
       {newKey && (
-        <div className="mb-6 rounded-lg border border-[#6366F1]/30 bg-[#6366F1]/5 p-4">
-          <p className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5] mb-1 flex items-center gap-2">
-            <ShieldCheck className="h-4 w-4 text-[#6366F1]" strokeWidth={1.5} /> Your new key — copy it now
+        <div className="mb-6 rounded-lg border border-ink bg-lime/50 p-4">
+          <p className="text-sm font-medium text-ink mb-1 flex items-center gap-2">
+            <ShieldCheck className="h-4 w-4 text-ink" strokeWidth={1.5} /> Your new key — copy it now
           </p>
-          <p className="text-xs text-[#737373] mb-3">
+          <p className="text-xs text-grey mb-3">
             This is the only time it is shown. {freeGranted > 0 && <span className="text-[#16a34a] font-medium">+{freeGranted} free credits added. </span>}Store it somewhere safe.
           </p>
           <div className="flex items-center gap-2">
-            <code className="flex-1 text-xs font-mono bg-white dark:bg-[#1E1E1E] border border-[#E5E5E5] dark:border-[#2A2A2A] rounded px-3 py-2 overflow-x-auto">{newKey}</code>
-            <button onClick={() => copy(newKey, "newkey")} className="flex-shrink-0 inline-flex items-center gap-1 text-xs bg-[#171717] dark:bg-[#E5E5E5] text-white dark:text-[#171717] rounded px-3 py-2 hover:bg-[#262626]">
+            <code className="flex-1 text-xs font-mono bg-white border border-hair rounded px-3 py-2 overflow-x-auto">{newKey}</code>
+            <button onClick={() => copy(newKey, "newkey")} className="flex-shrink-0 inline-flex items-center gap-1 text-xs bg-ink text-white rounded px-3 py-2 hover:bg-ink/85">
               {copied === "newkey" ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />} Copy
             </button>
           </div>
@@ -130,28 +130,28 @@ export default function ApiKeysPage() {
       {/* Keys list */}
       <section className="mb-8">
         <div className="flex items-center justify-between mb-3">
-          <h2 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5]">Your API keys</h2>
-          <button onClick={createKey} disabled={creating} className="inline-flex items-center gap-1.5 text-sm bg-[#171717] dark:bg-[#E5E5E5] text-white dark:text-[#171717] rounded-md px-3 py-1.5 hover:bg-[#262626] disabled:opacity-50">
+          <h2 className="font-display text-sm font-semibold text-ink">Your API keys</h2>
+          <button onClick={createKey} disabled={creating} className="inline-flex items-center gap-1.5 text-sm bg-ink text-white rounded-md px-3 py-1.5 hover:bg-ink/85 disabled:opacity-50">
             <Plus className="h-3.5 w-3.5" strokeWidth={2} /> {creating ? "Generating…" : "Generate key"}
           </button>
         </div>
         {keys.length === 0 ? (
-          <div className="rounded-lg border border-dashed border-[#E5E5E5] dark:border-[#2A2A2A] p-6 text-center text-sm text-[#A3A3A3]">
-            <Key className="h-5 w-5 mx-auto mb-2 text-[#A3A3A3]" strokeWidth={1.5} />
+          <div className="rounded-lg border border-dashed border-hair p-6 text-center text-sm text-grey/70">
+            <Key className="h-5 w-5 mx-auto mb-2 text-grey/70" strokeWidth={1.5} />
             No keys yet. Generate one to get <span className="text-[#16a34a] font-medium">50 free credits + 25 free ops/day</span> and start calling the API.
           </div>
         ) : (
           <div className="space-y-2">
             {keys.map((k) => (
-              <div key={k.id} className="flex items-center justify-between rounded-md border border-[#E5E5E5] dark:border-[#2A2A2A] bg-white dark:bg-[#1E1E1E] px-3 py-2.5">
+              <div key={k.id} className="flex items-center justify-between rounded-md border border-hair bg-white px-3 py-2.5">
                 <div className="flex items-center gap-3 min-w-0">
-                  <Key className="h-4 w-4 text-[#A3A3A3] flex-shrink-0" strokeWidth={1.5} />
+                  <Key className="h-4 w-4 text-grey/70 flex-shrink-0" strokeWidth={1.5} />
                   <div className="min-w-0">
-                    <code className="text-xs font-mono text-[#171717] dark:text-[#E5E5E5]">{k.id}…</code>
-                    <span className="text-xs text-[#A3A3A3] ml-2">{k.label}</span>
+                    <code className="text-xs font-mono text-ink">{k.id}…</code>
+                    <span className="text-xs text-grey/70 ml-2">{k.label}</span>
                   </div>
                 </div>
-                <button onClick={() => revoke(k.id)} className="flex-shrink-0 text-[#A3A3A3] hover:text-red-500 transition-colors" title="Revoke">
+                <button onClick={() => revoke(k.id)} className="flex-shrink-0 text-grey/70 hover:text-red-500 transition-colors" title="Revoke">
                   <Trash2 className="h-4 w-4" strokeWidth={1.5} />
                 </button>
               </div>
@@ -162,23 +162,23 @@ export default function ApiKeysPage() {
 
       {/* Usage */}
       <section>
-        <h2 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">How to use it</h2>
+        <h2 className="font-display text-sm font-semibold text-ink mb-3">How to use it</h2>
         <div className="flex gap-1 mb-3">
-          <button onClick={() => setTab("mcp")} className={`inline-flex items-center gap-1.5 text-sm rounded-md px-3 py-1.5 ${tab === "mcp" ? "bg-[#171717] dark:bg-[#E5E5E5] text-white dark:text-[#171717]" : "text-[#737373] hover:bg-[#F5F5F5] dark:hover:bg-[#1E1E1E]"}`}>
+          <button onClick={() => setTab("mcp")} className={`inline-flex items-center gap-1.5 text-sm rounded-md px-3 py-1.5 ${tab === "mcp" ? "bg-ink text-white" : "text-grey hover:bg-paper"}`}>
             <Bot className="h-3.5 w-3.5" strokeWidth={1.5} /> MCP (AI agents)
           </button>
-          <button onClick={() => setTab("rest")} className={`inline-flex items-center gap-1.5 text-sm rounded-md px-3 py-1.5 ${tab === "rest" ? "bg-[#171717] dark:bg-[#E5E5E5] text-white dark:text-[#171717]" : "text-[#737373] hover:bg-[#F5F5F5] dark:hover:bg-[#1E1E1E]"}`}>
+          <button onClick={() => setTab("rest")} className={`inline-flex items-center gap-1.5 text-sm rounded-md px-3 py-1.5 ${tab === "rest" ? "bg-ink text-white" : "text-grey hover:bg-paper"}`}>
             <Terminal className="h-3.5 w-3.5" strokeWidth={1.5} /> REST API
           </button>
         </div>
-        <div className="rounded-lg border border-[#E5E5E5] dark:border-[#2A2A2A] bg-[#0A0A0A] dark:bg-[#0A0A0A] p-4 relative">
-          <button onClick={() => copy(tab === "mcp" ? mcpConfig : curlExample, tab)} className="absolute top-3 right-3 inline-flex items-center gap-1 text-xs text-[#A3A3A3] hover:text-white">
+        <div className="rounded-lg border border-hair bg-[#0A0A0A] p-4 relative">
+          <button onClick={() => copy(tab === "mcp" ? mcpConfig : curlExample, tab)} className="absolute top-3 right-3 inline-flex items-center gap-1 text-xs text-grey/70 hover:text-white">
             {copied === tab ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
           </button>
           <pre className="text-xs font-mono text-[#E5E5E5] overflow-x-auto whitespace-pre">{tab === "mcp" ? mcpConfig : curlExample}</pre>
         </div>
-        <p className="text-xs text-[#A3A3A3] mt-3 flex items-center gap-1.5">
-          <Zap className="h-3.5 w-3.5 text-[#6366F1]" strokeWidth={1.5} />
+        <p className="text-xs text-grey/70 mt-3 flex items-center gap-1.5">
+          <Zap className="h-3.5 w-3.5 text-ink" strokeWidth={1.5} />
           {tab === "mcp"
             ? "Add this to your agent's MCP config. The agent discovers 20+ tools including a pipeline that chains operations in one call."
             : "Every op costs credits (1 for most, 2 for AI vision ops, 1/step for pipelines). A failed op is refunded automatically."}
@@ -186,12 +186,12 @@ export default function ApiKeysPage() {
       </section>
 
       {/* Buy credits CTA */}
-      <div className="mt-8 flex items-center justify-between rounded-lg border border-[#E5E5E5] dark:border-[#2A2A2A] p-4">
+      <div className="mt-8 flex items-center justify-between rounded-lg border border-hair p-4">
         <div>
-          <p className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5]">Need more credits?</p>
-          <p className="text-xs text-[#737373]">Credits are shared across the website and the API/MCP.</p>
+          <p className="text-sm font-medium text-ink">Need more credits?</p>
+          <p className="text-xs text-grey">Credits are shared across the website and the API/MCP.</p>
         </div>
-        <Link href="/dashboard/credits" className="inline-flex items-center gap-1.5 bg-[#171717] dark:bg-[#E5E5E5] text-white dark:text-[#171717] rounded-md px-4 py-2 text-sm hover:bg-[#262626]">
+        <Link href="/dashboard/credits" className="inline-flex items-center gap-1.5 bg-ink text-white rounded-md px-4 py-2 text-sm hover:bg-ink/85">
           Buy credits <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
         </Link>
       </div>
