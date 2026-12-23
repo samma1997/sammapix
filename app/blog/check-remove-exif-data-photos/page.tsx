@@ -23,6 +23,7 @@ export const metadata: Metadata = {
     "does instagram remove exif",
   ],
   openGraph: {
+    images: ["https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=800&q=80"],
     title: "How to Check and Remove EXIF Data from Your Photos (2026 Guide)",
     description:
       "Your phone embeds GPS coordinates accurate to 3 meters into every photo. Learn how to check for it, which apps strip it, and how to remove EXIF data for free.",

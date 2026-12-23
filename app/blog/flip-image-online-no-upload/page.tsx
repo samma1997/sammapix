@@ -31,6 +31,7 @@ export const metadata: Metadata = {
     "reverse image online",
   ],
   openGraph: {
+    images: ["https://images.pexels.com/photos/3094218/pexels-photo-3094218.jpeg?auto=compress&cs=tinysrgb&w=1200"],
     title: "Flip an Image Online Without Uploading It [2026]",
     description:
       "Flip images horizontally or vertically entirely in your browser via Canvas. No upload, no server, no signup. Supports batch flip of 20 photos and ZIP download. Free.",

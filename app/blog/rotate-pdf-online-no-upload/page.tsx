@@ -26,6 +26,7 @@ export const metadata: Metadata = {
     "rotate pdf permanently",
   ],
   openGraph: {
+    images: ["https://images.pexels.com/photos/3760067/pexels-photo-3760067.jpeg?auto=compress&cs=tinysrgb&w=1200"],
     title: "Rotate a PDF Online Without Uploading It [2026]",
     description:
       "Rotate individual PDF pages or the whole document 90, 180, or 270 degrees. Browser-based, no upload, no server. Text stays selectable. The rotation is saved permanently into the file. Free.",

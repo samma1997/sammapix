@@ -24,6 +24,7 @@ export const metadata: Metadata = {
     "gif to webm",
   ],
   openGraph: {
+    images: ["https://images.pexels.com/photos/2873486/pexels-photo-2873486.jpeg?auto=compress&cs=tinysrgb&w=800"],
     title: "GIF to MP4 Free Online 2026: Browser-Based, No Upload",
     description:
       "GIFs are 10-20× larger than equivalent MP4. Benchmark data + the exact conversion workflow for web, social, and messaging.",

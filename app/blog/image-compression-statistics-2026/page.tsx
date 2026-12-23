@@ -31,6 +31,7 @@ export const metadata: Metadata = {
     "LCP image statistics",
   ],
   openGraph: {
+    images: ["https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=80"],
     title: POST_TITLE,
     description:
       "67 cited statistics on image compression, format adoption, Core Web Vitals impact, and e-commerce conversion rates. The definitive reference for 2026.",

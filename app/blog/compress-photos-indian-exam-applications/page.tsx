@@ -22,6 +22,7 @@ export const metadata: Metadata = {
     "compress signature for exam form",
   ],
   openGraph: {
+    images: ["https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=800&q=80"],
     title: "How to Compress Photos for Indian Exam Applications (JEE, NEET, UPSC, SSC)",
     description:
       "Step-by-step guide to compress and resize photos for JEE, NEET, UPSC, SSC, and GATE exam forms. Free, instant, no app install.",

@@ -9,7 +9,7 @@ import BlogArticleLayout from "@/components/blog/BlogArticleLayout";
 export const metadata: Metadata = {
   title: "Convert TAR to ZIP Online Free [2026]",
   description:
-    "Convert TAR, TAR.GZ, TGZ, TAR.BZ2, TAR.XZ to ZIP. No upload. Free.",
+    "Convert TAR, TAR.GZ, TGZ, TAR.BZ2, and TAR.XZ to ZIP in your browser, no upload, no software install. Free.",
   alternates: {
     canonical: `${APP_URL}/blog/convert-tar-to-zip-no-upload`,
   },
@@ -26,6 +26,7 @@ export const metadata: Metadata = {
     "tar to zip no install",
   ],
   openGraph: {
+    images: ["https://images.pexels.com/photos/1181671/pexels-photo-1181671.jpeg?auto=compress&cs=tinysrgb&w=1200"],
     title: "Convert TAR to ZIP Online Free [2026]",
     description:
       "Convert TAR, TAR.GZ, TGZ, TAR.BZ2, and TAR.XZ to ZIP in your browser — no upload, no software install. libarchive.wasm + JSZip run locally. Verify with DevTools. Free.",

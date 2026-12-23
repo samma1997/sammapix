@@ -13,6 +13,7 @@ export const metadata: Metadata = {
     languages: { it: `${APP_URL}/it/blog`, en: `${APP_URL}/blog`, "x-default": `${APP_URL}/blog` },
   },
   openGraph: {
+    images: ["/og-image.png"],
     title: "Blog SammaPix in italiano",
     description:
       "Guide pratiche per comprimere, ridimensionare e convertire le foto. Gratis, nel browser, senza upload.",

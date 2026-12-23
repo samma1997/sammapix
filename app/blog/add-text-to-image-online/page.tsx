@@ -31,6 +31,7 @@ export const metadata: Metadata = {
     "photo text adder free",
   ],
   openGraph: {
+    images: ["https://images.pexels.com/photos/3184418/pexels-photo-3184418.jpeg?auto=compress&cs=tinysrgb&w=1200"],
     title: "Add Text to an Image Online Free [2026]",
     description:
       "Add text to any image in your browser via Canvas. No upload, no server, no signup. Choose font, size, color, outline, position. Live preview. Free.",

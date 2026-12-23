@@ -27,6 +27,7 @@ export const metadata: Metadata = {
     "passbild online erstellen kostenlos",
   ],
   openGraph: {
+    images: ["/og-image.png"],
     title: "Biometrisches Passbild & Bewerbungsfoto (2026)",
     description:
       "Maße, Hintergrund, Gesichtshöhe, Ablehnungsgründe und eine Schritt-für-Schritt-Anleitung zum kostenlosen Erstellen eines biometrischen Passbilds im Browser.",

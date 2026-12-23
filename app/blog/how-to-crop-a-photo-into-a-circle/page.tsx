@@ -22,6 +22,7 @@ export const metadata: Metadata = {
     "round avatar maker free",
   ],
   openGraph: {
+    images: ["/demo/smartsort-animal-dog.webp"],
     title: POST_TITLE,
     description:
       "Crop any photo into a circle with a transparent background — a round profile picture in seconds. Free, batch, in your browser.",

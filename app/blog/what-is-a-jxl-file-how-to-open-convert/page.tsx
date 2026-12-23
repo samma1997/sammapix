@@ -20,6 +20,7 @@ export const metadata: Metadata = {
     "jxl browser support",
   ],
   openGraph: {
+    images: ["https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=800&q=80"],
     title: "What Is a JXL File? How to Open & Convert JXL to JPG (Free)",
     description:
       "Why .jxl will not open in Chrome, how to convert JXL to JPG/PNG/WebP free in your browser, and JXL vs JPEG vs WebP vs AVIF. Updated 2026.",

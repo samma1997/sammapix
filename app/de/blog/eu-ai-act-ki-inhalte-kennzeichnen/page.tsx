@@ -31,6 +31,7 @@ export const metadata: Metadata = {
     "KI Transparenzpflicht 2026",
   ],
   openGraph: {
+    images: ["/og-image.png"],
     title: "EU AI Act: KI-Inhalte kennzeichnen? Guide 2026",
     description:
       "Seit 2. August 2026 sind die Transparenzregeln des EU AI Act in Kraft. Wer KI-generierte Bilder, Videos oder Audio veröffentlicht, muss sie kenntlich machen. Der vollständige Guide.",

@@ -26,6 +26,7 @@ export const metadata: Metadata = {
     "add password pdf without software",
   ],
   openGraph: {
+    images: ["https://images.pexels.com/photos/6963944/pexels-photo-6963944.jpeg?auto=compress&cs=tinysrgb&w=1200"],
     title: "How to Add a Password to a PDF Free [2026]",
     description:
       "Add an open password to a PDF in your browser, free. No upload to unknown sites — encryption runs locally via @cantoo/pdf-lib. Explains open vs owner password and forgotten-password risk.",

@@ -26,6 +26,7 @@ export const metadata: Metadata = {
     "mcworld file contents",
   ],
   openGraph: {
+    images: ["https://images.pexels.com/photos/1148820/pexels-photo-1148820.jpeg?auto=compress&cs=tinysrgb&w=1200"],
     title: "How to Open a .mcworld File (Minecraft World) [2026]",
     description:
       "Open a .mcworld file in your browser. No Minecraft needed, no upload. A .mcworld is a renamed ZIP — JSZip reads it locally. Browse world data, level files, and assets. Free.",

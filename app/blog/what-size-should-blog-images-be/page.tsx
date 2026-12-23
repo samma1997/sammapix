@@ -19,6 +19,7 @@ export const metadata: Metadata = {
     "blog image file size",
   ],
   openGraph: {
+    images: ["https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=800&q=80"],
     title: "What Size Should Blog Images Be? Dimensions, File Size & Format (2026)",
     description:
       "How wide, how small, and which format your blog images should be, plus the one-step way to hit all three. Updated 2026.",

@@ -22,6 +22,7 @@ export const metadata: Metadata = {
     "best size for whatsapp dp",
   ],
   openGraph: {
+    images: ["/demo/cull-japan.webp"],
     title: POST_TITLE,
     description:
       "WhatsApp DP size is 640×640 (square). Why it matters, how to avoid a blurry DP, and the fastest free way to make one.",

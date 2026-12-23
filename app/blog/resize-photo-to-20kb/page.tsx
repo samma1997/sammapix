@@ -22,6 +22,7 @@ export const metadata: Metadata = {
     "reduce image size for government form",
   ],
   openGraph: {
+    images: ["https://images.unsplash.com/photo-1616469829581-73993eb86b02?w=800&q=80"],
     title: "How to Resize a Photo to 20KB Online Free (No Upload)",
     description:
       "Step-by-step guide to compress any photo to exactly 20KB, 50KB, 100KB, or 200KB for government portals and exam forms. Free, instant, no file uploads.",

@@ -24,6 +24,7 @@ export const metadata: Metadata = {
     "consistent color across photos",
   ],
   openGraph: {
+    images: ["https://images.pexels.com/photos/3617500/pexels-photo-3617500.jpeg?auto=compress&w=1200"],
     title: "How to Apply a LUT to a Batch of Photos Free [2026]",
     description:
       "Apply one .cube LUT to 50 photos at once. Free, no Lightroom needed. Compare batch workflows for Mastin, VSCO and free LUT packs.",

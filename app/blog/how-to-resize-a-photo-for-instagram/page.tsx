@@ -25,6 +25,7 @@ export const metadata: Metadata = {
     "instagram portrait size",
   ],
   openGraph: {
+    images: ["/demo/cull-france.webp"],
     title: POST_TITLE,
     description:
       "Every Instagram size that matters — square, portrait, stories — and the fastest free way to crop, resize to 1080px and compress a batch in one click.",

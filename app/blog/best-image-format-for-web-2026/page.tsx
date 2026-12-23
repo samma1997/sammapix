@@ -28,6 +28,7 @@ export const metadata: Metadata = {
     "web image optimization",
   ],
   openGraph: {
+    images: ["https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=80"],
     title:
       "Best Image Format for Web in 2026: WebP vs AVIF vs JPEG vs PNG (Complete Guide)",
     description:

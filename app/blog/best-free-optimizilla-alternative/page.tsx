@@ -22,6 +22,7 @@ export const metadata: Metadata = {
     "browser image compression",
   ],
   openGraph: {
+    images: ["https://res.cloudinary.com/do9hrcwn1/image/upload/c_limit,f_auto,q_auto,w_1200/v1/sammapix/portfolio/japan/62-fushimi-inari-taisha-kyoto-japan-boy-torii-gates"],
     title: "Best Free Optimizilla Alternative (No Upload, No Ads, 2026)",
     description:
       "SammaPix is a free, in-browser image compressor with the same slider-based quality control as Optimizilla — but without server uploads, ads, or account walls.",

@@ -26,6 +26,7 @@ export const metadata: Metadata = {
     "shrink pdf free",
   ],
   openGraph: {
+    images: ["https://images.pexels.com/photos/1591062/pexels-photo-1591062.jpeg?auto=compress&cs=tinysrgb&w=1200"],
     title: "How to Reduce PDF File Size for Email [2026]",
     description:
       "Your PDF is too big to email. Here is how to shrink it in your browser — no upload, no server, no signup. Works best on scanned and image-heavy PDFs. Free.",

@@ -9,7 +9,7 @@ import BlogArticleLayout from "@/components/blog/BlogArticleLayout";
 export const metadata: Metadata = {
   title: "How to Generate a SHA-256 or MD5 Checksum Online Without Uploading [2026]",
   description:
-    "Generate SHA-256 or MD5 checksums. Verify downloads. No upload. Free.",
+    "Generate SHA-256 or MD5 checksums from text or files in your browser. No upload, no server. Verify downloads, understand MD5 vs SHA-256. Free.",
   alternates: {
     canonical: `${APP_URL}/blog/generate-sha256-md5-online`,
   },
@@ -28,6 +28,7 @@ export const metadata: Metadata = {
     "md5 hash generator no upload",
   ],
   openGraph: {
+    images: ["https://images.pexels.com/photos/1089438/pexels-photo-1089438.jpeg?auto=compress&cs=tinysrgb&w=1200"],
     title: "How to Generate a SHA-256 or MD5 Checksum Online Without Uploading [2026]",
     description:
       "Generate SHA-256 or MD5 checksums from text or files in your browser. No upload, no server. Verify downloads, understand MD5 vs SHA-256, step-by-step guide. Free.",

@@ -20,6 +20,7 @@ export const metadata: Metadata = {
     "trim video no upload",
   ],
   openGraph: {
+    images: ["https://images.pexels.com/photos/4974915/pexels-photo-4974915.jpeg?auto=compress&cs=tinysrgb&w=1200"],
     title: "How to Trim a Video (Cut a Clip) Without Uploading It (2026)",
     description: "Cut a clip from any video in your browser with a live preview. No upload, no watermark.",
     url: `${APP_URL}/blog/how-to-trim-a-video-cut-a-clip-no-upload`,

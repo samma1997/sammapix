@@ -22,6 +22,7 @@ export const metadata: Metadata = {
     "image seo filenames",
   ],
   openGraph: {
+    images: ["https://res.cloudinary.com/do9hrcwn1/image/upload/c_limit,f_auto,q_auto,w_1200/v1/sammapix/portfolio/sri-lanka/46-kandy-sri-lanka-temple-sacred-tooth-relic-daylight"],
     title: "I Used AI to Rename 71 Photos for SEO: Here's What Happened",
     description:
       "71 travel photos renamed from IMG_3570.JPG to descriptive, SEO-optimized filenames using AI vision. Real before/after examples and the impact on Google Image Search.",

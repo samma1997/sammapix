@@ -31,6 +31,7 @@ export const metadata: Metadata = {
     "image optimization tools compared",
   ],
   openGraph: {
+    images: ["https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800&q=80"],
     title: POST_TITLE,
     description:
       "100 images, 10 tools, 4 quality levels. We measured file size reduction, SSIMULACRA 2 visual quality, processing speed, and privacy for every major compression tool. Full data tables inside.",

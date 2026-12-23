@@ -20,6 +20,7 @@ export const metadata: Metadata = {
     "make passport photo online free",
   ],
   openGraph: {
+    images: ["https://images.unsplash.com/photo-1555400038-63f5ba517a47?w=800&q=80"],
     title: "US Passport Photo Requirements 2026 (2x2, Exact)",
     description:
       "Full checklist: 2x2 inch, 600x600 px minimum, white background, no AI filters. Free browser tool to crop, resize, and compress to spec.",

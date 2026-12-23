@@ -27,6 +27,7 @@ export const metadata: Metadata = {
     "faire photo d'identité gratuit",
   ],
   openGraph: {
+    images: ["/og-image.png"],
     title: "Photo d'identité: taille, format et règles (2026)",
     description:
       "35x45 mm, visage 32 à 36 mm, fond uni clair: tout sur les dimensions et règles de la photo d'identité française, plus un guide pas à pas pour la faire gratuitement dans le navigateur.",

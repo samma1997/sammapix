@@ -26,6 +26,7 @@ export const metadata: Metadata = {
     "crop pdf no signup",
   ],
   openGraph: {
+    images: ["https://images.pexels.com/photos/4050315/pexels-photo-4050315.jpeg?auto=compress&cs=tinysrgb&w=1200"],
     title: "Crop a PDF Online Free (Trim Margins) [2026]",
     description:
       "Set precise crop margins — top, right, bottom, left — on any PDF entirely in your browser. pdf-lib setCropBox + pdf.js live preview. No upload, no server. Free.",

@@ -9,7 +9,7 @@ import BlogArticleLayout from "@/components/blog/BlogArticleLayout";
 export const metadata: Metadata = {
   title: "Hash Generator Online — MD5, SHA, SHA-512 Free [2026]",
   description:
-    "Generate MD5, SHA-256, SHA-512 hashes. No upload, no account. Free.",
+    "Generate MD5, SHA-1, SHA-256, SHA-384, or SHA-512 hashes from text or a file in your browser. No upload, no server, no account. Free.",
   alternates: {
     canonical: `${APP_URL}/blog/hash-generator-online`,
   },
@@ -28,6 +28,7 @@ export const metadata: Metadata = {
     "browser hash tool",
   ],
   openGraph: {
+    images: ["https://images.pexels.com/photos/60504/security-protection-anti-virus-software-60504.jpeg?auto=compress&cs=tinysrgb&w=1200"],
     title: "Hash Generator Online — MD5, SHA, SHA-512 Free [2026]",
     description:
       "Generate MD5, SHA-1, SHA-256, SHA-384, or SHA-512 hashes from text or a file in your browser. No upload, no server, no account. Web Crypto API. Free.",

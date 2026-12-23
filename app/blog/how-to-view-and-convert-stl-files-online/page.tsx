@@ -29,6 +29,7 @@ export const metadata: Metadata = {
     "view 3d file no software",
   ],
   openGraph: {
+    images: ["https://images.pexels.com/photos/3861969/pexels-photo-3861969.jpeg?auto=compress&cs=tinysrgb&w=1200"],
     title: "How to View and Convert STL Files Online (Free, No Upload) [2026]",
     description:
       "View STL, OBJ, GLB and PLY files in your browser. Convert STL to OBJ or GLB for Blender. No upload, no software. Works with proprietary CAD files. Free.",

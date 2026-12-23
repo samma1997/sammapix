@@ -287,6 +287,8 @@ export default async function AspectRatioPixelsPage({
         items={[
           { label: `Crop to ${rl}`, href: `/crop/${slug}`, hot: true },
           { label: "All crop ratios", href: "/crop" },
+          ...(slug === "9-16" ? [] : [{ label: "Crop to 9:16", href: "/crop/9-16" }]),
+          { label: "Aspect ratio calculator", href: "/tools/aspect-ratio" },
           { label: "Resize to exact pixels", href: "/tools/resizepack" },
           { label: "Resize for platforms", href: "/resize/instagram" },
         ]}

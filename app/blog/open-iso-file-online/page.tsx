@@ -26,6 +26,7 @@ export const metadata: Metadata = {
     "access iso file contents",
   ],
   openGraph: {
+    images: ["https://images.pexels.com/photos/1148820/pexels-photo-1148820.jpeg?auto=compress&cs=tinysrgb&w=1200"],
     title: "How to Open an ISO File Without Burning or Mounting [2026]",
     description:
       "Open an ISO file and browse its contents without burning or mounting. Runs entirely in your browser — no upload, no Daemon Tools, no install. Free.",

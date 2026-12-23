@@ -26,6 +26,7 @@ export const metadata: Metadata = {
     "sort pdf pages online free",
   ],
   openGraph: {
+    images: ["https://images.pexels.com/photos/6863183/pexels-photo-6863183.jpeg?auto=compress&cs=tinysrgb&w=1200"],
     title: "Reorder PDF Pages Online Free [2026]",
     description:
       "Drag and drop PDF pages into the right order entirely in your browser. Thumbnail grid powered by pdf.js, rebuilt by pdf-lib. No upload, no server, no signup. Free.",

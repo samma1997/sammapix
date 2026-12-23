@@ -22,6 +22,7 @@ export const metadata: Metadata = {
     "how big should a youtube thumbnail be",
   ],
   openGraph: {
+    images: ["/demo/crop-16-9.jpg"],
     title: POST_TITLE,
     description:
       "YouTube thumbnail size is 1280×720 (16:9), under 2MB. Dimensions, ratio, file size, and the fastest free way to make one.",

@@ -22,6 +22,7 @@ export const metadata: Metadata = {
     "free pdf compressor online",
   ],
   openGraph: {
+    images: ["https://res.cloudinary.com/do9hrcwn1/image/upload/c_limit,f_auto,q_auto,w_1200/v1/sammapix/portfolio/japan/06-taito-japan-serene-bronze-buddha-statue-temple-garden"],
     title: "Best Free Smallpdf Alternative (No Upload, No Daily Limit, 2026)",
     description:
       "Smallpdf restricts free users to 2 tasks/day and uploads everything to the cloud. SammaPix is a fully free, unlimited, browser-only PDF suite that processes your files entirely on your device.",

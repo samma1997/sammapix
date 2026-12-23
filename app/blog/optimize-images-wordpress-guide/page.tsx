@@ -22,6 +22,7 @@ export const metadata: Metadata = {
     "wordpress image compression plugin",
   ],
   openGraph: {
+    images: ["https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=80"],
     title: "How to Optimize Images for WordPress (2026 Guide)",
     description:
       "Most WordPress sites fail Core Web Vitals because of unoptimized images. Here is the exact workflow to compress, convert, resize, and clean every image before it hits your media library.",

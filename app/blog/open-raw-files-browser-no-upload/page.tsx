@@ -26,6 +26,7 @@ export const metadata: Metadata = {
     "raw converter browser",
   ],
   openGraph: {
+    images: ["https://res.cloudinary.com/do9hrcwn1/image/upload/c_limit,f_auto,q_auto,w_1200/v1/sammapix/blog/raw-converter-bali-sony-a7c2-luca-sammarco"],
     title: "How to Open RAW Files in Your Browser (No Software, No Upload)",
     description:
       "CR2, NEF, ARW, RAF and more: open any camera RAW file in your browser without installing Lightroom or uploading your photos anywhere.",

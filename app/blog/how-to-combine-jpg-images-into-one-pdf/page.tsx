@@ -20,6 +20,7 @@ export const metadata: Metadata = {
     "multiple images to one pdf",
   ],
   openGraph: {
+    images: ["https://images.unsplash.com/photo-1568667256549-094345857637?w=800&q=80"],
     title: "How to Combine Multiple JPG Images into One PDF (Free, No Upload)",
     description:
       "Combine multiple JPG images into a single PDF, free, in your browser, no upload. Reorder pages, keep them private, do it in bulk. Updated 2026.",

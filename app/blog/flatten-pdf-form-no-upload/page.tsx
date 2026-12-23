@@ -26,6 +26,7 @@ export const metadata: Metadata = {
     "pdf flatten form fields browser",
   ],
   openGraph: {
+    images: ["https://images.pexels.com/photos/4386431/pexels-photo-4386431.jpeg?auto=compress&cs=tinysrgb&w=1200"],
     title: "How to Flatten a PDF Form (No Upload) [2026]",
     description:
       "Lock all form fields in a fillable PDF by flattening — in your browser, no upload. pdf-lib form.flatten() makes field values permanent and identical on every PDF reader. Vector quality kept. Free.",

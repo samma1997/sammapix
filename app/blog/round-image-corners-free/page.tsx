@@ -30,6 +30,7 @@ export const metadata: Metadata = {
     "css border radius image",
   ],
   openGraph: {
+    images: ["https://images.pexels.com/photos/196644/pexels-photo-196644.jpeg?auto=compress&cs=tinysrgb&w=1200"],
     title: "How to Round the Corners of an Image Free [2026]",
     description:
       "Add rounded corners to any image in your browser via Canvas. No upload, no server, no signup. Transparent PNG output. Choose your radius. Batch 20 images, ZIP download. Free.",

@@ -25,6 +25,7 @@ export const metadata: Metadata = {
     "convert images to webp",
   ],
   openGraph: {
+    images: ["/demo/cull-thailand.webp"],
     title: POST_TITLE,
     description:
       "Resize, compress and convert to WebP — the three levers that shrink web images — and the fastest free way to do all three in one click.",

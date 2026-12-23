@@ -20,6 +20,7 @@ export const metadata: Metadata = {
     "mute video no upload",
   ],
   openGraph: {
+    images: ["https://images.pexels.com/photos/2510428/pexels-photo-2510428.jpeg?auto=compress&cs=tinysrgb&w=1200"],
     title: "How to Mute a Video (Remove the Audio) Without Uploading It",
     description: "Strip the audio from any video in your browser. Instant, no quality loss, no upload.",
     url: `${APP_URL}/blog/how-to-mute-a-video-remove-audio-no-upload`,

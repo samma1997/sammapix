@@ -20,6 +20,7 @@ export const metadata: Metadata = {
     "open tar.gz mac",
   ],
   openGraph: {
+    images: ["https://images.unsplash.com/photo-1629654297299-c8506221ca97?w=800&q=80"],
     title: "How to Open tar.gz Files (Windows, Mac & Online)",
     description:
       "Open .tar.gz, .tgz, .tar and .gz files. Fastest no-install method (browser, no upload) plus Windows tar, 7-Zip and Mac. Updated 2026.",

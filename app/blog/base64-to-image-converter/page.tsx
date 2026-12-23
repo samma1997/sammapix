@@ -31,6 +31,7 @@ export const metadata: Metadata = {
     "base64 to image download",
   ],
   openGraph: {
+    images: ["https://images.pexels.com/photos/1181244/pexels-photo-1181244.jpeg?auto=compress&cs=tinysrgb&w=1200"],
     title: "Base64 to Image: Decode & Download Free [2026]",
     description:
       "Paste a Base64 string or Data URI and decode it back to an image in your browser. No upload, no server. Preview + download PNG/JPG. Free.",

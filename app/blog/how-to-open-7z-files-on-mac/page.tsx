@@ -24,6 +24,7 @@ export const metadata: Metadata = {
     "mac 7z file open",
   ],
   openGraph: {
+    images: ["https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=800&q=80"],
     title: "How to Open 7z Files on Mac (5 Methods, Free)",
     description:
       "macOS does not open 7z files natively. 5 working methods compared: Keka, The Unarchiver, Terminal, SammaPix browser tool (no install needed).",

@@ -28,6 +28,7 @@ export const metadata: Metadata = {
     "how to rotate pictures free",
   ],
   openGraph: {
+    images: ["https://images.pexels.com/photos/3761508/pexels-photo-3761508.jpeg?auto=compress&cs=tinysrgb&w=1200"],
     title: "How to Rotate a Photo Free (Batch, Any Angle) [2026]",
     description:
       "Rotate a single photo or a batch of 20 at any angle, free in your browser. Supports custom angles for straightening scans. Download all as ZIP. No upload, no app, no signup.",

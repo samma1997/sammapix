@@ -9,7 +9,7 @@ import BlogArticleLayout from "@/components/blog/BlogArticleLayout";
 export const metadata: Metadata = {
   title: "Barcode Generator Online — Free Code128, EAN [2026]",
   description:
-    "Generate CODE128, EAN-13, UPC barcodes. Download PNG/SVG. Free.",
+    "Generate barcodes from any value in your browser. CODE128, EAN-13, EAN-8, UPC-A, CODE39, ITF-14. Download PNG or SVG. No signup, no upload. Free for commercial use.",
   alternates: {
     canonical: `${APP_URL}/blog/barcode-generator-online`,
   },
@@ -26,6 +26,7 @@ export const metadata: Metadata = {
     "barcode png svg download",
   ],
   openGraph: {
+    images: ["https://images.pexels.com/photos/5632381/pexels-photo-5632381.jpeg?auto=compress&cs=tinysrgb&w=1200"],
     title: "Barcode Generator Online — Free Code128, EAN [2026]",
     description:
       "Generate barcodes from any value in your browser. CODE128, EAN-13, EAN-8, UPC-A, CODE39, ITF-14. Download PNG or SVG. No signup, no upload. Free for commercial use.",

@@ -22,6 +22,7 @@ export const metadata: Metadata = {
     "xz extractor free",
   ],
   openGraph: {
+    images: ["https://images.pexels.com/photos/1181671/pexels-photo-1181671.jpeg?auto=compress&cs=tinysrgb&w=1200"],
     title: "How to Open XZ Files Online (Free, No Upload)",
     description:
       "Open and extract .xz files in your browser. Plain XZ and tar.xz both supported. No install, no upload. Updated 2026.",

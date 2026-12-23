@@ -26,6 +26,7 @@ export const metadata: Metadata = {
     "fix pdf orientation permanently",
   ],
   openGraph: {
+    images: ["https://images.pexels.com/photos/590016/pexels-photo-590016.jpeg?auto=compress&cs=tinysrgb&w=1200"],
     title: "How to Rotate PDF Pages Permanently and Save [2026]",
     description:
       "Your PDF keeps rotating back every time you reopen it. Here is exactly why — and how to save the rotation permanently into the file using a free browser-based tool. No upload, no server.",

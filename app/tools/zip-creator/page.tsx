@@ -32,6 +32,7 @@ export const metadata: Metadata = {
     canonical: `${APP_URL}/tools/zip-creator`,
   },
   openGraph: {
+    images: ["/og-image.png"],
     type: "website",
     url: `${APP_URL}/tools/zip-creator`,
     title: "ZIP File Maker — Folder to ZIP Online Free, No Upload",

@@ -19,6 +19,7 @@ export const metadata: Metadata = {
     "automatically sort photos",
   ],
   openGraph: {
+    images: ["https://images.unsplash.com/photo-1500051638674-ff996a0ec29e?w=800&q=80"],
     title: "How to Automatically Organize Photos by Category with AI (Free)",
     description:
       "Automatically sort a messy photo folder into categories with AI and download a tidy, folder-structured ZIP. Free, no signup to try. Updated 2026.",

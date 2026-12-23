@@ -13,7 +13,6 @@ export const metadata: Metadata = {
     "Come rimuovere lo sfondo da una foto in pochi secondi, gratis e nel browser. Nessun account, nessun upload: le foto restano sul tuo dispositivo.",
   alternates: {
     canonical: URL,
-    languages: { it: URL, "x-default": `${APP_URL}/blog` },
   },
   keywords: [
     "come togliere lo sfondo da una foto",
@@ -25,6 +24,7 @@ export const metadata: Metadata = {
     "rimuovere sfondo immagine",
   ],
   openGraph: {
+    images: ["/og-image.png"],
     title: "Come togliere lo sfondo da una foto (gratis, online)",
     description:
       "Rimuovi lo sfondo da una foto nel browser, gratis e senza upload. Ottieni un PNG trasparente in pochi secondi, da iPhone, Android o computer.",

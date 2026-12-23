@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     "Learn how to add realistic film effects to digital photos for free, grain, color shifts, fading, vignette, and light leaks, without Photoshop. Includes Kodak Portra, Fuji Superia, and Ilford HP5 looks.",
   alternates: {
     canonical:
-      "https://sammapix.com/blog/film-effects-digital-photos-free",
+      "https://www.sammapix.com/blog/film-effects-digital-photos-free",
   },
   keywords: [
     "film effect photos free",
@@ -25,10 +25,11 @@ export const metadata: Metadata = {
     "ilford hp5 effect online",
   ],
   openGraph: {
+    images: ["https://images.unsplash.com/photo-1495745966610-2a67f2297e5e?w=800&q=80"],
     title: "Add Film Effects to Digital Photos Free (No Photoshop)",
     description:
       "Grain, color shifts, vignette, and light leaks, recreate the look of Kodak Portra, Fuji Superia, and Ilford HP5 on any digital photo. Free, in-browser, no Photoshop.",
-    url: "https://sammapix.com/blog/film-effects-digital-photos-free",
+    url: "https://www.sammapix.com/blog/film-effects-digital-photos-free",
     type: "article",
     publishedTime: "2026-02-14",
     authors: ["https://lucasammarco.com"],
@@ -49,7 +50,7 @@ const articleSchema = {
     "How to Add Film Effects to Digital Photos for Free (No Photoshop)",
   description:
     "Learn how to add realistic film effects to digital photos for free, grain, color shifts, fading, vignette, and light leaks, without Photoshop. Includes Kodak Portra, Fuji Superia, and Ilford HP5 looks.",
-  url: "https://sammapix.com/blog/film-effects-digital-photos-free",
+  url: "https://www.sammapix.com/blog/film-effects-digital-photos-free",
   datePublished: "2026-02-14",
   dateModified: "2026-02-14",
   author: {
@@ -71,7 +72,7 @@ const articleSchema = {
   mainEntityOfPage: {
     "@type": "WebPage",
     "@id":
-      "https://sammapix.com/blog/film-effects-digital-photos-free",
+      "https://www.sammapix.com/blog/film-effects-digital-photos-free",
   },
 };
 
@@ -95,7 +96,7 @@ const breadcrumbSchema = {
       "@type": "ListItem",
       position: 3,
       name: "How to Add Film Effects to Digital Photos for Free (No Photoshop)",
-      item: "https://sammapix.com/blog/film-effects-digital-photos-free",
+      item: "https://www.sammapix.com/blog/film-effects-digital-photos-free",
     },
   ],
 };
@@ -103,7 +104,7 @@ const breadcrumbSchema = {
 const POST_DATE = "2026-02-14";
 const POST_DATE_FORMATTED = "February 14, 2026";
 const POST_URL =
-  "https://sammapix.com/blog/film-effects-digital-photos-free";
+  "https://www.sammapix.com/blog/film-effects-digital-photos-free";
 const POST_TITLE =
   "How to Add Film Effects to Digital Photos for Free (No Photoshop)";
 

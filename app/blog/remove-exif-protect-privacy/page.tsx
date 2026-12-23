@@ -22,6 +22,7 @@ export const metadata: Metadata = {
     "photo metadata privacy risk",
   ],
   openGraph: {
+    images: ["https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?w=800&q=80"],
     title: "How to Remove EXIF Data and Protect Your Privacy",
     description:
       "Your photos reveal more than you think. Hidden EXIF metadata includes your GPS location, device serial number, and timestamp. Here is how to strip it, for free, in seconds.",

@@ -5,6 +5,8 @@ import Link from "next/link";
 import CompressVideoClient from "@/components/tools/CompressVideoClient";
 import HowToUse from "@/components/tools/HowToUse";
 import RelatedTools from "@/components/tools/RelatedTools";
+import { ChipCloud } from "@/components/seo/SeoParts";
+import { getAllVideoTargets } from "@/lib/video-targets";
 import { APP_URL } from "@/lib/constants";
 import MetaViewContent from "@/components/tracking/MetaViewContent";
 import ToolHero from "@/components/tool-ui/ToolHero";
@@ -192,6 +194,11 @@ export default function CompressVideoPage() {
           </p>
         </div>
       </section>
+
+      <ChipCloud
+        title="Compress a video for"
+        items={getAllVideoTargets().map((t) => ({ label: t.titleKeyword.replace("Compress Video for ", ""), href: `/compress-video/${t.slug}` }))}
+      />
 
       <RelatedTools toolId="compress-video" />
 

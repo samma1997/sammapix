@@ -20,6 +20,7 @@ export const metadata: Metadata = {
     "cursor image mcp",
   ],
   openGraph: {
+    images: ["https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=1200&q=80"],
     title: "Best Image MCP Servers for AI Agents (2026)",
     description:
       "What each image MCP server does, how it is priced, and when to pick it — an honest roundup for 2026.",

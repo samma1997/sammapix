@@ -24,6 +24,7 @@ export const metadata: Metadata = {
     "bulk rename images seo",
   ],
   openGraph: {
+    images: ["https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?w=800&q=80"],
     title: "How AI Image Renaming Boosts Your SEO (2026 Guide)",
     description:
       "Discover how AI-powered image renaming turns IMG_0001.jpg into golden-gate-bridge-sunset-san-francisco.jpg, and why that difference matters for your Google rankings.",

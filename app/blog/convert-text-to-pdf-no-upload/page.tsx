@@ -26,6 +26,7 @@ export const metadata: Metadata = {
     "text file pdf converter",
   ],
   openGraph: {
+    images: ["https://images.pexels.com/photos/1181271/pexels-photo-1181271.jpeg?auto=compress&cs=tinysrgb&w=1200"],
     title: "How to Convert a Text File to PDF Without Uploading [2026]",
     description:
       "Paste text or drop a .txt file — get a PDF in seconds. Courier font preserves log alignment. Runs 100% in browser via pdf-lib. No upload, no server. Free.",

@@ -21,6 +21,7 @@ export const metadata: Metadata = {
     "find duplicate photos free",
   ],
   openGraph: {
+    images: ["https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=800&q=80"],
     title: "How to Find & Delete Duplicate Photos Free [2026 Guide]",
     description:
       "Your phone has hundreds of duplicate photos eating storage. Learn how to find and delete them in minutes with a free browser-based tool. No app install required.",

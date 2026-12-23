@@ -37,6 +37,7 @@ export const metadata: Metadata = {
     canonical: `${APP_URL}/tools/aspect-ratio`,
   },
   openGraph: {
+    images: ["/og-image.png"],
     type: "website",
     url: `${APP_URL}/tools/aspect-ratio`,
     title: "Aspect Ratio Calculator: 9:16, 16:9, 4:3 in Pixels",

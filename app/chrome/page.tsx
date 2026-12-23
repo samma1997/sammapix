@@ -7,6 +7,7 @@ export const metadata: Metadata = {
     "Compress, convert, crop and clean images, extract RAR/7z/ZIP archives, and grab every image from any page — right in your browser side panel. 100% private, no uploads.",
   alternates: { canonical: "https://www.sammapix.com/chrome" },
   openGraph: {
+    images: ["/og-image.png"],
     title: "SammaPix for Chrome — Image Tools in Your Browser",
     description:
       "Compress, convert, crop and clean images, extract archives, and grab every image from any page. 100% in your browser.",

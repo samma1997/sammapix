@@ -2477,7 +2477,7 @@ export default async function ConvertPairPage({
 
       <div className="px-4 md:px-14">
         <QuickAnswer>
-          Drop your <b>{data.fromLabel}</b> files in the tool below and download them as <b>{data.toLabel}</b>. {data.qualityNote}
+          To convert {data.fromLabel} to {data.toLabel} for free, drop your <b>{data.fromLabel}</b> files in the tool below and download them as <b>{data.toLabel}</b>. No signup, no watermark. {data.qualityNote}
         </QuickAnswer>
       </div>
 
@@ -2539,6 +2539,7 @@ export default async function ConvertPairPage({
         title={relatedPairs.length > 0 ? "Other conversions" : "You may also need"}
         items={[
           ...relatedPairs.map((r) => ({ label: `${CONVERSIONS[r].fromLabel} to ${CONVERSIONS[r].toLabel}`, href: `/convert/${r}`, hot: true })),
+          { label: data.toolLabel.replace(/^Open /, ""), href: data.toolPath },
           { label: "Compress to 100KB", href: "/compress-to/100kb" },
         ]}
       />

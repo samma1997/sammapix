@@ -26,6 +26,7 @@ export const metadata: Metadata = {
     "txt pdf converter online",
   ],
   openGraph: {
+    images: ["https://images.pexels.com/photos/4050315/pexels-photo-4050315.jpeg?auto=compress&cs=tinysrgb&w=1200"],
     title: "Convert TXT to PDF Online Free (No Upload) [2026]",
     description:
       "Turn a .txt file or plain text into a shareable PDF entirely in your browser. No upload, no server, no signup. Choose font, page size, and margins. Free.",

@@ -24,6 +24,7 @@ export const metadata: Metadata = {
     "real esrgan alternative",
   ],
   openGraph: {
+    images: ["https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=800&q=80"],
     title: "Topaz Gigapixel AI Free Alternative: 7 Options Tested (2026)",
     description:
       "Topaz Gigapixel $199/year. 7 free upscalers tested on real photos. One matches Topaz on faces, costs $0.",

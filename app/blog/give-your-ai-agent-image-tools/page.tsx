@@ -19,6 +19,7 @@ export const metadata: Metadata = {
     "ai agent compress image",
   ],
   openGraph: {
+    images: ["https://images.unsplash.com/photo-1555949963-aa79dcee981c?w=1200&q=80"],
     title: "How to Give Your AI Agent Image Tools (Claude, Cursor, ChatGPT) — 2026",
     description:
       "Connect image + PDF tools to your agent over MCP in minutes. Copy-paste config, first prompts, and how billing works.",

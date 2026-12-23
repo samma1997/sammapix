@@ -24,6 +24,7 @@ export const metadata: Metadata = {
     "davinci resolve lut from image",
   ],
   openGraph: {
+    images: ["https://images.pexels.com/photos/1647962/pexels-photo-1647962.jpeg?auto=compress&w=1200"],
     title: "How to Extract a LUT from a Photo Free [2026]",
     description:
       "Turn any photo into a real 3D LUT in 30 seconds. Free, browser-based, exports .cube for Lightroom and Premiere.",

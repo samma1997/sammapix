@@ -23,6 +23,7 @@ export const metadata: Metadata = {
     "open illustrator file free",
   ],
   openGraph: {
+    images: ["https://images.unsplash.com/photo-1572044162444-ad60f128bdea?w=1200&q=80"],
     title: POST_TITLE,
     description:
       "No Illustrator? Open and view an Adobe .ai file for free: SammaPix online (no install), Inkscape, rename to .pdf, GIMP. Plus AI to PNG/JPG.",

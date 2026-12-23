@@ -22,6 +22,7 @@ export const metadata: Metadata = {
     "heic exif data privacy",
   ],
   openGraph: {
+    images: ["https://images.unsplash.com/photo-1512499617640-c74ae3a79d37?w=800&q=80"],
     title: "HEIC to WebP Converter: Why You Should Skip JPG in 2026",
     description:
       "Stop converting HEIC to JPG. HEIC to WebP preserves more quality and produces smaller files. Here is the complete guide with file size comparisons.",

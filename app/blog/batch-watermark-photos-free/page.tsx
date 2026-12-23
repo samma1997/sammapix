@@ -23,6 +23,7 @@ export const metadata: Metadata = {
     "protect photos with watermark",
   ],
   openGraph: {
+    images: ["/blog/covers/batch-watermark-photos-free.webp"],
     title: "How to Batch Watermark Photos for Free (No Photoshop)",
     description:
       "Add watermarks to hundreds of photos in seconds, no Photoshop, no subscription. Step-by-step guide to batch watermarking with best practices for placement, opacity, and branding.",

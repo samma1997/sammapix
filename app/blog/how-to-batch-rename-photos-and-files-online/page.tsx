@@ -20,6 +20,7 @@ export const metadata: Metadata = {
     "online file renamer",
   ],
   openGraph: {
+    images: ["https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=800&q=80"],
     title: "How to Batch Rename Photos & Files (Windows, Mac & Online)",
     description:
       "Rename hundreds of files at once: the no-upload browser method, EXIF date renaming, plus Windows and Mac built-in tricks. Updated 2026.",

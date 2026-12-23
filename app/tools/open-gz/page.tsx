@@ -32,6 +32,7 @@ export const metadata: Metadata = {
     canonical: `${APP_URL}/tools/open-gz`,
   },
   openGraph: {
+    images: ["/og-image.png"],
     type: "website",
     url: `${APP_URL}/tools/open-gz`,
     title: "GZ File Opener. Open GZ Online Free, No Upload",

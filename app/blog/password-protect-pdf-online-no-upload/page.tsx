@@ -26,6 +26,7 @@ export const metadata: Metadata = {
     "password protect pdf without uploading",
   ],
   openGraph: {
+    images: ["https://images.pexels.com/photos/4386367/pexels-photo-4386367.jpeg?auto=compress&cs=tinysrgb&w=1200"],
     title: "Password Protect a PDF Online Without Uploading It [2026]",
     description:
       "Add an open password to a PDF entirely in your browser. No file upload, no server, no signup. Encryption via @cantoo/pdf-lib. Honest about forgotten-password risk. Free.",

@@ -22,6 +22,7 @@ export const metadata: Metadata = {
     "ai generated photo detection",
   ],
   openGraph: {
+    images: ["https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=800&q=80"],
     title: "How to Check if an Image Is AI-Generated (2026)",
     description:
       "Content Credentials, SynthID, EXIF clues, and visual tells: a layered, honest guide to spotting AI images in 2026.",

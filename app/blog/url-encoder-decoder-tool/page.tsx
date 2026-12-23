@@ -28,6 +28,7 @@ export const metadata: Metadata = {
     "url component encoder",
   ],
   openGraph: {
+    images: ["https://images.pexels.com/photos/574071/pexels-photo-574071.jpeg?auto=compress&cs=tinysrgb&w=1200"],
     title: "URL Encoder Decoder Tool — Encode & Decode URLs Online Without Installing Anything [2026]",
     description:
       "Encode a parameter with spaces or &, decode a received link, fix double encoding. Step-by-step. 100% client-side — no install, no upload, no server. Free.",

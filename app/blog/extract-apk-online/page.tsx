@@ -9,7 +9,7 @@ import BlogArticleLayout from "@/components/blog/BlogArticleLayout";
 export const metadata: Metadata = {
   title: "Extract an APK File Online Free (No Upload) [2026]",
   description:
-    "Extract APK files in your browser. Browse app data. No upload. Free.",
+    "Extract any APK or XAPK file entirely in your browser. No upload, no Android required. Browse AndroidManifest.xml, resources, and assets. Free.",
   alternates: {
     canonical: `${APP_URL}/blog/extract-apk-online`,
   },
@@ -26,6 +26,7 @@ export const metadata: Metadata = {
     "apk extractor online free",
   ],
   openGraph: {
+    images: ["https://images.pexels.com/photos/1181244/pexels-photo-1181244.jpeg?auto=compress&cs=tinysrgb&w=1200"],
     title: "Extract an APK File Online Free (No Upload) [2026]",
     description:
       "Extract any APK or XAPK file entirely in your browser. No upload, no Android required. JSZip reads it locally — browse AndroidManifest.xml, resources, and assets. Free.",

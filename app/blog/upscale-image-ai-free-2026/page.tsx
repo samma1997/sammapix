@@ -24,6 +24,7 @@ export const metadata: Metadata = {
     "free image upscaling",
   ],
   openGraph: {
+    images: ["https://images.pexels.com/photos/3183150/pexels-photo-3183150.jpeg?auto=compress&cs=tinysrgb&w=800"],
     title: "AI Image Upscaler Free 2026: Real Benchmark 2x vs 4x vs 8x",
     description:
       "Benchmark 2026 di AI upscaling 2x/4x/8x. Quando usarlo, quando no, e come upscalare gratis in browser.",

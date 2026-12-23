@@ -26,6 +26,7 @@ export const metadata: Metadata = {
     "pdf white margin crop free",
   ],
   openGraph: {
+    images: ["https://images.pexels.com/photos/3807517/pexels-photo-3807517.jpeg?auto=compress&cs=tinysrgb&w=1200"],
     title: "How to Remove White Margins from a PDF (No Upload) [2026]",
     description:
       "Strip white borders from scanned PDFs and optimize for e-reader or tablet — entirely in your browser. pdf-lib setCropBox, live pdf.js preview, per-side control. No upload, no server. Free.",

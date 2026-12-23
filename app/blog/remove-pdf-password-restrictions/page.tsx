@@ -26,6 +26,7 @@ export const metadata: Metadata = {
     "enable copy pdf",
   ],
   openGraph: {
+    images: ["https://images.pexels.com/photos/4065626/pexels-photo-4065626.jpeg?auto=compress&cs=tinysrgb&w=1200"],
     title: "How to Remove PDF Restrictions (Printing, Copying, Editing) [2026]",
     description:
       "PDF printing or copying disabled? Remove owner-password restrictions in your browser. No upload, no server. Clear explanation of owner password vs user password. Free.",

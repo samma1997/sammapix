@@ -31,6 +31,7 @@ export const metadata: Metadata = {
     "image border no upload",
   ],
   openGraph: {
+    images: ["https://images.pexels.com/photos/1029757/pexels-photo-1029757.jpeg?auto=compress&cs=tinysrgb&w=1200"],
     title: "Add a Border to an Image Online Free [2026]",
     description:
       "Add a border to any image in your browser via Canvas. No upload, no server, no signup. Choose color, thickness, expand or inset mode. Batch 20 images, ZIP download. Free.",

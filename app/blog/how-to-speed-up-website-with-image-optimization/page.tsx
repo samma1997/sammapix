@@ -23,6 +23,7 @@ export const metadata: Metadata = {
     "web performance images",
   ],
   openGraph: {
+    images: ["https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=80"],
     title: "How to Speed Up Your Website with Image Optimization (Complete Guide)",
     description:
       "The complete guide to speeding up your website with image optimization: 5-step workflow, Core Web Vitals, WordPress tips, e-commerce bulk processing, and free tools.",

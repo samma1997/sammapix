@@ -9,7 +9,7 @@ import BlogArticleLayout from "@/components/blog/BlogArticleLayout";
 export const metadata: Metadata = {
   title: "How to Convert RAR to ZIP Without Uploading [2026]",
   description:
-    "Convert RAR to ZIP in your browser. No server, no signup. Free.",
+    "RAR is proprietary. ZIP opens on every OS without software. Convert your RAR to ZIP in the browser, no upload, no WinRAR, no server. Free.",
   alternates: {
     canonical: `${APP_URL}/blog/convert-rar-to-zip-no-upload`,
   },
@@ -26,6 +26,7 @@ export const metadata: Metadata = {
     "how to convert rar to zip",
   ],
   openGraph: {
+    images: ["https://images.pexels.com/photos/574071/pexels-photo-574071.jpeg?auto=compress&cs=tinysrgb&w=1200"],
     title: "How to Convert RAR to ZIP Without Uploading [2026]",
     description:
       "RAR is proprietary. ZIP opens on every OS without software. Convert your RAR to ZIP in the browser — no upload, no WinRAR, no server. Verify with DevTools. Free.",

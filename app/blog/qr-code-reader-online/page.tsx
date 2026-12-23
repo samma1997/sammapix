@@ -9,7 +9,7 @@ import BlogArticleLayout from "@/components/blog/BlogArticleLayout";
 export const metadata: Metadata = {
   title: "QR Code Reader Online — Decode Free [2026]",
   description:
-    "Read QR codes from images. No camera, no upload. Free.",
+    "Read and decode a QR code from any image or screenshot in your browser. No upload, no camera. Free, no signup.",
   alternates: {
     canonical: `${APP_URL}/blog/qr-code-reader-online`,
   },
@@ -26,6 +26,7 @@ export const metadata: Metadata = {
     "online qr code scanner",
   ],
   openGraph: {
+    images: ["https://images.pexels.com/photos/278430/pexels-photo-278430.jpeg?auto=compress&cs=tinysrgb&w=1200"],
     title: "QR Code Reader Online — Decode Free [2026]",
     description:
       "Read and decode a QR code from any image or screenshot in your browser. No upload, no camera. jsQR runs locally. Free, no signup.",

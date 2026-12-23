@@ -24,6 +24,7 @@ export const metadata: Metadata = {
     "photo editing workflow",
   ],
   openGraph: {
+    images: ["https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=800&q=80"],
     title: "Cull Photos 10x Faster: Complete Workflow Guide",
     description:
       "Stop spending hours on photo selection. Learn the exact workflow professional photographers use to cull photos fast, rating systems, keyboard shortcuts, and keep rate benchmarks.",

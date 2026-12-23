@@ -20,6 +20,7 @@ export const metadata: Metadata = {
     "avif file size comparison",
   ],
   openGraph: {
+    images: ["https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80"],
     title: "AVIF vs WebP vs JPEG: Real Benchmark (2026)",
     description:
       "Perceptual-quality benchmark: 5 real photos encoded with MozJPEG, WebP, and AVIF at SSIM 0.98. AVIF wins clearly. The WebP-vs-JPEG nuance most guides miss.",

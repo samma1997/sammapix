@@ -26,6 +26,7 @@ export const metadata: Metadata = {
     "remove page from pdf without uploading",
   ],
   openGraph: {
+    images: ["https://images.pexels.com/photos/6863183/pexels-photo-6863183.jpeg?auto=compress&cs=tinysrgb&w=1200"],
     title: "Remove Pages from a PDF Without Uploading It [2026]",
     description:
       "Remove pages from confidential PDFs — contracts, bank statements, medical records — entirely in your browser. No file ever reaches a server. Thumbnail preview, range selection. Free.",

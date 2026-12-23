@@ -31,6 +31,7 @@ export const metadata: Metadata = {
     "stamp pdf online no signup",
   ],
   openGraph: {
+    images: ["https://images.pexels.com/photos/590016/pexels-photo-590016.jpeg?auto=compress&cs=tinysrgb&w=1200"],
     title: "Add a Watermark to a PDF Online Free [2026]",
     description:
       "Stamp a PDF with CONFIDENTIAL, DRAFT, or any custom text — or add a logo image — in your browser. No upload, no server, no signup. Diagonal tile, opacity control. Free.",

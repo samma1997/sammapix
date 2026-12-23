@@ -24,6 +24,7 @@ export const metadata: Metadata = {
     "1080x1920 ratio",
   ],
   openGraph: {
+    images: ["https://images.pexels.com/photos/3861969/pexels-photo-3861969.jpeg?auto=compress&cs=tinysrgb&w=1200"],
     title: "Aspect Ratio in Pixels: 9:16, 16:9, 4:3 and More [2026]",
     description:
       "9:16 = 1080x1920. 16:9 = 1920x1080. 4:3 = 1024x768. Complete reference for aspect ratio pixel sizes with per-platform guide.",

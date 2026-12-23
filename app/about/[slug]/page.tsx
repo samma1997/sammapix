@@ -36,12 +36,12 @@ export async function generateMetadata({
     title: `${trip.destination} ${year}- Travel Photography`,
     description: trip.description.slice(0, 155),
     alternates: {
-      canonical: `https://sammapix.com/about/${trip.slug}`,
+      canonical: `https://www.sammapix.com/about/${trip.slug}`,
     },
     openGraph: {
       title: `${trip.destination} ${year}- Travel Photography`,
       description: trip.description.slice(0, 155),
-      url: `https://sammapix.com/about/${trip.slug}`,
+      url: `https://www.sammapix.com/about/${trip.slug}`,
       type: "website",
       images: [{ url: trip.coverSrc, width: 1200, height: 630 }],
     },
@@ -97,7 +97,7 @@ export default async function TripPage({
     "@type": "ImageGallery",
     name: `${trip.destination} Photography- ${year}`,
     description: trip.description.slice(0, 200),
-    url: `https://sammapix.com/about/${trip.slug}`,
+    url: `https://www.sammapix.com/about/${trip.slug}`,
     author: {
       "@type": "Person",
       name: "Luca Sammarco",

@@ -22,6 +22,7 @@ export const metadata: Metadata = {
     "lossless image compression online",
   ],
   openGraph: {
+    images: ["/demo/compress-photo.jpg"],
     title: POST_TITLE,
     description:
       "Shrink a JPG or PNG without visible quality loss: resize, compress at ~80%, keep the original if it can't do better. Free, in your browser.",

@@ -22,6 +22,7 @@ export const metadata: Metadata = {
     "pixelate picture free",
   ],
   openGraph: {
+    images: ["/demo/smartsort-animal-dog.webp"],
     title: POST_TITLE,
     description:
       "Pixelate an image free to censor faces/plates/sensitive info, or for a retro look. Adjustable blocks, in your browser.",

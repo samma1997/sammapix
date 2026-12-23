@@ -22,6 +22,7 @@ export const metadata: Metadata = {
     "interactive photo map",
   ],
   openGraph: {
+    images: ["https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=800&q=80"],
     title:
       "How to Create an Interactive Travel Photo Map from Your iPhone Photos",
     description:

@@ -30,6 +30,7 @@ export const metadata: Metadata = {
     "crop photo circle png",
   ],
   openGraph: {
+    images: ["https://images.pexels.com/photos/3184418/pexels-photo-3184418.jpeg?auto=compress&cs=tinysrgb&w=1200"],
     title: "Crop an Image into a Circle Online Free [2026]",
     description:
       "Crop any image into a circle in your browser via Canvas. No upload, no server, no signup. Transparent PNG output. Batch 20 images, ZIP download. Free.",

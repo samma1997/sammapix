@@ -23,6 +23,7 @@ export const metadata: Metadata = {
     "client-side image processing",
   ],
   openGraph: {
+    images: ["https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80"],
     title: "Browser-Based Image Tools: The Complete Privacy Guide (2026)",
     description:
       "Browser-based image tools process images 100% locally in your browser . No uploads, no servers, no data leaks. The definitive guide to private image editing in 2026.",

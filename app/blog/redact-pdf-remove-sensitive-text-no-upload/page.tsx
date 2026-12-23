@@ -26,6 +26,7 @@ export const metadata: Metadata = {
     "pdf redaction tool",
   ],
   openGraph: {
+    images: ["https://images.pexels.com/photos/48148/document-agreement-documents-sign-48148.jpeg?auto=compress&cs=tinysrgb&w=1200"],
     title: "How to Redact a PDF (Permanently Remove Sensitive Text, No Upload)",
     description:
       "The black box in Preview or Word is not redaction. The text is still there underneath. Learn how to permanently remove sensitive text from a PDF in your browser, no upload, no Acrobat needed.",

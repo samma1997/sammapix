@@ -37,6 +37,7 @@ export const metadata: Metadata = {
     canonical: `${APP_URL}/tools/unrar`,
   },
   openGraph: {
+    images: ["/og-image.png"],
     type: "website",
     url: `${APP_URL}/tools/unrar`,
     title: "Unrar Online Free — Open & Extract RAR Files",

@@ -26,6 +26,7 @@ export const metadata: Metadata = {
     "generate barcode no upload",
   ],
   openGraph: {
+    images: ["https://images.pexels.com/photos/6169668/pexels-photo-6169668.jpeg?auto=compress&cs=tinysrgb&w=1200"],
     title: "Create Barcode Free — No Signup Required [2026]",
     description:
       "Create a barcode for free without an account. Choose the right format for your use case, enter your value, download PNG or SVG. No upload, no server. Works for inventory, retail, and asset labels.",

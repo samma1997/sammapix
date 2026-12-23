@@ -24,6 +24,7 @@ export const metadata: Metadata = {
     "color picker online",
   ],
   openGraph: {
+    images: ["https://images.pexels.com/photos/1292241/pexels-photo-1292241.jpeg?auto=compress&cs=tinysrgb&w=800"],
     title: "Extract Brand Colors from Any Image: Free HEX/RGB/HSL Picker [2026]",
     description:
       "Pull HEX/RGB/HSL from any pixel, auto-extract a 6-color dominant palette, all in your browser. No upload, no signup, no paywall.",

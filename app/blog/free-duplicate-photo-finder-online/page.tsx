@@ -22,6 +22,7 @@ export const metadata: Metadata = {
     "browser duplicate finder no upload",
   ],
   openGraph: {
+    images: ["https://res.cloudinary.com/do9hrcwn1/image/upload/c_limit,f_auto,q_auto,w_1200/v1/sammapix/portfolio/bali-2026/04-balinese-man-street-market-smile-bali-indonesia"],
     title: "Free Duplicate Photo Finder Online (No Upload, No Install, 2026)",
     description:
       "How to find and remove duplicate photos free, without installing software or uploading your files. SammaPix TwinHunt runs entirely in your browser using perceptual hashing.",

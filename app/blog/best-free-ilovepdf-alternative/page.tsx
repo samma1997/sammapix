@@ -22,6 +22,7 @@ export const metadata: Metadata = {
     "free pdf compressor browser",
   ],
   openGraph: {
+    images: ["https://res.cloudinary.com/do9hrcwn1/image/upload/c_limit,f_auto,q_auto,w_1200/v1/sammapix/portfolio/thailand/10-grand-palace-yaksa-guardian-statue-bangkok-thailand"],
     title: "Best Free iLovePDF Alternative (No Upload, No Limits, 2026)",
     description:
       "iLovePDF uploads your PDFs to its servers and limits tasks on the free plan. SammaPix handles compress, merge, split, rotate, and convert entirely in your browser — free, private, no limits.",

@@ -32,6 +32,7 @@ export const metadata: Metadata = {
     canonical: `${APP_URL}/tools/open-xz`,
   },
   openGraph: {
+    images: ["/og-image.png"],
     type: "website",
     url: `${APP_URL}/tools/open-xz`,
     title: "XZ File Opener. Open XZ Online Free, No Upload",

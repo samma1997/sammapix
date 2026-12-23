@@ -22,6 +22,7 @@ export const metadata: Metadata = {
     "signature size for online application",
   ],
   openGraph: {
+    images: ["https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=800&q=80"],
     title: "Resize Photo & Signature for Indian Exams (2026 Guide)",
     description:
       "Exact specs and free tools for UPSC, SSC, IBPS, NEET exam photo and signature uploads. Resize pixels and hit the exact KB limit, no upload required.",

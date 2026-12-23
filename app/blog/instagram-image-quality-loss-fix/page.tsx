@@ -21,6 +21,7 @@ export const metadata: Metadata = {
     "instagram photo blurry after upload",
   ],
   openGraph: {
+    images: ["https://images.unsplash.com/photo-1611162616475-46b635cb6868?w=800&q=80"],
     title: "Upload Perfectly Sharp Instagram Photos, 30-Second Fix (2026)",
     description:
       "Instagram compresses 13x quality loss. Upload perfectly sharp: 1080px JPEG 90% sRGB.",

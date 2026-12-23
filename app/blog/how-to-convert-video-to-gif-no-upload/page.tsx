@@ -22,6 +22,7 @@ export const metadata: Metadata = {
     "free gif maker",
   ],
   openGraph: {
+    images: ["https://images.pexels.com/photos/5077047/pexels-photo-5077047.jpeg?auto=compress&cs=tinysrgb&w=1200"],
     title: "How to Convert a Video to GIF Without Uploading It (2026)",
     description:
       "Turn MP4/MOV/WebM into a crisp animated GIF in your browser. No upload, no watermark, free.",

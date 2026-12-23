@@ -22,6 +22,7 @@ export const metadata: Metadata = {
     "gzip extractor free",
   ],
   openGraph: {
+    images: ["https://images.pexels.com/photos/1181298/pexels-photo-1181298.jpeg?auto=compress&cs=tinysrgb&w=1200"],
     title: "How to Open GZ Files Online (Free, No Upload)",
     description:
       "Open and extract .gz and .gzip files in your browser. Plain GZ and tar.gz both supported. No install, no upload. Updated 2026.",

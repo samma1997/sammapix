@@ -22,6 +22,7 @@ export const metadata: Metadata = {
     "agent image pipeline",
   ],
   openGraph: {
+    images: ["https://images.unsplash.com/photo-1517180102446-f3ece451e9d8?w=1200&q=80"],
     title: "Image Processing API for AI Agents: SammaPix vs Cloudinary vs TinyPNG (2026)",
     description:
       "Real per-operation prices and an honest verdict on the best way to give an AI agent image + PDF processing: MCP, REST, pipelines, zero-retention.",

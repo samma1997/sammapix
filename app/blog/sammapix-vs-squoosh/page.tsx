@@ -22,6 +22,7 @@ export const metadata: Metadata = {
     "in-browser image compression",
   ],
   openGraph: {
+    images: ["https://res.cloudinary.com/do9hrcwn1/image/upload/c_limit,f_auto,q_auto,w_1200/v1/sammapix/portfolio/bali-2026/49-bali-street-life-men-scooters-evening-indonesia"],
     title: "SammaPix vs Squoosh: Which Free Browser Image Compressor Wins? (2026)",
     description:
       "A head-to-head comparison of SammaPix and Squoosh: batch support, format coverage, codec control, PDF tools, and all-in-one workflow. Both keep files on your device.",

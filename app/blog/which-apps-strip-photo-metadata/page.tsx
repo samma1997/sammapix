@@ -22,6 +22,7 @@ export const metadata: Metadata = {
     "exif data social media",
   ],
   openGraph: {
+    images: ["https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=800&q=80"],
     title: "Does Your Messaging App Strip EXIF Metadata? 12 Tested [2026]",
     description:
       "12 messaging apps tested: which strip EXIF metadata, which keep your GPS. The 4 secretly leaking your home address inside.",

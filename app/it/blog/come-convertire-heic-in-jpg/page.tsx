@@ -27,6 +27,7 @@ export const metadata: Metadata = {
     "convertire heic in jpg online",
   ],
   openGraph: {
+    images: ["/og-image.png"],
     title: "Come convertire HEIC in JPG, gratis e senza programmi (2026)",
     description:
       "Le foto iPhone in HEIC non si aprono su Windows. Convertile in JPG online, gratis e senza installare nulla.",

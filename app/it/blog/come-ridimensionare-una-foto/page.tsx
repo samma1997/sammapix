@@ -26,6 +26,7 @@ export const metadata: Metadata = {
     "ridurre dimensione foto online",
   ],
   openGraph: {
+    images: ["/og-image.png"],
     title: "Come ridimensionare una foto senza deformarla (2026)",
     description:
       "Le misure giuste per Instagram, WhatsApp e fototessera, in pixel o cm. Nel browser, gratis e senza upload.",

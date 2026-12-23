@@ -24,6 +24,7 @@ export const metadata: Metadata = {
     "html favicon tags",
   ],
   openGraph: {
+    images: ["https://images.pexels.com/photos/196655/pexels-photo-196655.jpeg?auto=compress&cs=tinysrgb&w=800"],
     title: "Favicon Best Practices 2026: 4 Sizes + Animated Browser Support",
     description:
       "22 favicon sizes? You only need 4. The exact PNG/SVG/ICO setup with copy-paste HTML for every browser.",

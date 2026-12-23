@@ -26,6 +26,7 @@ export const metadata: Metadata = {
     "static qr code free",
   ],
   openGraph: {
+    images: ["https://images.pexels.com/photos/278430/pexels-photo-278430.jpeg?auto=compress&cs=tinysrgb&w=1200"],
     title: "Free QR Code Generator Online — No Signup, No Expiry [2026]",
     description:
       "Generate QR codes from URL, text, Wi-Fi, email, or vCard in your browser. No signup, no account, no expiry. PNG and SVG download. Free for commercial use.",

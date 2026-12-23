@@ -28,6 +28,7 @@ export const metadata: Metadata = {
     "rotate photo free no signup",
   ],
   openGraph: {
+    images: ["https://images.pexels.com/photos/1983032/pexels-photo-1983032.jpeg?auto=compress&cs=tinysrgb&w=1200"],
     title: "Rotate an Image Online Without Uploading It [2026]",
     description:
       "Rotate images entirely in your browser via Canvas. No upload, no server, no signup. Supports 90/180/270 and custom angle. Batch rotate 20 photos and download a ZIP. Free.",

@@ -13,7 +13,6 @@ export const metadata: Metadata = {
     "Ogni foto contiene posizione GPS, modello del telefono e ora. Ecco come rimuovere i metadati nascosti prima di condividerla, gratis e nel browser.",
   alternates: {
     canonical: URL,
-    languages: { it: URL, "x-default": `${APP_URL}/blog` },
   },
   keywords: [
     "come cancellare i metadati di una foto",
@@ -24,6 +23,7 @@ export const metadata: Metadata = {
     "rimuovere dati foto prima di condividere",
   ],
   openGraph: {
+    images: ["/og-image.png"],
     title: "Come cancellare i metadati di una foto (GPS incluso)",
     description:
       "Le foto contengono GPS, modello del telefono e ora. Rimuovi i metadati nel browser, gratis e senza upload, prima di condividerle.",

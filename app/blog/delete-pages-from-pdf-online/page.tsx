@@ -26,6 +26,7 @@ export const metadata: Metadata = {
     "pdf page delete online",
   ],
   openGraph: {
+    images: ["https://images.pexels.com/photos/7433882/pexels-photo-7433882.jpeg?auto=compress&cs=tinysrgb&w=1200"],
     title: "Delete Pages from a PDF Online Free [2026]",
     description:
       "Remove any page or range of pages from a PDF entirely in your browser. Thumbnail grid, click to select or type a range like 2, 5-7. No upload, no server. Free.",

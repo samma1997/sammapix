@@ -26,6 +26,7 @@ export const metadata: Metadata = {
     "add page numbers to pdf privately",
   ],
   openGraph: {
+    images: ["https://images.pexels.com/photos/5668882/pexels-photo-5668882.jpeg?auto=compress&cs=tinysrgb&w=1200"],
     title: "Number PDF Pages Without Uploading (Private, Free) [2026]",
     description:
       "Number the pages of a PDF entirely in your browser. No file upload, no server, no signup. Custom start number for theses, legal briefs, and reports. Free.",

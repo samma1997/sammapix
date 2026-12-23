@@ -23,6 +23,7 @@ export const metadata: Metadata = {
     "travel photography gear",
   ],
   openGraph: {
+    images: ["https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=800&q=80"],
     title: "10 Best Travel Photography Tips for Beginners (2026 Guide)",
     description:
       "Composition, light, gear, and GPS tagging- 10 proven travel photography tips that will immediately improve your shots.",

@@ -31,6 +31,7 @@ export const metadata: Metadata = {
     "pdf esignature free",
   ],
   openGraph: {
+    images: ["https://images.pexels.com/photos/3760093/pexels-photo-3760093.jpeg?auto=compress&cs=tinysrgb&w=1200"],
     title: "Sign a PDF Online Free (No Upload) [2026]",
     description:
       "Draw your signature on a canvas or upload a signature image — placed directly on your PDF in the browser via pdf-lib. No upload, no server. Honest about visual vs certified e-signatures. Free.",

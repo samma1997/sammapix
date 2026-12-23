@@ -32,6 +32,7 @@ export const metadata: Metadata = {
     "ai label tool free no upload",
   ],
   openGraph: {
+    images: ["https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=800&q=80"],
     title: "How to Add a Made with AI Label to Images (Free)",
     description:
       "EU AI Act Article 50 is live. Add a Made with AI disclosure badge to any image in seconds, free, no upload. Full step-by-step guide for creators and marketers.",

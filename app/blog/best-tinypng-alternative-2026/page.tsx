@@ -21,6 +21,7 @@ export const metadata: Metadata = {
     "tinypng vs",
   ],
   openGraph: {
+    images: ["https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=800&q=80"],
     title: "TinyPNG Alternative: Why Photographers Switch to SammaPix (2026)",
     description:
       "TinyPNG is trusted and excellent at one thing. But if you need batch processing, privacy, format conversion, or AI renaming, SammaPix does more, free. Honest 2026 comparison.",

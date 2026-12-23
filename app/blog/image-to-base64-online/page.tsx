@@ -31,6 +31,7 @@ export const metadata: Metadata = {
     "data uri generator online",
   ],
   openGraph: {
+    images: ["https://images.pexels.com/photos/1181298/pexels-photo-1181298.jpeg?auto=compress&cs=tinysrgb&w=1200"],
     title: "Convert an Image to Base64 Online Free [2026]",
     description:
       "Encode any image to Base64 or Data URI in your browser. No upload, no server. Output as plain base64, data URI, CSS, or HTML. Reverse decode included. Free.",

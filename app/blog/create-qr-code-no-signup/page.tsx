@@ -9,7 +9,7 @@ import BlogArticleLayout from "@/components/blog/BlogArticleLayout";
 export const metadata: Metadata = {
   title: "Create QR Code Free — No Account, No Expiry [2026]",
   description:
-    "Create QR codes without signup. Download PNG/SVG. Free.",
+    "No account, no email, no registration. QR code generated entirely in your browser, data never leaves your device. PNG and SVG. No expiry. Free.",
   alternates: {
     canonical: `${APP_URL}/blog/create-qr-code-no-signup`,
   },
@@ -26,6 +26,7 @@ export const metadata: Metadata = {
     "qr code free no watermark",
   ],
   openGraph: {
+    images: ["https://images.pexels.com/photos/4386321/pexels-photo-4386321.jpeg?auto=compress&cs=tinysrgb&w=1200"],
     title: "Create QR Code Free — No Account, No Expiry [2026]",
     description:
       "No account, no email, no registration. QR code generated entirely in your browser — data never leaves your device. PNG and SVG. No expiry. Free.",

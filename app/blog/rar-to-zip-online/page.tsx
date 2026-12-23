@@ -9,7 +9,7 @@ import BlogArticleLayout from "@/components/blog/BlogArticleLayout";
 export const metadata: Metadata = {
   title: "Convert RAR to ZIP Online Free (No Upload) [2026]",
   description:
-    "Convert RAR to ZIP in your browser. No server, no signup. Free.",
+    "Convert RAR to ZIP entirely in your browser. No file upload, no WinRAR, no server. Free.",
   alternates: {
     canonical: `${APP_URL}/blog/rar-to-zip-online`,
   },
@@ -26,6 +26,7 @@ export const metadata: Metadata = {
     "rar to zip online free",
   ],
   openGraph: {
+    images: ["https://images.pexels.com/photos/1181671/pexels-photo-1181671.jpeg?auto=compress&cs=tinysrgb&w=1200"],
     title: "Convert RAR to ZIP Online Free (No Upload) [2026]",
     description:
       "Convert RAR to ZIP entirely in your browser. No file upload, no WinRAR, no server. libarchive.wasm + JSZip run locally. Verify with DevTools. Free.",

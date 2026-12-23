@@ -32,6 +32,7 @@ export const metadata: Metadata = {
     canonical: `${APP_URL}/tools/open-7z`,
   },
   openGraph: {
+    images: ["/og-image.png"],
     type: "website",
     url: `${APP_URL}/tools/open-7z`,
     title: "Open 7z Online Free: Extract and View 7z Files",

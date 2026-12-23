@@ -32,6 +32,7 @@ export const metadata: Metadata = {
     canonical: `${APP_URL}/tools/extract-jar`,
   },
   openGraph: {
+    images: ["/og-image.png"],
     type: "website",
     url: `${APP_URL}/tools/extract-jar`,
     title: "JAR File Extractor. Open JAR Online, No Upload",

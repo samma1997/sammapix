@@ -26,6 +26,7 @@ export const metadata: Metadata = {
     "docx to pdf without uploading",
   ],
   openGraph: {
+    images: ["https://images.pexels.com/photos/590016/pexels-photo-590016.jpeg?auto=compress&cs=tinysrgb&w=1200"],
     title: "How to Convert Word to PDF Online (Free, No Upload)",
     description:
       "Convert .docx files to PDF entirely in your browser. Nothing is uploaded. Free for single files, batch with Day Pass.",

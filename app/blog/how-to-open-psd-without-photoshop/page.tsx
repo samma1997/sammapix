@@ -25,6 +25,7 @@ export const metadata: Metadata = {
     "open photoshop file free",
   ],
   openGraph: {
+    images: ["https://images.unsplash.com/photo-1626785774573-4b799315345d?w=1200&q=80"],
     title: POST_TITLE,
     description:
       "No Photoshop? The free ways to open a .psd file: SammaPix online (no install), Photopea, GIMP, and PSD to PNG/JPG. Honest comparison.",

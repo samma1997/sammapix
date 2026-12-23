@@ -25,6 +25,7 @@ export const metadata: Metadata = {
     "which image format to use",
   ],
   openGraph: {
+    images: ["https://images.unsplash.com/photo-1618477388954-7852f32655ec?w=800&q=80"],
     title: "AVIF vs WebP vs JPEG: Best Image Format 2026",
     description:
       "Real benchmarks, browser support data, and an interactive comparison tool. The definitive guide to choosing the right image format for every use case in 2026.",

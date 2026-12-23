@@ -20,6 +20,7 @@ export const metadata: Metadata = {
     "shortpixel alternative free",
   ],
   openGraph: {
+    images: ["https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=80"],
     title: "WordPress Image Optimization: Why You Should Compress Before Upload (2026 Guide)",
     description:
       "Stop paying for plugin credits. Compress images before uploading to WordPress — free tutorial with benchmark data.",

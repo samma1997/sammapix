@@ -20,6 +20,7 @@ export const metadata: Metadata = {
     "reduce video resolution",
   ],
   openGraph: {
+    images: ["https://images.pexels.com/photos/1779487/pexels-photo-1779487.jpeg?auto=compress&cs=tinysrgb&w=1200"],
     title: "How to Resize a Video (Change Resolution) Without Uploading It",
     description: "Change a video's resolution to 1080p, 720p, 480p or 360p in your browser. No upload, aspect kept.",
     url: `${APP_URL}/blog/how-to-resize-a-video-change-resolution-no-upload`,

@@ -22,6 +22,7 @@ export const metadata: Metadata = {
     "topaz photo ai vs sammapix",
   ],
   openGraph: {
+    images: ["https://res.cloudinary.com/do9hrcwn1/image/upload/c_limit,f_auto,q_auto,w_1200/v1/sammapix/portfolio/japan/58-enoshima-shrine-fujisawa-japan-street-crowd-torii"],
     title: "Best Free Topaz Photo AI Alternative (No Upload, 2026)",
     description:
       "SammaPix photo-enhance runs entirely in your browser — free, instant, no watermark, no install. An honest comparison with Topaz Photo AI for everyday enhancement needs.",

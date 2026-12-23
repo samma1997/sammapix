@@ -29,6 +29,7 @@ export const metadata: Metadata = {
     "shopify product image size",
   ],
   openGraph: {
+    images: ["https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800&q=80"],
     title: POST_TITLE,
     description: POST_DESCRIPTION,
     url: POST_URL,

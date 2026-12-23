@@ -24,6 +24,7 @@ export const metadata: Metadata = {
     "mac rar file open",
   ],
   openGraph: {
+    images: ["https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=800&q=80"],
     title: "How to Open RAR Files on Mac (5 Methods, Free)",
     description:
       "macOS does not open RAR files natively. 5 working methods compared: The Unarchiver, Keka, Terminal, SammaPix browser tool (no install needed).",

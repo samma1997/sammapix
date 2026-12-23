@@ -22,6 +22,7 @@ export const metadata: Metadata = {
     "dv lottery picture requirements",
   ],
   openGraph: {
+    images: ["https://images.unsplash.com/photo-1517048676732-d65bc937f952?w=800&q=80"],
     title: "DV Lottery Photo Requirements 2026 (Green Card)",
     description:
       "Square 600x600 px JPEG, 240 KB max, white background. One wrong pixel disqualifies your entry. Free browser tool to get it right.",

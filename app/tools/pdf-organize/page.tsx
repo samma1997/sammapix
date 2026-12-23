@@ -33,6 +33,7 @@ export const metadata: Metadata = {
     canonical: TOOL_URL,
   },
   openGraph: {
+    images: ["/og-image.png"],
     title: "Organize PDF Pages Online Free — No Upload",
     description:
       "Drag thumbnails or use arrow buttons to reorder PDF pages in your browser. 100% private — files never leave your device.",

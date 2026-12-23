@@ -28,6 +28,7 @@ export const metadata: Metadata = {
     "json format checker",
   ],
   openGraph: {
+    images: ["https://images.pexels.com/photos/1181298/pexels-photo-1181298.jpeg?auto=compress&cs=tinysrgb&w=1200"],
     title: "How to Format and Validate JSON Online Free (No Upload) [2026]",
     description:
       "Format, prettify, and validate JSON instantly in your browser. No upload, no server, no account. Covers the most common JSON syntax errors and privacy risks of pasting data into random sites.",

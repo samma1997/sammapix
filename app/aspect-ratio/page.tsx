@@ -21,6 +21,7 @@ export const metadata: Metadata = {
     "ratio to pixels",
   ],
   openGraph: {
+    images: ["/og-image.png"],
     title: "Aspect Ratio in Pixels — Sizes & Free Calculator",
     description:
       "Exact pixel sizes for every common aspect ratio, plus a free ratio-to-pixels calculator.",

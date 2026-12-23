@@ -170,6 +170,7 @@ export default async function ImageSizePlatformPage({
 
       <div className="px-4 md:px-14">
         <QuickAnswer>
+          {platform.displayName} sizes in pixels:{" "}
           {platform.sizes.map((s, i) => (
             <span key={i}>
               {i > 0 && " · "}

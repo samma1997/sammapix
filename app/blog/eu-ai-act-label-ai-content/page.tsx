@@ -30,6 +30,7 @@ export const metadata: Metadata = {
     "ai generated image label",
   ],
   openGraph: {
+    images: ["https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&q=80"],
     title: "EU AI Act: Do You Have to Label AI Content? (2026)",
     description:
       "EU AI Act Article 50 requires visible disclosure on AI-generated images, audio and video since 2 August 2026. Who must comply, exemptions, and how to add a label free.",

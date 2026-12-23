@@ -26,6 +26,7 @@ export const metadata: Metadata = {
     "16 character password",
   ],
   openGraph: {
+    images: ["https://images.pexels.com/photos/60504/security-protection-anti-virus-software-60504.jpeg?auto=compress&cs=tinysrgb&w=1200"],
     title: "Strong Password Generator — Length Wins [2026]",
     description:
       "Why length beats complexity in passwords, how to create a truly secure password, and how to generate one instantly in your browser. No upload, no server. Free.",

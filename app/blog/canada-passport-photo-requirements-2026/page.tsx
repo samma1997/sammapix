@@ -32,6 +32,7 @@ export const metadata: Metadata = {
     "canada passport photo free",
   ],
   openGraph: {
+    images: ["https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=800&q=80"],
     title: POST_TITLE,
     description:
       "Exact IRCC specs for Canadian passport photos: 50x70mm, white background, face 31 to 36mm, neutral expression, no glasses. Free browser tool, no upload.",

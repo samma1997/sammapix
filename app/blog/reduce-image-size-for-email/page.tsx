@@ -21,6 +21,7 @@ export const metadata: Metadata = {
     "make image smaller for email",
   ],
   openGraph: {
+    images: ["https://images.unsplash.com/photo-1596526131083-e8c633c948d2?w=800&q=80"],
     title: "Reduce Image Size for Email: Get Under 1MB Fast",
     description:
       "Compress photos to under 1MB for email attachments, no quality loss, free, runs entirely in your browser. Works for iPhone photos, DSLR shots, and everything in between.",

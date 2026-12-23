@@ -26,6 +26,7 @@ export const metadata: Metadata = {
     "lock pdf form fields free",
   ],
   openGraph: {
+    images: ["https://images.pexels.com/photos/6863183/pexels-photo-6863183.jpeg?auto=compress&cs=tinysrgb&w=1200"],
     title: "Flatten a PDF Online Free (No Upload) [2026]",
     description:
       "Flatten any PDF in your browser via pdf-lib form.flatten(). No file upload, no server, no signup. Form fields become permanent printed content — non-editable on every PDF reader. Honest about what flattening does. Free.",

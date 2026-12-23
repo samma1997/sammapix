@@ -20,6 +20,7 @@ export const metadata: Metadata = {
     "mov file converter",
   ],
   openGraph: {
+    images: ["https://images.pexels.com/photos/1334597/pexels-photo-1334597.jpeg?auto=compress&cs=tinysrgb&w=1200"],
     title: "How to Convert MOV to MP4 Without Uploading It (2026)",
     description: "Convert iPhone MOV files to universal MP4 in your browser. Instant, no upload, no quality loss.",
     url: `${APP_URL}/blog/how-to-convert-mov-to-mp4-no-upload`,

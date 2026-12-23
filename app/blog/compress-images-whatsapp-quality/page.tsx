@@ -23,6 +23,7 @@ export const metadata: Metadata = {
     "whatsapp image resolution",
   ],
   openGraph: {
+    images: ["https://images.unsplash.com/photo-1611746872915-64382b5c76da?w=800&q=80"],
     title: "Compress Images for WhatsApp Without Losing Quality (Free)",
     description:
       "WhatsApp wrecks photo quality. Fix it before you send: resize to 1920px at quality 80, right in your browser. Free, no upload, done in 30 seconds.",

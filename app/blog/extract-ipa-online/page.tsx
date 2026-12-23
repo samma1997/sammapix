@@ -26,6 +26,7 @@ export const metadata: Metadata = {
     "extract ipa no upload",
   ],
   openGraph: {
+    images: ["https://images.pexels.com/photos/1181244/pexels-photo-1181244.jpeg?auto=compress&cs=tinysrgb&w=1200"],
     title: "Extract an IPA File Online Free (No Upload) [2026]",
     description:
       "Extract files from an iOS IPA package entirely in your browser. No upload, no Xcode, no Mac. JSZip reads the ZIP-format archive locally. Free.",

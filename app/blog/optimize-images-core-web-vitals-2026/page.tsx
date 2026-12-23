@@ -23,6 +23,7 @@ export const metadata: Metadata = {
     "pagespeed image optimization",
   ],
   openGraph: {
+    images: ["https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=80"],
     title: "Optimize Images for Core Web Vitals 2026 — LCP, CLS, INP Fix",
     description:
       "Images are the LCP element in 72% of mobile pages. Learn exactly how to optimize them for Core Web Vitals with real benchmarks and a step-by-step workflow.",

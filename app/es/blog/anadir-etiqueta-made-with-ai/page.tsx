@@ -30,6 +30,7 @@ export const metadata: Metadata = {
     "etiqueta ia fotos online",
   ],
   openGraph: {
+    images: ["/og-image.png"],
     title: "Añadir una etiqueta Made with AI a imágenes (gratis)",
     description:
       "Desde el 2 de agosto de 2026 el Reglamento IA impone divulgar las imágenes generadas con IA. Aquí tienes cómo añadir la etiqueta Made with AI, gratis y en el navegador.",

@@ -22,6 +22,7 @@ export const metadata: Metadata = {
     "telegram document mode privacy",
   ],
   openGraph: {
+    images: ["https://images.pexels.com/photos/1851415/pexels-photo-1851415.jpeg?auto=compress&cs=tinysrgb&w=800&q=80"],
     title: "Does Telegram Strip EXIF Metadata? Honest 2026 Answer",
     description:
       "Telegram strips EXIF for compressed images but preserves everything when you send as file. The 5-second trap and how to avoid it.",

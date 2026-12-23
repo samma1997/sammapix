@@ -31,6 +31,7 @@ export const metadata: Metadata = {
     "transparence ia règlement européen",
   ],
   openGraph: {
+    images: ["/og-image.png"],
     title: "AI Act: faut-il étiqueter le contenu IA? Guide 2026",
     description:
       "Depuis le 2 août 2026, l'AI Act européen impose la transparence sur les contenus IA. Qui est concerné, les exemptions et comment se conformer en quelques minutes.",

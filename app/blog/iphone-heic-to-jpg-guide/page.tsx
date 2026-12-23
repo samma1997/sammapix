@@ -28,6 +28,7 @@ export const metadata: Metadata = {
     "heic vs jpg",
   ],
   openGraph: {
+    images: ["https://images.unsplash.com/photo-1556656793-08538906a9f8?w=900&q=80&auto=format&fit=crop"],
     title: "How to Convert iPhone HEIC Photos to JPG Free (No Software)",
     description:
       "HEIC files not opening on your PC or Windows app? This guide shows every method to convert HEIC to JPG free, from iPhone settings to a browser tool that needs zero installs.",

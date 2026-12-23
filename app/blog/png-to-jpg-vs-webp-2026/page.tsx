@@ -23,6 +23,7 @@ export const metadata: Metadata = {
     "png to jpg quality loss",
   ],
   openGraph: {
+    images: ["https://images.pexels.com/photos/574071/pexels-photo-574071.jpeg?auto=compress&cs=tinysrgb&w=800"],
     title: "PNG to JPG vs WebP: Which One Should You Actually Use in 2026",
     description:
       "WebP beats JPG in 9 out of 10 cases when converting from PNG. Benchmark data on 50 real images plus a decision framework. Stop converting PNG to JPG by default.",

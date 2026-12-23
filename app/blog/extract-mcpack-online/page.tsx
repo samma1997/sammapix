@@ -26,6 +26,7 @@ export const metadata: Metadata = {
     "mcpack extractor online free",
   ],
   openGraph: {
+    images: ["https://images.pexels.com/photos/7915437/pexels-photo-7915437.jpeg?auto=compress&cs=tinysrgb&w=1200"],
     title: "Open and Extract a .mcpack File Online Free [2026]",
     description:
       "Extract a .mcpack file entirely in your browser. No upload, no Minecraft install required. JSZip reads it locally — browse textures, manifests, sounds. Free.",

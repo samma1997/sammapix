@@ -19,6 +19,7 @@ export const metadata: Metadata = {
     "optimize images before upload",
   ],
   openGraph: {
+    images: ["https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=800&q=80"],
     title: "How to Batch-Prepare Images for Your Website (Resize, Compress, WebP, Rename)",
     description:
       "The four jobs for web-ready images, the order to do them in, and how to run all four in one pass instead of four tools. Updated 2026.",

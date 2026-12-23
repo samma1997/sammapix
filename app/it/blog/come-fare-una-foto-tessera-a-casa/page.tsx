@@ -26,6 +26,7 @@ export const metadata: Metadata = {
     "foto tessera online gratis",
   ],
   openGraph: {
+    images: ["/og-image.png"],
     title: "Come fare una foto tessera a casa col telefono, gratis (2026)",
     description:
       "Fototessera fai da te con il telefono, dimensioni giuste per documenti e sfondo bianco. Gratis, senza fotografo.",

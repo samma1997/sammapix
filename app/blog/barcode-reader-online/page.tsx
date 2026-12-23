@@ -9,7 +9,7 @@ import BlogArticleLayout from "@/components/blog/BlogArticleLayout";
 export const metadata: Metadata = {
   title: "Barcode Reader Online — Decode Barcodes Free [2026]",
   description:
-    "Decode barcodes from photos. EAN, UPC, CODE128, QR. Free.",
+    "Decode any barcode from a photo or screenshot in your browser. EAN-13, UPC-A, CODE128, CODE39, QR. No upload, no server, free.",
   alternates: {
     canonical: `${APP_URL}/blog/barcode-reader-online`,
   },
@@ -26,6 +26,7 @@ export const metadata: Metadata = {
     "decode barcode from photo",
   ],
   openGraph: {
+    images: ["https://images.pexels.com/photos/4483610/pexels-photo-4483610.jpeg?auto=compress&cs=tinysrgb&w=1200"],
     title: "Barcode Reader Online — Decode Barcodes Free [2026]",
     description:
       "Decode any barcode from a photo or screenshot in your browser. EAN-13, UPC-A, CODE128, CODE39, QR. ZXing runs locally. No upload, no server, free.",

@@ -22,6 +22,7 @@ export const metadata: Metadata = {
     "clean photo metadata free",
   ],
   openGraph: {
+    images: ["/demo/geosort-japan.webp"],
     title: POST_TITLE,
     description:
       "Strip hidden GPS, camera and date data from your photos for free, in your browser — nothing uploaded. Compress at the same time.",

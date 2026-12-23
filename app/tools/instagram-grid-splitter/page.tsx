@@ -34,6 +34,7 @@ export const metadata: Metadata = {
     canonical: `${APP_URL}/tools/instagram-grid-splitter`,
   },
   openGraph: {
+    images: ["/og-image.png"],
     type: "website",
     url: `${APP_URL}/tools/instagram-grid-splitter`,
     title: "Instagram Grid Splitter: Split Photo into Grid Free",

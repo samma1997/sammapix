@@ -26,6 +26,7 @@ export const metadata: Metadata = {
     "webcodecs video compression",
   ],
   openGraph: {
+    images: ["https://images.pexels.com/photos/2873486/pexels-photo-2873486.jpeg?auto=compress&cs=tinysrgb&w=1200"],
     title: "How to Compress a Video Online Without Uploading It (2026)",
     description:
       "Shrink MP4, MOV and WebM up to 80% right in your browser. No upload, no signup, WebCodecs-fast, with a live size preview and before/after compare.",

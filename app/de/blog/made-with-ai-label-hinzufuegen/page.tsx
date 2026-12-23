@@ -31,6 +31,7 @@ export const metadata: Metadata = {
     "KI-generierte Bilder kennzeichnen Tool",
   ],
   openGraph: {
+    images: ["/og-image.png"],
     title: "Made-with-AI-Label zu Bildern hinzufügen (gratis)",
     description:
       "Kostenlose Schritt-für-Schritt-Anleitung: Made-with-AI-Label direkt im Browser zu Bildern hinzufügen. Kein Upload, kein Konto, EU AI Act konform.",

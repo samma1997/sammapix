@@ -24,6 +24,7 @@ export const metadata: Metadata = {
     "image crop dimensions",
   ],
   openGraph: {
+    images: ["https://images.unsplash.com/photo-1452587925148-ce544e77e70d?w=800&q=80&auto=format&fit=crop"],
     title: "How to Crop Photos to Perfect Ratios for Print and Social Media",
     description:
       "Every crop photo ratio explained: 1:1, 4:3, 3:2, 16:9, 9:16, and 5:4, with use cases for Instagram, print, widescreen, and Stories. Includes DPI and composition guidance.",

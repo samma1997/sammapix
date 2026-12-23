@@ -30,6 +30,7 @@ export const metadata: Metadata = {
     canonical: TOOL_URL,
   },
   openGraph: {
+    images: ["/og-image.png"],
     title: "Crop PDF Online Free — Trim Margins, No Upload",
     description:
       "Set Top/Right/Bottom/Left margins to crop any PDF in your browser. All pages updated. No file upload, no signup, no Adobe.",

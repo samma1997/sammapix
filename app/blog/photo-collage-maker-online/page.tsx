@@ -31,6 +31,7 @@ export const metadata: Metadata = {
     "photo grid maker",
   ],
   openGraph: {
+    images: ["https://images.pexels.com/photos/1261731/pexels-photo-1261731.jpeg?auto=compress&cs=tinysrgb&w=1200"],
     title: "Photo Collage Maker Online Free (No Upload) [2026]",
     description:
       "Combine multiple photos into a collage in your browser. No upload, no server. 2/3/4/6/9-grid layouts, custom gap, background color. No watermark. Free.",

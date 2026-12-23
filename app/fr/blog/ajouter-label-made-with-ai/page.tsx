@@ -31,6 +31,7 @@ export const metadata: Metadata = {
     "disclosure contenu ia",
   ],
   openGraph: {
+    images: ["/og-image.png"],
     title: "Ajouter un label Made with AI aux images (gratuit)",
     description:
       "Guide étape par étape pour ajouter un label 'Made with AI' à vos images gratuitement dans le navigateur. Conformez-vous à l'AI Act sans logiciel supplémentaire.",

@@ -26,6 +26,7 @@ export const metadata: Metadata = {
     "password strength meter",
   ],
   openGraph: {
+    images: ["https://images.pexels.com/photos/5380642/pexels-photo-5380642.jpeg?auto=compress&cs=tinysrgb&w=1200"],
     title: "Free Password Generator Online — No Upload [2026]",
     description:
       "Generate strong random passwords in your browser. crypto.getRandomValues runs locally — no server, no upload, no account. Strength meter with entropy. Free.",

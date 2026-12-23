@@ -13,7 +13,6 @@ export const metadata: Metadata = {
     "Converti una o più foto in PDF direttamente nel browser, senza registrazione e senza caricare le immagini su server esterni. Gratis con SammaPix.",
   alternates: {
     canonical: URL,
-    languages: { it: URL, "x-default": `${APP_URL}/blog` },
   },
   keywords: [
     "convertire foto in pdf",
@@ -25,6 +24,7 @@ export const metadata: Metadata = {
     "convertire foto in pdf iphone",
   ],
   openGraph: {
+    images: ["/og-image.png"],
     title: "Convertire foto in PDF gratis, senza caricarle online",
     description:
       "Unisci una o più foto in un PDF direttamente nel browser, senza upload ai server. Gratis, senza registrazione, ideale per documenti personali.",

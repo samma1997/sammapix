@@ -20,6 +20,7 @@ export const metadata: Metadata = {
     "ai agent image editing",
   ],
   openGraph: {
+    images: ["https://images.unsplash.com/photo-1526379095098-d400fd0bf935?w=1200&q=80"],
     title: "How to Build Image Pipelines for AI Agents (2026)",
     description:
       "One call, whole chain: crop → resize → convert → compress. Ready-made agent flows with copy-paste MCP and REST examples.",

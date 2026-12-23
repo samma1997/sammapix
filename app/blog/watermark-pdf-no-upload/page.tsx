@@ -31,6 +31,7 @@ export const metadata: Metadata = {
     "watermark pdf free no signup",
   ],
   openGraph: {
+    images: ["https://images.pexels.com/photos/6863183/pexels-photo-6863183.jpeg?auto=compress&cs=tinysrgb&w=1200"],
     title: "Watermark a PDF Without Uploading It [2026]",
     description:
       "Add CONFIDENTIAL, DRAFT, or a logo to every PDF page in your browser. No upload, no server, no signup. The right tool for contracts, invoices, and reserved documents. Free.",

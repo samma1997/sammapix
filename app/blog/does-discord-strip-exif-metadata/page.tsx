@@ -22,6 +22,7 @@ export const metadata: Metadata = {
     "discord image upload privacy",
   ],
   openGraph: {
+    images: ["https://images.pexels.com/photos/4348401/pexels-photo-4348401.jpeg?auto=compress&cs=tinysrgb&w=800&q=80"],
     title: "Does Discord Strip EXIF Metadata? Honest 2026 Answer",
     description:
       "Discord has never officially documented its EXIF behavior. Here is what the available evidence actually shows — including the file-attachment loophole.",

@@ -22,6 +22,7 @@ export const metadata: Metadata = {
     "image optimization steps",
   ],
   openGraph: {
+    images: ["https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?w=800&q=80"],
     title: "The Complete Image Optimization Checklist for 2026 (22 Steps)",
     description:
       "The definitive image optimization checklist for web developers and content creators. 22 steps from format selection to CDN monitoring, with tools and benchmarks.",

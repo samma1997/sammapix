@@ -23,6 +23,7 @@ export const metadata: Metadata = {
     "multipage tiff viewer",
   ],
   openGraph: {
+    images: ["https://images.unsplash.com/photo-1554415707-6e8cfc93fe23?w=1200&q=80"],
     title: POST_TITLE,
     description:
       "Browsers can't display TIFF. How to open and view a .tif / .tiff for free — SammaPix online, Preview, IrfanView, GIMP — and convert to PNG/JPG.",

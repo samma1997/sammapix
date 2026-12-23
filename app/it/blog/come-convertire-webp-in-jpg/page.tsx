@@ -26,6 +26,7 @@ export const metadata: Metadata = {
     "webp in jpg gratis",
   ],
   openGraph: {
+    images: ["/og-image.png"],
     title: "Come convertire WebP in JPG, gratis e senza programmi (2026)",
     description:
       "L’immagine WebP non si apre? Convertila in JPG nel browser, gratis e senza upload.",

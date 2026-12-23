@@ -31,6 +31,7 @@ export const metadata: Metadata = {
     "declarar contenido generado ia",
   ],
   openGraph: {
+    images: ["/og-image.png"],
     title: "Ley de IA: hay que etiquetar el contenido IA? 2026",
     description:
       "Desde el 2 de agosto de 2026 el Reglamento IA de la UE exige transparencia sobre el contenido IA. Quién debe etiquetar, excepciones y cómo cumplir en minutos.",

@@ -20,6 +20,7 @@ export const metadata: Metadata = {
     "why are my downloads webp",
   ],
   openGraph: {
+    images: ["https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=800&q=80"],
     title: "How to Convert WebP to JPG (Free, No Upload), and Why Your Downloads Are WebP",
     description:
       "Convert WebP to JPG free in your browser, in bulk, no upload. The Photoshop and Mac methods, the transparency catch, and why your downloads are WebP. Updated 2026.",

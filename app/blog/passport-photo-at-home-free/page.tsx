@@ -21,6 +21,7 @@ export const metadata: Metadata = {
     "passport photo requirements",
   ],
   openGraph: {
+    images: ["https://images.unsplash.com/photo-1452421822248-d4c2b47f0c81?w=800&q=80"],
     title: "How to Create a Passport Photo at Home for Free (140+ Countries)",
     description:
       "Step-by-step guide to taking a compliant passport photo at home with your phone. Free tool for 140+ countries.",

@@ -13,6 +13,7 @@ export const metadata: Metadata = {
     languages: { en: URL, it: `${APP_URL}/it/prezzi`, "x-default": URL },
   },
   openGraph: {
+    images: ["/og-image.png"],
     title: "SammaPix Pricing — Free Forever, Pro $9/mo",
     description: "Free photo tools in your browser. Pro for more power. No card to try.",
     url: URL,

@@ -1,5 +1,6 @@
 import { MetadataRoute } from "next";
 import { BLOG_SLUGS, APP_URL } from "@/lib/constants";
+import { POSTS } from "@/lib/blog-posts";
 import { getAllPlatforms } from "@/lib/resize-platforms";
 import { getAllOptimizePlatforms } from "@/lib/optimize-platforms";
 import { getAllImageSizePlatforms } from "@/lib/image-size-platforms";
@@ -9,108 +10,119 @@ import { getAllRatios } from "@/lib/crop-ratios";
 import { getAllPassportPresets } from "@/lib/passport-presets";
 import { getAllTrips } from "@/lib/destinations";
 
+// The day the pages last really changed: update it when their content changes.
+// "Now" at every build makes Google ignore the dates altogether.
+const UPDATED = "2026-12-23";
+const POST_DATES = new Map(POSTS.map((p) => [p.slug, p.date]));
+
 export default function sitemap(): MetadataRoute.Sitemap {
   // Static pages with different priorities and change frequencies
   const staticPages: MetadataRoute.Sitemap = [
     {
       url: `${APP_URL}`,
-      lastModified: new Date(),
+      lastModified: UPDATED,
       changeFrequency: "weekly",
       priority: 1.0,
     },
     {
       url: `${APP_URL}/tools`,
-      lastModified: new Date(),
+      lastModified: UPDATED,
       changeFrequency: "monthly",
       priority: 0.9,
     },
     {
       url: `${APP_URL}/blog`,
-      lastModified: new Date(),
+      lastModified: UPDATED,
       changeFrequency: "weekly",
       priority: 0.9,
     },
     {
       url: `${APP_URL}/about`,
-      lastModified: new Date(),
+      lastModified: UPDATED,
       changeFrequency: "monthly",
       priority: 0.7,
     },
     {
       url: `${APP_URL}/pricing`,
-      lastModified: new Date(),
+      lastModified: UPDATED,
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
       url: `${APP_URL}/chrome`,
-      lastModified: new Date(),
+      lastModified: UPDATED,
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
       url: `${APP_URL}/for-ai-agents`,
-      lastModified: new Date(),
+      lastModified: UPDATED,
       changeFrequency: "weekly",
       priority: 0.9,
     },
     {
+      url: `${APP_URL}/terms`,
+      lastModified: UPDATED,
+      changeFrequency: "yearly",
+      priority: 0.3,
+    },
+    {
       url: `${APP_URL}/privacy`,
-      lastModified: new Date(),
+      lastModified: UPDATED,
       changeFrequency: "yearly",
       priority: 0.5,
     },
     {
       url: `${APP_URL}/glossary`,
-      lastModified: new Date(),
+      lastModified: UPDATED,
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
       url: `${APP_URL}/portfolio`,
-      lastModified: new Date(),
+      lastModified: UPDATED,
       changeFrequency: "monthly",
       priority: 0.7,
     },
     {
       url: `${APP_URL}/convert`,
-      lastModified: new Date(),
+      lastModified: UPDATED,
       changeFrequency: "monthly",
       priority: 0.85,
     },
     {
       url: `${APP_URL}/compress-to`,
-      lastModified: new Date(),
+      lastModified: UPDATED,
       changeFrequency: "monthly",
       priority: 0.85,
     },
     {
       url: `${APP_URL}/resize`,
-      lastModified: new Date(),
+      lastModified: UPDATED,
       changeFrequency: "monthly",
       priority: 0.85,
     },
     {
       url: `${APP_URL}/optimize-for`,
-      lastModified: new Date(),
+      lastModified: UPDATED,
       changeFrequency: "monthly",
       priority: 0.85,
     },
     {
       url: `${APP_URL}/image-size`,
-      lastModified: new Date(),
+      lastModified: UPDATED,
       changeFrequency: "monthly",
       priority: 0.85,
     },
     {
       url: `${APP_URL}/passport-photo`,
-      lastModified: new Date(),
+      lastModified: UPDATED,
       changeFrequency: "monthly",
       priority: 0.85,
     },
     {
       url: `${APP_URL}/vs`,
-      lastModified: new Date(),
+      lastModified: UPDATED,
       changeFrequency: "monthly",
       priority: 0.85,
     },
@@ -251,7 +263,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/tools/aspect-ratio",
   ].map((route) => ({
     url: `${APP_URL}${route}`,
-    lastModified: new Date(),
+    lastModified: UPDATED,
     changeFrequency: "monthly" as const,
     priority: 0.8,
   }));
@@ -309,7 +321,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ].map(({ en, it }) => ({
     url: `${APP_URL}${it}`,
-    lastModified: new Date(),
+    lastModified: UPDATED,
     changeFrequency: "monthly" as const,
     priority: 0.8,
     alternates: {
@@ -323,7 +335,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Italian compress-to size leaf pages (programmatic, from getAllTargets)
   const italianCompressToLeaf: MetadataRoute.Sitemap = getAllTargets().map((t) => ({
     url: `${APP_URL}/it/comprimi-a/${t.slug}`,
-    lastModified: new Date(),
+    lastModified: UPDATED,
     changeFrequency: "monthly" as const,
     priority: 0.75,
     alternates: {
@@ -348,7 +360,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "come-fare-una-foto-tessera-a-casa",
   ].map((slug) => ({
     url: `${APP_URL}/it/blog/${slug}`,
-    lastModified: new Date(),
+    lastModified: UPDATED,
     changeFrequency: "monthly" as const,
     priority: 0.7,
   }));
@@ -366,7 +378,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ["es", "foto-dni-pasaporte-tamano"],
   ].map(([loc, slug]) => ({
     url: `${APP_URL}/${loc}/blog/${slug}`,
-    lastModified: new Date(),
+    lastModified: UPDATED,
     changeFrequency: "monthly" as const,
     priority: 0.7,
   }));
@@ -389,7 +401,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/vs/optimizilla",
   ].map((route) => ({
     url: `${APP_URL}${route}`,
-    lastModified: new Date(),
+    lastModified: UPDATED,
     changeFrequency: "monthly" as const,
     priority: 0.7,
   }));
@@ -397,7 +409,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Blog pages (14 total)
   const blogPages: MetadataRoute.Sitemap = BLOG_SLUGS.map((slug) => ({
     url: `${APP_URL}/blog/${slug}`,
-    lastModified: new Date(),
+    lastModified: POST_DATES.get(slug) ?? UPDATED,
     changeFrequency: "monthly" as const,
     priority: 0.7,
   }));
@@ -406,7 +418,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // About/trip pages- driven from lib/destinations.ts (auto-include new trips)
   const portfolioPages: MetadataRoute.Sitemap = getAllTrips().map((t) => ({
     url: `${APP_URL}/about/${t.slug}`,
-    lastModified: new Date(),
+    lastModified: UPDATED,
     changeFrequency: "monthly" as const,
     priority: 0.6,
   }));
@@ -414,7 +426,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Programmatic resize pages- driven from lib/resize-platforms.ts
   const resizePages: MetadataRoute.Sitemap = getAllPlatforms().map((p) => ({
     url: `${APP_URL}/resize/${p.slug}`,
-    lastModified: new Date(),
+    lastModified: UPDATED,
     changeFrequency: "monthly" as const,
     priority: 0.75,
   }));
@@ -464,7 +476,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/convert/video-to-mp3",
   ].map((route) => ({
     url: `${APP_URL}${route}`,
-    lastModified: new Date(),
+    lastModified: UPDATED,
     changeFrequency: "monthly" as const,
     priority: 0.7,
   }));
@@ -472,7 +484,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Programmatic compress-to pages — driven from lib/compress-targets.ts
   const compressToPages: MetadataRoute.Sitemap = getAllTargets().map((t) => ({
     url: `${APP_URL}/compress-to/${t.slug}`,
-    lastModified: new Date(),
+    lastModified: UPDATED,
     changeFrequency: "monthly" as const,
     priority: 0.75,
   }));
@@ -481,7 +493,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // (compress-video-for pages are driven from the registry below)
   const compressVideoForPages: MetadataRoute.Sitemap = getAllVideoTargets().map((t) => ({
     url: `${APP_URL}/compress-video/${t.slug}`,
-    lastModified: new Date(),
+    lastModified: UPDATED,
     changeFrequency: "monthly" as const,
     priority: 0.75,
   }));
@@ -490,7 +502,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const optimizeForPages: MetadataRoute.Sitemap = getAllOptimizePlatforms().map(
     (p) => ({
       url: `${APP_URL}/optimize-for/${p.slug}`,
-      lastModified: new Date(),
+      lastModified: UPDATED,
       changeFrequency: "monthly" as const,
       priority: 0.75,
     })
@@ -500,7 +512,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const imageSizePages: MetadataRoute.Sitemap = getAllImageSizePlatforms().map(
     (p) => ({
       url: `${APP_URL}/image-size/${p.slug}`,
-      lastModified: new Date(),
+      lastModified: UPDATED,
       changeFrequency: "monthly" as const,
       priority: 0.75,
     })
@@ -510,7 +522,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const passportPhotoPages: MetadataRoute.Sitemap = getAllPassportPresets().map(
     (p) => ({
       url: `${APP_URL}/passport-photo/${p.country}`,
-      lastModified: new Date(),
+      lastModified: UPDATED,
       changeFrequency: "monthly" as const,
       priority: 0.7,
     })
@@ -520,13 +532,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const cropPages: MetadataRoute.Sitemap = [
     {
       url: `${APP_URL}/crop`,
-      lastModified: new Date(),
+      lastModified: UPDATED,
       changeFrequency: "monthly" as const,
       priority: 0.7,
     },
     ...getAllRatios().map((r) => ({
       url: `${APP_URL}/crop/${r.slug}`,
-      lastModified: new Date(),
+      lastModified: UPDATED,
       changeFrequency: "monthly" as const,
       priority: 0.75,
     })),
@@ -536,13 +548,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const aspectRatioPages: MetadataRoute.Sitemap = [
     {
       url: `${APP_URL}/aspect-ratio`,
-      lastModified: new Date(),
+      lastModified: UPDATED,
       changeFrequency: "monthly" as const,
       priority: 0.7,
     },
     ...getAllRatios().map((r) => ({
       url: `${APP_URL}/aspect-ratio/${r.slug}`,
-      lastModified: new Date(),
+      lastModified: UPDATED,
       changeFrequency: "monthly" as const,
       priority: 0.7,
     })),

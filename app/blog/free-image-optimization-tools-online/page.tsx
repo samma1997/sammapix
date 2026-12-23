@@ -22,6 +22,7 @@ export const metadata: Metadata = {
     "image compression tools",
   ],
   openGraph: {
+    images: ["https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=80"],
     title: "7 Best Free Image Optimization Tools Online (2026 Comparison)",
     description:
       "Honest comparison of the 7 best free image optimization tools online in 2026: SammaPix, TinyPNG, Squoosh, iLoveIMG, ShortPixel, Compressor.io, and Optimizilla.",

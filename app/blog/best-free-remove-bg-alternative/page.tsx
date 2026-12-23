@@ -22,6 +22,7 @@ export const metadata: Metadata = {
     "remove bg no watermark",
   ],
   openGraph: {
+    images: ["https://res.cloudinary.com/do9hrcwn1/image/upload/c_limit,f_auto,q_auto,w_1200/v1/sammapix/portfolio/bali-2026/10-bali-old-town-barber-street-scene-scooters-indonesia"],
     title: "Best Free remove.bg Alternative (No Watermark, No Upload, 2026)",
     description:
       "remove.bg charges credits for full-resolution downloads. This free alternative delivers full-res cutouts with no watermark, no credits, and no upload required.",

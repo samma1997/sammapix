@@ -24,6 +24,7 @@ export const metadata: Metadata = {
     "ai image watermark",
   ],
   openGraph: {
+    images: ["https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=800&q=80"],
     title: "What Are Content Credentials (C2PA)? 2026 Guide",
     description:
       "C2PA Content Credentials attach a tamper-evident provenance record to photos and videos. 6,000+ coalition members, native Google Search support coming. Here is what they actually are and how to check them.",

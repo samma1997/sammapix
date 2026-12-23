@@ -22,6 +22,7 @@ export const metadata: Metadata = {
     "compress multiple images at once",
   ],
   openGraph: {
+    images: ["https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800&q=80"],
     title: "Batch Compress 20 Images Free, No Signup, No Upload",
     description:
       "Compress up to 20 images at once. No server upload, no signup, no limits. Browser-based, completely private.",

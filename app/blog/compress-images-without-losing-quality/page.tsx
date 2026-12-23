@@ -22,6 +22,7 @@ export const metadata: Metadata = {
     "reduce image file size",
   ],
   openGraph: {
+    images: ["https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=800&q=80"],
     title: "Compress Images 60% Smaller Without Visible Quality Loss",
     description:
       "Quality 78-82 gives 60-80% file size reduction with no visible difference. Lossy vs lossless, JPEG vs PNG vs WebP.",

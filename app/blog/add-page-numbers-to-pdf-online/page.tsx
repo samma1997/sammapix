@@ -26,6 +26,7 @@ export const metadata: Metadata = {
     "insert page numbers pdf online free",
   ],
   openGraph: {
+    images: ["https://images.pexels.com/photos/4498362/pexels-photo-4498362.jpeg?auto=compress&cs=tinysrgb&w=1200"],
     title: "How to Add Page Numbers to a PDF Online Free [2026]",
     description:
       "Add page numbers to a PDF in your browser. No file upload, no server, no signup. Multiple positions, formats, font sizes, and custom start numbers. Text stays selectable. Free.",

@@ -9,7 +9,7 @@ import BlogArticleLayout from "@/components/blog/BlogArticleLayout";
 export const metadata: Metadata = {
   title: "Convert 7Z to ZIP Online Free (No Upload) [2026]",
   description:
-    "Convert 7Z to ZIP in your browser. No server, no signup. Free.",
+    "Convert 7Z to ZIP entirely in your browser. No file upload, no 7-Zip install, no server. Free.",
   alternates: {
     canonical: `${APP_URL}/blog/7z-to-zip-online`,
   },
@@ -26,6 +26,7 @@ export const metadata: Metadata = {
     "7z to zip online free",
   ],
   openGraph: {
+    images: ["https://images.pexels.com/photos/1181675/pexels-photo-1181675.jpeg?auto=compress&cs=tinysrgb&w=1200"],
     title: "Convert 7Z to ZIP Online Free (No Upload) [2026]",
     description:
       "Convert 7Z to ZIP entirely in your browser. No file upload, no 7-Zip install, no server. libarchive.wasm + JSZip run locally. Verify with DevTools. Free.",

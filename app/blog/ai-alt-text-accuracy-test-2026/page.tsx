@@ -31,6 +31,7 @@ export const metadata: Metadata = {
     "claude alt text quality",
   ],
   openGraph: {
+    images: ["https://images.unsplash.com/photo-1555949963-aa79dcee981c?w=800&q=80"],
     title: POST_TITLE,
     description:
       "We tested Gemini 2.5 Flash, GPT-4o, and Claude 3.5 Sonnet on 200 real photographs across 5 categories. Full accuracy scores, SEO ratings, and accessibility compliance data inside.",

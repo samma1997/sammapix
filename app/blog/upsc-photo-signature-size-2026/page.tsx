@@ -20,6 +20,7 @@ export const metadata: Metadata = {
     "upsc application photo requirements 2026",
   ],
   openGraph: {
+    images: ["https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=800&q=80"],
     title: "UPSC Photo & Signature Size 2026 (Exact Specs)",
     description:
       "Exact UPSC photo and signature specs for 2026. Free tools to resize to 200x230 px and compress to the required KB range, right in your browser.",

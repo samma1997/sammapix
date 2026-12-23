@@ -22,6 +22,7 @@ export const metadata: Metadata = {
     "jar extractor free",
   ],
   openGraph: {
+    images: ["https://images.pexels.com/photos/574071/pexels-photo-574071.jpeg?auto=compress&cs=tinysrgb&w=1200"],
     title: "How to Open JAR Files Online (Free, No Upload)",
     description:
       "Open and extract Java .jar and .war files in your browser. View class files, resources, and manifests without installing Java. Updated 2026.",

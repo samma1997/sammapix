@@ -450,6 +450,8 @@ export const BLOG_SLUGS = [
   "how-to-open-gz-files-online",
   "how-to-open-xz-files-online",
   "how-to-convert-word-to-pdf-online-free",
+  "aspect-ratio-in-pixels-guide",
+  "how-to-open-cab-files-online",
 ] as const;
 
 export type BlogSlug = (typeof BLOG_SLUGS)[number];

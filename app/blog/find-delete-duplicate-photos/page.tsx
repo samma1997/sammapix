@@ -21,6 +21,7 @@ export const metadata: Metadata = {
     "find similar photos",
   ],
   openGraph: {
+    images: ["https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=800&q=80"],
     title: "How to Find and Delete Duplicate Photos (Free Tool)",
     description:
       "Stop wasting storage on duplicate and near-duplicate photos. Learn how perceptual hashing works and how to clean your photo library in minutes with TwinHunt.",

@@ -13,7 +13,6 @@ export const metadata: Metadata = {
     "Come ridurre il peso di una foto direttamente nel browser, gratis e senza caricare nulla. Comprimi a 1 MB, 500 KB o 100 KB per email, WhatsApp e Instagram, da iPhone, Android o Mac.",
   alternates: {
     canonical: URL,
-    languages: { it: URL, "x-default": `${APP_URL}/blog` },
   },
   keywords: [
     "ridurre peso foto",
@@ -26,6 +25,7 @@ export const metadata: Metadata = {
     "comprimere immagine gratis",
   ],
   openGraph: {
+    images: ["/og-image.png"],
     title: "Come ridurre il peso di una foto senza perdere qualità (2026)",
     description:
       "Comprimi le tue foto nel browser, gratis e senza upload. A 1 MB, 500 KB o 100 KB per email, WhatsApp e Instagram.",

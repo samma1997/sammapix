@@ -169,7 +169,7 @@ export default async function CompressToSizePage({
 
       <div className="px-4 md:px-14">
         <QuickAnswer>
-          Drop your image in the tool below and lower the quality until the file is at or under <b>{target.sizeLabel}</b> ({bytes} bytes), then download. It runs in your browser.
+          To compress an image to <b>{target.sizeLabel}</b> ({bytes} bytes) for free, drop it in the tool below, lower the quality until the file is at or under {target.sizeLabel} and download. It runs in your browser: no upload, no signup, no watermark.
         </QuickAnswer>
       </div>
 

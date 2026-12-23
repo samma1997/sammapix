@@ -30,6 +30,7 @@ export const metadata: Metadata = {
     canonical: TOOL_URL,
   },
   openGraph: {
+    images: ["/og-image.png"],
     title: "Sign a PDF Online Free — Draw or Upload Signature",
     description:
       "Add a visual signature to any PDF page in your browser. Draw or upload PNG. No file upload, no signup, no Adobe.",

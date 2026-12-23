@@ -30,6 +30,7 @@ export const metadata: Metadata = {
     canonical: TOOL_URL,
   },
   openGraph: {
+    images: ["/og-image.png"],
     title: "Flatten a PDF Online Free — No Upload",
     description:
       "Merge form fields into static content so your PDF looks identical on every reader. 100% in your browser — no upload, no account.",

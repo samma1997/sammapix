@@ -25,6 +25,7 @@ export const metadata: Metadata = {
     "automatic photo organization",
   ],
   openGraph: {
+    images: ["https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=800&auto=format&fit=crop&q=80"],
     title: "How to Organize Travel Photos by Country Automatically (Free)",
     description:
       "GPS EXIF data makes automatic photo organization possible. Here is the complete guide to sorting your travel archive by country, no manual work required.",

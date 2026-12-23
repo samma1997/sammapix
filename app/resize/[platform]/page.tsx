@@ -165,6 +165,7 @@ export default async function ResizePlatformPage({
 
       <div className="px-4 md:px-14">
         <QuickAnswer>
+          {platform.displayName} sizes in pixels:{" "}
           {sizes.map((s, i) => (
             <span key={i}>
               {i > 0 && " · "}

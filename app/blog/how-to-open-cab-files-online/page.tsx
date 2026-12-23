@@ -22,6 +22,7 @@ export const metadata: Metadata = {
     "open cab on mac",
   ],
   openGraph: {
+    images: ["https://images.pexels.com/photos/2882630/pexels-photo-2882630.jpeg?auto=compress&cs=tinysrgb&w=1200"],
     title: "How to Open CAB Files Online (Free, No Upload)",
     description:
       "Open and extract Windows .cab files in your browser. Pull drivers, .inf files, or a single item out of a Cabinet. No install, no upload. Updated 2026.",

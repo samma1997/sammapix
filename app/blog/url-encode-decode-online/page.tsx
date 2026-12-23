@@ -28,6 +28,7 @@ export const metadata: Metadata = {
     "encode url online free",
   ],
   openGraph: {
+    images: ["https://images.pexels.com/photos/270408/pexels-photo-270408.jpeg?auto=compress&cs=tinysrgb&w=1200"],
     title: "URL Encode / Decode Online Free — Percent-Encoding Explained [2026]",
     description:
       "Encode or decode any URL in your browser. Reserved characters, %20 vs +, encodeURIComponent vs encodeURI, API parameters. Free, no upload, no server.",

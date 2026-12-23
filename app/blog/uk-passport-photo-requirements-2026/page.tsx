@@ -20,6 +20,7 @@ export const metadata: Metadata = {
     "digital passport photo uk",
   ],
   openGraph: {
+    images: ["https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=800&q=80"],
     title: "UK Passport Photo Requirements 2026 (Size & Rules)",
     description:
       "Official UK passport photo requirements: 45x35mm printed, 600x750px digital minimum, light grey or cream background. Free preparation guide with browser tools.",

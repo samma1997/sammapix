@@ -20,6 +20,7 @@ export const metadata: Metadata = {
     "png vs jpg",
   ],
   openGraph: {
+    images: ["https://images.unsplash.com/photo-1626785774573-4b799315345d?w=800&q=80"],
     title: "How to Convert PNG to JPG (Free, No Upload), and When Not To",
     description:
       "Convert PNG to JPG free in your browser, in bulk, no upload. The transparency gotcha, Windows and Mac methods, and when to keep PNG. Updated 2026.",

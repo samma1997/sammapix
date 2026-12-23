@@ -22,6 +22,7 @@ export const metadata: Metadata = {
     "imessage messages app camera",
   ],
   openGraph: {
+    images: ["https://images.pexels.com/photos/7794437/pexels-photo-7794437.jpeg?auto=compress&cs=tinysrgb&w=800&q=80"],
     title: "Does iMessage Strip EXIF Metadata? Honest 2026 Answer",
     description:
       "iMessage does NOT strip EXIF by default — every photo carries your GPS. The 5-second iOS toggle to fix it + the safer in-app camera trick.",

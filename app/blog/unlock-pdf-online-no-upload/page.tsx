@@ -26,6 +26,7 @@ export const metadata: Metadata = {
     "unlock pdf free no upload",
   ],
   openGraph: {
+    images: ["https://images.pexels.com/photos/5668473/pexels-photo-5668473.jpeg?auto=compress&cs=tinysrgb&w=1200"],
     title: "Unlock a PDF Online Without Uploading It [2026]",
     description:
       "Remove PDF printing, copying, and editing restrictions in your browser. No file upload, no server, no signup. Honest about owner-password vs user-password. Free.",

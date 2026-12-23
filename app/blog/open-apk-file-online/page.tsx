@@ -9,7 +9,7 @@ import BlogArticleLayout from "@/components/blog/BlogArticleLayout";
 export const metadata: Metadata = {
   title: "How to Open an APK File Without Installing It [2026]",
   description:
-    "View APK files in your browser. Browse app data. No upload. Free.",
+    "An APK is a ZIP, open it in your browser to view AndroidManifest.xml, res/, assets/, and more. No install, no upload. Free.",
   alternates: {
     canonical: `${APP_URL}/blog/open-apk-file-online`,
   },
@@ -26,6 +26,7 @@ export const metadata: Metadata = {
     "apk file inspector",
   ],
   openGraph: {
+    images: ["https://images.pexels.com/photos/1181675/pexels-photo-1181675.jpeg?auto=compress&cs=tinysrgb&w=1200"],
     title: "How to Open an APK File Without Installing It [2026]",
     description:
       "An APK is a ZIP — open it in your browser to view AndroidManifest.xml, res/, assets/, and more. No install, no upload. Honest about what you can and cannot read. Free.",

@@ -22,6 +22,7 @@ export const metadata: Metadata = {
     "reddit image upload privacy",
   ],
   openGraph: {
+    images: ["https://images.pexels.com/photos/1170412/pexels-photo-1170412.jpeg?auto=compress&cs=tinysrgb&w=800&q=80"],
     title: "Does Reddit Strip EXIF Metadata? Honest 2026 Answer",
     description:
       "Reddit strips EXIF on most uploads — but a HackerOne bug (#1069039) once exposed GPS through HEIC conversion. Here is the history and current status.",

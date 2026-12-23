@@ -26,6 +26,7 @@ export const metadata: Metadata = {
     "drag and drop pdf pages",
   ],
   openGraph: {
+    images: ["https://images.pexels.com/photos/4792282/pexels-photo-4792282.jpeg?auto=compress&cs=tinysrgb&w=1200"],
     title: "How to Organize PDF Pages Without Uploading [2026]",
     description:
       "Fix out-of-order scans and reorganize confidential documents entirely in your browser. Drag and drop PDF page thumbnails, no upload, no server. Powered by pdf.js + pdf-lib. Free.",

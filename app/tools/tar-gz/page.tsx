@@ -28,6 +28,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: `${APP_URL}/tools/tar-gz` },
   openGraph: {
+    images: ["/og-image.png"],
     type: "website",
     url: `${APP_URL}/tools/tar-gz`,
     title: "Open tar.gz Online Free — Extract & View tar.gz Files",

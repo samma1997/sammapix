@@ -22,6 +22,7 @@ export const metadata: Metadata = {
     "webp image format guide",
   ],
   openGraph: {
+    images: ["https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?w=800&q=80"],
     title: "The Complete Guide to WebP: Why Every Photographer Should Use It",
     description:
       "WebP images load faster, rank better, and look identical to JPEG. Here is everything you need to know about the format, and how to convert your entire library for free.",

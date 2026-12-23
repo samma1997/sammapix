@@ -26,6 +26,7 @@ export const metadata: Metadata = {
     "censor photo no upload",
   ],
   openGraph: {
+    images: ["https://res.cloudinary.com/do9hrcwn1/image/upload/e_blur_faces:1200/c_limit,f_auto,q_auto,w_1200/v1/sammapix/portfolio/sri-lanka/48-kandy-sri-lanka-elderly-man-portrait-local-cafe-life"],
     title: "How to Blur Faces, License Plates and Sensitive Data in a Photo (No Upload)",
     description:
       "Blur faces, license plates and sensitive data in a photo, no upload. Runs 100% in the browser via Canvas. The original is unrecoverable.",

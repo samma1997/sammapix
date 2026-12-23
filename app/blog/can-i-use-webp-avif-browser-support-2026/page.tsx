@@ -25,6 +25,7 @@ export const metadata: Metadata = {
     "convert avif to jpg",
   ],
   openGraph: {
+    images: ["https://images.pexels.com/photos/11035471/pexels-photo-11035471.jpeg?auto=compress&cs=tinysrgb&w=800"],
     title: "Can I Use WebP & AVIF in 2026? Browser Support + Free Converter",
     description:
       "WebP is at 97% global support and AVIF at 94% in 2026. Here are the exact browser versions, the fallback strategy, and how to convert a file when a browser cannot open it.",

@@ -26,6 +26,7 @@ export const metadata: Metadata = {
     "extract pages from pdf",
   ],
   openGraph: {
+    images: ["https://images.pexels.com/photos/590022/pexels-photo-590022.jpeg?auto=compress&cs=tinysrgb&w=1200"],
     title: "How to Split a PDF Privately, No Upload, In Your Browser",
     description:
       "Extract pages, split into individual PDFs, or split every N pages, all in your browser. No file upload. Works safely with bank statements, contracts, and medical records.",

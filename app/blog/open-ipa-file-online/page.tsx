@@ -9,7 +9,7 @@ import BlogArticleLayout from "@/components/blog/BlogArticleLayout";
 export const metadata: Metadata = {
   title: "Open IPA File Online (No Xcode Needed) [2026]",
   description:
-    "Open IPA files in your browser. Browse iOS app files. Free.",
+    "An IPA is just a ZIP file renamed. Open it in your browser to browse Info.plist, assets, and frameworks, no Xcode, no Mac, no upload. Free.",
   alternates: {
     canonical: `${APP_URL}/blog/open-ipa-file-online`,
   },
@@ -26,6 +26,7 @@ export const metadata: Metadata = {
     "view ipa file",
   ],
   openGraph: {
+    images: ["https://images.pexels.com/photos/574071/pexels-photo-574071.jpeg?auto=compress&cs=tinysrgb&w=1200"],
     title: "Open IPA File Online (No Xcode Needed) [2026]",
     description:
       "An IPA is just a ZIP file renamed. Open it in your browser to browse Info.plist, assets, and frameworks — no Xcode, no Mac, no upload. Free.",

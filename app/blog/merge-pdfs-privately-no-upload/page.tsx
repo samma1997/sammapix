@@ -24,6 +24,7 @@ export const metadata: Metadata = {
     "local pdf merge",
   ],
   openGraph: {
+    images: ["https://images.pexels.com/photos/955389/pexels-photo-955389.jpeg?auto=compress&cs=tinysrgb&w=800"],
     title: "Merge PDFs Privately: No Upload, No Adobe [2026 Guide]",
     description:
       "Most free PDF mergers upload your files. Here is how to combine PDFs entirely in your browser in 2026 — no server, no Adobe, full privacy.",

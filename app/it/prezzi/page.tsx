@@ -13,6 +13,7 @@ export const metadata: Metadata = {
     languages: { it: URL, en: `${APP_URL}/pricing`, "x-default": `${APP_URL}/pricing` },
   },
   openGraph: {
+    images: ["/og-image.png"],
     title: "Prezzi SammaPix — Gratis per sempre, Pro €8,99/mese",
     description:
       "Strumenti foto gratis nel browser. Pro per più potenza. Nessuna carta per provare.",

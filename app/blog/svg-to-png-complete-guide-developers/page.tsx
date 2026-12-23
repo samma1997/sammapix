@@ -24,6 +24,7 @@ export const metadata: Metadata = {
     "svg viewbox size",
   ],
   openGraph: {
+    images: ["https://images.pexels.com/photos/11035380/pexels-photo-11035380.jpeg?auto=compress&cs=tinysrgb&w=800"],
     title: "SVG to PNG: Complete Guide for Developers [2026]",
     description:
       "Intrinsic sizes, @2x/@3x scaling, favicon packs, transparency. The complete SVG to PNG guide for developers in 2026.",

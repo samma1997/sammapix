@@ -26,6 +26,7 @@ export const metadata: Metadata = {
     "extract iso without mounting",
   ],
   openGraph: {
+    images: ["https://images.pexels.com/photos/1181316/pexels-photo-1181316.jpeg?auto=compress&cs=tinysrgb&w=1200"],
     title: "Extract an ISO File Online Free (No Upload) [2026]",
     description:
       "Extract files from an ISO disc image entirely in your browser. No upload, no mounting, no burning. ISO9660 supported. Free.",

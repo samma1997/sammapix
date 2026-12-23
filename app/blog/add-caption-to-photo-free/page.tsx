@@ -31,6 +31,7 @@ export const metadata: Metadata = {
     "meme text generator no upload",
   ],
   openGraph: {
+    images: ["https://images.pexels.com/photos/1181396/pexels-photo-1181396.jpeg?auto=compress&cs=tinysrgb&w=1200"],
     title: "How to Add a Caption to a Photo Free [2026]",
     description:
       "Add a caption to any photo entirely in your browser. Text outline for legibility on any background. Social captions, meme text, watermarks. No upload. Free.",

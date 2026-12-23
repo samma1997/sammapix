@@ -53,7 +53,7 @@ export const PASSPORT_PRESETS: PassportPreset[] = [
 
   // ─── Asia ─────────────────────────────────────────────────────────
   { country: "india", label: "India (35×45 mm)", widthPx: 413, heightPx: 531, description: "Indian passport and visa", flag: "🇮🇳" },
-  { country: "china", label: "China Visa (33×48 mm)", widthPx: 390, heightPx: 567, description: "Chinese visa application", flag: "🇨🇳" },
+  { country: "china", label: "China (33×48 mm)", widthPx: 390, heightPx: 567, description: "Chinese passport", flag: "🇨🇳" },
   { country: "japan", label: "Japan (35×45 mm)", widthPx: 413, heightPx: 531, description: "Japanese passport", flag: "🇯🇵" },
   { country: "south-korea", label: "South Korea (35×45 mm)", widthPx: 413, heightPx: 531, description: "Korean passport", flag: "🇰🇷" },
   { country: "indonesia", label: "Indonesia (30×40 mm)", widthPx: 354, heightPx: 472, description: "Indonesian passport", flag: "🇮🇩" },

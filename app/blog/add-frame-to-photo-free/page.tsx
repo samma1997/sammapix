@@ -31,6 +31,7 @@ export const metadata: Metadata = {
     "photo border generator free",
   ],
   openGraph: {
+    images: ["https://images.pexels.com/photos/1647972/pexels-photo-1647972.jpeg?auto=compress&cs=tinysrgb&w=1200"],
     title: "How to Add a Frame to a Photo Free (Any Color) [2026]",
     description:
       "Add a white, black, Polaroid-style, or custom-color frame to any photo free in your browser. No upload, no server. Batch 20 photos, ZIP download. Instagram white border, print passepartout, uniform batch borders.",

@@ -20,6 +20,7 @@ export const metadata: Metadata = {
     "mp4 to mp3 without watermark",
   ],
   openGraph: {
+    images: ["https://images.pexels.com/photos/374777/pexels-photo-374777.jpeg?auto=compress&cs=tinysrgb&w=1200"],
     title: "How to Extract Audio from a Video (MP4 to MP3), No Upload",
     description: "Pull the audio out of any video as MP3 or M4A, in your browser. No upload, no watermark.",
     url: `${APP_URL}/blog/how-to-extract-audio-from-video-mp4-to-mp3`,

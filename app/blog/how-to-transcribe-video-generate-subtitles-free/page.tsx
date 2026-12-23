@@ -19,6 +19,7 @@ export const metadata: Metadata = {
     "transcribe audio to text",
   ],
   openGraph: {
+    images: ["https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?w=800&q=80"],
     title: "How to Transcribe a Video and Generate SRT Subtitles for Free",
     description:
       "Turn any video or audio into a text transcript and ready-to-use SRT subtitles with AI, free, no signup to try. Updated 2026.",

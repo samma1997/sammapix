@@ -34,6 +34,7 @@ export const metadata: Metadata = {
     canonical: TOOL_URL,
   },
   openGraph: {
+    images: ["/og-image.png"],
     title: "Free Password Generator: Strong & Secure, No Upload",
     description:
       "Generate random, strong passwords instantly in your browser. Runs with crypto.getRandomValues — zero uploads, zero tracking.",

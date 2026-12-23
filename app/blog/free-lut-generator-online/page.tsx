@@ -24,6 +24,7 @@ export const metadata: Metadata = {
     "online lut tool",
   ],
   openGraph: {
+    images: ["https://res.cloudinary.com/do9hrcwn1/image/upload/c_limit,f_auto,q_auto,w_1200/v1/sammapix/portfolio/bali-2026/06-bali-man-scooter-golden-hour-stone-carving-travel"],
     title: "Free LUT & Film Look Tool Online: Apply Cinematic Color Grades (No Upload, 2026)",
     description:
       "Apply Kodak Gold, Fuji Pro 400H, Cinematic Teal and 11 other film looks to photos free in your browser. No upload, no Photoshop, no subscription.",

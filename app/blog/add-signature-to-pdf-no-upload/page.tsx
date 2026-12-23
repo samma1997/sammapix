@@ -31,6 +31,7 @@ export const metadata: Metadata = {
     "sign pdf document without account",
   ],
   openGraph: {
+    images: ["https://images.pexels.com/photos/4427611/pexels-photo-4427611.jpeg?auto=compress&cs=tinysrgb&w=1200"],
     title: "How to Add a Signature to a PDF Without Uploading It [2026]",
     description:
       "Draw your signature on a canvas or upload a PNG, then position it precisely on any PDF page in the browser via pdf-lib. No upload, no server. Honest: visual signature, not a certified digital signature. Free.",

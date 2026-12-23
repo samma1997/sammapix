@@ -22,6 +22,7 @@ export const metadata: Metadata = {
     "free image compressor",
   ],
   openGraph: {
+    images: ["https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=80"],
     title: "SammaPix vs TinyPNG: Compression Benchmark & Privacy Comparison (2026)",
     description:
       "A head-to-head benchmark of SammaPix and TinyPNG: compression ratios, format support, batch limits, privacy, and price. Full data inside.",

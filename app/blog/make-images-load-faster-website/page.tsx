@@ -23,6 +23,7 @@ export const metadata: Metadata = {
     "image cdn performance",
   ],
   openGraph: {
+    images: ["https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=80"],
     title: "Make Images Load Faster: 7 Proven Methods (2026)",
     description:
       "Speed up your website with 7 image optimization techniques. Compress, convert to WebP, lazy load, use CDN, and more, improve Core Web Vitals and LCP scores.",

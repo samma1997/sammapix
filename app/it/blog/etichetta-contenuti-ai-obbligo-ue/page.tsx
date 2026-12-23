@@ -32,6 +32,7 @@ export const metadata: Metadata = {
     "etichettare immagini ia legge",
   ],
   openGraph: {
+    images: ["/og-image.png"],
     title: "AI Act: devi etichettare i contenuti AI? Guida 2026",
     description:
       "Dal 2 agosto 2026 l'AI Act UE richiede trasparenza sui contenuti generati dall'IA. Chi deve etichettare, le eccezioni e come conformarsi in pochi minuti.",

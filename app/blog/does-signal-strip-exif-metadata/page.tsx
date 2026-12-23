@@ -22,6 +22,7 @@ export const metadata: Metadata = {
     "signal android exif bug",
   ],
   openGraph: {
+    images: ["https://images.pexels.com/photos/4348404/pexels-photo-4348404.jpeg?auto=compress&cs=tinysrgb&w=800&q=80"],
     title: "Does Signal Strip EXIF Metadata? Honest 2026 Answer",
     description:
       "Signal strips EXIF by default and stores nothing server-side — the gold standard for messaging privacy. But there is one open bug and one escape hatch you should know about.",

@@ -24,6 +24,7 @@ export const metadata: Metadata = {
     "create zip no upload",
   ],
   openGraph: {
+    images: ["https://images.unsplash.com/photo-1544396821-4dd40b938ad3?w=800&q=80"],
     title: "How to Create a ZIP File Online (Free, No Upload)",
     description:
       "Make a ZIP file in your browser with no upload, plus the built-in Windows and Mac methods and how to zip a folder. Updated 2026.",

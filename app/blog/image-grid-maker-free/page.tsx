@@ -31,6 +31,7 @@ export const metadata: Metadata = {
     "combine photos into grid",
   ],
   openGraph: {
+    images: ["https://images.pexels.com/photos/3756879/pexels-photo-3756879.jpeg?auto=compress&cs=tinysrgb&w=1200"],
     title: "How to Make an Image Grid Free (2x2, 3x3, 4x6) [2026]",
     description:
       "Create a precise image grid free in your browser — 2x2, 3x3, and more. Custom gap, background, cover or contain fit. No upload, no watermark. Free.",

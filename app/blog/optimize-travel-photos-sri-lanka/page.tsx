@@ -24,6 +24,7 @@ export const metadata: Metadata = {
     "sri lanka photo guide",
   ],
   openGraph: {
+    images: ["https://res.cloudinary.com/do9hrcwn1/image/upload/c_limit,f_auto,q_auto,w_1200/v1/sammapix/portfolio/sri-lanka/40-sigiriya-rock-fortress-panoramic-golden-hour-sri-lanka"],
     title: "How to Organize Travel Photos: My Sri Lanka Workflow [2026]",
     description:
       "71 photos, 350MB+, zero uploads. Complete travel photo organization workflow: AI-organize by destination, AI-rename, compress, convert to WebP.",

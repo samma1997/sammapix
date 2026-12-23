@@ -26,6 +26,7 @@ export const metadata: Metadata = {
     "pdf compress locally",
   ],
   openGraph: {
+    images: ["https://images.pexels.com/photos/3759098/pexels-photo-3759098.jpeg?auto=compress&cs=tinysrgb&w=1200"],
     title: "Compress a PDF Online Without Uploading It [2026]",
     description:
       "Compress a PDF entirely in your browser. No file upload, no server, no signup. Works best on scanned PDFs and image-heavy documents. Free.",

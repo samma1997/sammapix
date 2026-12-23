@@ -31,6 +31,7 @@ export const metadata: Metadata = {
     "UK passport photo requirements",
   ],
   openGraph: {
+    images: ["https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=800&q=80"],
     title: POST_TITLE,
     description:
       "Exact passport photo requirements for 20+ countries: dimensions, file size, background color, head height. Plus a free browser-based passport photo maker.",

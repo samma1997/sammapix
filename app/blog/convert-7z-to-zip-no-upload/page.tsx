@@ -9,7 +9,7 @@ import BlogArticleLayout from "@/components/blog/BlogArticleLayout";
 export const metadata: Metadata = {
   title: "How to Convert 7Z to ZIP Without Software [2026]",
   description:
-    "Convert 7Z to ZIP in your browser. No server, no signup. Free.",
+    "7Z requires 7-Zip to open. ZIP opens on every OS without software. Convert your 7Z to ZIP in the browser, no upload, no install, no server. Free.",
   alternates: {
     canonical: `${APP_URL}/blog/convert-7z-to-zip-no-upload`,
   },
@@ -26,6 +26,7 @@ export const metadata: Metadata = {
     "how to convert 7z to zip",
   ],
   openGraph: {
+    images: ["https://images.pexels.com/photos/574071/pexels-photo-574071.jpeg?auto=compress&cs=tinysrgb&w=1200"],
     title: "How to Convert 7Z to ZIP Without Software [2026]",
     description:
       "7Z requires 7-Zip to open. ZIP opens on every OS without software. Convert your 7Z to ZIP in the browser — no upload, no install, no server. Verify with DevTools. Free.",

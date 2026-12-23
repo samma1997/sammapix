@@ -27,6 +27,7 @@ export const metadata: Metadata = {
     "free watermark tool 2026",
   ],
   openGraph: {
+    images: ["https://images.pexels.com/photos/1264210/pexels-photo-1264210.jpeg?auto=compress&cs=tinysrgb&w=800"],
     title: POST_TITLE,
     description: POST_DESCRIPTION,
     url: POST_URL,

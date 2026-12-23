@@ -24,6 +24,7 @@ export const metadata: Metadata = {
     "correct image dimensions social media",
   ],
   openGraph: {
+    images: ["https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=800&q=80"],
     title: "Social Media Image Sizes 2026: Complete Cheat Sheet",
     description:
       "Every platform, every image type, exact dimensions and aspect ratios. The only social media image size guide you need in 2026.",

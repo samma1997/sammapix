@@ -19,6 +19,7 @@ export const metadata: Metadata = {
     "remove location from image before posting",
   ],
   openGraph: {
+    images: ["https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?w=800&q=80"],
     title: "How to Remove GPS Location from Photos Before Posting Online (Free)",
     description:
       "Every photo you take contains hidden GPS coordinates. Learn why that is a privacy risk and how to remove GPS data from photos for free.",

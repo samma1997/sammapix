@@ -28,6 +28,7 @@ export const metadata: Metadata = {
     "debug json error",
   ],
   openGraph: {
+    images: ["https://images.pexels.com/photos/1181671/pexels-photo-1181671.jpeg?auto=compress&cs=tinysrgb&w=1200"],
     title: "Common JSON Errors and How to Fix Them (2026)",
     description:
       "Every common JSON parse error explained: Unexpected token, Unexpected end of input, trailing comma, single quotes, unquoted keys. Cause, fix, and example for each. Reference guide.",

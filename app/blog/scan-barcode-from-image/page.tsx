@@ -9,7 +9,7 @@ import BlogArticleLayout from "@/components/blog/BlogArticleLayout";
 export const metadata: Metadata = {
   title: "Scan Barcode from Image (No App Needed) [2026]",
   description:
-    "Scan barcodes from photos. No app, no camera. Free.",
+    "Scan a barcode from any product picture, screenshot, or photo in your browser. No scanner app, no upload. EAN-13, UPC, CODE128, QR. Free.",
   alternates: {
     canonical: `${APP_URL}/blog/scan-barcode-from-image`,
   },
@@ -26,6 +26,7 @@ export const metadata: Metadata = {
     "decode ean from photo",
   ],
   openGraph: {
+    images: ["https://images.pexels.com/photos/6169659/pexels-photo-6169659.jpeg?auto=compress&cs=tinysrgb&w=1200"],
     title: "Scan Barcode from Image (No App Needed) [2026]",
     description:
       "Scan a barcode from any product picture, screenshot, or photo in your browser. No scanner app, no upload. ZXing runs locally. EAN-13, UPC, CODE128, QR. Free.",

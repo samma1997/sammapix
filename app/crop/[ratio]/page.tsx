@@ -211,7 +211,7 @@ export default async function CropToRatioPage({
 
       <div className="px-4 md:px-14">
         <QuickAnswer>
-          Open the crop tool below, keep the <b>{r.ratioLabel}</b> preset, drag the box over the part you want and download. It runs in your browser.
+          To crop an image to <b>{r.ratioLabel}</b> for free, drop it in the crop tool below, keep the {r.ratioLabel} preset, drag the box over the part you want and download. It runs in your browser: no upload, no signup, no watermark. Cropping only removes the pixels outside the box, so there is no quality loss.
           {sizes.length > 0 && <> Common sizes: {sizes.map((x, i) => <span key={i}>{i > 0 && " · "}{x.use} <b>{x.px.replace(/ /g, "")}</b></span>)}.</>}
         </QuickAnswer>
       </div>
@@ -255,7 +255,7 @@ export default async function CropToRatioPage({
           .filter((x) => x.slug !== slug)
           .map((x) => ({ label: x.ratioLabel, href: `/crop/${x.slug}`, hot: related.has(x.slug) }))}
       />
-      <ChipCloud title="Sizes in pixels" items={[{ label: `${r.ratioLabel} in pixels, full table`, href: `/aspect-ratio/${r.slug}` }]} />
+      <ChipCloud title="Sizes in pixels" items={[{ label: `${r.ratioLabel} in pixels, full table`, href: `/aspect-ratio/${r.slug}` }, { label: "Aspect ratio calculator", href: "/tools/aspect-ratio" }]} />
     </main>
   );
 }

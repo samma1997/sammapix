@@ -31,6 +31,7 @@ export const metadata: Metadata = {
     "mirror image no upload",
   ],
   openGraph: {
+    images: ["https://images.pexels.com/photos/1209843/pexels-photo-1209843.jpeg?auto=compress&cs=tinysrgb&w=1200"],
     title: "How to Mirror a Photo Free (Horizontal & Vertical) [2026]",
     description:
       "Mirror any photo free in your browser — no upload, no server. Fix mirrored selfies, create water reflection effects, correct reversed scans. Batch + ZIP. Free, no signup.",

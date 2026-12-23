@@ -22,6 +22,7 @@ export const metadata: Metadata = {
     "ai photo renaming",
   ],
   openGraph: {
+    images: ["https://images.unsplash.com/photo-1542831371-29b0f74f9713?w=800&q=80"],
     title: "Batch Rename Photos with AI: SEO-Friendly Filenames (2026)",
     description:
       "Automatically rename hundreds of photos with AI. Transform generic names like IMG_0001 into keyword-rich, descriptive filenames for better SEO.",

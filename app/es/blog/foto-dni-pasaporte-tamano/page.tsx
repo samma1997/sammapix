@@ -27,6 +27,7 @@ export const metadata: Metadata = {
     "hacer foto dni gratis",
   ],
   openGraph: {
+    images: ["/og-image.png"],
     title: "Foto para DNI y pasaporte: tamaño y reglas (2026)",
     description:
       "Medidas exactas, requisitos de fondo y paso a paso para hacer tu foto de DNI o pasaporte gratis en el navegador. Sin subir documentos de identidad a ningún servidor.",

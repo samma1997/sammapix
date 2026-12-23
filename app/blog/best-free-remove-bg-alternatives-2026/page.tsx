@@ -20,6 +20,7 @@ export const metadata: Metadata = {
     "background remover no signup",
   ],
   openGraph: {
+    images: ["https://images.unsplash.com/photo-1542831371-29b0f74f9713?w=800&q=80"],
     title: "Free Background Remover AI: Save €9/Month vs Remove.bg",
     description: "Remove.bg €9/month. 7 free alternatives tested on real photos. Browser-based, no upload.",
     url: `${APP_URL}/blog/best-free-remove-bg-alternatives-2026`,

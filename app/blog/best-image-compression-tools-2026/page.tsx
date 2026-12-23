@@ -24,6 +24,7 @@ export const metadata: Metadata = {
     "online image compressor comparison",
   ],
   openGraph: {
+    images: ["https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=80"],
     title: "6 Free Image Compressors Tested: Which Wins 2026?",
     description:
       "6 tools tested on real photos. Quality, speed, privacy, batch limits compared. See which one wins for your needs.",
