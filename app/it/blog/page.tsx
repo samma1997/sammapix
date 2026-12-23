@@ -26,44 +26,34 @@ const articles = IT_POSTS;
 
 export default function ItBlogIndexPage() {
   return (
-    <div className="bg-white dark:bg-[#191919] min-h-screen">
-      <div className="max-w-2xl mx-auto px-4 sm:px-6 py-16">
-        <header className="mb-12">
-          <span className="text-xs font-medium uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
-            Blog
-          </span>
-          <h1 className="mt-3 text-3xl sm:text-4xl font-semibold text-[#171717] dark:text-[#E5E5E5] tracking-tight leading-tight">
-            Guide per foto leggere e nitide
+    <div className="min-h-screen bg-white text-ink">
+      <div className="mx-auto max-w-[1100px] px-4 pb-16 pt-10 md:px-14 md:pt-14">
+        <header className="mb-10">
+          <p className="m-0 font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-grey">Blog</p>
+          <h1 className="m-0 mt-3 font-display text-[44px] font-bold leading-none tracking-[-0.05em] md:text-[72px]">
+            Guide.
           </h1>
-          <p className="mt-4 text-base text-[#737373] dark:text-[#A3A3A3] leading-relaxed">
-            Consigli pratici per comprimere, ridimensionare e convertire le
-            foto. Tutto avviene nel tuo browser, gratis e senza caricare nulla.
+          <p className="m-0 mt-4 max-w-[640px] text-[16px] leading-[1.5] text-grey md:text-lg">
+            Consigli pratici per comprimere, ridimensionare e convertire le foto, con gli strumenti gratuiti di SammaPix.
           </p>
         </header>
 
-        <div className="space-y-6">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {articles.map((a) => (
             <Link
               key={a.slug}
               href={`/it/blog/${a.slug}`}
-              className="block rounded-xl border border-gray-200 dark:border-[#2A2A2A] p-6 hover:border-gray-300 dark:hover:border-[#3A3A3A] transition-colors"
+              className="group flex flex-col rounded-2xl bg-white p-5 shadow-[0_0_0_1.5px_#0A0A0A] transition-transform duration-200 ease-[cubic-bezier(.32,.72,0,1)] hover:-translate-y-0.5"
             >
-              <div className="flex items-center gap-3 text-xs mb-3">
-                <span className="font-medium uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
-                  {a.tag}
-                </span>
-                <span className="text-[#D4D4D4]">&middot;</span>
-                <time className="text-[#A3A3A3]">{a.date}</time>
+              <div className="flex items-center gap-2">
+                <span className="bg-lime px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-[0.06em]">{a.tag}</span>
+                <time className="font-mono text-[10px] font-bold uppercase tracking-[0.06em] text-grey">{a.date}</time>
               </div>
-              <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] tracking-tight">
-                {a.title}
-              </h2>
-              <p className="mt-2 text-sm text-[#737373] dark:text-[#A3A3A3] leading-relaxed">
-                {a.description}
-              </p>
-              <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-indigo-600 dark:text-indigo-400">
+              <h2 className="m-0 mt-4 font-display text-[20px] font-bold leading-snug tracking-[-0.02em]">{a.title}</h2>
+              <p className="m-0 mt-2 flex-1 text-[14px] leading-relaxed text-grey">{a.description}</p>
+              <span className="mt-4 inline-flex items-center gap-1.5 text-[14px] font-bold">
                 Leggi la guida
-                <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
+                <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" strokeWidth={1.5} />
               </span>
             </Link>
           ))}
