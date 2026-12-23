@@ -341,7 +341,7 @@ export default function PhotoEnhanceClient() {
             </p>
             <p className="text-xs text-grey">
               JPG, PNG, WebP. Max 15 MB each. Up to {maxFiles} photos per batch.
-              {!isPro && " Sign in & upgrade to Pro for 100 per batch."}
+              {!isPro && " Pro takes 500 per batch."}
             </p>
           </div>
         </div>
@@ -376,7 +376,7 @@ export default function PhotoEnhanceClient() {
                   className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium bg-ink text-white hover:bg-[#0A0A0A] transition-colors"
                 >
                   <Play className="h-4 w-4" strokeWidth={1.5} />
-                  {stats.done === 0 ? `Enhance ${stats.idle} photos` : `Continue (${stats.idle} left)`}
+                  {stats.done === 0 ? `Enhance ${stats.idle} ${stats.idle === 1 ? "photo" : "photos"}` : `Continue (${stats.idle} left)`}
                 </button>
               )}
               {batchRunning && (
@@ -522,7 +522,7 @@ export default function PhotoEnhanceClient() {
               AI runs in your browser
             </p>
             <p className="text-[11px] text-grey leading-relaxed">
-              Photos never leave your device. ~10s per photo on Chrome.
+              Photos never leave your device. It can take a minute or more per photo.
             </p>
           </div>
           <div className="p-4 border border-hair rounded-lg">

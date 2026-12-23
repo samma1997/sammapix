@@ -2,6 +2,7 @@
 
 import React, { useState, useCallback, useRef } from "react";
 import { useSession, signIn } from "next-auth/react";
+import { incrementDownloadCount, markSuccessUpsellShown, shouldShowSuccessUpsell } from "@/lib/success-upsell";
 import {
   Copy,
   Download,
@@ -124,6 +125,8 @@ function downloadCSV(data: ExtractedData, filename: string) {
 
 export default function ExtractDocumentClient() {
   const { data: session } = useSession();
+  const proRef = useRef(false);
+  proRef.current = (session?.user as { plan?: string } | undefined)?.plan === "pro";
   const [items, setItems] = useState<DocItem[]>([]);
   const [isDragging, setIsDragging] = useState(false);
   const [remaining, setRemaining] = useState<number | null>(null);
@@ -254,9 +257,12 @@ export default function ExtractDocumentClient() {
         )
       );
 
-      // Success upsell (simple frequency cap: once per session)
-      setUpsellTrigger("success");
-      setShowUpsell(true);
+      // Stessa regola degli altri tool: mai ai Pro, dal secondo risultato, al massimo una volta al giorno.
+      if (shouldShowSuccessUpsell(proRef.current, incrementDownloadCount())) {
+        markSuccessUpsellShown();
+        setUpsellTrigger("success");
+        setShowUpsell(true);
+      }
     } catch {
       setItems((prev) =>
         prev.map((i) =>

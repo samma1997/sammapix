@@ -82,7 +82,7 @@ const faqs = [
   {
     question: "How long does it take?",
     answer:
-      "On a modern laptop with Chrome or Edge (WebGPU enabled): 5-15 seconds per photo. The first photo takes longer because the AI model (~25 MB) downloads and caches. Subsequent photos are faster. Inputs larger than 1024px are auto-resized before processing to keep memory usage reasonable.",
+      "It depends on your computer and on the size of the photo. Count from a few seconds to a minute or more per photo. The first photo takes longer because the AI model (about 25 MB) is loaded first, then your browser keeps it.",
   },
   {
     question: "What format is the output?",
@@ -178,7 +178,7 @@ export default function PhotoEnhancePage() {
           name="Photo Enhance"
           title="Batch AI Photo Enhancer."
           sub={"Drop 20+ photos at once. AI cleans up JPEG compression, removes grain, sharpens soft details, and upscales 2x — for every photo in the batch. Download the whole result as a ZIP. Runs 100% in your browser. No upload, no signup, no watermark."}
-          chips={["Batch up to 20 (100 Pro)", "Download as ZIP", "No upload, no signup", "AI super-resolution 2x"]}
+          chips={["Batch up to 20 (500 Pro)", "Download as ZIP", "No upload, no signup", "AI super-resolution 2x"]}
         />
         <ToolStage kind={toolKind("photo-enhance")} text={stageText("photo-enhance")}>
           <PhotoEnhanceClient />
@@ -265,7 +265,7 @@ export default function PhotoEnhancePage() {
           </h3>
           <div data-tts-skip className="rounded-2xl bg-paper p-5">
             <p className="text-[15px] md:text-base text-grey leading-[1.65]">
-              SammaPix AI Photo Enhancer is a free, browser-based batch tool that improves photo quality using Swin2SR, an open-source vision transformer. It removes JPEG compression artifacts, sharpens grain and soft details, and upscales images 2x — processing up to 20 photos at once on the free tier (100 on Pro). The AI runs entirely in your browser via WebGPU or WebAssembly, so your photos never leave your device. Output is lossless PNG at 2x the input dimensions.
+              SammaPix AI Photo Enhancer is a free, browser-based batch tool that improves photo quality using Swin2SR, an open-source vision transformer. It removes JPEG compression artifacts, sharpens grain and soft details, and upscales images 2x — processing up to 20 photos at once on the free tier (500 on Pro). The AI runs entirely in your browser via WebGPU or WebAssembly, so your photos never leave your device. Output is lossless PNG at 2x the input dimensions.
             </p>
           </div>
         </div>

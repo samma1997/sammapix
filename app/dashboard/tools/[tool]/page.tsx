@@ -632,8 +632,8 @@ const TOOL_DATA: Record<string, ToolData> = {
     label: "Batch Photo Enhancer",
     tagline: "AI cleans JPEG artifacts + 2x super-resolution on a batch of photos.",
     steps: [
-      { title: "Drop multiple photos", desc: "Up to 20 (100 Pro). All processed sequentially in your browser." },
-      { title: "Click Enhance", desc: "Swin2SR AI runs locally — no upload. ~5-12s per photo." },
+      { title: "Drop multiple photos", desc: "Up to 50 at once, 500 with Pro. They are done one by one in your browser." },
+      { title: "Click Enhance", desc: "The AI runs on your device, no upload. It can take a minute or more per photo, and the first one also loads the model." },
       { title: "Download ZIP", desc: "Grab all enhanced PNGs in a single archive." },
     ],
     proTip: { text: "Run Compress after to shrink the enhanced batch for the web.", linkLabel: "Go to Compress", linkHref: "/dashboard/tools/compress" },

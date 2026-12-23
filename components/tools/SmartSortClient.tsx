@@ -77,17 +77,21 @@ function createThumbnailUrl(file: File): Promise<string> {
   });
 }
 
-async function fileToBase64(file: File): Promise<string> {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = () => {
-      const result = reader.result as string;
-      const base64 = result.split(",")[1];
-      resolve(base64);
-    };
-    reader.onerror = reject;
-    reader.readAsDataURL(file);
-  });
+// All'AI basta una copia piccola: parte prima e passa anche con foto molto pesanti.
+async function smallCopy(file: File): Promise<Blob> {
+  try {
+    const bmp = await createImageBitmap(file);
+    const k = Math.min(1, 1024 / Math.max(bmp.width, bmp.height));
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.max(1, Math.round(bmp.width * k));
+    canvas.height = Math.max(1, Math.round(bmp.height * k));
+    canvas.getContext("2d")!.drawImage(bmp, 0, 0, canvas.width, canvas.height);
+    bmp.close();
+    const blob = await new Promise<Blob | null>((ok) => canvas.toBlob(ok, "image/jpeg", 0.85));
+    return blob ?? file;
+  } catch {
+    return file; // formato che il browser non sa aprire (HEIC): si manda com'è
+  }
 }
 
 // ─── Component ──────────────────────────────────────────────────────────────
@@ -239,14 +243,10 @@ export default function SmartSortClient() {
       );
 
       try {
-        const base64 = await fileToBase64(entry.file);
-        const mimeType = entry.file.type || "image/jpeg";
+        const form = new FormData();
+        form.append("file", await smallCopy(entry.file), entry.name);
 
-        const res = await fetch("/api/ai/categorize", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ imageBase64: base64, mimeType }),
-        });
+        const res = await fetch("/api/ai/smart-sort", { method: "POST", body: form });
 
         if (!res.ok) {
           const errorData = await res.json().catch(() => ({}));
@@ -621,11 +621,13 @@ export default function SmartSortClient() {
                         className="border border-hair rounded-lg overflow-hidden"
                       >
                         {/* Category header */}
-                        <button
-                          onClick={() => toggleCategory(category)}
-                          className="w-full flex items-center justify-between px-4 py-3 bg-paper hover:bg-paper transition-colors"
-                        >
-                          <div className="flex items-center gap-2">
+                        <div className="flex w-full items-stretch justify-between bg-paper">
+                          <button
+                            type="button"
+                            aria-expanded={!isCollapsed}
+                            onClick={() => toggleCategory(category)}
+                            className="flex flex-1 items-center gap-2 px-4 py-3 text-left"
+                          >
                             {isCollapsed ? (
                               <ChevronRight className="h-3.5 w-3.5 text-grey" strokeWidth={1.5} />
                             ) : (
@@ -637,18 +639,16 @@ export default function SmartSortClient() {
                             <span className="text-xs text-grey">
                               {catFiles.length} file{catFiles.length !== 1 ? "s" : ""}
                             </span>
-                          </div>
+                          </button>
                           <button
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              downloadCategory(category);
-                            }}
-                            className="flex items-center gap-1 text-xs text-ink hover:text-ink transition-colors"
+                            type="button"
+                            onClick={() => downloadCategory(category)}
+                            className="flex items-center gap-1 px-4 text-xs text-ink hover:text-ink transition-colors"
                           >
                             <Download className="h-3 w-3" strokeWidth={1.5} />
                             Download
                           </button>
-                        </button>
+                        </div>
 
                         {/* File thumbnails grid */}
                         {!isCollapsed && (
@@ -657,7 +657,7 @@ export default function SmartSortClient() {
                               <div
                                 key={f.id}
                                 className="aspect-square rounded overflow-hidden border border-hair"
-                                title={`${f.name} (${Math.round((f.confidence ?? 0) * 100)}% confidence)`}
+                                title={`${f.name} (${Math.round(f.confidence ?? 0)}% confidence)`}
                               >
                                 {/* eslint-disable-next-line @next/next/no-img-element */}
                                 <img

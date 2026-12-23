@@ -6,6 +6,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import PixelIcon, { type PixelKind } from "@/components/brand/PixelIcon";
+import { searchTools } from "@/components/layout/NavSearch";
 import { ALL_TOOLS, GROUPS, SYNONYMS } from "@/lib/all-tools";
 
 // Riusato anche da /combos: stessi gruppi/ricerca, con i passi sotto il nome (sub).
@@ -57,7 +58,12 @@ export default function AllToolsBrowser({
       return w;
     });
     const keys = words.filter((w) => !STOP.includes(w));
-    const shown = items.filter((t) => (f === "all" || t.g === f) && keys.every((w) => `${t.name} ${t.sub ?? ""}`.toLowerCase().includes(w)));
+    let shown = items.filter((t) => (f === "all" || t.g === f) && keys.every((w) => `${t.name} ${t.sub ?? ""}`.toLowerCase().includes(w)));
+    // Nessun nome uguale: si prova la ricerca del menu (italiano, sinonimi, errori di battitura).
+    if (raw && !shown.length) {
+      const found = searchTools(raw, 6).list.map((i) => i.href.split("/").pop());
+      shown = items.filter((t) => (f === "all" || t.g === f) && found.includes(t.href.split("/").pop()));
+    }
     const n = shown.length;
     const hint = raw ? `${n} ${n === 1 ? one : many}${mapped.length ? ` · understood: ${mapped.join(", ")}` : ""}` : "";
     return { shown, hint };

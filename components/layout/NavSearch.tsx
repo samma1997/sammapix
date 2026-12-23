@@ -6,6 +6,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { TOOLS } from "@/lib/tools-metadata";
+import { getFavoriteSlugs, getRecentSlugs } from "@/lib/dashboard/tool-history";
 
 export type Item = { name: string; desc: string; href: string; hay: string };
 
@@ -62,6 +63,25 @@ const SYNONYMS: Record<string, string> = {
   ingrandisci: "upscale",
 };
 
+// Frasi che dicono da sole lo strumento giusto: vanno in cima, nell'ordine scritto.
+const INTENTS: [RegExp, string[]][] = [
+  [/\b(rename|rinomin\w*)/, ["ai-rename", "batchname"]],
+  [/\b(audio|voice|video|speech|voce)\b.*\b(text|testo)\b|subtitle|sottotitol/, ["transcribe"]],
+  [/\b(enlarge|bigger|upscal\w*|ingrand\w*)/, ["upscale", "photo-enhance"]],
+  [/\b(blur|sfoca\w*|censor\w*|censur\w*|hide|nascond\w*)\b.*\b(face|faces|viso|visi|volto|volti|faccia|facce|plate|targa)\b/, ["blur-censor", "pixelate-image"]],
+  [/\b(duplicat\w*|double|doppi\w*|same photos?)\b/, ["twinhunt"]],
+  [/\bpdf\b.*\b(to|in|into|a)\b.*\b(jpg|jpeg|png|image|images|photo|foto|immagin\w*)\b/, ["pdf-to-image"]],
+  [/\b(jpg|jpeg|png|image|images|photo|photos|foto|immagin\w*)\b.*\b(to|in|into|a)\b.*\bpdf\b/, ["jpg-to-pdf"]],
+  [/\b(mirror|flip|specchi\w*|capovolg\w*)/, ["flip-image"]],
+  [/^(rotate|ruota)( (photo|image|foto|immagine))?$/, ["rotate-image"]],
+  [/\b(filters?|filtr[oi]|film look|lut)\b/, ["filmlab"]],
+  [/\b(website|web ?site|sito( web)?)\b/, ["optimize-images", "weblift"]],
+  [/\b(mute|muto|remove sound|no sound|senza audio|togli audio)\b/, ["mute-video"]],
+  [/\b(mp3)\b/, ["extract-audio"]],
+  [/^(make )?zip$/, ["zip-creator"]],
+  [/\b(raw|cr2|cr3|nef|arw|dng)\b/, ["raw-converter"]],
+];
+
 function lev(a: string, b: string) {
   if (Math.abs(a.length - b.length) > 2) return 9;
   const d = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)]);
@@ -79,7 +99,7 @@ const STOP = new Set(
   "a an the my me i to of in on and or for with from into want need how do can make get online free photo photos image images picture pictures pic pics file files foto immagine immagini una uno il lo la le gli di da per con come voglio gratis".split(" ")
 );
 
-export function searchTools(q: string, limit = 6): { list: Item[]; fixed?: string; understood: string[] } {
+export function searchTools(q: string, limit = 6, usual: string[] = []): { list: Item[]; fixed?: string; understood: string[] } {
   const query = q.toLowerCase().trim();
   if (!query) return { list: [], understood: [] };
   const boost: string[] = [];
@@ -101,6 +121,8 @@ export function searchTools(q: string, limit = 6): { list: Item[]; fixed?: strin
       if (best !== w) fixed = best;
       return best;
     });
+  const wanted = INTENTS.flatMap(([re, slugs]) => (re.test(query) ? slugs : []));
+  if (wanted.length) fixed = undefined;
   const score = (it: Item, w: string, weight: number) => {
     const id = it.href.split("/").pop() || "";
     if (id === w) return 5 * weight;
@@ -111,6 +133,11 @@ export function searchTools(q: string, limit = 6): { list: Item[]; fixed?: strin
     let s = 0;
     for (const w of words) s += score(it, w, 1);
     for (const w of boost) s += score(it, w, 2);
+    const id = it.href.split("/").pop() || "";
+    const rank = wanted.indexOf(id);
+    if (rank >= 0) s += 100 - rank;
+    // A parità di risultato passa davanti quello che usi di solito.
+    if (s > 0 && usual.includes(id)) s += 0.5;
     return { it, s };
   })
     .filter((x) => x.s > 0)
@@ -147,7 +174,21 @@ export default function NavSearch({ placeholder, variant = "nav", toHref }: { pl
   const inputRef = useRef<HTMLInputElement>(null);
   const boxRef = useRef<HTMLDivElement>(null);
 
-  const res = useMemo(() => (file ? { list: forFile(file.name), fixed: undefined } : searchTools(q)), [q, file]);
+  // Nella dashboard: prima di scrivere si vedono gli ultimi tool usati, poi i preferiti.
+  const [mine, setMine] = useState<string[]>([]);
+  useEffect(() => {
+    if (dash && open) setMine([...new Set([...getRecentSlugs().slice(0, 4), ...getFavoriteSlugs(), ...getRecentSlugs()])]);
+  }, [dash, open]);
+  const own = useMemo(
+    () => mine.map((s) => ITEMS.find((i) => i.href.split("/").pop() === s)).filter((i): i is Item => !!i).slice(0, 6),
+    [mine]
+  );
+  const empty = !q.trim() && !file;
+
+  const res = useMemo(
+    () => (file ? { list: forFile(file.name), fixed: undefined } : empty ? { list: own, fixed: undefined } : searchTools(q, 6, mine)),
+    [q, file, empty, own, mine]
+  );
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -256,13 +297,16 @@ export default function NavSearch({ placeholder, variant = "nav", toHref }: { pl
           {tt("Choose a file", "Scegli un file")}
         </button>
       )}
-      {open && (q || file) && (
+      {open && (!empty || own.length > 0) && (
         <div className={`absolute left-0 right-0 z-50 text-left ${hero ? "top-[134px] md:top-[80px]" : "top-[52px]"} overflow-hidden rounded-2xl bg-white shadow-[inset_0_0_0_2px_#0A0A0A,0_18px_40px_rgba(0,0,0,0.12)]`}>
           {file && (
             <p className="border-b border-hair px-4 py-3 text-sm text-grey">
               <span className="font-mono text-[11px] font-bold uppercase text-ink">{file.name.split(".").pop()}</span>{" "}
               · {file.size < 1048576 ? `${Math.max(1, Math.round(file.size / 1024))} KB` : `${(file.size / 1048576).toFixed(1)} MB`}. {tt("Pick a tool, then drop the file there: nothing has been sent anywhere.", "Scegli uno strumento e trascina lì il file: per ora non è stato inviato da nessuna parte.")}
             </p>
+          )}
+          {empty && (
+            <p className="m-0 border-b border-hair px-4 py-2.5 font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-grey">Your tools</p>
           )}
           {res.fixed && (
             <p className="border-b border-hair px-4 py-2.5 text-[13px] text-grey">

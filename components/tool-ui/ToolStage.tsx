@@ -12,6 +12,7 @@ import type { ToolKind } from "@/lib/tool-kind";
 import { takeHandoff } from "@/lib/dashboard/file-handoff";
 
 export type StageText = {
+  direct?: boolean; // il tool si usa senza partire da un file: niente passo 1
   steps: [string, string, string];
   noun: string; // ".rar file", "photos", "PDF"
   button: string; // "Choose a RAR file"
@@ -57,15 +58,17 @@ export default function ToolStage({ kind, text, children, slug }: { kind: ToolKi
   const [phase, setPhase] = useState<0 | 1 | 2>(0); // 0 vuoto · 1 file dato al tool · 2 scaricato
   const [run, setRun] = useState(0); // cambia per rimontare il tool ("Open another file")
   const [over, setOver] = useState(false);
-  const [input, setInput] = useState<{ accept: string; multiple: boolean }>({ accept: "", multiple: false });
+  const [input, setInput] = useState<{ accept: string; multiple: boolean }>({ accept: "", multiple: true });
+  const early = useRef<File[] | null>(null); // file scelto prima che il tool sia caricato
 
-  const [direct, setDirect] = useState(false); // tool senza file (generatori, testo): si mostra subito
+  const [direct, setDirect] = useState(!!text.direct); // tool senza file (generatori, testo): si mostra subito
 
   const hand = useCallback((files: FileList | File[]) => {
     const list = Array.from(files);
     if (!list.length) return;
     const el = toolRef.current?.querySelector<HTMLInputElement>('input[type="file"]');
-    if (!el) return;
+    if (!el) { early.current = list; return; }
+    early.current = null;
     const dt = new DataTransfer();
     (el.multiple ? list : list.slice(0, 1)).forEach((f) => dt.items.add(f));
     el.files = dt.files;
@@ -86,7 +89,7 @@ export default function ToolStage({ kind, text, children, slug }: { kind: ToolKi
       if (el) {
         setInput({ accept: el.accept, multiple: el.multiple });
         // File già scelto nella Home della dashboard: il tool parte subito con quello.
-        const ready = slug ? takeHandoff(slug) : null;
+        const ready = (slug ? takeHandoff(slug) : null) ?? early.current;
         if (ready) hand(ready);
         return true;
       }
