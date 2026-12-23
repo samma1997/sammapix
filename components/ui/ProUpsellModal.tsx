@@ -783,7 +783,7 @@ export default function ProUpsellModal({
 
           {/* Trust line */}
           <p className="text-center text-xs text-grey mt-3">
-            {isIt ? "Rimborso entro 30 giorni · Disdici quando vuoi" : "30-day money-back · Cancel anytime"}
+            {isIt ? "Rimborso entro 7 giorni · Disdici quando vuoi" : "7-day money-back · Cancel anytime"}
           </p>
         </Dialog.Content>
       </Dialog.Portal>

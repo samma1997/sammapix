@@ -178,7 +178,7 @@ export default function TryProPage() {
         <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
           {[
             { t: "7-day free trial", d: "On the monthly and on the yearly plan." },
-            { t: "Money-back guarantee", d: "On your first paid subscription, if Pro isn’t for you." },
+            { t: "7-day money-back", d: "On your first paid subscription, if Pro isn’t for you." },
             {
               t: "Just today?",
               d: `A Day Pass gives you Pro for 24 hours, ${usd(DAY_PASS_PRICE)}, paid once.`,

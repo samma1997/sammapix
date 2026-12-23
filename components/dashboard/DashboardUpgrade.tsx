@@ -291,7 +291,7 @@ export default function DashboardUpgrade({ userEmail }: DashboardUpgradeProps) {
           )}
 
           <p className="mt-3 text-center text-xs text-grey/70">
-            Cancel anytime &middot; 30-day money-back guarantee &middot; No charge during trial
+            Cancel anytime &middot; 7-day money-back guarantee &middot; No charge during trial
           </p>
         </div>
 
