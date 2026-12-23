@@ -363,18 +363,18 @@ export default function TranscribeClient() {
 
       {/* Auth gate */}
       {!isLoggedIn && (
-        <div className="border border-[#C7D2FE] bg-[#EEF2FF]/40 rounded-md p-4 flex items-start gap-3">
-          <Sparkles className="h-4 w-4 text-[#6366F1] mt-0.5 shrink-0" strokeWidth={1.5} />
+        <div className="border border-[#E5E5E0] bg-[#F6F6F1]/40 rounded-md p-4 flex items-start gap-3">
+          <Sparkles className="h-4 w-4 text-ink mt-0.5 shrink-0" strokeWidth={1.5} />
           <div className="flex-1 min-w-0">
-            <p className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5] mb-1">
+            <p className="text-sm font-medium text-ink mb-1">
               Sign in to use AI Transcription
             </p>
-            <p className="text-xs text-[#737373] mb-3">
+            <p className="text-xs text-grey mb-3">
               Free accounts get 10 minutes/day. No credit card required.
             </p>
             <button
               onClick={() => signIn(undefined, { callbackUrl: "/tools/transcribe" })}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-[#171717] text-white rounded-md hover:bg-[#262626] transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-ink text-white rounded-md hover:bg-ink/85 transition-colors"
             >
               Sign in- it&apos;s free
             </button>
@@ -384,8 +384,8 @@ export default function TranscribeClient() {
 
       {/* Minutes remaining indicator */}
       {isLoggedIn && minutesRemaining !== null && minutesLimit !== null && (
-        <div className="flex items-center gap-2 text-xs text-[#737373]">
-          <span className="inline-flex items-center gap-1 px-2 py-1 bg-[#F5F5F5] dark:bg-[#252525] border border-[#E5E5E5] dark:border-[#2A2A2A] rounded text-[#525252] dark:text-[#A3A3A3]">
+        <div className="flex items-center gap-2 text-xs text-grey">
+          <span className="inline-flex items-center gap-1 px-2 py-1 bg-paper border border-hair rounded text-grey">
             <Clock className="h-3 w-3" strokeWidth={1.5} />
             {minutesRemaining} min remaining {plan === "pro" ? "this month" : "today"}
           </span>
@@ -401,8 +401,8 @@ export default function TranscribeClient() {
           onClick={() => fileInputRef.current?.click()}
           className={`border rounded-lg p-10 text-center cursor-pointer transition-all ${
             isDragging
-              ? "border-[#6366F1] bg-[#EEF2FF]/20"
-              : "border-dashed border-[#D4D4D4] dark:border-[#3A3A3A] bg-[#FAFAFA] dark:bg-[#1E1E1E] hover:bg-[#F5F5F5] dark:hover:bg-[#252525] hover:border-[#A3A3A3]"
+              ? "border-ink bg-[#F6F6F1]/20"
+              : "border-dashed border-[#D4D4D4] bg-paper hover:bg-paper hover:border-ink"
           }`}
           role="button"
           tabIndex={0}
@@ -417,18 +417,18 @@ export default function TranscribeClient() {
             onChange={handleFileInput}
           />
           <div className="flex flex-col items-center gap-3">
-            <div className="h-12 w-12 rounded-lg border border-[#E5E5E5] dark:border-[#2A2A2A] bg-white dark:bg-[#252525] flex items-center justify-center">
-              <Mic className="h-6 w-6 text-[#A3A3A3]" strokeWidth={1.5} />
+            <div className="h-12 w-12 rounded-lg border border-hair bg-white flex items-center justify-center">
+              <Mic className="h-6 w-6 text-grey/70" strokeWidth={1.5} />
             </div>
             <div>
-              <p className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5]">
+              <p className="text-sm font-medium text-ink">
                 Drop a video or audio file here
               </p>
-              <p className="text-xs text-[#737373] mt-1">
+              <p className="text-xs text-grey mt-1">
                 MP4, WebM, MOV, MP3, WAV, M4A- up to 100 MB
               </p>
             </div>
-            <p className="text-xs text-[#A3A3A3]">
+            <p className="text-xs text-grey/70">
               or click to browse
             </p>
           </div>
@@ -440,20 +440,20 @@ export default function TranscribeClient() {
         <div className="space-y-4">
 
           {/* File info bar */}
-          <div className="flex items-center justify-between gap-2 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md p-3 bg-[#FAFAFA] dark:bg-[#1E1E1E]">
+          <div className="flex items-center justify-between gap-2 border border-hair rounded-md p-3 bg-paper">
             <div className="flex items-center gap-2 min-w-0">
-              <div className="h-8 w-8 rounded border border-[#E5E5E5] dark:border-[#2A2A2A] bg-white dark:bg-[#252525] flex items-center justify-center shrink-0">
+              <div className="h-8 w-8 rounded border border-hair bg-white flex items-center justify-center shrink-0">
                 {file.type.startsWith("audio/") ? (
-                  <Mic className="h-4 w-4 text-[#A3A3A3]" strokeWidth={1.5} />
+                  <Mic className="h-4 w-4 text-grey/70" strokeWidth={1.5} />
                 ) : (
-                  <Upload className="h-4 w-4 text-[#A3A3A3]" strokeWidth={1.5} />
+                  <Upload className="h-4 w-4 text-grey/70" strokeWidth={1.5} />
                 )}
               </div>
               <div className="min-w-0">
-                <p className="text-xs font-medium text-[#171717] dark:text-[#E5E5E5] truncate">
+                <p className="text-xs font-medium text-ink truncate">
                   {file.name}
                 </p>
-                <p className="text-[10px] text-[#A3A3A3]">
+                <p className="text-[10px] text-grey/70">
                   {formatFileSize(file.size)}
                 </p>
               </div>
@@ -461,7 +461,7 @@ export default function TranscribeClient() {
             <button
               onClick={clearFile}
               disabled={isProcessing}
-              className="p-1 text-[#A3A3A3] hover:text-[#525252] dark:hover:text-[#E5E5E5] transition-colors shrink-0 disabled:opacity-40 disabled:cursor-not-allowed"
+              className="p-1 text-grey/70 hover:text-grey transition-colors shrink-0 disabled:opacity-40 disabled:cursor-not-allowed"
               aria-label="Remove file"
             >
               <X className="h-4 w-4" strokeWidth={1.5} />
@@ -473,7 +473,7 @@ export default function TranscribeClient() {
             <button
               onClick={transcribe}
               disabled={!isLoggedIn}
-              className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-medium bg-[#171717] dark:bg-[#E5E5E5] text-white dark:text-[#171717] rounded-md hover:bg-[#262626] dark:hover:bg-[#D4D4D4] disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+              className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-medium bg-ink text-white rounded-md hover:bg-ink/85 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
             >
               <Sparkles className="h-4 w-4" strokeWidth={1.5} />
               Transcribe with AI
@@ -484,13 +484,13 @@ export default function TranscribeClient() {
           {isProcessing && (
             <div className="flex flex-col items-center gap-2 py-6">
               <div className="flex items-center gap-2">
-                <Loader2 className="h-4 w-4 animate-spin text-[#6366F1]" strokeWidth={1.5} />
-                <span className="text-sm text-[#525252] dark:text-[#A3A3A3]">
+                <Loader2 className="h-4 w-4 animate-spin text-ink" strokeWidth={1.5} />
+                <span className="text-sm text-grey">
                   {status === "uploading" ? "Extracting audio & uploading..." : "Transcribing with AI- this may take a minute..."}
                 </span>
               </div>
               {status === "uploading" && (
-                <p className="text-[10px] text-[#A3A3A3]">
+                <p className="text-[10px] text-grey/70">
                   Audio is extracted from your video locally before sending- this keeps uploads small and fast.
                 </p>
               )}
@@ -499,13 +499,13 @@ export default function TranscribeClient() {
 
           {/* Error state */}
           {status === "error" && error && (
-            <div className="flex items-start gap-2 p-3 border border-[#FCA5A5] bg-[#FEF2F2] dark:bg-[#2A1A1A] dark:border-[#7F1D1D] rounded-md">
+            <div className="flex items-start gap-2 p-3 border border-[#FCA5A5] bg-[#FEF2F2] rounded-md">
               <AlertCircle className="h-4 w-4 text-[#DC2626] mt-0.5 shrink-0" strokeWidth={1.5} />
               <div className="flex-1 min-w-0">
                 <p className="text-sm text-[#DC2626]">{error}</p>
                 <button
                   onClick={() => { setStatus("idle"); setError(null); }}
-                  className="inline-flex items-center gap-1 mt-2 text-xs text-[#6366F1] hover:underline"
+                  className="inline-flex items-center gap-1 mt-2 text-xs text-ink hover:underline"
                 >
                   <RotateCcw className="h-3 w-3" strokeWidth={1.5} />
                   Try again
@@ -521,11 +521,11 @@ export default function TranscribeClient() {
               {/* Meta bar- language + duration + action buttons */}
               <div className="flex items-center justify-between gap-2 flex-wrap">
                 <div className="flex items-center gap-2">
-                  <span className="inline-flex items-center gap-1 px-2 py-0.5 text-[11px] font-medium uppercase tracking-wide border border-[#E5E5E5] dark:border-[#2A2A2A] bg-[#F5F5F5] dark:bg-[#252525] text-[#525252] dark:text-[#A3A3A3] rounded">
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 text-[11px] font-medium uppercase tracking-wide border border-hair bg-paper text-grey rounded">
                     {getLanguageName(transcript.language)}
                   </span>
                   {transcript.durationSeconds > 0 && (
-                    <span className="inline-flex items-center gap-1 text-xs text-[#737373]">
+                    <span className="inline-flex items-center gap-1 text-xs text-grey">
                       <Clock className="h-3 w-3" strokeWidth={1.5} />
                       {formatSecondsHuman(transcript.durationSeconds)}
                     </span>
@@ -539,7 +539,7 @@ export default function TranscribeClient() {
                 <div className="flex items-center gap-2">
                   <button
                     onClick={copyText}
-                    className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md text-[#525252] dark:text-[#A3A3A3] bg-white dark:bg-[#1E1E1E] hover:border-[#A3A3A3] hover:text-[#171717] dark:hover:text-[#E5E5E5] transition-colors"
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs border border-hair rounded-md text-grey bg-white hover:border-ink hover:text-ink transition-colors"
                   >
                     {copiedText ? (
                       <CheckCircle2 className="h-3 w-3 text-[#16A34A]" strokeWidth={1.5} />
@@ -550,7 +550,7 @@ export default function TranscribeClient() {
                   </button>
                   <button
                     onClick={downloadTxt}
-                    className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md text-[#525252] dark:text-[#A3A3A3] bg-white dark:bg-[#1E1E1E] hover:border-[#A3A3A3] hover:text-[#171717] dark:hover:text-[#E5E5E5] transition-colors"
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs border border-hair rounded-md text-grey bg-white hover:border-ink hover:text-ink transition-colors"
                   >
                     <Download className="h-3 w-3" strokeWidth={1.5} />
                     .txt
@@ -558,7 +558,7 @@ export default function TranscribeClient() {
                   {transcript.segments.length > 0 && (
                     <button
                       onClick={downloadSRT}
-                      className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md text-[#525252] dark:text-[#A3A3A3] bg-white dark:bg-[#1E1E1E] hover:border-[#A3A3A3] hover:text-[#171717] dark:hover:text-[#E5E5E5] transition-colors"
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs border border-hair rounded-md text-grey bg-white hover:border-ink hover:text-ink transition-colors"
                     >
                       <Download className="h-3 w-3" strokeWidth={1.5} />
                       .srt
@@ -569,18 +569,18 @@ export default function TranscribeClient() {
 
               {/* Full transcript textarea (editable) */}
               <div className="space-y-1.5">
-                <label className="block text-[10px] font-medium text-[#737373] uppercase tracking-wide">
+                <label className="block text-[10px] font-medium text-grey uppercase tracking-wide">
                   Full transcript- edit freely
                 </label>
                 <textarea
                   value={editedText}
                   onChange={(e) => setEditedText(e.target.value)}
                   rows={10}
-                  className="w-full text-sm text-[#171717] dark:text-[#E5E5E5] bg-[#FAFAFA] dark:bg-[#1E1E1E] border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md px-3 py-2.5 resize-y focus:outline-none focus:border-[#6366F1] transition-colors leading-relaxed"
+                  className="w-full text-sm text-ink bg-paper border border-hair rounded-md px-3 py-2.5 resize-y focus:outline-none focus:border-ink transition-colors leading-relaxed"
                   aria-label="Transcript text- editable"
                   spellCheck
                 />
-                <p className="text-[10px] text-[#A3A3A3] text-right">
+                <p className="text-[10px] text-grey/70 text-right">
                   {editedText.length} characters &middot; {editedText.trim().split(/\s+/).filter(Boolean).length} words
                 </p>
               </div>
@@ -588,10 +588,10 @@ export default function TranscribeClient() {
               {/* Segments with timestamps */}
               {transcript.segments.length > 0 && (
                 <div className="space-y-1.5">
-                  <p className="text-[10px] font-medium text-[#737373] uppercase tracking-wide">
+                  <p className="text-[10px] font-medium text-grey uppercase tracking-wide">
                     Segments with timestamps
                   </p>
-                  <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md overflow-hidden bg-white dark:bg-[#1E1E1E] max-h-72 overflow-y-auto">
+                  <div className="border border-hair rounded-md overflow-hidden bg-white max-h-72 overflow-y-auto">
                     {transcript.segments.map((seg, i) => {
                       const startMin = Math.floor(seg.start / 60);
                       const startSec = Math.floor(seg.start % 60);
@@ -605,14 +605,14 @@ export default function TranscribeClient() {
                           key={i}
                           className={`flex gap-3 px-3 py-2 text-xs ${
                             i < transcript.segments.length - 1
-                              ? "border-b border-[#E5E5E5] dark:border-[#2A2A2A]"
+                              ? "border-b border-hair"
                               : ""
                           }`}
                         >
-                          <span className="shrink-0 font-mono text-[#A3A3A3] text-[10px] pt-0.5 w-20">
+                          <span className="shrink-0 font-mono text-grey/70 text-[10px] pt-0.5 w-20">
                             {startLabel} → {endLabel}
                           </span>
-                          <span className="text-[#525252] dark:text-[#A3A3A3] leading-relaxed">
+                          <span className="text-grey leading-relaxed">
                             {seg.text}
                           </span>
                         </div>
@@ -627,14 +627,14 @@ export default function TranscribeClient() {
                 <button
                   onClick={transcribe}
                   disabled={isProcessing}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md text-[#525252] dark:text-[#A3A3A3] bg-white dark:bg-[#1E1E1E] hover:border-[#A3A3A3] hover:text-[#171717] dark:hover:text-[#E5E5E5] transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs border border-hair rounded-md text-grey bg-white hover:border-ink hover:text-ink transition-colors"
                 >
                   <Sparkles className="h-3 w-3" strokeWidth={1.5} />
                   Transcribe again
                 </button>
                 <button
                   onClick={clearFile}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md text-[#525252] dark:text-[#A3A3A3] bg-white dark:bg-[#1E1E1E] hover:border-[#A3A3A3] hover:text-[#171717] dark:hover:text-[#E5E5E5] transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs border border-hair rounded-md text-grey bg-white hover:border-ink hover:text-ink transition-colors"
                 >
                   <FileText className="h-3 w-3" strokeWidth={1.5} />
                   New file
@@ -647,9 +647,9 @@ export default function TranscribeClient() {
 
       {/* Limit info */}
       {isLoggedIn && (
-        <p className="text-xs text-[#A3A3A3] text-center">
+        <p className="text-xs text-grey/70 text-center">
           Free: 10 min/day &middot;{" "}
-          <a href="/dashboard/upgrade" className="text-[#6366F1] hover:underline">
+          <a href="/dashboard/upgrade" className="text-ink hover:underline">
             Pro
           </a>{" "}
           unlocks 60 min/month &middot; 1 credit per extra minute
@@ -657,7 +657,7 @@ export default function TranscribeClient() {
       )}
 
       {/* Privacy note */}
-      <p className="text-xs text-[#A3A3A3] text-center">
+      <p className="text-xs text-grey/70 text-center">
         Your file is sent to Google Gemini for transcription and immediately discarded- never stored.
       </p>
     </div>

@@ -116,7 +116,7 @@ export default function JsonFormatterHeroDemo() {
 
   return (
     <div
-      className="rounded-xl border border-[#E5E5E5] dark:border-[#2A2A2A] overflow-hidden shadow-sm"
+      className="rounded-xl border border-hair overflow-hidden shadow-sm"
       style={{ background: "#1E2127" }}
     >
       {/* Window chrome header */}
@@ -168,7 +168,7 @@ export default function JsonFormatterHeroDemo() {
           {!isShowingFormatted && (
             <span
               className="inline-block w-[1ch] -mb-px align-text-bottom border-r-2 animate-pulse ml-0.5"
-              style={{ borderColor: "#6366F1" }}
+              style={{ borderColor: "#0A0A0A" }}
             />
           )}
         </div>
@@ -210,7 +210,7 @@ export default function JsonFormatterHeroDemo() {
       {/* Status bar */}
       <div
         className="flex items-center justify-between px-4 py-1.5 border-t text-[10px]"
-        style={{ background: "#6366F1", borderColor: "#6366F1" }}
+        style={{ background: "#0A0A0A", borderColor: "#0A0A0A" }}
       >
         <span style={{ color: "#C7D0FF" }}>JSON</span>
         <span style={{ color: "#C7D0FF" }}>

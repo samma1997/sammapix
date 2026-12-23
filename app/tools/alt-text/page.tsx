@@ -57,21 +57,21 @@ export const metadata: Metadata = {
 
 const features = [
   {
-    icon: <Sparkles className="h-5 w-5 text-[#6366F1]" strokeWidth={1.5} />,
+    icon: <Sparkles className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "Powered by Google Gemini",
     description:
       "SammaPix sends a thumbnail of your image to Google Gemini Flash which returns a concise, descriptive alt text optimized for both accessibility and SEO.",
     highlight: true,
   },
   {
-    icon: <Eye className="h-5 w-5 text-gray-700 dark:text-[#A3A3A3]" strokeWidth={1.5} />,
+    icon: <Eye className="h-5 w-5 text-gray-700" strokeWidth={1.5} />,
     title: "WCAG 2.1 compliant",
     description:
       "Generated alt texts follow web accessibility guidelines- descriptive, meaningful, and appropriate length (50-125 characters) for screen readers.",
     highlight: false,
   },
   {
-    icon: <Globe className="h-5 w-5 text-gray-700 dark:text-[#A3A3A3]" strokeWidth={1.5} />,
+    icon: <Globe className="h-5 w-5 text-gray-700" strokeWidth={1.5} />,
     title: "SEO-optimized output",
     description:
       "Alt text doubles as image SEO signal. Get descriptions that help your images rank in Google Image Search while serving accessibility requirements.",
@@ -102,7 +102,7 @@ export default function AltTextPage() {
       {/* Features */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
         <div className="max-w-[760px]">
-          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
+          <h2 className="font-display m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             How AI alt text generation works
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -111,20 +111,20 @@ export default function AltTextPage() {
                 key={f.title}
                 className={`p-5 border  ${
                   f.highlight
-                    ? "border-[#C7D2FE] bg-[#EEF2FF]/30"
+                    ? "border-[#E5E5E0] bg-[#F6F6F1]/30"
                     : "border-hair bg-white"
                 }`}
               >
                 <div
                   className={`h-9 w-9  border flex items-center justify-center mb-4 ${
                     f.highlight
-                      ? "border-[#C7D2FE] bg-white"
+                      ? "border-[#E5E5E0] bg-white"
                       : "border-hair bg-paper"
                   }`}
                 >
                   {f.icon}
                 </div>
-                <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
+                <h3 className="font-display m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
                   {f.title}
                 </h3>
                 <p className="text-[15px] md:text-base text-grey leading-[1.65]">{f.description}</p>
@@ -137,13 +137,13 @@ export default function AltTextPage() {
       {/* SEO content */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
         <div className="max-w-[760px]">
-          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
+          <h2 className="font-display m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             What is alt text and why does it matter?
           </h2>
           <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-6">
             Alt text (alternative text) is an HTML attribute added to image tags that describes the image for screen readers used by visually impaired users. It is also a key SEO signal - Google uses alt text to understand the content and context of images on your page.
           </p>
-          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
+          <h2 className="font-display m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             What makes good alt text?
           </h2>
           <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-4">
@@ -164,7 +164,7 @@ export default function AltTextPage() {
             </div>
             <div className="flex items-start gap-3">
               <span className="text-xs text-ink font-mono w-20 shrink-0 mt-0.5">AI output:</span>
-              <code className="text-xs bg-white border border-[#C7D2FE] px-2 py-1 font-mono text-ink">
+              <code className="text-xs bg-white border border-[#E5E5E0] px-2 py-1 font-mono text-ink">
                 Golden retriever puppy playing with a red ball on green grass in bright sunlight
               </code>
             </div>

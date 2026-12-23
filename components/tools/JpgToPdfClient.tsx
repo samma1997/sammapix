@@ -325,14 +325,14 @@ export default function JpgToPdfClient() {
     <div className="max-w-3xl mx-auto px-4 sm:px-6 pt-6 pb-16">
       {/* Build error banner */}
       {buildError && (
-        <div className="mb-4 flex items-start justify-between gap-3 px-4 py-3 border border-[#FECACA] bg-[#FEF2F2] dark:bg-[#1C0000] dark:border-[#991B1B] rounded-md">
+        <div className="mb-4 flex items-start justify-between gap-3 px-4 py-3 border border-[#FECACA] bg-[#FEF2F2] rounded-md">
           <div className="flex items-start gap-2">
             <AlertCircle className="h-4 w-4 text-[#DC2626] shrink-0 mt-0.5" strokeWidth={1.5} />
             <div>
-              <p className="text-xs font-medium text-[#991B1B] dark:text-[#FCA5A5] mb-0.5">
+              <p className="text-xs font-medium text-[#991B1B] mb-0.5">
                 PDF creation failed
               </p>
-              <p className="text-xs text-[#B91C1C] dark:text-[#F87171]">{buildError}</p>
+              <p className="text-xs text-[#B91C1C]">{buildError}</p>
             </div>
           </div>
           <button
@@ -356,8 +356,8 @@ export default function JpgToPdfClient() {
             className={[
               "border-2 border-dashed rounded-lg p-8 sm:p-12 text-center cursor-pointer transition-colors",
               isDragOver
-                ? "border-[#6366F1] bg-[#6366F1]/5"
-                : "border-[#D4D4D4] dark:border-[#444] bg-[#FAFAFA] dark:bg-[#1E1E1E] hover:border-[#A3A3A3] hover:bg-[#F5F5F5] dark:hover:bg-[#252525]",
+                ? "border-ink bg-lime/50"
+                : "border-[#D4D4D4] bg-paper hover:border-ink hover:bg-paper",
             ].join(" ")}
             onClick={() => fileInputRef.current?.click()}
             onKeyDown={(e) => {
@@ -382,30 +382,30 @@ export default function JpgToPdfClient() {
               onChange={handleFileInput}
             />
             <div className="flex flex-col items-center gap-3">
-              <div className="h-12 w-12 rounded-lg border border-[#E5E5E5] dark:border-[#333] bg-white dark:bg-[#252525] flex items-center justify-center">
+              <div className="h-12 w-12 rounded-lg border border-hair bg-white flex items-center justify-center">
                 <FileText
                   className={[
                     "h-6 w-6 transition-colors",
-                    isDragOver ? "text-[#6366F1]" : "text-[#737373]",
+                    isDragOver ? "text-ink" : "text-grey",
                   ].join(" ")}
                   strokeWidth={1.5}
                 />
               </div>
               <div>
-                <p className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5] mb-1">
+                <p className="text-sm font-medium text-ink mb-1">
                   {hasImages ? "Add more images" : "Drop images or click to browse"}
                 </p>
-                <p className="text-xs text-[#737373]">
+                <p className="text-xs text-grey">
                   JPG, PNG, WebP, GIF &mdash; drag to reorder after upload
                 </p>
               </div>
-              <p className="text-xs text-[#A3A3A3]">
+              <p className="text-xs text-grey/70">
                 100% in your browser &mdash; your images never leave your device
               </p>
               {!isPro && (
                 <p className="text-[11px] text-[#C4C4C4]">
                   Free: up to {MAX_IMAGES_FREE} images &middot;{" "}
-                  <Link href="/dashboard/upgrade" className="underline hover:text-[#737373]">
+                  <Link href="/dashboard/upgrade" className="underline hover:text-grey">
                     Pro: {MAX_IMAGES_PRO} images
                   </Link>
                 </p>
@@ -415,14 +415,14 @@ export default function JpgToPdfClient() {
 
           {/* Pro banner */}
           {showProBanner && (
-            <div className="mt-4 flex items-start justify-between gap-3 px-4 py-3 border border-[#FDE68A] bg-[#FFFBEB] dark:bg-[#1C1700] dark:border-[#854D0E] rounded-md">
+            <div className="mt-4 flex items-start justify-between gap-3 px-4 py-3 border border-[#FDE68A] bg-[#FFFBEB] rounded-md">
               <div className="flex items-start gap-2">
                 <AlertCircle className="h-4 w-4 text-[#D97706] shrink-0 mt-0.5" strokeWidth={1.5} />
                 <div>
-                  <p className="text-xs font-medium text-[#92400E] dark:text-[#FCD34D] mb-0.5">
+                  <p className="text-xs font-medium text-[#92400E] mb-0.5">
                     Free plan limit reached &mdash; {MAX_IMAGES_FREE} images max
                   </p>
-                  <p className="text-xs text-[#B45309] dark:text-[#D97706]">
+                  <p className="text-xs text-[#B45309]">
                     Upgrade to Pro for up to {MAX_IMAGES_PRO} images per PDF.{" "}
                     <Link href="/dashboard/upgrade" className="underline font-medium hover:text-[#92400E]">
                       See Pro plans
@@ -443,12 +443,12 @@ export default function JpgToPdfClient() {
           {hasImages && uiState === "idle" && (
             <div className="mt-6 space-y-4">
               <div className="flex items-center justify-between">
-                <p className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5]">
+                <p className="text-sm font-medium text-ink">
                   {images.length} image{images.length !== 1 ? "s" : ""} &mdash; drag to reorder
                 </p>
                 <button
                   onClick={() => fileInputRef.current?.click()}
-                  className="inline-flex items-center gap-1 text-xs text-[#6366F1] hover:text-[#4F46E5] font-medium"
+                  className="inline-flex items-center gap-1 text-xs text-ink hover:text-ink font-medium"
                 >
                   <Plus className="h-3 w-3" strokeWidth={2} />
                   Add more
@@ -464,24 +464,24 @@ export default function JpgToPdfClient() {
                     onDragEnter={() => handleDragEnter(index)}
                     onDragEnd={handleDragEnd}
                     onDragOver={(e) => e.preventDefault()}
-                    className="flex items-center gap-3 px-3 py-2 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md bg-white dark:bg-[#1E1E1E] cursor-grab active:cursor-grabbing hover:border-[#A3A3A3] transition-colors"
+                    className="flex items-center gap-3 px-3 py-2 border border-hair rounded-md bg-white cursor-grab active:cursor-grabbing hover:border-ink transition-colors"
                   >
                     <GripVertical className="h-4 w-4 text-[#D4D4D4] shrink-0" strokeWidth={1.5} />
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={img.objectUrl}
                       alt={`Page ${index + 1}`}
-                      className="w-8 h-10 object-cover rounded border border-[#E5E5E5] dark:border-[#333] shrink-0"
+                      className="w-8 h-10 object-cover rounded border border-hair shrink-0"
                     />
                     <div className="flex-1 min-w-0">
-                      <p className="text-xs font-medium text-[#171717] dark:text-[#E5E5E5] truncate">
+                      <p className="text-xs font-medium text-ink truncate">
                         {img.file.name}
                       </p>
-                      <p className="text-[11px] text-[#A3A3A3]">
+                      <p className="text-[11px] text-grey/70">
                         {img.width}&times;{img.height} &middot; {formatBytes(img.file.size)}
                       </p>
                     </div>
-                    <span className="text-[11px] text-[#A3A3A3] font-medium tabular-nums shrink-0">
+                    <span className="text-[11px] text-grey/70 font-medium tabular-nums shrink-0">
                       #{index + 1}
                     </span>
                     <button
@@ -499,10 +499,10 @@ export default function JpgToPdfClient() {
               </div>
 
               {/* Settings */}
-              <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg p-5 bg-white dark:bg-[#1E1E1E] space-y-5">
+              <div className="border border-hair rounded-lg p-5 bg-white space-y-5">
                 {/* Page size */}
                 <div>
-                  <p className="text-xs font-medium text-[#525252] dark:text-[#A3A3A3] mb-2">
+                  <p className="text-xs font-medium text-grey mb-2">
                     Page size
                   </p>
                   <div className="flex gap-2">
@@ -519,8 +519,8 @@ export default function JpgToPdfClient() {
                         className={[
                           "px-4 py-2 text-sm font-medium rounded-md border transition-colors",
                           pageSize === opt.value
-                            ? "border-[#171717] dark:border-white bg-[#171717] dark:bg-white text-white dark:text-[#171717]"
-                            : "border-[#E5E5E5] dark:border-[#333] bg-white dark:bg-[#252525] text-[#525252] dark:text-[#A3A3A3] hover:border-[#A3A3A3]",
+                            ? "border-ink bg-ink text-white"
+                            : "border-hair bg-white text-grey hover:border-ink",
                         ].join(" ")}
                       >
                         {opt.label}
@@ -532,7 +532,7 @@ export default function JpgToPdfClient() {
                 {/* Orientation (only for A4/Letter) */}
                 {pageSize !== "fit" && (
                   <div>
-                    <p className="text-xs font-medium text-[#525252] dark:text-[#A3A3A3] mb-2">
+                    <p className="text-xs font-medium text-grey mb-2">
                       Orientation
                     </p>
                     <div className="flex gap-2">
@@ -549,15 +549,15 @@ export default function JpgToPdfClient() {
                           className={[
                             "px-4 py-2 text-sm font-medium rounded-md border transition-colors",
                             orientation === opt.value
-                              ? "border-[#171717] dark:border-white bg-[#171717] dark:bg-white text-white dark:text-[#171717]"
-                              : "border-[#E5E5E5] dark:border-[#333] bg-white dark:bg-[#252525] text-[#525252] dark:text-[#A3A3A3] hover:border-[#A3A3A3]",
+                              ? "border-ink bg-ink text-white"
+                              : "border-hair bg-white text-grey hover:border-ink",
                           ].join(" ")}
                         >
                           {opt.label}
                         </button>
                       ))}
                     </div>
-                    <p className="text-[11px] text-[#A3A3A3] mt-1.5">
+                    <p className="text-[11px] text-grey/70 mt-1.5">
                       Auto rotates each page to best fit the image
                     </p>
                   </div>
@@ -567,7 +567,7 @@ export default function JpgToPdfClient() {
               {/* Build button */}
               <button
                 onClick={buildPdf}
-                className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-semibold bg-[#171717] dark:bg-white text-white dark:text-[#171717] rounded-md hover:bg-[#262626] dark:hover:bg-[#E5E5E5] transition-colors shadow-sm"
+                className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-semibold bg-ink text-white rounded-md hover:bg-ink/85 transition-colors shadow-sm"
               >
                 <FileText className="h-4 w-4" strokeWidth={1.5} />
                 Create PDF ({images.length} page{images.length !== 1 ? "s" : ""}) &rarr;
@@ -577,22 +577,22 @@ export default function JpgToPdfClient() {
 
           {/* Building progress */}
           {uiState === "building" && (
-            <div className="mt-6 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg p-8 bg-white dark:bg-[#191919]">
+            <div className="mt-6 border border-hair rounded-lg p-8 bg-white">
               <div className="mb-4">
                 <div className="flex justify-between items-center mb-2">
-                  <span className="text-xs font-medium text-[#525252] dark:text-[#A3A3A3]">
+                  <span className="text-xs font-medium text-grey">
                     Building PDF
                   </span>
-                  <span className="text-xs text-[#A3A3A3] tabular-nums">{progress}%</span>
+                  <span className="text-xs text-grey/70 tabular-nums">{progress}%</span>
                 </div>
-                <div className="w-full h-1.5 bg-[#F5F5F5] dark:bg-[#333] rounded-full overflow-hidden">
+                <div className="w-full h-1.5 bg-paper rounded-full overflow-hidden">
                   <div
-                    className="h-full bg-[#171717] dark:bg-white rounded-full transition-all duration-300"
+                    className="h-full bg-ink rounded-full transition-all duration-300"
                     style={{ width: `${progress}%` }}
                   />
                 </div>
               </div>
-              <p className="text-xs text-[#737373]">
+              <p className="text-xs text-grey">
                 Embedding {images.length} images into PDF...
               </p>
             </div>
@@ -603,12 +603,12 @@ export default function JpgToPdfClient() {
       {/* ── Done ── */}
       {uiState === "done" && resultBlob && (
         <div className="space-y-4">
-          <div className="border border-[#BBF7D0] dark:border-[#166534] bg-[#F0FDF4] dark:bg-[#052E16] rounded-lg p-8 text-center">
+          <div className="border border-[#BBF7D0] bg-[#F0FDF4] rounded-lg p-8 text-center">
             <CheckCircle2 className="h-10 w-10 text-[#16A34A] mx-auto mb-3" strokeWidth={1.5} />
-            <p className="text-sm font-semibold text-[#166534] dark:text-[#4ADE80] mb-1">
+            <p className="text-sm font-semibold text-[#166534] mb-1">
               PDF created successfully
             </p>
-            <p className="text-xs text-[#15803D] dark:text-[#86EFAC]">
+            <p className="text-xs text-[#15803D]">
               {images.length} page{images.length !== 1 ? "s" : ""} &middot; {formatBytes(resultSize)}
             </p>
           </div>
@@ -616,14 +616,14 @@ export default function JpgToPdfClient() {
           <div className="flex flex-col sm:flex-row gap-2">
             <button
               onClick={handleDownload}
-              className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-medium bg-[#171717] dark:bg-white text-white dark:text-[#171717] rounded-md hover:bg-[#262626] dark:hover:bg-[#E5E5E5] transition-colors"
+              className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-medium bg-ink text-white rounded-md hover:bg-ink/85 transition-colors"
             >
               <Download className="h-4 w-4" strokeWidth={1.5} />
               Download PDF
             </button>
             <button
               onClick={handleReset}
-              className="sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-medium border border-[#E5E5E5] dark:border-[#333] rounded-md text-[#525252] dark:text-[#A3A3A3] hover:border-[#A3A3A3] bg-white dark:bg-[#1E1E1E] transition-colors"
+              className="sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-medium border border-hair rounded-md text-grey hover:border-ink bg-white transition-colors"
             >
               <RotateCcw className="h-4 w-4" strokeWidth={1.5} />
               New batch

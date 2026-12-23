@@ -86,16 +86,16 @@ export default function UpscaleHeroDemo() {
               className={cn(
                 "inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium rounded-md border transition-all duration-300",
                 active
-                  ? "border-[#8B5CF6] bg-[#8B5CF6]/[0.08] text-[#8B5CF6] shadow-sm"
-                  : "border-[#E5E5E5] dark:border-[#333] bg-white dark:bg-[#252525] text-[#525252] dark:text-[#A3A3A3] hover:bg-[#F5F5F5] dark:hover:bg-[#2A2A2A]"
+                  ? "border-[#0A0A0A] bg-lime/50 text-ink shadow-sm"
+                  : "border-hair bg-white text-grey hover:bg-paper"
               )}
             >
               <span
                 className={cn(
                   "h-4 min-w-[1.25rem] px-1 rounded text-[10px] font-bold flex items-center justify-center",
                   active
-                    ? "bg-[#8B5CF6] text-white"
-                    : "bg-[#F5F5F5] dark:bg-[#1E1E1E] text-[#525252] dark:text-[#A3A3A3]"
+                    ? "bg-ink text-white"
+                    : "bg-paper text-grey"
                 )}
               >
                 {s.badge}

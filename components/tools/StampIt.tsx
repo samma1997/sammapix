@@ -278,8 +278,8 @@ interface SliderProps {
 const StampSlider = ({ min, max, value, onChange, label, unit = "" }: SliderProps) => (
   <div>
     <div className="flex items-center justify-between mb-1.5">
-      <label className="text-xs text-[#525252] dark:text-[#A3A3A3]">{label}</label>
-      <span className="text-xs font-medium text-[#171717] dark:text-[#E5E5E5]">{value}{unit}</span>
+      <label className="text-xs text-grey">{label}</label>
+      <span className="text-xs font-medium text-ink">{value}{unit}</span>
     </div>
     <input
       type="range"
@@ -287,7 +287,7 @@ const StampSlider = ({ min, max, value, onChange, label, unit = "" }: SliderProp
       max={max}
       value={value}
       onChange={(e) => onChange(Number(e.target.value))}
-      className="w-full h-1.5 bg-[#E5E5E5] dark:bg-[#333] rounded-full appearance-none cursor-pointer accent-[#171717]"
+      className="w-full h-1.5 bg-[#E5E5E5] rounded-full appearance-none cursor-pointer accent-[#171717]"
     />
   </div>
 );
@@ -538,13 +538,13 @@ export default function StampIt() {
 
       {/* Pro badge banner */}
       {!isPro && entries.length >= MAX_FILES_FREE && (
-        <div className="mb-4 flex items-center justify-between gap-4 px-4 py-3 bg-[#FAFAFA] dark:bg-[#1E1E1E] border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md">
-          <p className="text-sm text-[#525252] dark:text-[#A3A3A3]">
+        <div className="mb-4 flex items-center justify-between gap-4 px-4 py-3 bg-paper border border-hair rounded-md">
+          <p className="text-sm text-grey">
             Free plan: up to {MAX_FILES_FREE} images. Upgrade to Pro for {MAX_FILES_PRO}.
           </p>
           <Link
             href="/dashboard/upgrade"
-            className="shrink-0 text-xs font-medium bg-[#171717] dark:bg-white text-white dark:text-[#171717] px-3 py-1.5 rounded-md hover:bg-[#262626] dark:hover:bg-[#E5E5E5] transition-colors"
+            className="shrink-0 text-xs font-medium bg-ink text-white px-3 py-1.5 rounded-md hover:bg-ink/85 transition-colors"
           >
             Get Pro
           </Link>
@@ -562,20 +562,20 @@ export default function StampIt() {
             "flex flex-col items-center justify-center gap-4 py-16 px-8",
             "border-[1.5px] border-dashed rounded-lg cursor-pointer transition-all duration-150",
             isDragging
-              ? "border-[#6366F1] bg-[#EEF2FF] dark:bg-[#1e1e3f]"
-              : "border-[#D4D4D4] dark:border-[#444] bg-[#FAFAFA] dark:bg-[#1E1E1E] hover:border-[#A3A3A3] hover:bg-[#F5F5F5] dark:hover:bg-[#252525]",
+              ? "border-ink bg-[#F6F6F1]"
+              : "border-[#D4D4D4] bg-paper hover:border-ink hover:bg-paper",
           ].join(" ")}
         >
-          <div className="h-10 w-10 rounded-md border border-[#E5E5E5] dark:border-[#333] bg-white dark:bg-[#252525] flex items-center justify-center">
-            <Upload className="h-5 w-5 text-[#A3A3A3]" strokeWidth={1.5} />
+          <div className="h-10 w-10 rounded-md border border-hair bg-white flex items-center justify-center">
+            <Upload className="h-5 w-5 text-grey/70" strokeWidth={1.5} />
           </div>
           <div className="text-center">
-            <p className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5]">Drop images here</p>
-            <p className="text-xs text-[#A3A3A3] mt-1">
+            <p className="text-sm font-medium text-ink">Drop images here</p>
+            <p className="text-xs text-grey/70 mt-1">
               JPG, PNG, WebP- up to {maxFiles} images
               {!isPro && (
-                <span className="ml-1.5 inline-flex items-center gap-1 text-[10px] font-medium bg-[#F5F5F5] border border-[#E5E5E5] text-[#525252] px-1.5 py-0.5 rounded">
-                  Free: {MAX_FILES_FREE} &bull; <Link href="/dashboard/upgrade" className="text-[#6366F1] hover:underline" onClick={(e) => e.stopPropagation()}>Pro: {MAX_FILES_PRO}</Link>
+                <span className="ml-1.5 inline-flex items-center gap-1 text-[10px] font-medium bg-paper border border-hair text-grey px-1.5 py-0.5 rounded">
+                  Free: {MAX_FILES_FREE} &bull; <Link href="/dashboard/upgrade" className="text-ink hover:underline" onClick={(e) => e.stopPropagation()}>Pro: {MAX_FILES_PRO}</Link>
                 </span>
               )}
             </p>
@@ -596,7 +596,7 @@ export default function StampIt() {
         <>
           {/* Files summary bar */}
           <div className="flex items-center justify-between mb-4">
-            <span className="text-sm text-[#525252] dark:text-[#A3A3A3]">
+            <span className="text-sm text-grey">
               {entries.length} image{entries.length !== 1 ? "s" : ""} selected
               {uiState === "processing" && `- processing ${processedCount}/${entries.length}`}
               {uiState === "done" && `- ${doneCount} watermarked`}
@@ -605,14 +605,14 @@ export default function StampIt() {
               {uiState === "config" && (
                 <button
                   onClick={() => mainInputRef.current?.click()}
-                  className="text-xs text-[#525252] dark:text-[#A3A3A3] border border-[#E5E5E5] dark:border-[#333] px-3 py-1.5 rounded-md hover:border-[#A3A3A3] hover:bg-[#F5F5F5] dark:hover:bg-[#252525] transition-colors"
+                  className="text-xs text-grey border border-hair px-3 py-1.5 rounded-md hover:border-ink hover:bg-paper transition-colors"
                 >
                   + Add more
                 </button>
               )}
               <button
                 onClick={handleReset}
-                className="inline-flex items-center gap-1.5 text-xs text-[#525252] dark:text-[#A3A3A3] border border-[#E5E5E5] dark:border-[#333] px-3 py-1.5 rounded-md hover:border-[#A3A3A3] hover:bg-[#F5F5F5] dark:hover:bg-[#252525] transition-colors"
+                className="inline-flex items-center gap-1.5 text-xs text-grey border border-hair px-3 py-1.5 rounded-md hover:border-ink hover:bg-paper transition-colors"
               >
                 <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.5} />
                 Reset
@@ -630,19 +630,19 @@ export default function StampIt() {
 
           {/* Options panel */}
           {uiState === "config" && (
-            <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg bg-white dark:bg-[#191919] mb-6 overflow-hidden">
+            <div className="border border-hair rounded-lg bg-white mb-6 overflow-hidden">
 
               {/* Watermark type toggle */}
-              <div className="px-5 py-4 border-b border-[#E5E5E5] dark:border-[#2A2A2A]">
-                <p className="text-xs font-medium text-[#A3A3A3] uppercase tracking-wider mb-3">Watermark type</p>
-                <div className="inline-flex bg-[#F5F5F5] dark:bg-[#252525] border border-[#E5E5E5] dark:border-[#333] rounded-md p-0.5">
+              <div className="px-5 py-4 border-b border-hair">
+                <p className="text-xs font-medium text-grey/70 uppercase tracking-wider mb-3">Watermark type</p>
+                <div className="inline-flex bg-paper border border-hair rounded-md p-0.5">
                   <button
                     onClick={() => setWmType("text")}
                     className={[
                       "flex items-center gap-1.5 px-3 py-1.5 text-sm rounded transition-colors",
                       wmType === "text"
-                        ? "bg-white dark:bg-[#191919] text-[#171717] dark:text-[#E5E5E5] border border-[#E5E5E5] dark:border-[#333] shadow-sm"
-                        : "text-[#737373] hover:text-[#525252] dark:hover:text-[#A3A3A3]",
+                        ? "bg-white text-ink border border-hair shadow-sm"
+                        : "text-grey hover:text-grey",
                     ].join(" ")}
                   >
                     <Type className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -653,8 +653,8 @@ export default function StampIt() {
                     className={[
                       "flex items-center gap-1.5 px-3 py-1.5 text-sm rounded transition-colors",
                       wmType === "image"
-                        ? "bg-white dark:bg-[#191919] text-[#171717] dark:text-[#E5E5E5] border border-[#E5E5E5] dark:border-[#333] shadow-sm"
-                        : "text-[#737373] hover:text-[#525252] dark:hover:text-[#A3A3A3]",
+                        ? "bg-white text-ink border border-hair shadow-sm"
+                        : "text-grey hover:text-grey",
                     ].join(" ")}
                   >
                     <ImageIcon className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -665,18 +665,18 @@ export default function StampIt() {
 
               {/* Text options */}
               {wmType === "text" && (
-                <div className="px-5 py-4 border-b border-[#E5E5E5] dark:border-[#2A2A2A] space-y-4">
-                  <p className="text-xs font-medium text-[#A3A3A3] uppercase tracking-wider">Text settings</p>
+                <div className="px-5 py-4 border-b border-hair space-y-4">
+                  <p className="text-xs font-medium text-grey/70 uppercase tracking-wider">Text settings</p>
 
                   <div>
-                    <label className="text-xs text-[#525252] dark:text-[#A3A3A3] block mb-1.5">Watermark text</label>
+                    <label className="text-xs text-grey block mb-1.5">Watermark text</label>
                     <input
                       type="text"
                       value={text}
                       onChange={(e) => setText(e.target.value)}
                       placeholder="© Your Name 2026"
                       maxLength={120}
-                      className="w-full px-3 py-2 text-sm border border-[#E5E5E5] dark:border-[#333] rounded-md focus:outline-none focus:border-[#6366F1] text-[#171717] dark:text-[#E5E5E5] placeholder:text-[#D4D4D4] bg-white dark:bg-[#252525]"
+                      className="w-full px-3 py-2 text-sm border border-hair rounded-md focus:outline-none focus:border-ink text-ink placeholder:text-[#D4D4D4] bg-white"
                     />
                   </div>
 
@@ -690,7 +690,7 @@ export default function StampIt() {
                   />
 
                   <div>
-                    <label className="text-xs text-[#525252] dark:text-[#A3A3A3] block mb-2">Color</label>
+                    <label className="text-xs text-grey block mb-2">Color</label>
                     <div className="flex items-center gap-2 flex-wrap">
                       {[
                         { value: "#ffffff", label: "White" },
@@ -703,13 +703,13 @@ export default function StampIt() {
                           className={[
                             "px-3 py-1.5 text-xs rounded-md border transition-colors",
                             color === c.value
-                              ? "border-[#171717] dark:border-white bg-[#171717] dark:bg-white text-white dark:text-[#171717]"
-                              : "border-[#E5E5E5] dark:border-[#333] text-[#525252] dark:text-[#A3A3A3] hover:border-[#A3A3A3]",
+                              ? "border-ink bg-ink text-white"
+                              : "border-hair text-grey hover:border-ink",
                           ].join(" ")}
                         >
                           {c.value !== "custom" && (
                             <span
-                              className="inline-block w-3 h-3 rounded-full border border-[#E5E5E5] mr-1.5 align-middle"
+                              className="inline-block w-3 h-3 rounded-full border border-hair mr-1.5 align-middle"
                               style={{ background: c.value }}
                             />
                           )}
@@ -722,7 +722,7 @@ export default function StampIt() {
                             type="color"
                             value={customColor}
                             onChange={(e) => setCustomColor(e.target.value)}
-                            className="h-8 w-8 rounded cursor-pointer border border-[#E5E5E5] p-0"
+                            className="h-8 w-8 rounded cursor-pointer border border-hair p-0"
                           />
                           <input
                             type="text"
@@ -733,7 +733,7 @@ export default function StampIt() {
                             }}
                             maxLength={7}
                             placeholder="#ffffff"
-                            className="w-24 px-2 py-1.5 text-xs border border-[#E5E5E5] dark:border-[#333] rounded-md focus:outline-none focus:border-[#6366F1] font-mono text-[#171717] dark:text-[#E5E5E5] bg-white dark:bg-[#252525]"
+                            className="w-24 px-2 py-1.5 text-xs border border-hair rounded-md focus:outline-none focus:border-ink font-mono text-ink bg-white"
                           />
                         </div>
                       )}
@@ -753,8 +753,8 @@ export default function StampIt() {
 
               {/* Logo options */}
               {wmType === "image" && (
-                <div className="px-5 py-4 border-b border-[#E5E5E5] dark:border-[#2A2A2A] space-y-4">
-                  <p className="text-xs font-medium text-[#A3A3A3] uppercase tracking-wider">Logo settings</p>
+                <div className="px-5 py-4 border-b border-hair space-y-4">
+                  <p className="text-xs font-medium text-grey/70 uppercase tracking-wider">Logo settings</p>
 
                   {/* Logo dropzone */}
                   <div
@@ -765,8 +765,8 @@ export default function StampIt() {
                     className={[
                       "flex items-center gap-4 p-4 border rounded-md cursor-pointer transition-all",
                       isLogoDragging
-                        ? "border-[#6366F1] bg-[#EEF2FF] dark:bg-[#1e1e3f]"
-                        : "border-dashed border-[#D4D4D4] dark:border-[#444] bg-[#FAFAFA] dark:bg-[#1E1E1E] hover:border-[#A3A3A3] dark:hover:bg-[#252525]",
+                        ? "border-ink bg-[#F6F6F1]"
+                        : "border-dashed border-[#D4D4D4] bg-paper hover:border-ink",
                     ].join(" ")}
                   >
                     {logoPreviewUrl ? (
@@ -775,21 +775,21 @@ export default function StampIt() {
                         <img
                           src={logoPreviewUrl}
                           alt="Logo preview"
-                          className="h-12 w-12 object-contain rounded border border-[#E5E5E5] dark:border-[#333] bg-white dark:bg-[#252525] p-1"
+                          className="h-12 w-12 object-contain rounded border border-hair bg-white p-1"
                         />
                         <div>
-                          <p className="text-sm text-[#171717] dark:text-[#E5E5E5] font-medium">{logoFile?.name}</p>
-                          <p className="text-xs text-[#A3A3A3] mt-0.5">Click to replace</p>
+                          <p className="text-sm text-ink font-medium">{logoFile?.name}</p>
+                          <p className="text-xs text-grey/70 mt-0.5">Click to replace</p>
                         </div>
                       </>
                     ) : (
                       <>
-                        <div className="h-10 w-10 rounded-md border border-[#E5E5E5] dark:border-[#333] bg-white dark:bg-[#252525] flex items-center justify-center">
-                          <ImageIcon className="h-5 w-5 text-[#A3A3A3]" strokeWidth={1.5} />
+                        <div className="h-10 w-10 rounded-md border border-hair bg-white flex items-center justify-center">
+                          <ImageIcon className="h-5 w-5 text-grey/70" strokeWidth={1.5} />
                         </div>
                         <div>
-                          <p className="text-sm text-[#171717] dark:text-[#E5E5E5]">Drop logo PNG or SVG here</p>
-                          <p className="text-xs text-[#A3A3A3] mt-0.5">PNG with transparency or SVG vector recommended</p>
+                          <p className="text-sm text-ink">Drop logo PNG or SVG here</p>
+                          <p className="text-xs text-grey/70 mt-0.5">PNG with transparency or SVG vector recommended</p>
                         </div>
                       </>
                     )}
@@ -826,14 +826,14 @@ export default function StampIt() {
               )}
 
               {/* Position grid */}
-              <div className="px-5 py-4 border-b border-[#E5E5E5] dark:border-[#2A2A2A]">
+              <div className="px-5 py-4 border-b border-hair">
                 <div className="flex items-center justify-between mb-3">
-                  <p className="text-xs font-medium text-[#A3A3A3] uppercase tracking-wider flex items-center gap-1.5">
+                  <p className="text-xs font-medium text-grey/70 uppercase tracking-wider flex items-center gap-1.5">
                     <Grid3x3 className="h-3.5 w-3.5" strokeWidth={1.5} />
                     Position
                   </p>
                   {tiled && (
-                    <span className="text-[10px] text-[#A3A3A3] italic">Filigrana mode- position ignored</span>
+                    <span className="text-[10px] text-grey/70 italic">Filigrana mode- position ignored</span>
                   )}
                 </div>
                 <div className="grid grid-cols-3 gap-1.5 w-32">
@@ -847,8 +847,8 @@ export default function StampIt() {
                         "h-9 w-full rounded border text-sm font-medium transition-colors",
                         tiled ? "opacity-30 cursor-not-allowed" : "cursor-pointer",
                         position === p.value && !tiled
-                          ? "bg-[#171717] dark:bg-white text-white dark:text-[#171717] border-[#171717] dark:border-white"
-                          : "bg-[#F5F5F5] dark:bg-[#252525] text-[#525252] dark:text-[#A3A3A3] border-[#E5E5E5] dark:border-[#333] hover:border-[#A3A3A3]",
+                          ? "bg-ink text-white border-ink"
+                          : "bg-paper text-grey border-hair hover:border-ink",
                       ].join(" ")}
                     >
                       {p.label}
@@ -867,15 +867,15 @@ export default function StampIt() {
                       onChange={(e) => setTiled(e.target.checked)}
                       className="sr-only peer"
                     />
-                    <div className="w-9 h-5 bg-[#E5E5E5] dark:bg-[#333] rounded-full peer-checked:bg-[#171717] dark:peer-checked:bg-white transition-colors" />
-                    <div className="absolute left-0.5 top-0.5 w-4 h-4 bg-white dark:bg-[#252525] rounded-full border border-[#D4D4D4] dark:border-[#555] transition-transform peer-checked:translate-x-4" />
+                    <div className="w-9 h-5 bg-[#E5E5E5] rounded-full peer-checked:bg-ink transition-colors" />
+                    <div className="absolute left-0.5 top-0.5 w-4 h-4 bg-white rounded-full border border-[#D4D4D4] transition-transform peer-checked:translate-x-4" />
                   </div>
                   <div>
-                    <span className="flex items-center gap-1.5 text-sm font-medium text-[#171717] dark:text-[#E5E5E5]">
+                    <span className="flex items-center gap-1.5 text-sm font-medium text-ink">
                       <Layers className="h-3.5 w-3.5" strokeWidth={1.5} />
                       Filigrana mode
                     </span>
-                    <p className="text-xs text-[#A3A3A3] mt-0.5">
+                    <p className="text-xs text-grey/70 mt-0.5">
                       Staggered diagonal grid across the entire image- impossible to crop out. Like Shutterstock.
                     </p>
                   </div>
@@ -885,8 +885,8 @@ export default function StampIt() {
                   <div className="space-y-4 pl-12">
                     <div>
                       <div className="flex items-center justify-between mb-1.5">
-                        <label className="text-xs text-[#525252] dark:text-[#A3A3A3]">Angle</label>
-                        <span className="text-xs font-medium text-[#171717] dark:text-[#E5E5E5]">{tiledAngle}°</span>
+                        <label className="text-xs text-grey">Angle</label>
+                        <span className="text-xs font-medium text-ink">{tiledAngle}°</span>
                       </div>
                       <input
                         type="range"
@@ -894,9 +894,9 @@ export default function StampIt() {
                         max={0}
                         value={tiledAngle}
                         onChange={(e) => setTiledAngle(Number(e.target.value))}
-                        className="w-full h-1.5 bg-[#E5E5E5] dark:bg-[#333] rounded-full appearance-none cursor-pointer accent-[#171717]"
+                        className="w-full h-1.5 bg-[#E5E5E5] rounded-full appearance-none cursor-pointer accent-[#171717]"
                       />
-                      <div className="flex justify-between text-[10px] text-[#A3A3A3] mt-0.5">
+                      <div className="flex justify-between text-[10px] text-grey/70 mt-0.5">
                         <span>-60° steep</span>
                         <span>0° horizontal</span>
                       </div>
@@ -904,8 +904,8 @@ export default function StampIt() {
 
                     <div>
                       <div className="flex items-center justify-between mb-1.5">
-                        <label className="text-xs text-[#525252] dark:text-[#A3A3A3]">Density</label>
-                        <span className="text-xs font-medium text-[#171717] dark:text-[#E5E5E5]">
+                        <label className="text-xs text-grey">Density</label>
+                        <span className="text-xs font-medium text-ink">
                           {tiledDensity <= 1.5 ? "Tight" : tiledDensity <= 2.5 ? "Normal" : "Loose"}
                         </span>
                       </div>
@@ -916,9 +916,9 @@ export default function StampIt() {
                         step={0.5}
                         value={tiledDensity}
                         onChange={(e) => setTiledDensity(Number(e.target.value))}
-                        className="w-full h-1.5 bg-[#E5E5E5] dark:bg-[#333] rounded-full appearance-none cursor-pointer accent-[#171717]"
+                        className="w-full h-1.5 bg-[#E5E5E5] rounded-full appearance-none cursor-pointer accent-[#171717]"
                       />
-                      <div className="flex justify-between text-[10px] text-[#A3A3A3] mt-0.5">
+                      <div className="flex justify-between text-[10px] text-grey/70 mt-0.5">
                         <span>Dense</span>
                         <span>Sparse</span>
                       </div>
@@ -934,7 +934,7 @@ export default function StampIt() {
             <button
               onClick={handleProcess}
               disabled={entries.length === 0 || (wmType === "image" && !logoImg)}
-              className="w-full py-2.5 text-sm font-medium bg-[#171717] dark:bg-white text-white dark:text-[#171717] rounded-md hover:bg-[#262626] dark:hover:bg-[#E5E5E5] disabled:opacity-40 disabled:cursor-not-allowed transition-colors mb-8"
+              className="w-full py-2.5 text-sm font-medium bg-ink text-white rounded-md hover:bg-ink/85 disabled:opacity-40 disabled:cursor-not-allowed transition-colors mb-8"
             >
               Apply watermark to {entries.length} image{entries.length !== 1 ? "s" : ""}
               {wmType === "image" && !logoImg && "- upload a logo first"}
@@ -945,12 +945,12 @@ export default function StampIt() {
           {uiState === "processing" && (
             <div className="mb-6">
               <div className="flex items-center justify-between mb-2">
-                <span className="text-xs text-[#525252] dark:text-[#A3A3A3]">Processing…</span>
-                <span className="text-xs text-[#A3A3A3]">{processedCount} / {entries.length}</span>
+                <span className="text-xs text-grey">Processing…</span>
+                <span className="text-xs text-grey/70">{processedCount} / {entries.length}</span>
               </div>
-              <div className="h-1.5 bg-[#E5E5E5] dark:bg-[#333] rounded-full overflow-hidden">
+              <div className="h-1.5 bg-[#E5E5E5] rounded-full overflow-hidden">
                 <div
-                  className="h-full bg-[#171717] dark:bg-white rounded-full transition-all duration-300"
+                  className="h-full bg-ink rounded-full transition-all duration-300"
                   style={{ width: `${(processedCount / entries.length) * 100}%` }}
                 />
               </div>
@@ -961,7 +961,7 @@ export default function StampIt() {
           {uiState === "done" && doneCount > 0 && (
             <button
               onClick={handleDownloadAll}
-              className="w-full flex items-center justify-center gap-2 py-2.5 text-sm font-medium bg-[#171717] dark:bg-white text-white dark:text-[#171717] rounded-md hover:bg-[#262626] dark:hover:bg-[#E5E5E5] transition-colors mb-6"
+              className="w-full flex items-center justify-center gap-2 py-2.5 text-sm font-medium bg-ink text-white rounded-md hover:bg-ink/85 transition-colors mb-6"
             >
               {isPro ? (
                 <ArrowDownToLine className="h-4 w-4" strokeWidth={1.5} />
@@ -978,10 +978,10 @@ export default function StampIt() {
               {entries.map((entry, idx) => (
                 <div
                   key={idx}
-                  className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md bg-white dark:bg-[#1E1E1E] overflow-hidden"
+                  className="border border-hair rounded-md bg-white overflow-hidden"
                 >
                   {/* Thumbnail */}
-                  <div className="aspect-[4/3] bg-[#F5F5F5] dark:bg-[#252525] flex items-center justify-center relative overflow-hidden">
+                  <div className="aspect-[4/3] bg-paper flex items-center justify-center relative overflow-hidden">
                     {entry.resultUrl ? (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img
@@ -999,7 +999,7 @@ export default function StampIt() {
                         />
                         {uiState === "processing" && (
                           <div className="absolute inset-0 flex items-center justify-center">
-                            <div className="h-5 w-5 border-2 border-[#171717] border-t-transparent rounded-full animate-spin" />
+                            <div className="h-5 w-5 border-2 border-ink border-t-transparent rounded-full animate-spin" />
                           </div>
                         )}
                       </>
@@ -1016,20 +1016,20 @@ export default function StampIt() {
                   {/* Info */}
                   <div className="p-2.5">
                     <p
-                      className="text-[11px] text-[#525252] dark:text-[#A3A3A3] truncate mb-1"
+                      className="text-[11px] text-grey truncate mb-1"
                       title={entry.file.name}
                     >
                       {entry.file.name}
                     </p>
                     {entry.originalW > 0 && (
-                      <p className="text-[10px] text-[#A3A3A3] mb-2">
+                      <p className="text-[10px] text-grey/70 mb-2">
                         {entry.originalW} &times; {entry.originalH}px
                       </p>
                     )}
                     {entry.resultUrl && (
                       <button
                         onClick={() => handleDownloadOne(entry)}
-                        className="w-full flex items-center justify-center gap-1 py-1.5 text-[11px] font-medium border border-[#E5E5E5] dark:border-[#333] rounded text-[#525252] dark:text-[#A3A3A3] hover:border-[#A3A3A3] hover:bg-[#F5F5F5] dark:hover:bg-[#252525] transition-colors"
+                        className="w-full flex items-center justify-center gap-1 py-1.5 text-[11px] font-medium border border-hair rounded text-grey hover:border-ink hover:bg-paper transition-colors"
                       >
                         <Download className="h-3 w-3" strokeWidth={1.5} />
                         Download

@@ -127,7 +127,7 @@ export default function PassportPhotoPage() {
       {/* ============================================================ */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
         <div className="max-w-[760px]">
-          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
+          <h2 className="font-display m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Supported passport formats
           </h2>
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
@@ -135,7 +135,7 @@ export default function PassportPhotoPage() {
               <Link
                 key={preset.country}
                 href={`/passport-photo/${preset.country}`}
-                className="p-4 border border-hair bg-white text-center hover:border-[#A3A3A3] hover:bg-paper transition-colors"
+                className="p-4 border border-hair bg-white text-center hover:border-ink hover:bg-paper transition-colors"
               >
                 <span className="text-2xl block mb-2">{preset.flag}</span>
                 <p className="text-[15px] md:text-base font-medium text-ink">
@@ -158,7 +158,7 @@ export default function PassportPhotoPage() {
       {/* ============================================================ */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
         <div className="max-w-[760px]">
-          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
+          <h2 className="font-display m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Why SammaPix?
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -170,7 +170,7 @@ export default function PassportPhotoPage() {
                   strokeWidth={1.5}
                 />
               </div>
-              <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
+              <h3 className="font-display m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
                 Standard-compliant
               </h3>
               <p className="text-[15px] md:text-base text-grey leading-[1.65]">
@@ -186,7 +186,7 @@ export default function PassportPhotoPage() {
                   strokeWidth={1.5}
                 />
               </div>
-              <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
+              <h3 className="font-display m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
                 100% Private
               </h3>
               <p className="text-[15px] md:text-base text-grey leading-[1.65]">
@@ -202,7 +202,7 @@ export default function PassportPhotoPage() {
                   strokeWidth={1.5}
                 />
               </div>
-              <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
+              <h3 className="font-display m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
                 Instant & Free
               </h3>
               <p className="text-[15px] md:text-base text-grey leading-[1.65]">
@@ -219,7 +219,7 @@ export default function PassportPhotoPage() {
       {/* ── Passport photo by country (hub link) ── */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
         <div className="max-w-[760px]">
-          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
+          <h2 className="font-display m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Passport photo by country
           </h2>
           <div className="flex flex-wrap gap-2">
@@ -228,11 +228,11 @@ export default function PassportPhotoPage() {
               {name:"🇨🇦 Canada",slug:"canada"},{name:"🇮🇳 India",slug:"india"},{name:"🇦🇺 Australia",slug:"australia"},
               {name:"🇯🇵 Japan",slug:"japan"},{name:"🇨🇳 China",slug:"china"},{name:"🇧🇷 Brazil",slug:"brazil"},
             ].map(c => (
-              <Link key={c.slug} href={`/passport-photo/${c.slug}`} className="inline-flex items-center gap-1 px-3 py-1.5 text-sm border border-hair text-grey hover:border-[#A3A3A3] hover:text-ink bg-white transition-colors">
+              <Link key={c.slug} href={`/passport-photo/${c.slug}`} className="inline-flex items-center gap-1 px-3 py-1.5 text-sm border border-hair text-grey hover:border-ink hover:text-ink bg-white transition-colors">
                 {c.name}
               </Link>
             ))}
-            <Link href="/passport-photo" className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-[#6366F1]/30 text-ink hover:bg-[#6366F1]/5 bg-white transition-colors">
+            <Link href="/passport-photo" className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-ink text-ink hover:bg-lime/50 bg-white transition-colors">
               All 140+ countries <ArrowRight className="h-3 w-3" strokeWidth={1.5} />
             </Link>
           </div>
@@ -244,10 +244,10 @@ export default function PassportPhotoPage() {
       {/* ============================================================ */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
         <div className="max-w-[760px]">
-          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
+          <h2 className="font-display m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Frequently asked questions
           </h2>
-          <div className="divide-y divide-[#E5E5E5]">
+          <div className="divide-y divide-hair">
             {faqs.map((faq) => (
               <details key={faq.question} className="group py-4">
                 <summary className="cursor-pointer list-none flex items-start justify-between gap-4 text-sm font-medium text-ink hover:text-ink transition-colors [&::-webkit-details-marker]:hidden">
@@ -270,7 +270,7 @@ export default function PassportPhotoPage() {
       {/* ============================================================ */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
         <div className="max-w-[760px]">
-          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
+          <h2 className="font-display m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             How to make a passport photo online
           </h2>
           <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-4">
@@ -285,7 +285,7 @@ export default function PassportPhotoPage() {
             JPEG ready to print at 300 DPI or upload to an online passport
             application.
           </p>
-          <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
+          <h3 className="font-display m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
             Tips for the best result
           </h3>
           <ul className="text-sm text-grey leading-relaxed space-y-2 list-none pl-0">

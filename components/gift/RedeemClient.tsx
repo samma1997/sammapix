@@ -15,7 +15,7 @@ interface GiftInfo {
 }
 
 const COLOR_GRADIENTS: Record<string, string> = {
-  indigo: "from-indigo-500 to-indigo-700",
+  indigo: "from-ink to-ink",
   violet: "from-violet-500 to-violet-700",
   blue: "from-blue-500 to-blue-700",
   emerald: "from-emerald-500 to-emerald-700",
@@ -95,10 +95,10 @@ export default function RedeemClient({ code }: { code: string }) {
       <div className="min-h-[60vh] flex items-center justify-center">
         <div className="text-center">
           <Loader2
-            className="w-8 h-8 animate-spin text-[#A3A3A3] mx-auto mb-4"
+            className="w-8 h-8 animate-spin text-grey/70 mx-auto mb-4"
             strokeWidth={1.5}
           />
-          <p className="text-sm text-[#737373] dark:text-[#A3A3A3]">
+          <p className="text-sm text-grey">
             Checking your gift code...
           </p>
         </div>
@@ -111,21 +111,21 @@ export default function RedeemClient({ code }: { code: string }) {
     return (
       <div className="min-h-[60vh] flex items-center justify-center px-4">
         <div className="max-w-md w-full text-center">
-          <div className="w-14 h-14 rounded-full bg-red-50 dark:bg-red-950/30 flex items-center justify-center mx-auto mb-5">
+          <div className="w-14 h-14 rounded-full bg-red-50 flex items-center justify-center mx-auto mb-5">
             <AlertCircle
               className="w-7 h-7 text-red-500"
               strokeWidth={1.5}
             />
           </div>
-          <h1 className="text-xl font-semibold text-[#171717] dark:text-white mb-2">
+          <h1 className="font-display text-xl font-semibold text-ink mb-2">
             Gift code not valid
           </h1>
-          <p className="text-sm text-[#737373] dark:text-[#A3A3A3] mb-8 leading-relaxed">
+          <p className="text-sm text-grey mb-8 leading-relaxed">
             {errorMessage}
           </p>
           <Link
             href="/"
-            className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium rounded-md border border-[#E5E5E5] dark:border-[#2A2A2A] text-[#171717] dark:text-white bg-white dark:bg-[#191919] hover:bg-[#F5F5F5] dark:hover:bg-[#222222] transition-colors"
+            className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium rounded-md border border-hair text-ink bg-white hover:bg-paper transition-colors"
           >
             Go to homepage
             <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
@@ -140,22 +140,22 @@ export default function RedeemClient({ code }: { code: string }) {
     return (
       <div className="min-h-[60vh] flex items-center justify-center px-4">
         <div className="max-w-md w-full text-center">
-          <div className="w-14 h-14 rounded-full bg-green-50 dark:bg-green-950/30 flex items-center justify-center mx-auto mb-5">
+          <div className="w-14 h-14 rounded-full bg-green-50 flex items-center justify-center mx-auto mb-5">
             <Check
-              className="w-7 h-7 text-green-600 dark:text-green-400"
+              className="w-7 h-7 text-green-600"
               strokeWidth={1.5}
             />
           </div>
-          <h1 className="text-xl font-semibold text-[#171717] dark:text-white mb-2">
+          <h1 className="font-display text-xl font-semibold text-ink mb-2">
             Gift redeemed!
           </h1>
-          <p className="text-sm text-[#737373] dark:text-[#A3A3A3] mb-8 leading-relaxed">
+          <p className="text-sm text-grey mb-8 leading-relaxed">
             You now have {giftInfo.months} month{giftInfo.months > 1 ? "s" : ""} of
             SammaPix Pro.
           </p>
           <Link
             href="/dashboard"
-            className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium rounded-md bg-[#171717] text-white hover:bg-[#262626] transition-colors"
+            className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium rounded-md bg-ink text-white hover:bg-ink/85 transition-colors"
           >
             Go to Dashboard
             <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
@@ -200,26 +200,26 @@ export default function RedeemClient({ code }: { code: string }) {
           </div>
 
           {/* Action area */}
-          <div className="bg-white dark:bg-[#191919] border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md p-5">
+          <div className="bg-white border border-hair rounded-md p-5">
             {isSessionLoading ? (
               <div className="flex items-center justify-center py-2">
                 <Loader2
-                  className="w-5 h-5 animate-spin text-[#A3A3A3]"
+                  className="w-5 h-5 animate-spin text-grey/70"
                   strokeWidth={1.5}
                 />
               </div>
             ) : isLoggedIn ? (
               <>
-                <p className="text-sm text-[#737373] dark:text-[#A3A3A3] mb-4 text-center leading-relaxed">
+                <p className="text-sm text-grey mb-4 text-center leading-relaxed">
                   Signed in as{" "}
-                  <span className="text-[#171717] dark:text-white font-medium">
+                  <span className="text-ink font-medium">
                     {session.user?.email}
                   </span>
                 </p>
                 <button
                   onClick={handleRedeem}
                   disabled={isRedeeming}
-                  className="w-full flex items-center justify-center gap-2 px-5 py-3 text-sm font-medium rounded-md bg-[#171717] text-white hover:bg-[#262626] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="w-full flex items-center justify-center gap-2 px-5 py-3 text-sm font-medium rounded-md bg-ink text-white hover:bg-ink/85 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   {isRedeeming ? (
                     <>
@@ -239,14 +239,14 @@ export default function RedeemClient({ code }: { code: string }) {
               </>
             ) : (
               <>
-                <p className="text-sm text-[#737373] dark:text-[#A3A3A3] mb-4 text-center leading-relaxed">
+                <p className="text-sm text-grey mb-4 text-center leading-relaxed">
                   Sign in to your account to redeem this gift.
                 </p>
                 <Link
                   href={`/auth/signin?callbackUrl=/gift/redeem/${encodeURIComponent(
                     code
                   )}`}
-                  className="w-full flex items-center justify-center gap-2 px-5 py-3 text-sm font-medium rounded-md bg-[#171717] text-white hover:bg-[#262626] transition-colors"
+                  className="w-full flex items-center justify-center gap-2 px-5 py-3 text-sm font-medium rounded-md bg-ink text-white hover:bg-ink/85 transition-colors"
                 >
                   Sign in to redeem your gift
                   <ArrowRight className="w-4 h-4" strokeWidth={1.5} />

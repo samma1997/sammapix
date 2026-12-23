@@ -384,8 +384,8 @@ export default function GeoSortClient() {
           className={[
             "border-2 border-dashed rounded-lg p-12 text-center cursor-pointer transition-colors",
             isDragOver
-              ? "border-[#6366F1] bg-[#6366F1]/5"
-              : "border-[#D4D4D4] dark:border-[#444] bg-[#FAFAFA] dark:bg-[#1E1E1E] hover:border-[#A3A3A3] hover:bg-[#F5F5F5] dark:hover:bg-[#252525]",
+              ? "border-ink bg-lime/50"
+              : "border-[#D4D4D4] bg-paper hover:border-ink hover:bg-paper",
           ].join(" ")}
           onClick={() => fileInputRef.current?.click()}
           onKeyDown={(e) => {
@@ -410,32 +410,32 @@ export default function GeoSortClient() {
             onChange={handleFileInput}
           />
           <div className="flex flex-col items-center gap-4">
-            <div className="h-12 w-12 rounded-lg border border-[#E5E5E5] dark:border-[#333] bg-white dark:bg-[#252525] flex items-center justify-center">
+            <div className="h-12 w-12 rounded-lg border border-hair bg-white flex items-center justify-center">
               <MapPin
-                className="h-6 w-6 text-[#737373]"
+                className="h-6 w-6 text-grey"
                 strokeWidth={1.5}
               />
             </div>
             <div>
-              <p className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5] mb-1">
+              <p className="text-sm font-medium text-ink mb-1">
                 Drop photos or click to browse
               </p>
-              <p className="text-xs text-[#737373]">
+              <p className="text-xs text-grey">
                 JPG and HEIC files with GPS metadata
               </p>
             </div>
-            <p className="text-xs text-[#A3A3A3] max-w-xs leading-relaxed">
+            <p className="text-xs text-grey/70 max-w-xs leading-relaxed">
               GPS metadata is read locally- photos never leave your device
             </p>
             {isPro ? (
-              <span className="text-[11px] text-[#A3A3A3]">
-                <span className="inline-flex items-center gap-0.5 text-[10px] font-semibold bg-[#171717] dark:bg-white text-white dark:text-[#171717] px-1.5 py-0.5 rounded mr-1">PRO</span>
+              <span className="text-[11px] text-grey/70">
+                <span className="inline-flex items-center gap-0.5 text-[10px] font-semibold bg-ink text-white px-1.5 py-0.5 rounded mr-1">PRO</span>
                 Up to 500 photos
               </span>
             ) : (
               <p className="text-[11px] text-[#C4C4C4]">
                 Free: up to {MAX_GEOSORT_FREE} photos &middot;{" "}
-                <Link href="/dashboard/upgrade" className="underline hover:text-[#737373]">
+                <Link href="/dashboard/upgrade" className="underline hover:text-grey">
                   Pro: 500
                 </Link>
               </p>
@@ -446,23 +446,23 @@ export default function GeoSortClient() {
 
       {/* ── Processing: progress bar ── */}
       {uiState === "processing" && (
-        <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg p-8 bg-white dark:bg-[#191919]">
+        <div className="border border-hair rounded-lg p-8 bg-white">
           <div className="mb-4">
             <div className="flex justify-between items-center mb-2">
-              <span className="text-xs font-medium text-[#525252] dark:text-[#A3A3A3]">
+              <span className="text-xs font-medium text-grey">
                 Processing
               </span>
-              <span className="text-xs text-[#A3A3A3]">{progressPercent}%</span>
+              <span className="text-xs text-grey/70">{progressPercent}%</span>
             </div>
-            <div className="w-full h-1.5 bg-[#F5F5F5] dark:bg-[#333] rounded-full overflow-hidden">
+            <div className="w-full h-1.5 bg-paper rounded-full overflow-hidden">
               <div
-                className="h-full bg-[#171717] dark:bg-white rounded-full transition-all duration-300"
+                className="h-full bg-ink rounded-full transition-all duration-300"
                 style={{ width: `${progressPercent}%` }}
               />
             </div>
           </div>
-          <p className="text-xs text-[#737373] truncate">{progressMessage}</p>
-          <p className="text-xs text-[#A3A3A3] mt-2">
+          <p className="text-xs text-grey truncate">{progressMessage}</p>
+          <p className="text-xs text-grey/70 mt-2">
             Nominatim requires 1 request/sec- please wait
           </p>
         </div>
@@ -472,9 +472,9 @@ export default function GeoSortClient() {
       {(uiState === "results" || uiState === "downloading") && (
         <div className="space-y-4">
           {/* Summary header */}
-          <div className="flex items-center justify-between py-3 border-b border-[#E5E5E5] dark:border-[#2A2A2A]">
+          <div className="flex items-center justify-between py-3 border-b border-hair">
             <div>
-              <p className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5]">
+              <p className="text-sm font-medium text-ink">
                 {totalPhotos} photo{totalPhotos !== 1 ? "s" : ""} sorted into{" "}
                 {groups.length} location{groups.length !== 1 ? "s" : ""}
                 {unsorted.length > 0 && ` + ${unsorted.length} unsorted`}
@@ -482,7 +482,7 @@ export default function GeoSortClient() {
             </div>
             <button
               onClick={handleReset}
-              className="inline-flex items-center gap-1.5 text-xs text-[#737373] hover:text-[#171717] transition-colors"
+              className="inline-flex items-center gap-1.5 text-xs text-grey hover:text-ink transition-colors"
             >
               <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.5} />
               Start over
@@ -491,19 +491,19 @@ export default function GeoSortClient() {
 
           {/* Error messages */}
           {errors.length > 0 && (
-            <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md p-4 bg-[#FAFAFA] dark:bg-[#1E1E1E]">
+            <div className="border border-hair rounded-md p-4 bg-paper">
               <div className="flex items-center gap-2 mb-2">
                 <AlertCircle
                   className="h-4 w-4 text-[#D97706] shrink-0"
                   strokeWidth={1.5}
                 />
-                <span className="text-xs font-medium text-[#525252] dark:text-[#A3A3A3]">
+                <span className="text-xs font-medium text-grey">
                   {errors.length} notice{errors.length !== 1 ? "s" : ""}
                 </span>
               </div>
               <ul className="space-y-1">
                 {errors.map((err, i) => (
-                  <li key={i} className="text-xs text-[#737373]">
+                  <li key={i} className="text-xs text-grey">
                     {err}
                   </li>
                 ))}
@@ -529,7 +529,7 @@ export default function GeoSortClient() {
                 <button
                   onClick={handleDownloadZip}
                   disabled={uiState === "downloading"}
-                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-[#171717] dark:bg-white text-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-[#262626] dark:hover:bg-[#E5E5E5] disabled:opacity-60 disabled:cursor-not-allowed transition-colors"
+                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink/85 disabled:opacity-60 disabled:cursor-not-allowed transition-colors"
                 >
                   {uiState === "downloading" ? (
                     <>
@@ -540,7 +540,7 @@ export default function GeoSortClient() {
                     <>
                       <Download className="h-4 w-4" strokeWidth={1.5} />
                       Download ZIP
-                      <span className="text-white/60 dark:text-[#171717]/60 text-xs font-normal">(large file, may be slow)</span>
+                      <span className="text-white/60 text-xs font-normal">(large file, may be slow)</span>
                     </>
                   )}
                 </button>
@@ -548,13 +548,13 @@ export default function GeoSortClient() {
                 <button
                   onClick={handleDownloadCsv}
                   disabled={uiState === "downloading"}
-                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-white dark:bg-[#252525] border border-[#E5E5E5] dark:border-[#333] text-[#171717] dark:text-[#E5E5E5] text-sm font-medium rounded-md hover:bg-[#F5F5F5] dark:hover:bg-[#2A2A2A] disabled:opacity-60 disabled:cursor-not-allowed transition-colors"
+                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-white border border-hair text-ink text-sm font-medium rounded-md hover:bg-paper disabled:opacity-60 disabled:cursor-not-allowed transition-colors"
                 >
                   <FileText className="h-4 w-4" strokeWidth={1.5} />
                   Download sorting guide (.csv)
                 </button>
 
-                <p className="text-center text-xs text-[#A3A3A3]">
+                <p className="text-center text-xs text-grey/70">
                   The CSV lists each filename and its destination folder- sort files manually without re-downloading.
                 </p>
               </>
@@ -564,7 +564,7 @@ export default function GeoSortClient() {
                 <button
                   onClick={handleDownloadZip}
                   disabled={uiState === "downloading"}
-                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-[#171717] dark:bg-white text-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-[#262626] dark:hover:bg-[#E5E5E5] disabled:opacity-60 disabled:cursor-not-allowed transition-colors"
+                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink/85 disabled:opacity-60 disabled:cursor-not-allowed transition-colors"
                 >
                   {uiState === "downloading" ? (
                     <>
@@ -578,7 +578,7 @@ export default function GeoSortClient() {
                     </>
                   )}
                 </button>
-                <p className="text-center text-xs text-[#A3A3A3]">
+                <p className="text-center text-xs text-grey/70">
                   ZIP contains folders for each country + _unsorted for photos without GPS
                 </p>
                 {/* Free: the sorting guide is always available (ZIP is Pro) */}
@@ -586,7 +586,7 @@ export default function GeoSortClient() {
                   <button
                     onClick={handleDownloadCsv}
                     disabled={uiState === "downloading"}
-                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-white dark:bg-[#252525] border border-[#E5E5E5] dark:border-[#333] text-[#171717] dark:text-[#E5E5E5] text-sm font-medium rounded-md hover:bg-[#F5F5F5] dark:hover:bg-[#2A2A2A] disabled:opacity-60 disabled:cursor-not-allowed transition-colors"
+                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-white border border-hair text-ink text-sm font-medium rounded-md hover:bg-paper disabled:opacity-60 disabled:cursor-not-allowed transition-colors"
                   >
                     <FileText className="h-4 w-4" strokeWidth={1.5} />
                     Download sorting guide (.csv), free
@@ -613,26 +613,26 @@ const LocationCard = ({ group }: LocationCardProps) => {
   const remainder = group.files.length - preview.length;
 
   return (
-    <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md bg-white dark:bg-[#1E1E1E] overflow-hidden">
+    <div className="border border-hair rounded-md bg-white overflow-hidden">
       <button
-        className="w-full flex items-center gap-3 p-4 text-left hover:bg-[#FAFAFA] dark:hover:bg-[#252525] transition-colors"
+        className="w-full flex items-center gap-3 p-4 text-left hover:bg-paper transition-colors"
         onClick={() => setExpanded((v) => !v)}
         aria-expanded={expanded}
       >
-        <div className="h-8 w-8 rounded-md border border-[#E5E5E5] dark:border-[#333] bg-[#F5F5F5] dark:bg-[#252525] flex items-center justify-center shrink-0">
-          <FolderOpen className="h-4 w-4 text-[#525252] dark:text-[#A3A3A3]" strokeWidth={1.5} />
+        <div className="h-8 w-8 rounded-md border border-hair bg-paper flex items-center justify-center shrink-0">
+          <FolderOpen className="h-4 w-4 text-grey" strokeWidth={1.5} />
         </div>
         <div className="flex-1 min-w-0">
-          <p className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5] truncate">
+          <p className="text-sm font-medium text-ink truncate">
             {group.location}/
           </p>
-          <p className="text-xs text-[#737373]">
+          <p className="text-xs text-grey">
             {group.files.length} photo{group.files.length !== 1 ? "s" : ""}
           </p>
         </div>
         <svg
           className={[
-            "h-4 w-4 text-[#A3A3A3] transition-transform shrink-0",
+            "h-4 w-4 text-grey/70 transition-transform shrink-0",
             expanded ? "rotate-180" : "",
           ].join(" ")}
           fill="none"
@@ -649,12 +649,12 @@ const LocationCard = ({ group }: LocationCardProps) => {
       </button>
 
       {expanded && (
-        <div className="border-t border-[#E5E5E5] dark:border-[#2A2A2A] px-4 py-3 bg-[#FAFAFA] dark:bg-[#252525]">
+        <div className="border-t border-hair px-4 py-3 bg-paper">
           <ul className="space-y-1">
             {group.files.map((file, i) => (
               <li
                 key={i}
-                className="text-xs text-[#525252] dark:text-[#A3A3A3] truncate flex items-center gap-2"
+                className="text-xs text-grey truncate flex items-center gap-2"
               >
                 <span className="h-1 w-1 rounded-full bg-[#D4D4D4] shrink-0" />
                 {file.name}
@@ -666,17 +666,17 @@ const LocationCard = ({ group }: LocationCardProps) => {
 
       {/* Preview thumbnails (hidden when expanded) */}
       {!expanded && (
-        <div className="border-t border-[#E5E5E5] dark:border-[#2A2A2A] px-4 py-2.5 bg-[#FAFAFA] dark:bg-[#252525] flex items-center gap-1">
+        <div className="border-t border-hair px-4 py-2.5 bg-paper flex items-center gap-1">
           {preview.map((file, i) => (
             <span
               key={i}
-              className="text-[11px] text-[#737373] dark:text-[#A3A3A3] border border-[#E5E5E5] dark:border-[#333] bg-white dark:bg-[#1E1E1E] rounded px-1.5 py-0.5 truncate max-w-[100px]"
+              className="text-[11px] text-grey border border-hair bg-white rounded px-1.5 py-0.5 truncate max-w-[100px]"
             >
               {file.name}
             </span>
           ))}
           {remainder > 0 && (
-            <span className="text-[11px] text-[#A3A3A3]">
+            <span className="text-[11px] text-grey/70">
               +{remainder} more
             </span>
           )}
@@ -694,26 +694,26 @@ const UnsortedCard = ({ files }: UnsortedCardProps) => {
   const [expanded, setExpanded] = useState(false);
 
   return (
-    <div className="border-2 border-dashed border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md bg-white dark:bg-[#1E1E1E] overflow-hidden">
+    <div className="border-2 border-dashed border-hair rounded-md bg-white overflow-hidden">
       <button
-        className="w-full flex items-center gap-3 p-4 text-left hover:bg-[#FAFAFA] dark:hover:bg-[#252525] transition-colors"
+        className="w-full flex items-center gap-3 p-4 text-left hover:bg-paper transition-colors"
         onClick={() => setExpanded((v) => !v)}
         aria-expanded={expanded}
       >
-        <div className="h-8 w-8 rounded-md border border-[#E5E5E5] dark:border-[#333] bg-[#F5F5F5] dark:bg-[#252525] flex items-center justify-center shrink-0">
-          <ImageOff className="h-4 w-4 text-[#A3A3A3]" strokeWidth={1.5} />
+        <div className="h-8 w-8 rounded-md border border-hair bg-paper flex items-center justify-center shrink-0">
+          <ImageOff className="h-4 w-4 text-grey/70" strokeWidth={1.5} />
         </div>
         <div className="flex-1 min-w-0">
-          <p className="text-sm font-medium text-[#737373] truncate">
+          <p className="text-sm font-medium text-grey truncate">
             _unsorted/
           </p>
-          <p className="text-xs text-[#A3A3A3]">
+          <p className="text-xs text-grey/70">
             {files.length} photo{files.length !== 1 ? "s" : ""} without GPS data
           </p>
         </div>
         <svg
           className={[
-            "h-4 w-4 text-[#A3A3A3] transition-transform shrink-0",
+            "h-4 w-4 text-grey/70 transition-transform shrink-0",
             expanded ? "rotate-180" : "",
           ].join(" ")}
           fill="none"
@@ -730,12 +730,12 @@ const UnsortedCard = ({ files }: UnsortedCardProps) => {
       </button>
 
       {expanded && (
-        <div className="border-t border-[#E5E5E5] dark:border-[#2A2A2A] px-4 py-3 bg-[#FAFAFA] dark:bg-[#252525]">
+        <div className="border-t border-hair px-4 py-3 bg-paper">
           <ul className="space-y-1">
             {files.map((file, i) => (
               <li
                 key={i}
-                className="text-xs text-[#737373] dark:text-[#A3A3A3] truncate flex items-center gap-2"
+                className="text-xs text-grey truncate flex items-center gap-2"
               >
                 <span className="h-1 w-1 rounded-full bg-[#D4D4D4] shrink-0" />
                 {file.name}

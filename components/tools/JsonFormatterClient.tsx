@@ -167,9 +167,9 @@ export default function JsonFormatterClient() {
   return (
     <div className="max-w-3xl mx-auto px-4 sm:px-6">
       {/* Privacy badge */}
-      <div className="flex items-center gap-2 mb-5 px-3 py-2.5 rounded-lg bg-[#6366F1]/8 border border-[#6366F1]/20">
-        <Shield className="h-4 w-4 text-[#6366F1] shrink-0" />
-        <p className="text-[11px] text-[#6366F1] font-medium leading-relaxed">
+      <div className="flex items-center gap-2 mb-5 px-3 py-2.5 rounded-lg bg-lime/50 border border-ink">
+        <Shield className="h-4 w-4 text-ink shrink-0" />
+        <p className="text-[11px] text-ink font-medium leading-relaxed">
           100% in your browser — your JSON is <strong>never uploaded</strong> to any server. Everything runs locally.
         </p>
       </div>
@@ -177,13 +177,13 @@ export default function JsonFormatterClient() {
       {/* Controls */}
       <div className="flex flex-wrap items-center gap-3 mb-4">
         {/* Mode toggle */}
-        <div className="flex rounded-lg border border-[#E5E5E5] dark:border-[#2A2A2A] overflow-hidden">
+        <div className="flex rounded-lg border border-hair overflow-hidden">
           <button
             onClick={() => setMode("format")}
             className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium transition-colors ${
               mode === "format"
-                ? "bg-[#6366F1] text-white"
-                : "bg-white dark:bg-[#1E1E1E] text-[#737373] dark:text-[#A3A3A3] hover:text-[#171717] dark:hover:text-[#E5E5E5]"
+                ? "bg-ink text-white"
+                : "bg-white text-grey hover:text-ink"
             }`}
           >
             <Maximize2 className="h-3 w-3" />
@@ -191,10 +191,10 @@ export default function JsonFormatterClient() {
           </button>
           <button
             onClick={() => setMode("minify")}
-            className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium transition-colors border-l border-[#E5E5E5] dark:border-[#2A2A2A] ${
+            className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium transition-colors border-l border-hair ${
               mode === "minify"
-                ? "bg-[#6366F1] text-white"
-                : "bg-white dark:bg-[#1E1E1E] text-[#737373] dark:text-[#A3A3A3] hover:text-[#171717] dark:hover:text-[#E5E5E5]"
+                ? "bg-ink text-white"
+                : "bg-white text-grey hover:text-ink"
             }`}
           >
             <Minimize2 className="h-3 w-3" />
@@ -205,16 +205,16 @@ export default function JsonFormatterClient() {
         {/* Indent selector (only visible in format mode) */}
         {mode === "format" && (
           <div className="flex items-center gap-2">
-            <span className="text-[11px] text-[#737373] dark:text-[#A3A3A3]">Indent:</span>
-            <div className="flex rounded-lg border border-[#E5E5E5] dark:border-[#2A2A2A] overflow-hidden">
+            <span className="text-[11px] text-grey">Indent:</span>
+            <div className="flex rounded-lg border border-hair overflow-hidden">
               {([2, 4, "tab"] as Indent[]).map((v) => (
                 <button
                   key={v}
                   onClick={() => setIndent(v)}
-                  className={`px-2.5 py-1 text-[11px] font-medium transition-colors border-r last:border-r-0 border-[#E5E5E5] dark:border-[#2A2A2A] ${
+                  className={`px-2.5 py-1 text-[11px] font-medium transition-colors border-r last:border-r-0 border-hair ${
                     indent === v
-                      ? "bg-[#6366F1]/15 text-[#6366F1]"
-                      : "bg-white dark:bg-[#1E1E1E] text-[#737373] dark:text-[#A3A3A3] hover:text-[#171717] dark:hover:text-[#E5E5E5]"
+                      ? "bg-lime/50 text-ink"
+                      : "bg-white text-grey hover:text-ink"
                   }`}
                 >
                   {v === "tab" ? "Tab" : `${v}sp`}
@@ -227,7 +227,7 @@ export default function JsonFormatterClient() {
         {/* Upload file */}
         <button
           onClick={() => fileInputRef.current?.click()}
-          className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#737373] dark:text-[#A3A3A3] hover:text-[#171717] dark:hover:text-[#E5E5E5] rounded-lg border border-[#E5E5E5] dark:border-[#2A2A2A] bg-white dark:bg-[#1E1E1E] transition-colors"
+          className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-grey hover:text-ink rounded-lg border border-hair bg-white transition-colors"
         >
           <Upload className="h-3 w-3" />
           Load .json file
@@ -244,7 +244,7 @@ export default function JsonFormatterClient() {
         {input && (
           <button
             onClick={handleClear}
-            className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#737373] dark:text-[#A3A3A3] hover:text-[#EF4444] rounded-lg border border-[#E5E5E5] dark:border-[#2A2A2A] bg-white dark:bg-[#1E1E1E] transition-colors"
+            className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-grey hover:text-[#EF4444] rounded-lg border border-hair bg-white transition-colors"
           >
             <RotateCcw className="h-3 w-3" />
             Clear
@@ -256,21 +256,21 @@ export default function JsonFormatterClient() {
       <div
         className={`relative mb-4 rounded-xl border-2 transition-colors ${
           isDragging
-            ? "border-[#6366F1] bg-[#6366F1]/5"
+            ? "border-ink bg-lime/50"
             : uiState === "error"
             ? "border-[#EF4444]/50"
             : uiState === "valid"
             ? "border-[#10B981]/50"
-            : "border-[#E5E5E5] dark:border-[#2A2A2A]"
+            : "border-hair"
         }`}
         onDrop={handleDrop}
         onDragOver={handleDragOver}
         onDragLeave={handleDragLeave}
       >
-        <div className="flex items-center justify-between px-3 py-2 border-b border-[#E5E5E5] dark:border-[#2A2A2A]">
-          <span className="text-[10px] font-semibold text-[#A3A3A3] uppercase tracking-wide">Input JSON</span>
+        <div className="flex items-center justify-between px-3 py-2 border-b border-hair">
+          <span className="text-[10px] font-semibold text-grey/70 uppercase tracking-wide">Input JSON</span>
           {input.trim() && (
-            <span className="text-[10px] text-[#A3A3A3]">
+            <span className="text-[10px] text-grey/70">
               {formatBytes(new TextEncoder().encode(input).length)}
             </span>
           )}
@@ -280,7 +280,7 @@ export default function JsonFormatterClient() {
           onChange={(e) => setInput(e.target.value)}
           placeholder={isDragging ? "Drop your .json file here…" : 'Paste JSON here or drag a .json file\n\n{"name": "SammaPix", "tools": 89}'}
           spellCheck={false}
-          className="w-full h-60 px-4 py-3 font-mono text-[12px] text-[#171717] dark:text-[#E5E5E5] bg-transparent resize-none outline-none leading-relaxed placeholder:text-[#D4D4D4] dark:placeholder:text-[#3A3A3A]"
+          className="w-full h-60 px-4 py-3 font-mono text-[12px] text-ink bg-transparent resize-none outline-none leading-relaxed placeholder:text-[#D4D4D4]"
           aria-label="JSON input"
         />
       </div>
@@ -316,16 +316,16 @@ export default function JsonFormatterClient() {
       )}
 
       {/* Output area */}
-      <div className="relative rounded-xl border border-[#E5E5E5] dark:border-[#2A2A2A] bg-[#FAFAFA] dark:bg-[#141414]">
-        <div className="flex items-center justify-between px-3 py-2 border-b border-[#E5E5E5] dark:border-[#2A2A2A]">
-          <span className="text-[10px] font-semibold text-[#A3A3A3] uppercase tracking-wide">Output</span>
+      <div className="relative rounded-xl border border-hair bg-paper">
+        <div className="flex items-center justify-between px-3 py-2 border-b border-hair">
+          <span className="text-[10px] font-semibold text-grey/70 uppercase tracking-wide">Output</span>
           {output && (
             <button
               onClick={handleCopy}
               className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-medium transition-colors ${
                 copied
                   ? "bg-[#10B981]/15 text-[#059669]"
-                  : "bg-white dark:bg-[#1E1E1E] text-[#525252] dark:text-[#A3A3A3] hover:text-[#6366F1] border border-[#E5E5E5] dark:border-[#2A2A2A]"
+                  : "bg-white text-grey hover:text-ink border border-hair"
               }`}
               aria-label="Copy output"
             >
@@ -348,7 +348,7 @@ export default function JsonFormatterClient() {
           value={output || (uiState === "error" ? "" : "")}
           placeholder={uiState === "error" ? "Fix the error above to see output…" : "Formatted output will appear here…"}
           spellCheck={false}
-          className="w-full h-72 px-4 py-3 font-mono text-[12px] text-[#171717] dark:text-[#E5E5E5] bg-transparent resize-none outline-none leading-relaxed placeholder:text-[#D4D4D4] dark:placeholder:text-[#404040]"
+          className="w-full h-72 px-4 py-3 font-mono text-[12px] text-ink bg-transparent resize-none outline-none leading-relaxed placeholder:text-[#D4D4D4]"
           aria-label="Formatted JSON output"
           aria-live="polite"
         />
@@ -363,12 +363,12 @@ export default function JsonFormatterClient() {
         ].map((tip) => (
           <div
             key={tip.title}
-            className="px-4 py-3 rounded-lg bg-[#FAFAFA] dark:bg-[#141414] border border-[#E5E5E5] dark:border-[#2A2A2A]"
+            className="px-4 py-3 rounded-lg bg-paper border border-hair"
           >
-            <p className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5] mb-1">
+            <p className="text-sm font-medium text-ink mb-1">
               {tip.icon} {tip.title}
             </p>
-            <p className="text-[11px] text-[#737373] dark:text-[#A3A3A3] leading-relaxed">{tip.desc}</p>
+            <p className="text-[11px] text-grey leading-relaxed">{tip.desc}</p>
           </div>
         ))}
       </div>

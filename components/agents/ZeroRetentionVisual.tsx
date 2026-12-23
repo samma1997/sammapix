@@ -14,13 +14,13 @@ export default function ZeroRetentionVisual() {
 
       <div className="fa-zr-stage relative h-24 w-20">
         {/* the file */}
-        <div className="fa-zr-file absolute inset-0 rounded-lg border border-[#E5E5E5] bg-white shadow-sm dark:border-[#2A2A2A] dark:bg-[#1E1E1E]">
-          <span className="fa-zr-dogear absolute right-0 top-0 h-4 w-4 rounded-bl-md border-b border-l border-[#E5E5E5] bg-[#FAFAFA] dark:border-[#2A2A2A] dark:bg-[#161616]" />
+        <div className="fa-zr-file absolute inset-0 rounded-lg border border-hair bg-white shadow-sm">
+          <span className="fa-zr-dogear absolute right-0 top-0 h-4 w-4 rounded-bl-md border-b border-l border-hair bg-paper" />
           <div className="absolute left-2.5 right-2.5 top-6 space-y-1.5">
-            <span className="block h-1 w-3/4 rounded-full bg-[#E5E5E5] dark:bg-[#2A2A2A]" />
-            <span className="block h-1 w-full rounded-full bg-[#E5E5E5] dark:bg-[#2A2A2A]" />
-            <span className="block h-1 w-2/3 rounded-full bg-[#E5E5E5] dark:bg-[#2A2A2A]" />
-            <span className="block h-1 w-5/6 rounded-full bg-[#E5E5E5] dark:bg-[#2A2A2A]" />
+            <span className="block h-1 w-3/4 rounded-full bg-[#E5E5E5]" />
+            <span className="block h-1 w-full rounded-full bg-[#E5E5E5]" />
+            <span className="block h-1 w-2/3 rounded-full bg-[#E5E5E5]" />
+            <span className="block h-1 w-5/6 rounded-full bg-[#E5E5E5]" />
           </div>
           {/* processing scan sweep */}
           <span className="fa-zr-scan absolute inset-x-0 top-0 h-6" />
@@ -69,7 +69,7 @@ const css = `
   width: 4px;
   margin: -2px 0 0 -2px;
   border-radius: 9999px;
-  background: #6366F1;
+  background: #0A0A0A;
   opacity: 0;
   --angle: calc(var(--n) * 30deg);
   --dist: 46px;

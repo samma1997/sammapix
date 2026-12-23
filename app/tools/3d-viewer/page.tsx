@@ -191,7 +191,7 @@ const howToSchema = {
 // ── Inline hero icon ──────────────────────────────────────────────────────────
 
 function Icon3dViewerSmall() {
-  const accent = "#6366F1";
+  const accent = "#0A0A0A";
   return (
     <svg width="18" height="18" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
       <path d="M24 4 L44 16 L44 32 L24 44 L4 32 L4 16 Z" stroke={accent} strokeWidth="2" fill={accent} fillOpacity="0.1" strokeLinejoin="round"/>
@@ -254,7 +254,7 @@ export default function ThreeDViewerPage() {
 
           {/* About */}
           <section>
-            <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
+            <h2 className="font-display m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
               View 3D models without installing software
             </h2>
             <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-3">
@@ -274,7 +274,7 @@ export default function ThreeDViewerPage() {
 
           {/* Use cases */}
           <section>
-            <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
+            <h2 className="font-display m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
               Common use cases
             </h2>
             <div className="grid sm:grid-cols-2 gap-4">
@@ -306,7 +306,7 @@ export default function ThreeDViewerPage() {
 
           {/* Related tools */}
           <section>
-            <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
+            <h2 className="font-display m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
               Related tools
             </h2>
             <div className="grid sm:grid-cols-3 gap-3">
@@ -318,7 +318,7 @@ export default function ThreeDViewerPage() {
                 <Link
                   key={t.href}
                   href={t.href}
-                  className="px-3 py-3 border border-hair bg-white hover:border-[#6366F1]/60 transition-colors"
+                  className="px-3 py-3 border border-hair bg-white hover:border-ink transition-colors"
                 >
                   <p className="text-xs font-semibold text-ink mb-0.5">{t.label}</p>
                   <p className="text-[11px] text-grey">{t.desc}</p>
@@ -329,10 +329,10 @@ export default function ThreeDViewerPage() {
 
           {/* FAQ */}
           <section>
-            <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
+            <h2 className="font-display m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
               Frequently asked questions
             </h2>
-            <div className="divide-y divide-[#E5E5E5]">
+            <div className="divide-y divide-hair">
               {faqSchema.mainEntity.map((q) => (
                 <details key={q.name} className="group py-4">
                   <summary className="cursor-pointer list-none flex items-start justify-between gap-4 text-sm font-medium text-ink hover:text-ink transition-colors [&::-webkit-details-marker]:hidden">

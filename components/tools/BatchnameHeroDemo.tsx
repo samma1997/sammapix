@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
  * 3 presets (by date, by location, sequential), ogni file si rinomina in
  * sequenza con freccia animata.
  *
- * Brand color: #8B5CF6 (violet)
+ * Brand color: #0A0A0A (violet)
  */
 
 type Preset = {
@@ -100,30 +100,30 @@ export default function BatchnameHeroDemo() {
   return (
     <div className="relative">
       <div
-        className="relative rounded-md overflow-hidden shadow-sm border border-[#E5E5E5] dark:border-[#2A2A2A] bg-white dark:bg-[#171717]"
+        className="relative rounded-md overflow-hidden shadow-sm border border-hair bg-white"
         style={{ aspectRatio: "4/3" }}
       >
         {/* Toolbar */}
-        <div className="flex items-center gap-2 px-2 py-1.5 border-b border-[#E5E5E5] dark:border-[#2A2A2A] bg-[#F5F5F5] dark:bg-[#1E1E1E]">
+        <div className="flex items-center gap-2 px-2 py-1.5 border-b border-hair bg-paper">
           <div className="flex gap-1.5">
             <span className="w-2 h-2 rounded-full bg-[#FF5F57]" />
             <span className="w-2 h-2 rounded-full bg-[#FEBC2E]" />
             <span className="w-2 h-2 rounded-full bg-[#28C840]" />
           </div>
-          <span className="text-[10px] font-medium text-[#737373] ml-1 truncate">
+          <span className="text-[10px] font-medium text-grey ml-1 truncate">
             {ORIG_FILES.length} files selected
           </span>
-          <div className="ml-auto inline-flex items-center gap-1 text-[9px] font-bold px-1.5 py-0.5 rounded text-[#5B21B6] bg-[#8B5CF6]/12 dark:text-[#C4B5FD] dark:bg-[#5B21B6]/30">
+          <div className="ml-auto inline-flex items-center gap-1 text-[9px] font-bold px-1.5 py-0.5 rounded text-[#5B21B6] bg-lime/50">
             <Pencil className="h-2.5 w-2.5" strokeWidth={2.5} />
             {preset.label}
           </div>
         </div>
 
         {/* Pattern input field */}
-        <div className="px-2.5 py-1.5 border-b border-[#E5E5E5] dark:border-[#2A2A2A] bg-[#FAFAFA] dark:bg-[#1A1A1A] flex items-center gap-2">
-          <Type className="h-3 w-3 text-[#8B5CF6]" strokeWidth={2} />
-          <span className="text-[9px] font-semibold text-[#737373] uppercase tracking-wide">Pattern</span>
-          <code key={preset.pattern} className="text-[10px] font-mono text-[#171717] dark:text-[#E5E5E5] flex-1 truncate" style={{ animation: "batchname-fade 0.4s ease-out" }}>
+        <div className="px-2.5 py-1.5 border-b border-hair bg-paper flex items-center gap-2">
+          <Type className="h-3 w-3 text-ink" strokeWidth={2} />
+          <span className="text-[9px] font-semibold text-grey uppercase tracking-wide">Pattern</span>
+          <code key={preset.pattern} className="text-[10px] font-mono text-ink flex-1 truncate" style={{ animation: "batchname-fade 0.4s ease-out" }}>
             {preset.pattern}
           </code>
         </div>
@@ -145,24 +145,24 @@ export default function BatchnameHeroDemo() {
                   <div
                     className={cn(
                       "px-1.5 py-1 rounded truncate transition-all duration-300",
-                      active && "bg-[#8B5CF6]/10",
-                      done && "text-[#A3A3A3] line-through",
-                      !done && !active && "text-[#525252]"
+                      active && "bg-lime/50",
+                      done && "text-grey/70 line-through",
+                      !done && !active && "text-grey"
                     )}
                   >
                     {orig}
                   </div>
-                  <div className="flex items-center text-[#A3A3A3]">
-                    <ArrowRight className={cn("h-2.5 w-2.5 transition-all duration-300", active ? "text-[#8B5CF6]" : done ? "text-[#16A34A]" : "text-[#D4D4D4]")} strokeWidth={2.5} />
+                  <div className="flex items-center text-grey/70">
+                    <ArrowRight className={cn("h-2.5 w-2.5 transition-all duration-300", active ? "text-ink" : done ? "text-[#16A34A]" : "text-[#D4D4D4]")} strokeWidth={2.5} />
                   </div>
                   <div
                     className={cn(
                       "px-1.5 py-1 rounded truncate transition-all duration-300",
                       done
-                        ? "text-[#5B21B6] dark:text-[#C4B5FD] font-semibold"
+                        ? "text-[#5B21B6] font-semibold"
                         : active
-                        ? "bg-[#8B5CF6]/15 text-[#5B21B6] dark:text-[#C4B5FD] font-semibold"
-                        : "text-[#A3A3A3]"
+                        ? "bg-lime/50 text-[#5B21B6] font-semibold"
+                        : "text-grey/70"
                     )}
                   >
                     {done || active ? renamed : "—"}
@@ -174,12 +174,12 @@ export default function BatchnameHeroDemo() {
         </div>
 
         {/* Bottom counter */}
-        <div className="absolute bottom-2 right-2 z-10 flex items-center gap-2 px-2 py-1 rounded backdrop-blur-sm bg-white/95 dark:bg-[#0F1729]/95 border border-[#E5E5E5] dark:border-[#2A2A2A] shadow-sm">
+        <div className="absolute bottom-2 right-2 z-10 flex items-center gap-2 px-2 py-1 rounded backdrop-blur-sm bg-white/95 border border-hair shadow-sm">
           {isAllDone && <CheckCircle2 className="h-3 w-3 text-[#16A34A]" strokeWidth={2.5} />}
-          <span className="text-[10px] font-semibold tabular-nums text-[#171717] dark:text-[#E5E5E5]">
+          <span className="text-[10px] font-semibold tabular-nums text-ink">
             {Math.min(step, ORIG_FILES.length)}/{ORIG_FILES.length}
           </span>
-          <span className="text-[8px] text-[#737373] uppercase tracking-wide">renamed</span>
+          <span className="text-[8px] text-grey uppercase tracking-wide">renamed</span>
         </div>
       </div>
 
@@ -195,8 +195,8 @@ export default function BatchnameHeroDemo() {
               className={cn(
                 "inline-flex items-center gap-1 px-1.5 py-0.5 text-[10px] font-medium rounded border transition-all duration-300",
                 active
-                  ? "border-[#8B5CF6] bg-[#8B5CF6]/[0.08] text-[#5B21B6] dark:text-[#C4B5FD]"
-                  : "border-[#E5E5E5] dark:border-[#333] bg-white dark:bg-[#252525] text-[#A3A3A3] hover:bg-[#F5F5F5]"
+                  ? "border-[#0A0A0A] bg-lime/50 text-[#5B21B6]"
+                  : "border-hair bg-white text-grey/70 hover:bg-paper"
               )}
             >
               {p.label}

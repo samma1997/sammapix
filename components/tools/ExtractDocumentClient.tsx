@@ -303,18 +303,18 @@ export default function ExtractDocumentClient() {
     <div className="max-w-3xl mx-auto px-4 py-6 space-y-4">
       {/* Auth gate */}
       {!isLoggedIn && (
-        <div className="border border-[#C7D2FE] bg-[#EEF2FF]/40 rounded-md p-4 flex items-start gap-3">
-          <Sparkles className="h-4 w-4 text-[#6366F1] mt-0.5 shrink-0" strokeWidth={1.5} />
+        <div className="border border-[#E5E5E0] bg-[#F6F6F1]/40 rounded-md p-4 flex items-start gap-3">
+          <Sparkles className="h-4 w-4 text-ink mt-0.5 shrink-0" strokeWidth={1.5} />
           <div className="flex-1 min-w-0">
-            <p className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5] mb-1">
+            <p className="text-sm font-medium text-ink mb-1">
               Sign in to use AI Document Extractor
             </p>
-            <p className="text-xs text-[#737373] mb-3">
+            <p className="text-xs text-grey mb-3">
               Free accounts get {AI_OPS_FREE_PER_DAY} AI credits per day. No credit card required.
             </p>
             <button
               onClick={() => signIn()}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-[#171717] text-white rounded-md hover:bg-[#262626] transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-ink text-white rounded-md hover:bg-ink/85 transition-colors"
             >
               Sign in — it&apos;s free
             </button>
@@ -324,8 +324,8 @@ export default function ExtractDocumentClient() {
 
       {/* Rate limit indicator */}
       {isLoggedIn && remaining !== null && (
-        <div className="flex items-center gap-2 text-xs text-[#737373]">
-          <span className="inline-flex items-center gap-1 px-2 py-1 bg-[#F5F5F5] dark:bg-[#252525] border border-[#E5E5E5] dark:border-[#2A2A2A] rounded text-[#525252] dark:text-[#A3A3A3]">
+        <div className="flex items-center gap-2 text-xs text-grey">
+          <span className="inline-flex items-center gap-1 px-2 py-1 bg-paper border border-hair rounded text-grey">
             <Sparkles className="h-3 w-3" strokeWidth={1.5} />
             {remaining} remaining today
           </span>
@@ -343,8 +343,8 @@ export default function ExtractDocumentClient() {
         onClick={() => fileInputRef.current?.click()}
         className={`border rounded-lg p-8 text-center cursor-pointer transition-all ${
           isDragging
-            ? "border-[#6366F1] bg-[#EEF2FF]/20"
-            : "border-dashed border-[#D4D4D4] dark:border-[#3A3A3A] bg-[#FAFAFA] dark:bg-[#1E1E1E] hover:bg-[#F5F5F5] dark:hover:bg-[#252525] hover:border-[#A3A3A3]"
+            ? "border-ink bg-[#F6F6F1]/20"
+            : "border-dashed border-[#D4D4D4] bg-paper hover:bg-paper hover:border-ink"
         }`}
         role="button"
         tabIndex={0}
@@ -360,14 +360,14 @@ export default function ExtractDocumentClient() {
           onChange={handleFileInput}
         />
         <div className="flex flex-col items-center gap-2">
-          <div className="h-10 w-10 rounded-lg border border-[#E5E5E5] dark:border-[#2A2A2A] bg-white dark:bg-[#252525] flex items-center justify-center">
-            <Upload className="h-5 w-5 text-[#A3A3A3]" strokeWidth={1.5} />
+          <div className="h-10 w-10 rounded-lg border border-hair bg-white flex items-center justify-center">
+            <Upload className="h-5 w-5 text-grey/70" strokeWidth={1.5} />
           </div>
           <div>
-            <p className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5]">
+            <p className="text-sm font-medium text-ink">
               Drop receipts, invoices, or PDFs here
             </p>
-            <p className="text-xs text-[#737373] mt-0.5">
+            <p className="text-xs text-grey mt-0.5">
               JPG, PNG, WebP, PDF &mdash; multiple files supported &middot; max 20 MB each
             </p>
           </div>
@@ -376,10 +376,10 @@ export default function ExtractDocumentClient() {
 
       {/* Size warning banner */}
       {sizeWarning && (
-        <div className="flex items-start justify-between gap-3 px-4 py-3 border border-[#FDE68A] bg-[#FFFBEB] dark:bg-[#1C1700] dark:border-[#854D0E] rounded-md">
+        <div className="flex items-start justify-between gap-3 px-4 py-3 border border-[#FDE68A] bg-[#FFFBEB] rounded-md">
           <div className="flex items-start gap-2">
             <AlertCircle className="h-4 w-4 text-[#D97706] shrink-0 mt-0.5" strokeWidth={1.5} />
-            <p className="text-xs text-[#B45309] dark:text-[#D97706]">{sizeWarning}</p>
+            <p className="text-xs text-[#B45309]">{sizeWarning}</p>
           </div>
           <button
             onClick={() => setSizeWarning(null)}
@@ -399,7 +399,7 @@ export default function ExtractDocumentClient() {
               <button
                 onClick={processAll}
                 disabled={processingCount > 0}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium bg-[#171717] dark:bg-[#E5E5E5] text-white dark:text-[#171717] rounded-md hover:bg-[#262626] dark:hover:bg-[#D4D4D4] disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium bg-ink text-white rounded-md hover:bg-ink/85 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
               >
                 {processingCount > 0 ? (
                   <>
@@ -416,7 +416,7 @@ export default function ExtractDocumentClient() {
             )}
           </div>
           {doneCount > 0 && (
-            <span className="text-xs text-[#A3A3A3]">
+            <span className="text-xs text-grey/70">
               {doneCount} document{doneCount !== 1 ? "s" : ""} extracted
             </span>
           )}
@@ -429,13 +429,13 @@ export default function ExtractDocumentClient() {
           {items.map((item) => (
             <div
               key={item.id}
-              className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md bg-white dark:bg-[#1E1E1E] overflow-hidden"
+              className="border border-hair rounded-md bg-white overflow-hidden"
             >
               {/* File header */}
-              <div className="flex items-center justify-between gap-2 px-3 py-2 border-b border-[#E5E5E5] dark:border-[#2A2A2A] bg-[#FAFAFA] dark:bg-[#252525]">
+              <div className="flex items-center justify-between gap-2 px-3 py-2 border-b border-hair bg-paper">
                 <div className="flex items-center gap-2 min-w-0">
-                  <FileText className="h-3.5 w-3.5 text-[#A3A3A3] shrink-0" strokeWidth={1.5} />
-                  <p className="text-xs font-medium text-[#525252] dark:text-[#A3A3A3] truncate">
+                  <FileText className="h-3.5 w-3.5 text-grey/70 shrink-0" strokeWidth={1.5} />
+                  <p className="text-xs font-medium text-grey truncate">
                     {item.file.name}
                   </p>
                 </div>
@@ -443,14 +443,14 @@ export default function ExtractDocumentClient() {
                   {item.status === "idle" && isLoggedIn && (
                     <button
                       onClick={() => processItem(item)}
-                      className="text-xs text-[#6366F1] hover:underline"
+                      className="text-xs text-ink hover:underline"
                     >
                       Extract
                     </button>
                   )}
                   <button
                     onClick={() => removeItem(item.id)}
-                    className="p-0.5 text-[#A3A3A3] hover:text-[#525252] dark:hover:text-[#E5E5E5] transition-colors"
+                    className="p-0.5 text-grey/70 hover:text-grey transition-colors"
                     aria-label="Remove file"
                   >
                     <X className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -461,11 +461,11 @@ export default function ExtractDocumentClient() {
               {/* Status / result */}
               <div className="p-3">
                 {item.status === "idle" && (
-                  <p className="text-xs text-[#A3A3A3]">Ready to extract</p>
+                  <p className="text-xs text-grey/70">Ready to extract</p>
                 )}
 
                 {item.status === "processing" && (
-                  <div className="flex items-center gap-1.5 text-xs text-[#737373]">
+                  <div className="flex items-center gap-1.5 text-xs text-grey">
                     <Loader2 className="h-3 w-3 animate-spin" strokeWidth={1.5} />
                     Analyzing document...
                   </div>
@@ -495,9 +495,9 @@ export default function ExtractDocumentClient() {
 
       {/* PRO badge note */}
       {isLoggedIn && (
-        <p className="text-xs text-[#A3A3A3] text-center">
+        <p className="text-xs text-grey/70 text-center">
           Free: {AI_OPS_FREE_PER_DAY} AI credits/day &middot;{" "}
-          <a href="/dashboard/upgrade" className="text-[#6366F1] hover:underline">
+          <a href="/dashboard/upgrade" className="text-ink hover:underline">
             Pro
           </a>{" "}
           unlocks {AI_OPS_PRO_PER_DAY}/day
@@ -539,17 +539,17 @@ function ExtractedResult({
       {/* Summary badges row */}
       <div className="flex flex-wrap items-center gap-2">
         {data.documentType && (
-          <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold uppercase tracking-wide bg-[#6366F1]/10 text-[#4338CA] dark:text-[#A5B4FC]">
+          <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold uppercase tracking-wide bg-lime/50 text-ink">
             {data.documentType}
           </span>
         )}
         {data.vendor && (
-          <span className="text-xs font-medium text-[#171717] dark:text-[#E5E5E5]">
+          <span className="text-xs font-medium text-ink">
             {data.vendor}
           </span>
         )}
         {data.date && (
-          <span className="text-xs text-[#737373]">{data.date}</span>
+          <span className="text-xs text-grey">{data.date}</span>
         )}
       </div>
 
@@ -562,20 +562,20 @@ function ExtractedResult({
 
       {/* Line items table */}
       {hasLineItems && (
-        <div className="overflow-x-auto rounded border border-[#E5E5E5] dark:border-[#2A2A2A]">
+        <div className="overflow-x-auto rounded border border-hair">
           <table className="w-full text-xs">
             <thead>
-              <tr className="bg-[#F5F5F5] dark:bg-[#252525]">
-                <th className="text-left px-2.5 py-1.5 font-semibold text-[#525252] dark:text-[#A3A3A3]">
+              <tr className="bg-paper">
+                <th className="text-left px-2.5 py-1.5 font-semibold text-grey">
                   Description
                 </th>
-                <th className="text-right px-2.5 py-1.5 font-semibold text-[#525252] dark:text-[#A3A3A3] w-12">
+                <th className="text-right px-2.5 py-1.5 font-semibold text-grey w-12">
                   Qty
                 </th>
-                <th className="text-right px-2.5 py-1.5 font-semibold text-[#525252] dark:text-[#A3A3A3] w-20">
+                <th className="text-right px-2.5 py-1.5 font-semibold text-grey w-20">
                   Unit
                 </th>
-                <th className="text-right px-2.5 py-1.5 font-semibold text-[#525252] dark:text-[#A3A3A3] w-20">
+                <th className="text-right px-2.5 py-1.5 font-semibold text-grey w-20">
                   Amount
                 </th>
               </tr>
@@ -584,18 +584,18 @@ function ExtractedResult({
               {data.lineItems.map((item, idx) => (
                 <tr
                   key={idx}
-                  className="border-t border-[#E5E5E5] dark:border-[#2A2A2A] even:bg-[#FAFAFA] dark:even:bg-[#1A1A1A]"
+                  className="border-t border-hair even:bg-paper"
                 >
-                  <td className="px-2.5 py-1.5 text-[#171717] dark:text-[#E5E5E5]">
+                  <td className="px-2.5 py-1.5 text-ink">
                     {item.description ?? "—"}
                   </td>
-                  <td className="px-2.5 py-1.5 text-right text-[#737373] tabular-nums">
+                  <td className="px-2.5 py-1.5 text-right text-grey tabular-nums">
                     {item.quantity ?? "—"}
                   </td>
-                  <td className="px-2.5 py-1.5 text-right text-[#737373] tabular-nums font-mono">
+                  <td className="px-2.5 py-1.5 text-right text-grey tabular-nums font-mono">
                     {formatCurrency(item.unitPrice, currencyCode)}
                   </td>
-                  <td className="px-2.5 py-1.5 text-right text-[#171717] dark:text-[#E5E5E5] tabular-nums font-mono">
+                  <td className="px-2.5 py-1.5 text-right text-ink tabular-nums font-mono">
                     {formatCurrency(item.amount, currencyCode)}
                   </td>
                 </tr>
@@ -607,14 +607,14 @@ function ExtractedResult({
 
       {/* Summary */}
       {data.summary && (
-        <p className="text-xs text-[#737373] italic leading-relaxed">{data.summary}</p>
+        <p className="text-xs text-grey italic leading-relaxed">{data.summary}</p>
       )}
 
       {/* Action buttons */}
       <div className="flex items-center gap-2 pt-1">
         <button
           onClick={onCopyJson}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md text-[#525252] dark:text-[#A3A3A3] bg-white dark:bg-[#1E1E1E] hover:border-[#A3A3A3] hover:text-[#171717] dark:hover:text-[#E5E5E5] transition-colors"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs border border-hair rounded-md text-grey bg-white hover:border-ink hover:text-ink transition-colors"
         >
           {copied ? (
             <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={1.5} />
@@ -626,7 +626,7 @@ function ExtractedResult({
         {hasLineItems && (
           <button
             onClick={onDownloadCsv}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md text-[#525252] dark:text-[#A3A3A3] bg-white dark:bg-[#1E1E1E] hover:border-[#A3A3A3] hover:text-[#171717] dark:hover:text-[#E5E5E5] transition-colors"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs border border-hair rounded-md text-grey bg-white hover:border-ink hover:text-ink transition-colors"
           >
             <Download className="h-3.5 w-3.5" strokeWidth={1.5} />
             Download CSV
@@ -652,18 +652,18 @@ function FieldBox({
     <div
       className={`rounded-md border px-2.5 py-2 ${
         highlight
-          ? "border-[#C7D2FE] bg-[#EEF2FF]/40 dark:border-[#4338CA]/40 dark:bg-[#1e1e3a]/30"
-          : "border-[#E5E5E5] dark:border-[#2A2A2A] bg-[#FAFAFA] dark:bg-[#252525]"
+          ? "border-[#E5E5E0] bg-[#F6F6F1]/40"
+          : "border-hair bg-paper"
       }`}
     >
-      <p className="text-[9px] font-semibold text-[#A3A3A3] uppercase tracking-wide mb-0.5">
+      <p className="text-[9px] font-semibold text-grey/70 uppercase tracking-wide mb-0.5">
         {label}
       </p>
       <p
         className={`text-sm font-mono font-semibold ${
           highlight
-            ? "text-[#4338CA] dark:text-[#A5B4FC]"
-            : "text-[#171717] dark:text-[#E5E5E5]"
+            ? "text-ink"
+            : "text-ink"
         }`}
       >
         {value}

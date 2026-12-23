@@ -243,8 +243,8 @@ export default function RemoveBgClient() {
             "relative flex flex-col items-center justify-center gap-3 p-8 sm:p-10",
             "border-[1.5px] border-dashed rounded-lg cursor-pointer transition-all duration-200",
             isDragActive
-              ? "border-[#6366F1] bg-[#6366F1]/[0.04] dark:bg-[#6366F1]/[0.08]"
-              : "border-[#D4D4D4] dark:border-[#404040] bg-[#FAFAFA] dark:bg-[#1E1E1E] hover:bg-[#F5F5F5] dark:hover:bg-[#252525] hover:border-[#A3A3A3] dark:hover:border-[#525252]"
+              ? "border-ink bg-lime/50"
+              : "border-[#D4D4D4] bg-paper hover:bg-paper hover:border-ink"
           )}
         >
           <input {...getInputProps()} />
@@ -252,23 +252,23 @@ export default function RemoveBgClient() {
             className={cn(
               "h-10 w-10 rounded-md border flex items-center justify-center",
               isDragActive
-                ? "border-[#6366F1]/30 bg-[#6366F1]/10"
-                : "border-[#E5E5E5] dark:border-[#2A2A2A] bg-white dark:bg-[#252525]"
+                ? "border-ink bg-lime/50"
+                : "border-hair bg-white"
             )}
           >
             <Upload
               className={cn(
                 "h-5 w-5",
-                isDragActive ? "text-[#6366F1]" : "text-[#A3A3A3]"
+                isDragActive ? "text-ink" : "text-grey/70"
               )}
               strokeWidth={1.5}
             />
           </div>
           <div className="text-center">
-            <p className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5]">
+            <p className="text-sm font-medium text-ink">
               {isDragActive ? "Drop images here" : "Drop images or click to browse"}
             </p>
-            <p className="text-xs text-[#A3A3A3] dark:text-[#737373] mt-1">
+            <p className="text-xs text-grey/70 mt-1">
               JPG, PNG, WebP up to {isPro ? "50" : "20"} MB
             </p>
           </div>
@@ -276,7 +276,7 @@ export default function RemoveBgClient() {
 
         {/* ── Background color picker ── */}
         <div className="mt-3 flex items-center gap-2 flex-wrap">
-          <span className="text-xs font-medium text-[#525252] dark:text-[#A3A3A3] mr-1">
+          <span className="text-xs font-medium text-grey mr-1">
             Background:
           </span>
           {([
@@ -293,12 +293,12 @@ export default function RemoveBgClient() {
                 className={cn(
                   "inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium rounded-md border transition-colors",
                   active
-                    ? "border-[#6366F1] bg-[#6366F1]/[0.06] text-[#6366F1]"
-                    : "border-[#E5E5E5] dark:border-[#333] bg-white dark:bg-[#252525] text-[#525252] dark:text-[#A3A3A3] hover:bg-[#F5F5F5] dark:hover:bg-[#2A2A2A]"
+                    ? "border-ink bg-lime/50 text-ink"
+                    : "border-hair bg-white text-grey hover:bg-paper"
                 )}
               >
                 <span
-                  className="h-3.5 w-3.5 rounded-sm border border-[#E5E5E5] dark:border-[#444]"
+                  className="h-3.5 w-3.5 rounded-sm border border-hair"
                   style={
                     opt.swatch === "checker"
                       ? {
@@ -320,12 +320,12 @@ export default function RemoveBgClient() {
             className={cn(
               "inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium rounded-md border transition-colors",
               isCustomActive
-                ? "border-[#6366F1] bg-[#6366F1]/[0.06] text-[#6366F1]"
-                : "border-[#E5E5E5] dark:border-[#333] bg-white dark:bg-[#252525] text-[#525252] dark:text-[#A3A3A3] hover:bg-[#F5F5F5] dark:hover:bg-[#2A2A2A]"
+                ? "border-ink bg-lime/50 text-ink"
+                : "border-hair bg-white text-grey hover:bg-paper"
             )}
           >
             <span
-              className="h-3.5 w-3.5 rounded-sm border border-[#E5E5E5] dark:border-[#444]"
+              className="h-3.5 w-3.5 rounded-sm border border-hair"
               style={{ backgroundColor: customHex }}
             />
             Custom
@@ -339,12 +339,12 @@ export default function RemoveBgClient() {
                 setCustomHex(v);
                 setBgColor(v);
               }}
-              className="h-7 w-9 rounded border border-[#E5E5E5] dark:border-[#333] cursor-pointer bg-transparent"
+              className="h-7 w-9 rounded border border-hair cursor-pointer bg-transparent"
               aria-label="Custom background color"
             />
           )}
           {isJpegOutput && (
-            <span className="text-[11px] text-[#A3A3A3] ml-auto">
+            <span className="text-[11px] text-grey/70 ml-auto">
               Output: JPG
             </span>
           )}
@@ -358,7 +358,7 @@ export default function RemoveBgClient() {
                 <button
                   onClick={processAll}
                   disabled={isProcessing}
-                  className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-md bg-[#171717] text-white dark:bg-white dark:text-[#171717] hover:bg-[#262626] dark:hover:bg-[#E5E5E5] transition-colors disabled:opacity-50"
+                  className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-md bg-ink text-white hover:bg-ink/85 transition-colors disabled:opacity-50"
                 >
                   {isProcessing ? (
                     <>
@@ -376,7 +376,7 @@ export default function RemoveBgClient() {
               {doneCount > 1 && (
                 <button
                   onClick={downloadAllZip}
-                  className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-md border border-[#E5E5E5] dark:border-[#333] bg-white dark:bg-[#252525] text-[#171717] dark:text-[#E5E5E5] hover:bg-[#F5F5F5] dark:hover:bg-[#2A2A2A] transition-colors"
+                  className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-md border border-hair bg-white text-ink hover:bg-paper transition-colors"
                 >
                   <Download className="h-4 w-4" strokeWidth={1.5} />
                   Download ZIP
@@ -385,7 +385,7 @@ export default function RemoveBgClient() {
             </div>
             <button
               onClick={clearAll}
-              className="text-xs text-[#A3A3A3] hover:text-[#DC2626] transition-colors"
+              className="text-xs text-grey/70 hover:text-[#DC2626] transition-colors"
             >
               Clear all
             </button>
@@ -394,7 +394,7 @@ export default function RemoveBgClient() {
 
         {/* ── Live preview (Before/After slider) ── */}
         {previewItem && previewItem.resultUrl && (
-          <div className="mt-3 rounded-md border border-[#E5E5E5] dark:border-[#2A2A2A] bg-white dark:bg-[#1E1E1E] p-2">
+          <div className="mt-3 rounded-md border border-hair bg-white p-2">
             <BeforeAfterSlider
               beforeSrc={previewItem.previewUrl}
               afterSrc={previewItem.resultUrl}
@@ -418,12 +418,12 @@ export default function RemoveBgClient() {
             {files.map((item) => (
               <div
                 key={item.id}
-                className="flex items-center gap-3 p-3 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md bg-white dark:bg-[#1E1E1E]"
+                className="flex items-center gap-3 p-3 border border-hair rounded-md bg-white"
               >
                 {/* Thumbnail — before / after */}
                 <div className="flex gap-2 shrink-0">
                   {/* Original */}
-                  <div className="w-12 h-12 rounded overflow-hidden bg-[#F5F5F5] dark:bg-[#252525] border border-[#E5E5E5] dark:border-[#2A2A2A]">
+                  <div className="w-12 h-12 rounded overflow-hidden bg-paper border border-hair">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={item.previewUrl}
@@ -434,7 +434,7 @@ export default function RemoveBgClient() {
                   {/* Result (checkerboard bg for transparency) */}
                   {item.resultUrl && (
                     <div
-                      className="w-12 h-12 rounded overflow-hidden border border-[#6366F1]/30"
+                      className="w-12 h-12 rounded overflow-hidden border border-ink"
                       style={{
                         backgroundImage:
                           "linear-gradient(45deg, #ccc 25%, transparent 25%), linear-gradient(-45deg, #ccc 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #ccc 75%), linear-gradient(-45deg, transparent 75%, #ccc 75%)",
@@ -454,11 +454,11 @@ export default function RemoveBgClient() {
 
                 {/* Info */}
                 <div className="flex-1 min-w-0">
-                  <p className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5] truncate">
+                  <p className="text-sm font-medium text-ink truncate">
                     {item.file.name}
                   </p>
                   <div className="flex items-center gap-2 mt-0.5">
-                    <span className="text-xs text-[#A3A3A3]">
+                    <span className="text-xs text-grey/70">
                       {formatBytes(item.file.size)}
                     </span>
                     {item.status === "done" && item.result && (
@@ -469,9 +469,9 @@ export default function RemoveBgClient() {
                   </div>
                   {/* Progress bar */}
                   {item.status === "processing" && (
-                    <div className="mt-1.5 h-1 w-full bg-[#E5E5E5] dark:bg-[#2A2A2A] rounded-full overflow-hidden">
+                    <div className="mt-1.5 h-1 w-full bg-[#E5E5E5] rounded-full overflow-hidden">
                       <div
-                        className="h-full bg-[#6366F1] rounded-full transition-all duration-300"
+                        className="h-full bg-ink rounded-full transition-all duration-300"
                         style={{ width: `${item.progress}%` }}
                       />
                     </div>
@@ -487,26 +487,26 @@ export default function RemoveBgClient() {
                 {/* Actions */}
                 <div className="flex items-center gap-1 shrink-0">
                   {item.status === "processing" && (
-                    <Loader2 className="h-4 w-4 text-[#6366F1] animate-spin" strokeWidth={1.5} />
+                    <Loader2 className="h-4 w-4 text-ink animate-spin" strokeWidth={1.5} />
                   )}
                   {item.status === "done" && (
                     <>
                       <CheckCircle2 className="h-4 w-4 text-[#16A34A]" strokeWidth={2} />
                       <button
                         onClick={() => downloadFile(item)}
-                        className="p-1.5 rounded-md hover:bg-[#F5F5F5] dark:hover:bg-[#252525] transition-colors"
+                        className="p-1.5 rounded-md hover:bg-paper transition-colors"
                         aria-label="Download"
                       >
-                        <Download className="h-4 w-4 text-[#525252] dark:text-[#A3A3A3]" strokeWidth={1.5} />
+                        <Download className="h-4 w-4 text-grey" strokeWidth={1.5} />
                       </button>
                     </>
                   )}
                   <button
                     onClick={() => removeFile(item.id)}
-                    className="p-1.5 rounded-md hover:bg-[#F5F5F5] dark:hover:bg-[#252525] transition-colors"
+                    className="p-1.5 rounded-md hover:bg-paper transition-colors"
                     aria-label="Remove"
                   >
-                    <X className="h-4 w-4 text-[#A3A3A3] hover:text-[#DC2626]" strokeWidth={1.5} />
+                    <X className="h-4 w-4 text-grey/70 hover:text-[#DC2626]" strokeWidth={1.5} />
                   </button>
                 </div>
               </div>
@@ -516,7 +516,7 @@ export default function RemoveBgClient() {
 
         {/* ── First-use model notice ── */}
         {!hasFiles && (
-          <p className="text-center text-xs text-[#A3A3A3] dark:text-[#737373] mt-4">
+          <p className="text-center text-xs text-grey/70 mt-4">
             The AI model (~40 MB) is downloaded once on first use and cached in your browser.
           </p>
         )}

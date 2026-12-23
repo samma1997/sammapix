@@ -34,7 +34,7 @@ export default function AiRenameModal({ open, onClose }: AiRenameModalProps) {
       <DialogContent className="max-w-sm">
         <DialogHeader>
           <div className="flex items-center gap-2 mb-1">
-            <div className="h-8 w-8 rounded-md bg-brand-light border border-indigo-200 flex items-center justify-center">
+            <div className="h-8 w-8 rounded-md bg-brand-light border border-hair flex items-center justify-center">
               <Sparkles className="h-4 w-4 text-brand" strokeWidth={1.5} />
             </div>
           </div>

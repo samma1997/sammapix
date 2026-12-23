@@ -37,10 +37,10 @@ export default function PipelineFlow() {
 
       {/* before / after chip */}
       <div className="mb-8 flex items-center justify-center gap-2.5 text-sm">
-        <span className="rounded-lg border border-[#E5E5E5] bg-white px-3 py-1.5 font-mono text-[#737373] line-through dark:border-[#2A2A2A] dark:bg-[#1E1E1E]">2.3 MB</span>
-        <ChevronRight className="h-4 w-4 text-[#A3A3A3]" strokeWidth={2} />
-        <span className="rounded-lg border border-[#6366F1]/30 bg-[#6366F1]/5 px-3 py-1.5 font-mono font-semibold text-[#6366F1]">240 KB</span>
-        <span className="ml-1 hidden text-xs text-[#A3A3A3] sm:inline">in one call</span>
+        <span className="rounded-lg border border-hair bg-white px-3 py-1.5 font-mono text-grey line-through">2.3 MB</span>
+        <ChevronRight className="h-4 w-4 text-grey/70" strokeWidth={2} />
+        <span className="rounded-lg border border-ink bg-lime/50 px-3 py-1.5 font-mono font-semibold text-ink">240 KB</span>
+        <span className="ml-1 hidden text-xs text-grey/70 sm:inline">in one call</span>
       </div>
 
       {/* nodes linked by chevrons */}
@@ -51,23 +51,23 @@ export default function PipelineFlow() {
               <span
                 className={`flex h-12 w-12 items-center justify-center rounded-xl border transition-all duration-200 ${
                   n.done
-                    ? "border-[#6366F1]/40 bg-[#6366F1]/5 text-[#6366F1]"
-                    : "border-[#E5E5E5] bg-white text-[#525252] dark:border-[#2A2A2A] dark:bg-[#1E1E1E] dark:text-[#A3A3A3]"
+                    ? "border-ink bg-lime/50 text-ink"
+                    : "border-hair bg-white text-grey"
                 }`}
               >
                 <n.icon className="h-5 w-5" strokeWidth={1.6} />
               </span>
-              <p className="mt-2 text-[11px] font-semibold text-[#171717] dark:text-[#E5E5E5]">{n.label}</p>
-              <p className="text-[10px] text-[#A3A3A3]">{n.sub}</p>
+              <p className="mt-2 text-[11px] font-semibold text-ink">{n.label}</p>
+              <p className="text-[10px] text-grey/70">{n.sub}</p>
             </div>
             {i < NODES.length - 1 && (
-              <ChevronRight className="fa-chev mt-3.5 h-4 w-4 flex-shrink-0 text-[#D4D4D4] dark:text-[#404040]" style={{ ["--i" as string]: i }} strokeWidth={2} />
+              <ChevronRight className="fa-chev mt-3.5 h-4 w-4 flex-shrink-0 text-[#D4D4D4]" style={{ ["--i" as string]: i }} strokeWidth={2} />
             )}
           </React.Fragment>
         ))}
       </div>
 
-      <p className="mt-6 text-center text-xs text-[#A3A3A3]">One request · one billed op per step · only the final file comes back</p>
+      <p className="mt-6 text-center text-xs text-grey/70">One request · one billed op per step · only the final file comes back</p>
     </div>
   );
 }

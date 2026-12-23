@@ -423,9 +423,9 @@ export default function SmartSortClient() {
 
   if (authStatus === "loading") {
     return (
-      <section className="py-10 px-4 sm:px-6 bg-white dark:bg-[#191919]">
+      <section className="py-10 px-4 sm:px-6 bg-white">
         <div className="max-w-3xl mx-auto flex justify-center">
-          <Loader2 className="h-5 w-5 animate-spin text-[#A3A3A3]" strokeWidth={1.5} />
+          <Loader2 className="h-5 w-5 animate-spin text-grey/70" strokeWidth={1.5} />
         </div>
       </section>
     );
@@ -433,20 +433,20 @@ export default function SmartSortClient() {
 
   if (!isAuthenticated) {
     return (
-      <section className="py-10 px-4 sm:px-6 bg-white dark:bg-[#191919]">
+      <section className="py-10 px-4 sm:px-6 bg-white">
         <div className="max-w-md mx-auto text-center space-y-4">
-          <div className="w-12 h-12 mx-auto rounded-full bg-[#8B5CF6]/10 flex items-center justify-center">
-            <Lock className="h-5 w-5 text-[#8B5CF6]" strokeWidth={1.5} />
+          <div className="w-12 h-12 mx-auto rounded-full bg-lime/50 flex items-center justify-center">
+            <Lock className="h-5 w-5 text-ink" strokeWidth={1.5} />
           </div>
-          <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5]">
+          <h2 className="font-display text-lg font-semibold text-ink">
             Sign in to use SmartSort
           </h2>
-          <p className="text-sm text-[#737373] dark:text-[#A3A3A3]">
+          <p className="text-sm text-grey">
             SmartSort uses AI to categorize your images. Sign in for free to get started.
           </p>
           <button
             onClick={() => signIn("google")}
-            className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#171717] dark:bg-[#E5E5E5] text-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-[#262626] dark:hover:bg-[#D4D4D4] transition-colors"
+            className="inline-flex items-center gap-2 px-5 py-2.5 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink/85 transition-colors"
           >
             Sign in with Google
           </button>
@@ -458,7 +458,7 @@ export default function SmartSortClient() {
   // ─── Main UI ──────────────────────────────────────────────────────────────
 
   return (
-    <section className="py-6 px-4 sm:px-6 bg-white dark:bg-[#191919]">
+    <section className="py-6 px-4 sm:px-6 bg-white">
       <ProUpsellModal
         open={zipUpsellOpen}
         onClose={() => setZipUpsellOpen(false)}
@@ -474,17 +474,17 @@ export default function SmartSortClient() {
               relative flex flex-col items-center justify-center gap-3 p-10
               border-[1.5px] border-dashed rounded-lg cursor-pointer transition-all
               ${isDragActive
-                ? "border-[#6366F1] bg-[#6366F1]/5"
-                : "border-[#D4D4D4] dark:border-[#404040] bg-[#FAFAFA] dark:bg-[#1E1E1E] hover:border-[#A3A3A3] hover:bg-[#F5F5F5] dark:hover:bg-[#252525]"
+                ? "border-ink bg-lime/50"
+                : "border-[#D4D4D4] bg-paper hover:border-ink hover:bg-paper"
               }
             `}
           >
             <input {...getInputProps()} />
-            <Upload className="h-6 w-6 text-[#A3A3A3]" strokeWidth={1.5} />
-            <p className="text-sm text-[#525252] dark:text-[#A3A3A3]">
+            <Upload className="h-6 w-6 text-grey/70" strokeWidth={1.5} />
+            <p className="text-sm text-grey">
               {isDragActive ? "Drop images here" : "Drop images or click to browse"}
             </p>
-            <p className="text-xs text-[#A3A3A3] dark:text-[#525252]">
+            <p className="text-xs text-grey/70">
               JPG, PNG, WebP, GIF, AVIF.{" "}
               {isPro
                 ? "500 AI sorts/day (Pro)."
@@ -500,18 +500,18 @@ export default function SmartSortClient() {
             <div className="flex items-center justify-between">
               <div
                 {...getRootProps()}
-                className="cursor-pointer text-xs text-[#6366F1] hover:underline"
+                className="cursor-pointer text-xs text-ink hover:underline"
               >
                 <input {...getInputProps()} />
                 + Add more images
               </div>
               <div className="flex items-center gap-3">
-                <span className="text-xs text-[#A3A3A3]">
+                <span className="text-xs text-grey/70">
                   {files.length} file{files.length !== 1 ? "s" : ""}
                 </span>
                 <button
                   onClick={clearAll}
-                  className="flex items-center gap-1 text-xs text-[#A3A3A3] hover:text-[#DC2626] transition-colors"
+                  className="flex items-center gap-1 text-xs text-grey/70 hover:text-[#DC2626] transition-colors"
                 >
                   <Trash2 className="h-3 w-3" strokeWidth={1.5} />
                   Clear
@@ -524,7 +524,7 @@ export default function SmartSortClient() {
               <div className="space-y-2">
                 {/* AI usage badge — shown for free users */}
                 {!isPro && aiUsage !== null && (
-                  <div className="flex items-center justify-between text-xs text-[#A3A3A3] dark:text-[#525252]">
+                  <div className="flex items-center justify-between text-xs text-grey/70">
                     <span>
                       AI:{" "}
                       <span
@@ -533,13 +533,13 @@ export default function SmartSortClient() {
                             ? "text-[#DC2626] font-medium"
                             : aiUsage.remaining <= 3
                             ? "text-[#D97706] font-medium"
-                            : "text-[#525252] dark:text-[#A3A3A3]"
+                            : "text-grey"
                         }
                       >
                         {aiUsage.used}/{aiUsage.limit} used today
                       </span>
                       {aiUsage.remaining > 0 && (
-                        <span className="ml-1 text-[#A3A3A3]">
+                        <span className="ml-1 text-grey/70">
                           ({aiUsage.remaining} remaining)
                         </span>
                       )}
@@ -547,7 +547,7 @@ export default function SmartSortClient() {
                     {aiUsage.remaining === 0 && (
                       <a
                         href="/dashboard/upgrade"
-                        className="text-[#6366F1] hover:text-[#4F46E5] transition-colors"
+                        className="text-ink hover:text-ink transition-colors"
                       >
                         Upgrade to Pro
                       </a>
@@ -559,9 +559,9 @@ export default function SmartSortClient() {
                   onClick={handleSort}
                   disabled={sorting || files.length === 0 || (aiUsage?.remaining === 0 && !isPro)}
                   className="w-full flex items-center justify-center gap-2 px-4 py-3
-                             bg-[#171717] dark:bg-[#E5E5E5] text-white dark:text-[#171717]
+                             bg-ink text-white
                              text-sm font-medium rounded-md
-                             hover:bg-[#262626] dark:hover:bg-[#D4D4D4]
+                             hover:bg-ink/85
                              disabled:opacity-50 disabled:cursor-not-allowed
                              transition-colors"
                 >
@@ -582,9 +582,9 @@ export default function SmartSortClient() {
 
             {/* Progress bar */}
             {sorting && (
-              <div className="w-full bg-[#E5E5E5] dark:bg-[#2A2A2A] rounded-full h-1.5">
+              <div className="w-full bg-[#E5E5E5] rounded-full h-1.5">
                 <div
-                  className="bg-[#6366F1] h-1.5 rounded-full transition-all duration-300"
+                  className="bg-ink h-1.5 rounded-full transition-all duration-300"
                   style={{ width: `${progress.total > 0 ? (progress.done / progress.total) * 100 : 0}%` }}
                 />
               </div>
@@ -592,14 +592,14 @@ export default function SmartSortClient() {
 
             {/* Limit error / upsell */}
             {limitError && (
-              <div className="flex items-start gap-2 px-3 py-2.5 rounded-md bg-[#FEF2F2] dark:bg-[#2A1515] border border-[#FECACA] dark:border-[#7F1D1D]">
+              <div className="flex items-start gap-2 px-3 py-2.5 rounded-md bg-[#FEF2F2] border border-[#FECACA]">
                 <AlertCircle className="h-4 w-4 text-[#DC2626] mt-0.5 shrink-0" strokeWidth={1.5} />
                 <div className="flex-1 min-w-0">
-                  <p className="text-xs text-[#DC2626] dark:text-[#FCA5A5]">{limitError}</p>
+                  <p className="text-xs text-[#DC2626]">{limitError}</p>
                   {!isPro && (
                     <a
                       href="/dashboard/upgrade"
-                      className="text-xs text-[#6366F1] hover:text-[#4F46E5] transition-colors mt-0.5 inline-block"
+                      className="text-xs text-ink hover:text-ink transition-colors mt-0.5 inline-block"
                     >
                       Upgrade to Pro — $9/mo
                     </a>
@@ -618,23 +618,23 @@ export default function SmartSortClient() {
                     return (
                       <div
                         key={category}
-                        className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg overflow-hidden"
+                        className="border border-hair rounded-lg overflow-hidden"
                       >
                         {/* Category header */}
                         <button
                           onClick={() => toggleCategory(category)}
-                          className="w-full flex items-center justify-between px-4 py-3 bg-[#FAFAFA] dark:bg-[#1E1E1E] hover:bg-[#F5F5F5] dark:hover:bg-[#252525] transition-colors"
+                          className="w-full flex items-center justify-between px-4 py-3 bg-paper hover:bg-paper transition-colors"
                         >
                           <div className="flex items-center gap-2">
                             {isCollapsed ? (
-                              <ChevronRight className="h-3.5 w-3.5 text-[#A3A3A3]" strokeWidth={1.5} />
+                              <ChevronRight className="h-3.5 w-3.5 text-grey/70" strokeWidth={1.5} />
                             ) : (
-                              <ChevronDown className="h-3.5 w-3.5 text-[#A3A3A3]" strokeWidth={1.5} />
+                              <ChevronDown className="h-3.5 w-3.5 text-grey/70" strokeWidth={1.5} />
                             )}
-                            <span className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5]">
+                            <span className="text-sm font-medium text-ink">
                               {CATEGORY_LABELS[category] || category}
                             </span>
-                            <span className="text-xs text-[#A3A3A3]">
+                            <span className="text-xs text-grey/70">
                               {catFiles.length} file{catFiles.length !== 1 ? "s" : ""}
                             </span>
                           </div>
@@ -643,7 +643,7 @@ export default function SmartSortClient() {
                               e.stopPropagation();
                               downloadCategory(category);
                             }}
-                            className="flex items-center gap-1 text-xs text-[#6366F1] hover:text-[#4F46E5] transition-colors"
+                            className="flex items-center gap-1 text-xs text-ink hover:text-ink transition-colors"
                           >
                             <Download className="h-3 w-3" strokeWidth={1.5} />
                             Download
@@ -656,7 +656,7 @@ export default function SmartSortClient() {
                             {catFiles.map((f) => (
                               <div
                                 key={f.id}
-                                className="aspect-square rounded overflow-hidden border border-[#E5E5E5] dark:border-[#2A2A2A]"
+                                className="aspect-square rounded overflow-hidden border border-hair"
                                 title={`${f.name} (${Math.round((f.confidence ?? 0) * 100)}% confidence)`}
                               >
                                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -678,9 +678,9 @@ export default function SmartSortClient() {
                   onClick={downloadAll}
                   disabled={downloading}
                   className="w-full flex items-center justify-center gap-2 px-4 py-2.5
-                             bg-[#171717] dark:bg-[#E5E5E5] text-white dark:text-[#171717]
+                             bg-ink text-white
                              text-sm font-medium rounded-md
-                             hover:bg-[#262626] dark:hover:bg-[#D4D4D4]
+                             hover:bg-ink/85
                              disabled:opacity-50 disabled:cursor-not-allowed
                              transition-colors"
                 >
@@ -698,10 +698,10 @@ export default function SmartSortClient() {
 
             {/* Errors summary */}
             {files.some((f) => f.status === "error") && (
-              <div className="text-xs text-[#DC2626] dark:text-[#EF4444]">
+              <div className="text-xs text-[#DC2626]">
                 {files.filter((f) => f.status === "error").length} file(s) failed to categorize.
                 {files.find((f) => f.status === "error")?.error && (
-                  <span className="ml-1 text-[#A3A3A3]">
+                  <span className="ml-1 text-grey/70">
                     ({files.find((f) => f.status === "error")!.error})
                   </span>
                 )}

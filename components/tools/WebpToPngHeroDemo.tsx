@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
  * checkerboard pattern background per dimostrare la transparency
  * preservata. Lossless badge + bottone download.
  *
- * Brand color #8B5CF6 violet
+ * Brand color #0A0A0A violet
  */
 
 const STEP_MS = 700;
@@ -23,7 +23,7 @@ function LogoSvg({ className }: { className?: string }) {
     <svg viewBox="0 0 100 100" className={className} aria-hidden>
       <defs>
         <linearGradient id="wpng-grad" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#8B5CF6" />
+          <stop offset="0%" stopColor="#0A0A0A" />
           <stop offset="100%" stopColor="#A78BFA" />
         </linearGradient>
       </defs>
@@ -84,18 +84,18 @@ export default function WebpToPngHeroDemo() {
   return (
     <div className="relative">
       <div
-        className="relative rounded-md overflow-hidden shadow-sm border border-[#E5E5E5] dark:border-[#2A2A2A] bg-white dark:bg-[#171717]"
+        className="relative rounded-md overflow-hidden shadow-sm border border-hair bg-white"
         style={{ aspectRatio: "4/3" }}
       >
         {/* Toolbar */}
-        <div className="flex items-center gap-2 px-2 py-1.5 border-b border-[#E5E5E5] dark:border-[#2A2A2A] bg-[#F5F5F5] dark:bg-[#1E1E1E]">
+        <div className="flex items-center gap-2 px-2 py-1.5 border-b border-hair bg-paper">
           <div className="flex gap-1.5">
             <span className="w-2 h-2 rounded-full bg-[#FF5F57]" />
             <span className="w-2 h-2 rounded-full bg-[#FEBC2E]" />
             <span className="w-2 h-2 rounded-full bg-[#28C840]" />
           </div>
-          <span className="text-[10px] font-medium text-[#737373] ml-1">logo.webp → .png</span>
-          <div className="ml-auto inline-flex items-center gap-1 text-[9px] font-bold px-1.5 py-0.5 rounded text-[#5B21B6] bg-[#8B5CF6]/12 dark:text-[#C4B5FD]">
+          <span className="text-[10px] font-medium text-grey ml-1">logo.webp → .png</span>
+          <div className="ml-auto inline-flex items-center gap-1 text-[9px] font-bold px-1.5 py-0.5 rounded text-[#5B21B6] bg-lime/50">
             <ShieldCheck className="h-2.5 w-2.5" strokeWidth={2.5} />
             Lossless
           </div>
@@ -115,18 +115,18 @@ export default function WebpToPngHeroDemo() {
               </div>
             </div>
             <div className="text-center">
-              <div className="text-[9px] font-semibold text-[#171717] dark:text-[#E5E5E5]">logo.webp</div>
-              <div className="text-[8px] text-[#737373]">source · with alpha</div>
+              <div className="text-[9px] font-semibold text-ink">logo.webp</div>
+              <div className="text-[8px] text-grey">source · with alpha</div>
             </div>
           </div>
 
           {/* Arrow + status */}
           <div className="flex flex-col items-center gap-0.5">
-            {phase === "idle" && <Layers className="h-3.5 w-3.5 text-[#A3A3A3]" strokeWidth={2} />}
-            {isConverting && <Sparkles className="h-3.5 w-3.5 text-[#8B5CF6]" strokeWidth={2} style={{ animation: "wpng-spin 1s linear infinite" }} />}
+            {phase === "idle" && <Layers className="h-3.5 w-3.5 text-grey/70" strokeWidth={2} />}
+            {isConverting && <Sparkles className="h-3.5 w-3.5 text-ink" strokeWidth={2} style={{ animation: "wpng-spin 1s linear infinite" }} />}
             {isDone && <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2.5} />}
-            <ArrowRight className="h-3 w-3 text-[#A3A3A3]" strokeWidth={2} />
-            <span className="text-[8px] font-bold text-[#8B5CF6] uppercase tracking-wide writing-mode-vertical">
+            <ArrowRight className="h-3 w-3 text-grey/70" strokeWidth={2} />
+            <span className="text-[8px] font-bold text-ink uppercase tracking-wide writing-mode-vertical">
               {isDone ? "OK" : "..."}
             </span>
           </div>
@@ -135,7 +135,7 @@ export default function WebpToPngHeroDemo() {
           <div className="flex flex-col items-center gap-1.5">
             <div className={cn(
               "relative w-full aspect-square rounded-md border-2 overflow-hidden transition-all duration-300",
-              isDone ? "border-[#8B5CF6] shadow-md" : "border-[#E5E5E5] dark:border-[#2A2A2A]"
+              isDone ? "border-[#0A0A0A] shadow-md" : "border-hair"
             )}>
               <Checkerboard />
               <div className={cn(
@@ -149,7 +149,7 @@ export default function WebpToPngHeroDemo() {
               <div className="absolute top-1 left-1 z-10">
                 <span className={cn(
                   "text-[8px] font-bold px-1 py-0.5 rounded shadow-sm transition-colors",
-                  isDone ? "bg-[#8B5CF6]/90 text-white" : "bg-[#A3A3A3]/60 text-white"
+                  isDone ? "bg-lime/50 text-white" : "bg-[#A3A3A3]/60 text-white"
                 )}>PNG</span>
               </div>
               {/* alpha preserved badge */}
@@ -163,8 +163,8 @@ export default function WebpToPngHeroDemo() {
               )}
             </div>
             <div className="text-center">
-              <div className="text-[9px] font-semibold text-[#171717] dark:text-[#E5E5E5]">logo.png</div>
-              <div className="text-[8px] text-[#737373]">{isDone ? "lossless · ready" : "output"}</div>
+              <div className="text-[9px] font-semibold text-ink">logo.png</div>
+              <div className="text-[8px] text-grey">{isDone ? "lossless · ready" : "output"}</div>
             </div>
           </div>
         </div>
@@ -172,12 +172,12 @@ export default function WebpToPngHeroDemo() {
         {/* Bottom indicator */}
         <div className="absolute bottom-1.5 right-1.5 z-10 flex items-center gap-1.5">
           {isDone && (
-            <button className="inline-flex items-center gap-1 text-[9px] font-bold text-white bg-[#8B5CF6] hover:bg-[#7C3AED] px-1.5 py-0.5 rounded shadow-sm">
+            <button className="inline-flex items-center gap-1 text-[9px] font-bold text-white bg-ink hover:bg-[#0A0A0A] px-1.5 py-0.5 rounded shadow-sm">
               <Download className="h-2.5 w-2.5" strokeWidth={2.5} />
               .png
             </button>
           )}
-          <span className="inline-flex items-center gap-1 text-[9px] font-semibold px-1.5 py-0.5 rounded backdrop-blur-sm bg-white/95 dark:bg-[#0F1729]/95 border border-[#E5E5E5] dark:border-[#2A2A2A]">
+          <span className="inline-flex items-center gap-1 text-[9px] font-semibold px-1.5 py-0.5 rounded backdrop-blur-sm bg-white/95 border border-hair">
             {isDone ? (
               <>
                 <ShieldCheck className="h-2.5 w-2.5 text-[#16A34A]" strokeWidth={2.5} />
@@ -185,8 +185,8 @@ export default function WebpToPngHeroDemo() {
               </>
             ) : (
               <>
-                <Sparkles className="h-2.5 w-2.5 text-[#8B5CF6]" strokeWidth={2} />
-                <span className="text-[#737373]">Converting…</span>
+                <Sparkles className="h-2.5 w-2.5 text-ink" strokeWidth={2} />
+                <span className="text-grey">Converting…</span>
               </>
             )}
           </span>
@@ -194,8 +194,8 @@ export default function WebpToPngHeroDemo() {
       </div>
 
       {/* Caption */}
-      <div className="hidden md:flex items-center justify-center gap-1.5 mt-1.5 text-[10px] text-[#737373] dark:text-[#A3A3A3]">
-        <Layers className="h-2.5 w-2.5 text-[#8B5CF6]" strokeWidth={2} />
+      <div className="hidden md:flex items-center justify-center gap-1.5 mt-1.5 text-[10px] text-grey">
+        <Layers className="h-2.5 w-2.5 text-ink" strokeWidth={2} />
         <span>Transparency preserved · Lossless · Batch up to 20</span>
       </div>
 

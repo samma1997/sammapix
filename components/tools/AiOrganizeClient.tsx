@@ -172,15 +172,15 @@ function FilePreviewThumbnail({
   if (entry.kind === "document" && entry.extension === ".pdf" && entry.thumbnailUrl) {
     return (
       // eslint-disable-next-line @next/next/no-img-element
-      <img src={entry.thumbnailUrl} alt={entry.name} className="w-full h-full object-contain bg-white dark:bg-[#252525]" />
+      <img src={entry.thumbnailUrl} alt={entry.name} className="w-full h-full object-contain bg-white" />
     );
   }
 
   if ((entry.kind === "text" || entry.kind === "code") && entry.textPreview) {
     const lines = entry.textPreview.split("\n").slice(0, isSmall ? 2 : 4);
     return (
-      <div className="w-full h-full bg-[#FAFAFA] dark:bg-[#1A1A1A] p-2 overflow-hidden">
-        <pre className="text-[8px] leading-[1.4] text-[#525252] dark:text-[#A3A3A3] font-mono whitespace-pre-wrap break-all">
+      <div className="w-full h-full bg-paper p-2 overflow-hidden">
+        <pre className="text-[8px] leading-[1.4] text-grey font-mono whitespace-pre-wrap break-all">
           {lines.join("\n")}
         </pre>
       </div>
@@ -190,9 +190,9 @@ function FilePreviewThumbnail({
   if (entry.textPreview && (entry.kind === "document" || entry.kind === "spreadsheet" || entry.kind === "presentation")) {
     const preview = entry.textPreview.slice(0, isSmall ? 80 : 200);
     return (
-      <div className="w-full h-full bg-[#FAFAFA] dark:bg-[#1A1A1A] p-2 flex flex-col items-center justify-center gap-1.5">
-        <FileKindIcon kind={entry.kind} className="h-5 w-5 text-[#A3A3A3]" />
-        <p className="text-[8px] leading-[1.3] text-[#737373] dark:text-[#A3A3A3] text-center line-clamp-3 px-1">
+      <div className="w-full h-full bg-paper p-2 flex flex-col items-center justify-center gap-1.5">
+        <FileKindIcon kind={entry.kind} className="h-5 w-5 text-grey/70" />
+        <p className="text-[8px] leading-[1.3] text-grey text-center line-clamp-3 px-1">
           {preview}
         </p>
       </div>
@@ -201,9 +201,9 @@ function FilePreviewThumbnail({
 
   if (entry.kind === "audio") {
     return (
-      <div className="w-full h-full bg-[#FAFAFA] dark:bg-[#1A1A1A] flex flex-col items-center justify-center gap-1.5">
+      <div className="w-full h-full bg-paper flex flex-col items-center justify-center gap-1.5">
         <Music className="h-6 w-6 text-[#F97316]" strokeWidth={1.5} />
-        <span className="text-[9px] text-[#A3A3A3] font-medium uppercase">
+        <span className="text-[9px] text-grey/70 font-medium uppercase">
           {entry.extension.replace(".", "")}
         </span>
       </div>
@@ -211,9 +211,9 @@ function FilePreviewThumbnail({
   }
 
   return (
-    <div className="w-full h-full bg-[#FAFAFA] dark:bg-[#1A1A1A] flex flex-col items-center justify-center gap-1.5">
-      <FileKindIcon kind={entry.kind} className="h-6 w-6 text-[#A3A3A3]" />
-      <span className="text-[9px] text-[#A3A3A3] font-medium uppercase">
+    <div className="w-full h-full bg-paper flex flex-col items-center justify-center gap-1.5">
+      <FileKindIcon kind={entry.kind} className="h-6 w-6 text-grey/70" />
+      <span className="text-[9px] text-grey/70 font-medium uppercase">
         {entry.extension.replace(".", "")}
       </span>
     </div>
@@ -564,9 +564,9 @@ export default function AiOrganizeClient() {
 
   if (authStatus === "loading") {
     return (
-      <section className="py-10 px-4 sm:px-6 bg-white dark:bg-[#191919]">
+      <section className="py-10 px-4 sm:px-6 bg-white">
         <div className="max-w-3xl mx-auto flex justify-center">
-          <Loader2 className="h-5 w-5 animate-spin text-[#A3A3A3]" strokeWidth={1.5} />
+          <Loader2 className="h-5 w-5 animate-spin text-grey/70" strokeWidth={1.5} />
         </div>
       </section>
     );
@@ -574,20 +574,20 @@ export default function AiOrganizeClient() {
 
   if (!isAuthenticated) {
     return (
-      <section className="py-10 px-4 sm:px-6 bg-white dark:bg-[#191919]">
+      <section className="py-10 px-4 sm:px-6 bg-white">
         <div className="max-w-md mx-auto text-center space-y-4">
-          <div className="w-12 h-12 mx-auto rounded-full bg-[#8B5CF6]/10 flex items-center justify-center">
-            <Lock className="h-5 w-5 text-[#8B5CF6]" strokeWidth={1.5} />
+          <div className="w-12 h-12 mx-auto rounded-full bg-lime/50 flex items-center justify-center">
+            <Lock className="h-5 w-5 text-ink" strokeWidth={1.5} />
           </div>
-          <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5]">
+          <h2 className="font-display text-lg font-semibold text-ink">
             Sign in to use AI Organize
           </h2>
-          <p className="text-sm text-[#737373] dark:text-[#A3A3A3]">
+          <p className="text-sm text-grey">
             AI Organize uses Gemini AI to categorize, dedupe, and rename your files. Sign in for free to get started.
           </p>
           <button
             onClick={() => signIn("google")}
-            className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#171717] dark:bg-[#E5E5E5] text-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-[#262626] dark:hover:bg-[#D4D4D4] transition-colors"
+            className="inline-flex items-center gap-2 px-5 py-2.5 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink/85 transition-colors"
           >
             Sign in with Google
           </button>
@@ -601,7 +601,7 @@ export default function AiOrganizeClient() {
   if (phase === "upload") {
     return (
       <>
-        <section className="py-6 px-4 sm:px-6 bg-white dark:bg-[#191919]">
+        <section className="py-6 px-4 sm:px-6 bg-white">
           <div className="max-w-3xl mx-auto space-y-5">
             {files.length === 0 ? (
               <div
@@ -610,20 +610,20 @@ export default function AiOrganizeClient() {
                   relative flex flex-col items-center justify-center gap-3 p-12
                   border-[1.5px] border-dashed rounded-lg cursor-pointer transition-all
                   ${isDragActive
-                    ? "border-[#8B5CF6] bg-[#8B5CF6]/5"
-                    : "border-[#D4D4D4] dark:border-[#404040] bg-[#FAFAFA] dark:bg-[#1E1E1E] hover:border-[#A3A3A3] hover:bg-[#F5F5F5] dark:hover:bg-[#252525]"
+                    ? "border-[#0A0A0A] bg-lime/50"
+                    : "border-[#D4D4D4] bg-paper hover:border-ink hover:bg-paper"
                   }
                 `}
               >
                 <input {...getInputProps()} />
-                <div className="w-12 h-12 rounded-xl bg-[#8B5CF6]/10 flex items-center justify-center">
-                  <FolderOpen className="h-6 w-6 text-[#8B5CF6]" strokeWidth={1.5} />
+                <div className="w-12 h-12 rounded-xl bg-lime/50 flex items-center justify-center">
+                  <FolderOpen className="h-6 w-6 text-ink" strokeWidth={1.5} />
                 </div>
                 <div className="text-center">
-                  <p className="text-sm font-medium text-[#525252] dark:text-[#A3A3A3]">
+                  <p className="text-sm font-medium text-grey">
                     {isDragActive ? "Drop files here" : "Drop any files \u2014 photos, PDFs, documents, videos"}
                   </p>
-                  <p className="text-xs text-[#A3A3A3] dark:text-[#525252] mt-1">
+                  <p className="text-xs text-grey/70 mt-1">
                     Images, PDFs, Word, Excel, PowerPoint, text, code, video, audio.{" "}
                     {isPro ? "Up to 500 files (Pro)." : "Up to 50 files (free) \u2014 500 (Pro)."}
                   </p>
@@ -636,7 +636,7 @@ export default function AiOrganizeClient() {
                   ].map((badge) => (
                     <span
                       key={badge.label}
-                      className="inline-flex items-center gap-1 px-2 py-0.5 text-[10px] font-medium uppercase tracking-wide bg-[#F5F5F5] dark:bg-[#252525] text-[#525252] dark:text-[#A3A3A3] border border-[#E5E5E5] dark:border-[#333] rounded"
+                      className="inline-flex items-center gap-1 px-2 py-0.5 text-[10px] font-medium uppercase tracking-wide bg-paper text-grey border border-hair rounded"
                     >
                       <badge.icon className="h-3 w-3" strokeWidth={1.5} />
                       {badge.label}
@@ -669,7 +669,7 @@ export default function AiOrganizeClient() {
             ) : (
               <>
                 <div className="flex items-center justify-between">
-                  <div {...getRootProps()} className="cursor-pointer text-xs text-[#8B5CF6] hover:underline">
+                  <div {...getRootProps()} className="cursor-pointer text-xs text-ink hover:underline">
                     <input {...getInputProps()} />
                     + Add more files
                   </div>
@@ -689,12 +689,12 @@ export default function AiOrganizeClient() {
                         </span>
                       ))}
                     </div>
-                    <span className="text-xs text-[#A3A3A3]">
+                    <span className="text-xs text-grey/70">
                       {files.length} file{files.length !== 1 ? "s" : ""}
                     </span>
                     <button
                       onClick={clearAll}
-                      className="flex items-center gap-1 text-xs text-[#A3A3A3] hover:text-[#DC2626] transition-colors"
+                      className="flex items-center gap-1 text-xs text-grey/70 hover:text-[#DC2626] transition-colors"
                     >
                       <Trash2 className="h-3 w-3" strokeWidth={1.5} />
                       Clear
@@ -706,7 +706,7 @@ export default function AiOrganizeClient() {
                   {files.slice(0, 40).map((f) => (
                     <div
                       key={f.id}
-                      className="aspect-square rounded overflow-hidden border border-[#E5E5E5] dark:border-[#2A2A2A] relative"
+                      className="aspect-square rounded overflow-hidden border border-hair relative"
                       title={f.name}
                     >
                       <FilePreviewThumbnail entry={f} size="small" />
@@ -719,14 +719,14 @@ export default function AiOrganizeClient() {
                     </div>
                   ))}
                   {files.length > 40 && (
-                    <div className="aspect-square rounded border border-[#E5E5E5] dark:border-[#2A2A2A] bg-[#FAFAFA] dark:bg-[#1E1E1E] flex items-center justify-center">
-                      <span className="text-xs text-[#737373] font-medium">+{files.length - 40}</span>
+                    <div className="aspect-square rounded border border-hair bg-paper flex items-center justify-center">
+                      <span className="text-xs text-grey font-medium">+{files.length - 40}</span>
                     </div>
                   )}
                 </div>
 
                 {!isPro && aiUsage !== null && (
-                  <div className="flex items-center justify-between text-xs text-[#A3A3A3] dark:text-[#525252]">
+                  <div className="flex items-center justify-between text-xs text-grey/70">
                     <span>
                       AI:{" "}
                       <span
@@ -735,17 +735,17 @@ export default function AiOrganizeClient() {
                             ? "text-[#DC2626] font-medium"
                             : aiUsage.remaining <= 3
                             ? "text-[#D97706] font-medium"
-                            : "text-[#525252] dark:text-[#A3A3A3]"
+                            : "text-grey"
                         }
                       >
                         {aiUsage.used}/{aiUsage.limit} used today
                       </span>
                       {aiUsage.remaining > 0 && (
-                        <span className="ml-1 text-[#A3A3A3]">({aiUsage.remaining} remaining)</span>
+                        <span className="ml-1 text-grey/70">({aiUsage.remaining} remaining)</span>
                       )}
                     </span>
                     {aiUsage.remaining === 0 && (
-                      <a href="/dashboard/upgrade" className="text-[#8B5CF6] hover:text-[#7C3AED] transition-colors">
+                      <a href="/dashboard/upgrade" className="text-ink hover:text-ink transition-colors">
                         Upgrade to Pro
                       </a>
                     )}
@@ -753,12 +753,12 @@ export default function AiOrganizeClient() {
                 )}
 
                 {limitError && (
-                  <div className="flex items-start gap-2 px-3 py-2.5 rounded-md bg-[#FEF2F2] dark:bg-[#2A1515] border border-[#FECACA] dark:border-[#7F1D1D]">
+                  <div className="flex items-start gap-2 px-3 py-2.5 rounded-md bg-[#FEF2F2] border border-[#FECACA]">
                     <AlertCircle className="h-4 w-4 text-[#DC2626] mt-0.5 shrink-0" strokeWidth={1.5} />
                     <div className="flex-1 min-w-0">
-                      <p className="text-xs text-[#DC2626] dark:text-[#FCA5A5]">{limitError}</p>
+                      <p className="text-xs text-[#DC2626]">{limitError}</p>
                       {!isPro && (
-                        <a href="/dashboard/upgrade" className="text-xs text-[#8B5CF6] hover:text-[#7C3AED] transition-colors mt-0.5 inline-block">
+                        <a href="/dashboard/upgrade" className="text-xs text-ink hover:text-ink transition-colors mt-0.5 inline-block">
                           Upgrade to Pro
                         </a>
                       )}
@@ -769,7 +769,7 @@ export default function AiOrganizeClient() {
                 <button
                   onClick={handleAnalyze}
                   disabled={files.length === 0 || (aiUsage?.remaining === 0 && !isPro)}
-                  className="w-full flex items-center justify-center gap-2 px-4 py-3 bg-[#8B5CF6] text-white text-sm font-medium rounded-md hover:bg-[#7C3AED] disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                  className="w-full flex items-center justify-center gap-2 px-4 py-3 bg-ink text-white text-sm font-medium rounded-md hover:bg-[#0A0A0A] disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
                 >
                   <Sparkles className="h-4 w-4" strokeWidth={1.5} />
                   Organize with AI
@@ -794,28 +794,28 @@ export default function AiOrganizeClient() {
     const pct = progress.total > 0 ? Math.round((progress.done / progress.total) * 100) : 0;
 
     return (
-      <section className="py-10 px-4 sm:px-6 bg-white dark:bg-[#191919]">
+      <section className="py-10 px-4 sm:px-6 bg-white">
         <div className="max-w-md mx-auto text-center space-y-6">
-          <div className="w-14 h-14 mx-auto rounded-xl bg-[#8B5CF6]/10 flex items-center justify-center">
-            <Loader2 className="h-7 w-7 animate-spin text-[#8B5CF6]" strokeWidth={1.5} />
+          <div className="w-14 h-14 mx-auto rounded-xl bg-lime/50 flex items-center justify-center">
+            <Loader2 className="h-7 w-7 animate-spin text-ink" strokeWidth={1.5} />
           </div>
           <div>
-            <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mb-1">
+            <h2 className="font-display text-lg font-semibold text-ink mb-1">
               Analyzing files...
             </h2>
-            <p className="text-sm text-[#737373] dark:text-[#A3A3A3]">
+            <p className="text-sm text-grey">
               Categorizing, finding duplicates, and generating smart names.
             </p>
           </div>
 
           <div className="space-y-2">
-            <div className="w-full bg-[#E5E5E5] dark:bg-[#2A2A2A] rounded-full h-2">
+            <div className="w-full bg-[#E5E5E5] rounded-full h-2">
               <div
-                className="bg-[#8B5CF6] h-2 rounded-full transition-all duration-300"
+                className="bg-ink h-2 rounded-full transition-all duration-300"
                 style={{ width: `${pct}%` }}
               />
             </div>
-            <p className="text-xs text-[#A3A3A3]">
+            <p className="text-xs text-grey/70">
               {progress.done} / {progress.total} files analyzed ({pct}%)
             </p>
           </div>
@@ -825,7 +825,7 @@ export default function AiOrganizeClient() {
               {Object.entries(categorized).map(([cat, items]) => (
                 <span
                   key={cat}
-                  className="inline-flex items-center gap-1 px-2 py-1 text-[10px] font-medium tracking-wide rounded border border-[#E5E5E5] dark:border-[#333] bg-[#8B5CF6]/5 text-[#8B5CF6]"
+                  className="inline-flex items-center gap-1 px-2 py-1 text-[10px] font-medium tracking-wide rounded border border-hair bg-lime/50 text-ink"
                 >
                   {cat} ({items.length})
                 </span>
@@ -834,9 +834,9 @@ export default function AiOrganizeClient() {
           )}
 
           {limitError && (
-            <div className="flex items-start gap-2 px-3 py-2.5 rounded-md bg-[#FEF2F2] dark:bg-[#2A1515] border border-[#FECACA] dark:border-[#7F1D1D] text-left">
+            <div className="flex items-start gap-2 px-3 py-2.5 rounded-md bg-[#FEF2F2] border border-[#FECACA] text-left">
               <AlertCircle className="h-4 w-4 text-[#DC2626] mt-0.5 shrink-0" strokeWidth={1.5} />
-              <p className="text-xs text-[#DC2626] dark:text-[#FCA5A5]">{limitError}</p>
+              <p className="text-xs text-[#DC2626]">{limitError}</p>
             </div>
           )}
 
@@ -845,7 +845,7 @@ export default function AiOrganizeClient() {
               abortRef.current = true;
               setPhase("results");
             }}
-            className="text-xs text-[#A3A3A3] hover:text-[#171717] dark:hover:text-[#E5E5E5] transition-colors"
+            className="text-xs text-grey/70 hover:text-ink transition-colors"
           >
             Stop and view results
           </button>
@@ -860,11 +860,11 @@ export default function AiOrganizeClient() {
 
   return (
     <>
-      <section className="py-6 px-4 sm:px-6 bg-white dark:bg-[#191919]">
+      <section className="py-6 px-4 sm:px-6 bg-white">
         <div className="max-w-5xl mx-auto space-y-5">
           {/* Stats bar */}
           <div className="flex items-center gap-4 flex-wrap">
-            <div className="flex items-center gap-4 text-xs text-[#525252] dark:text-[#A3A3A3]">
+            <div className="flex items-center gap-4 text-xs text-grey">
               <span className="flex items-center gap-1">
                 <FolderOpen className="h-3.5 w-3.5" strokeWidth={1.5} />
                 {Object.keys(categorized).length} categories
@@ -898,7 +898,7 @@ export default function AiOrganizeClient() {
             <div className="ml-auto flex items-center gap-2">
               <button
                 onClick={clearAll}
-                className="flex items-center gap-1 text-xs text-[#A3A3A3] hover:text-[#DC2626] transition-colors"
+                className="flex items-center gap-1 text-xs text-grey/70 hover:text-[#DC2626] transition-colors"
               >
                 <Trash2 className="h-3 w-3" strokeWidth={1.5} />
                 Clear
@@ -911,13 +911,13 @@ export default function AiOrganizeClient() {
             {/* Sidebar */}
             <div className="lg:w-56 shrink-0 space-y-2">
               <div className="relative">
-                <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[#A3A3A3]" strokeWidth={1.5} />
+                <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-grey/70" strokeWidth={1.5} />
                 <input
                   type="text"
                   placeholder="Search files..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-8 pr-3 py-2 text-xs rounded-md border border-[#E5E5E5] dark:border-[#333] bg-white dark:bg-[#1E1E1E] text-[#171717] dark:text-[#E5E5E5] placeholder:text-[#A3A3A3] focus:outline-none focus:border-[#8B5CF6] transition-colors"
+                  className="w-full pl-8 pr-3 py-2 text-xs rounded-md border border-hair bg-white text-ink placeholder:text-grey/70 focus:outline-none focus:border-[#0A0A0A] transition-colors"
                 />
               </div>
 
@@ -925,8 +925,8 @@ export default function AiOrganizeClient() {
                 onClick={() => { setSelectedCategory(null); setShowDupesOnly(false); }}
                 className={`w-full flex items-center justify-between px-3 py-2 rounded-md text-xs font-medium transition-colors ${
                   !selectedCategory && !showDupesOnly
-                    ? "bg-[#8B5CF6]/10 text-[#8B5CF6] border border-[#8B5CF6]/30"
-                    : "text-[#525252] dark:text-[#A3A3A3] hover:bg-[#F5F5F5] dark:hover:bg-[#252525] border border-transparent"
+                    ? "bg-lime/50 text-ink border border-hair"
+                    : "text-grey hover:bg-paper border border-transparent"
                 }`}
               >
                 <span className="flex items-center gap-1.5">
@@ -942,12 +942,12 @@ export default function AiOrganizeClient() {
                   onClick={() => { setSelectedCategory(category); setShowDupesOnly(false); }}
                   className={`w-full flex items-center justify-between px-3 py-2 rounded-md text-xs font-medium transition-colors ${
                     selectedCategory === category
-                      ? "bg-[#8B5CF6]/10 text-[#8B5CF6] border border-[#8B5CF6]/30"
-                      : "text-[#525252] dark:text-[#A3A3A3] hover:bg-[#F5F5F5] dark:hover:bg-[#252525] border border-transparent"
+                      ? "bg-lime/50 text-ink border border-hair"
+                      : "text-grey hover:bg-paper border border-transparent"
                   }`}
                 >
                   <span className="flex items-center gap-1.5 truncate">
-                    <span className="w-2 h-2 rounded-full shrink-0 bg-[#8B5CF6]" />
+                    <span className="w-2 h-2 rounded-full shrink-0 bg-ink" />
                     <span className="truncate">{category}</span>
                   </span>
                   <span className="text-[10px] shrink-0 ml-1">{count}</span>
@@ -971,12 +971,12 @@ export default function AiOrganizeClient() {
                 </button>
               )}
 
-              <div className="border-t border-[#E5E5E5] dark:border-[#2A2A2A] my-2" />
+              <div className="border-t border-hair my-2" />
 
               {duplicateCount > 0 && (
                 <button
                   onClick={removeDuplicates}
-                  className="w-full flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-medium text-[#DC2626] border border-[#FECACA] dark:border-[#7F1D1D] rounded-md hover:bg-[#FEF2F2] dark:hover:bg-[#2A1515] transition-colors"
+                  className="w-full flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-medium text-[#DC2626] border border-[#FECACA] rounded-md hover:bg-[#FEF2F2] transition-colors"
                 >
                   <Trash2 className="h-3 w-3" strokeWidth={1.5} />
                   Remove {duplicateCount} Dupes
@@ -985,7 +985,7 @@ export default function AiOrganizeClient() {
 
               <button
                 onClick={applyAiNames}
-                className="w-full flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-medium text-[#8B5CF6] border border-[#8B5CF6]/30 rounded-md hover:bg-[#8B5CF6]/5 transition-colors"
+                className="w-full flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-medium text-ink border border-hair rounded-md hover:bg-lime/50 transition-colors"
               >
                 <Pencil className="h-3 w-3" strokeWidth={1.5} />
                 Apply AI Names
@@ -994,7 +994,7 @@ export default function AiOrganizeClient() {
               <button
                 onClick={downloadAsZip}
                 disabled={downloading}
-                className="w-full flex items-center justify-center gap-1.5 px-3 py-2.5 text-xs font-medium text-white bg-[#8B5CF6] hover:bg-[#7C3AED] rounded-md disabled:opacity-50 transition-colors"
+                className="w-full flex items-center justify-center gap-1.5 px-3 py-2.5 text-xs font-medium text-white bg-ink hover:bg-[#0A0A0A] rounded-md disabled:opacity-50 transition-colors"
               >
                 {downloading ? (
                   <Loader2 className="h-3 w-3 animate-spin" strokeWidth={1.5} />
@@ -1010,13 +1010,13 @@ export default function AiOrganizeClient() {
               {selectedCategory && (
                 <div className="flex items-center justify-between mb-3">
                   <div className="flex items-center gap-2">
-                    <span className="w-3 h-3 rounded-full bg-[#8B5CF6]" />
-                    <h3 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5]">{selectedCategory}</h3>
-                    <span className="text-xs text-[#A3A3A3]">{categorized[selectedCategory]?.length ?? 0} files</span>
+                    <span className="w-3 h-3 rounded-full bg-ink" />
+                    <h3 className="font-display text-sm font-semibold text-ink">{selectedCategory}</h3>
+                    <span className="text-xs text-grey/70">{categorized[selectedCategory]?.length ?? 0} files</span>
                   </div>
                   <button
                     onClick={() => downloadCategory(selectedCategory)}
-                    className="flex items-center gap-1 text-xs text-[#8B5CF6] hover:text-[#7C3AED] transition-colors"
+                    className="flex items-center gap-1 text-xs text-ink hover:text-ink transition-colors"
                   >
                     <Download className="h-3 w-3" strokeWidth={1.5} />
                     Download folder
@@ -1027,29 +1027,29 @@ export default function AiOrganizeClient() {
               {showDupesOnly && (
                 <div className="flex items-center gap-2 mb-3">
                   <Copy className="h-4 w-4 text-[#D97706]" strokeWidth={1.5} />
-                  <h3 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5]">Suspected Duplicates</h3>
-                  <span className="text-xs text-[#A3A3A3]">{duplicateCount} files</span>
+                  <h3 className="font-display text-sm font-semibold text-ink">Suspected Duplicates</h3>
+                  <span className="text-xs text-grey/70">{duplicateCount} files</span>
                 </div>
               )}
 
               {visibleFiles.length === 0 ? (
                 <div className="flex flex-col items-center justify-center py-16 text-center">
                   <Search className="h-8 w-8 text-[#D4D4D4] mb-3" strokeWidth={1.5} />
-                  <p className="text-sm text-[#737373]">No files match your filters.</p>
+                  <p className="text-sm text-grey">No files match your filters.</p>
                 </div>
               ) : (
                 <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
                   {visibleFiles.map((f) => (
                     <div
                       key={f.id}
-                      className={`group relative border rounded-lg overflow-hidden bg-white dark:bg-[#1E1E1E] transition-shadow hover:shadow-md ${
-                        f.isDuplicate ? "border-[#D97706]/40" : "border-[#E5E5E5] dark:border-[#2A2A2A]"
+                      className={`group relative border rounded-lg overflow-hidden bg-white transition-shadow hover:shadow-md ${
+                        f.isDuplicate ? "border-[#D97706]/40" : "border-hair"
                       }`}
                     >
                       <div className="aspect-square relative cursor-pointer overflow-hidden" onClick={() => setPreviewId(f.id)}>
                         <FilePreviewThumbnail entry={f} />
                         {f.category && (
-                          <span className="absolute top-1.5 left-1.5 px-1.5 py-0.5 text-[9px] font-semibold tracking-wide rounded text-white shadow-sm bg-[#8B5CF6]">
+                          <span className="absolute top-1.5 left-1.5 px-1.5 py-0.5 text-[9px] font-semibold tracking-wide rounded text-white shadow-sm bg-ink">
                             {f.category}
                           </span>
                         )}
@@ -1071,7 +1071,7 @@ export default function AiOrganizeClient() {
                       </div>
 
                       <div className="p-2.5 space-y-1.5">
-                        <p className="text-[10px] text-[#A3A3A3] truncate" title={f.name}>{f.name}</p>
+                        <p className="text-[10px] text-grey/70 truncate" title={f.name}>{f.name}</p>
 
                         {editingNameId === f.id ? (
                           <div className="flex items-center gap-1">
@@ -1079,7 +1079,7 @@ export default function AiOrganizeClient() {
                               type="text"
                               value={editNameValue}
                               onChange={(e) => setEditNameValue(e.target.value)}
-                              className="flex-1 text-[11px] px-1.5 py-1 rounded border border-[#8B5CF6] bg-white dark:bg-[#1E1E1E] text-[#171717] dark:text-[#E5E5E5] focus:outline-none"
+                              className="flex-1 text-[11px] px-1.5 py-1 rounded border border-[#0A0A0A] bg-white text-ink focus:outline-none"
                               autoFocus
                               onKeyDown={(e) => {
                                 if (e.key === "Enter") saveEditName(f.id);
@@ -1095,12 +1095,12 @@ export default function AiOrganizeClient() {
                           </div>
                         ) : (
                           <div className="flex items-start gap-1">
-                            <p className="text-[11px] font-medium text-[#171717] dark:text-[#E5E5E5] truncate flex-1" title={f.aiSuggestedName ?? ""}>
+                            <p className="text-[11px] font-medium text-ink truncate flex-1" title={f.aiSuggestedName ?? ""}>
                               {f.aiSuggestedName ?? "\u2014"}
                             </p>
                             <button
                               onClick={() => startEditName(f.id, f.aiSuggestedName ?? f.name)}
-                              className="p-0.5 text-[#A3A3A3] hover:text-[#8B5CF6] shrink-0 opacity-0 group-hover:opacity-100 transition-opacity"
+                              className="p-0.5 text-grey/70 hover:text-ink shrink-0 opacity-0 group-hover:opacity-100 transition-opacity"
                             >
                               <Pencil className="h-3 w-3" strokeWidth={1.5} />
                             </button>
@@ -1108,10 +1108,10 @@ export default function AiOrganizeClient() {
                         )}
 
                         <div className="flex items-center justify-between">
-                          <span className="text-[10px] text-[#A3A3A3]">{formatFileSize(f.file.size)}</span>
+                          <span className="text-[10px] text-grey/70">{formatFileSize(f.file.size)}</span>
                           <button
                             onClick={() => removeFile(f.id)}
-                            className="p-0.5 text-[#A3A3A3] hover:text-[#DC2626] opacity-0 group-hover:opacity-100 transition-all"
+                            className="p-0.5 text-grey/70 hover:text-[#DC2626] opacity-0 group-hover:opacity-100 transition-all"
                           >
                             <Trash2 className="h-3 w-3" strokeWidth={1.5} />
                           </button>
@@ -1125,24 +1125,24 @@ export default function AiOrganizeClient() {
           </div>
 
           {files.some((f) => f.status === "error") && (
-            <div className="flex items-start gap-2 px-3 py-2.5 rounded-md bg-[#FEF2F2] dark:bg-[#2A1515] border border-[#FECACA] dark:border-[#7F1D1D]">
+            <div className="flex items-start gap-2 px-3 py-2.5 rounded-md bg-[#FEF2F2] border border-[#FECACA]">
               <AlertCircle className="h-4 w-4 text-[#DC2626] mt-0.5 shrink-0" strokeWidth={1.5} />
-              <p className="text-xs text-[#DC2626] dark:text-[#FCA5A5]">
+              <p className="text-xs text-[#DC2626]">
                 {files.filter((f) => f.status === "error").length} file(s) failed to analyze.
                 {files.find((f) => f.status === "error")?.error && (
-                  <span className="ml-1 text-[#A3A3A3]">({files.find((f) => f.status === "error")!.error})</span>
+                  <span className="ml-1 text-grey/70">({files.find((f) => f.status === "error")!.error})</span>
                 )}
               </p>
             </div>
           )}
 
           {limitError && (
-            <div className="flex items-start gap-2 px-3 py-2.5 rounded-md bg-[#FEF2F2] dark:bg-[#2A1515] border border-[#FECACA] dark:border-[#7F1D1D]">
+            <div className="flex items-start gap-2 px-3 py-2.5 rounded-md bg-[#FEF2F2] border border-[#FECACA]">
               <AlertCircle className="h-4 w-4 text-[#DC2626] mt-0.5 shrink-0" strokeWidth={1.5} />
               <div className="flex-1 min-w-0">
-                <p className="text-xs text-[#DC2626] dark:text-[#FCA5A5]">{limitError}</p>
+                <p className="text-xs text-[#DC2626]">{limitError}</p>
                 {!isPro && (
-                  <a href="/dashboard/upgrade" className="text-xs text-[#8B5CF6] hover:text-[#7C3AED] transition-colors mt-0.5 inline-block">
+                  <a href="/dashboard/upgrade" className="text-xs text-ink hover:text-ink transition-colors mt-0.5 inline-block">
                     Upgrade to Pro
                   </a>
                 )}
@@ -1156,7 +1156,7 @@ export default function AiOrganizeClient() {
       {previewFile && (
         <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4" onClick={() => setPreviewId(null)}>
           <div
-            className="relative max-w-2xl w-full max-h-[80vh] bg-white dark:bg-[#1E1E1E] rounded-xl overflow-hidden shadow-2xl"
+            className="relative max-w-2xl w-full max-h-[80vh] bg-white rounded-xl overflow-hidden shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <button
@@ -1166,7 +1166,7 @@ export default function AiOrganizeClient() {
               <X className="h-4 w-4" strokeWidth={2} />
             </button>
 
-            <div className="w-full max-h-[60vh] overflow-auto bg-[#F5F5F5] dark:bg-[#111]">
+            <div className="w-full max-h-[60vh] overflow-auto bg-paper">
               {previewFile.kind === "image" && previewFile.thumbnailUrl ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={previewFile.thumbnailUrl} alt={previewFile.name} className="w-full max-h-[60vh] object-contain" />
@@ -1184,28 +1184,28 @@ export default function AiOrganizeClient() {
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={previewFile.thumbnailUrl} alt={previewFile.name} className="w-full max-h-[60vh] object-contain" />
               ) : (previewFile.kind === "text" || previewFile.kind === "code") && previewFile.textPreview ? (
-                <pre className="p-4 text-xs text-[#525252] dark:text-[#A3A3A3] font-mono whitespace-pre-wrap break-all max-h-[60vh] overflow-auto">
+                <pre className="p-4 text-xs text-grey font-mono whitespace-pre-wrap break-all max-h-[60vh] overflow-auto">
                   {previewFile.textPreview}
                 </pre>
               ) : previewFile.textPreview ? (
                 <div className="p-6 flex flex-col items-center gap-4">
-                  <FileKindIcon kind={previewFile.kind} className="h-12 w-12 text-[#A3A3A3]" />
-                  <p className="text-sm text-[#525252] dark:text-[#A3A3A3] text-center max-w-md whitespace-pre-wrap">
+                  <FileKindIcon kind={previewFile.kind} className="h-12 w-12 text-grey/70" />
+                  <p className="text-sm text-grey text-center max-w-md whitespace-pre-wrap">
                     {previewFile.textPreview.slice(0, 500)}
                   </p>
                 </div>
               ) : (
                 <div className="p-12 flex flex-col items-center gap-3">
                   <FileKindIcon kind={previewFile.kind} className="h-16 w-16 text-[#D4D4D4]" />
-                  <span className="text-sm text-[#A3A3A3] uppercase font-medium">{previewFile.extension.replace(".", "")} file</span>
+                  <span className="text-sm text-grey/70 uppercase font-medium">{previewFile.extension.replace(".", "")} file</span>
                 </div>
               )}
             </div>
 
-            <div className="p-4 space-y-2 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
+            <div className="p-4 space-y-2 border-t border-hair">
               <div className="flex items-center gap-2 flex-wrap">
                 {previewFile.category && (
-                  <span className="px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide rounded text-white bg-[#8B5CF6]">
+                  <span className="px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide rounded text-white bg-ink">
                     {previewFile.category}
                   </span>
                 )}
@@ -1222,14 +1222,14 @@ export default function AiOrganizeClient() {
                   </span>
                 )}
                 {previewFile.confidence !== null && (
-                  <span className="text-[10px] text-[#A3A3A3]">{Math.round(previewFile.confidence * 100)}% confidence</span>
+                  <span className="text-[10px] text-grey/70">{Math.round(previewFile.confidence * 100)}% confidence</span>
                 )}
               </div>
-              <p className="text-xs text-[#A3A3A3]">Original: {previewFile.name}</p>
+              <p className="text-xs text-grey/70">Original: {previewFile.name}</p>
               {previewFile.aiSuggestedName && (
-                <p className="text-xs text-[#171717] dark:text-[#E5E5E5] font-medium">AI Name: {previewFile.aiSuggestedName}</p>
+                <p className="text-xs text-ink font-medium">AI Name: {previewFile.aiSuggestedName}</p>
               )}
-              <p className="text-xs text-[#A3A3A3]">{formatFileSize(previewFile.file.size)}</p>
+              <p className="text-xs text-grey/70">{formatFileSize(previewFile.file.size)}</p>
             </div>
           </div>
         </div>

@@ -231,7 +231,7 @@ export default function UrlEncodeDecodePage() {
 
           {/* About */}
           <section>
-            <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
+            <h2 className="font-display m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
               URL encoding and decoding without uploading anything
             </h2>
             <p className="text-[15px] md:text-base text-grey leading-[1.65]">
@@ -245,7 +245,7 @@ export default function UrlEncodeDecodePage() {
 
           {/* When to use */}
           <section>
-            <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
+            <h2 className="font-display m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
               encodeURIComponent vs encodeURI — which one to use?
             </h2>
             <div className="space-y-3 text-sm text-grey leading-relaxed">
@@ -265,7 +265,7 @@ export default function UrlEncodeDecodePage() {
 
           {/* Use cases */}
           <section>
-            <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
+            <h2 className="font-display m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
               Common use cases
             </h2>
             <ul className="space-y-2 text-sm text-grey">
@@ -286,7 +286,7 @@ export default function UrlEncodeDecodePage() {
 
           {/* Internal links */}
           <section>
-            <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
+            <h2 className="font-display m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
               Related developer tools on SammaPix
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -298,7 +298,7 @@ export default function UrlEncodeDecodePage() {
                 <Link
                   key={tool.href}
                   href={tool.href}
-                  className="block p-3 border border-gray-200 bg-white hover:border-[#6366F1]/50 transition-colors group"
+                  className="block p-3 border border-gray-200 bg-white hover:border-ink transition-colors group"
                 >
                   <p className="text-[15px] md:text-base font-medium text-ink group-hover:text-ink transition-colors">{tool.name}</p>
                   <p className="text-xs text-gray-500 mt-0.5">{tool.desc}</p>

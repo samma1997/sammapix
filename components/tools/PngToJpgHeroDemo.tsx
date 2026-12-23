@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
  * comparison animata + badge "-XX% smaller". 3 esempi cycling. Vende il
  * value-prop principale: PNG → JPG riduce file size 70-90%.
  *
- * Brand color #6366F1 indigo
+ * Brand color #0A0A0A indigo
  */
 
 type Conversion = {
@@ -87,20 +87,20 @@ export default function PngToJpgHeroDemo() {
   return (
     <div className="relative">
       <div
-        className="relative rounded-md overflow-hidden shadow-sm border border-[#E5E5E5] dark:border-[#2A2A2A] bg-white dark:bg-[#171717]"
+        className="relative rounded-md overflow-hidden shadow-sm border border-hair bg-white"
         style={{ aspectRatio: "4/3" }}
       >
         {/* Toolbar */}
-        <div className="flex items-center gap-2 px-2 py-1.5 border-b border-[#E5E5E5] dark:border-[#2A2A2A] bg-[#F5F5F5] dark:bg-[#1E1E1E]">
+        <div className="flex items-center gap-2 px-2 py-1.5 border-b border-hair bg-paper">
           <div className="flex gap-1.5">
             <span className="w-2 h-2 rounded-full bg-[#FF5F57]" />
             <span className="w-2 h-2 rounded-full bg-[#FEBC2E]" />
             <span className="w-2 h-2 rounded-full bg-[#28C840]" />
           </div>
-          <span className="text-[10px] font-medium text-[#737373] ml-1 truncate">
+          <span className="text-[10px] font-medium text-grey ml-1 truncate">
             {current.filename}.png
           </span>
-          <div className="ml-auto inline-flex items-center gap-1 text-[9px] font-bold px-1.5 py-0.5 rounded text-[#4338CA] bg-[#6366F1]/12 dark:text-[#A5B4FC]">
+          <div className="ml-auto inline-flex items-center gap-1 text-[9px] font-bold px-1.5 py-0.5 rounded text-ink bg-lime/50">
             <TrendingDown className="h-2.5 w-2.5" strokeWidth={2.5} />
             -{finalPct}%
           </div>
@@ -112,35 +112,35 @@ export default function PngToJpgHeroDemo() {
             {/* Source PNG */}
             <div className="relative px-2.5 py-2 rounded border border-[#3B82F6]/40 bg-[#3B82F6]/[0.04]">
               <div className="flex items-center gap-1.5 mb-0.5">
-                <span className="text-[9px] font-bold px-1 py-0.5 rounded bg-[#3B82F6]/15 text-[#1E40AF] dark:text-[#93C5FD]">PNG</span>
-                <span className="text-[9px] text-[#737373]">source</span>
+                <span className="text-[9px] font-bold px-1 py-0.5 rounded bg-[#3B82F6]/15 text-[#1E40AF]">PNG</span>
+                <span className="text-[9px] text-grey">source</span>
               </div>
-              <div className="text-[10.5px] font-semibold text-[#171717] dark:text-[#E5E5E5] truncate">
+              <div className="text-[10.5px] font-semibold text-ink truncate">
                 {current.filename}.png
               </div>
-              <div className="text-[10px] text-[#737373] tabular-nums mt-0.5">
+              <div className="text-[10px] text-grey tabular-nums mt-0.5">
                 {formatKB(current.fromSize)}
               </div>
             </div>
 
             {/* Arrow + status */}
             <div className="flex flex-col items-center gap-0.5">
-              {phase === "analyzing" && <Cpu className="h-3.5 w-3.5 text-[#6366F1] animate-pulse" strokeWidth={2} />}
-              {phase === "compressing" && <Sparkles className="h-3.5 w-3.5 text-[#6366F1]" strokeWidth={2} style={{ animation: "ptj-spin 1.2s linear infinite" }} />}
+              {phase === "analyzing" && <Cpu className="h-3.5 w-3.5 text-ink animate-pulse" strokeWidth={2} />}
+              {phase === "compressing" && <Sparkles className="h-3.5 w-3.5 text-ink" strokeWidth={2} style={{ animation: "ptj-spin 1.2s linear infinite" }} />}
               {phase === "done" && <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2.5} />}
-              <ArrowRight className="h-3 w-3 text-[#A3A3A3]" strokeWidth={2} />
+              <ArrowRight className="h-3 w-3 text-grey/70" strokeWidth={2} />
             </div>
 
             {/* Destination JPG */}
-            <div className={cn("relative px-2.5 py-2 rounded border transition-all duration-300", isDone ? "border-[#F97316] bg-[#FFF7ED] dark:bg-[#7C2D12]/15 shadow-sm" : "border-[#E5E5E5] dark:border-[#2A2A2A] bg-white dark:bg-[#1E1E1E]")}>
+            <div className={cn("relative px-2.5 py-2 rounded border transition-all duration-300", isDone ? "border-[#F97316] bg-[#FFF7ED] shadow-sm" : "border-hair bg-white")}>
               <div className="flex items-center gap-1.5 mb-0.5">
-                <span className="text-[9px] font-bold px-1 py-0.5 rounded bg-[#F97316]/15 text-[#9A3412] dark:text-[#FB923C]">JPG</span>
-                <span className="text-[9px] text-[#737373]">output</span>
+                <span className="text-[9px] font-bold px-1 py-0.5 rounded bg-[#F97316]/15 text-[#9A3412]">JPG</span>
+                <span className="text-[9px] text-grey">output</span>
               </div>
-              <div className="text-[10.5px] font-semibold text-[#171717] dark:text-[#E5E5E5] truncate">
+              <div className="text-[10.5px] font-semibold text-ink truncate">
                 {current.filename}.jpg
               </div>
-              <div className="text-[10px] text-[#737373] tabular-nums mt-0.5 flex items-center gap-1">
+              <div className="text-[10px] text-grey tabular-nums mt-0.5 flex items-center gap-1">
                 <span>{phase === "analyzing" ? "—" : formatKB(Math.round(compressedSize))}</span>
                 {phase !== "analyzing" && (
                   <span className="inline-flex items-center text-[8.5px] font-bold text-[#16A34A] bg-[#22C55E]/10 px-1 rounded">
@@ -154,17 +154,17 @@ export default function PngToJpgHeroDemo() {
           {/* Compression bars */}
           <div className="space-y-1.5 px-1">
             <div className="flex items-center gap-2">
-              <span className="text-[8.5px] font-semibold text-[#737373] w-10 tabular-nums">PNG</span>
-              <div className="flex-1 h-2.5 rounded bg-[#F5F5F5] dark:bg-[#262626] overflow-hidden">
+              <span className="text-[8.5px] font-semibold text-grey w-10 tabular-nums">PNG</span>
+              <div className="flex-1 h-2.5 rounded bg-paper overflow-hidden">
                 <div className="h-full rounded" style={{ width: "100%", background: "linear-gradient(90deg, #3B82F6, #60A5FA)" }} />
               </div>
-              <span className="text-[8.5px] font-bold text-[#171717] dark:text-[#E5E5E5] tabular-nums w-12 text-right">
+              <span className="text-[8.5px] font-bold text-ink tabular-nums w-12 text-right">
                 {formatKB(current.fromSize)}
               </span>
             </div>
             <div className="flex items-center gap-2">
-              <span className="text-[8.5px] font-semibold text-[#9A3412] dark:text-[#FB923C] w-10 tabular-nums">JPG</span>
-              <div className="flex-1 h-2.5 rounded bg-[#F5F5F5] dark:bg-[#262626] overflow-hidden">
+              <span className="text-[8.5px] font-semibold text-[#9A3412] w-10 tabular-nums">JPG</span>
+              <div className="flex-1 h-2.5 rounded bg-paper overflow-hidden">
                 <div
                   className="h-full rounded transition-all duration-100"
                   style={{
@@ -175,19 +175,19 @@ export default function PngToJpgHeroDemo() {
                   }}
                 />
               </div>
-              <span className="text-[8.5px] font-bold text-[#9A3412] dark:text-[#FB923C] tabular-nums w-12 text-right">
+              <span className="text-[8.5px] font-bold text-[#9A3412] tabular-nums w-12 text-right">
                 {phase === "analyzing" ? "…" : formatKB(Math.round(compressedSize))}
               </span>
             </div>
           </div>
 
           {/* Footer */}
-          <div className="flex items-center justify-between gap-2 mt-1 pt-1.5 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-            <span className="inline-flex items-center gap-1 text-[8.5px] text-[#737373]">
+          <div className="flex items-center justify-between gap-2 mt-1 pt-1.5 border-t border-hair">
+            <span className="inline-flex items-center gap-1 text-[8.5px] text-grey">
               <FileImage className="h-2.5 w-2.5" strokeWidth={2} />
               Browser-only
             </span>
-            <span className="inline-flex items-center gap-1 text-[9px] font-bold text-[#4338CA] dark:text-[#A5B4FC]">
+            <span className="inline-flex items-center gap-1 text-[9px] font-bold text-ink">
               <TrendingDown className="h-2.5 w-2.5" strokeWidth={2.5} />
               {phase === "done" ? `Saved ${formatKB(current.fromSize - current.toSize)}` : "Compressing…"}
             </span>
@@ -196,8 +196,8 @@ export default function PngToJpgHeroDemo() {
       </div>
 
       {/* Caption */}
-      <div className="hidden md:flex items-center justify-center gap-1.5 mt-1.5 text-[10px] text-[#737373] dark:text-[#A3A3A3]">
-        <Sparkles className="h-2.5 w-2.5 text-[#6366F1]" strokeWidth={2} />
+      <div className="hidden md:flex items-center justify-center gap-1.5 mt-1.5 text-[10px] text-grey">
+        <Sparkles className="h-2.5 w-2.5 text-ink" strokeWidth={2} />
         <span>Quality 1-100 · Batch · No daily limits · 100% private</span>
       </div>
 

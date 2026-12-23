@@ -290,8 +290,8 @@ export default function AvifToJpgClient() {
             onClick={() => fileInputRef.current?.click()}
             className={`border-2 border-dashed rounded-md p-10 text-center cursor-pointer transition-colors ${
               isDragOver
-                ? "border-[#6366F1] bg-[#6366F115] dark:bg-[#6366F108]"
-                : "border-[#E5E5E5] dark:border-[#2A2A2A] bg-white dark:bg-[#1E1E1E] hover:border-[#A3A3A3]"
+                ? "border-ink bg-[#0A0A0A15]"
+                : "border-hair bg-white hover:border-ink"
             }`}
           >
             <input
@@ -303,13 +303,13 @@ export default function AvifToJpgClient() {
               className="hidden"
             />
             <FileImage
-              className="mx-auto h-10 w-10 text-[#A3A3A3] dark:text-[#737373] mb-3"
+              className="mx-auto h-10 w-10 text-grey/70 mb-3"
               strokeWidth={1.5}
             />
-            <p className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5] mb-1">
+            <p className="text-sm font-medium text-ink mb-1">
               Drop your AVIF files here or click to browse
             </p>
-            <p className="text-xs text-[#737373] dark:text-[#A3A3A3]">
+            <p className="text-xs text-grey">
               {isPro ? `Up to ${MAX_FILES_PRO} files` : `Up to ${MAX_FILES_FREE} files (Pro = ${MAX_FILES_PRO})`} · Browser-based, no upload
             </p>
           </div>
@@ -319,11 +319,11 @@ export default function AvifToJpgClient() {
         {items.length > 0 && uiState !== "processing" && (
           <div className="space-y-4">
             {/* Settings card */}
-            <div className="bg-white dark:bg-[#1E1E1E] border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md p-4">
+            <div className="bg-white border border-hair rounded-md p-4">
               <div className="flex flex-wrap items-center gap-4">
                 <div className="flex-1 min-w-[200px]">
-                  <label className="block text-xs font-medium text-[#525252] dark:text-[#A3A3A3] mb-1.5">
-                    Quality: <span className="text-[#171717] dark:text-[#E5E5E5] font-semibold">{quality}%</span>
+                  <label className="block text-xs font-medium text-grey mb-1.5">
+                    Quality: <span className="text-ink font-semibold">{quality}%</span>
                   </label>
                   <input
                     type="range"
@@ -332,11 +332,11 @@ export default function AvifToJpgClient() {
                     step="1"
                     value={quality}
                     onChange={(e) => setQuality(parseInt(e.target.value))}
-                    className="w-full accent-[#6366F1]"
+                    className="w-full accent-[#0A0A0A]"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-[#525252] dark:text-[#A3A3A3] mb-1.5">
+                  <label className="block text-xs font-medium text-grey mb-1.5">
                     Background (for transparent AVIFs)
                   </label>
                   <div className="flex gap-1.5">
@@ -345,8 +345,8 @@ export default function AvifToJpgClient() {
                       onClick={() => setBackground("white")}
                       className={`px-3 py-1.5 text-xs rounded border ${
                         background === "white"
-                          ? "border-[#6366F1] bg-[#6366F115] text-[#6366F1] font-medium"
-                          : "border-[#E5E5E5] dark:border-[#2A2A2A] text-[#737373] hover:text-[#171717] dark:hover:text-[#E5E5E5]"
+                          ? "border-ink bg-[#0A0A0A15] text-ink font-medium"
+                          : "border-hair text-grey hover:text-ink"
                       }`}
                     >
                       White
@@ -356,8 +356,8 @@ export default function AvifToJpgClient() {
                       onClick={() => setBackground("black")}
                       className={`px-3 py-1.5 text-xs rounded border ${
                         background === "black"
-                          ? "border-[#6366F1] bg-[#6366F115] text-[#6366F1] font-medium"
-                          : "border-[#E5E5E5] dark:border-[#2A2A2A] text-[#737373] hover:text-[#171717] dark:hover:text-[#E5E5E5]"
+                          ? "border-ink bg-[#0A0A0A15] text-ink font-medium"
+                          : "border-hair text-grey hover:text-ink"
                       }`}
                     >
                       Black
@@ -372,7 +372,7 @@ export default function AvifToJpgClient() {
               {items.map((it) => (
                 <div
                   key={it.id}
-                  className="flex items-center gap-3 px-3 py-2 bg-white dark:bg-[#1E1E1E] border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md"
+                  className="flex items-center gap-3 px-3 py-2 bg-white border border-hair rounded-md"
                 >
                   {it.status === "done" && (
                     <CheckCircle2 className="h-4 w-4 text-emerald-500 shrink-0" strokeWidth={2} />
@@ -381,17 +381,17 @@ export default function AvifToJpgClient() {
                     <XCircle className="h-4 w-4 text-red-500 shrink-0" strokeWidth={2} />
                   )}
                   {(it.status === "pending" || it.status === "processing") && (
-                    <FileImage className="h-4 w-4 text-[#A3A3A3] shrink-0" strokeWidth={1.5} />
+                    <FileImage className="h-4 w-4 text-grey/70 shrink-0" strokeWidth={1.5} />
                   )}
-                  <span className="flex-1 text-xs text-[#171717] dark:text-[#E5E5E5] truncate">
+                  <span className="flex-1 text-xs text-ink truncate">
                     {it.file.name}
                   </span>
-                  <span className="text-xs text-[#737373] dark:text-[#A3A3A3] shrink-0 font-mono">
+                  <span className="text-xs text-grey shrink-0 font-mono">
                     {formatBytes(it.originalSize)}
                     {it.status === "done" && (
                       <>
                         {" → "}
-                        <span className="text-emerald-600 dark:text-emerald-500">
+                        <span className="text-emerald-600">
                           {formatBytes(it.resultSize)}
                         </span>
                       </>
@@ -400,10 +400,10 @@ export default function AvifToJpgClient() {
                   {it.status === "done" && (
                     <button
                       onClick={() => downloadSingle(it)}
-                      className="shrink-0 p-1.5 rounded hover:bg-[#F5F5F5] dark:hover:bg-[#252525]"
+                      className="shrink-0 p-1.5 rounded hover:bg-paper"
                       aria-label="Download"
                     >
-                      <Download className="h-3.5 w-3.5 text-[#737373]" strokeWidth={1.5} />
+                      <Download className="h-3.5 w-3.5 text-grey" strokeWidth={1.5} />
                     </button>
                   )}
                   {it.status === "error" && (
@@ -421,7 +421,7 @@ export default function AvifToJpgClient() {
                 <button
                   onClick={convertAll}
                   disabled={uiState !== "idle"}
-                  className="flex-1 bg-[#171717] dark:bg-white text-white dark:text-[#171717] px-4 py-2.5 rounded-md text-sm font-medium hover:bg-[#262626] dark:hover:bg-[#E5E5E5] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="flex-1 bg-ink text-white px-4 py-2.5 rounded-md text-sm font-medium hover:bg-ink/85 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   Convert {items.length} AVIF {items.length === 1 ? "file" : "files"} to JPG
                 </button>
@@ -429,7 +429,7 @@ export default function AvifToJpgClient() {
               {uiState === "results" && doneCount > 0 && (
                 <button
                   onClick={downloadAll}
-                  className="flex-1 bg-[#171717] dark:bg-white text-white dark:text-[#171717] px-4 py-2.5 rounded-md text-sm font-medium hover:bg-[#262626] dark:hover:bg-[#E5E5E5] transition-colors flex items-center justify-center gap-2"
+                  className="flex-1 bg-ink text-white px-4 py-2.5 rounded-md text-sm font-medium hover:bg-ink/85 transition-colors flex items-center justify-center gap-2"
                 >
                   <Download className="h-4 w-4" strokeWidth={1.5} />
                   Download all ({doneCount})
@@ -437,7 +437,7 @@ export default function AvifToJpgClient() {
               )}
               <button
                 onClick={reset}
-                className="px-4 py-2.5 rounded-md text-sm font-medium text-[#737373] hover:text-[#171717] dark:hover:text-[#E5E5E5] border border-[#E5E5E5] dark:border-[#2A2A2A] hover:border-[#A3A3A3] transition-colors flex items-center gap-1.5"
+                className="px-4 py-2.5 rounded-md text-sm font-medium text-grey hover:text-ink border border-hair hover:border-ink transition-colors flex items-center gap-1.5"
               >
                 <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.5} />
                 Clear
@@ -449,14 +449,14 @@ export default function AvifToJpgClient() {
         {/* Processing */}
         {uiState === "processing" && (
           <div className="text-center py-12">
-            <Loader2 className="mx-auto h-10 w-10 text-[#6366F1] animate-spin mb-4" strokeWidth={1.5} />
-            <p className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5] mb-2">
+            <Loader2 className="mx-auto h-10 w-10 text-ink animate-spin mb-4" strokeWidth={1.5} />
+            <p className="text-sm font-medium text-ink mb-2">
               Converting AVIF → JPG...
             </p>
-            <p className="text-xs text-[#737373] dark:text-[#A3A3A3]">{progress}% complete</p>
-            <div className="max-w-xs mx-auto mt-4 h-1 bg-[#E5E5E5] dark:bg-[#2A2A2A] rounded-full overflow-hidden">
+            <p className="text-xs text-grey">{progress}% complete</p>
+            <div className="max-w-xs mx-auto mt-4 h-1 bg-[#E5E5E5] rounded-full overflow-hidden">
               <div
-                className="h-full bg-[#6366F1] transition-all"
+                className="h-full bg-ink transition-all"
                 style={{ width: `${progress}%` }}
               />
             </div>
@@ -465,29 +465,29 @@ export default function AvifToJpgClient() {
 
         {/* Results summary */}
         {uiState === "results" && doneCount > 0 && (
-          <div className="mt-4 p-4 bg-emerald-50 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-900 rounded-md">
+          <div className="mt-4 p-4 bg-emerald-50 border border-emerald-200 rounded-md">
             <div className="flex items-center gap-2 mb-2">
-              <CheckCircle2 className="h-5 w-5 text-emerald-600 dark:text-emerald-500" strokeWidth={2} />
-              <span className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5]">
+              <CheckCircle2 className="h-5 w-5 text-emerald-600" strokeWidth={2} />
+              <span className="text-sm font-semibold text-ink">
                 Converted {doneCount} of {items.length} AVIF {items.length === 1 ? "file" : "files"}
               </span>
             </div>
-            <p className="text-xs text-[#525252] dark:text-[#A3A3A3]">
+            <p className="text-xs text-grey">
               Total size: {formatBytes(totalOriginalSize)} → {formatBytes(totalResultSize)}{" "}
               <span
                 className={`font-semibold ${
                   savedPct > 0
-                    ? "text-emerald-700 dark:text-emerald-400"
+                    ? "text-emerald-700"
                     : savedPct < 0
-                      ? "text-amber-700 dark:text-amber-400"
-                      : "text-[#A3A3A3]"
+                      ? "text-amber-700"
+                      : "text-grey/70"
                 }`}
               >
                 ({savedPct > 0 ? "−" : savedPct < 0 ? "+" : ""}
                 {Math.abs(savedPct)}%)
               </span>
             </p>
-            <p className="text-[11px] text-[#737373] dark:text-[#A3A3A3] mt-1.5">
+            <p className="text-[11px] text-grey mt-1.5">
               Note: JPG is typically larger than AVIF for the same quality. JPG is better for compatibility with apps and email clients that don&apos;t support AVIF yet.
             </p>
           </div>
@@ -495,16 +495,16 @@ export default function AvifToJpgClient() {
 
         {/* WARNING: transparency lost → suggest PNG */}
         {uiState === "results" && shouldSuggestPng && (
-          <div className="mt-3 p-4 bg-yellow-50 dark:bg-yellow-950/20 border-l-4 border-yellow-500 dark:border-yellow-600 rounded-md">
+          <div className="mt-3 p-4 bg-yellow-50 border-l-4 border-yellow-500 rounded-md">
             <div className="flex items-start gap-3">
-              <AlertCircle className="h-5 w-5 text-yellow-700 dark:text-yellow-500 shrink-0 mt-0.5" strokeWidth={2} />
+              <AlertCircle className="h-5 w-5 text-yellow-700 shrink-0 mt-0.5" strokeWidth={2} />
               <div className="flex-1">
-                <p className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-1">
+                <p className="text-sm font-semibold text-ink mb-1">
                   {lostAlpha.length === doneItems.length
                     ? "Your AVIF had transparency — now flattened on the chosen background"
                     : `${lostAlpha.length} of your AVIF${lostAlpha.length > 1 ? "s had" : " had"} transparency — flattened on ${background === "white" ? "white" : "black"} background`}
                 </p>
-                <p className="text-xs text-[#525252] dark:text-[#A3A3A3] mb-3 leading-relaxed">
+                <p className="text-xs text-grey mb-3 leading-relaxed">
                   JPG cannot store an alpha channel. If you need to preserve transparency (stickers, logos, graphics), convert to PNG instead.
                 </p>
               </div>
@@ -514,9 +514,9 @@ export default function AvifToJpgClient() {
 
         {/* Pro upsell banner */}
         {showProBanner && !isPro && (
-          <div className="mt-4 p-3 bg-[#FFF8EB] dark:bg-yellow-950/20 border border-yellow-200 dark:border-yellow-900 rounded-md flex items-center gap-2">
-            <AlertCircle className="h-4 w-4 text-yellow-700 dark:text-yellow-500 shrink-0" strokeWidth={2} />
-            <p className="text-xs text-yellow-900 dark:text-yellow-200">
+          <div className="mt-4 p-3 bg-[#FFF8EB] border border-yellow-200 rounded-md flex items-center gap-2">
+            <AlertCircle className="h-4 w-4 text-yellow-700 shrink-0" strokeWidth={2} />
+            <p className="text-xs text-yellow-900">
               Free tier: max {MAX_FILES_FREE} files per batch. Upgrade to Pro for up to {MAX_FILES_PRO}.
             </p>
           </div>

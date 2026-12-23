@@ -250,7 +250,7 @@ export default function AspectRatioPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }} />
 
-      <main className="min-h-screen bg-white dark:bg-[#191919]">
+      <main className="min-h-screen bg-white">
         {/* Hero */}
         <section className="flex flex-col gap-3 bg-white px-4 pb-7 pt-5 text-ink md:gap-5 md:px-14 md:pb-16 md:pt-10">
         <ToolHero
@@ -269,7 +269,7 @@ export default function AspectRatioPage() {
         <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
 
           {/* Common ratios in pixels (exact query answers) */}
-          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
+          <h2 className="font-display m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Common aspect ratios in pixels
           </h2>
           <p className="text-[15px] md:text-base text-grey mb-4 leading-[1.65]">
@@ -311,7 +311,7 @@ export default function AspectRatioPage() {
           </div>
 
           {/* Reference table */}
-          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
+          <h2 className="font-display m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Aspect ratio reference table
           </h2>
           <div className="overflow-x-auto mb-8">
@@ -345,7 +345,7 @@ export default function AspectRatioPage() {
           </div>
 
           {/* Internal links */}
-          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
+          <h2 className="font-display m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Crop to an exact ratio
           </h2>
           <p className="text-[15px] md:text-base text-grey mb-4 leading-[1.65]">
@@ -367,7 +367,7 @@ export default function AspectRatioPage() {
               <Link
                 key={link.href}
                 href={link.href}
-                className="px-3 py-1.5 border border-hair text-sm text-grey hover:border-[#6366F1] hover:text-ink transition-colors duration-150"
+                className="px-3 py-1.5 border border-hair text-sm text-grey hover:border-ink hover:text-ink transition-colors duration-150"
               >
                 {link.label}
               </Link>
@@ -390,7 +390,7 @@ export default function AspectRatioPage() {
           </p>
 
           {/* FAQ */}
-          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
+          <h2 className="font-display m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Frequently asked questions
           </h2>
           <div className="space-y-4">
@@ -405,7 +405,7 @@ export default function AspectRatioPage() {
 
         {/* Popular aspect ratios in pixels — links into the /aspect-ratio cluster */}
         <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
+          <h2 className="font-display m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Aspect ratios in pixels
           </h2>
           <p className="text-[15px] md:text-base text-grey mb-5">
@@ -418,7 +418,7 @@ export default function AspectRatioPage() {
                 <Link
                   key={r.slug}
                   href={`/aspect-ratio/${r.slug}`}
-                  className="group flex items-center justify-between px-3 py-2 border border-hair bg-white hover:border-[#A3A3A3] transition-colors"
+                  className="group flex items-center justify-between px-3 py-2 border border-hair bg-white hover:border-ink transition-colors"
                 >
                   <span className="text-sm font-medium text-ink">
                     {r.ratioLabel} in pixels

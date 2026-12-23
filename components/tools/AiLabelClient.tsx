@@ -420,7 +420,7 @@ export default function AiLabelClient() {
 
   // ── Render ─────────────────────────────────────────────────────────────────
 
-  const ACCENT = "#6366F1";
+  const ACCENT = "#0A0A0A";
 
   return (
     <section className="pt-6 pb-4 px-4 sm:px-6">
@@ -435,8 +435,8 @@ export default function AiLabelClient() {
             onClick={() => fileInputRef.current?.click()}
             className={`border-2 border-dashed rounded-md p-10 text-center cursor-pointer transition-colors ${
               isDragOver
-                ? "border-[#6366F1] bg-[#6366F115] dark:bg-[#6366F108]"
-                : "border-[#E5E5E5] dark:border-[#2A2A2A] bg-white dark:bg-[#1E1E1E] hover:border-[#A3A3A3]"
+                ? "border-ink bg-[#0A0A0A15]"
+                : "border-hair bg-white hover:border-ink"
             }`}
           >
             <input
@@ -448,13 +448,13 @@ export default function AiLabelClient() {
               className="hidden"
             />
             <FileImage
-              className="mx-auto h-10 w-10 text-[#A3A3A3] dark:text-[#737373] mb-3"
+              className="mx-auto h-10 w-10 text-grey/70 mb-3"
               strokeWidth={1.5}
             />
-            <p className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5] mb-1">
+            <p className="text-sm font-medium text-ink mb-1">
               Drop your images here or click to browse
             </p>
-            <p className="text-xs text-[#737373] dark:text-[#A3A3A3]">
+            <p className="text-xs text-grey">
               JPG, PNG, WebP · Up to {isPro ? MAX_FILES_PRO : MAX_FILES_FREE} files · Browser-based, no upload
             </p>
           </div>
@@ -464,10 +464,10 @@ export default function AiLabelClient() {
         {items.length > 0 && uiState !== "processing" && (
           <>
             {/* Settings card */}
-            <div className="bg-white dark:bg-[#1E1E1E] border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md p-4 space-y-4">
+            <div className="bg-white border border-hair rounded-md p-4 space-y-4">
               {/* Text */}
               <div>
-                <label className="block text-xs font-medium text-[#525252] dark:text-[#A3A3A3] mb-2">
+                <label className="block text-xs font-medium text-grey mb-2">
                   Label text
                 </label>
                 <div className="flex flex-wrap gap-1.5 mb-2">
@@ -478,8 +478,8 @@ export default function AiLabelClient() {
                       onClick={() => setPreset(p)}
                       className={`px-2.5 py-1 text-xs rounded border transition-colors ${
                         preset === p
-                          ? "border-[#6366F1] bg-[#6366F115] text-[#6366F1] font-medium"
-                          : "border-[#E5E5E5] dark:border-[#2A2A2A] text-[#737373] hover:text-[#171717] dark:hover:text-[#E5E5E5]"
+                          ? "border-ink bg-[#0A0A0A15] text-ink font-medium"
+                          : "border-hair text-grey hover:text-ink"
                       }`}
                     >
                       {p}
@@ -490,8 +490,8 @@ export default function AiLabelClient() {
                     onClick={() => setPreset("custom")}
                     className={`px-2.5 py-1 text-xs rounded border transition-colors ${
                       preset === "custom"
-                        ? "border-[#6366F1] bg-[#6366F115] text-[#6366F1] font-medium"
-                        : "border-[#E5E5E5] dark:border-[#2A2A2A] text-[#737373] hover:text-[#171717] dark:hover:text-[#E5E5E5]"
+                        ? "border-ink bg-[#0A0A0A15] text-ink font-medium"
+                        : "border-hair text-grey hover:text-ink"
                     }`}
                   >
                     Custom
@@ -504,14 +504,14 @@ export default function AiLabelClient() {
                     onChange={(e) => setCustomText(e.target.value)}
                     placeholder="Enter custom label text"
                     maxLength={60}
-                    className="w-full px-3 py-1.5 text-sm border border-[#E5E5E5] dark:border-[#2A2A2A] rounded bg-white dark:bg-[#252525] text-[#171717] dark:text-[#E5E5E5] placeholder-[#A3A3A3] focus:outline-none focus:border-[#6366F1]"
+                    className="w-full px-3 py-1.5 text-sm border border-hair rounded bg-white text-ink placeholder-grey/70 focus:outline-none focus:border-ink"
                   />
                 )}
               </div>
 
               {/* Position */}
               <div>
-                <label className="block text-xs font-medium text-[#525252] dark:text-[#A3A3A3] mb-2">
+                <label className="block text-xs font-medium text-grey mb-2">
                   Position
                 </label>
                 <div className="flex flex-wrap gap-1.5">
@@ -522,8 +522,8 @@ export default function AiLabelClient() {
                       onClick={() => setPosition(pos)}
                       className={`px-2.5 py-1 text-xs rounded border transition-colors ${
                         position === pos
-                          ? "border-[#6366F1] bg-[#6366F115] text-[#6366F1] font-medium"
-                          : "border-[#E5E5E5] dark:border-[#2A2A2A] text-[#737373] hover:text-[#171717] dark:hover:text-[#E5E5E5]"
+                          ? "border-ink bg-[#0A0A0A15] text-ink font-medium"
+                          : "border-hair text-grey hover:text-ink"
                       }`}
                     >
                       {pos.replace(/-/g, " ")}
@@ -535,7 +535,7 @@ export default function AiLabelClient() {
               {/* Style + Size + Icon row */}
               <div className="flex flex-wrap gap-6">
                 <div>
-                  <label className="block text-xs font-medium text-[#525252] dark:text-[#A3A3A3] mb-2">
+                  <label className="block text-xs font-medium text-grey mb-2">
                     Style
                   </label>
                   <div className="flex gap-1.5">
@@ -546,8 +546,8 @@ export default function AiLabelClient() {
                         onClick={() => setLabelStyle(s)}
                         className={`px-2.5 py-1 text-xs rounded border transition-colors ${
                           labelStyle === s
-                            ? "border-[#6366F1] bg-[#6366F115] text-[#6366F1] font-medium"
-                            : "border-[#E5E5E5] dark:border-[#2A2A2A] text-[#737373] hover:text-[#171717] dark:hover:text-[#E5E5E5]"
+                            ? "border-ink bg-[#0A0A0A15] text-ink font-medium"
+                            : "border-hair text-grey hover:text-ink"
                         }`}
                       >
                         {s}
@@ -557,7 +557,7 @@ export default function AiLabelClient() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium text-[#525252] dark:text-[#A3A3A3] mb-2">
+                  <label className="block text-xs font-medium text-grey mb-2">
                     Size
                   </label>
                   <div className="flex gap-1.5">
@@ -568,8 +568,8 @@ export default function AiLabelClient() {
                         onClick={() => setLabelSize(sz)}
                         className={`w-8 py-1 text-xs rounded border transition-colors ${
                           labelSize === sz
-                            ? "border-[#6366F1] bg-[#6366F115] text-[#6366F1] font-medium"
-                            : "border-[#E5E5E5] dark:border-[#2A2A2A] text-[#737373] hover:text-[#171717] dark:hover:text-[#E5E5E5]"
+                            ? "border-ink bg-[#0A0A0A15] text-ink font-medium"
+                            : "border-hair text-grey hover:text-ink"
                         }`}
                       >
                         {sz}
@@ -584,9 +584,9 @@ export default function AiLabelClient() {
                       type="checkbox"
                       checked={showIcon}
                       onChange={(e) => setShowIcon(e.target.checked)}
-                      className="accent-[#6366F1] w-3.5 h-3.5"
+                      className="accent-[#0A0A0A] w-3.5 h-3.5"
                     />
-                    <span className="text-xs text-[#525252] dark:text-[#A3A3A3]">
+                    <span className="text-xs text-grey">
                       Show ✦ icon
                     </span>
                   </label>
@@ -596,15 +596,15 @@ export default function AiLabelClient() {
 
             {/* Preview */}
             {previewUrl && (
-              <div className="bg-white dark:bg-[#1E1E1E] border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md p-3">
-                <p className="text-xs font-medium text-[#525252] dark:text-[#A3A3A3] mb-2 flex items-center gap-1.5">
+              <div className="bg-white border border-hair rounded-md p-3">
+                <p className="text-xs font-medium text-grey mb-2 flex items-center gap-1.5">
                   <Eye className="h-3.5 w-3.5" strokeWidth={1.5} />
                   Live preview (first image)
                 </p>
-                <div className="relative max-h-52 overflow-hidden rounded-sm bg-[#F5F5F5] dark:bg-[#252525] flex items-center justify-center">
+                <div className="relative max-h-52 overflow-hidden rounded-sm bg-paper flex items-center justify-center">
                   {previewLoading && (
-                    <div className="absolute inset-0 flex items-center justify-center bg-white/60 dark:bg-black/40 z-10">
-                      <Loader2 className="h-5 w-5 animate-spin text-[#6366F1]" strokeWidth={1.5} />
+                    <div className="absolute inset-0 flex items-center justify-center bg-white/60 z-10">
+                      <Loader2 className="h-5 w-5 animate-spin text-ink" strokeWidth={1.5} />
                     </div>
                   )}
                   {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -622,7 +622,7 @@ export default function AiLabelClient() {
               {/* Add more files button */}
               <div
                 onClick={() => fileInputRef.current?.click()}
-                className="flex items-center gap-2 px-3 py-2 border border-dashed border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md cursor-pointer hover:border-[#A3A3A3] transition-colors"
+                className="flex items-center gap-2 px-3 py-2 border border-dashed border-hair rounded-md cursor-pointer hover:border-ink transition-colors"
               >
                 <input
                   ref={fileInputRef}
@@ -632,14 +632,14 @@ export default function AiLabelClient() {
                   onChange={handleFilePick}
                   className="hidden"
                 />
-                <FileImage className="h-3.5 w-3.5 text-[#A3A3A3]" strokeWidth={1.5} />
-                <span className="text-xs text-[#737373]">Add more images</span>
+                <FileImage className="h-3.5 w-3.5 text-grey/70" strokeWidth={1.5} />
+                <span className="text-xs text-grey">Add more images</span>
               </div>
 
               {items.map((it) => (
                 <div
                   key={it.id}
-                  className="flex items-center gap-3 px-3 py-2 bg-white dark:bg-[#1E1E1E] border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md"
+                  className="flex items-center gap-3 px-3 py-2 bg-white border border-hair rounded-md"
                 >
                   {it.status === "done" && (
                     <CheckCircle2 className="h-4 w-4 text-emerald-500 shrink-0" strokeWidth={2} />
@@ -648,21 +648,21 @@ export default function AiLabelClient() {
                     <XCircle className="h-4 w-4 text-red-500 shrink-0" strokeWidth={2} />
                   )}
                   {it.status === "pending" && (
-                    <FileImage className="h-4 w-4 text-[#A3A3A3] shrink-0" strokeWidth={1.5} />
+                    <FileImage className="h-4 w-4 text-grey/70 shrink-0" strokeWidth={1.5} />
                   )}
-                  <span className="flex-1 text-xs text-[#171717] dark:text-[#E5E5E5] truncate">
+                  <span className="flex-1 text-xs text-ink truncate">
                     {it.file.name}
                   </span>
-                  <span className="text-xs text-[#737373] shrink-0 font-mono">
+                  <span className="text-xs text-grey shrink-0 font-mono">
                     {formatBytes(it.originalSize)}
                   </span>
                   {it.status === "done" && (
                     <button
                       onClick={() => downloadSingle(it)}
-                      className="shrink-0 p-1.5 rounded hover:bg-[#F5F5F5] dark:hover:bg-[#252525] transition-colors"
+                      className="shrink-0 p-1.5 rounded hover:bg-paper transition-colors"
                       aria-label="Download"
                     >
-                      <Download className="h-3.5 w-3.5 text-[#737373]" strokeWidth={1.5} />
+                      <Download className="h-3.5 w-3.5 text-grey" strokeWidth={1.5} />
                     </button>
                   )}
                   {it.status === "error" && (
@@ -686,7 +686,7 @@ export default function AiLabelClient() {
               {uiState === "results" && doneCount > 0 && (
                 <button
                   onClick={downloadAll}
-                  className="flex-1 bg-[#171717] dark:bg-white text-white dark:text-[#171717] px-4 py-2.5 rounded-md text-sm font-medium hover:bg-[#262626] dark:hover:bg-[#E5E5E5] transition-colors flex items-center justify-center gap-2"
+                  className="flex-1 bg-ink text-white px-4 py-2.5 rounded-md text-sm font-medium hover:bg-ink/85 transition-colors flex items-center justify-center gap-2"
                 >
                   <Download className="h-4 w-4" strokeWidth={1.5} />
                   Download all as ZIP ({doneCount})
@@ -694,7 +694,7 @@ export default function AiLabelClient() {
               )}
               <button
                 onClick={reset}
-                className="px-4 py-2.5 rounded-md text-sm font-medium text-[#737373] hover:text-[#171717] dark:hover:text-[#E5E5E5] border border-[#E5E5E5] dark:border-[#2A2A2A] hover:border-[#A3A3A3] transition-colors flex items-center gap-1.5"
+                className="px-4 py-2.5 rounded-md text-sm font-medium text-grey hover:text-ink border border-hair hover:border-ink transition-colors flex items-center gap-1.5"
               >
                 <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.5} />
                 Clear
@@ -707,11 +707,11 @@ export default function AiLabelClient() {
         {uiState === "processing" && (
           <div className="text-center py-12">
             <Loader2 className="mx-auto h-10 w-10 animate-spin mb-4" style={{ color: ACCENT }} strokeWidth={1.5} />
-            <p className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5] mb-2">
+            <p className="text-sm font-medium text-ink mb-2">
               Adding AI disclosure labels...
             </p>
-            <p className="text-xs text-[#737373] dark:text-[#A3A3A3]">{progress}% complete</p>
-            <div className="max-w-xs mx-auto mt-4 h-1 bg-[#E5E5E5] dark:bg-[#2A2A2A] rounded-full overflow-hidden">
+            <p className="text-xs text-grey">{progress}% complete</p>
+            <div className="max-w-xs mx-auto mt-4 h-1 bg-[#E5E5E5] rounded-full overflow-hidden">
               <div
                 className="h-full transition-all"
                 style={{ width: `${progress}%`, backgroundColor: ACCENT }}
@@ -722,14 +722,14 @@ export default function AiLabelClient() {
 
         {/* Results summary */}
         {uiState === "results" && doneCount > 0 && (
-          <div className="p-4 bg-emerald-50 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-900 rounded-md">
+          <div className="p-4 bg-emerald-50 border border-emerald-200 rounded-md">
             <div className="flex items-center gap-2">
-              <CheckCircle2 className="h-5 w-5 text-emerald-600 dark:text-emerald-500" strokeWidth={2} />
-              <span className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5]">
+              <CheckCircle2 className="h-5 w-5 text-emerald-600" strokeWidth={2} />
+              <span className="text-sm font-semibold text-ink">
                 Label added to {doneCount} of {items.length} {items.length === 1 ? "image" : "images"}
               </span>
             </div>
-            <p className="text-xs text-[#525252] dark:text-[#A3A3A3] mt-1">
+            <p className="text-xs text-grey mt-1">
               Original resolution and format preserved. Download individually or all as ZIP.
             </p>
           </div>
@@ -737,9 +737,9 @@ export default function AiLabelClient() {
 
         {/* Pro banner */}
         {showProBanner && !isPro && (
-          <div className="p-3 bg-[#FFF8EB] dark:bg-yellow-950/20 border border-yellow-200 dark:border-yellow-900 rounded-md flex items-center gap-2">
-            <AlertCircle className="h-4 w-4 text-yellow-700 dark:text-yellow-500 shrink-0" strokeWidth={2} />
-            <p className="text-xs text-yellow-900 dark:text-yellow-200">
+          <div className="p-3 bg-[#FFF8EB] border border-yellow-200 rounded-md flex items-center gap-2">
+            <AlertCircle className="h-4 w-4 text-yellow-700 shrink-0" strokeWidth={2} />
+            <p className="text-xs text-yellow-900">
               Free tier: max {MAX_FILES_FREE} files per batch. Upgrade to Pro for up to {MAX_FILES_PRO}.
             </p>
           </div>

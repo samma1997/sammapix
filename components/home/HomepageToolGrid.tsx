@@ -321,26 +321,26 @@ interface HomepageTool {
 
 const ALL_HOMEPAGE_TOOLS: HomepageTool[] = [
   // Optimize
-  { name: "Compress", href: "/tools/compress", tagline: "Shrink images up to 90% smaller.", accent: "#6366F1", badge: "Free", Icon: IconCompress, category: "Optimize" },
+  { name: "Compress", href: "/tools/compress", tagline: "Shrink images up to 90% smaller.", accent: "#0A0A0A", badge: "Free", Icon: IconCompress, category: "Optimize" },
   { name: "WebP Converter", href: "/tools/webp", tagline: "Convert any image to WebP.", accent: "#10B981", badge: "Free", Icon: IconWebP, category: "Optimize" },
-  { name: "PNG to JPG", href: "/tools/png-to-jpg", tagline: "Convert PNG to JPG — 70-90% smaller.", accent: "#6366F1", badge: "Free", Icon: IconPngToJpg, category: "Optimize", isNew: true },
+  { name: "PNG to JPG", href: "/tools/png-to-jpg", tagline: "Convert PNG to JPG — 70-90% smaller.", accent: "#0A0A0A", badge: "Free", Icon: IconPngToJpg, category: "Optimize", isNew: true },
   { name: "WebP to JPG", href: "/tools/webp-to-jpg", tagline: "Convert WebP to JPG for compatibility.", accent: "#10B981", badge: "Free", Icon: IconWebpToJpg, category: "Optimize", isNew: true },
-  { name: "WebP to PNG", href: "/tools/webp-to-png", tagline: "Convert WebP to PNG — transparency preserved.", accent: "#8B5CF6", badge: "Free", Icon: IconWebpToPng, category: "Optimize", isNew: true },
+  { name: "WebP to PNG", href: "/tools/webp-to-png", tagline: "Convert WebP to PNG — transparency preserved.", accent: "#0A0A0A", badge: "Free", Icon: IconWebpToPng, category: "Optimize", isNew: true },
   { name: "SVG to PNG", href: "/tools/svg-to-png", tagline: "Rasterize SVG vectors to PNG — any resolution.", accent: "#F97316", badge: "Free", Icon: IconSvgToPng, category: "Optimize", isNew: true },
   { name: "GIF to MP4", href: "/tools/gif-to-mp4", tagline: "Animated GIF to MP4 — 80-90% smaller.", accent: "#EC4899", badge: "Free", Icon: IconGifToMp4, category: "Optimize", isNew: true },
   { name: "Favicon Generator", href: "/tools/ico-generator", tagline: "Build multi-size favicon.ico from any image.", accent: "#0EA5E9", badge: "Free", Icon: IconIcoGenerator, category: "Optimize", isNew: true },
   { name: "Merge PDF", href: "/tools/pdf-merge", tagline: "Combine PDFs into one — drag to reorder.", accent: "#DC2626", badge: "Free", Icon: IconPdfMerge, category: "Optimize", isNew: true },
-  { name: "HEIC Converter", href: "/tools/heic", tagline: "iPhone HEIC to JPG or WebP.", accent: "#6366F1", badge: "Free", Icon: IconHEIC, category: "Optimize" },
+  { name: "HEIC Converter", href: "/tools/heic", tagline: "iPhone HEIC to JPG or WebP.", accent: "#0A0A0A", badge: "Free", Icon: IconHEIC, category: "Optimize" },
   { name: "PDF to Image", href: "/tools/pdf-to-image", tagline: "Convert PDF pages to JPG or PNG.", accent: "#DC2626", badge: "Free", Icon: IconPdfToImage, category: "Optimize" },
   { name: "Batch Resize", href: "/tools/resizepack", tagline: "Resize for social media presets.", accent: "#14B8A6", badge: "Free", Icon: IconResizePack, category: "Optimize" },
   { name: "Crop & Ratio", href: "/tools/croproatio", tagline: "Crop to exact ratios.", accent: "#EC4899", badge: "Free", Icon: IconCropRatio, category: "Optimize" },
 
   // AI-Powered
-  { name: "Cinematic Looks & LUT", href: "/tools/color-match", tagline: "14 cinematic looks + build your own + batch apply + export .cube for DaVinci/Premiere.", accent: "#6366F1", badge: "Free", Icon: IconColorMatch, category: "AI-Powered", isNew: true },
-  { name: "Batch Photo Enhancer", href: "/tools/photo-enhance", tagline: "Drop 20+ photos. AI cleans + upscales 2x in batch. Download ZIP.", accent: "#8B5CF6", badge: "Free", Icon: IconPhotoEnhance, category: "AI-Powered", isNew: true },
-  { name: "AI Organize", href: "/tools/ai-organize", tagline: "Drop 100+ photos. AI sorts into folders, finds duplicates, renames for SEO.", accent: "#8B5CF6", badge: "Login required", Icon: IconAiOrganize, category: "AI-Powered", isNew: true },
-  { name: "AI Rename", href: "/tools/ai-rename", tagline: "SEO-optimized filenames with AI.", accent: "#8B5CF6", badge: "Login required", Icon: IconAIRename, category: "AI-Powered" },
-  { name: "AI Alt Text", href: "/tools/alt-text", tagline: "Accessibility alt text with AI.", accent: "#8B5CF6", badge: "Login required", Icon: IconAltText, category: "AI-Powered" },
+  { name: "Cinematic Looks & LUT", href: "/tools/color-match", tagline: "14 cinematic looks + build your own + batch apply + export .cube for DaVinci/Premiere.", accent: "#0A0A0A", badge: "Free", Icon: IconColorMatch, category: "AI-Powered", isNew: true },
+  { name: "Batch Photo Enhancer", href: "/tools/photo-enhance", tagline: "Drop 20+ photos. AI cleans + upscales 2x in batch. Download ZIP.", accent: "#0A0A0A", badge: "Free", Icon: IconPhotoEnhance, category: "AI-Powered", isNew: true },
+  { name: "AI Organize", href: "/tools/ai-organize", tagline: "Drop 100+ photos. AI sorts into folders, finds duplicates, renames for SEO.", accent: "#0A0A0A", badge: "Login required", Icon: IconAiOrganize, category: "AI-Powered", isNew: true },
+  { name: "AI Rename", href: "/tools/ai-rename", tagline: "SEO-optimized filenames with AI.", accent: "#0A0A0A", badge: "Login required", Icon: IconAIRename, category: "AI-Powered" },
+  { name: "AI Alt Text", href: "/tools/alt-text", tagline: "Accessibility alt text with AI.", accent: "#0A0A0A", badge: "Login required", Icon: IconAltText, category: "AI-Powered" },
   { name: "AI Photo Sort", href: "/tools/smartsort", tagline: "AI sorts images into categories.", accent: "#22C55E", badge: "Login required", Icon: IconSmartSort, category: "AI-Powered" },
   { name: "Transcribe", href: "/tools/transcribe", tagline: "AI transcription with timestamps.", accent: "#0891B2", badge: "Login required", Icon: IconTranscribe, category: "AI-Powered" },
   { name: "Web Optimize", href: "/tools/weblift", tagline: "Compress + WebP + AI rename.", accent: "#3B82F6", badge: "Login required", Icon: IconWebLift, category: "AI-Powered", isCombo: true },
@@ -362,17 +362,17 @@ const ALL_HOMEPAGE_TOOLS: HomepageTool[] = [
   { name: "JPG to PDF", href: "/tools/jpg-to-pdf", tagline: "Merge images into a single PDF.", accent: "#DC2626", badge: "Free", Icon: IconJpgToPdf, category: "Optimize", isNew: true },
   { name: "JXL Converter", href: "/tools/jxl", tagline: "JPEG XL to/from JPG, PNG, WebP.", accent: "#F59E0B", badge: "Free", Icon: IconJxl, category: "Optimize", isNew: true },
   { name: "Open RAR Online", href: "/tools/unrar", tagline: "Extract RAR files in-browser — no upload.", accent: "#0EA5E9", badge: "Free", Icon: IconUnrar, category: "Optimize" },
-  { name: "Open 7z Online", href: "/tools/open-7z", tagline: "Extract .7z files in-browser — no Mac support needed.", accent: "#8B5CF6", badge: "Free", Icon: IconOpen7z, category: "Optimize", isNew: true },
-  { name: "CAB File Opener", href: "/tools/open-cab", tagline: "Extract Windows Cabinet .cab files in-browser — drivers, installers, updates.", accent: "#8B5CF6", badge: "Free", Icon: IconOpenCab, category: "Optimize", isNew: true },
-  { name: "Aspect Ratio Calculator", href: "/tools/aspect-ratio", tagline: "Convert any aspect ratio to exact pixels (9:16, 16:9, 4:3) and back.", accent: "#6366F1", badge: "Free", Icon: IconAspectRatio, category: "Creative", isNew: true },
-  { name: "Create a ZIP File", href: "/tools/zip-creator", tagline: "Bundle files or a folder into one .zip — no upload.", accent: "#8B5CF6", badge: "Free", Icon: IconZipCreator, category: "Optimize", isNew: true },
-  { name: "Open tar.gz Online", href: "/tools/tar-gz", tagline: "Extract .tar.gz / .tgz / .gz in-browser — no upload.", accent: "#8B5CF6", badge: "Free", Icon: IconTarGz, category: "Optimize", isNew: true },
+  { name: "Open 7z Online", href: "/tools/open-7z", tagline: "Extract .7z files in-browser — no Mac support needed.", accent: "#0A0A0A", badge: "Free", Icon: IconOpen7z, category: "Optimize", isNew: true },
+  { name: "CAB File Opener", href: "/tools/open-cab", tagline: "Extract Windows Cabinet .cab files in-browser — drivers, installers, updates.", accent: "#0A0A0A", badge: "Free", Icon: IconOpenCab, category: "Optimize", isNew: true },
+  { name: "Aspect Ratio Calculator", href: "/tools/aspect-ratio", tagline: "Convert any aspect ratio to exact pixels (9:16, 16:9, 4:3) and back.", accent: "#0A0A0A", badge: "Free", Icon: IconAspectRatio, category: "Creative", isNew: true },
+  { name: "Create a ZIP File", href: "/tools/zip-creator", tagline: "Bundle files or a folder into one .zip — no upload.", accent: "#0A0A0A", badge: "Free", Icon: IconZipCreator, category: "Optimize", isNew: true },
+  { name: "Open tar.gz Online", href: "/tools/tar-gz", tagline: "Extract .tar.gz / .tgz / .gz in-browser — no upload.", accent: "#0A0A0A", badge: "Free", Icon: IconTarGz, category: "Optimize", isNew: true },
   { name: "RAW Converter", href: "/tools/raw-converter", tagline: "CR2, NEF, ARW, DNG to JPG or WebP. In your browser, no upload.", accent: "#0D9488", badge: "Free", Icon: IconRawConverter, category: "Optimize", isNew: true },
   { name: "Split PDF", href: "/tools/pdf-split", tagline: "Extract pages or split a PDF into multiple files. No upload.", accent: "#EF4444", badge: "Free", Icon: IconPdfMerge, category: "Optimize", isNew: true },
   { name: "Compress PDF", href: "/tools/pdf-compress", tagline: "Reduce PDF file size with quality presets. See before/after size. No upload.", accent: "#EF4444", badge: "Free", Icon: IconPdfCompress, category: "Optimize", isNew: true },
   { name: "Blur & Censor", href: "/tools/blur-censor", tagline: "Blur or pixelate faces, plates and sensitive data. No upload.", accent: "#475569", badge: "Free", Icon: IconBlurCensor, category: "Creative", isNew: true },
   { name: "Redact PDF", href: "/tools/redact-pdf", tagline: "Permanently black out sensitive text in a PDF. No upload.", accent: "#334155", badge: "Free", Icon: IconRedactPdf, category: "Optimize", isNew: true },
-  { name: "Compress Video", href: "/tools/compress-video", tagline: "Shrink MP4, MOV, WebM up to 80%. WebCodecs-fast, no upload.", accent: "#7C3AED", badge: "Free", Icon: IconCompressVideo, category: "Optimize", isNew: true },
+  { name: "Compress Video", href: "/tools/compress-video", tagline: "Shrink MP4, MOV, WebM up to 80%. WebCodecs-fast, no upload.", accent: "#0A0A0A", badge: "Free", Icon: IconCompressVideo, category: "Optimize", isNew: true },
   { name: "Convert Video", href: "/tools/convert-video", tagline: "MOV, AVI, MKV, WebM to MP4 and back. Fast, no upload.", accent: "#0891B2", badge: "Free", Icon: IconConvertVideo, category: "Optimize", isNew: true },
   { name: "Video to GIF", href: "/tools/video-to-gif", tagline: "MP4, MOV, WebM to animated GIF. No upload, no watermark.", accent: "#E11D48", badge: "Free", Icon: IconVideoToGif, category: "Creative", isNew: true },
   { name: "Mute Video", href: "/tools/mute-video", tagline: "Remove the audio from any video. Instant, no upload.", accent: "#64748B", badge: "Free", Icon: IconMuteVideo, category: "Creative", isNew: true },
@@ -390,11 +390,11 @@ const ALL_HOMEPAGE_TOOLS: HomepageTool[] = [
   { name: "Round Image", href: "/tools/round-image", tagline: "Circle crop or rounded corners. Transparent PNG output. Batch + ZIP. No upload.", accent: "#0EA5E9", badge: "Free", Icon: IconRoundImage, category: "Optimize", isNew: true },
   { name: "Add Text to Image", href: "/tools/add-text-to-image", tagline: "Write text on any photo. Font, color, outline, position grid. Live preview. No upload.", accent: "#0EA5E9", badge: "Free", Icon: IconAddText, category: "Optimize", isNew: true },
   { name: "Remove Background", href: "/tools/remove-bg", tagline: "Remove image backgrounds instantly with AI. 100% browser-based.", accent: "#EC4899", badge: "Free", Icon: IconRemoveBg, category: "AI-Powered" },
-  { name: "AI Upscale", href: "/tools/upscale", tagline: "AI upscale images 2x or 4x without losing quality.", accent: "#8B5CF6", badge: "Free", Icon: IconUpscale, category: "AI-Powered" },
+  { name: "AI Upscale", href: "/tools/upscale", tagline: "AI upscale images 2x or 4x without losing quality.", accent: "#0A0A0A", badge: "Free", Icon: IconUpscale, category: "AI-Powered" },
   { name: "Passport Photo", href: "/tools/passport-photo", tagline: "Auto crop + white background for passport and visa photos. 6 country presets.", accent: "#3B82F6", badge: "Free", Icon: IconPassportPhoto, category: "AI-Powered" },
   { name: "Image to Text (OCR)", href: "/tools/image-to-text", tagline: "Extract text from images with AI-powered OCR. 50+ languages.", accent: "#F59E0B", badge: "Free", Icon: IconAltText, category: "AI-Powered" },
-  { name: "BlogDrop", href: "/tools/blogdrop", tagline: "Blog-ready images in one drop. Compress, resize, WebP, SEO names.", accent: "#8B5CF6", badge: "Free", Icon: IconWebLift, category: "Optimize", isCombo: true },
-  { name: "Image to Base64", href: "/tools/image-to-base64", tagline: "Encode any image to a Base64 Data URI. Copy as CSS, HTML or plain string. No upload.", accent: "#6366F1", badge: "Free", Icon: IconImageToBase64, category: "Optimize", isNew: true },
+  { name: "BlogDrop", href: "/tools/blogdrop", tagline: "Blog-ready images in one drop. Compress, resize, WebP, SEO names.", accent: "#0A0A0A", badge: "Free", Icon: IconWebLift, category: "Optimize", isCombo: true },
+  { name: "Image to Base64", href: "/tools/image-to-base64", tagline: "Encode any image to a Base64 Data URI. Copy as CSS, HTML or plain string. No upload.", accent: "#0A0A0A", badge: "Free", Icon: IconImageToBase64, category: "Optimize", isNew: true },
   { name: "Photo Collage Maker", href: "/tools/collage-maker", tagline: "Combine 2-9 photos into a grid collage. 8 layouts, custom gap and color. No upload.", accent: "#0EA5E9", badge: "Free", Icon: IconCollageMaker, category: "Creative", isNew: true },
   { name: "Delete PDF Pages", href: "/tools/remove-pdf-pages", tagline: "Remove pages from a PDF by clicking thumbnails. Range input supported. No upload.", accent: "#EF4444", badge: "Free", Icon: IconRemovePdfPages, category: "Optimize", isNew: true },
   { name: "Watermark PDF", href: "/tools/pdf-watermark", tagline: "Stamp CONFIDENTIAL, DRAFT or your logo on every PDF page. Opacity, rotation, tile. No upload.", accent: "#EF4444", badge: "Free", Icon: IconPdfWatermark, category: "Optimize", isNew: true },
@@ -410,24 +410,24 @@ const ALL_HOMEPAGE_TOOLS: HomepageTool[] = [
   { name: "APK Extractor", href: "/tools/apk-extractor", tagline: "An APK is a ZIP archive. Open and extract its contents in your browser — no upload, no tools to install.", accent: "#0EA5E9", badge: "Free", Icon: IconApkExtractor, category: "Optimize", isNew: true },
   { name: "IPA Extractor", href: "/tools/ipa-extractor", tagline: "An IPA is a ZIP archive. Open and extract the contents of an iOS .ipa app package in your browser — no upload, no install.", accent: "#0EA5E9", badge: "Free", Icon: IconIpaExtractor, category: "Optimize", isNew: true },
   { name: "ISO Extractor", href: "/tools/iso-extractor", tagline: "Browse and extract files from an ISO disc image in your browser — no upload, no need to mount or burn it.", accent: "#0EA5E9", badge: "Free", Icon: IconIsoExtractor, category: "Optimize", isNew: true },
-  { name: "Barcode Generator", href: "/tools/barcode-generator", tagline: "Generate CODE128, EAN-13, UPC-A, CODE39 and more barcodes. Download PNG or SVG. 100% in your browser — no upload.", accent: "#6366F1", badge: "Free", Icon: IconBarcodeGenerator, category: "Optimize", isNew: true },
-  { name: "QR Code Generator", href: "/tools/qr-code-generator", tagline: "Generate QR codes for URL, text, Wi-Fi and email. PNG + SVG download. 100% in your browser — no upload, no account.", accent: "#6366F1", badge: "Free", Icon: IconQrCodeGenerator, category: "Optimize", isNew: true },
-  { name: "QR Code Reader", href: "/tools/qr-code-reader", tagline: "Decode any QR code from an image or your camera. URL, Wi-Fi, text and more. No upload, no app, 100% in your browser.", accent: "#6366F1", badge: "Free", Icon: IconQrCodeReader, category: "Optimize", isNew: true },
-  { name: "Barcode Reader", href: "/tools/barcode-reader", tagline: "Decode EAN-13, UPC-A, CODE128, CODE39, QR and more from an image or camera. No upload, no app, 100% in your browser.", accent: "#6366F1", badge: "Free", Icon: IconBarcodeReader, category: "Optimize", isNew: true },
-  { name: "Hash Generator", href: "/tools/hash-generator", tagline: "Generate MD5, SHA-1, SHA-256, SHA-384, SHA-512 hashes from text or a file. 100% in your browser — no upload, no account.", accent: "#6366F1", badge: "Free", Icon: IconHashGenerator, category: "Optimize", isNew: true },
-  { name: "URL Encoder / Decoder", href: "/tools/url-encode-decode", tagline: "Encode or decode URL percent-encoded text instantly in your browser. encodeURIComponent + encodeURI. No upload, no signup.", accent: "#6366F1", badge: "Free", Icon: IconUrlEncodeDecode, category: "Optimize", isNew: true },
-  { name: "Password Generator", href: "/tools/password-generator", tagline: "Generate strong, random passwords using crypto.getRandomValues. Choose length, character sets, see entropy in bits. Nothing is ever sent anywhere.", accent: "#6366F1", badge: "Free", Icon: IconPasswordGenerator, category: "Optimize", isNew: true },
-  { name: "Made with AI Label", href: "/tools/ai-label", tagline: "Add a visible AI disclosure label. EU AI Act Art. 50(4) compliant. Custom text, 5 positions, 3 styles. No upload.", accent: "#6366F1", badge: "Free", Icon: IconAiLabel, category: "AI-Powered", isNew: true },
-  { name: "Made with AI Label for Video", href: "/tools/ai-label-video", tagline: "Burn a Made with AI disclosure label into every frame of AI-generated video. Sora, Veo, Kling. EU AI Act Article 50. No upload.", accent: "#6366F1", badge: "Free", Icon: IconAiLabelVideo, category: "AI-Powered", isNew: true },
-  { name: "AVIF to JPG", href: "/tools/avif-to-jpg", tagline: "Open any .avif file — convert AVIF to JPG in your browser. Batch up to 20, no upload.", accent: "#6366F1", badge: "Free", Icon: IconAvifToJpg, category: "Optimize", isNew: true },
-  { name: "Convert to AVIF", href: "/tools/convert-to-avif", tagline: "Convert JPG, PNG, WebP to AVIF — 40-60% smaller than JPEG. Better Core Web Vitals, no upload.", accent: "#6366F1", badge: "Free", Icon: IconConvertToAvif, category: "Optimize", isNew: true },
-  { name: "JSON Formatter & Validator", href: "/tools/json-formatter", tagline: "Beautify, minify and validate JSON in your browser. Error line and column shown. No upload, no account.", accent: "#6366F1", badge: "Free", Icon: IconJsonFormatter, category: "Optimize", isNew: true },
-  { name: "3D Model Viewer and Converter", href: "/tools/3d-viewer", tagline: "View STL, OBJ, GLB, GLTF and PLY files in WebGL. Orbit controls, mesh stats, export formats. No upload.", accent: "#6366F1", badge: "Free", Icon: Icon3dViewer, category: "Optimize", isNew: true },
-  { name: "JAR File Extractor", href: "/tools/extract-jar", tagline: "Open and extract Java .jar and .war archives in your browser. No Java install, no upload.", accent: "#6366F1", badge: "Free", Icon: IconExtractJar, category: "Optimize", isNew: true },
+  { name: "Barcode Generator", href: "/tools/barcode-generator", tagline: "Generate CODE128, EAN-13, UPC-A, CODE39 and more barcodes. Download PNG or SVG. 100% in your browser — no upload.", accent: "#0A0A0A", badge: "Free", Icon: IconBarcodeGenerator, category: "Optimize", isNew: true },
+  { name: "QR Code Generator", href: "/tools/qr-code-generator", tagline: "Generate QR codes for URL, text, Wi-Fi and email. PNG + SVG download. 100% in your browser — no upload, no account.", accent: "#0A0A0A", badge: "Free", Icon: IconQrCodeGenerator, category: "Optimize", isNew: true },
+  { name: "QR Code Reader", href: "/tools/qr-code-reader", tagline: "Decode any QR code from an image or your camera. URL, Wi-Fi, text and more. No upload, no app, 100% in your browser.", accent: "#0A0A0A", badge: "Free", Icon: IconQrCodeReader, category: "Optimize", isNew: true },
+  { name: "Barcode Reader", href: "/tools/barcode-reader", tagline: "Decode EAN-13, UPC-A, CODE128, CODE39, QR and more from an image or camera. No upload, no app, 100% in your browser.", accent: "#0A0A0A", badge: "Free", Icon: IconBarcodeReader, category: "Optimize", isNew: true },
+  { name: "Hash Generator", href: "/tools/hash-generator", tagline: "Generate MD5, SHA-1, SHA-256, SHA-384, SHA-512 hashes from text or a file. 100% in your browser — no upload, no account.", accent: "#0A0A0A", badge: "Free", Icon: IconHashGenerator, category: "Optimize", isNew: true },
+  { name: "URL Encoder / Decoder", href: "/tools/url-encode-decode", tagline: "Encode or decode URL percent-encoded text instantly in your browser. encodeURIComponent + encodeURI. No upload, no signup.", accent: "#0A0A0A", badge: "Free", Icon: IconUrlEncodeDecode, category: "Optimize", isNew: true },
+  { name: "Password Generator", href: "/tools/password-generator", tagline: "Generate strong, random passwords using crypto.getRandomValues. Choose length, character sets, see entropy in bits. Nothing is ever sent anywhere.", accent: "#0A0A0A", badge: "Free", Icon: IconPasswordGenerator, category: "Optimize", isNew: true },
+  { name: "Made with AI Label", href: "/tools/ai-label", tagline: "Add a visible AI disclosure label. EU AI Act Art. 50(4) compliant. Custom text, 5 positions, 3 styles. No upload.", accent: "#0A0A0A", badge: "Free", Icon: IconAiLabel, category: "AI-Powered", isNew: true },
+  { name: "Made with AI Label for Video", href: "/tools/ai-label-video", tagline: "Burn a Made with AI disclosure label into every frame of AI-generated video. Sora, Veo, Kling. EU AI Act Article 50. No upload.", accent: "#0A0A0A", badge: "Free", Icon: IconAiLabelVideo, category: "AI-Powered", isNew: true },
+  { name: "AVIF to JPG", href: "/tools/avif-to-jpg", tagline: "Open any .avif file — convert AVIF to JPG in your browser. Batch up to 20, no upload.", accent: "#0A0A0A", badge: "Free", Icon: IconAvifToJpg, category: "Optimize", isNew: true },
+  { name: "Convert to AVIF", href: "/tools/convert-to-avif", tagline: "Convert JPG, PNG, WebP to AVIF — 40-60% smaller than JPEG. Better Core Web Vitals, no upload.", accent: "#0A0A0A", badge: "Free", Icon: IconConvertToAvif, category: "Optimize", isNew: true },
+  { name: "JSON Formatter & Validator", href: "/tools/json-formatter", tagline: "Beautify, minify and validate JSON in your browser. Error line and column shown. No upload, no account.", accent: "#0A0A0A", badge: "Free", Icon: IconJsonFormatter, category: "Optimize", isNew: true },
+  { name: "3D Model Viewer and Converter", href: "/tools/3d-viewer", tagline: "View STL, OBJ, GLB, GLTF and PLY files in WebGL. Orbit controls, mesh stats, export formats. No upload.", accent: "#0A0A0A", badge: "Free", Icon: Icon3dViewer, category: "Optimize", isNew: true },
+  { name: "JAR File Extractor", href: "/tools/extract-jar", tagline: "Open and extract Java .jar and .war archives in your browser. No Java install, no upload.", accent: "#0A0A0A", badge: "Free", Icon: IconExtractJar, category: "Optimize", isNew: true },
   { name: "GZ File Opener", href: "/tools/open-gz", tagline: "Open and extract .gz and .gzip files in your browser. Plain GZ and tar.gz supported. No upload.", accent: "#0EA5E9", badge: "Free", Icon: IconOpenGz, category: "Optimize", isNew: true },
   { name: "XZ File Opener", href: "/tools/open-xz", tagline: "Open and extract .xz files (LZMA2) in your browser. Plain XZ and tar.xz supported. No upload.", accent: "#0EA5E9", badge: "Free", Icon: IconOpenXz, category: "Optimize", isNew: true },
-  { name: "Word to PDF", href: "/tools/word-to-pdf", tagline: "Convert .docx files to PDF in your browser. Nothing uploaded, free for single files. Batch with Day Pass.", accent: "#6366F1", badge: "Free", Icon: IconWordToPdf, category: "Optimize", isNew: true },
-  { name: "Open PSD", href: "/tools/open-psd", tagline: "View Photoshop .psd files in your browser and export PNG/JPG. No Photoshop, no upload.", accent: "#6366F1", badge: "Free", Icon: IconPdfToImage, category: "Optimize", isNew: true },
+  { name: "Word to PDF", href: "/tools/word-to-pdf", tagline: "Convert .docx files to PDF in your browser. Nothing uploaded, free for single files. Batch with Day Pass.", accent: "#0A0A0A", badge: "Free", Icon: IconWordToPdf, category: "Optimize", isNew: true },
+  { name: "Open PSD", href: "/tools/open-psd", tagline: "View Photoshop .psd files in your browser and export PNG/JPG. No Photoshop, no upload.", accent: "#0A0A0A", badge: "Free", Icon: IconPdfToImage, category: "Optimize", isNew: true },
   { name: "Open TIFF", href: "/tools/open-tiff", tagline: "Browsers can't show .tif / .tiff — this does. View and convert TIFF to PNG/JPG. No upload.", accent: "#10B981", badge: "Free", Icon: IconPdfToImage, category: "Optimize", isNew: true },
   { name: "Open AI File", href: "/tools/open-ai", tagline: "View Illustrator .ai files and export PNG/JPG in your browser. No Illustrator needed.", accent: "#F97316", badge: "Free", Icon: IconPdfToImage, category: "Optimize", isNew: true },
 ];
@@ -451,7 +451,7 @@ export function HomepageToolGrid() {
     : ALL_HOMEPAGE_TOOLS.filter((t) => t.category === activeTab);
 
   return (
-    <section className="py-14 px-4 sm:px-6 bg-white dark:bg-[#191919]">
+    <section className="py-14 px-4 sm:px-6 bg-white">
       <div className="max-w-5xl mx-auto">
         <style>{`
           .hp-icon { transition: transform 0.2s ease; }
@@ -468,17 +468,17 @@ export function HomepageToolGrid() {
         `}</style>
 
         <div className="mb-5">
-          <h2 className="text-xl font-semibold text-[#171717] dark:text-[#E5E5E5] mb-1.5">
+          <h2 className="font-display text-xl font-semibold text-ink mb-1.5">
             {TOOL_COUNT} Free Tools
           </h2>
-          <p className="text-sm text-[#737373] dark:text-[#A3A3A3]">
+          <p className="text-sm text-grey">
             Browser-based. No uploads, no account required for the basics.
           </p>
         </div>
 
         {/* Search bar */}
         <div className="relative mb-5">
-          <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[#A3A3A3]" aria-hidden="true">
+          <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-grey/70" aria-hidden="true">
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
               <circle cx="7" cy="7" r="5" stroke="currentColor" strokeWidth="1.5" />
               <path d="M11 11l3 3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
@@ -490,13 +490,13 @@ export function HomepageToolGrid() {
             onChange={(e) => setQuery(e.target.value)}
             placeholder={`Search ${TOOL_COUNT} tools — try "compress", "mp4", "pdf"...`}
             aria-label="Search tools"
-            className="w-full rounded-lg border border-[#E5E5E5] dark:border-[#2A2A2A] bg-white dark:bg-[#1E1E1E] py-2.5 pl-10 pr-9 text-sm text-[#171717] dark:text-[#E5E5E5] placeholder:text-[#A3A3A3] focus:outline-none focus:border-[#A3A3A3] dark:focus:border-[#525252] transition-colors"
+            className="w-full rounded-lg border border-hair bg-white py-2.5 pl-10 pr-9 text-sm text-ink placeholder:text-grey/70 focus:outline-none focus:border-[#A3A3A3] transition-colors"
           />
           {isSearching && (
             <button
               onClick={() => setQuery("")}
               aria-label="Clear search"
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-[#A3A3A3] hover:text-[#171717] dark:hover:text-[#E5E5E5] transition-colors"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-grey/70 hover:text-ink transition-colors"
             >
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" /></svg>
             </button>
@@ -519,8 +519,8 @@ export function HomepageToolGrid() {
               className={`
                 flex-shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium transition-all
                 ${activeTab === cat
-                  ? "bg-[#171717] dark:bg-[#E5E5E5] text-white dark:text-[#171717]"
-                  : "bg-transparent text-[#737373] dark:text-[#737373] hover:bg-[#F5F5F5] dark:hover:bg-[#2A2A2A] hover:text-[#171717] dark:hover:text-[#E5E5E5]"
+                  ? "bg-ink text-white"
+                  : "bg-transparent text-grey hover:bg-paper hover:text-ink"
                 }
               `}
             >
@@ -531,18 +531,18 @@ export function HomepageToolGrid() {
 
         {/* Search results count */}
         {isSearching && (
-          <p className="text-xs text-[#737373] dark:text-[#A3A3A3] mb-3">
+          <p className="text-xs text-grey mb-3">
             {filtered.length} {filtered.length === 1 ? "tool" : "tools"} for &ldquo;{query.trim()}&rdquo;
           </p>
         )}
 
         {/* Empty state */}
         {isSearching && filtered.length === 0 && (
-          <div className="text-center py-10 border border-dashed border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg">
-            <p className="text-sm text-[#525252] dark:text-[#A3A3A3] mb-1">No tool matches &ldquo;{query.trim()}&rdquo;</p>
-            <p className="text-xs text-[#A3A3A3]">
+          <div className="text-center py-10 border border-dashed border-hair rounded-lg">
+            <p className="text-sm text-grey mb-1">No tool matches &ldquo;{query.trim()}&rdquo;</p>
+            <p className="text-xs text-grey/70">
               Try a different word, or{" "}
-              <Link href="/tools" className="text-[#6366F1] hover:underline">browse all {TOOL_COUNT} tools</Link>.
+              <Link href="/tools" className="text-ink hover:underline">browse all {TOOL_COUNT} tools</Link>.
             </p>
           </div>
         )}
@@ -553,7 +553,7 @@ export function HomepageToolGrid() {
             <Link
               key={tool.name}
               href={tool.href}
-              className="group block p-4 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg bg-white dark:bg-[#1E1E1E] hover:border-[#A3A3A3] dark:hover:border-[#525252] hover:shadow-[0_2px_8px_rgba(0,0,0,0.06)] dark:hover:shadow-[0_2px_8px_rgba(0,0,0,0.3)] transition-all"
+              className="group block p-4 border border-hair rounded-lg bg-white hover:border-ink hover:shadow-[0_2px_8px_rgba(0,0,0,0.06)] transition-all"
             >
               <div className="flex items-start gap-3">
                 <div
@@ -564,21 +564,21 @@ export function HomepageToolGrid() {
                 </div>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2 mb-0.5">
-                    <p className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] truncate">
+                    <p className="text-sm font-semibold text-ink truncate">
                       {tool.name}
                     </p>
                     {tool.isNew && (
-                      <span className="text-[9px] font-bold uppercase tracking-widest text-white bg-[#8B5CF6] px-1.5 py-0.5 rounded flex-shrink-0">
+                      <span className="text-[9px] font-bold uppercase tracking-widest text-white bg-ink px-1.5 py-0.5 rounded flex-shrink-0">
                         NEW
                       </span>
                     )}
                     {tool.isCombo && (
-                      <span className="text-[9px] font-bold uppercase tracking-widest text-[#737373] bg-[#F5F5F5] dark:bg-[#2A2A2A] px-1.5 py-0.5 rounded flex-shrink-0">
+                      <span className="text-[9px] font-bold uppercase tracking-widest text-grey bg-paper px-1.5 py-0.5 rounded flex-shrink-0">
                         MULTI
                       </span>
                     )}
                   </div>
-                  <p className="text-xs text-[#737373] dark:text-[#A3A3A3] leading-snug line-clamp-2">
+                  <p className="text-xs text-grey leading-snug line-clamp-2">
                     {tool.tagline}
                   </p>
                 </div>
@@ -587,8 +587,8 @@ export function HomepageToolGrid() {
                 <span
                   className={`text-[10px] font-medium px-2 py-0.5 rounded ${
                     tool.badge === "Free"
-                      ? "bg-[#D1FAE5] text-[#059669] dark:bg-[#059669]/15 dark:text-[#6EE7B7]"
-                      : "bg-[#8B5CF6]/10 text-[#8B5CF6]"
+                      ? "bg-[#D1FAE5] text-[#059669]"
+                      : "bg-lime/50 text-ink"
                   }`}
                 >
                   {tool.badge}
@@ -602,7 +602,7 @@ export function HomepageToolGrid() {
         <div className="mt-6 text-center">
           <Link
             href="/tools"
-            className="inline-flex items-center gap-2 text-sm font-medium text-[#6366F1] hover:text-[#4F46E5] transition-colors"
+            className="inline-flex items-center gap-2 text-sm font-medium text-ink hover:text-ink transition-colors"
           >
             View all tools
             <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">

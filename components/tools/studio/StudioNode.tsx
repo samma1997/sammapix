@@ -82,13 +82,13 @@ const PORT_COLOR = "#10B981";
 function statusBorderClass(status: NodeStatus | undefined): string {
   switch (status) {
     case "running":
-      return "border-[#6366F1]";
+      return "border-ink";
     case "done":
       return "border-[#10B981]";
     case "error":
       return "border-[#EF4444]";
     default:
-      return "border-[#E5E5E5] dark:border-[#2A2A2A]";
+      return "border-hair";
   }
 }
 
@@ -121,7 +121,7 @@ function ResizeConfig({
 
   return (
     <div className="space-y-2">
-      <p className="text-[10px] font-medium text-[#737373] dark:text-[#A3A3A3] uppercase tracking-wide">
+      <p className="text-[10px] font-medium text-grey uppercase tracking-wide">
         Max side
       </p>
       <div className="flex flex-wrap gap-1.5">
@@ -132,8 +132,8 @@ function ResizeConfig({
             className={[
               "px-2 py-0.5 rounded text-xs font-medium transition-colors",
               current === px
-                ? "bg-[#6366F1] text-white"
-                : "bg-[#F5F5F5] dark:bg-[#2A2A2A] text-[#525252] dark:text-[#A3A3A3] hover:bg-[#E5E5E5] dark:hover:bg-[#333]",
+                ? "bg-ink text-white"
+                : "bg-paper text-grey hover:bg-[#E5E5E5]",
             ].join(" ")}
           >
             {px}px
@@ -156,10 +156,10 @@ function CompressConfig({
   return (
     <div className="space-y-2">
       <div className="flex justify-between items-center">
-        <p className="text-[10px] font-medium text-[#737373] dark:text-[#A3A3A3] uppercase tracking-wide">
+        <p className="text-[10px] font-medium text-grey uppercase tracking-wide">
           Quality
         </p>
-        <span className="text-[11px] font-semibold text-[#6366F1]">{quality}</span>
+        <span className="text-[11px] font-semibold text-ink">{quality}</span>
       </div>
       <input
         type="range"
@@ -167,9 +167,9 @@ function CompressConfig({
         max={100}
         value={quality}
         onChange={(e) => onChange({ quality: Number(e.target.value) })}
-        className="w-full h-1.5 accent-[#6366F1] cursor-pointer"
+        className="w-full h-1.5 accent-[#0A0A0A] cursor-pointer"
       />
-      <div className="flex justify-between text-[9px] text-[#A3A3A3]">
+      <div className="flex justify-between text-[9px] text-grey/70">
         <span>10</span>
         <span>100</span>
       </div>
@@ -189,10 +189,10 @@ function WebPConfig({
   return (
     <div className="space-y-2">
       <div className="flex justify-between items-center">
-        <p className="text-[10px] font-medium text-[#737373] dark:text-[#A3A3A3] uppercase tracking-wide">
+        <p className="text-[10px] font-medium text-grey uppercase tracking-wide">
           Quality
         </p>
-        <span className="text-[11px] font-semibold text-[#6366F1]">{quality}</span>
+        <span className="text-[11px] font-semibold text-ink">{quality}</span>
       </div>
       <input
         type="range"
@@ -200,7 +200,7 @@ function WebPConfig({
         max={100}
         value={quality}
         onChange={(e) => onChange({ quality: Number(e.target.value) })}
-        className="w-full h-1.5 accent-[#6366F1] cursor-pointer"
+        className="w-full h-1.5 accent-[#0A0A0A] cursor-pointer"
       />
     </div>
   );
@@ -217,7 +217,7 @@ function RotateConfig({
 
   return (
     <div className="space-y-2">
-      <p className="text-[10px] font-medium text-[#737373] dark:text-[#A3A3A3] uppercase tracking-wide">
+      <p className="text-[10px] font-medium text-grey uppercase tracking-wide">
         Degrees
       </p>
       <div className="flex gap-1.5">
@@ -228,8 +228,8 @@ function RotateConfig({
             className={[
               "flex-1 py-0.5 rounded text-xs font-medium transition-colors",
               current === deg
-                ? "bg-[#6366F1] text-white"
-                : "bg-[#F5F5F5] dark:bg-[#2A2A2A] text-[#525252] dark:text-[#A3A3A3] hover:bg-[#E5E5E5] dark:hover:bg-[#333]",
+                ? "bg-ink text-white"
+                : "bg-paper text-grey hover:bg-[#E5E5E5]",
             ].join(" ")}
           >
             {deg}deg
@@ -257,8 +257,8 @@ function PillBtn({
       className={[
         "px-2 py-0.5 rounded text-xs font-medium transition-colors",
         active
-          ? "bg-[#6366F1] text-white"
-          : "bg-[#F5F5F5] dark:bg-[#2A2A2A] text-[#525252] dark:text-[#A3A3A3] hover:bg-[#E5E5E5] dark:hover:bg-[#333]",
+          ? "bg-ink text-white"
+          : "bg-paper text-grey hover:bg-[#E5E5E5]",
       ].join(" ")}
     >
       {children}
@@ -279,7 +279,7 @@ function FlipConfig({
     config.direction === "vertical" ? "vertical" : "horizontal";
   return (
     <div className="space-y-2">
-      <p className="text-[10px] font-medium text-[#737373] dark:text-[#A3A3A3] uppercase tracking-wide">
+      <p className="text-[10px] font-medium text-grey uppercase tracking-wide">
         Direction
       </p>
       <div className="flex gap-1.5">
@@ -312,7 +312,7 @@ function CropConfig({
   const cells = [0, 0.5, 1];
   return (
     <div className="space-y-2">
-      <p className="text-[10px] font-medium text-[#737373] dark:text-[#A3A3A3] uppercase tracking-wide">
+      <p className="text-[10px] font-medium text-grey uppercase tracking-wide">
         Ratio
       </p>
       <div className="flex flex-wrap gap-1.5">
@@ -334,7 +334,7 @@ function CropConfig({
       )}
       {current !== "original" && !source && (
         <div className="flex items-center gap-2 pt-1">
-          <div className="grid grid-cols-3 gap-0.5 p-0.5 rounded-md bg-[#F5F5F5] dark:bg-[#2A2A2A]">
+          <div className="grid grid-cols-3 gap-0.5 p-0.5 rounded-md bg-paper">
             {cells.map((y) =>
               cells.map((x) => {
                 const active = Math.abs(offsetX - x) < 0.01 && Math.abs(offsetY - y) < 0.01;
@@ -347,15 +347,15 @@ function CropConfig({
                     className={[
                       "h-4 w-4 rounded-sm transition-colors",
                       active
-                        ? "bg-[#6366F1]"
-                        : "bg-white dark:bg-[#1E1E1E] hover:bg-[#6366F1]/30",
+                        ? "bg-ink"
+                        : "bg-white hover:bg-lime/50",
                     ].join(" ")}
                   />
                 );
               })
             )}
           </div>
-          <p className="text-[10px] text-[#A3A3A3] leading-snug">Crop position</p>
+          <p className="text-[10px] text-grey/70 leading-snug">Crop position</p>
         </div>
       )}
     </div>
@@ -450,7 +450,7 @@ function CropPreview({
     <div className="space-y-1 pt-1">
       <div
         ref={boxRef}
-        className="nodrag relative w-full rounded-md overflow-hidden border border-[#E5E5E5] dark:border-[#2A2A2A] select-none"
+        className="nodrag relative w-full rounded-md overflow-hidden border border-hair select-none"
         style={{ aspectRatio: `${dims.w} / ${dims.h}`, cursor: "move", touchAction: "none" }}
         onPointerDown={(e) => {
           mode.current = "move";
@@ -488,12 +488,12 @@ function CropPreview({
               mode.current = "resize";
               (e.currentTarget.parentElement?.parentElement as HTMLElement)?.setPointerCapture?.(e.pointerId);
             }}
-            className="absolute right-0.5 bottom-0.5 h-3 w-3 rounded-full bg-white border-2 border-[#6366F1] cursor-nwse-resize shadow"
+            className="absolute right-0.5 bottom-0.5 h-3 w-3 rounded-full bg-white border-2 border-ink cursor-nwse-resize shadow"
             style={{ touchAction: "none" }}
           />
         </div>
       </div>
-      <p className="text-[9px] text-[#A3A3A3] leading-snug">
+      <p className="text-[9px] text-grey/70 leading-snug">
         Drag to move · drag the corner dot to zoom
       </p>
     </div>
@@ -513,7 +513,7 @@ function BorderConfig({
   const width = typeof config.width === "number" ? config.width : 20;
   return (
     <div className="space-y-2">
-      <p className="text-[10px] font-medium text-[#737373] dark:text-[#A3A3A3] uppercase tracking-wide">
+      <p className="text-[10px] font-medium text-grey uppercase tracking-wide">
         Color
       </p>
       <div className="flex items-center gap-2">
@@ -521,17 +521,17 @@ function BorderConfig({
           type="color"
           value={color}
           onChange={(e) => onChange({ color: e.target.value })}
-          className="h-6 w-10 rounded cursor-pointer border border-[#E5E5E5] dark:border-[#2A2A2A] bg-transparent p-0.5"
+          className="h-6 w-10 rounded cursor-pointer border border-hair bg-transparent p-0.5"
         />
-        <span className="text-[11px] text-[#525252] dark:text-[#A3A3A3] font-mono">
+        <span className="text-[11px] text-grey font-mono">
           {color.toUpperCase()}
         </span>
       </div>
       <div className="flex justify-between items-center">
-        <p className="text-[10px] font-medium text-[#737373] dark:text-[#A3A3A3] uppercase tracking-wide">
+        <p className="text-[10px] font-medium text-grey uppercase tracking-wide">
           Width
         </p>
-        <span className="text-[11px] font-semibold text-[#6366F1]">{width}px</span>
+        <span className="text-[11px] font-semibold text-ink">{width}px</span>
       </div>
       <input
         type="range"
@@ -539,9 +539,9 @@ function BorderConfig({
         max={100}
         value={width}
         onChange={(e) => onChange({ width: Number(e.target.value) })}
-        className="w-full h-1.5 accent-[#6366F1] cursor-pointer"
+        className="w-full h-1.5 accent-[#0A0A0A] cursor-pointer"
       />
-      <div className="flex justify-between text-[9px] text-[#A3A3A3]">
+      <div className="flex justify-between text-[9px] text-grey/70">
         <span>0</span>
         <span>100</span>
       </div>
@@ -562,7 +562,7 @@ function RoundConfig({
   const radius = typeof config.radius === "number" ? config.radius : 40;
   return (
     <div className="space-y-2">
-      <p className="text-[10px] font-medium text-[#737373] dark:text-[#A3A3A3] uppercase tracking-wide">
+      <p className="text-[10px] font-medium text-grey uppercase tracking-wide">
         Mode
       </p>
       <div className="flex gap-1.5">
@@ -575,10 +575,10 @@ function RoundConfig({
       {mode === "corners" && (
         <>
           <div className="flex justify-between items-center">
-            <p className="text-[10px] font-medium text-[#737373] dark:text-[#A3A3A3] uppercase tracking-wide">
+            <p className="text-[10px] font-medium text-grey uppercase tracking-wide">
               Radius
             </p>
-            <span className="text-[11px] font-semibold text-[#6366F1]">{radius}px</span>
+            <span className="text-[11px] font-semibold text-ink">{radius}px</span>
           </div>
           <input
             type="range"
@@ -586,9 +586,9 @@ function RoundConfig({
             max={200}
             value={radius}
             onChange={(e) => onChange({ radius: Number(e.target.value) })}
-            className="w-full h-1.5 accent-[#6366F1] cursor-pointer"
+            className="w-full h-1.5 accent-[#0A0A0A] cursor-pointer"
           />
-          <div className="flex justify-between text-[9px] text-[#A3A3A3]">
+          <div className="flex justify-between text-[9px] text-grey/70">
             <span>0</span>
             <span>200</span>
           </div>
@@ -610,7 +610,7 @@ function FilterConfig({
   const preset = typeof config.preset === "string" ? config.preset : "grayscale";
   return (
     <div className="space-y-2">
-      <p className="text-[10px] font-medium text-[#737373] dark:text-[#A3A3A3] uppercase tracking-wide">
+      <p className="text-[10px] font-medium text-grey uppercase tracking-wide">
         Preset
       </p>
       <div className="flex flex-wrap gap-1.5">
@@ -637,13 +637,13 @@ function BlurConfig({
   return (
     <div className="space-y-2">
       <div className="flex justify-between items-center">
-        <p className="text-[10px] font-medium text-[#737373] dark:text-[#A3A3A3] uppercase tracking-wide">Blur</p>
-        <span className="text-[11px] font-semibold text-[#6366F1]">{amount}px</span>
+        <p className="text-[10px] font-medium text-grey uppercase tracking-wide">Blur</p>
+        <span className="text-[11px] font-semibold text-ink">{amount}px</span>
       </div>
       <input
         type="range" min={1} max={40} value={amount}
         onChange={(e) => onChange({ amount: Number(e.target.value) })}
-        className="w-full h-1.5 accent-[#6366F1] cursor-pointer"
+        className="w-full h-1.5 accent-[#0A0A0A] cursor-pointer"
       />
     </div>
   );
@@ -662,13 +662,13 @@ function PixelateConfig({
   return (
     <div className="space-y-2">
       <div className="flex justify-between items-center">
-        <p className="text-[10px] font-medium text-[#737373] dark:text-[#A3A3A3] uppercase tracking-wide">Block size</p>
-        <span className="text-[11px] font-semibold text-[#6366F1]">{size}px</span>
+        <p className="text-[10px] font-medium text-grey uppercase tracking-wide">Block size</p>
+        <span className="text-[11px] font-semibold text-ink">{size}px</span>
       </div>
       <input
         type="range" min={2} max={60} value={size}
         onChange={(e) => onChange({ size: Number(e.target.value) })}
-        className="w-full h-1.5 accent-[#6366F1] cursor-pointer"
+        className="w-full h-1.5 accent-[#0A0A0A] cursor-pointer"
       />
     </div>
   );
@@ -690,7 +690,7 @@ function WatermarkConfig({
 
   return (
     <div className="space-y-2">
-      <p className="text-[10px] font-medium text-[#737373] dark:text-[#A3A3A3] uppercase tracking-wide">
+      <p className="text-[10px] font-medium text-grey uppercase tracking-wide">
         Text
       </p>
       <input
@@ -698,9 +698,9 @@ function WatermarkConfig({
         value={text}
         onChange={(e) => onChange({ text: e.target.value })}
         placeholder="SammaPix"
-        className="w-full px-2 py-1 text-xs rounded border border-[#E5E5E5] dark:border-[#2A2A2A] bg-[#F5F5F5] dark:bg-[#2A2A2A] text-[#171717] dark:text-[#E5E5E5] outline-none focus:border-[#6366F1]"
+        className="w-full px-2 py-1 text-xs rounded border border-hair bg-paper text-ink outline-none focus:border-ink"
       />
-      <p className="text-[10px] font-medium text-[#737373] dark:text-[#A3A3A3] uppercase tracking-wide">
+      <p className="text-[10px] font-medium text-grey uppercase tracking-wide">
         Position
       </p>
       <div className="flex flex-wrap gap-1.5">
@@ -711,10 +711,10 @@ function WatermarkConfig({
         ))}
       </div>
       <div className="flex justify-between items-center">
-        <p className="text-[10px] font-medium text-[#737373] dark:text-[#A3A3A3] uppercase tracking-wide">
+        <p className="text-[10px] font-medium text-grey uppercase tracking-wide">
           Opacity
         </p>
-        <span className="text-[11px] font-semibold text-[#6366F1]">{opacity}%</span>
+        <span className="text-[11px] font-semibold text-ink">{opacity}%</span>
       </div>
       <input
         type="range"
@@ -722,9 +722,9 @@ function WatermarkConfig({
         max={100}
         value={opacity}
         onChange={(e) => onChange({ opacity: Number(e.target.value) })}
-        className="w-full h-1.5 accent-[#6366F1] cursor-pointer"
+        className="w-full h-1.5 accent-[#0A0A0A] cursor-pointer"
       />
-      <div className="flex justify-between text-[9px] text-[#A3A3A3]">
+      <div className="flex justify-between text-[9px] text-grey/70">
         <span>10</span>
         <span>100</span>
       </div>
@@ -756,10 +756,10 @@ function AdjustConfig({
       ).map(({ key, label, value }) => (
         <div key={key} className="space-y-1">
           <div className="flex justify-between items-center">
-            <p className="text-[10px] font-medium text-[#737373] dark:text-[#A3A3A3] uppercase tracking-wide">
+            <p className="text-[10px] font-medium text-grey uppercase tracking-wide">
               {label}
             </p>
-            <span className="text-[11px] font-semibold text-[#6366F1]">{value}</span>
+            <span className="text-[11px] font-semibold text-ink">{value}</span>
           </div>
           <input
             type="range"
@@ -767,9 +767,9 @@ function AdjustConfig({
             max={200}
             value={value}
             onChange={(e) => onChange({ [key]: Number(e.target.value) })}
-            className="w-full h-1.5 accent-[#6366F1] cursor-pointer"
+            className="w-full h-1.5 accent-[#0A0A0A] cursor-pointer"
           />
-          <div className="flex justify-between text-[9px] text-[#A3A3A3]">
+          <div className="flex justify-between text-[9px] text-grey/70">
             <span>0</span>
             <span>100</span>
             <span>200</span>
@@ -797,7 +797,7 @@ function ConvertConfig({
 
   return (
     <div className="space-y-2">
-      <p className="text-[10px] font-medium text-[#737373] dark:text-[#A3A3A3] uppercase tracking-wide">
+      <p className="text-[10px] font-medium text-grey uppercase tracking-wide">
         Format
       </p>
       <div className="flex gap-1.5">
@@ -808,7 +808,7 @@ function ConvertConfig({
         ))}
       </div>
       {format === "jpg" && (
-        <p className="text-[10px] text-[#A3A3A3] leading-snug">
+        <p className="text-[10px] text-grey/70 leading-snug">
           Transparency flattened to white.
         </p>
       )}
@@ -829,7 +829,7 @@ function BackgroundConfig({
 
   return (
     <div className="space-y-2">
-      <p className="text-[10px] font-medium text-[#737373] dark:text-[#A3A3A3] uppercase tracking-wide">
+      <p className="text-[10px] font-medium text-grey uppercase tracking-wide">
         Color
       </p>
       <div className="flex items-center gap-2">
@@ -837,13 +837,13 @@ function BackgroundConfig({
           type="color"
           value={color}
           onChange={(e) => onChange({ color: e.target.value })}
-          className="h-6 w-10 rounded cursor-pointer border border-[#E5E5E5] dark:border-[#2A2A2A] bg-transparent p-0.5"
+          className="h-6 w-10 rounded cursor-pointer border border-hair bg-transparent p-0.5"
         />
-        <span className="text-[11px] text-[#525252] dark:text-[#A3A3A3] font-mono">
+        <span className="text-[11px] text-grey font-mono">
           {color.toUpperCase()}
         </span>
       </div>
-      <p className="text-[10px] text-[#A3A3A3] leading-snug">
+      <p className="text-[10px] text-grey/70 leading-snug">
         Flattens transparency. Useful after Round Corners.
       </p>
     </div>
@@ -862,7 +862,7 @@ function AiRenameConfig({
   const locale = config.locale === "it" ? "it" : "en";
   return (
     <div className="space-y-2">
-      <p className="text-[10px] font-medium text-[#737373] dark:text-[#A3A3A3] uppercase tracking-wide">
+      <p className="text-[10px] font-medium text-grey uppercase tracking-wide">
         Language
       </p>
       <div className="flex gap-1.5">
@@ -872,7 +872,7 @@ function AiRenameConfig({
           </PillBtn>
         ))}
       </div>
-      <p className="text-[10px] text-[#A3A3A3] leading-snug">
+      <p className="text-[10px] text-grey/70 leading-snug">
         Renames files with AI-generated SEO names. Login required.
       </p>
     </div>
@@ -942,17 +942,17 @@ function InputConfig({
         className={[
           "w-full rounded-lg border-2 border-dashed py-4 flex flex-col items-center gap-1 transition-colors cursor-pointer",
           dragging
-            ? "border-[#6366F1] bg-[#6366F1]/5"
-            : "border-[#D4D4D4] dark:border-[#3A3A3A] hover:border-[#6366F1]/60",
+            ? "border-ink bg-lime/50"
+            : "border-[#D4D4D4] hover:border-ink",
         ].join(" ")}
       >
-        <Upload className="h-4 w-4 text-[#A3A3A3]" strokeWidth={1.5} />
+        <Upload className="h-4 w-4 text-grey/70" strokeWidth={1.5} />
         {files && files.length > 0 ? (
-          <p className="text-[11px] font-medium text-[#6366F1]">
+          <p className="text-[11px] font-medium text-ink">
             {files.length} image{files.length !== 1 ? "s" : ""} loaded
           </p>
         ) : (
-          <p className="text-[11px] text-[#A3A3A3]">Click or drop images</p>
+          <p className="text-[11px] text-grey/70">Click or drop images</p>
         )}
       </button>
     </div>
@@ -1063,13 +1063,13 @@ function OutputDisplay({
         <>
           {/* Size summary */}
           {hasSizeData && !outdated && (
-            <div className="flex items-center justify-between px-2 py-1 rounded-md bg-[#F0FDF4] dark:bg-[#052E16] border border-[#BBF7D0] dark:border-[#166534]">
-              <span className="text-[10px] text-[#166534] dark:text-[#4ADE80] font-medium">
+            <div className="flex items-center justify-between px-2 py-1 rounded-md bg-[#F0FDF4] border border-[#BBF7D0]">
+              <span className="text-[10px] text-[#166534] font-medium">
                 {count} {count === 1 ? "image" : "images"} &middot; {fmtMB(totalBefore)} &rarr; {fmtMB(totalAfter)}
                 {savedPct !== null ? (
                   <span className="ml-1 font-semibold">(-{savedPct}%)</span>
                 ) : (
-                  <span className="ml-1 text-[#A3A3A3] font-normal">(already optimized)</span>
+                  <span className="ml-1 text-grey/70 font-normal">(already optimized)</span>
                 )}
               </span>
             </div>
@@ -1086,7 +1086,7 @@ function OutputDisplay({
                 type="button"
                 onClick={() => results && results[i] && downloadOne(results[i])}
                 title="Download this image (free)"
-                className="nodrag group relative aspect-square rounded-md overflow-hidden border border-[#E5E5E5] dark:border-[#2A2A2A] bg-[#F5F5F5] dark:bg-[#2A2A2A]"
+                className="nodrag group relative aspect-square rounded-md overflow-hidden border border-hair bg-paper"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
@@ -1100,18 +1100,18 @@ function OutputDisplay({
               </button>
             ))}
           </div>
-          <p className="text-[11px] text-center text-[#525252] dark:text-[#A3A3A3]">
+          <p className="text-[11px] text-center text-grey">
             {outdated ? (
               <span className="text-[#F59E0B] font-medium">outdated</span>
             ) : (
               <>
                 {count > 1 ? (
-                  <span className="text-[#A3A3A3]">showing 1 of {count}</span>
+                  <span className="text-grey/70">showing 1 of {count}</span>
                 ) : (
                   <span className="font-semibold text-[#10B981]">{count} image ready</span>
                 )}
                 {count > previews.length && (
-                  <span className="text-[#A3A3A3]"> (+{count - previews.length} more)</span>
+                  <span className="text-grey/70"> (+{count - previews.length} more)</span>
                 )}
               </>
             )}
@@ -1119,7 +1119,7 @@ function OutputDisplay({
           <button
             onClick={handleDownload}
             disabled={downloading}
-            className="nodrag w-full flex items-center justify-center gap-1.5 px-3 py-1.5 bg-[#6366F1] hover:bg-[#4F46E5] text-white text-xs font-medium rounded-lg transition-colors disabled:opacity-60"
+            className="nodrag w-full flex items-center justify-center gap-1.5 px-3 py-1.5 bg-ink hover:bg-ink/85 text-white text-xs font-medium rounded-lg transition-colors disabled:opacity-60"
           >
             {downloading ? (
               <Loader2 className="h-3 w-3 animate-spin" strokeWidth={1.5} />
@@ -1135,7 +1135,7 @@ function OutputDisplay({
               : "Download"}
           </button>
           {count > 1 && !isPro && (
-            <p className="text-[9px] text-center text-[#A3A3A3] leading-snug">
+            <p className="text-[9px] text-center text-grey/70 leading-snug">
               Tap an image to save it free · ZIP all {count} with a Day Pass
             </p>
           )}
@@ -1143,7 +1143,7 @@ function OutputDisplay({
           <ProUpsellModal open={zipUpsellOpen} onClose={() => setZipUpsellOpen(false)} trigger="zip" />
         </>
       ) : (
-        <p className="text-[11px] text-center text-[#A3A3A3]">
+        <p className="text-[11px] text-center text-grey/70">
           Run the pipeline to see results here.
         </p>
       )}
@@ -1178,7 +1178,7 @@ function NodePreview({
     <button
       type="button"
       onClick={() => window.open(url, "_blank")}
-      className="nodrag relative w-full rounded-lg overflow-hidden border border-[#E5E5E5] dark:border-[#2A2A2A] bg-[#F5F5F5] dark:bg-[#242424] group"
+      className="nodrag relative w-full rounded-lg overflow-hidden border border-hair bg-paper group"
       title="Click to enlarge"
       style={{
         opacity: outdated ? 0.45 : 1,
@@ -1196,7 +1196,7 @@ function NodePreview({
           </span>
         )}
         {count !== undefined && count > 1 && (
-          <span className="text-[9px] font-medium px-1.5 py-0.5 rounded bg-[#6366F1]/80 text-white">
+          <span className="text-[9px] font-medium px-1.5 py-0.5 rounded bg-lime/50 text-white">
             1 of {count}
           </span>
         )}
@@ -1236,7 +1236,7 @@ function StudioNodeInner({ id, data }: NodeProps<StudioFlowNode>) {
     <div
       className={[
         "min-w-[200px] max-w-[220px] rounded-xl border-2 shadow-sm transition-colors duration-200",
-        "bg-white dark:bg-[#1E1E1E]",
+        "bg-white",
         statusBorderClass(status),
       ].join(" ")}
     >
@@ -1252,7 +1252,7 @@ function StudioNodeInner({ id, data }: NodeProps<StudioFlowNode>) {
 
       {/* Header */}
       <div
-        className="flex items-center justify-between px-3 py-2 rounded-t-[calc(0.75rem-2px)] border-b border-[#E5E5E5] dark:border-[#2A2A2A] cursor-grab active:cursor-grabbing"
+        className="flex items-center justify-between px-3 py-2 rounded-t-[calc(0.75rem-2px)] border-b border-hair cursor-grab active:cursor-grabbing"
         style={{ borderLeftColor: spec.accent, borderLeftWidth: 3 }}
       >
         <div className="flex items-center gap-1.5 min-w-0">
@@ -1260,7 +1260,7 @@ function StudioNodeInner({ id, data }: NodeProps<StudioFlowNode>) {
             className="w-2 h-2 rounded-full shrink-0"
             style={{ background: spec.accent }}
           />
-          <span className="text-xs font-semibold text-[#171717] dark:text-[#E5E5E5] truncate">
+          <span className="text-xs font-semibold text-ink truncate">
             {spec.label}
           </span>
         </div>
@@ -1269,7 +1269,7 @@ function StudioNodeInner({ id, data }: NodeProps<StudioFlowNode>) {
         <div className="shrink-0 ml-1 flex items-center gap-1">
           {status === "running" && (
             <Loader2
-              className="h-3 w-3 animate-spin text-[#6366F1]"
+              className="h-3 w-3 animate-spin text-ink"
               strokeWidth={2}
             />
           )}
@@ -1284,7 +1284,7 @@ function StudioNodeInner({ id, data }: NodeProps<StudioFlowNode>) {
           )}
           {(status === "idle" || !status) && (
             <Settings2
-              className="h-3 w-3 text-[#A3A3A3]"
+              className="h-3 w-3 text-grey/70"
               strokeWidth={1.5}
             />
           )}
@@ -1295,7 +1295,7 @@ function StudioNodeInner({ id, data }: NodeProps<StudioFlowNode>) {
               e.stopPropagation();
               cbs?.onDelete(id);
             }}
-            className="nodrag flex items-center justify-center h-5 w-5 rounded-md text-[#A3A3A3] hover:text-white hover:bg-[#EF4444] transition-colors"
+            className="nodrag flex items-center justify-center h-5 w-5 rounded-md text-grey/70 hover:text-white hover:bg-[#EF4444] transition-colors"
             title="Delete node"
             aria-label="Delete node"
           >
@@ -1360,7 +1360,7 @@ function StudioNodeInner({ id, data }: NodeProps<StudioFlowNode>) {
           <BackgroundConfig config={config} onChange={handleConfigChange} />
         )}
         {kind === "exif-strip" && (
-          <p className="text-[11px] text-center text-[#A3A3A3]">
+          <p className="text-[11px] text-center text-grey/70">
             Strips all EXIF data from every image.
           </p>
         )}

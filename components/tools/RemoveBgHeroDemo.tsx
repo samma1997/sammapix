@@ -100,12 +100,12 @@ export default function RemoveBgHeroDemo() {
               className={cn(
                 "inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium rounded-md border transition-all duration-300",
                 active
-                  ? "border-[#6366F1] bg-[#6366F1]/[0.08] text-[#6366F1] shadow-sm"
-                  : "border-[#E5E5E5] dark:border-[#333] bg-white dark:bg-[#252525] text-[#525252] dark:text-[#A3A3A3] hover:bg-[#F5F5F5] dark:hover:bg-[#2A2A2A]"
+                  ? "border-ink bg-lime/50 text-ink shadow-sm"
+                  : "border-hair bg-white text-grey hover:bg-paper"
               )}
             >
               <span
-                className="h-3.5 w-3.5 rounded-sm border border-[#E5E5E5] dark:border-[#444]"
+                className="h-3.5 w-3.5 rounded-sm border border-hair"
                 style={
                   s.swatch === "checker"
                     ? {

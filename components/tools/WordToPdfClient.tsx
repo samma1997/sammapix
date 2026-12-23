@@ -430,13 +430,13 @@ export default function WordToPdfClient() {
 
       {/* Day-pass redirect banner */}
       {justUnlockedViaRedirect && (
-        <div className="mb-4 flex items-start gap-3 px-4 py-3 bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/50 rounded-xl">
-          <CheckCircle2 size={18} className="text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" strokeWidth={1.5} />
+        <div className="mb-4 flex items-start gap-3 px-4 py-3 bg-emerald-50 border border-emerald-200 rounded-xl">
+          <CheckCircle2 size={18} className="text-emerald-600 shrink-0 mt-0.5" strokeWidth={1.5} />
           <div>
-            <p className="text-sm font-medium text-emerald-800 dark:text-emerald-300">
+            <p className="text-sm font-medium text-emerald-800">
               You&apos;re unlocked for 24 hours.
             </p>
-            <p className="text-xs text-emerald-700 dark:text-emerald-400 mt-0.5">
+            <p className="text-xs text-emerald-700 mt-0.5">
               Drop your .docx files again to convert them instantly.
             </p>
           </div>
@@ -449,8 +449,8 @@ export default function WordToPdfClient() {
           className={[
             "border-2 border-dashed rounded-2xl p-10 text-center cursor-pointer transition-colors",
             dragOver
-              ? "border-[#6366F1] bg-[#6366F1]/5 dark:bg-[#6366F1]/10"
-              : "border-[#E5E5E5] dark:border-[#2A2A2A] hover:border-[#6366F1] hover:bg-[#6366F1]/5 dark:hover:bg-[#6366F1]/10",
+              ? "border-ink bg-lime/50"
+              : "border-hair hover:border-ink hover:bg-lime/50",
           ].join(" ")}
           onDragOver={(e) => { e.preventDefault(); setDragOver(true); }}
           onDragLeave={() => setDragOver(false)}
@@ -467,17 +467,17 @@ export default function WordToPdfClient() {
             className="hidden"
             onChange={onInputChange}
           />
-          <FileText className="mx-auto mb-4 text-[#6366F1]" size={40} strokeWidth={1.5} />
-          <p className="text-base font-medium text-[#171717] dark:text-[#E5E5E5] mb-1">
+          <FileText className="mx-auto mb-4 text-ink" size={40} strokeWidth={1.5} />
+          <p className="text-base font-medium text-ink mb-1">
             Drop a .docx file here
           </p>
-          <p className="text-sm text-[#737373] dark:text-[#A3A3A3] mb-1">
+          <p className="text-sm text-grey mb-1">
             or click to select from your computer
           </p>
-          <p className="text-xs text-[#A3A3A3] dark:text-[#525252] mb-4">
+          <p className="text-xs text-grey/70 mb-4">
             Drop multiple .docx files for batch conversion (Day Pass required for batch)
           </p>
-          <span className="inline-flex items-center gap-1.5 text-xs text-[#A3A3A3] dark:text-[#525252]">
+          <span className="inline-flex items-center gap-1.5 text-xs text-grey/70">
             <Lock size={11} />
             Files never leave your device. 100% in-browser
           </span>
@@ -486,9 +486,9 @@ export default function WordToPdfClient() {
 
       {/* Fidelity notice (below dropzone) */}
       {uiState === "idle" && (
-        <div className="mt-3 flex items-start gap-2 px-3 py-2.5 bg-amber-50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-800/30 rounded-xl">
+        <div className="mt-3 flex items-start gap-2 px-3 py-2.5 bg-amber-50 border border-amber-200 rounded-xl">
           <Info size={14} className="text-amber-500 shrink-0 mt-0.5" strokeWidth={1.5} />
-          <p className="text-xs text-amber-800 dark:text-amber-300 leading-relaxed">
+          <p className="text-xs text-amber-800 leading-relaxed">
             Best for standard documents. Very complex layouts (heavy tables, tracked changes, SmartArt) may shift slightly.
             For pixel-perfect results, export to PDF directly from Word or LibreOffice.
           </p>
@@ -501,22 +501,22 @@ export default function WordToPdfClient() {
           {files.map((entry, i) => (
             <div
               key={i}
-              className="flex items-center gap-3 px-4 py-3 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-xl bg-white dark:bg-[#191919]"
+              className="flex items-center gap-3 px-4 py-3 border border-hair rounded-xl bg-white"
             >
-              <FileText size={18} className="text-[#6366F1] shrink-0" strokeWidth={1.5} />
+              <FileText size={18} className="text-ink shrink-0" strokeWidth={1.5} />
               <div className="flex-1 min-w-0">
-                <p className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5] truncate">
+                <p className="text-sm font-medium text-ink truncate">
                   {entry.file.name}
                 </p>
-                <p className="text-xs text-[#A3A3A3] dark:text-[#525252]">
+                <p className="text-xs text-grey/70">
                   {formatBytes(entry.file.size)}
                 </p>
               </div>
               <div className="shrink-0 flex items-center gap-2">
                 {(entry.status === "rendering" || entry.status === "converting") && (
                   <>
-                    <Loader2 size={16} className="text-[#6366F1] animate-spin" strokeWidth={1.5} />
-                    <span className="text-xs text-[#737373] hidden sm:inline">{currentMsg || "Processing..."}</span>
+                    <Loader2 size={16} className="text-ink animate-spin" strokeWidth={1.5} />
+                    <span className="text-xs text-grey hidden sm:inline">{currentMsg || "Processing..."}</span>
                   </>
                 )}
                 {entry.status === "done" && (
@@ -526,7 +526,7 @@ export default function WordToPdfClient() {
                   <AlertCircle size={16} className="text-red-500" strokeWidth={1.5} />
                 )}
                 {entry.status === "idle" && (
-                  <span className="text-xs text-[#A3A3A3]">waiting...</span>
+                  <span className="text-xs text-grey/70">waiting...</span>
                 )}
               </div>
             </div>
@@ -536,7 +536,7 @@ export default function WordToPdfClient() {
             <div className="text-center mt-2">
               <button
                 onClick={handleReset}
-                className="text-xs text-[#A3A3A3] hover:text-[#737373] transition-colors"
+                className="text-xs text-grey/70 hover:text-grey transition-colors"
               >
                 Cancel
               </button>
@@ -547,26 +547,26 @@ export default function WordToPdfClient() {
 
       {/* AWAITING PAYMENT */}
       {uiState === "awaiting_payment" && (
-        <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-2xl p-8 text-center space-y-4">
+        <div className="border border-hair rounded-2xl p-8 text-center space-y-4">
           {pollTimedOut ? (
             <>
               <AlertCircle size={32} className="mx-auto text-amber-500" strokeWidth={1.5} />
-              <p className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5]">
+              <p className="text-sm font-medium text-ink">
                 Payment window timed out
               </p>
-              <p className="text-xs text-[#737373] dark:text-[#A3A3A3]">
+              <p className="text-xs text-grey">
                 If you completed the payment, drop your files again. Your pass is active.
               </p>
               <div className="flex justify-center gap-3">
                 <button
                   onClick={() => { setPollTimedOut(false); handleReset(); }}
-                  className="px-4 py-2 text-sm font-medium border border-[#E5E5E5] dark:border-[#2A2A2A] text-[#171717] dark:text-[#E5E5E5] rounded-lg hover:bg-[#FAFAFA] dark:hover:bg-[#252525] transition-colors"
+                  className="px-4 py-2 text-sm font-medium border border-hair text-ink rounded-lg hover:bg-paper transition-colors"
                 >
                   Drop files again
                 </button>
                 <button
                   onClick={handleUnlockBatch}
-                  className="px-4 py-2 text-sm font-medium bg-[#6366F1] hover:bg-[#4F46E5] text-white rounded-lg transition-colors"
+                  className="px-4 py-2 text-sm font-medium bg-ink hover:bg-ink/85 text-white rounded-lg transition-colors"
                 >
                   Try again
                 </button>
@@ -574,19 +574,19 @@ export default function WordToPdfClient() {
             </>
           ) : (
             <>
-              <Loader2 className="mx-auto text-[#6366F1] animate-spin" size={40} strokeWidth={1.5} />
-              <p className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5]">
+              <Loader2 className="mx-auto text-ink animate-spin" size={40} strokeWidth={1.5} />
+              <p className="text-sm font-medium text-ink">
                 Waiting for payment...
               </p>
-              <p className="text-xs text-[#737373] dark:text-[#A3A3A3]">
+              <p className="text-xs text-grey">
                 Complete the checkout in the popup. Conversion starts automatically once payment is confirmed.
               </p>
-              <div className="inline-flex items-center gap-1.5 text-xs text-[#A3A3A3] dark:text-[#525252]">
+              <div className="inline-flex items-center gap-1.5 text-xs text-grey/70">
                 <ExternalLink size={11} strokeWidth={1.5} />
                 Popup not showing?{" "}
                 <button
                   onClick={handleUnlockBatch}
-                  className="text-[#6366F1] hover:underline"
+                  className="text-ink hover:underline"
                 >
                   Open checkout again
                 </button>
@@ -598,14 +598,14 @@ export default function WordToPdfClient() {
 
       {/* ERROR (top-level) */}
       {uiState === "error" && (
-        <div className="border border-red-200 dark:border-red-900/40 bg-red-50 dark:bg-red-950/20 rounded-2xl p-6 flex flex-col items-center text-center gap-3">
+        <div className="border border-red-200 bg-red-50 rounded-2xl p-6 flex flex-col items-center text-center gap-3">
           <AlertCircle size={28} className="text-red-500" strokeWidth={1.5} />
-          <p className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5]">
+          <p className="text-sm font-medium text-ink">
             {currentMsg || "Conversion failed"}
           </p>
           <button
             onClick={handleReset}
-            className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium bg-[#171717] dark:bg-white text-white dark:text-[#171717] rounded-lg hover:opacity-90 transition-opacity"
+            className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium bg-ink text-white rounded-lg hover:opacity-90 transition-opacity"
           >
             <RotateCcw size={14} strokeWidth={1.5} />
             Try another file
@@ -620,10 +620,10 @@ export default function WordToPdfClient() {
           {/* Header */}
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5]">
+              <p className="text-sm font-semibold text-ink">
                 {files.length} file{files.length !== 1 ? "s" : ""} converted
               </p>
-              <p className="text-xs text-[#737373] dark:text-[#A3A3A3]">
+              <p className="text-xs text-grey">
                 {doneFiles.length} succeeded
                 {files.filter((f) => f.status === "error").length > 0
                   ? `, ${files.filter((f) => f.status === "error").length} failed`
@@ -633,7 +633,7 @@ export default function WordToPdfClient() {
             {allDone && (
               <button
                 onClick={handleReset}
-                className="inline-flex items-center gap-1 px-3 py-1.5 text-xs text-[#737373] dark:text-[#A3A3A3] hover:text-[#171717] dark:hover:text-[#E5E5E5] border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg transition-colors"
+                className="inline-flex items-center gap-1 px-3 py-1.5 text-xs text-grey hover:text-ink border border-hair rounded-lg transition-colors"
               >
                 <RotateCcw size={11} strokeWidth={1.5} />
                 New files
@@ -642,18 +642,18 @@ export default function WordToPdfClient() {
           </div>
 
           {/* Privacy note */}
-          <div className="flex items-center gap-2 px-3 py-2 bg-[#F5F5F5] dark:bg-[#252525] rounded-lg">
+          <div className="flex items-center gap-2 px-3 py-2 bg-paper rounded-lg">
             <Lock size={13} className="text-[#10B981] shrink-0" strokeWidth={1.5} />
-            <p className="text-xs text-[#737373] dark:text-[#A3A3A3]">
+            <p className="text-xs text-grey">
               Converted locally in your browser. Nothing was uploaded.
             </p>
           </div>
 
           {/* Guest email note */}
           {guestEmail && !session?.user?.email && (
-            <div className="flex items-start gap-2 px-3 py-2.5 bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-800/40 rounded-xl">
-              <Zap size={13} className="text-indigo-500 shrink-0 mt-0.5" strokeWidth={1.5} />
-              <p className="text-xs text-indigo-800 dark:text-indigo-300">
+            <div className="flex items-start gap-2 px-3 py-2.5 bg-paper border border-hair rounded-xl">
+              <Zap size={13} className="text-ink shrink-0 mt-0.5" strokeWidth={1.5} />
+              <p className="text-xs text-ink">
                 Your 24-hour pass is active.{" "}
                 <a
                   href={`/auth/signin?callbackUrl=/tools/word-to-pdf`}
@@ -668,22 +668,22 @@ export default function WordToPdfClient() {
 
           {/* Bulk ZIP download */}
           {doneFiles.length > 1 && allDone && (
-            <div className="flex items-center gap-3 px-4 py-3.5 bg-white dark:bg-[#191919] border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-xl">
-              <div className="w-9 h-9 rounded-lg bg-[#6366F1]/10 flex items-center justify-center shrink-0">
-                <FolderArchive size={17} className="text-[#6366F1]" strokeWidth={1.75} />
+            <div className="flex items-center gap-3 px-4 py-3.5 bg-white border border-hair rounded-xl">
+              <div className="w-9 h-9 rounded-lg bg-lime/50 flex items-center justify-center shrink-0">
+                <FolderArchive size={17} className="text-ink" strokeWidth={1.75} />
               </div>
               <div className="flex-1 min-w-0">
-                <p className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5]">
+                <p className="text-sm font-semibold text-ink">
                   Save all {doneFiles.length} PDFs at once
                 </p>
-                <p className="text-xs text-[#737373] dark:text-[#A3A3A3]">
+                <p className="text-xs text-grey">
                   Download as a single .zip archive.
                 </p>
               </div>
               <button
                 onClick={downloadAllAsZip}
                 disabled={zipBuilding}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold bg-[#171717] dark:bg-white text-white dark:text-[#171717] rounded-lg hover:opacity-90 active:scale-[0.98] transition-all disabled:opacity-50 shrink-0"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold bg-ink text-white rounded-lg hover:opacity-90 active:scale-[0.98] transition-all disabled:opacity-50 shrink-0"
               >
                 {zipBuilding ? (
                   <Loader2 size={13} strokeWidth={1.75} className="animate-spin" />
@@ -696,18 +696,18 @@ export default function WordToPdfClient() {
           )}
 
           {/* File list */}
-          <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-xl overflow-hidden divide-y divide-[#F5F5F5] dark:divide-[#252525]">
+          <div className="border border-hair rounded-xl overflow-hidden divide-y divide-hair">
             {files.map((entry, i) => (
               <div
                 key={i}
-                className="flex items-center gap-3 px-4 py-3 bg-white dark:bg-[#191919] hover:bg-[#FAFAFA] dark:hover:bg-[#252525] transition-colors group"
+                className="flex items-center gap-3 px-4 py-3 bg-white hover:bg-paper transition-colors group"
               >
-                <FileText size={16} className="text-[#A3A3A3] shrink-0" strokeWidth={1.5} />
+                <FileText size={16} className="text-grey/70 shrink-0" strokeWidth={1.5} />
                 <div className="flex-1 min-w-0">
-                  <p className="text-sm text-[#171717] dark:text-[#E5E5E5] truncate">
+                  <p className="text-sm text-ink truncate">
                     {stripExtension(entry.file.name)}.pdf
                   </p>
-                  <p className="text-xs text-[#A3A3A3] dark:text-[#525252]">
+                  <p className="text-xs text-grey/70">
                     {entry.status === "error"
                       ? `Error: ${entry.errorMsg ?? "failed"}`
                       : entry.pdfBlob
@@ -719,7 +719,7 @@ export default function WordToPdfClient() {
                 {entry.status === "done" && entry.pdfBlob ? (
                   <button
                     onClick={() => downloadPdf(entry)}
-                    className="opacity-0 group-hover:opacity-100 inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium text-[#6366F1] border border-[#6366F1]/30 rounded-md hover:bg-[#6366F1]/10 transition-all"
+                    className="opacity-0 group-hover:opacity-100 inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium text-ink border border-ink rounded-md hover:bg-lime/50 transition-all"
                     aria-label={`Download ${stripExtension(entry.file.name)}.pdf`}
                   >
                     <Download size={11} strokeWidth={1.5} />
@@ -728,7 +728,7 @@ export default function WordToPdfClient() {
                 ) : entry.status === "error" ? (
                   <AlertCircle size={14} className="text-red-400 shrink-0" strokeWidth={1.5} />
                 ) : (
-                  <Loader2 size={14} className="text-[#A3A3A3] animate-spin shrink-0" strokeWidth={1.5} />
+                  <Loader2 size={14} className="text-grey/70 animate-spin shrink-0" strokeWidth={1.5} />
                 )}
               </div>
             ))}
@@ -736,8 +736,8 @@ export default function WordToPdfClient() {
 
           {/* Cross-sell to PDF tools */}
           {allDone && (
-            <div className="px-4 py-3.5 bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-800/40 rounded-xl">
-              <p className="text-xs font-semibold text-indigo-900 dark:text-indigo-200 mb-2.5">
+            <div className="px-4 py-3.5 bg-paper border border-hair rounded-xl">
+              <p className="text-xs font-semibold text-ink mb-2.5">
                 Now that you have a PDF, you might want:
               </p>
               <div className="flex flex-wrap gap-2">
@@ -749,7 +749,7 @@ export default function WordToPdfClient() {
                   <Link
                     key={t.href}
                     href={t.href}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-white dark:bg-[#191919] text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800/40 rounded-lg hover:bg-indigo-100 dark:hover:bg-indigo-950/50 transition-colors"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-white text-ink border border-hair rounded-lg hover:bg-paper transition-colors"
                   >
                     {t.label}
                   </Link>
@@ -763,16 +763,16 @@ export default function WordToPdfClient() {
 
       {/* CTA links (idle / error) */}
       {(uiState === "idle" || uiState === "error") && (
-        <div className="mt-6 flex flex-wrap gap-3 justify-center text-xs text-[#A3A3A3] dark:text-[#525252]">
+        <div className="mt-6 flex flex-wrap gap-3 justify-center text-xs text-grey/70">
           <span className="flex items-center gap-1">
             Have images to turn into PDF?{" "}
-            <Link href="/tools/jpg-to-pdf" className="text-[#6366F1] hover:underline">
+            <Link href="/tools/jpg-to-pdf" className="text-ink hover:underline">
               JPG to PDF
             </Link>
           </span>
           <span className="flex items-center gap-1">
             Need to compress a PDF?{" "}
-            <Link href="/tools/pdf-compress" className="text-[#6366F1] hover:underline">
+            <Link href="/tools/pdf-compress" className="text-ink hover:underline">
               Compress PDF
             </Link>
           </span>
@@ -785,36 +785,36 @@ export default function WordToPdfClient() {
       {/* Batch Day Pass gate modal */}
       {batchUpsellOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center px-4 bg-black/50 backdrop-blur-sm">
-          <div className="relative max-w-sm w-full bg-white dark:bg-[#1E1E1E] rounded-2xl shadow-2xl p-6 border border-[#E5E5E5] dark:border-[#2A2A2A]">
+          <div className="relative max-w-sm w-full bg-white rounded-2xl shadow-2xl p-6 border border-hair">
             <button
               onClick={() => setBatchUpsellOpen(false)}
-              className="absolute top-4 right-4 text-[#A3A3A3] hover:text-[#171717] dark:hover:text-[#E5E5E5] transition-colors"
+              className="absolute top-4 right-4 text-grey/70 hover:text-ink transition-colors"
               aria-label="Close"
             >
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
             </button>
-            <div className="w-10 h-10 rounded-xl bg-[#6366F1]/10 flex items-center justify-center mb-4">
-              <Zap size={20} className="text-[#6366F1]" strokeWidth={1.5} />
+            <div className="w-10 h-10 rounded-xl bg-lime/50 flex items-center justify-center mb-4">
+              <Zap size={20} className="text-ink" strokeWidth={1.5} />
             </div>
-            <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mb-1">
+            <h3 className="font-display text-base font-semibold text-ink mb-1">
               Batch conversion requires a Day Pass
             </h3>
-            <p className="text-sm text-[#737373] dark:text-[#A3A3A3] mb-4">
+            <p className="text-sm text-grey mb-4">
               Convert {pendingFilesRef.current.length} DOCX files to PDFs and download as a ZIP.
               One Day Pass gives you 24 hours of full access to all SammaPix tools.
             </p>
             <button
               onClick={handleUnlockBatch}
-              className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold bg-[#6366F1] hover:bg-[#4F46E5] text-white rounded-xl transition-all shadow-sm"
+              className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold bg-ink hover:bg-ink/85 text-white rounded-xl transition-all shadow-sm"
             >
               <Zap size={15} strokeWidth={2} />
               Unlock batch for $2.99
             </button>
-            <p className="text-xs text-center text-[#A3A3A3] mt-2">
+            <p className="text-xs text-center text-grey/70 mt-2">
               24-hour Day Pass. No subscription. Instant unlock.
             </p>
-            <div className="mt-3 pt-3 border-t border-[#E5E5E5] dark:border-[#2A2A2A] text-center">
-              <p className="text-xs text-[#A3A3A3]">
+            <div className="mt-3 pt-3 border-t border-hair text-center">
+              <p className="text-xs text-grey/70">
                 Single file?{" "}
                 <button
                   onClick={() => {
@@ -823,7 +823,7 @@ export default function WordToPdfClient() {
                       runConversions([pendingFilesRef.current[0]]);
                     }
                   }}
-                  className="text-[#6366F1] hover:underline"
+                  className="text-ink hover:underline"
                 >
                   Convert just one file free
                 </button>

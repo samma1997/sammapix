@@ -215,13 +215,13 @@ function PaletteButton({
   return (
     <button
       onClick={onClick}
-      className="flex items-center gap-2 w-full px-2.5 py-2 rounded-lg text-left transition-colors hover:bg-[#F5F5F5] dark:hover:bg-[#2A2A2A] group"
+      className="flex items-center gap-2 w-full px-2.5 py-2 rounded-lg text-left transition-colors hover:bg-paper group"
     >
       <span
         className="w-2 h-2 rounded-full shrink-0 transition-transform group-hover:scale-125"
         style={{ background: spec.accent }}
       />
-      <span className="text-xs font-medium text-[#525252] dark:text-[#A3A3A3] group-hover:text-[#171717] dark:group-hover:text-[#E5E5E5]">
+      <span className="text-xs font-medium text-grey group-hover:text-ink">
         {spec.label}
       </span>
     </button>
@@ -250,7 +250,7 @@ function TemplatesDropdown({ onSelect }: { onSelect: (id: string) => void }) {
     <div ref={ref} className="relative">
       <button
         onClick={() => setOpen((o) => !o)}
-        className="flex items-center gap-1.5 px-3 py-1.5 border border-[#E5E5E5] dark:border-[#2A2A2A] hover:border-[#6366F1] text-[#525252] dark:text-[#A3A3A3] hover:text-[#6366F1] dark:hover:text-[#6366F1] text-xs rounded-lg transition-colors"
+        className="flex items-center gap-1.5 px-3 py-1.5 border border-hair hover:border-ink text-grey hover:text-ink text-xs rounded-lg transition-colors"
       >
         <LayoutTemplate className="h-3.5 w-3.5" strokeWidth={1.75} />
         Templates
@@ -262,9 +262,9 @@ function TemplatesDropdown({ onSelect }: { onSelect: (id: string) => void }) {
       </button>
 
       {open && (
-        <div className="absolute top-full mt-1.5 right-0 w-56 rounded-xl border border-[#E5E5E5] dark:border-[#2A2A2A] bg-white dark:bg-[#1A1A1A] shadow-lg z-50 overflow-hidden">
-          <div className="px-3 py-2 border-b border-[#E5E5E5] dark:border-[#2A2A2A]">
-            <p className="text-[10px] font-semibold text-[#A3A3A3] uppercase tracking-widest">
+        <div className="absolute top-full mt-1.5 right-0 w-56 rounded-xl border border-hair bg-white shadow-lg z-50 overflow-hidden">
+          <div className="px-3 py-2 border-b border-hair">
+            <p className="text-[10px] font-semibold text-grey/70 uppercase tracking-widest">
               Load Template
             </p>
           </div>
@@ -276,12 +276,12 @@ function TemplatesDropdown({ onSelect }: { onSelect: (id: string) => void }) {
                   onSelect(tpl.id);
                   setOpen(false);
                 }}
-                className="w-full text-left px-2.5 py-2 rounded-lg hover:bg-[#F5F5F5] dark:hover:bg-[#2A2A2A] group transition-colors"
+                className="w-full text-left px-2.5 py-2 rounded-lg hover:bg-paper group transition-colors"
               >
-                <p className="text-xs font-semibold text-[#171717] dark:text-[#E5E5E5] group-hover:text-[#6366F1]">
+                <p className="text-xs font-semibold text-ink group-hover:text-ink">
                   {tpl.label}
                 </p>
-                <p className="text-[10px] text-[#A3A3A3] leading-snug mt-0.5">
+                <p className="text-[10px] text-grey/70 leading-snug mt-0.5">
                   {tpl.description}
                 </p>
               </button>
@@ -780,20 +780,20 @@ export default function StudioCanvas({ initialGraph, disableOnboarding }: Studio
             {/* Close */}
             <button
               onClick={dismissOnboarding}
-              className="absolute top-3 right-3 flex items-center justify-center h-7 w-7 rounded-lg text-[#737373] hover:text-white hover:bg-[#2A2A2A] transition-colors"
+              className="absolute top-3 right-3 flex items-center justify-center h-7 w-7 rounded-lg text-grey hover:text-white hover:bg-[#2A2A2A] transition-colors"
               aria-label="Close"
             >
               <XIcon className="h-4 w-4" strokeWidth={2} />
             </button>
 
             <div className="mb-5">
-              <p className="text-[10px] font-semibold text-[#6366F1] uppercase tracking-widest mb-1">
+              <p className="text-[10px] font-semibold text-ink uppercase tracking-widest mb-1">
                 Image Studio
               </p>
-              <h2 className="text-lg font-bold text-white leading-snug">
+              <h2 className="font-display text-lg font-bold text-white leading-snug">
                 Build an image pipeline
               </h2>
-              <p className="text-sm text-[#A3A3A3] mt-1 leading-relaxed">
+              <p className="text-sm text-grey/70 mt-1 leading-relaxed">
                 Chain nodes to resize, compress, watermark and more. Pick a starting point below.
               </p>
             </div>
@@ -802,13 +802,13 @@ export default function StudioCanvas({ initialGraph, disableOnboarding }: Studio
               {/* Web Ready */}
               <button
                 onClick={() => loadTemplateAndPick("optimize-images")}
-                className="flex flex-col items-start gap-2 rounded-xl border border-[#2A2A2A] hover:border-[#6366F1] bg-[#1E1E1E] hover:bg-[#6366F1]/10 px-3 py-3 text-left transition-colors group"
+                className="flex flex-col items-start gap-2 rounded-xl border border-[#2A2A2A] hover:border-ink bg-[#1E1E1E] hover:bg-lime/50 px-3 py-3 text-left transition-colors group"
               >
                 <span className="text-lg">🌐</span>
-                <span className="text-xs font-semibold text-white group-hover:text-[#6366F1] leading-tight">
+                <span className="text-xs font-semibold text-white group-hover:text-ink leading-tight">
                   Web Ready
                 </span>
-                <span className="text-[10px] text-[#737373] leading-snug">
+                <span className="text-[10px] text-grey leading-snug">
                   Resize, compress, WebP
                 </span>
               </button>
@@ -822,7 +822,7 @@ export default function StudioCanvas({ initialGraph, disableOnboarding }: Studio
                 <span className="text-xs font-semibold text-white group-hover:text-[#10B981] leading-tight">
                   Social Post
                 </span>
-                <span className="text-[10px] text-[#737373] leading-snug">
+                <span className="text-[10px] text-grey leading-snug">
                   4:5, watermark
                 </span>
               </button>
@@ -836,13 +836,13 @@ export default function StudioCanvas({ initialGraph, disableOnboarding }: Studio
                 <span className="text-xs font-semibold text-white leading-tight">
                   Start blank
                 </span>
-                <span className="text-[10px] text-[#737373] leading-snug">
+                <span className="text-[10px] text-grey leading-snug">
                   Empty canvas
                 </span>
               </button>
             </div>
 
-            <p className="text-[10px] text-[#525252] text-center">
+            <p className="text-[10px] text-grey text-center">
               You can always load templates later from the Templates menu.
             </p>
           </div>
@@ -850,9 +850,9 @@ export default function StudioCanvas({ initialGraph, disableOnboarding }: Studio
       )}
 
       {/* Palette sidebar */}
-      <div className="w-44 shrink-0 border-r border-[#E5E5E5] dark:border-[#2A2A2A] bg-white dark:bg-[#1A1A1A] flex flex-col">
-        <div className="px-3 pt-3 pb-2 border-b border-[#E5E5E5] dark:border-[#2A2A2A]">
-          <p className="text-[10px] font-semibold text-[#A3A3A3] uppercase tracking-widest">
+      <div className="w-44 shrink-0 border-r border-hair bg-white flex flex-col">
+        <div className="px-3 pt-3 pb-2 border-b border-hair">
+          <p className="text-[10px] font-semibold text-grey/70 uppercase tracking-widest">
             Nodes
           </p>
         </div>
@@ -867,18 +867,18 @@ export default function StudioCanvas({ initialGraph, disableOnboarding }: Studio
         </div>
 
         {/* Step count */}
-        <div className="px-3 py-2 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
+        <div className="px-3 py-2 border-t border-hair">
           {isPro ? (
-            <p className="text-[10px] text-[#A3A3A3]">unlimited steps</p>
+            <p className="text-[10px] text-grey/70">unlimited steps</p>
           ) : (
             <>
-              <p className="text-[10px] text-[#A3A3A3]">
+              <p className="text-[10px] text-grey/70">
                 {nodes.filter((n) => isProcessingKind(n.data.kind)).length}/{FREE_MAX_STEPS} steps
               </p>
               {nodes.filter((n) => isProcessingKind(n.data.kind)).length >= FREE_MAX_STEPS && (
                 <a
                   href="/dashboard/upgrade"
-                  className="text-[10px] text-[#6366F1] hover:underline"
+                  className="text-[10px] text-ink hover:underline"
                 >
                   Upgrade for more
                 </a>
@@ -891,19 +891,19 @@ export default function StudioCanvas({ initialGraph, disableOnboarding }: Studio
       {/* Canvas area */}
       <div className="flex-1 flex flex-col min-h-0 min-w-0">
         {/* Toolbar */}
-        <div className="flex items-center gap-3 px-4 py-2 border-b border-[#E5E5E5] dark:border-[#2A2A2A] bg-white dark:bg-[#1A1A1A]">
-          <p className="text-[11px] text-[#A3A3A3] flex-1">
+        <div className="flex items-center gap-3 px-4 py-2 border-b border-hair bg-white">
+          <p className="text-[11px] text-grey/70 flex-1">
             Drag from a node&apos;s green dot to another to connect. Upload images in the Input node, then Run.
           </p>
 
           {/* AI Rename auth warning */}
           {showAiRenameWarning && (
-            <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#EDE9FE] dark:bg-[#2E1065] border border-[#8B5CF6] dark:border-[#6D28D9]">
+            <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#EDE9FE] border border-[#0A0A0A]">
               <AlertTriangle
-                className="h-3.5 w-3.5 text-[#6D28D9] dark:text-[#A78BFA] shrink-0"
+                className="h-3.5 w-3.5 text-[#6D28D9] shrink-0"
                 strokeWidth={2}
               />
-              <p className="text-[11px] text-[#6D28D9] dark:text-[#A78BFA] font-medium">
+              <p className="text-[11px] text-[#6D28D9] font-medium">
                 AI Rename requires login.{" "}
                 <a href="/auth/signin" className="underline hover:no-underline">
                   Sign in
@@ -912,7 +912,7 @@ export default function StudioCanvas({ initialGraph, disableOnboarding }: Studio
               </p>
               <button
                 onClick={() => setShowAiRenameWarning(false)}
-                className="text-[#6D28D9] dark:text-[#A78BFA] hover:opacity-70 text-xs font-bold leading-none ml-1"
+                className="text-[#6D28D9] hover:opacity-70 text-xs font-bold leading-none ml-1"
               >
                 x
               </button>
@@ -921,12 +921,12 @@ export default function StudioCanvas({ initialGraph, disableOnboarding }: Studio
 
           {/* Upsell banner */}
           {showUpsell && (
-            <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#FEF3C7] dark:bg-[#451A03] border border-[#FCD34D] dark:border-[#92400E]">
+            <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#FEF3C7] border border-[#FCD34D]">
               <AlertTriangle
-                className="h-3.5 w-3.5 text-[#92400E] dark:text-[#FCD34D] shrink-0"
+                className="h-3.5 w-3.5 text-[#92400E] shrink-0"
                 strokeWidth={2}
               />
-              <p className="text-[11px] text-[#92400E] dark:text-[#FCD34D] font-medium">
+              <p className="text-[11px] text-[#92400E] font-medium">
                 Free plan: 3 steps max.{" "}
                 <a
                   href="/dashboard/upgrade"
@@ -938,7 +938,7 @@ export default function StudioCanvas({ initialGraph, disableOnboarding }: Studio
               </p>
               <button
                 onClick={() => setShowUpsell(false)}
-                className="text-[#92400E] dark:text-[#FCD34D] hover:opacity-70 text-xs font-bold leading-none ml-1"
+                className="text-[#92400E] hover:opacity-70 text-xs font-bold leading-none ml-1"
               >
                 x
               </button>
@@ -953,7 +953,7 @@ export default function StudioCanvas({ initialGraph, disableOnboarding }: Studio
             {dirty && !running && (
               <span
                 className="absolute inset-0 rounded-lg animate-ping"
-                style={{ background: "#6366F1", opacity: 0.35 }}
+                style={{ background: "#0A0A0A", opacity: 0.35 }}
               />
             )}
             <button
@@ -962,8 +962,8 @@ export default function StudioCanvas({ initialGraph, disableOnboarding }: Studio
               className={[
                 "relative flex items-center gap-1.5 px-4 py-1.5 text-white text-xs font-semibold rounded-lg transition-colors shadow-sm",
                 dirty && !running
-                  ? "bg-[#4F46E5] hover:bg-[#4338CA]"
-                  : "bg-[#6366F1] hover:bg-[#4F46E5] disabled:opacity-60",
+                  ? "bg-[#0A0A0A] hover:bg-[#0A0A0A]"
+                  : "bg-ink hover:bg-ink/85 disabled:opacity-60",
               ].join(" ")}
             >
               {running ? (
@@ -977,7 +977,7 @@ export default function StudioCanvas({ initialGraph, disableOnboarding }: Studio
 
           <button
             onClick={() => addNode("resize")}
-            className="flex items-center gap-1 px-2.5 py-1.5 border border-[#E5E5E5] dark:border-[#2A2A2A] hover:border-[#6366F1] text-[#525252] dark:text-[#A3A3A3] text-xs rounded-lg transition-colors"
+            className="flex items-center gap-1 px-2.5 py-1.5 border border-hair hover:border-ink text-grey text-xs rounded-lg transition-colors"
             title="Add a node"
           >
             <Plus className="h-3.5 w-3.5" strokeWidth={2} />
@@ -1013,7 +1013,7 @@ export default function StudioCanvas({ initialGraph, disableOnboarding }: Studio
                 className="dark:[--background-dot-color:#2A2A2A]"
               />
               <Controls
-                className="!bg-white dark:!bg-[#1E1E1E] !border-[#E5E5E5] dark:!border-[#2A2A2A] !shadow-sm"
+                className="!bg-white !border-hair !shadow-sm"
                 showInteractive={false}
               />
             </ReactFlow>

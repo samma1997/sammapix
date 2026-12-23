@@ -311,35 +311,35 @@ export default function PhotoEnhanceClient() {
         className={cn(
           "border border-dashed rounded-xl text-center transition-colors",
           files.length === 0 ? "p-10 cursor-pointer" : "p-4 mb-4 cursor-pointer",
-          "border-[#E5E5E5] dark:border-[#333] bg-[#FAFAFA] dark:bg-[#1E1E1E] hover:border-[#A3A3A3] dark:hover:border-[#525252]",
-          isDragActive && "border-[#8B5CF6] bg-[#8B5CF608]"
+          "border-hair bg-paper hover:border-ink",
+          isDragActive && "border-[#0A0A0A] bg-[#0A0A0A08]"
         )}
       >
         <input {...getInputProps()} />
         <div className="flex items-center justify-center gap-3">
           <div
             className={cn(
-              "rounded-lg bg-[#8B5CF615] flex items-center justify-center flex-shrink-0",
+              "rounded-lg bg-[#0A0A0A15] flex items-center justify-center flex-shrink-0",
               files.length === 0 ? "w-10 h-10" : "w-8 h-8"
             )}
           >
             <Upload
               className={cn(
-                "text-[#8B5CF6]",
+                "text-ink",
                 files.length === 0 ? "h-5 w-5" : "h-4 w-4"
               )}
               strokeWidth={1.5}
             />
           </div>
           <div className="text-left">
-            <p className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5]">
+            <p className="text-sm font-medium text-ink">
               {isDragActive
                 ? "Drop images here"
                 : files.length === 0
                 ? "Drop multiple photos or click to upload"
                 : `Add more (${maxFiles - files.length} slots left)`}
             </p>
-            <p className="text-xs text-[#737373] dark:text-[#A3A3A3]">
+            <p className="text-xs text-grey">
               JPG, PNG, WebP. Max 15 MB each. Up to {maxFiles} photos per batch.
               {!isPro && " Sign in & upgrade to Pro for 100 per batch."}
             </p>
@@ -349,10 +349,10 @@ export default function PhotoEnhanceClient() {
 
       {/* ── BATCH HEADER + GLOBAL CONTROLS ──────────────────────────── */}
       {files.length > 0 && (
-        <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-xl p-4 bg-white dark:bg-[#191919] mb-4">
+        <div className="border border-hair rounded-xl p-4 bg-white mb-4">
           <div className="flex items-center justify-between gap-4 flex-wrap mb-3">
             <div className="min-w-0">
-              <p className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5]">
+              <p className="text-sm font-medium text-ink">
                 {stats.total} {stats.total === 1 ? "photo" : "photos"} loaded
                 {stats.done > 0 && (
                   <span className="text-[#16A34A]"> · {stats.done} enhanced</span>
@@ -362,7 +362,7 @@ export default function PhotoEnhanceClient() {
                 )}
               </p>
               {batchRunning && (
-                <p className="text-xs text-[#737373] dark:text-[#A3A3A3] mt-0.5 truncate">
+                <p className="text-xs text-grey mt-0.5 truncate">
                   <Loader2 className="inline h-3 w-3 animate-spin mr-1" strokeWidth={1.5} />
                   {loadingMsg}
                 </p>
@@ -373,7 +373,7 @@ export default function PhotoEnhanceClient() {
               {!batchRunning && stats.idle > 0 && (
                 <button
                   onClick={startBatch}
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium bg-[#8B5CF6] text-white hover:bg-[#7C3AED] transition-colors"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium bg-ink text-white hover:bg-[#0A0A0A] transition-colors"
                 >
                   <Play className="h-4 w-4" strokeWidth={1.5} />
                   {stats.done === 0 ? `Enhance ${stats.idle} photos` : `Continue (${stats.idle} left)`}
@@ -385,7 +385,7 @@ export default function PhotoEnhanceClient() {
                     cancelRef.current = true;
                     setBatchPaused(true);
                   }}
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium border border-[#E5E5E5] dark:border-[#333] text-[#171717] dark:text-[#E5E5E5] hover:bg-[#FAFAFA] dark:hover:bg-[#252525] transition-colors"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium border border-hair text-ink hover:bg-paper transition-colors"
                 >
                   <Pause className="h-4 w-4" strokeWidth={1.5} />
                   Pause
@@ -394,7 +394,7 @@ export default function PhotoEnhanceClient() {
               {stats.done > 0 && (
                 <button
                   onClick={downloadZip}
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium bg-[#171717] text-white dark:bg-[#E5E5E5] dark:text-[#171717] hover:bg-[#404040] dark:hover:bg-white transition-colors"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium bg-ink text-white hover:bg-[#404040] transition-colors"
                 >
                   <Download className="h-4 w-4" strokeWidth={1.5} />
                   Download ZIP ({stats.done})
@@ -403,7 +403,7 @@ export default function PhotoEnhanceClient() {
               {!batchRunning && (
                 <button
                   onClick={clearAll}
-                  className="inline-flex items-center gap-1.5 text-xs text-[#737373] dark:text-[#A3A3A3] hover:text-[#171717] dark:hover:text-[#E5E5E5]"
+                  className="inline-flex items-center gap-1.5 text-xs text-grey hover:text-ink"
                   aria-label="Clear all"
                 >
                   <Trash2 className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -414,9 +414,9 @@ export default function PhotoEnhanceClient() {
           </div>
 
           {/* Global progress bar */}
-          <div className="h-1.5 w-full bg-[#F5F5F5] dark:bg-[#252525] rounded overflow-hidden">
+          <div className="h-1.5 w-full bg-paper rounded overflow-hidden">
             <div
-              className="h-1.5 bg-gradient-to-r from-[#8B5CF6] to-[#EC4899] rounded transition-all"
+              className="h-1.5 bg-gradient-to-r from-[#0A0A0A] to-[#EC4899] rounded transition-all"
               style={{ width: `${stats.pct}%` }}
             />
           </div>
@@ -429,10 +429,10 @@ export default function PhotoEnhanceClient() {
           {files.map((f) => (
             <div
               key={f.id}
-              className="flex items-center gap-3 p-3 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg bg-white dark:bg-[#191919]"
+              className="flex items-center gap-3 p-3 border border-hair rounded-lg bg-white"
             >
               {/* Thumbnail */}
-              <div className="w-12 h-12 rounded bg-[#FAFAFA] dark:bg-[#1E1E1E] flex-shrink-0 overflow-hidden">
+              <div className="w-12 h-12 rounded bg-paper flex-shrink-0 overflow-hidden">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={f.resultUrl || f.previewUrl}
@@ -443,10 +443,10 @@ export default function PhotoEnhanceClient() {
 
               {/* Name + size + status */}
               <div className="min-w-0 flex-1">
-                <p className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5] truncate">
+                <p className="text-sm font-medium text-ink truncate">
                   {f.file.name}
                 </p>
-                <p className="text-xs text-[#737373] dark:text-[#A3A3A3] truncate">
+                <p className="text-xs text-grey truncate">
                   {formatBytes(f.file.size)}
                   {f.stats &&
                     ` → ${formatBytes(f.stats.outputSize)} · ${f.stats.enhancedWidth}×${f.stats.enhancedHeight}px`}
@@ -455,9 +455,9 @@ export default function PhotoEnhanceClient() {
                   )}
                 </p>
                 {f.status === "processing" && (
-                  <div className="h-0.5 w-full bg-[#F5F5F5] dark:bg-[#252525] rounded overflow-hidden mt-1">
+                  <div className="h-0.5 w-full bg-paper rounded overflow-hidden mt-1">
                     <div
-                      className="h-0.5 bg-[#8B5CF6] rounded transition-all"
+                      className="h-0.5 bg-ink rounded transition-all"
                       style={{ width: `${f.progress}%` }}
                     />
                   </div>
@@ -467,19 +467,19 @@ export default function PhotoEnhanceClient() {
               {/* Status indicator */}
               <div className="flex items-center gap-2 flex-shrink-0">
                 {f.status === "idle" && (
-                  <span className="text-xs text-[#A3A3A3] dark:text-[#737373]">
+                  <span className="text-xs text-grey/70">
                     Queued
                   </span>
                 )}
                 {f.status === "processing" && (
-                  <Loader2 className="h-4 w-4 animate-spin text-[#8B5CF6]" strokeWidth={1.5} />
+                  <Loader2 className="h-4 w-4 animate-spin text-ink" strokeWidth={1.5} />
                 )}
                 {f.status === "done" && (
                   <>
                     <CheckCircle2 className="h-4 w-4 text-[#16A34A]" strokeWidth={1.5} />
                     <button
                       onClick={() => downloadOne(f)}
-                      className="text-[#737373] dark:text-[#A3A3A3] hover:text-[#171717] dark:hover:text-[#E5E5E5]"
+                      className="text-grey hover:text-ink"
                       title="Download this photo"
                     >
                       <Download className="h-4 w-4" strokeWidth={1.5} />
@@ -492,7 +492,7 @@ export default function PhotoEnhanceClient() {
                 {!batchRunning && (
                   <button
                     onClick={() => removeFile(f.id)}
-                    className="text-[#A3A3A3] dark:text-[#737373] hover:text-[#DC2626]"
+                    className="text-grey/70 hover:text-[#DC2626]"
                     title="Remove"
                   >
                     <X className="h-4 w-4" strokeWidth={1.5} />
@@ -507,30 +507,30 @@ export default function PhotoEnhanceClient() {
       {/* ── EMPTY STATE HINTS ───────────────────────────────────────── */}
       {files.length === 0 && (
         <div className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <div className="p-4 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg">
-            <ImageIcon className="h-4 w-4 text-[#8B5CF6] mb-2" strokeWidth={1.5} />
-            <p className="text-xs font-medium text-[#171717] dark:text-[#E5E5E5] mb-0.5">
+          <div className="p-4 border border-hair rounded-lg">
+            <ImageIcon className="h-4 w-4 text-ink mb-2" strokeWidth={1.5} />
+            <p className="text-xs font-medium text-ink mb-0.5">
               Drop multiple photos
             </p>
-            <p className="text-[11px] text-[#737373] dark:text-[#A3A3A3] leading-relaxed">
+            <p className="text-[11px] text-grey leading-relaxed">
               Select 5, 10, 20 photos at once. We process them one by one.
             </p>
           </div>
-          <div className="p-4 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg">
+          <div className="p-4 border border-hair rounded-lg">
             <Sparkles className="h-4 w-4 text-[#EC4899] mb-2" strokeWidth={1.5} />
-            <p className="text-xs font-medium text-[#171717] dark:text-[#E5E5E5] mb-0.5">
+            <p className="text-xs font-medium text-ink mb-0.5">
               AI runs in your browser
             </p>
-            <p className="text-[11px] text-[#737373] dark:text-[#A3A3A3] leading-relaxed">
+            <p className="text-[11px] text-grey leading-relaxed">
               Photos never leave your device. ~10s per photo on Chrome.
             </p>
           </div>
-          <div className="p-4 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg">
+          <div className="p-4 border border-hair rounded-lg">
             <Download className="h-4 w-4 text-[#16A34A] mb-2" strokeWidth={1.5} />
-            <p className="text-xs font-medium text-[#171717] dark:text-[#E5E5E5] mb-0.5">
+            <p className="text-xs font-medium text-ink mb-0.5">
               Download as ZIP
             </p>
-            <p className="text-[11px] text-[#737373] dark:text-[#A3A3A3] leading-relaxed">
+            <p className="text-[11px] text-grey leading-relaxed">
               Get the whole batch in a single zip when ready.
             </p>
           </div>

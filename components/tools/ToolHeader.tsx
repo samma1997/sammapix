@@ -6,7 +6,7 @@ interface ToolHeaderProps {
   description: string;
   /** Lucide icon component for this tool */
   icon?: LucideIcon;
-  /** Accent color hex string, e.g. "#6366F1" */
+  /** Accent color hex string, e.g. "#0A0A0A" */
   accentColor?: string;
 }
 
@@ -14,13 +14,13 @@ export default function ToolHeader({
   title,
   description,
   icon: Icon,
-  accentColor = "#6366F1",
+  accentColor = "#0A0A0A",
 }: ToolHeaderProps) {
   return (
     <div className="max-w-3xl mx-auto px-4 sm:px-6 pt-8 pb-4">
       <Link
         href="/tools"
-        className="inline-flex items-center gap-1.5 text-xs text-[#A3A3A3] dark:text-[#737373] hover:text-[#171717] dark:hover:text-[#E5E5E5] transition-colors mb-5"
+        className="inline-flex items-center gap-1.5 text-xs text-grey/70 hover:text-ink transition-colors mb-5"
       >
         <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.5} />
         All tools
@@ -43,12 +43,12 @@ export default function ToolHeader({
             />
           </div>
         )}
-        <h1 className="text-2xl font-semibold text-[#171717] dark:text-[#E5E5E5]">
+        <h1 className="font-display text-2xl font-semibold text-ink">
           {title}
         </h1>
       </div>
 
-      <p className="text-sm text-[#737373] dark:text-[#A3A3A3]">{description}</p>
+      <p className="text-sm text-grey">{description}</p>
     </div>
   );
 }

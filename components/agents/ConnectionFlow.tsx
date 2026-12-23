@@ -57,10 +57,10 @@ export default function ConnectionFlow() {
             )}
 
             <div
-              className="fa-step-card relative z-10 flex w-full items-center gap-3 rounded-xl border border-[#E5E5E5] bg-white p-3 dark:border-[#2A2A2A] dark:bg-[#1E1E1E] sm:w-auto sm:flex-col sm:items-center sm:gap-2 sm:p-4 sm:text-center"
+              className="fa-step-card relative z-10 flex w-full items-center gap-3 rounded-xl border border-hair bg-white p-3 sm:w-auto sm:flex-col sm:items-center sm:gap-2 sm:p-4 sm:text-center"
               style={{ ["--i" as string]: i }}
             >
-              <span className="fa-step-icon flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg bg-[#F5F5F5] text-[#737373] dark:bg-[#161616]">
+              <span className="fa-step-icon flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg bg-paper text-grey">
                 {s.check ? (
                   <svg viewBox="0 0 24 24" className="h-4.5 w-4.5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
                     <path className="fa-check-path" d="M20 6 9 17l-5-5" />
@@ -70,8 +70,8 @@ export default function ConnectionFlow() {
                 )}
               </span>
               <div className="min-w-0 sm:mt-0">
-                <p className="text-xs font-semibold text-[#171717] dark:text-[#E5E5E5]">{s.title}</p>
-                <p className="mt-0.5 text-[11px] leading-snug text-[#737373] dark:text-[#A3A3A3]">{s.sub}</p>
+                <p className="text-xs font-semibold text-ink">{s.title}</p>
+                <p className="mt-0.5 text-[11px] leading-snug text-grey">{s.sub}</p>
               </div>
             </div>
           </div>
@@ -99,7 +99,7 @@ const css = `
 }
 .fa-flow.is-active .fa-step-icon {
   background-color: rgba(99,102,241,0.1);
-  color: #6366F1;
+  color: #0A0A0A;
 }
 
 /* connectors */
@@ -122,7 +122,7 @@ const css = `
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, #6366F1, rgba(99,102,241,0.4));
+  background: linear-gradient(90deg, #0A0A0A, rgba(99,102,241,0.4));
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 520ms cubic-bezier(0.32,0.72,0,1);
@@ -139,7 +139,7 @@ const css = `
   width: 6px;
   margin-top: -3px;
   border-radius: 9999px;
-  background: #6366F1;
+  background: #0A0A0A;
   opacity: 0;
   box-shadow: 0 0 8px rgba(99,102,241,0.7);
 }

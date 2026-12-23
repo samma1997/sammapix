@@ -97,16 +97,16 @@ export default function WebpHeroDemo() {
               className={cn(
                 "inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium rounded-md border transition-all duration-300",
                 active
-                  ? "border-[#6366F1] bg-[#6366F1]/[0.08] text-[#6366F1] shadow-sm"
-                  : "border-[#E5E5E5] dark:border-[#333] bg-white dark:bg-[#252525] text-[#525252] dark:text-[#A3A3A3] hover:bg-[#F5F5F5] dark:hover:bg-[#2A2A2A]"
+                  ? "border-ink bg-lime/50 text-ink shadow-sm"
+                  : "border-hair bg-white text-grey hover:bg-paper"
               )}
             >
               <span
                 className={cn(
                   "h-4 min-w-[2rem] px-1 rounded text-[10px] font-bold flex items-center justify-center",
                   active
-                    ? "bg-[#6366F1] text-white"
-                    : "bg-[#F5F5F5] dark:bg-[#1E1E1E] text-[#525252] dark:text-[#A3A3A3]"
+                    ? "bg-ink text-white"
+                    : "bg-paper text-grey"
                 )}
               >
                 {s.badge}

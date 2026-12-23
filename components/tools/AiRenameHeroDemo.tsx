@@ -124,23 +124,23 @@ export default function AiRenameHeroDemo() {
   }
 
   return (
-    <div className="rounded-md border border-[#E5E5E5] dark:border-[#2A2A2A] bg-white dark:bg-[#1E1E1E] shadow-sm overflow-hidden">
+    <div className="rounded-md border border-hair bg-white shadow-sm overflow-hidden">
       {/* Header bar */}
-      <div className="flex items-center justify-between gap-2 px-4 py-2.5 border-b border-[#E5E5E5] dark:border-[#2A2A2A] bg-[#FAFAFA] dark:bg-[#252525]">
+      <div className="flex items-center justify-between gap-2 px-4 py-2.5 border-b border-hair bg-paper">
         <div className="flex items-center gap-1.5">
           <span className="h-2.5 w-2.5 rounded-full bg-[#FF5F57]" />
           <span className="h-2.5 w-2.5 rounded-full bg-[#FEBC2E]" />
           <span className="h-2.5 w-2.5 rounded-full bg-[#28C840]" />
         </div>
-        <span className="text-[11px] text-[#A3A3A3] font-mono">4 photos · ai-rename</span>
-        <span className="inline-flex items-center gap-1 text-[10px] text-[#6366F1] font-medium">
+        <span className="text-[11px] text-grey/70 font-mono">4 photos · ai-rename</span>
+        <span className="inline-flex items-center gap-1 text-[10px] text-ink font-medium">
           <Sparkles className="h-3 w-3" strokeWidth={2} />
           Gemini 2.5
         </span>
       </div>
 
       {/* File rows */}
-      <ul role="list" className="divide-y divide-[#F5F5F5] dark:divide-[#2A2A2A]">
+      <ul role="list" className="divide-y divide-hair">
         {FILES.map((file, i) => {
           const row = rows[i];
           const isActive = activeIdx === i;
@@ -148,7 +148,7 @@ export default function AiRenameHeroDemo() {
           return (
             <li key={file.thumb} className="flex items-center gap-3 px-3 py-2.5">
               {/* Thumbnail */}
-              <div className="relative h-10 w-10 shrink-0 rounded overflow-hidden border border-[#E5E5E5] dark:border-[#2A2A2A] bg-[#FAFAFA]">
+              <div className="relative h-10 w-10 shrink-0 rounded overflow-hidden border border-hair bg-paper">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={file.thumb}
@@ -156,7 +156,7 @@ export default function AiRenameHeroDemo() {
                   className="h-full w-full object-cover"
                 />
                 {isActive && (
-                  <div className="absolute inset-0 bg-[#6366F1]/20 flex items-center justify-center">
+                  <div className="absolute inset-0 bg-lime/50 flex items-center justify-center">
                     <Sparkles className="h-4 w-4 text-white animate-pulse" strokeWidth={2.5} />
                   </div>
                 )}
@@ -169,14 +169,14 @@ export default function AiRenameHeroDemo() {
                     isDone
                       ? "text-[#16A34A]"
                       : isActive
-                        ? "text-[#6366F1]"
-                        : "text-[#737373] dark:text-[#A3A3A3]"
+                        ? "text-ink"
+                        : "text-grey"
                   }`}
                   aria-live={isActive ? "polite" : undefined}
                 >
                   {row.text}
                   {isActive && row.status === "renaming" && (
-                    <span className="inline-block w-[1ch] -mb-px align-text-bottom border-r-2 border-[#6366F1] animate-pulse ml-0.5" />
+                    <span className="inline-block w-[1ch] -mb-px align-text-bottom border-r-2 border-ink animate-pulse ml-0.5" />
                   )}
                 </p>
               </div>

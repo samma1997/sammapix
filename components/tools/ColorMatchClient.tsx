@@ -136,14 +136,14 @@ function BeforeAfter({ before, after }: { before: string; after: string }) {
       <span className="absolute top-2 left-2 px-1.5 py-0.5 rounded bg-black/55 text-white text-[10px] font-medium">
         Before
       </span>
-      <span className="absolute top-2 right-2 px-1.5 py-0.5 rounded bg-[#6366F1] text-white text-[10px] font-medium">
+      <span className="absolute top-2 right-2 px-1.5 py-0.5 rounded bg-ink text-white text-[10px] font-medium">
         After
       </span>
       {/* divider + handle */}
       <div className="absolute inset-y-0 w-0.5 bg-white/90 pointer-events-none" style={{ left: `${pos}%` }}>
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-7 w-7 rounded-full bg-white shadow flex items-center justify-center">
-          <ChevronDown className="h-3.5 w-3.5 text-[#6366F1] -rotate-90" strokeWidth={2.5} />
-          <ChevronDown className="h-3.5 w-3.5 text-[#6366F1] rotate-90 -ml-1" strokeWidth={2.5} />
+          <ChevronDown className="h-3.5 w-3.5 text-ink -rotate-90" strokeWidth={2.5} />
+          <ChevronDown className="h-3.5 w-3.5 text-ink rotate-90 -ml-1" strokeWidth={2.5} />
         </div>
       </div>
     </div>
@@ -652,12 +652,12 @@ export default function ColorMatchClient() {
       <div className="space-y-4">
 
       {/* ══ STEP 1 — Add your photos ══════════════════════════════ */}
-      <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-xl p-4 bg-white dark:bg-[#191919]">
+      <div className="border border-hair rounded-xl p-4 bg-white">
         <div className="flex items-center gap-2.5 mb-3">
-          <span className="flex-shrink-0 w-6 h-6 rounded-full bg-[#6366F1] text-white text-xs font-semibold flex items-center justify-center">1</span>
+          <span className="flex-shrink-0 w-6 h-6 rounded-full bg-ink text-white text-xs font-semibold flex items-center justify-center">1</span>
           <div>
-            <p className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5]">Add your photos</p>
-            <p className="text-[11px] text-[#737373] dark:text-[#A3A3A3]">
+            <p className="text-sm font-semibold text-ink">Add your photos</p>
+            <p className="text-[11px] text-grey">
               {files.length === 0 ? `Up to ${maxFiles} at once · JPG, PNG, WebP` : `${files.length}/${maxFiles} loaded`}
             </p>
           </div>
@@ -667,15 +667,15 @@ export default function ColorMatchClient() {
           {...batchDz.getRootProps()}
           className={cn(
             "border border-dashed rounded-lg text-center transition-colors flex items-center justify-center cursor-pointer",
-            "border-[#E5E5E5] dark:border-[#333] bg-[#FAFAFA] dark:bg-[#1E1E1E] hover:border-[#6366F1] hover:bg-[#EEF2FF] dark:hover:bg-[#312E81]",
-            batchDz.isDragActive && "border-[#6366F1] bg-[#EEF2FF] dark:bg-[#312E81]",
+            "border-hair bg-paper hover:border-ink hover:bg-[#F6F6F1]",
+            batchDz.isDragActive && "border-ink bg-[#F6F6F1]",
             files.length === 0 ? "min-h-[150px]" : "min-h-[64px]"
           )}
         >
           <input {...batchDz.getInputProps()} />
           <div className="flex flex-col items-center gap-1.5 py-4">
-            <Upload className="h-5 w-5 text-[#6366F1]" strokeWidth={1.5} />
-            <p className="text-xs font-medium text-[#171717] dark:text-[#E5E5E5]">
+            <Upload className="h-5 w-5 text-ink" strokeWidth={1.5} />
+            <p className="text-xs font-medium text-ink">
               {files.length === 0 ? "Drop photos here or click to choose" : `Add more (${maxFiles - files.length} slots left)`}
             </p>
           </div>
@@ -684,7 +684,7 @@ export default function ColorMatchClient() {
         {files.length > 0 && (
           <div className="mt-3 flex items-center gap-2 flex-wrap">
             {files.slice(0, 10).map((f) => (
-              <div key={f.id} className="relative w-12 h-12 rounded-md overflow-hidden border border-[#E5E5E5] dark:border-[#2A2A2A]">
+              <div key={f.id} className="relative w-12 h-12 rounded-md overflow-hidden border border-hair">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={f.previewUrl} alt="" className="w-full h-full object-cover" />
                 {!running && (
@@ -699,12 +699,12 @@ export default function ColorMatchClient() {
               </div>
             ))}
             {files.length > 10 && (
-              <span className="text-xs text-[#737373] dark:text-[#A3A3A3]">+{files.length - 10} more</span>
+              <span className="text-xs text-grey">+{files.length - 10} more</span>
             )}
             {!running && (
               <button
                 onClick={clearAll}
-                className="ml-auto inline-flex items-center gap-1 text-[11px] text-[#737373] dark:text-[#A3A3A3] hover:text-[#DC2626]"
+                className="ml-auto inline-flex items-center gap-1 text-[11px] text-grey hover:text-[#DC2626]"
               >
                 <Trash2 className="h-3 w-3" strokeWidth={1.8} />
                 Clear all
@@ -716,14 +716,14 @@ export default function ColorMatchClient() {
 
       {/* ══ STEP 2 — Pick a look ══════════════════════════════════ */}
       <div className={cn(
-        "border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-xl p-4 bg-white dark:bg-[#191919] transition-opacity",
+        "border border-hair rounded-xl p-4 bg-white transition-opacity",
         files.length === 0 && "opacity-70"
       )}>
         <div className="flex items-center gap-2.5 mb-3">
-          <span className="flex-shrink-0 w-6 h-6 rounded-full bg-[#6366F1] text-white text-xs font-semibold flex items-center justify-center">2</span>
+          <span className="flex-shrink-0 w-6 h-6 rounded-full bg-ink text-white text-xs font-semibold flex items-center justify-center">2</span>
           <div>
-            <p className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5]">Pick a look</p>
-            <p className="text-[11px] text-[#737373] dark:text-[#A3A3A3]">
+            <p className="text-sm font-semibold text-ink">Pick a look</p>
+            <p className="text-[11px] text-grey">
               {baseThumb ? "Previewed on your photo · tap one" : "14 cinematic looks · tap one"}
             </p>
           </div>
@@ -732,12 +732,12 @@ export default function ColorMatchClient() {
         {/* Your saved looks */}
         {savedLooks.length > 0 && (
           <div className="mb-3">
-            <p className="text-[10px] font-medium text-[#737373] dark:text-[#A3A3A3] mb-1.5 uppercase tracking-wide">Your saved looks</p>
+            <p className="text-[10px] font-medium text-grey mb-1.5 uppercase tracking-wide">Your saved looks</p>
             <div className="flex flex-wrap gap-1.5">
               {savedLooks.map((l) => (
                 <span
                   key={l.id}
-                  className="inline-flex items-center gap-1 pl-2.5 pr-1 py-1 rounded-full border border-[#C7D2FE] dark:border-[#3730A3] bg-[#EEF2FF] dark:bg-[#312E81] text-[11px] text-[#4338CA] dark:text-[#A5B4FC]"
+                  className="inline-flex items-center gap-1 pl-2.5 pr-1 py-1 rounded-full border border-[#E5E5E0] bg-[#F6F6F1] text-[11px] text-ink"
                 >
                   <button type="button" onClick={() => applySavedLook(l)} className="font-medium hover:underline max-w-[140px] truncate" title={`Apply "${l.name}"`}>
                     {l.name}
@@ -752,13 +752,13 @@ export default function ColorMatchClient() {
         )}
 
         {/* Presets vs. custom toggle */}
-        <div className="flex p-0.5 rounded-md bg-[#F5F5F5] dark:bg-[#252525] mb-3 max-w-[280px]">
+        <div className="flex p-0.5 rounded-md bg-paper mb-3 max-w-[280px]">
           <button
             type="button"
             onClick={() => setCustomMode(false)}
             className={cn(
               "flex-1 px-2 py-1.5 text-[11px] font-medium rounded transition-colors",
-              !customMode ? "bg-white dark:bg-[#191919] text-[#171717] dark:text-[#E5E5E5] shadow-sm" : "text-[#737373] dark:text-[#A3A3A3]"
+              !customMode ? "bg-white text-ink shadow-sm" : "text-grey"
             )}
           >
             Presets
@@ -768,7 +768,7 @@ export default function ColorMatchClient() {
             onClick={() => setCustomMode(true)}
             className={cn(
               "flex-1 px-2 py-1.5 text-[11px] font-medium rounded transition-colors",
-              customMode ? "bg-white dark:bg-[#191919] text-[#171717] dark:text-[#E5E5E5] shadow-sm" : "text-[#737373] dark:text-[#A3A3A3]"
+              customMode ? "bg-white text-ink shadow-sm" : "text-grey"
             )}
           >
             Create your own
@@ -791,21 +791,21 @@ export default function ColorMatchClient() {
                   className={cn(
                     "relative aspect-square rounded-lg overflow-hidden border transition-all",
                     active
-                      ? "border-[#6366F1] ring-2 ring-[#6366F1]/40"
-                      : "border-[#E5E5E5] dark:border-[#2A2A2A] hover:border-[#6366F1]"
+                      ? "border-ink ring-2 ring-ink"
+                      : "border-hair hover:border-ink"
                   )}
                 >
                   {thumb ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={thumb} alt={look.name} className="w-full h-full object-cover" />
                   ) : (
-                    <div className="w-full h-full bg-[#F5F5F5] dark:bg-[#252525] animate-pulse" />
+                    <div className="w-full h-full bg-paper animate-pulse" />
                   )}
                   <span className="absolute inset-x-0 bottom-0 px-1.5 py-1 text-[9px] font-medium text-white leading-tight bg-gradient-to-t from-black/75 to-transparent truncate text-left">
                     {look.name}
                   </span>
                   {active && (
-                    <span className="absolute top-1 right-1 bg-[#6366F1] text-white rounded-full p-0.5">
+                    <span className="absolute top-1 right-1 bg-ink text-white rounded-full p-0.5">
                       <CheckCircle2 className="h-3 w-3" strokeWidth={2.5} />
                     </span>
                   )}
@@ -820,23 +820,23 @@ export default function ColorMatchClient() {
                 className={cn(
                   "text-left px-2.5 py-2 rounded-lg border transition-colors",
                   active
-                    ? "border-[#6366F1] bg-[#EEF2FF] dark:bg-[#312E81]"
-                    : "border-[#E5E5E5] dark:border-[#2A2A2A] bg-[#FAFAFA] dark:bg-[#1E1E1E] hover:border-[#6366F1]"
+                    ? "border-ink bg-[#F6F6F1]"
+                    : "border-hair bg-paper hover:border-ink"
                 )}
               >
                 <p className={cn(
                   "text-[11px] font-medium truncate",
-                  active ? "text-[#4338CA] dark:text-[#A5B4FC]" : "text-[#171717] dark:text-[#E5E5E5]"
+                  active ? "text-ink" : "text-ink"
                 )}>
                   {look.name}
                 </p>
-                <p className="text-[10px] text-[#A3A3A3] dark:text-[#737373]">{look.category}</p>
+                <p className="text-[10px] text-grey/70">{look.category}</p>
               </button>
             );
           })}
         </div>
         {!baseThumb && (
-          <p className="text-[11px] text-[#737373] dark:text-[#A3A3A3] mt-2.5">
+          <p className="text-[11px] text-grey mt-2.5">
             Add a photo in step 1 to preview each look live on your own image.
           </p>
         )}
@@ -846,7 +846,7 @@ export default function ColorMatchClient() {
         {/* Custom look designer */}
         {customMode && (
           <div className="space-y-3">
-            <p className="text-[11px] text-[#737373] dark:text-[#A3A3A3]">
+            <p className="text-[11px] text-grey">
               {baseThumb ? "Drag the sliders — your photo updates live in step 3." : "Add a photo in step 1 to see your look live."}
             </p>
             {([
@@ -859,8 +859,8 @@ export default function ColorMatchClient() {
             ] as const).map((s) => (
               <div key={s.key}>
                 <div className="flex items-center justify-between text-[11px] mb-0.5">
-                  <span className="font-medium text-[#171717] dark:text-[#E5E5E5]">{s.label}</span>
-                  <span className="text-[10px] text-[#A3A3A3] dark:text-[#737373]">{s.left} · {s.right}</span>
+                  <span className="font-medium text-ink">{s.label}</span>
+                  <span className="text-[10px] text-grey/70">{s.left} · {s.right}</span>
                 </div>
                 <input
                   type="range"
@@ -868,7 +868,7 @@ export default function ColorMatchClient() {
                   max={s.max}
                   value={customUI[s.key]}
                   onChange={(e) => setCustomUI((prev) => ({ ...prev, [s.key]: Number(e.target.value) }))}
-                  className="w-full accent-[#6366F1]"
+                  className="w-full accent-[#0A0A0A]"
                 />
               </div>
             ))}
@@ -878,7 +878,7 @@ export default function ColorMatchClient() {
                   <button
                     type="button"
                     onClick={() => { setNameDraft(""); setNamingOpen(true); }}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-medium bg-[#EEF2FF] dark:bg-[#312E81] text-[#4338CA] dark:text-[#A5B4FC] hover:bg-[#E0E7FF] dark:hover:bg-[#3730A3] transition-colors"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-medium bg-[#F6F6F1] text-ink hover:bg-[#F6F6F1] transition-colors"
                   >
                     <CheckCircle2 className="h-3.5 w-3.5" strokeWidth={2} />
                     Save this look
@@ -886,7 +886,7 @@ export default function ColorMatchClient() {
                   <button
                     type="button"
                     onClick={() => setCustomUI({ warmth: 0, contrast: 12, saturation: 6, fade: 0, shadowTone: -20, highlightTone: 20 })}
-                    className="text-[11px] text-[#737373] dark:text-[#A3A3A3] hover:text-[#171717] dark:hover:text-[#E5E5E5] underline"
+                    className="text-[11px] text-grey hover:text-ink underline"
                   >
                     Reset
                   </button>
@@ -901,10 +901,10 @@ export default function ColorMatchClient() {
                     onKeyDown={(e) => { if (e.key === "Enter") saveCurrentLook(nameDraft); if (e.key === "Escape") setNamingOpen(false); }}
                     placeholder="Name your look (e.g. My Wedding)"
                     maxLength={40}
-                    className="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg text-[11px] border border-[#E5E5E5] dark:border-[#2A2A2A] bg-white dark:bg-[#1E1E1E] text-[#171717] dark:text-[#E5E5E5] outline-none focus:border-[#6366F1]"
+                    className="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg text-[11px] border border-hair bg-white text-ink outline-none focus:border-ink"
                   />
-                  <button type="button" onClick={() => saveCurrentLook(nameDraft)} className="px-3 py-1.5 rounded-lg text-[11px] font-medium bg-[#6366F1] text-white hover:bg-[#4F46E5]">Save</button>
-                  <button type="button" onClick={() => setNamingOpen(false)} className="px-2 py-1.5 text-[11px] text-[#737373] dark:text-[#A3A3A3]">Cancel</button>
+                  <button type="button" onClick={() => saveCurrentLook(nameDraft)} className="px-3 py-1.5 rounded-lg text-[11px] font-medium bg-ink text-white hover:bg-ink/85">Save</button>
+                  <button type="button" onClick={() => setNamingOpen(false)} className="px-2 py-1.5 text-[11px] text-grey">Cancel</button>
                 </div>
               )}
             </div>
@@ -912,11 +912,11 @@ export default function ColorMatchClient() {
         )}
 
         {/* Advanced sources: reference photo / .cube */}
-        <div className="mt-3 pt-3 border-t border-[#F0F0F0] dark:border-[#242424]">
+        <div className="mt-3 pt-3 border-t border-[#F0F0F0]">
           <button
             type="button"
             onClick={() => setShowAdvanced((v) => !v)}
-            className="inline-flex items-center gap-1 text-[11px] text-[#737373] dark:text-[#A3A3A3] hover:text-[#171717] dark:hover:text-[#E5E5E5]"
+            className="inline-flex items-center gap-1 text-[11px] text-grey hover:text-ink"
           >
             <ChevronDown className={cn("h-3 w-3 transition-transform", showAdvanced ? "rotate-180" : "")} strokeWidth={2} />
             Advanced: use a reference photo or import a .cube
@@ -925,27 +925,27 @@ export default function ColorMatchClient() {
             <div className="mt-3 space-y-3">
               {/* Reference photo */}
               <div>
-                <p className="text-[11px] font-medium text-[#525252] dark:text-[#A3A3A3] mb-1">Match colors from a reference photo</p>
+                <p className="text-[11px] font-medium text-grey mb-1">Match colors from a reference photo</p>
                 {!refFile ? (
                   <div
                     {...refDz.getRootProps()}
                     className={cn(
                       "border border-dashed rounded-lg p-3 text-center cursor-pointer transition-colors",
-                      "border-[#E5E5E5] dark:border-[#333] bg-[#FAFAFA] dark:bg-[#1E1E1E] hover:border-[#6366F1] hover:bg-[#EEF2FF] dark:hover:bg-[#312E81]",
-                      refDz.isDragActive && "border-[#6366F1] bg-[#EEF2FF] dark:bg-[#312E81]"
+                      "border-hair bg-paper hover:border-ink hover:bg-[#F6F6F1]",
+                      refDz.isDragActive && "border-ink bg-[#F6F6F1]"
                     )}
                   >
                     <input {...refDz.getInputProps()} />
-                    <p className="text-[11px] text-[#737373] dark:text-[#A3A3A3]">Drop a photo whose colors you want to copy</p>
+                    <p className="text-[11px] text-grey">Drop a photo whose colors you want to copy</p>
                   </div>
                 ) : (
-                  <div className="flex items-center gap-2 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg p-2 bg-[#FAFAFA] dark:bg-[#1E1E1E]">
+                  <div className="flex items-center gap-2 border border-hair rounded-lg p-2 bg-paper">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={refPreviewUrl} alt="Reference" className="w-10 h-10 object-cover rounded" />
                     <div className="min-w-0 flex-1">
-                      <p className="text-[11px] text-[#171717] dark:text-[#E5E5E5] truncate">{refFile.name}</p>
+                      <p className="text-[11px] text-ink truncate">{refFile.name}</p>
                       {refLoading ? (
-                        <p className="text-[10px] text-[#4338CA] dark:text-[#A5B4FC] inline-flex items-center gap-1">
+                        <p className="text-[10px] text-ink inline-flex items-center gap-1">
                           <Loader2 className="h-2.5 w-2.5 animate-spin" strokeWidth={2} /> Building LUT ({refProgress}%)
                         </p>
                       ) : lut ? (
@@ -962,7 +962,7 @@ export default function ColorMatchClient() {
                         setLut(null);
                         setRefProgress(0);
                       }}
-                      className="text-[#A3A3A3] hover:text-[#DC2626]"
+                      className="text-grey/70 hover:text-[#DC2626]"
                       title="Remove"
                     >
                       <X className="h-3.5 w-3.5" strokeWidth={2} />
@@ -972,30 +972,30 @@ export default function ColorMatchClient() {
               </div>
               {/* .cube import */}
               <div>
-                <p className="text-[11px] font-medium text-[#525252] dark:text-[#A3A3A3] mb-1">Import a .cube LUT</p>
+                <p className="text-[11px] font-medium text-grey mb-1">Import a .cube LUT</p>
                 {!cubeFile ? (
                   <div
                     {...cubeDz.getRootProps()}
                     className={cn(
                       "border border-dashed rounded-lg p-3 text-center cursor-pointer transition-colors",
-                      "border-[#E5E5E5] dark:border-[#333] bg-[#FAFAFA] dark:bg-[#1E1E1E] hover:border-[#6366F1] hover:bg-[#EEF2FF] dark:hover:bg-[#312E81]",
-                      cubeDz.isDragActive && "border-[#6366F1] bg-[#EEF2FF] dark:bg-[#312E81]"
+                      "border-hair bg-paper hover:border-ink hover:bg-[#F6F6F1]",
+                      cubeDz.isDragActive && "border-ink bg-[#F6F6F1]"
                     )}
                   >
                     <input {...cubeDz.getInputProps()} />
-                    <p className="text-[11px] text-[#737373] dark:text-[#A3A3A3]">Drop a .cube from Lightroom / Premiere / VSCO</p>
+                    <p className="text-[11px] text-grey">Drop a .cube from Lightroom / Premiere / VSCO</p>
                   </div>
                 ) : (
-                  <div className="flex items-center gap-2 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg p-2 bg-[#FAFAFA] dark:bg-[#1E1E1E]">
-                    <FileText className="h-4 w-4 text-[#6366F1] flex-shrink-0" strokeWidth={1.5} />
+                  <div className="flex items-center gap-2 border border-hair rounded-lg p-2 bg-paper">
+                    <FileText className="h-4 w-4 text-ink flex-shrink-0" strokeWidth={1.5} />
                     <div className="min-w-0 flex-1">
-                      <p className="text-[11px] text-[#171717] dark:text-[#E5E5E5] truncate">{cubeFile.name}</p>
+                      <p className="text-[11px] text-ink truncate">{cubeFile.name}</p>
                       {lut && !refLoading && <p className="text-[10px] text-[#16A34A]">Loaded</p>}
                       {refError && <p className="text-[10px] text-[#DC2626]">{refError}</p>}
                     </div>
                     <button
                       onClick={() => { setCubeFile(null); setLut(null); setRefError(""); }}
-                      className="text-[#A3A3A3] hover:text-[#DC2626]"
+                      className="text-grey/70 hover:text-[#DC2626]"
                       title="Remove"
                     >
                       <X className="h-3.5 w-3.5" strokeWidth={2} />
@@ -1013,9 +1013,9 @@ export default function ColorMatchClient() {
 
       {/* Placeholder until there's something to preview */}
       {!(lut && files.length > 0) && (
-        <div className="border border-dashed border-[#E5E5E5] dark:border-[#2A2A2A] rounded-xl p-8 bg-[#FAFAFA] dark:bg-[#1E1E1E] text-center">
-          <p className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5] mb-1">Your result appears here</p>
-          <p className="text-[11px] text-[#737373] dark:text-[#A3A3A3]">
+        <div className="border border-dashed border-hair rounded-xl p-8 bg-paper text-center">
+          <p className="text-sm font-medium text-ink mb-1">Your result appears here</p>
+          <p className="text-[11px] text-grey">
             {files.length === 0 ? "Add a photo in step 1" : "Pick a look in step 2"} to see the before / after.
           </p>
         </div>
@@ -1023,12 +1023,12 @@ export default function ColorMatchClient() {
 
       {/* ══ STEP 3 — Preview & download ═══════════════════════════ */}
       {lut && files.length > 0 && (
-        <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-xl p-4 bg-white dark:bg-[#191919]">
+        <div className="border border-hair rounded-xl p-4 bg-white">
           <div className="flex items-center gap-2.5 mb-3">
-            <span className="flex-shrink-0 w-6 h-6 rounded-full bg-[#6366F1] text-white text-xs font-semibold flex items-center justify-center">3</span>
+            <span className="flex-shrink-0 w-6 h-6 rounded-full bg-ink text-white text-xs font-semibold flex items-center justify-center">3</span>
             <div>
-              <p className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5]">Preview &amp; download</p>
-              <p className="text-[11px] text-[#737373] dark:text-[#A3A3A3]">Drag the slider to compare · then download</p>
+              <p className="text-sm font-semibold text-ink">Preview &amp; download</p>
+              <p className="text-[11px] text-grey">Drag the slider to compare · then download</p>
             </div>
           </div>
 
@@ -1036,14 +1036,14 @@ export default function ColorMatchClient() {
           {heroAfter && files[0] ? (
             <BeforeAfter before={files[0].previewUrl} after={heroAfter} />
           ) : (
-            <div className="w-full aspect-video rounded-lg bg-[#FAFAFA] dark:bg-[#1E1E1E] flex items-center justify-center">
-              <Loader2 className="h-5 w-5 animate-spin text-[#6366F1]" strokeWidth={1.5} />
+            <div className="w-full aspect-video rounded-lg bg-paper flex items-center justify-center">
+              <Loader2 className="h-5 w-5 animate-spin text-ink" strokeWidth={1.5} />
             </div>
           )}
 
           {/* Intensity */}
           <div className="mt-3">
-            <div className="flex items-center justify-between text-[11px] text-[#737373] dark:text-[#A3A3A3] mb-1">
+            <div className="flex items-center justify-between text-[11px] text-grey mb-1">
               <span>Intensity</span>
               <span className="font-mono">{intensity}%</span>
             </div>
@@ -1053,7 +1053,7 @@ export default function ColorMatchClient() {
               max={100}
               value={intensity}
               onChange={(e) => setIntensity(Number(e.target.value))}
-              className="w-full accent-[#6366F1]"
+              className="w-full accent-[#0A0A0A]"
             />
           </div>
 
@@ -1062,14 +1062,14 @@ export default function ColorMatchClient() {
             {canRun && (
               <button
                 onClick={runBatch}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold bg-[#6366F1] text-white hover:bg-[#4F46E5] transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold bg-ink text-white hover:bg-ink/85 transition-colors"
               >
                 <Play className="h-4 w-4" strokeWidth={1.5} />
                 Apply to all {stats.total} {stats.total === 1 ? "photo" : "photos"}
               </button>
             )}
             {running && (
-              <span className="inline-flex items-center gap-2 px-3 py-2.5 text-sm text-[#737373] dark:text-[#A3A3A3]">
+              <span className="inline-flex items-center gap-2 px-3 py-2.5 text-sm text-grey">
                 <Loader2 className="h-4 w-4 animate-spin" strokeWidth={1.5} />
                 Applying… {stats.pct}%
               </span>
@@ -1077,7 +1077,7 @@ export default function ColorMatchClient() {
             {stats.done > 0 && (
               <button
                 onClick={stats.done === 1 ? () => { const f = files.find((x) => x.status === "done"); if (f) downloadOne(f); } : downloadZip}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold bg-[#171717] text-white dark:bg-[#E5E5E5] dark:text-[#171717] hover:bg-[#404040] dark:hover:bg-white transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold bg-ink text-white hover:bg-[#404040] transition-colors"
               >
                 <Download className="h-4 w-4" strokeWidth={1.5} />
                 {stats.done === 1 ? "Download photo" : `Download all (${stats.done}) as ZIP`}
@@ -1085,7 +1085,7 @@ export default function ColorMatchClient() {
             )}
             <button
               onClick={handleDownloadCube}
-              className="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-lg text-sm font-medium border border-[#E5E5E5] dark:border-[#2A2A2A] text-[#4338CA] dark:text-[#A5B4FC] hover:bg-[#EEF2FF] dark:hover:bg-[#312E81] transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-lg text-sm font-medium border border-hair text-ink hover:bg-[#F6F6F1] transition-colors"
               title="Download this look as a standard .cube for Lightroom / Premiere / DaVinci"
             >
               <FileText className="h-4 w-4" strokeWidth={1.5} />
@@ -1101,7 +1101,7 @@ export default function ColorMatchClient() {
           {stats.done > 0 && (
             <div className="mt-4 grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-2">
               {files.map((f) => (
-                <div key={f.id} className="relative rounded-md overflow-hidden border border-[#E5E5E5] dark:border-[#2A2A2A] bg-[#FAFAFA] dark:bg-[#1E1E1E]">
+                <div key={f.id} className="relative rounded-md overflow-hidden border border-hair bg-paper">
                   <div className="relative aspect-square">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={f.resultUrl || f.previewUrl} alt="" className="w-full h-full object-cover" />

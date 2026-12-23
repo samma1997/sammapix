@@ -14,7 +14,7 @@ const ToolStage = dynamic(() => import("@/components/tool-ui/ToolStage"));
 const AiLabelVideoClient = dynamic(() => import("@/components/tools/AiLabelVideoClient"));
 
 const TOOL_URL = `${APP_URL}/tools/ai-label-video`;
-const ACCENT = "#6366F1";
+const ACCENT = "#0A0A0A";
 
 export const metadata: Metadata = {
   title: "Made with AI Label for Video — Free, No Upload",
@@ -104,7 +104,7 @@ export default function AiLabelVideoPage() {
 
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
         <div className="max-w-[760px]">
-          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
+          <h2 className="font-display m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Why label AI-generated video
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -113,7 +113,7 @@ export default function AiLabelVideoPage() {
                 <div className="h-9 w-9 border border-hair bg-paper flex items-center justify-center mb-4">
                   {f.icon}
                 </div>
-                <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">{f.title}</h3>
+                <h3 className="font-display m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">{f.title}</h3>
                 <p className="text-[15px] md:text-base text-grey leading-[1.65]">{f.description}</p>
               </div>
             ))}

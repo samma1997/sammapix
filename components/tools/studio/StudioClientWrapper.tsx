@@ -9,7 +9,7 @@ const StudioCanvas = dynamic(() => import("./StudioCanvas"), {
   ssr: false,
   loading: () => (
     <div className="flex h-full items-center justify-center">
-      <Loader2 className="h-6 w-6 animate-spin text-[#6366F1]" strokeWidth={1.5} />
+      <Loader2 className="h-6 w-6 animate-spin text-ink" strokeWidth={1.5} />
     </div>
   ),
 });

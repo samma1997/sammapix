@@ -269,18 +269,18 @@ export default function AltTextClient() {
 
       {/* Auth gate */}
       {!isLoggedIn && (
-        <div className="border border-[#C7D2FE] bg-[#EEF2FF]/40 rounded-md p-4 flex items-start gap-3">
-          <Sparkles className="h-4 w-4 text-[#6366F1] mt-0.5 shrink-0" strokeWidth={1.5} />
+        <div className="border border-[#E5E5E0] bg-[#F6F6F1]/40 rounded-md p-4 flex items-start gap-3">
+          <Sparkles className="h-4 w-4 text-ink mt-0.5 shrink-0" strokeWidth={1.5} />
           <div className="flex-1 min-w-0">
-            <p className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5] mb-1">
+            <p className="text-sm font-medium text-ink mb-1">
               Sign in to use AI Alt Text Generator
             </p>
-            <p className="text-xs text-[#737373] mb-3">
+            <p className="text-xs text-grey mb-3">
               Free accounts get {AI_OPS_FREE_PER_DAY} AI credits per day. No credit card required.
             </p>
             <button
               onClick={() => signIn()}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-[#171717] text-white rounded-md hover:bg-[#262626] transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-ink text-white rounded-md hover:bg-ink/85 transition-colors"
             >
               Sign in- it&apos;s free
             </button>
@@ -290,8 +290,8 @@ export default function AltTextClient() {
 
       {/* Rate limit indicator */}
       {isLoggedIn && remaining !== null && (
-        <div className="flex items-center gap-2 text-xs text-[#737373]">
-          <span className="inline-flex items-center gap-1 px-2 py-1 bg-[#F5F5F5] dark:bg-[#252525] border border-[#E5E5E5] dark:border-[#2A2A2A] rounded text-[#525252] dark:text-[#A3A3A3]">
+        <div className="flex items-center gap-2 text-xs text-grey">
+          <span className="inline-flex items-center gap-1 px-2 py-1 bg-paper border border-hair rounded text-grey">
             <Sparkles className="h-3 w-3" strokeWidth={1.5} />
             {remaining} remaining today
           </span>
@@ -306,8 +306,8 @@ export default function AltTextClient() {
         onClick={() => fileInputRef.current?.click()}
         className={`border rounded-lg p-8 text-center cursor-pointer transition-all ${
           isDragging
-            ? "border-[#6366F1] bg-[#EEF2FF]/20"
-            : "border-dashed border-[#D4D4D4] dark:border-[#3A3A3A] bg-[#FAFAFA] dark:bg-[#1E1E1E] hover:bg-[#F5F5F5] dark:hover:bg-[#252525] hover:border-[#A3A3A3]"
+            ? "border-ink bg-[#F6F6F1]/20"
+            : "border-dashed border-[#D4D4D4] bg-paper hover:bg-paper hover:border-ink"
         }`}
         role="button"
         tabIndex={0}
@@ -323,14 +323,14 @@ export default function AltTextClient() {
           onChange={handleFileInput}
         />
         <div className="flex flex-col items-center gap-2">
-          <div className="h-10 w-10 rounded-lg border border-[#E5E5E5] dark:border-[#2A2A2A] bg-white dark:bg-[#252525] flex items-center justify-center">
-            <Upload className="h-5 w-5 text-[#A3A3A3]" strokeWidth={1.5} />
+          <div className="h-10 w-10 rounded-lg border border-hair bg-white flex items-center justify-center">
+            <Upload className="h-5 w-5 text-grey/70" strokeWidth={1.5} />
           </div>
           <div>
-            <p className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5]">
+            <p className="text-sm font-medium text-ink">
               Drop images here or click to upload
             </p>
-            <p className="text-xs text-[#737373] mt-0.5">
+            <p className="text-xs text-grey mt-0.5">
               JPG, PNG, WebP, GIF &mdash; multiple files supported &middot; max 20 MB each
             </p>
           </div>
@@ -339,10 +339,10 @@ export default function AltTextClient() {
 
       {/* Size warning banner */}
       {sizeWarning && (
-        <div className="mt-3 flex items-start justify-between gap-3 px-4 py-3 border border-[#FDE68A] bg-[#FFFBEB] dark:bg-[#1C1700] dark:border-[#854D0E] rounded-md">
+        <div className="mt-3 flex items-start justify-between gap-3 px-4 py-3 border border-[#FDE68A] bg-[#FFFBEB] rounded-md">
           <div className="flex items-start gap-2">
             <AlertCircle className="h-4 w-4 text-[#D97706] shrink-0 mt-0.5" strokeWidth={1.5} />
-            <p className="text-xs text-[#B45309] dark:text-[#D97706]">{sizeWarning}</p>
+            <p className="text-xs text-[#B45309]">{sizeWarning}</p>
           </div>
           <button
             onClick={() => setSizeWarning(null)}
@@ -362,7 +362,7 @@ export default function AltTextClient() {
               <button
                 onClick={processAll}
                 disabled={processingCount > 0}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium bg-[#171717] dark:bg-[#E5E5E5] text-white dark:text-[#171717] rounded-md hover:bg-[#262626] dark:hover:bg-[#D4D4D4] disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium bg-ink text-white rounded-md hover:bg-ink/85 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
               >
                 {processingCount > 0 ? (
                   <>
@@ -382,7 +382,7 @@ export default function AltTextClient() {
             <div className="flex items-center gap-2">
               <button
                 onClick={copyAll}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md text-[#525252] dark:text-[#A3A3A3] bg-white dark:bg-[#1E1E1E] hover:border-[#A3A3A3] hover:text-[#171717] dark:hover:text-[#E5E5E5] transition-colors"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-hair rounded-md text-grey bg-white hover:border-ink hover:text-ink transition-colors"
               >
                 {copiedAll ? (
                   <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={1.5} />
@@ -393,14 +393,14 @@ export default function AltTextClient() {
               </button>
               <button
                 onClick={() => downloadCSV(items)}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md text-[#525252] dark:text-[#A3A3A3] bg-white dark:bg-[#1E1E1E] hover:border-[#A3A3A3] hover:text-[#171717] dark:hover:text-[#E5E5E5] transition-colors"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-hair rounded-md text-grey bg-white hover:border-ink hover:text-ink transition-colors"
               >
                 <Download className="h-3.5 w-3.5" strokeWidth={1.5} />
                 CSV
               </button>
               <button
                 onClick={() => downloadJSON(items)}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md text-[#525252] dark:text-[#A3A3A3] bg-white dark:bg-[#1E1E1E] hover:border-[#A3A3A3] hover:text-[#171717] dark:hover:text-[#E5E5E5] transition-colors"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-hair rounded-md text-grey bg-white hover:border-ink hover:text-ink transition-colors"
               >
                 <Download className="h-3.5 w-3.5" strokeWidth={1.5} />
                 JSON
@@ -416,11 +416,11 @@ export default function AltTextClient() {
           {items.map((item) => (
             <div
               key={item.id}
-              className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md bg-white dark:bg-[#1E1E1E] overflow-hidden"
+              className="border border-hair rounded-md bg-white overflow-hidden"
             >
               <div className="flex gap-3 p-3">
                 {/* Thumbnail */}
-                <div className="w-16 h-16 shrink-0 rounded overflow-hidden bg-[#F5F5F5] dark:bg-[#252525] border border-[#E5E5E5] dark:border-[#2A2A2A]">
+                <div className="w-16 h-16 shrink-0 rounded overflow-hidden bg-paper border border-hair">
                   {item.thumbnailUrl ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
@@ -429,7 +429,7 @@ export default function AltTextClient() {
                       className="w-full h-full object-cover"
                     />
                   ) : (
-                    <div className="w-full h-full flex items-center justify-center text-[#A3A3A3]">
+                    <div className="w-full h-full flex items-center justify-center text-grey/70">
                       <Upload className="h-5 w-5" strokeWidth={1.5} />
                     </div>
                   )}
@@ -438,12 +438,12 @@ export default function AltTextClient() {
                 {/* Content */}
                 <div className="flex-1 min-w-0">
                   <div className="flex items-start justify-between gap-2 mb-2">
-                    <p className="text-xs font-medium text-[#525252] dark:text-[#A3A3A3] truncate max-w-[200px]">
+                    <p className="text-xs font-medium text-grey truncate max-w-[200px]">
                       {item.file.name}
                     </p>
                     <button
                       onClick={() => removeItem(item.id)}
-                      className="shrink-0 p-0.5 text-[#A3A3A3] hover:text-[#525252] dark:hover:text-[#E5E5E5] transition-colors"
+                      className="shrink-0 p-0.5 text-grey/70 hover:text-grey transition-colors"
                       aria-label="Remove image"
                     >
                       <X className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -453,11 +453,11 @@ export default function AltTextClient() {
                   {/* Status / alt text area */}
                   {item.status === "idle" && (
                     <div className="flex items-center gap-2">
-                      <span className="text-xs text-[#A3A3A3]">Ready to process</span>
+                      <span className="text-xs text-grey/70">Ready to process</span>
                       {isLoggedIn && (
                         <button
                           onClick={() => processItem(item)}
-                          className="text-xs text-[#6366F1] hover:underline"
+                          className="text-xs text-ink hover:underline"
                         >
                           Generate
                         </button>
@@ -466,7 +466,7 @@ export default function AltTextClient() {
                   )}
 
                   {item.status === "processing" && (
-                    <div className="flex items-center gap-1.5 text-xs text-[#737373]">
+                    <div className="flex items-center gap-1.5 text-xs text-grey">
                       <Loader2 className="h-3 w-3 animate-spin" strokeWidth={1.5} />
                       Generating alt text...
                     </div>
@@ -485,17 +485,17 @@ export default function AltTextClient() {
                         value={item.altText}
                         onChange={(e) => updateAltText(item.id, e.target.value)}
                         rows={2}
-                        className="w-full text-xs text-[#171717] dark:text-[#E5E5E5] bg-[#FAFAFA] dark:bg-[#252525] border border-[#E5E5E5] dark:border-[#2A2A2A] rounded px-2 py-1.5 resize-none focus:outline-none focus:border-[#6366F1] transition-colors"
+                        className="w-full text-xs text-ink bg-paper border border-hair rounded px-2 py-1.5 resize-none focus:outline-none focus:border-ink transition-colors"
                         aria-label={`Alt text for ${item.file.name}`}
                       />
                       <div className="flex items-center justify-between">
-                        <span className={`text-[10px] ${item.altText.length > 125 ? "text-[#D97706]" : "text-[#A3A3A3]"}`}>
+                        <span className={`text-[10px] ${item.altText.length > 125 ? "text-[#D97706]" : "text-grey/70"}`}>
                           {item.altText.length} chars
                           {item.edited && " · edited"}
                         </span>
                         <button
                           onClick={() => copySingle(item.altText)}
-                          className="inline-flex items-center gap-1 text-[10px] text-[#737373] hover:text-[#171717] dark:hover:text-[#E5E5E5] transition-colors"
+                          className="inline-flex items-center gap-1 text-[10px] text-grey hover:text-ink transition-colors"
                         >
                           <Copy className="h-3 w-3" strokeWidth={1.5} />
                           Copy
@@ -512,9 +512,9 @@ export default function AltTextClient() {
 
       {/* PRO badge note */}
       {isLoggedIn && (
-        <p className="text-xs text-[#A3A3A3] text-center">
+        <p className="text-xs text-grey/70 text-center">
           Free: {AI_OPS_FREE_PER_DAY} AI credits/day &middot;{" "}
-          <a href="/dashboard/upgrade" className="text-[#6366F1] hover:underline">
+          <a href="/dashboard/upgrade" className="text-ink hover:underline">
             Pro
           </a>{" "}
           unlocks {AI_OPS_PRO_PER_DAY}/day

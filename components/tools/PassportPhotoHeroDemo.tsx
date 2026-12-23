@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 /**
  * PassportPhoto hero demo — ritratto source → AI remove BG + crop a
  * passport size. Country preset chips che cambiano dimensione output.
- * Brand color #6366F1 indigo.
+ * Brand color #0A0A0A indigo.
  */
 
 type Country = {
@@ -73,20 +73,20 @@ export default function PassportPhotoHeroDemo() {
   return (
     <div className="relative">
       <div
-        className="relative rounded-md overflow-hidden shadow-sm border border-[#E5E5E5] dark:border-[#2A2A2A] bg-white dark:bg-[#171717]"
+        className="relative rounded-md overflow-hidden shadow-sm border border-hair bg-white"
         style={{ aspectRatio: "4/3" }}
       >
         {/* Toolbar */}
-        <div className="flex items-center gap-2 px-2 py-1.5 border-b border-[#E5E5E5] dark:border-[#2A2A2A] bg-[#F5F5F5] dark:bg-[#1E1E1E]">
+        <div className="flex items-center gap-2 px-2 py-1.5 border-b border-hair bg-paper">
           <div className="flex gap-1.5">
             <span className="w-2 h-2 rounded-full bg-[#FF5F57]" />
             <span className="w-2 h-2 rounded-full bg-[#FEBC2E]" />
             <span className="w-2 h-2 rounded-full bg-[#28C840]" />
           </div>
-          <span className="text-[10px] font-medium text-[#737373] ml-1 truncate">
+          <span className="text-[10px] font-medium text-grey ml-1 truncate">
             {country.flag} {country.name} passport · {dimText}
           </span>
-          <div className="ml-auto inline-flex items-center gap-1 text-[9px] font-bold px-1.5 py-0.5 rounded text-[#4338CA] bg-[#6366F1]/12 dark:text-[#A5B4FC]">
+          <div className="ml-auto inline-flex items-center gap-1 text-[9px] font-bold px-1.5 py-0.5 rounded text-ink bg-lime/50">
             <Sparkles className="h-2.5 w-2.5" strokeWidth={2.5} />
             AI
           </div>
@@ -96,7 +96,7 @@ export default function PassportPhotoHeroDemo() {
         <div className="px-2.5 py-2 grid grid-cols-[1fr_auto_1fr] items-center gap-2 h-[calc(100%-28px)]">
           {/* Source portrait */}
           <div className="flex flex-col items-center gap-1">
-            <div className="relative w-full aspect-square rounded-md border border-[#E5E5E5] dark:border-[#2A2A2A] overflow-hidden">
+            <div className="relative w-full aspect-square rounded-md border border-hair overflow-hidden">
               <Image
                 src="/demo/smartsort-portrait-woman.webp"
                 alt="Source portrait photo"
@@ -105,26 +105,26 @@ export default function PassportPhotoHeroDemo() {
                 className="object-cover"
               />
               {phase === "removing-bg" && (
-                <div className="absolute inset-0 bg-[#6366F1]/30 backdrop-blur-[1px] flex items-center justify-center">
+                <div className="absolute inset-0 bg-lime/50 backdrop-blur-[1px] flex items-center justify-center">
                   <Scissors className="h-4 w-4 text-white drop-shadow" strokeWidth={2.5} style={{ animation: "pp-spin 1s linear infinite" }} />
                 </div>
               )}
             </div>
-            <span className="text-[8px] font-semibold text-[#737373] uppercase tracking-wide">Source</span>
+            <span className="text-[8px] font-semibold text-grey uppercase tracking-wide">Source</span>
           </div>
 
           {/* Arrow + status */}
           <div className="flex flex-col items-center gap-0.5 text-center">
             {phase === "removing-bg" && (
               <>
-                <Scissors className="h-3.5 w-3.5 text-[#6366F1]" strokeWidth={2} style={{ animation: "pp-spin 1s linear infinite" }} />
-                <span className="text-[8px] font-bold text-[#6366F1]">BG</span>
+                <Scissors className="h-3.5 w-3.5 text-ink" strokeWidth={2} style={{ animation: "pp-spin 1s linear infinite" }} />
+                <span className="text-[8px] font-bold text-ink">BG</span>
               </>
             )}
             {phase === "cropping" && (
               <>
-                <Camera className="h-3.5 w-3.5 text-[#6366F1]" strokeWidth={2} />
-                <span className="text-[8px] font-bold text-[#6366F1]">Crop</span>
+                <Camera className="h-3.5 w-3.5 text-ink" strokeWidth={2} />
+                <span className="text-[8px] font-bold text-ink">Crop</span>
               </>
             )}
             {isDone && (
@@ -135,11 +135,11 @@ export default function PassportPhotoHeroDemo() {
             )}
             {phase === "raw" && (
               <>
-                <Sparkles className="h-3.5 w-3.5 text-[#A3A3A3]" strokeWidth={2} />
-                <span className="text-[8px] font-bold text-[#A3A3A3]">Auto</span>
+                <Sparkles className="h-3.5 w-3.5 text-grey/70" strokeWidth={2} />
+                <span className="text-[8px] font-bold text-grey/70">Auto</span>
               </>
             )}
-            <ArrowRight className="h-3 w-3 text-[#A3A3A3]" strokeWidth={2} />
+            <ArrowRight className="h-3 w-3 text-grey/70" strokeWidth={2} />
           </div>
 
           {/* Output passport-cropped */}
@@ -147,7 +147,7 @@ export default function PassportPhotoHeroDemo() {
             <div
               className={cn(
                 "relative rounded-md border-2 overflow-hidden bg-white transition-all duration-500",
-                isDone ? "border-[#6366F1] shadow-md" : "border-dashed border-[#E5E5E5] dark:border-[#404040]"
+                isDone ? "border-ink shadow-md" : "border-dashed border-hair"
               )}
               style={{ aspectRatio: outputAspect, width: outputAspect >= 1 ? "100%" : "auto", height: outputAspect < 1 ? "100%" : "auto", maxHeight: "85%" }}
             >
@@ -164,9 +164,9 @@ export default function PassportPhotoHeroDemo() {
               {/* Crop guides */}
               {phase === "cropping" && (
                 <>
-                  <div className="absolute inset-0 ring-2 ring-[#6366F1]/50 ring-inset" />
-                  <div className="absolute top-1 left-1 right-1 h-px bg-[#6366F1]/60" />
-                  <div className="absolute bottom-1 left-1 right-1 h-px bg-[#6366F1]/60" />
+                  <div className="absolute inset-0 ring-2 ring-ink ring-inset" />
+                  <div className="absolute top-1 left-1 right-1 h-px bg-lime/50" />
+                  <div className="absolute bottom-1 left-1 right-1 h-px bg-lime/50" />
                 </>
               )}
               {/* Country watermark */}
@@ -176,15 +176,15 @@ export default function PassportPhotoHeroDemo() {
                 </div>
               )}
             </div>
-            <span className="text-[8px] font-bold text-[#171717] dark:text-[#E5E5E5] tabular-nums">{dimText}</span>
+            <span className="text-[8px] font-bold text-ink tabular-nums">{dimText}</span>
           </div>
         </div>
 
         {/* Bottom action */}
         <div className="absolute bottom-1.5 right-1.5 z-10 flex items-center gap-1.5">
-          <span className="inline-flex items-center gap-1 text-[9px] font-semibold px-1.5 py-0.5 rounded backdrop-blur-sm bg-white/95 dark:bg-[#0F1729]/95 border border-[#E5E5E5] dark:border-[#2A2A2A]">
-            <Printer className="h-2.5 w-2.5 text-[#6366F1]" strokeWidth={2} />
-            <span className="text-[#737373]">Print-ready 300 DPI</span>
+          <span className="inline-flex items-center gap-1 text-[9px] font-semibold px-1.5 py-0.5 rounded backdrop-blur-sm bg-white/95 border border-hair">
+            <Printer className="h-2.5 w-2.5 text-ink" strokeWidth={2} />
+            <span className="text-grey">Print-ready 300 DPI</span>
           </span>
         </div>
       </div>
@@ -205,8 +205,8 @@ export default function PassportPhotoHeroDemo() {
               className={cn(
                 "inline-flex items-center gap-1 px-1.5 py-0.5 text-[10px] font-medium rounded border transition-all duration-300",
                 active
-                  ? "border-[#6366F1] bg-[#6366F1]/[0.08] text-[#4338CA] dark:text-[#A5B4FC]"
-                  : "border-[#E5E5E5] dark:border-[#333] bg-white dark:bg-[#252525] text-[#A3A3A3] hover:bg-[#F5F5F5]"
+                  ? "border-ink bg-lime/50 text-ink"
+                  : "border-hair bg-white text-grey/70 hover:bg-paper"
               )}
             >
               <span className="text-[11px]">{c.flag}</span>
@@ -214,7 +214,7 @@ export default function PassportPhotoHeroDemo() {
             </button>
           );
         })}
-        <span className="inline-flex items-center px-1.5 py-0.5 text-[9.5px] font-semibold rounded bg-[#6366F1]/10 text-[#4338CA] dark:text-[#A5B4FC]">
+        <span className="inline-flex items-center px-1.5 py-0.5 text-[9.5px] font-semibold rounded bg-lime/50 text-ink">
           +140 more
         </span>
       </div>

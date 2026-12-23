@@ -202,18 +202,18 @@ export default function OpenAiClient() {
           {...dz.getRootProps()}
           className={cn(
             "border border-dashed rounded-xl text-center transition-colors cursor-pointer flex items-center justify-center",
-            "border-[#E5E5E5] dark:border-[#333] bg-[#FAFAFA] dark:bg-[#1E1E1E] hover:border-[#6366F1] hover:bg-[#EEF2FF] dark:hover:bg-[#312E81]",
-            dz.isDragActive && "border-[#6366F1] bg-[#EEF2FF] dark:bg-[#312E81]",
+            "border-hair bg-paper hover:border-ink hover:bg-[#F6F6F1]",
+            dz.isDragActive && "border-ink bg-[#F6F6F1]",
             files.length === 0 ? "min-h-[200px]" : "min-h-[90px]"
           )}
         >
           <input {...dz.getInputProps()} />
           <div className="flex flex-col items-center gap-2 py-6">
-            <Upload className="h-6 w-6 text-[#6366F1]" strokeWidth={1.5} />
-            <p className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5]">
+            <Upload className="h-6 w-6 text-ink" strokeWidth={1.5} />
+            <p className="text-sm font-medium text-ink">
               {files.length === 0 ? "Drop .ai files here or click to choose" : `Add more (${maxFiles - files.length} left)`}
             </p>
-            <p className="text-[11px] text-[#737373] dark:text-[#A3A3A3]">
+            <p className="text-[11px] text-grey">
               Illustrator files · up to {formatBytes(MAX_FILE_SIZE)} each · nothing is uploaded
             </p>
           </div>
@@ -221,17 +221,17 @@ export default function OpenAiClient() {
 
         {files.length > 0 && (
           <div className="flex items-center justify-between gap-3 mt-4 flex-wrap">
-            <p className="text-sm text-[#171717] dark:text-[#E5E5E5]">
+            <p className="text-sm text-ink">
               {files.length} file{files.length > 1 ? "s" : ""}
               {doneCount > 0 && <span className="text-[#16A34A]"> · {doneCount} ready</span>}
             </p>
             <div className="flex items-center gap-2">
               {doneCount > 0 && (
-                <button onClick={downloadZip} className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold bg-[#6366F1] text-white hover:bg-[#4F46E5] transition-colors">
+                <button onClick={downloadZip} className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold bg-ink text-white hover:bg-ink/85 transition-colors">
                   <Download className="h-4 w-4" strokeWidth={1.5} /> Download all ({doneCount}) ZIP
                 </button>
               )}
-              <button onClick={clearAll} className="inline-flex items-center gap-1.5 text-xs text-[#737373] dark:text-[#A3A3A3] hover:text-[#DC2626]">
+              <button onClick={clearAll} className="inline-flex items-center gap-1.5 text-xs text-grey hover:text-[#DC2626]">
                 <Trash2 className="h-3.5 w-3.5" strokeWidth={1.5} /> Clear
               </button>
             </div>
@@ -241,8 +241,8 @@ export default function OpenAiClient() {
         {files.length > 0 && (
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">
             {files.map((f) => (
-              <div key={f.id} className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-xl overflow-hidden bg-white dark:bg-[#191919]">
-                <div className="relative aspect-video bg-[#FAFAFA] dark:bg-[#1E1E1E] flex items-center justify-center">
+              <div key={f.id} className="border border-hair rounded-xl overflow-hidden bg-white">
+                <div className="relative aspect-video bg-paper flex items-center justify-center">
                   {f.status === "done" && f.pngUrl ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={f.pngUrl} alt={f.file.name} className="w-full h-full object-contain" />
@@ -252,7 +252,7 @@ export default function OpenAiClient() {
                       <p className="text-[11px] text-[#DC2626] leading-tight">{f.error}</p>
                     </div>
                   ) : (
-                    <Loader2 className="h-5 w-5 animate-spin text-[#6366F1]" strokeWidth={1.5} />
+                    <Loader2 className="h-5 w-5 animate-spin text-ink" strokeWidth={1.5} />
                   )}
                   <button onClick={() => removeFile(f.id)} className="absolute top-1.5 right-1.5 bg-black/60 hover:bg-black/80 text-white rounded-full p-1" title="Remove">
                     <X className="h-3.5 w-3.5" strokeWidth={2} />
@@ -260,8 +260,8 @@ export default function OpenAiClient() {
                 </div>
                 <div className="flex items-center justify-between gap-2 px-3 py-2">
                   <div className="min-w-0">
-                    <p className="text-xs font-medium text-[#171717] dark:text-[#E5E5E5] truncate">{f.file.name}</p>
-                    <p className="text-[11px] text-[#737373] dark:text-[#A3A3A3]">
+                    <p className="text-xs font-medium text-ink truncate">{f.file.name}</p>
+                    <p className="text-[11px] text-grey">
                       {f.status === "done"
                         ? `${f.width}×${f.height}${f.pages && f.pages > 1 ? ` · ${f.pages} artboards` : ""} · ${formatBytes(f.file.size)}`
                         : formatBytes(f.file.size)}
@@ -269,10 +269,10 @@ export default function OpenAiClient() {
                   </div>
                   {f.status === "done" && (
                     <div className="flex items-center gap-1.5 flex-shrink-0">
-                      <button onClick={() => downloadOne(f, "png")} className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md text-[11px] font-medium bg-[#171717] text-white dark:bg-[#E5E5E5] dark:text-[#171717] hover:opacity-90">
+                      <button onClick={() => downloadOne(f, "png")} className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md text-[11px] font-medium bg-ink text-white hover:opacity-90">
                         <Download className="h-3 w-3" strokeWidth={2} /> PNG
                       </button>
-                      <button onClick={() => downloadOne(f, "jpg")} className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md text-[11px] font-medium border border-[#E5E5E5] dark:border-[#2A2A2A] text-[#171717] dark:text-[#E5E5E5] hover:border-[#6366F1]">
+                      <button onClick={() => downloadOne(f, "jpg")} className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md text-[11px] font-medium border border-hair text-ink hover:border-ink">
                         <Download className="h-3 w-3" strokeWidth={2} /> JPG
                       </button>
                     </div>
@@ -290,10 +290,10 @@ export default function OpenAiClient() {
               { Icon: CheckCircle2, title: "See the artwork", desc: "View the first artboard at high resolution, no Illustrator needed." },
               { Icon: Download, title: "Download PNG/JPG", desc: "Export the artwork. Everything stays on your device." },
             ].map(({ Icon, title, desc }) => (
-              <div key={title} className="p-4 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg">
-                <Icon className="h-4 w-4 text-[#6366F1] mb-2" strokeWidth={1.5} />
-                <p className="text-xs font-medium text-[#171717] dark:text-[#E5E5E5] mb-0.5">{title}</p>
-                <p className="text-[11px] text-[#737373] dark:text-[#A3A3A3] leading-relaxed">{desc}</p>
+              <div key={title} className="p-4 border border-hair rounded-lg">
+                <Icon className="h-4 w-4 text-ink mb-2" strokeWidth={1.5} />
+                <p className="text-xs font-medium text-ink mb-0.5">{title}</p>
+                <p className="text-[11px] text-grey leading-relaxed">{desc}</p>
               </div>
             ))}
           </div>

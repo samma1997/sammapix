@@ -359,8 +359,8 @@ export default function CullClient() {
           className={[
             "border-2 border-dashed rounded-lg p-12 text-center cursor-pointer transition-colors",
             isDragOver
-              ? "border-[#6366F1] bg-[#6366F1]/5"
-              : "border-[#D4D4D4] dark:border-[#444] bg-[#FAFAFA] dark:bg-[#1E1E1E] hover:border-[#A3A3A3] hover:bg-[#F5F5F5] dark:hover:bg-[#252525]",
+              ? "border-ink bg-lime/50"
+              : "border-[#D4D4D4] bg-paper hover:border-ink hover:bg-paper",
           ].join(" ")}
           onClick={() => fileInputRef.current?.click()}
           onKeyDown={(e) => {
@@ -382,42 +382,42 @@ export default function CullClient() {
             onChange={handleFileInput}
           />
           <div className="flex flex-col items-center gap-4">
-            <div className="h-12 w-12 rounded-lg border border-[#E5E5E5] dark:border-[#333] bg-white dark:bg-[#252525] flex items-center justify-center">
-              <ImageIcon className="h-6 w-6 text-[#737373]" strokeWidth={1.5} />
+            <div className="h-12 w-12 rounded-lg border border-hair bg-white flex items-center justify-center">
+              <ImageIcon className="h-6 w-6 text-grey" strokeWidth={1.5} />
             </div>
             <div>
-              <p className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5] mb-1">
+              <p className="text-sm font-medium text-ink mb-1">
                 Drop your photos to start culling
               </p>
-              <p className="text-xs text-[#737373]">
+              <p className="text-xs text-grey">
                 JPG, PNG, WebP, HEIC &mdash; reviewed one at a time
               </p>
             </div>
-            <div className="flex items-center gap-3 text-xs text-[#A3A3A3]">
+            <div className="flex items-center gap-3 text-xs text-grey/70">
               <span className="flex items-center gap-1.5">
-                <kbd className="px-1.5 py-0.5 text-[10px] bg-white dark:bg-[#252525] border border-[#E5E5E5] dark:border-[#333] rounded font-mono dark:text-[#E5E5E5]">K</kbd>
+                <kbd className="px-1.5 py-0.5 text-[10px] bg-white border border-hair rounded font-mono">K</kbd>
                 Keep
               </span>
               <span className="text-[#E5E5E5]">·</span>
               <span className="flex items-center gap-1.5">
-                <kbd className="px-1.5 py-0.5 text-[10px] bg-white dark:bg-[#252525] border border-[#E5E5E5] dark:border-[#333] rounded font-mono dark:text-[#E5E5E5]">X</kbd>
+                <kbd className="px-1.5 py-0.5 text-[10px] bg-white border border-hair rounded font-mono">X</kbd>
                 Reject
               </span>
-              <span className="text-[#E5E5E5] dark:text-[#333]">·</span>
+              <span className="text-[#E5E5E5]">·</span>
               <span className="flex items-center gap-1.5">
-                <kbd className="px-1.5 py-0.5 text-[10px] bg-white dark:bg-[#252525] border border-[#E5E5E5] dark:border-[#333] rounded font-mono dark:text-[#E5E5E5]">←→</kbd>
+                <kbd className="px-1.5 py-0.5 text-[10px] bg-white border border-hair rounded font-mono">←→</kbd>
                 Navigate
               </span>
             </div>
             {isPro ? (
-              <span className="text-[11px] text-[#A3A3A3]">
-                <span className="inline-flex items-center gap-0.5 text-[10px] font-semibold bg-[#171717] dark:bg-white text-white dark:text-[#171717] px-1.5 py-0.5 rounded mr-1">PRO</span>
+              <span className="text-[11px] text-grey/70">
+                <span className="inline-flex items-center gap-0.5 text-[10px] font-semibold bg-ink text-white px-1.5 py-0.5 rounded mr-1">PRO</span>
                 Up to {MAX_FILES_PRO} photos
               </span>
             ) : (
               <p className="text-[11px] text-[#C4C4C4]">
                 Free: up to {MAX_FILES_FREE} files &middot;{" "}
-                <Link href="/dashboard/upgrade" className="underline hover:text-[#737373]">
+                <Link href="/dashboard/upgrade" className="underline hover:text-grey">
                   Pro: {MAX_FILES_PRO}
                 </Link>
               </p>
@@ -428,39 +428,39 @@ export default function CullClient() {
 
       {/* ── Preparing: animated loading screen ──────────────────────────────── */}
       {uiState === "preparing" && (
-        <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg overflow-hidden bg-white dark:bg-[#191919]">
+        <div className="border border-hair rounded-lg overflow-hidden bg-white">
           <div className="flex flex-col items-center justify-center gap-6 px-8 py-16 text-center">
 
             {/* Animated camera icon */}
             <div className="relative flex items-center justify-center h-20 w-20">
-              <div className="h-14 w-14 rounded-xl border border-[#E5E5E5] dark:border-[#333] bg-[#FAFAFA] dark:bg-[#252525] flex items-center justify-center">
-                <Camera className="h-7 w-7 text-[#525252] dark:text-[#A3A3A3]" strokeWidth={1.5} />
+              <div className="h-14 w-14 rounded-xl border border-hair bg-paper flex items-center justify-center">
+                <Camera className="h-7 w-7 text-grey" strokeWidth={1.5} />
               </div>
               {/* spinning ring- circle */}
-              <div className="absolute inset-0 rounded-full border-2 border-[#F5F5F5] dark:border-[#333] border-t-[#171717] dark:border-t-white animate-spin" />
+              <div className="absolute inset-0 rounded-full border-2 border-hair border-t-[#171717] animate-spin" />
             </div>
 
             {/* Rotating message */}
             <div>
-              <p className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5] mb-1 transition-all">
+              <p className="text-sm font-medium text-ink mb-1 transition-all">
                 {PREP_MESSAGES[prepMsgIndex]}
               </p>
-              <p className="text-xs text-[#A3A3A3]">
+              <p className="text-xs text-grey/70">
                 {prepDone} of {prepTotal} photo{prepTotal !== 1 ? "s" : ""} ready
               </p>
             </div>
 
             {/* Progress bar */}
             <div className="w-full max-w-xs">
-              <div className="w-full h-1.5 bg-[#F5F5F5] dark:bg-[#333] rounded-full overflow-hidden">
+              <div className="w-full h-1.5 bg-paper rounded-full overflow-hidden">
                 <div
-                  className="h-full bg-[#171717] dark:bg-white rounded-full transition-all duration-300"
+                  className="h-full bg-ink rounded-full transition-all duration-300"
                   style={{ width: `${prepPct}%` }}
                 />
               </div>
               <div className="flex justify-between mt-1.5">
                 <span className="text-[10px] text-[#C4C4C4]">0</span>
-                <span className="text-[10px] text-[#737373] font-medium">{Math.round(prepPct)}%</span>
+                <span className="text-[10px] text-grey font-medium">{Math.round(prepPct)}%</span>
                 <span className="text-[10px] text-[#C4C4C4]">{prepTotal}</span>
               </div>
             </div>
@@ -474,11 +474,11 @@ export default function CullClient() {
 
       {/* ── Reviewing: photo viewer ─────────────────────────────────────────── */}
       {uiState === "reviewing" && currentPhoto && (
-        <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg overflow-hidden bg-white dark:bg-[#191919]">
+        <div className="border border-hair rounded-lg overflow-hidden bg-white">
 
           {/* Header row */}
-          <div className="flex items-center justify-between px-4 py-3 border-b border-[#E5E5E5] dark:border-[#2A2A2A]">
-            <span className="text-xs font-medium text-[#525252] dark:text-[#A3A3A3]">
+          <div className="flex items-center justify-between px-4 py-3 border-b border-hair">
+            <span className="text-xs font-medium text-grey">
               Photo {currentIndex + 1} of {total}
             </span>
             <div className="flex items-center gap-3">
@@ -496,7 +496,7 @@ export default function CullClient() {
               )}
               <button
                 onClick={handleFinishEarly}
-                className="text-xs text-[#737373] hover:text-[#171717] transition-colors"
+                className="text-xs text-grey hover:text-ink transition-colors"
               >
                 Finish review
               </button>
@@ -504,9 +504,9 @@ export default function CullClient() {
           </div>
 
           {/* Progress bar */}
-          <div className="w-full h-0.5 bg-[#F5F5F5] dark:bg-[#333]">
+          <div className="w-full h-0.5 bg-paper">
             <div
-              className="h-full bg-[#171717] dark:bg-white transition-all duration-200"
+              className="h-full bg-ink transition-all duration-200"
               style={{ width: `${progressPct}%` }}
             />
           </div>
@@ -530,9 +530,9 @@ export default function CullClient() {
               <div className="flex flex-col items-center gap-3 py-8">
                 <ImageIcon className="h-10 w-10 text-[#404040]" strokeWidth={1} />
                 <div className="text-center">
-                  <p className="text-sm font-medium text-[#A3A3A3]">{currentPhoto.file.name}</p>
-                  <p className="text-xs text-[#525252] mt-1">Preview not available</p>
-                  <p className="text-xs text-[#737373] mt-0.5">Use K to keep or X to reject</p>
+                  <p className="text-sm font-medium text-grey/70">{currentPhoto.file.name}</p>
+                  <p className="text-xs text-grey mt-1">Preview not available</p>
+                  <p className="text-xs text-grey mt-0.5">Use K to keep or X to reject</p>
                 </div>
               </div>
             ) : (
@@ -548,10 +548,10 @@ export default function CullClient() {
           </div>
 
           {/* Footer: filename + controls */}
-          <div className="border-t border-[#E5E5E5] dark:border-[#2A2A2A] px-4 py-4">
-            <p className="text-xs text-[#737373] mb-4 truncate">
-              <span className="font-medium text-[#171717] dark:text-[#E5E5E5]">{currentPhoto.file.name}</span>
-              <span className="mx-1.5 text-[#D4D4D4] dark:text-[#444]">&middot;</span>
+          <div className="border-t border-hair px-4 py-4">
+            <p className="text-xs text-grey mb-4 truncate">
+              <span className="font-medium text-ink">{currentPhoto.file.name}</span>
+              <span className="mx-1.5 text-[#D4D4D4]">&middot;</span>
               {formatBytes(currentPhoto.file.size)}
             </p>
 
@@ -559,17 +559,17 @@ export default function CullClient() {
               <button
                 onClick={() => markAndAdvance("reject")}
                 aria-label="Reject (X)"
-                className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2 border border-[#E5E5E5] dark:border-[#333] rounded-md text-sm font-medium text-[#737373] bg-white dark:bg-[#252525] hover:border-[#DC2626] hover:text-[#DC2626] hover:bg-[#FEF2F2] dark:hover:bg-[#2A1A1A] transition-colors"
+                className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2 border border-hair rounded-md text-sm font-medium text-grey bg-white hover:border-[#DC2626] hover:text-[#DC2626] hover:bg-[#FEF2F2] transition-colors"
               >
                 <X className="h-4 w-4" strokeWidth={1.5} />
                 Reject
-                <kbd className="hidden sm:inline ml-0.5 px-1 py-0.5 text-[9px] bg-[#F5F5F5] border border-[#E5E5E5] rounded font-mono text-[#A3A3A3]">X</kbd>
+                <kbd className="hidden sm:inline ml-0.5 px-1 py-0.5 text-[9px] bg-paper border border-hair rounded font-mono text-grey/70">X</kbd>
               </button>
 
               <button
                 onClick={goPrev}
                 disabled={currentIndex === 0}
-                className="inline-flex items-center justify-center gap-1.5 px-3 py-2 border border-[#E5E5E5] dark:border-[#333] rounded-md text-sm text-[#525252] dark:text-[#A3A3A3] bg-white dark:bg-[#252525] hover:bg-[#F5F5F5] dark:hover:bg-[#2A2A2A] transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+                className="inline-flex items-center justify-center gap-1.5 px-3 py-2 border border-hair rounded-md text-sm text-grey bg-white hover:bg-paper transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
               >
                 <ChevronLeft className="h-4 w-4" strokeWidth={1.5} />
                 <span className="hidden sm:inline text-xs">Prev</span>
@@ -578,7 +578,7 @@ export default function CullClient() {
               <button
                 onClick={goNext}
                 disabled={currentIndex >= total - 1}
-                className="inline-flex items-center justify-center gap-1.5 px-3 py-2 border border-[#E5E5E5] dark:border-[#333] rounded-md text-sm text-[#525252] dark:text-[#A3A3A3] bg-white dark:bg-[#252525] hover:bg-[#F5F5F5] dark:hover:bg-[#2A2A2A] transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+                className="inline-flex items-center justify-center gap-1.5 px-3 py-2 border border-hair rounded-md text-sm text-grey bg-white hover:bg-paper transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
               >
                 <span className="hidden sm:inline text-xs">Next</span>
                 <ChevronRight className="h-4 w-4" strokeWidth={1.5} />
@@ -587,7 +587,7 @@ export default function CullClient() {
               <button
                 onClick={() => markAndAdvance("keep")}
                 aria-label="Keep (K)"
-                className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2 bg-[#171717] dark:bg-white text-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-[#262626] dark:hover:bg-[#E5E5E5] transition-colors"
+                className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink/85 transition-colors"
               >
                 <Check className="h-4 w-4" strokeWidth={1.5} />
                 Keep
@@ -601,14 +601,14 @@ export default function CullClient() {
       {/* ── Done: summary + download ────────────────────────────────────────── */}
       {uiState === "done" && (
         <div className="space-y-6">
-          <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg p-6 bg-white dark:bg-[#191919]">
+          <div className="border border-hair rounded-lg p-6 bg-white">
             <div className="flex items-center gap-3 mb-1">
               <div className="h-8 w-8 rounded-full bg-[#F0FDF4] border border-[#BBF7D0] flex items-center justify-center">
                 <Check className="h-4 w-4 text-[#16A34A]" strokeWidth={2} />
               </div>
-              <h2 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5]">Review complete</h2>
+              <h2 className="font-display text-base font-semibold text-ink">Review complete</h2>
             </div>
-            <p className="text-sm text-[#737373] ml-11">
+            <p className="text-sm text-grey ml-11">
               {keptCount} photo{keptCount !== 1 ? "s" : ""} kept
               {rejectedCount > 0 && `, ${rejectedCount} rejected`}
               {decisions.filter((d) => d === null).length > 0 &&
@@ -618,18 +618,18 @@ export default function CullClient() {
 
           {keptCount > 0 && (
             <div>
-              <p className="text-xs font-semibold text-[#525252] uppercase tracking-wide mb-3">Your keepers</p>
+              <p className="text-xs font-semibold text-grey uppercase tracking-wide mb-3">Your keepers</p>
               <div className="grid grid-cols-3 sm:grid-cols-4 gap-2">
                 {photos.map((entry, i) => {
                   if (decisions[i] !== "keep") return null;
                   return (
-                    <div key={i} className="relative aspect-square rounded-md overflow-hidden border border-[#E5E5E5] dark:border-[#2A2A2A] bg-[#F5F5F5] dark:bg-[#252525]">
+                    <div key={i} className="relative aspect-square rounded-md overflow-hidden border border-hair bg-paper">
                       {entry.previewUrl ? (
                         // eslint-disable-next-line @next/next/no-img-element
                         <img src={entry.previewUrl} alt={entry.file.name} className="w-full h-full object-cover" />
                       ) : (
                         <div className="w-full h-full flex items-center justify-center">
-                          <Flag className="h-5 w-5 text-[#A3A3A3]" strokeWidth={1.5} />
+                          <Flag className="h-5 w-5 text-grey/70" strokeWidth={1.5} />
                         </div>
                       )}
                       <div className="absolute top-1.5 right-1.5 h-4 w-4 rounded-full bg-[#16A34A] flex items-center justify-center">
@@ -646,19 +646,19 @@ export default function CullClient() {
             {keptCount > 0 ? (
               <button
                 onClick={handleDownloadZip}
-                className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 bg-[#171717] dark:bg-white text-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-[#262626] dark:hover:bg-[#E5E5E5] transition-colors"
+                className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink/85 transition-colors"
               >
                 <Download className="h-4 w-4" strokeWidth={1.5} />
                 Download {keptCount} kept photo{keptCount !== 1 ? "s" : ""}{isPro ? " as ZIP" : ""}
               </button>
             ) : (
-              <div className="flex-1 px-5 py-3 text-sm text-[#737373] border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md text-center bg-[#FAFAFA] dark:bg-[#1E1E1E]">
+              <div className="flex-1 px-5 py-3 text-sm text-grey border border-hair rounded-md text-center bg-paper">
                 No photos marked as keep
               </div>
             )}
             <button
               onClick={handleReset}
-              className="inline-flex items-center justify-center gap-2 px-4 py-3 border border-[#E5E5E5] dark:border-[#333] rounded-md text-sm text-[#525252] dark:text-[#A3A3A3] bg-white dark:bg-[#252525] hover:bg-[#F5F5F5] dark:hover:bg-[#2A2A2A] transition-colors"
+              className="inline-flex items-center justify-center gap-2 px-4 py-3 border border-hair rounded-md text-sm text-grey bg-white hover:bg-paper transition-colors"
             >
               <RotateCcw className="h-4 w-4" strokeWidth={1.5} />
               Start over

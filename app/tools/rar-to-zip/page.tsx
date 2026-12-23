@@ -188,7 +188,7 @@ export default function RarToZipPage() {
         />
       ))}
 
-      <main className="min-h-screen bg-white dark:bg-[#0A0A0A]">
+      <main className="min-h-screen bg-white">
         {/* ── Hero ── */}
         <section className="flex flex-col gap-3 bg-white px-4 pb-7 pt-5 text-ink md:gap-5 md:px-14 md:pb-16 md:pt-10">
         <ToolHero
@@ -211,25 +211,25 @@ export default function RarToZipPage() {
           <div className="flex flex-wrap gap-2 justify-center">
             <Link
               href="/tools/unrar"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-grey border border-hair hover:border-[#6366F1] hover:text-ink transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-grey border border-hair hover:border-ink hover:text-ink transition-colors"
             >
               Open RAR Online
             </Link>
             <Link
               href="/tools/open-7z"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-grey border border-hair hover:border-[#6366F1] hover:text-ink transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-grey border border-hair hover:border-ink hover:text-ink transition-colors"
             >
               Open 7z Online
             </Link>
             <Link
               href="/tools/zip-creator"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-grey border border-hair hover:border-[#6366F1] hover:text-ink transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-grey border border-hair hover:border-ink hover:text-ink transition-colors"
             >
               Create ZIP
             </Link>
             <Link
               href="/tools/tar-gz"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-grey border border-hair hover:border-[#6366F1] hover:text-ink transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-grey border border-hair hover:border-ink hover:text-ink transition-colors"
             >
               Open tar.gz Online
             </Link>

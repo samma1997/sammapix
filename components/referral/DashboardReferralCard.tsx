@@ -86,18 +86,18 @@ export default function DashboardReferralCard({ userPlan }: DashboardReferralCar
     return (
       <Link
         href="/dashboard/referral"
-        className="flex items-center gap-3 px-4 py-3 border border-[#8B5CF6]/20 bg-[#8B5CF6]/5 dark:bg-[#8B5CF6]/10 rounded-xl hover:bg-[#8B5CF6]/10 dark:hover:bg-[#8B5CF6]/15 transition-colors"
+        className="flex items-center gap-3 px-4 py-3 border border-hair bg-lime/50 rounded-xl hover:bg-lime/50 transition-colors"
       >
-        <div className="flex items-center justify-center w-9 h-9 rounded-lg bg-[#8B5CF6] text-white shrink-0">
+        <div className="flex items-center justify-center w-9 h-9 rounded-lg bg-ink text-white shrink-0">
           <Trophy className="h-4.5 w-4.5" strokeWidth={1.5} />
         </div>
         <div className="flex-1 min-w-0">
-          <p className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5]">
+          <p className="text-sm font-medium text-ink">
             {totalReferrals} referrals
           </p>
-          <p className="text-xs text-[#8B5CF6]">{stats.opsEarned} credits earned</p>
+          <p className="text-xs text-ink">{stats.opsEarned} credits earned</p>
         </div>
-        <ArrowRight className="h-4 w-4 text-[#8B5CF6] shrink-0" strokeWidth={1.5} />
+        <ArrowRight className="h-4 w-4 text-ink shrink-0" strokeWidth={1.5} />
       </Link>
     );
   }
@@ -108,17 +108,17 @@ export default function DashboardReferralCard({ userPlan }: DashboardReferralCar
     const progress = (totalReferrals / nextMilestone) * 100;
 
     return (
-      <div className="border border-[#E5E5E5] dark:border-[#333] rounded-xl p-4 bg-white dark:bg-[#191919]">
+      <div className="border border-hair rounded-xl p-4 bg-white">
         <div className="flex items-center justify-between mb-3">
           <div className="flex items-center gap-2">
-            <Users className="h-4 w-4 text-[#8B5CF6]" strokeWidth={1.5} />
-            <p className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5]">
+            <Users className="h-4 w-4 text-ink" strokeWidth={1.5} />
+            <p className="text-sm font-medium text-ink">
               {totalReferrals} referral{totalReferrals !== 1 ? "s" : ""}
             </p>
           </div>
           <Link
             href="/dashboard/referral"
-            className="text-xs text-[#8B5CF6] hover:text-[#7C3AED] transition-colors"
+            className="text-xs text-ink hover:text-ink transition-colors"
           >
             View all
           </Link>
@@ -126,13 +126,13 @@ export default function DashboardReferralCard({ userPlan }: DashboardReferralCar
 
         {/* Progress to next milestone */}
         <div className="mb-3">
-          <div className="flex items-center justify-between text-xs text-[#A3A3A3] mb-1.5">
+          <div className="flex items-center justify-between text-xs text-grey/70 mb-1.5">
             <span>{totalReferrals}/{nextMilestone} for free Pro month</span>
             <span>{stats.opsEarned} credits earned</span>
           </div>
-          <div className="w-full h-1.5 bg-[#F5F5F5] dark:bg-[#252525] rounded-full overflow-hidden">
+          <div className="w-full h-1.5 bg-paper rounded-full overflow-hidden">
             <div
-              className="h-full bg-[#8B5CF6] rounded-full transition-all duration-500"
+              className="h-full bg-ink rounded-full transition-all duration-500"
               style={{ width: `${progress}%` }}
             />
           </div>
@@ -141,7 +141,7 @@ export default function DashboardReferralCard({ userPlan }: DashboardReferralCar
         {linkData && (
           <button
             onClick={handleCopy}
-            className="flex items-center justify-center gap-2 w-full px-3 py-2 text-xs font-medium text-[#8B5CF6] bg-[#8B5CF6]/5 hover:bg-[#8B5CF6]/10 dark:bg-[#8B5CF6]/10 dark:hover:bg-[#8B5CF6]/15 rounded-lg transition-colors"
+            className="flex items-center justify-center gap-2 w-full px-3 py-2 text-xs font-medium text-ink bg-lime/50 hover:bg-lime/50 rounded-lg transition-colors"
           >
             {copied ? (
               <Check className="h-3.5 w-3.5" strokeWidth={2} />
@@ -157,16 +157,16 @@ export default function DashboardReferralCard({ userPlan }: DashboardReferralCar
 
   // State B: >= 5 uses, 0 referrals - full invite card
   return (
-    <div className="border border-[#E5E5E5] dark:border-[#333] rounded-xl p-5 bg-white dark:bg-[#191919]">
+    <div className="border border-hair rounded-xl p-5 bg-white">
       <div className="flex items-start gap-3 mb-4">
-        <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-[#8B5CF6]/10 dark:bg-[#8B5CF6]/20 shrink-0">
-          <Gift className="h-5 w-5 text-[#8B5CF6]" strokeWidth={1.5} />
+        <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-lime/50 shrink-0">
+          <Gift className="h-5 w-5 text-ink" strokeWidth={1.5} />
         </div>
         <div>
-          <h3 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-0.5">
+          <h3 className="font-display text-sm font-semibold text-ink mb-0.5">
             Invite friends, earn AI credits
           </h3>
-          <p className="text-xs text-[#737373] dark:text-[#A3A3A3] leading-relaxed">
+          <p className="text-xs text-grey leading-relaxed">
             Share your link. They get 50 free AI credits, you earn 25 for each signup.
           </p>
         </div>
@@ -177,7 +177,7 @@ export default function DashboardReferralCard({ userPlan }: DashboardReferralCar
           <>
             <button
               onClick={handleCopy}
-              className="flex items-center justify-center gap-2 flex-1 px-3 py-2 bg-[#8B5CF6] hover:bg-[#7C3AED] text-white text-sm font-medium rounded-lg transition-colors"
+              className="flex items-center justify-center gap-2 flex-1 px-3 py-2 bg-ink hover:bg-[#0A0A0A] text-white text-sm font-medium rounded-lg transition-colors"
             >
               {copied ? (
                 <Check className="h-4 w-4" strokeWidth={2} />
@@ -188,7 +188,7 @@ export default function DashboardReferralCard({ userPlan }: DashboardReferralCar
             </button>
             <Link
               href="/dashboard/referral"
-              className="px-3 py-2 border border-[#E5E5E5] dark:border-[#333] rounded-lg text-sm text-[#525252] dark:text-[#A3A3A3] hover:bg-[#F5F5F5] dark:hover:bg-[#252525] transition-colors"
+              className="px-3 py-2 border border-hair rounded-lg text-sm text-grey hover:bg-paper transition-colors"
             >
               Details
             </Link>
@@ -196,7 +196,7 @@ export default function DashboardReferralCard({ userPlan }: DashboardReferralCar
         ) : (
           <Link
             href="/dashboard/referral"
-            className="flex items-center justify-center gap-2 flex-1 px-3 py-2 bg-[#8B5CF6] hover:bg-[#7C3AED] text-white text-sm font-medium rounded-lg transition-colors"
+            className="flex items-center justify-center gap-2 flex-1 px-3 py-2 bg-ink hover:bg-[#0A0A0A] text-white text-sm font-medium rounded-lg transition-colors"
           >
             <Gift className="h-4 w-4" strokeWidth={1.5} />
             Start inviting

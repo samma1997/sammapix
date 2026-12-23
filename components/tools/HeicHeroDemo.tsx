@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
  * conversion arrow, JPG output card dx, lista platform compatibility
  * che si sblocca progressivamente.
  *
- * Brand: #6366F1 indigo
+ * Brand: #0A0A0A indigo
  */
 
 type Platform = {
@@ -77,20 +77,20 @@ export default function HeicHeroDemo() {
   return (
     <div className="relative">
       <div
-        className="relative rounded-md overflow-hidden shadow-sm border border-[#E5E5E5] dark:border-[#2A2A2A] bg-white dark:bg-[#171717]"
+        className="relative rounded-md overflow-hidden shadow-sm border border-hair bg-white"
         style={{ aspectRatio: "4/3" }}
       >
         {/* Toolbar */}
-        <div className="flex items-center gap-2 px-2 py-1.5 border-b border-[#E5E5E5] dark:border-[#2A2A2A] bg-[#F5F5F5] dark:bg-[#1E1E1E]">
+        <div className="flex items-center gap-2 px-2 py-1.5 border-b border-hair bg-paper">
           <div className="flex gap-1.5">
             <span className="w-2 h-2 rounded-full bg-[#FF5F57]" />
             <span className="w-2 h-2 rounded-full bg-[#FEBC2E]" />
             <span className="w-2 h-2 rounded-full bg-[#28C840]" />
           </div>
-          <span className="text-[10px] font-medium text-[#737373] ml-1 truncate">
+          <span className="text-[10px] font-medium text-grey ml-1 truncate">
             iPhone Photos · {HEIC_PHOTOS.length} HEIC selected
           </span>
-          <div className="ml-auto inline-flex items-center gap-1 text-[9px] font-bold px-1.5 py-0.5 rounded text-[#4338CA] bg-[#6366F1]/12 dark:text-[#A5B4FC]">
+          <div className="ml-auto inline-flex items-center gap-1 text-[9px] font-bold px-1.5 py-0.5 rounded text-ink bg-lime/50">
             <Smartphone className="h-2.5 w-2.5" strokeWidth={2.5} />
             iOS
           </div>
@@ -101,10 +101,10 @@ export default function HeicHeroDemo() {
           {/* HEIC photos + arrow + JPG output */}
           <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2">
             {/* Source: iPhone-like strip with HEIC photos */}
-            <div className="relative px-1.5 py-1.5 rounded-lg border border-[#6366F1]/40 bg-[#6366F1]/[0.04]">
+            <div className="relative px-1.5 py-1.5 rounded-lg border border-ink bg-lime/50">
               <div className="flex items-center justify-between mb-1">
-                <span className="text-[8px] font-bold px-1 py-0.5 rounded bg-[#6366F1]/15 text-[#4338CA] dark:text-[#A5B4FC]">HEIC</span>
-                <span className="text-[8px] text-[#737373]">iPhone</span>
+                <span className="text-[8px] font-bold px-1 py-0.5 rounded bg-lime/50 text-ink">HEIC</span>
+                <span className="text-[8px] text-grey">iPhone</span>
               </div>
               <div className="grid grid-cols-4 gap-0.5">
                 {HEIC_PHOTOS.map((p, i) => {
@@ -115,14 +115,14 @@ export default function HeicHeroDemo() {
                       key={i}
                       className={cn(
                         "relative aspect-square rounded overflow-hidden border transition-all duration-300",
-                        isConverting && "ring-2 ring-[#6366F1] ring-offset-1 z-10",
+                        isConverting && "ring-2 ring-ink ring-offset-1 z-10",
                         done && "opacity-30",
-                        !done && !isConverting && "border-[#E5E5E5] dark:border-[#2A2A2A]"
+                        !done && !isConverting && "border-hair"
                       )}
                     >
                       <Image src={p.src} alt={`HEIC: ${p.name}`} fill sizes="32px" className="object-cover" />
                       {isConverting && (
-                        <div className="absolute inset-0 bg-[#6366F1]/40 backdrop-blur-[1px] flex items-center justify-center">
+                        <div className="absolute inset-0 bg-lime/50 backdrop-blur-[1px] flex items-center justify-center">
                           <Sparkles className="h-3 w-3 text-white drop-shadow" strokeWidth={2.5} style={{ animation: "heic-spin 0.9s linear infinite" }} />
                         </div>
                       )}
@@ -134,17 +134,17 @@ export default function HeicHeroDemo() {
 
             {/* Arrow */}
             <div className="flex flex-col items-center gap-0.5">
-              {phase === "converting" && <Sparkles className="h-3.5 w-3.5 text-[#6366F1]" strokeWidth={2} style={{ animation: "heic-spin 1.2s linear infinite" }} />}
+              {phase === "converting" && <Sparkles className="h-3.5 w-3.5 text-ink" strokeWidth={2} style={{ animation: "heic-spin 1.2s linear infinite" }} />}
               {phase === "done" && <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2.5} />}
-              {phase === "idle" && <FileImage className="h-3.5 w-3.5 text-[#A3A3A3]" strokeWidth={2} />}
-              <ArrowRight className="h-3 w-3 text-[#A3A3A3]" strokeWidth={2} />
+              {phase === "idle" && <FileImage className="h-3.5 w-3.5 text-grey/70" strokeWidth={2} />}
+              <ArrowRight className="h-3 w-3 text-grey/70" strokeWidth={2} />
             </div>
 
             {/* Destination JPG */}
-            <div className={cn("relative px-1.5 py-1.5 rounded-lg border transition-all duration-300", isDone ? "border-[#F97316] bg-[#FFF7ED] dark:bg-[#7C2D12]/15 shadow-sm" : "border-[#E5E5E5] dark:border-[#2A2A2A] bg-white dark:bg-[#1E1E1E]")}>
+            <div className={cn("relative px-1.5 py-1.5 rounded-lg border transition-all duration-300", isDone ? "border-[#F97316] bg-[#FFF7ED] shadow-sm" : "border-hair bg-white")}>
               <div className="flex items-center justify-between mb-1">
-                <span className="text-[8px] font-bold px-1 py-0.5 rounded bg-[#F97316]/15 text-[#9A3412] dark:text-[#FB923C]">JPG</span>
-                <span className="text-[8px] text-[#737373] tabular-nums">{step}/{HEIC_PHOTOS.length}</span>
+                <span className="text-[8px] font-bold px-1 py-0.5 rounded bg-[#F97316]/15 text-[#9A3412]">JPG</span>
+                <span className="text-[8px] text-grey tabular-nums">{step}/{HEIC_PHOTOS.length}</span>
               </div>
               <div className="grid grid-cols-4 gap-0.5">
                 {HEIC_PHOTOS.map((p, i) => {
@@ -154,7 +154,7 @@ export default function HeicHeroDemo() {
                       key={i}
                       className={cn(
                         "relative aspect-square rounded overflow-hidden border transition-all duration-300",
-                        ready ? "border-[#F97316]/40" : "border-dashed border-[#E5E5E5] dark:border-[#404040] bg-[#FAFAFA] dark:bg-[#1A1A1A]"
+                        ready ? "border-[#F97316]/40" : "border-dashed border-hair bg-paper"
                       )}
                     >
                       {ready && <Image src={p.src} alt={`JPG: ${p.name.replace(".heic", ".jpg")}`} fill sizes="32px" className="object-cover" />}
@@ -166,24 +166,24 @@ export default function HeicHeroDemo() {
           </div>
 
           {/* Conversion banner */}
-          <div className={cn("rounded px-2 py-1 text-[10px] flex items-center gap-1.5 transition-colors duration-200", converting ? "bg-[#6366F1]/8 border border-[#6366F1]/30" : isDone ? "bg-[#22C55E]/10 border border-[#22C55E]/30" : "bg-[#F5F5F5] dark:bg-[#1A1A1A] border border-[#E5E5E5] dark:border-[#2A2A2A]")}>
+          <div className={cn("rounded px-2 py-1 text-[10px] flex items-center gap-1.5 transition-colors duration-200", converting ? "bg-lime/50 border border-ink" : isDone ? "bg-[#22C55E]/10 border border-[#22C55E]/30" : "bg-paper border border-hair")}>
             {converting ? (
               <>
-                <Sparkles className="h-3 w-3 text-[#6366F1] flex-shrink-0" strokeWidth={2} style={{ animation: "heic-spin 1s linear infinite" }} />
-                <span className="font-mono text-[#171717] dark:text-[#E5E5E5] truncate">{converting.name}</span>
-                <span className="text-[#6366F1]">→</span>
-                <span className="font-semibold text-[#9A3412] dark:text-[#FB923C]">{converting.name.replace(".heic", ".jpg")}</span>
+                <Sparkles className="h-3 w-3 text-ink flex-shrink-0" strokeWidth={2} style={{ animation: "heic-spin 1s linear infinite" }} />
+                <span className="font-mono text-ink truncate">{converting.name}</span>
+                <span className="text-ink">→</span>
+                <span className="font-semibold text-[#9A3412]">{converting.name.replace(".heic", ".jpg")}</span>
               </>
             ) : isDone ? (
               <>
                 <CheckCircle2 className="h-3 w-3 text-[#22C55E] flex-shrink-0" strokeWidth={2.5} />
-                <span className="font-semibold text-[#171717] dark:text-[#E5E5E5]">Universal compatibility unlocked</span>
-                <span className="ml-auto text-[9px] text-[#737373]">ZIP ready</span>
+                <span className="font-semibold text-ink">Universal compatibility unlocked</span>
+                <span className="ml-auto text-[9px] text-grey">ZIP ready</span>
               </>
             ) : (
               <>
-                <Smartphone className="h-3 w-3 text-[#A3A3A3] flex-shrink-0" strokeWidth={2} />
-                <span className="text-[#737373]">Drop HEIC files from your iPhone…</span>
+                <Smartphone className="h-3 w-3 text-grey/70 flex-shrink-0" strokeWidth={2} />
+                <span className="text-grey">Drop HEIC files from your iPhone…</span>
               </>
             )}
           </div>
@@ -200,12 +200,12 @@ export default function HeicHeroDemo() {
                     "flex flex-col items-center gap-0.5 px-1 py-1 rounded border transition-all duration-300",
                     supported
                       ? "border-[#22C55E]/40 bg-[#22C55E]/[0.06]"
-                      : "border-[#E5E5E5] dark:border-[#2A2A2A] bg-[#FAFAFA] dark:bg-[#1A1A1A]",
+                      : "border-hair bg-paper",
                     justUnlocked && "scale-105"
                   )}
                 >
-                  <plat.Icon className={cn("h-3 w-3", supported ? "text-[#16A34A]" : "text-[#A3A3A3]")} strokeWidth={2} />
-                  <span className={cn("text-[8.5px] font-medium", supported ? "text-[#171717] dark:text-[#E5E5E5]" : "text-[#A3A3A3]")}>
+                  <plat.Icon className={cn("h-3 w-3", supported ? "text-[#16A34A]" : "text-grey/70")} strokeWidth={2} />
+                  <span className={cn("text-[8.5px] font-medium", supported ? "text-ink" : "text-grey/70")}>
                     {plat.name}
                   </span>
                   {supported && (
@@ -219,8 +219,8 @@ export default function HeicHeroDemo() {
       </div>
 
       {/* Caption */}
-      <div className="hidden md:flex items-center justify-center gap-1.5 mt-1.5 text-[10px] text-[#737373] dark:text-[#A3A3A3]">
-        <Smartphone className="h-2.5 w-2.5 text-[#6366F1]" strokeWidth={2} />
+      <div className="hidden md:flex items-center justify-center gap-1.5 mt-1.5 text-[10px] text-grey">
+        <Smartphone className="h-2.5 w-2.5 text-ink" strokeWidth={2} />
         <span>iPhone HEIC → JPG · WebP · PNG · Batch up to 20</span>
       </div>
 

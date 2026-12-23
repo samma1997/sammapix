@@ -486,7 +486,7 @@ const CropPreview = ({
       </div>
 
       {/* Hint */}
-      <p className="text-[11px] text-[#A3A3A3] text-center">
+      <p className="text-[11px] text-grey/70 text-center">
         Drag the frame to choose which area to keep
       </p>
     </div>
@@ -909,8 +909,8 @@ export default function ResizePack({
           className={[
             "border-2 border-dashed rounded-lg p-12 text-center cursor-pointer transition-colors",
             isDragOver
-              ? "border-[#6366F1] bg-[#6366F1]/5"
-              : "border-[#D4D4D4] dark:border-[#444] bg-[#FAFAFA] dark:bg-[#1E1E1E] hover:border-[#A3A3A3] hover:bg-[#F5F5F5] dark:hover:bg-[#252525]",
+              ? "border-ink bg-lime/50"
+              : "border-[#D4D4D4] bg-paper hover:border-ink hover:bg-paper",
           ].join(" ")}
           onClick={() => fileInputRef.current?.click()}
           onKeyDown={(e) => {
@@ -935,23 +935,23 @@ export default function ResizePack({
             onChange={handleFileInput}
           />
           <div className="flex flex-col items-center gap-4">
-            <div className="h-12 w-12 rounded-lg border border-[#E5E5E5] dark:border-[#333] bg-white dark:bg-[#252525] flex items-center justify-center">
+            <div className="h-12 w-12 rounded-lg border border-hair bg-white flex items-center justify-center">
               <ImageIcon
-                className="h-6 w-6 text-[#737373]"
+                className="h-6 w-6 text-grey"
                 strokeWidth={1.5}
               />
             </div>
             <div>
-              <p className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5] mb-1">
+              <p className="text-sm font-medium text-ink mb-1">
                 Drop images to resize
               </p>
-              <p className="text-xs text-[#737373]">
+              <p className="text-xs text-grey">
                 JPG, PNG, WebP &mdash; batch resize with social presets
               </p>
             </div>
             {isPro ? (
-              <span className="text-[11px] text-[#A3A3A3]">
-                <span className="inline-flex items-center gap-0.5 text-[10px] font-semibold bg-[#171717] dark:bg-white text-white dark:text-[#171717] px-1.5 py-0.5 rounded mr-1">
+              <span className="text-[11px] text-grey/70">
+                <span className="inline-flex items-center gap-0.5 text-[10px] font-semibold bg-ink text-white px-1.5 py-0.5 rounded mr-1">
                   PRO
                 </span>
                 Up to {MAX_FILES_PRO} photos
@@ -961,7 +961,7 @@ export default function ResizePack({
                 Free: up to {MAX_FILES_FREE} files &middot;{" "}
                 <Link
                   href="/dashboard/upgrade"
-                  className="underline hover:text-[#737373]"
+                  className="underline hover:text-grey"
                 >
                   Pro: {MAX_FILES_PRO}
                 </Link>
@@ -973,16 +973,16 @@ export default function ResizePack({
 
       {/* ── Config: mode selector + settings ───────────────────────────────── */}
       {uiState === "config" && (
-        <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg bg-white dark:bg-[#191919] overflow-hidden">
+        <div className="border border-hair rounded-lg bg-white overflow-hidden">
           {/* Header */}
-          <div className="flex items-center justify-between px-4 py-3 border-b border-[#E5E5E5] dark:border-[#2A2A2A]">
-            <span className="text-xs font-medium text-[#525252] dark:text-[#A3A3A3]">
+          <div className="flex items-center justify-between px-4 py-3 border-b border-hair">
+            <span className="text-xs font-medium text-grey">
               {pendingFiles.length} image
               {pendingFiles.length !== 1 ? "s" : ""} ready to resize
             </span>
             <button
               onClick={handleReset}
-              className="text-xs text-[#737373] hover:text-[#171717] dark:hover:text-[#E5E5E5] transition-colors"
+              className="text-xs text-grey hover:text-ink transition-colors"
             >
               Clear
             </button>
@@ -997,7 +997,7 @@ export default function ResizePack({
                 {/* W × H inputs */}
                 <div className="flex items-center gap-3 flex-wrap">
                   <div className="flex flex-col gap-1">
-                    <label className="text-[11px] text-[#A3A3A3] uppercase tracking-wide">
+                    <label className="text-[11px] text-grey/70 uppercase tracking-wide">
                       Width (px)
                     </label>
                     <input
@@ -1008,7 +1008,7 @@ export default function ResizePack({
                       onChange={(e) =>
                         handleWidthChange(Number(e.target.value))
                       }
-                      className="w-28 px-3 py-2 text-sm border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md focus:outline-none focus:border-[#6366F1] text-[#171717] dark:text-[#E5E5E5] bg-white dark:bg-[#252525]"
+                      className="w-28 px-3 py-2 text-sm border border-hair rounded-md focus:outline-none focus:border-ink text-ink bg-white"
                     />
                   </div>
 
@@ -1023,8 +1023,8 @@ export default function ResizePack({
                       className={[
                         "flex items-center justify-center h-8 w-8 rounded-md border transition-colors",
                         lockAspect
-                          ? "border-[#171717] dark:border-white bg-[#F5F5F5] dark:bg-[#252525] text-[#171717] dark:text-[#E5E5E5]"
-                          : "border-[#E5E5E5] dark:border-[#2A2A2A] bg-white dark:bg-[#252525] text-[#A3A3A3] hover:border-[#A3A3A3]",
+                          ? "border-ink bg-paper text-ink"
+                          : "border-hair bg-white text-grey/70 hover:border-ink",
                       ].join(" ")}
                     >
                       {lockAspect ? (
@@ -1036,7 +1036,7 @@ export default function ResizePack({
                   </div>
 
                   <div className="flex flex-col gap-1">
-                    <label className="text-[11px] text-[#A3A3A3] uppercase tracking-wide">
+                    <label className="text-[11px] text-grey/70 uppercase tracking-wide">
                       Height (px)
                     </label>
                     <input
@@ -1049,17 +1049,17 @@ export default function ResizePack({
                         handleHeightChange(Number(e.target.value))
                       }
                       className={[
-                        "w-28 px-3 py-2 text-sm border rounded-md focus:outline-none text-[#171717]",
+                        "w-28 px-3 py-2 text-sm border rounded-md focus:outline-none text-ink",
                         lockAspect
-                          ? "border-[#E5E5E5] dark:border-[#2A2A2A] bg-[#FAFAFA] dark:bg-[#1E1E1E] text-[#A3A3A3] cursor-not-allowed"
-                          : "border-[#E5E5E5] dark:border-[#2A2A2A] focus:border-[#6366F1] dark:bg-[#252525] dark:text-[#E5E5E5]",
+                          ? "border-hair bg-paper text-grey/70 cursor-not-allowed"
+                          : "border-hair focus:border-ink",
                       ].join(" ")}
                     />
                   </div>
                 </div>
 
                 {lockAspect && (
-                  <p className="text-[11px] text-[#A3A3A3]">
+                  <p className="text-[11px] text-grey/70">
                     Aspect ratio is locked. Height auto-adjusts per file
                     based on its original ratio.
                   </p>
@@ -1068,7 +1068,7 @@ export default function ResizePack({
                 {/* Platform quick-pick presets (only when injected from a /resize/[platform] page) */}
                 {platformPresets && platformPresets.length > 0 && (
                   <div>
-                    <p className="text-[11px] text-[#A3A3A3] uppercase tracking-wide mb-2">
+                    <p className="text-[11px] text-grey/70 uppercase tracking-wide mb-2">
                       Platform sizes
                     </p>
                     <div className="flex flex-wrap gap-2">
@@ -1086,8 +1086,8 @@ export default function ResizePack({
                             className={[
                               "px-3 py-1.5 text-[11px] border rounded-md transition-colors",
                               isActive
-                                ? "border-[#6366F1] bg-[#6366F1] text-white"
-                                : "border-[#6366F1]/30 dark:border-[#6366F1]/20 bg-white dark:bg-[#252525] text-[#6366F1] hover:bg-[#6366F1]/5",
+                                ? "border-ink bg-ink text-white"
+                                : "border-ink bg-white text-ink hover:bg-lime/50",
                             ].join(" ")}
                           >
                             {pp.label}
@@ -1103,7 +1103,7 @@ export default function ResizePack({
 
                 {/* Social presets */}
                 <div>
-                  <p className="text-[11px] text-[#A3A3A3] uppercase tracking-wide mb-2">
+                  <p className="text-[11px] text-grey/70 uppercase tracking-wide mb-2">
                     Quick presets
                   </p>
                   <div className="flex flex-wrap gap-2">
@@ -1116,8 +1116,8 @@ export default function ResizePack({
                           widthVal === preset.w &&
                           heightVal === preset.h &&
                           !lockAspect
-                            ? "border-[#171717] bg-[#171717] text-white dark:border-white dark:bg-white dark:text-[#171717]"
-                            : "border-[#E5E5E5] dark:border-[#2A2A2A] bg-white dark:bg-[#252525] text-[#525252] dark:text-[#A3A3A3] hover:border-[#A3A3A3] hover:text-[#171717] dark:hover:text-[#E5E5E5]",
+                            ? "border-ink bg-ink text-white"
+                            : "border-hair bg-white text-grey hover:border-ink hover:text-ink",
                         ].join(" ")}
                       >
                         {preset.label}
@@ -1135,7 +1135,7 @@ export default function ResizePack({
             {/* Fit mode- solo in pixel mode con lock OFF */}
             {!lockAspect && (
               <div>
-                <p className="text-xs font-semibold text-[#525252] dark:text-[#A3A3A3] uppercase tracking-wide mb-3">
+                <p className="text-xs font-semibold text-grey uppercase tracking-wide mb-3">
                   Fit mode
                 </p>
                 <div className="flex flex-wrap gap-2">
@@ -1165,15 +1165,15 @@ export default function ResizePack({
                       className={[
                         "px-3 py-1.5 text-[11px] border rounded-md transition-colors",
                         fitMode === opt.value
-                          ? "border-[#171717] bg-[#171717] text-white dark:border-white dark:bg-white dark:text-[#171717]"
-                          : "border-[#E5E5E5] dark:border-[#2A2A2A] bg-white dark:bg-[#252525] text-[#525252] dark:text-[#A3A3A3] hover:border-[#A3A3A3]",
+                          ? "border-ink bg-ink text-white"
+                          : "border-hair bg-white text-grey hover:border-ink",
                       ].join(" ")}
                     >
                       {opt.label}
                     </button>
                   ))}
                 </div>
-                <p className="text-[11px] text-[#A3A3A3] mt-2">
+                <p className="text-[11px] text-grey/70 mt-2">
                   {fitMode === "cover" &&
                     "Crops from center to fill exactly- no distortion, some edges may be cut."}
                   {fitMode === "contain" &&
@@ -1189,7 +1189,7 @@ export default function ResizePack({
               <button
                 onClick={() => shouldShowCrop ? handleEnterCrop() : handleResize(false)}
                 disabled={pendingFiles.length === 0}
-                className="inline-flex items-center justify-center gap-2 px-6 py-2.5 bg-[#171717] text-white dark:bg-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-[#262626] dark:hover:bg-[#E5E5E5] transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+                className="inline-flex items-center justify-center gap-2 px-6 py-2.5 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink/85 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
               >
                 {shouldShowCrop && <Crop className="h-3.5 w-3.5" strokeWidth={1.5} />}
                 {shouldShowCrop
@@ -1204,15 +1204,15 @@ export default function ResizePack({
 
       {/* ── Crop: interactive crop step ────────────────────────────────────── */}
       {uiState === "crop" && (
-        <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg bg-white dark:bg-[#191919] overflow-hidden">
+        <div className="border border-hair rounded-lg bg-white overflow-hidden">
           {/* Header */}
-          <div className="flex items-center justify-between px-4 py-3 border-b border-[#E5E5E5] dark:border-[#2A2A2A]">
-            <span className="text-xs font-medium text-[#525252] dark:text-[#A3A3A3]">
+          <div className="flex items-center justify-between px-4 py-3 border-b border-hair">
+            <span className="text-xs font-medium text-grey">
               Position crop area
             </span>
             <button
               onClick={() => setUiState("config")}
-              className="text-xs text-[#737373] hover:text-[#171717] dark:hover:text-[#E5E5E5] transition-colors"
+              className="text-xs text-grey hover:text-ink transition-colors"
             >
               Back to settings
             </button>
@@ -1221,7 +1221,7 @@ export default function ResizePack({
           <div className="p-6 space-y-6">
             {/* Image navigation */}
             <div className="flex items-center justify-between">
-              <p className="text-[12px] text-[#737373]">
+              <p className="text-[12px] text-grey">
                 Position crop for each image ({cropIndex + 1} of {pendingFiles.length})
               </p>
               <div className="flex items-center gap-2">
@@ -1237,11 +1237,11 @@ export default function ResizePack({
                     }
                   }}
                   disabled={cropIndex === 0}
-                  className="px-3 py-1.5 text-xs border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md disabled:opacity-30 hover:bg-[#F5F5F5] dark:hover:bg-[#2A2A2A] transition-colors"
+                  className="px-3 py-1.5 text-xs border border-hair rounded-md disabled:opacity-30 hover:bg-paper transition-colors"
                 >
                   Prev
                 </button>
-                <span className="text-xs font-mono text-[#737373]">{cropIndex + 1}/{pendingFiles.length}</span>
+                <span className="text-xs font-mono text-grey">{cropIndex + 1}/{pendingFiles.length}</span>
                 <button
                   onClick={() => {
                     if (cropIndex < pendingFiles.length - 1) {
@@ -1254,7 +1254,7 @@ export default function ResizePack({
                     }
                   }}
                   disabled={cropIndex >= pendingFiles.length - 1}
-                  className="px-3 py-1.5 text-xs border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md disabled:opacity-30 hover:bg-[#F5F5F5] dark:hover:bg-[#2A2A2A] transition-colors"
+                  className="px-3 py-1.5 text-xs border border-hair rounded-md disabled:opacity-30 hover:bg-paper transition-colors"
                 >
                   Next
                 </button>
@@ -1262,7 +1262,7 @@ export default function ResizePack({
             </div>
 
             {/* File name */}
-            <p className="text-[11px] text-[#A3A3A3] truncate">
+            <p className="text-[11px] text-grey/70 truncate">
               {pendingFiles[cropIndex]?.file.name}
             </p>
 
@@ -1286,13 +1286,13 @@ export default function ResizePack({
               <button
                 onClick={() => handleResize(true)}
                 disabled={pendingFiles.length === 0}
-                className="inline-flex items-center justify-center gap-2 px-6 py-2.5 bg-[#171717] text-white dark:bg-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-[#262626] dark:hover:bg-[#E5E5E5] transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+                className="inline-flex items-center justify-center gap-2 px-6 py-2.5 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink/85 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
               >
                 Resize all with custom crops
               </button>
               <button
                 onClick={() => handleResize(false)}
-                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 border border-[#E5E5E5] dark:border-[#2A2A2A] bg-white dark:bg-[#252525] text-[#525252] dark:text-[#A3A3A3] text-sm rounded-md hover:border-[#A3A3A3] hover:text-[#171717] dark:hover:text-[#E5E5E5] hover:bg-[#F5F5F5] dark:hover:bg-[#2A2A2A] transition-colors"
+                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 border border-hair bg-white text-grey text-sm rounded-md hover:border-ink hover:text-ink hover:bg-paper transition-colors"
               >
                 Use center crop for all
               </button>
@@ -1303,37 +1303,37 @@ export default function ResizePack({
 
       {/* ── Processing: progress bar ────────────────────────────────────────── */}
       {uiState === "processing" && (
-        <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg bg-white dark:bg-[#191919]">
+        <div className="border border-hair rounded-lg bg-white">
           <div className="flex flex-col items-center justify-center gap-6 px-8 py-16 text-center">
             <div className="relative flex items-center justify-center h-20 w-20">
-              <div className="h-14 w-14 rounded-xl border border-[#E5E5E5] dark:border-[#333] bg-[#FAFAFA] dark:bg-[#252525] flex items-center justify-center">
+              <div className="h-14 w-14 rounded-xl border border-hair bg-paper flex items-center justify-center">
                 <ImageIcon
-                  className="h-7 w-7 text-[#525252]"
+                  className="h-7 w-7 text-grey"
                   strokeWidth={1.5}
                 />
               </div>
-              <div className="absolute inset-0 rounded-full border-2 border-[#F5F5F5] dark:border-[#333] border-t-[#171717] dark:border-t-white animate-spin" />
+              <div className="absolute inset-0 rounded-full border-2 border-hair border-t-[#171717] animate-spin" />
             </div>
 
             <div>
-              <p className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5] mb-1">
+              <p className="text-sm font-medium text-ink mb-1">
                 Resizing your images&hellip;
               </p>
-              <p className="text-xs text-[#A3A3A3]">
+              <p className="text-xs text-grey/70">
                 {processingDone} of {processingTotal} done
               </p>
             </div>
 
             <div className="w-full max-w-xs">
-              <div className="w-full h-1.5 bg-[#F5F5F5] dark:bg-[#333] rounded-full overflow-hidden">
+              <div className="w-full h-1.5 bg-paper rounded-full overflow-hidden">
                 <div
-                  className="h-full bg-[#171717] dark:bg-white rounded-full transition-all duration-300"
+                  className="h-full bg-ink rounded-full transition-all duration-300"
                   style={{ width: `${progressPct}%` }}
                 />
               </div>
               <div className="flex justify-between mt-1.5">
                 <span className="text-[10px] text-[#C4C4C4]">0</span>
-                <span className="text-[10px] text-[#737373] font-medium">
+                <span className="text-[10px] text-grey font-medium">
                   {Math.round(progressPct)}%
                 </span>
                 <span className="text-[10px] text-[#C4C4C4]">
@@ -1349,9 +1349,9 @@ export default function ResizePack({
       {uiState === "done" && (
         <div className="space-y-6">
           {/* Summary */}
-          <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg p-5 bg-white dark:bg-[#191919] flex items-center justify-between gap-4 flex-wrap">
+          <div className="border border-hair rounded-lg p-5 bg-white flex items-center justify-between gap-4 flex-wrap">
             <div>
-              <p className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5]">
+              <p className="text-sm font-semibold text-ink">
                 {successCount} image{successCount !== 1 ? "s" : ""} resized
               </p>
               {entries.length - successCount > 0 && (
@@ -1363,7 +1363,7 @@ export default function ResizePack({
             <div className="flex gap-3">
               <button
                 onClick={handleReset}
-                className="inline-flex items-center gap-2 px-4 py-2 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md text-sm text-[#525252] dark:text-[#A3A3A3] bg-white dark:bg-[#252525] hover:bg-[#F5F5F5] dark:hover:bg-[#2A2A2A] transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 border border-hair rounded-md text-sm text-grey bg-white hover:bg-paper transition-colors"
               >
                 <RotateCcw className="h-4 w-4" strokeWidth={1.5} />
                 Start over
@@ -1371,7 +1371,7 @@ export default function ResizePack({
               {successCount > 0 && (
                 <button
                   onClick={handleDownloadZip}
-                  className="inline-flex items-center gap-2 px-4 py-2 bg-[#171717] text-white dark:bg-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-[#262626] dark:hover:bg-[#E5E5E5] transition-colors"
+                  className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink/85 transition-colors"
                 >
                   {isPro ? (
                     <Download className="h-4 w-4" strokeWidth={1.5} />
@@ -1389,11 +1389,11 @@ export default function ResizePack({
             {entries.map((entry, i) => (
               <div
                 key={i}
-                className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg overflow-hidden bg-white dark:bg-[#191919]"
+                className="border border-hair rounded-lg overflow-hidden bg-white"
               >
                 {/* Thumbnail */}
                 <div
-                  className="relative bg-[#F5F5F5] dark:bg-[#252525] overflow-hidden"
+                  className="relative bg-paper overflow-hidden"
                   style={{
                     aspectRatio: `${entry.resultW} / ${entry.resultH}`,
                   }}
@@ -1419,7 +1419,7 @@ export default function ResizePack({
                 <div className="px-3 py-3 flex items-center justify-between gap-2">
                   <div className="min-w-0">
                     <p
-                      className="text-[12px] font-medium text-[#171717] dark:text-[#E5E5E5] truncate"
+                      className="text-[12px] font-medium text-ink truncate"
                       title={entry.file.name}
                     >
                       {entry.file.name}
@@ -1429,7 +1429,7 @@ export default function ResizePack({
                         Failed
                       </p>
                     ) : (
-                      <p className="text-[11px] text-[#A3A3A3] mt-0.5">
+                      <p className="text-[11px] text-grey/70 mt-0.5">
                         {entry.resultW} &times; {entry.resultH} px
                       </p>
                     )}
@@ -1438,7 +1438,7 @@ export default function ResizePack({
                     <button
                       onClick={() => handleDownloadSingle(entry)}
                       title="Download this image"
-                      className="shrink-0 flex items-center justify-center h-8 w-8 rounded-md border border-[#E5E5E5] dark:border-[#2A2A2A] text-[#525252] dark:text-[#A3A3A3] hover:border-[#171717] dark:hover:border-[#E5E5E5] hover:text-[#171717] dark:hover:text-[#E5E5E5] hover:bg-[#F5F5F5] dark:hover:bg-[#2A2A2A] transition-colors"
+                      className="shrink-0 flex items-center justify-center h-8 w-8 rounded-md border border-hair text-grey hover:border-ink hover:text-ink hover:bg-paper transition-colors"
                     >
                       <ArrowDownToLine
                         className="h-3.5 w-3.5"

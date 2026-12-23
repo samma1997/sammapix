@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
  * SEO name) sopra. Sotto: WordPress-like post preview con foto inserita
  * + caption + alt text per dimostrare che è "blog-ready".
  *
- * Brand color #8B5CF6 violet
+ * Brand color #0A0A0A violet
  */
 
 const STEPS = [
@@ -102,18 +102,18 @@ export default function BlogdropHeroDemo() {
   return (
     <div className="relative">
       <div
-        className="relative rounded-md overflow-hidden shadow-sm border border-[#E5E5E5] dark:border-[#2A2A2A] bg-white dark:bg-[#171717]"
+        className="relative rounded-md overflow-hidden shadow-sm border border-hair bg-white"
         style={{ aspectRatio: "4/3" }}
       >
         {/* Toolbar */}
-        <div className="flex items-center gap-2 px-2 py-1.5 border-b border-[#E5E5E5] dark:border-[#2A2A2A] bg-[#F5F5F5] dark:bg-[#1E1E1E]">
+        <div className="flex items-center gap-2 px-2 py-1.5 border-b border-hair bg-paper">
           <div className="flex gap-1.5">
             <span className="w-2 h-2 rounded-full bg-[#FF5F57]" />
             <span className="w-2 h-2 rounded-full bg-[#FEBC2E]" />
             <span className="w-2 h-2 rounded-full bg-[#28C840]" />
           </div>
-          <span className="text-[10px] font-medium text-[#737373] ml-1">BlogDrop · WordPress-ready</span>
-          <div className="ml-auto inline-flex items-center gap-1 text-[9px] font-bold px-1.5 py-0.5 rounded text-[#5B21B6] bg-[#8B5CF6]/12 dark:text-[#C4B5FD]">
+          <span className="text-[10px] font-medium text-grey ml-1">BlogDrop · WordPress-ready</span>
+          <div className="ml-auto inline-flex items-center gap-1 text-[9px] font-bold px-1.5 py-0.5 rounded text-[#5B21B6] bg-lime/50">
             <FileText className="h-2.5 w-2.5" strokeWidth={2.5} />
             CMS
           </div>
@@ -133,18 +133,18 @@ export default function BlogdropHeroDemo() {
                       done
                         ? "border-[#22C55E]/40 bg-[#22C55E]/[0.06]"
                         : active
-                        ? "border-[#8B5CF6] bg-[#8B5CF6]/[0.08] scale-105 shadow-sm"
-                        : "border-dashed border-[#E5E5E5] dark:border-[#2A2A2A] bg-[#FAFAFA] dark:bg-[#1A1A1A]"
+                        ? "border-[#0A0A0A] bg-lime/50 scale-105 shadow-sm"
+                        : "border-dashed border-hair bg-paper"
                     )}
                   >
                     {done ? (
                       <CheckCircle2 className="h-3 w-3 text-[#16A34A] mb-0.5" strokeWidth={2.5} />
                     ) : active ? (
-                      <s.Icon className="h-3 w-3 text-[#8B5CF6] mb-0.5" strokeWidth={2} style={{ animation: "bd-spin 1s linear infinite" }} />
+                      <s.Icon className="h-3 w-3 text-ink mb-0.5" strokeWidth={2} style={{ animation: "bd-spin 1s linear infinite" }} />
                     ) : (
-                      <s.Icon className="h-3 w-3 text-[#A3A3A3] mb-0.5" strokeWidth={2} />
+                      <s.Icon className="h-3 w-3 text-grey/70 mb-0.5" strokeWidth={2} />
                     )}
-                    <span className={cn("text-[8px] font-semibold leading-none", done ? "text-[#16A34A]" : active ? "text-[#5B21B6] dark:text-[#C4B5FD]" : "text-[#A3A3A3]")}>
+                    <span className={cn("text-[8px] font-semibold leading-none", done ? "text-[#16A34A]" : active ? "text-[#5B21B6]" : "text-grey/70")}>
                       {s.label}
                     </span>
                   </div>
@@ -154,10 +154,10 @@ export default function BlogdropHeroDemo() {
           </div>
 
           {/* WordPress post preview */}
-          <div className="flex-1 rounded border border-[#E5E5E5] dark:border-[#2A2A2A] bg-white dark:bg-[#1E1E1E] overflow-hidden flex flex-col">
+          <div className="flex-1 rounded border border-hair bg-white overflow-hidden flex flex-col">
             {/* Browser mini-bar */}
-            <div className="px-2 py-1 border-b border-[#E5E5E5] dark:border-[#2A2A2A] bg-[#FAFAFA] dark:bg-[#1A1A1A] flex items-center gap-1">
-              <span className="text-[8px] font-mono text-[#A3A3A3] truncate">myblog.com/post-preview</span>
+            <div className="px-2 py-1 border-b border-hair bg-paper flex items-center gap-1">
+              <span className="text-[8px] font-mono text-grey/70 truncate">myblog.com/post-preview</span>
               <span className="ml-auto inline-flex items-center gap-0.5 text-[8px] font-bold text-[#16A34A] bg-[#22C55E]/10 px-1 py-0.5 rounded">
                 <CheckCircle2 className="h-2 w-2" strokeWidth={2.5} />
                 {savedPct}%
@@ -166,11 +166,11 @@ export default function BlogdropHeroDemo() {
             {/* Post content mock */}
             <div className="flex-1 p-2 flex flex-col gap-1.5">
               {/* Post title */}
-              <div className="text-[10.5px] font-bold text-[#171717] dark:text-[#E5E5E5] leading-tight">
+              <div className="text-[10.5px] font-bold text-ink leading-tight">
                 {sample.postTitle}
               </div>
               {/* Image inserted in post */}
-              <div className="relative aspect-[16/9] rounded overflow-hidden border border-[#E5E5E5] dark:border-[#2A2A2A]">
+              <div className="relative aspect-[16/9] rounded overflow-hidden border border-hair">
                 <Image
                   src={sample.src}
                   alt={sample.altText}
@@ -191,14 +191,14 @@ export default function BlogdropHeroDemo() {
               </div>
               {/* Alt text + size info */}
               <div className="flex items-center gap-1.5 text-[8.5px]">
-                <span className="font-semibold text-[#737373]">alt:</span>
-                <span className="text-[#171717] dark:text-[#E5E5E5] truncate flex-1">
+                <span className="font-semibold text-grey">alt:</span>
+                <span className="text-ink truncate flex-1">
                   {isDone ? sample.altText : "(generating…)"}
                 </span>
               </div>
-              <div className="flex items-center justify-between text-[8px] text-[#737373] tabular-nums">
+              <div className="flex items-center justify-between text-[8px] text-grey tabular-nums">
                 <span>
-                  <span className="font-bold text-[#171717] dark:text-[#E5E5E5]">{formatKB(currentSize)}</span>
+                  <span className="font-bold text-ink">{formatKB(currentSize)}</span>
                   {savedPct > 0 && <span className="text-[#16A34A] ml-1 font-bold">(-{savedPct}%)</span>}
                 </span>
                 <span>1200×900 px · WebP</span>
@@ -208,12 +208,12 @@ export default function BlogdropHeroDemo() {
 
           {/* Footer */}
           <div className="flex items-center justify-between gap-2 text-[8.5px]">
-            <span className="inline-flex items-center gap-1 text-[#737373]">
-              <Sparkles className="h-2.5 w-2.5 text-[#8B5CF6]" strokeWidth={2} />
+            <span className="inline-flex items-center gap-1 text-grey">
+              <Sparkles className="h-2.5 w-2.5 text-ink" strokeWidth={2} />
               <span>WordPress · Ghost · Medium ready</span>
             </span>
             {isDone && (
-              <button className="inline-flex items-center gap-1 text-[9px] font-bold text-white bg-[#8B5CF6] hover:bg-[#7C3AED] px-1.5 py-0.5 rounded shadow-sm">
+              <button className="inline-flex items-center gap-1 text-[9px] font-bold text-white bg-ink hover:bg-[#0A0A0A] px-1.5 py-0.5 rounded shadow-sm">
                 <Download className="h-2.5 w-2.5" strokeWidth={2.5} />
                 ZIP
               </button>
@@ -223,8 +223,8 @@ export default function BlogdropHeroDemo() {
       </div>
 
       {/* Caption */}
-      <div className="hidden md:flex items-center justify-center gap-1.5 mt-1.5 text-[10px] text-[#737373] dark:text-[#A3A3A3]">
-        <FileText className="h-2.5 w-2.5 text-[#8B5CF6]" strokeWidth={2} />
+      <div className="hidden md:flex items-center justify-center gap-1.5 mt-1.5 text-[10px] text-grey">
+        <FileText className="h-2.5 w-2.5 text-ink" strokeWidth={2} />
         <span>Compress + Resize 1200 + WebP + AI alt text · 1 click</span>
       </div>
 

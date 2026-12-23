@@ -179,7 +179,7 @@ export default function UpscalePage() {
       {/* ============================================================ */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
         <div className="max-w-[760px]">
-          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
+          <h2 className="font-display m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             See the difference
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -200,8 +200,8 @@ export default function UpscalePage() {
               <p className="text-[15px] md:text-base text-grey mt-1">Low resolution</p>
             </div>
             {/* Upscaled */}
-            <div className="border border-[#8B5CF6]/30 bg-[#8B5CF6]/[0.03] p-6 text-center">
-              <div className="w-16 h-16 mx-auto mb-4 bg-[#8B5CF6]/10 border border-[#8B5CF6]/20 flex items-center justify-center">
+            <div className="border border-hair bg-lime/50 p-6 text-center">
+              <div className="w-16 h-16 mx-auto mb-4 bg-lime/50 border border-hair flex items-center justify-center">
                 <Maximize2
                   className="h-7 w-7 text-ink"
                   strokeWidth={1.5}
@@ -226,7 +226,7 @@ export default function UpscalePage() {
       {/* ============================================================ */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
         <div className="max-w-[760px]">
-          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
+          <h2 className="font-display m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             SammaPix vs Topaz Gigapixel AI
           </h2>
           <p className="text-[15px] md:text-base text-grey mb-6">
@@ -247,7 +247,7 @@ export default function UpscalePage() {
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E5E5E5]">
+              <tbody className="divide-y divide-hair">
                 {[
                   {
                     feature: "Price",
@@ -292,7 +292,7 @@ export default function UpscalePage() {
                     highlight: false,
                   },
                 ].map(({ feature, topaz, sammapix, highlight }) => (
-                  <tr key={feature} className={highlight ? "bg-[#8B5CF6]/[0.03]" : ""}>
+                  <tr key={feature} className={highlight ? "bg-lime/50" : ""}>
                     <td className="px-4 py-3 text-ink font-medium text-sm">
                       {feature}
                     </td>
@@ -349,7 +349,7 @@ export default function UpscalePage() {
       {/* ============================================================ */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
         <div className="max-w-[760px]">
-          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
+          <h2 className="font-display m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Why SammaPix?
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -361,7 +361,7 @@ export default function UpscalePage() {
                   strokeWidth={1.5}
                 />
               </div>
-              <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
+              <h3 className="font-display m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
                 100% Private
               </h3>
               <p className="text-[15px] md:text-base text-grey leading-[1.65]">
@@ -377,7 +377,7 @@ export default function UpscalePage() {
                   strokeWidth={1.5}
                 />
               </div>
-              <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
+              <h3 className="font-display m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
                 Smart Multi-Pass
               </h3>
               <p className="text-[15px] md:text-base text-grey leading-[1.65]">
@@ -393,7 +393,7 @@ export default function UpscalePage() {
                   strokeWidth={1.5}
                 />
               </div>
-              <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
+              <h3 className="font-display m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
                 PNG Output
               </h3>
               <p className="text-[15px] md:text-base text-grey leading-[1.65]">
@@ -412,10 +412,10 @@ export default function UpscalePage() {
       {/* ============================================================ */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
         <div className="max-w-[760px]">
-          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
+          <h2 className="font-display m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Frequently asked questions
           </h2>
-          <div className="divide-y divide-[#E5E5E5]">
+          <div className="divide-y divide-hair">
             {faqs.map((faq) => (
               <details key={faq.question} className="group py-4">
                 <summary className="cursor-pointer list-none flex items-start justify-between gap-4 text-sm font-medium text-ink hover:text-ink transition-colors [&::-webkit-details-marker]:hidden">
@@ -438,7 +438,7 @@ export default function UpscalePage() {
       {/* ============================================================ */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
         <div className="max-w-[760px]">
-          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
+          <h2 className="font-display m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Why look for a free Topaz Gigapixel alternative?
           </h2>
           <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-4">
@@ -455,7 +455,7 @@ export default function UpscalePage() {
             old low-resolution images. Everything runs in your browser — your
             images never leave your device.
           </p>
-          <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
+          <h3 className="font-display m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
             When should you upscale images?
           </h3>
           <ul className="text-sm text-grey leading-relaxed space-y-2 list-none pl-0">

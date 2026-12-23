@@ -585,8 +585,8 @@ export default function ExifLens() {
           className={[
             "border-2 border-dashed rounded-lg p-12 text-center cursor-pointer transition-colors",
             isDragOver
-              ? "border-[#6366F1] bg-[#6366F1]/5"
-              : "border-[#D4D4D4] dark:border-[#444] bg-[#FAFAFA] dark:bg-[#1E1E1E] hover:border-[#A3A3A3] hover:bg-[#F5F5F5] dark:hover:bg-[#252525]",
+              ? "border-ink bg-lime/50"
+              : "border-[#D4D4D4] bg-paper hover:border-ink hover:bg-paper",
           ].join(" ")}
           onClick={() => fileInputRef.current?.click()}
           onKeyDown={(e) => {
@@ -611,30 +611,30 @@ export default function ExifLens() {
             onChange={handleFileInput}
           />
           <div className="flex flex-col items-center gap-4">
-            <div className="h-12 w-12 rounded-lg border border-[#E5E5E5] dark:border-[#333] bg-white dark:bg-[#252525] flex items-center justify-center">
-              <Shield className="h-6 w-6 text-[#737373]" strokeWidth={1.5} />
+            <div className="h-12 w-12 rounded-lg border border-hair bg-white flex items-center justify-center">
+              <Shield className="h-6 w-6 text-grey" strokeWidth={1.5} />
             </div>
             <div>
-              <p className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5] mb-1">
+              <p className="text-sm font-medium text-ink mb-1">
                 Drop photos or click to browse
               </p>
-              <p className="text-xs text-[#737373]">
+              <p className="text-xs text-grey">
                 JPG, JPEG, HEIC, PNG - EXIF metadata read locally
               </p>
             </div>
-            <p className="text-xs text-[#A3A3A3] max-w-xs leading-relaxed">
+            <p className="text-xs text-grey/70 max-w-xs leading-relaxed">
               Your photos never leave your device- all processing happens in
               your browser
             </p>
             {isPro ? (
-              <span className="text-[11px] text-[#A3A3A3]">
-                <span className="inline-flex items-center gap-0.5 text-[10px] font-semibold bg-[#171717] dark:bg-white text-white dark:text-[#171717] px-1.5 py-0.5 rounded mr-1">PRO</span>
+              <span className="text-[11px] text-grey/70">
+                <span className="inline-flex items-center gap-0.5 text-[10px] font-semibold bg-ink text-white px-1.5 py-0.5 rounded mr-1">PRO</span>
                 Up to 500 photos
               </span>
             ) : (
               <p className="text-[11px] text-[#C4C4C4]">
                 Free: up to {MAX_FILES_FREE} files &middot;{" "}
-                <Link href="/dashboard/upgrade" className="underline hover:text-[#737373]">
+                <Link href="/dashboard/upgrade" className="underline hover:text-grey">
                   Pro: 500
                 </Link>
               </p>
@@ -644,67 +644,67 @@ export default function ExifLens() {
       )}
 
       {uiState === "parsing" && (
-        <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg p-8 bg-white dark:bg-[#191919]">
+        <div className="border border-hair rounded-lg p-8 bg-white">
           <div className="mb-4">
             <div className="flex justify-between items-center mb-2">
-              <span className="text-xs font-medium text-[#525252] dark:text-[#A3A3A3]">
+              <span className="text-xs font-medium text-grey">
                 Reading metadata
               </span>
-              <span className="text-xs text-[#A3A3A3]">{parseProgress}%</span>
+              <span className="text-xs text-grey/70">{parseProgress}%</span>
             </div>
-            <div className="w-full h-1.5 bg-[#F5F5F5] dark:bg-[#333] rounded-full overflow-hidden">
+            <div className="w-full h-1.5 bg-paper rounded-full overflow-hidden">
               <div
-                className="h-full bg-[#171717] dark:bg-white rounded-full transition-all duration-300"
+                className="h-full bg-ink rounded-full transition-all duration-300"
                 style={{ width: `${parseProgress}%` }}
               />
             </div>
           </div>
-          <p className="text-xs text-[#737373] truncate">{parseMessage}</p>
+          <p className="text-xs text-grey truncate">{parseMessage}</p>
         </div>
       )}
 
       {uiState === "cleaning" && (
-        <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg p-8 bg-white dark:bg-[#191919]">
+        <div className="border border-hair rounded-lg p-8 bg-white">
           <div className="mb-4">
             <div className="flex justify-between items-center mb-2">
-              <span className="text-xs font-medium text-[#525252] dark:text-[#A3A3A3]">
+              <span className="text-xs font-medium text-grey">
                 Removing sensitive data
               </span>
-              <span className="text-xs text-[#A3A3A3]">{parseProgress}%</span>
+              <span className="text-xs text-grey/70">{parseProgress}%</span>
             </div>
-            <div className="w-full h-1.5 bg-[#F5F5F5] dark:bg-[#333] rounded-full overflow-hidden">
+            <div className="w-full h-1.5 bg-paper rounded-full overflow-hidden">
               <div
-                className="h-full bg-[#171717] dark:bg-white rounded-full transition-all duration-300"
+                className="h-full bg-ink rounded-full transition-all duration-300"
                 style={{ width: `${parseProgress}%` }}
               />
             </div>
           </div>
-          <p className="text-xs text-[#737373] truncate">{parseMessage || "Processing…"}</p>
+          <p className="text-xs text-grey truncate">{parseMessage || "Processing…"}</p>
         </div>
       )}
 
       {uiState === "downloading" && (
-        <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg p-8 bg-white dark:bg-[#191919]">
+        <div className="border border-hair rounded-lg p-8 bg-white">
           <div className="mb-4">
             <div className="flex justify-between items-center mb-2">
-              <span className="text-xs font-medium text-[#525252] dark:text-[#A3A3A3]">
+              <span className="text-xs font-medium text-grey">
                 Building ZIP archive
               </span>
-              <span className="text-xs text-[#A3A3A3]">…</span>
+              <span className="text-xs text-grey/70">…</span>
             </div>
-            <div className="w-full h-1.5 bg-[#F5F5F5] dark:bg-[#333] rounded-full overflow-hidden">
-              <div className="h-full bg-[#171717] dark:bg-white rounded-full animate-pulse w-full" />
+            <div className="w-full h-1.5 bg-paper rounded-full overflow-hidden">
+              <div className="h-full bg-ink rounded-full animate-pulse w-full" />
             </div>
           </div>
-          <p className="text-xs text-[#737373]">Preparing your files for download…</p>
+          <p className="text-xs text-grey">Preparing your files for download…</p>
         </div>
       )}
 
       {uiState === "results" && (
         <div className="space-y-4">
           {/* Summary bar */}
-          <div className="flex items-center justify-between py-3 border-b border-[#E5E5E5] dark:border-[#2A2A2A]">
-            <p className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5]">
+          <div className="flex items-center justify-between py-3 border-b border-hair">
+            <p className="text-sm font-medium text-ink">
               {files.length} file{files.length !== 1 ? "s" : ""}
               {filesWithGps.length > 0 && (
                 <span className="ml-2 inline-flex items-center gap-1 text-[11px] font-medium bg-[#FEF2F2] text-[#DC2626] border border-[#FECACA] px-2 py-0.5 rounded">
@@ -715,7 +715,7 @@ export default function ExifLens() {
             </p>
             <button
               onClick={handleReset}
-              className="inline-flex items-center gap-1.5 text-xs text-[#737373] hover:text-[#171717] transition-colors"
+              className="inline-flex items-center gap-1.5 text-xs text-grey hover:text-ink transition-colors"
             >
               <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.5} />
               Start over
@@ -726,27 +726,27 @@ export default function ExifLens() {
             <>
               {/* Mode selector */}
               <div>
-                <p className="text-xs font-medium text-[#525252] dark:text-[#A3A3A3] mb-2">What do you want to remove?</p>
+                <p className="text-xs font-medium text-grey mb-2">What do you want to remove?</p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   <button
                     onClick={() => setCleanMode("gps")}
                     className={[
                       "text-left p-3 border rounded-md transition-colors",
                       cleanMode === "gps"
-                        ? "border-[#171717] dark:border-white bg-white dark:bg-[#252525]"
-                        : "border-[#E5E5E5] dark:border-[#333] bg-[#FAFAFA] dark:bg-[#1E1E1E] hover:border-[#A3A3A3]",
+                        ? "border-ink bg-white"
+                        : "border-hair bg-paper hover:border-ink",
                     ].join(" ")}
                   >
                     <div className="flex items-center gap-2 mb-1">
                       <div className={[
                         "h-3.5 w-3.5 rounded-full border-2 flex items-center justify-center shrink-0",
-                        cleanMode === "gps" ? "border-[#171717] dark:border-white" : "border-[#D4D4D4] dark:border-[#555]",
+                        cleanMode === "gps" ? "border-ink" : "border-[#D4D4D4]",
                       ].join(" ")}>
-                        {cleanMode === "gps" && <div className="h-1.5 w-1.5 rounded-full bg-[#171717] dark:bg-white" />}
+                        {cleanMode === "gps" && <div className="h-1.5 w-1.5 rounded-full bg-ink" />}
                       </div>
-                      <span className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5]">GPS location only</span>
+                      <span className="text-sm font-medium text-ink">GPS location only</span>
                     </div>
-                    <p className="text-xs text-[#737373] pl-5.5">Keeps camera, date, settings. Removes just the coordinates.</p>
+                    <p className="text-xs text-grey pl-5.5">Keeps camera, date, settings. Removes just the coordinates.</p>
                   </button>
 
                   <button
@@ -754,20 +754,20 @@ export default function ExifLens() {
                     className={[
                       "text-left p-3 border rounded-md transition-colors",
                       cleanMode === "all"
-                        ? "border-[#171717] dark:border-white bg-white dark:bg-[#252525]"
-                        : "border-[#E5E5E5] dark:border-[#333] bg-[#FAFAFA] dark:bg-[#1E1E1E] hover:border-[#A3A3A3]",
+                        ? "border-ink bg-white"
+                        : "border-hair bg-paper hover:border-ink",
                     ].join(" ")}
                   >
                     <div className="flex items-center gap-2 mb-1">
                       <div className={[
                         "h-3.5 w-3.5 rounded-full border-2 flex items-center justify-center shrink-0",
-                        cleanMode === "all" ? "border-[#171717] dark:border-white" : "border-[#D4D4D4] dark:border-[#555]",
+                        cleanMode === "all" ? "border-ink" : "border-[#D4D4D4]",
                       ].join(" ")}>
-                        {cleanMode === "all" && <div className="h-1.5 w-1.5 rounded-full bg-[#171717] dark:bg-white" />}
+                        {cleanMode === "all" && <div className="h-1.5 w-1.5 rounded-full bg-ink" />}
                       </div>
-                      <span className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5]">All EXIF data</span>
+                      <span className="text-sm font-medium text-ink">All EXIF data</span>
                     </div>
-                    <p className="text-xs text-[#737373] pl-5.5">Complete clean- removes GPS, camera, date, everything.</p>
+                    <p className="text-xs text-grey pl-5.5">Complete clean- removes GPS, camera, date, everything.</p>
                   </button>
                 </div>
               </div>
@@ -800,7 +800,7 @@ export default function ExifLens() {
               {!isCleaned && (
                 <button
                   onClick={handleClean}
-                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-medium bg-[#171717] dark:bg-white text-white dark:text-[#171717] rounded-md hover:bg-[#262626] dark:hover:bg-[#E5E5E5] transition-colors"
+                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-medium bg-ink text-white rounded-md hover:bg-ink/85 transition-colors"
                 >
                   <ShieldOff className="h-4 w-4" strokeWidth={1.5} />
                   {cleanMode === "gps" ? "Remove GPS data" : "Remove all EXIF"}
@@ -810,7 +810,7 @@ export default function ExifLens() {
               {/* Step 2: Success banner + Download button- shown after cleaning */}
               {isCleaned && (
                 <div className="space-y-3">
-                  <div className="flex items-center gap-2 px-4 py-3 bg-[#F0FDF4] dark:bg-[#0d2218] border border-[#BBF7D0] dark:border-[#166534] rounded-md">
+                  <div className="flex items-center gap-2 px-4 py-3 bg-[#F0FDF4] border border-[#BBF7D0] rounded-md">
                     <svg className="h-4 w-4 text-[#16A34A] shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                       <path fillRule="evenodd" d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z" clipRule="evenodd" />
                     </svg>
@@ -820,7 +820,7 @@ export default function ExifLens() {
                   </div>
                   <button
                     onClick={handleDownload}
-                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-medium bg-[#171717] dark:bg-white text-white dark:text-[#171717] rounded-md hover:bg-[#262626] dark:hover:bg-[#E5E5E5] transition-colors"
+                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-medium bg-ink text-white rounded-md hover:bg-ink/85 transition-colors"
                   >
                     <svg className="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                       <path d="M10.75 2.75a.75.75 0 0 0-1.5 0v8.614L6.295 8.235a.75.75 0 1 0-1.09 1.03l4.25 4.5a.75.75 0 0 0 1.09 0l4.25-4.5a.75.75 0 0 0-1.09-1.03l-2.955 3.129V2.75Z" />
@@ -857,7 +857,7 @@ const ExifFileCard = ({ file }: ExifFileCardProps) => {
   const isHeic = file.fileType === "heic";
 
   return (
-    <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md bg-white dark:bg-[#1E1E1E] overflow-hidden">
+    <div className="border border-hair rounded-md bg-white overflow-hidden">
       <div className="flex items-center gap-3 px-4 py-3">
         <button
           className="flex items-center gap-3 flex-1 min-w-0 text-left"
@@ -866,7 +866,7 @@ const ExifFileCard = ({ file }: ExifFileCardProps) => {
         >
           <svg
             className={[
-              "h-4 w-4 text-[#A3A3A3] transition-transform shrink-0",
+              "h-4 w-4 text-grey/70 transition-transform shrink-0",
               expanded ? "rotate-180" : "",
             ].join(" ")}
             fill="none"
@@ -880,13 +880,13 @@ const ExifFileCard = ({ file }: ExifFileCardProps) => {
               d="M19.5 8.25l-7.5 7.5-7.5-7.5"
             />
           </svg>
-          <span className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5] truncate">
+          <span className="text-sm font-medium text-ink truncate">
             {file.original.name}
           </span>
         </button>
 
         <div className="flex items-center gap-2 shrink-0">
-          <span className="text-[11px] text-[#737373] bg-[#F5F5F5] dark:bg-[#252525] border border-[#E5E5E5] dark:border-[#333] px-2 py-0.5 rounded">
+          <span className="text-[11px] text-grey bg-paper border border-hair px-2 py-0.5 rounded">
             {formatBytes(file.original.size)}
           </span>
           {file.hasGps && file.status !== "done-gps" && file.status !== "done-exif" && (
@@ -909,10 +909,10 @@ const ExifFileCard = ({ file }: ExifFileCardProps) => {
       </div>
 
       {expanded && (
-        <div className="border-t border-[#E5E5E5] dark:border-[#2A2A2A] bg-[#FAFAFA] dark:bg-[#191919]">
+        <div className="border-t border-hair bg-paper">
           {isPng && (
             <div className="px-4 py-3">
-              <p className="text-xs text-[#737373]">
+              <p className="text-xs text-grey">
                 PNG files do not contain EXIF metadata.
               </p>
             </div>
@@ -956,7 +956,7 @@ const ExifMetadataGrid = ({ exif }: ExifMetadataGridProps) => {
   if (!exif) {
     return (
       <div className="px-4 py-3">
-        <p className="text-xs text-[#A3A3A3]">
+        <p className="text-xs text-grey/70">
           No EXIF metadata found in this file.
         </p>
       </div>
@@ -977,12 +977,12 @@ const ExifMetadataGrid = ({ exif }: ExifMetadataGridProps) => {
       >
         {exif.location ? (
           <div className="space-y-0.5">
-            <p className="text-xs text-[#525252]">
+            <p className="text-xs text-grey">
               {formatCoord(exif.location.latitude, "N", "S")},{" "}
               {formatCoord(exif.location.longitude, "E", "W")}
             </p>
             {exif.location.altitude !== undefined && (
-              <p className="text-xs text-[#737373]">
+              <p className="text-xs text-grey">
                 {exif.location.altitude.toFixed(0)} m altitude
               </p>
             )}
@@ -991,7 +991,7 @@ const ExifMetadataGrid = ({ exif }: ExifMetadataGridProps) => {
                 href={googleMapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[11px] text-[#6366F1] hover:underline"
+                className="text-[11px] text-ink hover:underline"
               >
                 View on Google Maps
               </a>
@@ -1010,13 +1010,13 @@ const ExifMetadataGrid = ({ exif }: ExifMetadataGridProps) => {
         {exif.camera ? (
           <div className="space-y-0.5">
             {exif.camera.make && (
-              <p className="text-xs text-[#525252]">{exif.camera.make}</p>
+              <p className="text-xs text-grey">{exif.camera.make}</p>
             )}
             {exif.camera.model && (
-              <p className="text-xs text-[#525252]">{exif.camera.model}</p>
+              <p className="text-xs text-grey">{exif.camera.model}</p>
             )}
             {exif.camera.lensModel && (
-              <p className="text-xs text-[#737373]">{exif.camera.lensModel}</p>
+              <p className="text-xs text-grey">{exif.camera.lensModel}</p>
             )}
           </div>
         ) : (
@@ -1058,7 +1058,7 @@ const ExifMetadataGrid = ({ exif }: ExifMetadataGridProps) => {
         present={!!exif.date?.dateTimeOriginal}
       >
         {exif.date?.dateTimeOriginal ? (
-          <p className="text-xs text-[#525252]">
+          <p className="text-xs text-grey">
             {formatDate(exif.date.dateTimeOriginal)}
           </p>
         ) : (
@@ -1072,7 +1072,7 @@ const ExifMetadataGrid = ({ exif }: ExifMetadataGridProps) => {
           label="Software"
           present
         >
-          <p className="text-xs text-[#525252]">{exif.software.software}</p>
+          <p className="text-xs text-grey">{exif.software.software}</p>
         </MetaSection>
       )}
     </div>
@@ -1097,12 +1097,12 @@ const MetaSection = ({
   warning,
   children,
 }: MetaSectionProps) => (
-  <div className="p-3 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md bg-white dark:bg-[#1E1E1E]">
+  <div className="p-3 border border-hair rounded-md bg-white">
     <div className="flex items-center gap-1.5 mb-2">
-      <span className={warning ? "text-[#DC2626]" : "text-[#737373]"}>
+      <span className={warning ? "text-[#DC2626]" : "text-grey"}>
         {icon}
       </span>
-      <span className="text-[11px] font-semibold text-[#525252] dark:text-[#A3A3A3] uppercase tracking-wider">
+      <span className="text-[11px] font-semibold text-grey uppercase tracking-wider">
         {label}
       </span>
       {warning && (
@@ -1115,7 +1115,7 @@ const MetaSection = ({
   </div>
 );
 
-const NoData = () => <p className="text-xs text-[#A3A3A3]">No data</p>;
+const NoData = () => <p className="text-xs text-grey/70">No data</p>;
 
 interface MetaBadgeProps {
   label: string;
@@ -1123,7 +1123,7 @@ interface MetaBadgeProps {
 }
 
 const MetaBadge = ({ label, value }: MetaBadgeProps) => (
-  <span className="text-[11px] font-medium bg-[#F5F5F5] dark:bg-[#252525] border border-[#E5E5E5] dark:border-[#333] text-[#525252] dark:text-[#A3A3A3] px-2 py-0.5 rounded">
+  <span className="text-[11px] font-medium bg-paper border border-hair text-grey px-2 py-0.5 rounded">
     {label}
     {value}
   </span>

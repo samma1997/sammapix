@@ -60,7 +60,7 @@ export default function CollageMakerHeroDemo() {
     { bg: "#EC489920", line: "#EC489960" },
     { bg: "#14B8A620", line: "#14B8A660" },
     { bg: "#F59E0B20", line: "#F59E0B60" },
-    { bg: "#6366F120", line: "#6366F160" },
+    { bg: "#0A0A0A20", line: "#0A0A0A60" },
     { bg: "#22C55E20", line: "#22C55E60" },
   ];
 
@@ -79,10 +79,10 @@ export default function CollageMakerHeroDemo() {
   });
 
   return (
-    <div className="relative flex flex-col items-center justify-center py-8 px-4 bg-[#F8F8F8] dark:bg-[#1A1A1A] rounded-xl border border-[#E5E5E5] dark:border-[#2A2A2A] overflow-hidden select-none">
+    <div className="relative flex flex-col items-center justify-center py-8 px-4 bg-[#F8F8F8] rounded-xl border border-hair overflow-hidden select-none">
       {/* Dot grid background */}
       <div
-        className="absolute inset-0 opacity-[0.03] dark:opacity-[0.06]"
+        className="absolute inset-0 opacity-[0.03]"
         style={{
           backgroundImage: "radial-gradient(circle, #0EA5E9 1px, transparent 1px)",
           backgroundSize: "20px 20px",
@@ -152,7 +152,7 @@ export default function CollageMakerHeroDemo() {
         >
           {current.label}
         </span>
-        <span className="text-xs text-[#737373] dark:text-[#A3A3A3]">layout</span>
+        <span className="text-xs text-grey">layout</span>
       </div>
 
       {/* Phase dots */}
@@ -170,7 +170,7 @@ export default function CollageMakerHeroDemo() {
         ))}
       </div>
 
-      <p className="mt-4 text-[11px] text-[#A3A3A3] text-center leading-relaxed px-4">
+      <p className="mt-4 text-[11px] text-grey/70 text-center leading-relaxed px-4">
         Choose a grid layout, combine your photos.
         <br />
         Files never leave your browser.

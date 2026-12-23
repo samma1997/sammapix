@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
  * orizzontale animata, OCR testo che si compila riga per riga a dx con
  * typing animation. Languages chip per mostrare multi-lingua.
  *
- * Brand color #6366F1 indigo
+ * Brand color #0A0A0A indigo
  */
 
 type Sample = {
@@ -120,20 +120,20 @@ export default function ImageToTextHeroDemo() {
   return (
     <div className="relative">
       <div
-        className="relative rounded-md overflow-hidden shadow-sm border border-[#E5E5E5] dark:border-[#2A2A2A] bg-white dark:bg-[#171717]"
+        className="relative rounded-md overflow-hidden shadow-sm border border-hair bg-white"
         style={{ aspectRatio: "4/3" }}
       >
         {/* Toolbar */}
-        <div className="flex items-center gap-2 px-2 py-1.5 border-b border-[#E5E5E5] dark:border-[#2A2A2A] bg-[#F5F5F5] dark:bg-[#1E1E1E]">
+        <div className="flex items-center gap-2 px-2 py-1.5 border-b border-hair bg-paper">
           <div className="flex gap-1.5">
             <span className="w-2 h-2 rounded-full bg-[#FF5F57]" />
             <span className="w-2 h-2 rounded-full bg-[#FEBC2E]" />
             <span className="w-2 h-2 rounded-full bg-[#28C840]" />
           </div>
-          <span className="text-[10px] font-medium text-[#737373] ml-1 truncate">
+          <span className="text-[10px] font-medium text-grey ml-1 truncate">
             {sample.label.toLowerCase().replace(/\s+/g, "-")}.jpg
           </span>
-          <div className="ml-auto inline-flex items-center gap-1 text-[9px] font-bold px-1.5 py-0.5 rounded text-[#4338CA] bg-[#6366F1]/12 dark:text-[#A5B4FC]">
+          <div className="ml-auto inline-flex items-center gap-1 text-[9px] font-bold px-1.5 py-0.5 rounded text-ink bg-lime/50">
             <Languages className="h-2.5 w-2.5" strokeWidth={2.5} />
             {sample.flag} {sample.lang}
           </div>
@@ -142,7 +142,7 @@ export default function ImageToTextHeroDemo() {
         {/* Body: document mock sx + OCR text dx */}
         <div className="grid grid-cols-[1fr_1.2fr] h-[calc(100%-28px)]">
           {/* Document mock — visual rendering of the photo */}
-          <div className="relative bg-[#E5E7EB] dark:bg-[#0F0F0F] border-r border-[#E5E5E5] dark:border-[#2A2A2A] flex items-center justify-center p-2 overflow-hidden">
+          <div className="relative bg-[#E5E7EB] border-r border-hair flex items-center justify-center p-2 overflow-hidden">
             <div
               className={cn(
                 "relative bg-white shadow-lg rounded-sm overflow-hidden flex flex-col",
@@ -180,7 +180,7 @@ export default function ImageToTextHeroDemo() {
                     return (
                       <div
                         key={i}
-                        className={cn("flex justify-between gap-1 leading-tight", fontClass, isHeader ? "text-[9px] font-bold" : "text-[7.5px] text-[#171717]/80")}
+                        className={cn("flex justify-between gap-1 leading-tight", fontClass, isHeader ? "text-[9px] font-bold" : "text-[7.5px] text-ink/80")}
                       >
                         <span className="truncate">{priceMatch[1]}</span>
                         <span className="font-semibold">{priceMatch[2]}</span>
@@ -195,11 +195,11 @@ export default function ImageToTextHeroDemo() {
                         fontClass,
                         isHeader
                           ? sample.doctype === "card"
-                            ? "text-[10px] font-bold tracking-tight text-[#171717]"
-                            : "text-[9.5px] font-bold tracking-tight text-[#171717]"
-                          : "text-[7.5px] text-[#171717]/80",
-                        sample.doctype === "card" && i > 0 && i < 3 && "text-[7px] text-[#737373]",
-                        sample.doctype === "card" && i >= 4 && "text-[6.5px] text-[#525252] font-mono"
+                            ? "text-[10px] font-bold tracking-tight text-ink"
+                            : "text-[9.5px] font-bold tracking-tight text-ink"
+                          : "text-[7.5px] text-ink/80",
+                        sample.doctype === "card" && i > 0 && i < 3 && "text-[7px] text-grey",
+                        sample.doctype === "card" && i >= 4 && "text-[6.5px] text-grey font-mono"
                       )}
                     >
                       {line}
@@ -211,18 +211,18 @@ export default function ImageToTextHeroDemo() {
               {/* Scan line during scanning */}
               {phase === "scanning" && (
                 <div
-                  className="absolute inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-[#6366F1] to-transparent shadow-[0_0_8px_2px_rgba(99,102,241,0.6)] z-20"
+                  className="absolute inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-[#0A0A0A] to-transparent shadow-[0_0_8px_2px_rgba(99,102,241,0.6)] z-20"
                   style={{ animation: "i2t-scan 1.4s ease-in-out infinite" }}
                 />
               )}
               {/* OCR highlight while typing */}
               {phase === "typing" && (
-                <div className="absolute inset-0 ring-2 ring-[#6366F1] ring-inset pointer-events-none z-10" />
+                <div className="absolute inset-0 ring-2 ring-ink ring-inset pointer-events-none z-10" />
               )}
             </div>
             {/* Status overlay */}
             {phase === "scanning" && (
-              <div className="absolute bottom-1.5 left-2 right-2 z-10 inline-flex items-center justify-center gap-1 text-[9px] font-semibold text-[#4338CA] bg-[#6366F1]/15 px-1.5 py-0.5 rounded">
+              <div className="absolute bottom-1.5 left-2 right-2 z-10 inline-flex items-center justify-center gap-1 text-[9px] font-semibold text-ink bg-lime/50 px-1.5 py-0.5 rounded">
                 <ScanText className="h-2.5 w-2.5" strokeWidth={2.5} />
                 Scanning…
               </div>
@@ -232,14 +232,14 @@ export default function ImageToTextHeroDemo() {
           {/* OCR output */}
           <div className="flex flex-col p-2">
             <div className="flex items-center justify-between mb-1">
-              <label className="text-[9px] font-semibold text-[#737373] uppercase tracking-wide">Extracted text</label>
+              <label className="text-[9px] font-semibold text-grey uppercase tracking-wide">Extracted text</label>
               <button
                 type="button"
                 className={cn(
                   "inline-flex items-center gap-0.5 text-[9px] font-semibold px-1.5 py-0.5 rounded transition-all duration-300",
                   phase === "done"
-                    ? "text-white bg-[#6366F1] hover:bg-[#4F46E5]"
-                    : "text-[#A3A3A3] bg-[#F5F5F5] dark:bg-[#1E1E1E] cursor-not-allowed"
+                    ? "text-white bg-ink hover:bg-ink/85"
+                    : "text-grey/70 bg-paper cursor-not-allowed"
                 )}
                 disabled={phase !== "done"}
               >
@@ -257,19 +257,19 @@ export default function ImageToTextHeroDemo() {
               </button>
             </div>
 
-            <div className="flex-1 text-[10px] leading-[1.45] font-mono text-[#171717] dark:text-[#E5E5E5] min-h-0 overflow-hidden">
+            <div className="flex-1 text-[10px] leading-[1.45] font-mono text-ink min-h-0 overflow-hidden">
               {phase === "scanning" ? (
-                <span className="text-[10px] text-[#A3A3A3] italic flex items-center gap-1">
+                <span className="text-[10px] text-grey/70 italic flex items-center gap-1">
                   <Sparkles className="h-2.5 w-2.5" strokeWidth={2} style={{ animation: "i2t-spin 1s linear infinite" }} />
                   Reading image content…
                 </span>
               ) : (
                 <div className="space-y-0.5">
                   {typedLines.map((line, i) => (
-                    <div key={i} className={cn(line.startsWith("—") && "text-[#A3A3A3]")}>
+                    <div key={i} className={cn(line.startsWith("—") && "text-grey/70")}>
                       {line}
                       {i === typedLines.length - 1 && phase === "typing" && (
-                        <span className="inline-block w-[1.5px] h-[10px] bg-[#6366F1] ml-px align-middle" style={{ animation: "i2t-cursor 0.9s steps(1) infinite" }} />
+                        <span className="inline-block w-[1.5px] h-[10px] bg-ink ml-px align-middle" style={{ animation: "i2t-cursor 0.9s steps(1) infinite" }} />
                       )}
                     </div>
                   ))}
@@ -277,9 +277,9 @@ export default function ImageToTextHeroDemo() {
               )}
             </div>
 
-            <div className="flex items-center justify-between mt-1.5 pt-1.5 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-              <span className="text-[8px] text-[#737373] tabular-nums">
-                <span className="text-[#171717] dark:text-[#E5E5E5] font-semibold">{typedChars}</span> chars · {typedLines.length} lines
+            <div className="flex items-center justify-between mt-1.5 pt-1.5 border-t border-hair">
+              <span className="text-[8px] text-grey tabular-nums">
+                <span className="text-ink font-semibold">{typedChars}</span> chars · {typedLines.length} lines
               </span>
               {phase === "done" && (
                 <span className="inline-flex items-center gap-0.5 text-[8px] font-bold text-[#16A34A] bg-[#22C55E]/10 px-1 py-0.5 rounded">
@@ -304,8 +304,8 @@ export default function ImageToTextHeroDemo() {
               className={cn(
                 "inline-flex items-center gap-1 px-1.5 py-0.5 text-[10px] font-medium rounded border transition-all duration-300",
                 active
-                  ? "border-[#6366F1] bg-[#6366F1]/[0.08] text-[#4338CA] dark:text-[#A5B4FC]"
-                  : "border-[#E5E5E5] dark:border-[#333] bg-white dark:bg-[#252525] text-[#A3A3A3] hover:bg-[#F5F5F5]"
+                  ? "border-ink bg-lime/50 text-ink"
+                  : "border-hair bg-white text-grey/70 hover:bg-paper"
               )}
             >
               <span className="text-[11px]">{s.flag}</span>
@@ -313,7 +313,7 @@ export default function ImageToTextHeroDemo() {
             </button>
           );
         })}
-        <span className="inline-flex items-center px-1.5 py-0.5 text-[9.5px] font-semibold rounded bg-[#6366F1]/10 text-[#4338CA] dark:text-[#A5B4FC]">
+        <span className="inline-flex items-center px-1.5 py-0.5 text-[9.5px] font-semibold rounded bg-lime/50 text-ink">
           +50 langs
         </span>
       </div>

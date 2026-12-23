@@ -82,7 +82,7 @@ function getStrength(bits: number): { label: StrengthLabel; color: string; bg: s
   if (bits < 40)  return { label: "Weak",        color: "text-red-600",    bg: "bg-red-500",    width: "w-1/4"  };
   if (bits < 60)  return { label: "Fair",         color: "text-amber-600",  bg: "bg-amber-500",  width: "w-2/4"  };
   if (bits < 90)  return { label: "Strong",       color: "text-emerald-600",bg: "bg-emerald-500",width: "w-3/4"  };
-  return              { label: "Very strong",   color: "text-[#6366F1]",  bg: "bg-[#6366F1]", width: "w-full" };
+  return              { label: "Very strong",   color: "text-ink",  bg: "bg-ink", width: "w-full" };
 }
 
 // ── Checkbox component ────────────────────────────────────────────────────────
@@ -113,9 +113,9 @@ function OptionCheckbox({
         checked={checked}
         disabled={disabled}
         onChange={(e) => onChange(e.target.checked)}
-        className="w-4 h-4 rounded border-gray-300 dark:border-[#444] text-[#6366F1] accent-[#6366F1]"
+        className="w-4 h-4 rounded border-gray-300 text-ink accent-[#0A0A0A]"
       />
-      <span className={`text-sm ${checked ? "text-[#171717] dark:text-[#E5E5E5]" : "text-gray-400 dark:text-[#555]"}`}>
+      <span className={`text-sm ${checked ? "text-ink" : "text-gray-400"}`}>
         {label}
       </span>
     </label>
@@ -152,13 +152,13 @@ function PasswordRow({
 
   return (
     <div className="flex items-center gap-2">
-      <code className="flex-1 text-base sm:text-lg font-mono font-semibold break-all select-all px-4 py-3.5 rounded-xl border border-gray-200 dark:border-[#2A2A2A] bg-gray-50 dark:bg-[#1A1A1A] text-[#171717] dark:text-[#E5E5E5] leading-snug tracking-widest min-h-[54px] flex items-center">
-        {password || <span className="text-gray-400 dark:text-[#555] font-normal tracking-normal text-sm">Select at least one character set</span>}
+      <code className="flex-1 text-base sm:text-lg font-mono font-semibold break-all select-all px-4 py-3.5 rounded-xl border border-gray-200 bg-gray-50 text-ink leading-snug tracking-widest min-h-[54px] flex items-center">
+        {password || <span className="text-gray-400 font-normal tracking-normal text-sm">Select at least one character set</span>}
       </code>
       <button
         onClick={onRegenerate}
         aria-label="Regenerate password"
-        className="p-3 rounded-xl border border-gray-200 dark:border-[#2A2A2A] bg-white dark:bg-[#1E1E1E] hover:bg-gray-50 dark:hover:bg-[#252525] text-gray-500 dark:text-[#888] hover:text-[#6366F1] dark:hover:text-[#6366F1] transition-colors shrink-0"
+        className="p-3 rounded-xl border border-gray-200 bg-white hover:bg-gray-50 text-gray-500 hover:text-ink transition-colors shrink-0"
       >
         <RefreshCw className="h-5 w-5" strokeWidth={1.75} />
       </button>
@@ -168,8 +168,8 @@ function PasswordRow({
         aria-label="Copy password"
         className={`flex items-center gap-2 px-4 py-3 rounded-xl border font-medium text-sm transition-colors shrink-0 ${
           copied
-            ? "bg-emerald-50 dark:bg-emerald-900/20 border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-400"
-            : "bg-[#6366F1] border-[#6366F1] text-white hover:bg-[#4F46E5] hover:border-[#4F46E5] disabled:opacity-40 disabled:cursor-not-allowed"
+            ? "bg-emerald-50 border-emerald-200 text-emerald-700"
+            : "bg-ink border-ink text-white hover:bg-ink/85 hover:border-[#0A0A0A] disabled:opacity-40 disabled:cursor-not-allowed"
         }`}
       >
         {copied ? (
@@ -259,15 +259,15 @@ export default function PasswordGeneratorClient() {
       <div className="max-w-2xl mx-auto">
 
         {/* ── Options panel ── */}
-        <div className="rounded-2xl border border-gray-200 dark:border-[#2A2A2A] bg-white dark:bg-[#1E1E1E] p-5 mb-4 space-y-5">
+        <div className="rounded-2xl border border-gray-200 bg-white p-5 mb-4 space-y-5">
 
           {/* Length slider */}
           <div>
             <div className="flex items-center justify-between mb-3">
-              <label className="text-xs font-semibold text-gray-500 dark:text-[#888] uppercase tracking-wide">
+              <label className="text-xs font-semibold text-gray-500 uppercase tracking-wide">
                 Password length
               </label>
-              <span className="text-sm font-bold text-[#171717] dark:text-[#E5E5E5] tabular-nums w-8 text-right">
+              <span className="text-sm font-bold text-ink tabular-nums w-8 text-right">
                 {length}
               </span>
             </div>
@@ -277,17 +277,17 @@ export default function PasswordGeneratorClient() {
               max={64}
               value={length}
               onChange={(e) => setLength(Number(e.target.value))}
-              className="w-full h-2 rounded-full bg-gray-200 dark:bg-[#2A2A2A] appearance-none cursor-pointer accent-[#6366F1]"
+              className="w-full h-2 rounded-full bg-gray-200 appearance-none cursor-pointer accent-[#0A0A0A]"
             />
             <div className="flex justify-between mt-1">
-              <span className="text-[10px] text-gray-400 dark:text-[#555]">4</span>
-              <span className="text-[10px] text-gray-400 dark:text-[#555]">64</span>
+              <span className="text-[10px] text-gray-400">4</span>
+              <span className="text-[10px] text-gray-400">64</span>
             </div>
           </div>
 
           {/* Character sets */}
           <div>
-            <p className="text-xs font-semibold text-gray-500 dark:text-[#888] uppercase tracking-wide mb-3">Character sets</p>
+            <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-3">Character sets</p>
             <div className="grid grid-cols-2 gap-x-6 gap-y-2">
               <OptionCheckbox
                 id="opt-upper"
@@ -321,7 +321,7 @@ export default function PasswordGeneratorClient() {
           </div>
 
           {/* Extra options */}
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-1 border-t border-gray-100 dark:border-[#2A2A2A]">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-1 border-t border-gray-100">
             <OptionCheckbox
               id="opt-ambig"
               label="Exclude ambiguous chars (l, 1, I, O, 0)"
@@ -329,14 +329,14 @@ export default function PasswordGeneratorClient() {
               onChange={setExcludeAmbig}
             />
             <div className="flex items-center gap-2">
-              <label htmlFor="quantity" className="text-sm text-gray-600 dark:text-[#aaa] whitespace-nowrap">
+              <label htmlFor="quantity" className="text-sm text-gray-600 whitespace-nowrap">
                 Quantity
               </label>
               <select
                 id="quantity"
                 value={quantity}
                 onChange={(e) => setQuantity(Number(e.target.value))}
-                className="text-sm px-2 py-1 rounded-lg border border-gray-200 dark:border-[#2A2A2A] bg-white dark:bg-[#252525] text-[#171717] dark:text-[#E5E5E5] focus:outline-none focus:ring-2 focus:ring-[#6366F1]/30"
+                className="text-sm px-2 py-1 rounded-lg border border-gray-200 bg-white text-ink focus:outline-none focus:ring-2 focus:ring-ink"
               >
                 {[1, 2, 3, 5, 10].map((n) => (
                   <option key={n} value={n}>{n}</option>
@@ -347,21 +347,21 @@ export default function PasswordGeneratorClient() {
         </div>
 
         {/* ── Strength meter ── */}
-        <div className="rounded-xl border border-gray-100 dark:border-[#2A2A2A] bg-gray-50 dark:bg-[#1A1A1A] px-4 py-3 mb-4">
+        <div className="rounded-xl border border-gray-100 bg-gray-50 px-4 py-3 mb-4">
           <div className="flex items-center justify-between mb-2">
             <div className="flex items-center gap-2">
-              <ShieldCheck className="h-4 w-4 text-[#6366F1]" strokeWidth={1.75} />
+              <ShieldCheck className="h-4 w-4 text-ink" strokeWidth={1.75} />
               <span className={`text-sm font-semibold ${strength.color}`}>
                 {bits > 0 ? strength.label : "No characters selected"}
               </span>
             </div>
             {bits > 0 && (
-              <span className="text-xs text-gray-400 dark:text-[#555] tabular-nums">
+              <span className="text-xs text-gray-400 tabular-nums">
                 ~{bits} bits of entropy
               </span>
             )}
           </div>
-          <div className="h-2 w-full rounded-full bg-gray-200 dark:bg-[#2A2A2A] overflow-hidden">
+          <div className="h-2 w-full rounded-full bg-gray-200 overflow-hidden">
             <div
               className={`h-full rounded-full transition-all duration-500 ${strength.bg} ${strength.width}`}
             />
@@ -382,7 +382,7 @@ export default function PasswordGeneratorClient() {
           <div className="flex items-center gap-2 pt-1">
             <button
               onClick={regenerateAll}
-              className="flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-lg bg-gray-100 dark:bg-[#2A2A2A] text-gray-600 dark:text-[#aaa] hover:bg-[#6366F1]/10 hover:text-[#6366F1] transition-colors font-medium"
+              className="flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-lg bg-gray-100 text-gray-600 hover:bg-lime/50 hover:text-ink transition-colors font-medium"
             >
               <RefreshCw className="h-3.5 w-3.5" />
               Regenerate all
@@ -392,8 +392,8 @@ export default function PasswordGeneratorClient() {
                 onClick={copyAll}
                 className={`flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-lg font-medium transition-colors ${
                   copiedBulk
-                    ? "bg-emerald-50 dark:bg-emerald-900/20 text-emerald-700 dark:text-emerald-400"
-                    : "bg-gray-100 dark:bg-[#2A2A2A] text-gray-600 dark:text-[#aaa] hover:bg-[#6366F1]/10 hover:text-[#6366F1]"
+                    ? "bg-emerald-50 text-emerald-700"
+                    : "bg-gray-100 text-gray-600 hover:bg-lime/50 hover:text-ink"
                 }`}
               >
                 <Copy className="h-3.5 w-3.5" />
@@ -404,11 +404,11 @@ export default function PasswordGeneratorClient() {
         </div>
 
         {/* ── Privacy note ── */}
-        <div className="flex items-center justify-center gap-2 mt-6 pt-4 border-t border-gray-100 dark:border-[#2A2A2A]">
-          <Lock className="h-3.5 w-3.5 text-[#A3A3A3] shrink-0" strokeWidth={1.75} />
-          <p className="text-[11px] text-[#A3A3A3] text-center">
+        <div className="flex items-center justify-center gap-2 mt-6 pt-4 border-t border-gray-100">
+          <Lock className="h-3.5 w-3.5 text-grey/70 shrink-0" strokeWidth={1.75} />
+          <p className="text-[11px] text-grey/70 text-center">
             Passwords are generated using{" "}
-            <code className="font-mono text-[10px] bg-gray-100 dark:bg-[#2A2A2A] px-1 py-0.5 rounded">
+            <code className="font-mono text-[10px] bg-gray-100 px-1 py-0.5 rounded">
               crypto.getRandomValues
             </code>{" "}
             entirely in your browser. Nothing is ever sent anywhere.

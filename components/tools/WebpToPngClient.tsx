@@ -287,8 +287,8 @@ export default function WebpToPngClient() {
             onClick={() => fileInputRef.current?.click()}
             className={`border-2 border-dashed rounded-md p-10 text-center cursor-pointer transition-colors ${
               isDragOver
-                ? "border-[#8B5CF6] bg-[#8B5CF615] dark:bg-[#8B5CF608]"
-                : "border-[#E5E5E5] dark:border-[#2A2A2A] bg-white dark:bg-[#1E1E1E] hover:border-[#A3A3A3]"
+                ? "border-[#0A0A0A] bg-[#0A0A0A15]"
+                : "border-hair bg-white hover:border-ink"
             }`}
           >
             <input
@@ -300,13 +300,13 @@ export default function WebpToPngClient() {
               className="hidden"
             />
             <FileImage
-              className="mx-auto h-10 w-10 text-[#A3A3A3] dark:text-[#737373] mb-3"
+              className="mx-auto h-10 w-10 text-grey/70 mb-3"
               strokeWidth={1.5}
             />
-            <p className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5] mb-1">
+            <p className="text-sm font-medium text-ink mb-1">
               Drop your WebP files here or click to browse
             </p>
-            <p className="text-xs text-[#737373] dark:text-[#A3A3A3]">
+            <p className="text-xs text-grey">
               {isPro ? `Up to ${MAX_FILES_PRO} files` : `Up to ${MAX_FILES_FREE} files (Pro = ${MAX_FILES_PRO})`} · Transparency preserved · No upload
             </p>
           </div>
@@ -316,10 +316,10 @@ export default function WebpToPngClient() {
         {items.length > 0 && uiState !== "processing" && (
           <div className="space-y-4">
             {/* Info card — no settings needed for PNG lossless */}
-            <div className="bg-[#8B5CF608] dark:bg-[#8B5CF610] border border-[#8B5CF630] rounded-md p-3 flex items-start gap-3">
-              <Shield className="h-4 w-4 text-[#8B5CF6] shrink-0 mt-0.5" strokeWidth={1.75} />
-              <div className="flex-1 text-xs text-[#525252] dark:text-[#A3A3A3] leading-relaxed">
-                <span className="font-semibold text-[#171717] dark:text-[#E5E5E5]">Lossless + transparency preserved.</span>{" "}
+            <div className="bg-[#0A0A0A08] border border-[#0A0A0A30] rounded-md p-3 flex items-start gap-3">
+              <Shield className="h-4 w-4 text-ink shrink-0 mt-0.5" strokeWidth={1.75} />
+              <div className="flex-1 text-xs text-grey leading-relaxed">
+                <span className="font-semibold text-ink">Lossless + transparency preserved.</span>{" "}
                 PNG is lossless so no quality slider needed. Alpha channel from your WebP files is kept intact — perfect for stickers, logos, and transparent graphics.
               </div>
             </div>
@@ -329,7 +329,7 @@ export default function WebpToPngClient() {
               {items.map((it) => (
                 <div
                   key={it.id}
-                  className="flex items-center gap-3 px-3 py-2 bg-white dark:bg-[#1E1E1E] border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md"
+                  className="flex items-center gap-3 px-3 py-2 bg-white border border-hair rounded-md"
                 >
                   {it.status === "done" && (
                     <CheckCircle2 className="h-4 w-4 text-emerald-500 shrink-0" strokeWidth={2} />
@@ -338,17 +338,17 @@ export default function WebpToPngClient() {
                     <XCircle className="h-4 w-4 text-red-500 shrink-0" strokeWidth={2} />
                   )}
                   {(it.status === "pending" || it.status === "processing") && (
-                    <FileImage className="h-4 w-4 text-[#A3A3A3] shrink-0" strokeWidth={1.5} />
+                    <FileImage className="h-4 w-4 text-grey/70 shrink-0" strokeWidth={1.5} />
                   )}
-                  <span className="flex-1 text-xs text-[#171717] dark:text-[#E5E5E5] truncate">
+                  <span className="flex-1 text-xs text-ink truncate">
                     {it.file.name}
                   </span>
-                  <span className="text-xs text-[#737373] dark:text-[#A3A3A3] shrink-0 font-mono">
+                  <span className="text-xs text-grey shrink-0 font-mono">
                     {formatBytes(it.originalSize)}
                     {it.status === "done" && (
                       <>
                         {" → "}
-                        <span className="text-[#8B5CF6] dark:text-[#A78BFA]">
+                        <span className="text-ink">
                           {formatBytes(it.resultSize)}
                         </span>
                       </>
@@ -357,10 +357,10 @@ export default function WebpToPngClient() {
                   {it.status === "done" && (
                     <button
                       onClick={() => downloadSingle(it)}
-                      className="shrink-0 p-1.5 rounded hover:bg-[#F5F5F5] dark:hover:bg-[#252525]"
+                      className="shrink-0 p-1.5 rounded hover:bg-paper"
                       aria-label="Download"
                     >
-                      <Download className="h-3.5 w-3.5 text-[#737373]" strokeWidth={1.5} />
+                      <Download className="h-3.5 w-3.5 text-grey" strokeWidth={1.5} />
                     </button>
                   )}
                 </div>
@@ -373,7 +373,7 @@ export default function WebpToPngClient() {
                 <button
                   onClick={convertAll}
                   disabled={uiState !== "idle"}
-                  className="flex-1 bg-[#171717] dark:bg-white text-white dark:text-[#171717] px-4 py-2.5 rounded-md text-sm font-medium hover:bg-[#262626] dark:hover:bg-[#E5E5E5] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="flex-1 bg-ink text-white px-4 py-2.5 rounded-md text-sm font-medium hover:bg-ink/85 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   Convert {items.length} WebP {items.length === 1 ? "file" : "files"} to PNG
                 </button>
@@ -381,7 +381,7 @@ export default function WebpToPngClient() {
               {uiState === "results" && doneCount > 0 && (
                 <button
                   onClick={downloadAll}
-                  className="flex-1 bg-[#171717] dark:bg-white text-white dark:text-[#171717] px-4 py-2.5 rounded-md text-sm font-medium hover:bg-[#262626] dark:hover:bg-[#E5E5E5] transition-colors flex items-center justify-center gap-2"
+                  className="flex-1 bg-ink text-white px-4 py-2.5 rounded-md text-sm font-medium hover:bg-ink/85 transition-colors flex items-center justify-center gap-2"
                 >
                   <Download className="h-4 w-4" strokeWidth={1.5} />
                   Download all ({doneCount})
@@ -389,7 +389,7 @@ export default function WebpToPngClient() {
               )}
               <button
                 onClick={reset}
-                className="px-4 py-2.5 rounded-md text-sm font-medium text-[#737373] hover:text-[#171717] dark:hover:text-[#E5E5E5] border border-[#E5E5E5] dark:border-[#2A2A2A] hover:border-[#A3A3A3] transition-colors flex items-center gap-1.5"
+                className="px-4 py-2.5 rounded-md text-sm font-medium text-grey hover:text-ink border border-hair hover:border-ink transition-colors flex items-center gap-1.5"
               >
                 <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.5} />
                 Clear
@@ -401,14 +401,14 @@ export default function WebpToPngClient() {
         {/* Processing */}
         {uiState === "processing" && (
           <div className="text-center py-12">
-            <Loader2 className="mx-auto h-10 w-10 text-[#8B5CF6] animate-spin mb-4" strokeWidth={1.5} />
-            <p className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5] mb-2">
+            <Loader2 className="mx-auto h-10 w-10 text-ink animate-spin mb-4" strokeWidth={1.5} />
+            <p className="text-sm font-medium text-ink mb-2">
               Converting WebP → PNG (lossless)...
             </p>
-            <p className="text-xs text-[#737373] dark:text-[#A3A3A3]">{progress}% complete</p>
-            <div className="max-w-xs mx-auto mt-4 h-1 bg-[#E5E5E5] dark:bg-[#2A2A2A] rounded-full overflow-hidden">
+            <p className="text-xs text-grey">{progress}% complete</p>
+            <div className="max-w-xs mx-auto mt-4 h-1 bg-[#E5E5E5] rounded-full overflow-hidden">
               <div
-                className="h-full bg-[#8B5CF6] transition-all"
+                className="h-full bg-ink transition-all"
                 style={{ width: `${progress}%` }}
               />
             </div>
@@ -417,26 +417,26 @@ export default function WebpToPngClient() {
 
         {/* Results summary */}
         {uiState === "results" && doneCount > 0 && (
-          <div className="mt-4 p-4 bg-[#8B5CF608] dark:bg-[#8B5CF610] border border-[#8B5CF630] rounded-md">
+          <div className="mt-4 p-4 bg-[#0A0A0A08] border border-[#0A0A0A30] rounded-md">
             <div className="flex items-center gap-2 mb-2">
-              <CheckCircle2 className="h-5 w-5 text-[#8B5CF6]" strokeWidth={2} />
-              <span className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5]">
+              <CheckCircle2 className="h-5 w-5 text-ink" strokeWidth={2} />
+              <span className="text-sm font-semibold text-ink">
                 Converted {doneCount} of {items.length} WebP {items.length === 1 ? "file" : "files"}
                 {opaqueItems.length === 0 ? " — transparency preserved" : ""}
               </span>
             </div>
-            <p className="text-xs text-[#525252] dark:text-[#A3A3A3]">
+            <p className="text-xs text-grey">
               Total size: {formatBytes(totalOriginalSize)} → {formatBytes(totalResultSize)}{" "}
               <span
                 className={`font-semibold ${
-                  hugeBloat ? "text-red-600 dark:text-red-400" : "text-[#8B5CF6]"
+                  hugeBloat ? "text-red-600" : "text-ink"
                 }`}
               >
                 ({sizeDeltaPct >= 0 ? "+" : ""}
                 {sizeDeltaPct}%)
               </span>
             </p>
-            <p className="text-[11px] text-[#737373] dark:text-[#A3A3A3] mt-1.5">
+            <p className="text-[11px] text-grey mt-1.5">
               Note: PNG is typically 30-50% larger than WebP because it&apos;s lossless. For photos without transparency, PNG can be 10-30× larger.
             </p>
           </div>
@@ -444,23 +444,23 @@ export default function WebpToPngClient() {
 
         {/* WARNING: nessuna transparency nel source / size esploso → suggerisci JPG */}
         {uiState === "results" && doneCount > 0 && (mostOpaque || hugeBloat) && (
-          <div className="mt-3 p-4 bg-yellow-50 dark:bg-yellow-950/20 border-l-4 border-yellow-500 dark:border-yellow-600 rounded-md">
+          <div className="mt-3 p-4 bg-yellow-50 border-l-4 border-yellow-500 rounded-md">
             <div className="flex items-start gap-3">
-              <AlertCircle className="h-5 w-5 text-yellow-700 dark:text-yellow-500 shrink-0 mt-0.5" strokeWidth={2} />
+              <AlertCircle className="h-5 w-5 text-yellow-700 shrink-0 mt-0.5" strokeWidth={2} />
               <div className="flex-1">
-                <p className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-1">
+                <p className="text-sm font-semibold text-ink mb-1">
                   {hugeBloat
                     ? `Your PNG is ${sizeDeltaPct > 0 ? "+" + sizeDeltaPct : sizeDeltaPct}% larger than the WebP — probably not what you want`
                     : `${opaqueItems.length === doneItems.length ? "All" : "Most"} of your WebPs have no transparency`}
                 </p>
-                <p className="text-xs text-[#525252] dark:text-[#A3A3A3] mb-3 leading-relaxed">
+                <p className="text-xs text-grey mb-3 leading-relaxed">
                   {hugeBloat
                     ? "This happens when converting photos (not graphics) to PNG. PNG is lossless and doesn't compress photos well. If you don't need transparency, WebP to JPG gives you files 70-90% smaller with quality visually identical."
                     : "Without transparency, converting to JPG produces files 70-90% smaller while keeping visual quality intact. PNG makes sense only when you need the alpha channel."}
                 </p>
                 <a
                   href="/tools/webp-to-jpg"
-                  className="inline-flex items-center gap-1.5 text-xs font-medium text-yellow-900 dark:text-yellow-200 bg-yellow-200 dark:bg-yellow-900/40 px-3 py-1.5 rounded-md hover:bg-yellow-300 dark:hover:bg-yellow-900/60 transition-colors"
+                  className="inline-flex items-center gap-1.5 text-xs font-medium text-yellow-900 bg-yellow-200 px-3 py-1.5 rounded-md hover:bg-yellow-300 transition-colors"
                 >
                   Use WebP to JPG instead →
                 </a>
@@ -471,9 +471,9 @@ export default function WebpToPngClient() {
 
         {/* Pro upsell banner */}
         {showProBanner && !isPro && (
-          <div className="mt-4 p-3 bg-[#FFF8EB] dark:bg-yellow-950/20 border border-yellow-200 dark:border-yellow-900 rounded-md flex items-center gap-2">
-            <AlertCircle className="h-4 w-4 text-yellow-700 dark:text-yellow-500 shrink-0" strokeWidth={2} />
-            <p className="text-xs text-yellow-900 dark:text-yellow-200">
+          <div className="mt-4 p-3 bg-[#FFF8EB] border border-yellow-200 rounded-md flex items-center gap-2">
+            <AlertCircle className="h-4 w-4 text-yellow-700 shrink-0" strokeWidth={2} />
+            <p className="text-xs text-yellow-900">
               Free tier: max {MAX_FILES_FREE} files per batch. Upgrade to Pro for up to {MAX_FILES_PRO}.
             </p>
           </div>

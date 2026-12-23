@@ -67,14 +67,14 @@ function formatMime(format: OutputFormat): string {
 // ── Pro Upsell Banner ─────────────────────────────────────────────────────────
 
 const ProUpsellBanner = ({ onDismiss, limit }: { onDismiss: () => void; limit: number }) => (
-  <div className="flex items-start justify-between gap-3 px-4 py-3 border border-[#FDE68A] bg-[#FFFBEB] dark:bg-[#1C1700] dark:border-[#854D0E] rounded-md">
+  <div className="flex items-start justify-between gap-3 px-4 py-3 border border-[#FDE68A] bg-[#FFFBEB] rounded-md">
     <div className="flex items-start gap-2">
       <AlertCircle className="h-4 w-4 text-[#D97706] shrink-0 mt-0.5" strokeWidth={1.5} />
       <div>
-        <p className="text-xs font-medium text-[#92400E] dark:text-[#FCD34D] mb-0.5">
+        <p className="text-xs font-medium text-[#92400E] mb-0.5">
           Free plan limit reached &mdash; {limit} pages max
         </p>
-        <p className="text-xs text-[#B45309] dark:text-[#D97706]">
+        <p className="text-xs text-[#B45309]">
           Upgrade to Pro to convert up to {PDF_PAGES_PRO} pages at once.{" "}
           <Link href="/dashboard/upgrade" className="underline font-medium hover:text-[#92400E]">
             See Pro plans
@@ -105,11 +105,11 @@ const QualitySlider = ({ value, onChange, disabled }: QualitySliderProps) => (
     <div className="flex justify-between items-center">
       <label
         htmlFor="pdf-quality"
-        className="text-xs font-medium text-[#525252] dark:text-[#A3A3A3]"
+        className="text-xs font-medium text-grey"
       >
         Quality
       </label>
-      <span className="text-xs font-semibold text-[#171717] dark:text-[#E5E5E5] tabular-nums">
+      <span className="text-xs font-semibold text-ink tabular-nums">
         {value}%
       </span>
     </div>
@@ -123,7 +123,7 @@ const QualitySlider = ({ value, onChange, disabled }: QualitySliderProps) => (
       onChange={(e) => onChange(Number(e.target.value))}
       disabled={disabled}
       className="w-full h-1.5 rounded-full appearance-none cursor-pointer
-                 bg-[#E5E5E5] dark:bg-[#333]
+                 bg-[#E5E5E5]
                  [&::-webkit-slider-thumb]:appearance-none
                  [&::-webkit-slider-thumb]:w-4
                  [&::-webkit-slider-thumb]:h-4
@@ -140,7 +140,7 @@ const QualitySlider = ({ value, onChange, disabled }: QualitySliderProps) => (
           : `linear-gradient(to right, #171717 0%, #171717 ${((value - 60) / 40) * 100}%, transparent ${((value - 60) / 40) * 100}%)`,
       }}
     />
-    <div className="flex justify-between text-[10px] text-[#A3A3A3]">
+    <div className="flex justify-between text-[10px] text-grey/70">
       <span>60% &mdash; Smaller file</span>
       <span>100% &mdash; Best quality</span>
     </div>
@@ -166,10 +166,10 @@ const PageCard = ({ page, format, onDownload, onToggleSelect, selectionActive }:
   return (
     <div
       className={[
-        "flex items-center gap-3 px-4 py-3 border rounded-md bg-white dark:bg-[#1E1E1E] transition-colors",
+        "flex items-center gap-3 px-4 py-3 border rounded-md bg-white transition-colors",
         selectionActive && isPending && !page.selected
-          ? "border-[#E5E5E5] dark:border-[#2A2A2A] opacity-50"
-          : "border-[#E5E5E5] dark:border-[#2A2A2A]",
+          ? "border-hair opacity-50"
+          : "border-hair",
       ].join(" ")}
     >
       {/* Selection checkbox (only in pending/pre-convert state) */}
@@ -181,7 +181,7 @@ const PageCard = ({ page, format, onDownload, onToggleSelect, selectionActive }:
             checked={page.selected}
             onChange={() => onToggleSelect(page.id)}
             aria-label={`Select page ${page.pageNumber}`}
-            className="w-4 h-4 rounded border-[#D4D4D4] dark:border-[#555] accent-[#171717] dark:accent-white cursor-pointer"
+            className="w-4 h-4 rounded border-[#D4D4D4] accent-[#171717] cursor-pointer"
           />
         </div>
       )}
@@ -193,15 +193,15 @@ const PageCard = ({ page, format, onDownload, onToggleSelect, selectionActive }:
           <img
             src={page.objectUrl}
             alt={`Page ${page.pageNumber} preview`}
-            className="w-10 h-12 object-cover rounded border border-[#E5E5E5] dark:border-[#333]"
+            className="w-10 h-12 object-cover rounded border border-hair"
           />
         ) : (
-          <div className="w-10 h-12 rounded border border-[#E5E5E5] dark:border-[#333] bg-[#F5F5F5] dark:bg-[#252525] flex items-center justify-center">
+          <div className="w-10 h-12 rounded border border-hair bg-paper flex items-center justify-center">
             {isPending && (
-              <div className="h-3 w-3 rounded-full border-2 border-[#E5E5E5] dark:border-[#444]" />
+              <div className="h-3 w-3 rounded-full border-2 border-hair" />
             )}
             {isConverting && (
-              <div className="h-3 w-3 rounded-full border-2 border-[#6366F1] border-t-transparent animate-spin" />
+              <div className="h-3 w-3 rounded-full border-2 border-ink border-t-transparent animate-spin" />
             )}
             {isError && (
               <XCircle className="h-3.5 w-3.5 text-[#DC2626]" strokeWidth={1.5} />
@@ -212,14 +212,14 @@ const PageCard = ({ page, format, onDownload, onToggleSelect, selectionActive }:
 
       {/* File info */}
       <div className="flex-1 min-w-0">
-        <p className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5] truncate">
+        <p className="text-sm font-medium text-ink truncate">
           {pageFileName(page.pageNumber, format)}
         </p>
         <div className="flex items-center gap-2 mt-0.5 flex-wrap">
-          <span className="text-[11px] text-[#A3A3A3]">Page {page.pageNumber}</span>
+          <span className="text-[11px] text-grey/70">Page {page.pageNumber}</span>
           {isDone && page.blob && (
             <>
-              <span className="text-[11px] text-[#A3A3A3]">&middot;</span>
+              <span className="text-[11px] text-grey/70">&middot;</span>
               <span className="text-[11px] text-[#16A34A] font-medium">
                 {formatBytes(page.blob.size)}
               </span>
@@ -231,7 +231,7 @@ const PageCard = ({ page, format, onDownload, onToggleSelect, selectionActive }:
             </span>
           )}
           {isConverting && (
-            <span className="text-[11px] text-[#6366F1]">Converting...</span>
+            <span className="text-[11px] text-ink">Converting...</span>
           )}
         </div>
       </div>
@@ -243,7 +243,7 @@ const PageCard = ({ page, format, onDownload, onToggleSelect, selectionActive }:
             <CheckCircle2 className="h-4 w-4 text-[#16A34A]" strokeWidth={1.5} />
             <button
               onClick={() => onDownload(page)}
-              className="inline-flex items-center gap-1 px-2.5 py-1.5 text-[11px] font-medium border border-[#E5E5E5] dark:border-[#333] rounded-md text-[#525252] dark:text-[#A3A3A3] hover:border-[#A3A3A3] hover:text-[#171717] dark:hover:text-[#E5E5E5] bg-white dark:bg-[#252525] transition-colors"
+              className="inline-flex items-center gap-1 px-2.5 py-1.5 text-[11px] font-medium border border-hair rounded-md text-grey hover:border-ink hover:text-ink bg-white transition-colors"
             >
               <Download className="h-3 w-3" strokeWidth={1.5} />
               Save
@@ -256,13 +256,13 @@ const PageCard = ({ page, format, onDownload, onToggleSelect, selectionActive }:
         {/* During conversion: show spinner (selectionActive is false at that point) */}
         {isConverting && (
           <div className="h-4 w-4 flex items-center justify-center">
-            <Loader2 className="h-4 w-4 text-[#6366F1] animate-spin" strokeWidth={1.5} />
+            <Loader2 className="h-4 w-4 text-ink animate-spin" strokeWidth={1.5} />
           </div>
         )}
         {/* Pending & not in selection mode: show empty circle */}
         {isPending && !selectionActive && (
           <div className="h-4 w-4 flex items-center justify-center">
-            <div className="h-3 w-3 rounded-full border-2 border-[#E5E5E5] dark:border-[#444]" />
+            <div className="h-3 w-3 rounded-full border-2 border-hair" />
           </div>
         )}
       </div>
@@ -278,22 +278,22 @@ interface ProgressBarProps {
 }
 
 const ProgressBar = ({ progress, message }: ProgressBarProps) => (
-  <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg p-8 bg-white dark:bg-[#191919]">
+  <div className="border border-hair rounded-lg p-8 bg-white">
     <div className="mb-4">
       <div className="flex justify-between items-center mb-2">
-        <span className="text-xs font-medium text-[#525252] dark:text-[#A3A3A3]">
+        <span className="text-xs font-medium text-grey">
           Converting PDF pages
         </span>
-        <span className="text-xs text-[#A3A3A3] tabular-nums">{progress}%</span>
+        <span className="text-xs text-grey/70 tabular-nums">{progress}%</span>
       </div>
-      <div className="w-full h-1.5 bg-[#F5F5F5] dark:bg-[#333] rounded-full overflow-hidden">
+      <div className="w-full h-1.5 bg-paper rounded-full overflow-hidden">
         <div
-          className="h-full bg-[#171717] dark:bg-white rounded-full transition-all duration-300"
+          className="h-full bg-ink rounded-full transition-all duration-300"
           style={{ width: `${progress}%` }}
         />
       </div>
     </div>
-    <p className="text-xs text-[#737373] truncate">{message}</p>
+    <p className="text-xs text-grey truncate">{message}</p>
   </div>
 );
 
@@ -589,8 +589,8 @@ export default function PdfToImageClient() {
           className={[
             "border-2 border-dashed rounded-lg p-12 text-center cursor-pointer transition-colors",
             isDragOver
-              ? "border-[#6366F1] bg-[#6366F1]/5"
-              : "border-[#D4D4D4] dark:border-[#444] bg-[#FAFAFA] dark:bg-[#1E1E1E] hover:border-[#A3A3A3] hover:bg-[#F5F5F5] dark:hover:bg-[#252525]",
+              ? "border-ink bg-lime/50"
+              : "border-[#D4D4D4] bg-paper hover:border-ink hover:bg-paper",
           ].join(" ")}
           onClick={() => fileInputRef.current?.click()}
           onKeyDown={(e) => {
@@ -614,29 +614,29 @@ export default function PdfToImageClient() {
             onChange={handleFileInput}
           />
           <div className="flex flex-col items-center gap-4">
-            <div className="relative h-12 w-12 rounded-lg border border-[#E5E5E5] dark:border-[#333] bg-white dark:bg-[#252525] flex items-center justify-center">
+            <div className="relative h-12 w-12 rounded-lg border border-hair bg-white flex items-center justify-center">
               <File
                 className={[
                   "h-6 w-6 transition-colors",
-                  isDragOver ? "text-[#6366F1]" : "text-[#737373] animate-pulse",
+                  isDragOver ? "text-ink" : "text-grey animate-pulse",
                 ].join(" ")}
                 strokeWidth={1.5}
               />
             </div>
             <div>
-              <p className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5] mb-1">
+              <p className="text-sm font-medium text-ink mb-1">
                 Drop a PDF or click to browse
               </p>
-              <p className="text-xs text-[#737373]">
+              <p className="text-xs text-grey">
                 One PDF at a time &mdash; each page becomes a separate image
               </p>
             </div>
-            <p className="text-xs text-[#A3A3A3] max-w-xs leading-relaxed">
+            <p className="text-xs text-grey/70 max-w-xs leading-relaxed">
               100% in your browser &mdash; your file never leaves your device
             </p>
             {isPro ? (
-              <span className="text-[11px] text-[#A3A3A3]">
-                <span className="inline-flex items-center gap-0.5 text-[10px] font-semibold bg-[#171717] text-white px-1.5 py-0.5 rounded mr-1">
+              <span className="text-[11px] text-grey/70">
+                <span className="inline-flex items-center gap-0.5 text-[10px] font-semibold bg-ink text-white px-1.5 py-0.5 rounded mr-1">
                   PRO
                 </span>
                 Up to {PDF_PAGES_PRO} pages
@@ -644,7 +644,7 @@ export default function PdfToImageClient() {
             ) : (
               <p className="text-[11px] text-[#C4C4C4]">
                 Free: up to {PDF_PAGES_FREE} pages &middot;{" "}
-                <Link href="/dashboard/upgrade" className="underline hover:text-[#737373]">
+                <Link href="/dashboard/upgrade" className="underline hover:text-grey">
                   Pro: {PDF_PAGES_PRO} pages
                 </Link>
               </p>
@@ -655,9 +655,9 @@ export default function PdfToImageClient() {
 
       {/* ── Loading PDF ── */}
       {uiState === "loading" && (
-        <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg p-12 bg-white dark:bg-[#191919] flex flex-col items-center gap-3">
-          <Loader2 className="h-8 w-8 text-[#6366F1] animate-spin" strokeWidth={1.5} />
-          <p className="text-sm text-[#737373]">Loading PDF...</p>
+        <div className="border border-hair rounded-lg p-12 bg-white flex flex-col items-center gap-3">
+          <Loader2 className="h-8 w-8 text-ink animate-spin" strokeWidth={1.5} />
+          <p className="text-sm text-grey">Loading PDF...</p>
         </div>
       )}
 
@@ -675,12 +675,12 @@ export default function PdfToImageClient() {
           )}
 
           {/* Summary bar */}
-          <div className="flex items-center justify-between py-3 border-b border-[#E5E5E5] dark:border-[#2A2A2A]">
+          <div className="flex items-center justify-between py-3 border-b border-hair">
             <div className="flex items-center gap-2 flex-wrap">
-              <p className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5] truncate max-w-[200px] sm:max-w-xs">
+              <p className="text-sm font-medium text-ink truncate max-w-[200px] sm:max-w-xs">
                 {pdfName || "PDF"}
               </p>
-              <span className="text-xs text-[#A3A3A3]">
+              <span className="text-xs text-grey/70">
                 {totalPageCount > pages.length
                   ? `${pages.length} of ${totalPageCount} pages`
                   : `${pages.length} page${pages.length !== 1 ? "s" : ""}`}
@@ -695,7 +695,7 @@ export default function PdfToImageClient() {
             <button
               onClick={handleReset}
               disabled={isConverting}
-              className="inline-flex items-center gap-1.5 text-xs text-[#737373] hover:text-[#171717] dark:hover:text-[#E5E5E5] transition-colors disabled:opacity-40 disabled:cursor-not-allowed shrink-0"
+              className="inline-flex items-center gap-1.5 text-xs text-grey hover:text-ink transition-colors disabled:opacity-40 disabled:cursor-not-allowed shrink-0"
             >
               <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.5} />
               Start over
@@ -704,9 +704,9 @@ export default function PdfToImageClient() {
 
           {/* "Ready" banner */}
           {uiState === "results" && allPending && (
-            <div className="flex items-center gap-3 px-4 py-3 rounded-md bg-[#F0FDF4] dark:bg-[#052E16] border border-[#BBF7D0] dark:border-[#166534]">
+            <div className="flex items-center gap-3 px-4 py-3 rounded-md bg-[#F0FDF4] border border-[#BBF7D0]">
               <div className="h-2 w-2 rounded-full bg-[#16A34A] shrink-0" />
-              <p className="text-xs font-medium text-[#166534] dark:text-[#4ADE80]">
+              <p className="text-xs font-medium text-[#166534]">
                 {pages.length} page{pages.length !== 1 ? "s" : ""} ready &mdash; select which to convert, then click Convert
               </p>
             </div>
@@ -715,10 +715,10 @@ export default function PdfToImageClient() {
           {/* Page selection controls (pre-convert only) */}
           {uiState === "results" && allPending && (
             <div className="flex items-center justify-between gap-3 px-1">
-              <span className="text-xs text-[#737373] dark:text-[#A3A3A3] tabular-nums">
-                <span className="font-semibold text-[#171717] dark:text-[#E5E5E5]">{selectedCount}</span>
+              <span className="text-xs text-grey tabular-nums">
+                <span className="font-semibold text-ink">{selectedCount}</span>
                 {" of "}
-                <span className="font-semibold text-[#171717] dark:text-[#E5E5E5]">{totalPendingCount}</span>
+                <span className="font-semibold text-ink">{totalPendingCount}</span>
                 {" page"}
                 {totalPendingCount !== 1 ? "s" : ""} selected
               </span>
@@ -726,15 +726,15 @@ export default function PdfToImageClient() {
                 <button
                   onClick={handleSelectAll}
                   disabled={allSelected}
-                  className="text-xs text-[#525252] dark:text-[#A3A3A3] hover:text-[#171717] dark:hover:text-[#E5E5E5] disabled:opacity-40 disabled:cursor-not-allowed transition-colors underline underline-offset-2"
+                  className="text-xs text-grey hover:text-ink disabled:opacity-40 disabled:cursor-not-allowed transition-colors underline underline-offset-2"
                 >
                   Select all
                 </button>
-                <span className="text-[#D4D4D4] dark:text-[#444] text-xs">/</span>
+                <span className="text-[#D4D4D4] text-xs">/</span>
                 <button
                   onClick={handleDeselectAll}
                   disabled={noneSelected}
-                  className="text-xs text-[#525252] dark:text-[#A3A3A3] hover:text-[#171717] dark:hover:text-[#E5E5E5] disabled:opacity-40 disabled:cursor-not-allowed transition-colors underline underline-offset-2"
+                  className="text-xs text-grey hover:text-ink disabled:opacity-40 disabled:cursor-not-allowed transition-colors underline underline-offset-2"
                 >
                   Deselect all
                 </button>
@@ -744,10 +744,10 @@ export default function PdfToImageClient() {
 
           {/* Settings panel */}
           {uiState === "results" && allPending && (
-            <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg p-5 bg-white dark:bg-[#1E1E1E] space-y-5">
+            <div className="border border-hair rounded-lg p-5 bg-white space-y-5">
               {/* Output format */}
               <div>
-                <p className="text-xs font-medium text-[#525252] dark:text-[#A3A3A3] mb-2">
+                <p className="text-xs font-medium text-grey mb-2">
                   Output format
                 </p>
                 <div className="flex gap-2">
@@ -758,8 +758,8 @@ export default function PdfToImageClient() {
                       className={[
                         "px-4 py-2 text-sm font-medium rounded-md border transition-colors",
                         outputFormat === fmt
-                          ? "border-[#171717] dark:border-white bg-[#171717] dark:bg-white text-white dark:text-[#171717]"
-                          : "border-[#E5E5E5] dark:border-[#333] bg-white dark:bg-[#252525] text-[#525252] dark:text-[#A3A3A3] hover:border-[#A3A3A3]",
+                          ? "border-ink bg-ink text-white"
+                          : "border-hair bg-white text-grey hover:border-ink",
                       ].join(" ")}
                     >
                       {fmt}
@@ -767,12 +767,12 @@ export default function PdfToImageClient() {
                   ))}
                 </div>
                 {outputFormat === "PNG" && (
-                  <p className="text-[11px] text-[#A3A3A3] mt-1.5">
+                  <p className="text-[11px] text-grey/70 mt-1.5">
                     PNG is lossless &mdash; larger files, perfect for text-heavy PDFs
                   </p>
                 )}
                 {outputFormat === "WebP" && (
-                  <p className="text-[11px] text-[#A3A3A3] mt-1.5">
+                  <p className="text-[11px] text-grey/70 mt-1.5">
                     WebP is ~25% smaller than JPG &mdash; ideal for web use
                   </p>
                 )}
@@ -785,7 +785,7 @@ export default function PdfToImageClient() {
 
               {/* Scale / DPI selector */}
               <div>
-                <p className="text-xs font-medium text-[#525252] dark:text-[#A3A3A3] mb-2">
+                <p className="text-xs font-medium text-grey mb-2">
                   Resolution
                 </p>
                 <div className="flex gap-2">
@@ -796,8 +796,8 @@ export default function PdfToImageClient() {
                       className={[
                         "px-4 py-2 text-sm font-medium rounded-md border transition-colors",
                         scale === s
-                          ? "border-[#171717] dark:border-white bg-[#171717] dark:bg-white text-white dark:text-[#171717]"
-                          : "border-[#E5E5E5] dark:border-[#333] bg-white dark:bg-[#252525] text-[#525252] dark:text-[#A3A3A3] hover:border-[#A3A3A3]",
+                          ? "border-ink bg-ink text-white"
+                          : "border-hair bg-white text-grey hover:border-ink",
                       ].join(" ")}
                     >
                       {s}x
@@ -807,7 +807,7 @@ export default function PdfToImageClient() {
                     </button>
                   ))}
                 </div>
-                <p className="text-[11px] text-[#A3A3A3] mt-1.5">
+                <p className="text-[11px] text-grey/70 mt-1.5">
                   2x (144dpi) is recommended for print-ready output
                 </p>
               </div>
@@ -819,7 +819,7 @@ export default function PdfToImageClient() {
             <button
               onClick={handleConvertAll}
               disabled={noneSelected}
-              className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-semibold bg-[#171717] dark:bg-white text-white dark:text-[#171717] rounded-md hover:bg-[#262626] dark:hover:bg-[#E5E5E5] transition-colors shadow-sm disabled:opacity-40 disabled:cursor-not-allowed"
+              className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-semibold bg-ink text-white rounded-md hover:bg-ink/85 transition-colors shadow-sm disabled:opacity-40 disabled:cursor-not-allowed"
             >
               <FileImage className="h-4 w-4" strokeWidth={1.5} />
               {noneSelected
@@ -848,7 +848,7 @@ export default function PdfToImageClient() {
               <button
                 onClick={handleDownloadAll}
                 disabled={isZipping}
-                className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-medium bg-[#171717] dark:bg-white text-white dark:text-[#171717] rounded-md hover:bg-[#262626] dark:hover:bg-[#E5E5E5] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-medium bg-ink text-white rounded-md hover:bg-ink/85 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {isZipping ? (
                   <>
@@ -869,7 +869,7 @@ export default function PdfToImageClient() {
               </button>
               <button
                 onClick={handleReset}
-                className="sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-medium border border-[#E5E5E5] dark:border-[#333] rounded-md text-[#525252] dark:text-[#A3A3A3] hover:border-[#A3A3A3] bg-white dark:bg-[#1E1E1E] transition-colors"
+                className="sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-medium border border-hair rounded-md text-grey hover:border-ink bg-white transition-colors"
               >
                 <RotateCcw className="h-4 w-4" strokeWidth={1.5} />
                 New batch

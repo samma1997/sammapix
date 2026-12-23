@@ -299,9 +299,9 @@ export default function InstagramGridSplitterClient() {
     return (
       <div className="max-w-2xl mx-auto px-4 sm:px-6 pt-6 pb-16">
         {error && (
-          <div className="mb-4 flex items-start gap-2 px-4 py-3 border border-[#FDE68A] bg-[#FFFBEB] dark:bg-[#1C1700] dark:border-[#854D0E] rounded-md">
+          <div className="mb-4 flex items-start gap-2 px-4 py-3 border border-[#FDE68A] bg-[#FFFBEB] rounded-md">
             <AlertCircle className="h-4 w-4 text-[#D97706] shrink-0 mt-0.5" strokeWidth={1.5} />
-            <p className="text-xs text-[#B45309] dark:text-[#D97706]">{error}</p>
+            <p className="text-xs text-[#B45309]">{error}</p>
           </div>
         )}
         <div
@@ -311,8 +311,8 @@ export default function InstagramGridSplitterClient() {
           className={[
             "border-2 border-dashed rounded-lg p-10 sm:p-14 text-center cursor-pointer transition-colors",
             isDragOver
-              ? "border-[#6366F1] bg-[#EEF2FF] dark:bg-[#1E1E2E]"
-              : "border-[#D4D4D4] dark:border-[#444] bg-[#FAFAFA] dark:bg-[#1E1E1E] hover:border-[#A3A3A3] hover:bg-[#F5F5F5] dark:hover:bg-[#252525]",
+              ? "border-ink bg-[#F6F6F1]"
+              : "border-[#D4D4D4] bg-paper hover:border-ink hover:bg-paper",
           ].join(" ")}
           onClick={() => fileInputRef.current?.click()}
           onKeyDown={(e) => {
@@ -333,24 +333,24 @@ export default function InstagramGridSplitterClient() {
             onChange={handleFileInput}
           />
           <div className="flex flex-col items-center gap-3">
-            <div className="h-12 w-12 rounded-lg border border-[#E5E5E5] dark:border-[#333] bg-white dark:bg-[#252525] flex items-center justify-center">
+            <div className="h-12 w-12 rounded-lg border border-hair bg-white flex items-center justify-center">
               <Grid
                 className={[
                   "h-6 w-6 transition-colors",
-                  isDragOver ? "text-[#6366F1]" : "text-[#737373]",
+                  isDragOver ? "text-ink" : "text-grey",
                 ].join(" ")}
                 strokeWidth={1.5}
               />
             </div>
             <div>
-              <p className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5] mb-1">
+              <p className="text-sm font-medium text-ink mb-1">
                 Drop your image here or click to browse
               </p>
-              <p className="text-xs text-[#737373]">
+              <p className="text-xs text-grey">
                 Works best with square or panoramic images for Instagram puzzle feeds
               </p>
             </div>
-            <p className="text-xs text-[#A3A3A3]">
+            <p className="text-xs text-grey/70">
               100% in your browser &mdash; files never leave your device
             </p>
           </div>
@@ -367,11 +367,11 @@ export default function InstagramGridSplitterClient() {
         {/* Header */}
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <ImageIcon className="h-4 w-4 text-[#A3A3A3]" strokeWidth={1.5} />
-            <span className="text-sm text-[#525252] dark:text-[#A3A3A3]">
+            <ImageIcon className="h-4 w-4 text-grey/70" strokeWidth={1.5} />
+            <span className="text-sm text-grey">
               {imageFile?.name}
               {imageDims && (
-                <span className="ml-2 text-[#A3A3A3]">
+                <span className="ml-2 text-grey/70">
                   ({imageDims.w}&times;{imageDims.h}px)
                 </span>
               )}
@@ -379,7 +379,7 @@ export default function InstagramGridSplitterClient() {
           </div>
           <button
             onClick={handleReset}
-            className="flex items-center gap-1.5 text-xs text-[#A3A3A3] hover:text-[#525252] transition-colors"
+            className="flex items-center gap-1.5 text-xs text-grey/70 hover:text-grey transition-colors"
           >
             <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.5} />
             Start over
@@ -387,15 +387,15 @@ export default function InstagramGridSplitterClient() {
         </div>
 
         {error && (
-          <div className="flex items-start gap-2 px-4 py-3 border border-[#FDE68A] bg-[#FFFBEB] dark:bg-[#1C1700] dark:border-[#854D0E] rounded-md">
+          <div className="flex items-start gap-2 px-4 py-3 border border-[#FDE68A] bg-[#FFFBEB] rounded-md">
             <AlertCircle className="h-4 w-4 text-[#D97706] shrink-0 mt-0.5" strokeWidth={1.5} />
-            <p className="text-xs text-[#B45309] dark:text-[#D97706]">{error}</p>
+            <p className="text-xs text-[#B45309]">{error}</p>
           </div>
         )}
 
         {/* Grid preset selector */}
         <div>
-          <label className="block text-xs font-medium text-[#525252] dark:text-[#A3A3A3] uppercase tracking-wider mb-3">
+          <label className="block text-xs font-medium text-grey uppercase tracking-wider mb-3">
             Grid Layout
           </label>
           <div className="flex flex-wrap gap-2">
@@ -406,8 +406,8 @@ export default function InstagramGridSplitterClient() {
                 className={[
                   "px-3 py-1.5 text-sm border rounded-md transition-colors",
                   selectedPreset === p.label
-                    ? "bg-[#171717] text-white border-[#171717] dark:bg-white dark:text-[#171717] dark:border-white"
-                    : "bg-white dark:bg-[#252525] text-[#525252] dark:text-[#A3A3A3] border-[#E5E5E5] dark:border-[#333] hover:border-[#A3A3A3]",
+                    ? "bg-ink text-white border-ink"
+                    : "bg-white text-grey border-hair hover:border-ink",
                 ].join(" ")}
               >
                 {p.label}
@@ -418,14 +418,14 @@ export default function InstagramGridSplitterClient() {
               className={[
                 "px-3 py-1.5 text-sm border rounded-md transition-colors",
                 selectedPreset === "Custom"
-                  ? "bg-[#171717] text-white border-[#171717] dark:bg-white dark:text-[#171717] dark:border-white"
-                  : "bg-white dark:bg-[#252525] text-[#525252] dark:text-[#A3A3A3] border-[#E5E5E5] dark:border-[#333] hover:border-[#A3A3A3]",
+                  ? "bg-ink text-white border-ink"
+                  : "bg-white text-grey border-hair hover:border-ink",
               ].join(" ")}
             >
               Custom
             </button>
           </div>
-          <p className="text-[11px] text-[#A3A3A3] mt-2">
+          <p className="text-[11px] text-grey/70 mt-2">
             {cols}&times;{rows} = {cols * rows} tiles &mdash; files numbered in Instagram posting order (post 01 first, last tile last)
           </p>
 
@@ -433,26 +433,26 @@ export default function InstagramGridSplitterClient() {
           {selectedPreset === "Custom" && (
             <div className="flex items-center gap-3 mt-3">
               <div className="flex items-center gap-2">
-                <label className="text-xs text-[#525252] dark:text-[#A3A3A3]">Columns</label>
+                <label className="text-xs text-grey">Columns</label>
                 <input
                   type="number"
                   min={1}
                   max={9}
                   value={customCols}
                   onChange={(e) => setCustomCols(Math.max(1, Math.min(9, parseInt(e.target.value) || 1)))}
-                  className="w-16 px-2 py-1.5 text-sm border border-[#E5E5E5] dark:border-[#333] rounded-md focus:outline-none focus:border-[#6366F1] text-[#171717] dark:text-[#E5E5E5] bg-white dark:bg-[#252525]"
+                  className="w-16 px-2 py-1.5 text-sm border border-hair rounded-md focus:outline-none focus:border-ink text-ink bg-white"
                 />
               </div>
-              <span className="text-[#A3A3A3]">&times;</span>
+              <span className="text-grey/70">&times;</span>
               <div className="flex items-center gap-2">
-                <label className="text-xs text-[#525252] dark:text-[#A3A3A3]">Rows</label>
+                <label className="text-xs text-grey">Rows</label>
                 <input
                   type="number"
                   min={1}
                   max={9}
                   value={customRows}
                   onChange={(e) => setCustomRows(Math.max(1, Math.min(9, parseInt(e.target.value) || 1)))}
-                  className="w-16 px-2 py-1.5 text-sm border border-[#E5E5E5] dark:border-[#333] rounded-md focus:outline-none focus:border-[#6366F1] text-[#171717] dark:text-[#E5E5E5] bg-white dark:bg-[#252525]"
+                  className="w-16 px-2 py-1.5 text-sm border border-hair rounded-md focus:outline-none focus:border-ink text-ink bg-white"
                 />
               </div>
             </div>
@@ -462,7 +462,7 @@ export default function InstagramGridSplitterClient() {
         {/* Grid preview overlay */}
         {imageUrl && imageDims && (
           <div>
-            <label className="block text-xs font-medium text-[#525252] dark:text-[#A3A3A3] uppercase tracking-wider mb-3">
+            <label className="block text-xs font-medium text-grey uppercase tracking-wider mb-3">
               Preview
             </label>
             <GridPreview
@@ -472,7 +472,7 @@ export default function InstagramGridSplitterClient() {
               cols={cols}
               rows={rows}
             />
-            <p className="text-[11px] text-[#A3A3A3] mt-2">
+            <p className="text-[11px] text-grey/70 mt-2">
               Each tile will be {Math.floor(imageDims.w / cols)}&times;{Math.floor(imageDims.h / rows)}px
             </p>
           </div>
@@ -481,7 +481,7 @@ export default function InstagramGridSplitterClient() {
         {/* Split button */}
         <button
           onClick={handleSplit}
-          className="flex items-center gap-2 px-4 py-2.5 text-sm font-medium bg-[#171717] dark:bg-white text-white dark:text-[#171717] rounded-md hover:bg-[#262626] dark:hover:bg-[#E5E5E5] transition-colors shadow-sm"
+          className="flex items-center gap-2 px-4 py-2.5 text-sm font-medium bg-ink text-white rounded-md hover:bg-ink/85 transition-colors shadow-sm"
         >
           <Grid className="h-4 w-4" strokeWidth={1.5} />
           Split into {cols * rows} tiles
@@ -495,15 +495,15 @@ export default function InstagramGridSplitterClient() {
   if (uiState === "processing") {
     return (
       <div className="max-w-2xl mx-auto flex flex-col items-center gap-6 py-16 px-4">
-        <Grid className="h-8 w-8 text-[#A3A3A3] animate-pulse" strokeWidth={1.5} />
+        <Grid className="h-8 w-8 text-grey/70 animate-pulse" strokeWidth={1.5} />
         <div className="w-full max-w-xs">
-          <div className="flex justify-between text-xs text-[#A3A3A3] mb-2">
+          <div className="flex justify-between text-xs text-grey/70 mb-2">
             <span>Slicing image...</span>
             <span>{progress}%</span>
           </div>
-          <div className="h-1.5 bg-[#F5F5F5] dark:bg-[#333] rounded-full overflow-hidden">
+          <div className="h-1.5 bg-paper rounded-full overflow-hidden">
             <div
-              className="h-full bg-[#171717] dark:bg-white rounded-full transition-all duration-300"
+              className="h-full bg-ink rounded-full transition-all duration-300"
               style={{ width: `${progress}%` }}
             />
           </div>
@@ -522,21 +522,21 @@ export default function InstagramGridSplitterClient() {
       <div className="flex items-center justify-between flex-wrap gap-3">
         <div className="flex items-center gap-2">
           <CheckCircle2 className="h-4 w-4 text-[#16A34A]" strokeWidth={1.5} />
-          <span className="text-sm text-[#525252] dark:text-[#A3A3A3]">
+          <span className="text-sm text-grey">
             {tiles.length} tiles ready &middot; {formatBytes(totalSize)} total
           </span>
         </div>
         <div className="flex items-center gap-2">
           <button
             onClick={handleDownloadZip}
-            className="flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium bg-[#171717] dark:bg-white text-white dark:text-[#171717] rounded-md hover:bg-[#262626] dark:hover:bg-[#E5E5E5] transition-colors"
+            className="flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium bg-ink text-white rounded-md hover:bg-ink/85 transition-colors"
           >
             <Download className="h-4 w-4" strokeWidth={1.5} />
             Download ZIP
           </button>
           <button
             onClick={handleReset}
-            className="flex items-center gap-1.5 px-3 py-1.5 text-sm border border-[#E5E5E5] dark:border-[#333] rounded-md text-[#525252] dark:text-[#A3A3A3] hover:bg-[#F5F5F5] dark:hover:bg-[#252525] transition-colors"
+            className="flex items-center gap-1.5 px-3 py-1.5 text-sm border border-hair rounded-md text-grey hover:bg-paper transition-colors"
           >
             <RotateCcw className="h-4 w-4" strokeWidth={1.5} />
             New image
@@ -545,10 +545,10 @@ export default function InstagramGridSplitterClient() {
       </div>
 
       {/* Upload order note */}
-      <div className="flex items-start gap-2 px-4 py-3 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md bg-[#FAFAFA] dark:bg-[#1E1E1E]">
-        <AlertCircle className="h-4 w-4 text-[#6366F1] shrink-0 mt-0.5" strokeWidth={1.5} />
-        <p className="text-xs text-[#525252] dark:text-[#A3A3A3]">
-          <strong className="text-[#171717] dark:text-[#E5E5E5]">Instagram posting order:</strong> upload tiles starting from <strong>01</strong> (bottom-right of your grid) and end with the highest number (top-left). This creates the correct left-to-right, top-to-bottom layout on your profile.
+      <div className="flex items-start gap-2 px-4 py-3 border border-hair rounded-md bg-paper">
+        <AlertCircle className="h-4 w-4 text-ink shrink-0 mt-0.5" strokeWidth={1.5} />
+        <p className="text-xs text-grey">
+          <strong className="text-ink">Instagram posting order:</strong> upload tiles starting from <strong>01</strong> (bottom-right of your grid) and end with the highest number (top-left). This creates the correct left-to-right, top-to-bottom layout on your profile.
         </p>
       </div>
 
@@ -593,7 +593,7 @@ function GridPreview({ imageUrl, imageW, imageH, cols, rows }: GridPreviewProps)
 
   return (
     <div
-      className="relative select-none overflow-hidden rounded-md border border-[#E5E5E5] dark:border-[#2A2A2A]"
+      className="relative select-none overflow-hidden rounded-md border border-hair"
       style={{ width: displayW, maxWidth: "100%", height: displayH }}
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -667,7 +667,7 @@ interface TileCardProps {
 
 function TileCard({ tile, onDownload }: TileCardProps) {
   return (
-    <div className="group border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md bg-white dark:bg-[#1E1E1E] overflow-hidden hover:border-[#A3A3A3] dark:hover:border-[#444] transition-colors">
+    <div className="group border border-hair rounded-md bg-white overflow-hidden hover:border-ink transition-colors">
       {/* Thumbnail */}
       <div className="relative w-full" style={{ paddingTop: "100%" }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -687,12 +687,12 @@ function TileCard({ tile, onDownload }: TileCardProps) {
 
       {/* Info */}
       <div className="p-2">
-        <p className="text-[10px] text-[#A3A3A3] dark:text-[#737373] mb-1.5">
+        <p className="text-[10px] text-grey/70 mb-1.5">
           {formatBytes(tile.blob.size)}
         </p>
         <button
           onClick={onDownload}
-          className="w-full flex items-center justify-center gap-1 text-[10px] font-medium text-[#525252] dark:text-[#A3A3A3] hover:text-[#171717] dark:hover:text-[#E5E5E5] border border-[#E5E5E5] dark:border-[#333] rounded py-1 transition-colors"
+          className="w-full flex items-center justify-center gap-1 text-[10px] font-medium text-grey hover:text-ink border border-hair rounded py-1 transition-colors"
           aria-label={`Download ${tile.filename}`}
         >
           <Download className="h-3 w-3" strokeWidth={1.5} />

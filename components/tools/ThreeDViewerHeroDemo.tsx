@@ -116,7 +116,7 @@ export default function ThreeDViewerHeroDemo() {
   }, []);
 
   return (
-    <div className="rounded-xl border border-[#E5E5E5] dark:border-[#2A2A2A] overflow-hidden shadow-sm bg-[#0f0f1a]">
+    <div className="rounded-xl border border-hair overflow-hidden shadow-sm bg-[#0f0f1a]">
       {/* Window chrome */}
       <div
         className="flex items-center justify-between px-4 py-2.5 border-b"
@@ -130,7 +130,7 @@ export default function ThreeDViewerHeroDemo() {
         <span className="text-[11px] font-mono text-[#5555aa]">3d-viewer</span>
         <div
           className="flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full"
-          style={{ background: "#6366F120", border: "1px solid #6366F140", color: "#a5b4fc" }}
+          style={{ background: "#0A0A0A20", border: "1px solid #0A0A0A40", color: "#CCFF4D" }}
         >
           <svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
@@ -145,7 +145,7 @@ export default function ThreeDViewerHeroDemo() {
       {/* Status bar */}
       <div
         className="flex items-center justify-between px-4 py-1.5 border-t text-[10px]"
-        style={{ background: "#6366F1", borderColor: "#6366F1" }}
+        style={{ background: "#0A0A0A", borderColor: "#0A0A0A" }}
       >
         <span style={{ color: "#C7D0FF" }}>TorusKnot</span>
         <span style={{ color: "#C7D0FF" }}>OrbitControls</span>

@@ -343,7 +343,7 @@ const COMBO_TOOL_ENTRIES: ToolWithCategory[] = Object.values(COMBOS).map((c) => 
   name: c.name,
   href: `/tools/${c.slug}`,
   tagline: c.pills.map((p) => p.replace(/^\d+\.\s*/, "")).join(" → ") + " → ZIP",
-  accent: "#6366F1",
+  accent: "#0A0A0A",
   badges: ["Free", "1-click combo"],
   Icon: IconCombo,
   category: ["Optimize", "Workflows"],
@@ -358,7 +358,7 @@ const TOOLS: ToolWithCategory[] = [
     name: "Compress",
     href: "/tools/compress",
     tagline: "Shrink JPG, PNG, WebP, GIF -- no quality loss. Up to 90% smaller.",
-    accent: "#6366F1",
+    accent: "#0A0A0A",
     badges: ["Free", "Up to 90% smaller"],
     Icon: IconCompress,
     category: ["Optimize"],
@@ -376,7 +376,7 @@ const TOOLS: ToolWithCategory[] = [
     name: "PNG to JPG",
     href: "/tools/png-to-jpg",
     tagline: "Convert PNG to JPG. 70-90% smaller for photos. Batch up to 20 files.",
-    accent: "#6366F1",
+    accent: "#0A0A0A",
     badges: ["Free", "70-90% smaller"],
     Icon: IconPngToJpg,
     category: ["Optimize"],
@@ -394,7 +394,7 @@ const TOOLS: ToolWithCategory[] = [
     name: "WebP to PNG",
     href: "/tools/webp-to-png",
     tagline: "Convert WebP to PNG — transparency preserved, lossless.",
-    accent: "#8B5CF6",
+    accent: "#0A0A0A",
     badges: ["Free", "Transparency"],
     Icon: IconWebpToPng,
     category: ["Optimize"],
@@ -448,7 +448,7 @@ const TOOLS: ToolWithCategory[] = [
     name: "HEIC Converter",
     href: "/tools/heic",
     tagline: "Convert iPhone HEIC photos to JPG or WebP. Free, no upload limit.",
-    accent: "#6366F1",
+    accent: "#0A0A0A",
     badges: ["Free", "iPhone", "Batch"],
     Icon: IconHEIC,
     category: ["Optimize"],
@@ -457,7 +457,7 @@ const TOOLS: ToolWithCategory[] = [
     name: "PDF to Image",
     href: "/tools/pdf-to-image",
     tagline: "Convert each PDF page to JPG, PNG, or WebP. Adjustable resolution. ZIP download.",
-    accent: "#6366F1",
+    accent: "#0A0A0A",
     badges: ["Free", "No upload"],
     Icon: IconPdfToImage,
     category: ["Optimize"],
@@ -486,7 +486,7 @@ const TOOLS: ToolWithCategory[] = [
     name: "AI Rename",
     href: "/tools/ai-rename",
     tagline: "AI generates SEO-optimized filenames and alt text in under 3 seconds.",
-    accent: "#8B5CF6",
+    accent: "#0A0A0A",
     badges: ["Login required", "Gemini Flash"],
     Icon: IconAIRename,
     category: ["AI"],
@@ -495,7 +495,7 @@ const TOOLS: ToolWithCategory[] = [
     name: "AI Alt Text",
     href: "/tools/alt-text",
     tagline: "Generate accessibility-compliant alt text for images using Gemini AI.",
-    accent: "#8B5CF6",
+    accent: "#0A0A0A",
     badges: ["Login required", "Gemini Flash"],
     Icon: IconAltText,
     category: ["AI"],
@@ -523,7 +523,7 @@ const TOOLS: ToolWithCategory[] = [
     name: "Blog Ready",
     href: "/tools/blogdrop",
     tagline: "Blog-ready images in one drop. Compress, resize, WebP, SEO names.",
-    accent: "#8B5CF6",
+    accent: "#0A0A0A",
     badges: ["Login required", "Multi-step"],
     Icon: IconBlogDrop,
     category: ["Workflows"],
@@ -542,7 +542,7 @@ const TOOLS: ToolWithCategory[] = [
     name: "AI Organize",
     href: "/tools/ai-organize",
     tagline: "Drop 100+ photos. AI sorts into folders, finds duplicates, renames for SEO.",
-    accent: "#8B5CF6",
+    accent: "#0A0A0A",
     badges: ["Login required", "Gemini Flash", "NEW"],
     Icon: IconAiOrganize,
     category: ["AI"],
@@ -638,7 +638,7 @@ const TOOLS: ToolWithCategory[] = [
     name: "Enhance Resolution",
     href: "/tools/upscale",
     tagline: "AI upscale images 2x or 4x without losing quality.",
-    accent: "#8B5CF6",
+    accent: "#0A0A0A",
     badges: ["Free", "AI-powered"],
     Icon: IconUpscale,
     category: ["Optimize"],
@@ -692,7 +692,7 @@ const TOOLS: ToolWithCategory[] = [
     name: "Open 7z Online",
     href: "/tools/open-7z",
     tagline: "Extract .7z files in-browser. View file list, download individually, or export as ZIP. No Mac support needed.",
-    accent: "#8B5CF6",
+    accent: "#0A0A0A",
     badges: ["Free", "Privacy", "No upload"],
     Icon: IconOpen7z,
     category: ["Optimize"],
@@ -702,7 +702,7 @@ const TOOLS: ToolWithCategory[] = [
     name: "CAB File Opener",
     href: "/tools/open-cab",
     tagline: "Extract Windows Cabinet .cab files in-browser. View drivers, installer files, and Windows Update packages. No upload.",
-    accent: "#8B5CF6",
+    accent: "#0A0A0A",
     badges: ["Free", "Privacy", "No upload"],
     Icon: IconOpenCab,
     category: ["Optimize"],
@@ -712,7 +712,7 @@ const TOOLS: ToolWithCategory[] = [
     name: "Aspect Ratio Calculator",
     href: "/tools/aspect-ratio",
     tagline: "Convert any aspect ratio to exact pixels (9:16, 16:9, 4:3) and back.",
-    accent: "#6366F1",
+    accent: "#0A0A0A",
     badges: ["Free", "No upload"],
     Icon: IconAspectRatio,
     category: ["Creative"],
@@ -722,7 +722,7 @@ const TOOLS: ToolWithCategory[] = [
     name: "Create a ZIP File",
     href: "/tools/zip-creator",
     tagline: "Bundle files or a whole folder into one .zip. 100% in-browser, files never uploaded.",
-    accent: "#8B5CF6",
+    accent: "#0A0A0A",
     badges: ["Free", "Privacy", "No upload"],
     Icon: IconZipCreator,
     category: ["Optimize"],
@@ -732,7 +732,7 @@ const TOOLS: ToolWithCategory[] = [
     name: "Open tar.gz Online",
     href: "/tools/tar-gz",
     tagline: "Extract & view .tar.gz, .tgz, .tar and .gz files in-browser. Download files or export as ZIP.",
-    accent: "#8B5CF6",
+    accent: "#0A0A0A",
     badges: ["Free", "Privacy", "No upload"],
     Icon: IconTarGz,
     category: ["Optimize"],
@@ -882,7 +882,7 @@ const TOOLS: ToolWithCategory[] = [
     name: "Compress Video",
     href: "/tools/compress-video",
     tagline: "Shrink MP4, MOV, WebM and MKV up to 80% — WebCodecs-fast, with a live size preview and before/after compare. 100% in your browser, no upload.",
-    accent: "#7C3AED",
+    accent: "#0A0A0A",
     badges: ["Free", "Privacy", "No upload"],
     Icon: IconCompressVideo,
     category: ["Optimize"],
@@ -952,7 +952,7 @@ const TOOLS: ToolWithCategory[] = [
     name: "Image to Base64",
     href: "/tools/image-to-base64",
     tagline: "Encode any image to a Base64 Data URI — or decode a base64 string back to an image. CSS, HTML, JSON ready. 100% in your browser, no upload.",
-    accent: "#6366F1",
+    accent: "#0A0A0A",
     badges: ["Free", "Dev", "No upload"],
     Icon: IconImageToBase64,
     category: ["Creative", "Optimize"],
@@ -1042,7 +1042,7 @@ const TOOLS: ToolWithCategory[] = [
     name: "Word to PDF",
     href: "/tools/word-to-pdf",
     tagline: "Convert .docx files to PDF entirely in your browser. Preserves formatting, tables, and images. Nothing is uploaded — 100% private.",
-    accent: "#6366F1",
+    accent: "#0A0A0A",
     badges: ["Free", "Privacy", "No upload"],
     Icon: IconWordToPdf,
     category: ["Optimize"],
@@ -1122,7 +1122,7 @@ const TOOLS: ToolWithCategory[] = [
     name: "JAR File Extractor",
     href: "/tools/extract-jar",
     tagline: "Open and extract Java .jar and .war archives in your browser. View class files, resources and META-INF. No Java install, no upload.",
-    accent: "#6366F1",
+    accent: "#0A0A0A",
     badges: ["Free", "Privacy", "No upload"],
     Icon: IconExtractJar,
     category: ["Optimize"],
@@ -1152,7 +1152,7 @@ const TOOLS: ToolWithCategory[] = [
     name: "Barcode Generator",
     href: "/tools/barcode-generator",
     tagline: "Generate CODE128, EAN-13, UPC-A, CODE39, ITF-14 and more barcodes. Download PNG or SVG. 100% in your browser — no upload, no account.",
-    accent: "#6366F1",
+    accent: "#0A0A0A",
     badges: ["Free", "PNG + SVG", "No upload"],
     Icon: IconBarcodeGenerator,
     category: ["Creative", "Optimize"],
@@ -1162,7 +1162,7 @@ const TOOLS: ToolWithCategory[] = [
     name: "QR Code Generator",
     href: "/tools/qr-code-generator",
     tagline: "Generate QR codes for URL, plain text, Wi-Fi and email. Download PNG or SVG. 100% in your browser — no upload, no account, no watermark.",
-    accent: "#6366F1",
+    accent: "#0A0A0A",
     badges: ["Free", "PNG + SVG", "No upload"],
     Icon: IconQrCodeGenerator,
     category: ["Creative", "Optimize"],
@@ -1172,7 +1172,7 @@ const TOOLS: ToolWithCategory[] = [
     name: "QR Code Reader",
     href: "/tools/qr-code-reader",
     tagline: "Decode any QR code from an image or your camera — URL, Wi-Fi, text and more. 100% in your browser, no upload, no app needed.",
-    accent: "#6366F1",
+    accent: "#0A0A0A",
     badges: ["Free", "Image or Camera", "No upload"],
     Icon: IconQrCodeReader,
     category: ["Creative", "Optimize"],
@@ -1182,7 +1182,7 @@ const TOOLS: ToolWithCategory[] = [
     name: "Barcode Reader",
     href: "/tools/barcode-reader",
     tagline: "Decode EAN-13, UPC-A, CODE128, CODE39, ITF, QR Code and more from an image or your camera. 100% in your browser — no upload, no app.",
-    accent: "#6366F1",
+    accent: "#0A0A0A",
     badges: ["Free", "EAN / UPC / CODE128", "No upload"],
     Icon: IconBarcodeReader,
     category: ["Creative", "Optimize"],
@@ -1192,7 +1192,7 @@ const TOOLS: ToolWithCategory[] = [
     name: "Hash Generator",
     href: "/tools/hash-generator",
     tagline: "Generate MD5, SHA-1, SHA-256, SHA-384, SHA-512 hashes from text or a file instantly. No upload — runs entirely in your browser.",
-    accent: "#6366F1",
+    accent: "#0A0A0A",
     badges: ["Free", "SHA-256 / MD5", "No upload"],
     Icon: IconHashGenerator,
     category: ["Creative", "Optimize"],
@@ -1202,7 +1202,7 @@ const TOOLS: ToolWithCategory[] = [
     name: "URL Encoder / Decoder",
     href: "/tools/url-encode-decode",
     tagline: "Encode or decode URL percent-encoded text instantly in your browser. Supports encodeURIComponent and encodeURI. No upload, no signup.",
-    accent: "#6366F1",
+    accent: "#0A0A0A",
     badges: ["Free", "encodeURIComponent", "No upload"],
     Icon: IconUrlEncodeDecode,
     category: ["Creative", "Optimize"],
@@ -1212,7 +1212,7 @@ const TOOLS: ToolWithCategory[] = [
     name: "Password Generator",
     href: "/tools/password-generator",
     tagline: "Generate strong, random passwords in your browser using CSPRNG (crypto.getRandomValues). Choose length, character sets, see entropy in bits. Nothing is ever sent anywhere.",
-    accent: "#6366F1",
+    accent: "#0A0A0A",
     badges: ["Free", "CSPRNG", "No upload"],
     Icon: IconPasswordGenerator,
     category: ["Creative", "Optimize"],
@@ -1222,7 +1222,7 @@ const TOOLS: ToolWithCategory[] = [
     name: "Made with AI Label",
     href: "/tools/ai-label",
     tagline: "Add a visible AI disclosure label to images. Comply with EU AI Act Article 50(4). Custom text, 5 positions, 3 styles. Browser-based, no upload.",
-    accent: "#6366F1",
+    accent: "#0A0A0A",
     badges: ["Free", "EU AI Act", "No upload"],
     Icon: IconAiLabel,
     category: ["AI", "Creative"],
@@ -1232,7 +1232,7 @@ const TOOLS: ToolWithCategory[] = [
     name: "AVIF to JPG",
     href: "/tools/avif-to-jpg",
     tagline: "Convert AVIF images to JPG in your browser — open any .avif file without software. Batch up to 20, quality control, no upload.",
-    accent: "#6366F1",
+    accent: "#0A0A0A",
     badges: ["Free", "No upload", "Batch"],
     Icon: IconAvifToJpg,
     category: ["Optimize"],
@@ -1242,7 +1242,7 @@ const TOOLS: ToolWithCategory[] = [
     name: "Convert to AVIF",
     href: "/tools/convert-to-avif",
     tagline: "Convert JPG, PNG, WebP to AVIF — 40-60% smaller than JPEG at the same quality. Perfect for web performance. Batch, no upload.",
-    accent: "#6366F1",
+    accent: "#0A0A0A",
     badges: ["Free", "No upload", "Web"],
     Icon: IconConvertToAvif,
     category: ["Optimize"],
@@ -1252,7 +1252,7 @@ const TOOLS: ToolWithCategory[] = [
     name: "Made with AI Label for Video",
     href: "/tools/ai-label-video",
     tagline: "Burn a visible Made with AI disclosure label into every frame of AI-generated video. EU AI Act Article 50 compliant. No upload, WebCodecs-fast.",
-    accent: "#6366F1",
+    accent: "#0A0A0A",
     badges: ["Free", "EU AI Act", "No upload"],
     Icon: IconAiLabelVideo,
     category: ["AI", "Creative"],
@@ -1262,7 +1262,7 @@ const TOOLS: ToolWithCategory[] = [
     name: "JSON Formatter & Validator",
     href: "/tools/json-formatter",
     tagline: "Beautify, minify and validate JSON in your browser. Error line and column shown. Drag a .json file or paste — 100% client-side, no upload.",
-    accent: "#6366F1",
+    accent: "#0A0A0A",
     badges: ["Free", "No upload", "Developer"],
     Icon: IconJsonFormatter,
     category: ["Optimize"],
@@ -1272,7 +1272,7 @@ const TOOLS: ToolWithCategory[] = [
     name: "3D Model Viewer and Converter",
     href: "/tools/3d-viewer",
     tagline: "View STL, OBJ, GLB, GLTF and PLY files in WebGL. Orbit controls, mesh stats, export to STL/OBJ/GLB/PLY. 100% client-side, no upload.",
-    accent: "#6366F1",
+    accent: "#0A0A0A",
     badges: ["Free", "No upload", "WebGL"],
     Icon: Icon3dViewer,
     category: ["Optimize"],
@@ -1427,12 +1427,12 @@ export function ToolsPageClient() {
   return (
     <>
       {/* -- Search + Category tabs -- */}
-      <div className="sticky top-14 z-20 bg-white dark:bg-[#191919] border-b border-gray-100 dark:border-[#2A2A2A]">
+      <div className="sticky top-14 z-20 bg-white border-b border-gray-100">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex flex-col gap-3">
 
           {/* Search input */}
           <div className="relative">
-            <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 dark:text-[#525252] pointer-events-none">
+            <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none">
               <SearchIcon />
             </span>
             <input
@@ -1441,10 +1441,10 @@ export function ToolsPageClient() {
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search tools... (e.g. compress, resize, watermark)"
               aria-label="Search tools"
-              className="w-full pl-9 pr-4 py-2 text-sm rounded-lg border border-gray-200 dark:border-[#2A2A2A]
-                         bg-[#FAFAFA] dark:bg-[#1E1E1E] text-[#171717] dark:text-[#E5E5E5]
-                         placeholder-gray-400 dark:placeholder-[#525252]
-                         focus:outline-none focus:ring-2 focus:ring-[#6366F1] focus:border-transparent
+              className="w-full pl-9 pr-4 py-2 text-sm rounded-lg border border-gray-200
+                         bg-paper text-ink
+                         placeholder-gray-400
+                         focus:outline-none focus:ring-2 focus:ring-ink focus:border-transparent
                          transition-all"
             />
           </div>
@@ -1468,8 +1468,8 @@ export function ToolsPageClient() {
                 className={`
                   flex-shrink-0 px-3 py-1.5 rounded-full text-xs font-medium transition-all
                   ${activeCategory === cat
-                    ? "bg-[#171717] dark:bg-[#E5E5E5] text-white dark:text-[#171717]"
-                    : "bg-transparent text-gray-500 dark:text-[#737373] hover:bg-gray-100 dark:hover:bg-[#2A2A2A] hover:text-[#171717] dark:hover:text-[#E5E5E5]"
+                    ? "bg-ink text-white"
+                    : "bg-transparent text-gray-500 hover:bg-gray-100 hover:text-ink"
                   }
                 `}
               >
@@ -1481,11 +1481,11 @@ export function ToolsPageClient() {
       </div>
 
       {/* -- Tool grid -- */}
-      <section className="py-10 px-4 sm:px-6 bg-white dark:bg-[#191919]">
+      <section className="py-10 px-4 sm:px-6 bg-white">
         <div className="max-w-5xl mx-auto">
 
           {/* Result count */}
-          <p className="text-xs text-gray-400 dark:text-[#525252] mb-5">
+          <p className="text-xs text-gray-400 mb-5">
             {isSearching
               ? `${filteredTools.length} result${filteredTools.length !== 1 ? "s" : ""} for "${query}"`
               : activeCategory === "All"
@@ -1500,7 +1500,7 @@ export function ToolsPageClient() {
                   {tool.isCombo && (
                     <span
                       className="absolute top-3 right-3 z-10 text-[9px] font-bold uppercase tracking-widest
-                                 bg-[#525252] dark:bg-[#737373] text-white px-2 py-0.5 rounded-full pointer-events-none"
+                                 bg-[#525252] text-white px-2 py-0.5 rounded-full pointer-events-none"
                     >
                       MULTI-STEP
                     </span>
@@ -1511,12 +1511,12 @@ export function ToolsPageClient() {
             </div>
           ) : (
             <div className="py-16 text-center">
-              <p className="text-sm text-gray-500 dark:text-[#737373]">
+              <p className="text-sm text-gray-500">
                 No tools found. Try a different search.
               </p>
               <button
                 onClick={() => { setQuery(""); setActiveCategory("All"); }}
-                className="mt-4 text-xs text-[#6366F1] hover:underline"
+                className="mt-4 text-xs text-ink hover:underline"
               >
                 Clear search
               </button>
@@ -1527,24 +1527,24 @@ export function ToolsPageClient() {
 
       {/* -- Use case quick links -- */}
       {!isSearching && activeCategory === "All" && (
-        <section className="py-12 px-4 sm:px-6 border-t border-gray-100 dark:border-[#2A2A2A] bg-[#FAFAFA] dark:bg-[#1E1E1E]">
+        <section className="py-12 px-4 sm:px-6 border-t border-gray-100 bg-paper">
           <div className="max-w-5xl mx-auto">
-            <p className="text-xs font-medium text-gray-400 dark:text-[#525252] uppercase tracking-widest mb-5">
+            <p className="text-xs font-medium text-gray-400 uppercase tracking-widest mb-5">
               Not sure where to start?
             </p>
-            <h2 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mb-6">
+            <h2 className="font-display text-base font-semibold text-ink mb-6">
               Find the right tool for your task
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
               {USE_CASES.map((uc) => (
                 <div
                   key={uc.title}
-                  className="bg-white dark:bg-[#191919] border border-gray-200 dark:border-[#2A2A2A]
-                             rounded-xl p-4 hover:border-gray-300 dark:hover:border-[#444]
-                             hover:shadow-[0_2px_8px_rgba(0,0,0,0.06)] dark:hover:shadow-[0_2px_8px_rgba(0,0,0,0.3)]
+                  className="bg-white border border-gray-200
+                             rounded-xl p-4 hover:border-gray-300
+                             hover:shadow-[0_2px_8px_rgba(0,0,0,0.06)]
                              transition-all"
                 >
-                  <p className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5] leading-snug mb-3">
+                  <p className="text-sm font-medium text-ink leading-snug mb-3">
                     {uc.title}
                   </p>
                   <div className="flex flex-wrap gap-1.5">
@@ -1553,8 +1553,8 @@ export function ToolsPageClient() {
                         key={t.name}
                         href={t.href}
                         className="inline-flex items-center gap-1 text-xs font-medium
-                                   text-[#6366F1] dark:text-indigo-400
-                                   hover:text-indigo-700 dark:hover:text-indigo-300
+                                   text-ink
+                                   hover:text-ink
                                    transition-colors"
                       >
                         {t.name}
@@ -1570,11 +1570,11 @@ export function ToolsPageClient() {
       )}
 
       {/* -- Trust strip -- */}
-      <section className="border-t border-gray-100 dark:border-[#2A2A2A] bg-[#FAFAFA] dark:bg-[#191919] py-10 px-4 sm:px-6">
+      <section className="border-t border-gray-100 bg-paper py-10 px-4 sm:px-6">
         <div className="max-w-5xl mx-auto">
           <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-3" role="list">
             {TRUST_ITEMS.map((item) => (
-              <li key={item} className="flex items-center gap-2.5 text-sm text-gray-600 dark:text-[#A3A3A3]">
+              <li key={item} className="flex items-center gap-2.5 text-sm text-gray-600">
                 <svg
                   width="16"
                   height="16"

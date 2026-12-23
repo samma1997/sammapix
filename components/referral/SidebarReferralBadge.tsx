@@ -33,19 +33,19 @@ export default function SidebarReferralBadge({ className }: SidebarReferralBadge
   return (
     <Link
       href="/dashboard/referral"
-      className={`flex items-center gap-2.5 px-2.5 py-1.5 rounded-md text-sm transition-colors duration-150 text-[#525252] dark:text-[#A3A3A3] hover:bg-[#F5F5F5] dark:hover:bg-[#2A2A2A] hover:text-[#171717] dark:hover:text-[#E5E5E5] ${className ?? ""}`}
+      className={`flex items-center gap-2.5 px-2.5 py-1.5 rounded-md text-sm transition-colors duration-150 text-grey hover:bg-paper hover:text-ink ${className ?? ""}`}
     >
       {referralCount > 0 ? (
         <>
-          <Star className="h-4 w-4 shrink-0 text-[#8B5CF6]" strokeWidth={1.5} />
+          <Star className="h-4 w-4 shrink-0 text-ink" strokeWidth={1.5} />
           <span className="flex-1">{referralCount} referral{referralCount !== 1 ? "s" : ""}</span>
-          <span className="text-[9px] font-bold uppercase tracking-wider text-[#8B5CF6] bg-[#8B5CF6]/10 px-1.5 py-0.5 rounded">
+          <span className="text-[9px] font-bold uppercase tracking-wider text-ink bg-lime/50 px-1.5 py-0.5 rounded">
             {referralCount >= 5 ? "PRO" : "NEW"}
           </span>
         </>
       ) : (
         <>
-          <Gift className="h-4 w-4 shrink-0 text-[#8B5CF6]" strokeWidth={1.5} />
+          <Gift className="h-4 w-4 shrink-0 text-ink" strokeWidth={1.5} />
           <span className="flex-1">Invite &amp; earn</span>
         </>
       )}

@@ -564,8 +564,8 @@ export default function TwinHunt() {
           className={[
             "border-2 border-dashed rounded-lg p-12 text-center cursor-pointer transition-colors",
             isDragOver
-              ? "border-[#6366F1] bg-[#6366F1]/5"
-              : "border-[#D4D4D4] dark:border-[#444] bg-[#FAFAFA] dark:bg-[#1E1E1E] hover:border-[#A3A3A3] hover:bg-[#F5F5F5] dark:hover:bg-[#252525]",
+              ? "border-ink bg-lime/50"
+              : "border-[#D4D4D4] bg-paper hover:border-ink hover:bg-paper",
           ].join(" ")}
           onClick={() => fileInputRef.current?.click()}
           onKeyDown={(e) => {
@@ -590,26 +590,26 @@ export default function TwinHunt() {
             onChange={handleFileInput}
           />
           <div className="flex flex-col items-center gap-4">
-            <div className="h-12 w-12 rounded-lg border border-[#E5E5E5] dark:border-[#333] bg-white dark:bg-[#252525] flex items-center justify-center">
-              <Copy className="h-6 w-6 text-[#737373]" strokeWidth={1.5} />
+            <div className="h-12 w-12 rounded-lg border border-hair bg-white flex items-center justify-center">
+              <Copy className="h-6 w-6 text-grey" strokeWidth={1.5} />
             </div>
             <div>
-              <p className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5] mb-1">
+              <p className="text-sm font-medium text-ink mb-1">
                 Find duplicate and near-duplicate photos
               </p>
-              <p className="text-xs text-[#737373]">
+              <p className="text-xs text-grey">
                 Drop JPG, PNG, WebP, HEIC &mdash; perceptual hashing runs in your browser
               </p>
             </div>
             {isPro ? (
-              <span className="text-[11px] text-[#A3A3A3]">
-                <span className="inline-flex items-center gap-0.5 text-[10px] font-semibold bg-[#171717] dark:bg-white text-white dark:text-[#171717] px-1.5 py-0.5 rounded mr-1">PRO</span>
+              <span className="text-[11px] text-grey/70">
+                <span className="inline-flex items-center gap-0.5 text-[10px] font-semibold bg-ink text-white px-1.5 py-0.5 rounded mr-1">PRO</span>
                 Up to {MAX_FILES_PRO} photos
               </span>
             ) : (
               <p className="text-[11px] text-[#C4C4C4]">
                 Free: up to {MAX_FILES_FREE} files &middot;{" "}
-                <Link href="/dashboard/upgrade" className="underline hover:text-[#737373]">
+                <Link href="/dashboard/upgrade" className="underline hover:text-grey">
                   Pro: {MAX_FILES_PRO}
                 </Link>
               </p>
@@ -620,18 +620,18 @@ export default function TwinHunt() {
 
       {/* ── Processing ─────────────────────────────────────────────────────── */}
       {uiState === "processing" && (
-        <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg p-8 bg-white dark:bg-[#191919]">
+        <div className="border border-hair rounded-lg p-8 bg-white">
           <div className="max-w-sm mx-auto">
-            <p className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5] mb-1 text-center">
+            <p className="text-sm font-medium text-ink mb-1 text-center">
               Analyzing photo {processingIdx + 1} of {totalPhotos}...
             </p>
-            <p className="text-xs text-[#737373] text-center mb-5">
+            <p className="text-xs text-grey text-center mb-5">
               Computing perceptual hash &mdash; this runs entirely in your browser
             </p>
             {/* Progress bar */}
-            <div className="w-full h-1.5 bg-[#F5F5F5] dark:bg-[#333] rounded-full overflow-hidden">
+            <div className="w-full h-1.5 bg-paper rounded-full overflow-hidden">
               <div
-                className="h-full bg-[#171717] dark:bg-white rounded-full transition-all duration-200"
+                className="h-full bg-ink rounded-full transition-all duration-200"
                 style={{
                   width: totalPhotos > 0
                     ? `${((processingIdx + 1) / totalPhotos) * 100}%`
@@ -639,7 +639,7 @@ export default function TwinHunt() {
                 }}
               />
             </div>
-            <p className="text-[11px] text-[#A3A3A3] text-center mt-3">
+            <p className="text-[11px] text-grey/70 text-center mt-3">
               {totalPhotos - processingIdx - 1} remaining
             </p>
           </div>
@@ -651,9 +651,9 @@ export default function TwinHunt() {
         <div className="space-y-5">
 
           {/* Sensitivity slider */}
-          <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg p-4 bg-white dark:bg-[#191919]">
+          <div className="border border-hair rounded-lg p-4 bg-white">
             <div className="flex flex-col sm:flex-row sm:items-center gap-3">
-              <span className="text-xs font-semibold text-[#525252] dark:text-[#A3A3A3] shrink-0">Sensitivity</span>
+              <span className="text-xs font-semibold text-grey shrink-0">Sensitivity</span>
               <div className="flex items-center gap-1 flex-1">
                 {(["strict", "normal", "loose"] as SensitivityLevel[]).map((level) => (
                   <button
@@ -662,8 +662,8 @@ export default function TwinHunt() {
                     className={[
                       "flex-1 py-1.5 text-xs font-medium rounded border transition-colors capitalize",
                       sensitivity === level
-                        ? "bg-[#171717] dark:bg-white text-white dark:text-[#171717] border-[#171717] dark:border-white"
-                        : "bg-white dark:bg-[#252525] text-[#737373] dark:text-[#A3A3A3] border-[#E5E5E5] dark:border-[#333] hover:bg-[#F5F5F5] dark:hover:bg-[#2A2A2A]",
+                        ? "bg-ink text-white border-ink"
+                        : "bg-white text-grey border-hair hover:bg-paper",
                     ].join(" ")}
                   >
                     {level}
@@ -677,7 +677,7 @@ export default function TwinHunt() {
               </div>
               <button
                 onClick={handleReset}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-[#E5E5E5] dark:border-[#333] rounded text-xs text-[#525252] dark:text-[#A3A3A3] bg-white dark:bg-[#252525] hover:bg-[#F5F5F5] dark:hover:bg-[#2A2A2A] transition-colors shrink-0"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-hair rounded text-xs text-grey bg-white hover:bg-paper transition-colors shrink-0"
               >
                 <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.5} />
                 New scan
@@ -687,42 +687,42 @@ export default function TwinHunt() {
 
           {/* Summary header */}
           {groups.length === 0 ? (
-            <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg p-8 bg-white dark:bg-[#191919] text-center">
+            <div className="border border-hair rounded-lg p-8 bg-white text-center">
               <div className="h-10 w-10 rounded-full bg-[#F0FDF4] border border-[#BBF7D0] flex items-center justify-center mx-auto mb-3">
                 <Check className="h-5 w-5 text-[#16A34A]" strokeWidth={2} />
               </div>
-              <p className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-1">
+              <p className="text-sm font-semibold text-ink mb-1">
                 No duplicates found in your {totalPhotos} photo{totalPhotos !== 1 ? "s" : ""}
               </p>
-              <p className="text-xs text-[#737373]">
+              <p className="text-xs text-grey">
                 All images are visually distinct at the selected sensitivity level.
               </p>
             </div>
           ) : (
             <>
               {/* Stats bar */}
-              <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg p-4 bg-white dark:bg-[#191919]">
+              <div className="border border-hair rounded-lg p-4 bg-white">
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                   <div className="flex items-center gap-4">
-                    <span className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5]">
+                    <span className="text-sm font-semibold text-ink">
                       {groups.length} group{groups.length !== 1 ? "s" : ""}
                     </span>
                     <div className="flex items-center gap-1.5 text-xs">
                       <div className="h-2 w-2 rounded-full bg-[#16A34A]" />
-                      <span className="text-[#525252] dark:text-[#A3A3A3]">
+                      <span className="text-grey">
                         {totalPhotos - totalDeletable} keep
                       </span>
                     </div>
                     <div className="flex items-center gap-1.5 text-xs">
                       <div className="h-2 w-2 rounded-full bg-[#DC2626]" />
-                      <span className="text-[#525252] dark:text-[#A3A3A3]">
+                      <span className="text-grey">
                         {totalDeletable} delete
                       </span>
                     </div>
                   </div>
                   <button
                     onClick={handleDownloadReport}
-                    className="inline-flex items-center gap-2 px-4 py-2 bg-[#171717] dark:bg-white text-white dark:text-[#171717] text-xs font-medium rounded-md hover:bg-[#262626] dark:hover:bg-[#E5E5E5] transition-colors"
+                    className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-xs font-medium rounded-md hover:bg-ink/85 transition-colors"
                   >
                     <Download className="h-3.5 w-3.5" strokeWidth={1.5} />
                     Download report
@@ -745,9 +745,9 @@ export default function TwinHunt() {
               </div>
 
               {/* Footer note */}
-              <div className="flex items-start gap-2.5 px-1 py-3 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-                <FileText className="h-4 w-4 text-[#A3A3A3] shrink-0 mt-0.5" strokeWidth={1.5} />
-                <p className="text-xs text-[#737373] leading-relaxed">
+              <div className="flex items-start gap-2.5 px-1 py-3 border-t border-hair">
+                <FileText className="h-4 w-4 text-grey/70 shrink-0 mt-0.5" strokeWidth={1.5} />
+                <p className="text-xs text-grey leading-relaxed">
                   TwinHunt can only show you duplicates &mdash; actual deletion must be done in
                   your file manager. Download the report above to get a list of files to remove.
                 </p>
@@ -773,7 +773,7 @@ interface GroupCardProps {
 const BADGE_STYLES = {
   exact: "bg-[#FEF2F2] text-[#DC2626] border-[#FECACA]",
   "very-similar": "bg-[#FFF7ED] text-[#D97706] border-[#FED7AA]",
-  similar: "bg-[#F5F5F5] text-[#525252] border-[#E5E5E5]",
+  similar: "bg-paper text-grey border-hair",
 } as const;
 
 const BADGE_LABELS = {
@@ -793,17 +793,17 @@ const GroupCard = ({
   const deleteCount = group.indices.filter((idx) => selectedForDelete.has(idx)).length;
 
   return (
-    <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg bg-white dark:bg-[#191919] overflow-hidden">
+    <div className="border border-hair rounded-lg bg-white overflow-hidden">
       {/* Group header */}
-      <div className="flex items-center justify-between px-4 py-3 border-b border-[#E5E5E5] dark:border-[#2A2A2A] bg-[#FAFAFA] dark:bg-[#252525]">
+      <div className="flex items-center justify-between px-4 py-3 border-b border-hair bg-paper">
         <div className="flex items-center gap-3">
-          <span className="text-xs font-semibold text-[#171717] dark:text-[#E5E5E5]">
+          <span className="text-xs font-semibold text-ink">
             Group {groupIdx + 1}
           </span>
-          <span className="text-[11px] text-[#737373]">
+          <span className="text-[11px] text-grey">
             {group.indices.length} photos
           </span>
-          <span className="text-[11px] text-[#A3A3A3]">&middot;</span>
+          <span className="text-[11px] text-grey/70">&middot;</span>
           <span className="text-[11px] text-[#16A34A] font-medium">{keepCount} keep</span>
           <span className="text-[11px] text-[#DC2626] font-medium">{deleteCount} delete</span>
         </div>
@@ -819,7 +819,7 @@ const GroupCard = ({
 
       {/* Photo thumbnails - click to toggle */}
       <div className="p-4">
-        <p className="text-[10px] text-[#A3A3A3] mb-3">Click a photo to toggle keep/delete</p>
+        <p className="text-[10px] text-grey/70 mb-3">Click a photo to toggle keep/delete</p>
         <div className="flex flex-wrap gap-4">
           {group.indices.map((photoIdx) => {
             const entry = photos[photoIdx];
@@ -859,7 +859,7 @@ const PhotoThumbnail = ({ entry, markedForDelete, onToggle }: PhotoThumbnailProp
       {/* Thumbnail box */}
       <div
         className={[
-          "relative rounded-lg border-2 overflow-hidden bg-[#F5F5F5] dark:bg-[#252525] transition-all",
+          "relative rounded-lg border-2 overflow-hidden bg-paper transition-all",
           markedForDelete
             ? "border-[#DC2626]/60 opacity-50 grayscale"
             : "border-[#16A34A] ring-2 ring-[#16A34A]/20",
@@ -873,7 +873,7 @@ const PhotoThumbnail = ({ entry, markedForDelete, onToggle }: PhotoThumbnailProp
         )}
         {entry.previewUrl === null && (
           <div className="w-full h-full flex items-center justify-center">
-            <ImageIcon className="h-8 w-8 text-[#A3A3A3]" strokeWidth={1} />
+            <ImageIcon className="h-8 w-8 text-grey/70" strokeWidth={1} />
           </div>
         )}
         {entry.previewUrl && (
@@ -905,12 +905,12 @@ const PhotoThumbnail = ({ entry, markedForDelete, onToggle }: PhotoThumbnailProp
       {/* File info */}
       <div className="space-y-0.5">
         <p
-          className="text-[11px] font-medium text-[#171717] dark:text-[#E5E5E5] truncate"
+          className="text-[11px] font-medium text-ink truncate"
           title={entry.file.name}
         >
           {entry.file.name}
         </p>
-        <p className="text-[11px] text-[#A3A3A3]">{formatBytes(entry.file.size)}</p>
+        <p className="text-[11px] text-grey/70">{formatBytes(entry.file.size)}</p>
       </div>
 
       {/* Action label */}
@@ -918,8 +918,8 @@ const PhotoThumbnail = ({ entry, markedForDelete, onToggle }: PhotoThumbnailProp
         className={[
           "text-[11px] font-medium text-center py-1 rounded transition-colors",
           markedForDelete
-            ? "text-[#DC2626] bg-[#FEF2F2] dark:bg-[#DC2626]/10"
-            : "text-[#16A34A] bg-[#F0FDF4] dark:bg-[#16A34A]/10",
+            ? "text-[#DC2626] bg-[#FEF2F2]"
+            : "text-[#16A34A] bg-[#F0FDF4]",
         ].join(" ")}
       >
         {markedForDelete ? "Delete" : "Keep (best)"}

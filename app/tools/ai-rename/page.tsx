@@ -57,21 +57,21 @@ export const metadata: Metadata = {
 
 const features = [
   {
-    icon: <Sparkles className="h-5 w-5 text-[#6366F1]" strokeWidth={1.5} />,
+    icon: <Sparkles className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "Powered by Google Gemini",
     description:
       "SammaPix sends a thumbnail of your image to Google Gemini Flash and generates a descriptive, human-readable filename in seconds.",
     highlight: true,
   },
   {
-    icon: <Search className="h-5 w-5 text-gray-700 dark:text-[#A3A3A3]" strokeWidth={1.5} />,
+    icon: <Search className="h-5 w-5 text-gray-700" strokeWidth={1.5} />,
     title: "SEO-optimized filenames",
     description:
       "AI generates filenames that match how people search- descriptive, lowercase, with hyphens. Exactly what Google recommends for image SEO.",
     highlight: false,
   },
   {
-    icon: <Clock className="h-5 w-5 text-gray-700 dark:text-[#A3A3A3]" strokeWidth={1.5} />,
+    icon: <Clock className="h-5 w-5 text-gray-700" strokeWidth={1.5} />,
     title: "Rename a batch in seconds",
     description:
       "Upload multiple images and rename them all at once. No more manually typing filenames for every product photo or blog image.",
@@ -124,7 +124,7 @@ export default function AiRenamePage() {
       {/* Features */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
         <div className="max-w-[760px]">
-          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
+          <h2 className="font-display m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             How AI image renaming works
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -133,20 +133,20 @@ export default function AiRenamePage() {
                 key={f.title}
                 className={`p-5 border  ${
                   f.highlight
-                    ? "border-[#C7D2FE] bg-[#EEF2FF]/30"
+                    ? "border-[#E5E5E0] bg-[#F6F6F1]/30"
                     : "border-hair bg-white"
                 }`}
               >
                 <div
                   className={`h-9 w-9  border flex items-center justify-center mb-4 ${
                     f.highlight
-                      ? "border-[#C7D2FE] bg-white"
+                      ? "border-[#E5E5E0] bg-white"
                       : "border-hair bg-paper"
                   }`}
                 >
                   {f.icon}
                 </div>
-                <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
+                <h3 className="font-display m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
                   {f.title}
                 </h3>
                 <p className="text-[15px] md:text-base text-grey leading-[1.65]">
@@ -161,13 +161,13 @@ export default function AiRenamePage() {
       {/* SEO content */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
         <div className="max-w-[760px]">
-          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
+          <h2 className="font-display m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             What is AI Image Rename?
           </h2>
           <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-6">
             AI Image Rename is a free tool that uses Google Gemini AI to automatically generate SEO-friendly filenames for your photos. Upload an image, and Gemini analyzes it visually and produces a descriptive, lowercase, hyphenated filename- the exact format Google recommends for image SEO. Free accounts get 10 AI credits per day. Each rename takes under 3 seconds.
           </p>
-          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
+          <h2 className="font-display m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Why image filenames matter for SEO
           </h2>
           <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-4">
@@ -188,7 +188,7 @@ export default function AiRenamePage() {
             entirely- upload your images, click rename, and download files with
             descriptive SEO-optimized filenames.
           </p>
-          <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
+          <h3 className="font-display m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
             What does an AI-generated filename look like?
           </h3>
           <div className="border border-hair bg-paper p-4 space-y-2">
@@ -204,7 +204,7 @@ export default function AiRenamePage() {
               <span className="text-xs text-ink font-mono w-28 shrink-0">
                 After (AI):
               </span>
-              <code className="text-xs bg-white border border-[#C7D2FE] px-2 py-1 font-mono text-ink">
+              <code className="text-xs bg-white border border-[#E5E5E0] px-2 py-1 font-mono text-ink">
                 red-ceramic-coffee-cup-wooden-table-morning-light.jpg
               </code>
             </div>

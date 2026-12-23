@@ -60,7 +60,7 @@ const features = [
     icon: (
       <svg
         viewBox="0 0 24 24"
-        className="h-5 w-5 text-[#6366F1]"
+        className="h-5 w-5 text-ink"
         fill="none"
         stroke="currentColor"
         strokeWidth={1.5}
@@ -80,14 +80,14 @@ const features = [
     highlight: true,
   },
   {
-    icon: <FileText className="h-5 w-5 text-gray-700 dark:text-[#A3A3A3]" strokeWidth={1.5} />,
+    icon: <FileText className="h-5 w-5 text-gray-700" strokeWidth={1.5} />,
     title: "SRT subtitles included",
     description:
       "Every transcript comes with a timed .srt file ready to upload to YouTube, Vimeo, or any video platform. Segments are split at natural speech boundaries.",
     highlight: false,
   },
   {
-    icon: <Globe className="h-5 w-5 text-gray-700 dark:text-[#A3A3A3]" strokeWidth={1.5} />,
+    icon: <Globe className="h-5 w-5 text-gray-700" strokeWidth={1.5} />,
     title: "Multi-language detection",
     description:
       "Gemini automatically detects the spoken language - English, Italian, French, Spanish, German, Japanese and many more- without any configuration.",
@@ -118,7 +118,7 @@ export default function TranscribePage() {
       {/* Features */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
         <div className="max-w-[760px]">
-          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
+          <h2 className="font-display m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             How AI video transcription works
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -127,20 +127,20 @@ export default function TranscribePage() {
                 key={f.title}
                 className={`p-5 border  ${
                   f.highlight
-                    ? "border-[#C7D2FE] bg-[#EEF2FF]/30"
+                    ? "border-[#E5E5E0] bg-[#F6F6F1]/30"
                     : "border-hair bg-white"
                 }`}
               >
                 <div
                   className={`h-9 w-9  border flex items-center justify-center mb-4 ${
                     f.highlight
-                      ? "border-[#C7D2FE] bg-white"
+                      ? "border-[#E5E5E0] bg-white"
                       : "border-hair bg-paper"
                   }`}
                 >
                   {f.icon}
                 </div>
-                <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
+                <h3 className="font-display m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
                   {f.title}
                 </h3>
                 <p className="text-[15px] md:text-base text-grey leading-[1.65]">{f.description}</p>
@@ -153,7 +153,7 @@ export default function TranscribePage() {
       {/* SEO content */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
         <div className="max-w-[760px]">
-          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
+          <h2 className="font-display m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Why transcribe your videos?
           </h2>
           <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-4">
@@ -163,7 +163,7 @@ export default function TranscribePage() {
             Subtitles dramatically increase accessibility. Studies show that 85% of Facebook videos are watched on mute. Adding subtitles keeps viewers engaged regardless of their environment or hearing ability.
           </p>
 
-          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
+          <h2 className="font-display m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             What formats does SammaPix transcription support?
           </h2>
           <ul className="text-sm text-grey leading-relaxed space-y-2 list-none pl-0 mb-6">
@@ -180,7 +180,7 @@ export default function TranscribePage() {
             ))}
           </ul>
 
-          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
+          <h2 className="font-display m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             What is an SRT file?
           </h2>
           <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-4">

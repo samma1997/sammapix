@@ -142,7 +142,7 @@ export default function CompressPage() {
       {/* ============================================================ */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
         <div className="max-w-[760px]">
-          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
+          <h2 className="font-display m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             See the difference
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -162,8 +162,8 @@ export default function CompressPage() {
               </p>
             </div>
             {/* Compressed */}
-            <div className="border border-[#6366F1]/30 bg-[#6366F1]/[0.03] p-6 text-center">
-              <div className="w-16 h-16 mx-auto mb-4 bg-[#6366F1]/10 border border-[#6366F1]/20 flex items-center justify-center">
+            <div className="border border-ink bg-lime/50 p-6 text-center">
+              <div className="w-16 h-16 mx-auto mb-4 bg-lime/50 border border-ink flex items-center justify-center">
                 <Zap
                   className="h-7 w-7 text-ink"
                   strokeWidth={1.5}
@@ -221,7 +221,7 @@ export default function CompressPage() {
       {/* ============================================================ */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
         <div className="max-w-[760px]">
-          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
+          <h2 className="font-display m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Why SammaPix?
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -233,7 +233,7 @@ export default function CompressPage() {
                   strokeWidth={1.5}
                 />
               </div>
-              <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
+              <h3 className="font-display m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
                 100% Private
               </h3>
               <p className="text-[15px] md:text-base text-grey leading-[1.65]">
@@ -249,7 +249,7 @@ export default function CompressPage() {
                   strokeWidth={1.5}
                 />
               </div>
-              <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
+              <h3 className="font-display m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
                 No Quality Loss
               </h3>
               <p className="text-[15px] md:text-base text-grey leading-[1.65]">
@@ -265,7 +265,7 @@ export default function CompressPage() {
                   strokeWidth={1.5}
                 />
               </div>
-              <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
+              <h3 className="font-display m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
                 Batch Processing
               </h3>
               <p className="text-[15px] md:text-base text-grey leading-[1.65]">
@@ -282,7 +282,7 @@ export default function CompressPage() {
       {/* ── Compress to a specific file size — hub-and-spoke internal linking ── */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
         <div className="max-w-[760px]">
-          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
+          <h2 className="font-display m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Compress to a specific file size
           </h2>
           <p className="text-xs text-grey mb-4">
@@ -305,7 +305,7 @@ export default function CompressPage() {
               <Link
                 key={slug}
                 href={`/compress-to/${slug}`}
-                className="inline-flex items-center px-3 py-1.5 text-sm border border-[#6366F1]/25 text-ink hover:bg-[#6366F1]/5 bg-white transition-colors font-medium"
+                className="inline-flex items-center px-3 py-1.5 text-sm border border-ink text-ink hover:bg-lime/50 bg-white transition-colors font-medium"
               >
                 {label}
               </Link>
@@ -341,14 +341,14 @@ export default function CompressPage() {
               <Link
                 key={slug}
                 href={`/compress-to/${slug}`}
-                className="inline-flex items-center px-3 py-1.5 text-sm border border-hair text-grey hover:border-[#A3A3A3] hover:text-ink bg-white transition-colors"
+                className="inline-flex items-center px-3 py-1.5 text-sm border border-hair text-grey hover:border-ink hover:text-ink bg-white transition-colors"
               >
                 {label}
               </Link>
             ))}
             <Link
               href="/compress-to"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-[#6366F1]/30 text-ink hover:bg-[#6366F1]/5 bg-white transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-ink text-ink hover:bg-lime/50 bg-white transition-colors"
             >
               Browse all <ArrowRight className="h-3 w-3" strokeWidth={1.5} />
             </Link>
@@ -377,10 +377,10 @@ export default function CompressPage() {
       {/* ============================================================ */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
         <div className="max-w-[760px]">
-          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
+          <h2 className="font-display m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Frequently asked questions
           </h2>
-          <div className="divide-y divide-[#E5E5E5]">
+          <div className="divide-y divide-hair">
             {faqs.map((faq) => (
               <details key={faq.question} className="group py-4">
                 <summary className="cursor-pointer list-none flex items-start justify-between gap-4 text-sm font-medium text-ink hover:text-ink transition-colors [&::-webkit-details-marker]:hidden">
@@ -403,7 +403,7 @@ export default function CompressPage() {
       {/* ============================================================ */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
         <div className="max-w-[760px]">
-          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
+          <h2 className="font-display m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Why compress images online?
           </h2>
           <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-4">
@@ -419,7 +419,7 @@ export default function CompressPage() {
             risk: your photos never touch a server. You won&apos;t hit upload
             limits, and you&apos;ll get results instantly.
           </p>
-          <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
+          <h3 className="font-display m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
             When should you compress images?
           </h3>
           <ul className="text-sm text-grey leading-relaxed space-y-2 list-none pl-0">

@@ -13,7 +13,7 @@ const PLANS = [
 ] as const;
 
 const ACCENT_COLORS = [
-  { value: "#6366F1", label: "Indigo" },
+  { value: "#0A0A0A", label: "Indigo" },
   { value: "#EC4899", label: "Pink" },
   { value: "#10B981", label: "Green" },
   { value: "#F59E0B", label: "Amber" },
@@ -66,7 +66,7 @@ function GiftCardPreview({
         {/* Logo */}
         <div className="flex items-center gap-2">
           <Gift className="h-5 w-5" style={{ color }} strokeWidth={1.5} />
-          <span className="text-sm font-semibold tracking-tight text-[#171717] dark:text-white">
+          <span className="text-sm font-semibold tracking-tight text-ink">
             SammaPix
           </span>
           <span
@@ -79,18 +79,18 @@ function GiftCardPreview({
 
         {/* Main text */}
         <div className="space-y-3">
-          <h3 className="text-2xl font-semibold tracking-tight text-[#171717] dark:text-white">
+          <h3 className="font-display text-2xl font-semibold tracking-tight text-ink">
             {recipientName ? `A gift for ${recipientName}` : "A gift for you"}
           </h3>
-          <p className="text-sm leading-relaxed text-[#525252] dark:text-[#A3A3A3]">
+          <p className="text-sm leading-relaxed text-grey">
             {senderName || "Someone"} has gifted you{" "}
-            <span className="font-medium text-[#171717] dark:text-white">
+            <span className="font-medium text-ink">
               {durationLabel}
             </span>{" "}
             of SammaPix Pro
           </p>
           {message && (
-            <p className="mt-2 border-l-2 pl-3 text-sm italic text-[#737373] dark:text-[#A3A3A3]"
+            <p className="mt-2 border-l-2 pl-3 text-sm italic text-grey"
               style={{ borderColor: color }}
             >
               {message}
@@ -99,7 +99,7 @@ function GiftCardPreview({
         </div>
 
         {/* Footer */}
-        <p className="text-xs text-[#A3A3A3] dark:text-[#525252]">sammapix.com</p>
+        <p className="text-xs text-grey/70">sammapix.com</p>
       </div>
     </div>
   );
@@ -179,14 +179,14 @@ export default function GiftClient() {
     <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
       {/* Page header */}
       <div className="mb-10 text-center">
-        <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#E5E5E5] bg-[#FAFAFA] px-4 py-1.5 text-sm text-[#525252] dark:border-[#2A2A2A] dark:bg-[#262626] dark:text-[#A3A3A3]">
+        <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-hair bg-paper px-4 py-1.5 text-sm text-grey">
           <Gift className="h-4 w-4" strokeWidth={1.5} />
           Gift a subscription
         </div>
-        <h1 className="text-3xl font-semibold tracking-tight text-[#171717] dark:text-white sm:text-4xl">
+        <h1 className="font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
           Give the gift of perfect images
         </h1>
-        <p className="mt-3 text-base text-[#737373] dark:text-[#A3A3A3]">
+        <p className="mt-3 text-base text-grey">
           Send someone a SammaPix Pro subscription. They will love it.
         </p>
       </div>
@@ -197,7 +197,7 @@ export default function GiftClient() {
         <div className="w-full lg:w-[60%]">
           {/* Plan Selection */}
           <section className="mb-8">
-            <h2 className="mb-3 text-sm font-medium uppercase tracking-wider text-[#737373] dark:text-[#A3A3A3]">
+            <h2 className="font-display mb-3 text-sm font-medium uppercase tracking-wider text-grey">
               Choose a plan
             </h2>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -211,8 +211,8 @@ export default function GiftClient() {
                     className={cn(
                       "relative rounded-lg border-2 p-5 text-left transition",
                       isActive
-                        ? "border-[#171717] bg-white dark:border-white dark:bg-[#191919]"
-                        : "border-[#E5E5E5] bg-white hover:border-[#D4D4D4] dark:border-[#2A2A2A] dark:bg-[#191919] dark:hover:border-[#404040]"
+                        ? "border-ink bg-white"
+                        : "border-hair bg-white hover:border-[#D4D4D4]"
                     )}
                   >
                     {"savings" in plan && plan.savings && (
@@ -224,28 +224,28 @@ export default function GiftClient() {
                       <div className={cn(
                         "flex h-5 w-5 items-center justify-center rounded-full border-2",
                         isActive
-                          ? "border-[#171717] dark:border-white"
-                          : "border-[#D4D4D4] dark:border-[#404040]"
+                          ? "border-ink"
+                          : "border-[#D4D4D4]"
                       )}>
                         {isActive && (
-                          <div className="h-2.5 w-2.5 rounded-full bg-[#171717] dark:bg-white" />
+                          <div className="h-2.5 w-2.5 rounded-full bg-ink" />
                         )}
                       </div>
                       <div>
-                        <span className="text-base font-semibold text-[#171717] dark:text-white">
+                        <span className="text-base font-semibold text-ink">
                           {plan.name}
                         </span>
                         <div className="mt-0.5 flex items-baseline gap-1">
-                          <span className="text-lg font-semibold text-[#171717] dark:text-white">
+                          <span className="text-lg font-semibold text-ink">
                             ${plan.price}
                           </span>
-                          <span className="text-sm text-[#A3A3A3] dark:text-[#525252]">
+                          <span className="text-sm text-grey/70">
                             {plan.period}
                           </span>
                         </div>
                       </div>
                     </div>
-                    <p className="mt-2 text-xs text-[#737373] dark:text-[#A3A3A3]">
+                    <p className="mt-2 text-xs text-grey">
                       {plan.tagline}
                     </p>
                   </button>
@@ -255,14 +255,14 @@ export default function GiftClient() {
           </section>
 
           {/* Total */}
-          <section className="mb-8 rounded-lg border border-[#E5E5E5] bg-[#FAFAFA] px-5 py-4 dark:border-[#2A2A2A] dark:bg-[#262626]">
+          <section className="mb-8 rounded-lg border border-hair bg-paper px-5 py-4">
             <div className="flex items-baseline justify-between">
-              <span className="text-sm font-medium text-[#737373] dark:text-[#A3A3A3]">Total</span>
-              <span className="text-2xl font-semibold tracking-tight text-[#171717] dark:text-white">
+              <span className="text-sm font-medium text-grey">Total</span>
+              <span className="text-2xl font-semibold tracking-tight text-ink">
                 ${totalPrice}.00
               </span>
             </div>
-            <p className="mt-1 text-right text-xs text-[#A3A3A3] dark:text-[#525252]">
+            <p className="mt-1 text-right text-xs text-grey/70">
               {selectedPlanId === "annual" ? "12 months of Pro" : "1 month of Pro"}
               {selectedPlanId === "annual" && (
                 <span className="ml-1 text-[#10B981]"> — save $24 vs monthly</span>
@@ -272,13 +272,13 @@ export default function GiftClient() {
 
           {/* Personalize */}
           <section className="mb-8">
-            <h2 className="mb-4 text-sm font-medium uppercase tracking-wider text-[#737373] dark:text-[#A3A3A3]">
+            <h2 className="font-display mb-4 text-sm font-medium uppercase tracking-wider text-grey">
               Customize your gift
             </h2>
 
             {/* Color picker */}
             <div className="mb-6">
-              <label className="mb-2 block text-sm text-[#525252] dark:text-[#A3A3A3]">
+              <label className="mb-2 block text-sm text-grey">
                 Card accent color
               </label>
               <div className="flex gap-3">
@@ -290,7 +290,7 @@ export default function GiftClient() {
                     onClick={() => setAccentColor(c.value)}
                     className={cn(
                       "relative h-9 w-9 rounded-full transition-transform hover:scale-110",
-                      accentColor === c.value && "ring-2 ring-offset-2 ring-offset-white dark:ring-offset-[#191919]"
+                      accentColor === c.value && "ring-2 ring-offset-2 ring-offset-white"
                     )}
                     style={{
                       background: c.value,
@@ -307,18 +307,18 @@ export default function GiftClient() {
 
             {/* Delivery method toggle */}
             <div className="mb-6">
-              <label className="mb-2 block text-sm text-[#525252] dark:text-[#A3A3A3]">
+              <label className="mb-2 block text-sm text-grey">
                 Delivery method
               </label>
-              <div className="inline-flex rounded-lg border border-[#E5E5E5] bg-[#FAFAFA] p-1 dark:border-[#2A2A2A] dark:bg-[#262626]">
+              <div className="inline-flex rounded-lg border border-hair bg-paper p-1">
                 <button
                   type="button"
                   onClick={() => setDeliveryMethod("email")}
                   className={cn(
                     "flex items-center gap-2 rounded-md px-4 py-2 text-sm font-medium transition",
                     deliveryMethod === "email"
-                      ? "bg-white text-[#171717] shadow-sm dark:bg-[#404040] dark:text-white"
-                      : "text-[#737373] hover:text-[#525252] dark:text-[#525252] dark:hover:text-[#A3A3A3]"
+                      ? "bg-white text-ink shadow-sm"
+                      : "text-grey hover:text-grey"
                   )}
                 >
                   <Mail className="h-4 w-4" strokeWidth={1.5} />
@@ -330,8 +330,8 @@ export default function GiftClient() {
                   className={cn(
                     "flex items-center gap-2 rounded-md px-4 py-2 text-sm font-medium transition",
                     deliveryMethod === "link"
-                      ? "bg-white text-[#171717] shadow-sm dark:bg-[#404040] dark:text-white"
-                      : "text-[#737373] hover:text-[#525252] dark:text-[#525252] dark:hover:text-[#A3A3A3]"
+                      ? "bg-white text-ink shadow-sm"
+                      : "text-grey hover:text-grey"
                   )}
                 >
                   <Link2 className="h-4 w-4" strokeWidth={1.5} />
@@ -407,8 +407,8 @@ export default function GiftClient() {
             className={cn(
               "flex w-full items-center justify-center gap-2 rounded-lg px-6 py-3.5 text-base font-medium transition",
               canSubmit && !isSubmitting
-                ? "bg-[#171717] text-white hover:bg-[#262626] active:bg-[#404040] dark:bg-white dark:text-[#171717] dark:hover:bg-[#E5E5E5]"
-                : "cursor-not-allowed bg-[#E5E5E5] text-[#A3A3A3] dark:bg-[#2A2A2A] dark:text-[#525252]"
+                ? "bg-ink text-white hover:bg-ink/85 active:bg-[#404040]"
+                : "cursor-not-allowed bg-[#E5E5E5] text-grey/70"
             )}
           >
             {isSubmitting ? (
@@ -422,7 +422,7 @@ export default function GiftClient() {
 
         {/* ── Right column: Preview (40%) ──────────────────────────── */}
         <div className="w-full lg:sticky lg:top-24 lg:w-[40%] lg:self-start">
-          <h2 className="mb-3 text-sm font-medium uppercase tracking-wider text-[#737373] dark:text-[#A3A3A3]">
+          <h2 className="font-display mb-3 text-sm font-medium uppercase tracking-wider text-grey">
             Preview
           </h2>
           <GiftCardPreview
@@ -432,7 +432,7 @@ export default function GiftClient() {
             months={selectedDuration}
             message={giftMessage}
           />
-          <p className="mt-3 text-center text-xs text-[#A3A3A3] dark:text-[#525252]">
+          <p className="mt-3 text-center text-xs text-grey/70">
             This is how the gift card will look
           </p>
         </div>
@@ -460,7 +460,7 @@ function InputField({
 }) {
   return (
     <div>
-      <label className="mb-1.5 block text-sm text-[#525252] dark:text-[#A3A3A3]">
+      <label className="mb-1.5 block text-sm text-grey">
         {label}
         {required && <span className="ml-0.5 text-[#EF4444]">*</span>}
       </label>
@@ -470,7 +470,7 @@ function InputField({
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
         required={required}
-        className="w-full rounded-md border border-[#E5E5E5] bg-white px-3.5 py-2.5 text-sm text-[#171717] placeholder-[#A3A3A3] outline-none transition focus:border-[#6366F1] focus:ring-1 focus:ring-[#6366F1] dark:border-[#2A2A2A] dark:bg-[#191919] dark:text-white dark:placeholder-[#525252] dark:focus:border-[#6366F1]"
+        className="w-full rounded-md border border-hair bg-white px-3.5 py-2.5 text-sm text-ink placeholder-grey/70 outline-none transition focus:border-ink focus:ring-1 focus:ring-ink"
       />
     </div>
   );
@@ -492,9 +492,9 @@ function TextareaField({
   return (
     <div>
       <div className="mb-1.5 flex items-baseline justify-between">
-        <label className="text-sm text-[#525252] dark:text-[#A3A3A3]">{label}</label>
+        <label className="text-sm text-grey">{label}</label>
         {maxLength && (
-          <span className="text-xs text-[#A3A3A3] dark:text-[#525252]">
+          <span className="text-xs text-grey/70">
             {value.length}/{maxLength}
           </span>
         )}
@@ -505,7 +505,7 @@ function TextareaField({
         placeholder={placeholder}
         maxLength={maxLength}
         rows={3}
-        className="w-full resize-none rounded-md border border-[#E5E5E5] bg-white px-3.5 py-2.5 text-sm text-[#171717] placeholder-[#A3A3A3] outline-none transition focus:border-[#6366F1] focus:ring-1 focus:ring-[#6366F1] dark:border-[#2A2A2A] dark:bg-[#191919] dark:text-white dark:placeholder-[#525252] dark:focus:border-[#6366F1]"
+        className="w-full resize-none rounded-md border border-hair bg-white px-3.5 py-2.5 text-sm text-ink placeholder-grey/70 outline-none transition focus:border-ink focus:ring-1 focus:ring-ink"
       />
     </div>
   );

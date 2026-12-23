@@ -277,7 +277,7 @@ export default function BarcodeGeneratorClient() {
 
           {/* Format selector */}
           <div className="flex flex-col gap-1.5">
-            <label className="text-xs font-semibold text-gray-500 dark:text-[#888] uppercase tracking-wide">
+            <label className="text-xs font-semibold text-gray-500 uppercase tracking-wide">
               Barcode format
             </label>
             <select
@@ -286,20 +286,20 @@ export default function BarcodeGeneratorClient() {
                 setFormat(e.target.value as BarcodeFormat);
                 setErrorMsg("");
               }}
-              className="w-full px-3 py-2.5 text-sm rounded-xl border border-gray-200 dark:border-[#2A2A2A] bg-white dark:bg-[#1E1E1E] text-[#171717] dark:text-[#E5E5E5] focus:outline-none focus:ring-2 focus:ring-[#6366F1]/30 cursor-pointer"
+              className="w-full px-3 py-2.5 text-sm rounded-xl border border-gray-200 bg-white text-ink focus:outline-none focus:ring-2 focus:ring-ink cursor-pointer"
             >
               {FORMATS.map((f) => (
                 <option key={f.id} value={f.id}>{f.label}</option>
               ))}
             </select>
-            <p className="text-[11px] text-gray-400 dark:text-[#666] leading-relaxed">
+            <p className="text-[11px] text-gray-400 leading-relaxed">
               {currentFormat.hint}
             </p>
           </div>
 
           {/* Value input */}
           <div className="flex flex-col gap-1.5">
-            <label className="text-xs font-semibold text-gray-500 dark:text-[#888] uppercase tracking-wide">
+            <label className="text-xs font-semibold text-gray-500 uppercase tracking-wide">
               Value
             </label>
             <input
@@ -307,19 +307,19 @@ export default function BarcodeGeneratorClient() {
               value={value}
               onChange={(e) => setValue(e.target.value)}
               placeholder={currentFormat.placeholder}
-              className="w-full px-3 py-2.5 text-sm rounded-xl border border-gray-200 dark:border-[#2A2A2A] bg-white dark:bg-[#1E1E1E] text-[#171717] dark:text-[#E5E5E5] placeholder-gray-400 dark:placeholder-[#555] focus:outline-none focus:ring-2 focus:ring-[#6366F1]/30"
+              className="w-full px-3 py-2.5 text-sm rounded-xl border border-gray-200 bg-white text-ink placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-ink"
             />
           </div>
 
           {/* Options panel */}
-          <div className="flex flex-col gap-3 p-4 rounded-xl border border-gray-200 dark:border-[#2A2A2A] bg-gray-50 dark:bg-[#1A1A1A]">
-            <p className="text-xs font-semibold text-gray-500 dark:text-[#888] uppercase tracking-wide">Options</p>
+          <div className="flex flex-col gap-3 p-4 rounded-xl border border-gray-200 bg-gray-50">
+            <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide">Options</p>
 
             {/* Bar height */}
             <div className="flex flex-col gap-1.5">
               <div className="flex items-center justify-between">
-                <span className="text-xs text-gray-600 dark:text-[#aaa]">Bar height</span>
-                <span className="text-xs font-mono text-[#6366F1]">{height}px</span>
+                <span className="text-xs text-gray-600">Bar height</span>
+                <span className="text-xs font-mono text-ink">{height}px</span>
               </div>
               <input
                 type="range"
@@ -328,15 +328,15 @@ export default function BarcodeGeneratorClient() {
                 step={5}
                 value={height}
                 onChange={(e) => setHeight(Number(e.target.value))}
-                className="w-full accent-[#6366F1]"
+                className="w-full accent-[#0A0A0A]"
               />
             </div>
 
             {/* Line width */}
             <div className="flex flex-col gap-1.5">
               <div className="flex items-center justify-between">
-                <span className="text-xs text-gray-600 dark:text-[#aaa]">Bar width</span>
-                <span className="text-xs font-mono text-[#6366F1]">{lineWidth}x</span>
+                <span className="text-xs text-gray-600">Bar width</span>
+                <span className="text-xs font-mono text-ink">{lineWidth}x</span>
               </div>
               <input
                 type="range"
@@ -345,27 +345,27 @@ export default function BarcodeGeneratorClient() {
                 step={0.5}
                 value={lineWidth}
                 onChange={(e) => setLineWidth(Number(e.target.value))}
-                className="w-full accent-[#6366F1]"
+                className="w-full accent-[#0A0A0A]"
               />
             </div>
 
             {/* Show text toggle */}
-            <label className="flex items-center gap-2 text-xs text-gray-600 dark:text-[#aaa] cursor-pointer select-none">
+            <label className="flex items-center gap-2 text-xs text-gray-600 cursor-pointer select-none">
               <input
                 type="checkbox"
                 checked={showText}
                 onChange={(e) => setShowText(e.target.checked)}
-                className="rounded border-gray-300 dark:border-[#444] text-[#6366F1] accent-[#6366F1]"
+                className="rounded border-gray-300 text-ink accent-[#0A0A0A]"
               />
               Show text below bars
             </label>
 
             {/* Colors */}
             <div className="flex items-center gap-4">
-              <label className="flex items-center gap-2 text-xs text-gray-600 dark:text-[#aaa] cursor-pointer">
+              <label className="flex items-center gap-2 text-xs text-gray-600 cursor-pointer">
                 <span>Bar color</span>
                 <span
-                  className="w-7 h-7 rounded-lg border-2 border-gray-200 dark:border-[#3A3A3A] inline-block cursor-pointer overflow-hidden"
+                  className="w-7 h-7 rounded-lg border-2 border-gray-200 inline-block cursor-pointer overflow-hidden"
                   style={{ background: fgColor }}
                 >
                   <input
@@ -376,10 +376,10 @@ export default function BarcodeGeneratorClient() {
                   />
                 </span>
               </label>
-              <label className="flex items-center gap-2 text-xs text-gray-600 dark:text-[#aaa] cursor-pointer">
+              <label className="flex items-center gap-2 text-xs text-gray-600 cursor-pointer">
                 <span>Background</span>
                 <span
-                  className="w-7 h-7 rounded-lg border-2 border-gray-200 dark:border-[#3A3A3A] inline-block cursor-pointer overflow-hidden"
+                  className="w-7 h-7 rounded-lg border-2 border-gray-200 inline-block cursor-pointer overflow-hidden"
                   style={{ background: bgColor }}
                 >
                   <input
@@ -396,7 +396,7 @@ export default function BarcodeGeneratorClient() {
           {/* Reset */}
           <button
             onClick={reset}
-            className="flex items-center gap-1.5 text-xs text-gray-400 dark:text-[#555] hover:text-gray-600 dark:hover:text-[#aaa] transition-colors w-fit"
+            className="flex items-center gap-1.5 text-xs text-gray-400 hover:text-gray-600 transition-colors w-fit"
           >
             <RotateCcw className="h-3.5 w-3.5" />
             Reset to defaults
@@ -407,23 +407,23 @@ export default function BarcodeGeneratorClient() {
         <div className="flex flex-col gap-4">
 
           {/* SVG preview container */}
-          <div className="flex items-center justify-center rounded-2xl border border-gray-200 dark:border-[#2A2A2A] bg-white dark:bg-[#1E1E1E] p-6 min-h-[200px] overflow-hidden">
+          <div className="flex items-center justify-center rounded-2xl border border-gray-200 bg-white p-6 min-h-[200px] overflow-hidden">
             {uiState === "idle" ? (
               <div className="flex flex-col items-center gap-3 text-center">
-                <div className="w-16 h-16 rounded-2xl bg-[#6366F1]/10 flex items-center justify-center">
+                <div className="w-16 h-16 rounded-2xl bg-lime/50 flex items-center justify-center">
                   {/* Barcode icon placeholder */}
                   <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-                    <rect x="2" y="6" width="3" height="24" rx="1" fill="#6366F1" opacity="0.9"/>
-                    <rect x="7" y="6" width="1.5" height="24" rx="0.5" fill="#6366F1" opacity="0.7"/>
-                    <rect x="10" y="6" width="4" height="24" rx="1" fill="#6366F1" opacity="0.9"/>
-                    <rect x="16" y="6" width="2" height="24" rx="0.5" fill="#6366F1" opacity="0.8"/>
-                    <rect x="20" y="6" width="3.5" height="24" rx="1" fill="#6366F1" opacity="0.9"/>
-                    <rect x="25" y="6" width="1.5" height="24" rx="0.5" fill="#6366F1" opacity="0.7"/>
-                    <rect x="28" y="6" width="2.5" height="24" rx="1" fill="#6366F1" opacity="0.9"/>
-                    <rect x="32" y="6" width="2" height="24" rx="0.5" fill="#6366F1" opacity="0.8"/>
+                    <rect x="2" y="6" width="3" height="24" rx="1" fill="#0A0A0A" opacity="0.9"/>
+                    <rect x="7" y="6" width="1.5" height="24" rx="0.5" fill="#0A0A0A" opacity="0.7"/>
+                    <rect x="10" y="6" width="4" height="24" rx="1" fill="#0A0A0A" opacity="0.9"/>
+                    <rect x="16" y="6" width="2" height="24" rx="0.5" fill="#0A0A0A" opacity="0.8"/>
+                    <rect x="20" y="6" width="3.5" height="24" rx="1" fill="#0A0A0A" opacity="0.9"/>
+                    <rect x="25" y="6" width="1.5" height="24" rx="0.5" fill="#0A0A0A" opacity="0.7"/>
+                    <rect x="28" y="6" width="2.5" height="24" rx="1" fill="#0A0A0A" opacity="0.9"/>
+                    <rect x="32" y="6" width="2" height="24" rx="0.5" fill="#0A0A0A" opacity="0.8"/>
                   </svg>
                 </div>
-                <p className="text-sm text-gray-400 dark:text-[#555]">
+                <p className="text-sm text-gray-400">
                   Enter a value to generate your barcode
                 </p>
               </div>
@@ -450,7 +450,7 @@ export default function BarcodeGeneratorClient() {
             <button
               onClick={downloadPng}
               disabled={uiState !== "ready"}
-              className="flex items-center justify-center gap-2 w-full px-4 py-3 rounded-xl bg-[#6366F1] hover:bg-[#4F52D8] disabled:opacity-40 disabled:cursor-not-allowed text-white font-semibold text-sm transition-colors duration-150"
+              className="flex items-center justify-center gap-2 w-full px-4 py-3 rounded-xl bg-ink hover:bg-[#4F52D8] disabled:opacity-40 disabled:cursor-not-allowed text-white font-semibold text-sm transition-colors duration-150"
             >
               <Download className="h-4 w-4" />
               Download PNG
@@ -458,7 +458,7 @@ export default function BarcodeGeneratorClient() {
             <button
               onClick={downloadSvg}
               disabled={uiState !== "ready"}
-              className="flex items-center justify-center gap-2 w-full px-4 py-3 rounded-xl border border-[#6366F1] hover:bg-[#6366F1]/5 disabled:opacity-40 disabled:cursor-not-allowed text-[#6366F1] font-semibold text-sm transition-colors duration-150"
+              className="flex items-center justify-center gap-2 w-full px-4 py-3 rounded-xl border border-ink hover:bg-lime/50 disabled:opacity-40 disabled:cursor-not-allowed text-ink font-semibold text-sm transition-colors duration-150"
             >
               <Download className="h-4 w-4" />
               Download SVG
@@ -466,12 +466,12 @@ export default function BarcodeGeneratorClient() {
             <button
               onClick={copySvg}
               disabled={uiState !== "ready"}
-              className="flex items-center justify-center gap-2 w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-[#2A2A2A] hover:bg-gray-50 dark:hover:bg-[#252525] disabled:opacity-40 disabled:cursor-not-allowed text-gray-600 dark:text-[#aaa] font-medium text-sm transition-colors duration-150"
+              className="flex items-center justify-center gap-2 w-full px-4 py-3 rounded-xl border border-gray-200 hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed text-gray-600 font-medium text-sm transition-colors duration-150"
             >
               {copied ? (
                 <>
                   <CheckCircle2 className="h-4 w-4 text-green-500" />
-                  <span className="text-green-600 dark:text-green-400">SVG copied!</span>
+                  <span className="text-green-600">SVG copied!</span>
                 </>
               ) : (
                 <>
@@ -483,7 +483,7 @@ export default function BarcodeGeneratorClient() {
           </div>
 
           {/* Privacy note */}
-          <p className="text-xs text-center text-gray-400 dark:text-[#555]">
+          <p className="text-xs text-center text-gray-400">
             Everything runs in your browser — no data is sent to any server.
           </p>
         </div>

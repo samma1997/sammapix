@@ -54,12 +54,12 @@ export default function WordToPdfHeroDemo() {
     };
   }, []);
 
-  const accent = "#6366F1";
+  const accent = "#0A0A0A";
   const red = "#EF4444";
 
   return (
     <div
-      className="relative rounded-2xl border border-[#E5E5E5] dark:border-[#2A2A2A] bg-white dark:bg-[#1E1E1E] overflow-hidden select-none"
+      className="relative rounded-2xl border border-hair bg-white overflow-hidden select-none"
       style={{ padding: "28px 24px 24px" }}
       aria-hidden="true"
     >
@@ -68,7 +68,7 @@ export default function WordToPdfHeroDemo() {
         <div className="w-2.5 h-2.5 rounded-full bg-[#F87171]" />
         <div className="w-2.5 h-2.5 rounded-full bg-[#FBBF24]" />
         <div className="w-2.5 h-2.5 rounded-full bg-[#34D399]" />
-        <span className="ml-auto text-[11px] text-[#A3A3A3] font-mono">word-to-pdf</span>
+        <span className="ml-auto text-[11px] text-grey/70 font-mono">word-to-pdf</span>
       </div>
 
       {/* Main animation area */}
@@ -98,17 +98,17 @@ export default function WordToPdfHeroDemo() {
           </svg>
           {phase === "converting" && (
             <div className="w-full">
-              <div className="h-1 bg-[#E5E5E5] dark:bg-[#2A2A2A] rounded-full overflow-hidden">
+              <div className="h-1 bg-[#E5E5E5] rounded-full overflow-hidden">
                 <div
                   className="h-full rounded-full transition-all duration-150"
                   style={{ width: `${progress}%`, backgroundColor: accent }}
                 />
               </div>
-              <p className="text-[10px] text-[#A3A3A3] text-center mt-1">{Math.round(progress)}%</p>
+              <p className="text-[10px] text-grey/70 text-center mt-1">{Math.round(progress)}%</p>
             </div>
           )}
           {phase === "docx" && (
-            <p className="text-[10px] text-[#A3A3A3] text-center">drop file</p>
+            <p className="text-[10px] text-grey/70 text-center">drop file</p>
           )}
           {phase === "pdf" && (
             <p className="text-[10px] text-[#16A34A] text-center font-medium">done</p>
@@ -128,8 +128,8 @@ export default function WordToPdfHeroDemo() {
       </div>
 
       {/* Fidelity note */}
-      <div className="px-3 py-2.5 bg-[#FAFAFA] dark:bg-[#252525] rounded-xl">
-        <p className="text-[11px] text-[#737373] dark:text-[#A3A3A3] leading-relaxed text-center">
+      <div className="px-3 py-2.5 bg-paper rounded-xl">
+        <p className="text-[11px] text-grey leading-relaxed text-center">
           Best for standard documents. Very complex layouts may shift slightly.
         </p>
       </div>
@@ -140,7 +140,7 @@ export default function WordToPdfHeroDemo() {
           <path d="M10 1.5 L17.5 5 L17.5 10 C17.5 14 14 17.5 10 18.5 C6 17.5 2.5 14 2.5 10 L2.5 5 Z" fill="#16A34A" fillOpacity="0.2" stroke="#16A34A" strokeWidth="1.5" strokeLinejoin="round"/>
           <path d="M7 10 L9 12 L13 8" stroke="#16A34A" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
         </svg>
-        <span className="text-[11px] text-[#737373] dark:text-[#A3A3A3]">Nothing uploaded. Runs in your browser.</span>
+        <span className="text-[11px] text-grey">Nothing uploaded. Runs in your browser.</span>
       </div>
     </div>
   );

@@ -92,14 +92,14 @@ export function ValueGrid() {
           <div
             key={v.title}
             style={revealStyle(visible, reduced, i)}
-            className="fa-card group relative overflow-hidden rounded-xl border border-[#E5E5E5] bg-white p-6 dark:border-[#2A2A2A] dark:bg-[#1E1E1E]"
+            className="fa-card group relative overflow-hidden rounded-xl border border-hair bg-white p-6"
           >
             <span className="fa-card-glow pointer-events-none absolute inset-0 opacity-0" aria-hidden />
-            <span className="fa-card-icon relative mb-3 inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[#6366F1]/10 text-[#6366F1]">
+            <span className="fa-card-icon relative mb-3 inline-flex h-9 w-9 items-center justify-center rounded-lg bg-lime/50 text-ink">
               <Icon className="h-[18px] w-[18px]" strokeWidth={1.6} />
             </span>
-            <h3 className="relative mb-1.5 text-base font-semibold text-[#171717] dark:text-[#E5E5E5]">{v.title}</h3>
-            <p className="relative text-sm leading-relaxed text-[#737373] dark:text-[#A3A3A3]">{v.body}</p>
+            <h3 className="font-display relative mb-1.5 text-base font-semibold text-ink">{v.title}</h3>
+            <p className="relative text-sm leading-relaxed text-grey">{v.body}</p>
           </div>
         );
       })}
@@ -118,14 +118,14 @@ export function ToolGrid() {
           <div
             key={t.name}
             style={revealStyle(visible, reduced, i)}
-            className="fa-card fa-tool group relative overflow-hidden rounded-lg border border-[#E5E5E5] bg-white p-4 dark:border-[#2A2A2A] dark:bg-[#1E1E1E]"
+            className="fa-card fa-tool group relative overflow-hidden rounded-lg border border-hair bg-white p-4"
           >
             <span className="fa-card-glow pointer-events-none absolute inset-0 opacity-0" aria-hidden />
-            <span className="fa-card-icon relative mb-2 inline-flex h-4 w-4 text-[#6366F1]">
+            <span className="fa-card-icon relative mb-2 inline-flex h-4 w-4 text-ink">
               <Icon className="h-4 w-4" strokeWidth={1.6} />
             </span>
-            <p className="relative text-sm font-medium text-[#171717] dark:text-[#E5E5E5]">{t.name}</p>
-            <p className="relative mt-0.5 text-xs text-[#A3A3A3]">{t.desc}</p>
+            <p className="relative text-sm font-medium text-ink">{t.name}</p>
+            <p className="relative mt-0.5 text-xs text-grey/70">{t.desc}</p>
           </div>
         );
       })}

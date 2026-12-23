@@ -30,20 +30,20 @@ export default function ImageToBase64HeroDemo() {
     return () => clearTimeout(timer);
   }, []);
 
-  const ACCENT = "#6366F1";
+  const ACCENT = "#0A0A0A";
 
   return (
     <div
-      className="relative rounded-xl border border-[#E5E5E5] dark:border-[#2A2A2A] bg-[#FAFAFA] dark:bg-[#161616] overflow-hidden"
+      className="relative rounded-xl border border-hair bg-paper overflow-hidden"
       style={{ minHeight: 220 }}
       aria-hidden="true"
     >
       {/* Top bar */}
-      <div className="flex items-center gap-1.5 px-3 py-2.5 border-b border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <span className="h-2.5 w-2.5 rounded-full bg-[#E5E5E5] dark:bg-[#3A3A3A]" />
-        <span className="h-2.5 w-2.5 rounded-full bg-[#E5E5E5] dark:bg-[#3A3A3A]" />
-        <span className="h-2.5 w-2.5 rounded-full bg-[#E5E5E5] dark:bg-[#3A3A3A]" />
-        <span className="ml-2 text-[10px] text-[#A3A3A3] font-mono">Image to Base64</span>
+      <div className="flex items-center gap-1.5 px-3 py-2.5 border-b border-hair">
+        <span className="h-2.5 w-2.5 rounded-full bg-[#E5E5E5]" />
+        <span className="h-2.5 w-2.5 rounded-full bg-[#E5E5E5]" />
+        <span className="h-2.5 w-2.5 rounded-full bg-[#E5E5E5]" />
+        <span className="ml-2 text-[10px] text-grey/70 font-mono">Image to Base64</span>
       </div>
 
       <div className="flex items-stretch min-h-[168px]">
@@ -65,7 +65,7 @@ export default function ImageToBase64HeroDemo() {
               <path d="M0 30 L10 22 L18 27 L28 18 L38 24 L48 19 L48 40 L0 40 Z" fill={ACCENT} fillOpacity="0.18"/>
             </svg>
           </div>
-          <span className="text-[9px] font-medium text-[#A3A3A3] font-mono">image.png</span>
+          <span className="text-[9px] font-medium text-grey/70 font-mono">image.png</span>
         </div>
 
         {/* Center: arrow / encoding indicator */}
@@ -112,19 +112,19 @@ export default function ImageToBase64HeroDemo() {
             {/* Animated base64 chars */}
             <Base64TextAnim active={phase === "text" || phase === "encoding"} accent={ACCENT} />
           </div>
-          <span className="text-[9px] font-medium text-[#A3A3A3] font-mono">
+          <span className="text-[9px] font-medium text-grey/70 font-mono">
             {phase === "text" ? "data:image/png;base64,..." : "base64 string"}
           </span>
         </div>
       </div>
 
       {/* Bottom status bar */}
-      <div className="absolute bottom-0 left-0 right-0 px-3 py-1.5 bg-white/80 dark:bg-[#161616]/80 backdrop-blur-sm border-t border-[#E5E5E5] dark:border-[#2A2A2A] flex items-center gap-2">
+      <div className="absolute bottom-0 left-0 right-0 px-3 py-1.5 bg-white/80 backdrop-blur-sm border-t border-hair flex items-center gap-2">
         <span
           className="h-2 w-2 rounded-full transition-colors duration-300"
           style={{ background: phase === "image" || phase === "text" ? "#22C55E" : ACCENT }}
         />
-        <span className="text-[9px] font-mono text-[#737373]">
+        <span className="text-[9px] font-mono text-grey">
           {phase === "image" && "Drop image to encode"}
           {phase === "encoding" && "Encoding..."}
           {phase === "text" && "Base64 ready — copy to clipboard"}

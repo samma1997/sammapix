@@ -167,8 +167,8 @@ function StepSettings({
   if (step.id === "compress") {
     return (
       <div className="flex items-center gap-3 mt-2">
-        <label className="text-xs text-[#737373] dark:text-[#A3A3A3] whitespace-nowrap">
-          Quality: <span className="font-medium text-[#171717] dark:text-[#E5E5E5]">{step.quality}%</span>
+        <label className="text-xs text-grey whitespace-nowrap">
+          Quality: <span className="font-medium text-ink">{step.quality}%</span>
         </label>
         <input
           type="range"
@@ -176,7 +176,7 @@ function StepSettings({
           max={100}
           value={step.quality}
           onChange={(e) => onChange({ quality: Number(e.target.value) })}
-          className="flex-1 h-1.5 accent-[#6366F1] cursor-pointer"
+          className="flex-1 h-1.5 accent-[#0A0A0A] cursor-pointer"
         />
       </div>
     );
@@ -187,8 +187,8 @@ function StepSettings({
     return (
       <div className="mt-2 space-y-1.5">
         <div className="flex items-center gap-3">
-          <label className="text-xs text-[#737373] dark:text-[#A3A3A3] whitespace-nowrap">
-            Max side: <span className="font-medium text-[#171717] dark:text-[#E5E5E5]">{step.maxPx}px</span>
+          <label className="text-xs text-grey whitespace-nowrap">
+            Max side: <span className="font-medium text-ink">{step.maxPx}px</span>
           </label>
           <input
             type="range"
@@ -197,7 +197,7 @@ function StepSettings({
             step={8}
             value={step.maxPx}
             onChange={(e) => onChange({ maxPx: Number(e.target.value) })}
-            className="flex-1 h-1.5 accent-[#6366F1] cursor-pointer"
+            className="flex-1 h-1.5 accent-[#0A0A0A] cursor-pointer"
           />
         </div>
         <div className="flex gap-1.5 flex-wrap">
@@ -209,8 +209,8 @@ function StepSettings({
               className={[
                 "px-2 py-0.5 rounded text-[10px] font-medium border transition-colors",
                 step.maxPx === px
-                  ? "bg-[#6366F1] border-[#6366F1] text-white"
-                  : "border-[#E5E5E5] dark:border-[#2A2A2A] text-[#737373] dark:text-[#A3A3A3] hover:border-[#6366F1] hover:text-[#6366F1]",
+                  ? "bg-ink border-ink text-white"
+                  : "border-hair text-grey hover:border-ink hover:text-ink",
               ].join(" ")}
             >
               {px}px
@@ -224,8 +224,8 @@ function StepSettings({
   if (step.id === "webp") {
     return (
       <div className="flex items-center gap-3 mt-2">
-        <label className="text-xs text-[#737373] dark:text-[#A3A3A3] whitespace-nowrap">
-          Quality: <span className="font-medium text-[#171717] dark:text-[#E5E5E5]">{step.webpQuality}%</span>
+        <label className="text-xs text-grey whitespace-nowrap">
+          Quality: <span className="font-medium text-ink">{step.webpQuality}%</span>
         </label>
         <input
           type="range"
@@ -233,7 +233,7 @@ function StepSettings({
           max={100}
           value={step.webpQuality}
           onChange={(e) => onChange({ webpQuality: Number(e.target.value) })}
-          className="flex-1 h-1.5 accent-[#6366F1] cursor-pointer"
+          className="flex-1 h-1.5 accent-[#0A0A0A] cursor-pointer"
         />
       </div>
     );
@@ -249,11 +249,11 @@ function StepSettings({
     ];
     return (
       <div className="flex items-center gap-2 mt-2">
-        <label className="text-xs text-[#737373] dark:text-[#A3A3A3]">Language:</label>
+        <label className="text-xs text-grey">Language:</label>
         <select
           value={step.locale}
           onChange={(e) => onChange({ locale: e.target.value })}
-          className="text-xs bg-transparent border border-[#E5E5E5] dark:border-[#2A2A2A] rounded px-2 py-1 text-[#171717] dark:text-[#E5E5E5] focus:outline-none focus:border-[#6366F1]"
+          className="text-xs bg-transparent border border-hair rounded px-2 py-1 text-ink focus:outline-none focus:border-ink"
         >
           {langs.map((l) => (
             <option key={l.code} value={l.code}>
@@ -267,7 +267,7 @@ function StepSettings({
 
   if (step.id === "exif-strip") {
     return (
-      <p className="text-xs text-[#A3A3A3] dark:text-[#525252] mt-1.5">
+      <p className="text-xs text-grey/70 mt-1.5">
         Removes all EXIF data including GPS location.
       </p>
     );
@@ -621,7 +621,7 @@ export default function WorkflowBuilderClient() {
     <div className="space-y-5">
       {/* ── Recipe row ────────────────────────────────────────────────────── */}
       <div>
-        <p className="text-[11px] font-medium text-[#A3A3A3] dark:text-[#525252] uppercase tracking-wider mb-2">
+        <p className="text-[11px] font-medium text-grey/70 uppercase tracking-wider mb-2">
           Start from a recipe
         </p>
         <div className="flex flex-wrap gap-2">
@@ -637,10 +637,10 @@ export default function WorkflowBuilderClient() {
                 className={[
                   "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-medium",
                   "transition-all duration-150",
-                  "focus:outline-none focus-visible:ring-2 focus-visible:ring-[#6366F1]/50",
+                  "focus:outline-none focus-visible:ring-2 focus-visible:ring-ink",
                   isProLocked
-                    ? "border-[#E5E5E5] dark:border-[#2A2A2A] text-[#A3A3A3] dark:text-[#525252] bg-[#FAFAFA] dark:bg-[#1A1A1A] hover:border-[#6366F1]/40"
-                    : "border-[#E5E5E5] dark:border-[#2A2A2A] text-[#525252] dark:text-[#A3A3A3] bg-white dark:bg-[#1E1E1E] hover:border-[#6366F1] hover:text-[#6366F1] dark:hover:text-[#6366F1] hover:bg-[#6366F1]/[0.03]",
+                    ? "border-hair text-grey/70 bg-paper hover:border-ink"
+                    : "border-hair text-grey bg-white hover:border-ink hover:text-ink hover:bg-lime/50",
                 ].join(" ")}
                 style={{ transition: "border-color 0.15s cubic-bezier(0.32,0.72,0,1), color 0.15s cubic-bezier(0.32,0.72,0,1)" }}
               >
@@ -658,13 +658,13 @@ export default function WorkflowBuilderClient() {
       {/* ── Two-column builder layout ─────────────────────────────────────── */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         {/* Step palette */}
-        <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-xl bg-white dark:bg-[#1E1E1E] p-4">
+        <div className="border border-hair rounded-xl bg-white p-4">
           <div className="flex items-center justify-between mb-3">
-            <h2 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5]">
+            <h2 className="font-display text-sm font-semibold text-ink">
               Add steps
             </h2>
             {effectiveStepLimit !== null && (
-              <span className="text-[10px] text-[#A3A3A3] dark:text-[#525252]">
+              <span className="text-[10px] text-grey/70">
                 Free: {steps.length}/{FREE_MAX_STEPS} steps
               </span>
             )}
@@ -685,10 +685,10 @@ export default function WorkflowBuilderClient() {
                     "w-full flex items-start gap-2.5 px-3 py-2.5 rounded-lg border text-left transition-all",
                     "duration-150 group",
                     disabled
-                      ? "border-[#E5E5E5] dark:border-[#2A2A2A] opacity-40 cursor-not-allowed bg-[#FAFAFA] dark:bg-[#191919]"
+                      ? "border-hair opacity-40 cursor-not-allowed bg-paper"
                       : wouldExceedLimit
-                      ? "border-[#E5E5E5] dark:border-[#2A2A2A] bg-white dark:bg-[#1E1E1E] hover:border-[#6366F1]/40 cursor-pointer"
-                      : "border-[#E5E5E5] dark:border-[#2A2A2A] bg-white dark:bg-[#1E1E1E] hover:border-[#6366F1] hover:bg-[#6366F1]/[0.03] cursor-pointer",
+                      ? "border-hair bg-white hover:border-ink cursor-pointer"
+                      : "border-hair bg-white hover:border-ink hover:bg-lime/50 cursor-pointer",
                   ].join(" ")}
                 >
                   <Plus
@@ -696,17 +696,17 @@ export default function WorkflowBuilderClient() {
                       "h-3.5 w-3.5 mt-0.5 shrink-0 transition-colors",
                       disabled
                         ? "text-[#D4D4D4]"
-                        : "text-[#A3A3A3] group-hover:text-[#6366F1]",
+                        : "text-grey/70 group-hover:text-ink",
                     ].join(" ")}
                     strokeWidth={2}
                   />
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-1.5">
-                      <span className="text-xs font-medium text-[#171717] dark:text-[#E5E5E5]">
+                      <span className="text-xs font-medium text-ink">
                         {def.label}
                       </span>
                       {def.isAi && (
-                        <span className="inline-flex items-center gap-0.5 text-[9px] font-semibold text-[#8B5CF6] bg-[#8B5CF6]/10 px-1.5 py-0.5 rounded">
+                        <span className="inline-flex items-center gap-0.5 text-[9px] font-semibold text-ink bg-lime/50 px-1.5 py-0.5 rounded">
                           <Sparkles className="h-2.5 w-2.5" strokeWidth={1.5} />
                           AI
                         </span>
@@ -718,12 +718,12 @@ export default function WorkflowBuilderClient() {
                         </span>
                       )}
                       {alreadyAdded && (
-                        <span className="text-[9px] text-[#A3A3A3] dark:text-[#525252]">
+                        <span className="text-[9px] text-grey/70">
                           Added
                         </span>
                       )}
                     </div>
-                    <p className="text-[10px] text-[#A3A3A3] dark:text-[#525252] mt-0.5 leading-relaxed">
+                    <p className="text-[10px] text-grey/70 mt-0.5 leading-relaxed">
                       {def.description}
                     </p>
                   </div>
@@ -734,16 +734,16 @@ export default function WorkflowBuilderClient() {
         </div>
 
         {/* Workflow list */}
-        <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-xl bg-white dark:bg-[#1E1E1E] p-4">
-          <h2 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+        <div className="border border-hair rounded-xl bg-white p-4">
+          <h2 className="font-display text-sm font-semibold text-ink mb-3">
             Pipeline{" "}
-            <span className="font-normal text-[#A3A3A3] dark:text-[#525252]">
+            <span className="font-normal text-grey/70">
               ({steps.length} step{steps.length !== 1 ? "s" : ""})
             </span>
           </h2>
 
           {steps.length === 0 ? (
-            <p className="text-xs text-[#A3A3A3] dark:text-[#525252] py-4 text-center">
+            <p className="text-xs text-grey/70 py-4 text-center">
               No steps yet. Add steps from the palette.
             </p>
           ) : (
@@ -751,27 +751,27 @@ export default function WorkflowBuilderClient() {
               {steps.map((step, idx) => (
                 <div
                   key={step.uid}
-                  className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg p-3 bg-[#FAFAFA] dark:bg-[#191919]"
+                  className="border border-hair rounded-lg p-3 bg-paper"
                 >
                   {/* Step header row */}
                   <div className="flex items-center gap-2">
                     {/* Drag handle (visual only) */}
                     <GripVertical
-                      className="h-3.5 w-3.5 text-[#D4D4D4] dark:text-[#404040] shrink-0"
+                      className="h-3.5 w-3.5 text-[#D4D4D4] shrink-0"
                       strokeWidth={1.5}
                     />
 
                     {/* Step number badge */}
-                    <span className="flex-shrink-0 w-5 h-5 rounded-full bg-[#6366F1]/10 text-[#6366F1] text-[10px] font-semibold flex items-center justify-center">
+                    <span className="flex-shrink-0 w-5 h-5 rounded-full bg-lime/50 text-ink text-[10px] font-semibold flex items-center justify-center">
                       {idx + 1}
                     </span>
 
-                    <span className="flex-1 text-sm font-medium text-[#171717] dark:text-[#E5E5E5] truncate">
+                    <span className="flex-1 text-sm font-medium text-ink truncate">
                       {step.label}
                     </span>
 
                     {step.isAi && (
-                      <span className="inline-flex items-center gap-0.5 text-[9px] font-semibold text-[#8B5CF6] bg-[#8B5CF6]/10 px-1.5 py-0.5 rounded shrink-0">
+                      <span className="inline-flex items-center gap-0.5 text-[9px] font-semibold text-ink bg-lime/50 px-1.5 py-0.5 rounded shrink-0">
                         <Sparkles className="h-2.5 w-2.5" strokeWidth={1.5} />
                         AI
                       </span>
@@ -783,7 +783,7 @@ export default function WorkflowBuilderClient() {
                         type="button"
                         onClick={() => moveStep(step.uid, "up")}
                         disabled={idx === 0}
-                        className="p-1 rounded hover:bg-[#F5F5F5] dark:hover:bg-[#252525] text-[#A3A3A3] disabled:opacity-30 transition-colors"
+                        className="p-1 rounded hover:bg-paper text-grey/70 disabled:opacity-30 transition-colors"
                         aria-label="Move step up"
                       >
                         <ChevronUp className="h-3.5 w-3.5" strokeWidth={2} />
@@ -792,7 +792,7 @@ export default function WorkflowBuilderClient() {
                         type="button"
                         onClick={() => moveStep(step.uid, "down")}
                         disabled={idx === steps.length - 1}
-                        className="p-1 rounded hover:bg-[#F5F5F5] dark:hover:bg-[#252525] text-[#A3A3A3] disabled:opacity-30 transition-colors"
+                        className="p-1 rounded hover:bg-paper text-grey/70 disabled:opacity-30 transition-colors"
                         aria-label="Move step down"
                       >
                         <ChevronDown className="h-3.5 w-3.5" strokeWidth={2} />
@@ -801,7 +801,7 @@ export default function WorkflowBuilderClient() {
                         type="button"
                         onClick={() => removeStep(step.uid)}
                         disabled={steps.length <= 1}
-                        className="p-1 rounded hover:bg-[#FEE2E2] dark:hover:bg-[#3F1515] text-[#A3A3A3] hover:text-[#DC2626] disabled:opacity-30 transition-colors"
+                        className="p-1 rounded hover:bg-[#FEE2E2] text-grey/70 hover:text-[#DC2626] disabled:opacity-30 transition-colors"
                         aria-label="Remove step"
                       >
                         <Trash2 className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -827,7 +827,7 @@ export default function WorkflowBuilderClient() {
               <button
                 type="button"
                 onClick={() => setSteps(defaultWorkflow())}
-                className="text-[10px] text-[#A3A3A3] hover:text-[#525252] dark:hover:text-[#737373] transition-colors"
+                className="text-[10px] text-grey/70 hover:text-grey transition-colors"
               >
                 Reset to defaults
               </button>
@@ -838,19 +838,19 @@ export default function WorkflowBuilderClient() {
 
       {/* ── AI auth notice ────────────────────────────────────────────────── */}
       {needsAuthForAi && (
-        <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-xl p-5 bg-[#FAFAFA] dark:bg-[#1E1E1E] text-center">
-          <div className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-[#F5F5F5] dark:bg-[#252525] border border-[#E5E5E5] dark:border-[#2A2A2A] mb-3">
-            <Lock className="h-4 w-4 text-[#737373]" strokeWidth={1.5} />
+        <div className="border border-hair rounded-xl p-5 bg-paper text-center">
+          <div className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-paper border border-hair mb-3">
+            <Lock className="h-4 w-4 text-grey" strokeWidth={1.5} />
           </div>
-          <h3 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-1.5">
+          <h3 className="font-display text-sm font-semibold text-ink mb-1.5">
             Sign in to use AI Rename
           </h3>
-          <p className="text-xs text-[#737373] mb-4 max-w-sm mx-auto">
+          <p className="text-xs text-grey mb-4 max-w-sm mx-auto">
             AI steps require a free account. Remove the AI Rename step or sign in to continue.
           </p>
           <a
             href="/api/auth/signin"
-            className="inline-flex items-center gap-2 px-4 py-2 bg-[#171717] dark:bg-[#E5E5E5] text-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-[#262626] dark:hover:bg-[#D4D4D4] transition-colors"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink/85 transition-colors"
           >
             Sign in, it&apos;s free
           </a>
@@ -863,20 +863,20 @@ export default function WorkflowBuilderClient() {
         className={[
           "border-[1.5px] border-dashed rounded-xl p-8 text-center cursor-pointer transition-all",
           isDragActive
-            ? "border-[#6366F1] bg-[#6366F1]/5"
-            : "border-[#D4D4D4] dark:border-[#404040] bg-[#FAFAFA] dark:bg-[#1A1A1A] hover:bg-[#F5F5F5] dark:hover:bg-[#1E1E1E] hover:border-[#A3A3A3]",
+            ? "border-ink bg-lime/50"
+            : "border-[#D4D4D4] bg-paper hover:bg-paper hover:border-ink",
         ].join(" ")}
         style={{ transition: "border-color 0.15s cubic-bezier(0.32,0.72,0,1), background-color 0.15s cubic-bezier(0.32,0.72,0,1)" }}
       >
         <input {...getInputProps()} />
-        <Upload className="h-6 w-6 text-[#A3A3A3] mx-auto mb-3" strokeWidth={1.5} />
-        <p className="text-sm text-[#525252] dark:text-[#A3A3A3] mb-1">
+        <Upload className="h-6 w-6 text-grey/70 mx-auto mb-3" strokeWidth={1.5} />
+        <p className="text-sm text-grey mb-1">
           {isDragActive ? "Drop images here" : "Drag and drop images here, or click to browse"}
         </p>
-        <p className="text-xs text-[#A3A3A3] dark:text-[#525252]">
+        <p className="text-xs text-grey/70">
           JPG, PNG, WebP, GIF, AVIF, HEIC
         </p>
-        <p className="text-[11px] text-[#A3A3A3] dark:text-[#525252] mt-2">
+        <p className="text-[11px] text-grey/70 mt-2">
           Free: {MAX_FILES_FREE} files per run &middot; Pro: {MAX_FILES_PRO}
           {dailyUsage !== null && (
             <span className="ml-2">
@@ -888,15 +888,15 @@ export default function WorkflowBuilderClient() {
 
       {/* ── AI daily limit note ───────────────────────────────────────────── */}
       {hasAiStep && isAuthenticated && (
-        <p className="text-[11px] text-[#A3A3A3] dark:text-[#525252] text-center">
+        <p className="text-[11px] text-grey/70 text-center">
           AI Rename uses your daily limit ({AI_OPS_FREE_PER_DAY}/day free, unlimited Pro).
         </p>
       )}
 
       {/* ── Action toolbar ────────────────────────────────────────────────── */}
       {files.length > 0 && (
-        <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-xl bg-white dark:bg-[#1E1E1E] px-4 py-3 flex items-center gap-3 flex-wrap">
-          <p className="text-xs text-[#737373] dark:text-[#A3A3A3] flex-1 min-w-[120px]">
+        <div className="border border-hair rounded-xl bg-white px-4 py-3 flex items-center gap-3 flex-wrap">
+          <p className="text-xs text-grey flex-1 min-w-[120px]">
             {files.length} file{files.length !== 1 ? "s" : ""} queued
             {doneCount > 0 && <span className="text-[#16A34A] ml-1">({doneCount} done)</span>}
           </p>
@@ -906,7 +906,7 @@ export default function WorkflowBuilderClient() {
               type="button"
               onClick={runWorkflow}
               disabled={isProcessing || needsAuthForAi || steps.length === 0}
-              className="inline-flex items-center gap-2 px-5 py-2 bg-[#171717] dark:bg-white text-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-[#262626] dark:hover:bg-[#E5E5E5] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+              className="inline-flex items-center gap-2 px-5 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink/85 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
               style={{ transition: "background-color 0.15s cubic-bezier(0.32,0.72,0,1)" }}
             >
               {isProcessing ? (
@@ -927,7 +927,7 @@ export default function WorkflowBuilderClient() {
             <button
               type="button"
               onClick={downloadAllZip}
-              className="inline-flex items-center gap-2 px-5 py-2 bg-[#171717] dark:bg-white text-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-[#262626] dark:hover:bg-[#E5E5E5] transition-colors"
+              className="inline-flex items-center gap-2 px-5 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink/85 transition-colors"
             >
               <Download className="h-4 w-4" strokeWidth={1.5} />
               Download ZIP ({doneCount})
@@ -937,7 +937,7 @@ export default function WorkflowBuilderClient() {
           <button
             type="button"
             onClick={() => { setFiles([]); setSummary(null); }}
-            className="text-xs text-[#A3A3A3] hover:text-[#525252] dark:hover:text-[#737373] transition-colors ml-auto"
+            className="text-xs text-grey/70 hover:text-grey transition-colors ml-auto"
           >
             Clear all
           </button>
@@ -946,13 +946,13 @@ export default function WorkflowBuilderClient() {
 
       {/* ── Workflow summary ──────────────────────────────────────────────── */}
       {summary !== null && !isProcessing && (
-        <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-xl bg-white dark:bg-[#1E1E1E] px-5 py-4">
+        <div className="border border-hair rounded-xl bg-white px-5 py-4">
           {/* Header row */}
           <div className="flex items-center gap-2 mb-3">
             <div className="flex items-center justify-center w-6 h-6 rounded-full bg-[#16A34A]/10">
               <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
             </div>
-            <span className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5]">
+            <span className="text-sm font-semibold text-ink">
               Workflow complete
             </span>
           </div>
@@ -960,17 +960,17 @@ export default function WorkflowBuilderClient() {
           {/* Metric pills */}
           <div className="flex flex-wrap gap-2 mb-3">
             {/* File count */}
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#F5F5F5] dark:bg-[#252525] border border-[#E5E5E5] dark:border-[#2A2A2A]">
-              <Zap className="h-3 w-3 text-[#6366F1] shrink-0" strokeWidth={2} />
-              <span className="text-[11px] font-medium text-[#525252] dark:text-[#A3A3A3]">
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-paper border border-hair">
+              <Zap className="h-3 w-3 text-ink shrink-0" strokeWidth={2} />
+              <span className="text-[11px] font-medium text-grey">
                 {summary.fileCount} file{summary.fileCount !== 1 ? "s" : ""} processed
               </span>
             </div>
 
             {/* Size before -> after */}
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#F5F5F5] dark:bg-[#252525] border border-[#E5E5E5] dark:border-[#2A2A2A]">
-              <Download className="h-3 w-3 text-[#6366F1] shrink-0" strokeWidth={2} />
-              <span className="text-[11px] font-medium text-[#525252] dark:text-[#A3A3A3]">
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-paper border border-hair">
+              <Download className="h-3 w-3 text-ink shrink-0" strokeWidth={2} />
+              <span className="text-[11px] font-medium text-grey">
                 {summary.totalBefore < 1024 * 1024
                   ? `${Math.round(summary.totalBefore / 1024)} KB`
                   : `${(summary.totalBefore / (1024 * 1024)).toFixed(1)} MB`}
@@ -988,9 +988,9 @@ export default function WorkflowBuilderClient() {
 
             {/* Metadata removed badge */}
             {summary.hasExifStrip && (
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#F5F5F5] dark:bg-[#252525] border border-[#E5E5E5] dark:border-[#2A2A2A]">
-                <FileText className="h-3 w-3 text-[#6366F1] shrink-0" strokeWidth={2} />
-                <span className="text-[11px] font-medium text-[#525252] dark:text-[#A3A3A3]">
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-paper border border-hair">
+                <FileText className="h-3 w-3 text-ink shrink-0" strokeWidth={2} />
+                <span className="text-[11px] font-medium text-grey">
                   Metadata removed
                 </span>
               </div>
@@ -998,9 +998,9 @@ export default function WorkflowBuilderClient() {
 
             {/* SEO filenames badge */}
             {summary.hasAiRename && (
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#F5F5F5] dark:bg-[#252525] border border-[#E5E5E5] dark:border-[#2A2A2A]">
-                <Tag className="h-3 w-3 text-[#8B5CF6] shrink-0" strokeWidth={2} />
-                <span className="text-[11px] font-medium text-[#525252] dark:text-[#A3A3A3]">
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-paper border border-hair">
+                <Tag className="h-3 w-3 text-ink shrink-0" strokeWidth={2} />
+                <span className="text-[11px] font-medium text-grey">
                   SEO filenames
                 </span>
               </div>
@@ -1009,8 +1009,8 @@ export default function WorkflowBuilderClient() {
 
           {/* Day Pass nudge for free users only */}
           {!isPro && (
-            <div className="border-t border-[#F0F0F0] dark:border-[#252525] pt-3 flex items-center justify-between gap-3 flex-wrap">
-              <p className="text-[11px] text-[#737373] dark:text-[#737373]">
+            <div className="border-t border-[#F0F0F0] pt-3 flex items-center justify-between gap-3 flex-wrap">
+              <p className="text-[11px] text-grey">
                 Run unlimited files and unlock all 5 pipeline steps with a Day Pass.
               </p>
               <button
@@ -1019,7 +1019,7 @@ export default function WorkflowBuilderClient() {
                   setProModalTrigger("batch");
                   setShowProModal(true);
                 }}
-                className="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#6366F1]/30 text-[#6366F1] text-[11px] font-medium hover:bg-[#6366F1]/[0.06] transition-colors"
+                className="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-ink text-ink text-[11px] font-medium hover:bg-lime/50 transition-colors"
                 style={{ transition: "background-color 0.15s cubic-bezier(0.32,0.72,0,1)" }}
               >
                 <Sparkles className="h-3 w-3" strokeWidth={1.5} />
@@ -1038,7 +1038,7 @@ export default function WorkflowBuilderClient() {
             return (
               <div
                 key={pf.uid}
-                className="flex items-center gap-3 px-3 py-2.5 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg bg-white dark:bg-[#1E1E1E]"
+                className="flex items-center gap-3 px-3 py-2.5 border border-hair rounded-lg bg-white"
               >
                 {/* Status icon */}
                 <div className="shrink-0">
@@ -1051,7 +1051,7 @@ export default function WorkflowBuilderClient() {
                   )}
                   {pf.status === "processing" && (
                     <Loader2
-                      className="text-[#6366F1] animate-spin"
+                      className="text-ink animate-spin"
                       style={{ width: 18, height: 18 }}
                       strokeWidth={1.5}
                     />
@@ -1074,12 +1074,12 @@ export default function WorkflowBuilderClient() {
 
                 {/* File info */}
                 <div className="flex-1 min-w-0">
-                  <p className="text-sm text-[#171717] dark:text-[#E5E5E5] truncate">
+                  <p className="text-sm text-ink truncate">
                     {pf.status === "done" ? pf.resultName : pf.originalFile.name}
                   </p>
 
                   {pf.status === "done" && pf.resultBlob && (
-                    <p className="text-[11px] text-[#A3A3A3] mt-0.5">
+                    <p className="text-[11px] text-grey/70 mt-0.5">
                       {(pf.originalFile.size / 1024).toFixed(0)} KB{" "}
                       <span className="text-[#D4D4D4]">-&gt;</span>{" "}
                       {(pf.resultBlob.size / 1024).toFixed(0)} KB
@@ -1100,14 +1100,14 @@ export default function WorkflowBuilderClient() {
                             className={[
                               "h-1 flex-1 rounded-full transition-colors",
                               i <= pf.currentStepIdx
-                                ? "bg-[#6366F1]"
-                                : "bg-[#E5E5E5] dark:bg-[#2A2A2A]",
+                                ? "bg-ink"
+                                : "bg-[#E5E5E5]",
                             ].join(" ")}
                           />
                         ))}
                       </div>
                       {pf.currentStepIdx < activeSteps.length && (
-                        <p className="text-[11px] text-[#737373] mt-0.5">
+                        <p className="text-[11px] text-grey mt-0.5">
                           {activeSteps[pf.currentStepIdx]?.label}...
                         </p>
                       )}
@@ -1124,10 +1124,10 @@ export default function WorkflowBuilderClient() {
                   <button
                     type="button"
                     onClick={() => downloadSingle(pf)}
-                    className="shrink-0 p-1.5 rounded-md hover:bg-[#F5F5F5] dark:hover:bg-[#252525] transition-colors"
+                    className="shrink-0 p-1.5 rounded-md hover:bg-paper transition-colors"
                     aria-label={`Download ${pf.resultName}`}
                   >
-                    <Download className="h-4 w-4 text-[#525252] dark:text-[#A3A3A3]" strokeWidth={1.5} />
+                    <Download className="h-4 w-4 text-grey" strokeWidth={1.5} />
                   </button>
                 )}
 
@@ -1138,7 +1138,7 @@ export default function WorkflowBuilderClient() {
                     onClick={() =>
                       setFiles((prev) => prev.filter((f) => f.uid !== pf.uid))
                     }
-                    className="shrink-0 p-1.5 rounded-md hover:bg-[#F5F5F5] dark:hover:bg-[#252525] text-[#A3A3A3] hover:text-[#525252] transition-colors"
+                    className="shrink-0 p-1.5 rounded-md hover:bg-paper text-grey/70 hover:text-grey transition-colors"
                     aria-label="Remove file"
                   >
                     <X className="h-3.5 w-3.5" strokeWidth={1.5} />

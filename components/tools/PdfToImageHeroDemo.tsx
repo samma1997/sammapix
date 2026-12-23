@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
  * in 8 thumbnail JPG che appaiono in sequenza dall'alto verso il basso.
  * Counter live "X/8 pages exported".
  *
- * Brand color #6366F1 indigo
+ * Brand color #0A0A0A indigo
  */
 
 const TOTAL_PAGES = 8;
@@ -19,7 +19,7 @@ const PAUSE_MS = 2200;
 // Page preview mock — color gradients to simulate page contents
 const PAGE_COLORS = [
   { from: "#F3F4F6", to: "#E5E7EB" }, // grey - cover
-  { from: "#E0E7FF", to: "#C7D2FE" }, // light indigo - TOC
+  { from: "#F6F6F1", to: "#E5E5E0" }, // light indigo - TOC
   { from: "#FFF7ED", to: "#FED7AA" }, // orange - chart
   { from: "#F0FDF4", to: "#BBF7D0" }, // green - data
   { from: "#FEF2F2", to: "#FECACA" }, // red - alert
@@ -61,20 +61,20 @@ export default function PdfToImageHeroDemo() {
   return (
     <div className="relative">
       <div
-        className="relative rounded-md overflow-hidden shadow-sm border border-[#E5E5E5] dark:border-[#2A2A2A] bg-white dark:bg-[#171717]"
+        className="relative rounded-md overflow-hidden shadow-sm border border-hair bg-white"
         style={{ aspectRatio: "4/3" }}
       >
         {/* Toolbar */}
-        <div className="flex items-center gap-2 px-2 py-1.5 border-b border-[#E5E5E5] dark:border-[#2A2A2A] bg-[#F5F5F5] dark:bg-[#1E1E1E]">
+        <div className="flex items-center gap-2 px-2 py-1.5 border-b border-hair bg-paper">
           <div className="flex gap-1.5">
             <span className="w-2 h-2 rounded-full bg-[#FF5F57]" />
             <span className="w-2 h-2 rounded-full bg-[#FEBC2E]" />
             <span className="w-2 h-2 rounded-full bg-[#28C840]" />
           </div>
-          <span className="text-[10px] font-medium text-[#737373] ml-1 truncate">
+          <span className="text-[10px] font-medium text-grey ml-1 truncate">
             report-2026.pdf
           </span>
-          <div className="ml-auto inline-flex items-center gap-1 text-[9px] font-bold px-1.5 py-0.5 rounded text-[#4338CA] bg-[#6366F1]/12 dark:text-[#A5B4FC]">
+          <div className="ml-auto inline-flex items-center gap-1 text-[9px] font-bold px-1.5 py-0.5 rounded text-ink bg-lime/50">
             <FileImage className="h-2.5 w-2.5" strokeWidth={2.5} />
             JPG
           </div>
@@ -82,42 +82,42 @@ export default function PdfToImageHeroDemo() {
 
         <div className="px-2.5 py-2 grid grid-rows-[auto_auto_1fr] gap-2 h-[calc(100%-28px)]">
           {/* Source PDF */}
-          <div className="flex items-center gap-2 px-2 py-1.5 rounded border border-[#DC2626]/30 bg-[#FEF2F2]/60 dark:bg-[#7F1D1D]/15">
+          <div className="flex items-center gap-2 px-2 py-1.5 rounded border border-[#DC2626]/30 bg-[#FEF2F2]/60">
             <div className="relative w-7 h-9 flex-shrink-0 rounded-sm bg-[#DC2626] flex items-center justify-center">
               <FileText className="h-4 w-4 text-white" strokeWidth={2} />
             </div>
             <div className="flex-1 min-w-0">
-              <div className="text-[10.5px] font-semibold text-[#171717] dark:text-[#E5E5E5] truncate">
+              <div className="text-[10.5px] font-semibold text-ink truncate">
                 report-2026.pdf
               </div>
-              <div className="text-[9px] text-[#737373] tabular-nums">
+              <div className="text-[9px] text-grey tabular-nums">
                 {TOTAL_PAGES} pages · 1.4 MB
               </div>
             </div>
-            <div className="flex flex-col items-center text-[8px] text-[#6366F1] font-bold gap-0.5">
+            <div className="flex flex-col items-center text-[8px] text-ink font-bold gap-0.5">
               <ArrowDown className={cn("h-3 w-3", !isDone && "animate-bounce")} strokeWidth={2.5} />
               <span>Split</span>
             </div>
           </div>
 
           {/* Status banner */}
-          <div className={cn("rounded px-2 py-1 text-[9px] flex items-center gap-1.5 transition-colors duration-200", isDone ? "bg-[#22C55E]/10 border border-[#22C55E]/30" : "bg-[#6366F1]/8 border border-[#6366F1]/30")}>
+          <div className={cn("rounded px-2 py-1 text-[9px] flex items-center gap-1.5 transition-colors duration-200", isDone ? "bg-[#22C55E]/10 border border-[#22C55E]/30" : "bg-lime/50 border border-ink")}>
             {isDone ? (
               <>
                 <CheckCircle2 className="h-2.5 w-2.5 text-[#22C55E] flex-shrink-0" strokeWidth={2.5} />
-                <span className="font-semibold text-[#171717] dark:text-[#E5E5E5]">All {TOTAL_PAGES} pages exported · 300 DPI</span>
-                <button className="ml-auto inline-flex items-center gap-0.5 text-[9px] font-bold text-white bg-[#6366F1] hover:bg-[#4F46E5] px-1.5 py-0.5 rounded">
+                <span className="font-semibold text-ink">All {TOTAL_PAGES} pages exported · 300 DPI</span>
+                <button className="ml-auto inline-flex items-center gap-0.5 text-[9px] font-bold text-white bg-ink hover:bg-ink/85 px-1.5 py-0.5 rounded">
                   <Download className="h-2.5 w-2.5" strokeWidth={2.5} />
                   ZIP
                 </button>
               </>
             ) : (
               <>
-                <Sparkles className="h-2.5 w-2.5 text-[#6366F1] flex-shrink-0" strokeWidth={2.5} style={{ animation: "p2i-spin 1s linear infinite" }} />
-                <span className="font-mono text-[#171717] dark:text-[#E5E5E5]">
+                <Sparkles className="h-2.5 w-2.5 text-ink flex-shrink-0" strokeWidth={2.5} style={{ animation: "p2i-spin 1s linear infinite" }} />
+                <span className="font-mono text-ink">
                   Rendering page {Math.min(step, TOTAL_PAGES)}/{TOTAL_PAGES}…
                 </span>
-                <span className="ml-auto text-[9px] font-bold text-[#6366F1] tabular-nums">300 DPI</span>
+                <span className="ml-auto text-[9px] font-bold text-ink tabular-nums">300 DPI</span>
               </>
             )}
           </div>
@@ -135,9 +135,9 @@ export default function PdfToImageHeroDemo() {
                     "relative rounded border transition-all duration-300 overflow-hidden",
                     ready
                       ? fresh
-                        ? "border-[#6366F1] ring-1 ring-[#6366F1]/40"
-                        : "border-[#E5E5E5] dark:border-[#2A2A2A]"
-                      : "border-dashed border-[#E5E5E5] dark:border-[#404040] bg-[#FAFAFA] dark:bg-[#1A1A1A]"
+                        ? "border-ink ring-1 ring-ink"
+                        : "border-hair"
+                      : "border-dashed border-hair bg-paper"
                   )}
                   style={{
                     aspectRatio: "0.77",
@@ -155,7 +155,7 @@ export default function PdfToImageHeroDemo() {
                         <div className="h-0.5 bg-[#171717]/20 rounded w-1/2" />
                       </div>
                       <div className="flex-1 flex items-end p-1">
-                        <span className="text-[7px] font-bold text-[#171717]/40 tabular-nums">
+                        <span className="text-[7px] font-bold text-ink/40 tabular-nums">
                           {String(i + 1).padStart(2, "0")}
                         </span>
                       </div>
@@ -168,18 +168,18 @@ export default function PdfToImageHeroDemo() {
         </div>
 
         {/* Bottom counter */}
-        <div className="absolute bottom-1.5 right-1.5 z-10 inline-flex items-center gap-1.5 px-1.5 py-0.5 rounded backdrop-blur-sm bg-white/95 dark:bg-[#0F1729]/95 border border-[#E5E5E5] dark:border-[#2A2A2A]">
+        <div className="absolute bottom-1.5 right-1.5 z-10 inline-flex items-center gap-1.5 px-1.5 py-0.5 rounded backdrop-blur-sm bg-white/95 border border-hair">
           {isDone && <CheckCircle2 className="h-3 w-3 text-[#22C55E]" strokeWidth={2.5} />}
-          <span className="text-[10px] font-semibold tabular-nums text-[#171717] dark:text-[#E5E5E5]">
+          <span className="text-[10px] font-semibold tabular-nums text-ink">
             {exported}/{TOTAL_PAGES}
           </span>
-          <span className="text-[8px] text-[#737373] uppercase tracking-wide">pages</span>
+          <span className="text-[8px] text-grey uppercase tracking-wide">pages</span>
         </div>
       </div>
 
       {/* Caption */}
-      <div className="hidden md:flex items-center justify-center gap-1.5 mt-1.5 text-[10px] text-[#737373] dark:text-[#A3A3A3]">
-        <FileImage className="h-2.5 w-2.5 text-[#6366F1]" strokeWidth={2} />
+      <div className="hidden md:flex items-center justify-center gap-1.5 mt-1.5 text-[10px] text-grey">
+        <FileImage className="h-2.5 w-2.5 text-ink" strokeWidth={2} />
         <span>JPG · PNG · WebP · 72-600 DPI · ZIP download</span>
       </div>
 

@@ -225,16 +225,16 @@ function RatioToPxTab() {
       {/* Split hero: left = inputs, right = result */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         {/* Left: inputs */}
-        <div className="bg-[#F9F9F9] dark:bg-[#222222] border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-xl p-4 space-y-4">
+        <div className="bg-[#F9F9F9] border border-hair rounded-xl p-4 space-y-4">
           {/* Ratio selector */}
           <div>
-            <label className="block text-xs font-medium text-[#737373] dark:text-[#A3A3A3] mb-1.5">
+            <label className="block text-xs font-medium text-grey mb-1.5">
               Aspect ratio
             </label>
             <select
               value={selectedRatio.label}
               onChange={(e) => handleRatioChange(e.target.value)}
-              className="w-full px-3 py-2 rounded-lg border border-[#E5E5E5] dark:border-[#2A2A2A] bg-white dark:bg-[#1E1E1E] text-[#171717] dark:text-[#E5E5E5] text-sm focus:outline-none focus:ring-2 focus:ring-[#6366F1]/40"
+              className="w-full px-3 py-2 rounded-lg border border-hair bg-white text-ink text-sm focus:outline-none focus:ring-2 focus:ring-ink"
             >
               {RATIOS.map((r) => (
                 <option key={r.label} value={r.label}>{r.label}</option>
@@ -244,7 +244,7 @@ function RatioToPxTab() {
 
           {/* Width */}
           <div>
-            <label className="block text-xs font-medium text-[#737373] dark:text-[#A3A3A3] mb-1.5">
+            <label className="block text-xs font-medium text-grey mb-1.5">
               Width (px)
             </label>
             <input
@@ -254,20 +254,20 @@ function RatioToPxTab() {
               onChange={(e) => handleWidthChange(e.target.value)}
               onBlur={handleCalculate}
               placeholder="e.g. 1080"
-              className="w-full px-3 py-2 rounded-lg border border-[#E5E5E5] dark:border-[#2A2A2A] bg-white dark:bg-[#1E1E1E] text-[#171717] dark:text-[#E5E5E5] text-sm focus:outline-none focus:ring-2 focus:ring-[#6366F1]/40"
+              className="w-full px-3 py-2 rounded-lg border border-hair bg-white text-ink text-sm focus:outline-none focus:ring-2 focus:ring-ink"
             />
           </div>
 
           {/* OR divider */}
           <div className="flex items-center gap-2">
-            <div className="flex-1 h-px bg-[#E5E5E5] dark:bg-[#2A2A2A]" />
-            <span className="text-xs text-[#A3A3A3]">or enter height</span>
-            <div className="flex-1 h-px bg-[#E5E5E5] dark:bg-[#2A2A2A]" />
+            <div className="flex-1 h-px bg-[#E5E5E5]" />
+            <span className="text-xs text-grey/70">or enter height</span>
+            <div className="flex-1 h-px bg-[#E5E5E5]" />
           </div>
 
           {/* Height */}
           <div>
-            <label className="block text-xs font-medium text-[#737373] dark:text-[#A3A3A3] mb-1.5">
+            <label className="block text-xs font-medium text-grey mb-1.5">
               Height (px)
             </label>
             <input
@@ -277,13 +277,13 @@ function RatioToPxTab() {
               onChange={(e) => handleHeightChange(e.target.value)}
               onBlur={handleCalculate}
               placeholder="e.g. 1920"
-              className="w-full px-3 py-2 rounded-lg border border-[#E5E5E5] dark:border-[#2A2A2A] bg-white dark:bg-[#1E1E1E] text-[#171717] dark:text-[#E5E5E5] text-sm focus:outline-none focus:ring-2 focus:ring-[#6366F1]/40"
+              className="w-full px-3 py-2 rounded-lg border border-hair bg-white text-ink text-sm focus:outline-none focus:ring-2 focus:ring-ink"
             />
           </div>
 
           {/* Common presets */}
           <div>
-            <p className="text-xs font-medium text-[#737373] dark:text-[#A3A3A3] mb-2">
+            <p className="text-xs font-medium text-grey mb-2">
               Common sizes for {selectedRatio.label}
             </p>
             <div className="flex flex-wrap gap-2">
@@ -291,7 +291,7 @@ function RatioToPxTab() {
                 <button
                   key={p.label}
                   onClick={() => handlePreset(p)}
-                  className="px-2.5 py-1 rounded-lg text-xs font-medium border border-[#E5E5E5] dark:border-[#2A2A2A] bg-white dark:bg-[#1A1A1A] text-[#525252] dark:text-[#A3A3A3] hover:border-[#6366F1] hover:text-[#6366F1] transition-colors duration-150"
+                  className="px-2.5 py-1 rounded-lg text-xs font-medium border border-hair bg-white text-grey hover:border-ink hover:text-ink transition-colors duration-150"
                 >
                   {p.label}
                 </button>
@@ -301,31 +301,31 @@ function RatioToPxTab() {
         </div>
 
         {/* Right: result */}
-        <div className="bg-[#F9F9F9] dark:bg-[#222222] border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-xl p-4 flex flex-col">
-          <p className="text-xs font-medium text-[#737373] dark:text-[#A3A3A3] mb-3">Result</p>
+        <div className="bg-[#F9F9F9] border border-hair rounded-xl p-4 flex flex-col">
+          <p className="text-xs font-medium text-grey mb-3">Result</p>
 
           {finalW && finalH ? (
             <>
               {/* Big result */}
               <div className="flex-1 flex flex-col items-center justify-center py-4">
                 <div
-                  className="w-16 h-auto mb-4 rounded-md border-2 border-[#6366F1]"
+                  className="w-16 h-auto mb-4 rounded-md border-2 border-ink"
                   style={{
                     aspectRatio: `${selectedRatio.w}/${selectedRatio.h}`,
                     maxHeight: "64px",
                     background: "rgba(99,102,241,0.08)",
                   }}
                 />
-                <p className="text-2xl sm:text-3xl font-bold text-[#171717] dark:text-[#E5E5E5] tabular-nums text-center">
-                  {finalW} <span className="text-[#A3A3A3] font-normal">x</span> {finalH}
+                <p className="text-2xl sm:text-3xl font-bold text-ink tabular-nums text-center">
+                  {finalW} <span className="text-grey/70 font-normal">x</span> {finalH}
                 </p>
-                <p className="text-sm text-[#737373] dark:text-[#A3A3A3] mt-1">pixels ({selectedRatio.label})</p>
+                <p className="text-sm text-grey mt-1">pixels ({selectedRatio.label})</p>
               </div>
 
               {/* Copy button */}
               <button
                 onClick={() => copyToClipboard(`${finalW}x${finalH}`, setCopied)}
-                className="mt-3 w-full py-2 rounded-lg border border-[#6366F1] text-[#6366F1] text-sm font-medium hover:bg-[#6366F1] hover:text-white transition-colors duration-150"
+                className="mt-3 w-full py-2 rounded-lg border border-ink text-ink text-sm font-medium hover:bg-ink hover:text-white transition-colors duration-150"
               >
                 {copied ? "Copied!" : `Copy ${finalW}x${finalH}`}
               </button>
@@ -335,7 +335,7 @@ function RatioToPxTab() {
                 {selectedRatio.cropSlug && (
                   <Link
                     href={`/crop/${selectedRatio.cropSlug}`}
-                    className="flex items-center justify-center gap-2 w-full py-2 rounded-lg bg-[#6366F1] text-white text-sm font-medium hover:bg-[#4F46E5] transition-colors duration-150"
+                    className="flex items-center justify-center gap-2 w-full py-2 rounded-lg bg-ink text-white text-sm font-medium hover:bg-ink/85 transition-colors duration-150"
                   >
                     Crop image to {selectedRatio.label}
                     <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 7h8M8 4l3 3-3 3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
@@ -343,7 +343,7 @@ function RatioToPxTab() {
                 )}
                 <Link
                   href="/tools/resize"
-                  className="flex items-center justify-center gap-2 w-full py-2 rounded-lg border border-[#E5E5E5] dark:border-[#2A2A2A] text-[#525252] dark:text-[#A3A3A3] text-sm font-medium hover:border-[#6366F1] hover:text-[#6366F1] transition-colors duration-150"
+                  className="flex items-center justify-center gap-2 w-full py-2 rounded-lg border border-hair text-grey text-sm font-medium hover:border-ink hover:text-ink transition-colors duration-150"
                 >
                   Resize to {finalW}x{finalH}
                 </Link>
@@ -351,8 +351,8 @@ function RatioToPxTab() {
             </>
           ) : (
             <div className="flex-1 flex flex-col items-center justify-center text-center py-8">
-              <div className="w-14 h-10 rounded-md border-2 border-dashed border-[#D4D4D4] dark:border-[#404040] mb-3" />
-              <p className="text-sm text-[#A3A3A3] dark:text-[#525252]">
+              <div className="w-14 h-10 rounded-md border-2 border-dashed border-[#D4D4D4] mb-3" />
+              <p className="text-sm text-grey/70">
                 Enter a width or height to see the result
               </p>
             </div>
@@ -390,9 +390,9 @@ function PxToRatioTab() {
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
       {/* Left: inputs */}
-      <div className="bg-[#F9F9F9] dark:bg-[#222222] border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-xl p-4 space-y-4">
+      <div className="bg-[#F9F9F9] border border-hair rounded-xl p-4 space-y-4">
         <div>
-          <label className="block text-xs font-medium text-[#737373] dark:text-[#A3A3A3] mb-1.5">
+          <label className="block text-xs font-medium text-grey mb-1.5">
             Width (px)
           </label>
           <input
@@ -402,11 +402,11 @@ function PxToRatioTab() {
             onChange={(e) => setWidth(e.target.value)}
             onBlur={handleCalculate}
             placeholder="e.g. 1920"
-            className="w-full px-3 py-2 rounded-lg border border-[#E5E5E5] dark:border-[#2A2A2A] bg-white dark:bg-[#1E1E1E] text-[#171717] dark:text-[#E5E5E5] text-sm focus:outline-none focus:ring-2 focus:ring-[#6366F1]/40"
+            className="w-full px-3 py-2 rounded-lg border border-hair bg-white text-ink text-sm focus:outline-none focus:ring-2 focus:ring-ink"
           />
         </div>
         <div>
-          <label className="block text-xs font-medium text-[#737373] dark:text-[#A3A3A3] mb-1.5">
+          <label className="block text-xs font-medium text-grey mb-1.5">
             Height (px)
           </label>
           <input
@@ -416,27 +416,27 @@ function PxToRatioTab() {
             onChange={(e) => setHeight(e.target.value)}
             onBlur={handleCalculate}
             placeholder="e.g. 1080"
-            className="w-full px-3 py-2 rounded-lg border border-[#E5E5E5] dark:border-[#2A2A2A] bg-white dark:bg-[#1E1E1E] text-[#171717] dark:text-[#E5E5E5] text-sm focus:outline-none focus:ring-2 focus:ring-[#6366F1]/40"
+            className="w-full px-3 py-2 rounded-lg border border-hair bg-white text-ink text-sm focus:outline-none focus:ring-2 focus:ring-ink"
           />
         </div>
-        <p className="text-xs text-[#A3A3A3] dark:text-[#525252]">
+        <p className="text-xs text-grey/70">
           The ratio is simplified using the greatest common divisor (GCD) of width and height.
         </p>
       </div>
 
       {/* Right: result */}
-      <div className="bg-[#F9F9F9] dark:bg-[#222222] border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-xl p-4 flex flex-col">
-        <p className="text-xs font-medium text-[#737373] dark:text-[#A3A3A3] mb-3">Result</p>
+      <div className="bg-[#F9F9F9] border border-hair rounded-xl p-4 flex flex-col">
+        <p className="text-xs font-medium text-grey mb-3">Result</p>
 
         {ratio ? (
           <>
             <div className="flex-1 flex flex-col items-center justify-center py-4">
-              <p className="text-4xl sm:text-5xl font-bold text-[#171717] dark:text-[#E5E5E5] text-center mb-2">
+              <p className="text-4xl sm:text-5xl font-bold text-ink text-center mb-2">
                 {ratio}
               </p>
-              <p className="text-sm text-[#737373] dark:text-[#A3A3A3]">= {decimal}:1</p>
+              <p className="text-sm text-grey">= {decimal}:1</p>
               {closestNamed && (
-                <span className="mt-2 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#6366F1]/10 text-[#6366F1] text-xs font-medium">
+                <span className="mt-2 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-lime/50 text-ink text-xs font-medium">
                   Standard ratio: {closestNamed.label}
                 </span>
               )}
@@ -444,7 +444,7 @@ function PxToRatioTab() {
 
             <button
               onClick={() => copyToClipboard(ratio, setCopied)}
-              className="mt-3 w-full py-2 rounded-lg border border-[#6366F1] text-[#6366F1] text-sm font-medium hover:bg-[#6366F1] hover:text-white transition-colors duration-150"
+              className="mt-3 w-full py-2 rounded-lg border border-ink text-ink text-sm font-medium hover:bg-ink hover:text-white transition-colors duration-150"
             >
               {copied ? "Copied!" : `Copy ${ratio}`}
             </button>
@@ -452,7 +452,7 @@ function PxToRatioTab() {
             {closestNamed?.cropSlug && (
               <Link
                 href={`/crop/${closestNamed.cropSlug}`}
-                className="mt-2 flex items-center justify-center gap-2 w-full py-2 rounded-lg bg-[#6366F1] text-white text-sm font-medium hover:bg-[#4F46E5] transition-colors duration-150"
+                className="mt-2 flex items-center justify-center gap-2 w-full py-2 rounded-lg bg-ink text-white text-sm font-medium hover:bg-ink/85 transition-colors duration-150"
               >
                 Crop image to {closestNamed.label}
                 <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 7h8M8 4l3 3-3 3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
@@ -461,7 +461,7 @@ function PxToRatioTab() {
           </>
         ) : (
           <div className="flex-1 flex flex-col items-center justify-center text-center py-8">
-            <p className="text-sm text-[#A3A3A3] dark:text-[#525252]">
+            <p className="text-sm text-grey/70">
               Enter width and height to compute the ratio
             </p>
           </div>
@@ -508,82 +508,82 @@ function ResizeTab() {
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
       {/* Left: inputs */}
-      <div className="bg-[#F9F9F9] dark:bg-[#222222] border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-xl p-4 space-y-4">
-        <p className="text-xs font-semibold text-[#525252] dark:text-[#A3A3A3] uppercase tracking-wide">Original size</p>
+      <div className="bg-[#F9F9F9] border border-hair rounded-xl p-4 space-y-4">
+        <p className="text-xs font-semibold text-grey uppercase tracking-wide">Original size</p>
         <div className="grid grid-cols-2 gap-3">
           <div>
-            <label className="block text-xs font-medium text-[#737373] dark:text-[#A3A3A3] mb-1.5">Width</label>
+            <label className="block text-xs font-medium text-grey mb-1.5">Width</label>
             <input
               type="number" min="1" value={origW}
               onChange={(e) => setOrigW(e.target.value)}
               placeholder="1920"
-              className="w-full px-3 py-2 rounded-lg border border-[#E5E5E5] dark:border-[#2A2A2A] bg-white dark:bg-[#1E1E1E] text-[#171717] dark:text-[#E5E5E5] text-sm focus:outline-none focus:ring-2 focus:ring-[#6366F1]/40"
+              className="w-full px-3 py-2 rounded-lg border border-hair bg-white text-ink text-sm focus:outline-none focus:ring-2 focus:ring-ink"
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-[#737373] dark:text-[#A3A3A3] mb-1.5">Height</label>
+            <label className="block text-xs font-medium text-grey mb-1.5">Height</label>
             <input
               type="number" min="1" value={origH}
               onChange={(e) => setOrigH(e.target.value)}
               placeholder="1080"
-              className="w-full px-3 py-2 rounded-lg border border-[#E5E5E5] dark:border-[#2A2A2A] bg-white dark:bg-[#1E1E1E] text-[#171717] dark:text-[#E5E5E5] text-sm focus:outline-none focus:ring-2 focus:ring-[#6366F1]/40"
+              className="w-full px-3 py-2 rounded-lg border border-hair bg-white text-ink text-sm focus:outline-none focus:ring-2 focus:ring-ink"
             />
           </div>
         </div>
 
-        <div className="h-px bg-[#E5E5E5] dark:bg-[#2A2A2A]" />
+        <div className="h-px bg-[#E5E5E5]" />
 
-        <p className="text-xs font-semibold text-[#525252] dark:text-[#A3A3A3] uppercase tracking-wide">New size (enter one)</p>
+        <p className="text-xs font-semibold text-grey uppercase tracking-wide">New size (enter one)</p>
         <div className="grid grid-cols-2 gap-3">
           <div>
-            <label className="block text-xs font-medium text-[#737373] dark:text-[#A3A3A3] mb-1.5">New width</label>
+            <label className="block text-xs font-medium text-grey mb-1.5">New width</label>
             <input
               type="number" min="1" value={newW}
               onChange={(e) => { setNewW(e.target.value); setLastResizeChanged("width"); }}
               onBlur={handleCalculate}
               placeholder="1280"
-              className="w-full px-3 py-2 rounded-lg border border-[#E5E5E5] dark:border-[#2A2A2A] bg-white dark:bg-[#1E1E1E] text-[#171717] dark:text-[#E5E5E5] text-sm focus:outline-none focus:ring-2 focus:ring-[#6366F1]/40"
+              className="w-full px-3 py-2 rounded-lg border border-hair bg-white text-ink text-sm focus:outline-none focus:ring-2 focus:ring-ink"
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-[#737373] dark:text-[#A3A3A3] mb-1.5">New height</label>
+            <label className="block text-xs font-medium text-grey mb-1.5">New height</label>
             <input
               type="number" min="1" value={newH}
               onChange={(e) => { setNewH(e.target.value); setLastResizeChanged("height"); }}
               onBlur={handleCalculate}
               placeholder="720"
-              className="w-full px-3 py-2 rounded-lg border border-[#E5E5E5] dark:border-[#2A2A2A] bg-white dark:bg-[#1E1E1E] text-[#171717] dark:text-[#E5E5E5] text-sm focus:outline-none focus:ring-2 focus:ring-[#6366F1]/40"
+              className="w-full px-3 py-2 rounded-lg border border-hair bg-white text-ink text-sm focus:outline-none focus:ring-2 focus:ring-ink"
             />
           </div>
         </div>
       </div>
 
       {/* Right: result */}
-      <div className="bg-[#F9F9F9] dark:bg-[#222222] border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-xl p-4 flex flex-col">
-        <p className="text-xs font-medium text-[#737373] dark:text-[#A3A3A3] mb-3">Result</p>
+      <div className="bg-[#F9F9F9] border border-hair rounded-xl p-4 flex flex-col">
+        <p className="text-xs font-medium text-grey mb-3">Result</p>
 
         {finalNewW && finalNewH ? (
           <>
             <div className="flex-1 flex flex-col items-center justify-center py-4 text-center">
-              <p className="text-xs text-[#A3A3A3] mb-1">{ow} x {oh} scaled to</p>
-              <p className="text-2xl sm:text-3xl font-bold text-[#171717] dark:text-[#E5E5E5] tabular-nums">
-                {finalNewW} <span className="text-[#A3A3A3] font-normal">x</span> {finalNewH}
+              <p className="text-xs text-grey/70 mb-1">{ow} x {oh} scaled to</p>
+              <p className="text-2xl sm:text-3xl font-bold text-ink tabular-nums">
+                {finalNewW} <span className="text-grey/70 font-normal">x</span> {finalNewH}
               </p>
-              <p className="text-sm text-[#737373] dark:text-[#A3A3A3] mt-1">px, same ratio</p>
+              <p className="text-sm text-grey mt-1">px, same ratio</p>
               {ow && oh && (
-                <p className="text-xs text-[#A3A3A3] mt-1">({simplifyRatio(ow, oh)})</p>
+                <p className="text-xs text-grey/70 mt-1">({simplifyRatio(ow, oh)})</p>
               )}
             </div>
 
             <button
               onClick={() => copyToClipboard(`${finalNewW}x${finalNewH}`, setCopied)}
-              className="mt-3 w-full py-2 rounded-lg border border-[#6366F1] text-[#6366F1] text-sm font-medium hover:bg-[#6366F1] hover:text-white transition-colors duration-150"
+              className="mt-3 w-full py-2 rounded-lg border border-ink text-ink text-sm font-medium hover:bg-ink hover:text-white transition-colors duration-150"
             >
               {copied ? "Copied!" : `Copy ${finalNewW}x${finalNewH}`}
             </button>
             <Link
               href="/tools/resize"
-              className="mt-2 flex items-center justify-center gap-2 w-full py-2 rounded-lg bg-[#6366F1] text-white text-sm font-medium hover:bg-[#4F46E5] transition-colors duration-150"
+              className="mt-2 flex items-center justify-center gap-2 w-full py-2 rounded-lg bg-ink text-white text-sm font-medium hover:bg-ink/85 transition-colors duration-150"
             >
               Resize image to {finalNewW}x{finalNewH}
               <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 7h8M8 4l3 3-3 3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
@@ -591,7 +591,7 @@ function ResizeTab() {
           </>
         ) : (
           <div className="flex-1 flex flex-col items-center justify-center text-center py-8">
-            <p className="text-sm text-[#A3A3A3] dark:text-[#525252]">
+            <p className="text-sm text-grey/70">
               Enter original size and one new dimension
             </p>
           </div>
@@ -611,15 +611,15 @@ export default function AspectRatioClient() {
       <FreeSignupAdBar tool="aspect-ratio" />
 
       {/* Tab bar */}
-      <div className="flex gap-1 p-1 bg-[#F5F5F5] dark:bg-[#222222] rounded-xl mb-5 mt-4">
+      <div className="flex gap-1 p-1 bg-paper rounded-xl mb-5 mt-4">
         {TABS.map((tab) => (
           <button
             key={tab.id}
             onClick={() => setActiveTab(tab.id)}
             className={`flex-1 py-1.5 px-2 rounded-lg text-xs sm:text-sm font-medium transition-all duration-150 ${
               activeTab === tab.id
-                ? "bg-white dark:bg-[#1E1E1E] text-[#171717] dark:text-[#E5E5E5] shadow-sm"
-                : "text-[#737373] dark:text-[#A3A3A3] hover:text-[#171717] dark:hover:text-[#E5E5E5]"
+                ? "bg-white text-ink shadow-sm"
+                : "text-grey hover:text-ink"
             }`}
           >
             {tab.label}

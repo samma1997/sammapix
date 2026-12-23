@@ -472,7 +472,7 @@ const CropPreview = ({
         ...style,
         cursor: HANDLE_CURSOR[mode],
         background: type === "corner" ? "#FFFFFF" : "transparent",
-        border: type === "corner" ? "2px solid #6366F1" : "none",
+        border: type === "corner" ? "2px solid #0A0A0A" : "none",
         boxShadow: type === "corner" ? "0 2px 8px rgba(0,0,0,0.55), 0 0 0 1px rgba(99,102,241,0.4)" : "none",
         boxSizing: "border-box",
       }}
@@ -661,11 +661,11 @@ const CropPreview = ({
         </div>
       </div>
 
-      <p className="text-[11px] text-[#737373] text-center leading-relaxed">
+      <p className="text-[11px] text-grey text-center leading-relaxed">
         {isItalian ? (
           <>
             Clicca fuori dal riquadro per spostarlo · trascina il riquadro per muoverlo · angoli per ridimensionare · tieni{" "}
-            <kbd className="px-1 py-0.5 rounded border border-[#E5E5E5] dark:border-[#333] bg-[#FAFAFA] dark:bg-[#252525] font-mono text-[10px]">
+            <kbd className="px-1 py-0.5 rounded border border-hair bg-paper font-mono text-[10px]">
               Shift
             </kbd>{" "}
             per mantenere il rapporto
@@ -673,7 +673,7 @@ const CropPreview = ({
         ) : (
           <>
             Click anywhere to reposition · drag the frame to move · corners to resize · hold{" "}
-            <kbd className="px-1 py-0.5 rounded border border-[#E5E5E5] dark:border-[#333] bg-[#FAFAFA] dark:bg-[#252525] font-mono text-[10px]">
+            <kbd className="px-1 py-0.5 rounded border border-hair bg-paper font-mono text-[10px]">
               Shift
             </kbd>{" "}
             to keep ratio
@@ -1058,8 +1058,8 @@ export default function CropRatio({ initialRatio }: CropRatioProps = {}) {
           className={[
             "flex flex-col items-center justify-center gap-4 h-64 border-2 border-dashed rounded-lg cursor-pointer transition-colors",
             isDragOver
-              ? "border-[#6366F1] bg-[#EEF2FF] dark:bg-[#1E1E1E]"
-              : "border-[#D4D4D4] dark:border-[#444] bg-[#FAFAFA] dark:bg-[#1E1E1E] hover:border-[#A3A3A3] hover:bg-[#F5F5F5] dark:hover:bg-[#252525]",
+              ? "border-ink bg-[#F6F6F1]"
+              : "border-[#D4D4D4] bg-paper hover:border-ink hover:bg-paper",
           ].join(" ")}
         >
           <input
@@ -1071,19 +1071,19 @@ export default function CropRatio({ initialRatio }: CropRatioProps = {}) {
           />
           <div className="flex flex-col items-center gap-2 text-center px-6">
             <Crop
-              className="h-8 w-8 text-[#A3A3A3]"
+              className="h-8 w-8 text-grey/70"
               strokeWidth={1.5}
             />
-            <p className="text-sm font-medium text-[#525252] dark:text-[#A3A3A3]">
+            <p className="text-sm font-medium text-grey">
               Drop images here or click to browse
             </p>
-            <p className="text-xs text-[#A3A3A3] dark:text-[#737373]">
+            <p className="text-xs text-grey/70">
               JPG, PNG, WebP- up to {limit} images
             </p>
             {!isPro && (
               <Link
                 href="/dashboard/upgrade"
-                className="text-[11px] text-[#6366F1] hover:underline mt-1"
+                className="text-[11px] text-ink hover:underline mt-1"
                 onClick={(e) => e.stopPropagation()}
               >
                 Pro: up to {MAX_FILES_PRO} images per batch
@@ -1104,14 +1104,14 @@ export default function CropRatio({ initialRatio }: CropRatioProps = {}) {
         {/* File count header */}
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <ImageIcon className="h-4 w-4 text-[#A3A3A3]" strokeWidth={1.5} />
-            <span className="text-sm text-[#525252] dark:text-[#A3A3A3]">
+            <ImageIcon className="h-4 w-4 text-grey/70" strokeWidth={1.5} />
+            <span className="text-sm text-grey">
               {pendingFiles.length} image{pendingFiles.length !== 1 ? "s" : ""} ready
             </span>
           </div>
           <button
             onClick={handleReset}
-            className="flex items-center gap-1.5 text-xs text-[#A3A3A3] hover:text-[#525252] transition-colors"
+            className="flex items-center gap-1.5 text-xs text-grey/70 hover:text-grey transition-colors"
           >
             <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.5} />
             Start over
@@ -1120,7 +1120,7 @@ export default function CropRatio({ initialRatio }: CropRatioProps = {}) {
 
         {/* Ratio selector */}
         <div>
-          <label className="block text-xs font-medium text-[#525252] dark:text-[#A3A3A3] uppercase tracking-wider mb-3">
+          <label className="block text-xs font-medium text-grey uppercase tracking-wider mb-3">
             Crop Ratio
           </label>
           <div className="flex flex-wrap gap-2">
@@ -1131,8 +1131,8 @@ export default function CropRatio({ initialRatio }: CropRatioProps = {}) {
                 className={[
                   "px-3 py-1.5 text-sm border rounded-md transition-colors",
                   selectedRatio === r.label
-                    ? "bg-[#171717] text-white border-[#171717] dark:bg-white dark:text-[#171717] dark:border-white"
-                    : "bg-white dark:bg-[#252525] text-[#525252] dark:text-[#A3A3A3] border-[#E5E5E5] dark:border-[#333] hover:border-[#A3A3A3]",
+                    ? "bg-ink text-white border-ink"
+                    : "bg-white text-grey border-hair hover:border-ink",
                 ].join(" ")}
               >
                 {r.label === "A4" ? "A4 Print" : r.label}
@@ -1143,8 +1143,8 @@ export default function CropRatio({ initialRatio }: CropRatioProps = {}) {
               className={[
                 "px-3 py-1.5 text-sm border rounded-md transition-colors",
                 selectedRatio === "Custom"
-                  ? "bg-[#171717] text-white border-[#171717] dark:bg-white dark:text-[#171717] dark:border-white"
-                  : "bg-white dark:bg-[#252525] text-[#525252] dark:text-[#A3A3A3] border-[#E5E5E5] dark:border-[#333] hover:border-[#A3A3A3]",
+                  ? "bg-ink text-white border-ink"
+                  : "bg-white text-grey border-hair hover:border-ink",
               ].join(" ")}
             >
               Custom
@@ -1160,29 +1160,29 @@ export default function CropRatio({ initialRatio }: CropRatioProps = {}) {
                 max={9999}
                 value={customW}
                 onChange={(e) => setCustomW(Math.max(1, parseInt(e.target.value) || 1))}
-                className="w-20 px-2 py-1.5 text-sm border border-[#E5E5E5] dark:border-[#333] rounded-md focus:outline-none focus:border-[#6366F1] text-[#171717] dark:text-[#E5E5E5] bg-white dark:bg-[#252525]"
+                className="w-20 px-2 py-1.5 text-sm border border-hair rounded-md focus:outline-none focus:border-ink text-ink bg-white"
                 aria-label="Custom width ratio"
               />
-              <span className="text-[#A3A3A3] font-medium">:</span>
+              <span className="text-grey/70 font-medium">:</span>
               <input
                 type="number"
                 min={1}
                 max={9999}
                 value={customH}
                 onChange={(e) => setCustomH(Math.max(1, parseInt(e.target.value) || 1))}
-                className="w-20 px-2 py-1.5 text-sm border border-[#E5E5E5] dark:border-[#333] rounded-md focus:outline-none focus:border-[#6366F1] text-[#171717] dark:text-[#E5E5E5] bg-white dark:bg-[#252525]"
+                className="w-20 px-2 py-1.5 text-sm border border-hair rounded-md focus:outline-none focus:border-ink text-ink bg-white"
                 aria-label="Custom height ratio"
               />
-              <span className="text-xs text-[#A3A3A3]">W : H</span>
+              <span className="text-xs text-grey/70">W : H</span>
             </div>
           )}
         </div>
 
         {/* Output max dimension */}
         <div>
-          <label className="block text-xs font-medium text-[#525252] dark:text-[#A3A3A3] uppercase tracking-wider mb-3">
+          <label className="block text-xs font-medium text-grey uppercase tracking-wider mb-3">
             Max Output Dimension{" "}
-            <span className="text-[#A3A3A3] normal-case font-normal tracking-normal">
+            <span className="text-grey/70 normal-case font-normal tracking-normal">
               (optional- leave blank to keep original size)
             </span>
           </label>
@@ -1194,17 +1194,17 @@ export default function CropRatio({ initialRatio }: CropRatioProps = {}) {
               placeholder="e.g. 2000"
               value={maxDim}
               onChange={(e) => setMaxDim(e.target.value)}
-              className="w-32 px-2 py-1.5 text-sm border border-[#E5E5E5] dark:border-[#333] rounded-md focus:outline-none focus:border-[#6366F1] text-[#171717] dark:text-[#E5E5E5] bg-white dark:bg-[#252525]"
+              className="w-32 px-2 py-1.5 text-sm border border-hair rounded-md focus:outline-none focus:border-ink text-ink bg-white"
               aria-label="Maximum output dimension in pixels"
             />
-            <span className="text-xs text-[#A3A3A3]">px</span>
+            <span className="text-xs text-grey/70">px</span>
           </div>
         </div>
 
         {/* Interactive crop preview- always shown */}
         {cropPreviewUrl && firstPending && (
           <div>
-            <label className="block text-xs font-medium text-[#525252] dark:text-[#A3A3A3] uppercase tracking-wider mb-3">
+            <label className="block text-xs font-medium text-grey uppercase tracking-wider mb-3">
               Crop Frame
             </label>
             <CropPreview
@@ -1222,12 +1222,12 @@ export default function CropRatio({ initialRatio }: CropRatioProps = {}) {
         <div className="flex items-center gap-3 pt-2">
           <button
             onClick={handleProcess}
-            className="flex items-center gap-2 px-4 py-2 text-sm font-medium bg-[#171717] text-white rounded-md hover:bg-[#262626] transition-colors"
+            className="flex items-center gap-2 px-4 py-2 text-sm font-medium bg-ink text-white rounded-md hover:bg-ink/85 transition-colors"
           >
             <Crop className="h-4 w-4" strokeWidth={1.5} />
             Crop {pendingFiles.length} image{pendingFiles.length !== 1 ? "s" : ""}
           </button>
-          <span className="text-xs text-[#A3A3A3]">
+          <span className="text-xs text-grey/70">
             Output: {ratio.label} ratio
           </span>
         </div>
@@ -1240,20 +1240,20 @@ export default function CropRatio({ initialRatio }: CropRatioProps = {}) {
   if (uiState === "processing") {
     return (
       <div className="max-w-2xl mx-auto flex flex-col items-center gap-6 py-16">
-        <Crop className="h-8 w-8 text-[#A3A3A3] animate-pulse" strokeWidth={1.5} />
+        <Crop className="h-8 w-8 text-grey/70 animate-pulse" strokeWidth={1.5} />
         <div className="w-full max-w-xs">
-          <div className="flex justify-between text-xs text-[#A3A3A3] mb-2">
+          <div className="flex justify-between text-xs text-grey/70 mb-2">
             <span>Cropping...</span>
             <span>{progress}%</span>
           </div>
-          <div className="h-1.5 bg-[#F5F5F5] dark:bg-[#333] rounded-full overflow-hidden">
+          <div className="h-1.5 bg-paper rounded-full overflow-hidden">
             <div
-              className="h-full bg-[#171717] dark:bg-white rounded-full transition-all duration-300"
+              className="h-full bg-ink rounded-full transition-all duration-300"
               style={{ width: `${progress}%` }}
             />
           </div>
         </div>
-        <p className="text-xs text-[#A3A3A3]">
+        <p className="text-xs text-grey/70">
           Processing {pendingFiles.length} image{pendingFiles.length !== 1 ? "s" : ""}
         </p>
       </div>
@@ -1281,7 +1281,7 @@ export default function CropRatio({ initialRatio }: CropRatioProps = {}) {
       {/* Toolbar */}
       <div className="flex items-center justify-between flex-wrap gap-3">
         <div className="flex items-center gap-2">
-          <span className="text-sm text-[#525252] dark:text-[#A3A3A3]">
+          <span className="text-sm text-grey">
             {successCount} of {results.length} cropped successfully
           </span>
           {successCount < results.length && (
@@ -1294,7 +1294,7 @@ export default function CropRatio({ initialRatio }: CropRatioProps = {}) {
           {successCount > 1 && (
             <button
               onClick={handleDownloadAll}
-              className="flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium bg-[#171717] text-white rounded-md hover:bg-[#262626] transition-colors"
+              className="flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium bg-ink text-white rounded-md hover:bg-ink/85 transition-colors"
             >
               {isPro ? (
                 <ArrowDownToLine className="h-4 w-4" strokeWidth={1.5} />
@@ -1306,7 +1306,7 @@ export default function CropRatio({ initialRatio }: CropRatioProps = {}) {
           )}
           <button
             onClick={handleReset}
-            className="flex items-center gap-1.5 px-3 py-1.5 text-sm border border-[#E5E5E5] dark:border-[#333] rounded-md text-[#525252] dark:text-[#A3A3A3] hover:bg-[#F5F5F5] dark:hover:bg-[#252525] transition-colors"
+            className="flex items-center gap-1.5 px-3 py-1.5 text-sm border border-hair rounded-md text-grey hover:bg-paper transition-colors"
           >
             <RotateCcw className="h-4 w-4" strokeWidth={1.5} />
             New batch
@@ -1344,7 +1344,7 @@ function ResultCard({ entry, ratioW, ratioH, onDownload }: ResultCardProps) {
   const paddingTop = `${(ratioH / ratioW) * 100}%`;
 
   return (
-    <div className="group border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md bg-white dark:bg-[#1E1E1E] overflow-hidden hover:border-[#A3A3A3] dark:hover:border-[#444] transition-colors">
+    <div className="group border border-hair rounded-md bg-white overflow-hidden hover:border-ink transition-colors">
       {/* Thumbnail */}
       <div className="relative w-full" style={{ paddingTop }}>
         {entry.previewUrl ? (
@@ -1355,7 +1355,7 @@ function ResultCard({ entry, ratioW, ratioH, onDownload }: ResultCardProps) {
             className="absolute inset-0 w-full h-full object-cover"
           />
         ) : (
-          <div className="absolute inset-0 flex items-center justify-center bg-[#FAFAFA] dark:bg-[#252525]">
+          <div className="absolute inset-0 flex items-center justify-center bg-paper">
             <span className="text-xs text-[#DC2626]">Error</span>
           </div>
         )}
@@ -1364,7 +1364,7 @@ function ResultCard({ entry, ratioW, ratioH, onDownload }: ResultCardProps) {
       {/* Info */}
       <div className="p-2.5">
         <p
-          className="text-[11px] text-[#525252] dark:text-[#A3A3A3] font-medium truncate mb-1"
+          className="text-[11px] text-grey font-medium truncate mb-1"
           title={entry.file.name}
         >
           {entry.file.name.replace(/\.[^.]+$/, "")}
@@ -1374,12 +1374,12 @@ function ResultCard({ entry, ratioW, ratioH, onDownload }: ResultCardProps) {
           <p className="text-[10px] text-[#DC2626]">{entry.error}</p>
         ) : (
           <div className="flex items-center justify-between">
-            <span className="text-[10px] text-[#A3A3A3]">
+            <span className="text-[10px] text-grey/70">
               {entry.resultW} × {entry.resultH}
             </span>
             <button
               onClick={onDownload}
-              className="flex items-center gap-1 text-[10px] text-[#525252] hover:text-[#171717] transition-colors"
+              className="flex items-center gap-1 text-[10px] text-grey hover:text-ink transition-colors"
               aria-label={`Download ${entry.file.name}`}
             >
               <Download className="h-3 w-3" strokeWidth={1.5} />

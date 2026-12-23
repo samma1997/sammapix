@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 /**
  * Document Extractor hero demo — mock panel showing a stylized receipt on the
  * left "scanning" into structured JSON fields on the right.
- * Pure CSS animations, no new deps. Brand color: #6366F1.
+ * Pure CSS animations, no new deps. Brand color: #0A0A0A.
  */
 
 type Phase = "scanning" | "revealing" | "done";
@@ -60,18 +60,18 @@ export default function ExtractDocumentHeroDemo() {
   return (
     <div className="relative">
       <div
-        className="relative rounded-md overflow-hidden shadow-sm border border-[#E5E5E5] dark:border-[#2A2A2A] bg-white dark:bg-[#171717]"
+        className="relative rounded-md overflow-hidden shadow-sm border border-hair bg-white"
         style={{ aspectRatio: "4/3" }}
       >
         {/* Mock toolbar */}
-        <div className="flex items-center gap-2 px-2 py-1.5 border-b border-[#E5E5E5] dark:border-[#2A2A2A] bg-[#F5F5F5] dark:bg-[#1E1E1E]">
+        <div className="flex items-center gap-2 px-2 py-1.5 border-b border-hair bg-paper">
           <div className="flex gap-1.5">
             <span className="w-2 h-2 rounded-full bg-[#FF5F57]" />
             <span className="w-2 h-2 rounded-full bg-[#FEBC2E]" />
             <span className="w-2 h-2 rounded-full bg-[#28C840]" />
           </div>
-          <span className="text-[10px] font-medium text-[#737373] ml-1">receipt.pdf</span>
-          <div className="ml-auto inline-flex items-center gap-1 text-[9px] font-semibold px-1.5 py-0.5 rounded text-[#4338CA] bg-[#6366F1]/10">
+          <span className="text-[10px] font-medium text-grey ml-1">receipt.pdf</span>
+          <div className="ml-auto inline-flex items-center gap-1 text-[9px] font-semibold px-1.5 py-0.5 rounded text-ink bg-lime/50">
             <Sparkles className="h-2.5 w-2.5" strokeWidth={2} />
             Gemini AI
           </div>
@@ -80,29 +80,29 @@ export default function ExtractDocumentHeroDemo() {
         {/* Body: receipt left, fields right */}
         <div className="grid grid-cols-[44%_56%] h-[calc(100%-28px)]">
           {/* Receipt mock */}
-          <div className="relative bg-[#FAFAFA] dark:bg-[#1A1A1A] border-r border-[#E5E5E5] dark:border-[#2A2A2A] flex flex-col items-center justify-center px-2 py-3 gap-1">
+          <div className="relative bg-paper border-r border-hair flex flex-col items-center justify-center px-2 py-3 gap-1">
             {/* Receipt paper */}
-            <div className="w-full max-w-[90px] bg-white dark:bg-[#252525] border border-[#E5E5E5] dark:border-[#333] rounded-sm px-2 py-2 shadow-sm space-y-1">
-              <div className="text-[7px] font-bold text-center text-[#171717] dark:text-[#E5E5E5] leading-tight">
+            <div className="w-full max-w-[90px] bg-white border border-hair rounded-sm px-2 py-2 shadow-sm space-y-1">
+              <div className="text-[7px] font-bold text-center text-ink leading-tight">
                 THE CORNER CAFE
               </div>
-              <div className="border-t border-dashed border-[#D4D4D4] dark:border-[#3A3A3A] my-0.5" />
+              <div className="border-t border-dashed border-[#D4D4D4] my-0.5" />
               {RECEIPT_LINES.map((line) => (
                 <div key={line.label} className="flex justify-between">
-                  <span className="text-[6px] text-[#737373]">{line.label}</span>
-                  <span className="text-[6px] text-[#171717] dark:text-[#E5E5E5] font-mono">{line.amount}</span>
+                  <span className="text-[6px] text-grey">{line.label}</span>
+                  <span className="text-[6px] text-ink font-mono">{line.amount}</span>
                 </div>
               ))}
-              <div className="border-t border-[#D4D4D4] dark:border-[#3A3A3A] my-0.5" />
+              <div className="border-t border-[#D4D4D4] my-0.5" />
               <div className="flex justify-between">
-                <span className="text-[6.5px] font-bold text-[#171717] dark:text-[#E5E5E5]">TOTAL</span>
-                <span className="text-[6.5px] font-bold text-[#6366F1] font-mono">$26.17</span>
+                <span className="text-[6.5px] font-bold text-ink">TOTAL</span>
+                <span className="text-[6.5px] font-bold text-ink font-mono">$26.17</span>
               </div>
             </div>
 
             {/* Scanning overlay */}
             {phase === "scanning" && (
-              <div className="absolute inset-0 bg-[#6366F1]/25 backdrop-blur-[1.5px] flex flex-col items-center justify-center gap-1.5">
+              <div className="absolute inset-0 bg-lime/50 backdrop-blur-[1.5px] flex flex-col items-center justify-center gap-1.5">
                 <div
                   className="absolute inset-x-0 h-0.5 bg-gradient-to-r from-transparent via-white to-transparent"
                   style={{ animation: "extdoc-scan 0.9s ease-in-out infinite" }}
@@ -116,7 +116,7 @@ export default function ExtractDocumentHeroDemo() {
           {/* Extracted fields */}
           <div className="px-2.5 py-2 flex flex-col">
             <div className="flex items-center justify-between mb-2">
-              <label className="text-[9px] font-semibold text-[#737373] uppercase tracking-wide">
+              <label className="text-[9px] font-semibold text-grey uppercase tracking-wide">
                 Extracted data
               </label>
               <span
@@ -124,7 +124,7 @@ export default function ExtractDocumentHeroDemo() {
                   "inline-flex items-center gap-0.5 text-[8px] font-bold px-1.5 py-0.5 rounded transition-all duration-300",
                   phase === "done"
                     ? "text-[#16A34A] bg-[#22C55E]/12 ring-1 ring-[#22C55E]/30"
-                    : "text-[#A3A3A3] bg-[#F5F5F5] dark:bg-[#1E1E1E]"
+                    : "text-grey/70 bg-paper"
                 )}
               >
                 <CheckCircle2 className="h-2.5 w-2.5" strokeWidth={2.5} />
@@ -145,21 +145,21 @@ export default function ExtractDocumentHeroDemo() {
                     }}
                   >
                     <div className="flex items-center justify-between gap-1">
-                      <span className="text-[8px] font-semibold text-[#A3A3A3] uppercase tracking-wide shrink-0">
+                      <span className="text-[8px] font-semibold text-grey/70 uppercase tracking-wide shrink-0">
                         {field.key}
                       </span>
                       <span
                         className={cn(
                           "text-[9px] font-mono truncate",
                           field.key === "Total"
-                            ? "text-[#6366F1] font-bold"
-                            : "text-[#171717] dark:text-[#E5E5E5]"
+                            ? "text-ink font-bold"
+                            : "text-ink"
                         )}
                       >
                         {visible ? field.value : "—"}
                       </span>
                     </div>
-                    <div className="h-px bg-[#F5F5F5] dark:bg-[#252525] mt-0.5" />
+                    <div className="h-px bg-paper mt-0.5" />
                   </div>
                 );
               })}
@@ -167,9 +167,9 @@ export default function ExtractDocumentHeroDemo() {
 
             {/* Mini progress bar */}
             {phase !== "scanning" && (
-              <div className="mt-2 h-0.5 bg-[#F5F5F5] dark:bg-[#1E1E1E] rounded overflow-hidden">
+              <div className="mt-2 h-0.5 bg-paper rounded overflow-hidden">
                 <div
-                  className="h-full bg-gradient-to-r from-[#6366F1] to-[#8B5CF6] transition-all duration-300"
+                  className="h-full bg-gradient-to-r from-[#0A0A0A] to-[#0A0A0A] transition-all duration-300"
                   style={{ width: `${(revealedCount / REVEAL_FIELDS.length) * 100}%` }}
                 />
               </div>

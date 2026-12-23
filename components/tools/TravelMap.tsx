@@ -119,13 +119,13 @@ async function reverseGeocode(
 
 // Country colors- one per country (deterministic hash)
 const COUNTRY_COLORS = [
-  "#6366F1",
+  "#0A0A0A",
   "#EC4899",
   "#F59E0B",
   "#10B981",
   "#3B82F6",
   "#EF4444",
-  "#8B5CF6",
+  "#0A0A0A",
   "#14B8A6",
   "#F97316",
   "#06B6D4",
@@ -704,21 +704,21 @@ export default function TravelMapClient() {
 
       {/* ── Shared view banner ── */}
       {isSharedView && uiState === "map" && (
-        <div className="mb-4 flex items-center justify-between gap-3 px-4 py-3 bg-[#FAFAFA] dark:bg-[#1E1E1E] border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md">
-          <p className="text-sm text-[#525252] dark:text-[#A3A3A3]">
+        <div className="mb-4 flex items-center justify-between gap-3 px-4 py-3 bg-paper border border-hair rounded-md">
+          <p className="text-sm text-grey">
             <span className="mr-1">📍</span>
             Viewing a shared TravelMap &mdash;{" "}
-            <span className="font-medium text-[#171717] dark:text-[#E5E5E5]">
+            <span className="font-medium text-ink">
               {uniqueCountries.length} {uniqueCountries.length === 1 ? "country" : "countries"}
             </span>
             ,{" "}
-            <span className="font-medium text-[#171717] dark:text-[#E5E5E5]">
+            <span className="font-medium text-ink">
               {points.length} {points.length === 1 ? "photo" : "photos"}
             </span>
           </p>
           <button
             onClick={handleReset}
-            className="shrink-0 text-xs font-medium text-[#6366F1] hover:underline"
+            className="shrink-0 text-xs font-medium text-ink hover:underline"
           >
             Create yours →
           </button>
@@ -734,8 +734,8 @@ export default function TravelMapClient() {
           className={[
             "border-2 border-dashed rounded-lg p-12 text-center cursor-pointer transition-colors",
             isDragOver
-              ? "border-[#6366F1] bg-[#6366F1]/5"
-              : "border-[#D4D4D4] dark:border-[#444] bg-[#FAFAFA] dark:bg-[#1E1E1E] hover:border-[#A3A3A3] hover:bg-[#F5F5F5] dark:hover:bg-[#252525]",
+              ? "border-ink bg-lime/50"
+              : "border-[#D4D4D4] bg-paper hover:border-ink hover:bg-paper",
           ].join(" ")}
           onClick={() => fileInputRef.current?.click()}
           onKeyDown={(e) => {
@@ -760,29 +760,29 @@ export default function TravelMapClient() {
             onChange={handleFileInput}
           />
           <div className="flex flex-col items-center gap-4">
-            <div className="h-12 w-12 rounded-lg border border-[#E5E5E5] dark:border-[#333] bg-white dark:bg-[#252525] flex items-center justify-center">
-              <MapPin className="h-6 w-6 text-[#737373]" strokeWidth={1.5} />
+            <div className="h-12 w-12 rounded-lg border border-hair bg-white flex items-center justify-center">
+              <MapPin className="h-6 w-6 text-grey" strokeWidth={1.5} />
             </div>
             <div>
-              <p className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5] mb-1">
+              <p className="text-sm font-medium text-ink mb-1">
                 Drop your travel photos
               </p>
-              <p className="text-xs text-[#737373]">
+              <p className="text-xs text-grey">
                 GPS coordinates are read and plotted on your map
               </p>
             </div>
-            <p className="text-xs text-[#A3A3A3] max-w-xs leading-relaxed">
+            <p className="text-xs text-grey/70 max-w-xs leading-relaxed">
               All processing happens in your browser- photos never leave your device
             </p>
             {isPro ? (
-              <span className="text-[11px] text-[#A3A3A3]">
-                <span className="inline-flex items-center gap-0.5 text-[10px] font-semibold bg-[#171717] dark:bg-white text-white dark:text-[#171717] px-1.5 py-0.5 rounded mr-1">PRO</span>
+              <span className="text-[11px] text-grey/70">
+                <span className="inline-flex items-center gap-0.5 text-[10px] font-semibold bg-ink text-white px-1.5 py-0.5 rounded mr-1">PRO</span>
                 Up to {MAX_FILES_PRO} photos
               </span>
             ) : (
               <p className="text-[11px] text-[#C4C4C4]">
                 Free: up to {MAX_FILES_FREE} photos &middot;{" "}
-                <Link href="/dashboard/upgrade" className="underline hover:text-[#737373]">
+                <Link href="/dashboard/upgrade" className="underline hover:text-grey">
                   Pro: {MAX_FILES_PRO}
                 </Link>
               </p>
@@ -793,20 +793,20 @@ export default function TravelMapClient() {
 
       {/* ── Processing: animated loading experience ── */}
       {uiState === "processing" && (
-        <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg p-10 bg-white dark:bg-[#191919] flex flex-col items-center gap-5">
+        <div className="border border-hair rounded-lg p-10 bg-white flex flex-col items-center gap-5">
           {/* Animated map icon */}
           <div className="relative">
-            <div className="h-16 w-16 rounded-full border-2 border-[#E5E5E5] dark:border-[#333] flex items-center justify-center">
-              <Navigation className="h-7 w-7 text-[#6366F1] animate-pulse" strokeWidth={1.5} />
+            <div className="h-16 w-16 rounded-full border-2 border-hair flex items-center justify-center">
+              <Navigation className="h-7 w-7 text-ink animate-pulse" strokeWidth={1.5} />
             </div>
-            <div className="absolute -top-1 -right-1 h-5 w-5 rounded-full bg-[#6366F1] flex items-center justify-center">
+            <div className="absolute -top-1 -right-1 h-5 w-5 rounded-full bg-ink flex items-center justify-center">
               <div className="h-2.5 w-2.5 rounded-full border-2 border-white border-t-transparent animate-spin" />
             </div>
           </div>
 
           {/* Message */}
           <div className="text-center">
-            <p className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5] mb-1">
+            <p className="text-sm font-medium text-ink mb-1">
               {progressPercent < 30
                 ? "Reading GPS coordinates from your photos..."
                 : progressPercent < 70
@@ -815,16 +815,16 @@ export default function TravelMapClient() {
                 ? "Almost there- preparing your map..."
                 : "Your map is ready!"}
             </p>
-            <p className="text-xs text-[#A3A3A3]">
+            <p className="text-xs text-grey/70">
               This usually takes just a few seconds
             </p>
           </div>
 
           {/* Progress bar */}
           <div className="w-full max-w-xs">
-            <div className="w-full h-1.5 bg-[#F5F5F5] dark:bg-[#333] rounded-full overflow-hidden">
+            <div className="w-full h-1.5 bg-paper rounded-full overflow-hidden">
               <div
-                className="h-full bg-[#6366F1] rounded-full transition-all duration-500 ease-out"
+                className="h-full bg-ink rounded-full transition-all duration-500 ease-out"
                 style={{ width: `${progressPercent}%` }}
               />
             </div>
@@ -837,13 +837,13 @@ export default function TravelMapClient() {
         <div className="space-y-4">
 
           {/* Header row */}
-          <div className="flex items-center justify-between py-3 border-b border-[#E5E5E5] dark:border-[#2A2A2A]">
-            <p className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5]">
+          <div className="flex items-center justify-between py-3 border-b border-hair">
+            <p className="text-sm font-medium text-ink">
               {points.length} photo{points.length !== 1 ? "s" : ""} plotted
             </p>
             <button
               onClick={handleReset}
-              className="inline-flex items-center gap-1.5 text-xs text-[#737373] hover:text-[#171717] transition-colors"
+              className="inline-flex items-center gap-1.5 text-xs text-grey hover:text-ink transition-colors"
             >
               <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.5} />
               Start over
@@ -852,19 +852,19 @@ export default function TravelMapClient() {
 
           {/* Geocoding in-progress banner */}
           {geocodingState === "running" && (
-            <div className="flex items-center gap-3 px-4 py-3 border border-[#E5E5E5] dark:border-[#2A2A2A] bg-[#FAFAFA] dark:bg-[#1E1E1E] rounded-md">
-              <div className="h-3 w-3 rounded-full border-2 border-[#6366F1] border-t-transparent animate-spin shrink-0" />
+            <div className="flex items-center gap-3 px-4 py-3 border border-hair bg-paper rounded-md">
+              <div className="h-3 w-3 rounded-full border-2 border-ink border-t-transparent animate-spin shrink-0" />
               <div className="flex-1 min-w-0">
-                <p className="text-xs font-medium text-[#525252] dark:text-[#A3A3A3]">
+                <p className="text-xs font-medium text-grey">
                   Fetching location names... {geocodingProgress.current}/{geocodingProgress.total}
                 </p>
-                <p className="text-xs text-[#A3A3A3]">
+                <p className="text-xs text-grey/70">
                   1 request/sec (Nominatim limit)- map is already usable
                 </p>
               </div>
-              <div className="shrink-0 w-24 h-1.5 bg-[#E5E5E5] dark:bg-[#333] rounded-full overflow-hidden">
+              <div className="shrink-0 w-24 h-1.5 bg-[#E5E5E5] rounded-full overflow-hidden">
                 <div
-                  className="h-full bg-[#6366F1] rounded-full transition-all duration-500"
+                  className="h-full bg-ink rounded-full transition-all duration-500"
                   style={{
                     width: geocodingProgress.total > 0
                       ? `${Math.round((geocodingProgress.current / geocodingProgress.total) * 100)}%`
@@ -877,19 +877,19 @@ export default function TravelMapClient() {
 
           {/* Error notices */}
           {errors.length > 0 && (
-            <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md p-4 bg-[#FAFAFA] dark:bg-[#1E1E1E]">
+            <div className="border border-hair rounded-md p-4 bg-paper">
               <div className="flex items-center gap-2 mb-2">
                 <AlertCircle
                   className="h-4 w-4 text-[#D97706] shrink-0"
                   strokeWidth={1.5}
                 />
-                <span className="text-xs font-medium text-[#525252] dark:text-[#A3A3A3]">
+                <span className="text-xs font-medium text-grey">
                   {errors.length} notice{errors.length !== 1 ? "s" : ""}
                 </span>
               </div>
               <ul className="space-y-1">
                 {errors.map((err, i) => (
-                  <li key={i} className="text-xs text-[#737373]">
+                  <li key={i} className="text-xs text-grey">
                     {err}
                   </li>
                 ))}
@@ -899,42 +899,42 @@ export default function TravelMapClient() {
 
           {/* Stats bar- above the map */}
           <div className="grid grid-cols-3 gap-3">
-            <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md p-3 bg-white dark:bg-[#1E1E1E] flex items-center gap-3">
-              <Globe className="h-4 w-4 text-[#737373] shrink-0" strokeWidth={1.5} />
+            <div className="border border-hair rounded-md p-3 bg-white flex items-center gap-3">
+              <Globe className="h-4 w-4 text-grey shrink-0" strokeWidth={1.5} />
               <div>
-                <p className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] leading-none">
+                <p className="text-lg font-semibold text-ink leading-none">
                   {uniqueCountries.length}
                 </p>
-                <p className="text-xs text-[#737373] mt-0.5">
+                <p className="text-xs text-grey mt-0.5">
                   {uniqueCountries.length === 1 ? "country" : "countries"}
                 </p>
               </div>
             </div>
-            <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md p-3 bg-white dark:bg-[#1E1E1E] flex items-center gap-3">
-              <Camera className="h-4 w-4 text-[#737373] shrink-0" strokeWidth={1.5} />
+            <div className="border border-hair rounded-md p-3 bg-white flex items-center gap-3">
+              <Camera className="h-4 w-4 text-grey shrink-0" strokeWidth={1.5} />
               <div>
-                <p className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] leading-none">
+                <p className="text-lg font-semibold text-ink leading-none">
                   {points.length}
                 </p>
-                <p className="text-xs text-[#737373] mt-0.5">
+                <p className="text-xs text-grey mt-0.5">
                   {points.length === 1 ? "photo" : "photos"}
                 </p>
               </div>
             </div>
-            <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md p-3 bg-white dark:bg-[#1E1E1E] flex items-center gap-3">
-              <Navigation className="h-4 w-4 text-[#737373] shrink-0" strokeWidth={1.5} />
+            <div className="border border-hair rounded-md p-3 bg-white flex items-center gap-3">
+              <Navigation className="h-4 w-4 text-grey shrink-0" strokeWidth={1.5} />
               <div>
-                <p className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] leading-none">
+                <p className="text-lg font-semibold text-ink leading-none">
                   {distanceKm.toLocaleString()}
                 </p>
-                <p className="text-xs text-[#737373] mt-0.5">km traveled</p>
+                <p className="text-xs text-grey mt-0.5">km traveled</p>
               </div>
             </div>
           </div>
 
           {/* Map container- isolation:isolate traps all Leaflet z-indexes so the map never overlaps the navbar */}
           <div
-            className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg overflow-hidden"
+            className="border border-hair rounded-lg overflow-hidden"
             style={{ isolation: "isolate" }}
           >
             <div
@@ -947,11 +947,11 @@ export default function TravelMapClient() {
           {/* Photo strip- always shown for local uploads */}
           {!isSharedView && (
             <div>
-              <p className="text-xs font-semibold text-[#525252] uppercase tracking-wide mb-2">
+              <p className="text-xs font-semibold text-grey uppercase tracking-wide mb-2">
                 Photo timeline
               </p>
               <div
-                className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg bg-white dark:bg-[#1E1E1E] p-2"
+                className="border border-hair rounded-lg bg-white p-2"
                 style={{ overflowX: "auto" }}
               >
                 <div style={{ display: "flex", gap: "8px", padding: "4px" }}>
@@ -960,7 +960,7 @@ export default function TravelMapClient() {
                       key={i}
                       onClick={() => handlePanToPoint(i)}
                       title={`${p.name}- ${p.displayName || p.country || "Unknown"}`}
-                      className="shrink-0 flex flex-col items-center gap-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#6366F1] rounded"
+                      className="shrink-0 flex flex-col items-center gap-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-ink rounded"
                       style={{ width: "72px" }}
                     >
                       {p.thumbnailUrl ? (
@@ -988,7 +988,7 @@ export default function TravelMapClient() {
                             overflow: "hidden",
                             position: "relative",
                           }}
-                          className="bg-[#F0F0F0] dark:bg-[#2A2A2A]"
+                          className="bg-[#F0F0F0]"
                         >
                           {/* Shimmer animation */}
                           <div
@@ -999,7 +999,7 @@ export default function TravelMapClient() {
                               backgroundSize: "200% 100%",
                             }}
                           />
-                          <Camera className="h-5 w-5 text-[#A3A3A3]" strokeWidth={1.5} />
+                          <Camera className="h-5 w-5 text-grey/70" strokeWidth={1.5} />
                         </div>
                       )}
                       {p.country && (
@@ -1048,20 +1048,20 @@ export default function TravelMapClient() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {/* Country list */}
             {countryList.length > 0 && (
-              <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md bg-white dark:bg-[#1E1E1E] overflow-hidden">
-                <div className="px-4 py-3 border-b border-[#E5E5E5] dark:border-[#2A2A2A]">
-                  <p className="text-xs font-semibold text-[#525252] dark:text-[#A3A3A3] uppercase tracking-wide">
+              <div className="border border-hair rounded-md bg-white overflow-hidden">
+                <div className="px-4 py-3 border-b border-hair">
+                  <p className="text-xs font-semibold text-grey uppercase tracking-wide">
                     Countries visited
                   </p>
                 </div>
-                <ul className="divide-y divide-[#F5F5F5] dark:divide-[#2A2A2A]">
+                <ul className="divide-y divide-hair">
                   {countryList.map(([country, count]) => (
                     <li
                       key={country}
                       className="flex items-center justify-between px-4 py-2.5"
                     >
-                      <span className="text-sm text-[#171717] dark:text-[#E5E5E5]">{country}</span>
-                      <span className="text-xs text-[#A3A3A3]">
+                      <span className="text-sm text-ink">{country}</span>
+                      <span className="text-xs text-grey/70">
                         {count} photo{count !== 1 ? "s" : ""}
                       </span>
                     </li>
@@ -1076,7 +1076,7 @@ export default function TravelMapClient() {
               {!isSharedView && (
                 <button
                   onClick={handleShareMap}
-                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-[#6366F1] text-white text-sm font-medium rounded-md hover:bg-[#4F46E5] transition-colors"
+                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink/85 transition-colors"
                 >
                   {linkCopied ? (
                     <>
@@ -1093,13 +1093,13 @@ export default function TravelMapClient() {
               )}
 
               {!isSharedView && (
-                <p className="text-xs text-[#A3A3A3] text-center leading-relaxed px-2">
+                <p className="text-xs text-grey/70 text-center leading-relaxed px-2">
                   Use your browser&rsquo;s screenshot tool to save the map as an image
                 </p>
               )}
 
               {isSharedView && (
-                <p className="text-xs text-[#A3A3A3] text-center leading-relaxed px-2">
+                <p className="text-xs text-grey/70 text-center leading-relaxed px-2">
                   This is a read-only shared map. Upload your own photos to create yours.
                 </p>
               )}

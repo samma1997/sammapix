@@ -303,13 +303,13 @@ export default function JxlConverterClient() {
           className={[
             "px-4 py-2 text-sm font-medium rounded-md border transition-colors",
             direction === "from-jxl"
-              ? "border-[#171717] dark:border-white bg-[#171717] dark:bg-white text-white dark:text-[#171717]"
-              : "border-[#E5E5E5] dark:border-[#333] bg-white dark:bg-[#252525] text-[#525252] dark:text-[#A3A3A3] hover:border-[#A3A3A3]",
+              ? "border-ink bg-ink text-white"
+              : "border-hair bg-white text-grey hover:border-ink",
           ].join(" ")}
         >
           JXL → Image
         </button>
-        <ArrowRight className="h-4 w-4 text-[#A3A3A3] rotate-90 sm:rotate-0" strokeWidth={1.5} />
+        <ArrowRight className="h-4 w-4 text-grey/70 rotate-90 sm:rotate-0" strokeWidth={1.5} />
         <button
           onClick={() => {
             setDirection("to-jxl");
@@ -318,8 +318,8 @@ export default function JxlConverterClient() {
           className={[
             "px-4 py-2 text-sm font-medium rounded-md border transition-colors",
             direction === "to-jxl"
-              ? "border-[#171717] dark:border-white bg-[#171717] dark:bg-white text-white dark:text-[#171717]"
-              : "border-[#E5E5E5] dark:border-[#333] bg-white dark:bg-[#252525] text-[#525252] dark:text-[#A3A3A3] hover:border-[#A3A3A3]",
+              ? "border-ink bg-ink text-white"
+              : "border-hair bg-white text-grey hover:border-ink",
           ].join(" ")}
         >
           Image → JXL
@@ -336,8 +336,8 @@ export default function JxlConverterClient() {
             className={[
               "border-2 border-dashed rounded-lg p-8 sm:p-12 text-center cursor-pointer transition-colors",
               isDragOver
-                ? "border-[#6366F1] bg-[#6366F1]/5"
-                : "border-[#D4D4D4] dark:border-[#444] bg-[#FAFAFA] dark:bg-[#1E1E1E] hover:border-[#A3A3A3] hover:bg-[#F5F5F5] dark:hover:bg-[#252525]",
+                ? "border-ink bg-lime/50"
+                : "border-[#D4D4D4] bg-paper hover:border-ink hover:bg-paper",
             ].join(" ")}
             onClick={() => fileInputRef.current?.click()}
             onKeyDown={(e) => {
@@ -362,28 +362,28 @@ export default function JxlConverterClient() {
               onChange={handleFileInput}
             />
             <div className="flex flex-col items-center gap-3">
-              <div className="h-12 w-12 rounded-lg border border-[#E5E5E5] dark:border-[#333] bg-white dark:bg-[#252525] flex items-center justify-center">
+              <div className="h-12 w-12 rounded-lg border border-hair bg-white flex items-center justify-center">
                 <FileImage
                   className={[
                     "h-6 w-6 transition-colors",
-                    isDragOver ? "text-[#6366F1]" : "text-[#737373]",
+                    isDragOver ? "text-ink" : "text-grey",
                   ].join(" ")}
                   strokeWidth={1.5}
                 />
               </div>
               <div>
-                <p className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5] mb-1">
+                <p className="text-sm font-medium text-ink mb-1">
                   {direction === "from-jxl"
                     ? "Drop .jxl files or click to browse"
                     : "Drop JPG/PNG/WebP files to convert to JXL"}
                 </p>
-                <p className="text-xs text-[#737373]">
+                <p className="text-xs text-grey">
                   {direction === "from-jxl"
                     ? "Convert JPEG XL to JPG, PNG, or WebP"
                     : "Convert standard images to the next-gen JPEG XL format"}
                 </p>
               </div>
-              <p className="text-xs text-[#A3A3A3]">
+              <p className="text-xs text-grey/70">
                 100% in your browser &mdash; files never leave your device
               </p>
             </div>
@@ -391,9 +391,9 @@ export default function JxlConverterClient() {
 
           {/* Pro banner */}
           {showProBanner && (
-            <div className="mt-4 flex items-start gap-2 px-4 py-3 border border-[#FDE68A] bg-[#FFFBEB] dark:bg-[#1C1700] dark:border-[#854D0E] rounded-md">
+            <div className="mt-4 flex items-start gap-2 px-4 py-3 border border-[#FDE68A] bg-[#FFFBEB] rounded-md">
               <AlertCircle className="h-4 w-4 text-[#D97706] shrink-0 mt-0.5" strokeWidth={1.5} />
-              <p className="text-xs text-[#B45309] dark:text-[#D97706]">
+              <p className="text-xs text-[#B45309]">
                 Free plan: {MAX_FILES_FREE} files max.{" "}
                 <Link href="/dashboard/upgrade" className="underline font-medium">
                   Upgrade to Pro
@@ -410,9 +410,9 @@ export default function JxlConverterClient() {
         <div className="mt-6 space-y-4">
           {/* Output format (only for from-jxl) */}
           {direction === "from-jxl" && (
-            <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg p-5 bg-white dark:bg-[#1E1E1E] space-y-4">
+            <div className="border border-hair rounded-lg p-5 bg-white space-y-4">
               <div>
-                <p className="text-xs font-medium text-[#525252] dark:text-[#A3A3A3] mb-2">
+                <p className="text-xs font-medium text-grey mb-2">
                   Output format
                 </p>
                 <div className="flex gap-2">
@@ -423,8 +423,8 @@ export default function JxlConverterClient() {
                       className={[
                         "px-4 py-2 text-sm font-medium rounded-md border transition-colors",
                         outputFormat === fmt
-                          ? "border-[#171717] dark:border-white bg-[#171717] dark:bg-white text-white dark:text-[#171717]"
-                          : "border-[#E5E5E5] dark:border-[#333] bg-white dark:bg-[#252525] text-[#525252] dark:text-[#A3A3A3] hover:border-[#A3A3A3]",
+                          ? "border-ink bg-ink text-white"
+                          : "border-hair bg-white text-grey hover:border-ink",
                       ].join(" ")}
                     >
                       {fmt}
@@ -437,10 +437,10 @@ export default function JxlConverterClient() {
               {outputFormat !== "PNG" && (
                 <div className="space-y-2">
                   <div className="flex justify-between items-center">
-                    <label className="text-xs font-medium text-[#525252] dark:text-[#A3A3A3]">
+                    <label className="text-xs font-medium text-grey">
                       Quality
                     </label>
-                    <span className="text-xs font-semibold text-[#171717] dark:text-[#E5E5E5] tabular-nums">
+                    <span className="text-xs font-semibold text-ink tabular-nums">
                       {quality}%
                     </span>
                   </div>
@@ -450,7 +450,7 @@ export default function JxlConverterClient() {
                     max={100}
                     value={quality}
                     onChange={(e) => setQuality(Number(e.target.value))}
-                    className="w-full h-1.5 rounded-full appearance-none cursor-pointer bg-[#E5E5E5] dark:bg-[#333]
+                    className="w-full h-1.5 rounded-full appearance-none cursor-pointer bg-[#E5E5E5]
                                [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-4 [&::-webkit-slider-thumb]:h-4
                                [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-white
                                [&::-webkit-slider-thumb]:border [&::-webkit-slider-thumb]:border-[#D4D4D4] [&::-webkit-slider-thumb]:shadow-sm"
@@ -465,13 +465,13 @@ export default function JxlConverterClient() {
 
           {/* Quality for to-jxl */}
           {direction === "to-jxl" && (
-            <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg p-5 bg-white dark:bg-[#1E1E1E]">
+            <div className="border border-hair rounded-lg p-5 bg-white">
               <div className="space-y-2">
                 <div className="flex justify-between items-center">
-                  <label className="text-xs font-medium text-[#525252] dark:text-[#A3A3A3]">
+                  <label className="text-xs font-medium text-grey">
                     JXL Quality
                   </label>
-                  <span className="text-xs font-semibold text-[#171717] dark:text-[#E5E5E5] tabular-nums">
+                  <span className="text-xs font-semibold text-ink tabular-nums">
                     {quality}
                   </span>
                 </div>
@@ -481,7 +481,7 @@ export default function JxlConverterClient() {
                   max={100}
                   value={quality}
                   onChange={(e) => setQuality(Number(e.target.value))}
-                  className="w-full h-1.5 rounded-full appearance-none cursor-pointer bg-[#E5E5E5] dark:bg-[#333]
+                  className="w-full h-1.5 rounded-full appearance-none cursor-pointer bg-[#E5E5E5]
                              [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-4 [&::-webkit-slider-thumb]:h-4
                              [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-white
                              [&::-webkit-slider-thumb]:border [&::-webkit-slider-thumb]:border-[#D4D4D4] [&::-webkit-slider-thumb]:shadow-sm"
@@ -489,7 +489,7 @@ export default function JxlConverterClient() {
                     background: `linear-gradient(to right, #171717 0%, #171717 ${quality}%, transparent ${quality}%)`,
                   }}
                 />
-                <div className="flex justify-between text-[10px] text-[#A3A3A3]">
+                <div className="flex justify-between text-[10px] text-grey/70">
                   <span>1 &mdash; Smallest file</span>
                   <span>100 &mdash; Lossless</span>
                 </div>
@@ -498,20 +498,20 @@ export default function JxlConverterClient() {
           )}
 
           {/* File list */}
-          <p className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5]">
+          <p className="text-sm font-medium text-ink">
             {items.length} file{items.length !== 1 ? "s" : ""} ready
           </p>
           <div className="space-y-1.5">
             {items.map((item) => (
               <div
                 key={item.id}
-                className="flex items-center gap-3 px-3 py-2 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md bg-white dark:bg-[#1E1E1E]"
+                className="flex items-center gap-3 px-3 py-2 border border-hair rounded-md bg-white"
               >
-                <FileImage className="h-4 w-4 text-[#737373] shrink-0" strokeWidth={1.5} />
-                <p className="flex-1 text-xs font-medium text-[#171717] dark:text-[#E5E5E5] truncate">
+                <FileImage className="h-4 w-4 text-grey shrink-0" strokeWidth={1.5} />
+                <p className="flex-1 text-xs font-medium text-ink truncate">
                   {item.file.name}
                 </p>
-                <span className="text-[11px] text-[#A3A3A3] shrink-0">
+                <span className="text-[11px] text-grey/70 shrink-0">
                   {formatBytes(item.originalSize)}
                 </span>
               </div>
@@ -521,7 +521,7 @@ export default function JxlConverterClient() {
           {/* Convert button */}
           <button
             onClick={handleConvert}
-            className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-semibold bg-[#171717] dark:bg-white text-white dark:text-[#171717] rounded-md hover:bg-[#262626] dark:hover:bg-[#E5E5E5] transition-colors shadow-sm"
+            className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-semibold bg-ink text-white rounded-md hover:bg-ink/85 transition-colors shadow-sm"
           >
             <FileImage className="h-4 w-4" strokeWidth={1.5} />
             Convert {items.length} file{items.length !== 1 ? "s" : ""}{" "}
@@ -532,17 +532,17 @@ export default function JxlConverterClient() {
 
       {/* Processing progress */}
       {uiState === "processing" && (
-        <div className="mt-6 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg p-8 bg-white dark:bg-[#191919]">
+        <div className="mt-6 border border-hair rounded-lg p-8 bg-white">
           <div className="mb-4">
             <div className="flex justify-between items-center mb-2">
-              <span className="text-xs font-medium text-[#525252] dark:text-[#A3A3A3]">
+              <span className="text-xs font-medium text-grey">
                 Converting
               </span>
-              <span className="text-xs text-[#A3A3A3] tabular-nums">{progress}%</span>
+              <span className="text-xs text-grey/70 tabular-nums">{progress}%</span>
             </div>
-            <div className="w-full h-1.5 bg-[#F5F5F5] dark:bg-[#333] rounded-full overflow-hidden">
+            <div className="w-full h-1.5 bg-paper rounded-full overflow-hidden">
               <div
-                className="h-full bg-[#171717] dark:bg-white rounded-full transition-all duration-300"
+                className="h-full bg-ink rounded-full transition-all duration-300"
                 style={{ width: `${progress}%` }}
               />
             </div>
@@ -554,7 +554,7 @@ export default function JxlConverterClient() {
       {uiState === "results" && (
         <div className="mt-6 space-y-4">
           {/* Summary */}
-          <div className="flex items-center justify-between py-3 border-b border-[#E5E5E5] dark:border-[#2A2A2A]">
+          <div className="flex items-center justify-between py-3 border-b border-hair">
             <div className="flex items-center gap-2">
               <span className="inline-flex items-center gap-1 text-[11px] font-medium bg-[#F0FDF4] text-[#16A34A] border border-[#BBF7D0] px-2 py-0.5 rounded">
                 <CheckCircle2 className="h-3 w-3" strokeWidth={2} />
@@ -568,7 +568,7 @@ export default function JxlConverterClient() {
             </div>
             <button
               onClick={handleReset}
-              className="inline-flex items-center gap-1.5 text-xs text-[#737373] hover:text-[#171717] dark:hover:text-[#E5E5E5] transition-colors"
+              className="inline-flex items-center gap-1.5 text-xs text-grey hover:text-ink transition-colors"
             >
               <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.5} />
               Start over
@@ -577,15 +577,15 @@ export default function JxlConverterClient() {
 
           {/* Size bloat warning */}
           {hugeBloat && (
-            <div className="flex items-start gap-3 px-4 py-3 border border-[#FDE68A] bg-[#FFFBEB] dark:bg-[#1C1700] dark:border-[#854D0E] rounded-md">
+            <div className="flex items-start gap-3 px-4 py-3 border border-[#FDE68A] bg-[#FFFBEB] rounded-md">
               <AlertCircle className="h-4 w-4 text-[#D97706] shrink-0 mt-0.5" strokeWidth={1.5} />
               <div className="flex-1 text-xs">
-                <p className="font-medium text-[#92400E] dark:text-[#FCD34D] mb-0.5">
+                <p className="font-medium text-[#92400E] mb-0.5">
                   {direction === "to-jxl"
                     ? "Your JXL output is larger than the source"
                     : "PNG output is much larger than the JXL source"}
                 </p>
-                <p className="text-[#B45309] dark:text-[#D97706]">
+                <p className="text-[#B45309]">
                   {direction === "to-jxl" ? (
                     <>
                       JXL shines on photos &mdash; if your source is already a compressed
@@ -618,21 +618,21 @@ export default function JxlConverterClient() {
             {items.map((item) => (
               <div
                 key={item.id}
-                className="flex items-center gap-3 px-3 py-2.5 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md bg-white dark:bg-[#1E1E1E]"
+                className="flex items-center gap-3 px-3 py-2.5 border border-hair rounded-md bg-white"
               >
                 {item.status === "done" ? (
                   <CheckCircle2 className="h-4 w-4 text-[#16A34A] shrink-0" strokeWidth={1.5} />
                 ) : item.status === "error" ? (
                   <XCircle className="h-4 w-4 text-[#DC2626] shrink-0" strokeWidth={1.5} />
                 ) : (
-                  <Loader2 className="h-4 w-4 text-[#6366F1] animate-spin shrink-0" strokeWidth={1.5} />
+                  <Loader2 className="h-4 w-4 text-ink animate-spin shrink-0" strokeWidth={1.5} />
                 )}
                 <div className="flex-1 min-w-0">
-                  <p className="text-xs font-medium text-[#171717] dark:text-[#E5E5E5] truncate">
+                  <p className="text-xs font-medium text-ink truncate">
                     {item.file.name}
                   </p>
                   {item.status === "done" && (
-                    <p className="text-[11px] text-[#A3A3A3]">
+                    <p className="text-[11px] text-grey/70">
                       {formatBytes(item.originalSize)} → {formatBytes(item.resultSize)}
                       {item.resultSize < item.originalSize && (
                         <span className="text-[#16A34A] ml-1">
@@ -648,7 +648,7 @@ export default function JxlConverterClient() {
                 {item.status === "done" && (
                   <button
                     onClick={() => handleDownloadSingle(item)}
-                    className="inline-flex items-center gap-1 px-2.5 py-1.5 text-[11px] font-medium border border-[#E5E5E5] dark:border-[#333] rounded-md text-[#525252] dark:text-[#A3A3A3] hover:border-[#A3A3A3] bg-white dark:bg-[#252525] transition-colors shrink-0"
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 text-[11px] font-medium border border-hair rounded-md text-grey hover:border-ink bg-white transition-colors shrink-0"
                   >
                     <Download className="h-3 w-3" strokeWidth={1.5} />
                     Save
@@ -663,7 +663,7 @@ export default function JxlConverterClient() {
             <div className="flex flex-col sm:flex-row gap-2">
               <button
                 onClick={handleDownloadAll}
-                className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-medium bg-[#171717] dark:bg-white text-white dark:text-[#171717] rounded-md hover:bg-[#262626] dark:hover:bg-[#E5E5E5] transition-colors"
+                className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-medium bg-ink text-white rounded-md hover:bg-ink/85 transition-colors"
               >
                 <Download className="h-4 w-4" strokeWidth={1.5} />
                 Download all as ZIP ({doneCount})

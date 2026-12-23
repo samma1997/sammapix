@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils";
  * typing animation carattere-per-carattere del testo generato.
  * Cycle through 3 esempi con chips sotto.
  *
- * Brand: #6366F1 (indigo)
+ * Brand: #0A0A0A (indigo)
  */
 
 type Example = {
@@ -102,20 +102,20 @@ export default function AltTextHeroDemo() {
   return (
     <div className="relative">
       <div
-        className="relative rounded-md overflow-hidden shadow-sm border border-[#E5E5E5] dark:border-[#2A2A2A] bg-white dark:bg-[#171717]"
+        className="relative rounded-md overflow-hidden shadow-sm border border-hair bg-white"
         style={{ aspectRatio: "4/3" }}
       >
         {/* Mock toolbar */}
-        <div className="flex items-center gap-2 px-2 py-1.5 border-b border-[#E5E5E5] dark:border-[#2A2A2A] bg-[#F5F5F5] dark:bg-[#1E1E1E]">
+        <div className="flex items-center gap-2 px-2 py-1.5 border-b border-hair bg-paper">
           <div className="flex gap-1.5">
             <span className="w-2 h-2 rounded-full bg-[#FF5F57]" />
             <span className="w-2 h-2 rounded-full bg-[#FEBC2E]" />
             <span className="w-2 h-2 rounded-full bg-[#28C840]" />
           </div>
-          <span className="text-[10px] font-medium text-[#737373] ml-1">
+          <span className="text-[10px] font-medium text-grey ml-1">
             {current.label.toLowerCase().replace(/\s+/g, "-")}.jpg
           </span>
-          <div className="ml-auto inline-flex items-center gap-1 text-[9px] font-semibold px-1.5 py-0.5 rounded text-[#4338CA] bg-[#6366F1]/10">
+          <div className="ml-auto inline-flex items-center gap-1 text-[9px] font-semibold px-1.5 py-0.5 rounded text-ink bg-lime/50">
             <Sparkles className="h-2.5 w-2.5" strokeWidth={2} />
             Gemini AI
           </div>
@@ -124,7 +124,7 @@ export default function AltTextHeroDemo() {
         {/* Body: foto sinistra + panel alt text destra */}
         <div className="grid grid-cols-[42%_58%] h-[calc(100%-28px)]">
           {/* Foto */}
-          <div className="relative bg-[#F5F5F5] dark:bg-[#1A1A1A]">
+          <div className="relative bg-paper">
             <Image
               src={current.src}
               alt={current.alt}
@@ -133,7 +133,7 @@ export default function AltTextHeroDemo() {
               className="object-cover"
             />
             {phase === "analyzing" && (
-              <div className="absolute inset-0 bg-[#6366F1]/35 backdrop-blur-[2px] flex flex-col items-center justify-center gap-2">
+              <div className="absolute inset-0 bg-lime/50 backdrop-blur-[2px] flex flex-col items-center justify-center gap-2">
                 {/* Scanning line */}
                 <div className="absolute inset-x-0 h-0.5 bg-gradient-to-r from-transparent via-white to-transparent" style={{ animation: "alttext-scan 0.7s ease-in-out infinite" }} />
                 <Sparkles className="h-5 w-5 text-white drop-shadow" strokeWidth={2} />
@@ -145,13 +145,13 @@ export default function AltTextHeroDemo() {
           {/* Panel alt text */}
           <div className="px-2.5 py-2 flex flex-col">
             <div className="flex items-center justify-between mb-1.5">
-              <label className="text-[9px] font-semibold text-[#737373] uppercase tracking-wide">Generated alt text</label>
+              <label className="text-[9px] font-semibold text-grey uppercase tracking-wide">Generated alt text</label>
               <span
                 className={cn(
                   "inline-flex items-center gap-0.5 text-[8px] font-bold px-1.5 py-0.5 rounded transition-all duration-300",
                   phase === "done" && isWcagOk
                     ? "text-[#16A34A] bg-[#22C55E]/12 ring-1 ring-[#22C55E]/30"
-                    : "text-[#A3A3A3] bg-[#F5F5F5] dark:bg-[#1E1E1E]"
+                    : "text-grey/70 bg-paper"
                 )}
               >
                 <CheckCircle2 className="h-2.5 w-2.5" strokeWidth={2.5} />
@@ -159,37 +159,37 @@ export default function AltTextHeroDemo() {
               </span>
             </div>
 
-            <div className="flex-1 text-[10.5px] leading-[1.4] text-[#171717] dark:text-[#E5E5E5] font-normal min-h-0 relative">
+            <div className="flex-1 text-[10.5px] leading-[1.4] text-ink font-normal min-h-0 relative">
               {typed}
               {phase === "typing" && (
-                <span className="inline-block w-[1.5px] h-[11px] bg-[#6366F1] ml-px align-middle" style={{ animation: "alttext-cursor 0.9s steps(1) infinite" }} />
+                <span className="inline-block w-[1.5px] h-[11px] bg-ink ml-px align-middle" style={{ animation: "alttext-cursor 0.9s steps(1) infinite" }} />
               )}
               {phase === "analyzing" && (
-                <span className="text-[10px] text-[#A3A3A3] italic">Reading image content…</span>
+                <span className="text-[10px] text-grey/70 italic">Reading image content…</span>
               )}
             </div>
 
             {/* Mini progress while typing */}
             {phase === "typing" && (
-              <div className="h-0.5 bg-[#F5F5F5] dark:bg-[#1E1E1E] rounded overflow-hidden mt-1">
+              <div className="h-0.5 bg-paper rounded overflow-hidden mt-1">
                 <div
-                  className="h-full bg-gradient-to-r from-[#6366F1] to-[#8B5CF6] transition-all duration-100"
+                  className="h-full bg-gradient-to-r from-[#0A0A0A] to-[#0A0A0A] transition-all duration-100"
                   style={{ width: `${(charCount / current.generated.length) * 100}%` }}
                 />
               </div>
             )}
 
-            <div className="flex items-center justify-between mt-1.5 pt-1.5 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-              <span className="text-[8px] text-[#737373] tabular-nums">
-                <span className="text-[#171717] dark:text-[#E5E5E5] font-semibold">{charCount}</span> chars · <span className="text-[#171717] dark:text-[#E5E5E5] font-semibold">{wordCount}</span> words
+            <div className="flex items-center justify-between mt-1.5 pt-1.5 border-t border-hair">
+              <span className="text-[8px] text-grey tabular-nums">
+                <span className="text-ink font-semibold">{charCount}</span> chars · <span className="text-ink font-semibold">{wordCount}</span> words
               </span>
               <button
                 type="button"
                 className={cn(
                   "inline-flex items-center gap-1 text-[9px] font-semibold px-1.5 py-0.5 rounded transition-all duration-300",
                   phase === "done"
-                    ? "text-white bg-[#6366F1] hover:bg-[#4F46E5]"
-                    : "text-[#A3A3A3] bg-[#F5F5F5] dark:bg-[#1E1E1E] cursor-not-allowed"
+                    ? "text-white bg-ink hover:bg-ink/85"
+                    : "text-grey/70 bg-paper cursor-not-allowed"
                 )}
                 disabled={phase !== "done"}
               >
@@ -200,7 +200,7 @@ export default function AltTextHeroDemo() {
                   </>
                 ) : (
                   <>
-                    <span className="w-1 h-1 rounded-full bg-[#6366F1] animate-pulse" />
+                    <span className="w-1 h-1 rounded-full bg-ink animate-pulse" />
                     Working…
                   </>
                 )}
@@ -222,8 +222,8 @@ export default function AltTextHeroDemo() {
               className={cn(
                 "inline-flex items-center gap-1 px-1.5 py-0.5 text-[10px] font-medium rounded border transition-all duration-300",
                 active
-                  ? "border-[#6366F1] bg-[#6366F1]/[0.08] text-[#4338CA]"
-                  : "border-[#E5E5E5] dark:border-[#333] bg-white dark:bg-[#252525] text-[#A3A3A3] hover:bg-[#F5F5F5]"
+                  ? "border-ink bg-lime/50 text-ink"
+                  : "border-hair bg-white text-grey/70 hover:bg-paper"
               )}
             >
               {ex.label}

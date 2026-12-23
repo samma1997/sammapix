@@ -121,15 +121,15 @@ function HashRow({
   };
 
   return (
-    <div className="flex flex-col gap-1 p-3 rounded-xl border border-gray-200 dark:border-[#2A2A2A] bg-white dark:bg-[#1E1E1E]">
+    <div className="flex flex-col gap-1 p-3 rounded-xl border border-gray-200 bg-white">
       <div className="flex items-center justify-between mb-1">
-        <span className="text-xs font-semibold text-[#6366F1] tracking-wide">{algo}</span>
+        <span className="text-xs font-semibold text-ink tracking-wide">{algo}</span>
         <button
           onClick={handleCopy}
           className={`flex items-center gap-1 text-xs px-2 py-1 rounded-lg transition-colors duration-150 font-medium ${
             copied
-              ? "bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-400"
-              : "bg-gray-100 dark:bg-[#2A2A2A] text-gray-600 dark:text-[#aaa] hover:bg-[#6366F1]/10 hover:text-[#6366F1]"
+              ? "bg-emerald-100 text-emerald-700"
+              : "bg-gray-100 text-gray-600 hover:bg-lime/50 hover:text-ink"
           }`}
           aria-label={`Copy ${algo} hash`}
         >
@@ -140,7 +140,7 @@ function HashRow({
           )}
         </button>
       </div>
-      <code className="text-[11px] font-mono break-all text-[#171717] dark:text-[#E5E5E5] leading-relaxed select-all bg-gray-50 dark:bg-[#252525] rounded-lg px-2.5 py-1.5">
+      <code className="text-[11px] font-mono break-all text-ink leading-relaxed select-all bg-gray-50 rounded-lg px-2.5 py-1.5">
         {value}
       </code>
     </div>
@@ -309,14 +309,14 @@ export default function HashGeneratorClient() {
       <div className="max-w-3xl mx-auto">
 
         {/* Mode toggle */}
-        <div className="flex gap-1 p-1 bg-[#F5F5F5] dark:bg-[#252525] rounded-lg mb-6 w-full sm:w-auto sm:inline-flex">
+        <div className="flex gap-1 p-1 bg-paper rounded-lg mb-6 w-full sm:w-auto sm:inline-flex">
           <button
             type="button"
             onClick={() => switchMode("text")}
             className={`flex-1 sm:flex-none px-4 py-2 text-sm font-medium rounded-md transition-colors ${
               mode === "text"
-                ? "bg-white dark:bg-[#1E1E1E] text-[#171717] dark:text-[#E5E5E5] shadow-sm"
-                : "text-[#737373] dark:text-[#A3A3A3] hover:text-[#171717] dark:hover:text-[#E5E5E5]"
+                ? "bg-white text-ink shadow-sm"
+                : "text-grey hover:text-ink"
             }`}
           >
             Text
@@ -326,8 +326,8 @@ export default function HashGeneratorClient() {
             onClick={() => switchMode("file")}
             className={`flex-1 sm:flex-none px-4 py-2 text-sm font-medium rounded-md transition-colors ${
               mode === "file"
-                ? "bg-white dark:bg-[#1E1E1E] text-[#171717] dark:text-[#E5E5E5] shadow-sm"
-                : "text-[#737373] dark:text-[#A3A3A3] hover:text-[#171717] dark:hover:text-[#E5E5E5]"
+                ? "bg-white text-ink shadow-sm"
+                : "text-grey hover:text-ink"
             }`}
           >
             File
@@ -342,7 +342,7 @@ export default function HashGeneratorClient() {
             {/* Input area */}
             {mode === "text" ? (
               <div className="flex flex-col gap-2">
-                <label className="text-xs font-semibold text-gray-500 dark:text-[#888] uppercase tracking-wide">
+                <label className="text-xs font-semibold text-gray-500 uppercase tracking-wide">
                   Input text
                 </label>
                 <textarea
@@ -350,12 +350,12 @@ export default function HashGeneratorClient() {
                   placeholder="Type or paste any text..."
                   value={inputText}
                   onChange={(e) => setInputText(e.target.value)}
-                  className="w-full px-3 py-2.5 text-sm rounded-xl border border-gray-200 dark:border-[#2A2A2A] bg-white dark:bg-[#1E1E1E] text-[#171717] dark:text-[#E5E5E5] placeholder-gray-400 dark:placeholder-[#555] focus:outline-none focus:ring-2 focus:ring-[#6366F1]/30 resize-none font-mono"
+                  className="w-full px-3 py-2.5 text-sm rounded-xl border border-gray-200 bg-white text-ink placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-ink resize-none font-mono"
                 />
               </div>
             ) : (
               <div className="flex flex-col gap-2">
-                <label className="text-xs font-semibold text-gray-500 dark:text-[#888] uppercase tracking-wide">
+                <label className="text-xs font-semibold text-gray-500 uppercase tracking-wide">
                   File
                 </label>
                 {!file ? (
@@ -366,8 +366,8 @@ export default function HashGeneratorClient() {
                     onClick={() => fileInputRef.current?.click()}
                     className={`border-2 border-dashed rounded-xl p-8 text-center cursor-pointer transition-colors ${
                       isDragOver
-                        ? "border-[#6366F1] bg-[#6366F115] dark:bg-[#6366F108]"
-                        : "border-gray-200 dark:border-[#2A2A2A] bg-white dark:bg-[#1E1E1E] hover:border-[#6366F1]/50"
+                        ? "border-ink bg-[#0A0A0A15]"
+                        : "border-gray-200 bg-white hover:border-ink"
                     }`}
                   >
                     <input
@@ -376,24 +376,24 @@ export default function HashGeneratorClient() {
                       onChange={handleFilePick}
                       className="hidden"
                     />
-                    <Upload className="mx-auto h-9 w-9 text-gray-400 dark:text-[#555] mb-3" strokeWidth={1.5} />
-                    <p className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5] mb-1">
+                    <Upload className="mx-auto h-9 w-9 text-gray-400 mb-3" strokeWidth={1.5} />
+                    <p className="text-sm font-medium text-ink mb-1">
                       Drop any file or click to browse
                     </p>
-                    <p className="text-xs text-gray-500 dark:text-[#888]">
+                    <p className="text-xs text-gray-500">
                       Any file type &middot; Max 500 MB &middot; No upload
                     </p>
                   </div>
                 ) : (
-                  <div className="flex items-center gap-3 px-3 py-2.5 bg-white dark:bg-[#1E1E1E] border border-gray-200 dark:border-[#2A2A2A] rounded-xl">
+                  <div className="flex items-center gap-3 px-3 py-2.5 bg-white border border-gray-200 rounded-xl">
                     <CheckCircle2 className="h-4 w-4 text-emerald-500 shrink-0" strokeWidth={2} />
                     <div className="flex-1 min-w-0">
-                      <p className="text-xs font-medium text-[#171717] dark:text-[#E5E5E5] truncate">{file.name}</p>
-                      <p className="text-[11px] text-gray-500 dark:text-[#888]">{formatBytes(file.size)}</p>
+                      <p className="text-xs font-medium text-ink truncate">{file.name}</p>
+                      <p className="text-[11px] text-gray-500">{formatBytes(file.size)}</p>
                     </div>
                     <button
                       onClick={reset}
-                      className="text-xs text-gray-400 dark:text-[#555] hover:text-red-500 transition-colors shrink-0"
+                      className="text-xs text-gray-400 hover:text-red-500 transition-colors shrink-0"
                       aria-label="Remove file"
                     >
                       <RotateCcw className="h-3.5 w-3.5" />
@@ -404,8 +404,8 @@ export default function HashGeneratorClient() {
             )}
 
             {/* Algorithm checkboxes */}
-            <div className="flex flex-col gap-3 p-4 rounded-xl border border-gray-200 dark:border-[#2A2A2A] bg-gray-50 dark:bg-[#1A1A1A]">
-              <p className="text-xs font-semibold text-gray-500 dark:text-[#888] uppercase tracking-wide">Algorithms</p>
+            <div className="flex flex-col gap-3 p-4 rounded-xl border border-gray-200 bg-gray-50">
+              <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide">Algorithms</p>
               <div className="flex flex-col gap-2">
                 {ALL_ALGORITHMS.map((algo) => (
                   <label key={algo} className="flex items-center gap-2.5 cursor-pointer select-none">
@@ -413,20 +413,20 @@ export default function HashGeneratorClient() {
                       type="checkbox"
                       checked={selectedAlgos.has(algo)}
                       onChange={() => toggleAlgo(algo)}
-                      className="w-4 h-4 rounded border-gray-300 dark:border-[#444] text-[#6366F1] accent-[#6366F1]"
+                      className="w-4 h-4 rounded border-gray-300 text-ink accent-[#0A0A0A]"
                     />
                     <span className={`text-sm font-mono font-medium ${
                       selectedAlgos.has(algo)
-                        ? "text-[#171717] dark:text-[#E5E5E5]"
-                        : "text-gray-400 dark:text-[#555]"
+                        ? "text-ink"
+                        : "text-gray-400"
                     }`}>
                       {algo}
                     </span>
                     {algo === "SHA-256" && (
-                      <span className="text-[10px] font-medium text-[#6366F1] bg-[#6366F1]/10 px-1.5 py-0.5 rounded-full">recommended</span>
+                      <span className="text-[10px] font-medium text-ink bg-lime/50 px-1.5 py-0.5 rounded-full">recommended</span>
                     )}
                     {algo === "MD5" && (
-                      <span className="text-[10px] font-medium text-amber-600 bg-amber-50 dark:bg-amber-900/20 px-1.5 py-0.5 rounded-full">legacy</span>
+                      <span className="text-[10px] font-medium text-amber-600 bg-amber-50 px-1.5 py-0.5 rounded-full">legacy</span>
                     )}
                   </label>
                 ))}
@@ -439,16 +439,16 @@ export default function HashGeneratorClient() {
                 type="checkbox"
                 checked={uppercase}
                 onChange={(e) => setUppercase(e.target.checked)}
-                className="w-4 h-4 rounded border-gray-300 dark:border-[#444] text-[#6366F1] accent-[#6366F1]"
+                className="w-4 h-4 rounded border-gray-300 text-ink accent-[#0A0A0A]"
               />
-              <span className="text-sm text-gray-600 dark:text-[#aaa]">Uppercase hex output</span>
+              <span className="text-sm text-gray-600">Uppercase hex output</span>
             </label>
 
             {/* Reset (text mode) */}
             {mode === "text" && inputText && (
               <button
                 onClick={reset}
-                className="flex items-center gap-1.5 text-xs text-gray-400 dark:text-[#555] hover:text-gray-600 dark:hover:text-[#aaa] transition-colors w-fit"
+                className="flex items-center gap-1.5 text-xs text-gray-400 hover:text-gray-600 transition-colors w-fit"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
                 Clear
@@ -461,30 +461,30 @@ export default function HashGeneratorClient() {
 
             {/* Computing spinner */}
             {uiState === "computing" && (
-              <div className="flex items-center gap-2.5 p-4 rounded-xl border border-gray-200 dark:border-[#2A2A2A] bg-white dark:bg-[#1E1E1E]">
-                <div className="w-4 h-4 border-2 border-[#6366F1] border-t-transparent rounded-full animate-spin shrink-0" />
-                <span className="text-sm text-gray-600 dark:text-[#aaa]">Computing hashes...</span>
+              <div className="flex items-center gap-2.5 p-4 rounded-xl border border-gray-200 bg-white">
+                <div className="w-4 h-4 border-2 border-ink border-t-transparent rounded-full animate-spin shrink-0" />
+                <span className="text-sm text-gray-600">Computing hashes...</span>
               </div>
             )}
 
             {/* Error */}
             {uiState === "error" && errorMsg && (
-              <div className="p-4 bg-red-50 dark:bg-red-950/20 border border-red-200 dark:border-red-900 rounded-xl flex items-start gap-2">
+              <div className="p-4 bg-red-50 border border-red-200 rounded-xl flex items-start gap-2">
                 <AlertCircle className="h-4 w-4 text-red-500 shrink-0 mt-0.5" strokeWidth={2} />
                 <div>
-                  <p className="text-sm font-medium text-red-700 dark:text-red-400">Error</p>
-                  <p className="text-xs text-red-600 dark:text-red-500 mt-0.5">{errorMsg}</p>
+                  <p className="text-sm font-medium text-red-700">Error</p>
+                  <p className="text-xs text-red-600 mt-0.5">{errorMsg}</p>
                 </div>
               </div>
             )}
 
             {/* Idle state */}
             {uiState === "idle" && (
-              <div className="flex flex-col items-center justify-center gap-3 p-10 rounded-2xl border border-gray-200 dark:border-[#2A2A2A] bg-white dark:bg-[#1E1E1E] min-h-[200px]">
-                <div className="w-14 h-14 rounded-2xl bg-[#6366F1]/10 flex items-center justify-center">
-                  <Hash className="h-7 w-7 text-[#6366F1]" strokeWidth={1.5} />
+              <div className="flex flex-col items-center justify-center gap-3 p-10 rounded-2xl border border-gray-200 bg-white min-h-[200px]">
+                <div className="w-14 h-14 rounded-2xl bg-lime/50 flex items-center justify-center">
+                  <Hash className="h-7 w-7 text-ink" strokeWidth={1.5} />
                 </div>
-                <p className="text-sm text-gray-400 dark:text-[#555] text-center">
+                <p className="text-sm text-gray-400 text-center">
                   {mode === "text" ? "Type text above to see hashes" : "Drop a file to compute its hashes"}
                 </p>
               </div>
@@ -500,7 +500,7 @@ export default function HashGeneratorClient() {
             )}
 
             {/* Privacy note */}
-            <p className="text-[11px] text-[#A3A3A3] text-center border-t border-gray-100 dark:border-[#2A2A2A] pt-3 mt-1">
+            <p className="text-[11px] text-grey/70 text-center border-t border-gray-100 pt-3 mt-1">
               Everything runs in your browser. No file or text is ever uploaded.
             </p>
           </div>
