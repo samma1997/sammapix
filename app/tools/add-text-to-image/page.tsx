@@ -3,11 +3,14 @@ import type { Metadata } from "next";
 import { ArrowLeft, Type, Shield, CheckCircle2 } from "lucide-react";
 import Link from "next/link";
 import AddTextToImageClient from "@/components/tools/AddTextToImageClient";
-import AddTextToImageHeroDemo from "@/components/tools/AddTextToImageHeroDemo";
 import HowToUse from "@/components/tools/HowToUse";
 import RelatedTools from "@/components/tools/RelatedTools";
 import { APP_URL } from "@/lib/constants";
 import MetaViewContent from "@/components/tracking/MetaViewContent";
+import ToolHero from "@/components/tool-ui/ToolHero";
+import { toolKind, stageText } from "@/lib/tool-kind";
+import dynamic from "next/dynamic";
+const ToolStage = dynamic(() => import("@/components/tool-ui/ToolStage"));
 
 const TOOL_URL = `${APP_URL}/tools/add-text-to-image`;
 
@@ -82,67 +85,18 @@ export default function AddTextToImagePage() {
       <MetaViewContent contentName="Add Text to Image" contentId="add-text-to-image" />
 
       {/* Hero split layout */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-4 sm:pt-5 pb-6">
-        <Link
-          href="/tools"
-          className="inline-flex items-center gap-1.5 text-xs text-[#A3A3A3] dark:text-[#737373] hover:text-[#171717] dark:hover:text-[#E5E5E5] transition-colors mb-2"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.5} />
-          All tools
-        </Link>
-
-        <div className="grid grid-cols-1 lg:grid-cols-[1.05fr_1fr] gap-6 lg:gap-10 items-center">
-          {/* Left: copy */}
-          <div>
-            <div className="flex items-start gap-3 mb-2">
-              <div
-                className="flex-shrink-0 w-8 h-8 rounded-lg flex items-center justify-center mt-0.5"
-                style={{ backgroundColor: "#0EA5E915", border: "1px solid #0EA5E930" }}
-                aria-hidden="true"
-              >
-                <Type className="h-4 w-4" style={{ color: "#0EA5E9" }} strokeWidth={1.5} />
-              </div>
-              <h1 className="text-xl sm:text-[26px] font-semibold text-[#171717] dark:text-[#E5E5E5] tracking-tight leading-tight">
-                Add Text to an Image. Free, No Upload
-              </h1>
-            </div>
-
-            <p className="text-sm text-[#737373] dark:text-[#A3A3A3] leading-relaxed mb-3">
-              Write text on any photo directly in your browser.{" "}
-              <strong className="text-[#171717] dark:text-[#E5E5E5]">No upload required</strong>
-              {" "}— everything runs on your device. Pick font, size, color, outline, position and see
-              the result live before downloading.
-            </p>
-
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#525252] dark:text-[#A3A3A3]">
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                7 font families
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                Color + outline + shadow
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                9-position grid + offset
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                100% private
-              </span>
-            </div>
-          </div>
-
-          {/* Right: hero demo */}
-          <div className="max-w-[460px] w-full mx-auto lg:mx-0 lg:ml-auto">
-            <AddTextToImageHeroDemo />
-          </div>
-        </div>
+      <section className="flex flex-col gap-3 bg-white px-4 pb-7 pt-5 text-ink md:gap-5 md:px-14 md:pb-16 md:pt-10">
+        <ToolHero
+          kind={toolKind("add-text-to-image")}
+          name="Add Text to Image"
+          title="Add Text to an Image."
+          sub={"Write text on any photo directly in your browser. No upload required — everything runs on your device. Pick font, size, color, outline, position and see the result live before downloading."}
+          chips={["7 font families", "Color + outline + shadow", "9-position grid + offset", "100% private"]}
+        />
+        <ToolStage kind={toolKind("add-text-to-image")} text={stageText("add-text-to-image")}>
+          <AddTextToImageClient />
+        </ToolStage>
       </section>
-
-      {/* Tool */}
-      <AddTextToImageClient />
 
       {/* How to use */}
       <HowToUse
@@ -169,24 +123,24 @@ export default function AddTextToImagePage() {
       />
 
       {/* Features */}
-      <section className="py-12 px-4 sm:px-6 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <div className="max-w-3xl mx-auto">
-          <h2 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-6">
+      <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+        <div className="max-w-[760px]">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Why add text to images in your browser?
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {features.map((f) => (
               <div
                 key={f.title}
-                className="p-5 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md bg-white dark:bg-[#1E1E1E]"
+                className="p-5 border border-hair bg-white"
               >
-                <div className="h-9 w-9 rounded-md border border-[#E5E5E5] dark:border-[#2A2A2A] bg-[#F5F5F5] dark:bg-[#252525] flex items-center justify-center mb-4">
+                <div className="h-9 w-9 border border-hair bg-paper flex items-center justify-center mb-4">
                   {f.icon}
                 </div>
-                <h3 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-1.5">
+                <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
                   {f.title}
                 </h3>
-                <p className="text-sm text-[#737373] leading-relaxed">{f.description}</p>
+                <p className="text-[15px] md:text-base text-grey leading-[1.65]">{f.description}</p>
               </div>
             ))}
           </div>
@@ -194,48 +148,48 @@ export default function AddTextToImagePage() {
       </section>
 
       {/* SEO content */}
-      <section className="py-12 px-4 sm:px-6 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <div className="max-w-2xl mx-auto">
-          <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mb-4">
+      <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+        <div className="max-w-[760px]">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             When do you need to add text to a photo?
           </h2>
-          <p className="text-sm text-[#737373] leading-relaxed mb-4">
+          <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-4">
             Adding text to an image is one of the most common photo editing tasks. Use cases range from
             simple captions on travel photos to copyright watermarks on professional shots, date stamps
             on event pictures, quotes on inspirational posts and call-to-action text on promotional
             graphics. With SammaPix you do this entirely in your browser in seconds — no Photoshop,
             no Canva login required.
           </p>
-          <p className="text-sm text-[#737373] leading-relaxed mb-4">
+          <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-4">
             The 9-point position grid covers all standard placements: corners for credits and
             watermarks, center for overlay quotes, bottom for captions. The X and Y offset sliders give
             you pixel-level control when the grid position is not quite right. Use the outline (stroke)
             option to make white text readable on light backgrounds, or black text readable on dark
             backgrounds.
           </p>
-          <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+          <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
             What fonts are available?
           </h3>
-          <p className="text-sm text-[#737373] leading-relaxed mb-4">
+          <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-4">
             SammaPix uses web-safe system fonts: Arial, Helvetica, Georgia, Times New Roman,
             Courier New, Verdana and Impact. These are available on every device without downloading
             anything, which means the text renders identically in the preview and the final export.
             External fonts are not supported to avoid Content Security Policy issues and privacy
             concerns from third-party font CDNs.
           </p>
-          <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+          <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
             Does adding text reduce image quality?
           </h3>
-          <p className="text-sm text-[#737373] leading-relaxed mb-4">
+          <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-4">
             For JPG output, SammaPix re-encodes at 93% quality, which is visually lossless for most
             use cases. PNG and WebP output are lossless. The text is rasterized at the full resolution
             of your original image, so there is no downscaling. If you need to avoid any re-encoding,
             keep the original file format and opt for PNG input.
           </p>
-          <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+          <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
             What is the difference between outline and shadow?
           </h3>
-          <p className="text-sm text-[#737373] leading-relaxed">
+          <p className="text-[15px] md:text-base text-grey leading-[1.65]">
             The <strong>outline</strong> (stroke) draws a solid border around each letter in a color
             you choose. It is the most effective way to make text readable on any background —
             white text with a black outline is legible on both light and dark areas. The{" "}
@@ -247,19 +201,19 @@ export default function AddTextToImagePage() {
       </section>
 
       {/* Internal links */}
-      <section className="py-8 px-4 sm:px-6 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <div className="max-w-2xl mx-auto">
-          <p className="text-xs text-[#737373] dark:text-[#A3A3A3] leading-relaxed">
+      <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+        <div className="max-w-[760px]">
+          <p className="text-xs text-grey leading-[1.65]">
             After adding text, you may want to{" "}
-            <Link href="/tools/stampit" className="underline hover:text-[#525252] dark:hover:text-[#E5E5E5]">
+            <Link href="/tools/stampit" className="underline hover:text-grey">
               add a logo watermark with Stamp It
             </Link>
             ,{" "}
-            <Link href="/tools/add-border" className="underline hover:text-[#525252] dark:hover:text-[#E5E5E5]">
+            <Link href="/tools/add-border" className="underline hover:text-grey">
               add a border or frame
             </Link>
             , or{" "}
-            <Link href="/tools/croproatio" className="underline hover:text-[#525252] dark:hover:text-[#E5E5E5]">
+            <Link href="/tools/croproatio" className="underline hover:text-grey">
               crop it to an exact aspect ratio
             </Link>
             {" "}before sharing.

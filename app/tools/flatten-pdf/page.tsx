@@ -3,6 +3,10 @@ import { APP_URL } from "@/lib/constants";
 import FlattenPdfClient from "@/components/tools/FlattenPdfClient";
 import RelatedTools from "@/components/tools/RelatedTools";
 import Link from "next/link";
+import ToolHero from "@/components/tool-ui/ToolHero";
+import { toolKind, stageText } from "@/lib/tool-kind";
+import dynamic from "next/dynamic";
+const ToolStage = dynamic(() => import("@/components/tool-ui/ToolStage"));
 
 const TOOL_URL = `${APP_URL}/tools/flatten-pdf`;
 
@@ -206,173 +210,28 @@ export default function FlattenPdfPage() {
       />
 
       {/* ── Hero split ── */}
-      <div className="bg-white dark:bg-[#191919] border-b border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 pt-10 pb-8">
-          {/* Breadcrumb */}
-          <nav
-            className="flex items-center gap-1.5 text-[11px] text-[#A3A3A3] mb-6"
-            aria-label="Breadcrumb"
-          >
-            <Link href="/" className="hover:text-[#525252] transition-colors">
-              Home
-            </Link>
-            <span>/</span>
-            <Link
-              href="/tools"
-              className="hover:text-[#525252] transition-colors"
-            >
-              Tools
-            </Link>
-            <span>/</span>
-            <span className="text-[#525252] dark:text-[#737373]">
-              Flatten PDF
-            </span>
-          </nav>
-
-          {/* Title block */}
-          <div className="flex items-start gap-4 mb-6">
-            <div
-              className="w-14 h-14 rounded-xl flex items-center justify-center flex-shrink-0"
-              style={{ backgroundColor: "#EF444414" }}
-              aria-hidden="true"
-            >
-              {/* IconFlattenPdf inline — layers compressing into one */}
-              <svg
-                width="48"
-                height="48"
-                viewBox="0 0 48 48"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                aria-hidden="true"
-              >
-                <style>{`
-                  @keyframes flat-layer-top {
-                    0%, 15%  { transform: translateY(-8px); opacity: 0.4; }
-                    55%, 80% { transform: translateY(0px);  opacity: 1; }
-                    100%     { transform: translateY(-8px); opacity: 0.4; }
-                  }
-                  @keyframes flat-layer-mid {
-                    0%, 25%  { transform: translateY(-4px); opacity: 0.55; }
-                    55%, 80% { transform: translateY(0px);  opacity: 1; }
-                    100%     { transform: translateY(-4px); opacity: 0.55; }
-                  }
-                  @keyframes flat-lock {
-                    0%, 55% { opacity: 0; transform: scale(0.6); }
-                    72%, 90%{ opacity: 1; transform: scale(1); }
-                    100%    { opacity: 0; transform: scale(0.6); }
-                  }
-                  .flat-top { transform-origin: 24px 20px; animation: flat-layer-top 2.6s cubic-bezier(0.34,1.4,0.64,1) infinite; }
-                  .flat-mid { transform-origin: 24px 24px; animation: flat-layer-mid 2.6s cubic-bezier(0.34,1.4,0.64,1) infinite; }
-                  .flat-lock{ transform-origin: 36px 36px; animation: flat-lock 2.6s cubic-bezier(0.34,1.4,0.64,1) infinite; }
-                `}</style>
-                {/* Base layer (static) */}
-                <rect
-                  x="8"
-                  y="32"
-                  width="32"
-                  height="5"
-                  rx="1.5"
-                  fill="#EF4444"
-                  fillOpacity="0.9"
-                />
-                {/* Middle layer */}
-                <g className="flat-mid">
-                  <rect
-                    x="8"
-                    y="24"
-                    width="32"
-                    height="5"
-                    rx="1.5"
-                    fill="#EF4444"
-                    fillOpacity="0.55"
-                    stroke="#EF4444"
-                    strokeWidth="0.75"
-                  />
-                </g>
-                {/* Top layer */}
-                <g className="flat-top">
-                  <rect
-                    x="8"
-                    y="16"
-                    width="32"
-                    height="5"
-                    rx="1.5"
-                    fill="#EF4444"
-                    fillOpacity="0.28"
-                    stroke="#EF4444"
-                    strokeWidth="0.75"
-                  />
-                </g>
-                {/* Lock badge */}
-                <g className="flat-lock" style={{ opacity: 0 }}>
-                  <rect
-                    x="28"
-                    y="28"
-                    width="16"
-                    height="12"
-                    rx="3"
-                    fill="#EF4444"
-                  />
-                  <text
-                    x="36"
-                    y="37"
-                    fontSize="5"
-                    fill="white"
-                    textAnchor="middle"
-                    fontWeight="800"
-                    fontFamily="monospace"
-                  >
-                    FLAT
-                  </text>
-                </g>
-              </svg>
-            </div>
-            <div>
-              <h1 className="text-2xl sm:text-3xl font-bold text-[#171717] dark:text-[#E5E5E5] leading-tight mb-1">
-                Flatten a PDF Online Free
-              </h1>
-              <p className="text-sm text-[#737373] dark:text-[#A3A3A3] leading-relaxed">
-                Merge form fields into the page so filled values become
-                permanent and non-editable. Your PDF looks the same on every
-                reader and printer. 100% in your browser — no upload, no
-                account, no Adobe.
-              </p>
-            </div>
-          </div>
-
-          {/* Trust badges */}
-          <div className="flex flex-wrap gap-2">
-            {[
-              "100% Free",
-              "No Upload",
-              "No Signup",
-              "Form Fields Locked",
-              "Works on Mobile",
-              "Privacy",
-            ].map((b) => (
-              <span
-                key={b}
-                className="inline-flex items-center text-[10px] font-medium px-2 py-0.5 rounded border bg-gray-50 text-gray-500 border-gray-200 dark:bg-[#2A2A2A] dark:text-[#A3A3A3] dark:border-[#3A3A3A]"
-              >
-                {b}
-              </span>
-            ))}
-          </div>
-        </div>
-
-        {/* Tool */}
-        <FlattenPdfClient />
-      </div>
+      <section className="flex flex-col gap-3 bg-white px-4 pb-7 pt-5 text-ink md:gap-5 md:px-14 md:pb-16 md:pt-10">
+        <ToolHero
+          kind={toolKind("flatten-pdf")}
+          name="Flatten a PDF Online Free"
+          title="Flatten a PDF Online Free."
+          sub={"Merge form fields into the page so filled values become permanent and non-editable. Your PDF looks the same on every reader and printer. 100% in your browser — no upload, no account, no Adobe."}
+          chips={["100% Free", "No Upload", "No Signup", "Form Fields Locked", "Works on Mobile"]}
+        />
+        <ToolStage kind={toolKind("flatten-pdf")} text={stageText("flatten-pdf")}>
+          <FlattenPdfClient />
+        </ToolStage>
+      </section>
 
       {/* Related tools */}
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 py-10">
+      <div className="max-w-[760px] px-[18px] md:px-14 py-10">
         <RelatedTools toolId="flatten-pdf" />
       </div>
 
       {/* FAQ */}
-      <div className="border-t border-[#E5E5E5] dark:border-[#2A2A2A] bg-[#FAFAFA] dark:bg-[#161616]">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 py-10">
-          <h2 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mb-6">
+      <div className="border-t border-hair bg-paper">
+        <div className="max-w-[760px] px-[18px] md:px-14 py-10">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Frequently asked questions
           </h2>
           <div className="space-y-6">
@@ -404,12 +263,12 @@ export default function FlattenPdfPage() {
             ].map(({ q, a }) => (
               <div
                 key={q}
-                className="border-b border-[#E5E5E5] dark:border-[#2A2A2A] pb-5 last:border-0 last:pb-0"
+                className="border-b border-hair pb-5 last:border-0 last:pb-0"
               >
-                <p className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-1.5">
+                <p className="text-[15px] md:text-base font-semibold text-ink mb-1.5">
                   {q}
                 </p>
-                <p className="text-sm text-[#525252] dark:text-[#A3A3A3] leading-relaxed">
+                <p className="text-[15px] md:text-base text-grey leading-[1.65]">
                   {a}
                 </p>
               </div>
@@ -419,8 +278,8 @@ export default function FlattenPdfPage() {
       </div>
 
       {/* Internal link block */}
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 py-8">
-        <p className="text-xs text-[#737373] dark:text-[#A3A3A3]">
+      <div className="max-w-[760px] px-[18px] md:px-14 py-8">
+        <p className="text-xs text-grey">
           Looking for other PDF tools? Try{" "}
           <Link
             href="/tools/pdf-protect"

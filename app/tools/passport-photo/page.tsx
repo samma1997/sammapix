@@ -11,11 +11,14 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import PassportPhotoClient from "@/components/tools/PassportPhotoClient";
-import PassportPhotoHeroDemo from "@/components/tools/PassportPhotoHeroDemo";
 import RelatedTools from "@/components/tools/RelatedTools";
 import { APP_URL } from "@/lib/constants";
 import { PASSPORT_PRESETS } from "@/lib/passport-presets";
 import MetaViewContent from "@/components/tracking/MetaViewContent";
+import ToolHero from "@/components/tool-ui/ToolHero";
+import { toolKind, stageText } from "@/lib/tool-kind";
+import dynamic from "next/dynamic";
+const ToolStage = dynamic(() => import("@/components/tool-ui/ToolStage"));
 
 /* ------------------------------------------------------------------ */
 /*  Metadata                                                           */
@@ -106,73 +109,25 @@ export default function PassportPhotoPage() {
       <MetaViewContent contentName="PassportPhoto" contentId="passport-photo" />
 
       {/* Hero — Split layout */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-4 sm:pt-5 pb-6">
-        <Link
-          href="/tools"
-          className="inline-flex items-center gap-1.5 text-xs text-[#A3A3A3] dark:text-[#737373] hover:text-[#171717] dark:hover:text-[#E5E5E5] transition-colors mb-2"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.5} />
-          All tools
-        </Link>
-
-        <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_1fr] gap-4 lg:gap-8 items-center">
-          <div>
-            <div className="flex items-start gap-3 mb-2">
-              <div
-                className="flex-shrink-0 w-8 h-8 rounded-lg flex items-center justify-center mt-0.5"
-                style={{ backgroundColor: "#6366F115", border: "1px solid #6366F130" }}
-                aria-hidden="true"
-              >
-                <Camera className="h-4 w-4" style={{ color: "#6366F1" }} strokeWidth={1.5} />
-              </div>
-              <h1 className="text-xl sm:text-[26px] font-semibold text-[#171717] dark:text-[#E5E5E5] tracking-tight leading-tight">
-                AI Passport Photo. 140+ Countries
-              </h1>
-            </div>
-
-            <p className="text-sm text-[#737373] dark:text-[#A3A3A3] leading-relaxed mb-3">
-              Upload any photo. AI{" "}
-              <strong className="text-[#171717] dark:text-[#E5E5E5]">removes background, crops to the right size</strong>{" "}
-              and gives you a print-ready passport photo in seconds. 140+ country presets (US, UK, IT, JP, ID cards, visas). No upload, no signup.
-            </p>
-
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#525252] dark:text-[#A3A3A3]">
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                140+ presets
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                AI BG removal
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                Print-ready 300 DPI
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                Free forever
-              </span>
-            </div>
-          </div>
-
-          <div className="max-w-[380px] w-full mx-auto lg:mx-0 lg:ml-auto">
-            <PassportPhotoHeroDemo />
-          </div>
-        </div>
+      <section className="flex flex-col gap-3 bg-white px-4 pb-7 pt-5 text-ink md:gap-5 md:px-14 md:pb-16 md:pt-10">
+        <ToolHero
+          kind={toolKind("passport-photo")}
+          name="PassportPhoto"
+          title="AI Passport Photo."
+          sub={"Upload any photo. AI removes background, crops to the right size and gives you a print-ready passport photo in seconds. 140+ country presets (US, UK, IT, JP, ID cards, visas). No upload, no signup."}
+          chips={["140+ presets", "AI BG removal", "Print-ready 300 DPI", "Free forever"]}
+        />
+        <ToolStage kind={toolKind("passport-photo")} text={stageText("passport-photo")}>
+          <PassportPhotoClient />
+        </ToolStage>
       </section>
-
-      {/* ============================================================ */}
-      {/*  TOOL                                                        */}
-      {/* ============================================================ */}
-      <PassportPhotoClient />
 
       {/* ============================================================ */}
       {/*  COUNTRY PRESET GRID                                         */}
       {/* ============================================================ */}
-      <section className="py-12 px-4 sm:px-6 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <div className="max-w-3xl mx-auto">
-          <h2 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-6 text-center">
+      <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+        <div className="max-w-[760px]">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Supported passport formats
           </h2>
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
@@ -180,16 +135,16 @@ export default function PassportPhotoPage() {
               <Link
                 key={preset.country}
                 href={`/passport-photo/${preset.country}`}
-                className="p-4 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md bg-white dark:bg-[#1E1E1E] text-center hover:border-[#A3A3A3] hover:bg-[#FAFAFA] dark:hover:bg-[#252525] transition-colors"
+                className="p-4 border border-hair bg-white text-center hover:border-[#A3A3A3] hover:bg-paper transition-colors"
               >
                 <span className="text-2xl block mb-2">{preset.flag}</span>
-                <p className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5]">
+                <p className="text-[15px] md:text-base font-medium text-ink">
                   {preset.label}
                 </p>
-                <p className="text-xs text-[#A3A3A3] mt-1">
+                <p className="text-xs text-grey mt-1">
                   {preset.widthPx} &times; {preset.heightPx} px
                 </p>
-                <p className="text-xs text-[#737373] mt-0.5">
+                <p className="text-xs text-grey mt-0.5">
                   {preset.description}
                 </p>
               </Link>
@@ -201,56 +156,56 @@ export default function PassportPhotoPage() {
       {/* ============================================================ */}
       {/*  WHY SAMMAPIX                                                */}
       {/* ============================================================ */}
-      <section className="py-12 px-4 sm:px-6 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <div className="max-w-3xl mx-auto">
-          <h2 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-6">
+      <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+        <div className="max-w-[760px]">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Why SammaPix?
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {/* Card 1 */}
-            <div className="p-5 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md bg-white dark:bg-[#1E1E1E]">
-              <div className="h-9 w-9 rounded-md border border-[#E5E5E5] dark:border-[#2A2A2A] bg-[#F5F5F5] dark:bg-[#252525] flex items-center justify-center mb-4">
+            <div className="p-5 border border-hair bg-white">
+              <div className="h-9 w-9 border border-hair bg-paper flex items-center justify-center mb-4">
                 <Globe
-                  className="h-5 w-5 text-gray-700 dark:text-gray-300"
+                  className="h-5 w-5 text-gray-700"
                   strokeWidth={1.5}
                 />
               </div>
-              <h3 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-1.5">
+              <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
                 Standard-compliant
               </h3>
-              <p className="text-sm text-[#737373] leading-relaxed">
+              <p className="text-[15px] md:text-base text-grey leading-[1.65]">
                 Exact pixel dimensions for 140+ countries and visa types.
                 White background, correct aspect ratio, print-ready.
               </p>
             </div>
             {/* Card 2 */}
-            <div className="p-5 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md bg-white dark:bg-[#1E1E1E]">
-              <div className="h-9 w-9 rounded-md border border-[#E5E5E5] dark:border-[#2A2A2A] bg-[#F5F5F5] dark:bg-[#252525] flex items-center justify-center mb-4">
+            <div className="p-5 border border-hair bg-white">
+              <div className="h-9 w-9 border border-hair bg-paper flex items-center justify-center mb-4">
                 <Shield
-                  className="h-5 w-5 text-gray-700 dark:text-gray-300"
+                  className="h-5 w-5 text-gray-700"
                   strokeWidth={1.5}
                 />
               </div>
-              <h3 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-1.5">
+              <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
                 100% Private
               </h3>
-              <p className="text-sm text-[#737373] leading-relaxed">
+              <p className="text-[15px] md:text-base text-grey leading-[1.65]">
                 Your photos never leave your browser. Background removal,
                 cropping, and resizing all happen locally with JavaScript.
               </p>
             </div>
             {/* Card 3 */}
-            <div className="p-5 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md bg-white dark:bg-[#1E1E1E]">
-              <div className="h-9 w-9 rounded-md border border-[#E5E5E5] dark:border-[#2A2A2A] bg-[#F5F5F5] dark:bg-[#252525] flex items-center justify-center mb-4">
+            <div className="p-5 border border-hair bg-white">
+              <div className="h-9 w-9 border border-hair bg-paper flex items-center justify-center mb-4">
                 <Zap
-                  className="h-5 w-5 text-gray-700 dark:text-gray-300"
+                  className="h-5 w-5 text-gray-700"
                   strokeWidth={1.5}
                 />
               </div>
-              <h3 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-1.5">
+              <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
                 Instant & Free
               </h3>
-              <p className="text-sm text-[#737373] leading-relaxed">
+              <p className="text-[15px] md:text-base text-grey leading-[1.65]">
                 No sign-up, no watermark, no limits. Upload a photo, pick your
                 country, and download in seconds. Completely free.
               </p>
@@ -262,9 +217,9 @@ export default function PassportPhotoPage() {
       <RelatedTools toolId="passport-photo" />
 
       {/* ── Passport photo by country (hub link) ── */}
-      <section className="px-4 sm:px-6 py-10 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <div className="max-w-3xl mx-auto">
-          <h2 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+      <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+        <div className="max-w-[760px]">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Passport photo by country
           </h2>
           <div className="flex flex-wrap gap-2">
@@ -273,11 +228,11 @@ export default function PassportPhotoPage() {
               {name:"🇨🇦 Canada",slug:"canada"},{name:"🇮🇳 India",slug:"india"},{name:"🇦🇺 Australia",slug:"australia"},
               {name:"🇯🇵 Japan",slug:"japan"},{name:"🇨🇳 China",slug:"china"},{name:"🇧🇷 Brazil",slug:"brazil"},
             ].map(c => (
-              <Link key={c.slug} href={`/passport-photo/${c.slug}`} className="inline-flex items-center gap-1 px-3 py-1.5 text-sm border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md text-[#525252] hover:border-[#A3A3A3] hover:text-[#171717] dark:text-[#E5E5E5] bg-white dark:bg-[#1E1E1E] transition-colors">
+              <Link key={c.slug} href={`/passport-photo/${c.slug}`} className="inline-flex items-center gap-1 px-3 py-1.5 text-sm border border-hair text-grey hover:border-[#A3A3A3] hover:text-ink bg-white transition-colors">
                 {c.name}
               </Link>
             ))}
-            <Link href="/passport-photo" className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-[#6366F1]/30 rounded-md text-[#6366F1] hover:bg-[#6366F1]/5 bg-white dark:bg-[#1E1E1E] transition-colors">
+            <Link href="/passport-photo" className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-[#6366F1]/30 text-ink hover:bg-[#6366F1]/5 bg-white transition-colors">
               All 140+ countries <ArrowRight className="h-3 w-3" strokeWidth={1.5} />
             </Link>
           </div>
@@ -287,21 +242,21 @@ export default function PassportPhotoPage() {
       {/* ============================================================ */}
       {/*  FAQ                                                         */}
       {/* ============================================================ */}
-      <section className="py-12 px-4 sm:px-6 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <div className="max-w-2xl mx-auto">
-          <h2 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-6">
+      <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+        <div className="max-w-[760px]">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Frequently asked questions
           </h2>
-          <div className="divide-y divide-[#E5E5E5] dark:divide-[#2A2A2A]">
+          <div className="divide-y divide-[#E5E5E5]">
             {faqs.map((faq) => (
               <details key={faq.question} className="group py-4">
-                <summary className="cursor-pointer list-none flex items-start justify-between gap-4 text-sm font-medium text-[#171717] dark:text-[#E5E5E5] hover:text-[#6366F1] transition-colors [&::-webkit-details-marker]:hidden">
+                <summary className="cursor-pointer list-none flex items-start justify-between gap-4 text-sm font-medium text-ink hover:text-ink transition-colors [&::-webkit-details-marker]:hidden">
                   {faq.question}
-                  <span className="flex-shrink-0 text-[#A3A3A3] group-open:rotate-45 transition-transform text-lg leading-none">
+                  <span className="flex-shrink-0 text-grey group-open:rotate-45 transition-transform text-lg leading-none">
                     +
                   </span>
                 </summary>
-                <p className="mt-3 text-sm text-[#737373] dark:text-[#A3A3A3] leading-relaxed pr-8">
+                <p className="mt-3 text-[15px] md:text-base text-grey leading-[1.65] pr-8">
                   {faq.answer}
                 </p>
               </details>
@@ -313,41 +268,41 @@ export default function PassportPhotoPage() {
       {/* ============================================================ */}
       {/*  SEO long-form content                                       */}
       {/* ============================================================ */}
-      <section className="py-12 px-4 sm:px-6 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <div className="max-w-2xl mx-auto">
-          <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mb-4">
+      <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+        <div className="max-w-[760px]">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             How to make a passport photo online
           </h2>
-          <p className="text-sm text-[#737373] leading-relaxed mb-4">
+          <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-4">
             Taking a passport photo used to mean a trip to the pharmacy or photo
             booth. With SammaPix, you can create a compliant passport photo from
             any photo on your phone or computer in under 30 seconds.
           </p>
-          <p className="text-sm text-[#737373] leading-relaxed mb-4">
+          <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-4">
             The AI automatically detects the subject, removes the background,
             replaces it with pure white, and crops the image to the exact
             dimensions required by your country. The result is a high-quality
             JPEG ready to print at 300 DPI or upload to an online passport
             application.
           </p>
-          <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+          <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
             Tips for the best result
           </h3>
-          <ul className="text-sm text-[#737373] leading-relaxed space-y-2 list-none pl-0">
+          <ul className="text-sm text-grey leading-relaxed space-y-2 list-none pl-0">
             <li className="flex items-start gap-2">
-              <span className="text-[#6366F1] mt-0.5">-</span>
+              <span className="text-ink mt-0.5">-</span>
               Use natural lighting and face the camera directly
             </li>
             <li className="flex items-start gap-2">
-              <span className="text-[#6366F1] mt-0.5">-</span>
+              <span className="text-ink mt-0.5">-</span>
               Keep a neutral expression with both eyes open
             </li>
             <li className="flex items-start gap-2">
-              <span className="text-[#6366F1] mt-0.5">-</span>
+              <span className="text-ink mt-0.5">-</span>
               Wear clothes that contrast with the white background
             </li>
             <li className="flex items-start gap-2">
-              <span className="text-[#6366F1] mt-0.5">-</span>
+              <span className="text-ink mt-0.5">-</span>
               Remove glasses, hats, and headphones (unless required for religious
               reasons)
             </li>

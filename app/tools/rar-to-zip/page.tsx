@@ -3,6 +3,10 @@ import { APP_URL } from "@/lib/constants";
 import RarToZipClient from "@/components/tools/RarToZipClient";
 import RelatedTools from "@/components/tools/RelatedTools";
 import Link from "next/link";
+import ToolHero from "@/components/tool-ui/ToolHero";
+import { toolKind, stageText } from "@/lib/tool-kind";
+import dynamic from "next/dynamic";
+const ToolStage = dynamic(() => import("@/components/tool-ui/ToolStage"));
 
 // ─── SEO Metadata ─────────────────────────────────────────────────────────────
 
@@ -186,60 +190,46 @@ export default function RarToZipPage() {
 
       <main className="min-h-screen bg-white dark:bg-[#0A0A0A]">
         {/* ── Hero ── */}
-        <section className="max-w-3xl mx-auto px-4 sm:px-6 pt-10 pb-4 text-center">
-          <h1 className="text-3xl sm:text-4xl font-bold text-[#171717] dark:text-[#E5E5E5] tracking-tight mb-3">
-            RAR to ZIP Converter
-          </h1>
-          <p className="text-base text-[#737373] dark:text-[#A3A3A3] max-w-xl mx-auto">
-            Convert RAR to ZIP in your browser — no upload.{" "}
-            <span className="text-[#171717] dark:text-[#E5E5E5] font-medium">
-              RAR is proprietary; ZIP opens on any OS.
-            </span>
-          </p>
-          <div className="mt-3 flex flex-wrap gap-2 justify-center">
-            {["No upload", "RAR4 + RAR5", "Password support", "Folder structure preserved", "Free"].map(
-              (badge) => (
-                <span
-                  key={badge}
-                  className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#F5F5F5] dark:bg-[#252525] text-[#737373] dark:text-[#A3A3A3]"
-                >
-                  {badge}
-                </span>
-              )
-            )}
-          </div>
-        </section>
-
-        {/* ── Tool ── */}
-        <RarToZipClient />
+        <section className="flex flex-col gap-3 bg-white px-4 pb-7 pt-5 text-ink md:gap-5 md:px-14 md:pb-16 md:pt-10">
+        <ToolHero
+          kind={toolKind("rar-to-zip")}
+          name="RAR to ZIP Converter"
+          title="RAR to ZIP Converter."
+          sub={"Convert RAR to ZIP in your browser — no upload. RAR is proprietary; ZIP opens on any OS."}
+          chips={["No upload", "RAR4 + RAR5", "Password support", "Folder structure preserved", "Free"]}
+        />
+        <ToolStage kind={toolKind("rar-to-zip")} text={stageText("rar-to-zip")}>
+          <RarToZipClient />
+        </ToolStage>
+      </section>
 
         {/* ── Internal links ── */}
-        <section className="max-w-3xl mx-auto px-4 sm:px-6 py-8 border-t border-[#F5F5F5] dark:border-[#1A1A1A]">
-          <p className="text-xs text-[#A3A3A3] dark:text-[#525252] text-center mb-4">
+        <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+          <p className="text-xs text-grey text-center mb-4">
             Other archive tools you might need
           </p>
           <div className="flex flex-wrap gap-2 justify-center">
             <Link
               href="/tools/unrar"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#737373] dark:text-[#A3A3A3] border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg hover:border-[#6366F1] hover:text-[#6366F1] transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-grey border border-hair hover:border-[#6366F1] hover:text-ink transition-colors"
             >
               Open RAR Online
             </Link>
             <Link
               href="/tools/open-7z"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#737373] dark:text-[#A3A3A3] border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg hover:border-[#6366F1] hover:text-[#6366F1] transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-grey border border-hair hover:border-[#6366F1] hover:text-ink transition-colors"
             >
               Open 7z Online
             </Link>
             <Link
               href="/tools/zip-creator"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#737373] dark:text-[#A3A3A3] border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg hover:border-[#6366F1] hover:text-[#6366F1] transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-grey border border-hair hover:border-[#6366F1] hover:text-ink transition-colors"
             >
               Create ZIP
             </Link>
             <Link
               href="/tools/tar-gz"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#737373] dark:text-[#A3A3A3] border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg hover:border-[#6366F1] hover:text-[#6366F1] transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-grey border border-hair hover:border-[#6366F1] hover:text-ink transition-colors"
             >
               Open tar.gz Online
             </Link>
@@ -247,7 +237,7 @@ export default function RarToZipPage() {
         </section>
 
         {/* ── Related tools ── */}
-        <section className="max-w-3xl mx-auto px-4 sm:px-6 pb-16">
+        <section className="max-w-[760px] px-[18px] md:px-14 pb-16">
           <RelatedTools toolId="rar-to-zip" />
         </section>
       </main>

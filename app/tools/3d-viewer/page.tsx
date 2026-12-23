@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
 import { APP_URL } from "@/lib/constants";
 import ThreeDViewerClient from "@/components/tools/ThreeDViewerClient";
-import ThreeDViewerHeroDemo from "@/components/tools/ThreeDViewerHeroDemo";
 import RelatedTools from "@/components/tools/RelatedTools";
 import MetaViewContent from "@/components/tracking/MetaViewContent";
 import Link from "next/link";
 import { ArrowLeft, CheckCircle2 } from "lucide-react";
+import ToolHero from "@/components/tool-ui/ToolHero";
+import { toolKind, stageText } from "@/lib/tool-kind";
+import dynamic from "next/dynamic";
+const ToolStage = dynamic(() => import("@/components/tool-ui/ToolStage"));
 
 const TOOL_URL = `${APP_URL}/tools/3d-viewer`;
 
@@ -225,97 +228,44 @@ export default function ThreeDViewerPage() {
       {/* ============================================================ */}
       {/*  HERO — Split layout                                          */}
       {/* ============================================================ */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-6 sm:pt-8 pb-2">
-        <Link
-          href="/tools"
-          className="inline-flex items-center gap-1.5 text-xs text-[#A3A3A3] dark:text-[#737373] hover:text-[#171717] dark:hover:text-[#E5E5E5] transition-colors mb-3"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.5} />
-          All tools
-        </Link>
-
-        <div className="grid grid-cols-1 lg:grid-cols-[1.05fr_1fr] gap-6 lg:gap-10 items-center">
-          {/* ── LEFT ── */}
-          <div>
-            <div className="flex items-start gap-3 mb-3">
-              <div
-                className="flex-shrink-0 w-9 h-9 rounded-lg flex items-center justify-center mt-0.5"
-                style={{ backgroundColor: "#6366F115", border: "1px solid #6366F130" }}
-                aria-hidden="true"
-              >
-                <Icon3dViewerSmall />
-              </div>
-              <h1 className="text-2xl sm:text-3xl font-semibold text-[#171717] dark:text-[#E5E5E5] tracking-tight leading-tight">
-                3D Model Viewer and Converter. Free, No Upload
-              </h1>
-            </div>
-
-            <p className="text-[15px] text-[#737373] dark:text-[#A3A3A3] leading-relaxed mb-4">
-              Open STL, OBJ, GLB, GLTF and PLY files directly in your browser. Rotate, zoom, inspect mesh
-              stats (triangles, bounding box, volume), then export to any supported format. Powered by{" "}
-              <span className="font-medium text-[#525252] dark:text-[#A3A3A3]">Three.js WebGL</span>.
-              No server, no upload, no account.
-            </p>
-
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-[#525252] dark:text-[#A3A3A3]">
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                100% in your browser
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                Nothing uploaded
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                Free forever
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                STL to OBJ, GLB, PLY
-              </span>
-            </div>
-          </div>
-
-          {/* ── RIGHT: Live Three.js demo ── */}
-          <div className="max-w-[460px] w-full mx-auto lg:mx-0 lg:ml-auto">
-            <ThreeDViewerHeroDemo />
-          </div>
-        </div>
+      <section className="flex flex-col gap-3 bg-white px-4 pb-7 pt-5 text-ink md:gap-5 md:px-14 md:pb-16 md:pt-10">
+        <ToolHero
+          kind={toolKind("3d-viewer")}
+          name="3D Model Viewer"
+          title="3D Model Viewer and Converter."
+          sub={"Open STL, OBJ, GLB, GLTF and PLY files directly in your browser. Rotate, zoom, inspect mesh stats (triangles, bounding box, volume), then export to any supported format. Powered by Three.js WebGL. No server, no upload, no account."}
+          chips={["100% in your browser", "Nothing uploaded", "Free forever", "STL to OBJ, GLB, PLY"]}
+        />
+        <ToolStage kind={toolKind("3d-viewer")} text={stageText("3d-viewer")}>
+          <ThreeDViewerClient />
+        </ToolStage>
       </section>
 
-      {/* ============================================================ */}
-      {/*  TOOL                                                         */}
-      {/* ============================================================ */}
-      <div className="pt-3">
-        <ThreeDViewerClient />
-      </div>
-
       {/* ── Related tools ── */}
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 pb-8">
+      <div className="max-w-6xl mx-auto px-[18px] md:px-14 pb-8">
         <RelatedTools toolId="3d-viewer" />
       </div>
 
       {/* ============================================================ */}
       {/*  SEO content                                                  */}
       {/* ============================================================ */}
-      <div className="bg-[#FAFAFA] dark:bg-[#111] border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 py-12 space-y-10">
+      <div className="bg-white border-t border-hair">
+        <div className="max-w-[760px] px-[18px] md:px-14 py-12 space-y-10">
 
           {/* About */}
           <section>
-            <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+            <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
               View 3D models without installing software
             </h2>
-            <p className="text-sm text-[#525252] dark:text-[#A3A3A3] leading-relaxed mb-3">
+            <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-3">
               This tool uses{" "}
               <span className="font-medium">Three.js</span> loaded directly in your browser tab. When you
               drop a file, it is read locally via the{" "}
-              <code className="text-xs font-mono bg-gray-100 dark:bg-[#2A2A2A] px-1 py-0.5 rounded">File API</code>{" "}
+              <code className="text-xs font-mono bg-gray-100 px-1 py-0.5">File API</code>{" "}
               and parsed by the matching Three.js loader (STLLoader, OBJLoader, GLTFLoader, PLYLoader).
               No bytes are ever sent to a remote server.
             </p>
-            <p className="text-sm text-[#525252] dark:text-[#A3A3A3] leading-relaxed">
+            <p className="text-[15px] md:text-base text-grey leading-[1.65]">
               The WebGL renderer provides real-time orbit controls (rotate, zoom, pan), studio lighting,
               and a ground grid. Mesh statistics are computed directly from the vertex buffer without any
               server-side processing.
@@ -324,7 +274,7 @@ export default function ThreeDViewerPage() {
 
           {/* Use cases */}
           <section>
-            <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+            <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
               Common use cases
             </h2>
             <div className="grid sm:grid-cols-2 gap-4">
@@ -346,9 +296,9 @@ export default function ThreeDViewerPage() {
                   desc: "The bounding box panel shows X, Y, Z extents in millimeters or inches, plus approximate volume and surface area — handy for design review without a CAD application.",
                 },
               ].map(({ title, desc }) => (
-                <div key={title} className="px-4 py-4 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg bg-white dark:bg-[#1E1E1E]">
-                  <p className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-1.5">{title}</p>
-                  <p className="text-xs text-[#737373] dark:text-[#A3A3A3] leading-relaxed">{desc}</p>
+                <div key={title} className="px-4 py-4 border border-hair bg-white">
+                  <p className="text-[15px] md:text-base font-semibold text-ink mb-1.5">{title}</p>
+                  <p className="text-xs text-grey leading-[1.65]">{desc}</p>
                 </div>
               ))}
             </div>
@@ -356,7 +306,7 @@ export default function ThreeDViewerPage() {
 
           {/* Related tools */}
           <section>
-            <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+            <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
               Related tools
             </h2>
             <div className="grid sm:grid-cols-3 gap-3">
@@ -368,10 +318,10 @@ export default function ThreeDViewerPage() {
                 <Link
                   key={t.href}
                   href={t.href}
-                  className="px-3 py-3 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg bg-white dark:bg-[#1E1E1E] hover:border-[#6366F1]/60 transition-colors"
+                  className="px-3 py-3 border border-hair bg-white hover:border-[#6366F1]/60 transition-colors"
                 >
-                  <p className="text-xs font-semibold text-[#171717] dark:text-[#E5E5E5] mb-0.5">{t.label}</p>
-                  <p className="text-[11px] text-[#737373]">{t.desc}</p>
+                  <p className="text-xs font-semibold text-ink mb-0.5">{t.label}</p>
+                  <p className="text-[11px] text-grey">{t.desc}</p>
                 </Link>
               ))}
             </div>
@@ -379,17 +329,17 @@ export default function ThreeDViewerPage() {
 
           {/* FAQ */}
           <section>
-            <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mb-4">
+            <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
               Frequently asked questions
             </h2>
-            <div className="divide-y divide-[#E5E5E5] dark:divide-[#2A2A2A]">
+            <div className="divide-y divide-[#E5E5E5]">
               {faqSchema.mainEntity.map((q) => (
                 <details key={q.name} className="group py-4">
-                  <summary className="cursor-pointer list-none flex items-start justify-between gap-4 text-sm font-medium text-[#171717] dark:text-[#E5E5E5] hover:text-[#6366F1] transition-colors [&::-webkit-details-marker]:hidden">
+                  <summary className="cursor-pointer list-none flex items-start justify-between gap-4 text-sm font-medium text-ink hover:text-ink transition-colors [&::-webkit-details-marker]:hidden">
                     {q.name}
-                    <span className="flex-shrink-0 text-[#A3A3A3] group-open:rotate-45 transition-transform text-lg leading-none">+</span>
+                    <span className="flex-shrink-0 text-grey group-open:rotate-45 transition-transform text-lg leading-none">+</span>
                   </summary>
-                  <p className="mt-3 text-sm text-[#737373] dark:text-[#A3A3A3] leading-relaxed pr-8">
+                  <p className="mt-3 text-[15px] md:text-base text-grey leading-[1.65] pr-8">
                     {q.acceptedAnswer.text}
                   </p>
                 </details>

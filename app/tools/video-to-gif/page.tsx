@@ -3,11 +3,14 @@ import type { Metadata } from "next";
 import { ArrowLeft, Film, Shield, Zap, Palette, CheckCircle2 } from "lucide-react";
 import Link from "next/link";
 import VideoToGifClient from "@/components/tools/VideoToGifClient";
-import VideoToGifHeroDemo from "@/components/tools/VideoToGifHeroDemo";
 import HowToUse from "@/components/tools/HowToUse";
 import RelatedTools from "@/components/tools/RelatedTools";
 import { APP_URL } from "@/lib/constants";
 import MetaViewContent from "@/components/tracking/MetaViewContent";
+import ToolHero from "@/components/tool-ui/ToolHero";
+import { toolKind, stageText } from "@/lib/tool-kind";
+import dynamic from "next/dynamic";
+const ToolStage = dynamic(() => import("@/components/tool-ui/ToolStage"));
 
 const TOOL_URL = `${APP_URL}/tools/video-to-gif`;
 const ACCENT = "#E11D48";
@@ -70,39 +73,18 @@ export default function VideoToGifPage() {
     <main>
       <MetaViewContent contentName="Video to GIF" contentId="video-to-gif" />
 
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-4 sm:pt-5 pb-6">
-        <Link href="/tools" className="inline-flex items-center gap-1.5 text-xs text-[#A3A3A3] dark:text-[#737373] hover:text-[#171717] dark:hover:text-[#E5E5E5] transition-colors mb-2">
-          <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.5} />
-          All tools
-        </Link>
-
-        <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_1fr] gap-4 lg:gap-8 items-center">
-          <div>
-            <div className="flex items-start gap-3 mb-2">
-              <div className="flex-shrink-0 w-8 h-8 rounded-lg flex items-center justify-center mt-0.5" style={{ backgroundColor: `${ACCENT}15`, border: `1px solid ${ACCENT}30` }} aria-hidden="true">
-                <Film className="h-4 w-4" style={{ color: ACCENT }} strokeWidth={1.5} />
-              </div>
-              <h1 className="text-xl sm:text-[26px] font-semibold text-[#171717] dark:text-[#E5E5E5] tracking-tight leading-tight">
-                Video to GIF Free. No Upload
-              </h1>
-            </div>
-            <p className="text-sm text-[#737373] dark:text-[#A3A3A3] leading-relaxed mb-3">
-              Turn <strong className="text-[#171717] dark:text-[#E5E5E5]">MP4, MOV or WebM</strong> into a crisp animated GIF, right in your browser. No upload, no signup, and never a watermark.
-            </p>
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#525252] dark:text-[#A3A3A3]">
-              <span className="inline-flex items-center gap-1"><CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} /> No watermark</span>
-              <span className="inline-flex items-center gap-1"><CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} /> No upload</span>
-              <span className="inline-flex items-center gap-1"><CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} /> Width + fps control</span>
-              <span className="inline-flex items-center gap-1"><CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} /> Crisp colors</span>
-            </div>
-          </div>
-          <div className="max-w-[380px] w-full mx-auto lg:mx-0 lg:ml-auto">
-            <VideoToGifHeroDemo />
-          </div>
-        </div>
+      <section className="flex flex-col gap-3 bg-white px-4 pb-7 pt-5 text-ink md:gap-5 md:px-14 md:pb-16 md:pt-10">
+        <ToolHero
+          kind={toolKind("video-to-gif")}
+          name="Video to GIF"
+          title="Video to GIF Free."
+          sub={"Turn MP4, MOV or WebM into a crisp animated GIF, right in your browser. No upload, no signup, and never a watermark."}
+          chips={["No watermark", "No upload", "Width + fps control", "Crisp colors"]}
+        />
+        <ToolStage kind={toolKind("video-to-gif")} text={stageText("video-to-gif")}>
+          <VideoToGifClient />
+        </ToolStage>
       </section>
-
-      <VideoToGifClient />
 
       <HowToUse
         toolName="Video to GIF"
@@ -118,33 +100,33 @@ export default function VideoToGifPage() {
         }}
       />
 
-      <section className="py-12 px-4 sm:px-6 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <div className="max-w-3xl mx-auto">
-          <h2 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-6">Why this GIF maker is different</h2>
+      <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+        <div className="max-w-[760px]">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">Why this GIF maker is different</h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {features.map((f) => (
-              <div key={f.title} className="p-5 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md bg-white dark:bg-[#1E1E1E]">
-                <div className="h-9 w-9 rounded-md border border-[#E5E5E5] dark:border-[#2A2A2A] bg-[#F5F5F5] dark:bg-[#252525] flex items-center justify-center mb-4">{f.icon}</div>
-                <h3 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-1.5">{f.title}</h3>
-                <p className="text-sm text-[#737373] leading-relaxed">{f.description}</p>
+              <div key={f.title} className="p-5 border border-hair bg-white">
+                <div className="h-9 w-9 border border-hair bg-paper flex items-center justify-center mb-4">{f.icon}</div>
+                <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">{f.title}</h3>
+                <p className="text-[15px] md:text-base text-grey leading-[1.65]">{f.description}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="py-12 px-4 sm:px-6 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <div className="max-w-2xl mx-auto">
-          <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mb-4">How to turn a video into a GIF</h2>
-          <p className="text-sm text-[#737373] leading-relaxed mb-4">
+      <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+        <div className="max-w-[760px]">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">How to turn a video into a GIF</h2>
+          <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-4">
             A GIF is just a short, looping animation made of individual frames. To make one from a video, SammaPix decodes the video frame by frame using your browser&apos;s built-in WebCodecs decoder, samples them at the frame rate you choose, reduces each frame to a 256-color palette, and stitches them into a single animated GIF. All of this happens on your device, so nothing is uploaded and there is no watermark.
           </p>
-          <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">How do I keep the GIF small?</h3>
-          <p className="text-sm text-[#737373] leading-relaxed mb-4">
+          <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">How do I keep the GIF small?</h3>
+          <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-4">
             Three things drive GIF size: dimensions, frame rate, and length. A 320 px GIF at 10 fps is far lighter than a 640 px GIF at 15 fps. GIFs are an old format with no real video compression, so anything longer than a few seconds gets heavy fast. SammaPix uses the first 30 seconds at most, and for true sharing you are almost always better off with an MP4, which plays like a GIF on every social platform at a fraction of the size.
           </p>
-          <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">Is my video uploaded?</h3>
-          <p className="text-sm text-[#737373] leading-relaxed">
+          <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">Is my video uploaded?</h3>
+          <p className="text-[15px] md:text-base text-grey leading-[1.65]">
             No. Most online GIF makers upload your clip to a server and stamp a watermark on the result. SammaPix does the whole job in your browser, so your video stays private and the GIF comes out clean.
           </p>
         </div>

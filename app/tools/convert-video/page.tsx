@@ -3,11 +3,14 @@ import type { Metadata } from "next";
 import { ArrowLeft, FileVideo, Shield, Zap, RefreshCw, CheckCircle2 } from "lucide-react";
 import Link from "next/link";
 import ConvertVideoClient from "@/components/tools/ConvertVideoClient";
-import ConvertVideoHeroDemo from "@/components/tools/ConvertVideoHeroDemo";
 import HowToUse from "@/components/tools/HowToUse";
 import RelatedTools from "@/components/tools/RelatedTools";
 import { APP_URL } from "@/lib/constants";
 import MetaViewContent from "@/components/tracking/MetaViewContent";
+import ToolHero from "@/components/tool-ui/ToolHero";
+import { toolKind, stageText } from "@/lib/tool-kind";
+import dynamic from "next/dynamic";
+const ToolStage = dynamic(() => import("@/components/tool-ui/ToolStage"));
 
 const TOOL_URL = `${APP_URL}/tools/convert-video`;
 const ACCENT = "#0891B2";
@@ -71,39 +74,18 @@ export default function ConvertVideoPage() {
       <MetaViewContent contentName="Convert Video" contentId="convert-video" />
 
       {/* Hero */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-4 sm:pt-5 pb-6">
-        <Link href="/tools" className="inline-flex items-center gap-1.5 text-xs text-[#A3A3A3] dark:text-[#737373] hover:text-[#171717] dark:hover:text-[#E5E5E5] transition-colors mb-2">
-          <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.5} />
-          All tools
-        </Link>
-
-        <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_1fr] gap-4 lg:gap-8 items-center">
-          <div>
-            <div className="flex items-start gap-3 mb-2">
-              <div className="flex-shrink-0 w-8 h-8 rounded-lg flex items-center justify-center mt-0.5" style={{ backgroundColor: `${ACCENT}15`, border: `1px solid ${ACCENT}30` }} aria-hidden="true">
-                <FileVideo className="h-4 w-4" style={{ color: ACCENT }} strokeWidth={1.5} />
-              </div>
-              <h1 className="text-xl sm:text-[26px] font-semibold text-[#171717] dark:text-[#E5E5E5] tracking-tight leading-tight">
-                Convert Video Free. MOV to MP4
-              </h1>
-            </div>
-            <p className="text-sm text-[#737373] dark:text-[#A3A3A3] leading-relaxed mb-3">
-              Convert <strong className="text-[#171717] dark:text-[#E5E5E5]">MOV, AVI, MKV and WebM to MP4</strong> (and back) right in your browser. Fast, quality-preserving, no upload and no signup.
-            </p>
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#525252] dark:text-[#A3A3A3]">
-              <span className="inline-flex items-center gap-1"><CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} /> WebCodecs-fast</span>
-              <span className="inline-flex items-center gap-1"><CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} /> Instant remux</span>
-              <span className="inline-flex items-center gap-1"><CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} /> No upload</span>
-              <span className="inline-flex items-center gap-1"><CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} /> MP4 · WebM · MOV · MKV</span>
-            </div>
-          </div>
-          <div className="max-w-[380px] w-full mx-auto lg:mx-0 lg:ml-auto">
-            <ConvertVideoHeroDemo />
-          </div>
-        </div>
+      <section className="flex flex-col gap-3 bg-white px-4 pb-7 pt-5 text-ink md:gap-5 md:px-14 md:pb-16 md:pt-10">
+        <ToolHero
+          kind={toolKind("convert-video")}
+          name="Convert Video"
+          title="Convert Video Free."
+          sub={"Convert MOV, AVI, MKV and WebM to MP4 (and back) right in your browser. Fast, quality-preserving, no upload and no signup."}
+          chips={["WebCodecs-fast", "Instant remux", "No upload", "MP4 · WebM · MOV · MKV"]}
+        />
+        <ToolStage kind={toolKind("convert-video")} text={stageText("convert-video")}>
+          <ConvertVideoClient />
+        </ToolStage>
       </section>
-
-      <ConvertVideoClient />
 
       <HowToUse
         toolName="Convert Video"
@@ -119,33 +101,33 @@ export default function ConvertVideoPage() {
         }}
       />
 
-      <section className="py-12 px-4 sm:px-6 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <div className="max-w-3xl mx-auto">
-          <h2 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-6">Why convert video in your browser</h2>
+      <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+        <div className="max-w-[760px]">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">Why convert video in your browser</h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {features.map((f) => (
-              <div key={f.title} className="p-5 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md bg-white dark:bg-[#1E1E1E]">
-                <div className="h-9 w-9 rounded-md border border-[#E5E5E5] dark:border-[#2A2A2A] bg-[#F5F5F5] dark:bg-[#252525] flex items-center justify-center mb-4">{f.icon}</div>
-                <h3 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-1.5">{f.title}</h3>
-                <p className="text-sm text-[#737373] leading-relaxed">{f.description}</p>
+              <div key={f.title} className="p-5 border border-hair bg-white">
+                <div className="h-9 w-9 border border-hair bg-paper flex items-center justify-center mb-4">{f.icon}</div>
+                <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">{f.title}</h3>
+                <p className="text-[15px] md:text-base text-grey leading-[1.65]">{f.description}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="py-12 px-4 sm:px-6 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <div className="max-w-2xl mx-auto">
-          <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mb-4">MOV to MP4, and why the format matters</h2>
-          <p className="text-sm text-[#737373] leading-relaxed mb-4">
+      <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+        <div className="max-w-[760px]">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">MOV to MP4, and why the format matters</h2>
+          <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-4">
             MOV is Apple&apos;s container, used by iPhones and QuickTime. It is excellent for editing but not always accepted by Windows apps, Android phones, or web uploads. MP4 is the universal container: it plays on essentially every device and platform made in the last fifteen years. Converting MOV to MP4 usually keeps the same H.264 video inside a different wrapper, which means SammaPix can simply rewrap the stream without re-encoding, finishing almost instantly with no quality loss.
           </p>
-          <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">When is it instant, and when does it re-encode?</h3>
-          <p className="text-sm text-[#737373] leading-relaxed mb-4">
+          <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">When is it instant, and when does it re-encode?</h3>
+          <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-4">
             If the source video codec already fits the target container (MOV H.264 to MP4, for example), SammaPix copies the stream directly, which is near-instant. When the codec is not compatible with the target, such as an old AVI with MPEG-4 or a WebM with VP9 going to MP4, it re-encodes to H.264 using your device&apos;s hardware via WebCodecs, which is still fast.
           </p>
-          <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">Is anything uploaded?</h3>
-          <p className="text-sm text-[#737373] leading-relaxed">
+          <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">Is anything uploaded?</h3>
+          <p className="text-[15px] md:text-base text-grey leading-[1.65]">
             No. Unlike most online converters that send your file to a server, SammaPix does the whole job in your browser. Your video never leaves your device, which is faster and completely private.
           </p>
         </div>

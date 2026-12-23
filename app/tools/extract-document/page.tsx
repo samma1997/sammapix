@@ -3,10 +3,13 @@ import type { Metadata } from "next";
 import { ArrowLeft, FileSearch, Sparkles, ShieldCheck, CheckCircle2 } from "lucide-react";
 import Link from "next/link";
 import ExtractDocumentClient from "@/components/tools/ExtractDocumentClient";
-import ExtractDocumentHeroDemo from "@/components/tools/ExtractDocumentHeroDemo";
 import RelatedTools from "@/components/tools/RelatedTools";
 import { APP_URL } from "@/lib/constants";
 import MetaViewContent from "@/components/tracking/MetaViewContent";
+import ToolHero from "@/components/tool-ui/ToolHero";
+import { toolKind, stageText } from "@/lib/tool-kind";
+import dynamic from "next/dynamic";
+const ToolStage = dynamic(() => import("@/components/tool-ui/ToolStage"));
 
 export const metadata: Metadata = {
   title: "AI Document Extractor Online Free — Receipts & Invoices to JSON",
@@ -102,102 +105,48 @@ export default function ExtractDocumentPage() {
       <MetaViewContent contentName="Document Extractor" contentId="extract-document" />
 
       {/* Hero — Split layout: text left, animated demo right */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-4 sm:pt-5 pb-6">
-        <Link
-          href="/tools"
-          className="inline-flex items-center gap-1.5 text-xs text-[#A3A3A3] dark:text-[#737373] hover:text-[#171717] dark:hover:text-[#E5E5E5] transition-colors mb-2"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.5} />
-          All tools
-        </Link>
-
-        <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_1fr] gap-4 lg:gap-8 items-center">
-          {/* LEFT: Title + copy + trust badges */}
-          <div>
-            <div className="flex items-start gap-3 mb-2">
-              <div
-                className="flex-shrink-0 w-8 h-8 rounded-lg flex items-center justify-center mt-0.5"
-                style={{ backgroundColor: "#6366F115", border: "1px solid #6366F130" }}
-                aria-hidden="true"
-              >
-                <FileSearch className="h-4 w-4" style={{ color: "#6366F1" }} strokeWidth={1.5} />
-              </div>
-              <div className="flex items-baseline gap-2 flex-wrap">
-                <h1 className="text-xl sm:text-[26px] font-semibold text-[#171717] dark:text-[#E5E5E5] tracking-tight leading-tight">
-                  AI Document Extractor. Free
-                </h1>
-                <span className="inline-flex items-center text-[9px] font-bold px-1.5 py-0.5 rounded bg-violet-100 text-violet-700 dark:bg-violet-950/30 dark:text-violet-400 uppercase tracking-wide">
-                  PRO
-                </span>
-              </div>
-            </div>
-
-            <p className="text-sm text-[#737373] dark:text-[#A3A3A3] leading-relaxed mb-3">
-              Upload a receipt, invoice, or scanned document &rarr;{" "}
-              <strong className="text-[#171717] dark:text-[#E5E5E5]">Gemini AI</strong> extracts
-              vendor, date, total, and every line item into structured JSON. Export as CSV in one
-              click. Only a thumbnail is sent to AI; originals stay on device.
-            </p>
-
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#525252] dark:text-[#A3A3A3]">
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                Images &amp; PDFs
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                JSON &amp; CSV export
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                Line-item table
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                Zero retention
-              </span>
-            </div>
-          </div>
-
-          {/* RIGHT: animated demo */}
-          <div className="max-w-[380px] w-full mx-auto lg:mx-0 lg:ml-auto">
-            <ExtractDocumentHeroDemo />
-          </div>
-        </div>
+      <section className="flex flex-col gap-3 bg-white px-4 pb-7 pt-5 text-ink md:gap-5 md:px-14 md:pb-16 md:pt-10">
+        <ToolHero
+          kind={toolKind("extract-document")}
+          name="Document Extractor"
+          title="AI Document Extractor."
+          sub={"Upload a receipt, invoice, or scanned document &rarr; Gemini AI extracts vendor, date, total, and every line item into structured JSON. Export as CSV in one click. Only a thumbnail is sent to AI; originals stay on device."}
+          chips={["Images & PDFs", "JSON & CSV export", "Line-item table", "Zero retention"]}
+        />
+        <ToolStage kind={toolKind("extract-document")} text={stageText("extract-document")}>
+          <ExtractDocumentClient />
+        </ToolStage>
       </section>
 
-      {/* Tool */}
-      <ExtractDocumentClient />
-
       {/* Features */}
-      <section className="py-12 px-4 sm:px-6 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <div className="max-w-3xl mx-auto">
-          <h2 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-6">
+      <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+        <div className="max-w-[760px]">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             How AI document extraction works
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {features.map((f) => (
               <div
                 key={f.title}
-                className={`p-5 border rounded-md ${
+                className={`p-5 border  ${
                   f.highlight
                     ? "border-[#C7D2FE] bg-[#EEF2FF]/30"
-                    : "border-[#E5E5E5] dark:border-[#2A2A2A] bg-white dark:bg-[#1E1E1E]"
+                    : "border-hair bg-white"
                 }`}
               >
                 <div
-                  className={`h-9 w-9 rounded-md border flex items-center justify-center mb-4 ${
+                  className={`h-9 w-9  border flex items-center justify-center mb-4 ${
                     f.highlight
-                      ? "border-[#C7D2FE] bg-white dark:bg-[#1E1E1E]"
-                      : "border-[#E5E5E5] dark:border-[#2A2A2A] bg-[#F5F5F5] dark:bg-[#252525]"
+                      ? "border-[#C7D2FE] bg-white"
+                      : "border-hair bg-paper"
                   }`}
                 >
                   {f.icon}
                 </div>
-                <h3 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-1.5">
+                <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
                   {f.title}
                 </h3>
-                <p className="text-sm text-[#737373] leading-relaxed">{f.description}</p>
+                <p className="text-[15px] md:text-base text-grey leading-[1.65]">{f.description}</p>
               </div>
             ))}
           </div>
@@ -205,22 +154,22 @@ export default function ExtractDocumentPage() {
       </section>
 
       {/* SEO content */}
-      <section className="py-12 px-4 sm:px-6 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <div className="max-w-2xl mx-auto">
-          <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mb-4">
+      <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+        <div className="max-w-[760px]">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Why extract structured data from documents?
           </h2>
-          <p className="text-sm text-[#737373] leading-relaxed mb-6">
+          <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-6">
             Manually re-typing data from receipts and invoices into spreadsheets wastes hours. AI
             document extraction reads the document exactly as a human would — recognizing the vendor,
             date, line items, and totals — and returns a clean, machine-readable JSON object in
             seconds. This structured output feeds directly into accounting software, expense
             management tools, or any custom workflow via CSV.
           </p>
-          <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mb-4">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             What makes a good document for extraction?
           </h2>
-          <p className="text-sm text-[#737373] leading-relaxed mb-4">
+          <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-4">
             The clearer the scan or photo, the better the result. A well-lit, straight-on photo of a
             receipt will extract perfectly. Heavily crumpled or blurry scans may yield partial
             results. Native PDFs (digital invoices, not scanned images) produce the most reliable
@@ -230,18 +179,18 @@ export default function ExtractDocumentPage() {
       </section>
 
       {/* FAQ section */}
-      <section className="py-12 px-4 sm:px-6 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <div className="max-w-2xl mx-auto">
-          <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mb-6">
+      <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+        <div className="max-w-[760px]">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Frequently asked questions
           </h2>
           <div className="space-y-5">
             {faqItems.map((item) => (
               <div key={item.q}>
-                <h3 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-1.5">
+                <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
                   {item.q}
                 </h3>
-                <p className="text-sm text-[#737373] leading-relaxed">{item.a}</p>
+                <p className="text-[15px] md:text-base text-grey leading-[1.65]">{item.a}</p>
               </div>
             ))}
           </div>

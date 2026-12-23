@@ -4,6 +4,9 @@ import { TOOLS } from "@/lib/tools-metadata";
 import RelatedTools from "@/components/tools/RelatedTools";
 import Link from "next/link";
 import dynamic from "next/dynamic";
+import ToolHero from "@/components/tool-ui/ToolHero";
+import { toolKind, stageText } from "@/lib/tool-kind";
+const ToolStage = dynamic(() => import("@/components/tool-ui/ToolStage"));
 
 const OpenXzClient = dynamic(() => import("@/components/tools/OpenXzClient"));
 
@@ -179,61 +182,55 @@ export default function OpenXzPage() {
 
       <main className="min-h-screen bg-white dark:bg-[#191919]">
         {/* Hero */}
-        <section className="px-4 sm:px-6 pt-10 pb-4 max-w-3xl mx-auto text-center">
-          <h1 className="text-2xl sm:text-3xl font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
-            XZ File Opener. Open XZ Online, Free
-          </h1>
-          <p className="text-sm sm:text-base text-[#737373] dark:text-[#A3A3A3] max-w-xl mx-auto mb-2">
-            Extract and view .xz files (LZMA2 compression) directly in your browser. Download
-            individual files or export as ZIP.{" "}
-            <strong className="text-[#171717] dark:text-[#E5E5E5]">
-              Files never leave your device.
-            </strong>
-          </p>
-          <p className="text-xs text-[#A3A3A3] dark:text-[#525252]">
-            Plain .xz and .tar.xz supported · Free up to 200 MB · No software install
-          </p>
-        </section>
-
-        {/* Tool */}
-        <OpenXzClient />
+        <section className="flex flex-col gap-3 bg-white px-4 pb-7 pt-5 text-ink md:gap-5 md:px-14 md:pb-16 md:pt-10">
+        <ToolHero
+          kind={toolKind("open-xz")}
+          name="XZ File Opener"
+          title="XZ File Opener."
+          sub={"Extract and view .xz files (LZMA2 compression) directly in your browser. Download individual files or export as ZIP. Files never leave your device."}
+          chips={[]}
+        />
+        <ToolStage kind={toolKind("open-xz")} text={stageText("open-xz")}>
+          <OpenXzClient />
+        </ToolStage>
+      </section>
 
         {/* Description + internal links */}
-        <section className="px-4 sm:px-6 py-10 max-w-3xl mx-auto">
-          <h2 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+        <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             How it works
           </h2>
-          <p className="text-sm text-[#737373] dark:text-[#A3A3A3] mb-4 leading-relaxed">
+          <p className="text-[15px] md:text-base text-grey mb-4 leading-[1.65]">
             This tool uses{" "}
-            <strong className="text-[#525252] dark:text-[#A3A3A3]">libarchive compiled to WebAssembly</strong>{" "}
+            <strong className="text-grey">libarchive compiled to WebAssembly</strong>{" "}
             to decompress XZ archives entirely in your browser. libarchive supports the LZMA2
             algorithm used by the .xz format, and automatically detects whether the archive is a
             plain .xz (single file) or a .tar.xz (multiple files). No server, no upload, no software.
           </p>
-          <p className="text-sm text-[#737373] dark:text-[#A3A3A3] mb-6 leading-relaxed">
+          <p className="text-[15px] md:text-base text-grey mb-6 leading-[1.65]">
             For .tar.gz and .tgz files, the dedicated{" "}
-            <Link href="/tools/tar-gz" className="text-[#6366F1] hover:underline">
+            <Link href="/tools/tar-gz" className="text-ink hover:underline">
               Open tar.gz Online
             </Link>{" "}
             tool is also available. For .gz files, use the{" "}
-            <Link href="/tools/open-gz" className="text-[#6366F1] hover:underline">
+            <Link href="/tools/open-gz" className="text-ink hover:underline">
               GZ File Opener
             </Link>
             . For .7z archives, see{" "}
-            <Link href="/tools/open-7z" className="text-[#6366F1] hover:underline">
+            <Link href="/tools/open-7z" className="text-ink hover:underline">
               Open 7z Online
             </Link>
             . Read the full guide at{" "}
-            <Link href="/blog/how-to-open-xz-files-online" className="text-[#6366F1] hover:underline">
+            <Link href="/blog/how-to-open-xz-files-online" className="text-ink hover:underline">
               How to Open XZ Files Online
             </Link>
             .
           </p>
 
-          <h2 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Where you will find .xz files
           </h2>
-          <p className="text-sm text-[#737373] dark:text-[#A3A3A3] mb-6 leading-relaxed">
+          <p className="text-[15px] md:text-base text-grey mb-6 leading-[1.65]">
             XZ is the preferred compression for Linux kernel releases (linux-6.x.tar.xz), major
             software packages distributed via Arch Linux, Fedora, and other distributions that
             use xz heavily in their package managers (pacman, rpm). Firmware images for embedded
@@ -241,10 +238,10 @@ export default function OpenXzPage() {
             This tool lets you inspect those files from any device including Windows and macOS.
           </p>
 
-          <h2 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             XZ vs GZ vs BZ2: which is best?
           </h2>
-          <p className="text-sm text-[#737373] dark:text-[#A3A3A3] mb-6 leading-relaxed">
+          <p className="text-[15px] md:text-base text-grey mb-6 leading-[1.65]">
             XZ (LZMA2) typically achieves 20-30% better compression ratios than GZip at comparable
             settings, making archives noticeably smaller. The tradeoff is speed: XZ compression
             is significantly slower than GZip. For archives that are compressed once and downloaded
@@ -254,14 +251,14 @@ export default function OpenXzPage() {
           </p>
 
           {/* FAQ */}
-          <h2 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mb-4">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Frequently asked questions
           </h2>
           <div className="space-y-4">
             {faqSchema.mainEntity.map((q) => (
-              <div key={q.name} className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-xl p-4">
-                <p className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5] mb-1">{q.name}</p>
-                <p className="text-sm text-[#737373] dark:text-[#A3A3A3]">{q.acceptedAnswer.text}</p>
+              <div key={q.name} className="border border-hair p-4">
+                <p className="text-[15px] md:text-base font-medium text-ink mb-1">{q.name}</p>
+                <p className="text-[15px] md:text-base text-grey">{q.acceptedAnswer.text}</p>
               </div>
             ))}
           </div>

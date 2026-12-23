@@ -18,13 +18,13 @@ export default function ToolHero({ kind, name, title, sub, chips }: { kind: Tool
           <h1 className="m-0 font-display text-[32px] font-bold leading-none tracking-[-0.045em] md:text-[60px] md:tracking-[-0.05em]">{title}</h1>
           <p className="m-0 max-w-[640px] text-[15px] leading-[1.5] text-grey md:text-lg">{sub}</p>
         </div>
-        <ul className="m-0 flex list-none flex-wrap gap-1.5 p-0 md:gap-2 lg:max-w-[440px] lg:justify-end">
+        {chips.length > 0 && <ul className="m-0 flex list-none flex-wrap gap-1.5 p-0 md:gap-2 lg:max-w-[440px] lg:justify-end">
           {chips.map((c) => (
             <li key={c} className="px-2 py-[5px] font-mono text-[10px] font-bold uppercase tracking-[0.04em] shadow-[inset_0_0_0_1.5px_#0A0A0A] md:px-2.5 md:py-[7px] md:text-[11px]">
               {c}
             </li>
           ))}
-        </ul>
+        </ul>}
       </div>
     </div>
   );

@@ -7,6 +7,9 @@ import RelatedTools from "@/components/tools/RelatedTools";
 import HowToUse from "@/components/tools/HowToUse";
 import { APP_URL } from "@/lib/constants";
 import MetaViewContent from "@/components/tracking/MetaViewContent";
+import ToolHero from "@/components/tool-ui/ToolHero";
+import { toolKind, stageText } from "@/lib/tool-kind";
+const ToolStage = dynamic(() => import("@/components/tool-ui/ToolStage"));
 
 const AvifToJpgClient = dynamic(() => import("@/components/tools/AvifToJpgClient"));
 
@@ -81,63 +84,18 @@ export default function AvifToJpgPage() {
       <MetaViewContent contentName="AVIF to JPG Converter" contentId="avif-to-jpg" />
 
       {/* Hero — Split layout */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-4 sm:pt-5 pb-6">
-        <Link
-          href="/tools"
-          className="inline-flex items-center gap-1.5 text-xs text-[#A3A3A3] dark:text-[#737373] hover:text-[#171717] dark:hover:text-[#E5E5E5] transition-colors mb-2"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.5} />
-          All tools
-        </Link>
-
-        <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_1fr] gap-4 lg:gap-8 items-center">
-          <div>
-            <div className="flex items-start gap-3 mb-2">
-              <div
-                className="flex-shrink-0 w-8 h-8 rounded-lg flex items-center justify-center mt-0.5"
-                style={{ backgroundColor: "#6366F115", border: "1px solid #6366F130" }}
-                aria-hidden="true"
-              >
-                <FileImage className="h-4 w-4" style={{ color: "#6366F1" }} strokeWidth={1.5} />
-              </div>
-              <h1 className="text-xl sm:text-[26px] font-semibold text-[#171717] dark:text-[#E5E5E5] tracking-tight leading-tight">
-                AVIF to JPG. Open Any AVIF File
-              </h1>
-            </div>
-
-            <p className="text-sm text-[#737373] dark:text-[#A3A3A3] leading-relaxed mb-3">
-              Received an .avif file that won&apos;t open? Convert AVIF to JPG instantly in your browser.{" "}
-              <strong className="text-[#171717] dark:text-[#E5E5E5]">No software to install</strong>,
-              no upload, no signup. Works with any AVIF from Chrome, Edge, or modern websites.
-            </p>
-
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#525252] dark:text-[#A3A3A3]">
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                Batch up to 20
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                Quality control
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                100% private
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                ZIP download
-              </span>
-            </div>
-          </div>
-
-          {/* Right column: tool renders directly — no separate hero demo needed */}
-          <div className="hidden lg:block" aria-hidden="true" />
-        </div>
+      <section className="flex flex-col gap-3 bg-white px-4 pb-7 pt-5 text-ink md:gap-5 md:px-14 md:pb-16 md:pt-10">
+        <ToolHero
+          kind={toolKind("avif-to-jpg")}
+          name="AVIF to JPG Converter"
+          title="AVIF to JPG."
+          sub={"Received an .avif file that won’t open? Convert AVIF to JPG instantly in your browser. No software to install, no upload, no signup. Works with any AVIF from Chrome, Edge, or modern websites."}
+          chips={["Batch up to 20", "Quality control", "100% private", "ZIP download"]}
+        />
+        <ToolStage kind={toolKind("avif-to-jpg")} text={stageText("avif-to-jpg")}>
+          <AvifToJpgClient />
+        </ToolStage>
       </section>
-
-      {/* Tool */}
-      <AvifToJpgClient />
 
       {/* How to use */}
       <HowToUse
@@ -164,24 +122,24 @@ export default function AvifToJpgPage() {
       />
 
       {/* Features */}
-      <section className="py-12 px-4 sm:px-6 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <div className="max-w-3xl mx-auto">
-          <h2 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-6">
+      <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+        <div className="max-w-[760px]">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Why convert AVIF to JPG?
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {features.map((f) => (
               <div
                 key={f.title}
-                className="p-5 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md bg-white dark:bg-[#1E1E1E]"
+                className="p-5 border border-hair bg-white"
               >
-                <div className="h-9 w-9 rounded-md border border-[#E5E5E5] dark:border-[#2A2A2A] bg-[#F5F5F5] dark:bg-[#252525] flex items-center justify-center mb-4">
+                <div className="h-9 w-9 border border-hair bg-paper flex items-center justify-center mb-4">
                   {f.icon}
                 </div>
-                <h3 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-1.5">
+                <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
                   {f.title}
                 </h3>
-                <p className="text-sm text-[#737373] leading-relaxed">{f.description}</p>
+                <p className="text-[15px] md:text-base text-grey leading-[1.65]">{f.description}</p>
               </div>
             ))}
           </div>
@@ -189,44 +147,44 @@ export default function AvifToJpgPage() {
       </section>
 
       {/* SEO content */}
-      <section className="py-12 px-4 sm:px-6 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <div className="max-w-2xl mx-auto">
-          <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mb-4">
+      <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+        <div className="max-w-[760px]">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Why can&apos;t I open my AVIF file?
           </h2>
-          <p className="text-sm text-[#737373] leading-relaxed mb-4">
+          <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-4">
             AVIF (AV1 Image File Format) became the dominant web image format around 2024-2025. Chrome,
             Edge, Firefox and Safari all serve and download AVIF images by default. But many desktop
             apps, email clients, and older operating systems still can&apos;t open .avif files — including
             Windows Photo Viewer on older Windows versions, Adobe Lightroom Classic (pre-2024), Microsoft
             Office, and most email clients.
           </p>
-          <p className="text-sm text-[#737373] leading-relaxed mb-4">
+          <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-4">
             Converting AVIF to JPG gives you maximum compatibility: every app, every device, every
             operating system can open a JPG. The tradeoff is file size — JPG is typically 40-50%
             larger than AVIF at the same visual quality — but for sharing and compatibility purposes
             that is usually acceptable.
           </p>
-          <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+          <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
             How does the AVIF to JPG conversion work?
           </h3>
-          <p className="text-sm text-[#737373] leading-relaxed mb-4">
+          <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-4">
             Modern browsers (Chrome 85+, Firefox 93+, Safari 16+) include a native AVIF decoder.
             SammaPix uses your browser&apos;s built-in decoder to render the AVIF image onto an HTML
             Canvas element, then exports the canvas as a JPEG. The entire process happens locally
             — no file is ever sent to a server.
           </p>
-          <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+          <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
             What about AVIF images with transparency?
           </h3>
-          <p className="text-sm text-[#737373] leading-relaxed">
+          <p className="text-[15px] md:text-base text-grey leading-[1.65]">
             AVIF supports an alpha channel (transparency). JPG does not. When an AVIF with transparency
             is converted, transparent pixels are filled with a solid color. SammaPix lets you choose
             white (default, best for most images) or black background. If you need to preserve
             transparency, convert to{" "}
             <Link
               href="/tools/png-to-jpg"
-              className="underline underline-offset-2 decoration-[#E5E5E5] hover:decoration-[#171717] dark:hover:decoration-[#E5E5E5]"
+              className="underline underline-offset-2 font-semibold text-ink decoration-ink"
             >
               PNG instead
             </Link>

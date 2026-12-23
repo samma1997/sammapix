@@ -3,11 +3,14 @@ import type { Metadata } from "next";
 import { ArrowLeft, LayoutGrid, Shield, CheckCircle2 } from "lucide-react";
 import Link from "next/link";
 import CollageMakerClient from "@/components/tools/CollageMakerClient";
-import CollageMakerHeroDemo from "@/components/tools/CollageMakerHeroDemo";
 import HowToUse from "@/components/tools/HowToUse";
 import RelatedTools from "@/components/tools/RelatedTools";
 import { APP_URL } from "@/lib/constants";
 import MetaViewContent from "@/components/tracking/MetaViewContent";
+import ToolHero from "@/components/tool-ui/ToolHero";
+import { toolKind, stageText } from "@/lib/tool-kind";
+import dynamic from "next/dynamic";
+const ToolStage = dynamic(() => import("@/components/tool-ui/ToolStage"));
 
 const TOOL_URL = `${APP_URL}/tools/collage-maker`;
 
@@ -82,66 +85,18 @@ export default function CollageMakerPage() {
       <MetaViewContent contentName="Photo Collage Maker" contentId="collage-maker" />
 
       {/* Hero split layout */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-4 sm:pt-5 pb-6">
-        <Link
-          href="/tools"
-          className="inline-flex items-center gap-1.5 text-xs text-[#A3A3A3] dark:text-[#737373] hover:text-[#171717] dark:hover:text-[#E5E5E5] transition-colors mb-2"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.5} />
-          All tools
-        </Link>
-
-        <div className="grid grid-cols-1 lg:grid-cols-[1.05fr_1fr] gap-6 lg:gap-10 items-center">
-          {/* Left: copy */}
-          <div>
-            <div className="flex items-start gap-3 mb-2">
-              <div
-                className="flex-shrink-0 w-8 h-8 rounded-lg flex items-center justify-center mt-0.5"
-                style={{ backgroundColor: "#0EA5E915", border: "1px solid #0EA5E930" }}
-                aria-hidden="true"
-              >
-                <LayoutGrid className="h-4 w-4" style={{ color: "#0EA5E9" }} strokeWidth={1.5} />
-              </div>
-              <h1 className="text-xl sm:text-[26px] font-semibold text-[#171717] dark:text-[#E5E5E5] tracking-tight leading-tight">
-                Photo Collage Maker. Free, No Upload
-              </h1>
-            </div>
-
-            <p className="text-sm text-[#737373] dark:text-[#A3A3A3] leading-relaxed mb-3">
-              Combine 2 to 9 photos into a grid collage.{" "}
-              <strong className="text-[#171717] dark:text-[#E5E5E5]">No upload required</strong>
-              {" "}— everything runs in your browser. Pick a layout, set gap and color, download as JPG or PNG.
-            </p>
-
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#525252] dark:text-[#A3A3A3]">
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                8 grid layouts
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                Cover or contain fit
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                JPG or PNG export
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                100% private
-              </span>
-            </div>
-          </div>
-
-          {/* Right: hero demo */}
-          <div className="max-w-[460px] w-full mx-auto lg:mx-0 lg:ml-auto">
-            <CollageMakerHeroDemo />
-          </div>
-        </div>
+      <section className="flex flex-col gap-3 bg-white px-4 pb-7 pt-5 text-ink md:gap-5 md:px-14 md:pb-16 md:pt-10">
+        <ToolHero
+          kind={toolKind("collage-maker")}
+          name="Photo Collage Maker"
+          title="Photo Collage Maker."
+          sub={"Combine 2 to 9 photos into a grid collage. No upload required — everything runs in your browser. Pick a layout, set gap and color, download as JPG or PNG."}
+          chips={["8 grid layouts", "Cover or contain fit", "JPG or PNG export", "100% private"]}
+        />
+        <ToolStage kind={toolKind("collage-maker")} text={stageText("collage-maker")}>
+          <CollageMakerClient />
+        </ToolStage>
       </section>
-
-      {/* Tool */}
-      <CollageMakerClient />
 
       {/* How to use */}
       <HowToUse
@@ -168,24 +123,24 @@ export default function CollageMakerPage() {
       />
 
       {/* Features */}
-      <section className="py-12 px-4 sm:px-6 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <div className="max-w-3xl mx-auto">
-          <h2 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-6">
+      <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+        <div className="max-w-[760px]">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Why make your collage in the browser?
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {features.map((f) => (
               <div
                 key={f.title}
-                className="p-5 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md bg-white dark:bg-[#1E1E1E]"
+                className="p-5 border border-hair bg-white"
               >
-                <div className="h-9 w-9 rounded-md border border-[#E5E5E5] dark:border-[#2A2A2A] bg-[#F5F5F5] dark:bg-[#252525] flex items-center justify-center mb-4">
+                <div className="h-9 w-9 border border-hair bg-paper flex items-center justify-center mb-4">
                   {f.icon}
                 </div>
-                <h3 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-1.5">
+                <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
                   {f.title}
                 </h3>
-                <p className="text-sm text-[#737373] leading-relaxed">{f.description}</p>
+                <p className="text-[15px] md:text-base text-grey leading-[1.65]">{f.description}</p>
               </div>
             ))}
           </div>
@@ -193,51 +148,51 @@ export default function CollageMakerPage() {
       </section>
 
       {/* SEO content */}
-      <section className="py-12 px-4 sm:px-6 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <div className="max-w-2xl mx-auto">
-          <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mb-4">
+      <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+        <div className="max-w-[760px]">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             When do you need a photo collage maker?
           </h2>
-          <p className="text-sm text-[#737373] leading-relaxed mb-4">
+          <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-4">
             A photo collage is the fastest way to tell a visual story with multiple photos at once.
             Instagram before-and-after posts, travel memory grids, e-commerce product galleries,
             family albums and event recaps all benefit from having several images combined into a
             single clean file. Instead of sending eight separate photos to a client or uploading
             them one by one to a story, you send a single collage.
           </p>
-          <p className="text-sm text-[#737373] leading-relaxed mb-4">
+          <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-4">
             SammaPix Collage Maker runs entirely in your browser using the native Canvas API. No
             photo is ever uploaded to a server. You get a clean single-image download you can share
             anywhere instantly.
           </p>
-          <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+          <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
             What is the difference between cover and contain mode?
           </h3>
-          <p className="text-sm text-[#737373] leading-relaxed mb-4">
+          <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-4">
             In <strong>cover mode</strong> (the default) each photo is scaled and cropped to fill
             its cell completely. Every cell is the same size with no empty space. This looks clean
             and professional but may trim the edges of a portrait photo in a landscape cell.
           </p>
-          <p className="text-sm text-[#737373] leading-relaxed mb-4">
+          <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-4">
             In <strong>contain mode</strong> the full photo is always visible inside its cell,
             padded with the background color on the shorter dimension. No cropping occurs. Use this
             when the subject is near the edge of the frame or when exact framing is more important
             than uniform coverage.
           </p>
-          <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+          <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
             Which output size should I choose?
           </h3>
-          <p className="text-sm text-[#737373] leading-relaxed mb-4">
+          <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-4">
             For social media sharing, 1080 px on the long side is a safe choice. Instagram accepts
             up to 1080 px wide. For print or high-quality digital use, choose 2048 px. For quick
             web previews or email attachments, 720 px keeps the file size small. The collage
             maintains the aspect ratio of the grid (for example a 2×2 layout is always square, a
             1×2 is always 2:1 landscape).
           </p>
-          <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+          <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
             How many photos can I combine?
           </h3>
-          <p className="text-sm text-[#737373] leading-relaxed">
+          <p className="text-[15px] md:text-base text-grey leading-[1.65]">
             You can load up to 20 photos in the free tier (200 with Pro). The available grid
             layouts adapt to how many photos you have: with 4 photos the 2×2 layout unlocks, with
             9 photos the 3×3 is available. The tool uses the first N photos for the selected layout
@@ -248,19 +203,19 @@ export default function CollageMakerPage() {
       </section>
 
       {/* Internal links */}
-      <section className="py-8 px-4 sm:px-6 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <div className="max-w-2xl mx-auto">
-          <p className="text-xs text-[#737373] dark:text-[#A3A3A3] leading-relaxed">
+      <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+        <div className="max-w-[760px]">
+          <p className="text-xs text-grey leading-[1.65]">
             After creating your collage, you may want to{" "}
-            <Link href="/tools/instagram-grid-splitter" className="underline hover:text-[#525252] dark:hover:text-[#E5E5E5]">
+            <Link href="/tools/instagram-grid-splitter" className="underline hover:text-grey">
               split it into an Instagram puzzle grid
             </Link>
             ,{" "}
-            <Link href="/tools/add-border" className="underline hover:text-[#525252] dark:hover:text-[#E5E5E5]">
+            <Link href="/tools/add-border" className="underline hover:text-grey">
               add a border or frame
             </Link>
             , or{" "}
-            <Link href="/tools/croproatio" className="underline hover:text-[#525252] dark:hover:text-[#E5E5E5]">
+            <Link href="/tools/croproatio" className="underline hover:text-grey">
               crop it to an exact aspect ratio
             </Link>
             {" "}before sharing.

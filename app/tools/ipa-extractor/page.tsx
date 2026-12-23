@@ -3,6 +3,10 @@ import { APP_URL } from "@/lib/constants";
 import IpaExtractorClient from "@/components/tools/IpaExtractorClient";
 import RelatedTools from "@/components/tools/RelatedTools";
 import Link from "next/link";
+import ToolHero from "@/components/tool-ui/ToolHero";
+import { toolKind, stageText } from "@/lib/tool-kind";
+import dynamic from "next/dynamic";
+const ToolStage = dynamic(() => import("@/components/tool-ui/ToolStage"));
 
 // ─── SEO Metadata ─────────────────────────────────────────────────────────────
 
@@ -195,51 +199,32 @@ export default function IpaExtractorPage() {
 
       <main className="min-h-screen bg-white dark:bg-[#0A0A0A]">
         {/* ── Hero ── */}
-        <section className="max-w-3xl mx-auto px-4 sm:px-6 pt-10 pb-4 text-center">
-          <h1 className="text-3xl sm:text-4xl font-bold text-[#171717] dark:text-[#E5E5E5] tracking-tight mb-3">
-            IPA Extractor
-          </h1>
-          <p className="text-base text-[#737373] dark:text-[#A3A3A3] max-w-xl mx-auto">
-            An IPA is a ZIP archive.{" "}
-            <span className="text-[#171717] dark:text-[#E5E5E5] font-medium">
-              Open and extract the contents of an iOS .ipa app package in your browser — no upload, no install.
-            </span>
-          </p>
-          <div className="mt-3 flex flex-wrap gap-2 justify-center">
-            {[
-              "No upload",
-              ".ipa",
-              "Free",
-              "Inspection only",
-              "Folder structure preserved",
-              "No Xcode needed",
-            ].map((badge) => (
-              <span
-                key={badge}
-                className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#F5F5F5] dark:bg-[#252525] text-[#737373] dark:text-[#A3A3A3]"
-              >
-                {badge}
-              </span>
-            ))}
-          </div>
-        </section>
-
-        {/* ── Tool ── */}
-        <IpaExtractorClient />
+        <section className="flex flex-col gap-3 bg-white px-4 pb-7 pt-5 text-ink md:gap-5 md:px-14 md:pb-16 md:pt-10">
+        <ToolHero
+          kind={toolKind("ipa-extractor")}
+          name="IPA Extractor"
+          title="IPA Extractor."
+          sub={"An IPA is a ZIP archive. Open and extract the contents of an iOS .ipa app package in your browser — no upload, no install."}
+          chips={["No upload", ".ipa", "Free", "Inspection only", "Folder structure preserved"]}
+        />
+        <ToolStage kind={toolKind("ipa-extractor")} text={stageText("ipa-extractor")}>
+          <IpaExtractorClient />
+        </ToolStage>
+      </section>
 
         {/* ── Educational copy ── */}
-        <section className="max-w-3xl mx-auto px-4 sm:px-6 py-8 border-t border-[#F5F5F5] dark:border-[#1A1A1A]">
-          <h2 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-2">
+        <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Why does this work?
           </h2>
-          <p className="text-sm text-[#737373] dark:text-[#A3A3A3] leading-relaxed">
+          <p className="text-[15px] md:text-base text-grey leading-[1.65]">
             iOS app packages (.ipa) are standard ZIP archives with a different extension. This tool
             uses JSZip to open the archive directly in your browser and exposes every file inside
             — the Payload/ folder containing the .app bundle, Info.plist metadata, compiled
             frameworks, asset catalogs, and signature files — so you can inspect or extract
             exactly what you need. No upload, no server, no iOS device required.
           </p>
-          <p className="text-sm text-[#737373] dark:text-[#A3A3A3] leading-relaxed mt-3">
+          <p className="text-[15px] md:text-base text-grey leading-[1.65] mt-3">
             Note: Info.plist files inside IPA packages are often stored in binary format (bplist).
             When the plist is plain XML, this tool extracts the app name and bundle ID automatically.
             When it is binary, it is listed as a file you can download but not parsed — this is an
@@ -248,32 +233,32 @@ export default function IpaExtractorPage() {
         </section>
 
         {/* ── Internal links ── */}
-        <section className="max-w-3xl mx-auto px-4 sm:px-6 py-8 border-t border-[#F5F5F5] dark:border-[#1A1A1A]">
-          <p className="text-xs text-[#A3A3A3] dark:text-[#525252] text-center mb-4">
+        <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+          <p className="text-xs text-grey text-center mb-4">
             Other archive tools you might need
           </p>
           <div className="flex flex-wrap gap-2 justify-center">
             <Link
               href="/tools/apk-extractor"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#737373] dark:text-[#A3A3A3] border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg hover:border-[#0EA5E9] hover:text-[#0EA5E9] transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-grey border border-hair hover:border-[#0EA5E9] hover:text-ink transition-colors"
             >
               APK Extractor
             </Link>
             <Link
               href="/tools/unrar"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#737373] dark:text-[#A3A3A3] border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg hover:border-[#0EA5E9] hover:text-[#0EA5E9] transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-grey border border-hair hover:border-[#0EA5E9] hover:text-ink transition-colors"
             >
               Open RAR Online
             </Link>
             <Link
               href="/tools/open-7z"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#737373] dark:text-[#A3A3A3] border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg hover:border-[#0EA5E9] hover:text-[#0EA5E9] transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-grey border border-hair hover:border-[#0EA5E9] hover:text-ink transition-colors"
             >
               Open 7z Online
             </Link>
             <Link
               href="/tools/zip-creator"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#737373] dark:text-[#A3A3A3] border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg hover:border-[#0EA5E9] hover:text-[#0EA5E9] transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-grey border border-hair hover:border-[#0EA5E9] hover:text-ink transition-colors"
             >
               Create ZIP
             </Link>
@@ -283,13 +268,13 @@ export default function IpaExtractorPage() {
         {/* ============================================================ */}
         {/*  Quick answer — AI citation hook                             */}
         {/* ============================================================ */}
-        <section className="py-10 px-4 sm:px-6 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-          <div className="max-w-2xl mx-auto">
-            <h3 id="quick-answer" className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+        <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+          <div className="max-w-[760px]">
+            <h3 id="quick-answer" className="text-sm font-semibold text-ink mb-3">
               Quick answer
             </h3>
-            <div data-tts-skip className="bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] rounded-md p-5">
-              <p className="text-sm text-[#525252] dark:text-[#E5E5E5] leading-relaxed">
+            <div data-tts-skip className="bg-gray-50 border border-gray-200 p-5">
+              <p className="text-[15px] md:text-base text-grey leading-[1.65]">
                 SammaPix IPA Extractor lets you open and extract an iOS .ipa file online for free without installing Xcode or any software. An IPA is a standard ZIP archive — drop it and the tool opens it in your browser using JSZip, displaying the full internal file tree including the Payload folder, Info.plist, frameworks, and assets. Your file never leaves your device. You can download individual files for free; exporting everything as a ZIP requires a Day Pass or Pro plan.
               </p>
             </div>
@@ -297,7 +282,7 @@ export default function IpaExtractorPage() {
         </section>
 
         {/* ── Related tools ── */}
-        <section className="max-w-3xl mx-auto px-4 sm:px-6 pb-16">
+        <section className="max-w-[760px] px-[18px] md:px-14 pb-16">
           <RelatedTools toolId="ipa-extractor" />
         </section>
       </main>

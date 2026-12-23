@@ -4,11 +4,14 @@ import { ArrowLeft, FileImage, Layers, Zap, CheckCircle2 } from "lucide-react";
 import Link from "next/link";
 import HowToUse from "@/components/tools/HowToUse";
 import PdfToImageClient from "@/components/tools/PdfToImageClient";
-import PdfToImageHeroDemo from "@/components/tools/PdfToImageHeroDemo";
 import NextStepSuggestions from "@/components/tools/NextStepSuggestions";
 import RelatedTools from "@/components/tools/RelatedTools";
 import { APP_URL } from "@/lib/constants";
 import MetaViewContent from "@/components/tracking/MetaViewContent";
+import ToolHero from "@/components/tool-ui/ToolHero";
+import { toolKind, stageText } from "@/lib/tool-kind";
+import dynamic from "next/dynamic";
+const ToolStage = dynamic(() => import("@/components/tool-ui/ToolStage"));
 
 
 // ── Metadata ──────────────────────────────────────────────────────────────────
@@ -88,68 +91,22 @@ export default function PdfToImagePage() {
       <MetaViewContent contentName="PDF to Image" contentId="pdf-to-image" />
 
       {/* Hero — Split layout */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-4 sm:pt-5 pb-6">
-        <Link
-          href="/tools"
-          className="inline-flex items-center gap-1.5 text-xs text-[#A3A3A3] dark:text-[#737373] hover:text-[#171717] dark:hover:text-[#E5E5E5] transition-colors mb-2"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.5} />
-          All tools
-        </Link>
-
-        <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_1fr] gap-4 lg:gap-8 items-center">
-          <div>
-            <div className="flex items-start gap-3 mb-2">
-              <div
-                className="flex-shrink-0 w-8 h-8 rounded-lg flex items-center justify-center mt-0.5"
-                style={{ backgroundColor: "#6366F115", border: "1px solid #6366F130" }}
-                aria-hidden="true"
-              >
-                <FileImage className="h-4 w-4" style={{ color: "#6366F1" }} strokeWidth={1.5} />
-              </div>
-              <h1 className="text-xl sm:text-[26px] font-semibold text-[#171717] dark:text-[#E5E5E5] tracking-tight leading-tight">
-                PDF to Image. Every Page, Free
-              </h1>
-            </div>
-
-            <p className="text-sm text-[#737373] dark:text-[#A3A3A3] leading-relaxed mb-3">
-              Convert every PDF page to{" "}
-              <strong className="text-[#171717] dark:text-[#E5E5E5]">JPG, PNG or WebP</strong>{" "}
-              instantly. Adjustable resolution 72-600 DPI, download single pages or all as ZIP. Runs entirely in your browser.
-            </p>
-
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#525252] dark:text-[#A3A3A3]">
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                JPG · PNG · WebP
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                72-600 DPI
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                ZIP download
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                No upload
-              </span>
-            </div>
-          </div>
-
-          <div className="max-w-[380px] w-full mx-auto lg:mx-0 lg:ml-auto">
-            <PdfToImageHeroDemo />
-          </div>
-        </div>
+      <section className="flex flex-col gap-3 bg-white px-4 pb-7 pt-5 text-ink md:gap-5 md:px-14 md:pb-16 md:pt-10">
+        <ToolHero
+          kind={toolKind("pdf-to-image")}
+          name="PDF to Image"
+          title="PDF to Image."
+          sub={"Convert every PDF page to JPG, PNG or WebP instantly. Adjustable resolution 72-600 DPI, download single pages or all as ZIP. Runs entirely in your browser."}
+          chips={["JPG · PNG · WebP", "72-600 DPI", "ZIP download", "No upload"]}
+        />
+        <ToolStage kind={toolKind("pdf-to-image")} text={stageText("pdf-to-image")}>
+          <PdfToImageClient />
+        </ToolStage>
       </section>
 
-      {/* Tool */}
-      <PdfToImageClient />
-
       {/* Next step suggestions */}
-      <section className="px-4 sm:px-6 pb-2">
-        <div className="max-w-3xl mx-auto">
+      <section className="px-[18px] md:px-14 pb-2">
+        <div className="max-w-[760px]">
           <NextStepSuggestions currentTool="pdf-to-image" />
         </div>
       </section>
@@ -178,24 +135,24 @@ export default function PdfToImagePage() {
       />
 
       {/* Features */}
-      <section className="py-12 px-4 sm:px-6 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <div className="max-w-3xl mx-auto">
-          <h2 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-6">
+      <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+        <div className="max-w-[760px]">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Why use SammaPix to convert PDF to images?
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {features.map((f) => (
               <div
                 key={f.title}
-                className="p-5 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md bg-white dark:bg-[#1E1E1E]"
+                className="p-5 border border-hair bg-white"
               >
-                <div className="h-9 w-9 rounded-md border border-[#E5E5E5] dark:border-[#2A2A2A] bg-[#F5F5F5] dark:bg-[#252525] flex items-center justify-center mb-4">
+                <div className="h-9 w-9 border border-hair bg-paper flex items-center justify-center mb-4">
                   {f.icon}
                 </div>
-                <h3 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-1.5">
+                <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
                   {f.title}
                 </h3>
-                <p className="text-sm text-[#737373] leading-relaxed">{f.description}</p>
+                <p className="text-[15px] md:text-base text-grey leading-[1.65]">{f.description}</p>
               </div>
             ))}
           </div>
@@ -203,12 +160,12 @@ export default function PdfToImagePage() {
       </section>
 
       {/* Long-form SEO content */}
-      <section className="py-12 px-4 sm:px-6 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <div className="max-w-2xl mx-auto">
-          <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mb-4">
+      <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+        <div className="max-w-[760px]">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Why convert PDF to image?
           </h2>
-          <p className="text-sm text-[#737373] leading-relaxed mb-4">
+          <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-4">
             PDFs are the standard for documents, but images are often far more practical. When you
             need to share a single page in an email, post a document screenshot on social media,
             embed a PDF page in a blog post, or use a page as a product thumbnail, converting PDF
@@ -216,62 +173,62 @@ export default function PdfToImagePage() {
             operating system without requiring a PDF viewer.
           </p>
 
-          <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+          <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
             When to choose JPG vs PNG vs WebP
           </h3>
-          <ul className="text-sm text-[#737373] leading-relaxed space-y-2 list-none pl-0 mb-6">
+          <ul className="text-sm text-grey leading-relaxed space-y-2 list-none pl-0 mb-6">
             <li className="flex items-start gap-2">
-              <span className="text-[#6366F1] mt-0.5"> &mdash; </span>
+              <span className="text-ink mt-0.5"> &mdash; </span>
               <span>
-                <strong className="text-[#525252] dark:text-[#A3A3A3]">JPG:</strong> Best for
+                <strong className="text-grey">JPG:</strong> Best for
                 photos and full-color pages. Smaller file size than PNG. Universal compatibility.
               </span>
             </li>
             <li className="flex items-start gap-2">
-              <span className="text-[#6366F1] mt-0.5"> &mdash; </span>
+              <span className="text-ink mt-0.5"> &mdash; </span>
               <span>
-                <strong className="text-[#525252] dark:text-[#A3A3A3]">PNG:</strong> Lossless
+                <strong className="text-grey">PNG:</strong> Lossless
                 compression. Best for text-heavy PDFs, charts, diagrams, and documents where sharp
                 edges and crisp text matter.
               </span>
             </li>
             <li className="flex items-start gap-2">
-              <span className="text-[#6366F1] mt-0.5"> &mdash; </span>
+              <span className="text-ink mt-0.5"> &mdash; </span>
               <span>
-                <strong className="text-[#525252] dark:text-[#A3A3A3]">WebP:</strong> Modern
+                <strong className="text-grey">WebP:</strong> Modern
                 format supported by all browsers. ~25-34% smaller than JPG at the same quality.
                 Ideal for web publishing and e-commerce.
               </span>
             </li>
           </ul>
 
-          <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+          <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
             Which resolution should I choose?
           </h3>
-          <p className="text-sm text-[#737373] leading-relaxed mb-4">
+          <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-4">
             Resolution (scale) determines how many pixels per PDF unit are rendered. At 1x (72dpi),
             the output is suitable for quick web previews. At 2x (144dpi), you get clean, sharp
             images good for most uses including email and social media. At 3x (216dpi), the output
             is large and crisp enough for printing or professional use.
           </p>
 
-          <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+          <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
             How SammaPix converts PDF to images
           </h3>
-          <p className="text-sm text-[#737373] leading-relaxed mb-4">
+          <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-4">
             SammaPix uses{" "}
-            <code className="text-xs bg-[#F5F5F5] dark:bg-[#252525] px-1.5 py-0.5 rounded border border-[#E5E5E5] dark:border-[#2A2A2A] dark:text-[#E5E5E5]">
+            <code className="text-xs bg-paper px-1.5 py-0.5 border border-hair">
               PDF.js
             </code>{" "}
             (the open-source PDF renderer maintained by Mozilla) to render each page to an HTML
             canvas element in your browser. The canvas is then exported to your chosen format using
             the browser&apos;s native{" "}
-            <code className="text-xs bg-[#F5F5F5] dark:bg-[#252525] px-1.5 py-0.5 rounded border border-[#E5E5E5] dark:border-[#2A2A2A] dark:text-[#E5E5E5]">
+            <code className="text-xs bg-paper px-1.5 py-0.5 border border-hair">
               toBlob()
             </code>{" "}
             API. Everything runs locally &mdash; your PDF never leaves your computer.
           </p>
-          <p className="text-sm text-[#737373] leading-relaxed">
+          <p className="text-[15px] md:text-base text-grey leading-[1.65]">
             Password-protected PDFs will show a clear error message. Corrupted files are handled
             gracefully. Free users can convert up to 20 pages per PDF; Pro users can convert up to
             200 pages in a single session.

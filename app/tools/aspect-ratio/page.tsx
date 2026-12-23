@@ -5,6 +5,9 @@ import RelatedTools from "@/components/tools/RelatedTools";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { getAllRatios, namedSizes } from "@/lib/aspect-ratios";
+import ToolHero from "@/components/tool-ui/ToolHero";
+import { toolKind, stageText } from "@/lib/tool-kind";
+const ToolStage = dynamic(() => import("@/components/tool-ui/ToolStage"));
 
 const AspectRatioClient = dynamic(() => import("@/components/tools/AspectRatioClient"));
 
@@ -249,91 +252,88 @@ export default function AspectRatioPage() {
 
       <main className="min-h-screen bg-white dark:bg-[#191919]">
         {/* Hero */}
-        <section className="px-4 sm:px-6 pt-10 pb-4 max-w-3xl mx-auto text-center">
-          <h1 className="text-2xl sm:text-3xl font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
-            Aspect Ratio Calculator
-          </h1>
-          <p className="text-sm sm:text-base text-[#737373] dark:text-[#A3A3A3] max-w-xl mx-auto mb-2">
-            Convert any aspect ratio to exact pixel dimensions. Pick 9:16, enter width 1080 and get{" "}
-            <strong className="text-[#171717] dark:text-[#E5E5E5]">1080 x 1920 px</strong> instantly.
-          </p>
-          <p className="text-xs text-[#A3A3A3] dark:text-[#525252]">
-            9:16, 16:9, 4:3, 1:1, 4:5, 3:2, 21:9 and more · Ratio to pixels, pixels to ratio, resize keeping ratio · Free
-          </p>
-        </section>
-
-        {/* Calculator */}
-        <AspectRatioClient />
+        <section className="flex flex-col gap-3 bg-white px-4 pb-7 pt-5 text-ink md:gap-5 md:px-14 md:pb-16 md:pt-10">
+        <ToolHero
+          kind={toolKind("aspect-ratio")}
+          name="Aspect Ratio Calculator"
+          title="Aspect Ratio Calculator."
+          sub={"Convert any aspect ratio to exact pixel dimensions. Pick 9:16, enter width 1080 and get 1080 x 1920 px instantly."}
+          chips={[]}
+        />
+        <ToolStage kind={toolKind("aspect-ratio")} text={stageText("aspect-ratio")}>
+          <AspectRatioClient />
+        </ToolStage>
+      </section>
 
         {/* Content section */}
-        <section className="px-4 sm:px-6 py-10 max-w-3xl mx-auto">
+        <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
 
           {/* Common ratios in pixels (exact query answers) */}
-          <h2 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Common aspect ratios in pixels
           </h2>
-          <p className="text-sm text-[#737373] dark:text-[#A3A3A3] mb-4 leading-relaxed">
+          <p className="text-[15px] md:text-base text-grey mb-4 leading-[1.65]">
             Here are the most searched ratios and their exact pixel dimensions:
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8">
-            <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-xl p-4">
-              <p className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-1">9:16 in pixels</p>
-              <p className="text-sm text-[#737373] dark:text-[#A3A3A3] leading-relaxed">
+            <div className="border border-hair p-4">
+              <p className="text-[15px] md:text-base font-semibold text-ink mb-1">9:16 in pixels</p>
+              <p className="text-[15px] md:text-base text-grey leading-[1.65]">
                 The 9:16 vertical format is used for Instagram Reels, TikTok, YouTube Shorts, and Stories.
-                The standard sizes are <strong className="text-[#525252] dark:text-[#A3A3A3]">1080 x 1920 px</strong> (Full HD),
+                The standard sizes are <strong className="text-grey">1080 x 1920 px</strong> (Full HD),
                 720 x 1280 px (HD), and 1440 x 2560 px (2K). Height is always 16/9 times the width.
               </p>
             </div>
-            <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-xl p-4">
-              <p className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-1">16:9 in pixels</p>
-              <p className="text-sm text-[#737373] dark:text-[#A3A3A3] leading-relaxed">
+            <div className="border border-hair p-4">
+              <p className="text-[15px] md:text-base font-semibold text-ink mb-1">16:9 in pixels</p>
+              <p className="text-[15px] md:text-base text-grey leading-[1.65]">
                 The 16:9 widescreen format is used for YouTube videos, HD monitors, and presentations.
-                Standard sizes: <strong className="text-[#525252] dark:text-[#A3A3A3]">1920 x 1080 px</strong> (1080p),
+                Standard sizes: <strong className="text-grey">1920 x 1080 px</strong> (1080p),
                 1280 x 720 px (720p), and 3840 x 2160 px (4K). Width is always 16/9 times the height.
               </p>
             </div>
-            <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-xl p-4">
-              <p className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-1">4:3 in pixels</p>
-              <p className="text-sm text-[#737373] dark:text-[#A3A3A3] leading-relaxed">
+            <div className="border border-hair p-4">
+              <p className="text-[15px] md:text-base font-semibold text-ink mb-1">4:3 in pixels</p>
+              <p className="text-[15px] md:text-base text-grey leading-[1.65]">
                 The classic 4:3 ratio is used for iPads, older monitors, and photo prints.
-                Common sizes: <strong className="text-[#525252] dark:text-[#A3A3A3]">1024 x 768 px</strong>,
+                Common sizes: <strong className="text-grey">1024 x 768 px</strong>,
                 1920 x 1440 px, and 2048 x 1536 px. Width is 4/3 times the height.
               </p>
             </div>
-            <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-xl p-4">
-              <p className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-1">4:5 in pixels</p>
-              <p className="text-sm text-[#737373] dark:text-[#A3A3A3] leading-relaxed">
+            <div className="border border-hair p-4">
+              <p className="text-[15px] md:text-base font-semibold text-ink mb-1">4:5 in pixels</p>
+              <p className="text-[15px] md:text-base text-grey leading-[1.65]">
                 The 4:5 portrait ratio is the tallest format Instagram allows in the feed.
-                The recommended export size is <strong className="text-[#525252] dark:text-[#A3A3A3]">1080 x 1350 px</strong>.
+                The recommended export size is <strong className="text-grey">1080 x 1350 px</strong>.
                 Height is 5/4 times the width.
               </p>
             </div>
           </div>
 
           {/* Reference table */}
-          <h2 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Aspect ratio reference table
           </h2>
           <div className="overflow-x-auto mb-8">
             <table className="w-full text-sm border-collapse">
               <thead>
-                <tr className="bg-[#F5F5F5] dark:bg-[#222222]">
-                  <th className="text-left px-3 py-2.5 text-xs font-semibold text-[#525252] dark:text-[#A3A3A3] border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-tl-lg">Ratio</th>
-                  <th className="text-left px-3 py-2.5 text-xs font-semibold text-[#525252] dark:text-[#A3A3A3] border border-[#E5E5E5] dark:border-[#2A2A2A]">Common pixel sizes</th>
-                  <th className="text-left px-3 py-2.5 text-xs font-semibold text-[#525252] dark:text-[#A3A3A3] border border-[#E5E5E5] dark:border-[#2A2A2A]">Best for</th>
-                  <th className="text-left px-3 py-2.5 text-xs font-semibold text-[#525252] dark:text-[#A3A3A3] border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-tr-lg">Crop tool</th>
+                <tr className="bg-paper">
+                  <th className="text-left px-3 py-2.5 text-xs font-semibold text-grey border border-hair rounded-tl-lg">Ratio</th>
+                  <th className="text-left px-3 py-2.5 text-xs font-semibold text-grey border border-hair">Common pixel sizes</th>
+                  <th className="text-left px-3 py-2.5 text-xs font-semibold text-grey border border-hair">Best for</th>
+                  <th className="text-left px-3 py-2.5 text-xs font-semibold text-grey border border-hair rounded-tr-lg">Crop tool</th>
                 </tr>
               </thead>
               <tbody>
                 {REFERENCE_TABLE.map((row, i) => (
-                  <tr key={row.ratio} className={i % 2 === 0 ? "bg-white dark:bg-[#191919]" : "bg-[#FAFAFA] dark:bg-[#1E1E1E]"}>
-                    <td className="px-3 py-2.5 font-mono font-semibold text-[#171717] dark:text-[#E5E5E5] border border-[#E5E5E5] dark:border-[#2A2A2A] whitespace-nowrap">{row.ratio}</td>
-                    <td className="px-3 py-2.5 text-[#737373] dark:text-[#A3A3A3] border border-[#E5E5E5] dark:border-[#2A2A2A] whitespace-nowrap">{row.sizes}</td>
-                    <td className="px-3 py-2.5 text-[#737373] dark:text-[#A3A3A3] border border-[#E5E5E5] dark:border-[#2A2A2A]">{row.bestFor}</td>
-                    <td className="px-3 py-2.5 border border-[#E5E5E5] dark:border-[#2A2A2A] whitespace-nowrap">
+                  <tr key={row.ratio} className={i % 2 === 0 ? "bg-white" : "bg-paper"}>
+                    <td className="px-3 py-2.5 font-mono font-semibold text-ink border border-hair whitespace-nowrap">{row.ratio}</td>
+                    <td className="px-3 py-2.5 text-grey border border-hair whitespace-nowrap">{row.sizes}</td>
+                    <td className="px-3 py-2.5 text-grey border border-hair">{row.bestFor}</td>
+                    <td className="px-3 py-2.5 border border-hair whitespace-nowrap">
                       <Link
                         href={`/crop/${row.cropSlug}`}
-                        className="text-[#6366F1] hover:underline text-xs font-medium"
+                        className="text-ink hover:underline text-xs font-medium"
                       >
                         Crop to {row.ratio}
                       </Link>
@@ -345,10 +345,10 @@ export default function AspectRatioPage() {
           </div>
 
           {/* Internal links */}
-          <h2 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Crop to an exact ratio
           </h2>
-          <p className="text-sm text-[#737373] dark:text-[#A3A3A3] mb-4 leading-relaxed">
+          <p className="text-[15px] md:text-base text-grey mb-4 leading-[1.65]">
             Once you know the pixel dimensions you need, use the SammaPix crop tools to trim your image to the exact ratio:
           </p>
           <div className="flex flex-wrap gap-2 mb-6">
@@ -367,48 +367,48 @@ export default function AspectRatioPage() {
               <Link
                 key={link.href}
                 href={link.href}
-                className="px-3 py-1.5 rounded-lg border border-[#E5E5E5] dark:border-[#2A2A2A] text-sm text-[#525252] dark:text-[#A3A3A3] hover:border-[#6366F1] hover:text-[#6366F1] transition-colors duration-150"
+                className="px-3 py-1.5 border border-hair text-sm text-grey hover:border-[#6366F1] hover:text-ink transition-colors duration-150"
               >
                 {link.label}
               </Link>
             ))}
           </div>
-          <p className="text-sm text-[#737373] dark:text-[#A3A3A3] mb-6 leading-relaxed">
+          <p className="text-[15px] md:text-base text-grey mb-6 leading-[1.65]">
             Need to resize after cropping? Use the{" "}
-            <Link href="/tools/resize" className="text-[#6366F1] hover:underline">
+            <Link href="/tools/resize" className="text-ink hover:underline">
               image resizer
             </Link>{" "}
             to scale to any exact pixel size. For compressing the result, see{" "}
-            <Link href="/tools/compress" className="text-[#6366F1] hover:underline">
+            <Link href="/tools/compress" className="text-ink hover:underline">
               Image Compress
             </Link>
             . Learn more in the{" "}
-            <Link href="/blog/aspect-ratio-in-pixels-guide" className="text-[#6366F1] hover:underline">
+            <Link href="/blog/aspect-ratio-in-pixels-guide" className="text-ink hover:underline">
               aspect ratio in pixels guide
             </Link>
             .
           </p>
 
           {/* FAQ */}
-          <h2 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mb-4">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Frequently asked questions
           </h2>
           <div className="space-y-4">
             {faqSchema.mainEntity.map((q) => (
-              <div key={q.name} className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-xl p-4">
-                <p className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5] mb-1">{q.name}</p>
-                <p className="text-sm text-[#737373] dark:text-[#A3A3A3]">{q.acceptedAnswer.text}</p>
+              <div key={q.name} className="border border-hair p-4">
+                <p className="text-[15px] md:text-base font-medium text-ink mb-1">{q.name}</p>
+                <p className="text-[15px] md:text-base text-grey">{q.acceptedAnswer.text}</p>
               </div>
             ))}
           </div>
         </section>
 
         {/* Popular aspect ratios in pixels — links into the /aspect-ratio cluster */}
-        <section className="px-4 sm:px-6 py-10 max-w-3xl mx-auto border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-          <h2 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mb-2">
+        <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Aspect ratios in pixels
           </h2>
-          <p className="text-sm text-[#737373] dark:text-[#A3A3A3] mb-5">
+          <p className="text-[15px] md:text-base text-grey mb-5">
             See the exact pixel sizes and a full dimensions table for each common ratio.
           </p>
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
@@ -418,13 +418,13 @@ export default function AspectRatioPage() {
                 <Link
                   key={r.slug}
                   href={`/aspect-ratio/${r.slug}`}
-                  className="group flex items-center justify-between px-3 py-2 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md bg-white dark:bg-[#1E1E1E] hover:border-[#A3A3A3] dark:hover:border-[#404040] transition-colors"
+                  className="group flex items-center justify-between px-3 py-2 border border-hair bg-white hover:border-[#A3A3A3] transition-colors"
                 >
-                  <span className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5]">
+                  <span className="text-sm font-medium text-ink">
                     {r.ratioLabel} in pixels
                   </span>
                   {primary && (
-                    <span className="text-[11px] text-[#A3A3A3] font-mono hidden sm:inline">{primary}</span>
+                    <span className="text-[11px] text-grey font-mono hidden sm:inline">{primary}</span>
                   )}
                 </Link>
               );

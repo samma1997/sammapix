@@ -2,11 +2,14 @@ import type { Metadata } from "next";
 import { ArrowLeft, ArrowRight, Crop, Hand, FolderArchive, Shield, CheckCircle2 } from "lucide-react";
 import Link from "next/link";
 import CropRatioClient from "@/components/tools/CropRatioClient";
-import CroproatioHeroDemo from "@/components/tools/CroproatioHeroDemo";
 import HowToUse from "@/components/tools/HowToUse";
 import RelatedTools from "@/components/tools/RelatedTools";
 import { APP_URL } from "@/lib/constants";
 import MetaViewContent from "@/components/tracking/MetaViewContent";
+import ToolHero from "@/components/tool-ui/ToolHero";
+import { toolKind, stageText } from "@/lib/tool-kind";
+import dynamic from "next/dynamic";
+const ToolStage = dynamic(() => import("@/components/tool-ui/ToolStage"));
 
 
 export const metadata: Metadata = {
@@ -190,70 +193,18 @@ export default function CropRatioPage() {
       />
 
       {/* Hero — Split layout: text left, animated demo right */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-6 sm:pt-8 pb-2">
-        <Link
-          href="/tools"
-          className="inline-flex items-center gap-1.5 text-xs text-[#A3A3A3] dark:text-[#737373] hover:text-[#171717] dark:hover:text-[#E5E5E5] transition-colors mb-3"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.5} />
-          All tools
-        </Link>
-
-        <div className="grid grid-cols-1 lg:grid-cols-[1.05fr_1fr] gap-6 lg:gap-10 items-center">
-          {/* ── LEFT: Title + copy + trust badges ── */}
-          <div>
-            <div className="flex items-start gap-3 mb-3">
-              <div
-                className="flex-shrink-0 w-9 h-9 rounded-lg flex items-center justify-center mt-0.5"
-                style={{ backgroundColor: "#EC489915", border: "1px solid #EC489930" }}
-                aria-hidden="true"
-              >
-                <Crop className="h-[18px] w-[18px]" style={{ color: "#EC4899" }} strokeWidth={1.5} />
-              </div>
-              <h1 className="text-2xl sm:text-3xl font-semibold text-[#171717] dark:text-[#E5E5E5] tracking-tight leading-tight">
-                Crop to Ratio. Instagram, TikTok, YouTube
-              </h1>
-            </div>
-
-            <p className="text-[15px] text-[#737373] dark:text-[#A3A3A3] leading-relaxed mb-4">
-              Crop images to any aspect ratio with{" "}
-              <strong className="text-[#171717] dark:text-[#E5E5E5]">drag-to-resize handles</strong>{" "}
-              like Photoshop or Figma. Pick a preset (1:1, 4:5, 9:16, 16:9), or
-              drag corners and edges to set custom dimensions. Hold{" "}
-              <kbd className="px-1 py-0.5 rounded border border-[#E5E5E5] dark:border-[#333] bg-[#FAFAFA] dark:bg-[#252525] font-mono text-[11px]">Shift</kbd>{" "}
-              to keep the ratio. Batch process in your browser, no upload,
-              no signup.
-            </p>
-
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-[#525252] dark:text-[#A3A3A3]">
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                Drag handles
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                4 social presets
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                Batch ZIP
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                No upload
-              </span>
-            </div>
-          </div>
-
-          {/* ── RIGHT: Auto-cycling demo across 4 social aspect ratios ── */}
-          <div className="max-w-[460px] w-full mx-auto lg:mx-0 lg:ml-auto">
-            <CroproatioHeroDemo />
-          </div>
-        </div>
+      <section className="flex flex-col gap-3 bg-white px-4 pb-7 pt-5 text-ink md:gap-5 md:px-14 md:pb-16 md:pt-10">
+        <ToolHero
+          kind={toolKind("croproatio")}
+          name="Crop & Ratio"
+          title="Crop to Ratio."
+          sub={"Crop images to any aspect ratio with drag-to-resize handles like Photoshop or Figma. Pick a preset (1:1, 4:5, 9:16, 16:9), or drag corners and edges to set custom dimensions. Hold Shift to keep the ratio. Batch process in your browser, no upload, no signup."}
+          chips={["Drag handles", "4 social presets", "Batch ZIP", "No upload"]}
+        />
+        <ToolStage kind={toolKind("croproatio")} text={stageText("croproatio")}>
+          <CropRatioClient />
+        </ToolStage>
       </section>
-
-      {/* Tool + Next Step suggestions */}
-      <CropRatioClient />
 
       <HowToUse
         toolName="CropRatio"
@@ -355,26 +306,26 @@ export default function CropRatioPage() {
       />
 
       {/* How it works */}
-      <section className="py-12 px-4 sm:px-6 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <div className="max-w-3xl mx-auto">
-          <h2 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-6">
+      <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+        <div className="max-w-[760px]">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             How it works
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
             {steps.map((s) => (
               <div
                 key={s.n}
-                className="p-4 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md bg-white dark:bg-[#1E1E1E]"
+                className="p-4 border border-hair bg-white"
               >
-                <div className="h-7 w-7 rounded-full bg-[#F5F5F5] dark:bg-[#252525] border border-[#E5E5E5] dark:border-[#2A2A2A] flex items-center justify-center mb-3">
-                  <span className="text-xs font-semibold text-[#525252]">
+                <div className="h-7 w-7 rounded-full bg-paper border border-hair flex items-center justify-center mb-3">
+                  <span className="text-xs font-semibold text-grey">
                     {s.n}
                   </span>
                 </div>
-                <h3 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-1">
+                <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
                   {s.title}
                 </h3>
-                <p className="text-xs text-[#737373] leading-relaxed">
+                <p className="text-xs text-grey leading-[1.65]">
                   {s.desc}
                 </p>
               </div>
@@ -384,24 +335,24 @@ export default function CropRatioPage() {
       </section>
 
       {/* Features */}
-      <section className="py-12 px-4 sm:px-6 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <div className="max-w-3xl mx-auto">
-          <h2 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-6">
+      <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+        <div className="max-w-[760px]">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Why CropRatio?
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {features.map((f) => (
               <div
                 key={f.title}
-                className="p-5 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md bg-white dark:bg-[#1E1E1E]"
+                className="p-5 border border-hair bg-white"
               >
-                <div className="h-9 w-9 rounded-md border border-[#E5E5E5] dark:border-[#2A2A2A] bg-[#F5F5F5] dark:bg-[#252525] flex items-center justify-center mb-4">
+                <div className="h-9 w-9 border border-hair bg-paper flex items-center justify-center mb-4">
                   {f.icon}
                 </div>
-                <h3 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-1.5">
+                <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
                   {f.title}
                 </h3>
-                <p className="text-sm text-[#737373] leading-relaxed">
+                <p className="text-[15px] md:text-base text-grey leading-[1.65]">
                   {f.description}
                 </p>
               </div>
@@ -411,9 +362,9 @@ export default function CropRatioPage() {
       </section>
 
       {/* FAQ */}
-      <section className="py-12 px-4 sm:px-6 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <div className="max-w-2xl mx-auto">
-          <h2 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-6">
+      <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+        <div className="max-w-[760px]">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Common questions
           </h2>
           <div className="space-y-5">
@@ -437,12 +388,12 @@ export default function CropRatioPage() {
             ].map((faq) => (
               <div
                 key={faq.q}
-                className="pb-5 border-b border-[#E5E5E5] dark:border-[#2A2A2A] last:border-0"
+                className="pb-5 border-b border-hair last:border-0"
               >
-                <h3 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-1.5">
+                <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
                   {faq.q}
                 </h3>
-                <p className="text-sm text-[#737373] leading-relaxed">
+                <p className="text-[15px] md:text-base text-grey leading-[1.65]">
                   {faq.a}
                 </p>
               </div>
@@ -452,17 +403,17 @@ export default function CropRatioPage() {
       </section>
 
       {/* ── Crop to a specific ratio or size — hub-and-spoke internal linking ── */}
-      <section className="px-4 sm:px-6 py-10 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <div className="max-w-3xl mx-auto">
-          <h2 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-1">
+      <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+        <div className="max-w-[760px]">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Crop to a specific ratio or size
           </h2>
-          <p className="text-xs text-[#737373] mb-4">
+          <p className="text-xs text-grey mb-4">
             Each page below locks your crop frame to the exact ratio and explains the ideal export dimensions for that use case.
           </p>
 
           {/* Top ratios — highest GSC demand first (a4 CTR 6.7%, 16:9, 4:3, 9:16 in testa) */}
-          <p className="text-[11px] font-medium text-[#A3A3A3] uppercase tracking-wide mb-2">Most popular</p>
+          <p className="text-[11px] font-medium text-grey uppercase tracking-wide mb-2">Most popular</p>
           <div className="flex flex-wrap gap-2 mb-5">
             {[
               { slug: "a4",   label: "Crop to A4"   },
@@ -476,7 +427,7 @@ export default function CropRatioPage() {
               <Link
                 key={slug}
                 href={`/crop/${slug}`}
-                className="inline-flex items-center px-3 py-1.5 text-sm border border-[#EC4899]/25 rounded-md text-[#EC4899] hover:bg-[#EC4899]/5 bg-white dark:bg-[#1E1E1E] transition-colors font-medium"
+                className="inline-flex items-center px-3 py-1.5 text-sm border border-[#EC4899]/25 text-[#EC4899] hover:bg-[#EC4899]/5 bg-white transition-colors font-medium"
               >
                 {label}
               </Link>
@@ -484,7 +435,7 @@ export default function CropRatioPage() {
           </div>
 
           {/* All ratios */}
-          <p className="text-[11px] font-medium text-[#A3A3A3] uppercase tracking-wide mb-2">All ratios</p>
+          <p className="text-[11px] font-medium text-grey uppercase tracking-wide mb-2">All ratios</p>
           <div className="flex flex-wrap gap-2">
             {[
               { slug: "4-5",  label: "4:5"   },
@@ -496,14 +447,14 @@ export default function CropRatioPage() {
               <Link
                 key={slug}
                 href={`/crop/${slug}`}
-                className="inline-flex items-center px-3 py-1.5 text-sm border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md text-[#525252] hover:border-[#A3A3A3] hover:text-[#171717] dark:text-[#A3A3A3] dark:hover:text-[#E5E5E5] bg-white dark:bg-[#1E1E1E] transition-colors"
+                className="inline-flex items-center px-3 py-1.5 text-sm border border-hair text-grey hover:border-[#A3A3A3] hover:text-ink bg-white transition-colors"
               >
                 {label}
               </Link>
             ))}
             <Link
               href="/crop"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-[#EC4899]/30 rounded-md text-[#EC4899] hover:bg-[#EC4899]/5 bg-white dark:bg-[#1E1E1E] transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-[#EC4899]/30 text-[#EC4899] hover:bg-[#EC4899]/5 bg-white transition-colors"
             >
               Browse all <ArrowRight className="h-3 w-3" strokeWidth={1.5} />
             </Link>

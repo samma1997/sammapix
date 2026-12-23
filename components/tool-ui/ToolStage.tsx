@@ -55,10 +55,24 @@ export default function ToolStage({ kind, text, children }: { kind: ToolKind; te
   const [over, setOver] = useState(false);
   const [input, setInput] = useState<{ accept: string; multiple: boolean }>({ accept: "", multiple: false });
 
-  // accept / multiple dal tool vero, così il bottone sceglie gli stessi file.
+  const [direct, setDirect] = useState(false); // tool senza file (generatori, testo): si mostra subito
+
+  // accept / multiple dal tool vero, così il bottone sceglie gli stessi file. Il tool arriva
+  // caricato a parte (dynamic), quindi si aspetta che compaia il suo input; se dopo 2,5 s non
+  // c'è nessun input file, il tool non parte da un file e si mostra così com'è.
   useEffect(() => {
-    const el = toolRef.current?.querySelector<HTMLInputElement>('input[type="file"]');
-    if (el) setInput({ accept: el.accept, multiple: el.multiple });
+    const root = toolRef.current;
+    if (!root) return;
+    const read = () => {
+      const el = root.querySelector<HTMLInputElement>('input[type="file"]');
+      if (el) { setInput({ accept: el.accept, multiple: el.multiple }); return true; }
+      return false;
+    };
+    if (read()) return;
+    const mo = new MutationObserver(() => { if (read()) { mo.disconnect(); clearTimeout(t); } });
+    mo.observe(root, { childList: true, subtree: true });
+    const t = setTimeout(() => { mo.disconnect(); if (!read()) setDirect(true); }, 2500);
+    return () => { mo.disconnect(); clearTimeout(t); };
   }, [run]);
 
   const hand = useCallback((files: FileList | File[]) => {
@@ -106,6 +120,10 @@ export default function ToolStage({ kind, text, children }: { kind: ToolKind; te
   const drop = over
     ? "bg-ink text-white"
     : "bg-lime text-ink hover:bg-ink hover:text-white";
+
+  if (direct) {
+    return <div ref={toolRef} className="tool-run">{children}</div>;
+  }
 
   return (
     <div className="flex flex-col gap-3 md:gap-4">

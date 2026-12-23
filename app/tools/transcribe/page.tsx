@@ -3,10 +3,13 @@ import type { Metadata } from "next";
 import { ArrowLeft, Mic, FileText, Globe, CheckCircle2 } from "lucide-react";
 import Link from "next/link";
 import TranscribeClient from "@/components/tools/TranscribeClient";
-import TranscribeHeroDemo from "@/components/tools/TranscribeHeroDemo";
 import RelatedTools from "@/components/tools/RelatedTools";
 import { APP_URL } from "@/lib/constants";
 import MetaViewContent from "@/components/tracking/MetaViewContent";
+import ToolHero from "@/components/tool-ui/ToolHero";
+import { toolKind, stageText } from "@/lib/tool-kind";
+import dynamic from "next/dynamic";
+const ToolStage = dynamic(() => import("@/components/tool-ui/ToolStage"));
 
 
 export const metadata: Metadata = {
@@ -99,97 +102,48 @@ export default function TranscribePage() {
       <MetaViewContent contentName="Transcribe" contentId="transcribe" />
 
       {/* Hero — Split layout */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-4 sm:pt-5 pb-6">
-        <Link
-          href="/tools"
-          className="inline-flex items-center gap-1.5 text-xs text-[#A3A3A3] dark:text-[#737373] hover:text-[#171717] dark:hover:text-[#E5E5E5] transition-colors mb-2"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.5} />
-          All tools
-        </Link>
-
-        <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_1fr] gap-4 lg:gap-8 items-center">
-          <div>
-            <div className="flex items-start gap-3 mb-2">
-              <div
-                className="flex-shrink-0 w-8 h-8 rounded-lg flex items-center justify-center mt-0.5"
-                style={{ backgroundColor: "#0EA5E915", border: "1px solid #0EA5E930" }}
-                aria-hidden="true"
-              >
-                <Mic className="h-4 w-4" style={{ color: "#0EA5E9" }} strokeWidth={1.5} />
-              </div>
-              <div className="flex items-baseline gap-2 flex-wrap">
-                <h1 className="text-xl sm:text-[26px] font-semibold text-[#171717] dark:text-[#E5E5E5] tracking-tight leading-tight">
-                  AI Transcription. SRT Subtitles
-                </h1>
-                <span className="inline-flex items-center text-[9px] font-bold px-1.5 py-0.5 rounded bg-violet-100 text-violet-700 dark:bg-violet-950/30 dark:text-violet-400 uppercase tracking-wide">
-                  AI
-                </span>
-              </div>
-            </div>
-
-            <p className="text-sm text-[#737373] dark:text-[#A3A3A3] leading-relaxed mb-3">
-              Upload video/audio → <strong className="text-[#171717] dark:text-[#E5E5E5]">Gemini AI</strong> generates a full transcript with timestamps. Download as .srt for YouTube/Vimeo or .txt plain text. Edit inline before exporting. One of the most accurate speech recognition models available.
-            </p>
-
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#525252] dark:text-[#A3A3A3]">
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                .srt + .txt
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                Timestamps
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                Edit inline
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                MP4 · MP3 · WAV · M4A
-              </span>
-            </div>
-          </div>
-
-          <div className="max-w-[380px] w-full mx-auto lg:mx-0 lg:ml-auto">
-            <TranscribeHeroDemo />
-          </div>
-        </div>
+      <section className="flex flex-col gap-3 bg-white px-4 pb-7 pt-5 text-ink md:gap-5 md:px-14 md:pb-16 md:pt-10">
+        <ToolHero
+          kind={toolKind("transcribe")}
+          name="Transcribe"
+          title="AI Transcription."
+          sub={"Upload video/audio → Gemini AI generates a full transcript with timestamps. Download as .srt for YouTube/Vimeo or .txt plain text. Edit inline before exporting. One of the most accurate speech recognition models available."}
+          chips={[".srt + .txt", "Timestamps", "Edit inline", "MP4 · MP3 · WAV · M4A"]}
+        />
+        <ToolStage kind={toolKind("transcribe")} text={stageText("transcribe")}>
+          <TranscribeClient />
+        </ToolStage>
       </section>
 
-      {/* Tool */}
-      <TranscribeClient />
-
       {/* Features */}
-      <section className="py-12 px-4 sm:px-6 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <div className="max-w-3xl mx-auto">
-          <h2 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-6">
+      <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+        <div className="max-w-[760px]">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             How AI video transcription works
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {features.map((f) => (
               <div
                 key={f.title}
-                className={`p-5 border rounded-md ${
+                className={`p-5 border  ${
                   f.highlight
                     ? "border-[#C7D2FE] bg-[#EEF2FF]/30"
-                    : "border-[#E5E5E5] dark:border-[#2A2A2A] bg-white dark:bg-[#1E1E1E]"
+                    : "border-hair bg-white"
                 }`}
               >
                 <div
-                  className={`h-9 w-9 rounded-md border flex items-center justify-center mb-4 ${
+                  className={`h-9 w-9  border flex items-center justify-center mb-4 ${
                     f.highlight
-                      ? "border-[#C7D2FE] bg-white dark:bg-[#1E1E1E]"
-                      : "border-[#E5E5E5] dark:border-[#2A2A2A] bg-[#F5F5F5] dark:bg-[#252525]"
+                      ? "border-[#C7D2FE] bg-white"
+                      : "border-hair bg-paper"
                   }`}
                 >
                   {f.icon}
                 </div>
-                <h3 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-1.5">
+                <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
                   {f.title}
                 </h3>
-                <p className="text-sm text-[#737373] leading-relaxed">{f.description}</p>
+                <p className="text-[15px] md:text-base text-grey leading-[1.65]">{f.description}</p>
               </div>
             ))}
           </div>
@@ -197,22 +151,22 @@ export default function TranscribePage() {
       </section>
 
       {/* SEO content */}
-      <section className="py-12 px-4 sm:px-6 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <div className="max-w-2xl mx-auto">
-          <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mb-4">
+      <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+        <div className="max-w-[760px]">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Why transcribe your videos?
           </h2>
-          <p className="text-sm text-[#737373] leading-relaxed mb-4">
+          <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-4">
             Video transcription unlocks content you have already produced. A transcript can be repurposed into a blog post, newsletter, social media captions, or a detailed show notes page- all without writing a single word from scratch. For SEO, Google cannot index the audio inside your video; a transcript gives search engines full access to your spoken content.
           </p>
-          <p className="text-sm text-[#737373] leading-relaxed mb-6">
+          <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-6">
             Subtitles dramatically increase accessibility. Studies show that 85% of Facebook videos are watched on mute. Adding subtitles keeps viewers engaged regardless of their environment or hearing ability.
           </p>
 
-          <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mb-4">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             What formats does SammaPix transcription support?
           </h2>
-          <ul className="text-sm text-[#737373] leading-relaxed space-y-2 list-none pl-0 mb-6">
+          <ul className="text-sm text-grey leading-relaxed space-y-2 list-none pl-0 mb-6">
             {[
               "MP4, WebM, MOV- common video formats",
               "MP3, WAV, AAC, M4A, OGG- audio files",
@@ -220,20 +174,20 @@ export default function TranscribePage() {
               "All languages supported by Google Gemini",
             ].map((item) => (
               <li key={item} className="flex items-start gap-2">
-                <span className="text-[#6366F1] mt-0.5"> - </span>
+                <span className="text-ink mt-0.5"> - </span>
                 {item}
               </li>
             ))}
           </ul>
 
-          <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mb-4">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             What is an SRT file?
           </h2>
-          <p className="text-sm text-[#737373] leading-relaxed mb-4">
+          <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-4">
             SRT (SubRip Text) is the most widely supported subtitle format. It contains numbered segments, each with a start and end timestamp and the spoken text. YouTube, Vimeo, DaVinci Resolve, Premiere Pro, and virtually every video platform and editor accept .srt files directly.
           </p>
-          <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md bg-[#FAFAFA] dark:bg-[#1E1E1E] p-4">
-            <pre className="text-xs font-mono text-[#525252] dark:text-[#A3A3A3] whitespace-pre leading-relaxed">
+          <div className="border border-hair bg-paper p-4">
+            <pre className="text-xs font-mono text-grey whitespace-pre leading-relaxed">
 {`1
 00:00:00,000 --> 00:00:03,500
 Welcome to today's tutorial.
@@ -243,11 +197,11 @@ Welcome to today's tutorial.
 Today we are going to cover video transcription.`}
             </pre>
           </div>
-          <p className="text-sm text-[#737373] leading-relaxed text-center mt-8 max-w-2xl mx-auto">
+          <p className="text-[15px] md:text-base text-grey leading-[1.65] text-center mt-8 max-w-[760px]">
             New to subtitles? Our guide on{" "}
             <Link
               href="/blog/how-to-transcribe-video-generate-subtitles-free"
-              className="underline underline-offset-2 decoration-[#E5E5E5] hover:decoration-[#171717] dark:hover:decoration-[#E5E5E5]"
+              className="underline underline-offset-2 font-semibold text-ink decoration-ink"
             >
               how to transcribe a video and generate SRT subtitles
             </Link>{" "}

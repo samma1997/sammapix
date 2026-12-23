@@ -3,6 +3,10 @@ import { APP_URL } from "@/lib/constants";
 import PdfSignClient from "@/components/tools/PdfSignClient";
 import RelatedTools from "@/components/tools/RelatedTools";
 import Link from "next/link";
+import ToolHero from "@/components/tool-ui/ToolHero";
+import { toolKind, stageText } from "@/lib/tool-kind";
+import dynamic from "next/dynamic";
+const ToolStage = dynamic(() => import("@/components/tool-ui/ToolStage"));
 
 const TOOL_URL = `${APP_URL}/tools/pdf-sign`;
 
@@ -196,135 +200,56 @@ export default function PdfSignPage() {
       />
 
       {/* ── Hero split ── */}
-      <div className="bg-white dark:bg-[#191919] border-b border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 pt-10 pb-8">
-          {/* Breadcrumb */}
-          <nav className="flex items-center gap-1.5 text-[11px] text-[#A3A3A3] mb-6" aria-label="Breadcrumb">
-            <Link href="/" className="hover:text-[#525252] transition-colors">Home</Link>
-            <span>/</span>
-            <Link href="/tools" className="hover:text-[#525252] transition-colors">Tools</Link>
-            <span>/</span>
-            <span className="text-[#525252] dark:text-[#737373]">Sign PDF</span>
-          </nav>
-
-          {/* Title block */}
-          <div className="flex items-start gap-4 mb-6">
-            <div
-              className="w-14 h-14 rounded-xl flex items-center justify-center flex-shrink-0"
-              style={{ backgroundColor: "#EF444414" }}
-              aria-hidden="true"
-            >
-              <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <style>{`
-                  @keyframes pdfsign-pen-h {
-                    0%, 15%  { transform: translate(0px, 0px); opacity: 0.3; }
-                    40%      { transform: translate(14px, -4px); opacity: 1; }
-                    65%      { transform: translate(22px, 2px); opacity: 1; }
-                    80%, 100%{ transform: translate(26px, 6px); opacity: 0.3; }
-                  }
-                  @keyframes pdfsign-line-h {
-                    0%, 15%  { stroke-dashoffset: 32; opacity: 0; }
-                    40%      { stroke-dashoffset: 16; opacity: 0.8; }
-                    70%      { stroke-dashoffset: 0; opacity: 1; }
-                    90%, 100%{ stroke-dashoffset: 0; opacity: 0.4; }
-                  }
-                  @keyframes pdfsign-dot-h {
-                    0%, 60%  { r: 0; opacity: 0; }
-                    75%      { r: 2; opacity: 1; }
-                    90%, 100%{ r: 1.5; opacity: 0.6; }
-                  }
-                  .pdfsign-pen-h  { transform-origin: 10px 38px; animation: pdfsign-pen-h 2.4s cubic-bezier(0.34,1.4,0.64,1) infinite; }
-                  .pdfsign-line-h { stroke-dasharray: 32; animation: pdfsign-line-h 2.4s ease-in-out infinite; }
-                  .pdfsign-dot-h  { animation: pdfsign-dot-h 2.4s ease-in-out infinite; }
-                `}</style>
-                <rect x="4" y="4" width="28" height="36" rx="2.5" fill="#EF4444" fillOpacity="0.10" stroke="#EF4444" strokeWidth="1.5"/>
-                <path d="M26 4 L32 10 L26 10 Z" fill="#EF4444" fillOpacity="0.25"/>
-                <rect x="8" y="14" width="16" height="1.5" rx="0.75" fill="#EF4444" fillOpacity="0.3"/>
-                <rect x="8" y="18" width="12" height="1.5" rx="0.75" fill="#EF4444" fillOpacity="0.3"/>
-                <rect x="8" y="22" width="14" height="1.5" rx="0.75" fill="#EF4444" fillOpacity="0.25"/>
-                <line x1="8" y1="36" x2="28" y2="36" stroke="#EF4444" strokeWidth="0.75" strokeOpacity="0.3" strokeDasharray="1.5 1.5"/>
-                <path
-                  className="pdfsign-line-h"
-                  d="M8 34 Q12 28 16 32 Q20 36 24 30 Q27 26 30 32"
-                  stroke="#EF4444"
-                  strokeWidth="1.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  fill="none"
-                />
-                <circle className="pdfsign-dot-h" cx="30" cy="32" r="0" fill="#EF4444"/>
-                <g className="pdfsign-pen-h">
-                  <rect x="6" y="34" width="7" height="3" rx="0.75" fill="#EF4444" fillOpacity="0.7" transform="rotate(-35 9 35.5)"/>
-                  <polygon points="6,37 7.5,40.5 9,37" fill="#EF4444" fillOpacity="0.9" transform="rotate(-35 7.5 38.5)"/>
-                </g>
-                <rect x="34" y="36" width="12" height="8" rx="4" fill="#EF4444"/>
-                <text x="40" y="42" fontSize="4" fill="white" textAnchor="middle" fontWeight="800" fontFamily="monospace">PDF</text>
-              </svg>
-            </div>
-            <div>
-              <h1 className="text-2xl sm:text-3xl font-bold text-[#171717] dark:text-[#E5E5E5] leading-tight mb-1">
-                Sign a PDF Online Free
-              </h1>
-              <p className="text-sm text-[#737373] dark:text-[#A3A3A3] leading-relaxed">
-                Draw a signature with your mouse or finger, or upload a PNG/JPG of your signature. Embed it on any PDF page in seconds. No upload. No account. No Adobe.
-              </p>
-            </div>
-          </div>
-
-          {/* Trust badges */}
-          <div className="flex flex-wrap gap-2">
-            {["100% Free", "No Upload", "No Signup", "Draw or Upload", "Works on Mobile", "Privacy"].map((b) => (
-              <span
-                key={b}
-                className="inline-flex items-center text-[10px] font-medium px-2 py-0.5 rounded border bg-gray-50 text-gray-500 border-gray-200 dark:bg-[#2A2A2A] dark:text-[#A3A3A3] dark:border-[#3A3A3A]"
-              >
-                {b}
-              </span>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      {/* ── Tool ── */}
-      <PdfSignClient />
+      <section className="flex flex-col gap-3 bg-white px-4 pb-7 pt-5 text-ink md:gap-5 md:px-14 md:pb-16 md:pt-10">
+        <ToolHero
+          kind={toolKind("pdf-sign")}
+          name="Sign a PDF Online Free"
+          title="Sign a PDF Online Free."
+          sub={"Draw a signature with your mouse or finger, or upload a PNG/JPG of your signature. Embed it on any PDF page in seconds. No upload. No account. No Adobe."}
+          chips={["100% Free", "No Upload", "No Signup", "Draw or Upload", "Works on Mobile"]}
+        />
+        <ToolStage kind={toolKind("pdf-sign")} text={stageText("pdf-sign")}>
+          <PdfSignClient />
+        </ToolStage>
+      </section>
 
       {/* ── Related tools ── */}
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 pb-8">
+      <div className="max-w-[760px] px-[18px] md:px-14 pb-8">
         <RelatedTools toolId="pdf-sign" />
       </div>
 
       {/* ── SEO content ── */}
-      <div className="bg-[#FAFAFA] dark:bg-[#111] border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 py-12 space-y-10">
+      <div className="bg-white border-t border-hair">
+        <div className="max-w-[760px] px-[18px] md:px-14 py-12 space-y-10">
 
           {/* About */}
           <section>
-            <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+            <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
               Sign a PDF without uploading or installing anything
             </h2>
-            <p className="text-sm text-[#525252] dark:text-[#A3A3A3] leading-relaxed mb-3">
+            <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-3">
               SammaPix Sign PDF runs entirely in your browser using pdf-lib and the HTML Canvas API. Your document and signature image are processed locally — no file ever leaves your device, no server receives it, and no account is required.
             </p>
-            <p className="text-sm text-[#525252] dark:text-[#A3A3A3] leading-relaxed">
+            <p className="text-[15px] md:text-base text-grey leading-[1.65]">
               Draw your signature with your mouse or finger directly on the canvas, or upload a PNG/JPG scan of your handwritten signature. Choose which page to sign, pick a position preset (bottom-right is the most common), adjust the size, and click Sign PDF.
             </p>
           </section>
 
           {/* Two modes */}
           <section>
-            <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+            <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
               Draw vs Upload — which to use?
             </h2>
             <div className="grid sm:grid-cols-2 gap-4">
-              <div className="px-4 py-4 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg bg-white dark:bg-[#1E1E1E]">
-                <p className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-1.5">Draw signature</p>
-                <p className="text-xs text-[#737373] dark:text-[#A3A3A3] leading-relaxed">
+              <div className="px-4 py-4 border border-hair bg-white">
+                <p className="text-[15px] md:text-base font-semibold text-ink mb-1.5">Draw signature</p>
+                <p className="text-xs text-grey leading-[1.65]">
                   Best for quick signing on desktop or tablet. Use your mouse, trackpad, or a stylus. The canvas exports as a transparent PNG, so your drawn signature blends cleanly into the PDF background.
                 </p>
               </div>
-              <div className="px-4 py-4 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg bg-white dark:bg-[#1E1E1E]">
-                <p className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-1.5">Upload image</p>
-                <p className="text-xs text-[#737373] dark:text-[#A3A3A3] leading-relaxed">
+              <div className="px-4 py-4 border border-hair bg-white">
+                <p className="text-[15px] md:text-base font-semibold text-ink mb-1.5">Upload image</p>
+                <p className="text-xs text-grey leading-[1.65]">
                   Best when you have a scanned or photographed signature. Use a PNG with transparent background for the cleanest result. JPG works too, but the white background will be visible on the PDF.
                 </p>
               </div>
@@ -333,20 +258,20 @@ export default function PdfSignPage() {
 
           {/* Honesty section */}
           <section>
-            <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+            <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
               Visual signature vs digital signature — what is the difference?
             </h2>
-            <p className="text-sm text-[#525252] dark:text-[#A3A3A3] leading-relaxed mb-3">
+            <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-3">
               This tool creates a <strong>visual signature</strong> — an image of your handwritten signature embedded onto a PDF page. It looks like a signature and can satisfy many informal signing needs (internal approvals, forms that only require a signature image, personal documents).
             </p>
-            <p className="text-sm text-[#525252] dark:text-[#A3A3A3] leading-relaxed">
+            <p className="text-[15px] md:text-base text-grey leading-[1.65]">
               A <strong>cryptographic digital signature</strong> (as defined by eIDAS, the EU electronic signature regulation, or standards used by Adobe Sign, DocuSign, and qualified trust service providers) binds your identity to the document using a digital certificate and is legally equivalent to a handwritten signature in most jurisdictions. If you need that level of legal assurance, use a qualified e-signature service.
             </p>
           </section>
 
           {/* Related tools */}
           <section>
-            <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+            <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
               Related PDF tools
             </h2>
             <div className="grid sm:grid-cols-3 gap-3">
@@ -361,10 +286,10 @@ export default function PdfSignPage() {
                 <Link
                   key={t.href}
                   href={t.href}
-                  className="px-3 py-3 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg bg-white dark:bg-[#1E1E1E] hover:border-[#EF4444]/60 transition-colors"
+                  className="px-3 py-3 border border-hair bg-white hover:border-[#EF4444]/60 transition-colors"
                 >
-                  <p className="text-xs font-semibold text-[#171717] dark:text-[#E5E5E5] mb-0.5">{t.label}</p>
-                  <p className="text-[11px] text-[#737373]">{t.desc}</p>
+                  <p className="text-xs font-semibold text-ink mb-0.5">{t.label}</p>
+                  <p className="text-[11px] text-grey">{t.desc}</p>
                 </Link>
               ))}
             </div>
@@ -372,7 +297,7 @@ export default function PdfSignPage() {
 
           {/* FAQ */}
           <section>
-            <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mb-4">
+            <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
               Frequently asked questions
             </h2>
             <div className="space-y-4">
@@ -402,9 +327,9 @@ export default function PdfSignPage() {
                   a: "PNG with a transparent background gives the cleanest result — the background disappears on the PDF. JPG also works but includes a white background rectangle.",
                 },
               ].map(({ q, a }) => (
-                <div key={q} className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg px-4 py-4 bg-white dark:bg-[#1E1E1E]">
-                  <p className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-1.5">{q}</p>
-                  <p className="text-xs text-[#737373] dark:text-[#A3A3A3] leading-relaxed">{a}</p>
+                <div key={q} className="border border-hair px-4 py-4 bg-white">
+                  <p className="text-[15px] md:text-base font-semibold text-ink mb-1.5">{q}</p>
+                  <p className="text-xs text-grey leading-[1.65]">{a}</p>
                 </div>
               ))}
             </div>

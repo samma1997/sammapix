@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
 import { APP_URL } from "@/lib/constants";
 import WordToPdfClient from "@/components/tools/WordToPdfClient";
-import WordToPdfHeroDemo from "@/components/tools/WordToPdfHeroDemo";
 import RelatedTools from "@/components/tools/RelatedTools";
 import MetaViewContent from "@/components/tracking/MetaViewContent";
 import Link from "next/link";
 import { ArrowLeft, CheckCircle2 } from "lucide-react";
+import ToolHero from "@/components/tool-ui/ToolHero";
+import { toolKind, stageText } from "@/lib/tool-kind";
+import dynamic from "next/dynamic";
+const ToolStage = dynamic(() => import("@/components/tool-ui/ToolStage"));
 
 const TOOL_URL = `${APP_URL}/tools/word-to-pdf`;
 
@@ -228,116 +231,44 @@ export default function WordToPdfPage() {
       {/* ============================================================ */}
       {/*  HERO — Split layout                                          */}
       {/* ============================================================ */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-6 sm:pt-8 pb-2">
-        <Link
-          href="/tools"
-          className="inline-flex items-center gap-1.5 text-xs text-[#A3A3A3] dark:text-[#737373] hover:text-[#171717] dark:hover:text-[#E5E5E5] transition-colors mb-3"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.5} />
-          All tools
-        </Link>
-
-        <div className="grid grid-cols-1 lg:grid-cols-[1.05fr_1fr] gap-6 lg:gap-10 items-center">
-          {/* ── LEFT ── */}
-          <div>
-            <div className="flex items-start gap-3 mb-3">
-              <div
-                className="flex-shrink-0 w-9 h-9 rounded-lg flex items-center justify-center mt-0.5"
-                style={{ backgroundColor: "#6366F115", border: "1px solid #6366F130" }}
-                aria-hidden="true"
-              >
-                <IconWordToPdfSmall />
-              </div>
-              <h1 className="text-2xl sm:text-3xl font-semibold text-[#171717] dark:text-[#E5E5E5] tracking-tight leading-tight">
-                Word to PDF. Convert DOCX Free, No Upload
-              </h1>
-            </div>
-
-            <p className="text-[15px] text-[#737373] dark:text-[#A3A3A3] leading-relaxed mb-4">
-              Drop a <strong>.docx</strong> file and get a PDF back, instantly, in your browser.
-              Powered by <span className="font-medium text-[#525252] dark:text-[#A3A3A3]">docx-preview</span> for rendering
-              and <span className="font-medium text-[#525252] dark:text-[#A3A3A3]">jsPDF</span> for PDF generation.
-              Your document never leaves your device.
-            </p>
-
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-[#525252] dark:text-[#A3A3A3]">
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                100% in your browser
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                Nothing uploaded
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                Free forever
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                Batch with Day Pass
-              </span>
-            </div>
-
-            {/* Internal links to PDF cluster */}
-            <div className="mt-5 flex flex-wrap gap-2">
-              {[
-                { href: "/tools/pdf-merge", label: "Merge PDF" },
-                { href: "/tools/pdf-compress", label: "Compress PDF" },
-                { href: "/tools/jpg-to-pdf", label: "JPG to PDF" },
-                { href: "/tools/txt-to-pdf", label: "TXT to PDF" },
-                { href: "/tools/pdf-sign", label: "Sign PDF" },
-              ].map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className="inline-flex items-center px-2.5 py-1 text-xs text-[#6366F1] border border-[#6366F1]/30 rounded-md hover:bg-[#6366F1]/8 transition-colors"
-                >
-                  {link.label}
-                </Link>
-              ))}
-            </div>
-          </div>
-
-          {/* ── RIGHT: animated demo ── */}
-          <div className="max-w-[460px] w-full mx-auto lg:mx-0 lg:ml-auto">
-            <WordToPdfHeroDemo />
-          </div>
-        </div>
+      <section className="flex flex-col gap-3 bg-white px-4 pb-7 pt-5 text-ink md:gap-5 md:px-14 md:pb-16 md:pt-10">
+        <ToolHero
+          kind={toolKind("word-to-pdf")}
+          name="Word to PDF"
+          title="Word to PDF."
+          sub={"Drop a .docx file and get a PDF back, instantly, in your browser. Powered by docx-preview for rendering and jsPDF for PDF generation. Your document never leaves your device."}
+          chips={["100% in your browser", "Nothing uploaded", "Free forever", "Batch with Day Pass"]}
+        />
+        <ToolStage kind={toolKind("word-to-pdf")} text={stageText("word-to-pdf")}>
+          <WordToPdfClient />
+        </ToolStage>
       </section>
 
-      {/* ============================================================ */}
-      {/*  TOOL                                                         */}
-      {/* ============================================================ */}
-      <div className="pt-3">
-        <WordToPdfClient />
-      </div>
-
       {/* ── Related tools ── */}
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 pb-8">
+      <div className="max-w-6xl mx-auto px-[18px] md:px-14 pb-8">
         <RelatedTools toolId="word-to-pdf" />
       </div>
 
       {/* ============================================================ */}
       {/*  SEO content                                                  */}
       {/* ============================================================ */}
-      <div className="bg-[#FAFAFA] dark:bg-[#111] border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 py-12 space-y-10">
+      <div className="bg-white border-t border-hair">
+        <div className="max-w-[760px] px-[18px] md:px-14 py-12 space-y-10">
 
           {/* About */}
           <section>
-            <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+            <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
               How it works
             </h2>
-            <p className="text-sm text-[#525252] dark:text-[#A3A3A3] leading-relaxed mb-3">
-              When you drop a <code className="text-xs font-mono bg-gray-100 dark:bg-[#2A2A2A] px-1 py-0.5 rounded">.docx</code> file,
+            <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-3">
+              When you drop a <code className="text-xs font-mono bg-gray-100 px-1 py-0.5">.docx</code> file,
               the tool reads it locally via the browser File API. It then uses{" "}
               <span className="font-medium">docx-preview</span> (a JavaScript library that parses Office Open XML)
               to render the document as HTML in a hidden container. Finally, <span className="font-medium">jsPDF</span>{" "}
               combined with <span className="font-medium">html2canvas</span> paginates the rendered HTML and produces
               a downloadable multi-page PDF. No bytes are ever sent to a remote server.
             </p>
-            <p className="text-sm text-[#525252] dark:text-[#A3A3A3] leading-relaxed">
+            <p className="text-[15px] md:text-base text-grey leading-[1.65]">
               This approach gives the best available fidelity for a purely client-side converter. Standard formatting
               (headings, paragraphs, bold, italic, underline, bullet lists, numbered lists, and embedded images)
               renders well. Very complex layouts such as multi-column tables with merged cells, tracked changes,
@@ -347,15 +278,15 @@ export default function WordToPdfPage() {
 
           {/* Privacy */}
           <section>
-            <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+            <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
               Why not use Adobe or Smallpdf?
             </h2>
-            <p className="text-sm text-[#525252] dark:text-[#A3A3A3] leading-relaxed mb-3">
+            <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-3">
               Adobe Acrobat online and Smallpdf upload your document to their servers to convert it.
               If your file contains confidential content — contracts, CVs, financial statements, medical records —
               that means your data leaves your device and is processed on a third-party server.
             </p>
-            <p className="text-sm text-[#525252] dark:text-[#A3A3A3] leading-relaxed">
+            <p className="text-[15px] md:text-base text-grey leading-[1.65]">
               This tool converts entirely in your browser. The document stays on your device from start to finish.
               Close the tab and nothing remains anywhere except on your own machine.
             </p>
@@ -363,7 +294,7 @@ export default function WordToPdfPage() {
 
           {/* Use cases */}
           <section>
-            <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+            <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
               Common use cases
             </h2>
             <div className="grid sm:grid-cols-2 gap-4">
@@ -385,9 +316,9 @@ export default function WordToPdfPage() {
                   desc: "Drop several .docx files at once and download a ZIP of PDFs. Requires a Day Pass ($2.99 for 24h access to all SammaPix tools).",
                 },
               ].map(({ title, desc }) => (
-                <div key={title} className="px-4 py-4 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg bg-white dark:bg-[#1E1E1E]">
-                  <p className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-1.5">{title}</p>
-                  <p className="text-xs text-[#737373] dark:text-[#A3A3A3] leading-relaxed">{desc}</p>
+                <div key={title} className="px-4 py-4 border border-hair bg-white">
+                  <p className="text-[15px] md:text-base font-semibold text-ink mb-1.5">{title}</p>
+                  <p className="text-xs text-grey leading-[1.65]">{desc}</p>
                 </div>
               ))}
             </div>
@@ -395,7 +326,7 @@ export default function WordToPdfPage() {
 
           {/* Related PDF tools */}
           <section>
-            <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+            <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
               More PDF tools
             </h2>
             <div className="grid sm:grid-cols-3 gap-3">
@@ -410,10 +341,10 @@ export default function WordToPdfPage() {
                 <Link
                   key={t.href}
                   href={t.href}
-                  className="px-3 py-3 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg bg-white dark:bg-[#1E1E1E] hover:border-[#6366F1]/60 transition-colors"
+                  className="px-3 py-3 border border-hair bg-white hover:border-[#6366F1]/60 transition-colors"
                 >
-                  <p className="text-xs font-semibold text-[#171717] dark:text-[#E5E5E5] mb-0.5">{t.label}</p>
-                  <p className="text-[11px] text-[#737373]">{t.desc}</p>
+                  <p className="text-xs font-semibold text-ink mb-0.5">{t.label}</p>
+                  <p className="text-[11px] text-grey">{t.desc}</p>
                 </Link>
               ))}
             </div>
@@ -421,17 +352,17 @@ export default function WordToPdfPage() {
 
           {/* FAQ */}
           <section>
-            <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mb-4">
+            <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
               Frequently asked questions
             </h2>
-            <div className="divide-y divide-[#E5E5E5] dark:divide-[#2A2A2A]">
+            <div className="divide-y divide-[#E5E5E5]">
               {faqSchema.mainEntity.map((q) => (
                 <details key={q.name} className="group py-4">
-                  <summary className="cursor-pointer list-none flex items-start justify-between gap-4 text-sm font-medium text-[#171717] dark:text-[#E5E5E5] hover:text-[#6366F1] transition-colors [&::-webkit-details-marker]:hidden">
+                  <summary className="cursor-pointer list-none flex items-start justify-between gap-4 text-sm font-medium text-ink hover:text-ink transition-colors [&::-webkit-details-marker]:hidden">
                     {q.name}
-                    <span className="flex-shrink-0 text-[#A3A3A3] group-open:rotate-45 transition-transform text-lg leading-none">+</span>
+                    <span className="flex-shrink-0 text-grey group-open:rotate-45 transition-transform text-lg leading-none">+</span>
                   </summary>
-                  <p className="mt-3 text-sm text-[#737373] dark:text-[#A3A3A3] leading-relaxed pr-8">
+                  <p className="mt-3 text-[15px] md:text-base text-grey leading-[1.65] pr-8">
                     {q.acceptedAnswer.text}
                   </p>
                 </details>

@@ -1,7 +1,8 @@
 "use client";
 
+// Rebrand 2026 (tavola Pagina tool · B): tre passi a griglia con linee nere,
+// numero in Space Grotesk, niente angoli tondi né viola.
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import { useSession } from "next-auth/react";
 
 interface Step {
@@ -23,60 +24,41 @@ interface HowToUseProps {
 
 export default function HowToUse({ steps, toolName, proTip }: HowToUseProps) {
   const { data: session } = useSession();
-  const isPro =
-    (session?.user as { plan?: string } | undefined)?.plan === "pro";
+  const isPro = (session?.user as { plan?: string } | undefined)?.plan === "pro";
 
   // Hide pro-upgrade tips for Pro users (tips that link to upgrade pages)
   const visibleProTip =
     proTip && isPro && (proTip.linkHref.includes("/pricing") || proTip.linkHref.includes("/dashboard/upgrade"))
       ? undefined
       : proTip;
+
   return (
-    <section className="py-10 px-4 sm:px-6 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-      <div className="max-w-3xl mx-auto">
-        <h2 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-5">
-          How to use {toolName}
-        </h2>
-
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          {steps.map((step, i) => (
-            <div
-              key={i}
-              className="flex gap-3 p-4 rounded-md border border-[#E5E5E5] dark:border-[#2A2A2A] bg-[#FAFAFA] dark:bg-[#1A1A1A]"
-            >
-              <div className="h-6 w-6 shrink-0 rounded-full bg-[#F0F0F0] dark:bg-[#252525] border border-[#E5E5E5] dark:border-[#2A2A2A] flex items-center justify-center mt-0.5">
-                <span className="text-[11px] font-semibold text-[#525252] dark:text-[#A3A3A3]">
-                  {i + 1}
-                </span>
-              </div>
-              <div>
-                <p className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5] leading-snug mb-0.5">
-                  {step.title}
-                </p>
-                <p className="text-xs text-[#737373] leading-relaxed">{step.desc}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        {visibleProTip && (
-          <div className="mt-4 flex items-start gap-3 px-4 py-3 rounded-md border border-[#E5E5E5] dark:border-[#2A2A2A] bg-white dark:bg-[#1E1E1E]">
-            <span className="text-[11px] font-semibold text-[#A3A3A3] uppercase tracking-wide shrink-0 mt-0.5">
-              Pro tip
+    <section className="bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+      <h2 className="m-0 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.045em] md:text-[40px]">
+        How to use {toolName}
+      </h2>
+      <ol className="m-0 mt-4 grid list-none grid-cols-1 border-l border-t border-ink p-0 md:mt-7 md:grid-cols-3">
+        {steps.map((step, i) => (
+          <li key={i} className="flex flex-col gap-2 border-b border-r border-ink p-4 md:gap-3 md:p-6">
+            <span className="inline-flex h-7 w-7 items-center justify-center font-display text-[15px] font-bold shadow-[inset_0_0_0_1.5px_#0A0A0A]">
+              {i + 1}
             </span>
-            <p className="text-xs text-[#737373] leading-relaxed">
-              {visibleProTip!.text}{" "}
-              <Link
-                href={visibleProTip!.linkHref}
-                className="inline-flex items-center gap-0.5 text-[#6366F1] hover:underline font-medium"
-              >
-                {visibleProTip!.linkLabel}
-                <ArrowRight className="h-3 w-3" strokeWidth={1.5} />
-              </Link>
-            </p>
-          </div>
-        )}
-      </div>
+            <p className="m-0 text-base font-bold leading-snug md:text-lg">{step.title}</p>
+            <p className="m-0 text-[15px] leading-[1.6] text-grey">{step.desc}</p>
+          </li>
+        ))}
+      </ol>
+      {visibleProTip && (
+        <p className="m-0 mt-4 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-[15px] leading-[1.6] text-grey">
+          <span className="font-mono text-[11px] font-bold uppercase tracking-[0.04em] text-ink">Tip</span>
+          <span>
+            {visibleProTip.text}{" "}
+            <Link href={visibleProTip.linkHref} className="font-semibold text-ink underline underline-offset-4">
+              {visibleProTip.linkLabel}
+            </Link>
+          </span>
+        </p>
+      )}
     </section>
   );
 }

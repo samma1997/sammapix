@@ -12,8 +12,11 @@ import HowToUse from "@/components/tools/HowToUse";
 import RelatedTools from "@/components/tools/RelatedTools";
 import MetaViewContent from "@/components/tracking/MetaViewContent";
 import { APP_URL } from "@/lib/constants";
-import RedactPdfHeroDemo from "@/components/tools/RedactPdfHeroDemo";
 import RedactPdfClientWrapper from "./RedactPdfClientWrapper";
+import ToolHero from "@/components/tool-ui/ToolHero";
+import { toolKind, stageText } from "@/lib/tool-kind";
+import dynamic from "next/dynamic";
+const ToolStage = dynamic(() => import("@/components/tool-ui/ToolStage"));
 
 // ── Metadata ──────────────────────────────────────────────────────────────────
 
@@ -140,76 +143,18 @@ export default function RedactPdfPage() {
       <MetaViewContent contentName="Redact PDF" contentId="redact-pdf" />
 
       {/* Hero */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-4 sm:pt-5 pb-6">
-        <Link
-          href="/tools"
-          className="inline-flex items-center gap-1.5 text-xs text-[#A3A3A3] dark:text-[#737373] hover:text-[#171717] dark:hover:text-[#E5E5E5] transition-colors mb-2"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.5} />
-          All tools
-        </Link>
-
-        <div className="grid grid-cols-1 lg:grid-cols-[1.05fr_1fr] gap-6 lg:gap-10 items-center">
-          {/* LEFT: title + copy + trust badges */}
-          <div>
-            <div className="flex items-start gap-3 mb-2">
-              <div
-                className="flex-shrink-0 w-8 h-8 rounded-lg flex items-center justify-center mt-0.5"
-                style={{ backgroundColor: "#33415515", border: "1px solid #33415530" }}
-                aria-hidden="true"
-              >
-                <Lock
-                  className="h-4 w-4"
-                  style={{ color: "#334155" }}
-                  strokeWidth={1.5}
-                />
-              </div>
-              <h1 className="text-xl sm:text-[26px] font-semibold text-[#171717] dark:text-[#E5E5E5] tracking-tight leading-tight">
-                Redact PDF Online · Remove Sensitive Text Permanently
-              </h1>
-            </div>
-
-            <p className="text-sm text-[#737373] dark:text-[#A3A3A3] leading-relaxed mb-3">
-              Draw black boxes over{" "}
-              <strong className="text-[#171717] dark:text-[#E5E5E5]">
-                names, SSNs, account numbers, addresses, or signatures
-              </strong>{" "}
-              and download a permanently redacted PDF. Runs 100% in your browser
-              using{" "}
-              <strong className="text-[#171717] dark:text-[#E5E5E5]">pdfjs</strong> and{" "}
-              <strong className="text-[#171717] dark:text-[#E5E5E5]">pdf-lib</strong>: no upload,
-              no server, no recoverable text layer.
-            </p>
-
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#525252] dark:text-[#A3A3A3]">
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                Content truly removed, not overlaid
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                Multi-page support
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                Draw, undo, clear per page
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                100% private · no upload
-              </span>
-            </div>
-          </div>
-
-          {/* RIGHT: hero demo */}
-          <div className="max-w-[460px] w-full mx-auto lg:mx-0 lg:ml-auto">
-            <RedactPdfHeroDemo />
-          </div>
-        </div>
+      <section className="flex flex-col gap-3 bg-white px-4 pb-7 pt-5 text-ink md:gap-5 md:px-14 md:pb-16 md:pt-10">
+        <ToolHero
+          kind={toolKind("redact-pdf")}
+          name="Redact PDF"
+          title="Redact PDF Online."
+          sub={"Draw black boxes over names, SSNs, account numbers, addresses, or signatures and download a permanently redacted PDF. Runs 100% in your browser using pdfjs and pdf-lib: no upload, no server, no recoverable text layer."}
+          chips={["Content truly removed, not overlaid", "Multi-page support", "Draw, undo, clear per page", "100% private · no upload"]}
+        />
+        <ToolStage kind={toolKind("redact-pdf")} text={stageText("redact-pdf")}>
+          <RedactPdfClientWrapper />
+        </ToolStage>
       </section>
-
-      {/* Tool (client subtree, ssr:false) */}
-      <RedactPdfClientWrapper />
 
       {/* How to use */}
       <HowToUse
@@ -236,24 +181,24 @@ export default function RedactPdfPage() {
       />
 
       {/* Features */}
-      <section className="py-12 px-4 sm:px-6 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <div className="max-w-3xl mx-auto">
-          <h2 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-6">
+      <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+        <div className="max-w-[760px]">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Why use SammaPix to redact PDFs?
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {features.map((f) => (
               <div
                 key={f.title}
-                className="p-5 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md bg-white dark:bg-[#1E1E1E]"
+                className="p-5 border border-hair bg-white"
               >
-                <div className="h-9 w-9 rounded-md border border-[#E5E5E5] dark:border-[#2A2A2A] bg-[#F5F5F5] dark:bg-[#252525] flex items-center justify-center mb-4">
+                <div className="h-9 w-9 border border-hair bg-paper flex items-center justify-center mb-4">
                   {f.icon}
                 </div>
-                <h3 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-1.5">
+                <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
                   {f.title}
                 </h3>
-                <p className="text-sm text-[#737373] leading-relaxed">
+                <p className="text-[15px] md:text-base text-grey leading-[1.65]">
                   {f.description}
                 </p>
               </div>
@@ -263,19 +208,19 @@ export default function RedactPdfPage() {
       </section>
 
       {/* Long-form SEO content */}
-      <section className="py-12 px-4 sm:px-6 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <div className="max-w-2xl mx-auto">
-          <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mb-4">
+      <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+        <div className="max-w-[760px]">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             What is PDF redaction and why does it matter?
           </h2>
-          <p className="text-sm text-[#737373] leading-relaxed mb-4">
+          <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-4">
             PDF redaction is the process of permanently removing sensitive information
             from a document before sharing it. Common use cases include removing names,
             Social Security numbers, bank account numbers, medical record numbers, home
             addresses, email addresses, phone numbers, and handwritten signatures from
             contracts, invoices, legal filings, medical records, and government forms.
           </p>
-          <p className="text-sm text-[#737373] leading-relaxed mb-4">
+          <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-4">
             The critical word is "permanently." Many PDF editors let you draw a black
             rectangle on top of text, but this is a visual overlay: the text is still
             selectable underneath. Anyone who receives the file can remove the rectangle
@@ -283,10 +228,10 @@ export default function RedactPdfPage() {
             content, not covering it.
           </p>
 
-          <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3 mt-6">
+          <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
             How SammaPix ensures true, permanent redaction
           </h3>
-          <p className="text-sm text-[#737373] leading-relaxed mb-4">
+          <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-4">
             SammaPix renders each PDF page to a pixel-by-pixel canvas image using
             pdfjs-dist, a JavaScript rendering engine. It then paints your black boxes
             directly onto that bitmap, permanently overwriting the pixels beneath them.
@@ -295,7 +240,7 @@ export default function RedactPdfPage() {
             metadata about the original content. The redacted areas are gone at the
             pixel level.
           </p>
-          <p className="text-sm text-[#737373] leading-relaxed mb-4">
+          <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-4">
             This approach is the same technique used by professional document security
             tools. The trade-off is that the output PDF is image-based rather than
             text-based: you cannot search or copy text in the resulting file, and the
@@ -303,10 +248,10 @@ export default function RedactPdfPage() {
             trade-off is completely worthwhile.
           </p>
 
-          <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+          <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
             Common scenarios where PDF redaction is required
           </h3>
-          <ul className="text-sm text-[#737373] leading-relaxed space-y-2 list-none pl-0 mb-6">
+          <ul className="text-sm text-grey leading-relaxed space-y-2 list-none pl-0 mb-6">
             <li className="flex items-start gap-2">
               <span className="text-[#334155] mt-0.5"> - </span>
               Sharing a contract with a third party while hiding compensation figures
@@ -329,10 +274,10 @@ export default function RedactPdfPage() {
             </li>
           </ul>
 
-          <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+          <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
             Browser-based redaction vs. desktop software
           </h3>
-          <p className="text-sm text-[#737373] leading-relaxed">
+          <p className="text-[15px] md:text-base text-grey leading-[1.65]">
             Adobe Acrobat Pro includes a redaction tool that costs $19.99 per month.
             Foxit PDF Editor and Nitro PDF also offer redaction as paid features.
             SammaPix provides the same permanent-redaction result for free, entirely
@@ -345,18 +290,18 @@ export default function RedactPdfPage() {
       </section>
 
       {/* FAQ */}
-      <section className="py-12 px-4 sm:px-6 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <div className="max-w-2xl mx-auto">
-          <h2 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-6">
+      <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+        <div className="max-w-[760px]">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Frequently asked questions
           </h2>
           <div className="space-y-5">
             {faqs.map(({ q, a }) => (
               <div key={q}>
-                <h3 className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5] mb-1.5">
+                <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
                   {q}
                 </h3>
-                <p className="text-sm text-[#737373] leading-relaxed">{a}</p>
+                <p className="text-[15px] md:text-base text-grey leading-[1.65]">{a}</p>
               </div>
             ))}
           </div>

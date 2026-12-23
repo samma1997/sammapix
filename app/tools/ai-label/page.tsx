@@ -7,6 +7,9 @@ import HowToUse from "@/components/tools/HowToUse";
 import RelatedTools from "@/components/tools/RelatedTools";
 import { APP_URL } from "@/lib/constants";
 import MetaViewContent from "@/components/tracking/MetaViewContent";
+import ToolHero from "@/components/tool-ui/ToolHero";
+import { toolKind, stageText } from "@/lib/tool-kind";
+const ToolStage = dynamic(() => import("@/components/tool-ui/ToolStage"));
 
 const AiLabelClient = dynamic(() => import("@/components/tools/AiLabelClient"));
 
@@ -84,80 +87,18 @@ export default function AiLabelPage() {
       <MetaViewContent contentName="Made with AI Label" contentId="ai-label" />
 
       {/* Hero — Split layout */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-4 sm:pt-5 pb-6">
-        <Link
-          href="/tools"
-          className="inline-flex items-center gap-1.5 text-xs text-[#A3A3A3] dark:text-[#737373] hover:text-[#171717] dark:hover:text-[#E5E5E5] transition-colors mb-2"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.5} />
-          All tools
-        </Link>
-
-        <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_1fr] gap-4 lg:gap-8 items-center">
-          <div>
-            <div className="flex items-start gap-3 mb-2">
-              <div
-                className="flex-shrink-0 w-8 h-8 rounded-lg flex items-center justify-center mt-0.5"
-                style={{ backgroundColor: "#6366F115", border: "1px solid #6366F130" }}
-                aria-hidden="true"
-              >
-                <Scale className="h-4 w-4" style={{ color: "#6366F1" }} strokeWidth={1.5} />
-              </div>
-              <h1 className="text-xl sm:text-[26px] font-semibold text-[#171717] dark:text-[#E5E5E5] tracking-tight leading-tight">
-                Made with AI Label — Free, No Upload
-              </h1>
-            </div>
-
-            <p className="text-sm text-[#737373] dark:text-[#A3A3A3] leading-relaxed mb-3">
-              Add a visible{" "}
-              <strong className="text-[#171717] dark:text-[#E5E5E5]">AI disclosure label</strong> to
-              any image directly in your browser. Comply with the{" "}
-              <strong className="text-[#171717] dark:text-[#E5E5E5]">EU AI Act Article 50(4)</strong>{" "}
-              human-visibility requirement. Choose text preset, position, style and size — live preview included.
-            </p>
-
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#525252] dark:text-[#A3A3A3]">
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                EU AI Act Art. 50(4)
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                5 positions
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                Batch up to 20
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                100% private
-              </span>
-            </div>
-          </div>
-
-          {/* Right side: static label demo */}
-          <div className="max-w-[380px] w-full mx-auto lg:mx-0 lg:ml-auto">
-            <div className="relative rounded-xl overflow-hidden border border-[#E5E5E5] dark:border-[#2A2A2A] bg-gradient-to-br from-[#6366F110] via-[#818CF820] to-[#A5B4FC15]">
-              <div className="aspect-[4/3] flex items-center justify-center p-8">
-                <div className="relative w-full h-full bg-gradient-to-br from-[#6366F120] to-[#818CF830] rounded-lg flex items-center justify-center">
-                  <div className="text-center">
-                    <div className="text-3xl mb-2">🖼</div>
-                    <p className="text-xs text-[#737373]">Your image</p>
-                  </div>
-                  {/* Demo label */}
-                  <div className="absolute bottom-3 right-3 bg-[#111111dd] text-white text-xs font-bold px-3 py-1.5 rounded-full">
-                    ✦ Made with AI
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+      <section className="flex flex-col gap-3 bg-white px-4 pb-7 pt-5 text-ink md:gap-5 md:px-14 md:pb-16 md:pt-10">
+        <ToolHero
+          kind={toolKind("ai-label")}
+          name="Made with AI Label"
+          title="Made with AI Label."
+          sub={"Add a visible AI disclosure label to any image directly in your browser. Comply with the EU AI Act Article 50(4) human-visibility requirement. Choose text preset, position, style and size — live preview included."}
+          chips={["EU AI Act Art. 50(4)", "5 positions", "Batch up to 20", "100% private"]}
+        />
+        <ToolStage kind={toolKind("ai-label")} text={stageText("ai-label")}>
+          <AiLabelClient />
+        </ToolStage>
       </section>
-
-      {/* Tool */}
-      <AiLabelClient />
 
       {/* How to use */}
       <HowToUse
@@ -184,24 +125,24 @@ export default function AiLabelPage() {
       />
 
       {/* Features */}
-      <section className="py-12 px-4 sm:px-6 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <div className="max-w-3xl mx-auto">
-          <h2 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-6">
+      <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+        <div className="max-w-[760px]">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Why use a visible AI disclosure label?
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {features.map((f) => (
               <div
                 key={f.title}
-                className="p-5 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md bg-white dark:bg-[#1E1E1E]"
+                className="p-5 border border-hair bg-white"
               >
-                <div className="h-9 w-9 rounded-md border border-[#E5E5E5] dark:border-[#2A2A2A] bg-[#F5F5F5] dark:bg-[#252525] flex items-center justify-center mb-4">
+                <div className="h-9 w-9 border border-hair bg-paper flex items-center justify-center mb-4">
                   {f.icon}
                 </div>
-                <h3 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-1.5">
+                <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
                   {f.title}
                 </h3>
-                <p className="text-sm text-[#737373] leading-relaxed">{f.description}</p>
+                <p className="text-[15px] md:text-base text-grey leading-[1.65]">{f.description}</p>
               </div>
             ))}
           </div>
@@ -209,37 +150,37 @@ export default function AiLabelPage() {
       </section>
 
       {/* SEO content */}
-      <section className="py-12 px-4 sm:px-6 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <div className="max-w-2xl mx-auto">
-          <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mb-4">
+      <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+        <div className="max-w-[760px]">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             EU AI Act Article 50(4) — what you need to know
           </h2>
-          <p className="text-sm text-[#737373] leading-relaxed mb-4">
+          <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-4">
             The EU AI Act became fully enforceable on 2 August 2026. Article 50(4) places a
             transparency obligation on any natural or legal person who deploys an AI system capable
             of generating synthetic images, video, audio or text: that content must carry a
             machine-readable marking and, in a way that is clear and distinguishable, a
             human-readable disclosure that the content was artificially generated or manipulated.
           </p>
-          <p className="text-sm text-[#737373] leading-relaxed mb-4">
+          <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-4">
             The human-visible label this tool adds satisfies the human-readable part of that
             requirement. The machine-readable part (such as C2PA or SynthID metadata) is typically
             added by the AI generator at creation time and remains untouched by this tool — we only
             draw a visible pill overlay onto the image surface.
           </p>
-          <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+          <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
             Does adding this label make me fully compliant?
           </h3>
-          <p className="text-sm text-[#737373] leading-relaxed mb-4">
+          <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-4">
             The visible disclosure label addresses the human-readability obligation in Article 50(4).
             Full compliance also depends on the context: different obligations apply to
             &quot;deep fakes&quot; depicting real persons, election-related content, and content that
             could deceive the public. Consult a legal advisor for your specific use case.
           </p>
-          <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+          <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
             Which text should I use?
           </h3>
-          <p className="text-sm text-[#737373] leading-relaxed">
+          <p className="text-[15px] md:text-base text-grey leading-[1.65]">
             The Regulation does not mandate specific wording. The preset options cover the most
             common phrasings used by platforms and journalists:{" "}
             <em>Made with AI</em> (general, recommended for social media and editorial use),{" "}

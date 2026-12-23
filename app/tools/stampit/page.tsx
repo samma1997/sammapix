@@ -3,11 +3,14 @@ import type { Metadata } from "next";
 import { ArrowLeft, Shield, Layers, Archive, Stamp, CheckCircle2 } from "lucide-react";
 import Link from "next/link";
 import StampItClient from "@/components/tools/StampItClient";
-import StampitHeroDemo from "@/components/tools/StampitHeroDemo";
 import HowToUse from "@/components/tools/HowToUse";
 import RelatedTools from "@/components/tools/RelatedTools";
 import { APP_URL } from "@/lib/constants";
 import MetaViewContent from "@/components/tracking/MetaViewContent";
+import ToolHero from "@/components/tool-ui/ToolHero";
+import { toolKind, stageText } from "@/lib/tool-kind";
+import dynamic from "next/dynamic";
+const ToolStage = dynamic(() => import("@/components/tool-ui/ToolStage"));
 
 
 export const metadata: Metadata = {
@@ -80,68 +83,18 @@ export default function StampItPage() {
       <MetaViewContent contentName="StampIt" contentId="stampit" />
 
       {/* Hero — Split layout: text left, animated demo right */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-6 sm:pt-8 pb-2">
-        <Link
-          href="/tools"
-          className="inline-flex items-center gap-1.5 text-xs text-[#A3A3A3] dark:text-[#737373] hover:text-[#171717] dark:hover:text-[#E5E5E5] transition-colors mb-3"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.5} />
-          All tools
-        </Link>
-
-        <div className="grid grid-cols-1 lg:grid-cols-[1.05fr_1fr] gap-6 lg:gap-10 items-center">
-          {/* ── LEFT: Title + copy + trust badges ── */}
-          <div>
-            <div className="flex items-start gap-3 mb-3">
-              <div
-                className="flex-shrink-0 w-9 h-9 rounded-lg flex items-center justify-center mt-0.5"
-                style={{ backgroundColor: "#06B6D415", border: "1px solid #06B6D430" }}
-                aria-hidden="true"
-              >
-                <Stamp className="h-[18px] w-[18px]" style={{ color: "#06B6D4" }} strokeWidth={1.5} />
-              </div>
-              <h1 className="text-2xl sm:text-3xl font-semibold text-[#171717] dark:text-[#E5E5E5] tracking-tight leading-tight">
-                Watermark Photos. Batch, Anti-crop, Free
-              </h1>
-            </div>
-
-            <p className="text-[15px] text-[#737373] dark:text-[#A3A3A3] leading-relaxed mb-4">
-              Add text or logo watermark to your photos with 9 position
-              presets. Use{" "}
-              <strong className="text-[#171717] dark:text-[#E5E5E5]">tiled diagonal mode</strong>{" "}
-              for maximum copyright protection: impossible to crop out. Batch
-              process unlimited photos in your browser. No upload, no signup.
-            </p>
-
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-[#525252] dark:text-[#A3A3A3]">
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                9 positions
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                Tiled anti-crop
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                Text or logo
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                Batch ZIP
-              </span>
-            </div>
-          </div>
-
-          {/* ── RIGHT: Auto-cycling demo across 4 watermark modes ── */}
-          <div className="max-w-[460px] w-full mx-auto lg:mx-0 lg:ml-auto">
-            <StampitHeroDemo />
-          </div>
-        </div>
+      <section className="flex flex-col gap-3 bg-white px-4 pb-7 pt-5 text-ink md:gap-5 md:px-14 md:pb-16 md:pt-10">
+        <ToolHero
+          kind={toolKind("stampit")}
+          name="StampIt"
+          title="Watermark Photos."
+          sub={"Add text or logo watermark to your photos with 9 position presets. Use tiled diagonal mode for maximum copyright protection: impossible to crop out. Batch process unlimited photos in your browser. No upload, no signup."}
+          chips={["9 positions", "Tiled anti-crop", "Text or logo", "Batch ZIP"]}
+        />
+        <ToolStage kind={toolKind("stampit")} text={stageText("stampit")}>
+          <StampItClient />
+        </ToolStage>
       </section>
-
-      {/* Tool + Next Step suggestions */}
-      <StampItClient />
 
       <HowToUse
         toolName="StampIt"
@@ -167,24 +120,24 @@ export default function StampItPage() {
       />
 
       {/* Features */}
-      <section className="py-12 px-4 sm:px-6 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <div className="max-w-3xl mx-auto">
-          <h2 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-6">
+      <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+        <div className="max-w-[760px]">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Why use SammaPix to watermark images?
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {features.map((f) => (
               <div
                 key={f.title}
-                className="p-5 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md bg-white dark:bg-[#1E1E1E]"
+                className="p-5 border border-hair bg-white"
               >
-                <div className="h-9 w-9 rounded-md border border-[#E5E5E5] dark:border-[#2A2A2A] bg-[#F5F5F5] dark:bg-[#252525] flex items-center justify-center mb-4">
+                <div className="h-9 w-9 border border-hair bg-paper flex items-center justify-center mb-4">
                   {f.icon}
                 </div>
-                <h3 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-1.5">
+                <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
                   {f.title}
                 </h3>
-                <p className="text-sm text-[#737373] leading-relaxed">
+                <p className="text-[15px] md:text-base text-grey leading-[1.65]">
                   {f.description}
                 </p>
               </div>
@@ -194,50 +147,50 @@ export default function StampItPage() {
       </section>
 
       {/* Long-form SEO content */}
-      <section className="py-12 px-4 sm:px-6 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <div className="max-w-2xl mx-auto">
-          <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mb-4">
+      <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+        <div className="max-w-[760px]">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             What is StampIt?
           </h2>
-          <p className="text-sm text-[#737373] leading-relaxed mb-4">
+          <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-4">
             StampIt is a free browser-based batch watermarking tool. Add text or logo watermarks to multiple images at once using 9 position options (top-left, center, bottom-right, and more), adjustable opacity, and font size. For maximum protection, tiled filigrana mode repeats your watermark in a diagonal grid across the entire image- making it impossible to crop out.
           </p>
-          <p className="text-sm text-[#737373] leading-relaxed mb-6">
+          <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-6">
             StampIt supports SVG logos and text watermarks. All processing runs in the browser using the Canvas API- your images are never uploaded to any server. Download all watermarked images in a single ZIP archive.
           </p>
-          <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mb-4">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             How batch image watermarking works
           </h2>
-          <p className="text-sm text-[#737373] leading-relaxed mb-4">
+          <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-4">
             StampIt uses the browser&apos;s native Canvas API to draw watermarks
             directly onto your images- no server, no upload. Drop your images,
             configure the watermark text or logo, choose a position and opacity,
             then hit apply. All images are processed concurrently.
           </p>
-          <p className="text-sm text-[#737373] leading-relaxed mb-4">
+          <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-4">
             The tiled mode repeats your watermark in a diagonal grid across the
             entire image at reduced opacity. This makes it virtually impossible
             to crop or clone-stamp the watermark out, giving you maximum
             copyright protection.
           </p>
-          <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+          <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
             When should you watermark images?
           </h3>
-          <ul className="text-sm text-[#737373] leading-relaxed space-y-2 list-none pl-0">
+          <ul className="text-sm text-grey leading-relaxed space-y-2 list-none pl-0">
             <li className="flex items-start gap-2">
-              <span className="text-[#6366F1] mt-0.5"> - </span>
+              <span className="text-ink mt-0.5"> - </span>
               Before sharing photos on social media to protect your copyright
             </li>
             <li className="flex items-start gap-2">
-              <span className="text-[#6366F1] mt-0.5"> - </span>
+              <span className="text-ink mt-0.5"> - </span>
               When sending proofs to clients- they can preview but not use the full image
             </li>
             <li className="flex items-start gap-2">
-              <span className="text-[#6366F1] mt-0.5"> - </span>
+              <span className="text-ink mt-0.5"> - </span>
               To brand a batch of product photos before publishing to a website or marketplace
             </li>
             <li className="flex items-start gap-2">
-              <span className="text-[#6366F1] mt-0.5"> - </span>
+              <span className="text-ink mt-0.5"> - </span>
               To add a subtle logo or copyright to stock photos you sell online
             </li>
           </ul>

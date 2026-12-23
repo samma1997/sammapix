@@ -3,6 +3,10 @@ import { APP_URL } from "@/lib/constants";
 import QrCodeReaderClient from "@/components/tools/QrCodeReaderClient";
 import RelatedTools from "@/components/tools/RelatedTools";
 import Link from "next/link";
+import ToolHero from "@/components/tool-ui/ToolHero";
+import { toolKind, stageText } from "@/lib/tool-kind";
+import dynamic from "next/dynamic";
+const ToolStage = dynamic(() => import("@/components/tool-ui/ToolStage"));
 
 const TOOL_URL = `${APP_URL}/tools/qr-code-reader`;
 
@@ -200,110 +204,48 @@ export default function QrCodeReaderPage() {
       />
 
       {/* ── Hero split ── */}
-      <div className="bg-white dark:bg-[#191919] border-b border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 pt-10 pb-8">
-          {/* Breadcrumb */}
-          <nav className="flex items-center gap-1.5 text-[11px] text-[#A3A3A3] mb-6" aria-label="Breadcrumb">
-            <Link href="/" className="hover:text-[#525252] transition-colors">Home</Link>
-            <span>/</span>
-            <Link href="/tools" className="hover:text-[#525252] transition-colors">Tools</Link>
-            <span>/</span>
-            <span className="text-[#525252] dark:text-[#737373]">QR Code Reader</span>
-          </nav>
-
-          {/* Title block */}
-          <div className="flex items-start gap-4 mb-6">
-            <div
-              className="w-14 h-14 rounded-xl flex items-center justify-center flex-shrink-0"
-              style={{ backgroundColor: "#6366F114" }}
-              aria-hidden="true"
-            >
-              {/* Inline copy of the animated icon for the hero */}
-              <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <style>{`
-                  @keyframes qrr-scan { 0%{transform:translateY(-10px);opacity:0} 15%{opacity:1} 85%{opacity:1} 100%{transform:translateY(10px);opacity:0} }
-                  @keyframes qrr-tl { 0%,100%{opacity:1} }
-                  @keyframes qrr-glow { 0%,100%{opacity:0.3} 50%{opacity:1} }
-                  .qrr-line{animation:qrr-scan 2.2s cubic-bezier(0.4,0,0.2,1) infinite}
-                  .qrr-dot{animation:qrr-glow 2.2s ease-in-out infinite}
-                `}</style>
-                {/* QR finder corners */}
-                <rect x="4" y="4" width="14" height="14" rx="2" fill="#6366F1" fillOpacity="0.18" stroke="#6366F1" strokeWidth="1.5"/>
-                <rect x="7" y="7" width="8" height="8" rx="1" fill="#6366F1" fillOpacity="0.4"/>
-                <rect x="9" y="9" width="4" height="4" rx="0.5" fill="#6366F1"/>
-                <rect x="30" y="4" width="14" height="14" rx="2" fill="#6366F1" fillOpacity="0.18" stroke="#6366F1" strokeWidth="1.5"/>
-                <rect x="33" y="7" width="8" height="8" rx="1" fill="#6366F1" fillOpacity="0.4"/>
-                <rect x="35" y="9" width="4" height="4" rx="0.5" fill="#6366F1"/>
-                <rect x="4" y="30" width="14" height="14" rx="2" fill="#6366F1" fillOpacity="0.18" stroke="#6366F1" strokeWidth="1.5"/>
-                <rect x="7" y="33" width="8" height="8" rx="1" fill="#6366F1" fillOpacity="0.4"/>
-                <rect x="9" y="35" width="4" height="4" rx="0.5" fill="#6366F1"/>
-                {/* Data dots */}
-                <rect className="qrr-dot" x="30" y="30" width="4" height="4" rx="0.75" fill="#6366F1" fillOpacity="0.7"/>
-                <rect className="qrr-dot" x="36" y="30" width="4" height="4" rx="0.75" fill="#6366F1" fillOpacity="0.5" style={{animationDelay:"0.2s"}}/>
-                <rect className="qrr-dot" x="30" y="36" width="4" height="4" rx="0.75" fill="#6366F1" fillOpacity="0.6" style={{animationDelay:"0.4s"}}/>
-                <rect className="qrr-dot" x="36" y="36" width="4" height="4" rx="0.75" fill="#6366F1" fillOpacity="0.9" style={{animationDelay:"0.1s"}}/>
-                {/* Animated scanner line */}
-                <line className="qrr-line" x1="2" y1="24" x2="46" y2="24" stroke="#6366F1" strokeWidth="1.5" strokeLinecap="round"/>
-              </svg>
-            </div>
-            <div>
-              <h1 className="text-2xl sm:text-3xl font-bold text-[#171717] dark:text-[#E5E5E5] leading-tight mb-1">
-                Free QR Code Reader
-              </h1>
-              <p className="text-sm text-[#737373] dark:text-[#A3A3A3] leading-relaxed">
-                Scan and decode any QR code from an image, right in your browser — no upload, no app to install.
-              </p>
-            </div>
-          </div>
-
-          {/* Trust badges */}
-          <div className="flex flex-wrap gap-2">
-            {["100% Free", "No Upload", "No Signup", "Image or Camera", "All QR Types", "No App Needed"].map((b) => (
-              <span
-                key={b}
-                className="inline-flex items-center text-[10px] font-medium px-2 py-0.5 rounded border bg-gray-50 text-gray-500 border-gray-200 dark:bg-[#2A2A2A] dark:text-[#A3A3A3] dark:border-[#3A3A3A]"
-              >
-                {b}
-              </span>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      {/* ── Tool ── */}
-      <div className="bg-white dark:bg-[#191919] py-8">
-        <QrCodeReaderClient />
-      </div>
+      <section className="flex flex-col gap-3 bg-white px-4 pb-7 pt-5 text-ink md:gap-5 md:px-14 md:pb-16 md:pt-10">
+        <ToolHero
+          kind={toolKind("qr-code-reader")}
+          name="QR Code Reader"
+          title="Free QR Code Reader."
+          sub={"Scan and decode any QR code from an image, right in your browser — no upload, no app to install."}
+          chips={["100% Free", "No Upload", "No Signup", "Image or Camera", "All QR Types"]}
+        />
+        <ToolStage kind={toolKind("qr-code-reader")} text={stageText("qr-code-reader")}>
+          <QrCodeReaderClient />
+        </ToolStage>
+      </section>
 
       {/* ── Related tools ── */}
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 pb-8">
+      <div className="max-w-[760px] px-[18px] md:px-14 pb-8">
         <RelatedTools toolId="qr-code-reader" />
       </div>
 
       {/* ── SEO content ── */}
-      <div className="bg-[#FAFAFA] dark:bg-[#111] border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 py-12 space-y-10">
+      <div className="bg-white border-t border-hair">
+        <div className="max-w-[760px] px-[18px] md:px-14 py-12 space-y-10">
 
           {/* About */}
           <section>
-            <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+            <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
               Read QR codes without uploading anything
             </h2>
-            <p className="text-sm text-[#525252] dark:text-[#A3A3A3] leading-relaxed mb-3">
+            <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-3">
               This tool uses the open-source{" "}
-              <code className="text-xs font-mono bg-gray-100 dark:bg-[#2A2A2A] px-1 py-0.5 rounded">jsQR</code>{" "}
+              <code className="text-xs font-mono bg-gray-100 px-1 py-0.5">jsQR</code>{" "}
               library to locate and decode QR codes directly inside your browser. Your image is drawn onto an invisible HTML Canvas element, the pixel data is extracted with{" "}
-              <code className="text-xs font-mono bg-gray-100 dark:bg-[#2A2A2A] px-1 py-0.5 rounded">getImageData()</code>,
+              <code className="text-xs font-mono bg-gray-100 px-1 py-0.5">getImageData()</code>,
               and passed to the jsQR decoder — all without any network request.
             </p>
-            <p className="text-sm text-[#525252] dark:text-[#A3A3A3] leading-relaxed">
+            <p className="text-[15px] md:text-base text-grey leading-[1.65]">
               You can also use the Camera tab to scan a physical QR code in real time. The camera feed is processed frame by frame in JavaScript — again, nothing is uploaded or recorded.
             </p>
           </section>
 
           {/* Use cases */}
           <section>
-            <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+            <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
               Common use cases
             </h2>
             <div className="grid sm:grid-cols-2 gap-4">
@@ -313,9 +255,9 @@ export default function QrCodeReaderPage() {
                 { title: "Check what a QR code links to", desc: "Before scanning an unknown QR code with your phone, verify the URL it encodes here without risk." },
                 { title: "Decode a QR from a PDF or poster", desc: "Take a screenshot of the QR area, upload it, and get the link. Works with any image containing a clear QR code." },
               ].map(({ title, desc }) => (
-                <div key={title} className="px-4 py-4 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg bg-white dark:bg-[#1E1E1E]">
-                  <p className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-1.5">{title}</p>
-                  <p className="text-xs text-[#737373] dark:text-[#A3A3A3] leading-relaxed">{desc}</p>
+                <div key={title} className="px-4 py-4 border border-hair bg-white">
+                  <p className="text-[15px] md:text-base font-semibold text-ink mb-1.5">{title}</p>
+                  <p className="text-xs text-grey leading-[1.65]">{desc}</p>
                 </div>
               ))}
             </div>
@@ -323,7 +265,7 @@ export default function QrCodeReaderPage() {
 
           {/* Related tools */}
           <section>
-            <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+            <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
               Related tools
             </h2>
             <div className="grid sm:grid-cols-3 gap-3">
@@ -335,10 +277,10 @@ export default function QrCodeReaderPage() {
                 <Link
                   key={t.href}
                   href={t.href}
-                  className="px-3 py-3 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg bg-white dark:bg-[#1E1E1E] hover:border-[#6366F1]/60 transition-colors"
+                  className="px-3 py-3 border border-hair bg-white hover:border-[#6366F1]/60 transition-colors"
                 >
-                  <p className="text-xs font-semibold text-[#171717] dark:text-[#E5E5E5] mb-0.5">{t.label}</p>
-                  <p className="text-[11px] text-[#737373]">{t.desc}</p>
+                  <p className="text-xs font-semibold text-ink mb-0.5">{t.label}</p>
+                  <p className="text-[11px] text-grey">{t.desc}</p>
                 </Link>
               ))}
             </div>
@@ -346,14 +288,14 @@ export default function QrCodeReaderPage() {
 
           {/* FAQ */}
           <section>
-            <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mb-4">
+            <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
               Frequently asked questions
             </h2>
             <div className="space-y-4">
               {faqSchema.mainEntity.map((q) => (
-                <div key={q.name} className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg px-4 py-4 bg-white dark:bg-[#1E1E1E]">
-                  <p className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-1.5">{q.name}</p>
-                  <p className="text-xs text-[#737373] dark:text-[#A3A3A3] leading-relaxed">{q.acceptedAnswer.text}</p>
+                <div key={q.name} className="border border-hair px-4 py-4 bg-white">
+                  <p className="text-[15px] md:text-base font-semibold text-ink mb-1.5">{q.name}</p>
+                  <p className="text-xs text-grey leading-[1.65]">{q.acceptedAnswer.text}</p>
                 </div>
               ))}
             </div>

@@ -440,3 +440,38 @@
 .cmb-stg.x .cmb-gp { animation: cmb-gps 7s linear infinite; }
 .cmb-stg.x .cmb-gs { animation: cmb-strike 7s cubic-bezier(.32,.72,0,1) infinite; }
 @media (prefers-reduced-motion: reduce) { .cmb-run, .cmb-pop, .cmb-stg * { animation: none !important; } .cmb-node { transition: none; } }
+
+/* ── Rebrand 2026 · interno dei tool ────────────────────────────────────────
+   I 130 tool hanno ognuno il suo client con lo stile vecchio (angoli tondi, viola).
+   Qui, solo dentro il tool aperto nella pagina nuova (.tool-run, messo da ToolStage),
+   si riportano allo stile della tavola: angoli dritti, nero al posto del viola/azzurro,
+   bottone nero che diventa lime al passaggio, titoli in Space Grotesk.
+   Un solo blocco: togliendolo, i tool tornano come prima. */
+.tool-run [class*="rounded"]:not([class*="rounded-full"]) { border-radius: 0; }
+.tool-run h2, .tool-run h3 { font-family: var(--font-display), Inter, system-ui, sans-serif; letter-spacing: -0.02em; }
+
+.tool-run [class~="bg-[#6366F1]"], .tool-run [class~="bg-[#8B5CF6]"], .tool-run [class~="bg-[#4F46E5]"],
+.tool-run [class~="bg-[#7C3AED]"], .tool-run [class~="bg-[#0EA5E9]"], .tool-run [class~="bg-indigo-600"],
+.tool-run [class~="bg-violet-600"], .tool-run [class~="bg-purple-600"] { background-color: #0A0A0A; color: #fff; }
+.tool-run [class~="bg-[#6366F115]"], .tool-run [class~="bg-[#6366F110]"], .tool-run [class~="bg-[#8B5CF615]"],
+.tool-run [class~="bg-[#0EA5E915]"], .tool-run [class~="bg-indigo-50"], .tool-run [class~="bg-violet-50"] { background-color: #F6F6F1; }
+.tool-run [class~="text-[#6366F1]"], .tool-run [class~="text-[#8B5CF6]"], .tool-run [class~="text-[#7C3AED]"],
+.tool-run [class~="text-[#4F46E5]"], .tool-run [class~="text-[#0EA5E9]"], .tool-run [class~="text-indigo-600"],
+.tool-run [class~="text-violet-600"] { color: #0A0A0A; }
+.tool-run [class~="border-[#6366F1]"], .tool-run [class~="border-[#8B5CF6]"], .tool-run [class~="border-[#0EA5E9]"],
+.tool-run [class~="border-[#6366F130]"], .tool-run [class~="border-indigo-500"] { border-color: #0A0A0A; }
+.tool-run [class*="accent-[#"], .tool-run input[type="range"], .tool-run input[type="checkbox"], .tool-run input[type="radio"] { accent-color: #0A0A0A; }
+.tool-run [class~="border-dashed"] { border-color: #0A0A0A; }
+
+/* Bottone principale: nero, al passaggio lime con testo nero (mai lime come testo su bianco). */
+.tool-run button[class~="bg-[#171717]"], .tool-run a[class~="bg-[#171717]"] { background-color: #0A0A0A; }
+.tool-run button[class~="bg-[#171717]"]:hover:not(:disabled), .tool-run a[class~="bg-[#171717]"]:hover,
+.tool-run button[class~="bg-[#6366F1]"]:hover:not(:disabled), .tool-run button[class~="bg-[#8B5CF6]"]:hover:not(:disabled) {
+  background-color: #CCFF4D; color: #0A0A0A;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tool-run button { transition-property: background-color, color, border-color; transition-duration: 150ms; transition-timing-function: cubic-bezier(.32,.72,0,1); }
+}
+/* Il tool occupa tutta la larghezza del riquadro, come nella tavola (prima era stretto al centro). */
+.tool-run > section, .tool-run > div > section { padding-left: 0; padding-right: 0; }
+.tool-run > section > [class~="mx-auto"], .tool-run > div > section > [class~="mx-auto"] { max-width: none; }

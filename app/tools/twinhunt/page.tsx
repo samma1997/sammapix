@@ -2,11 +2,14 @@ import { Metadata } from "next";
 import { ArrowLeft, Copy, Search, Zap, HardDrive, CheckCircle2 } from "lucide-react";
 import Link from "next/link";
 import TwinHuntClient from "@/components/tools/TwinHuntClient";
-import TwinhuntHeroDemo from "@/components/tools/TwinhuntHeroDemo";
 import HowToUse from "@/components/tools/HowToUse";
 import RelatedTools from "@/components/tools/RelatedTools";
 import { APP_URL } from "@/lib/constants";
 import MetaViewContent from "@/components/tracking/MetaViewContent";
+import ToolHero from "@/components/tool-ui/ToolHero";
+import { toolKind, stageText } from "@/lib/tool-kind";
+import dynamic from "next/dynamic";
+const ToolStage = dynamic(() => import("@/components/tool-ui/ToolStage"));
 
 
 export const metadata: Metadata = {
@@ -122,67 +125,18 @@ export default function TwinHuntPage() {
       <MetaViewContent contentName="TwinHunt" contentId="twinhunt" />
 
       {/* Hero — Split layout: text left, animated demo right */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-6 sm:pt-8 pb-2">
-        <Link
-          href="/tools"
-          className="inline-flex items-center gap-1.5 text-xs text-[#A3A3A3] dark:text-[#737373] hover:text-[#171717] dark:hover:text-[#E5E5E5] transition-colors mb-3"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.5} />
-          All tools
-        </Link>
-
-        <div className="grid grid-cols-1 lg:grid-cols-[1.05fr_1fr] gap-6 lg:gap-10 items-center">
-          {/* ── LEFT: Title + copy + trust badges ── */}
-          <div>
-            <div className="flex items-start gap-3 mb-3">
-              <div
-                className="flex-shrink-0 w-9 h-9 rounded-lg flex items-center justify-center mt-0.5"
-                style={{ backgroundColor: "#F9731615", border: "1px solid #F9731630" }}
-                aria-hidden="true"
-              >
-                <Copy className="h-[18px] w-[18px]" style={{ color: "#F97316" }} strokeWidth={1.5} />
-              </div>
-              <h1 className="text-2xl sm:text-3xl font-semibold text-[#171717] dark:text-[#E5E5E5] tracking-tight leading-tight">
-                Find Duplicate Photos. Perceptual Hashing
-              </h1>
-            </div>
-
-            <p className="text-[15px] text-[#737373] dark:text-[#A3A3A3] leading-relaxed mb-4">
-              Spot duplicates and near-duplicates in your photo library using
-              pHash (Discrete Cosine Transform). Catches copies even after
-              resize, re-save or minor edits. Adjustable sensitivity. Reclaim
-              gigabytes of disk space. 100% browser-based, no upload.
-            </p>
-
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-[#525252] dark:text-[#A3A3A3]">
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                Perceptual hash
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                Near-duplicates
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                HEIC support
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                Works offline
-              </span>
-            </div>
-          </div>
-
-          {/* ── RIGHT: Animated mock UI: scan + duplicate pair detection ── */}
-          <div className="max-w-[460px] w-full mx-auto lg:mx-0 lg:ml-auto">
-            <TwinhuntHeroDemo />
-          </div>
-        </div>
+      <section className="flex flex-col gap-3 bg-white px-4 pb-7 pt-5 text-ink md:gap-5 md:px-14 md:pb-16 md:pt-10">
+        <ToolHero
+          kind={toolKind("twinhunt")}
+          name="TwinHunt"
+          title="Find Duplicate Photos."
+          sub={"Spot duplicates and near-duplicates in your photo library using pHash (Discrete Cosine Transform). Catches copies even after resize, re-save or minor edits. Adjustable sensitivity. Reclaim gigabytes of disk space. 100% browser-based, no upload."}
+          chips={["Perceptual hash", "Near-duplicates", "HEIC support", "Works offline"]}
+        />
+        <ToolStage kind={toolKind("twinhunt")} text={stageText("twinhunt")}>
+          <TwinHuntClient />
+        </ToolStage>
       </section>
-
-      {/* Tool + Next Step suggestions */}
-      <TwinHuntClient />
 
       <HowToUse
         toolName="TwinHunt"
@@ -208,30 +162,30 @@ export default function TwinHuntPage() {
       />
 
       {/* What is TwinHunt */}
-      <section className="py-12 px-4 sm:px-6 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <div className="max-w-2xl mx-auto">
-          <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mb-4">What is TwinHunt?</h2>
-          <p className="text-sm text-[#737373] leading-relaxed mb-4">
+      <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+        <div className="max-w-[760px]">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">What is TwinHunt?</h2>
+          <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-4">
             TwinHunt is a free browser-based duplicate photo finder that uses perceptual hashing (pHash) technology to detect visually similar and identical images. Unlike byte-level comparison, pHash finds duplicates even when photos have been resized, re-saved, or lightly edited. Processing runs at approximately 50ms per image- entirely in your browser.
           </p>
-          <p className="text-sm text-[#737373] leading-relaxed">
+          <p className="text-[15px] md:text-base text-grey leading-[1.65]">
             Sensitivity is adjustable: strict mode catches exact duplicates (Hamming distance 0–5), normal mode catches very similar images (6–10), and loose mode catches broader matches (11–20). No photo data is ever uploaded to any server. TwinHunt works offline once the page is loaded.
           </p>
         </div>
       </section>
 
       {/* How it works */}
-      <section className="py-12 px-4 sm:px-6 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <div className="max-w-3xl mx-auto">
-          <h2 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-6">How it works</h2>
+      <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+        <div className="max-w-[760px]">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">How it works</h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {steps.map((s) => (
-              <div key={s.n} className="p-4 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md bg-white dark:bg-[#1E1E1E]">
-                <div className="h-7 w-7 rounded-full bg-[#F5F5F5] dark:bg-[#252525] border border-[#E5E5E5] dark:border-[#2A2A2A] flex items-center justify-center mb-3">
-                  <span className="text-xs font-semibold text-[#525252]">{s.n}</span>
+              <div key={s.n} className="p-4 border border-hair bg-white">
+                <div className="h-7 w-7 rounded-full bg-paper border border-hair flex items-center justify-center mb-3">
+                  <span className="text-xs font-semibold text-grey">{s.n}</span>
                 </div>
-                <h3 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-1">{s.title}</h3>
-                <p className="text-xs text-[#737373] leading-relaxed">{s.desc}</p>
+                <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">{s.title}</h3>
+                <p className="text-xs text-grey leading-[1.65]">{s.desc}</p>
               </div>
             ))}
           </div>
@@ -239,17 +193,17 @@ export default function TwinHuntPage() {
       </section>
 
       {/* Features */}
-      <section className="py-12 px-4 sm:px-6 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <div className="max-w-3xl mx-auto">
-          <h2 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-6">What TwinHunt does</h2>
+      <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+        <div className="max-w-[760px]">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">What TwinHunt does</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {features.map((f) => (
-              <div key={f.title} className="p-5 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md bg-white dark:bg-[#1E1E1E]">
-                <div className="h-9 w-9 rounded-md border border-[#E5E5E5] dark:border-[#2A2A2A] bg-[#F5F5F5] dark:bg-[#252525] flex items-center justify-center mb-4">
+              <div key={f.title} className="p-5 border border-hair bg-white">
+                <div className="h-9 w-9 border border-hair bg-paper flex items-center justify-center mb-4">
                   {f.icon}
                 </div>
-                <h3 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-1.5">{f.title}</h3>
-                <p className="text-sm text-[#737373] leading-relaxed">{f.description}</p>
+                <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">{f.title}</h3>
+                <p className="text-[15px] md:text-base text-grey leading-[1.65]">{f.description}</p>
               </div>
             ))}
           </div>
@@ -259,13 +213,13 @@ export default function TwinHuntPage() {
       {/* ============================================================ */}
       {/*  Quick answer — AI citation hook                             */}
       {/* ============================================================ */}
-      <section className="py-10 px-4 sm:px-6 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <div className="max-w-2xl mx-auto">
-          <h3 id="quick-answer" className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+      <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+        <div className="max-w-[760px]">
+          <h3 id="quick-answer" className="text-sm font-semibold text-ink mb-3">
             Quick answer
           </h3>
-          <div data-tts-skip className="bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] rounded-md p-5">
-            <p className="text-sm text-[#525252] dark:text-[#E5E5E5] leading-relaxed">
+          <div data-tts-skip className="bg-gray-50 border border-gray-200 p-5">
+            <p className="text-[15px] md:text-base text-grey leading-[1.65]">
               SammaPix TwinHunt finds duplicate and near-duplicate photos in your library for free using pHash (perceptual hashing with Discrete Cosine Transform). Unlike byte-level comparison, it detects copies even after resizing, re-saving, or minor edits. Everything runs 100% in your browser using the Canvas API — no photos are uploaded to any server, and the tool works offline once the page is loaded. The free tier supports up to 50 photos per session; Pro supports up to 500.
             </p>
           </div>
@@ -273,14 +227,14 @@ export default function TwinHuntPage() {
       </section>
 
       {/* FAQ */}
-      <section className="py-12 px-4 sm:px-6 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <div className="max-w-2xl mx-auto">
-          <h2 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-6">Common questions</h2>
+      <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+        <div className="max-w-[760px]">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">Common questions</h2>
           <div className="space-y-5">
             {faqs.map((faq) => (
-              <div key={faq.q} className="pb-5 border-b border-[#E5E5E5] dark:border-[#2A2A2A] last:border-0">
-                <h3 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-1.5">{faq.q}</h3>
-                <p className="text-sm text-[#737373] leading-relaxed">{faq.a}</p>
+              <div key={faq.q} className="pb-5 border-b border-hair last:border-0">
+                <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">{faq.q}</h3>
+                <p className="text-[15px] md:text-base text-grey leading-[1.65]">{faq.a}</p>
               </div>
             ))}
           </div>
@@ -288,11 +242,11 @@ export default function TwinHuntPage() {
       </section>
 
       {/* Related guide */}
-      <section className="py-8 px-4 sm:px-6">
-        <div className="max-w-2xl mx-auto">
-          <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg p-4 bg-[#FAFAFA]">
-            <p className="text-xs text-[#A3A3A3] uppercase tracking-wide mb-1">Related guide</p>
-            <a href="/blog/find-delete-duplicate-photos" className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5] hover:text-[#6366F1] flex items-center gap-1">
+      <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+        <div className="max-w-[760px]">
+          <div className="border border-hair p-4 bg-paper">
+            <p className="text-xs text-grey uppercase tracking-wide mb-1">Related guide</p>
+            <a href="/blog/find-delete-duplicate-photos" className="text-sm font-medium text-ink hover:text-ink flex items-center gap-1">
               Find and Remove Duplicate Photos Free →
             </a>
           </div>

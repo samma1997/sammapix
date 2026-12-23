@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
 import { APP_URL } from "@/lib/constants";
 import JsonFormatterClient from "@/components/tools/JsonFormatterClient";
-import JsonFormatterHeroDemo from "@/components/tools/JsonFormatterHeroDemo";
 import RelatedTools from "@/components/tools/RelatedTools";
 import MetaViewContent from "@/components/tracking/MetaViewContent";
 import Link from "next/link";
 import { ArrowLeft, CheckCircle2 } from "lucide-react";
+import ToolHero from "@/components/tool-ui/ToolHero";
+import { toolKind, stageText } from "@/lib/tool-kind";
+import dynamic from "next/dynamic";
+const ToolStage = dynamic(() => import("@/components/tool-ui/ToolStage"));
 
 const TOOL_URL = `${APP_URL}/tools/json-formatter`;
 
@@ -241,121 +244,54 @@ export default function JsonFormatterPage() {
       {/* ============================================================ */}
       {/*  HERO — Split layout: text left, animated demo right          */}
       {/* ============================================================ */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-6 sm:pt-8 pb-2">
-        {/* Back link */}
-        <Link
-          href="/tools"
-          className="inline-flex items-center gap-1.5 text-xs text-[#A3A3A3] dark:text-[#737373] hover:text-[#171717] dark:hover:text-[#E5E5E5] transition-colors mb-3"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.5} />
-          All tools
-        </Link>
-
-        <div className="grid grid-cols-1 lg:grid-cols-[1.05fr_1fr] gap-6 lg:gap-10 items-center">
-          {/* ── LEFT: Icon + H1 + copy + trust badges ── */}
-          <div>
-            <div className="flex items-start gap-3 mb-3">
-              <div
-                className="flex-shrink-0 w-9 h-9 rounded-lg flex items-center justify-center mt-0.5"
-                style={{
-                  backgroundColor: "#6366F115",
-                  border: "1px solid #6366F130",
-                }}
-                aria-hidden="true"
-              >
-                {/* Compact icon variant for the 36px container */}
-                <svg width="18" height="18" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                  <text x="3" y="32" fontSize="22" fill="#6366F1" fontWeight="700" fontFamily="monospace">{`{`}</text>
-                  <rect x="14" y="15" width="11" height="2.5" rx="1.25" fill="#6366F1" fillOpacity="0.65"/>
-                  <rect x="14" y="21" width="7"  height="2.5" rx="1.25" fill="#6366F1" fillOpacity="0.45"/>
-                  <rect x="14" y="27" width="9"  height="2.5" rx="1.25" fill="#6366F1" fillOpacity="0.6"/>
-                  <path d="M26 24 L30 24 M28.5 22 L30 24 L28.5 26" stroke="#6366F1" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" opacity="0.65"/>
-                  <rect x="34" y="17" width="11" height="2.5" rx="1.25" fill="#6366F1" fillOpacity="0.85"/>
-                  <rect x="32" y="24" width="13" height="2.5" rx="1.25" fill="#6366F1" fillOpacity="0.65"/>
-                  <rect x="34" y="31" width="9"  height="2.5" rx="1.25" fill="#6366F1" fillOpacity="0.85"/>
-                  <text x="44" y="38" fontSize="10" fill="#6366F1" fontWeight="700" fontFamily="monospace">{`}`}</text>
-                </svg>
-              </div>
-              <h1 className="text-2xl sm:text-3xl font-semibold text-[#171717] dark:text-[#E5E5E5] tracking-tight leading-tight">
-                JSON Formatter. Free, No Upload
-              </h1>
-            </div>
-
-            <p className="text-[15px] text-[#737373] dark:text-[#A3A3A3] leading-relaxed mb-4">
-              Beautify, minify and validate JSON instantly in your browser. Shows the exact error line and column when your JSON is invalid. Uses native{" "}
-              <code className="text-[13px] font-mono bg-[#F5F5F5] dark:bg-[#2A2A2A] px-1 py-0.5 rounded">JSON.parse</code>{" "}
-              No third-party library, no network request, no upload.
-            </p>
-
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-[#525252] dark:text-[#A3A3A3]">
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                100% in your browser
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                Nothing uploaded
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                Free forever
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                No signup
-              </span>
-            </div>
-          </div>
-
-          {/* ── RIGHT: Animated code editor demo ── */}
-          <div className="max-w-[460px] w-full mx-auto lg:mx-0 lg:ml-auto">
-            <JsonFormatterHeroDemo />
-          </div>
-        </div>
+      <section className="flex flex-col gap-3 bg-white px-4 pb-7 pt-5 text-ink md:gap-5 md:px-14 md:pb-16 md:pt-10">
+        <ToolHero
+          kind={toolKind("json-formatter")}
+          name="JSON Formatter"
+          title="JSON Formatter."
+          sub={"Beautify, minify and validate JSON instantly in your browser. Shows the exact error line and column when your JSON is invalid. Uses native JSON.parse No third-party library, no network request, no upload."}
+          chips={["100% in your browser", "Nothing uploaded", "Free forever", "No signup"]}
+        />
+        <ToolStage kind={toolKind("json-formatter")} text={stageText("json-formatter")}>
+          <JsonFormatterClient />
+        </ToolStage>
       </section>
 
-      {/* ============================================================ */}
-      {/*  TOOL — JsonFormatterClient (sits below hero)                 */}
-      {/* ============================================================ */}
-      <div className="pt-3">
-        <JsonFormatterClient />
-      </div>
-
       {/* ── Related tools ── */}
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 pb-8">
+      <div className="max-w-6xl mx-auto px-[18px] md:px-14 pb-8">
         <RelatedTools toolId="json-formatter" />
       </div>
 
       {/* ============================================================ */}
       {/*  SEO content                                                  */}
       {/* ============================================================ */}
-      <div className="bg-[#FAFAFA] dark:bg-[#111] border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 py-12 space-y-10">
+      <div className="bg-white border-t border-hair">
+        <div className="max-w-[760px] px-[18px] md:px-14 py-12 space-y-10">
 
           {/* About */}
           <section>
-            <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+            <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
               Format JSON without uploading it anywhere
             </h2>
-            <p className="text-sm text-[#525252] dark:text-[#A3A3A3] leading-relaxed mb-3">
+            <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-3">
               This tool uses the browser&apos;s built-in{" "}
-              <code className="text-xs font-mono bg-gray-100 dark:bg-[#2A2A2A] px-1 py-0.5 rounded">JSON.parse()</code>
+              <code className="text-xs font-mono bg-gray-100 px-1 py-0.5">JSON.parse()</code>
               {" "}and{" "}
-              <code className="text-xs font-mono bg-gray-100 dark:bg-[#2A2A2A] px-1 py-0.5 rounded">JSON.stringify()</code>
+              <code className="text-xs font-mono bg-gray-100 px-1 py-0.5">JSON.stringify()</code>
               {" "}APIs. No third-party library, no network request. Your JSON string is processed entirely on your machine, which also makes it fast: even large JSON files (hundreds of kilobytes) format in milliseconds.
             </p>
-            <p className="text-sm text-[#525252] dark:text-[#A3A3A3] leading-relaxed">
+            <p className="text-[15px] md:text-base text-grey leading-[1.65]">
               When your JSON is invalid,{" "}
-              <code className="text-xs font-mono bg-gray-100 dark:bg-[#2A2A2A] px-1 py-0.5 rounded">JSON.parse()</code>
+              <code className="text-xs font-mono bg-gray-100 px-1 py-0.5">JSON.parse()</code>
               {" "}throws a{" "}
-              <code className="text-xs font-mono bg-gray-100 dark:bg-[#2A2A2A] px-1 py-0.5 rounded">SyntaxError</code>
+              <code className="text-xs font-mono bg-gray-100 px-1 py-0.5">SyntaxError</code>
               {" "}with a position offset in the message. The tool parses that offset to calculate the exact line and column number, so you can jump straight to the mistake in your editor.
             </p>
           </section>
 
           {/* Use cases */}
           <section>
-            <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+            <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
               Common use cases
             </h2>
             <div className="grid sm:grid-cols-2 gap-4">
@@ -365,9 +301,9 @@ export default function JsonFormatterPage() {
                 { title: "Minify for production", desc: "Collapse pretty-printed JSON to a single line to reduce payload size when embedding it in a script tag or shipping in a response body." },
                 { title: "Inspect log output", desc: "Structured logs often arrive as minified JSON objects. Beautify them to read the nested keys without squinting at a single line." },
               ].map(({ title, desc }) => (
-                <div key={title} className="px-4 py-4 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg bg-white dark:bg-[#1E1E1E]">
-                  <p className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-1.5">{title}</p>
-                  <p className="text-xs text-[#737373] dark:text-[#A3A3A3] leading-relaxed">{desc}</p>
+                <div key={title} className="px-4 py-4 border border-hair bg-white">
+                  <p className="text-[15px] md:text-base font-semibold text-ink mb-1.5">{title}</p>
+                  <p className="text-xs text-grey leading-[1.65]">{desc}</p>
                 </div>
               ))}
             </div>
@@ -375,7 +311,7 @@ export default function JsonFormatterPage() {
 
           {/* Related developer tools */}
           <section>
-            <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+            <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
               Related developer tools
             </h2>
             <div className="grid sm:grid-cols-3 gap-3">
@@ -387,10 +323,10 @@ export default function JsonFormatterPage() {
                 <Link
                   key={t.href}
                   href={t.href}
-                  className="px-3 py-3 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg bg-white dark:bg-[#1E1E1E] hover:border-[#6366F1]/60 transition-colors"
+                  className="px-3 py-3 border border-hair bg-white hover:border-[#6366F1]/60 transition-colors"
                 >
-                  <p className="text-xs font-semibold text-[#171717] dark:text-[#E5E5E5] mb-0.5">{t.label}</p>
-                  <p className="text-[11px] text-[#737373]">{t.desc}</p>
+                  <p className="text-xs font-semibold text-ink mb-0.5">{t.label}</p>
+                  <p className="text-[11px] text-grey">{t.desc}</p>
                 </Link>
               ))}
             </div>
@@ -398,19 +334,19 @@ export default function JsonFormatterPage() {
 
           {/* FAQ */}
           <section>
-            <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mb-4">
+            <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
               Frequently asked questions
             </h2>
-            <div className="divide-y divide-[#E5E5E5] dark:divide-[#2A2A2A]">
+            <div className="divide-y divide-[#E5E5E5]">
               {faqSchema.mainEntity.map((q) => (
                 <details key={q.name} className="group py-4">
-                  <summary className="cursor-pointer list-none flex items-start justify-between gap-4 text-sm font-medium text-[#171717] dark:text-[#E5E5E5] hover:text-[#6366F1] transition-colors [&::-webkit-details-marker]:hidden">
+                  <summary className="cursor-pointer list-none flex items-start justify-between gap-4 text-sm font-medium text-ink hover:text-ink transition-colors [&::-webkit-details-marker]:hidden">
                     {q.name}
-                    <span className="flex-shrink-0 text-[#A3A3A3] group-open:rotate-45 transition-transform text-lg leading-none">
+                    <span className="flex-shrink-0 text-grey group-open:rotate-45 transition-transform text-lg leading-none">
                       +
                     </span>
                   </summary>
-                  <p className="mt-3 text-sm text-[#737373] dark:text-[#A3A3A3] leading-relaxed pr-8">
+                  <p className="mt-3 text-[15px] md:text-base text-grey leading-[1.65] pr-8">
                     {q.acceptedAnswer.text}
                   </p>
                 </details>

@@ -3,6 +3,10 @@ import { APP_URL } from "@/lib/constants";
 import BarcodeGeneratorClient from "@/components/tools/BarcodeGeneratorClient";
 import RelatedTools from "@/components/tools/RelatedTools";
 import Link from "next/link";
+import ToolHero from "@/components/tool-ui/ToolHero";
+import { toolKind, stageText } from "@/lib/tool-kind";
+import dynamic from "next/dynamic";
+const ToolStage = dynamic(() => import("@/components/tool-ui/ToolStage"));
 
 const TOOL_URL = `${APP_URL}/tools/barcode-generator`;
 
@@ -204,109 +208,46 @@ export default function BarcodeGeneratorPage() {
       />
 
       {/* ── Hero split ── */}
-      <div className="bg-white dark:bg-[#191919] border-b border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 pt-10 pb-8">
-
-          {/* Breadcrumb */}
-          <nav className="flex items-center gap-1.5 text-[11px] text-[#A3A3A3] mb-6" aria-label="Breadcrumb">
-            <Link href="/" className="hover:text-[#525252] transition-colors">Home</Link>
-            <span>/</span>
-            <Link href="/tools" className="hover:text-[#525252] transition-colors">Tools</Link>
-            <span>/</span>
-            <span className="text-[#525252] dark:text-[#737373]">Barcode Generator</span>
-          </nav>
-
-          {/* Title block */}
-          <div className="flex items-start gap-4 mb-6">
-            <div
-              className="w-14 h-14 rounded-xl flex items-center justify-center flex-shrink-0"
-              style={{ backgroundColor: "#6366F114" }}
-              aria-hidden="true"
-            >
-              {/* Animated barcode icon (matches ToolCard icon) */}
-              <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <style>{`
-                  @keyframes bc-b1 { 0%,100%{transform:scaleY(0.6);opacity:0.5} 40%,60%{transform:scaleY(1);opacity:1} }
-                  @keyframes bc-b2 { 0%,100%{transform:scaleY(0.5);opacity:0.4} 35%,65%{transform:scaleY(1);opacity:1} }
-                  @keyframes bc-b3 { 0%,100%{transform:scaleY(0.7);opacity:0.6} 45%,55%{transform:scaleY(1);opacity:1} }
-                  @keyframes bc-b4 { 0%,100%{transform:scaleY(0.4);opacity:0.35} 30%,70%{transform:scaleY(1);opacity:1} }
-                  @keyframes bc-b5 { 0%,100%{transform:scaleY(0.65);opacity:0.55} 38%,62%{transform:scaleY(1);opacity:1} }
-                  @keyframes bc-b6 { 0%,100%{transform:scaleY(0.5);opacity:0.45} 42%,58%{transform:scaleY(1);opacity:1} }
-                  @keyframes bc-b7 { 0%,100%{transform:scaleY(0.6);opacity:0.5} 36%,64%{transform:scaleY(1);opacity:1} }
-                  .bc-b1{transform-origin:center 28px;animation:bc-b1 2.4s cubic-bezier(0.34,1.4,0.64,1) 0s infinite}
-                  .bc-b2{transform-origin:center 28px;animation:bc-b2 2.4s cubic-bezier(0.34,1.4,0.64,1) 0.15s infinite}
-                  .bc-b3{transform-origin:center 28px;animation:bc-b3 2.4s cubic-bezier(0.34,1.4,0.64,1) 0.3s infinite}
-                  .bc-b4{transform-origin:center 28px;animation:bc-b4 2.4s cubic-bezier(0.34,1.4,0.64,1) 0.08s infinite}
-                  .bc-b5{transform-origin:center 28px;animation:bc-b5 2.4s cubic-bezier(0.34,1.4,0.64,1) 0.22s infinite}
-                  .bc-b6{transform-origin:center 28px;animation:bc-b6 2.4s cubic-bezier(0.34,1.4,0.64,1) 0.38s infinite}
-                  .bc-b7{transform-origin:center 28px;animation:bc-b7 2.4s cubic-bezier(0.34,1.4,0.64,1) 0.05s infinite}
-                `}</style>
-                <rect className="bc-b1" x="4"  y="10" width="4"   height="36" rx="1" fill="#6366F1"/>
-                <rect className="bc-b2" x="10" y="10" width="2"   height="36" rx="0.5" fill="#6366F1" fillOpacity="0.8"/>
-                <rect className="bc-b3" x="14" y="10" width="5"   height="36" rx="1" fill="#6366F1"/>
-                <rect className="bc-b4" x="21" y="10" width="2.5" height="36" rx="0.5" fill="#6366F1" fillOpacity="0.75"/>
-                <rect className="bc-b5" x="25" y="10" width="4"   height="36" rx="1" fill="#6366F1"/>
-                <rect className="bc-b6" x="31" y="10" width="2"   height="36" rx="0.5" fill="#6366F1" fillOpacity="0.8"/>
-                <rect className="bc-b7" x="35" y="10" width="3"   height="36" rx="1" fill="#6366F1"/>
-                <rect             x="40" y="10" width="4"   height="36" rx="1" fill="#6366F1" opacity="0.9"/>
-              </svg>
-            </div>
-            <div>
-              <h1 className="text-2xl sm:text-3xl font-bold text-[#171717] dark:text-[#E5E5E5] leading-tight mb-1">
-                Free Barcode Generator
-              </h1>
-              <p className="text-sm text-[#737373] dark:text-[#A3A3A3] leading-relaxed">
-                Generate CODE128, EAN, UPC and more barcodes in your browser — no signup, no upload, download PNG or SVG.
-              </p>
-            </div>
-          </div>
-
-          {/* Trust badges */}
-          <div className="flex flex-wrap gap-2">
-            {["100% Free", "No Upload", "No Signup", "PNG + SVG", "8 Formats", "Commercial Use OK"].map((b) => (
-              <span
-                key={b}
-                className="inline-flex items-center text-[10px] font-medium px-2 py-0.5 rounded border bg-gray-50 text-gray-500 border-gray-200 dark:bg-[#2A2A2A] dark:text-[#A3A3A3] dark:border-[#3A3A3A]"
-              >
-                {b}
-              </span>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      {/* ── Tool ── */}
-      <div className="bg-white dark:bg-[#191919] py-8">
-        <BarcodeGeneratorClient />
-      </div>
+      <section className="flex flex-col gap-3 bg-white px-4 pb-7 pt-5 text-ink md:gap-5 md:px-14 md:pb-16 md:pt-10">
+        <ToolHero
+          kind={toolKind("barcode-generator")}
+          name="Barcode Generator"
+          title="Free Barcode Generator."
+          sub={"Generate CODE128, EAN, UPC and more barcodes in your browser — no signup, no upload, download PNG or SVG."}
+          chips={["100% Free", "No Upload", "No Signup", "PNG + SVG", "8 Formats"]}
+        />
+        <ToolStage kind={toolKind("barcode-generator")} text={stageText("barcode-generator")}>
+          <BarcodeGeneratorClient />
+        </ToolStage>
+      </section>
 
       {/* ── Related tools ── */}
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 pb-8">
+      <div className="max-w-[760px] px-[18px] md:px-14 pb-8">
         <RelatedTools toolId="barcode-generator" />
       </div>
 
       {/* ── SEO content ── */}
-      <div className="bg-[#FAFAFA] dark:bg-[#111] border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 py-12 space-y-10">
+      <div className="bg-white border-t border-hair">
+        <div className="max-w-[760px] px-[18px] md:px-14 py-12 space-y-10">
 
           {/* About */}
           <section>
-            <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+            <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
               Generate barcodes without uploading anything
             </h2>
-            <p className="text-sm text-[#525252] dark:text-[#A3A3A3] leading-relaxed mb-3">
+            <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-3">
               This tool uses the open-source{" "}
-              <code className="text-xs font-mono bg-gray-100 dark:bg-[#2A2A2A] px-1 py-0.5 rounded">JsBarcode</code>{" "}
+              <code className="text-xs font-mono bg-gray-100 px-1 py-0.5">JsBarcode</code>{" "}
               library to render barcodes entirely in your browser. No server receives your data. The barcode is rendered as an SVG element and can be exported as a scalable SVG vector or a 2x-resolution PNG raster image.
             </p>
-            <p className="text-sm text-[#525252] dark:text-[#A3A3A3] leading-relaxed">
+            <p className="text-[15px] md:text-base text-grey leading-[1.65]">
               The generated codes are standards-compliant and contain no watermark. You can use them on product labels, shipping documents, retail packaging, invoices and marketing materials without restrictions.
             </p>
           </section>
 
           {/* Formats */}
           <section>
-            <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+            <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
               Supported barcode formats
             </h2>
             <div className="grid sm:grid-cols-2 gap-4">
@@ -320,9 +261,9 @@ export default function BarcodeGeneratorPage() {
                 { title: "MSI / Plessey", desc: "Numeric-only barcode used mainly for inventory and warehouse shelf labeling. Accepts any sequence of digits." },
                 { title: "Pharmacode", desc: "Specialized barcode used on pharmaceutical packaging. Encodes integers from 3 to 131070 as a series of bars of two different widths." },
               ].map(({ title, desc }) => (
-                <div key={title} className="px-4 py-4 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg bg-white dark:bg-[#1E1E1E]">
-                  <p className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-1.5">{title}</p>
-                  <p className="text-xs text-[#737373] dark:text-[#A3A3A3] leading-relaxed">{desc}</p>
+                <div key={title} className="px-4 py-4 border border-hair bg-white">
+                  <p className="text-[15px] md:text-base font-semibold text-ink mb-1.5">{title}</p>
+                  <p className="text-xs text-grey leading-[1.65]">{desc}</p>
                 </div>
               ))}
             </div>
@@ -330,20 +271,20 @@ export default function BarcodeGeneratorPage() {
 
           {/* PNG vs SVG */}
           <section>
-            <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+            <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
               PNG vs SVG — which format to download?
             </h2>
-            <p className="text-sm text-[#525252] dark:text-[#A3A3A3] leading-relaxed mb-3">
-              Download <strong className="text-[#171717] dark:text-[#E5E5E5]">PNG</strong> when you need a ready-to-use image for a website, email, Word document or a small print. The PNG is exported at 2x resolution for sharpness on high-DPI screens and printers.
+            <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-3">
+              Download <strong className="text-ink">PNG</strong> when you need a ready-to-use image for a website, email, Word document or a small print. The PNG is exported at 2x resolution for sharpness on high-DPI screens and printers.
             </p>
-            <p className="text-sm text-[#525252] dark:text-[#A3A3A3] leading-relaxed">
-              Download <strong className="text-[#171717] dark:text-[#E5E5E5]">SVG</strong> when you need the barcode to scale without pixelation — product labels, packaging artwork, laser engraving or whenever a designer will open it in Illustrator, Inkscape or Figma. SVG is also the format to use if your printing workflow requires vector input.
+            <p className="text-[15px] md:text-base text-grey leading-[1.65]">
+              Download <strong className="text-ink">SVG</strong> when you need the barcode to scale without pixelation — product labels, packaging artwork, laser engraving or whenever a designer will open it in Illustrator, Inkscape or Figma. SVG is also the format to use if your printing workflow requires vector input.
             </p>
           </section>
 
           {/* Related tools */}
           <section>
-            <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+            <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
               Related tools
             </h2>
             <div className="grid sm:grid-cols-3 gap-3">
@@ -355,10 +296,10 @@ export default function BarcodeGeneratorPage() {
                 <Link
                   key={t.href}
                   href={t.href}
-                  className="px-3 py-3 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg bg-white dark:bg-[#1E1E1E] hover:border-[#6366F1]/60 transition-colors"
+                  className="px-3 py-3 border border-hair bg-white hover:border-[#6366F1]/60 transition-colors"
                 >
-                  <p className="text-xs font-semibold text-[#171717] dark:text-[#E5E5E5] mb-0.5">{t.label}</p>
-                  <p className="text-[11px] text-[#737373]">{t.desc}</p>
+                  <p className="text-xs font-semibold text-ink mb-0.5">{t.label}</p>
+                  <p className="text-[11px] text-grey">{t.desc}</p>
                 </Link>
               ))}
             </div>
@@ -366,14 +307,14 @@ export default function BarcodeGeneratorPage() {
 
           {/* FAQ */}
           <section>
-            <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mb-4">
+            <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
               Frequently asked questions
             </h2>
             <div className="space-y-4">
               {faqSchema.mainEntity.map((q) => (
-                <div key={q.name} className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg px-4 py-4 bg-white dark:bg-[#1E1E1E]">
-                  <p className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-1.5">{q.name}</p>
-                  <p className="text-xs text-[#737373] dark:text-[#A3A3A3] leading-relaxed">{q.acceptedAnswer.text}</p>
+                <div key={q.name} className="border border-hair px-4 py-4 bg-white">
+                  <p className="text-[15px] md:text-base font-semibold text-ink mb-1.5">{q.name}</p>
+                  <p className="text-xs text-grey leading-[1.65]">{q.acceptedAnswer.text}</p>
                 </div>
               ))}
             </div>

@@ -16,7 +16,10 @@ import { APP_URL } from "@/lib/constants";
 // Client wrapper renders the converter + next-step suggestions. libraw-wasm is a
 // browser-only WASM module; the wrapper keeps this page a Server Component.
 import RawClient from "@/components/tools/RawClient";
-import RawConverterHeroDemo from "@/components/tools/RawConverterHeroDemo";
+import ToolHero from "@/components/tool-ui/ToolHero";
+import { toolKind, stageText } from "@/lib/tool-kind";
+import dynamic from "next/dynamic";
+const ToolStage = dynamic(() => import("@/components/tool-ui/ToolStage"));
 
 // ── Metadata ──────────────────────────────────────────────────────────────────
 
@@ -161,74 +164,18 @@ export default function RawConverterPage() {
       <MetaViewContent contentName="RAW Converter" contentId="raw-converter" />
 
       {/* Hero */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-4 sm:pt-5 pb-6">
-        <Link
-          href="/tools"
-          className="inline-flex items-center gap-1.5 text-xs text-[#A3A3A3] dark:text-[#737373] hover:text-[#171717] dark:hover:text-[#E5E5E5] transition-colors mb-2"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.5} />
-          All tools
-        </Link>
-
-        <div className="grid grid-cols-1 lg:grid-cols-[1.05fr_1fr] gap-6 lg:gap-10 items-center">
-          {/* ── LEFT: Title + copy + trust badges ── */}
-          <div>
-            <div className="flex items-start gap-3 mb-2">
-              <div
-                className="flex-shrink-0 w-8 h-8 rounded-lg flex items-center justify-center mt-0.5"
-                style={{ backgroundColor: "#6366F115", border: "1px solid #6366F130" }}
-                aria-hidden="true"
-              >
-                <Camera
-                  className="h-4 w-4"
-                  style={{ color: "#6366F1" }}
-                  strokeWidth={1.5}
-                />
-              </div>
-              <h1 className="text-xl sm:text-[26px] font-semibold text-[#171717] dark:text-[#E5E5E5] tracking-tight leading-tight">
-                RAW to JPG · Camera RAW Converter
-              </h1>
-            </div>
-
-            <p className="text-sm text-[#737373] dark:text-[#A3A3A3] leading-relaxed mb-3">
-              Convert{" "}
-              <strong className="text-[#171717] dark:text-[#E5E5E5]">
-                CR2, CR3, NEF, ARW, DNG, RAF, ORF, RW2, PEF, SRW
-              </strong>{" "}
-              and more to JPG or WebP instantly. Powered by{" "}
-              <strong className="text-[#171717] dark:text-[#E5E5E5]">libraw</strong> compiled to WebAssembly,
-              so decoding runs entirely in your browser · no upload, no signup, no file size cap on our side.
-            </p>
-
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#525252] dark:text-[#A3A3A3]">
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                CR2 · CR3 · NEF · ARW · DNG
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                JPG · WebP output
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                Batch up to 20 free
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                100% private · no upload
-              </span>
-            </div>
-          </div>
-
-          {/* ── RIGHT: Auto-cycling RAW → JPG/WebP conversion demo ── */}
-          <div className="max-w-[460px] w-full mx-auto lg:mx-0 lg:ml-auto">
-            <RawConverterHeroDemo />
-          </div>
-        </div>
+      <section className="flex flex-col gap-3 bg-white px-4 pb-7 pt-5 text-ink md:gap-5 md:px-14 md:pb-16 md:pt-10">
+        <ToolHero
+          kind={toolKind("raw-converter")}
+          name="RAW Converter"
+          title="RAW to JPG."
+          sub={"Convert CR2, CR3, NEF, ARW, DNG, RAF, ORF, RW2, PEF, SRW and more to JPG or WebP instantly. Powered by libraw compiled to WebAssembly, so decoding runs entirely in your browser · no upload, no signup, no file size cap on our side."}
+          chips={["CR2 · CR3 · NEF · ARW · DNG", "JPG · WebP output", "Batch up to 20 free", "100% private · no upload"]}
+        />
+        <ToolStage kind={toolKind("raw-converter")} text={stageText("raw-converter")}>
+          <RawClient />
+        </ToolStage>
       </section>
-
-      {/* Tool + next-step suggestions (client subtree) */}
-      <RawClient />
 
       {/* How to use */}
       <HowToUse
@@ -255,24 +202,24 @@ export default function RawConverterPage() {
       />
 
       {/* Features */}
-      <section className="py-12 px-4 sm:px-6 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <div className="max-w-3xl mx-auto">
-          <h2 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-6">
+      <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+        <div className="max-w-[760px]">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Why use SammaPix to convert RAW files?
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {features.map((f) => (
               <div
                 key={f.title}
-                className="p-5 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md bg-white dark:bg-[#1E1E1E]"
+                className="p-5 border border-hair bg-white"
               >
-                <div className="h-9 w-9 rounded-md border border-[#E5E5E5] dark:border-[#2A2A2A] bg-[#F5F5F5] dark:bg-[#252525] flex items-center justify-center mb-4">
+                <div className="h-9 w-9 border border-hair bg-paper flex items-center justify-center mb-4">
                   {f.icon}
                 </div>
-                <h3 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-1.5">
+                <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
                   {f.title}
                 </h3>
-                <p className="text-sm text-[#737373] leading-relaxed">{f.description}</p>
+                <p className="text-[15px] md:text-base text-grey leading-[1.65]">{f.description}</p>
               </div>
             ))}
           </div>
@@ -280,14 +227,14 @@ export default function RawConverterPage() {
       </section>
 
       {/* Supported formats table */}
-      <section className="py-12 px-4 sm:px-6 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <div className="max-w-3xl mx-auto">
-          <h2 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-4">
+      <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+        <div className="max-w-[760px]">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Supported RAW formats
           </h2>
-          <p className="text-sm text-[#737373] leading-relaxed mb-5">
+          <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-5">
             The converter is powered by{" "}
-            <strong className="text-[#525252] dark:text-[#A3A3A3]">libraw</strong>, the same C library used by Darktable,
+            <strong className="text-grey">libraw</strong>, the same C library used by Darktable,
             RawTherapee, and digiKam. It supports 1,000+ camera models across all major brands.
             Below is a list of the primary format extensions covered.
           </p>
@@ -295,12 +242,12 @@ export default function RawConverterPage() {
             {SUPPORTED_FORMATS.map(({ ext, brand }) => (
               <div
                 key={ext}
-                className="flex items-center gap-3 px-3 py-2 rounded border border-[#E5E5E5] dark:border-[#2A2A2A] bg-[#FAFAFA] dark:bg-[#1A1A1A]"
+                className="flex items-center gap-3 px-3 py-2 border border-hair bg-paper"
               >
-                <span className="text-[11px] font-mono font-semibold text-[#6366F1] w-28 shrink-0">
+                <span className="text-[11px] font-mono font-semibold text-ink w-28 shrink-0">
                   {ext}
                 </span>
-                <span className="text-xs text-[#737373]">{brand}</span>
+                <span className="text-xs text-grey">{brand}</span>
               </div>
             ))}
           </div>
@@ -308,57 +255,57 @@ export default function RawConverterPage() {
       </section>
 
       {/* Long-form SEO content */}
-      <section className="py-12 px-4 sm:px-6 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <div className="max-w-2xl mx-auto">
-          <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mb-4">
+      <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+        <div className="max-w-[760px]">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             What is a camera RAW file?
           </h2>
-          <p className="text-sm text-[#737373] leading-relaxed mb-4">
+          <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-4">
             A RAW file is the unprocessed data captured directly by your camera&apos;s image sensor.
             Unlike JPG, which applies in-camera sharpening, noise reduction, and color processing before
             saving, a RAW file stores the raw sensor readings. This gives photographers maximum flexibility
             for post-processing: you can change exposure, white balance, highlights, and shadows
             non-destructively in software like Lightroom, Darktable, or Capture One.
           </p>
-          <p className="text-sm text-[#737373] leading-relaxed mb-4">
+          <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-4">
             Each camera manufacturer uses a proprietary RAW format: Canon uses CR2 and CR3, Nikon uses NEF,
             Sony uses ARW, Fujifilm uses RAF, and so on. Adobe&apos;s DNG (Digital Negative) is an open
             standard that many cameras and apps now use directly. Because RAW formats are proprietary,
             not all software can open every format, which is where a universal RAW converter becomes useful.
           </p>
 
-          <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3 mt-6">
+          <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
             Why convert RAW to JPG?
           </h3>
-          <ul className="text-sm text-[#737373] leading-relaxed space-y-2 list-none pl-0 mb-6">
+          <ul className="text-sm text-grey leading-relaxed space-y-2 list-none pl-0 mb-6">
             <li className="flex items-start gap-2">
-              <span className="text-[#6366F1] mt-0.5"> - </span>
+              <span className="text-ink mt-0.5"> - </span>
               Share photos instantly without requiring the recipient to have RAW-capable software
             </li>
             <li className="flex items-start gap-2">
-              <span className="text-[#6366F1] mt-0.5"> - </span>
+              <span className="text-ink mt-0.5"> - </span>
               Upload to social media, e-commerce platforms, or CMS that only accept JPG or PNG
             </li>
             <li className="flex items-start gap-2">
-              <span className="text-[#6366F1] mt-0.5"> - </span>
+              <span className="text-ink mt-0.5"> - </span>
               Submit to print labs, photo contests, or stock agencies that require universal formats
             </li>
             <li className="flex items-start gap-2">
-              <span className="text-[#6366F1] mt-0.5"> - </span>
+              <span className="text-ink mt-0.5"> - </span>
               Reduce storage: a 45 MB RAW file becomes a 4-8 MB JPG at quality 90
             </li>
             <li className="flex items-start gap-2">
-              <span className="text-[#6366F1] mt-0.5"> - </span>
+              <span className="text-ink mt-0.5"> - </span>
               Preview a shoot quickly without opening Lightroom
             </li>
           </ul>
 
-          <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+          <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
             How browser-based RAW decoding works
           </h3>
-          <p className="text-sm text-[#737373] leading-relaxed mb-4">
+          <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-4">
             SammaPix uses{" "}
-            <code className="text-xs bg-[#F5F5F5] dark:bg-[#252525] px-1.5 py-0.5 rounded border border-[#E5E5E5] dark:border-[#2A2A2A] dark:text-[#E5E5E5]">
+            <code className="text-xs bg-paper px-1.5 py-0.5 border border-hair">
               libraw-wasm
             </code>
             , the official WebAssembly build of libraw. When you drop a RAW file, the browser reads it
@@ -367,17 +314,17 @@ export default function RawConverterPage() {
             then encodes the result as JPG or WebP and offers it for download, entirely without any
             network request.
           </p>
-          <p className="text-sm text-[#737373] leading-relaxed mb-4">
+          <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-4">
             This approach is fundamentally more private than any server-based converter. Online tools
             that convert RAW by uploading your file cannot guarantee what happens to that data.
             SammaPix&apos;s browser-based approach makes that question irrelevant: your photos stay
             on your device at all times.
           </p>
 
-          <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+          <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
             RAW to JPG vs RAW to WebP: which should you choose?
           </h3>
-          <p className="text-sm text-[#737373] leading-relaxed">
+          <p className="text-[15px] md:text-base text-grey leading-[1.65]">
             Choose JPG if you need the widest compatibility: every device, browser, operating system,
             and application can open a JPG. Choose WebP if you are publishing images to a website or
             web app, as WebP files are typically 25-40% smaller than equivalent JPGs at the same
@@ -388,18 +335,18 @@ export default function RawConverterPage() {
       </section>
 
       {/* FAQ */}
-      <section className="py-12 px-4 sm:px-6 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <div className="max-w-2xl mx-auto">
-          <h2 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-6">
+      <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+        <div className="max-w-[760px]">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Frequently asked questions
           </h2>
           <div className="space-y-5">
             {faqs.map(({ q, a }) => (
               <div key={q}>
-                <h3 className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5] mb-1.5">
+                <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
                   {q}
                 </h3>
-                <p className="text-sm text-[#737373] leading-relaxed">{a}</p>
+                <p className="text-[15px] md:text-base text-grey leading-[1.65]">{a}</p>
               </div>
             ))}
           </div>

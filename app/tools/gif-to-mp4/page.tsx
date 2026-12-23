@@ -3,11 +3,14 @@ import type { Metadata } from "next";
 import { ArrowLeft, Film, Shield, TrendingUp, CheckCircle2 } from "lucide-react";
 import Link from "next/link";
 import GifToMp4Client from "@/components/tools/GifToMp4Client";
-import GifToMp4HeroDemo from "@/components/tools/GifToMp4HeroDemo";
 import HowToUse from "@/components/tools/HowToUse";
 import RelatedTools from "@/components/tools/RelatedTools";
 import { APP_URL } from "@/lib/constants";
 import MetaViewContent from "@/components/tracking/MetaViewContent";
+import ToolHero from "@/components/tool-ui/ToolHero";
+import { toolKind, stageText } from "@/lib/tool-kind";
+import dynamic from "next/dynamic";
+const ToolStage = dynamic(() => import("@/components/tool-ui/ToolStage"));
 
 const TOOL_URL = `${APP_URL}/tools/gif-to-mp4`;
 
@@ -79,64 +82,18 @@ export default function GifToMp4Page() {
       <MetaViewContent contentName="GIF to MP4 Converter" contentId="gif-to-mp4" />
 
       {/* Hero — Split layout */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-4 sm:pt-5 pb-6">
-        <Link
-          href="/tools"
-          className="inline-flex items-center gap-1.5 text-xs text-[#A3A3A3] dark:text-[#737373] hover:text-[#171717] dark:hover:text-[#E5E5E5] transition-colors mb-2"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.5} />
-          All tools
-        </Link>
-
-        <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_1fr] gap-4 lg:gap-8 items-center">
-          <div>
-            <div className="flex items-start gap-3 mb-2">
-              <div
-                className="flex-shrink-0 w-8 h-8 rounded-lg flex items-center justify-center mt-0.5"
-                style={{ backgroundColor: "#EC489915", border: "1px solid #EC489930" }}
-                aria-hidden="true"
-              >
-                <Film className="h-4 w-4" style={{ color: "#EC4899" }} strokeWidth={1.5} />
-              </div>
-              <h1 className="text-xl sm:text-[26px] font-semibold text-[#171717] dark:text-[#E5E5E5] tracking-tight leading-tight">
-                GIF to MP4. -90% Size Free
-              </h1>
-            </div>
-
-            <p className="text-sm text-[#737373] dark:text-[#A3A3A3] leading-relaxed mb-3">
-              Convert animated GIFs to{" "}
-              <strong className="text-[#171717] dark:text-[#E5E5E5]">MP4 or WebM</strong>{" "}
-              instantly — 80-90% smaller files, same visuals. Perfect for Twitter/X, Reddit, WhatsApp, web embed. No upload, no signup.
-            </p>
-
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#525252] dark:text-[#A3A3A3]">
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                MP4 + WebM
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                Same visuals
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                Browser-only
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                Twitter-ready
-              </span>
-            </div>
-          </div>
-
-          <div className="max-w-[380px] w-full mx-auto lg:mx-0 lg:ml-auto">
-            <GifToMp4HeroDemo />
-          </div>
-        </div>
+      <section className="flex flex-col gap-3 bg-white px-4 pb-7 pt-5 text-ink md:gap-5 md:px-14 md:pb-16 md:pt-10">
+        <ToolHero
+          kind={toolKind("gif-to-mp4")}
+          name="GIF to MP4 Converter"
+          title="GIF to MP4."
+          sub={"Convert animated GIFs to MP4 or WebM instantly — 80-90% smaller files, same visuals. Perfect for Twitter/X, Reddit, WhatsApp, web embed. No upload, no signup."}
+          chips={["MP4 + WebM", "Same visuals", "Browser-only", "Twitter-ready"]}
+        />
+        <ToolStage kind={toolKind("gif-to-mp4")} text={stageText("gif-to-mp4")}>
+          <GifToMp4Client />
+        </ToolStage>
       </section>
-
-      {/* Tool */}
-      <GifToMp4Client />
 
       {/* How to use */}
       <HowToUse
@@ -163,24 +120,24 @@ export default function GifToMp4Page() {
       />
 
       {/* Features */}
-      <section className="py-12 px-4 sm:px-6 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <div className="max-w-3xl mx-auto">
-          <h2 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-6">
+      <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+        <div className="max-w-[760px]">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Why convert GIF to MP4?
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {features.map((f) => (
               <div
                 key={f.title}
-                className="p-5 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md bg-white dark:bg-[#1E1E1E]"
+                className="p-5 border border-hair bg-white"
               >
-                <div className="h-9 w-9 rounded-md border border-[#E5E5E5] dark:border-[#2A2A2A] bg-[#F5F5F5] dark:bg-[#252525] flex items-center justify-center mb-4">
+                <div className="h-9 w-9 border border-hair bg-paper flex items-center justify-center mb-4">
                   {f.icon}
                 </div>
-                <h3 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-1.5">
+                <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
                   {f.title}
                 </h3>
-                <p className="text-sm text-[#737373] leading-relaxed">{f.description}</p>
+                <p className="text-[15px] md:text-base text-grey leading-[1.65]">{f.description}</p>
               </div>
             ))}
           </div>
@@ -188,41 +145,41 @@ export default function GifToMp4Page() {
       </section>
 
       {/* SEO content */}
-      <section className="py-12 px-4 sm:px-6 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <div className="max-w-2xl mx-auto">
-          <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mb-4">
+      <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+        <div className="max-w-[760px]">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Why MP4 replaced GIF on the web
           </h2>
-          <p className="text-sm text-[#737373] leading-relaxed mb-4">
+          <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-4">
             GIF is a 1987 format. It stores each frame as an indexed-palette bitmap and uses a
             tiny 256-color table per frame. For animations longer than a second or two, this
             is wildly inefficient — colorful footage can hit 10 MB for a 3-second clip. Modern
             video codecs (H.264 in MP4, VP9 in WebM) use motion estimation, predictive frames,
             and entropy coding to compress the same content 10-20x smaller with no visible loss.
           </p>
-          <p className="text-sm text-[#737373] leading-relaxed mb-4">
+          <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-4">
             Twitter, Discord, Slack, Reddit and most modern sites already convert your uploaded
             GIF to MP4 silently. Doing it ahead of time saves upload bandwidth, lets you embed
             the video yourself with controls, and passes through Content Delivery Networks more
             efficiently.
           </p>
-          <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+          <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
             MP4 vs WebM — which does SammaPix produce?
           </h3>
-          <p className="text-sm text-[#737373] leading-relaxed mb-4">
+          <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-4">
             SammaPix picks MP4 (H.264) where the browser supports encoding it natively. On
             Chrome, Edge, and modern Safari that&apos;s the default. On Firefox the browser may
             fall back to WebM (VP8/VP9) — still playable in every modern app and 80-90%
             smaller than the source GIF.
           </p>
-          <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+          <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
             Do the animations still auto-play?
           </h3>
-          <p className="text-sm text-[#737373] leading-relaxed">
+          <p className="text-[15px] md:text-base text-grey leading-[1.65]">
             Yes. Every social network treats uploaded MP4 exactly like a GIF for short silent
             clips: auto-play, loop, muted by default. If you embed it in your own HTML,
             add{" "}
-            <code className="text-xs bg-[#F5F5F5] dark:bg-[#252525] px-1 py-0.5 rounded">
+            <code className="text-xs bg-paper px-1 py-0.5">
               autoplay loop muted playsinline
             </code>{" "}
             on the video tag.
@@ -233,13 +190,13 @@ export default function GifToMp4Page() {
       {/* ============================================================ */}
       {/*  Quick answer — AI citation hook                             */}
       {/* ============================================================ */}
-      <section className="py-10 px-4 sm:px-6 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <div className="max-w-2xl mx-auto">
-          <h3 id="quick-answer" className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+      <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+        <div className="max-w-[760px]">
+          <h3 id="quick-answer" className="text-sm font-semibold text-ink mb-3">
             Quick answer
           </h3>
-          <div data-tts-skip className="bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] rounded-md p-5">
-            <p className="text-sm text-[#525252] dark:text-[#E5E5E5] leading-relaxed">
+          <div data-tts-skip className="bg-gray-50 border border-gray-200 p-5">
+            <p className="text-[15px] md:text-base text-grey leading-[1.65]">
               SammaPix GIF to MP4 converts animated GIF files to MP4 (or WebM) for free, entirely in your browser using the ImageDecoder and MediaRecorder APIs — your files never leave your device. MP4 files produced by modern H.264 encoding are typically 80-90% smaller than the source GIF while keeping the same visuals. The free tier supports up to 10 GIFs per batch (100 on Pro) with three quality presets: High (8 Mbps), Balanced (3.5 Mbps), and Small (1.5 Mbps). The resulting MP4 auto-plays silently on Twitter, Discord, Reddit, and all major platforms just like a GIF.
             </p>
           </div>

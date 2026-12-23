@@ -3,11 +3,14 @@ import type { Metadata } from "next";
 import { ArrowLeft, FileText, Shield, Scissors, CheckCircle2 } from "lucide-react";
 import Link from "next/link";
 import PdfSplitClient from "@/components/tools/PdfSplitClient";
-import PdfSplitHeroDemo from "@/components/tools/PdfSplitHeroDemo";
 import HowToUse from "@/components/tools/HowToUse";
 import RelatedTools from "@/components/tools/RelatedTools";
 import { APP_URL } from "@/lib/constants";
 import MetaViewContent from "@/components/tracking/MetaViewContent";
+import ToolHero from "@/components/tool-ui/ToolHero";
+import { toolKind, stageText } from "@/lib/tool-kind";
+import dynamic from "next/dynamic";
+const ToolStage = dynamic(() => import("@/components/tool-ui/ToolStage"));
 
 const TOOL_URL = `${APP_URL}/tools/pdf-split`;
 
@@ -82,68 +85,18 @@ export default function PdfSplitPage() {
       <MetaViewContent contentName="PDF Split" contentId="pdf-split" />
 
       {/* Hero, Split layout */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-4 sm:pt-5 pb-6">
-        <Link
-          href="/tools"
-          className="inline-flex items-center gap-1.5 text-xs text-[#A3A3A3] dark:text-[#737373] hover:text-[#171717] dark:hover:text-[#E5E5E5] transition-colors mb-2"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.5} />
-          All tools
-        </Link>
-
-        <div className="grid grid-cols-1 lg:grid-cols-[1.05fr_1fr] gap-6 lg:gap-10 items-center">
-          {/* Left: copy */}
-          <div>
-            <div className="flex items-start gap-3 mb-2">
-              <div
-                className="flex-shrink-0 w-8 h-8 rounded-lg flex items-center justify-center mt-0.5"
-                style={{ backgroundColor: "#EF444415", border: "1px solid #EF444430" }}
-                aria-hidden="true"
-              >
-                <Scissors className="h-4 w-4" style={{ color: "#EF4444" }} strokeWidth={1.5} />
-              </div>
-              <h1 className="text-xl sm:text-[26px] font-semibold text-[#171717] dark:text-[#E5E5E5] tracking-tight leading-tight">
-                Split PDF. Extract Pages Free
-              </h1>
-            </div>
-
-            <p className="text-sm text-[#737373] dark:text-[#A3A3A3] leading-relaxed mb-3">
-              Separate a PDF into individual pages, pull out a specific range, or break it into
-              equal chunks.{" "}
-              <strong className="text-[#171717] dark:text-[#E5E5E5]">No upload required</strong>{" "}
-             , everything runs locally in your browser via pdf-lib. Single-file output downloads
-              directly; multiple files are zipped automatically.
-            </p>
-
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#525252] dark:text-[#A3A3A3]">
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                Extract any page range
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                Split every N pages
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                ZIP batch download
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                100% private
-              </span>
-            </div>
-          </div>
-
-          {/* Right: hero demo */}
-          <div className="max-w-[460px] w-full mx-auto lg:mx-0 lg:ml-auto">
-            <PdfSplitHeroDemo />
-          </div>
-        </div>
+      <section className="flex flex-col gap-3 bg-white px-4 pb-7 pt-5 text-ink md:gap-5 md:px-14 md:pb-16 md:pt-10">
+        <ToolHero
+          kind={toolKind("pdf-split")}
+          name="PDF Split"
+          title="Split PDF."
+          sub={"Separate a PDF into individual pages, pull out a specific range, or break it into equal chunks. No upload required , everything runs locally in your browser via pdf-lib. Single-file output downloads directly; multiple files are zipped automatically."}
+          chips={["Extract any page range", "Split every N pages", "ZIP batch download", "100% private"]}
+        />
+        <ToolStage kind={toolKind("pdf-split")} text={stageText("pdf-split")}>
+          <PdfSplitClient />
+        </ToolStage>
       </section>
-
-      {/* Tool */}
-      <PdfSplitClient />
 
       {/* How to use */}
       <HowToUse
@@ -170,24 +123,24 @@ export default function PdfSplitPage() {
       />
 
       {/* Features */}
-      <section className="py-12 px-4 sm:px-6 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <div className="max-w-3xl mx-auto">
-          <h2 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-6">
+      <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+        <div className="max-w-[760px]">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Why split PDFs in your browser?
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {features.map((f) => (
               <div
                 key={f.title}
-                className="p-5 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md bg-white dark:bg-[#1E1E1E]"
+                className="p-5 border border-hair bg-white"
               >
-                <div className="h-9 w-9 rounded-md border border-[#E5E5E5] dark:border-[#2A2A2A] bg-[#F5F5F5] dark:bg-[#252525] flex items-center justify-center mb-4">
+                <div className="h-9 w-9 border border-hair bg-paper flex items-center justify-center mb-4">
                   {f.icon}
                 </div>
-                <h3 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-1.5">
+                <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
                   {f.title}
                 </h3>
-                <p className="text-sm text-[#737373] leading-relaxed">{f.description}</p>
+                <p className="text-[15px] md:text-base text-grey leading-[1.65]">{f.description}</p>
               </div>
             ))}
           </div>
@@ -195,37 +148,37 @@ export default function PdfSplitPage() {
       </section>
 
       {/* SEO content */}
-      <section className="py-12 px-4 sm:px-6 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <div className="max-w-2xl mx-auto">
-          <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mb-4">
+      <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+        <div className="max-w-[760px]">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             When should you split a PDF?
           </h2>
-          <p className="text-sm text-[#737373] leading-relaxed mb-4">
+          <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-4">
             Large PDFs are common in legal filings, contracts, academic papers, and financial
             reports. When you need to share only a specific chapter, attach a single invoice from a
             batch statement, or break a 200-page manual into per-topic chunks, splitting is faster
             than asking the sender for individual files. Our tool supports all three workflows:
             pull out an arbitrary range, isolate every page, or chunk by a fixed count.
           </p>
-          <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+          <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
             Why not use a server-based PDF splitter?
           </h3>
-          <p className="text-sm text-[#737373] leading-relaxed mb-4">
+          <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-4">
             Most PDF splitters upload your file to a remote server. That&apos;s a serious privacy
             concern for anything sensitive, contracts, medical records, tax documents, or legal
             filings. SammaPix runs{" "}
-            <code className="text-xs bg-[#F5F5F5] dark:bg-[#252525] px-1 py-0.5 rounded">pdf-lib</code>{" "}
+            <code className="text-xs bg-paper px-1 py-0.5">pdf-lib</code>{" "}
             entirely in your browser tab. Nothing ever leaves your machine, and there is no account
             required.
           </p>
-          <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+          <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
             Does splitting preserve fonts and images?
           </h3>
-          <p className="text-sm text-[#737373] leading-relaxed">
+          <p className="text-[15px] md:text-base text-grey leading-[1.65]">
             Yes. The split copies individual page objects from the source document using pdf-lib,
             preserving text, images, vector graphics, and most form fields exactly as they appeared
             in the original. Encrypted PDFs are handled with{" "}
-            <code className="text-xs bg-[#F5F5F5] dark:bg-[#252525] px-1 py-0.5 rounded">ignoreEncryption: true</code>{" "}
+            <code className="text-xs bg-paper px-1 py-0.5">ignoreEncryption: true</code>{" "}
            , please only split files you are authorized to open.
           </p>
         </div>

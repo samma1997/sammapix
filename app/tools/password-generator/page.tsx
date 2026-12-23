@@ -3,6 +3,10 @@ import { APP_URL } from "@/lib/constants";
 import PasswordGeneratorClient from "@/components/tools/PasswordGeneratorClient";
 import RelatedTools from "@/components/tools/RelatedTools";
 import Link from "next/link";
+import ToolHero from "@/components/tool-ui/ToolHero";
+import { toolKind, stageText } from "@/lib/tool-kind";
+import dynamic from "next/dynamic";
+const ToolStage = dynamic(() => import("@/components/tool-ui/ToolStage"));
 
 const TOOL_URL = `${APP_URL}/tools/password-generator`;
 
@@ -203,120 +207,52 @@ export default function PasswordGeneratorPage() {
       />
 
       {/* ── Hero split ── */}
-      <div className="bg-white dark:bg-[#191919] border-b border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <div className="max-w-2xl mx-auto px-4 sm:px-6 pt-10 pb-8">
-
-          {/* Breadcrumb */}
-          <nav className="flex items-center gap-1.5 text-[11px] text-[#A3A3A3] mb-6" aria-label="Breadcrumb">
-            <Link href="/" className="hover:text-[#525252] transition-colors">Home</Link>
-            <span>/</span>
-            <Link href="/tools" className="hover:text-[#525252] transition-colors">Tools</Link>
-            <span>/</span>
-            <span className="text-[#525252] dark:text-[#737373]">Password Generator</span>
-          </nav>
-
-          {/* Title block */}
-          <div className="flex items-start gap-4 mb-6">
-            <div
-              className="w-14 h-14 rounded-xl flex items-center justify-center flex-shrink-0"
-              style={{ backgroundColor: "#6366F114" }}
-              aria-hidden="true"
-            >
-              {/* Inline lock + scrolling chars icon */}
-              <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <style>{`
-                  @keyframes pg-chars {
-                    0%   { transform: translateY(0px);  opacity: 1; }
-                    78%  { transform: translateY(-14px); opacity: 0.2; }
-                    79%  { transform: translateY(14px);  opacity: 0; }
-                    100% { transform: translateY(0px);  opacity: 1; }
-                  }
-                  @keyframes pg-glow {
-                    0%, 100% { opacity: 0.5; }
-                    50%      { opacity: 1; }
-                  }
-                  .pg-chars { animation: pg-chars 2.6s cubic-bezier(0.4,0,0.2,1) infinite; }
-                  .pg-glow  { animation: pg-glow 2.6s ease-in-out infinite; }
-                `}</style>
-                {/* Lock body */}
-                <rect x="10" y="22" width="28" height="20" rx="4" fill="#6366F1" fillOpacity="0.15" stroke="#6366F1" strokeWidth="1.75"/>
-                {/* Lock shackle */}
-                <path d="M17 22V17a7 7 0 0114 0v5" stroke="#6366F1" strokeWidth="1.75" strokeLinecap="round" fill="none"/>
-                {/* Keyhole */}
-                <circle cx="24" cy="31" r="2.5" fill="#6366F1" fillOpacity="0.8"/>
-                <rect x="22.75" y="31.5" width="2.5" height="4" rx="1" fill="#6366F1" fillOpacity="0.8"/>
-                {/* Scrolling chars top-right */}
-                <g className="pg-chars" style={{ clipPath: "inset(0 0 0 0)" }}>
-                  <text x="34" y="11" fontSize="5" fill="#6366F1" fontWeight="700" fontFamily="monospace" fillOpacity="0.9">A#</text>
-                  <text x="34" y="17" fontSize="5" fill="#6366F1" fontWeight="700" fontFamily="monospace" fillOpacity="0.65">9!</text>
-                  <text x="34" y="23" fontSize="5" fill="#6366F1" fontWeight="700" fontFamily="monospace" fillOpacity="0.4">z@</text>
-                </g>
-                {/* Glow dot */}
-                <circle className="pg-glow" cx="38" cy="6" r="3" fill="#6366F1" fillOpacity="0.6"/>
-              </svg>
-            </div>
-            <div>
-              <h1 className="text-2xl sm:text-3xl font-bold text-[#171717] dark:text-[#E5E5E5] leading-tight mb-1">
-                Free Password Generator
-              </h1>
-              <p className="text-sm text-[#737373] dark:text-[#A3A3A3] leading-relaxed">
-                Generate strong, random passwords in your browser — nothing is sent anywhere, ever.
-              </p>
-            </div>
-          </div>
-
-          {/* Trust badges */}
-          <div className="flex flex-wrap gap-2">
-            {["100% Free", "No Upload", "No Signup", "CSPRNG", "Entropy Meter", "Up to 64 chars"].map((b) => (
-              <span
-                key={b}
-                className="inline-flex items-center text-[10px] font-medium px-2 py-0.5 rounded border bg-gray-50 text-gray-500 border-gray-200 dark:bg-[#2A2A2A] dark:text-[#A3A3A3] dark:border-[#3A3A3A]"
-              >
-                {b}
-              </span>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      {/* ── Tool ── */}
-      <div className="bg-white dark:bg-[#191919] py-8">
-        <PasswordGeneratorClient />
-      </div>
+      <section className="flex flex-col gap-3 bg-white px-4 pb-7 pt-5 text-ink md:gap-5 md:px-14 md:pb-16 md:pt-10">
+        <ToolHero
+          kind={toolKind("password-generator")}
+          name="Password Generator"
+          title="Free Password Generator."
+          sub={"Generate strong, random passwords in your browser — nothing is sent anywhere, ever."}
+          chips={["100% Free", "No Upload", "No Signup", "CSPRNG", "Entropy Meter"]}
+        />
+        <ToolStage kind={toolKind("password-generator")} text={stageText("password-generator")}>
+          <PasswordGeneratorClient />
+        </ToolStage>
+      </section>
 
       {/* ── Related tools ── */}
-      <div className="max-w-2xl mx-auto px-4 sm:px-6 pb-8">
+      <div className="max-w-[760px] px-[18px] md:px-14 pb-8">
         <RelatedTools toolId="password-generator" />
       </div>
 
       {/* ── SEO content ── */}
-      <div className="bg-[#FAFAFA] dark:bg-[#111] border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <div className="max-w-2xl mx-auto px-4 sm:px-6 py-12 space-y-10">
+      <div className="bg-white border-t border-hair">
+        <div className="max-w-[760px] px-[18px] md:px-14 py-12 space-y-10">
 
           {/* About */}
           <section>
-            <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+            <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
               Cryptographically secure, entirely in your browser
             </h2>
-            <p className="text-sm text-[#525252] dark:text-[#A3A3A3] leading-relaxed mb-3">
+            <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-3">
               This generator uses{" "}
-              <code className="text-xs font-mono bg-gray-100 dark:bg-[#2A2A2A] px-1 py-0.5 rounded">
+              <code className="text-xs font-mono bg-gray-100 px-1 py-0.5">
                 crypto.getRandomValues
               </code>
               {" "}— the browser&apos;s built-in CSPRNG, seeded by the operating system&apos;s hardware entropy source. It is the same API used for TLS key generation, not the weaker{" "}
-              <code className="text-xs font-mono bg-gray-100 dark:bg-[#2A2A2A] px-1 py-0.5 rounded">
+              <code className="text-xs font-mono bg-gray-100 px-1 py-0.5">
                 Math.random()
               </code>
               {" "}which is predictable and NOT suitable for passwords.
             </p>
-            <p className="text-sm text-[#525252] dark:text-[#A3A3A3] leading-relaxed">
+            <p className="text-[15px] md:text-base text-grey leading-[1.65]">
               Rejection sampling is used to eliminate modulo bias — a subtle issue where naive implementations favor some characters slightly more than others. Every character in your pool has an exactly equal probability of being selected.
             </p>
           </section>
 
           {/* Strength guide */}
           <section>
-            <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+            <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
               How much entropy do you need?
             </h2>
             <div className="grid sm:grid-cols-2 gap-4">
@@ -324,34 +260,34 @@ export default function PasswordGeneratorPage() {
                 {
                   label: "Weak",
                   bits: "< 40 bits",
-                  color: "text-red-600 bg-red-50 dark:bg-red-900/10",
+                  color: "text-red-600 bg-red-50",
                   desc: "Vulnerable to brute force on consumer hardware within hours or days. Never use for real accounts.",
                 },
                 {
                   label: "Fair",
                   bits: "40-59 bits",
-                  color: "text-amber-600 bg-amber-50 dark:bg-amber-900/10",
+                  color: "text-amber-600 bg-amber-50",
                   desc: "Acceptable for low-value, non-critical accounts. Could be cracked with sustained effort by determined attackers.",
                 },
                 {
                   label: "Strong",
                   bits: "60-89 bits",
-                  color: "text-emerald-600 bg-emerald-50 dark:bg-emerald-900/10",
+                  color: "text-emerald-600 bg-emerald-50",
                   desc: "Good for most personal accounts. Resists all but the most determined adversaries with significant compute power.",
                 },
                 {
                   label: "Very strong",
                   bits: "90+ bits",
-                  color: "text-[#6366F1] bg-[#6366F1]/10",
+                  color: "text-ink bg-[#6366F1]/10",
                   desc: "Recommended for critical accounts: email, banking, password managers. Practically unbreakable with current technology.",
                 },
               ].map(({ label, bits, color, desc }) => (
-                <div key={label} className="px-4 py-4 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg bg-white dark:bg-[#1E1E1E]">
+                <div key={label} className="px-4 py-4 border border-hair bg-white">
                   <div className="flex items-center gap-2 mb-2">
-                    <p className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5]">{label}</p>
+                    <p className="text-[15px] md:text-base font-semibold text-ink">{label}</p>
                     <span className={`text-[10px] font-medium px-1.5 py-0.5 rounded-full ${color}`}>{bits}</span>
                   </div>
-                  <p className="text-xs text-[#737373] dark:text-[#A3A3A3] leading-relaxed">{desc}</p>
+                  <p className="text-xs text-grey leading-[1.65]">{desc}</p>
                 </div>
               ))}
             </div>
@@ -359,21 +295,21 @@ export default function PasswordGeneratorPage() {
 
           {/* Tips */}
           <section>
-            <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+            <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
               Password security best practices
             </h2>
-            <ul className="space-y-2 text-sm text-[#525252] dark:text-[#A3A3A3]">
-              <li className="flex gap-2"><span className="text-[#6366F1] font-bold shrink-0">—</span><span><strong className="text-[#171717] dark:text-[#E5E5E5]">Use a unique password for every account.</strong> If one service is breached, attackers use credential stuffing to try the same password everywhere else.</span></li>
-              <li className="flex gap-2"><span className="text-[#6366F1] font-bold shrink-0">—</span><span><strong className="text-[#171717] dark:text-[#E5E5E5]">Store passwords in a password manager.</strong> Bitwarden (free, open source), 1Password, or similar. Never in a plain text file or browser notes.</span></li>
-              <li className="flex gap-2"><span className="text-[#6366F1] font-bold shrink-0">—</span><span><strong className="text-[#171717] dark:text-[#E5E5E5]">Enable 2FA on every account that supports it.</strong> A strong password + TOTP 2FA makes account takeover extremely difficult even if the password leaks.</span></li>
-              <li className="flex gap-2"><span className="text-[#6366F1] font-bold shrink-0">—</span><span><strong className="text-[#171717] dark:text-[#E5E5E5]">Aim for 20+ characters.</strong> Length increases entropy faster than adding character sets. A 20-char lowercase-only password beats a 10-char mixed-set one.</span></li>
-              <li className="flex gap-2"><span className="text-[#6366F1] font-bold shrink-0">—</span><span><strong className="text-[#171717] dark:text-[#E5E5E5]">Never share passwords over unencrypted channels.</strong> Use a password manager&apos;s sharing feature or a service like Bitwarden Send.</span></li>
+            <ul className="space-y-2 text-sm text-grey">
+              <li className="flex gap-2"><span className="text-ink font-bold shrink-0">—</span><span><strong className="text-ink">Use a unique password for every account.</strong> If one service is breached, attackers use credential stuffing to try the same password everywhere else.</span></li>
+              <li className="flex gap-2"><span className="text-ink font-bold shrink-0">—</span><span><strong className="text-ink">Store passwords in a password manager.</strong> Bitwarden (free, open source), 1Password, or similar. Never in a plain text file or browser notes.</span></li>
+              <li className="flex gap-2"><span className="text-ink font-bold shrink-0">—</span><span><strong className="text-ink">Enable 2FA on every account that supports it.</strong> A strong password + TOTP 2FA makes account takeover extremely difficult even if the password leaks.</span></li>
+              <li className="flex gap-2"><span className="text-ink font-bold shrink-0">—</span><span><strong className="text-ink">Aim for 20+ characters.</strong> Length increases entropy faster than adding character sets. A 20-char lowercase-only password beats a 10-char mixed-set one.</span></li>
+              <li className="flex gap-2"><span className="text-ink font-bold shrink-0">—</span><span><strong className="text-ink">Never share passwords over unencrypted channels.</strong> Use a password manager&apos;s sharing feature or a service like Bitwarden Send.</span></li>
             </ul>
           </section>
 
           {/* Related tools */}
           <section>
-            <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+            <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
               Related tools
             </h2>
             <div className="grid sm:grid-cols-3 gap-3">
@@ -385,10 +321,10 @@ export default function PasswordGeneratorPage() {
                 <Link
                   key={t.href}
                   href={t.href}
-                  className="px-3 py-3 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg bg-white dark:bg-[#1E1E1E] hover:border-[#6366F1]/60 transition-colors"
+                  className="px-3 py-3 border border-hair bg-white hover:border-[#6366F1]/60 transition-colors"
                 >
-                  <p className="text-xs font-semibold text-[#171717] dark:text-[#E5E5E5] mb-0.5">{t.label}</p>
-                  <p className="text-[11px] text-[#737373]">{t.desc}</p>
+                  <p className="text-xs font-semibold text-ink mb-0.5">{t.label}</p>
+                  <p className="text-[11px] text-grey">{t.desc}</p>
                 </Link>
               ))}
             </div>
@@ -396,14 +332,14 @@ export default function PasswordGeneratorPage() {
 
           {/* FAQ */}
           <section>
-            <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mb-4">
+            <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
               Frequently asked questions
             </h2>
             <div className="space-y-4">
               {faqSchema.mainEntity.map((q) => (
-                <div key={q.name} className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg px-4 py-4 bg-white dark:bg-[#1E1E1E]">
-                  <p className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-1.5">{q.name}</p>
-                  <p className="text-xs text-[#737373] dark:text-[#A3A3A3] leading-relaxed">{q.acceptedAnswer.text}</p>
+                <div key={q.name} className="border border-hair px-4 py-4 bg-white">
+                  <p className="text-[15px] md:text-base font-semibold text-ink mb-1.5">{q.name}</p>
+                  <p className="text-xs text-grey leading-[1.65]">{q.acceptedAnswer.text}</p>
                 </div>
               ))}
             </div>

@@ -2,12 +2,15 @@ import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import ComboClient from "@/components/tools/ComboClient";
-import BlogdropHeroDemo from "@/components/tools/BlogdropHeroDemo";
 import HowToUse from "@/components/tools/HowToUse";
 import RelatedTools from "@/components/tools/RelatedTools";
 import { APP_URL } from "@/lib/constants";
 import { ArrowLeft, FileText, CheckCircle2 } from "lucide-react";
 import MetaViewContent from "@/components/tracking/MetaViewContent";
+import ToolHero from "@/components/tool-ui/ToolHero";
+import { toolKind, stageText } from "@/lib/tool-kind";
+import dynamic from "next/dynamic";
+const ToolStage = dynamic(() => import("@/components/tool-ui/ToolStage"));
 
 
 export const metadata: Metadata = {
@@ -74,67 +77,23 @@ export default function BlogDropPage() {
       <MetaViewContent contentName="BlogDrop" contentId="blogdrop" />
 
       {/* Hero — Split layout */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-4 sm:pt-5 pb-6">
-        <Link
-          href="/tools"
-          className="inline-flex items-center gap-1.5 text-xs text-[#A3A3A3] dark:text-[#737373] hover:text-[#171717] dark:hover:text-[#E5E5E5] transition-colors mb-2"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.5} />
-          All tools
-        </Link>
-
-        <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_1fr] gap-4 lg:gap-8 items-center">
-          <div>
-            <div className="flex items-start gap-3 mb-2">
-              <div
-                className="flex-shrink-0 w-8 h-8 rounded-lg flex items-center justify-center mt-0.5"
-                style={{ backgroundColor: "#8B5CF615", border: "1px solid #8B5CF630" }}
-                aria-hidden="true"
-              >
-                <FileText className="h-4 w-4" style={{ color: "#8B5CF6" }} strokeWidth={1.5} />
-              </div>
-              <h1 className="text-xl sm:text-[26px] font-semibold text-[#171717] dark:text-[#E5E5E5] tracking-tight leading-tight">
-                BlogDrop. WordPress-Ready Images
-              </h1>
-            </div>
-
-            <p className="text-sm text-[#737373] dark:text-[#A3A3A3] leading-relaxed mb-3">
-              Drop blog photos → get them{" "}
-              <strong className="text-[#171717] dark:text-[#E5E5E5]">compressed, resized to 1200px, converted to WebP, with AI SEO filenames + alt text</strong>. One click, ready for WordPress, Ghost, Medium, Substack.
-            </p>
-
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#525252] dark:text-[#A3A3A3]">
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                4 steps · 1 click
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                Resize to 1200px
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                AI alt text
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                90%+ smaller
-              </span>
-            </div>
-          </div>
-
-          <div className="max-w-[380px] w-full mx-auto lg:mx-0 lg:ml-auto">
-            <BlogdropHeroDemo />
-          </div>
-        </div>
-      </section>
-
-      <ComboClient
+      <section className="flex flex-col gap-3 bg-white px-4 pb-7 pt-5 text-ink md:gap-5 md:px-14 md:pb-16 md:pt-10">
+        <ToolHero
+          kind={toolKind("blogdrop")}
+          name="BlogDrop"
+          title="BlogDrop."
+          sub={"Drop blog photos → get them compressed, resized to 1200px, converted to WebP, with AI SEO filenames + alt text. One click, ready for WordPress, Ghost, Medium, Substack."}
+          chips={["4 steps · 1 click", "Resize to 1200px", "AI alt text", "90%+ smaller"]}
+        />
+        <ToolStage kind={toolKind("blogdrop")} text={stageText("blogdrop")}>
+          <ComboClient
         toolName="BlogDrop"
         steps={STEPS}
         requiresLogin={true}
         hasAiSteps={true}
       />
+        </ToolStage>
+      </section>
 
       <HowToUse
         toolName="BlogDrop"
@@ -155,29 +114,29 @@ export default function BlogDropPage() {
       />
 
       {/* Features */}
-      <section className="py-12 px-4 sm:px-6 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <div className="max-w-3xl mx-auto">
-          <h2 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-6">
+      <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+        <div className="max-w-[760px]">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Why use BlogDrop?
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {features.map((f) => (
               <div
                 key={f.title}
-                className="p-5 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md bg-white dark:bg-[#1E1E1E]"
+                className="p-5 border border-hair bg-white"
               >
-                <h3 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-1.5">
+                <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
                   {f.title}
                 </h3>
-                <p className="text-sm text-[#737373] leading-relaxed">{f.description}</p>
+                <p className="text-[15px] md:text-base text-grey leading-[1.65]">{f.description}</p>
               </div>
             ))}
           </div>
-          <p className="text-sm text-[#737373] leading-relaxed text-center mt-8 max-w-2xl mx-auto">
+          <p className="text-[15px] md:text-base text-grey leading-[1.65] text-center mt-8 max-w-[760px]">
             Not sure what dimensions to use? Read{" "}
             <Link
               href="/blog/what-size-should-blog-images-be"
-              className="underline underline-offset-2 decoration-[#E5E5E5] hover:decoration-[#171717] dark:hover:decoration-[#E5E5E5]"
+              className="underline underline-offset-2 font-semibold text-ink decoration-ink"
             >
               what size blog images should be
             </Link>{" "}
@@ -189,18 +148,18 @@ export default function BlogDropPage() {
       <RelatedTools toolId="blogdrop" />
 
       {/* FAQ */}
-      <section className="py-12 px-4 sm:px-6 border-t border-[#E5E5E5] dark:border-[#2A2A2A] bg-[#FAFAFA] dark:bg-[#1E1E1E]">
-        <div className="max-w-3xl mx-auto">
-          <h2 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-6">Frequently asked questions</h2>
-          <dl className="divide-y divide-[#E5E5E5] dark:divide-[#2A2A2A]">
+      <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+        <div className="max-w-[760px]">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">Frequently asked questions</h2>
+          <dl className="divide-y divide-[#E5E5E5]">
             {[
               { q: "What CMS platforms does BlogDrop work with?", a: "BlogDrop outputs optimized WebP images with SEO filenames that work with any CMS -- WordPress, Ghost, Webflow, Squarespace, or any platform that accepts image uploads." },
               { q: "Why 1200px max width?", a: "1200px is the standard content width for most blog layouts. Images wider than 1200px add file size without any visual benefit on most screens." },
               { q: "Do I need an account?", a: "Yes, because BlogDrop includes AI Rename for SEO filenames. A free account is required for AI steps. You get 10 free AI credits per day." },
             ].map((faq) => (
               <div key={faq.q} className="py-4">
-                <dt className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5] mb-1">{faq.q}</dt>
-                <dd className="text-sm text-[#737373] dark:text-[#A3A3A3] leading-relaxed">{faq.a}</dd>
+                <dt className="text-sm font-medium text-ink mb-1">{faq.q}</dt>
+                <dd className="text-sm text-grey leading-relaxed">{faq.a}</dd>
               </div>
             ))}
           </dl>

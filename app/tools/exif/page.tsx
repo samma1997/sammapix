@@ -2,11 +2,14 @@ import { Metadata } from "next";
 import { ArrowLeft, ScanLine, Shield, MapPin, Download, ShieldOff, CheckCircle2 } from "lucide-react";
 import Link from "next/link";
 import ExifClient from "@/components/tools/ExifClient";
-import ExifHeroDemo from "@/components/tools/ExifHeroDemo";
 import HowToUse from "@/components/tools/HowToUse";
 import RelatedTools from "@/components/tools/RelatedTools";
 import { APP_URL } from "@/lib/constants";
 import MetaViewContent from "@/components/tracking/MetaViewContent";
+import ToolHero from "@/components/tool-ui/ToolHero";
+import { toolKind, stageText } from "@/lib/tool-kind";
+import dynamic from "next/dynamic";
+const ToolStage = dynamic(() => import("@/components/tool-ui/ToolStage"));
 
 
 export const metadata: Metadata = {
@@ -123,140 +126,18 @@ export default function ExifPage() {
       <MetaViewContent contentName="EXIF Viewer" contentId="exif" />
 
       {/* Hero — Split layout: text left, animated demo right */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-6 sm:pt-8 pb-2">
-        <Link
-          href="/tools"
-          className="inline-flex items-center gap-1.5 text-xs text-[#A3A3A3] dark:text-[#737373] hover:text-[#171717] dark:hover:text-[#E5E5E5] transition-colors mb-3"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.5} />
-          All tools
-        </Link>
-
-        <div className="grid grid-cols-1 lg:grid-cols-[1.05fr_1fr] gap-6 lg:gap-10 items-center">
-          {/* ── LEFT: Title + copy + trust badges ── */}
-          <div>
-            <div className="flex items-start gap-3 mb-3">
-              <div
-                className="flex-shrink-0 w-9 h-9 rounded-lg flex items-center justify-center mt-0.5"
-                style={{ backgroundColor: "#EF444415", border: "1px solid #EF444430" }}
-                aria-hidden="true"
-              >
-                <ShieldOff className="h-[18px] w-[18px]" style={{ color: "#EF4444" }} strokeWidth={1.5} />
-              </div>
-              <h1 className="text-2xl sm:text-3xl font-semibold text-[#171717] dark:text-[#E5E5E5] tracking-tight leading-tight">
-                Remove EXIF Data Online — Free, No Upload
-              </h1>
-            </div>
-
-            <p className="text-[15px] text-[#737373] dark:text-[#A3A3A3] leading-relaxed mb-4">
-              View every metadata field in your photos: GPS coordinates,
-              camera model, capture date, ISO settings. Remove GPS only or
-              strip all EXIF with one click before sharing online. 100%
-              browser-based, your photos never leave your device.
-            </p>
-
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-[#525252] dark:text-[#A3A3A3]">
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                GPS removal
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                Strip all EXIF
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                HEIC support
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                No upload
-              </span>
-            </div>
-          </div>
-
-          {/* ── RIGHT: Animated mock UI: metadata viewer + strip animation ── */}
-          <div className="max-w-[460px] w-full mx-auto lg:mx-0 lg:ml-auto">
-            <ExifHeroDemo />
-          </div>
-        </div>
+      <section className="flex flex-col gap-3 bg-white px-4 pb-7 pt-5 text-ink md:gap-5 md:px-14 md:pb-16 md:pt-10">
+        <ToolHero
+          kind={toolKind("exif")}
+          name="EXIF Viewer"
+          title="Remove EXIF Data Online."
+          sub={"View every metadata field in your photos: GPS coordinates, camera model, capture date, ISO settings. Remove GPS only or strip all EXIF with one click before sharing online. 100% browser-based, your photos never leave your device."}
+          chips={["GPS removal", "Strip all EXIF", "HEIC support", "No upload"]}
+        />
+        <ToolStage kind={toolKind("exif")} text={stageText("exif")}>
+          <ExifClient />
+        </ToolStage>
       </section>
-
-      {/* HowTo Schema */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "HowTo",
-            name: "How to Remove EXIF Data from Photos",
-            description: "Remove GPS location and EXIF metadata from your photos using SammaPix EXIF Lens. Strip sensitive data like camera model, timestamps and GPS coordinates to protect your privacy before sharing online.",
-            totalTime: "PT2M",
-            tool: {
-              "@type": "SoftwareApplication",
-              name: "SammaPix EXIF Lens",
-              url: `${APP_URL}/tools/exif`
-            },
-            step: [
-              {
-                "@type": "HowToStep",
-                position: 1,
-                name: "Drop your photos",
-                text: "Upload JPG or HEIC photos by dragging and dropping them onto SammaPix EXIF Lens, or click to browse your computer. You can upload multiple files at once for batch processing. All metadata is read instantly in your browser.",
-                url: `${APP_URL}/tools/exif`
-              },
-              {
-                "@type": "HowToStep",
-                position: 2,
-                name: "View all metadata",
-                text: "SammaPix displays every piece of EXIF data in your photo including GPS coordinates, camera make and model, lens, ISO, shutter speed, aperture, focal length, and capture date. GPS data is highlighted as a privacy risk so you can see exactly what location information is embedded.",
-                url: `${APP_URL}/tools/exif`
-              },
-              {
-                "@type": "HowToStep",
-                position: 3,
-                name: "Download clean files",
-                text: "Choose to remove GPS coordinates only (keeping other metadata) or strip all EXIF data completely. You can process individual files or use the action bar to remove metadata from all files at once. Download the cleaned photos individually or as a single ZIP archive.",
-                url: `${APP_URL}/tools/exif`
-              }
-            ]
-          }),
-        }}
-      />
-
-      {/* Breadcrumb Schema */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "BreadcrumbList",
-            itemListElement: [
-              {
-                "@type": "ListItem",
-                position: 1,
-                name: "Home",
-                item: `${APP_URL}`,
-              },
-              {
-                "@type": "ListItem",
-                position: 2,
-                name: "Tools",
-                item: `${APP_URL}/tools`,
-              },
-              {
-                "@type": "ListItem",
-                position: 3,
-                name: "EXIF Viewer",
-                item: `${APP_URL}/tools/exif`,
-              },
-            ],
-          }),
-        }}
-      />
-
-      {/* Tool + Next Step suggestions */}
-      <ExifClient />
 
       <HowToUse
         toolName="EXIF Lens"
@@ -282,17 +163,17 @@ export default function ExifPage() {
       />
 
       {/* How it works */}
-      <section className="py-12 px-4 sm:px-6 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <div className="max-w-3xl mx-auto">
-          <h2 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-6">How it works</h2>
+      <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+        <div className="max-w-[760px]">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">How it works</h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {steps.map((s) => (
-              <div key={s.n} className="p-4 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md bg-white dark:bg-[#1E1E1E]">
-                <div className="h-7 w-7 rounded-full bg-[#F5F5F5] dark:bg-[#252525] border border-[#E5E5E5] dark:border-[#2A2A2A] flex items-center justify-center mb-3">
-                  <span className="text-xs font-semibold text-[#525252]">{s.n}</span>
+              <div key={s.n} className="p-4 border border-hair bg-white">
+                <div className="h-7 w-7 rounded-full bg-paper border border-hair flex items-center justify-center mb-3">
+                  <span className="text-xs font-semibold text-grey">{s.n}</span>
                 </div>
-                <h3 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-1">{s.title}</h3>
-                <p className="text-xs text-[#737373] leading-relaxed">{s.desc}</p>
+                <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">{s.title}</h3>
+                <p className="text-xs text-grey leading-[1.65]">{s.desc}</p>
               </div>
             ))}
           </div>
@@ -300,17 +181,17 @@ export default function ExifPage() {
       </section>
 
       {/* Features */}
-      <section className="py-12 px-4 sm:px-6 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <div className="max-w-3xl mx-auto">
-          <h2 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-6">What EXIF Lens does</h2>
+      <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+        <div className="max-w-[760px]">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">What EXIF Lens does</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {features.map((f) => (
-              <div key={f.title} className="p-5 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md bg-white dark:bg-[#1E1E1E]">
-                <div className="h-9 w-9 rounded-md border border-[#E5E5E5] dark:border-[#2A2A2A] bg-[#F5F5F5] dark:bg-[#252525] flex items-center justify-center mb-4">
+              <div key={f.title} className="p-5 border border-hair bg-white">
+                <div className="h-9 w-9 border border-hair bg-paper flex items-center justify-center mb-4">
                   {f.icon}
                 </div>
-                <h3 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-1.5">{f.title}</h3>
-                <p className="text-sm text-[#737373] leading-relaxed">{f.description}</p>
+                <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">{f.title}</h3>
+                <p className="text-[15px] md:text-base text-grey leading-[1.65]">{f.description}</p>
               </div>
             ))}
           </div>
@@ -318,14 +199,14 @@ export default function ExifPage() {
       </section>
 
       {/* FAQ */}
-      <section className="py-12 px-4 sm:px-6 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <div className="max-w-2xl mx-auto">
-          <h2 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-6">Common questions</h2>
+      <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+        <div className="max-w-[760px]">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">Common questions</h2>
           <div className="space-y-5">
             {faqs.map((faq) => (
-              <div key={faq.q} className="pb-5 border-b border-[#E5E5E5] dark:border-[#2A2A2A] last:border-0">
-                <h3 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-1.5">{faq.q}</h3>
-                <p className="text-sm text-[#737373] leading-relaxed">{faq.a}</p>
+              <div key={faq.q} className="pb-5 border-b border-hair last:border-0">
+                <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">{faq.q}</h3>
+                <p className="text-[15px] md:text-base text-grey leading-[1.65]">{faq.a}</p>
               </div>
             ))}
           </div>
@@ -333,11 +214,11 @@ export default function ExifPage() {
       </section>
 
       {/* Related guide */}
-      <section className="py-8 px-4 sm:px-6">
-        <div className="max-w-2xl mx-auto">
-          <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg p-4 bg-[#FAFAFA]">
-            <p className="text-xs text-[#A3A3A3] uppercase tracking-wide mb-1">📖 Related guide</p>
-            <a href="/blog/remove-exif-protect-privacy" className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5] hover:text-[#6366F1] flex items-center gap-1">
+      <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+        <div className="max-w-[760px]">
+          <div className="border border-hair p-4 bg-paper">
+            <p className="text-xs text-grey uppercase tracking-wide mb-1">📖 Related guide</p>
+            <a href="/blog/remove-exif-protect-privacy" className="text-sm font-medium text-ink hover:text-ink flex items-center gap-1">
               How to Remove EXIF Data from Photos (Protect Your Privacy) →
             </a>
           </div>

@@ -3,11 +3,14 @@ import type { Metadata } from "next";
 import { ArrowLeft, FileText, Shield, Stamp, CheckCircle2 } from "lucide-react";
 import Link from "next/link";
 import PdfWatermarkClient from "@/components/tools/PdfWatermarkClient";
-import PdfWatermarkHeroDemo from "@/components/tools/PdfWatermarkHeroDemo";
 import HowToUse from "@/components/tools/HowToUse";
 import RelatedTools from "@/components/tools/RelatedTools";
 import { APP_URL } from "@/lib/constants";
 import MetaViewContent from "@/components/tracking/MetaViewContent";
+import ToolHero from "@/components/tool-ui/ToolHero";
+import { toolKind, stageText } from "@/lib/tool-kind";
+import dynamic from "next/dynamic";
+const ToolStage = dynamic(() => import("@/components/tool-ui/ToolStage"));
 
 const TOOL_URL = `${APP_URL}/tools/pdf-watermark`;
 
@@ -83,67 +86,18 @@ export default function PdfWatermarkPage() {
       <MetaViewContent contentName="PDF Watermark" contentId="pdf-watermark" />
 
       {/* Hero — split layout */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-4 sm:pt-5 pb-6">
-        <Link
-          href="/tools"
-          className="inline-flex items-center gap-1.5 text-xs text-[#A3A3A3] dark:text-[#737373] hover:text-[#171717] dark:hover:text-[#E5E5E5] transition-colors mb-2"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.5} />
-          All tools
-        </Link>
-
-        <div className="grid grid-cols-1 lg:grid-cols-[1.05fr_1fr] gap-6 lg:gap-10 items-center">
-          {/* Left: copy */}
-          <div>
-            <div className="flex items-start gap-3 mb-2">
-              <div
-                className="flex-shrink-0 w-8 h-8 rounded-lg flex items-center justify-center mt-0.5"
-                style={{ backgroundColor: "#EF444415", border: "1px solid #EF444430" }}
-                aria-hidden="true"
-              >
-                <Stamp className="h-4 w-4" style={{ color: "#EF4444" }} strokeWidth={1.5} />
-              </div>
-              <h1 className="text-xl sm:text-[26px] font-semibold text-[#171717] dark:text-[#E5E5E5] tracking-tight leading-tight">
-                Watermark a PDF. Free.
-              </h1>
-            </div>
-
-            <p className="text-sm text-[#737373] dark:text-[#A3A3A3] leading-relaxed mb-3">
-              Stamp a watermark on every page of a PDF directly in your browser.{" "}
-              <strong className="text-[#171717] dark:text-[#E5E5E5]">No upload required</strong>
-              {" "}— everything runs locally using pdf-lib. Choose text (CONFIDENTIAL, DRAFT,
-              custom) or upload a logo, then control opacity, rotation and position.
-            </p>
-
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#525252] dark:text-[#A3A3A3]">
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                Text and image watermarks
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                Center / Tile / Bottom
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                Opacity and rotation controls
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                100% private
-              </span>
-            </div>
-          </div>
-
-          {/* Right: hero demo */}
-          <div className="max-w-[460px] w-full mx-auto lg:mx-0 lg:ml-auto">
-            <PdfWatermarkHeroDemo />
-          </div>
-        </div>
+      <section className="flex flex-col gap-3 bg-white px-4 pb-7 pt-5 text-ink md:gap-5 md:px-14 md:pb-16 md:pt-10">
+        <ToolHero
+          kind={toolKind("pdf-watermark")}
+          name="PDF Watermark"
+          title="Watermark a PDF."
+          sub={"Stamp a watermark on every page of a PDF directly in your browser. No upload required — everything runs locally using pdf-lib. Choose text (CONFIDENTIAL, DRAFT, custom) or upload a logo, then control opacity, rotation and position."}
+          chips={["Text and image watermarks", "Center / Tile / Bottom", "Opacity and rotation controls", "100% private"]}
+        />
+        <ToolStage kind={toolKind("pdf-watermark")} text={stageText("pdf-watermark")}>
+          <PdfWatermarkClient />
+        </ToolStage>
       </section>
-
-      {/* Tool */}
-      <PdfWatermarkClient />
 
       {/* How to use */}
       <HowToUse
@@ -170,24 +124,24 @@ export default function PdfWatermarkPage() {
       />
 
       {/* Features */}
-      <section className="py-12 px-4 sm:px-6 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <div className="max-w-3xl mx-auto">
-          <h2 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-6">
+      <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+        <div className="max-w-[760px]">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Why watermark a PDF in your browser?
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {features.map((f) => (
               <div
                 key={f.title}
-                className="p-5 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md bg-white dark:bg-[#1E1E1E]"
+                className="p-5 border border-hair bg-white"
               >
-                <div className="h-9 w-9 rounded-md border border-[#E5E5E5] dark:border-[#2A2A2A] bg-[#F5F5F5] dark:bg-[#252525] flex items-center justify-center mb-4">
+                <div className="h-9 w-9 border border-hair bg-paper flex items-center justify-center mb-4">
                   {f.icon}
                 </div>
-                <h3 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-1.5">
+                <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
                   {f.title}
                 </h3>
-                <p className="text-sm text-[#737373] leading-relaxed">{f.description}</p>
+                <p className="text-[15px] md:text-base text-grey leading-[1.65]">{f.description}</p>
               </div>
             ))}
           </div>
@@ -195,39 +149,39 @@ export default function PdfWatermarkPage() {
       </section>
 
       {/* SEO content */}
-      <section className="py-12 px-4 sm:px-6 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <div className="max-w-2xl mx-auto">
-          <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mb-4">
+      <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+        <div className="max-w-[760px]">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             How PDF watermarking works
           </h2>
-          <p className="text-sm text-[#737373] leading-relaxed mb-4">
+          <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-4">
             A PDF watermark is text or an image drawn directly onto every page of the document.
             Unlike a header or footer in a word processor, a PDF watermark is embedded into the
             page content layer itself using{" "}
-            <code className="text-xs bg-[#F5F5F5] dark:bg-[#252525] px-1 py-0.5 rounded">page.drawText()</code>
+            <code className="text-xs bg-paper px-1 py-0.5">page.drawText()</code>
             {" "}or{" "}
-            <code className="text-xs bg-[#F5F5F5] dark:bg-[#252525] px-1 py-0.5 rounded">page.drawImage()</code>
+            <code className="text-xs bg-paper px-1 py-0.5">page.drawImage()</code>
             {" "}from the pdf-lib library. This tool runs entirely client-side: the PDF is never
             sent anywhere.
           </p>
-          <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+          <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
             Which opacity should I use?
           </h3>
-          <p className="text-sm text-[#737373] leading-relaxed mb-4">
-            For a <strong className="text-[#171717] dark:text-[#E5E5E5]">subtle background stamp</strong>
+          <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-4">
+            For a <strong className="text-ink">subtle background stamp</strong>
             {" "}(barely visible, useful for internal drafts), set opacity between 10 and 20%.
-            For a <strong className="text-[#171717] dark:text-[#E5E5E5]">clearly visible confidential mark</strong>,
+            For a <strong className="text-ink">clearly visible confidential mark</strong>,
             use 30 to 50%. Full opacity (100%) is rarely used for watermarks — it obscures the
             underlying text. The default of 25% is a good starting point for most documents.
           </p>
-          <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+          <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
             Text watermark vs. image watermark
           </h3>
-          <p className="text-sm text-[#737373] leading-relaxed">
-            Use a <strong className="text-[#171717] dark:text-[#E5E5E5]">text watermark</strong> for
+          <p className="text-[15px] md:text-base text-grey leading-[1.65]">
+            Use a <strong className="text-ink">text watermark</strong> for
             status labels (CONFIDENTIAL, DRAFT, COPY, SAMPLE) — they render crisply at any zoom
             level because they are drawn as vector text using the embedded Helvetica Bold font.
-            Use an <strong className="text-[#171717] dark:text-[#E5E5E5]">image watermark</strong> to
+            Use an <strong className="text-ink">image watermark</strong> to
             stamp a company logo or signature. PNG is recommended for logos with transparency;
             JPEG works for photos. The image is embedded into the PDF and scaled to the
             percentage you choose.

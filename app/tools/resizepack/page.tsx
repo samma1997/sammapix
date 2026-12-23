@@ -3,11 +3,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, Shield, Layout, Archive, Maximize2, ArrowRight, CheckCircle2 } from "lucide-react";
 import ResizePackClient from "@/components/tools/ResizePackClient";
-import ResizepackHeroDemo from "@/components/tools/ResizepackHeroDemo";
 import HowToUse from "@/components/tools/HowToUse";
 import RelatedTools from "@/components/tools/RelatedTools";
 import { APP_URL } from "@/lib/constants";
 import MetaViewContent from "@/components/tracking/MetaViewContent";
+import ToolHero from "@/components/tool-ui/ToolHero";
+import { toolKind, stageText } from "@/lib/tool-kind";
+import dynamic from "next/dynamic";
+const ToolStage = dynamic(() => import("@/components/tool-ui/ToolStage"));
 
 
 export const metadata: Metadata = {
@@ -80,67 +83,18 @@ export default function ResizePackPage() {
       <MetaViewContent contentName="ResizePack" contentId="resizepack" />
 
       {/* Hero — Split layout: text left, animated demo right */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-6 sm:pt-8 pb-2">
-        <Link
-          href="/tools"
-          className="inline-flex items-center gap-1.5 text-xs text-[#A3A3A3] dark:text-[#737373] hover:text-[#171717] dark:hover:text-[#E5E5E5] transition-colors mb-3"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.5} />
-          All tools
-        </Link>
-
-        <div className="grid grid-cols-1 lg:grid-cols-[1.05fr_1fr] gap-6 lg:gap-10 items-center">
-          {/* ── LEFT: Title + copy + trust badges ── */}
-          <div>
-            <div className="flex items-start gap-3 mb-3">
-              <div
-                className="flex-shrink-0 w-9 h-9 rounded-lg flex items-center justify-center mt-0.5"
-                style={{ backgroundColor: "#14B8A615", border: "1px solid #14B8A630" }}
-                aria-hidden="true"
-              >
-                <Maximize2 className="h-[18px] w-[18px]" style={{ color: "#14B8A6" }} strokeWidth={1.5} />
-              </div>
-              <h1 className="text-2xl sm:text-3xl font-semibold text-[#171717] dark:text-[#E5E5E5] tracking-tight leading-tight">
-                Batch Resize. Instagram, Twitter, LinkedIn
-              </h1>
-            </div>
-
-            <p className="text-[15px] text-[#737373] dark:text-[#A3A3A3] leading-relaxed mb-4">
-              Resize 50+ images at once with one-click presets for Instagram
-              Post and Story, Twitter/X, LinkedIn, YouTube Thumbnail, and A4
-              print at 300 dpi. Or set custom pixel dimensions or percentage.
-              Everything runs in your browser, no upload, no signup.
-            </p>
-
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-[#525252] dark:text-[#A3A3A3]">
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                10+ social presets
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                Custom px / %
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                Batch ZIP
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                No upload
-              </span>
-            </div>
-          </div>
-
-          {/* ── RIGHT: Auto-cycling demo across 4 social platform presets ── */}
-          <div className="max-w-[460px] w-full mx-auto lg:mx-0 lg:ml-auto">
-            <ResizepackHeroDemo />
-          </div>
-        </div>
+      <section className="flex flex-col gap-3 bg-white px-4 pb-7 pt-5 text-ink md:gap-5 md:px-14 md:pb-16 md:pt-10">
+        <ToolHero
+          kind={toolKind("resizepack")}
+          name="ResizePack"
+          title="Batch Resize."
+          sub={"Resize 50+ images at once with one-click presets for Instagram Post and Story, Twitter/X, LinkedIn, YouTube Thumbnail, and A4 print at 300 dpi. Or set custom pixel dimensions or percentage. Everything runs in your browser, no upload, no signup."}
+          chips={["10+ social presets", "Custom px / %", "Batch ZIP", "No upload"]}
+        />
+        <ToolStage kind={toolKind("resizepack")} text={stageText("resizepack")}>
+          <ResizePackClient />
+        </ToolStage>
       </section>
-
-      {/* Tool + Next Step suggestions */}
-      <ResizePackClient />
 
       <HowToUse
         toolName="ResizePack"
@@ -166,24 +120,24 @@ export default function ResizePackPage() {
       />
 
       {/* Features */}
-      <section className="py-12 px-4 sm:px-6 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <div className="max-w-3xl mx-auto">
-          <h2 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-6">
+      <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+        <div className="max-w-[760px]">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Why use SammaPix to resize images?
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {features.map((f) => (
               <div
                 key={f.title}
-                className="p-5 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md bg-white dark:bg-[#1E1E1E]"
+                className="p-5 border border-hair bg-white"
               >
-                <div className="h-9 w-9 rounded-md border border-[#E5E5E5] dark:border-[#2A2A2A] bg-[#F5F5F5] dark:bg-[#252525] flex items-center justify-center mb-4">
+                <div className="h-9 w-9 border border-hair bg-paper flex items-center justify-center mb-4">
                   {f.icon}
                 </div>
-                <h3 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-1.5">
+                <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
                   {f.title}
                 </h3>
-                <p className="text-sm text-[#737373] leading-relaxed">
+                <p className="text-[15px] md:text-base text-grey leading-[1.65]">
                   {f.description}
                 </p>
               </div>
@@ -193,49 +147,49 @@ export default function ResizePackPage() {
       </section>
 
       {/* Long-form SEO content */}
-      <section className="py-12 px-4 sm:px-6 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <div className="max-w-2xl mx-auto">
-          <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mb-4">
+      <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+        <div className="max-w-[760px]">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             What is ResizePack?
           </h2>
-          <p className="text-sm text-[#737373] leading-relaxed mb-4">
+          <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-4">
             ResizePack is a free browser-based batch image resizer. Resize multiple JPG, PNG, and WebP images at once- by exact pixel dimensions, percentage, or using built-in social media presets for Instagram, Twitter/X, LinkedIn, and YouTube. Download all resized images in a single ZIP archive.
           </p>
-          <p className="text-sm text-[#737373] leading-relaxed mb-6">
+          <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-6">
             ResizePack includes 6 social media presets and supports cover and contain fit modes for precise cropping. All resizing runs in the browser using the Canvas API- no files are uploaded to any server.
           </p>
-          <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mb-4">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             How batch image resizing works
           </h2>
-          <p className="text-sm text-[#737373] leading-relaxed mb-4">
+          <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-4">
             SammaPix resizes images using the browser&apos;s native Canvas API- no
             server involved. Drop your images, choose pixel dimensions or a
             percentage scale, optionally lock the aspect ratio, and hit resize.
             All images are processed concurrently in your browser.
           </p>
-          <p className="text-sm text-[#737373] leading-relaxed mb-4">
+          <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-4">
             When you lock the aspect ratio, each file is resized independently
             based on its own original dimensions, so portrait and landscape shots
             both come out proportional.
           </p>
-          <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+          <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
             When should you resize images?
           </h3>
-          <ul className="text-sm text-[#737373] leading-relaxed space-y-2 list-none pl-0">
+          <ul className="text-sm text-grey leading-relaxed space-y-2 list-none pl-0">
             <li className="flex items-start gap-2">
-              <span className="text-[#6366F1] mt-0.5"> - </span>
+              <span className="text-ink mt-0.5"> - </span>
               Before uploading to Instagram, Twitter/X or LinkedIn to meet platform requirements
             </li>
             <li className="flex items-start gap-2">
-              <span className="text-[#6366F1] mt-0.5"> - </span>
+              <span className="text-ink mt-0.5"> - </span>
               Before adding to a website or CMS to improve page load speed
             </li>
             <li className="flex items-start gap-2">
-              <span className="text-[#6366F1] mt-0.5"> - </span>
+              <span className="text-ink mt-0.5"> - </span>
               To generate thumbnails from high-resolution source images
             </li>
             <li className="flex items-start gap-2">
-              <span className="text-[#6366F1] mt-0.5"> - </span>
+              <span className="text-ink mt-0.5"> - </span>
               To prepare photos for print at exact DPI targets (e.g. A4 at 300 dpi)
             </li>
           </ul>
@@ -245,17 +199,17 @@ export default function ResizePackPage() {
       <RelatedTools toolId="resizepack" />
 
       {/* ── Resize for a specific platform — hub-and-spoke internal linking ── */}
-      <section className="px-4 sm:px-6 py-10 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <div className="max-w-3xl mx-auto">
-          <h2 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-1">
+      <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+        <div className="max-w-[760px]">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Resize for a specific platform
           </h2>
-          <p className="text-xs text-[#737373] mb-4">
+          <p className="text-xs text-grey mb-4">
             Each page below sets the exact pixel dimensions required by that platform — no guesswork.
           </p>
 
           {/* Top platforms — highest GSC demand first */}
-          <p className="text-[11px] font-medium text-[#A3A3A3] uppercase tracking-wide mb-2">Most popular</p>
+          <p className="text-[11px] font-medium text-grey uppercase tracking-wide mb-2">Most popular</p>
           <div className="flex flex-wrap gap-2 mb-5">
             {[
               { slug: "discord",          name: "Resize for Discord"    },
@@ -270,7 +224,7 @@ export default function ResizePackPage() {
               <Link
                 key={slug}
                 href={`/resize/${slug}`}
-                className="inline-flex items-center px-3 py-1.5 text-sm border border-[#14B8A6]/25 rounded-md text-[#14B8A6] hover:bg-[#14B8A6]/5 bg-white dark:bg-[#1E1E1E] transition-colors font-medium"
+                className="inline-flex items-center px-3 py-1.5 text-sm border border-[#14B8A6]/25 text-[#14B8A6] hover:bg-[#14B8A6]/5 bg-white transition-colors font-medium"
               >
                 {name}
               </Link>
@@ -278,7 +232,7 @@ export default function ResizePackPage() {
           </div>
 
           {/* All platforms */}
-          <p className="text-[11px] font-medium text-[#A3A3A3] uppercase tracking-wide mb-2">All platforms</p>
+          <p className="text-[11px] font-medium text-grey uppercase tracking-wide mb-2">All platforms</p>
           <div className="flex flex-wrap gap-2">
             {[
               { slug: "facebook",       name: "Facebook"         },
@@ -300,14 +254,14 @@ export default function ResizePackPage() {
               <Link
                 key={slug}
                 href={`/resize/${slug}`}
-                className="inline-flex items-center px-3 py-1.5 text-sm border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md text-[#525252] hover:border-[#A3A3A3] hover:text-[#171717] dark:text-[#A3A3A3] dark:hover:text-[#E5E5E5] bg-white dark:bg-[#1E1E1E] transition-colors"
+                className="inline-flex items-center px-3 py-1.5 text-sm border border-hair text-grey hover:border-[#A3A3A3] hover:text-ink bg-white transition-colors"
               >
                 {name}
               </Link>
             ))}
             <Link
               href="/resize"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-[#14B8A6]/30 rounded-md text-[#14B8A6] hover:bg-[#14B8A6]/5 bg-white dark:bg-[#1E1E1E] transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-[#14B8A6]/30 text-[#14B8A6] hover:bg-[#14B8A6]/5 bg-white transition-colors"
             >
               Browse all <ArrowRight className="h-3 w-3" strokeWidth={1.5} />
             </Link>

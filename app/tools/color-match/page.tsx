@@ -7,11 +7,14 @@ import {
   Sparkles,
 } from "lucide-react";
 import ColorMatchClient from "@/components/tools/ColorMatchClient";
-import ColorMatchHeroDemo from "@/components/tools/ColorMatchHeroDemo";
 import RelatedTools from "@/components/tools/RelatedTools";
 import HowToUse from "@/components/tools/HowToUse";
 import { APP_URL } from "@/lib/constants";
 import MetaViewContent from "@/components/tracking/MetaViewContent";
+import ToolHero from "@/components/tool-ui/ToolHero";
+import { toolKind, stageText } from "@/lib/tool-kind";
+import dynamic from "next/dynamic";
+const ToolStage = dynamic(() => import("@/components/tool-ui/ToolStage"));
 
 export const metadata: Metadata = {
   title: "Free LUT Generator — Extract LUT from Photo & Apply to Batch (.cube)",
@@ -182,83 +185,29 @@ export default function ColorMatchPage() {
       />
 
       {/* HERO */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-6 sm:pt-8 pb-2">
-        <Link
-          href="/tools"
-          className="inline-flex items-center gap-1.5 text-xs text-[#A3A3A3] dark:text-[#737373] hover:text-[#171717] dark:hover:text-[#E5E5E5] transition-colors mb-3"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.5} />
-          All tools
-        </Link>
-
-        <div className="grid grid-cols-1 lg:grid-cols-[1.05fr_1fr] gap-6 lg:gap-10 items-center">
-          <div>
-            <div className="flex items-start gap-3 mb-3">
-              <div
-                className="flex-shrink-0 w-9 h-9 rounded-lg flex items-center justify-center mt-0.5"
-                style={{
-                  backgroundColor: "#6366F115",
-                  border: "1px solid #6366F130",
-                }}
-                aria-hidden="true"
-              >
-                <Sparkles
-                  className="h-[18px] w-[18px]"
-                  style={{ color: "#6366F1" }}
-                  strokeWidth={1.5}
-                />
-              </div>
-              <h1 className="text-2xl sm:text-3xl font-semibold text-[#171717] dark:text-[#E5E5E5] tracking-tight leading-tight">
-                Free LUT Generator. Extract or Upload Your .cube
-              </h1>
-            </div>
-
-            <p className="text-[15px] text-[#737373] dark:text-[#A3A3A3] leading-relaxed mb-4">
-              Give a batch of 50 photos a cinematic color grade in one click. Pick from{" "}
-              <strong>14 built-in looks</strong> (Teal &amp; Orange, Kodak, Noir, Golden Hour…),
-              or <strong>extract</strong> a 3D LUT from a reference photo, or <strong>upload</strong>{" "}
-              your existing <code className="text-[#6366F1] font-mono text-sm">.cube</code> from
-              Lightroom, Premiere, VSCO. Export as .cube. Browser-based, free, no upload, no signup.
-            </p>
-
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-[#525252] dark:text-[#A3A3A3]">
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                Real 3D LUT (trilinear interp.)
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                Export .cube for Lightroom/Premiere
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                Up to 50 photos (300 Pro)
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                Browser-based, no upload
-              </span>
-            </div>
-          </div>
-
-          <div className="max-w-[460px] w-full mx-auto lg:mx-0 lg:ml-auto">
-            <ColorMatchHeroDemo />
-          </div>
-        </div>
+      <section className="flex flex-col gap-3 bg-white px-4 pb-7 pt-5 text-ink md:gap-5 md:px-14 md:pb-16 md:pt-10">
+        <ToolHero
+          kind={toolKind("color-match")}
+          name="Color Match"
+          title="Free LUT Generator."
+          sub={"Give a batch of 50 photos a cinematic color grade in one click. Pick from 14 built-in looks (Teal & Orange, Kodak, Noir, Golden Hour…), or extract a 3D LUT from a reference photo, or upload your existing .cube from Lightroom, Premiere, VSCO. Export as .cube. Browser-based, free, no upload, no signup."}
+          chips={["Real 3D LUT (trilinear interp.)", "Export .cube for Lightroom/Premiere", "Up to 50 photos (300 Pro)", "Browser-based, no upload"]}
+        />
+        <ToolStage kind={toolKind("color-match")} text={stageText("color-match")}>
+          <ColorMatchClient />
+        </ToolStage>
       </section>
-
-      <ColorMatchClient />
 
       <HowToUse steps={howToSteps} toolName="AI Color Match" />
 
       {/* CINEMATIC LOOKS INCLUDED — free LUT pack, crawlable */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-10 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <h2 className="text-xl font-semibold text-[#171717] dark:text-[#E5E5E5] mb-2">
+      <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+        <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
           14 free cinematic looks included
         </h2>
-        <p className="text-sm text-[#737373] dark:text-[#A3A3A3] mb-5 max-w-2xl leading-relaxed">
+        <p className="text-[15px] md:text-base text-grey mb-5 max-w-2xl leading-[1.65]">
           Every look is a real 3D LUT you can preview live on your own photo, apply to a
-          whole batch, and export as a <code className="text-[#6366F1] font-mono text-xs">.cube</code> for
+          whole batch, and export as a <code className="text-ink font-mono text-xs">.cube</code> for
           Lightroom, Premiere, DaVinci Resolve or Final Cut. No pack to download, no signup.
           Prefer to build your own? Use the <strong>Create your own</strong> sliders to design and
           save a custom LUT.
@@ -281,42 +230,42 @@ export default function ColorMatchPage() {
             ["Pastel Soft", "Light, airy pastel grade for a soft modern aesthetic."],
           ].map(([name, desc]) => (
             <div key={name} className="flex gap-2 text-sm">
-              <span className="font-medium text-[#171717] dark:text-[#E5E5E5] whitespace-nowrap">{name}</span>
-              <span className="text-[#737373] dark:text-[#A3A3A3]">— {desc}</span>
+              <span className="font-medium text-ink whitespace-nowrap">{name}</span>
+              <span className="text-grey">— {desc}</span>
             </div>
           ))}
         </div>
       </section>
 
       {/* USE CASES */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-10 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <h2 className="text-xl font-semibold text-[#171717] dark:text-[#E5E5E5] mb-5">
+      <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+        <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
           Built for batch shoots
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div className="p-4 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg">
-            <p className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-1.5">
+          <div className="p-4 border border-hair">
+            <p className="text-[15px] md:text-base font-semibold text-ink mb-1.5">
               💍 Wedding & event photography
             </p>
-            <p className="text-xs text-[#737373] dark:text-[#A3A3A3] leading-relaxed">
+            <p className="text-xs text-grey leading-[1.65]">
               8-hour shoot, light changes constantly. Pick the one photo with perfect
               colors, match all 500 in one batch.
             </p>
           </div>
-          <div className="p-4 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg">
-            <p className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-1.5">
+          <div className="p-4 border border-hair">
+            <p className="text-[15px] md:text-base font-semibold text-ink mb-1.5">
               📱 Instagram feed consistency
             </p>
-            <p className="text-xs text-[#737373] dark:text-[#A3A3A3] leading-relaxed">
+            <p className="text-xs text-grey leading-[1.65]">
               Build a cohesive feed: pick the look of your best post, match all the
               others before posting.
             </p>
           </div>
-          <div className="p-4 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg">
-            <p className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-1.5">
+          <div className="p-4 border border-hair">
+            <p className="text-[15px] md:text-base font-semibold text-ink mb-1.5">
               🛒 E-commerce product photography
             </p>
-            <p className="text-xs text-[#737373] dark:text-[#A3A3A3] leading-relaxed">
+            <p className="text-xs text-grey leading-[1.65]">
               Pick the cleanest white-balanced product shot, match all the others for
               consistent listings.
             </p>
@@ -327,13 +276,13 @@ export default function ColorMatchPage() {
       {/* ============================================================ */}
       {/*  Quick answer — AI citation hook                             */}
       {/* ============================================================ */}
-      <section className="py-10 px-4 sm:px-6 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <div className="max-w-2xl mx-auto">
-          <h3 id="quick-answer" className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+      <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+        <div className="max-w-[760px]">
+          <h3 id="quick-answer" className="text-sm font-semibold text-ink mb-3">
             Quick answer
           </h3>
-          <div data-tts-skip className="bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] rounded-md p-5">
-            <p className="text-sm text-[#525252] dark:text-[#E5E5E5] leading-relaxed">
+          <div data-tts-skip className="bg-gray-50 border border-gray-200 p-5">
+            <p className="text-[15px] md:text-base text-grey leading-[1.65]">
               SammaPix Color Match is a free, browser-based LUT generator and cinematic look tool. You can grade a batch of up to 50 photos in one click three ways: pick from 14 built-in cinematic looks (Teal &amp; Orange, Kodak, Noir, Golden Hour and more), design your own look with sliders, or extract a 3D LUT from a reference photo. You can also upload an existing .cube file from Lightroom, Premiere, or VSCO. Every look previews live on your own photo and exports as a standard .cube compatible with Lightroom, Premiere, DaVinci Resolve, and Final Cut Pro. Custom looks can be saved for reuse, and no photos are uploaded to any server — everything runs in your browser.
             </p>
           </div>
@@ -341,20 +290,20 @@ export default function ColorMatchPage() {
       </section>
 
       {/* FAQ */}
-      <section className="max-w-3xl mx-auto px-4 sm:px-6 py-10 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <h2 className="text-xl font-semibold text-[#171717] dark:text-[#E5E5E5] mb-5">
+      <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+        <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
           Frequently asked questions
         </h2>
         <div className="space-y-4">
           {faqs.map((f, i) => (
             <details
               key={i}
-              className="group border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg"
+              className="group border border-hair"
             >
-              <summary className="cursor-pointer p-4 text-sm font-medium text-[#171717] dark:text-[#E5E5E5] hover:bg-[#FAFAFA] dark:hover:bg-[#1E1E1E] rounded-lg">
+              <summary className="cursor-pointer p-4 text-sm font-medium text-ink hover:bg-paper">
                 {f.question}
               </summary>
-              <div className="px-4 pb-4 text-sm text-[#525252] dark:text-[#A3A3A3] leading-relaxed">
+              <div className="px-4 pb-4 text-sm text-grey leading-relaxed">
                 {f.answer}
               </div>
             </details>

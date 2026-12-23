@@ -3,6 +3,10 @@ import { APP_URL } from "@/lib/constants";
 import QrCodeGeneratorClient from "@/components/tools/QrCodeGeneratorClient";
 import RelatedTools from "@/components/tools/RelatedTools";
 import Link from "next/link";
+import ToolHero from "@/components/tool-ui/ToolHero";
+import { toolKind, stageText } from "@/lib/tool-kind";
+import dynamic from "next/dynamic";
+const ToolStage = dynamic(() => import("@/components/tool-ui/ToolStage"));
 
 const TOOL_URL = `${APP_URL}/tools/qr-code-generator`;
 
@@ -201,117 +205,44 @@ export default function QrCodeGeneratorPage() {
       />
 
       {/* ── Hero split ── */}
-      <div className="bg-white dark:bg-[#191919] border-b border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 pt-10 pb-8">
-          {/* Breadcrumb */}
-          <nav className="flex items-center gap-1.5 text-[11px] text-[#A3A3A3] mb-6" aria-label="Breadcrumb">
-            <Link href="/" className="hover:text-[#525252] transition-colors">Home</Link>
-            <span>/</span>
-            <Link href="/tools" className="hover:text-[#525252] transition-colors">Tools</Link>
-            <span>/</span>
-            <span className="text-[#525252] dark:text-[#737373]">QR Code Generator</span>
-          </nav>
-
-          {/* Title block */}
-          <div className="flex items-start gap-4 mb-6">
-            <div
-              className="w-14 h-14 rounded-xl flex items-center justify-center flex-shrink-0"
-              style={{ backgroundColor: "#6366F114" }}
-              aria-hidden="true"
-            >
-              <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <style>{`
-                  @keyframes qr-m1 { 0%,20%{opacity:0;transform:scale(0.4)}45%,80%{opacity:1;transform:scale(1)}95%,100%{opacity:0;transform:scale(0.4)} }
-                  @keyframes qr-m2 { 0%,30%{opacity:0;transform:scale(0.4)}55%,85%{opacity:1;transform:scale(1)}98%,100%{opacity:0;transform:scale(0.4)} }
-                  @keyframes qr-m3 { 0%,10%{opacity:0;transform:scale(0.4)}35%,75%{opacity:1;transform:scale(1)}92%,100%{opacity:0;transform:scale(0.4)} }
-                  @keyframes qr-m4 { 0%,40%{opacity:0;transform:scale(0.4)}65%,90%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(0.4)} }
-                  .qr-m1{transform-origin:12px 12px;animation:qr-m1 2.4s cubic-bezier(0.34,1.4,0.64,1) infinite}
-                  .qr-m2{transform-origin:36px 12px;animation:qr-m2 2.4s cubic-bezier(0.34,1.4,0.64,1) 0.15s infinite}
-                  .qr-m3{transform-origin:12px 36px;animation:qr-m3 2.4s cubic-bezier(0.34,1.4,0.64,1) 0.3s infinite}
-                  .qr-m4{transform-origin:30px 30px;animation:qr-m4 2.4s cubic-bezier(0.34,1.4,0.64,1) 0.08s infinite}
-                `}</style>
-                {/* Top-left finder pattern */}
-                <g className="qr-m1">
-                  <rect x="4" y="4" width="17" height="17" rx="2.5" fill="#6366F1" fillOpacity="0.18" stroke="#6366F1" strokeWidth="1.5"/>
-                  <rect x="8" y="8" width="9" height="9" rx="1" fill="#6366F1" fillOpacity="0.5"/>
-                  <rect x="10" y="10" width="5" height="5" rx="0.5" fill="#6366F1"/>
-                </g>
-                {/* Top-right finder pattern */}
-                <g className="qr-m2">
-                  <rect x="27" y="4" width="17" height="17" rx="2.5" fill="#6366F1" fillOpacity="0.18" stroke="#6366F1" strokeWidth="1.5"/>
-                  <rect x="31" y="8" width="9" height="9" rx="1" fill="#6366F1" fillOpacity="0.5"/>
-                  <rect x="33" y="10" width="5" height="5" rx="0.5" fill="#6366F1"/>
-                </g>
-                {/* Bottom-left finder pattern */}
-                <g className="qr-m3">
-                  <rect x="4" y="27" width="17" height="17" rx="2.5" fill="#6366F1" fillOpacity="0.18" stroke="#6366F1" strokeWidth="1.5"/>
-                  <rect x="8" y="31" width="9" height="9" rx="1" fill="#6366F1" fillOpacity="0.5"/>
-                  <rect x="10" y="33" width="5" height="5" rx="0.5" fill="#6366F1"/>
-                </g>
-                {/* Data modules (bottom-right quadrant) */}
-                <g className="qr-m4">
-                  <rect x="27" y="27" width="5" height="5" rx="0.75" fill="#6366F1" fillOpacity="0.8"/>
-                  <rect x="34" y="27" width="5" height="5" rx="0.75" fill="#6366F1" fillOpacity="0.6"/>
-                  <rect x="27" y="34" width="5" height="5" rx="0.75" fill="#6366F1" fillOpacity="0.5"/>
-                  <rect x="34" y="34" width="5" height="5" rx="0.75" fill="#6366F1" fillOpacity="0.9"/>
-                  <rect x="30.5" y="30.5" width="3" height="3" rx="0.5" fill="#6366F1" fillOpacity="0.35"/>
-                </g>
-              </svg>
-            </div>
-            <div>
-              <h1 className="text-2xl sm:text-3xl font-bold text-[#171717] dark:text-[#E5E5E5] leading-tight mb-1">
-                Free QR Code Generator
-              </h1>
-              <p className="text-sm text-[#737373] dark:text-[#A3A3A3] leading-relaxed">
-                Create QR codes for URLs, plain text, Wi-Fi networks and email addresses. Download PNG or SVG. No upload. No account. No watermark.
-              </p>
-            </div>
-          </div>
-
-          {/* Trust badges */}
-          <div className="flex flex-wrap gap-2">
-            {["100% Free", "No Upload", "No Signup", "PNG + SVG", "Wi-Fi QR", "Commercial Use OK"].map((b) => (
-              <span
-                key={b}
-                className="inline-flex items-center text-[10px] font-medium px-2 py-0.5 rounded border bg-gray-50 text-gray-500 border-gray-200 dark:bg-[#2A2A2A] dark:text-[#A3A3A3] dark:border-[#3A3A3A]"
-              >
-                {b}
-              </span>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      {/* ── Tool ── */}
-      <div className="bg-white dark:bg-[#191919] py-8">
-        <QrCodeGeneratorClient />
-      </div>
+      <section className="flex flex-col gap-3 bg-white px-4 pb-7 pt-5 text-ink md:gap-5 md:px-14 md:pb-16 md:pt-10">
+        <ToolHero
+          kind={toolKind("qr-code-generator")}
+          name="QR Code Generator"
+          title="Free QR Code Generator."
+          sub={"Create QR codes for URLs, plain text, Wi-Fi networks and email addresses. Download PNG or SVG. No upload. No account. No watermark."}
+          chips={["100% Free", "No Upload", "No Signup", "PNG + SVG", "Wi-Fi QR"]}
+        />
+        <ToolStage kind={toolKind("qr-code-generator")} text={stageText("qr-code-generator")}>
+          <QrCodeGeneratorClient />
+        </ToolStage>
+      </section>
 
       {/* ── Related tools ── */}
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 pb-8">
+      <div className="max-w-[760px] px-[18px] md:px-14 pb-8">
         <RelatedTools toolId="qr-code-generator" />
       </div>
 
       {/* ── SEO content ── */}
-      <div className="bg-[#FAFAFA] dark:bg-[#111] border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 py-12 space-y-10">
+      <div className="bg-white border-t border-hair">
+        <div className="max-w-[760px] px-[18px] md:px-14 py-12 space-y-10">
 
           {/* About */}
           <section>
-            <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+            <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
               Generate QR codes without uploading anything
             </h2>
-            <p className="text-sm text-[#525252] dark:text-[#A3A3A3] leading-relaxed mb-3">
-              This tool uses the open-source <code className="text-xs font-mono bg-gray-100 dark:bg-[#2A2A2A] px-1 py-0.5 rounded">qrcode</code> library to generate QR codes entirely inside your browser. No server receives your data — not the URL, not the Wi-Fi password, not anything you type. The QR code is rendered on an HTML Canvas and can be exported as PNG or as an SVG vector.
+            <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-3">
+              This tool uses the open-source <code className="text-xs font-mono bg-gray-100 px-1 py-0.5">qrcode</code> library to generate QR codes entirely inside your browser. No server receives your data — not the URL, not the Wi-Fi password, not anything you type. The QR code is rendered on an HTML Canvas and can be exported as PNG or as an SVG vector.
             </p>
-            <p className="text-sm text-[#525252] dark:text-[#A3A3A3] leading-relaxed">
+            <p className="text-[15px] md:text-base text-grey leading-[1.65]">
               The generated codes are standard QR Code Model 2, compatible with all modern smartphone cameras and barcode apps. They contain no watermark and have no usage restrictions — commercial use is fine.
             </p>
           </section>
 
           {/* Presets */}
           <section>
-            <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+            <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
               Four content presets
             </h2>
             <div className="grid sm:grid-cols-2 gap-4">
@@ -321,9 +252,9 @@ export default function QrCodeGeneratorPage() {
                 { title: "Wi-Fi", desc: "Guests scan the code and join your network automatically, no typing needed. Supports WPA, WEP and open networks." },
                 { title: "Email", desc: "Encodes a mailto: link. Scanning opens the default email app with the address pre-filled." },
               ].map(({ title, desc }) => (
-                <div key={title} className="px-4 py-4 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg bg-white dark:bg-[#1E1E1E]">
-                  <p className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-1.5">{title}</p>
-                  <p className="text-xs text-[#737373] dark:text-[#A3A3A3] leading-relaxed">{desc}</p>
+                <div key={title} className="px-4 py-4 border border-hair bg-white">
+                  <p className="text-[15px] md:text-base font-semibold text-ink mb-1.5">{title}</p>
+                  <p className="text-xs text-grey leading-[1.65]">{desc}</p>
                 </div>
               ))}
             </div>
@@ -331,20 +262,20 @@ export default function QrCodeGeneratorPage() {
 
           {/* PNG vs SVG */}
           <section>
-            <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+            <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
               PNG vs SVG — which format to download?
             </h2>
-            <p className="text-sm text-[#525252] dark:text-[#A3A3A3] leading-relaxed mb-3">
-              Download <strong className="text-[#171717] dark:text-[#E5E5E5]">PNG</strong> when you need a ready-to-use image for a website, email, slide or document. Set the size slider to at least 256 px for clean rendering on screen; use 512 px if you plan to print it smaller than a business card.
+            <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-3">
+              Download <strong className="text-ink">PNG</strong> when you need a ready-to-use image for a website, email, slide or document. Set the size slider to at least 256 px for clean rendering on screen; use 512 px if you plan to print it smaller than a business card.
             </p>
-            <p className="text-sm text-[#525252] dark:text-[#A3A3A3] leading-relaxed">
-              Download <strong className="text-[#171717] dark:text-[#E5E5E5]">SVG</strong> when you need the code to scale without pixelation — posters, banners, packaging, laser engraving, or whenever a designer will open it in Illustrator or Figma. SVG is also lighter in file size and perfectly crisp at any zoom level.
+            <p className="text-[15px] md:text-base text-grey leading-[1.65]">
+              Download <strong className="text-ink">SVG</strong> when you need the code to scale without pixelation — posters, banners, packaging, laser engraving, or whenever a designer will open it in Illustrator or Figma. SVG is also lighter in file size and perfectly crisp at any zoom level.
             </p>
           </section>
 
           {/* Related tools inline links */}
           <section>
-            <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+            <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
               Related tools
             </h2>
             <div className="grid sm:grid-cols-3 gap-3">
@@ -356,10 +287,10 @@ export default function QrCodeGeneratorPage() {
                 <Link
                   key={t.href}
                   href={t.href}
-                  className="px-3 py-3 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg bg-white dark:bg-[#1E1E1E] hover:border-[#6366F1]/60 transition-colors"
+                  className="px-3 py-3 border border-hair bg-white hover:border-[#6366F1]/60 transition-colors"
                 >
-                  <p className="text-xs font-semibold text-[#171717] dark:text-[#E5E5E5] mb-0.5">{t.label}</p>
-                  <p className="text-[11px] text-[#737373]">{t.desc}</p>
+                  <p className="text-xs font-semibold text-ink mb-0.5">{t.label}</p>
+                  <p className="text-[11px] text-grey">{t.desc}</p>
                 </Link>
               ))}
             </div>
@@ -367,14 +298,14 @@ export default function QrCodeGeneratorPage() {
 
           {/* FAQ */}
           <section>
-            <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mb-4">
+            <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
               Frequently asked questions
             </h2>
             <div className="space-y-4">
               {faqSchema.mainEntity.map((q) => (
-                <div key={q.name} className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg px-4 py-4 bg-white dark:bg-[#1E1E1E]">
-                  <p className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-1.5">{q.name}</p>
-                  <p className="text-xs text-[#737373] dark:text-[#A3A3A3] leading-relaxed">{q.acceptedAnswer.text}</p>
+                <div key={q.name} className="border border-hair px-4 py-4 bg-white">
+                  <p className="text-[15px] md:text-base font-semibold text-ink mb-1.5">{q.name}</p>
+                  <p className="text-xs text-grey leading-[1.65]">{q.acceptedAnswer.text}</p>
                 </div>
               ))}
             </div>

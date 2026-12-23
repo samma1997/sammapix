@@ -4,6 +4,9 @@ import { TOOLS } from "@/lib/tools-metadata";
 import RelatedTools from "@/components/tools/RelatedTools";
 import Link from "next/link";
 import dynamic from "next/dynamic";
+import ToolHero from "@/components/tool-ui/ToolHero";
+import { toolKind, stageText } from "@/lib/tool-kind";
+const ToolStage = dynamic(() => import("@/components/tool-ui/ToolStage"));
 
 const ExtractJarClient = dynamic(() => import("@/components/tools/ExtractJarClient"));
 
@@ -179,64 +182,58 @@ export default function ExtractJarPage() {
 
       <main className="min-h-screen bg-white dark:bg-[#191919]">
         {/* Hero */}
-        <section className="px-4 sm:px-6 pt-10 pb-4 max-w-3xl mx-auto text-center">
-          <h1 className="text-2xl sm:text-3xl font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
-            JAR File Extractor. Open JAR Online, Free
-          </h1>
-          <p className="text-sm sm:text-base text-[#737373] dark:text-[#A3A3A3] max-w-xl mx-auto mb-2">
-            Extract and view .jar and .war Java archives directly in your browser. Download
-            individual files or export as ZIP.{" "}
-            <strong className="text-[#171717] dark:text-[#E5E5E5]">
-              Files never leave your device.
-            </strong>
-          </p>
-          <p className="text-xs text-[#A3A3A3] dark:text-[#525252]">
-            Java archives (.jar, .war) · Free up to 200 MB · No Java install needed
-          </p>
-        </section>
-
-        {/* Tool */}
-        <ExtractJarClient />
+        <section className="flex flex-col gap-3 bg-white px-4 pb-7 pt-5 text-ink md:gap-5 md:px-14 md:pb-16 md:pt-10">
+        <ToolHero
+          kind={toolKind("extract-jar")}
+          name="JAR File Extractor"
+          title="JAR File Extractor."
+          sub={"Extract and view .jar and .war Java archives directly in your browser. Download individual files or export as ZIP. Files never leave your device."}
+          chips={[]}
+        />
+        <ToolStage kind={toolKind("extract-jar")} text={stageText("extract-jar")}>
+          <ExtractJarClient />
+        </ToolStage>
+      </section>
 
         {/* Description + internal links */}
-        <section className="px-4 sm:px-6 py-10 max-w-3xl mx-auto">
-          <h2 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+        <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             How it works
           </h2>
-          <p className="text-sm text-[#737373] dark:text-[#A3A3A3] mb-4 leading-relaxed">
+          <p className="text-[15px] md:text-base text-grey mb-4 leading-[1.65]">
             A .jar file is a ZIP archive with a different extension. This tool uses{" "}
-            <strong className="text-[#525252] dark:text-[#A3A3A3]">libarchive compiled to WebAssembly</strong>{" "}
+            <strong className="text-grey">libarchive compiled to WebAssembly</strong>{" "}
             to open the archive entirely in your browser. No Java runtime, no server, no software to install.
             Your files are processed locally and never uploaded anywhere.
           </p>
-          <p className="text-sm text-[#737373] dark:text-[#A3A3A3] mb-6 leading-relaxed">
+          <p className="text-[15px] md:text-base text-grey mb-6 leading-[1.65]">
             Need to open a .apk Android app instead? Try the{" "}
-            <Link href="/tools/apk-extractor" className="text-[#6366F1] hover:underline">
+            <Link href="/tools/apk-extractor" className="text-ink hover:underline">
               APK Extractor
             </Link>
             . For iOS .ipa packages, use the{" "}
-            <Link href="/tools/ipa-extractor" className="text-[#6366F1] hover:underline">
+            <Link href="/tools/ipa-extractor" className="text-ink hover:underline">
               IPA Extractor
             </Link>
             . To open a standard .7z or .rar archive, see{" "}
-            <Link href="/tools/open-7z" className="text-[#6366F1] hover:underline">
+            <Link href="/tools/open-7z" className="text-ink hover:underline">
               Open 7z Online
             </Link>{" "}
             or{" "}
-            <Link href="/tools/unrar" className="text-[#6366F1] hover:underline">
+            <Link href="/tools/unrar" className="text-ink hover:underline">
               Open RAR Online
             </Link>
             . A full guide on extracting JAR files is at{" "}
-            <Link href="/blog/how-to-open-jar-files-online" className="text-[#6366F1] hover:underline">
+            <Link href="/blog/how-to-open-jar-files-online" className="text-ink hover:underline">
               How to Open JAR Files Online
             </Link>
             .
           </p>
 
-          <h2 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             What is inside a JAR file?
           </h2>
-          <p className="text-sm text-[#737373] dark:text-[#A3A3A3] mb-6 leading-relaxed">
+          <p className="text-[15px] md:text-base text-grey mb-6 leading-[1.65]">
             A JAR file typically contains: compiled .class bytecode files (one per Java class),
             a META-INF/MANIFEST.MF file with metadata like the main class entry point, configuration
             files (.properties, .xml, .json), embedded resources (images, fonts, templates), and
@@ -244,10 +241,10 @@ export default function ExtractJarPage() {
             deployment descriptor (web.xml) and a lib/ folder with dependency JARs.
           </p>
 
-          <h2 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             JAR vs WAR vs EAR: what is the difference?
           </h2>
-          <p className="text-sm text-[#737373] dark:text-[#A3A3A3] mb-6 leading-relaxed">
+          <p className="text-[15px] md:text-base text-grey mb-6 leading-[1.65]">
             All three are ZIP-based Java archives. A JAR (Java Archive) is the base format for
             libraries and standalone applications. A WAR (Web Application Archive) bundles a web
             app (servlets, JSPs, static assets) for deployment on a servlet container like Apache
@@ -256,14 +253,14 @@ export default function ExtractJarPage() {
           </p>
 
           {/* FAQ */}
-          <h2 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mb-4">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Frequently asked questions
           </h2>
           <div className="space-y-4">
             {faqSchema.mainEntity.map((q) => (
-              <div key={q.name} className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-xl p-4">
-                <p className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5] mb-1">{q.name}</p>
-                <p className="text-sm text-[#737373] dark:text-[#A3A3A3]">{q.acceptedAnswer.text}</p>
+              <div key={q.name} className="border border-hair p-4">
+                <p className="text-[15px] md:text-base font-medium text-ink mb-1">{q.name}</p>
+                <p className="text-[15px] md:text-base text-grey">{q.acceptedAnswer.text}</p>
               </div>
             ))}
           </div>

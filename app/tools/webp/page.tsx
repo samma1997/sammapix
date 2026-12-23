@@ -3,11 +3,14 @@ import type { Metadata } from "next";
 import { ArrowLeft, TrendingUp, Shield, FileImage, FileImage as WebpIcon, CheckCircle2 } from "lucide-react";
 import Link from "next/link";
 import WebpClient from "@/components/tools/WebpClient";
-import WebpHeroDemo from "@/components/tools/WebpHeroDemo";
 import HowToUse from "@/components/tools/HowToUse";
 import RelatedTools from "@/components/tools/RelatedTools";
 import { APP_URL } from "@/lib/constants";
 import MetaViewContent from "@/components/tracking/MetaViewContent";
+import ToolHero from "@/components/tool-ui/ToolHero";
+import { toolKind, stageText } from "@/lib/tool-kind";
+import dynamic from "next/dynamic";
+const ToolStage = dynamic(() => import("@/components/tool-ui/ToolStage"));
 
 
 export const metadata: Metadata = {
@@ -79,67 +82,18 @@ export default function WebpPage() {
     <main>
       <MetaViewContent contentName="WebP Converter" contentId="webp" />
       {/* Hero — Split layout: text left, animated demo right */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-6 sm:pt-8 pb-2">
-        <Link
-          href="/tools"
-          className="inline-flex items-center gap-1.5 text-xs text-[#A3A3A3] dark:text-[#737373] hover:text-[#171717] dark:hover:text-[#E5E5E5] transition-colors mb-3"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.5} />
-          All tools
-        </Link>
-
-        <div className="grid grid-cols-1 lg:grid-cols-[1.05fr_1fr] gap-6 lg:gap-10 items-center">
-          {/* ── LEFT: Title + copy + trust badges ── */}
-          <div>
-            <div className="flex items-start gap-3 mb-3">
-              <div
-                className="flex-shrink-0 w-9 h-9 rounded-lg flex items-center justify-center mt-0.5"
-                style={{ backgroundColor: "#6366F115", border: "1px solid #6366F130" }}
-                aria-hidden="true"
-              >
-                <WebpIcon className="h-[18px] w-[18px]" style={{ color: "#6366F1" }} strokeWidth={1.5} />
-              </div>
-              <h1 className="text-2xl sm:text-3xl font-semibold text-[#171717] dark:text-[#E5E5E5] tracking-tight leading-tight">
-                Convert to WebP. Free, No Upload
-              </h1>
-            </div>
-
-            <p className="text-[15px] text-[#737373] dark:text-[#A3A3A3] leading-relaxed mb-4">
-              Convert JPG, PNG, GIF and HEIC to WebP instantly. Cut file size
-              25–65% with the same visual quality, improve Core Web Vitals and
-              page speed. Everything runs in your browser. No upload, no signup,
-              batch processing for free.
-            </p>
-
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-[#525252] dark:text-[#A3A3A3]">
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                Free forever
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                No sign-up
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                No upload
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                Batch ZIP
-              </span>
-            </div>
-          </div>
-
-          {/* ── RIGHT: Auto-cycling demo with format conversion states ── */}
-          <div className="max-w-[460px] w-full mx-auto lg:mx-0 lg:ml-auto">
-            <WebpHeroDemo />
-          </div>
-        </div>
+      <section className="flex flex-col gap-3 bg-white px-4 pb-7 pt-5 text-ink md:gap-5 md:px-14 md:pb-16 md:pt-10">
+        <ToolHero
+          kind={toolKind("webp")}
+          name="WebP Converter"
+          title="Convert to WebP."
+          sub={"Convert JPG, PNG, GIF and HEIC to WebP instantly. Cut file size 25–65% with the same visual quality, improve Core Web Vitals and page speed. Everything runs in your browser. No upload, no signup, batch processing for free."}
+          chips={["Free forever", "No sign-up", "No upload", "Batch ZIP"]}
+        />
+        <ToolStage kind={toolKind("webp")} text={stageText("webp")}>
+          <WebpClient />
+        </ToolStage>
       </section>
-
-      {/* Tool + Next Step suggestions */}
-      <WebpClient />
 
       <HowToUse
         toolName="WebP Converter"
@@ -165,24 +119,24 @@ export default function WebpPage() {
       />
 
       {/* Features */}
-      <section className="py-12 px-4 sm:px-6 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <div className="max-w-3xl mx-auto">
-          <h2 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-6">
+      <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+        <div className="max-w-[760px]">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Why convert to WebP?
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {features.map((f) => (
               <div
                 key={f.title}
-                className="p-5 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md bg-white dark:bg-[#1E1E1E]"
+                className="p-5 border border-hair bg-white"
               >
-                <div className="h-9 w-9 rounded-md border border-[#E5E5E5] dark:border-[#2A2A2A] bg-[#F5F5F5] dark:bg-[#252525] flex items-center justify-center mb-4">
+                <div className="h-9 w-9 border border-hair bg-paper flex items-center justify-center mb-4">
                   {f.icon}
                 </div>
-                <h3 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-1.5">
+                <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
                   {f.title}
                 </h3>
-                <p className="text-sm text-[#737373] leading-relaxed">
+                <p className="text-[15px] md:text-base text-grey leading-[1.65]">
                   {f.description}
                 </p>
               </div>
@@ -192,27 +146,27 @@ export default function WebpPage() {
       </section>
 
       {/* SEO content */}
-      <section className="py-12 px-4 sm:px-6 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <div className="max-w-2xl mx-auto">
-          <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mb-4">
+      <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+        <div className="max-w-[760px]">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             What is WebP and why does it matter?
           </h2>
-          <p className="text-sm text-[#737373] leading-relaxed mb-4">
+          <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-4">
             WebP is a modern image format developed by Google that provides
             superior compression for web images. It supports both lossy and
             lossless compression, transparency (like PNG), and animation (like
             GIF)- all in a single format that is 25–34% smaller than JPEG.
           </p>
-          <p className="text-sm text-[#737373] leading-relaxed mb-4">
+          <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-4">
             Google PageSpeed Insights and Lighthouse actively flag JPEG and PNG
             images and suggest converting to WebP or AVIF. Serving WebP images
             can directly improve your Core Web Vitals, particularly Largest
             Contentful Paint (LCP).
           </p>
-          <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+          <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
             Is WebP supported by all browsers?
           </h3>
-          <p className="text-sm text-[#737373] leading-relaxed">
+          <p className="text-[15px] md:text-base text-grey leading-[1.65]">
             Yes. WebP has been supported by Chrome, Firefox, Safari (since
             version 14), Edge, and all modern mobile browsers since 2020. It is
             safe to use WebP as your primary image format for all web projects
@@ -222,11 +176,11 @@ export default function WebpPage() {
       </section>
 
       {/* Related guide */}
-      <section className="py-8 px-4 sm:px-6">
-        <div className="max-w-2xl mx-auto">
-          <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg p-4 bg-[#FAFAFA] dark:bg-[#1E1E1E] mt-8">
-            <p className="text-xs text-[#A3A3A3] uppercase tracking-wide mb-1">📖 Related guide</p>
-            <a href="/blog/best-image-format-for-web-2026" className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5] hover:text-[#6366F1] flex items-center gap-1">
+      <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+        <div className="max-w-[760px]">
+          <div className="border border-hair p-4 bg-paper mt-8">
+            <p className="text-xs text-grey uppercase tracking-wide mb-1">📖 Related guide</p>
+            <a href="/blog/best-image-format-for-web-2026" className="text-sm font-medium text-ink hover:text-ink flex items-center gap-1">
               How to Convert JPG to WebP (and Why You Should) →
             </a>
           </div>

@@ -3,11 +3,14 @@ import type { Metadata } from "next";
 import { ArrowLeft, Circle, Shield, CheckCircle2 } from "lucide-react";
 import Link from "next/link";
 import RoundImageClient from "@/components/tools/RoundImageClient";
-import RoundImageHeroDemo from "@/components/tools/RoundImageHeroDemo";
 import HowToUse from "@/components/tools/HowToUse";
 import RelatedTools from "@/components/tools/RelatedTools";
 import { APP_URL } from "@/lib/constants";
 import MetaViewContent from "@/components/tracking/MetaViewContent";
+import ToolHero from "@/components/tool-ui/ToolHero";
+import { toolKind, stageText } from "@/lib/tool-kind";
+import dynamic from "next/dynamic";
+const ToolStage = dynamic(() => import("@/components/tool-ui/ToolStage"));
 
 const TOOL_URL = `${APP_URL}/tools/round-image`;
 
@@ -82,66 +85,18 @@ export default function RoundImagePage() {
       <MetaViewContent contentName="Round Image" contentId="round-image" />
 
       {/* Hero split layout */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-4 sm:pt-5 pb-6">
-        <Link
-          href="/tools"
-          className="inline-flex items-center gap-1.5 text-xs text-[#A3A3A3] dark:text-[#737373] hover:text-[#171717] dark:hover:text-[#E5E5E5] transition-colors mb-2"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.5} />
-          All tools
-        </Link>
-
-        <div className="grid grid-cols-1 lg:grid-cols-[1.05fr_1fr] gap-6 lg:gap-10 items-center">
-          {/* Left: copy */}
-          <div>
-            <div className="flex items-start gap-3 mb-2">
-              <div
-                className="flex-shrink-0 w-8 h-8 rounded-lg flex items-center justify-center mt-0.5"
-                style={{ backgroundColor: "#0EA5E915", border: "1px solid #0EA5E930" }}
-                aria-hidden="true"
-              >
-                <Circle className="h-4 w-4" style={{ color: "#0EA5E9" }} strokeWidth={1.5} />
-              </div>
-              <h1 className="text-xl sm:text-[26px] font-semibold text-[#171717] dark:text-[#E5E5E5] tracking-tight leading-tight">
-                Round Image Online — Circle Crop or Rounded Corners, Free
-              </h1>
-            </div>
-
-            <p className="text-sm text-[#737373] dark:text-[#A3A3A3] leading-relaxed mb-3">
-              Make any image circular or add rounded corners with a transparent background.{" "}
-              <strong className="text-[#171717] dark:text-[#E5E5E5]">No upload required</strong>
-              {" "}— everything runs in your browser. Batch up to 20 files, download as PNG or ZIP.
-            </p>
-
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#525252] dark:text-[#A3A3A3]">
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                Circle or rounded corners
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                Transparent PNG output
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                Batch + ZIP download
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                100% private
-              </span>
-            </div>
-          </div>
-
-          {/* Right: hero demo */}
-          <div className="max-w-[460px] w-full mx-auto lg:mx-0 lg:ml-auto">
-            <RoundImageHeroDemo />
-          </div>
-        </div>
+      <section className="flex flex-col gap-3 bg-white px-4 pb-7 pt-5 text-ink md:gap-5 md:px-14 md:pb-16 md:pt-10">
+        <ToolHero
+          kind={toolKind("round-image")}
+          name="Round Image"
+          title="Round Image Online."
+          sub={"Make any image circular or add rounded corners with a transparent background. No upload required — everything runs in your browser. Batch up to 20 files, download as PNG or ZIP."}
+          chips={["Circle or rounded corners", "Transparent PNG output", "Batch + ZIP download", "100% private"]}
+        />
+        <ToolStage kind={toolKind("round-image")} text={stageText("round-image")}>
+          <RoundImageClient />
+        </ToolStage>
       </section>
-
-      {/* Tool */}
-      <RoundImageClient />
 
       {/* How to use */}
       <HowToUse
@@ -156,7 +111,7 @@ export default function RoundImagePage() {
             desc: "Pick Circle for a perfect circular crop centered on the image, or Rounded corners and set the corner radius with the slider (4–400 px).",
           },
           {
-            title: "Download rounded images",
+            title: "Download  images",
             desc: "Click Round images to process all files. Download each PNG individually or grab all as a ZIP archive. Transparent backgrounds included.",
           },
         ]}
@@ -168,24 +123,24 @@ export default function RoundImagePage() {
       />
 
       {/* Features */}
-      <section className="py-12 px-4 sm:px-6 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <div className="max-w-3xl mx-auto">
-          <h2 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-6">
+      <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+        <div className="max-w-[760px]">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Why round images in your browser?
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {features.map((f) => (
               <div
                 key={f.title}
-                className="p-5 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md bg-white dark:bg-[#1E1E1E]"
+                className="p-5 border border-hair bg-white"
               >
-                <div className="h-9 w-9 rounded-md border border-[#E5E5E5] dark:border-[#2A2A2A] bg-[#F5F5F5] dark:bg-[#252525] flex items-center justify-center mb-4">
+                <div className="h-9 w-9 border border-hair bg-paper flex items-center justify-center mb-4">
                   {f.icon}
                 </div>
-                <h3 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-1.5">
+                <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
                   {f.title}
                 </h3>
-                <p className="text-sm text-[#737373] leading-relaxed">{f.description}</p>
+                <p className="text-[15px] md:text-base text-grey leading-[1.65]">{f.description}</p>
               </div>
             ))}
           </div>
@@ -193,52 +148,52 @@ export default function RoundImagePage() {
       </section>
 
       {/* SEO content */}
-      <section className="py-12 px-4 sm:px-6 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <div className="max-w-2xl mx-auto">
-          <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mb-4">
+      <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+        <div className="max-w-[760px]">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             When do you need to round an image?
           </h2>
-          <p className="text-sm text-[#737373] leading-relaxed mb-4">
+          <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-4">
             Circular profile pictures are the standard on every social platform — LinkedIn, Twitter, Instagram, Slack, Discord and most CMS editors all display avatars in a circle. Preparing your photo as a circle before upload ensures it is cropped exactly the way you want it rather than relying on the platform&apos;s auto-crop.
           </p>
-          <p className="text-sm text-[#737373] leading-relaxed mb-4">
-            Rounded corners give product thumbnails, blog headers and UI mockups a polished, modern feel. A 16–24 px radius matches typical CSS <code className="text-[11px] bg-[#F5F5F5] dark:bg-[#252525] px-1 rounded">border-radius</code> values for cards; a 48–80 px radius creates pill-shaped badges.
+          <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-4">
+            Rounded corners give product thumbnails, blog headers and UI mockups a polished, modern feel. A 16–24 px radius matches typical CSS <code className="text-[11px] bg-paper px-1">border-radius</code> values for cards; a 48–80 px radius creates pill-shaped badges.
           </p>
-          <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+          <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
             What does &quot;transparent background&quot; mean?
           </h3>
-          <p className="text-sm text-[#737373] leading-relaxed mb-4">
-            A PNG with transparency stores an alpha channel alongside the color data. The area outside the circle or rounded rectangle has an alpha value of 0 (fully transparent) instead of a white or black fill. When you place a transparent PNG on a colored background — a website, a presentation, a social post — the background shows through the corners, making the image look like it belongs on the page rather than sitting in a white box.
+          <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-4">
+            A PNG with transparency stores an alpha channel alongside the color data. The area outside the circle or  rectangle has an alpha value of 0 (fully transparent) instead of a white or black fill. When you place a transparent PNG on a colored background — a website, a presentation, a social post — the background shows through the corners, making the image look like it belongs on the page rather than sitting in a white box.
           </p>
-          <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+          <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
             How does the circle crop work?
           </h3>
-          <p className="text-sm text-[#737373] leading-relaxed mb-4">
+          <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-4">
             The tool draws a circle with a diameter equal to the shortest side of your image and centered on the canvas. Pixels inside the circle are kept; everything outside is made transparent. The output canvas keeps the original image dimensions — no cropping or scaling occurs — so a 1200×900 image produces a 1200×900 PNG with a 900 px diameter circle in the center and transparent corners.
           </p>
-          <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+          <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
             Can I set the corner radius in percent?
           </h3>
-          <p className="text-sm text-[#737373] leading-relaxed">
-            The slider works in pixels and the radius is capped at half the shortest side of each image. For an effect equivalent to CSS <code className="text-[11px] bg-[#F5F5F5] dark:bg-[#252525] px-1 rounded">border-radius: 50%</code> (a circle), use Circle mode instead of Rounded corners with a very large radius. This avoids the elliptical distortion that can occur when a large px radius is applied to a non-square image.
+          <p className="text-[15px] md:text-base text-grey leading-[1.65]">
+            The slider works in pixels and the radius is capped at half the shortest side of each image. For an effect equivalent to CSS <code className="text-[11px] bg-paper px-1">border-radius: 50%</code> (a circle), use Circle mode instead of Rounded corners with a very large radius. This avoids the elliptical distortion that can occur when a large px radius is applied to a non-square image.
           </p>
         </div>
       </section>
 
       {/* Internal links */}
-      <section className="py-8 px-4 sm:px-6 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <div className="max-w-2xl mx-auto">
-          <p className="text-xs text-[#737373] dark:text-[#A3A3A3] leading-relaxed">
+      <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+        <div className="max-w-[760px]">
+          <p className="text-xs text-grey leading-[1.65]">
             After rounding your image, you may want to{" "}
-            <Link href="/tools/croproatio" className="underline hover:text-[#525252] dark:hover:text-[#E5E5E5]">
+            <Link href="/tools/croproatio" className="underline hover:text-grey">
               crop it to an exact aspect ratio first
             </Link>
             ,{" "}
-            <Link href="/tools/add-border" className="underline hover:text-[#525252] dark:hover:text-[#E5E5E5]">
+            <Link href="/tools/add-border" className="underline hover:text-grey">
               add a colored border or frame
             </Link>
             , or{" "}
-            <Link href="/tools/remove-bg" className="underline hover:text-[#525252] dark:hover:text-[#E5E5E5]">
+            <Link href="/tools/remove-bg" className="underline hover:text-grey">
               remove the background entirely
             </Link>{" "}
             before placing it on a design.
@@ -257,7 +212,7 @@ export default function RoundImagePage() {
             "@type": "HowTo",
             name: "How to Round an Image Online for Free",
             description:
-              "Make any image circular or add rounded corners with a transparent PNG background using SammaPix. No upload required.",
+              "Make any image circular or add  corners with a transparent PNG background using SammaPix. No upload required.",
             totalTime: "PT1M",
             tool: {
               "@type": "SoftwareApplication",
@@ -302,7 +257,7 @@ export default function RoundImagePage() {
                 "@type": "SoftwareApplication",
                 name: "SammaPix Round Image",
                 description:
-                  "Make images circular or add rounded corners for free in your browser. Transparent PNG output, batch + ZIP. No upload, no signup required.",
+                  "Make images circular or add  corners for free in your browser. Transparent PNG output, batch + ZIP. No upload, no signup required.",
                 url: TOOL_URL,
                 applicationCategory: "PhotographyApplication",
                 operatingSystem: "Web Browser",
@@ -362,7 +317,7 @@ export default function RoundImagePage() {
                     name: "Why is the output always PNG?",
                     acceptedAnswer: {
                       "@type": "Answer",
-                      text: "PNG supports an alpha channel (transparency). JPG does not. The area outside the circle or rounded rectangle must be transparent so it does not appear as a white or black fill on any background.",
+                      text: "PNG supports an alpha channel (transparency). JPG does not. The area outside the circle or  rectangle must be transparent so it does not appear as a white or black fill on any background.",
                     },
                   },
                   {
@@ -370,7 +325,7 @@ export default function RoundImagePage() {
                     name: "What corner radius should I use for a profile picture?",
                     acceptedAnswer: {
                       "@type": "Answer",
-                      text: "For a standard circular profile picture, use Circle mode. For rounded avatars with a slight curve, try a radius of 24–48 px. The exact value depends on your image dimensions.",
+                      text: "For a standard circular profile picture, use Circle mode. For  avatars with a slight curve, try a radius of 24–48 px. The exact value depends on your image dimensions.",
                     },
                   },
                   {

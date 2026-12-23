@@ -17,7 +17,10 @@ import { APP_URL } from "@/lib/constants";
 // Client wrapper renders the editor + next-step suggestions, keeping this page
 // a Server Component (the editor + ssr:false suggestions live client-side).
 import BlurCensorClientWrap from "@/components/tools/BlurCensorClientWrap";
-import BlurCensorHeroDemo from "@/components/tools/BlurCensorHeroDemo";
+import ToolHero from "@/components/tool-ui/ToolHero";
+import { toolKind, stageText } from "@/lib/tool-kind";
+import dynamic from "next/dynamic";
+const ToolStage = dynamic(() => import("@/components/tool-ui/ToolStage"));
 
 // ── Metadata ──────────────────────────────────────────────────────────────────
 
@@ -141,77 +144,18 @@ export default function BlurCensorPage() {
       <MetaViewContent contentName="Blur & Censor" contentId="blur-censor" />
 
       {/* Hero */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-4 sm:pt-5 pb-6">
-        <Link
-          href="/tools"
-          className="inline-flex items-center gap-1.5 text-xs text-[#A3A3A3] dark:text-[#737373] hover:text-[#171717] dark:hover:text-[#E5E5E5] transition-colors mb-2"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.5} />
-          All tools
-        </Link>
-
-        <div className="grid grid-cols-1 lg:grid-cols-[1.05fr_1fr] gap-6 lg:gap-10 items-center">
-          {/* ── LEFT: Title + copy + trust badges ── */}
-          <div>
-            <div className="flex items-start gap-3 mb-2">
-              <div
-                className="flex-shrink-0 w-8 h-8 rounded-lg flex items-center justify-center mt-0.5"
-                style={{ backgroundColor: "#47556915", border: "1px solid #47556930" }}
-                aria-hidden="true"
-              >
-                <EyeOff
-                  className="h-4 w-4"
-                  style={{ color: "#475569" }}
-                  strokeWidth={1.5}
-                />
-              </div>
-              <h1 className="text-xl sm:text-[26px] font-semibold text-[#171717] dark:text-[#E5E5E5] tracking-tight leading-tight">
-                Blur &amp; Censor Image
-              </h1>
-            </div>
-
-            <p className="text-sm text-[#737373] dark:text-[#A3A3A3] leading-relaxed mb-3">
-              Hide{" "}
-              <strong className="text-[#171717] dark:text-[#E5E5E5]">
-                faces, license plates and sensitive data
-              </strong>{" "}
-              in any photo. Draw a box over a region, then{" "}
-              <strong className="text-[#171717] dark:text-[#E5E5E5]">
-                blur, pixelate or black it out
-              </strong>
-              . Everything runs in your browser, so your image never leaves your
-              device: no upload, no signup, no trace.
-            </p>
-
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#525252] dark:text-[#A3A3A3]">
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                Blur · pixelate · block
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                Faces · plates · text
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                Pixels truly destroyed
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                100% private · no upload
-              </span>
-            </div>
-          </div>
-
-          {/* ── RIGHT: Auto-cycling censor demo ── */}
-          <div className="max-w-[460px] w-full mx-auto lg:mx-0 lg:ml-auto">
-            <BlurCensorHeroDemo />
-          </div>
-        </div>
+      <section className="flex flex-col gap-3 bg-white px-4 pb-7 pt-5 text-ink md:gap-5 md:px-14 md:pb-16 md:pt-10">
+        <ToolHero
+          kind={toolKind("blur-censor")}
+          name="Blur & Censor"
+          title="Blur & Censor Image."
+          sub={"Hide faces, license plates and sensitive data in any photo. Draw a box over a region, then blur, pixelate or black it out . Everything runs in your browser, so your image never leaves your device: no upload, no signup, no trace."}
+          chips={["Blur · pixelate · block", "Faces · plates · text", "Pixels truly destroyed", "100% private · no upload"]}
+        />
+        <ToolStage kind={toolKind("blur-censor")} text={stageText("blur-censor")}>
+          <BlurCensorClientWrap />
+        </ToolStage>
       </section>
-
-      {/* Tool + next-step suggestions (client subtree) */}
-      <BlurCensorClientWrap />
 
       {/* How to use */}
       <HowToUse
@@ -238,24 +182,24 @@ export default function BlurCensorPage() {
       />
 
       {/* Features */}
-      <section className="py-12 px-4 sm:px-6 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <div className="max-w-3xl mx-auto">
-          <h2 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-6">
+      <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+        <div className="max-w-[760px]">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Why censor images with SammaPix?
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {features.map((f) => (
               <div
                 key={f.title}
-                className="p-5 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md bg-white dark:bg-[#1E1E1E]"
+                className="p-5 border border-hair bg-white"
               >
-                <div className="h-9 w-9 rounded-md border border-[#E5E5E5] dark:border-[#2A2A2A] bg-[#F5F5F5] dark:bg-[#252525] flex items-center justify-center mb-4">
+                <div className="h-9 w-9 border border-hair bg-paper flex items-center justify-center mb-4">
                   {f.icon}
                 </div>
-                <h3 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-1.5">
+                <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
                   {f.title}
                 </h3>
-                <p className="text-sm text-[#737373] leading-relaxed">{f.description}</p>
+                <p className="text-[15px] md:text-base text-grey leading-[1.65]">{f.description}</p>
               </div>
             ))}
           </div>
@@ -263,44 +207,44 @@ export default function BlurCensorPage() {
       </section>
 
       {/* Censor styles explainer */}
-      <section className="py-12 px-4 sm:px-6 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <div className="max-w-3xl mx-auto">
-          <h2 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-4">
+      <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+        <div className="max-w-[760px]">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Blur vs pixelate vs block
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div className="px-4 py-4 rounded-md border border-[#E5E5E5] dark:border-[#2A2A2A] bg-[#FAFAFA] dark:bg-[#1A1A1A]">
+            <div className="px-4 py-4 border border-hair bg-paper">
               <div className="flex items-center gap-2 mb-2">
                 <Droplets className="h-4 w-4 text-[#475569]" strokeWidth={1.5} />
-                <span className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5]">
+                <span className="text-sm font-medium text-ink">
                   Blur
                 </span>
               </div>
-              <p className="text-xs text-[#737373] leading-relaxed">
+              <p className="text-xs text-grey leading-[1.65]">
                 A soft, natural-looking smear. Ideal for faces in candid photos
                 where you want to hide identity without an obvious black box.
               </p>
             </div>
-            <div className="px-4 py-4 rounded-md border border-[#E5E5E5] dark:border-[#2A2A2A] bg-[#FAFAFA] dark:bg-[#1A1A1A]">
+            <div className="px-4 py-4 border border-hair bg-paper">
               <div className="flex items-center gap-2 mb-2">
                 <Grid2x2 className="h-4 w-4 text-[#475569]" strokeWidth={1.5} />
-                <span className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5]">
+                <span className="text-sm font-medium text-ink">
                   Pixelate
                 </span>
               </div>
-              <p className="text-xs text-[#737373] leading-relaxed">
+              <p className="text-xs text-grey leading-[1.65]">
                 A mosaic of large squares, the classic TV-style censor. Reads
                 clearly as redaction and works well for faces and plates alike.
               </p>
             </div>
-            <div className="px-4 py-4 rounded-md border border-[#E5E5E5] dark:border-[#2A2A2A] bg-[#FAFAFA] dark:bg-[#1A1A1A]">
+            <div className="px-4 py-4 border border-hair bg-paper">
               <div className="flex items-center gap-2 mb-2">
                 <Square className="h-4 w-4 text-[#475569]" strokeWidth={1.5} />
-                <span className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5]">
+                <span className="text-sm font-medium text-ink">
                   Block
                 </span>
               </div>
-              <p className="text-xs text-[#737373] leading-relaxed">
+              <p className="text-xs text-grey leading-[1.65]">
                 A solid black or white rectangle. The strongest option, best for
                 text, IBANs, addresses and document numbers you must fully hide.
               </p>
@@ -310,12 +254,12 @@ export default function BlurCensorPage() {
       </section>
 
       {/* Long-form SEO content */}
-      <section className="py-12 px-4 sm:px-6 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <div className="max-w-2xl mx-auto">
-          <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mb-4">
+      <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+        <div className="max-w-[760px]">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             How to blur a face or license plate in a photo
           </h2>
-          <p className="text-sm text-[#737373] leading-relaxed mb-4">
+          <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-4">
             Whether you are posting a street photo, a car listing, a screenshot or
             a document, there is almost always something you should hide before it
             goes public: a stranger&apos;s face, a number plate, a home address, a
@@ -323,7 +267,7 @@ export default function BlurCensorPage() {
             over each of those regions and censor them with a blur, a pixelation or
             a solid block, then download the result in seconds.
           </p>
-          <p className="text-sm text-[#737373] leading-relaxed mb-4">
+          <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-4">
             The key difference from many online blur tools is that nothing is
             uploaded. People censoring sensitive images, by definition, do not want
             to hand those images to a server. SammaPix runs everything in your
@@ -331,10 +275,10 @@ export default function BlurCensorPage() {
             locally, and saved locally. No account, no upload, no copy left behind.
           </p>
 
-          <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3 mt-6">
+          <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
             Why a real, destructive censor matters
           </h3>
-          <p className="text-sm text-[#737373] leading-relaxed mb-4">
+          <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-4">
             A surprising number of redaction methods are reversible. Drawing a
             semi-transparent shape, lowering opacity, or laying a mask in a tool
             that keeps layers can all leave the original pixels intact underneath.
@@ -344,10 +288,10 @@ export default function BlurCensorPage() {
             censored area cannot be peeled back.
           </p>
 
-          <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+          <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
             Common uses
           </h3>
-          <ul className="text-sm text-[#737373] leading-relaxed space-y-2 list-none pl-0 mb-6">
+          <ul className="text-sm text-grey leading-relaxed space-y-2 list-none pl-0 mb-6">
             <li className="flex items-start gap-2">
               <span className="text-[#475569] mt-0.5"> · </span>
               Blur bystanders&apos; faces before posting street or event photos
@@ -370,10 +314,10 @@ export default function BlurCensorPage() {
             </li>
           </ul>
 
-          <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+          <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
             Censor first, then strip metadata
           </h3>
-          <p className="text-sm text-[#737373] leading-relaxed">
+          <p className="text-[15px] md:text-base text-grey leading-[1.65]">
             Censoring the visible content is half the job. Photos also carry EXIF
             metadata, which can include the GPS coordinates where a shot was taken
             and the device that took it. After you blur or block the sensitive
@@ -384,18 +328,18 @@ export default function BlurCensorPage() {
       </section>
 
       {/* FAQ */}
-      <section className="py-12 px-4 sm:px-6 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <div className="max-w-2xl mx-auto">
-          <h2 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-6">
+      <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+        <div className="max-w-[760px]">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Frequently asked questions
           </h2>
           <div className="space-y-5">
             {faqs.map(({ q, a }) => (
               <div key={q}>
-                <h3 className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5] mb-1.5">
+                <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
                   {q}
                 </h3>
-                <p className="text-sm text-[#737373] leading-relaxed">{a}</p>
+                <p className="text-[15px] md:text-base text-grey leading-[1.65]">{a}</p>
               </div>
             ))}
           </div>

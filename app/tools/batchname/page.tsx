@@ -3,11 +3,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, Pencil, CheckCircle2 } from "lucide-react";
 import BatchNameClient from "@/components/tools/BatchNameClient";
-import BatchnameHeroDemo from "@/components/tools/BatchnameHeroDemo";
 import HowToUse from "@/components/tools/HowToUse";
 import RelatedTools from "@/components/tools/RelatedTools";
 import { APP_URL } from "@/lib/constants";
 import MetaViewContent from "@/components/tracking/MetaViewContent";
+import ToolHero from "@/components/tool-ui/ToolHero";
+import { toolKind, stageText } from "@/lib/tool-kind";
+import dynamic from "next/dynamic";
+const ToolStage = dynamic(() => import("@/components/tool-ui/ToolStage"));
 
 const TOOL_URL = `${APP_URL}/tools/batchname`;
 
@@ -211,80 +214,33 @@ export default function BatchNamePage() {
       />
 
       {/* Hero — Split layout: text left, animated demo right */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-4 sm:pt-5 pb-6">
-        <Link
-          href="/tools"
-          className="inline-flex items-center gap-1.5 text-xs text-[#A3A3A3] dark:text-[#737373] hover:text-[#171717] dark:hover:text-[#E5E5E5] transition-colors mb-2"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.5} />
-          All tools
-        </Link>
-
-        <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_1fr] gap-4 lg:gap-8 items-center">
-          {/* ── LEFT ── */}
-          <div>
-            <div className="flex items-start gap-3 mb-2">
-              <div
-                className="flex-shrink-0 w-8 h-8 rounded-lg flex items-center justify-center mt-0.5"
-                style={{ backgroundColor: "#8B5CF615", border: "1px solid #8B5CF630" }}
-                aria-hidden="true"
-              >
-                <Pencil className="h-4 w-4" style={{ color: "#8B5CF6" }} strokeWidth={1.5} />
-              </div>
-              <h1 className="text-xl sm:text-[26px] font-semibold text-[#171717] dark:text-[#E5E5E5] tracking-tight leading-tight">
-                Batch Rename Files. Patterns, Free
-              </h1>
-            </div>
-
-            <p className="text-sm text-[#737373] dark:text-[#A3A3A3] leading-relaxed mb-3">
-              Bulk rename hundreds of files in seconds with{" "}
-              <strong className="text-[#171717] dark:text-[#E5E5E5]">13 pattern tokens</strong>{" "}
-              — EXIF date taken, location, sequential counter, find & replace with regex, case conversion. Runs entirely in your browser.
-            </p>
-
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#525252] dark:text-[#A3A3A3]">
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                13 tokens
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                EXIF dates
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                Regex find & replace
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                Unlimited files
-              </span>
-            </div>
-          </div>
-
-          {/* ── RIGHT ── */}
-          <div className="max-w-[380px] w-full mx-auto lg:mx-0 lg:ml-auto">
-            <BatchnameHeroDemo />
-          </div>
-        </div>
+      <section className="flex flex-col gap-3 bg-white px-4 pb-7 pt-5 text-ink md:gap-5 md:px-14 md:pb-16 md:pt-10">
+        <ToolHero
+          kind={toolKind("batchname")}
+          name="Batch Rename"
+          title="Batch Rename Files."
+          sub={"Bulk rename hundreds of files in seconds with 13 pattern tokens — EXIF date taken, location, sequential counter, find & replace with regex, case conversion. Runs entirely in your browser."}
+          chips={["13 tokens", "EXIF dates", "Regex find & replace", "Unlimited files"]}
+        />
+        <ToolStage kind={toolKind("batchname")} text={stageText("batchname")}>
+          <BatchNameClient />
+        </ToolStage>
       </section>
-
-      <BatchNameClient />
 
       <HowToUse toolName="Batch Rename" steps={howToSteps} proTip={proTip} />
 
       {/* Why use this tool */}
-      <section className="py-12 px-4 sm:px-6 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <div className="max-w-3xl mx-auto">
-          <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mb-4">
+      <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+        <div className="max-w-[760px]">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             When to use Batch Rename
           </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm text-[#737373] dark:text-[#A3A3A3] leading-relaxed">
-            <div className="p-4 rounded-md border border-[#E5E5E5] dark:border-[#2A2A2A] bg-white dark:bg-[#1E1E1E]">
-              <h3 className="font-semibold text-[#171717] dark:text-[#E5E5E5] mb-2">Photographers</h3>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm text-grey leading-relaxed">
+            <div className="p-4 border border-hair bg-white">
+              <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">Photographers</h3>
               <p>
                 Use{" "}
-                <code className="text-[11px] font-mono bg-[#F5F5F5] dark:bg-[#252525] px-1 rounded">
+                <code className="text-[11px] font-mono bg-paper px-1">
                   {`{exif:date}-shoot-{n:3}`}
                 </code>{" "}
                 to rename a chronological set of photos like{" "}
@@ -292,18 +248,18 @@ export default function BatchNamePage() {
                 taken so the counter matches the actual sequence.
               </p>
             </div>
-            <div className="p-4 rounded-md border border-[#E5E5E5] dark:border-[#2A2A2A] bg-white dark:bg-[#1E1E1E]">
-              <h3 className="font-semibold text-[#171717] dark:text-[#E5E5E5] mb-2">E-commerce</h3>
+            <div className="p-4 border border-hair bg-white">
+              <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">E-commerce</h3>
               <p>
                 Rename product photos with consistent SKU-based names. Pattern{" "}
-                <code className="text-[11px] font-mono bg-[#F5F5F5] dark:bg-[#252525] px-1 rounded">
+                <code className="text-[11px] font-mono bg-paper px-1">
                   {`product-{name}-{n:3}`}
                 </code>{" "}
                 keeps the original name + adds a counter for variants.
               </p>
             </div>
-            <div className="p-4 rounded-md border border-[#E5E5E5] dark:border-[#2A2A2A] bg-white dark:bg-[#1E1E1E]">
-              <h3 className="font-semibold text-[#171717] dark:text-[#E5E5E5] mb-2">Bloggers / SEO</h3>
+            <div className="p-4 border border-hair bg-white">
+              <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">Bloggers / SEO</h3>
               <p>
                 Rename downloaded images to lowercase kebab-case before publishing. Use Case Convert
                 mode → kebab-case to turn{" "}
@@ -311,8 +267,8 @@ export default function BatchNamePage() {
                 <code className="text-[11px] font-mono">my-photo-1.jpg</code>.
               </p>
             </div>
-            <div className="p-4 rounded-md border border-[#E5E5E5] dark:border-[#2A2A2A] bg-white dark:bg-[#1E1E1E]">
-              <h3 className="font-semibold text-[#171717] dark:text-[#E5E5E5] mb-2">Cleanup tasks</h3>
+            <div className="p-4 border border-hair bg-white">
+              <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">Cleanup tasks</h3>
               <p>
                 Strip a common prefix from hundreds of files in one shot. Use Find &amp; Replace mode:
                 find <code className="text-[11px] font-mono">IMG_</code>, replace with{" "}
@@ -320,9 +276,9 @@ export default function BatchNamePage() {
               </p>
             </div>
           </div>
-          <p className="text-sm text-[#737373] dark:text-[#A3A3A3] mt-6 text-center">
+          <p className="text-[15px] md:text-base text-grey mt-6 text-center">
             Want the full walkthrough, including renaming photos by EXIF date? Read{" "}
-            <Link href="/blog/how-to-batch-rename-photos-and-files-online" className="text-[#6366F1] hover:underline">
+            <Link href="/blog/how-to-batch-rename-photos-and-files-online" className="text-ink hover:underline">
               How to Batch Rename Photos &amp; Files
             </Link>
             .
@@ -333,18 +289,18 @@ export default function BatchNamePage() {
       <RelatedTools toolId="batchname" />
 
       {/* FAQ */}
-      <section className="py-10 px-4 sm:px-6 border-t border-[#E5E5E5] dark:border-[#2A2A2A] bg-white dark:bg-[#191919]">
-        <div className="max-w-3xl mx-auto">
-          <h2 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-5">
+      <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+        <div className="max-w-[760px]">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Frequently Asked Questions
           </h2>
-          <dl className="divide-y divide-[#E5E5E5] dark:divide-[#2A2A2A]">
+          <dl className="divide-y divide-[#E5E5E5]">
             {faqItems.map((item) => (
               <div key={item.q} className="py-4">
-                <dt className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5] mb-1.5">
+                <dt className="text-sm font-medium text-ink mb-1.5">
                   {item.q}
                 </dt>
-                <dd className="text-sm text-[#737373] dark:text-[#A3A3A3] leading-relaxed">
+                <dd className="text-sm text-grey leading-relaxed">
                   {item.a}
                 </dd>
               </div>

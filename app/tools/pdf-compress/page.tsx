@@ -3,11 +3,14 @@ import type { Metadata } from "next";
 import { ArrowLeft, FileText, Shield, Minimize2, CheckCircle2 } from "lucide-react";
 import Link from "next/link";
 import PdfCompressClient from "@/components/tools/PdfCompressClient";
-import PdfCompressHeroDemo from "@/components/tools/PdfCompressHeroDemo";
 import HowToUse from "@/components/tools/HowToUse";
 import RelatedTools from "@/components/tools/RelatedTools";
 import { APP_URL } from "@/lib/constants";
 import MetaViewContent from "@/components/tracking/MetaViewContent";
+import ToolHero from "@/components/tool-ui/ToolHero";
+import { toolKind, stageText } from "@/lib/tool-kind";
+import dynamic from "next/dynamic";
+const ToolStage = dynamic(() => import("@/components/tool-ui/ToolStage"));
 
 const TOOL_URL = `${APP_URL}/tools/pdf-compress`;
 
@@ -82,78 +85,18 @@ export default function PdfCompressPage() {
       <MetaViewContent contentName="PDF Compress" contentId="pdf-compress" />
 
       {/* Hero, split layout */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-4 sm:pt-5 pb-6">
-        <Link
-          href="/tools"
-          className="inline-flex items-center gap-1.5 text-xs text-[#A3A3A3] dark:text-[#737373] hover:text-[#171717] dark:hover:text-[#E5E5E5] transition-colors mb-2"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.5} />
-          All tools
-        </Link>
-
-        <div className="grid grid-cols-1 lg:grid-cols-[1.05fr_1fr] gap-6 lg:gap-10 items-center">
-          {/* Left: copy */}
-          <div>
-            <div className="flex items-start gap-3 mb-2">
-              <div
-                className="flex-shrink-0 w-8 h-8 rounded-lg flex items-center justify-center mt-0.5"
-                style={{ backgroundColor: "#EF444415", border: "1px solid #EF444430" }}
-                aria-hidden="true"
-              >
-                <Minimize2 className="h-4 w-4" style={{ color: "#EF4444" }} strokeWidth={1.5} />
-              </div>
-              <h1 className="text-xl sm:text-[26px] font-semibold text-[#171717] dark:text-[#E5E5E5] tracking-tight leading-tight">
-                Compress PDF. Reduce File Size Free
-              </h1>
-            </div>
-
-            <p className="text-sm text-[#737373] dark:text-[#A3A3A3] leading-relaxed mb-3">
-              Shrink a PDF by re-encoding each page as a JPEG image at your chosen quality level.{" "}
-              <strong className="text-[#171717] dark:text-[#E5E5E5]">No upload required</strong>
-              {" "}— everything runs locally in your browser. See the before/after file size instantly.
-            </p>
-
-            <div className="mb-3 px-3 py-2.5 rounded-md border border-[#FDE68A] bg-[#FFFBEB] dark:bg-[#1C1700] dark:border-[#854D0E]">
-              <p className="text-xs text-[#92400E] dark:text-[#FCD34D] leading-relaxed">
-                <strong>Honest note:</strong> compression works by rasterizing pages to JPEG images.
-                Text becomes image-based (no longer selectable or searchable). Best for scans and
-                image-heavy PDFs. For text-only PDFs, try{" "}
-                <Link href="/tools/pdf-split" className="underline hover:text-[#78350F]">
-                  PDF Split
-                </Link>{" "}
-                to extract only the pages you need.
-              </p>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#525252] dark:text-[#A3A3A3]">
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                Low / Medium / High quality
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                Before/after size display
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                Up to 100 MB
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                100% private
-              </span>
-            </div>
-          </div>
-
-          {/* Right: hero demo */}
-          <div className="max-w-[460px] w-full mx-auto lg:mx-0 lg:ml-auto">
-            <PdfCompressHeroDemo />
-          </div>
-        </div>
+      <section className="flex flex-col gap-3 bg-white px-4 pb-7 pt-5 text-ink md:gap-5 md:px-14 md:pb-16 md:pt-10">
+        <ToolHero
+          kind={toolKind("pdf-compress")}
+          name="PDF Compress"
+          title="Compress PDF."
+          sub={"Shrink a PDF by re-encoding each page as a JPEG image at your chosen quality level. No upload required — everything runs locally in your browser. See the before/after file size instantly."}
+          chips={["Low / Medium / High quality", "Before/after size display", "Up to 100 MB", "100% private"]}
+        />
+        <ToolStage kind={toolKind("pdf-compress")} text={stageText("pdf-compress")}>
+          <PdfCompressClient />
+        </ToolStage>
       </section>
-
-      {/* Tool */}
-      <PdfCompressClient />
 
       {/* How to use */}
       <HowToUse
@@ -180,24 +123,24 @@ export default function PdfCompressPage() {
       />
 
       {/* Features */}
-      <section className="py-12 px-4 sm:px-6 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <div className="max-w-3xl mx-auto">
-          <h2 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-6">
+      <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+        <div className="max-w-[760px]">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Why compress PDFs in your browser?
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {features.map((f) => (
               <div
                 key={f.title}
-                className="p-5 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md bg-white dark:bg-[#1E1E1E]"
+                className="p-5 border border-hair bg-white"
               >
-                <div className="h-9 w-9 rounded-md border border-[#E5E5E5] dark:border-[#2A2A2A] bg-[#F5F5F5] dark:bg-[#252525] flex items-center justify-center mb-4">
+                <div className="h-9 w-9 border border-hair bg-paper flex items-center justify-center mb-4">
                   {f.icon}
                 </div>
-                <h3 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-1.5">
+                <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
                   {f.title}
                 </h3>
-                <p className="text-sm text-[#737373] leading-relaxed">{f.description}</p>
+                <p className="text-[15px] md:text-base text-grey leading-[1.65]">{f.description}</p>
               </div>
             ))}
           </div>
@@ -205,42 +148,42 @@ export default function PdfCompressPage() {
       </section>
 
       {/* SEO content */}
-      <section className="py-12 px-4 sm:px-6 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <div className="max-w-2xl mx-auto">
-          <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mb-4">
+      <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+        <div className="max-w-[760px]">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             When should you compress a PDF?
           </h2>
-          <p className="text-sm text-[#737373] leading-relaxed mb-4">
+          <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-4">
             PDF file size becomes a problem when emailing attachments (most providers cap at 10-25 MB),
             uploading to web forms, or sharing through messaging apps. PDFs that contain many
             high-resolution photos or scanned documents are the biggest candidates: compressing at
             Medium quality often reduces them by 50-80% without a visible difference on screen.
           </p>
-          <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+          <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
             Why not use a server-based PDF compressor?
           </h3>
-          <p className="text-sm text-[#737373] leading-relaxed mb-4">
+          <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-4">
             Most online PDF compressors upload your file to a remote server, which is a serious
             privacy concern for contracts, medical records, tax documents, or legal filings.
             SammaPix compresses PDFs entirely in your browser tab using{" "}
-            <code className="text-xs bg-[#F5F5F5] dark:bg-[#252525] px-1 py-0.5 rounded">pdf.js</code>{" "}
+            <code className="text-xs bg-paper px-1 py-0.5">pdf.js</code>{" "}
             and{" "}
-            <code className="text-xs bg-[#F5F5F5] dark:bg-[#252525] px-1 py-0.5 rounded">pdf-lib</code>
+            <code className="text-xs bg-paper px-1 py-0.5">pdf-lib</code>
             . Nothing ever leaves your machine.
           </p>
-          <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+          <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
             Does compression keep text selectable?
           </h3>
-          <p className="text-sm text-[#737373] leading-relaxed">
+          <p className="text-[15px] md:text-base text-grey leading-[1.65]">
             No, and we are upfront about this. The compression approach used here renders each PDF
             page to a canvas via pdf.js, encodes it as a JPEG at the chosen quality, and rebuilds
             the PDF with pdf-lib. The result is a smaller file, but text is embedded as an image,
             not as selectable glyphs. This is identical to how most free PDF compressors work.
             For scans and image-heavy presentations this is perfectly fine. For text documents
             where you need to copy text, consider removing pages you do not need using{" "}
-            <Link href="/tools/pdf-split" className="underline hover:text-[#525252]">PDF Split</Link>{" "}
+            <Link href="/tools/pdf-split" className="underline hover:text-grey">PDF Split</Link>{" "}
             or merging only the pages you want with{" "}
-            <Link href="/tools/pdf-merge" className="underline hover:text-[#525252]">PDF Merge</Link>.
+            <Link href="/tools/pdf-merge" className="underline hover:text-grey">PDF Merge</Link>.
           </p>
         </div>
       </section>

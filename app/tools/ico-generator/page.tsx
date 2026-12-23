@@ -3,11 +3,14 @@ import type { Metadata } from "next";
 import { ArrowLeft, Star, Shield, Layers, CheckCircle2 } from "lucide-react";
 import Link from "next/link";
 import IcoGeneratorClient from "@/components/tools/IcoGeneratorClient";
-import IcoGeneratorHeroDemo from "@/components/tools/IcoGeneratorHeroDemo";
 import HowToUse from "@/components/tools/HowToUse";
 import RelatedTools from "@/components/tools/RelatedTools";
 import { APP_URL } from "@/lib/constants";
 import MetaViewContent from "@/components/tracking/MetaViewContent";
+import ToolHero from "@/components/tool-ui/ToolHero";
+import { toolKind, stageText } from "@/lib/tool-kind";
+import dynamic from "next/dynamic";
+const ToolStage = dynamic(() => import("@/components/tool-ui/ToolStage"));
 
 const TOOL_URL = `${APP_URL}/tools/ico-generator`;
 
@@ -79,65 +82,18 @@ export default function IcoGeneratorPage() {
       <MetaViewContent contentName="Favicon ICO Generator" contentId="ico-generator" />
 
       {/* Hero — Split layout */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-4 sm:pt-5 pb-6">
-        <Link
-          href="/tools"
-          className="inline-flex items-center gap-1.5 text-xs text-[#A3A3A3] dark:text-[#737373] hover:text-[#171717] dark:hover:text-[#E5E5E5] transition-colors mb-2"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.5} />
-          All tools
-        </Link>
-
-        <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_1fr] gap-4 lg:gap-8 items-center">
-          <div>
-            <div className="flex items-start gap-3 mb-2">
-              <div
-                className="flex-shrink-0 w-8 h-8 rounded-lg flex items-center justify-center mt-0.5"
-                style={{ backgroundColor: "#EAB30815", border: "1px solid #EAB30830" }}
-                aria-hidden="true"
-              >
-                <Star className="h-4 w-4" style={{ color: "#EAB308" }} strokeWidth={1.5} fill="#EAB308" />
-              </div>
-              <h1 className="text-xl sm:text-[26px] font-semibold text-[#171717] dark:text-[#E5E5E5] tracking-tight leading-tight">
-                Favicon Generator. 6 Sizes, Free
-              </h1>
-            </div>
-
-            <p className="text-sm text-[#737373] dark:text-[#A3A3A3] leading-relaxed mb-3">
-              Build a real multi-size <code className="text-[12px] bg-[#F5F5F5] dark:bg-[#1E1E1E] px-1 rounded">.ico</code>{" "}
-              file from any image —{" "}
-              <strong className="text-[#171717] dark:text-[#E5E5E5]">16, 32, 48, 64, 128, 256 px</strong>{" "}
-              embedded in one file. Works for browsers, Windows shortcuts, macOS dock. PNG, SVG, JPG, WebP and GIF source. No upload.
-            </p>
-
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#525252] dark:text-[#A3A3A3]">
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                6 sizes embedded
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                PNG · SVG · JPG · WebP · GIF
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                Browser-only
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                No signup
-              </span>
-            </div>
-          </div>
-
-          <div className="max-w-[380px] w-full mx-auto lg:mx-0 lg:ml-auto">
-            <IcoGeneratorHeroDemo />
-          </div>
-        </div>
+      <section className="flex flex-col gap-3 bg-white px-4 pb-7 pt-5 text-ink md:gap-5 md:px-14 md:pb-16 md:pt-10">
+        <ToolHero
+          kind={toolKind("ico-generator")}
+          name="Favicon ICO Generator"
+          title="Favicon Generator."
+          sub={"Build a real multi-size .ico file from any image — 16, 32, 48, 64, 128, 256 px embedded in one file. Works for browsers, Windows shortcuts, macOS dock. PNG, SVG, JPG, WebP and GIF source. No upload."}
+          chips={["6 sizes embedded", "PNG · SVG · JPG · WebP · GIF", "Browser-only", "No signup"]}
+        />
+        <ToolStage kind={toolKind("ico-generator")} text={stageText("ico-generator")}>
+          <IcoGeneratorClient />
+        </ToolStage>
       </section>
-
-      {/* Tool */}
-      <IcoGeneratorClient />
 
       {/* How to use */}
       <HowToUse
@@ -164,24 +120,24 @@ export default function IcoGeneratorPage() {
       />
 
       {/* Features */}
-      <section className="py-12 px-4 sm:px-6 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <div className="max-w-3xl mx-auto">
-          <h2 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-6">
+      <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+        <div className="max-w-[760px]">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Why you still need a favicon.ico
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {features.map((f) => (
               <div
                 key={f.title}
-                className="p-5 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md bg-white dark:bg-[#1E1E1E]"
+                className="p-5 border border-hair bg-white"
               >
-                <div className="h-9 w-9 rounded-md border border-[#E5E5E5] dark:border-[#2A2A2A] bg-[#F5F5F5] dark:bg-[#252525] flex items-center justify-center mb-4">
+                <div className="h-9 w-9 border border-hair bg-paper flex items-center justify-center mb-4">
                   {f.icon}
                 </div>
-                <h3 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-1.5">
+                <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
                   {f.title}
                 </h3>
-                <p className="text-sm text-[#737373] leading-relaxed">{f.description}</p>
+                <p className="text-[15px] md:text-base text-grey leading-[1.65]">{f.description}</p>
               </div>
             ))}
           </div>
@@ -189,17 +145,17 @@ export default function IcoGeneratorPage() {
       </section>
 
       {/* SEO content */}
-      <section className="py-12 px-4 sm:px-6 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <div className="max-w-2xl mx-auto">
-          <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mb-4">
+      <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+        <div className="max-w-[760px]">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Which favicon sizes should I include?
           </h2>
-          <p className="text-sm text-[#737373] leading-relaxed mb-4">
+          <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-4">
             A modern .ico file is just a container for multiple PNG variants of the same icon.
             Browsers and operating systems each pick the size that best matches where the icon is
             displayed, from a 16×16 slot in a browser tab to a 256×256 shortcut on Windows 11.
           </p>
-          <ul className="list-disc pl-5 text-sm text-[#737373] leading-relaxed mb-4 space-y-1">
+          <ul className="list-disc pl-5 text-sm text-grey leading-relaxed mb-4 space-y-1">
             <li>
               <strong>16×16</strong> — browser tab, bookmark bar (required)
             </li>
@@ -216,25 +172,25 @@ export default function IcoGeneratorPage() {
               <strong>256×256</strong> — Windows 10/11 large tiles
             </li>
           </ul>
-          <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+          <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
             favicon.ico vs SVG favicon
           </h3>
-          <p className="text-sm text-[#737373] leading-relaxed mb-4">
+          <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-4">
             Modern browsers also accept an SVG favicon, which is smaller and scales to any size
-            perfectly. Use both: a multi-size <code className="text-xs bg-[#F5F5F5] dark:bg-[#252525] px-1 py-0.5 rounded">.ico</code>{" "}
-            as a universal fallback plus a <code className="text-xs bg-[#F5F5F5] dark:bg-[#252525] px-1 py-0.5 rounded">.svg</code>{" "}
+            perfectly. Use both: a multi-size <code className="text-xs bg-paper px-1 py-0.5">.ico</code>{" "}
+            as a universal fallback plus a <code className="text-xs bg-paper px-1 py-0.5">.svg</code>{" "}
             for Chrome/Firefox/Edge. Legacy user agents that only read .ico will still get the right icon.
           </p>
-          <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+          <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
             How do I add the favicon to my site?
           </h3>
-          <pre className="text-[11px] leading-relaxed bg-[#F5F5F5] dark:bg-[#0F0F0F] text-[#171717] dark:text-[#E5E5E5] p-4 rounded overflow-x-auto mb-4">
+          <pre className="text-[11px] leading-relaxed bg-paper text-ink p-4 overflow-x-auto mb-4">
             <code>{`<link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">`}</code>
           </pre>
-          <p className="text-sm text-[#737373] leading-relaxed">
-            Drop <code className="text-xs bg-[#F5F5F5] dark:bg-[#252525] px-1 py-0.5 rounded">favicon.ico</code> in
+          <p className="text-[15px] md:text-base text-grey leading-[1.65]">
+            Drop <code className="text-xs bg-paper px-1 py-0.5">favicon.ico</code> in
             your site root and add the tags to the document <code>&lt;head&gt;</code>. Clear the browser cache to
             see it update.
           </p>

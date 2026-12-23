@@ -3,6 +3,10 @@ import { APP_URL } from "@/lib/constants";
 import IsoExtractorClient from "@/components/tools/IsoExtractorClient";
 import RelatedTools from "@/components/tools/RelatedTools";
 import Link from "next/link";
+import ToolHero from "@/components/tool-ui/ToolHero";
+import { toolKind, stageText } from "@/lib/tool-kind";
+import dynamic from "next/dynamic";
+const ToolStage = dynamic(() => import("@/components/tool-ui/ToolStage"));
 
 // ─── SEO Metadata ─────────────────────────────────────────────────────────────
 
@@ -194,44 +198,25 @@ export default function IsoExtractorPage() {
 
       <main className="min-h-screen bg-white dark:bg-[#0A0A0A]">
         {/* ── Hero ── */}
-        <section className="max-w-3xl mx-auto px-4 sm:px-6 pt-10 pb-4 text-center">
-          <h1 className="text-3xl sm:text-4xl font-bold text-[#171717] dark:text-[#E5E5E5] tracking-tight mb-3">
-            ISO Extractor
-          </h1>
-          <p className="text-base text-[#737373] dark:text-[#A3A3A3] max-w-xl mx-auto">
-            Browse and extract files from an ISO disc image in your browser —{" "}
-            <span className="text-[#171717] dark:text-[#E5E5E5] font-medium">
-              no upload, no need to mount or burn it.
-            </span>
-          </p>
-          <div className="mt-3 flex flex-wrap gap-2 justify-center">
-            {[
-              "No upload",
-              ".iso",
-              "ISO9660",
-              "Free",
-              "No mount needed",
-              "Folder structure preserved",
-            ].map((badge) => (
-              <span
-                key={badge}
-                className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#F5F5F5] dark:bg-[#252525] text-[#737373] dark:text-[#A3A3A3]"
-              >
-                {badge}
-              </span>
-            ))}
-          </div>
-        </section>
-
-        {/* ── Tool ── */}
-        <IsoExtractorClient />
+        <section className="flex flex-col gap-3 bg-white px-4 pb-7 pt-5 text-ink md:gap-5 md:px-14 md:pb-16 md:pt-10">
+        <ToolHero
+          kind={toolKind("iso-extractor")}
+          name="ISO Extractor"
+          title="ISO Extractor."
+          sub={"Browse and extract files from an ISO disc image in your browser — no upload, no need to mount or burn it."}
+          chips={["No upload", ".iso", "ISO9660", "Free", "No mount needed"]}
+        />
+        <ToolStage kind={toolKind("iso-extractor")} text={stageText("iso-extractor")}>
+          <IsoExtractorClient />
+        </ToolStage>
+      </section>
 
         {/* ── Educational copy ── */}
-        <section className="max-w-3xl mx-auto px-4 sm:px-6 py-8 border-t border-[#F5F5F5] dark:border-[#1A1A1A]">
-          <h2 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-2">
+        <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             How does it work?
           </h2>
-          <p className="text-sm text-[#737373] dark:text-[#A3A3A3] leading-relaxed">
+          <p className="text-[15px] md:text-base text-grey leading-[1.65]">
             This tool uses libarchive compiled to WebAssembly to read the ISO9660 filesystem
             directly in your browser. ISO9660 is the standard filesystem used on the vast majority
             of disc images — operating system installers (Windows, Linux, macOS), software CDs,
@@ -239,7 +224,7 @@ export default function IsoExtractorPage() {
             file into memory so you can download exactly what you need without mounting the image
             or running any software.
           </p>
-          <p className="text-sm text-[#737373] dark:text-[#A3A3A3] leading-relaxed mt-3">
+          <p className="text-[15px] md:text-base text-grey leading-[1.65] mt-3">
             Note: some disc images (particularly Blu-ray and certain DVDs) use the UDF filesystem
             instead of or in addition to ISO9660. UDF-only discs may not be readable with this
             tool. If your ISO does not open, it is likely UDF-only — you will need dedicated
@@ -248,32 +233,32 @@ export default function IsoExtractorPage() {
         </section>
 
         {/* ── Internal links ── */}
-        <section className="max-w-3xl mx-auto px-4 sm:px-6 py-8 border-t border-[#F5F5F5] dark:border-[#1A1A1A]">
-          <p className="text-xs text-[#A3A3A3] dark:text-[#525252] text-center mb-4">
+        <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+          <p className="text-xs text-grey text-center mb-4">
             Other archive tools you might need
           </p>
           <div className="flex flex-wrap gap-2 justify-center">
             <Link
               href="/tools/open-7z"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#737373] dark:text-[#A3A3A3] border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg hover:border-[#0EA5E9] hover:text-[#0EA5E9] transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-grey border border-hair hover:border-[#0EA5E9] hover:text-ink transition-colors"
             >
               Open 7z Online
             </Link>
             <Link
               href="/tools/unrar"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#737373] dark:text-[#A3A3A3] border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg hover:border-[#0EA5E9] hover:text-[#0EA5E9] transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-grey border border-hair hover:border-[#0EA5E9] hover:text-ink transition-colors"
             >
               Open RAR Online
             </Link>
             <Link
               href="/tools/7z-to-zip"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#737373] dark:text-[#A3A3A3] border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg hover:border-[#0EA5E9] hover:text-[#0EA5E9] transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-grey border border-hair hover:border-[#0EA5E9] hover:text-ink transition-colors"
             >
               7Z to ZIP
             </Link>
             <Link
               href="/tools/zip-creator"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#737373] dark:text-[#A3A3A3] border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg hover:border-[#0EA5E9] hover:text-[#0EA5E9] transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-grey border border-hair hover:border-[#0EA5E9] hover:text-ink transition-colors"
             >
               Create ZIP
             </Link>
@@ -283,13 +268,13 @@ export default function IsoExtractorPage() {
         {/* ============================================================ */}
         {/*  Quick answer — AI citation hook                             */}
         {/* ============================================================ */}
-        <section className="py-10 px-4 sm:px-6 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-          <div className="max-w-2xl mx-auto">
-            <h3 id="quick-answer" className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+        <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+          <div className="max-w-[760px]">
+            <h3 id="quick-answer" className="text-sm font-semibold text-ink mb-3">
               Quick answer
             </h3>
-            <div data-tts-skip className="bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] rounded-md p-5">
-              <p className="text-sm text-[#525252] dark:text-[#E5E5E5] leading-relaxed">
+            <div data-tts-skip className="bg-gray-50 border border-gray-200 p-5">
+              <p className="text-[15px] md:text-base text-grey leading-[1.65]">
                 SammaPix ISO Extractor lets you extract files from an ISO disc image online for free without mounting it, burning a disc, or installing any software. Drop your .iso and the tool reads the ISO9660 filesystem in your browser using libarchive compiled to WebAssembly — your file never leaves your device. You can browse the full file and folder tree and download individual files for free; exporting everything as a ZIP requires a Day Pass or Pro plan.
               </p>
             </div>
@@ -297,7 +282,7 @@ export default function IsoExtractorPage() {
         </section>
 
         {/* ── Related tools ── */}
-        <section className="max-w-3xl mx-auto px-4 sm:px-6 pb-16">
+        <section className="max-w-[760px] px-[18px] md:px-14 pb-16">
           <RelatedTools toolId="iso-extractor" />
         </section>
       </main>

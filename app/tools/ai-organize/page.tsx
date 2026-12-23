@@ -3,11 +3,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, FolderOpen, Sparkles, CheckCircle2 } from "lucide-react";
 import AiOrganizeClient from "@/components/tools/AiOrganizeClient";
-import AiOrganizeHeroDemo from "@/components/tools/AiOrganizeHeroDemo";
 import HowToUse from "@/components/tools/HowToUse";
 import RelatedTools from "@/components/tools/RelatedTools";
 import { APP_URL } from "@/lib/constants";
 import MetaViewContent from "@/components/tracking/MetaViewContent";
+import ToolHero from "@/components/tool-ui/ToolHero";
+import { toolKind, stageText } from "@/lib/tool-kind";
+import dynamic from "next/dynamic";
+const ToolStage = dynamic(() => import("@/components/tool-ui/ToolStage"));
 
 export const metadata: Metadata = {
   title:
@@ -223,84 +226,36 @@ export default function AiOrganizePage() {
       />
 
       {/* Hero — Split layout */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-4 sm:pt-5 pb-6">
-        <Link
-          href="/tools"
-          className="inline-flex items-center gap-1.5 text-xs text-[#A3A3A3] dark:text-[#737373] hover:text-[#171717] dark:hover:text-[#E5E5E5] transition-colors mb-2"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.5} />
-          All tools
-        </Link>
-
-        <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_1fr] gap-4 lg:gap-8 items-center">
-          <div>
-            <div className="flex items-start gap-3 mb-2">
-              <div
-                className="flex-shrink-0 w-8 h-8 rounded-lg flex items-center justify-center mt-0.5"
-                style={{ backgroundColor: "#8B5CF615", border: "1px solid #8B5CF630" }}
-                aria-hidden="true"
-              >
-                <FolderOpen className="h-4 w-4" style={{ color: "#8B5CF6" }} strokeWidth={1.5} />
-              </div>
-              <div className="flex items-baseline gap-2 flex-wrap">
-                <h1 className="text-xl sm:text-[26px] font-semibold text-[#171717] dark:text-[#E5E5E5] tracking-tight leading-tight">
-                  AI Organize. Any File, Smart Folders
-                </h1>
-                <span className="inline-flex items-center text-[9px] font-bold px-1.5 py-0.5 rounded bg-violet-100 text-violet-700 dark:bg-violet-950/30 dark:text-violet-400 uppercase tracking-wide">
-                  AI
-                </span>
-              </div>
-            </div>
-
-            <p className="text-sm text-[#737373] dark:text-[#A3A3A3] leading-relaxed mb-3">
-              Drop <strong className="text-[#171717] dark:text-[#E5E5E5]">any files</strong> — photos, PDFs, documents, videos, audio. AI reads content and creates content-aware smart folders ("Tax 2026", "Travel · Italy", "Wedding · Smith"), finds duplicates, and auto-renames based on content.
-            </p>
-
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#525252] dark:text-[#A3A3A3]">
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                Content-aware folders
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                Duplicate detection
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                Auto-rename
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                Any file type
-              </span>
-            </div>
-          </div>
-
-          <div className="max-w-[380px] w-full mx-auto lg:mx-0 lg:ml-auto">
-            <AiOrganizeHeroDemo />
-          </div>
-        </div>
+      <section className="flex flex-col gap-3 bg-white px-4 pb-7 pt-5 text-ink md:gap-5 md:px-14 md:pb-16 md:pt-10">
+        <ToolHero
+          kind={toolKind("ai-organize")}
+          name="AI Organize"
+          title="AI Organize."
+          sub={"Drop any files — photos, PDFs, documents, videos, audio. AI reads content and creates content-aware smart folders (\"Tax 2026\", \"Travel · Italy\", \"Wedding · Smith\"), finds duplicates, and auto-renames based on content."}
+          chips={["Content-aware folders", "Duplicate detection", "Auto-rename", "Any file type"]}
+        />
+        <ToolStage kind={toolKind("ai-organize")} text={stageText("ai-organize")}>
+          <AiOrganizeClient />
+        </ToolStage>
       </section>
-
-      <AiOrganizeClient />
 
       <HowToUse toolName="AI Organize" steps={howToSteps} proTip={proTip} />
 
       <RelatedTools toolId="ai-organize" />
 
       {/* FAQ */}
-      <section className="py-10 px-4 sm:px-6 border-t border-[#E5E5E5] dark:border-[#2A2A2A] bg-white dark:bg-[#191919]">
-        <div className="max-w-3xl mx-auto">
-          <h2 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-5">
+      <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+        <div className="max-w-[760px]">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Frequently Asked Questions
           </h2>
-          <dl className="divide-y divide-[#E5E5E5] dark:divide-[#2A2A2A]">
+          <dl className="divide-y divide-[#E5E5E5]">
             {faqItems.map((item) => (
               <div key={item.q} className="py-4">
-                <dt className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5] mb-1">
+                <dt className="text-sm font-medium text-ink mb-1">
                   {item.q}
                 </dt>
-                <dd className="text-sm text-[#737373] dark:text-[#A3A3A3]">
+                <dd className="text-sm text-grey">
                   {item.a}
                 </dd>
               </div>

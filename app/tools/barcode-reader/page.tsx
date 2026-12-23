@@ -3,6 +3,10 @@ import { APP_URL } from "@/lib/constants";
 import BarcodeReaderClient from "@/components/tools/BarcodeReaderClient";
 import RelatedTools from "@/components/tools/RelatedTools";
 import Link from "next/link";
+import ToolHero from "@/components/tool-ui/ToolHero";
+import { toolKind, stageText } from "@/lib/tool-kind";
+import dynamic from "next/dynamic";
+const ToolStage = dynamic(() => import("@/components/tool-ui/ToolStage"));
 
 const TOOL_URL = `${APP_URL}/tools/barcode-reader`;
 
@@ -202,107 +206,48 @@ export default function BarcodeReaderPage() {
       />
 
       {/* ── Hero split ── */}
-      <div className="bg-white dark:bg-[#191919] border-b border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 pt-10 pb-8">
-          {/* Breadcrumb */}
-          <nav className="flex items-center gap-1.5 text-[11px] text-[#A3A3A3] mb-6" aria-label="Breadcrumb">
-            <Link href="/" className="hover:text-[#525252] transition-colors">Home</Link>
-            <span>/</span>
-            <Link href="/tools" className="hover:text-[#525252] transition-colors">Tools</Link>
-            <span>/</span>
-            <span className="text-[#525252] dark:text-[#737373]">Barcode Reader</span>
-          </nav>
-
-          {/* Title block */}
-          <div className="flex items-start gap-4 mb-6">
-            <div
-              className="w-14 h-14 rounded-xl flex items-center justify-center flex-shrink-0"
-              style={{ backgroundColor: "#6366F114" }}
-              aria-hidden="true"
-            >
-              {/* Inline animated icon for hero */}
-              <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <style>{`
-                  @keyframes br-scan{0%{transform:translateY(-9px);opacity:0}12%{opacity:1}88%{opacity:1}100%{transform:translateY(9px);opacity:0}}
-                  @keyframes br-bar{0%,100%{opacity:0.35}50%{opacity:1}}
-                  .br-scan{animation:br-scan 2s cubic-bezier(0.4,0,0.2,1) infinite}
-                  .br-b1{animation:br-bar 2s ease-in-out infinite}
-                  .br-b2{animation:br-bar 2s ease-in-out infinite;animation-delay:0.15s}
-                  .br-b3{animation:br-bar 2s ease-in-out infinite;animation-delay:0.3s}
-                  .br-b4{animation:br-bar 2s ease-in-out infinite;animation-delay:0.05s}
-                  .br-b5{animation:br-bar 2s ease-in-out infinite;animation-delay:0.25s}
-                `}</style>
-                {/* Barcode bars */}
-                <rect className="br-b1" x="5"  y="10" width="3"  height="28" rx="1" fill="#6366F1" fillOpacity="0.9"/>
-                <rect className="br-b2" x="10" y="10" width="5"  height="28" rx="1" fill="#6366F1" fillOpacity="0.7"/>
-                <rect className="br-b3" x="17" y="10" width="2"  height="28" rx="1" fill="#6366F1" fillOpacity="0.9"/>
-                <rect          x="21" y="10" width="4"  height="28" rx="1" fill="#6366F1" fillOpacity="0.5"/>
-                <rect className="br-b4" x="27" y="10" width="3"  height="28" rx="1" fill="#6366F1" fillOpacity="0.85"/>
-                <rect          x="32" y="10" width="2"  height="28" rx="1" fill="#6366F1" fillOpacity="0.5"/>
-                <rect className="br-b5" x="36" y="10" width="5"  height="28" rx="1" fill="#6366F1" fillOpacity="0.75"/>
-                <rect          x="43" y="10" width="2"  height="28" rx="1" fill="#6366F1" fillOpacity="0.9"/>
-                {/* Animated scanner line */}
-                <line className="br-scan" x1="3" y1="24" x2="45" y2="24" stroke="#6366F1" strokeWidth="1.5" strokeLinecap="round"/>
-              </svg>
-            </div>
-            <div>
-              <h1 className="text-2xl sm:text-3xl font-bold text-[#171717] dark:text-[#E5E5E5] leading-tight mb-1">
-                Free Barcode Reader
-              </h1>
-              <p className="text-sm text-[#737373] dark:text-[#A3A3A3] leading-relaxed">
-                Scan and decode EAN, UPC, CODE128 and other barcodes from an image, right in your browser — no upload, no app.
-              </p>
-            </div>
-          </div>
-
-          {/* Trust badges */}
-          <div className="flex flex-wrap gap-2">
-            {["100% Free", "No Upload", "No Signup", "EAN / UPC / CODE128", "QR Too", "Image or Camera"].map((b) => (
-              <span
-                key={b}
-                className="inline-flex items-center text-[10px] font-medium px-2 py-0.5 rounded border bg-gray-50 text-gray-500 border-gray-200 dark:bg-[#2A2A2A] dark:text-[#A3A3A3] dark:border-[#3A3A3A]"
-              >
-                {b}
-              </span>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      {/* ── Tool ── */}
-      <div className="bg-white dark:bg-[#191919] py-8">
-        <BarcodeReaderClient />
-      </div>
+      <section className="flex flex-col gap-3 bg-white px-4 pb-7 pt-5 text-ink md:gap-5 md:px-14 md:pb-16 md:pt-10">
+        <ToolHero
+          kind={toolKind("barcode-reader")}
+          name="Barcode Reader"
+          title="Free Barcode Reader."
+          sub={"Scan and decode EAN, UPC, CODE128 and other barcodes from an image, right in your browser — no upload, no app."}
+          chips={["100% Free", "No Upload", "No Signup", "EAN / UPC / CODE128", "QR Too"]}
+        />
+        <ToolStage kind={toolKind("barcode-reader")} text={stageText("barcode-reader")}>
+          <BarcodeReaderClient />
+        </ToolStage>
+      </section>
 
       {/* ── Related tools ── */}
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 pb-8">
+      <div className="max-w-[760px] px-[18px] md:px-14 pb-8">
         <RelatedTools toolId="barcode-reader" />
       </div>
 
       {/* ── SEO content ── */}
-      <div className="bg-[#FAFAFA] dark:bg-[#111] border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 py-12 space-y-10">
+      <div className="bg-white border-t border-hair">
+        <div className="max-w-[760px] px-[18px] md:px-14 py-12 space-y-10">
 
           {/* About */}
           <section>
-            <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+            <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
               Read barcodes without uploading anything
             </h2>
-            <p className="text-sm text-[#525252] dark:text-[#A3A3A3] leading-relaxed mb-3">
+            <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-3">
               This tool uses the open-source{" "}
-              <code className="text-xs font-mono bg-gray-100 dark:bg-[#2A2A2A] px-1 py-0.5 rounded">ZXing</code>{" "}
+              <code className="text-xs font-mono bg-gray-100 px-1 py-0.5">ZXing</code>{" "}
               ("Zebra Crossing") library — the same engine behind many Android barcode scanner apps — to locate and decode barcodes directly inside your browser. Your image is drawn onto an invisible HTML Canvas element, the pixel data is extracted with{" "}
-              <code className="text-xs font-mono bg-gray-100 dark:bg-[#2A2A2A] px-1 py-0.5 rounded">getImageData()</code>,
+              <code className="text-xs font-mono bg-gray-100 px-1 py-0.5">getImageData()</code>,
               and passed to the ZXing decoder entirely without any network request.
             </p>
-            <p className="text-sm text-[#525252] dark:text-[#A3A3A3] leading-relaxed">
+            <p className="text-[15px] md:text-base text-grey leading-[1.65]">
               You can also use the Camera tab to scan a physical barcode in real time. The camera feed is processed frame by frame in JavaScript — nothing is uploaded or recorded.
             </p>
           </section>
 
           {/* Supported formats */}
           <section>
-            <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+            <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
               Supported barcode formats
             </h2>
             <div className="grid sm:grid-cols-2 gap-3">
@@ -316,9 +261,9 @@ export default function BarcodeReaderPage() {
                 { format: "ITF", desc: "Interleaved Two of Five — used on shipping cartons (ITF-14)" },
                 { format: "QR Code", desc: "2D matrix code for URLs, Wi-Fi, text and contact data" },
               ].map(({ format, desc }) => (
-                <div key={format} className="px-4 py-3 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg bg-white dark:bg-[#1E1E1E] flex items-start gap-3">
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-[#6366F1]/10 text-[#6366F1] shrink-0 mt-0.5">{format}</span>
-                  <p className="text-xs text-[#737373] dark:text-[#A3A3A3] leading-relaxed">{desc}</p>
+                <div key={format} className="px-4 py-3 border border-hair bg-white flex items-start gap-3">
+                  <span className="text-[10px] font-bold px-2 py-0.5 bg-[#6366F1]/10 text-ink shrink-0 mt-0.5">{format}</span>
+                  <p className="text-xs text-grey leading-[1.65]">{desc}</p>
                 </div>
               ))}
             </div>
@@ -326,7 +271,7 @@ export default function BarcodeReaderPage() {
 
           {/* Use cases */}
           <section>
-            <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+            <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
               Common use cases
             </h2>
             <div className="grid sm:grid-cols-2 gap-4">
@@ -336,9 +281,9 @@ export default function BarcodeReaderPage() {
                 { title: "Verify a label barcode", desc: "After printing product labels, upload a photo of the printed barcode to verify it decodes to the correct value before shipping." },
                 { title: "Scan shipping labels", desc: "Extract the CODE128 tracking number from a shipping label photo without needing a physical scanner device." },
               ].map(({ title, desc }) => (
-                <div key={title} className="px-4 py-4 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg bg-white dark:bg-[#1E1E1E]">
-                  <p className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-1.5">{title}</p>
-                  <p className="text-xs text-[#737373] dark:text-[#A3A3A3] leading-relaxed">{desc}</p>
+                <div key={title} className="px-4 py-4 border border-hair bg-white">
+                  <p className="text-[15px] md:text-base font-semibold text-ink mb-1.5">{title}</p>
+                  <p className="text-xs text-grey leading-[1.65]">{desc}</p>
                 </div>
               ))}
             </div>
@@ -346,7 +291,7 @@ export default function BarcodeReaderPage() {
 
           {/* Related tools */}
           <section>
-            <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+            <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
               Related tools
             </h2>
             <div className="grid sm:grid-cols-3 gap-3">
@@ -358,10 +303,10 @@ export default function BarcodeReaderPage() {
                 <Link
                   key={t.href}
                   href={t.href}
-                  className="px-3 py-3 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg bg-white dark:bg-[#1E1E1E] hover:border-[#6366F1]/60 transition-colors"
+                  className="px-3 py-3 border border-hair bg-white hover:border-[#6366F1]/60 transition-colors"
                 >
-                  <p className="text-xs font-semibold text-[#171717] dark:text-[#E5E5E5] mb-0.5">{t.label}</p>
-                  <p className="text-[11px] text-[#737373]">{t.desc}</p>
+                  <p className="text-xs font-semibold text-ink mb-0.5">{t.label}</p>
+                  <p className="text-[11px] text-grey">{t.desc}</p>
                 </Link>
               ))}
             </div>
@@ -369,14 +314,14 @@ export default function BarcodeReaderPage() {
 
           {/* FAQ */}
           <section>
-            <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mb-4">
+            <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
               Frequently asked questions
             </h2>
             <div className="space-y-4">
               {faqSchema.mainEntity.map((q) => (
-                <div key={q.name} className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg px-4 py-4 bg-white dark:bg-[#1E1E1E]">
-                  <p className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-1.5">{q.name}</p>
-                  <p className="text-xs text-[#737373] dark:text-[#A3A3A3] leading-relaxed">{q.acceptedAnswer.text}</p>
+                <div key={q.name} className="border border-hair px-4 py-4 bg-white">
+                  <p className="text-[15px] md:text-base font-semibold text-ink mb-1.5">{q.name}</p>
+                  <p className="text-xs text-grey leading-[1.65]">{q.acceptedAnswer.text}</p>
                 </div>
               ))}
             </div>

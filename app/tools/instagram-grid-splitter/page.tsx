@@ -4,6 +4,9 @@ import { TOOLS } from "@/lib/tools-metadata";
 import RelatedTools from "@/components/tools/RelatedTools";
 import Link from "next/link";
 import dynamic from "next/dynamic";
+import ToolHero from "@/components/tool-ui/ToolHero";
+import { toolKind, stageText } from "@/lib/tool-kind";
+const ToolStage = dynamic(() => import("@/components/tool-ui/ToolStage"));
 
 const InstagramGridSplitterClient = dynamic(
   () => import("@/components/tools/InstagramGridSplitterClient")
@@ -222,70 +225,64 @@ export default function InstagramGridSplitterPage() {
 
       <main className="min-h-screen bg-white dark:bg-[#191919]">
         {/* Hero */}
-        <section className="px-4 sm:px-6 pt-10 pb-4 max-w-3xl mx-auto text-center">
-          <h1 className="text-2xl sm:text-3xl font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
-            Instagram Grid Splitter · Free
-          </h1>
-          <p className="text-sm sm:text-base text-[#737373] dark:text-[#A3A3A3] max-w-xl mx-auto mb-2">
-            Split any photo into a perfect Instagram puzzle grid. Choose 3&times;1, 3&times;2, 3&times;3
-            or a custom layout, then download numbered tiles as a ZIP ready to post.{" "}
-            <strong className="text-[#171717] dark:text-[#E5E5E5]">
-              Files never leave your device.
-            </strong>
-          </p>
-          <p className="text-xs text-[#A3A3A3] dark:text-[#525252]">
-            Supports JPG, PNG, WebP &middot; tiles numbered in correct Instagram posting order
-          </p>
-        </section>
-
-        {/* Tool */}
-        <InstagramGridSplitterClient />
+        <section className="flex flex-col gap-3 bg-white px-4 pb-7 pt-5 text-ink md:gap-5 md:px-14 md:pb-16 md:pt-10">
+        <ToolHero
+          kind={toolKind("instagram-grid-splitter")}
+          name="Instagram Grid Splitter"
+          title="Instagram Grid Splitter."
+          sub={"Split any photo into a perfect Instagram puzzle grid. Choose 3&times;1, 3&times;2, 3&times;3 or a custom layout, then download numbered tiles as a ZIP ready to post. Files never leave your device."}
+          chips={[]}
+        />
+        <ToolStage kind={toolKind("instagram-grid-splitter")} text={stageText("instagram-grid-splitter")}>
+          <InstagramGridSplitterClient />
+        </ToolStage>
+      </section>
 
         {/* SEO content */}
-        <section className="px-4 sm:px-6 py-10 max-w-3xl mx-auto">
-          <h2 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+        <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             How it works
           </h2>
-          <p className="text-sm text-[#737373] dark:text-[#A3A3A3] mb-4 leading-relaxed">
+          <p className="text-[15px] md:text-base text-grey mb-4 leading-[1.65]">
             This tool uses the{" "}
-            <strong className="text-[#525252] dark:text-[#A3A3A3]">Canvas API</strong> to slice
+            <strong className="text-grey">Canvas API</strong> to slice
             your image into equal tiles directly in your browser. There is no server involved,
             your photo is never uploaded, and there is no watermark. You get clean JPG tiles
             numbered in the exact order Instagram requires.
           </p>
-          <p className="text-sm text-[#737373] dark:text-[#A3A3A3] mb-6 leading-relaxed">
+          <p className="text-[15px] md:text-base text-grey mb-6 leading-[1.65]">
             After splitting, crop or resize your original image with{" "}
-            <Link href="/tools/croproatio" className="text-[#6366F1] hover:underline">
+            <Link href="/tools/croproatio" className="text-ink hover:underline">
               Crop to Ratio
             </Link>{" "}
             before splitting if you want a perfectly square or rectangular source. To compress
             the tiles before uploading, use{" "}
-            <Link href="/tools/compress" className="text-[#6366F1] hover:underline">
+            <Link href="/tools/compress" className="text-ink hover:underline">
               Image Compressor
             </Link>
             .
           </p>
 
-          <h2 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Instagram posting order explained
           </h2>
-          <p className="text-sm text-[#737373] dark:text-[#A3A3A3] mb-4 leading-relaxed">
+          <p className="text-[15px] md:text-base text-grey mb-4 leading-[1.65]">
             Instagram displays posts on a profile grid from left to right, starting at the top.
             But posts are shown in reverse chronological order, so the most recent post appears
             in the top-left slot. For a 3&times;3 puzzle to look correct, you must post the
             bottom-right tile first and the top-left tile last.
           </p>
-          <p className="text-sm text-[#737373] dark:text-[#A3A3A3] mb-6 leading-relaxed">
+          <p className="text-[15px] md:text-base text-grey mb-6 leading-[1.65]">
             The ZIP tiles are numbered so you never have to think about this: file{" "}
-            <strong className="text-[#525252] dark:text-[#A3A3A3]">01</strong> is the first post
+            <strong className="text-grey">01</strong> is the first post
             (bottom-right), and the highest-numbered file is the last post (top-left). Just post
             them in order.
           </p>
 
-          <h2 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Tips for a great Instagram puzzle feed
           </h2>
-          <ul className="text-sm text-[#737373] dark:text-[#A3A3A3] mb-6 leading-relaxed space-y-2 list-disc list-inside">
+          <ul className="text-sm text-grey mb-6 leading-relaxed space-y-2 list-disc list-inside">
             <li>
               Use a high-resolution image. Instagram compresses uploads, so start with at least
               1080px width per column (3240px+ for a 3-column grid).
@@ -305,19 +302,19 @@ export default function InstagramGridSplitterPage() {
           </ul>
 
           {/* FAQ */}
-          <h2 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mb-4">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Frequently asked questions
           </h2>
           <div className="space-y-4">
             {faqSchema.mainEntity.map((q) => (
               <div
                 key={q.name}
-                className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-xl p-4"
+                className="border border-hair p-4"
               >
-                <p className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5] mb-1">
+                <p className="text-[15px] md:text-base font-medium text-ink mb-1">
                   {q.name}
                 </p>
-                <p className="text-sm text-[#737373] dark:text-[#A3A3A3]">
+                <p className="text-[15px] md:text-base text-grey">
                   {q.acceptedAnswer.text}
                 </p>
               </div>

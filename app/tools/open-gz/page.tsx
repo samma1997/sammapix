@@ -4,6 +4,9 @@ import { TOOLS } from "@/lib/tools-metadata";
 import RelatedTools from "@/components/tools/RelatedTools";
 import Link from "next/link";
 import dynamic from "next/dynamic";
+import ToolHero from "@/components/tool-ui/ToolHero";
+import { toolKind, stageText } from "@/lib/tool-kind";
+const ToolStage = dynamic(() => import("@/components/tool-ui/ToolStage"));
 
 const OpenGzClient = dynamic(() => import("@/components/tools/OpenGzClient"));
 
@@ -179,61 +182,55 @@ export default function OpenGzPage() {
 
       <main className="min-h-screen bg-white dark:bg-[#191919]">
         {/* Hero */}
-        <section className="px-4 sm:px-6 pt-10 pb-4 max-w-3xl mx-auto text-center">
-          <h1 className="text-2xl sm:text-3xl font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
-            GZ File Opener. Open GZ Online, Free
-          </h1>
-          <p className="text-sm sm:text-base text-[#737373] dark:text-[#A3A3A3] max-w-xl mx-auto mb-2">
-            Extract and view .gz and .gzip files directly in your browser. Download individual files
-            or export as ZIP.{" "}
-            <strong className="text-[#171717] dark:text-[#E5E5E5]">
-              Files never leave your device.
-            </strong>
-          </p>
-          <p className="text-xs text-[#A3A3A3] dark:text-[#525252]">
-            Plain .gz and .tar.gz supported · Free up to 200 MB · No software install
-          </p>
-        </section>
-
-        {/* Tool */}
-        <OpenGzClient />
+        <section className="flex flex-col gap-3 bg-white px-4 pb-7 pt-5 text-ink md:gap-5 md:px-14 md:pb-16 md:pt-10">
+        <ToolHero
+          kind={toolKind("open-gz")}
+          name="GZ File Opener"
+          title="GZ File Opener."
+          sub={"Extract and view .gz and .gzip files directly in your browser. Download individual files or export as ZIP. Files never leave your device."}
+          chips={[]}
+        />
+        <ToolStage kind={toolKind("open-gz")} text={stageText("open-gz")}>
+          <OpenGzClient />
+        </ToolStage>
+      </section>
 
         {/* Description + internal links */}
-        <section className="px-4 sm:px-6 py-10 max-w-3xl mx-auto">
-          <h2 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+        <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             How it works
           </h2>
-          <p className="text-sm text-[#737373] dark:text-[#A3A3A3] mb-4 leading-relaxed">
+          <p className="text-[15px] md:text-base text-grey mb-4 leading-[1.65]">
             This tool uses{" "}
-            <strong className="text-[#525252] dark:text-[#A3A3A3]">libarchive compiled to WebAssembly</strong>{" "}
+            <strong className="text-grey">libarchive compiled to WebAssembly</strong>{" "}
             to decompress GZ archives entirely in your browser. The same engine handles plain .gz
             files (a single compressed file) and .tar.gz bundles (multiple files in a tarball).
             No server, no upload, no software to install.
           </p>
-          <p className="text-sm text-[#737373] dark:text-[#A3A3A3] mb-6 leading-relaxed">
+          <p className="text-[15px] md:text-base text-grey mb-6 leading-[1.65]">
             For .tar.gz and .tgz files, the dedicated{" "}
-            <Link href="/tools/tar-gz" className="text-[#6366F1] hover:underline">
+            <Link href="/tools/tar-gz" className="text-ink hover:underline">
               Open tar.gz Online
             </Link>{" "}
             tool is also available. For .xz archives (LZMA2), use{" "}
-            <Link href="/tools/open-xz" className="text-[#6366F1] hover:underline">
+            <Link href="/tools/open-xz" className="text-ink hover:underline">
               XZ File Opener
             </Link>
             . For .7z archives, see{" "}
-            <Link href="/tools/open-7z" className="text-[#6366F1] hover:underline">
+            <Link href="/tools/open-7z" className="text-ink hover:underline">
               Open 7z Online
             </Link>
             . Read the full guide at{" "}
-            <Link href="/blog/how-to-open-gz-files-online" className="text-[#6366F1] hover:underline">
+            <Link href="/blog/how-to-open-gz-files-online" className="text-ink hover:underline">
               How to Open GZ Files Online
             </Link>
             .
           </p>
 
-          <h2 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             GZ on Linux: common use cases
           </h2>
-          <p className="text-sm text-[#737373] dark:text-[#A3A3A3] mb-6 leading-relaxed">
+          <p className="text-[15px] md:text-base text-grey mb-6 leading-[1.65]">
             GZip compression is ubiquitous on Linux and Unix systems. You will encounter .gz files
             in many situations: compressed log files (e.g. /var/log/syslog.1.gz), database exports
             (mysqldump.sql.gz), software source tarballs (linux-6.9.tar.gz), and package manager
@@ -241,29 +238,29 @@ export default function OpenGzPage() {
             or running gunzip locally.
           </p>
 
-          <h2 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             GZ vs BZIP2 vs XZ: compression comparison
           </h2>
-          <p className="text-sm text-[#737373] dark:text-[#A3A3A3] mb-6 leading-relaxed">
+          <p className="text-[15px] md:text-base text-grey mb-6 leading-[1.65]">
             GZip is fast and widely supported, making it the default choice for web servers (HTTP
             gzip encoding) and Linux tools. BZIP2 (.bz2) compresses better but is slower. XZ (.xz,
             using LZMA2) achieves the best compression ratios, which is why Linux kernel tarballs
             and many package managers prefer it. This tool supports GZ; for XZ use the{" "}
-            <Link href="/tools/open-xz" className="text-[#6366F1] hover:underline">
+            <Link href="/tools/open-xz" className="text-ink hover:underline">
               XZ File Opener
             </Link>
             .
           </p>
 
           {/* FAQ */}
-          <h2 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mb-4">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Frequently asked questions
           </h2>
           <div className="space-y-4">
             {faqSchema.mainEntity.map((q) => (
-              <div key={q.name} className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-xl p-4">
-                <p className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5] mb-1">{q.name}</p>
-                <p className="text-sm text-[#737373] dark:text-[#A3A3A3]">{q.acceptedAnswer.text}</p>
+              <div key={q.name} className="border border-hair p-4">
+                <p className="text-[15px] md:text-base font-medium text-ink mb-1">{q.name}</p>
+                <p className="text-[15px] md:text-base text-grey">{q.acceptedAnswer.text}</p>
               </div>
             ))}
           </div>

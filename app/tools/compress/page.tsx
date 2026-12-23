@@ -13,10 +13,13 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import CompressClient from "@/components/tools/CompressClient";
-import CompressHeroDemo from "@/components/tools/CompressHeroDemo";
 import RelatedTools from "@/components/tools/RelatedTools";
 import { APP_URL, PRICE_PRO_MONTHLY, MAX_FILES_FREE, MAX_FILES_REGISTERED, MAX_FILES_PRO, MAX_FILE_SIZE_FREE, DAILY_IMAGES_FREE } from "@/lib/constants";
 import MetaViewContent from "@/components/tracking/MetaViewContent";
+import ToolHero from "@/components/tool-ui/ToolHero";
+import { toolKind, stageText } from "@/lib/tool-kind";
+import dynamic from "next/dynamic";
+const ToolStage = dynamic(() => import("@/components/tool-ui/ToolStage"));
 
 export const metadata: Metadata = {
   title: "Compress Images Online Free",
@@ -121,118 +124,58 @@ export default function CompressPage() {
       {/* ============================================================ */}
       {/*  HERO — Split layout: text left, animated demo right          */}
       {/* ============================================================ */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-6 sm:pt-8 pb-2">
-        {/* Back link */}
-        <Link
-          href="/tools"
-          className="inline-flex items-center gap-1.5 text-xs text-[#A3A3A3] dark:text-[#737373] hover:text-[#171717] dark:hover:text-[#E5E5E5] transition-colors mb-3"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.5} />
-          All tools
-        </Link>
-
-        <div className="grid grid-cols-1 lg:grid-cols-[1.05fr_1fr] gap-6 lg:gap-10 items-center">
-          {/* ── LEFT: Title + copy + trust badges ── */}
-          <div>
-            <div className="flex items-start gap-3 mb-3">
-              <div
-                className="flex-shrink-0 w-9 h-9 rounded-lg flex items-center justify-center mt-0.5"
-                style={{
-                  backgroundColor: "#6366F115",
-                  border: "1px solid #6366F130",
-                }}
-                aria-hidden="true"
-              >
-                <Minimize2
-                  className="h-[18px] w-[18px]"
-                  style={{ color: "#6366F1" }}
-                  strokeWidth={1.5}
-                />
-              </div>
-              <h1 className="text-2xl sm:text-3xl font-semibold text-[#171717] dark:text-[#E5E5E5] tracking-tight leading-tight">
-                Compress Images Online. Free, No Upload
-              </h1>
-            </div>
-
-            <p className="text-[15px] text-[#737373] dark:text-[#A3A3A3] leading-relaxed mb-4">
-              Reduce image file size up to 90% without visible quality loss.
-              Adjust quality from 60 to 95 to find your sweet spot. Supports
-              JPG, PNG, WebP, GIF, AVIF and HEIC, {MAX_FILES_FREE} files at a time free
-              ({MAX_FILES_PRO} with Pro). Everything runs in your browser. No upload,
-              no signup.
-            </p>
-
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-[#525252] dark:text-[#A3A3A3]">
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                Free forever
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                No sign-up
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                No upload
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                20+ formats
-              </span>
-            </div>
-          </div>
-
-          {/* ── RIGHT: Auto-cycling demo with quality levels and size badges ── */}
-          <div className="max-w-[460px] w-full mx-auto lg:mx-0 lg:ml-auto">
-            <CompressHeroDemo />
-          </div>
-        </div>
+      <section className="flex flex-col gap-3 bg-white px-4 pb-7 pt-5 text-ink md:gap-5 md:px-14 md:pb-16 md:pt-10">
+        <ToolHero
+          kind={toolKind("compress")}
+          name="Compress"
+          title="Compress Images Online."
+          sub={"Reduce image file size up to 90% without visible quality loss. Adjust quality from 60 to 95 to find your sweet spot. Supports JPG, PNG, WebP, GIF, AVIF and HEIC, {MAX_FILES_FREE} files at a time free ({MAX_FILES_PRO} with Pro). Everything runs in your browser. No upload, no signup."}
+          chips={["Free forever", "No sign-up", "No upload", "20+ formats"]}
+        />
+        <ToolStage kind={toolKind("compress")} text={stageText("compress")}>
+          <CompressClient />
+        </ToolStage>
       </section>
-
-      {/* ============================================================ */}
-      {/*  TOOL — CompressClient (untouched)                           */}
-      {/* ============================================================ */}
-      <CompressClient />
 
       {/* ============================================================ */}
       {/*  BEFORE / AFTER — Visual proof                               */}
       {/* ============================================================ */}
-      <section className="py-12 px-4 sm:px-6 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <div className="max-w-3xl mx-auto">
-          <h2 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-6 text-center">
+      <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+        <div className="max-w-[760px]">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             See the difference
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {/* Original */}
-            <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md bg-white dark:bg-[#1E1E1E] p-6 text-center">
-              <div className="w-16 h-16 mx-auto mb-4 rounded-lg bg-[#F5F5F5] dark:bg-[#252525] border border-[#E5E5E5] dark:border-[#2A2A2A] flex items-center justify-center">
+            <div className="border border-hair bg-white p-6 text-center">
+              <div className="w-16 h-16 mx-auto mb-4 bg-paper border border-hair flex items-center justify-center">
                 <ImageIcon
-                  className="h-7 w-7 text-[#A3A3A3]"
+                  className="h-7 w-7 text-grey"
                   strokeWidth={1.5}
                 />
               </div>
-              <p className="text-xs uppercase tracking-wide text-[#A3A3A3] mb-1">
+              <p className="text-xs uppercase tracking-wide text-grey mb-1">
                 Original
               </p>
-              <p className="text-2xl font-semibold text-[#171717] dark:text-[#E5E5E5]">
+              <p className="text-2xl font-semibold text-ink">
                 2.4 MB
               </p>
             </div>
             {/* Compressed */}
-            <div className="border border-[#6366F1]/30 rounded-md bg-[#6366F1]/[0.03] dark:bg-[#6366F1]/[0.06] p-6 text-center">
-              <div className="w-16 h-16 mx-auto mb-4 rounded-lg bg-[#6366F1]/10 border border-[#6366F1]/20 flex items-center justify-center">
+            <div className="border border-[#6366F1]/30 bg-[#6366F1]/[0.03] p-6 text-center">
+              <div className="w-16 h-16 mx-auto mb-4 bg-[#6366F1]/10 border border-[#6366F1]/20 flex items-center justify-center">
                 <Zap
-                  className="h-7 w-7 text-[#6366F1]"
+                  className="h-7 w-7 text-ink"
                   strokeWidth={1.5}
                 />
               </div>
-              <p className="text-xs uppercase tracking-wide text-[#6366F1] mb-1">
+              <p className="text-xs uppercase tracking-wide text-ink mb-1">
                 Compressed
               </p>
-              <p className="text-2xl font-semibold text-[#171717] dark:text-[#E5E5E5]">
+              <p className="text-2xl font-semibold text-ink">
                 340 KB
               </p>
-              <p className="text-sm text-[#16A34A] font-medium mt-1">
+              <p className="text-[15px] md:text-base text-[#16A34A] font-medium mt-1">
                 86% smaller
               </p>
             </div>
@@ -243,29 +186,29 @@ export default function CompressPage() {
       {/* ============================================================ */}
       {/*  SOCIAL PROOF                                                */}
       {/* ============================================================ */}
-      <section className="py-10 px-4 sm:px-6 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <div className="max-w-3xl mx-auto text-center">
-          <p className="text-xs uppercase tracking-wide text-[#A3A3A3] mb-5">
+      <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+        <div className="max-w-[760px] text-center">
+          <p className="text-xs uppercase tracking-wide text-grey mb-5">
             Trusted by creators worldwide
           </p>
           <div className="grid grid-cols-3 gap-4">
             <div>
-              <p className="text-2xl sm:text-3xl font-semibold text-[#171717] dark:text-[#E5E5E5]">
+              <p className="text-2xl sm:text-3xl font-semibold text-ink">
                 1M+
               </p>
-              <p className="text-xs text-[#737373] mt-1">Images compressed</p>
+              <p className="text-xs text-grey mt-1">Images compressed</p>
             </div>
             <div>
-              <p className="text-2xl sm:text-3xl font-semibold text-[#171717] dark:text-[#E5E5E5]">
+              <p className="text-2xl sm:text-3xl font-semibold text-ink">
                 100%
               </p>
-              <p className="text-xs text-[#737373] mt-1">Browser-based</p>
+              <p className="text-xs text-grey mt-1">Browser-based</p>
             </div>
             <div>
-              <p className="text-2xl sm:text-3xl font-semibold text-[#171717] dark:text-[#E5E5E5]">
+              <p className="text-2xl sm:text-3xl font-semibold text-ink">
                 Zero
               </p>
-              <p className="text-xs text-[#737373] mt-1">
+              <p className="text-xs text-grey mt-1">
                 Server uploads
               </p>
             </div>
@@ -276,56 +219,56 @@ export default function CompressPage() {
       {/* ============================================================ */}
       {/*  WHY SAMMAPIX — 3 value prop cards                          */}
       {/* ============================================================ */}
-      <section className="py-12 px-4 sm:px-6 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <div className="max-w-3xl mx-auto">
-          <h2 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-6">
+      <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+        <div className="max-w-[760px]">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Why SammaPix?
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {/* Card 1 */}
-            <div className="p-5 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md bg-white dark:bg-[#1E1E1E]">
-              <div className="h-9 w-9 rounded-md border border-[#E5E5E5] dark:border-[#2A2A2A] bg-[#F5F5F5] dark:bg-[#252525] flex items-center justify-center mb-4">
+            <div className="p-5 border border-hair bg-white">
+              <div className="h-9 w-9 border border-hair bg-paper flex items-center justify-center mb-4">
                 <Shield
-                  className="h-5 w-5 text-gray-700 dark:text-gray-300"
+                  className="h-5 w-5 text-gray-700"
                   strokeWidth={1.5}
                 />
               </div>
-              <h3 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-1.5">
+              <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
                 100% Private
               </h3>
-              <p className="text-sm text-[#737373] leading-relaxed">
+              <p className="text-[15px] md:text-base text-grey leading-[1.65]">
                 Your images never leave your browser. Everything is processed
                 locally with JavaScript. Zero server uploads.
               </p>
             </div>
             {/* Card 2 */}
-            <div className="p-5 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md bg-white dark:bg-[#1E1E1E]">
-              <div className="h-9 w-9 rounded-md border border-[#E5E5E5] dark:border-[#2A2A2A] bg-[#F5F5F5] dark:bg-[#252525] flex items-center justify-center mb-4">
+            <div className="p-5 border border-hair bg-white">
+              <div className="h-9 w-9 border border-hair bg-paper flex items-center justify-center mb-4">
                 <ImageIcon
-                  className="h-5 w-5 text-gray-700 dark:text-gray-300"
+                  className="h-5 w-5 text-gray-700"
                   strokeWidth={1.5}
                 />
               </div>
-              <h3 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-1.5">
+              <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
                 No Quality Loss
               </h3>
-              <p className="text-sm text-[#737373] leading-relaxed">
+              <p className="text-[15px] md:text-base text-grey leading-[1.65]">
                 Smart compression preserves visual quality. At 80% quality, most
                 images are visually identical to the original.
               </p>
             </div>
             {/* Card 3 */}
-            <div className="p-5 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md bg-white dark:bg-[#1E1E1E]">
-              <div className="h-9 w-9 rounded-md border border-[#E5E5E5] dark:border-[#2A2A2A] bg-[#F5F5F5] dark:bg-[#252525] flex items-center justify-center mb-4">
+            <div className="p-5 border border-hair bg-white">
+              <div className="h-9 w-9 border border-hair bg-paper flex items-center justify-center mb-4">
                 <Layers
-                  className="h-5 w-5 text-gray-700 dark:text-gray-300"
+                  className="h-5 w-5 text-gray-700"
                   strokeWidth={1.5}
                 />
               </div>
-              <h3 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-1.5">
+              <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
                 Batch Processing
               </h3>
-              <p className="text-sm text-[#737373] leading-relaxed">
+              <p className="text-[15px] md:text-base text-grey leading-[1.65]">
                 Compress up to {MAX_FILES_PRO} images at once with Pro. Free users can
                 process multiple files with single downloads.
               </p>
@@ -337,17 +280,17 @@ export default function CompressPage() {
       <RelatedTools toolId="compress" />
 
       {/* ── Compress to a specific file size — hub-and-spoke internal linking ── */}
-      <section className="px-4 sm:px-6 py-10 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <div className="max-w-3xl mx-auto">
-          <h2 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-1">
+      <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+        <div className="max-w-[760px]">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Compress to a specific file size
           </h2>
-          <p className="text-xs text-[#737373] mb-4">
+          <p className="text-xs text-grey mb-4">
             Need to hit an exact KB or MB limit? Pick your target — each page handles that precise size automatically.
           </p>
 
           {/* Popular sizes — highest GSC demand first */}
-          <p className="text-[11px] font-medium text-[#A3A3A3] uppercase tracking-wide mb-2">Most popular</p>
+          <p className="text-[11px] font-medium text-grey uppercase tracking-wide mb-2">Most popular</p>
           <div className="flex flex-wrap gap-2 mb-5">
             {[
               { slug: "2mb",   label: "Compress to 2MB"   },
@@ -362,7 +305,7 @@ export default function CompressPage() {
               <Link
                 key={slug}
                 href={`/compress-to/${slug}`}
-                className="inline-flex items-center px-3 py-1.5 text-sm border border-[#6366F1]/25 rounded-md text-[#6366F1] hover:bg-[#6366F1]/5 bg-white dark:bg-[#1E1E1E] transition-colors font-medium"
+                className="inline-flex items-center px-3 py-1.5 text-sm border border-[#6366F1]/25 text-ink hover:bg-[#6366F1]/5 bg-white transition-colors font-medium"
               >
                 {label}
               </Link>
@@ -370,7 +313,7 @@ export default function CompressPage() {
           </div>
 
           {/* All sizes — complete list */}
-          <p className="text-[11px] font-medium text-[#A3A3A3] uppercase tracking-wide mb-2">All sizes</p>
+          <p className="text-[11px] font-medium text-grey uppercase tracking-wide mb-2">All sizes</p>
           <div className="flex flex-wrap gap-2">
             {[
               { slug: "1kb",   label: "1 KB"  },
@@ -398,14 +341,14 @@ export default function CompressPage() {
               <Link
                 key={slug}
                 href={`/compress-to/${slug}`}
-                className="inline-flex items-center px-3 py-1.5 text-sm border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md text-[#525252] hover:border-[#A3A3A3] hover:text-[#171717] dark:text-[#A3A3A3] dark:hover:text-[#E5E5E5] bg-white dark:bg-[#1E1E1E] transition-colors"
+                className="inline-flex items-center px-3 py-1.5 text-sm border border-hair text-grey hover:border-[#A3A3A3] hover:text-ink bg-white transition-colors"
               >
                 {label}
               </Link>
             ))}
             <Link
               href="/compress-to"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-[#6366F1]/30 rounded-md text-[#6366F1] hover:bg-[#6366F1]/5 bg-white dark:bg-[#1E1E1E] transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-[#6366F1]/30 text-ink hover:bg-[#6366F1]/5 bg-white transition-colors"
             >
               Browse all <ArrowRight className="h-3 w-3" strokeWidth={1.5} />
             </Link>
@@ -416,14 +359,14 @@ export default function CompressPage() {
       {/* ============================================================ */}
       {/*  Quick answer — AI citation hook                             */}
       {/* ============================================================ */}
-      <section className="py-10 px-4 sm:px-6 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <div className="max-w-2xl mx-auto">
-          <h3 id="quick-answer" className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+      <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+        <div className="max-w-[760px]">
+          <h3 id="quick-answer" className="text-sm font-semibold text-ink mb-3">
             Quick answer
           </h3>
-          <div data-tts-skip className="bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] rounded-md p-5">
-            <p className="text-sm text-[#525252] dark:text-[#E5E5E5] leading-relaxed">
-              SammaPix Compress is a free, browser-based image compressor that processes images locally (MozJPEG via WebAssembly for JPEG). Your photo is not uploaded. At quality 80%, it reduces file size by an average of 67% across 100 test images while keeping <a href="/blog/image-compression-benchmark-2026" className="underline underline-offset-2 hover:text-[#171717] dark:hover:text-white">SSIMULACRA 2 visual quality scores above 65</a> (no visible quality loss). Supports JPEG, PNG, WebP, AVIF, HEIC, GIF. Free tier: {MAX_FILES_FREE} files at a time, {DAILY_IMAGES_FREE} images a day. Pro (${PRICE_PRO_MONTHLY}/mo): batch up to {MAX_FILES_PRO} images + ZIP download. Tested on Chrome, Safari, Firefox, Edge.
+          <div data-tts-skip className="bg-gray-50 border border-gray-200 p-5">
+            <p className="text-[15px] md:text-base text-grey leading-[1.65]">
+              SammaPix Compress is a free, browser-based image compressor that processes images locally (MozJPEG via WebAssembly for JPEG). Your photo is not uploaded. At quality 80%, it reduces file size by an average of 67% across 100 test images while keeping <a href="/blog/image-compression-benchmark-2026" className="underline underline-offset-2 hover:text-ink">SSIMULACRA 2 visual quality scores above 65</a> (no visible quality loss). Supports JPEG, PNG, WebP, AVIF, HEIC, GIF. Free tier: {MAX_FILES_FREE} files at a time, {DAILY_IMAGES_FREE} images a day. Pro (${PRICE_PRO_MONTHLY}/mo): batch up to {MAX_FILES_PRO} images + ZIP download. Tested on Chrome, Safari, Firefox, Edge.
             </p>
           </div>
         </div>
@@ -432,21 +375,21 @@ export default function CompressPage() {
       {/* ============================================================ */}
       {/*  FAQ — Visible + Schema                                      */}
       {/* ============================================================ */}
-      <section className="py-12 px-4 sm:px-6 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <div className="max-w-2xl mx-auto">
-          <h2 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-6">
+      <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+        <div className="max-w-[760px]">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Frequently asked questions
           </h2>
-          <div className="divide-y divide-[#E5E5E5] dark:divide-[#2A2A2A]">
+          <div className="divide-y divide-[#E5E5E5]">
             {faqs.map((faq) => (
               <details key={faq.question} className="group py-4">
-                <summary className="cursor-pointer list-none flex items-start justify-between gap-4 text-sm font-medium text-[#171717] dark:text-[#E5E5E5] hover:text-[#6366F1] transition-colors [&::-webkit-details-marker]:hidden">
+                <summary className="cursor-pointer list-none flex items-start justify-between gap-4 text-sm font-medium text-ink hover:text-ink transition-colors [&::-webkit-details-marker]:hidden">
                   {faq.question}
-                  <span className="flex-shrink-0 text-[#A3A3A3] group-open:rotate-45 transition-transform text-lg leading-none">
+                  <span className="flex-shrink-0 text-grey group-open:rotate-45 transition-transform text-lg leading-none">
                     +
                   </span>
                 </summary>
-                <p className="mt-3 text-sm text-[#737373] dark:text-[#A3A3A3] leading-relaxed pr-8">
+                <p className="mt-3 text-[15px] md:text-base text-grey leading-[1.65] pr-8">
                   {faq.answer}
                 </p>
               </details>
@@ -458,12 +401,12 @@ export default function CompressPage() {
       {/* ============================================================ */}
       {/*  SEO long-form content                                       */}
       {/* ============================================================ */}
-      <section className="py-12 px-4 sm:px-6 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <div className="max-w-2xl mx-auto">
-          <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mb-4">
+      <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+        <div className="max-w-[760px]">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Why compress images online?
           </h2>
-          <p className="text-sm text-[#737373] leading-relaxed mb-4">
+          <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-4">
             Smaller images load faster and rank better on Google. SammaPix
             compresses your images directly in your browser using advanced
             algorithms that analyze each image and remove unnecessary data. You
@@ -471,30 +414,30 @@ export default function CompressPage() {
             default 80% setting show zero visible difference from the original
             while shrinking by 50–80%.
           </p>
-          <p className="text-sm text-[#737373] leading-relaxed mb-4">
+          <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-4">
             Because everything stays on your device, there&apos;s zero privacy
             risk: your photos never touch a server. You won&apos;t hit upload
             limits, and you&apos;ll get results instantly.
           </p>
-          <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+          <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
             When should you compress images?
           </h3>
-          <ul className="text-sm text-[#737373] leading-relaxed space-y-2 list-none pl-0">
+          <ul className="text-sm text-grey leading-relaxed space-y-2 list-none pl-0">
             <li className="flex items-start gap-2">
-              <span className="text-[#6366F1] mt-0.5">-</span>
+              <span className="text-ink mt-0.5">-</span>
               Before uploading to your website to improve Google page speed
               rankings
             </li>
             <li className="flex items-start gap-2">
-              <span className="text-[#6366F1] mt-0.5">-</span>
+              <span className="text-ink mt-0.5">-</span>
               Before attaching to emails to keep attachment sizes small
             </li>
             <li className="flex items-start gap-2">
-              <span className="text-[#6366F1] mt-0.5">-</span>
+              <span className="text-ink mt-0.5">-</span>
               Before sharing on social media to avoid quality loss during upload
             </li>
             <li className="flex items-start gap-2">
-              <span className="text-[#6366F1] mt-0.5">-</span>
+              <span className="text-ink mt-0.5">-</span>
               For e-commerce product photos to improve search rankings and
               reduce bounce rate
             </li>
@@ -504,15 +447,15 @@ export default function CompressPage() {
 
 
       {/* Related guide */}
-      <section className="py-8 px-4 sm:px-6">
-        <div className="max-w-2xl mx-auto">
-          <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg p-4 bg-[#FAFAFA] dark:bg-[#1E1E1E]">
-            <p className="text-xs text-[#A3A3A3] uppercase tracking-wide mb-1">
+      <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+        <div className="max-w-[760px]">
+          <div className="border border-hair p-4 bg-paper">
+            <p className="text-xs text-grey uppercase tracking-wide mb-1">
               Related guide
             </p>
             <a
               href="/blog/compress-images-without-losing-quality"
-              className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5] hover:text-[#6366F1] flex items-center gap-1"
+              className="text-sm font-medium text-ink hover:text-ink flex items-center gap-1"
             >
               How to Compress Images for Websites Without Losing Quality
               <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />

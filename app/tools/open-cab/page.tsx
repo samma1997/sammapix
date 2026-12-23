@@ -4,6 +4,9 @@ import { TOOLS } from "@/lib/tools-metadata";
 import RelatedTools from "@/components/tools/RelatedTools";
 import Link from "next/link";
 import dynamic from "next/dynamic";
+import ToolHero from "@/components/tool-ui/ToolHero";
+import { toolKind, stageText } from "@/lib/tool-kind";
+const ToolStage = dynamic(() => import("@/components/tool-ui/ToolStage"));
 
 const OpenCabClient = dynamic(() => import("@/components/tools/OpenCabClient"));
 
@@ -179,106 +182,100 @@ export default function OpenCabPage() {
 
       <main className="min-h-screen bg-white dark:bg-[#191919]">
         {/* Hero */}
-        <section className="px-4 sm:px-6 pt-10 pb-4 max-w-3xl mx-auto text-center">
-          <h1 className="text-2xl sm:text-3xl font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
-            CAB File Opener. Open CAB Online, Free
-          </h1>
-          <p className="text-sm sm:text-base text-[#737373] dark:text-[#A3A3A3] max-w-xl mx-auto mb-2">
-            Extract and view Windows Cabinet .cab files directly in your browser. Download individual files
-            or export as ZIP.{" "}
-            <strong className="text-[#171717] dark:text-[#E5E5E5]">
-              Files never leave your device.
-            </strong>
-          </p>
-          <p className="text-xs text-[#A3A3A3] dark:text-[#525252]">
-            Driver packages, Windows Update, legacy installers · Free up to 200 MB · No software install
-          </p>
-        </section>
-
-        {/* Tool */}
-        <OpenCabClient />
+        <section className="flex flex-col gap-3 bg-white px-4 pb-7 pt-5 text-ink md:gap-5 md:px-14 md:pb-16 md:pt-10">
+        <ToolHero
+          kind={toolKind("open-cab")}
+          name="CAB File Opener"
+          title="CAB File Opener."
+          sub={"Extract and view Windows Cabinet .cab files directly in your browser. Download individual files or export as ZIP. Files never leave your device."}
+          chips={[]}
+        />
+        <ToolStage kind={toolKind("open-cab")} text={stageText("open-cab")}>
+          <OpenCabClient />
+        </ToolStage>
+      </section>
 
         {/* Description + internal links */}
-        <section className="px-4 sm:px-6 py-10 max-w-3xl mx-auto">
-          <h2 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+        <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             How it works
           </h2>
-          <p className="text-sm text-[#737373] dark:text-[#A3A3A3] mb-4 leading-relaxed">
+          <p className="text-[15px] md:text-base text-grey mb-4 leading-[1.65]">
             This tool uses{" "}
-            <strong className="text-[#525252] dark:text-[#A3A3A3]">libarchive compiled to WebAssembly</strong>{" "}
+            <strong className="text-grey">libarchive compiled to WebAssembly</strong>{" "}
             to decompress Windows Cabinet archives entirely in your browser. The same engine that powers
             the{" "}
-            <Link href="/tools/open-7z" className="text-[#6366F1] hover:underline">
+            <Link href="/tools/open-7z" className="text-ink hover:underline">
               Open 7z Online
             </Link>{" "}
             tool handles .cab natively. No server, no upload, no software to install.
           </p>
-          <p className="text-sm text-[#737373] dark:text-[#A3A3A3] mb-6 leading-relaxed">
+          <p className="text-[15px] md:text-base text-grey mb-6 leading-[1.65]">
             For RAR archives, use{" "}
-            <Link href="/tools/unrar" className="text-[#6366F1] hover:underline">
+            <Link href="/tools/unrar" className="text-ink hover:underline">
               Open RAR Online
             </Link>
             . For tar.gz archives from Linux servers, see{" "}
-            <Link href="/tools/tar-gz" className="text-[#6366F1] hover:underline">
+            <Link href="/tools/tar-gz" className="text-ink hover:underline">
               Open tar.gz Online
             </Link>
             . Read the full guide at{" "}
-            <Link href="/blog/how-to-open-cab-files-online" className="text-[#6366F1] hover:underline">
+            <Link href="/blog/how-to-open-cab-files-online" className="text-ink hover:underline">
               How to Open CAB Files Online
             </Link>
             .
           </p>
 
-          <h2 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Common uses for CAB files
           </h2>
-          <p className="text-sm text-[#737373] dark:text-[#A3A3A3] mb-3 leading-relaxed">
+          <p className="text-[15px] md:text-base text-grey mb-3 leading-[1.65]">
             Windows Cabinet archives appear in several common scenarios where you may need to extract
             specific files without running an installer:
           </p>
-          <ul className="mb-6 space-y-2 text-sm text-[#737373] dark:text-[#A3A3A3]">
+          <ul className="mb-6 space-y-2 text-sm text-grey">
             <li className="ml-5 list-disc leading-relaxed">
-              <strong className="text-[#525252] dark:text-[#A3A3A3]">Driver packages:</strong> Hardware
+              <strong className="text-grey">Driver packages:</strong> Hardware
               manufacturers distribute drivers as .cab files. You can extract the .inf, .sys, or .dll
               files to manually install or inspect a specific driver version.
             </li>
             <li className="ml-5 list-disc leading-relaxed">
-              <strong className="text-[#525252] dark:text-[#A3A3A3]">Windows Update (.msu) contents:</strong> Windows
+              <strong className="text-grey">Windows Update (.msu) contents:</strong> Windows
               Update packages (.msu) contain .cab files internally. Extracting gives you individual
               hotfix files, useful for offline deployment.
             </li>
             <li className="ml-5 list-disc leading-relaxed">
-              <strong className="text-[#525252] dark:text-[#A3A3A3]">Legacy InstallShield installers:</strong> Many
+              <strong className="text-grey">Legacy InstallShield installers:</strong> Many
               older Windows applications use .cab files as part of their setup. You can extract and
               inspect the payload without running the installer.
             </li>
             <li className="ml-5 list-disc leading-relaxed">
-              <strong className="text-[#525252] dark:text-[#A3A3A3]">Font packages and Office updates:</strong> Microsoft
+              <strong className="text-grey">Font packages and Office updates:</strong> Microsoft
               distributes some fonts and Office language packs as .cab archives that you can open and
               inspect here.
             </li>
           </ul>
 
-          <h2 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Opening CAB files on Mac and Linux
           </h2>
-          <p className="text-sm text-[#737373] dark:text-[#A3A3A3] mb-6 leading-relaxed">
+          <p className="text-[15px] md:text-base text-grey mb-6 leading-[1.65]">
             macOS and Linux have no native .cab support. On Linux the{" "}
-            <code className="text-xs px-1.5 py-0.5 bg-[#F5F5F5] dark:bg-[#252525] rounded">cabextract</code>{" "}
+            <code className="text-xs px-1.5 py-0.5 bg-paper">cabextract</code>{" "}
             command-line utility handles .cab files, but it requires installation. On Mac, there is no
             built-in option at all. This browser tool is the fastest cross-platform solution: drop the
             file, get the contents, no install required on any OS.
           </p>
 
           {/* FAQ */}
-          <h2 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mb-4">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Frequently asked questions
           </h2>
           <div className="space-y-4">
             {faqSchema.mainEntity.map((q) => (
-              <div key={q.name} className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-xl p-4">
-                <p className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5] mb-1">{q.name}</p>
-                <p className="text-sm text-[#737373] dark:text-[#A3A3A3]">{q.acceptedAnswer.text}</p>
+              <div key={q.name} className="border border-hair p-4">
+                <p className="text-[15px] md:text-base font-medium text-ink mb-1">{q.name}</p>
+                <p className="text-[15px] md:text-base text-grey">{q.acceptedAnswer.text}</p>
               </div>
             ))}
           </div>

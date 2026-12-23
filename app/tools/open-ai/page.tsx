@@ -5,9 +5,12 @@ import { ArrowLeft, PenTool, FileImage, Lock, CheckCircle2, ImageDown } from "lu
 import OpenAiClient from "@/components/tools/OpenAiClient";
 import HowToUse from "@/components/tools/HowToUse";
 import RelatedTools from "@/components/tools/RelatedTools";
-import OpenFileHeroDemo from "@/components/tools/OpenFileHeroDemo";
 import { APP_URL } from "@/lib/constants";
 import MetaViewContent from "@/components/tracking/MetaViewContent";
+import ToolHero from "@/components/tool-ui/ToolHero";
+import { toolKind, stageText } from "@/lib/tool-kind";
+import dynamic from "next/dynamic";
+const ToolStage = dynamic(() => import("@/components/tool-ui/ToolStage"));
 
 const PUBLISHED = "2026-12-06";
 const LAST_UPDATED = "2026-12-06";
@@ -147,42 +150,18 @@ export default function OpenAiPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
 
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-4 sm:pt-5 pb-6">
-        <Link href="/tools" className="inline-flex items-center gap-1.5 text-xs text-[#A3A3A3] dark:text-[#737373] hover:text-[#171717] dark:hover:text-[#E5E5E5] transition-colors mb-2">
-          <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.5} /> All tools
-        </Link>
-
-        <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_1fr] gap-4 lg:gap-8 items-center">
-        <div>
-        <div className="flex items-start gap-3 mb-2">
-          <div className="flex-shrink-0 w-8 h-8 rounded-lg flex items-center justify-center mt-0.5" style={{ backgroundColor: "#6366F115", border: "1px solid #6366F130" }} aria-hidden="true">
-            <ImageDown className="h-4 w-4" style={{ color: "#6366F1" }} strokeWidth={1.5} />
-          </div>
-          <h1 className="text-xl sm:text-[26px] font-semibold text-[#171717] dark:text-[#E5E5E5] tracking-tight leading-tight">
-            Open AI File Online. View Illustrator Files
-          </h1>
-        </div>
-
-        <p className="text-sm text-[#737373] dark:text-[#A3A3A3] leading-relaxed mb-3 max-w-2xl">
-          Open and view Adobe Illustrator <strong className="text-[#171717] dark:text-[#E5E5E5]">.ai files</strong>{" "}
-          right in your browser — no Illustrator required. See the artwork, then download it as{" "}
-          <strong className="text-[#171717] dark:text-[#E5E5E5]">PNG or JPG</strong>. No signup, no upload, files never leave your device.
-        </p>
-
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#525252] dark:text-[#A3A3A3]">
-          <span className="inline-flex items-center gap-1"><CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} /> No Illustrator</span>
-          <span className="inline-flex items-center gap-1"><CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} /> AI → PNG / JPG</span>
-          <span className="inline-flex items-center gap-1"><CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} /> Batch + ZIP</span>
-          <span className="inline-flex items-center gap-1"><CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} /> 100% private, no upload</span>
-        </div>
-        </div>
-        <div className="max-w-[380px] w-full mx-auto lg:mx-0 lg:ml-auto">
-          <OpenFileHeroDemo ext="AI" fileName="logo.ai" demoSrc="/demo/cull-france.webp" caption="Illustrator .ai → PNG / JPG · no upload" />
-        </div>
-        </div>
+      <section className="flex flex-col gap-3 bg-white px-4 pb-7 pt-5 text-ink md:gap-5 md:px-14 md:pb-16 md:pt-10">
+        <ToolHero
+          kind={toolKind("open-ai")}
+          name="Open AI File"
+          title="Open AI File Online."
+          sub={"Open and view Adobe Illustrator .ai files right in your browser — no Illustrator required. See the artwork, then download it as PNG or JPG. No signup, no upload, files never leave your device."}
+          chips={["No Illustrator", "AI → PNG / JPG", "Batch + ZIP", "100% private, no upload"]}
+        />
+        <ToolStage kind={toolKind("open-ai")} text={stageText("open-ai")}>
+          <OpenAiClient />
+        </ToolStage>
       </section>
-
-      <OpenAiClient />
 
       <HowToUse
         toolName="Open AI File"
@@ -194,39 +173,39 @@ export default function OpenAiPage() {
         proTip={{ text: "Need the exported images smaller for the web? Compress them after downloading.", linkLabel: "Compress images", linkHref: "/tools/compress" }}
       />
 
-      <section className="py-12 px-4 sm:px-6 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <div className="max-w-3xl mx-auto">
-          <h2 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-6">Why open .ai files with SammaPix?</h2>
+      <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+        <div className="max-w-[760px]">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">Why open .ai files with SammaPix?</h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {features.map((f) => (
-              <div key={f.title} className="p-4 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg">
+              <div key={f.title} className="p-4 border border-hair">
                 <div className="mb-2">{f.icon}</div>
-                <p className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-1">{f.title}</p>
-                <p className="text-xs text-[#737373] dark:text-[#A3A3A3] leading-relaxed">{f.description}</p>
+                <p className="text-[15px] md:text-base font-semibold text-ink mb-1">{f.title}</p>
+                <p className="text-xs text-grey leading-[1.65]">{f.description}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="py-10 px-4 sm:px-6 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <div className="max-w-2xl mx-auto">
-          <h3 id="quick-answer" className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">Quick answer</h3>
-          <div data-tts-skip className="bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] rounded-md p-5">
-            <p className="text-sm text-[#525252] dark:text-[#E5E5E5] leading-relaxed">
+      <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+        <div className="max-w-[760px]">
+          <h3 id="quick-answer" className="text-sm font-semibold text-ink mb-3">Quick answer</h3>
+          <div data-tts-skip className="bg-gray-50 border border-gray-200 p-5">
+            <p className="text-[15px] md:text-base text-grey leading-[1.65]">
               To open an Adobe Illustrator .ai file without Illustrator, use SammaPix Open AI File: a free, browser-based .ai viewer. Drop your .ai file and it renders the artwork instantly (from the PDF-compatible data Illustrator saves by default), shows the artboard count, and lets you download it as PNG or JPG. You can open several at once. Nothing is uploaded — the file is read entirely in your browser, so it stays private on your device. No Illustrator, no signup, no install.
             </p>
           </div>
         </div>
       </section>
 
-      <section className="max-w-3xl mx-auto px-4 sm:px-6 py-10 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <h2 className="text-xl font-semibold text-[#171717] dark:text-[#E5E5E5] mb-5">Frequently asked questions</h2>
+      <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+        <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">Frequently asked questions</h2>
         <div className="space-y-4">
           {faqs.map((f) => (
             <div key={f.question}>
-              <p className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-1">{f.question}</p>
-              <p className="text-sm text-[#525252] dark:text-[#A3A3A3] leading-relaxed">{f.answer}</p>
+              <p className="text-[15px] md:text-base font-semibold text-ink mb-1">{f.question}</p>
+              <p className="text-[15px] md:text-base text-grey leading-[1.65]">{f.answer}</p>
             </div>
           ))}
         </div>

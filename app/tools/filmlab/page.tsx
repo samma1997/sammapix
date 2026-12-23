@@ -3,11 +3,14 @@ import type { Metadata } from "next";
 import { ArrowLeft, Shield, Layers, Archive, Film, CheckCircle2 } from "lucide-react";
 import Link from "next/link";
 import FilmLabClient from "@/components/tools/FilmLabClient";
-import FilmlabHeroDemo from "@/components/tools/FilmlabHeroDemo";
 import HowToUse from "@/components/tools/HowToUse";
 import RelatedTools from "@/components/tools/RelatedTools";
 import { APP_URL } from "@/lib/constants";
 import MetaViewContent from "@/components/tracking/MetaViewContent";
+import ToolHero from "@/components/tool-ui/ToolHero";
+import { toolKind, stageText } from "@/lib/tool-kind";
+import dynamic from "next/dynamic";
+const ToolStage = dynamic(() => import("@/components/tool-ui/ToolStage"));
 
 
 export const metadata: Metadata = {
@@ -80,68 +83,18 @@ export default function FilmLabPage() {
       <MetaViewContent contentName="FilmLab" contentId="filmlab" />
 
       {/* Hero — Split layout: text left, animated demo right */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-6 sm:pt-8 pb-2">
-        <Link
-          href="/tools"
-          className="inline-flex items-center gap-1.5 text-xs text-[#A3A3A3] dark:text-[#737373] hover:text-[#171717] dark:hover:text-[#E5E5E5] transition-colors mb-3"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.5} />
-          All tools
-        </Link>
-
-        <div className="grid grid-cols-1 lg:grid-cols-[1.05fr_1fr] gap-6 lg:gap-10 items-center">
-          {/* ── LEFT: Title + copy + trust badges ── */}
-          <div>
-            <div className="flex items-start gap-3 mb-3">
-              <div
-                className="flex-shrink-0 w-9 h-9 rounded-lg flex items-center justify-center mt-0.5"
-                style={{ backgroundColor: "#F59E0B15", border: "1px solid #F59E0B30" }}
-                aria-hidden="true"
-              >
-                <Film className="h-[18px] w-[18px]" style={{ color: "#F59E0B" }} strokeWidth={1.5} />
-              </div>
-              <h1 className="text-2xl sm:text-3xl font-semibold text-[#171717] dark:text-[#E5E5E5] tracking-tight leading-tight">
-                Film Filters. Vintage, Cinematic, B&amp;W
-              </h1>
-            </div>
-
-            <p className="text-[15px] text-[#737373] dark:text-[#A3A3A3] leading-relaxed mb-4">
-              14 analog film presets ready to apply: Kodak Gold, Fuji Pro 400H,
-              Ilford HP5, Cinematic Teal, Faded 70s and more. Fine-tune grain,
-              vignette, fade, temperature, contrast, saturation and split
-              toning. Batch process unlimited photos in your browser. No
-              upload, no signup.
-            </p>
-
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-[#525252] dark:text-[#A3A3A3]">
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                14 presets
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                Live preview
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                Batch ZIP
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                No upload
-              </span>
-            </div>
-          </div>
-
-          {/* ── RIGHT: Auto-cycling demo across 5 film presets ── */}
-          <div className="max-w-[460px] w-full mx-auto lg:mx-0 lg:ml-auto">
-            <FilmlabHeroDemo />
-          </div>
-        </div>
+      <section className="flex flex-col gap-3 bg-white px-4 pb-7 pt-5 text-ink md:gap-5 md:px-14 md:pb-16 md:pt-10">
+        <ToolHero
+          kind={toolKind("filmlab")}
+          name="FilmLab"
+          title="Film Filters."
+          sub={"14 analog film presets ready to apply: Kodak Gold, Fuji Pro 400H, Ilford HP5, Cinematic Teal, Faded 70s and more. Fine-tune grain, vignette, fade, temperature, contrast, saturation and split toning. Batch process unlimited photos in your browser. No upload, no signup."}
+          chips={["14 presets", "Live preview", "Batch ZIP", "No upload"]}
+        />
+        <ToolStage kind={toolKind("filmlab")} text={stageText("filmlab")}>
+          <FilmLabClient />
+        </ToolStage>
       </section>
-
-      {/* Tool + Next Step suggestions */}
-      <FilmLabClient />
 
       <HowToUse
         toolName="FilmLab"
@@ -167,24 +120,24 @@ export default function FilmLabPage() {
       />
 
       {/* Features */}
-      <section className="py-12 px-4 sm:px-6 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <div className="max-w-3xl mx-auto">
-          <h2 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-6">
+      <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+        <div className="max-w-[760px]">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Why use FilmLab for analog effects?
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {features.map((f) => (
               <div
                 key={f.title}
-                className="p-5 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md bg-white dark:bg-[#1E1E1E]"
+                className="p-5 border border-hair bg-white"
               >
-                <div className="h-9 w-9 rounded-md border border-[#E5E5E5] dark:border-[#2A2A2A] bg-[#F5F5F5] dark:bg-[#252525] flex items-center justify-center mb-4">
+                <div className="h-9 w-9 border border-hair bg-paper flex items-center justify-center mb-4">
                   {f.icon}
                 </div>
-                <h3 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-1.5">
+                <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
                   {f.title}
                 </h3>
-                <p className="text-sm text-[#737373] leading-relaxed">
+                <p className="text-[15px] md:text-base text-grey leading-[1.65]">
                   {f.description}
                 </p>
               </div>
@@ -194,75 +147,75 @@ export default function FilmLabPage() {
       </section>
 
       {/* Long-form SEO content */}
-      <section className="py-12 px-4 sm:px-6 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <div className="max-w-2xl mx-auto">
-          <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mb-4">
+      <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+        <div className="max-w-[760px]">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             What is FilmLab?
           </h2>
-          <p className="text-sm text-[#737373] leading-relaxed mb-4">
+          <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-4">
             FilmLab is a free browser-based photo editing tool that applies analog film looks to your photos. It includes 14 presets: 6 classic film stocks (Kodak Gold, Fuji Pro 400H, Ilford HP5, Cinematic Teal, Faded 70s, Cross Process) and 8 exclusive Samma signature presets. Each preset adjusts grain, vignette, fade, temperature, contrast, saturation, and split toning.
           </p>
-          <p className="text-sm text-[#737373] leading-relaxed mb-6">
+          <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-6">
             FilmLab processes images fully in the browser using the Canvas API- your photos never leave your device. Live preview updates within 100ms as you adjust sliders. Apply the same look to a full batch and download all results as a ZIP.
           </p>
-          <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mb-4">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             How FilmLab analog effects work
           </h2>
-          <p className="text-sm text-[#737373] leading-relaxed mb-4">
+          <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-4">
             FilmLab applies a multi-step processing pipeline directly in your browser using the Canvas API.
             Each photo goes through temperature shift, contrast adjustment, saturation control, fade (black lift),
             random grain noise, radial vignette darkening and optional split toning for highlights and shadows- all in that order.
           </p>
-          <p className="text-sm text-[#737373] leading-relaxed mb-4">
+          <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-4">
             The live preview updates as you move sliders, with a 100ms debounce to keep the UI responsive.
             When you are happy with the look, click &ldquo;Apply to all&rdquo; to process the full-resolution originals
             and download them individually or as a ZIP.
           </p>
 
-          <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+          <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
             Film stock presets explained
           </h3>
-          <ul className="text-sm text-[#737373] leading-relaxed space-y-2 list-none pl-0 mb-4">
+          <ul className="text-sm text-grey leading-relaxed space-y-2 list-none pl-0 mb-4">
             <li className="flex items-start gap-2">
-              <span className="text-[#6366F1] mt-0.5"> - </span>
-              <span><strong className="text-[#525252]">Kodak Gold</strong>- warm tones, moderate grain and a subtle light fade. The classic holiday roll.</span>
+              <span className="text-ink mt-0.5"> - </span>
+              <span><strong className="text-grey">Kodak Gold</strong>- warm tones, moderate grain and a subtle light fade. The classic holiday roll.</span>
             </li>
             <li className="flex items-start gap-2">
-              <span className="text-[#6366F1] mt-0.5"> - </span>
-              <span><strong className="text-[#525252]">Fuji Pro 400H</strong>- cooler, pastel palette with a slight green cast. Portrait photographers&apos; favourite.</span>
+              <span className="text-ink mt-0.5"> - </span>
+              <span><strong className="text-grey">Fuji Pro 400H</strong>- cooler, pastel palette with a slight green cast. Portrait photographers&apos; favourite.</span>
             </li>
             <li className="flex items-start gap-2">
-              <span className="text-[#6366F1] mt-0.5"> - </span>
-              <span><strong className="text-[#525252]">Ilford HP5</strong>- full desaturation, high contrast and visible grain. Classic black-and-white street photography.</span>
+              <span className="text-ink mt-0.5"> - </span>
+              <span><strong className="text-grey">Ilford HP5</strong>- full desaturation, high contrast and visible grain. Classic black-and-white street photography.</span>
             </li>
             <li className="flex items-start gap-2">
-              <span className="text-[#6366F1] mt-0.5"> - </span>
-              <span><strong className="text-[#525252]">Cinematic Teal</strong>- teal shadows and warm orange highlights. The Hollywood blockbuster look.</span>
+              <span className="text-ink mt-0.5"> - </span>
+              <span><strong className="text-grey">Cinematic Teal</strong>- teal shadows and warm orange highlights. The Hollywood blockbuster look.</span>
             </li>
             <li className="flex items-start gap-2">
-              <span className="text-[#6366F1] mt-0.5"> - </span>
-              <span><strong className="text-[#525252]">Faded 70s</strong>- heavily lifted blacks, warm cast and low contrast. Vintage magazine aesthetic.</span>
+              <span className="text-ink mt-0.5"> - </span>
+              <span><strong className="text-grey">Faded 70s</strong>- heavily lifted blacks, warm cast and low contrast. Vintage magazine aesthetic.</span>
             </li>
           </ul>
 
-          <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+          <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
             Tips for better analog results
           </h3>
-          <ul className="text-sm text-[#737373] leading-relaxed space-y-2 list-none pl-0">
+          <ul className="text-sm text-grey leading-relaxed space-y-2 list-none pl-0">
             <li className="flex items-start gap-2">
-              <span className="text-[#6366F1] mt-0.5"> - </span>
+              <span className="text-ink mt-0.5"> - </span>
               Start from a preset, then reduce grain if the photo is already noisy
             </li>
             <li className="flex items-start gap-2">
-              <span className="text-[#6366F1] mt-0.5"> - </span>
+              <span className="text-ink mt-0.5"> - </span>
               Vignette works best on portraits- keep it under 40 for landscapes
             </li>
             <li className="flex items-start gap-2">
-              <span className="text-[#6366F1] mt-0.5"> - </span>
+              <span className="text-ink mt-0.5"> - </span>
               Fade lifts the blacks like old print film- pair it with a slight contrast boost
             </li>
             <li className="flex items-start gap-2">
-              <span className="text-[#6366F1] mt-0.5"> - </span>
+              <span className="text-ink mt-0.5"> - </span>
               Split toning adds the most cinematic feel- try orange highlights + teal shadows
             </li>
           </ul>

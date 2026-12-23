@@ -4,6 +4,9 @@ import { TOOLS } from "@/lib/tools-metadata";
 import RelatedTools from "@/components/tools/RelatedTools";
 import Link from "next/link";
 import dynamic from "next/dynamic";
+import ToolHero from "@/components/tool-ui/ToolHero";
+import { toolKind, stageText } from "@/lib/tool-kind";
+const ToolStage = dynamic(() => import("@/components/tool-ui/ToolStage"));
 
 const Open7zClient = dynamic(() => import("@/components/tools/Open7zClient"));
 
@@ -222,69 +225,63 @@ export default function Open7zPage() {
 
       <main className="min-h-screen bg-white dark:bg-[#191919]">
         {/* Hero */}
-        <section className="px-4 sm:px-6 pt-10 pb-4 max-w-3xl mx-auto text-center">
-          <h1 className="text-2xl sm:text-3xl font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
-            Open 7z Online · Free
-          </h1>
-          <p className="text-sm sm:text-base text-[#737373] dark:text-[#A3A3A3] max-w-xl mx-auto mb-2">
-            View and extract .7z files instantly in your browser. Download
-            individual files or convert to ZIP.{" "}
-            <strong className="text-[#171717] dark:text-[#E5E5E5]">
-              Files never leave your device.
-            </strong>
-          </p>
-          <p className="text-xs text-[#A3A3A3] dark:text-[#525252]">
-            Supports .7z archives, password-protected, up to 200 MB free
-          </p>
-        </section>
-
-        {/* Tool */}
-        <Open7zClient />
+        <section className="flex flex-col gap-3 bg-white px-4 pb-7 pt-5 text-ink md:gap-5 md:px-14 md:pb-16 md:pt-10">
+        <ToolHero
+          kind={toolKind("open-7z")}
+          name="Open 7z Online"
+          title="Open 7z Online."
+          sub={"View and extract .7z files instantly in your browser. Download individual files or convert to ZIP. Files never leave your device."}
+          chips={[]}
+        />
+        <ToolStage kind={toolKind("open-7z")} text={stageText("open-7z")}>
+          <Open7zClient />
+        </ToolStage>
+      </section>
 
         {/* Description + internal links */}
-        <section className="px-4 sm:px-6 py-10 max-w-3xl mx-auto">
-          <h2 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+        <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             How it works
           </h2>
-          <p className="text-sm text-[#737373] dark:text-[#A3A3A3] mb-4 leading-relaxed">
+          <p className="text-[15px] md:text-base text-grey mb-4 leading-[1.65]">
             This tool uses{" "}
-            <strong className="text-[#525252] dark:text-[#A3A3A3]">
+            <strong className="text-grey">
               WebAssembly
             </strong>{" "}
             to run the 7-Zip engine directly in your browser. There is no server
             involved: your files are processed locally and never uploaded
             anywhere. This is ideal for sensitive documents or private photos.
           </p>
-          <p className="text-sm text-[#737373] dark:text-[#A3A3A3] mb-6 leading-relaxed">
+          <p className="text-[15px] md:text-base text-grey mb-6 leading-[1.65]">
             If you need to open a RAR archive instead, try{" "}
-            <Link href="/tools/unrar" className="text-[#6366F1] hover:underline">
+            <Link href="/tools/unrar" className="text-ink hover:underline">
               Open RAR Online
             </Link>
             . To strip metadata from extracted photos before sharing, use{" "}
-            <Link href="/tools/exif" className="text-[#6366F1] hover:underline">
+            <Link href="/tools/exif" className="text-ink hover:underline">
               EXIF Viewer
             </Link>
             . To merge extracted PDFs, see{" "}
             <Link
               href="/tools/pdf-merge"
-              className="text-[#6366F1] hover:underline"
+              className="text-ink hover:underline"
             >
               Merge PDF
             </Link>
             . For a full comparison of methods to open .7z files on Mac, read the{" "}
             <Link
               href="/blog/how-to-open-7z-files-on-mac"
-              className="text-[#6366F1] hover:underline"
+              className="text-ink hover:underline"
             >
               complete guide: How to Open 7z Files on Mac
             </Link>
             .
           </p>
 
-          <h2 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Why .7z files are hard to open on Mac
           </h2>
-          <p className="text-sm text-[#737373] dark:text-[#A3A3A3] mb-6 leading-relaxed">
+          <p className="text-[15px] md:text-base text-grey mb-6 leading-[1.65]">
             macOS supports ZIP and gzip natively but not the .7z format. The
             7z format uses LZMA compression which typically achieves 30-70%
             better compression than ZIP, making it popular for large software
@@ -292,10 +289,10 @@ export default function Open7zPage() {
             Keka. This browser tool removes that requirement entirely.
           </p>
 
-          <h2 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             7z vs ZIP: which format should you use?
           </h2>
-          <p className="text-sm text-[#737373] dark:text-[#A3A3A3] mb-6 leading-relaxed">
+          <p className="text-[15px] md:text-base text-grey mb-6 leading-[1.65]">
             7z typically compresses 30-70% better than ZIP (especially for
             executables and source code) and supports strong AES-256 encryption.
             However, ZIP is supported natively on every operating system. For
@@ -306,13 +303,13 @@ export default function Open7zPage() {
           {/* ============================================================ */}
           {/*  Quick answer — AI citation hook                             */}
           {/* ============================================================ */}
-          <section className="py-10 px-0 border-t border-[#E5E5E5] dark:border-[#2A2A2A] -mx-0 mb-6">
+          <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
             <div className="max-w-2xl">
-              <h3 id="quick-answer" className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+              <h3 id="quick-answer" className="text-sm font-semibold text-ink mb-3">
                 Quick answer
               </h3>
-              <div data-tts-skip className="bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] rounded-md p-5">
-                <p className="text-sm text-[#525252] dark:text-[#E5E5E5] leading-relaxed">
+              <div data-tts-skip className="bg-gray-50 border border-gray-200 p-5">
+                <p className="text-[15px] md:text-base text-grey leading-[1.65]">
                   SammaPix Open 7z lets you open a .7z file online for free without installing 7-Zip or any software. Drop your archive and the tool extracts it instantly in your browser using WebAssembly — your files never leave your device and nothing is uploaded to any server. It supports password-protected .7z archives and files up to 200 MB on the free tier. You can download individual files or convert the entire archive to a ZIP.
                 </p>
               </div>
@@ -320,19 +317,19 @@ export default function Open7zPage() {
           </section>
 
           {/* FAQ */}
-          <h2 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mb-4">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Frequently asked questions
           </h2>
           <div className="space-y-4">
             {faqSchema.mainEntity.map((q) => (
               <div
                 key={q.name}
-                className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-xl p-4"
+                className="border border-hair p-4"
               >
-                <p className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5] mb-1">
+                <p className="text-[15px] md:text-base font-medium text-ink mb-1">
                   {q.name}
                 </p>
-                <p className="text-sm text-[#737373] dark:text-[#A3A3A3]">
+                <p className="text-[15px] md:text-base text-grey">
                   {q.acceptedAnswer.text}
                 </p>
               </div>

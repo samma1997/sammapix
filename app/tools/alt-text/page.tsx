@@ -3,10 +3,13 @@ import type { Metadata } from "next";
 import { ArrowLeft, Sparkles, Globe, Eye, CheckCircle2 } from "lucide-react";
 import Link from "next/link";
 import AltTextClient from "@/components/tools/AltTextClient";
-import AltTextHeroDemo from "@/components/tools/AltTextHeroDemo";
 import RelatedTools from "@/components/tools/RelatedTools";
 import { APP_URL } from "@/lib/constants";
 import MetaViewContent from "@/components/tracking/MetaViewContent";
+import ToolHero from "@/components/tool-ui/ToolHero";
+import { toolKind, stageText } from "@/lib/tool-kind";
+import dynamic from "next/dynamic";
+const ToolStage = dynamic(() => import("@/components/tool-ui/ToolStage"));
 
 
 export const metadata: Metadata = {
@@ -83,99 +86,48 @@ export default function AltTextPage() {
       <MetaViewContent contentName="AI Alt Text" contentId="alt-text" />
 
       {/* Hero — Split layout: text left, animated demo right */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-4 sm:pt-5 pb-6">
-        <Link
-          href="/tools"
-          className="inline-flex items-center gap-1.5 text-xs text-[#A3A3A3] dark:text-[#737373] hover:text-[#171717] dark:hover:text-[#E5E5E5] transition-colors mb-2"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.5} />
-          All tools
-        </Link>
-
-        <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_1fr] gap-4 lg:gap-8 items-center">
-          {/* ── LEFT: Title + copy + trust badges ── */}
-          <div>
-            <div className="flex items-start gap-3 mb-2">
-              <div
-                className="flex-shrink-0 w-8 h-8 rounded-lg flex items-center justify-center mt-0.5"
-                style={{ backgroundColor: "#6366F115", border: "1px solid #6366F130" }}
-                aria-hidden="true"
-              >
-                <Eye className="h-4 w-4" style={{ color: "#6366F1" }} strokeWidth={1.5} />
-              </div>
-              <div className="flex items-baseline gap-2 flex-wrap">
-                <h1 className="text-xl sm:text-[26px] font-semibold text-[#171717] dark:text-[#E5E5E5] tracking-tight leading-tight">
-                  AI Alt Text. WCAG, Free
-                </h1>
-                <span className="inline-flex items-center text-[9px] font-bold px-1.5 py-0.5 rounded bg-violet-100 text-violet-700 dark:bg-violet-950/30 dark:text-violet-400 uppercase tracking-wide">
-                  PRO
-                </span>
-              </div>
-            </div>
-
-            <p className="text-sm text-[#737373] dark:text-[#A3A3A3] leading-relaxed mb-3">
-              Upload images → <strong className="text-[#171717] dark:text-[#E5E5E5]">Gemini AI</strong> generates WCAG 2.1 AA-compliant alt text in seconds. Edit inline, download as CSV/JSON for bulk CMS import. Only thumbnails sent to AI, originals stay on device.
-            </p>
-
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#525252] dark:text-[#A3A3A3]">
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                WCAG 2.1 AA
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                Batch 20+
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                Edit inline
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                CSV · JSON
-              </span>
-            </div>
-          </div>
-
-          {/* ── RIGHT: typing-animation demo ── */}
-          <div className="max-w-[380px] w-full mx-auto lg:mx-0 lg:ml-auto">
-            <AltTextHeroDemo />
-          </div>
-        </div>
+      <section className="flex flex-col gap-3 bg-white px-4 pb-7 pt-5 text-ink md:gap-5 md:px-14 md:pb-16 md:pt-10">
+        <ToolHero
+          kind={toolKind("alt-text")}
+          name="AI Alt Text"
+          title="AI Alt Text."
+          sub={"Upload images → Gemini AI generates WCAG 2.1 AA-compliant alt text in seconds. Edit inline, download as CSV/JSON for bulk CMS import. Only thumbnails sent to AI, originals stay on device."}
+          chips={["WCAG 2.1 AA", "Batch 20+", "Edit inline", "CSV · JSON"]}
+        />
+        <ToolStage kind={toolKind("alt-text")} text={stageText("alt-text")}>
+          <AltTextClient />
+        </ToolStage>
       </section>
 
-      {/* Tool */}
-      <AltTextClient />
-
       {/* Features */}
-      <section className="py-12 px-4 sm:px-6 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <div className="max-w-3xl mx-auto">
-          <h2 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-6">
+      <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+        <div className="max-w-[760px]">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             How AI alt text generation works
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {features.map((f) => (
               <div
                 key={f.title}
-                className={`p-5 border rounded-md ${
+                className={`p-5 border  ${
                   f.highlight
                     ? "border-[#C7D2FE] bg-[#EEF2FF]/30"
-                    : "border-[#E5E5E5] dark:border-[#2A2A2A] bg-white dark:bg-[#1E1E1E]"
+                    : "border-hair bg-white"
                 }`}
               >
                 <div
-                  className={`h-9 w-9 rounded-md border flex items-center justify-center mb-4 ${
+                  className={`h-9 w-9  border flex items-center justify-center mb-4 ${
                     f.highlight
-                      ? "border-[#C7D2FE] bg-white dark:bg-[#1E1E1E]"
-                      : "border-[#E5E5E5] dark:border-[#2A2A2A] bg-[#F5F5F5] dark:bg-[#252525]"
+                      ? "border-[#C7D2FE] bg-white"
+                      : "border-hair bg-paper"
                   }`}
                 >
                   {f.icon}
                 </div>
-                <h3 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-1.5">
+                <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
                   {f.title}
                 </h3>
-                <p className="text-sm text-[#737373] leading-relaxed">{f.description}</p>
+                <p className="text-[15px] md:text-base text-grey leading-[1.65]">{f.description}</p>
               </div>
             ))}
           </div>
@@ -183,36 +135,36 @@ export default function AltTextPage() {
       </section>
 
       {/* SEO content */}
-      <section className="py-12 px-4 sm:px-6 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <div className="max-w-2xl mx-auto">
-          <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mb-4">
+      <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+        <div className="max-w-[760px]">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             What is alt text and why does it matter?
           </h2>
-          <p className="text-sm text-[#737373] leading-relaxed mb-6">
+          <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-6">
             Alt text (alternative text) is an HTML attribute added to image tags that describes the image for screen readers used by visually impaired users. It is also a key SEO signal - Google uses alt text to understand the content and context of images on your page.
           </p>
-          <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mb-4">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             What makes good alt text?
           </h2>
-          <p className="text-sm text-[#737373] leading-relaxed mb-4">
+          <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-4">
             Good alt text is specific, concise, and describes the key visual content without starting with &quot;image of&quot; or &quot;photo of&quot;. WCAG guidelines recommend 50-125 characters for most images. SammaPix AI generates alt texts that follow these conventions automatically.
           </p>
-          <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md bg-[#FAFAFA] dark:bg-[#1E1E1E] p-4 space-y-2">
+          <div className="border border-hair bg-paper p-4 space-y-2">
             <div className="flex items-start gap-3">
-              <span className="text-xs text-[#A3A3A3] font-mono w-20 shrink-0 mt-0.5">Bad:</span>
-              <code className="text-xs bg-white dark:bg-[#252525] border border-[#E5E5E5] dark:border-[#2A2A2A] px-2 py-1 rounded font-mono text-[#737373]">
+              <span className="text-xs text-grey font-mono w-20 shrink-0 mt-0.5">Bad:</span>
+              <code className="text-xs bg-white border border-hair px-2 py-1 font-mono text-grey">
                 image.jpg
               </code>
             </div>
             <div className="flex items-start gap-3">
-              <span className="text-xs text-[#A3A3A3] font-mono w-20 shrink-0 mt-0.5">Better:</span>
-              <code className="text-xs bg-white dark:bg-[#252525] border border-[#E5E5E5] dark:border-[#2A2A2A] px-2 py-1 rounded font-mono text-[#737373]">
+              <span className="text-xs text-grey font-mono w-20 shrink-0 mt-0.5">Better:</span>
+              <code className="text-xs bg-white border border-hair px-2 py-1 font-mono text-grey">
                 Photo of a dog
               </code>
             </div>
             <div className="flex items-start gap-3">
-              <span className="text-xs text-[#6366F1] font-mono w-20 shrink-0 mt-0.5">AI output:</span>
-              <code className="text-xs bg-white dark:bg-[#1E1E1E] border border-[#C7D2FE] px-2 py-1 rounded font-mono text-[#171717] dark:text-[#E5E5E5]">
+              <span className="text-xs text-ink font-mono w-20 shrink-0 mt-0.5">AI output:</span>
+              <code className="text-xs bg-white border border-[#C7D2FE] px-2 py-1 font-mono text-ink">
                 Golden retriever puppy playing with a red ball on green grass in bright sunlight
               </code>
             </div>

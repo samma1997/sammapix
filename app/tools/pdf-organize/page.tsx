@@ -2,6 +2,10 @@ import type { Metadata } from "next";
 import { APP_URL } from "@/lib/constants";
 import RelatedTools from "@/components/tools/RelatedTools";
 import PdfOrganizeClient from "@/components/tools/PdfOrganizeClient";
+import ToolHero from "@/components/tool-ui/ToolHero";
+import { toolKind, stageText } from "@/lib/tool-kind";
+import dynamic from "next/dynamic";
+const ToolStage = dynamic(() => import("@/components/tool-ui/ToolStage"));
 
 // ── SEO metadata ──────────────────────────────────────────────────────────────
 
@@ -198,51 +202,21 @@ export default function PdfOrganizePage() {
       />
 
       {/* Split-hero header */}
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 pt-8 pb-0">
-        <div className="mb-6">
-          <h1 className="text-2xl font-bold text-[#171717] dark:text-[#E5E5E5] mb-2">
-            Organize PDF Pages Online — Free, No Upload
-          </h1>
-          <p className="text-sm text-[#525252] dark:text-[#A3A3A3] max-w-2xl">
-            Rearrange, reorder and sort pages of any PDF in your browser. Drag thumbnails or
-            use the arrow buttons. Files never leave your device.
-          </p>
-
-          {/* Internal links to related PDF tools */}
-          <div className="mt-3 flex flex-wrap gap-2 text-xs">
-            <a
-              href="/tools/remove-pdf-pages"
-              className="px-2.5 py-1 rounded-full border border-[#E5E5E5] dark:border-[#333] text-[#525252] dark:text-[#A3A3A3] hover:border-[#EF4444] hover:text-[#EF4444] transition-colors"
-            >
-              Delete PDF Pages
-            </a>
-            <a
-              href="/tools/pdf-split"
-              className="px-2.5 py-1 rounded-full border border-[#E5E5E5] dark:border-[#333] text-[#525252] dark:text-[#A3A3A3] hover:border-[#EF4444] hover:text-[#EF4444] transition-colors"
-            >
-              Split PDF
-            </a>
-            <a
-              href="/tools/pdf-merge"
-              className="px-2.5 py-1 rounded-full border border-[#E5E5E5] dark:border-[#333] text-[#525252] dark:text-[#A3A3A3] hover:border-[#EF4444] hover:text-[#EF4444] transition-colors"
-            >
-              Merge PDF
-            </a>
-            <a
-              href="/tools/pdf-compress"
-              className="px-2.5 py-1 rounded-full border border-[#E5E5E5] dark:border-[#333] text-[#525252] dark:text-[#A3A3A3] hover:border-[#EF4444] hover:text-[#EF4444] transition-colors"
-            >
-              Compress PDF
-            </a>
-          </div>
-        </div>
-      </div>
-
-      {/* Tool client */}
-      <PdfOrganizeClient />
+      <section className="flex flex-col gap-3 bg-white px-4 pb-7 pt-5 text-ink md:gap-5 md:px-14 md:pb-16 md:pt-10">
+        <ToolHero
+          kind={toolKind("pdf-organize")}
+          name="Organize PDF Pages Online"
+          title="Organize PDF Pages Online."
+          sub={"Rearrange, reorder and sort pages of any PDF in your browser. Drag thumbnails or use the arrow buttons. Files never leave your device."}
+          chips={[]}
+        />
+        <ToolStage kind={toolKind("pdf-organize")} text={stageText("pdf-organize")}>
+          <PdfOrganizeClient />
+        </ToolStage>
+      </section>
 
       {/* Related tools */}
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 pb-12">
+      <div className="max-w-[760px] px-[18px] md:px-14 pb-12">
         <RelatedTools toolId="pdf-organize" />
       </div>
     </>

@@ -4,6 +4,9 @@ import { TOOLS } from "@/lib/tools-metadata";
 import RelatedTools from "@/components/tools/RelatedTools";
 import Link from "next/link";
 import dynamic from "next/dynamic";
+import ToolHero from "@/components/tool-ui/ToolHero";
+import { toolKind, stageText } from "@/lib/tool-kind";
+const ToolStage = dynamic(() => import("@/components/tool-ui/ToolStage"));
 
 const ZipCreatorClient = dynamic(() => import("@/components/tools/ZipCreatorClient"));
 
@@ -151,47 +154,44 @@ export default function ZipCreatorPage() {
 
       <main className="min-h-screen bg-white dark:bg-[#191919]">
         {/* Hero */}
-        <section className="px-4 sm:px-6 pt-10 pb-4 max-w-3xl mx-auto text-center">
-          <h1 className="text-2xl sm:text-3xl font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
-            Create a ZIP File Online · Free
-          </h1>
-          <p className="text-sm sm:text-base text-[#737373] dark:text-[#A3A3A3] max-w-xl mx-auto mb-2">
-            Drag in files or a whole folder, name your archive, and download a single .zip.{" "}
-            <strong className="text-[#171717] dark:text-[#E5E5E5]">Files never leave your device.</strong>
-          </p>
-          <p className="text-xs text-[#A3A3A3] dark:text-[#525252]">
-            100% in-browser · No upload · No signup · No watermark
-          </p>
-        </section>
-
-        {/* Tool */}
-        <ZipCreatorClient />
+        <section className="flex flex-col gap-3 bg-white px-4 pb-7 pt-5 text-ink md:gap-5 md:px-14 md:pb-16 md:pt-10">
+        <ToolHero
+          kind={toolKind("zip-creator")}
+          name="Create a ZIP File Online"
+          title="Create a ZIP File Online."
+          sub={"Drag in files or a whole folder, name your archive, and download a single .zip. Files never leave your device."}
+          chips={[]}
+        />
+        <ToolStage kind={toolKind("zip-creator")} text={stageText("zip-creator")}>
+          <ZipCreatorClient />
+        </ToolStage>
+      </section>
 
         {/* Description + internal links */}
-        <section className="px-4 sm:px-6 py-10 max-w-3xl mx-auto">
-          <h2 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">How it works</h2>
-          <p className="text-sm text-[#737373] dark:text-[#A3A3A3] mb-4 leading-relaxed">
+        <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">How it works</h2>
+          <p className="text-[15px] md:text-base text-grey mb-4 leading-[1.65]">
             This tool builds the ZIP archive directly in your browser using JavaScript. There is no
             server: your files are read and compressed locally on your device and never uploaded
             anywhere. That makes it safe for private documents, photos, or client files.
           </p>
-          <p className="text-sm text-[#737373] dark:text-[#A3A3A3] mb-6 leading-relaxed">
+          <p className="text-[15px] md:text-base text-grey mb-6 leading-[1.65]">
             Need to do the opposite and open an archive? Use{" "}
-            <Link href="/tools/unrar" className="text-[#6366F1] hover:underline">Open RAR Online</Link>{" "}
+            <Link href="/tools/unrar" className="text-ink hover:underline">Open RAR Online</Link>{" "}
             for .rar files or{" "}
-            <Link href="/tools/open-7z" className="text-[#6366F1] hover:underline">Open 7z Online</Link>{" "}
+            <Link href="/tools/open-7z" className="text-ink hover:underline">Open 7z Online</Link>{" "}
             for .7z files. To shrink photos before zipping them, try{" "}
-            <Link href="/tools/compress" className="text-[#6366F1] hover:underline">Compress Images</Link>.
+            <Link href="/tools/compress" className="text-ink hover:underline">Compress Images</Link>.
             For a step-by-step guide, read{" "}
-            <Link href="/blog/how-to-create-a-zip-file-online-no-upload" className="text-[#6366F1] hover:underline">
+            <Link href="/blog/how-to-create-a-zip-file-online-no-upload" className="text-ink hover:underline">
               How to Create a ZIP File Online (No Upload)
             </Link>.
           </p>
 
-          <h2 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Why zip files in the browser?
           </h2>
-          <p className="text-sm text-[#737373] dark:text-[#A3A3A3] mb-6 leading-relaxed">
+          <p className="text-[15px] md:text-base text-grey mb-6 leading-[1.65]">
             Bundling several files into one ZIP makes them easier to email, upload, or share, and it
             shrinks the total size. Most online zippers upload your files to their servers first,
             which is slow and risky for sensitive data. Doing it in the browser is instant and keeps
@@ -201,13 +201,13 @@ export default function ZipCreatorPage() {
           {/* ============================================================ */}
           {/*  Quick answer — AI citation hook                             */}
           {/* ============================================================ */}
-          <section className="py-10 px-0 border-t border-[#E5E5E5] dark:border-[#2A2A2A] -mx-0 mb-6">
+          <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
             <div className="max-w-2xl">
-              <h3 id="quick-answer" className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+              <h3 id="quick-answer" className="text-sm font-semibold text-ink mb-3">
                 Quick answer
               </h3>
-              <div data-tts-skip className="bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] rounded-md p-5">
-                <p className="text-sm text-[#525252] dark:text-[#E5E5E5] leading-relaxed">
+              <div data-tts-skip className="bg-gray-50 border border-gray-200 p-5">
+                <p className="text-[15px] md:text-base text-grey leading-[1.65]">
                   SammaPix ZIP Creator lets you create a ZIP file online for free without installing any software. Drag in multiple files or an entire folder — the ZIP is built entirely in your browser using JavaScript, so your files never leave your device and nothing is uploaded to any server. The folder structure is preserved inside the archive. It is free, unlimited, and requires no signup.
                 </p>
               </div>
@@ -215,14 +215,14 @@ export default function ZipCreatorPage() {
           </section>
 
           {/* FAQ */}
-          <h2 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mb-4">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Frequently asked questions
           </h2>
           <div className="space-y-4">
             {faqSchema.mainEntity.map((q) => (
-              <div key={q.name} className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-xl p-4">
-                <p className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5] mb-1">{q.name}</p>
-                <p className="text-sm text-[#737373] dark:text-[#A3A3A3]">{q.acceptedAnswer.text}</p>
+              <div key={q.name} className="border border-hair p-4">
+                <p className="text-[15px] md:text-base font-medium text-ink mb-1">{q.name}</p>
+                <p className="text-[15px] md:text-base text-grey">{q.acceptedAnswer.text}</p>
               </div>
             ))}
           </div>
