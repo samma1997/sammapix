@@ -212,6 +212,16 @@ export default async function CompressToSizePage({
           .filter((x) => x.slug !== slug)
           .map((x) => ({ label: x.sizeLabel, href: `/compress-to/${x.slug}`, hot: related.has(x.slug) }))}
       />
+      <ChipCloud
+        title="Guides"
+        items={[
+          { label: "Resize a photo to an exact KB", href: "/blog/resize-photo-to-20kb" },
+          { label: "Compress images without losing quality", href: "/blog/compress-images-without-losing-quality" },
+          { label: "Compress for WhatsApp without losing quality", href: "/blog/compress-images-whatsapp-quality" },
+          { label: "Photo and signature for Indian exams", href: "/blog/resize-photo-signature-indian-exams" },
+          { label: "Image compression benchmark 2026", href: "/blog/image-compression-benchmark-2026" },
+        ]}
+      />
     </main>
   );
 }

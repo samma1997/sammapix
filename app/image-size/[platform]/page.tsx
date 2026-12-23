@@ -218,6 +218,14 @@ export default async function ImageSizePlatformPage({
           .filter((p) => p.slug !== slug)
           .map((p) => ({ label: p.displayName, href: `/image-size/${p.slug}`, hot: related.has(p.slug) }))}
       />
+      <ChipCloud
+        title="You may also need"
+        items={[
+          { label: "Image sizes for social media 2026", href: "/blog/image-sizes-social-media-2026" },
+          { label: "Compress to 100KB", href: "/compress-to/100kb" },
+          { label: "Optimize for Shopify", href: "/optimize-for/shopify" },
+        ]}
+      />
     </main>
   );
 }

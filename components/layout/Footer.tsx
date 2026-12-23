@@ -72,6 +72,7 @@ const COLS: { title: string; links: L[] }[] = [
       { href: "/glossary", label: "Glossary" },
       { href: "/portfolio", label: "Portfolio" },
       { href: "/for-ai-agents", label: "For AI Agents" },
+      { href: "/chrome", label: "Chrome extension" },
     ],
   },
   {

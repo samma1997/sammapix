@@ -5,6 +5,7 @@ import { PRO_API_OPS_PER_DAY } from "@/lib/api/daily";
 import { FREE_API_CREDITS, MAX_PIPELINE_STEPS, MAX_API_KEYS_PER_ACCOUNT } from "@/lib/api/limits";
 import PixelIcon, { type PixelKind } from "@/components/brand/PixelIcon";
 import AgentConnect from "@/components/agents/AgentConnect";
+import { ChipCloud } from "@/components/seo/SeoParts";
 import ToolFaq from "@/components/tool-ui/ToolFaq";
 
 // /for-ai-agents — dalla tavola canvas "Agents-A-Terminale" (rebrand 2026). Numeri da lib/api.
@@ -268,6 +269,18 @@ export default function ForAiAgentsPage() {
           </span>
         </div>
       </section>
+
+      <ChipCloud
+        title="Guides"
+        items={[
+          { label: "Give your AI agent image tools", href: "/blog/give-your-ai-agent-image-tools" },
+          { label: "Build image pipelines", href: "/blog/image-pipelines-for-ai-agents" },
+          { label: "Best image MCP servers 2026", href: "/blog/best-image-mcp-servers-2026" },
+          { label: "Image API comparison for agents", href: "/blog/image-api-for-ai-agents-comparison-2026" },
+          { label: "SammaPix vs Cloudinary", href: "/vs/cloudinary" },
+          { label: "SammaPix vs imgix", href: "/vs/imgix" },
+        ]}
+      />
 
       {/* 07 · Domande (anche nello schema FAQPage) */}
       <ToolFaq title="Questions." items={FAQ} />

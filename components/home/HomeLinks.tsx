@@ -48,6 +48,14 @@ const QUICK: { name: string; href: string }[] = [
   { name: "WebLift workflow", href: "/tools/weblift" },
   { name: "BlogDrop workflow", href: "/tools/blogdrop" },
   { name: "SammaPix vs TinyPNG", href: "/vs/tinypng" },
+  { name: "Remove background", href: "/tools/remove-bg" },
+  { name: "Color match", href: "/tools/color-match" },
+  { name: "Batch rename", href: "/tools/batchname" },
+  { name: "AI alt text", href: "/tools/alt-text" },
+  { name: "WebP to JPG", href: "/tools/webp-to-jpg" },
+  { name: "All passport photos", href: "/passport-photo" },
+  { name: "Image sizes", href: "/image-size" },
+  { name: "Optimize for platforms", href: "/optimize-for" },
 ];
 
 // Versione italiana (Home /it): guide del blog italiano e pagine italiane.

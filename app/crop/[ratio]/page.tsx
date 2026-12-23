@@ -255,6 +255,7 @@ export default async function CropToRatioPage({
           .filter((x) => x.slug !== slug)
           .map((x) => ({ label: x.ratioLabel, href: `/crop/${x.slug}`, hot: related.has(x.slug) }))}
       />
+      <ChipCloud title="Sizes in pixels" items={[{ label: `${r.ratioLabel} in pixels, full table`, href: `/aspect-ratio/${r.slug}` }]} />
     </main>
   );
 }

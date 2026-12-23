@@ -27,7 +27,7 @@ const ToolStage = dynamic(() => import("@/components/tool-ui/ToolStage"));
 export const metadata: Metadata = {
   title: "Free Image to Text Converter (OCR) Online — Extract Text Instantly",
   description:
-    "Convert images to text with AI-powered OCR. Extract text from photos, screenshots, documents, and scanned papers. Free, instant, no signup.",
+    "Convert images to text with AI-powered OCR. Extract text from photos, screenshots, documents, and scanned papers. Free with an account, 10 AI credits a day.",
   keywords: [
     "image to text converter",
     "image to text",
@@ -48,7 +48,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Free Image to Text Converter (OCR) Online — Extract Text Instantly",
     description:
-      "Convert images to text with AI-powered OCR. Extract text from photos, screenshots, documents, and scanned papers. Free, instant, no signup.",
+      "Convert images to text with AI-powered OCR. Extract text from photos, screenshots, documents, and scanned papers. Free with an account, 10 AI credits a day.",
     url: `${APP_URL}/tools/image-to-text`,
     siteName: "SammaPix",
     type: "website",
@@ -65,7 +65,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Free Image to Text Converter (OCR) Online — Extract Text Instantly",
     description:
-      "Convert images to text with AI-powered OCR. Extract text from photos, screenshots, documents, and scanned papers. Free, instant, no signup.",
+      "Convert images to text with AI-powered OCR. Extract text from photos, screenshots, documents, and scanned papers. Free with an account, 10 AI credits a day.",
   },
 };
 

@@ -223,8 +223,8 @@ export default async function RootLayout({
                   "inLanguage": htmlLang,
                   "description":
                     htmlLang === "it"
-                      ? "L'ottimizzatore di immagini gratis più veloce. Comprimi, converti in WebP e rinomina le foto con AI, senza registrazione."
-                      : "The fastest free image optimizer. Compress, convert to WebP, and AI-rename your images, no signup needed.",
+                      ? "L'ottimizzatore di immagini gratis più veloce. Comprimi e converti in WebP senza registrazione, rinomina le foto con AI con un account gratuito."
+                      : "The fastest free image optimizer. Compress and convert to WebP with no signup, rename photos with AI with a free account.",
                   "potentialAction": {
                     "@type": "SearchAction",
                     "target": "https://sammapix.com/tools?q={search_term_string}",

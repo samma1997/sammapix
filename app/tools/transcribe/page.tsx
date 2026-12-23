@@ -15,7 +15,7 @@ const ToolStage = dynamic(() => import("@/components/tool-ui/ToolStage"));
 export const metadata: Metadata = {
   title: "AI Video Transcription - Free Subtitle Generator",
   description:
-    "Transcribe any video or audio with AI. Get subtitles in SRT format and a full text transcript instantly. Powered by Google Gemini. Free, no signup to try.",
+    "Transcribe any video or audio with AI. Get subtitles in SRT format and a full text transcript instantly. Powered by Google Gemini. Free with an account.",
   keywords: [
     "video transcription free",
     "ai video transcription",
@@ -51,7 +51,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "AI Video Transcription - Free Subtitle Generator",
     description:
-      "Transcribe any video or audio with AI. Get subtitles in SRT format and a full text transcript instantly. Powered by Google Gemini. Free, no signup to try.",
+      "Transcribe any video or audio with AI. Get subtitles in SRT format and a full text transcript instantly. Powered by Google Gemini. Free with an account.",
   },
 };
 

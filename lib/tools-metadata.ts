@@ -338,7 +338,7 @@ export const TOOLS: Record<string, ToolMeta> = {
     shortDesc: "Extract text from images with AI OCR",
     slug: "/tools/image-to-text",
     category: "ai",
-    relatedTools: ["transcribe", "ai-rename", "alt-text", "exif"],
+    relatedTools: ["extract-document", "transcribe", "ai-rename", "alt-text"],
     relatedBlogSlugs: [],
   },
   weblift: {

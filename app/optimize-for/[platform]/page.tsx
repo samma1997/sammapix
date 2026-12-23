@@ -190,6 +190,13 @@ export default async function OptimizePlatformPage({
           .filter((p) => p.slug !== slug)
           .map((p) => ({ label: p.displayName, href: `/optimize-for/${p.slug}`, hot: related.has(p.slug) }))}
       />
+      <ChipCloud
+        title="You may also need"
+        items={[
+          { label: "All platforms", href: "/optimize-for" },
+          { label: "Compress to 200KB", href: "/compress-to/200kb" },
+        ]}
+      />
     </main>
   );
 }

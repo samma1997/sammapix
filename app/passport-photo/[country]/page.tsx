@@ -217,6 +217,16 @@ export default async function PassportPhotoCountryPage({
           title="Other countries"
           items={allPresets.filter((p) => p.country !== country).map((p) => ({ label: countryTitle(p.label), href: `/passport-photo/${p.country}` }))}
         />
+        <ChipCloud
+          title="You may also need"
+          items={[
+            { label: "Passport photo requirements 2026", href: "/blog/passport-photo-requirements-2026" },
+            { label: "Remove the background", href: "/tools/remove-bg" },
+            { label: "Resize to passport size", href: "/resize/passport" },
+            { label: "Compress to 200KB", href: "/compress-to/200kb" },
+            { label: "All countries", href: "/passport-photo" },
+          ]}
+        />
       </main>
     </>
   );

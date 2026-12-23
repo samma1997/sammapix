@@ -2535,12 +2535,13 @@ export default async function ConvertPairPage({
         <ChipCloud title="Related guides" items={data.blogSlugs.map((b) => ({ label: b.title, href: `/blog/${b.slug}` }))} />
       )}
 
-      {relatedPairs.length > 0 && (
-        <ChipCloud
-          title="Other conversions"
-          items={relatedPairs.map((r) => ({ label: `${CONVERSIONS[r].fromLabel} to ${CONVERSIONS[r].toLabel}`, href: `/convert/${r}`, hot: true }))}
-        />
-      )}
+      <ChipCloud
+        title={relatedPairs.length > 0 ? "Other conversions" : "You may also need"}
+        items={[
+          ...relatedPairs.map((r) => ({ label: `${CONVERSIONS[r].fromLabel} to ${CONVERSIONS[r].toLabel}`, href: `/convert/${r}`, hot: true })),
+          { label: "Compress to 100KB", href: "/compress-to/100kb" },
+        ]}
+      />
     </main>
   );
 }

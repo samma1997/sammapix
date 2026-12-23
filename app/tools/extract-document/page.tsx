@@ -14,7 +14,7 @@ const ToolStage = dynamic(() => import("@/components/tool-ui/ToolStage"));
 export const metadata: Metadata = {
   title: "AI Document Extractor Online Free — Receipts & Invoices to JSON",
   description:
-    "Extract structured data from receipts, invoices, and scanned documents in seconds with AI. Upload an image or PDF and get vendor, date, total, and line items as JSON or CSV. Free, no signup needed.",
+    "Extract structured data from receipts, invoices, and scanned documents in seconds with AI. Upload an image or PDF and get vendor, date, total, and line items as JSON or CSV. Free with an account.",
   keywords: [
     "extract data from receipt",
     "invoice to json",

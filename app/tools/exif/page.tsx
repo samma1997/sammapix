@@ -235,6 +235,23 @@ export default function ExifPage() {
             "@context": "https://schema.org",
             "@graph": [
               {
+                "@type": "BreadcrumbList",
+                itemListElement: [
+                  { "@type": "ListItem", position: 1, name: "Home", item: `${APP_URL}` },
+                  { "@type": "ListItem", position: 2, name: "Tools", item: `${APP_URL}/tools` },
+                  { "@type": "ListItem", position: 3, name: "EXIF Viewer", item: `${APP_URL}/tools/exif` },
+                ],
+              },
+              {
+                "@type": "HowTo",
+                name: "How to Remove EXIF Data from Photos",
+                step: [
+                  { "@type": "HowToStep", position: 1, name: "Drop your photos", text: "Drop one or more photos on the tool. The metadata is read in your browser." },
+                  { "@type": "HowToStep", position: 2, name: "View all metadata", text: "See location, camera, settings and date for each file. GPS is highlighted as a privacy risk." },
+                  { "@type": "HowToStep", position: 3, name: "Remove and download", text: "Remove GPS only or all EXIF data from your JPEG photos, then download the clean files." },
+                ],
+              },
+              {
                 "@type": "SoftwareApplication",
                 name: "SammaPix EXIF Lens",
                 description:

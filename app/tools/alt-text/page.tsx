@@ -15,7 +15,7 @@ const ToolStage = dynamic(() => import("@/components/tool-ui/ToolStage"));
 export const metadata: Metadata = {
   title: "AI Alt Text Generator Online Free",
   description:
-    "Generate WCAG-compliant alt text for images in 2 seconds with AI. Batch process 20+ images at once. Browser-based, free, no signup needed.",
+    "Generate WCAG-compliant alt text for images in 2 seconds with AI. Batch process 20+ images at once. Free with an account, 10 AI credits a day.",
   keywords: [
     "ai alt text generator",
     "image alt text",
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "AI Alt Text Generator Online Free",
     description:
-      "Generate WCAG-compliant alt text for images in 2 seconds with AI. Batch process 20+ images at once. Browser-based, free, no signup needed.",
+      "Generate WCAG-compliant alt text for images in 2 seconds with AI. Batch process 20+ images at once. Free with an account, 10 AI credits a day.",
     url: `${APP_URL}/tools/alt-text`,
     siteName: "SammaPix",
     type: "website",
@@ -51,7 +51,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "AI Alt Text Generator Online Free",
     description:
-      "Generate WCAG-compliant alt text for images in 2 seconds with AI. Batch process 20+ images at once. Browser-based, free, no signup needed.",
+      "Generate WCAG-compliant alt text for images in 2 seconds with AI. Batch process 20+ images at once. Free with an account, 10 AI credits a day.",
   },
 };
 
