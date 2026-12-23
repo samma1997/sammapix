@@ -1,7 +1,7 @@
 "use client";
 
 // Menu in alto (rebrand 2026, tavola canvas "Home · navbar v2 — ricerca intelligente").
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useSession } from "next-auth/react";
@@ -14,6 +14,7 @@ export default function Navbar() {
   const { data: session, status } = useSession();
   const [mobileOpen, setMobileOpen] = useState(false);
   const pathname = usePathname();
+  useEffect(() => setMobileOpen(false), [pathname]); // anche quando si cambia pagina dalla ricerca
   const isIt = localeFromPath(pathname) === "it";
   const alt = counterpartPath(pathname);
   const t = (en: string, it: string) => (isIt ? it : en);

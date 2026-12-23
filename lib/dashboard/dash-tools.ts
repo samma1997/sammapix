@@ -55,7 +55,8 @@ const IMG: FileAction[] = [
   { title: "Rename it with AI", slug: "ai-rename" },
 ];
 const TYPES: Record<string, FileType> = {
-  heic: { icon: "img", label: "iPhone photo", actions: [{ title: "Convert to JPG", slug: "heic" }, ...IMG.filter((a) => a.slug !== "croproatio")] },
+  // Solo gli strumenti che leggono davvero gli HEIC (provati uno a uno con un file vero).
+  heic: { icon: "img", label: "iPhone photo", actions: [{ title: "Convert to JPG", slug: "heic" }, ...IMG.filter((a) => ["compress", "exif", "ai-rename"].includes(a.slug))] },
   raw: { icon: "img", label: "RAW photo", actions: [{ title: "Convert to JPG", slug: "raw-converter" }] },
   img: { icon: "img", label: "image", actions: IMG },
   svg: { icon: "img", label: "vector image", actions: [{ title: "Turn it into a PNG", slug: "svg-to-png" }] },

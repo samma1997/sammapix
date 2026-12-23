@@ -84,10 +84,13 @@ function DropCard({ recents, most, chain }: { recents: string[]; most: string[];
       const list = Array.from(e.dataTransfer!.files);
       if (list.length) setFiles(list);
     };
+    const onEnd = () => setOver(false); // lasciato altrove, per esempio sulla ricerca
+    window.addEventListener("drop", onEnd, true);
     window.addEventListener("dragover", onOver);
     window.addEventListener("dragleave", onLeave);
     window.addEventListener("drop", onDrop);
     return () => {
+      window.removeEventListener("drop", onEnd, true);
       window.removeEventListener("dragover", onOver);
       window.removeEventListener("dragleave", onLeave);
       window.removeEventListener("drop", onDrop);

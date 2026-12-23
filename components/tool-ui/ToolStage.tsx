@@ -7,9 +7,10 @@
 // scelto qui gli viene passato nel suo <input type="file">. Così ogni tool tiene la sua logica
 // (già provata) e la pagina ha un solo modo di cominciare. accept e multiple si leggono dal tool.
 import { useCallback, useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import PixelIcon from "@/components/brand/PixelIcon";
 import type { ToolKind } from "@/lib/tool-kind";
-import { takeHandoff } from "@/lib/dashboard/file-handoff";
+import { HANDOFF_EVENT, takeHandoff } from "@/lib/dashboard/file-handoff";
 
 export type StageText = {
   direct?: boolean; // il tool si usa senza partire da un file: niente passo 1
@@ -52,7 +53,9 @@ function Stepper({ steps, cur }: { steps: [string, string, string]; cur: number 
   );
 }
 
-export default function ToolStage({ kind, text, children, slug }: { kind: ToolKind; text: StageText; children: React.ReactNode; slug?: string }) {
+export default function ToolStage({ kind, text, children, slug: given }: { kind: ToolKind; text: StageText; children: React.ReactNode; slug?: string }) {
+  const path = usePathname();
+  const slug = given ?? path?.match(/^\/tools\/([^/]+)$/)?.[1];
   const toolRef = useRef<HTMLDivElement>(null);
   const pickRef = useRef<HTMLInputElement>(null);
   const [phase, setPhase] = useState<0 | 1 | 2>(0); // 0 vuoto · 1 file dato al tool · 2 scaricato
@@ -102,6 +105,13 @@ export default function ToolStage({ kind, text, children, slug }: { kind: ToolKi
     return () => { mo.disconnect(); clearTimeout(t); };
   }, [run, slug, hand]);
 
+  // File scelto dalla ricerca mentre si è già su questo tool: si riparte da capo con quello.
+  useEffect(() => {
+    const onHand = (e: Event) => { if (slug && (e as CustomEvent).detail === slug) { setPhase(0); setRun((r) => r + 1); } };
+    window.addEventListener(HANDOFF_EVENT, onHand);
+    return () => window.removeEventListener(HANDOFF_EVENT, onHand);
+  }, [slug]);
+
   // Il file si può lasciare cadere su tutta la pagina, finché il tool è vuoto.
   useEffect(() => {
     if (phase !== 0) return;
@@ -109,10 +119,13 @@ export default function ToolStage({ kind, text, children, slug }: { kind: ToolKi
     const onOver = (e: DragEvent) => { if (hasFiles(e)) { e.preventDefault(); setOver(true); } };
     const onLeave = (e: DragEvent) => { if (!e.relatedTarget) setOver(false); };
     const onDrop = (e: DragEvent) => { if (hasFiles(e)) { e.preventDefault(); hand(e.dataTransfer!.files); } };
+    const onEnd = () => setOver(false); // lasciato altrove, per esempio sulla ricerca
+    window.addEventListener("drop", onEnd, true);
     window.addEventListener("dragover", onOver);
     window.addEventListener("dragleave", onLeave);
     window.addEventListener("drop", onDrop);
     return () => {
+      window.removeEventListener("drop", onEnd, true);
       window.removeEventListener("dragover", onOver);
       window.removeEventListener("dragleave", onLeave);
       window.removeEventListener("drop", onDrop);

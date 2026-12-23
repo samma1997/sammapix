@@ -551,3 +551,10 @@ body:has(main[data-nf]) footer { display: none; }
 
 /* Foto degli articoli: spazio riservato prima che arrivino, così il testo non salta */
 figure > img.object-cover[class*="max-h-["]:not([height]) { aspect-ratio: 3 / 2; }
+
+/* Pannello che scende dalla ricerca del menu */
+@keyframes nav-drop { from { opacity: 0; transform: translateY(-10px) scale(.985); } }
+@keyframes nav-scrim { from { opacity: 0; } }
+.nav-drop { transform-origin: top center; animation: nav-drop .24s cubic-bezier(.32,.72,0,1); }
+.nav-scrim { animation: nav-scrim .2s ease-out; }
+@media (prefers-reduced-motion: reduce) { .nav-drop, .nav-scrim { animation: none; } }
