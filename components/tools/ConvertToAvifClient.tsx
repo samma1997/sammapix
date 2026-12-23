@@ -294,7 +294,7 @@ export default function ConvertToAvifClient() {
             <p className="text-xs text-grey">
               {isPro
                 ? `Up to ${MAX_FILES_PRO} files`
-                : `Up to ${MAX_FILES_FREE} files (Pro = ${MAX_FILES_PRO})`}{" "}
+                : `Up to ${fileLimit} files (Pro = ${MAX_FILES_PRO})`}{" "}
               · Browser-based, no upload
             </p>
           </div>
@@ -508,7 +508,7 @@ export default function ConvertToAvifClient() {
               strokeWidth={2}
             />
             <p className="text-xs text-yellow-900">
-              Free tier: max {MAX_FILES_FREE} files per batch. Upgrade to Pro
+              Free tier: max {fileLimit} files per batch. Upgrade to Pro
               for up to {MAX_FILES_PRO}.
             </p>
           </div>

@@ -7,20 +7,12 @@ import {
   type Node,
   type NodeProps,
 } from "@xyflow/react";
-import {
-  Upload,
-  Settings2,
-  Download,
-  CheckCircle2,
-  Loader2,
-  AlertCircle,
-  X,
-  Lock,
-} from "lucide-react";
+import { Upload, Download, Loader2, X, Lock } from "lucide-react";
 import JSZip from "jszip";
 import { useSession } from "next-auth/react";
 import ProUpsellModal from "@/components/ui/ProUpsellModal";
-import { NODE_SPECS, type NodeKind, type StudioImage } from "@/lib/studio/nodes";
+import PixelIcon, { type PixelKind } from "@/components/brand/PixelIcon";
+import { NODE_SPECS, isProcessingKind, type NodeKind, type StudioImage } from "@/lib/studio/nodes";
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 
@@ -74,38 +66,25 @@ export const StudioCallbacksContext = createContext<StudioCallbacks | null>(null
  */
 export const StudioSourceContext = createContext<File | null>(null);
 
-// Port colour
-const PORT_COLOR = "#10B981";
-
-// ── Status ring colour helper ─────────────────────────────────────────────────
-
-function statusBorderClass(status: NodeStatus | undefined): string {
-  switch (status) {
-    case "running":
-      return "border-ink";
-    case "done":
-      return "border-[#10B981]";
-    case "error":
-      return "border-[#EF4444]";
-    default:
-      return "border-hair";
-  }
+/** Come si mostrano i blocchi: compatti (impostazioni nel pannello) o con le impostazioni dentro. */
+export interface StudioView {
+  compact: boolean;
+  selectedId: string | null;
+  /** id del blocco → numero del passo */
+  steps: Map<string, number>;
 }
+export const StudioViewContext = createContext<StudioView>({ compact: false, selectedId: null, steps: new Map() });
 
-// ── Handle styles ─────────────────────────────────────────────────────────────
-//
-// The inline style object is generated via a tiny helper so we can apply the
-// same values consistently for both source and target handles.
-// Hover is handled with a CSS class injected into the global scope once.
-
-const PORT_STYLE_BASE: React.CSSProperties = {
-  background: PORT_COLOR,
-  width: 14,
-  height: 14,
-  border: "2.5px solid white",
-  transition: "transform 0.15s cubic-bezier(0.32, 0.72, 0, 1), box-shadow 0.15s cubic-bezier(0.32, 0.72, 0, 1)",
+const PORT_STYLE: React.CSSProperties = {
+  background: "#0A0A0A",
+  width: 12,
+  height: 12,
+  borderRadius: 0,
+  border: "2px solid #FFFFFF",
   cursor: "crosshair",
 };
+
+const EASE = "ease-[cubic-bezier(.32,.72,0,1)]";
 
 // ── Config controls ───────────────────────────────────────────────────────────
 
@@ -121,7 +100,7 @@ function ResizeConfig({
 
   return (
     <div className="space-y-2">
-      <p className="text-[10px] font-medium text-grey uppercase tracking-wide">
+      <p className="m-0 font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-grey">
         Max side
       </p>
       <div className="flex flex-wrap gap-1.5">
@@ -130,10 +109,10 @@ function ResizeConfig({
             key={px}
             onClick={() => onChange({ maxPx: px })}
             className={[
-              "px-2 py-0.5 rounded text-xs font-medium transition-colors",
+              "nodrag rounded-lg px-2.5 py-1.5 text-[13px] font-bold transition-colors shadow-[inset_0_0_0_1.5px_#0A0A0A]",
               current === px
-                ? "bg-ink text-white"
-                : "bg-paper text-grey hover:bg-[#E5E5E5]",
+                ? "bg-ink text-lime"
+                : "bg-white text-ink hover:bg-lime",
             ].join(" ")}
           >
             {px}px
@@ -156,10 +135,10 @@ function CompressConfig({
   return (
     <div className="space-y-2">
       <div className="flex justify-between items-center">
-        <p className="text-[10px] font-medium text-grey uppercase tracking-wide">
+        <p className="m-0 font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-grey">
           Quality
         </p>
-        <span className="text-[11px] font-semibold text-ink">{quality}</span>
+        <span className="text-sm font-bold text-ink">{quality}</span>
       </div>
       <input
         type="range"
@@ -169,7 +148,7 @@ function CompressConfig({
         onChange={(e) => onChange({ quality: Number(e.target.value) })}
         className="w-full h-1.5 accent-[#0A0A0A] cursor-pointer"
       />
-      <div className="flex justify-between text-[9px] text-grey/70">
+      <div className="flex justify-between text-[11px] text-grey">
         <span>10</span>
         <span>100</span>
       </div>
@@ -189,10 +168,10 @@ function WebPConfig({
   return (
     <div className="space-y-2">
       <div className="flex justify-between items-center">
-        <p className="text-[10px] font-medium text-grey uppercase tracking-wide">
+        <p className="m-0 font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-grey">
           Quality
         </p>
-        <span className="text-[11px] font-semibold text-ink">{quality}</span>
+        <span className="text-sm font-bold text-ink">{quality}</span>
       </div>
       <input
         type="range"
@@ -217,7 +196,7 @@ function RotateConfig({
 
   return (
     <div className="space-y-2">
-      <p className="text-[10px] font-medium text-grey uppercase tracking-wide">
+      <p className="m-0 font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-grey">
         Degrees
       </p>
       <div className="flex gap-1.5">
@@ -226,13 +205,13 @@ function RotateConfig({
             key={deg}
             onClick={() => onChange({ degrees: deg })}
             className={[
-              "flex-1 py-0.5 rounded text-xs font-medium transition-colors",
+              "nodrag flex-1 rounded-lg py-1.5 text-[13px] font-bold transition-colors shadow-[inset_0_0_0_1.5px_#0A0A0A]",
               current === deg
-                ? "bg-ink text-white"
-                : "bg-paper text-grey hover:bg-[#E5E5E5]",
+                ? "bg-ink text-lime"
+                : "bg-white text-ink hover:bg-lime",
             ].join(" ")}
           >
-            {deg}deg
+            {deg}°
           </button>
         ))}
       </div>
@@ -255,10 +234,10 @@ function PillBtn({
     <button
       onClick={onClick}
       className={[
-        "px-2 py-0.5 rounded text-xs font-medium transition-colors",
+        "nodrag rounded-lg px-2.5 py-1.5 text-[13px] font-bold transition-colors shadow-[inset_0_0_0_1.5px_#0A0A0A]",
         active
-          ? "bg-ink text-white"
-          : "bg-paper text-grey hover:bg-[#E5E5E5]",
+          ? "bg-ink text-lime"
+          : "bg-white text-ink hover:bg-lime",
       ].join(" ")}
     >
       {children}
@@ -279,7 +258,7 @@ function FlipConfig({
     config.direction === "vertical" ? "vertical" : "horizontal";
   return (
     <div className="space-y-2">
-      <p className="text-[10px] font-medium text-grey uppercase tracking-wide">
+      <p className="m-0 font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-grey">
         Direction
       </p>
       <div className="flex gap-1.5">
@@ -312,7 +291,7 @@ function CropConfig({
   const cells = [0, 0.5, 1];
   return (
     <div className="space-y-2">
-      <p className="text-[10px] font-medium text-grey uppercase tracking-wide">
+      <p className="m-0 font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-grey">
         Ratio
       </p>
       <div className="flex flex-wrap gap-1.5">
@@ -355,7 +334,7 @@ function CropConfig({
               })
             )}
           </div>
-          <p className="text-[10px] text-grey/70 leading-snug">Crop position</p>
+          <p className="text-xs text-grey leading-snug">Crop position</p>
         </div>
       )}
     </div>
@@ -493,7 +472,7 @@ function CropPreview({
           />
         </div>
       </div>
-      <p className="text-[9px] text-grey/70 leading-snug">
+      <p className="text-[11px] text-grey leading-snug">
         Drag to move · drag the corner dot to zoom
       </p>
     </div>
@@ -513,7 +492,7 @@ function BorderConfig({
   const width = typeof config.width === "number" ? config.width : 20;
   return (
     <div className="space-y-2">
-      <p className="text-[10px] font-medium text-grey uppercase tracking-wide">
+      <p className="m-0 font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-grey">
         Color
       </p>
       <div className="flex items-center gap-2">
@@ -521,17 +500,17 @@ function BorderConfig({
           type="color"
           value={color}
           onChange={(e) => onChange({ color: e.target.value })}
-          className="h-6 w-10 rounded cursor-pointer border border-hair bg-transparent p-0.5"
+          className="h-9 w-14 cursor-pointer rounded-lg border-[1.5px] border-ink bg-white p-1"
         />
-        <span className="text-[11px] text-grey font-mono">
+        <span className="font-mono text-[13px] font-bold text-ink">
           {color.toUpperCase()}
         </span>
       </div>
       <div className="flex justify-between items-center">
-        <p className="text-[10px] font-medium text-grey uppercase tracking-wide">
+        <p className="m-0 font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-grey">
           Width
         </p>
-        <span className="text-[11px] font-semibold text-ink">{width}px</span>
+        <span className="text-sm font-bold text-ink">{width}px</span>
       </div>
       <input
         type="range"
@@ -541,7 +520,7 @@ function BorderConfig({
         onChange={(e) => onChange({ width: Number(e.target.value) })}
         className="w-full h-1.5 accent-[#0A0A0A] cursor-pointer"
       />
-      <div className="flex justify-between text-[9px] text-grey/70">
+      <div className="flex justify-between text-[11px] text-grey">
         <span>0</span>
         <span>100</span>
       </div>
@@ -562,7 +541,7 @@ function RoundConfig({
   const radius = typeof config.radius === "number" ? config.radius : 40;
   return (
     <div className="space-y-2">
-      <p className="text-[10px] font-medium text-grey uppercase tracking-wide">
+      <p className="m-0 font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-grey">
         Mode
       </p>
       <div className="flex gap-1.5">
@@ -575,10 +554,10 @@ function RoundConfig({
       {mode === "corners" && (
         <>
           <div className="flex justify-between items-center">
-            <p className="text-[10px] font-medium text-grey uppercase tracking-wide">
+            <p className="m-0 font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-grey">
               Radius
             </p>
-            <span className="text-[11px] font-semibold text-ink">{radius}px</span>
+            <span className="text-sm font-bold text-ink">{radius}px</span>
           </div>
           <input
             type="range"
@@ -588,7 +567,7 @@ function RoundConfig({
             onChange={(e) => onChange({ radius: Number(e.target.value) })}
             className="w-full h-1.5 accent-[#0A0A0A] cursor-pointer"
           />
-          <div className="flex justify-between text-[9px] text-grey/70">
+          <div className="flex justify-between text-[11px] text-grey">
             <span>0</span>
             <span>200</span>
           </div>
@@ -610,7 +589,7 @@ function FilterConfig({
   const preset = typeof config.preset === "string" ? config.preset : "grayscale";
   return (
     <div className="space-y-2">
-      <p className="text-[10px] font-medium text-grey uppercase tracking-wide">
+      <p className="m-0 font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-grey">
         Preset
       </p>
       <div className="flex flex-wrap gap-1.5">
@@ -637,8 +616,8 @@ function BlurConfig({
   return (
     <div className="space-y-2">
       <div className="flex justify-between items-center">
-        <p className="text-[10px] font-medium text-grey uppercase tracking-wide">Blur</p>
-        <span className="text-[11px] font-semibold text-ink">{amount}px</span>
+        <p className="m-0 font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-grey">Blur</p>
+        <span className="text-sm font-bold text-ink">{amount}px</span>
       </div>
       <input
         type="range" min={1} max={40} value={amount}
@@ -662,8 +641,8 @@ function PixelateConfig({
   return (
     <div className="space-y-2">
       <div className="flex justify-between items-center">
-        <p className="text-[10px] font-medium text-grey uppercase tracking-wide">Block size</p>
-        <span className="text-[11px] font-semibold text-ink">{size}px</span>
+        <p className="m-0 font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-grey">Block size</p>
+        <span className="text-sm font-bold text-ink">{size}px</span>
       </div>
       <input
         type="range" min={2} max={60} value={size}
@@ -690,7 +669,7 @@ function WatermarkConfig({
 
   return (
     <div className="space-y-2">
-      <p className="text-[10px] font-medium text-grey uppercase tracking-wide">
+      <p className="m-0 font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-grey">
         Text
       </p>
       <input
@@ -698,23 +677,23 @@ function WatermarkConfig({
         value={text}
         onChange={(e) => onChange({ text: e.target.value })}
         placeholder="SammaPix"
-        className="w-full px-2 py-1 text-xs rounded border border-hair bg-paper text-ink outline-none focus:border-ink"
+        className="w-full h-10 rounded-[10px] bg-white px-3 text-[15px] text-ink shadow-[inset_0_0_0_1.5px_#0A0A0A] outline-none focus:shadow-[inset_0_0_0_2px_#0A0A0A,0_0_0_3px_#CCFF4D]"
       />
-      <p className="text-[10px] font-medium text-grey uppercase tracking-wide">
+      <p className="m-0 font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-grey">
         Position
       </p>
       <div className="flex flex-wrap gap-1.5">
         {(["top-left", "center", "bottom-right"] as const).map((pos) => (
           <PillBtn key={pos} active={position === pos} onClick={() => onChange({ position: pos })}>
-            {pos === "top-left" ? "Top L" : pos === "center" ? "Center" : "Bot R"}
+            {pos === "top-left" ? "Top left" : pos === "center" ? "Center" : "Bottom right"}
           </PillBtn>
         ))}
       </div>
       <div className="flex justify-between items-center">
-        <p className="text-[10px] font-medium text-grey uppercase tracking-wide">
+        <p className="m-0 font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-grey">
           Opacity
         </p>
-        <span className="text-[11px] font-semibold text-ink">{opacity}%</span>
+        <span className="text-sm font-bold text-ink">{opacity}%</span>
       </div>
       <input
         type="range"
@@ -724,7 +703,7 @@ function WatermarkConfig({
         onChange={(e) => onChange({ opacity: Number(e.target.value) })}
         className="w-full h-1.5 accent-[#0A0A0A] cursor-pointer"
       />
-      <div className="flex justify-between text-[9px] text-grey/70">
+      <div className="flex justify-between text-[11px] text-grey">
         <span>10</span>
         <span>100</span>
       </div>
@@ -756,10 +735,10 @@ function AdjustConfig({
       ).map(({ key, label, value }) => (
         <div key={key} className="space-y-1">
           <div className="flex justify-between items-center">
-            <p className="text-[10px] font-medium text-grey uppercase tracking-wide">
+            <p className="m-0 font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-grey">
               {label}
             </p>
-            <span className="text-[11px] font-semibold text-ink">{value}</span>
+            <span className="text-sm font-bold text-ink">{value}</span>
           </div>
           <input
             type="range"
@@ -769,7 +748,7 @@ function AdjustConfig({
             onChange={(e) => onChange({ [key]: Number(e.target.value) })}
             className="w-full h-1.5 accent-[#0A0A0A] cursor-pointer"
           />
-          <div className="flex justify-between text-[9px] text-grey/70">
+          <div className="flex justify-between text-[11px] text-grey">
             <span>0</span>
             <span>100</span>
             <span>200</span>
@@ -797,7 +776,7 @@ function ConvertConfig({
 
   return (
     <div className="space-y-2">
-      <p className="text-[10px] font-medium text-grey uppercase tracking-wide">
+      <p className="m-0 font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-grey">
         Format
       </p>
       <div className="flex gap-1.5">
@@ -808,7 +787,7 @@ function ConvertConfig({
         ))}
       </div>
       {format === "jpg" && (
-        <p className="text-[10px] text-grey/70 leading-snug">
+        <p className="text-xs text-grey leading-snug">
           Transparency flattened to white.
         </p>
       )}
@@ -829,7 +808,7 @@ function BackgroundConfig({
 
   return (
     <div className="space-y-2">
-      <p className="text-[10px] font-medium text-grey uppercase tracking-wide">
+      <p className="m-0 font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-grey">
         Color
       </p>
       <div className="flex items-center gap-2">
@@ -837,13 +816,13 @@ function BackgroundConfig({
           type="color"
           value={color}
           onChange={(e) => onChange({ color: e.target.value })}
-          className="h-6 w-10 rounded cursor-pointer border border-hair bg-transparent p-0.5"
+          className="h-9 w-14 cursor-pointer rounded-lg border-[1.5px] border-ink bg-white p-1"
         />
-        <span className="text-[11px] text-grey font-mono">
+        <span className="font-mono text-[13px] font-bold text-ink">
           {color.toUpperCase()}
         </span>
       </div>
-      <p className="text-[10px] text-grey/70 leading-snug">
+      <p className="text-xs text-grey leading-snug">
         Flattens transparency. Useful after Round Corners.
       </p>
     </div>
@@ -862,7 +841,7 @@ function AiRenameConfig({
   const locale = config.locale === "it" ? "it" : "en";
   return (
     <div className="space-y-2">
-      <p className="text-[10px] font-medium text-grey uppercase tracking-wide">
+      <p className="m-0 font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-grey">
         Language
       </p>
       <div className="flex gap-1.5">
@@ -872,8 +851,8 @@ function AiRenameConfig({
           </PillBtn>
         ))}
       </div>
-      <p className="text-[10px] text-grey/70 leading-snug">
-        Renames files with AI-generated SEO names. Login required.
+      <p className="text-xs text-grey leading-snug">
+        Uses 1 AI credit per photo. A small copy of each photo goes to Google Gemini to read it. You need an account.
       </p>
     </div>
   );
@@ -881,81 +860,64 @@ function AiRenameConfig({
 
 // ── Input dropzone ─────────────────────────────────────────────────────────────
 
-function InputConfig({
+/** Scelta delle foto, usata dal blocco Input (lavagna, pannello e telefono). */
+export function InputPicker({
   files,
-  onFilesChange,
   nodeId,
+  listen = false,
 }: {
   files?: File[];
-  onFilesChange?: (id: string, files: File[]) => void;
   nodeId: string;
+  /** Solo un InputPicker per volta ascolta "studio:open-picker". */
+  listen?: boolean;
 }) {
+  const cbs = useContext(StudioCallbacksContext);
   const inputRef = useRef<HTMLInputElement>(null);
   const [dragging, setDragging] = useState(false);
 
   const handleFiles = useCallback(
     (incoming: FileList | null) => {
-      if (!incoming || !onFilesChange) return;
-      const arr = Array.from(incoming).filter((f) =>
-        f.type.startsWith("image/")
-      );
-      if (arr.length > 0) onFilesChange(nodeId, arr);
+      if (!incoming || !cbs) return;
+      const arr = Array.from(incoming).filter((f) => f.type.startsWith("image/"));
+      if (arr.length > 0) cbs.onFilesChange(nodeId, arr);
     },
-    [nodeId, onFilesChange]
+    [nodeId, cbs]
   );
 
-  // Listen for the custom event emitted by StudioCanvas when the onboarding
-  // overlay selects a template and wants to open this node's file picker.
+  // Il pannello iniziale carica un modello e poi apre la scelta delle foto.
   React.useEffect(() => {
+    if (!listen) return;
     function onOpenPicker(e: Event) {
       const detail = (e as CustomEvent<{ nodeId: string }>).detail;
-      if (detail?.nodeId === nodeId) {
-        inputRef.current?.click();
-      }
+      if (detail?.nodeId === nodeId) inputRef.current?.click();
     }
     window.addEventListener("studio:open-picker", onOpenPicker);
     return () => window.removeEventListener("studio:open-picker", onOpenPicker);
-  }, [nodeId]);
+  }, [nodeId, listen]);
 
+  const n = files?.length ?? 0;
   return (
-    <div className="space-y-2">
+    <>
       <input
         ref={inputRef}
         type="file"
         accept="image/*"
         multiple
         className="hidden"
-        onChange={(e) => handleFiles(e.target.files)}
+        onChange={(e) => { handleFiles(e.target.files); e.target.value = ""; }}
       />
       <button
-        onDragOver={(e) => {
-          e.preventDefault();
-          setDragging(true);
-        }}
+        type="button"
+        onDragOver={(e) => { e.preventDefault(); setDragging(true); }}
         onDragLeave={() => setDragging(false)}
-        onDrop={(e) => {
-          e.preventDefault();
-          setDragging(false);
-          handleFiles(e.dataTransfer.files);
-        }}
-        onClick={() => inputRef.current?.click()}
-        className={[
-          "w-full rounded-lg border-2 border-dashed py-4 flex flex-col items-center gap-1 transition-colors cursor-pointer",
-          dragging
-            ? "border-ink bg-lime/50"
-            : "border-[#D4D4D4] hover:border-ink",
-        ].join(" ")}
+        onDrop={(e) => { e.preventDefault(); e.stopPropagation(); setDragging(false); handleFiles(e.dataTransfer.files); }}
+        onClick={(e) => { e.stopPropagation(); inputRef.current?.click(); }}
+        className={`nodrag flex w-full cursor-pointer items-center justify-center gap-2 rounded-[10px] border-[1.5px] border-dashed border-ink px-3 py-3 text-[13px] font-bold text-ink transition-colors duration-200 ${EASE} ${dragging ? "bg-lime" : "bg-white hover:bg-lime"}`}
       >
-        <Upload className="h-4 w-4 text-grey/70" strokeWidth={1.5} />
-        {files && files.length > 0 ? (
-          <p className="text-[11px] font-medium text-ink">
-            {files.length} image{files.length !== 1 ? "s" : ""} loaded
-          </p>
-        ) : (
-          <p className="text-[11px] text-grey/70">Click or drop images</p>
-        )}
+        <Upload className="h-4 w-4" strokeWidth={2} />
+        {n > 0 ? `${n} photo${n !== 1 ? "s" : ""} · change` : "Choose or drop photos"}
       </button>
-    </div>
+    </>
   );
 }
 
@@ -969,13 +931,7 @@ function fmtMB(bytes: number): string {
 
 // ── Output download ────────────────────────────────────────────────────────────
 
-function OutputDisplay({
-  results,
-  outdated,
-}: {
-  results?: StudioImage[];
-  outdated?: boolean;
-}) {
+export function OutputDisplay({ results, outdated }: { results?: StudioImage[]; outdated?: boolean }) {
   const [downloading, setDownloading] = useState(false);
   const [zipUpsellOpen, setZipUpsellOpen] = useState(false);
 
@@ -990,10 +946,8 @@ function OutputDisplay({
       setPreviews([]);
       return;
     }
-    const made = results.slice(0, 4).map((img) => ({
-      url: URL.createObjectURL(img.blob),
-      name: img.name,
-    }));
+    // Tutte le foto si possono salvare gratis una per una, quindi si vedono tutte.
+    const made = results.map((img) => ({ url: URL.createObjectURL(img.blob), name: img.name }));
     setPreviews(made);
     return () => made.forEach((p) => URL.revokeObjectURL(p.url));
   }, [results]);
@@ -1024,9 +978,7 @@ function OutputDisplay({
     try {
       const zip = new JSZip();
       results.forEach((img, i) => {
-        const safeName =
-          img.name ||
-          `image-${i + 1}.${img.blob.type.split("/")[1] || "jpg"}`;
+        const safeName = img.name || `image-${i + 1}.${img.blob.type.split("/")[1] || "jpg"}`;
         zip.file(safeName, img.blob);
       });
       const content = await zip.generateAsync({ type: "blob" });
@@ -1043,367 +995,225 @@ function OutputDisplay({
   };
 
   const count = results?.length ?? 0;
+  if (!results || count === 0) {
+    return <p className="m-0 text-sm leading-normal text-grey">Press Run to see the finished photos here.</p>;
+  }
 
-  // Size summary: sum originalSize (before) and blob.size (after)
-  const totalBefore = results
-    ? results.reduce((acc, img) => acc + (img.originalSize ?? 0), 0)
-    : 0;
-  const totalAfter = results
-    ? results.reduce((acc, img) => acc + img.blob.size, 0)
-    : 0;
-  const hasSizeData = totalBefore > 0 && totalAfter > 0;
-  const savedPct =
-    hasSizeData && totalBefore > totalAfter
-      ? Math.round(((totalBefore - totalAfter) / totalBefore) * 100)
-      : null;
+  const before = results.reduce((acc, img) => acc + (img.originalSize ?? 0), 0);
+  const after = results.reduce((acc, img) => acc + img.blob.size, 0);
+  const savedPct = before > after && after > 0 ? Math.round(((before - after) / before) * 100) : null;
 
   return (
-    <div className="space-y-2">
-      {count > 0 ? (
-        <>
-          {/* Size summary */}
-          {hasSizeData && !outdated && (
-            <div className="flex items-center justify-between px-2 py-1 rounded-md bg-[#F0FDF4] border border-[#BBF7D0]">
-              <span className="text-[10px] text-[#166534] font-medium">
-                {count} {count === 1 ? "image" : "images"} &middot; {fmtMB(totalBefore)} &rarr; {fmtMB(totalAfter)}
-                {savedPct !== null ? (
-                  <span className="ml-1 font-semibold">(-{savedPct}%)</span>
-                ) : (
-                  <span className="ml-1 text-grey/70 font-normal">(already optimized)</span>
-                )}
-              </span>
-            </div>
-          )}
-
-          {/* Final preview: thumbnails of the processed result */}
-          <div
-            className="grid grid-cols-2 gap-1"
-            style={{ opacity: outdated ? 0.45 : 1, transition: "opacity 0.25s cubic-bezier(0.32,0.72,0,1)" }}
-          >
-            {previews.map((p, i) => (
-              <button
-                key={i}
-                type="button"
-                onClick={() => results && results[i] && downloadOne(results[i])}
-                title="Download this image (free)"
-                className="nodrag group relative aspect-square rounded-md overflow-hidden border border-hair bg-paper"
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={p.url}
-                  alt={p.name}
-                  className="w-full h-full object-cover"
-                />
-                <span className="absolute inset-0 flex items-center justify-center bg-black/0 group-hover:bg-black/35 transition-colors">
-                  <Download className="h-4 w-4 text-white opacity-0 group-hover:opacity-100 transition-opacity" strokeWidth={2} />
-                </span>
-              </button>
-            ))}
-          </div>
-          <p className="text-[11px] text-center text-grey">
-            {outdated ? (
-              <span className="text-[#F59E0B] font-medium">outdated</span>
-            ) : (
-              <>
-                {count > 1 ? (
-                  <span className="text-grey/70">showing 1 of {count}</span>
-                ) : (
-                  <span className="font-semibold text-[#10B981]">{count} image ready</span>
-                )}
-                {count > previews.length && (
-                  <span className="text-grey/70"> (+{count - previews.length} more)</span>
-                )}
-              </>
-            )}
-          </p>
-          <button
-            onClick={handleDownload}
-            disabled={downloading}
-            className="nodrag w-full flex items-center justify-center gap-1.5 px-3 py-1.5 bg-ink hover:bg-ink/85 text-white text-xs font-medium rounded-lg transition-colors disabled:opacity-60"
-          >
-            {downloading ? (
-              <Loader2 className="h-3 w-3 animate-spin" strokeWidth={1.5} />
-            ) : count > 1 && !isPro ? (
-              <Lock className="h-3 w-3" strokeWidth={2} />
-            ) : (
-              <Download className="h-3 w-3" strokeWidth={1.5} />
-            )}
-            {downloading
-              ? "Zipping..."
-              : count > 1
-              ? `Download ZIP (${count})`
-              : "Download"}
-          </button>
-          {count > 1 && !isPro && (
-            <p className="text-[9px] text-center text-grey/70 leading-snug">
-              Tap an image to save it free · ZIP all {count} with a Day Pass
-            </p>
-          )}
-
-          <ProUpsellModal open={zipUpsellOpen} onClose={() => setZipUpsellOpen(false)} trigger="zip" />
-        </>
-      ) : (
-        <p className="text-[11px] text-center text-grey/70">
-          Run the pipeline to see results here.
+    <div className="flex flex-col gap-3">
+      {outdated ? (
+        <p className="m-0 rounded-[10px] bg-paper px-3 py-2 text-[13px] font-bold text-ink">You changed something. Press Run to update.</p>
+      ) : before > 0 && (
+        <p className="m-0 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 rounded-[10px] bg-lime px-3 py-2 text-[13px] font-bold text-ink">
+          <span>{count} {count === 1 ? "photo" : "photos"} · {fmtMB(before)} → {fmtMB(after)}</span>
+          {savedPct !== null && <span className="font-mono text-xs">−{savedPct}%</span>}
         </p>
       )}
+      <div className={`nowheel grid max-h-[260px] grid-cols-3 gap-1.5 overflow-y-auto transition-opacity duration-300 ${EASE} ${outdated ? "opacity-40" : ""}`}>
+        {previews.map((p, i) => (
+          <button
+            key={p.url}
+            type="button"
+            onClick={() => results[i] && downloadOne(results[i])}
+            title={`Download ${p.name}`}
+            aria-label={`Download ${p.name}`}
+            className="nodrag group relative aspect-square overflow-hidden rounded-lg border border-ink bg-paper"
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={p.url} alt="" loading="lazy" className="h-full w-full object-cover" />
+            <span className="absolute bottom-1 right-1 flex h-6 w-6 items-center justify-center rounded-md bg-ink text-lime">
+              <Download className="h-3.5 w-3.5" strokeWidth={2.25} />
+            </span>
+          </button>
+        ))}
+      </div>
+      <button
+        type="button"
+        onClick={handleDownload}
+        disabled={downloading}
+        className={`nodrag inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-ink px-3 text-[15px] font-bold text-lime transition-[transform,background-color,color] duration-200 ${EASE} hover:bg-lime hover:text-ink hover:shadow-[inset_0_0_0_2px_#0A0A0A] active:scale-[.97] disabled:opacity-60`}
+      >
+        {downloading ? <Loader2 className="h-4 w-4 animate-spin" /> : count > 1 && !isPro ? <Lock className="h-4 w-4" strokeWidth={2.25} /> : <Download className="h-4 w-4" strokeWidth={2.25} />}
+        {downloading ? "Zipping…" : count > 1 ? `Download ZIP (${count})` : "Download"}
+      </button>
+      {count > 1 && !isPro && (
+        <p className="m-0 text-[13px] leading-snug text-grey">Saving one photo at a time is free. One ZIP with all {count} needs a Day Pass or Pro.</p>
+      )}
+      <ProUpsellModal open={zipUpsellOpen} onClose={() => setZipUpsellOpen(false)} trigger="zip" />
     </div>
   );
 }
 
-// ── Per-step preview thumbnail ──────────────────────────────────────────────────
+// ── Per-step preview ──────────────────────────────────────────────────────────
 
-function NodePreview({
-  blob,
-  label,
-  count,
-  outdated,
-}: {
-  blob: Blob;
-  label?: string;
-  /** If > 1, shows a "1 of N" badge */
-  count?: number;
-  outdated?: boolean;
-}) {
-  const [url, setUrl] = useState<string>("");
+function useBlobUrl(blob?: Blob): string {
+  const [url, setUrl] = useState("");
   React.useEffect(() => {
+    if (!blob) { setUrl(""); return; }
     const u = URL.createObjectURL(blob);
     setUrl(u);
     return () => URL.revokeObjectURL(u);
   }, [blob]);
+  return url;
+}
 
+function NodePreview({ blob, label, count, outdated }: { blob: Blob; label: string; count?: number; outdated?: boolean }) {
+  const url = useBlobUrl(blob);
   if (!url) return null;
-
   return (
     <button
       type="button"
       onClick={() => window.open(url, "_blank")}
-      className="nodrag relative w-full rounded-lg overflow-hidden border border-hair bg-paper group"
-      title="Click to enlarge"
-      style={{
-        opacity: outdated ? 0.45 : 1,
-        transition: "opacity 0.25s cubic-bezier(0.32,0.72,0,1)",
-      }}
+      className={`nodrag relative w-full overflow-hidden rounded-[10px] border border-ink bg-paper transition-opacity duration-300 ${EASE} ${outdated ? "opacity-45" : ""}`}
+      title="Open full size"
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={url} alt={label ?? "preview"} className="w-full h-40 object-contain" />
-
-      {/* Bottom-left badges row */}
-      <div className="absolute bottom-1 left-1 flex items-center gap-1">
-        {label && (
-          <span className="text-[9px] font-medium px-1.5 py-0.5 rounded bg-black/55 text-white">
-            {label}
-          </span>
-        )}
-        {count !== undefined && count > 1 && (
-          <span className="text-[9px] font-medium px-1.5 py-0.5 rounded bg-lime/50 text-white">
-            1 of {count}
-          </span>
-        )}
-        {outdated && (
-          <span className="text-[9px] font-medium px-1.5 py-0.5 rounded bg-[#F59E0B]/80 text-white">
-            outdated
-          </span>
-        )}
-      </div>
-
-      <span className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors" />
+      <img src={url} alt={label} className="h-40 w-full object-contain" />
+      <span className="absolute bottom-1.5 left-1.5 rounded-md bg-ink px-1.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-[0.06em] text-lime">
+        {outdated ? "Old result" : label}{count && count > 1 ? ` · 1 of ${count}` : ""}
+      </span>
     </button>
+  );
+}
+
+// ── Icona e riassunto del blocco ──────────────────────────────────────────────
+
+export const KIND_ICON: Record<NodeKind, PixelKind> = {
+  input: "img", resize: "resize", crop: "crop", rotate: "convert", flip: "scale", round: "app",
+  filter: "img", adjust: "list", blur: "img", pixelate: "arch", border: "big", background: "img", watermark: "watermark",
+  compress: "compress", webp: "convert", convert: "convert", "exif-strip": "exif", "ai-rename": "ai", output: "dl",
+};
+
+export function summary(kind: NodeKind, c: Record<string, unknown>): string {
+  switch (kind) {
+    case "resize": return `${c.maxPx ?? 1080} px`;
+    case "crop": return String(c.ratio ?? "1:1");
+    case "rotate": return `${c.degrees ?? 90}°`;
+    case "flip": return String(c.direction ?? "horizontal");
+    case "round": return c.mode === "circle" ? "circle" : `${c.radius ?? 40} px`;
+    case "filter": return String(c.preset ?? "grayscale");
+    case "adjust": return [c.brightness ?? 100, c.contrast ?? 100, c.saturation ?? 100].join(" · ");
+    case "blur": return `${c.amount ?? 8} px`;
+    case "pixelate": return `blocks ${c.size ?? 12}`;
+    case "border": return `${c.width ?? 20} px ${String(c.color ?? "#FFFFFF").toUpperCase()}`;
+    case "background": return String(c.color ?? "#FFFFFF").toUpperCase();
+    case "watermark": return String(c.position ?? "bottom-right").replace("-", " ");
+    case "compress": return `quality ${c.quality ?? 80}`;
+    case "webp": return `quality ${c.quality ?? 85}`;
+    case "convert": return String(c.format ?? "jpg").toUpperCase();
+    case "exif-strip": return "all metadata";
+    case "ai-rename": return c.locale === "it" ? "Italian" : "English";
+    default: return "";
+  }
+}
+
+// ── Impostazioni del blocco ───────────────────────────────────────────────────
+
+const CONFIGS: Partial<Record<NodeKind, React.ComponentType<{ config: Record<string, unknown>; onChange: (patch: Record<string, unknown>) => void }>>> = {
+  resize: ResizeConfig, compress: CompressConfig, webp: WebPConfig, rotate: RotateConfig, flip: FlipConfig, crop: CropConfig,
+  border: BorderConfig, round: RoundConfig, filter: FilterConfig, blur: BlurConfig, pixelate: PixelateConfig,
+  watermark: WatermarkConfig, adjust: AdjustConfig, convert: ConvertConfig, background: BackgroundConfig, "ai-rename": AiRenameConfig,
+};
+
+/** Impostazioni, anteprima ed errore di un blocco. Vive nel blocco (pagine combo) o nel pannello a lato. */
+export function NodeSettings({ id, data, listen }: { id: string; data: StudioNodeData; listen?: boolean }) {
+  const cbs = useContext(StudioCallbacksContext);
+  const onChange = useCallback((patch: Record<string, unknown>) => cbs?.onConfigChange(id, patch), [id, cbs]);
+  const { kind, config, status, errorMsg, files, results, previewBlob, previewCount, outdated } = data;
+  const Config = CONFIGS[kind];
+  return (
+    <div className="flex flex-col gap-3">
+      {kind === "input" && <InputPicker files={files} nodeId={id} listen={listen} />}
+      {Config && <Config config={config} onChange={onChange} />}
+      {kind === "exif-strip" && <p className="m-0 text-[13px] leading-normal text-grey">Removes GPS, camera and date from every photo. Nothing to set.</p>}
+      {kind === "output" && <OutputDisplay results={results} outdated={outdated} />}
+      {kind === "input" && files?.[0] && <NodePreview blob={files[0]} label="Original" count={files.length} />}
+      {kind !== "input" && kind !== "output" && previewBlob && (
+        <NodePreview blob={previewBlob} label="After this step" count={previewCount} outdated={outdated} />
+      )}
+      {status === "error" && errorMsg && <p className="m-0 text-[13px] font-semibold leading-snug text-[#B42318]">{errorMsg}</p>}
+    </div>
+  );
+}
+
+/** Icona, "STEP 1", nome e valore: la faccia del blocco, uguale su lavagna e telefono. */
+export function NodeFace({ data, step, row = false }: { data: StudioNodeData; step?: number; row?: boolean }) {
+  const { kind, config, status, files, previewBlob, results, outdated } = data;
+  const thumb = useBlobUrl(kind === "input" ? files?.[0] : kind === "output" ? undefined : previewBlob);
+  const out = kind === "output";
+  const n = kind === "input" ? files?.length ?? 0 : results?.length ?? 0;
+  const eyebrow = status === "running" ? "Working…" : status === "error" ? "Error" : kind === "input" ? "Input" : out ? "Output" : step ? `Step ${step}` : "Not connected";
+  const title = kind === "input" ? (n ? `${n} photo${n === 1 ? "" : "s"}` : "Your photos") : out ? (n > 1 ? "Download ZIP" : "Download") : NODE_SPECS[kind].label;
+  const value = out ? (n ? (outdated ? "run again" : `${n} ready`) : "") : kind === "input" ? "" : summary(kind, config);
+  return (
+    <span className={row ? "flex min-w-0 items-center gap-3" : "flex flex-col gap-2.5"}>
+      <span className="flex shrink-0 items-center gap-2">
+        <span className={out ? "bg-white p-1" : ""}><PixelIcon kind={KIND_ICON[kind]} size={out ? 20 : 27} /></span>
+        {thumb && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={thumb} alt="" className={`h-9 w-9 border border-ink object-cover ${outdated ? "opacity-45" : ""}`} />
+        )}
+      </span>
+      <span className="flex min-w-0 flex-col gap-1">
+        <span className={`font-mono text-[10px] font-bold uppercase tracking-[0.06em] ${out ? "text-lime" : status === "error" ? "text-[#B42318]" : "text-grey"}`}>{eyebrow}</span>
+        <span className={`truncate font-display font-bold leading-tight ${row ? "text-base" : "text-lg"}`}>{title}</span>
+        {value && <span className={`truncate font-mono text-[10px] font-semibold uppercase tracking-[0.06em] ${out ? "text-[#A3A3A3]" : "text-ink"}`}>{value}</span>}
+      </span>
+    </span>
   );
 }
 
 // ── Main node component ───────────────────────────────────────────────────────
 
 function StudioNodeInner({ id, data }: NodeProps<StudioFlowNode>) {
-  const nodeData: StudioNodeData = data;
-  const { kind, config, status, errorMsg, files, results, previewBlob, previewCount, outdated } = nodeData;
+  const { kind, status } = data;
   const spec = NODE_SPECS[kind];
-
   const cbs = useContext(StudioCallbacksContext);
-
-  const handleConfigChange = useCallback(
-    (patch: Record<string, unknown>) => {
-      cbs?.onConfigChange(id, patch);
-    },
-    [id, cbs]
-  );
-
-  // For input nodes, previewCount derives from files.length
-  const inputCount = kind === "input" && files ? files.length : undefined;
-  const shownCount = kind === "input" ? inputCount : previewCount;
+  const { compact, selectedId, steps } = useContext(StudioViewContext);
+  const out = kind === "output";
+  const on = compact && selectedId === id;
 
   return (
     <div
       className={[
-        "min-w-[200px] max-w-[220px] rounded-xl border-2 shadow-sm transition-colors duration-200",
-        "bg-white",
-        statusBorderClass(status),
+        `group relative text-ink transition-[background-color,box-shadow] duration-200 ${EASE}`,
+        compact ? "w-[168px] cursor-pointer p-4" : "w-[232px]",
+        compact && out ? "bg-ink text-white" : on ? "bg-lime" : "bg-white",
+        status === "error" ? "shadow-[0_0_0_2px_#B42318]" : status === "running" || (on && out) ? "shadow-[0_0_0_2px_#0A0A0A,0_0_0_6px_#CCFF4D]" : "shadow-[0_0_0_2px_#0A0A0A]",
       ].join(" ")}
     >
-      {/* Target handle (left, for all non-input nodes) */}
-      {spec.inputs.length > 0 && (
-        <Handle
-          type="target"
-          position={Position.Left}
-          className="studio-handle"
-          style={PORT_STYLE_BASE}
-        />
+      {spec.inputs.length > 0 && <Handle type="target" position={Position.Left} className="studio-handle" style={PORT_STYLE} />}
+
+      {compact ? (
+        <NodeFace data={data} step={steps.get(id)} />
+      ) : (
+        <>
+          <div className={`flex cursor-grab items-center gap-2.5 px-3 py-2.5 active:cursor-grabbing ${out ? "bg-ink text-white" : "border-b-[1.5px] border-ink"}`}>
+            <span className={out ? "bg-white p-1" : ""}><PixelIcon kind={KIND_ICON[kind]} size={out ? 14 : 20} /></span>
+            <span className="min-w-0 truncate font-display text-[15px] font-bold">{spec.label}</span>
+            {status === "running" && <Loader2 className="ml-auto h-4 w-4 animate-spin" strokeWidth={2.25} />}
+          </div>
+          <div className="nodrag cursor-default p-3"><NodeSettings id={id} data={data} listen /></div>
+        </>
       )}
 
-      {/* Header */}
-      <div
-        className="flex items-center justify-between px-3 py-2 rounded-t-[calc(0.75rem-2px)] border-b border-hair cursor-grab active:cursor-grabbing"
-        style={{ borderLeftColor: spec.accent, borderLeftWidth: 3 }}
-      >
-        <div className="flex items-center gap-1.5 min-w-0">
-          <div
-            className="w-2 h-2 rounded-full shrink-0"
-            style={{ background: spec.accent }}
-          />
-          <span className="text-xs font-semibold text-ink truncate">
-            {spec.label}
-          </span>
-        </div>
-
-        {/* Status icon + delete */}
-        <div className="shrink-0 ml-1 flex items-center gap-1">
-          {status === "running" && (
-            <Loader2
-              className="h-3 w-3 animate-spin text-ink"
-              strokeWidth={2}
-            />
-          )}
-          {status === "done" && (
-            <CheckCircle2
-              className="h-3 w-3 text-[#10B981]"
-              strokeWidth={2}
-            />
-          )}
-          {status === "error" && (
-            <AlertCircle className="h-3 w-3 text-[#EF4444]" strokeWidth={2} />
-          )}
-          {(status === "idle" || !status) && (
-            <Settings2
-              className="h-3 w-3 text-grey/70"
-              strokeWidth={1.5}
-            />
-          )}
-          <button
-            type="button"
-            onPointerDown={(e) => e.stopPropagation()}
-            onClick={(e) => {
-              e.stopPropagation();
-              cbs?.onDelete(id);
-            }}
-            className="nodrag flex items-center justify-center h-5 w-5 rounded-md text-grey/70 hover:text-white hover:bg-[#EF4444] transition-colors"
-            title="Delete node"
-            aria-label="Delete node"
-          >
-            <X className="h-3.5 w-3.5" strokeWidth={2.5} />
-          </button>
-        </div>
-      </div>
-
-      {/* Body */}
-      <div className="nodrag px-3 py-2.5 space-y-2">
-        {/* Config controls */}
-        {kind === "input" && (
-          <InputConfig
-            files={files}
-            onFilesChange={cbs?.onFilesChange}
-            nodeId={id}
-          />
-        )}
-        {kind === "resize" && (
-          <ResizeConfig config={config} onChange={handleConfigChange} />
-        )}
-        {kind === "compress" && (
-          <CompressConfig config={config} onChange={handleConfigChange} />
-        )}
-        {kind === "webp" && (
-          <WebPConfig config={config} onChange={handleConfigChange} />
-        )}
-        {kind === "rotate" && (
-          <RotateConfig config={config} onChange={handleConfigChange} />
-        )}
-        {kind === "flip" && (
-          <FlipConfig config={config} onChange={handleConfigChange} />
-        )}
-        {kind === "crop" && (
-          <CropConfig config={config} onChange={handleConfigChange} />
-        )}
-        {kind === "border" && (
-          <BorderConfig config={config} onChange={handleConfigChange} />
-        )}
-        {kind === "round" && (
-          <RoundConfig config={config} onChange={handleConfigChange} />
-        )}
-        {kind === "filter" && (
-          <FilterConfig config={config} onChange={handleConfigChange} />
-        )}
-        {kind === "blur" && (
-          <BlurConfig config={config} onChange={handleConfigChange} />
-        )}
-        {kind === "pixelate" && (
-          <PixelateConfig config={config} onChange={handleConfigChange} />
-        )}
-        {kind === "watermark" && (
-          <WatermarkConfig config={config} onChange={handleConfigChange} />
-        )}
-        {kind === "adjust" && (
-          <AdjustConfig config={config} onChange={handleConfigChange} />
-        )}
-        {kind === "convert" && (
-          <ConvertConfig config={config} onChange={handleConfigChange} />
-        )}
-        {kind === "background" && (
-          <BackgroundConfig config={config} onChange={handleConfigChange} />
-        )}
-        {kind === "exif-strip" && (
-          <p className="text-[11px] text-center text-grey/70">
-            Strips all EXIF data from every image.
-          </p>
-        )}
-        {kind === "ai-rename" && (
-          <AiRenameConfig config={config} onChange={handleConfigChange} />
-        )}
-        {kind === "output" && <OutputDisplay results={results} outdated={outdated} />}
-
-        {/* Live per-step preview */}
-        {kind === "input" && files && files[0] && (
-          <NodePreview
-            blob={files[0]}
-            label="original"
-            count={shownCount}
-            outdated={outdated}
-          />
-        )}
-        {kind !== "input" && kind !== "output" && previewBlob && (
-          <NodePreview
-            blob={previewBlob}
-            label="result"
-            count={shownCount}
-            outdated={outdated}
-          />
-        )}
-
-        {/* Error message */}
-        {status === "error" && errorMsg && (
-          <p className="text-[10px] text-[#EF4444] leading-tight mt-1">
-            {errorMsg}
-          </p>
-        )}
-      </div>
-
-      {/* Source handle (right, for all non-output nodes) */}
-      {spec.outputs.length > 0 && (
-        <Handle
-          type="source"
-          position={Position.Right}
-          className="studio-handle"
-          style={PORT_STYLE_BASE}
-        />
+      {isProcessingKind(kind) && (
+        <button
+          type="button"
+          onPointerDown={(e) => e.stopPropagation()}
+          onClick={(e) => { e.stopPropagation(); cbs?.onDelete(id); }}
+          className="nodrag absolute right-1.5 top-1.5 flex h-7 w-7 items-center justify-center rounded-md text-grey transition-colors hover:bg-ink hover:text-lime"
+          aria-label={`Remove ${spec.label}`}
+        >
+          <X className="h-4 w-4" strokeWidth={2.25} />
+        </button>
       )}
+
+      {spec.outputs.length > 0 && <Handle type="source" position={Position.Right} className="studio-handle" style={PORT_STYLE} />}
     </div>
   );
 }

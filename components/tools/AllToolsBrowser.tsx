@@ -21,6 +21,7 @@ export default function AllToolsBrowser({
   one = "tool",
   many = "tools",
   empty = "No tool for that yet. Try “compress”, “rar” or “pdf”.",
+  start = "all",
 }: {
   items?: BrowserItem[];
   groups?: BrowserGroup[];
@@ -28,9 +29,10 @@ export default function AllToolsBrowser({
   one?: string;
   many?: string;
   empty?: string;
+  start?: string; // gruppo già scelto all'apertura
 } = {}) {
   const [q, setQ] = useState("");
-  const [f, setF] = useState<string>("all");
+  const [f, setF] = useState<string>(start);
   const [open, setOpen] = useState<Record<string, boolean>>({});
   const inputRef = useRef<HTMLInputElement>(null);
 

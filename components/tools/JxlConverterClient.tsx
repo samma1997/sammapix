@@ -394,7 +394,7 @@ export default function JxlConverterClient() {
             <div className="mt-4 flex items-start gap-2 px-4 py-3 border border-[#FDE68A] bg-[#FFFBEB] rounded-md">
               <AlertCircle className="h-4 w-4 text-[#D97706] shrink-0 mt-0.5" strokeWidth={1.5} />
               <p className="text-xs text-[#B45309]">
-                Free plan: {MAX_FILES_FREE} files max.{" "}
+                Free plan: {fileLimit} files max.{" "}
                 <Link href="/dashboard/upgrade" className="underline font-medium">
                   Upgrade to Pro
                 </Link>{" "}

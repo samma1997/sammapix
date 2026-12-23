@@ -406,7 +406,7 @@ export default function CollageMakerClient() {
               : `${files.length} photo${files.length !== 1 ? "s" : ""} loaded — drop more`}
           </p>
           <p className="text-xs text-[#737373] dark:text-[#A3A3A3]">
-            JPG, PNG, WebP, AVIF · Up to {isPro ? MAX_FILES_PRO : MAX_FILES_FREE} files · No upload
+            JPG, PNG, WebP, AVIF · Up to {isPro ? MAX_FILES_PRO : fileLimit} files · No upload
           </p>
         </div>
 
@@ -710,7 +710,7 @@ export default function CollageMakerClient() {
           <div className="p-3 bg-[#FFF8EB] dark:bg-yellow-950/20 border border-yellow-200 dark:border-yellow-900 rounded-md flex items-center gap-2">
             <AlertCircle className="h-4 w-4 text-yellow-700 dark:text-yellow-500 shrink-0" strokeWidth={2} />
             <p className="text-xs text-yellow-900 dark:text-yellow-200">
-              Free tier: max {MAX_FILES_FREE} photos. Upgrade to Pro for up to {MAX_FILES_PRO}.
+              Free tier: max {fileLimit} photos. Upgrade to Pro for up to {MAX_FILES_PRO}.
             </p>
           </div>
         )}

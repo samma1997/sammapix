@@ -19,7 +19,7 @@ import {
 } from "lucide-react";
 import JSZip from "jszip";
 import { useSession } from "next-auth/react";
-import { MAX_FILES_FREE, MAX_FILES_PRO } from "@/lib/constants";
+import { MAX_FILES_FREE, MAX_FILES_PRO, resolveFileLimit } from "@/lib/constants";
 import ProUpsellModal from "@/components/ui/ProUpsellModal";
 
 // ── Types ───────────────────────────────────────────────────────────────────────
@@ -643,7 +643,7 @@ function DropZone({ onFiles }: DropZoneProps) {
 export default function FilmLab() {
   const { data: session } = useSession();
   const isPro = (session?.user as { plan?: string })?.plan === "pro";
-  const filmLimit = isPro ? MAX_FILES_PRO : MAX_FILES_FREE;
+  const filmLimit = resolveFileLimit({ isPro, isAuthenticated: !!session?.user, freeCap: MAX_FILES_FREE, proCap: MAX_FILES_PRO });
 
   const [files, setFiles] = useState<ProcessedFile[]>([]);
   const [settings, setSettings] = useState<FilmSettings>(DEFAULT_SETTINGS);

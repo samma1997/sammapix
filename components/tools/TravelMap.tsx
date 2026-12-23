@@ -15,7 +15,7 @@ import {
 import Link from "next/link";
 import { useSession } from "next-auth/react";
 import ProUpsellModal from "@/components/ui/ProUpsellModal";
-import { MAX_FILES_FREE, MAX_FILES_PRO } from "@/lib/constants";
+import { MAX_FILES_FREE, MAX_FILES_PRO, resolveFileLimit } from "@/lib/constants";
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 
@@ -144,7 +144,7 @@ function colorForCountry(country: string, colorMap: Map<string, string>): string
 export default function TravelMapClient() {
   const { data: session } = useSession();
   const isPro = (session?.user as { plan?: string })?.plan === "pro";
-  const travelLimit = isPro ? MAX_FILES_PRO : MAX_FILES_FREE;
+  const travelLimit = resolveFileLimit({ isPro, isAuthenticated: !!session?.user, freeCap: MAX_FILES_FREE, proCap: MAX_FILES_PRO });
   const [uiState, setUiState] = useState<UIState>("idle");
   const [progressMessage, setProgressMessage] = useState("");
   const [progressPercent, setProgressPercent] = useState(0);
@@ -781,7 +781,7 @@ export default function TravelMapClient() {
               </span>
             ) : (
               <p className="text-[11px] text-[#C4C4C4]">
-                Free: up to {MAX_FILES_FREE} photos &middot;{" "}
+                Free: up to {travelLimit} photos &middot;{" "}
                 <Link href="/dashboard/upgrade" className="underline hover:text-grey">
                   Pro: {MAX_FILES_PRO}
                 </Link>

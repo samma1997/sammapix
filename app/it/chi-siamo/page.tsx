@@ -48,14 +48,14 @@ export default function ChiSiamoPage() {
   const sriLanka = allTrips.find((t) => t.destination.toLowerCase().startsWith("sri lanka"));
   const stats = [
     { n: String(TOOL_COUNT), l: "strumenti gratuiti" },
-    { n: "40+", l: "paesi" },
+    { n: String(allTrips.length), l: "viaggi" },
     { n: String(totalPhotos), l: "foto di viaggio" },
-    { n: "97–99", l: "punteggio Lighthouse" },
+    { n: "MIT", l: "codice aperto" },
   ];
   const cards: { icon: PixelKind; title: string; text: string }[] = [
-    { icon: "phone", title: "Creo prodotti digitali", text: `Progetto e sviluppo strumenti SaaS, siti e piattaforme. SammaPix è il mio prodotto più recente: ${TOOL_COUNT} strumenti usati in oltre 40 paesi.` },
+    { icon: "phone", title: "Creo prodotti digitali", text: `Progetto e sviluppo strumenti SaaS, siti e piattaforme. SammaPix è il mio prodotto più recente: ${TOOL_COUNT} strumenti.` },
     { icon: "img", title: "Fotografia di viaggio", text: `Racconto i miei viaggi con la fotografia. ${sriLanka?.photos.length ?? 71} foto dallo Sri Lanka, scattate e ottimizzate con gli strumenti che ho creato.` },
-    { icon: "compress", title: "Velocità del web", text: "Sono fissato con i Core Web Vitals, l’ottimizzazione delle immagini e un web più veloce. SammaPix fa 97–99 su Lighthouse." },
+    { icon: "compress", title: "Velocità del web", text: "Sono fissato con i Core Web Vitals, l’ottimizzazione delle immagini e un web più veloce." },
   ];
   const featured = [
     { name: "Product Hunt", url: "https://www.producthunt.com/" },
@@ -121,7 +121,7 @@ export default function ChiSiamoPage() {
               servivano a me, probabilmente servivano anche ad altri fotografi.
             </p>
             <p className="m-0">
-              Oggi SammaPix ha {TOOL_COUNT} strumenti gratuiti, usati da fotografi, blogger e sviluppatori in oltre 40 paesi.
+              Oggi SammaPix ha {TOOL_COUNT} strumenti gratuiti, usati da fotografi, blogger e sviluppatori.
               Creo anche{" "}
               <a href="https://sammagym.com" target="_blank" rel="noopener noreferrer" className="font-semibold text-ink underline underline-offset-2">
                 SammaGym

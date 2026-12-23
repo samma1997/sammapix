@@ -29,5 +29,5 @@ export default async function UpgradePage() {
     redirect("/dashboard");
   }
 
-  return <DashboardUpgrade userEmail={user.email ?? null} />;
+  return <DashboardUpgrade />;
 }

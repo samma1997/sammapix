@@ -8,7 +8,7 @@ import PixelIcon, { type PixelKind } from "@/components/brand/PixelIcon";
 export const metadata: Metadata = {
   title: "About Luca Sammarco — Digital Product Builder & Travel Photographer",
   description:
-    `I'm Luca Sammarco, Digital Product Builder and travel photographer. I built SammaPix — ${TOOL_COUNT} free browser-based image tools used in 40+ countries. Most of them run right in your browser.`,
+    `I'm Luca Sammarco, Digital Product Builder and travel photographer. I built SammaPix — ${TOOL_COUNT} free browser-based image tools. Most of them run right in your browser.`,
   keywords: [
     "luca sammarco",
     "digital product builder",
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "About Luca Sammarco — Digital Product Builder & Travel Photographer",
     description:
-      `I'm Luca Sammarco, Digital Product Builder and travel photographer. I built SammaPix — ${TOOL_COUNT} free browser-based image tools used in 40+ countries. Most of them run right in your browser.`,
+      `I'm Luca Sammarco, Digital Product Builder and travel photographer. I built SammaPix — ${TOOL_COUNT} free browser-based image tools. Most of them run right in your browser.`,
     url: `${APP_URL}/about`,
     type: "website",
     images: [
@@ -94,14 +94,14 @@ export default function AboutPage() {
   const sriLanka = allTrips.find((t) => t.destination.toLowerCase().startsWith("sri lanka"));
   const stats = [
     { n: String(TOOL_COUNT), l: "free tools" },
-    { n: "40+", l: "countries" },
+    { n: String(allTrips.length), l: "photo trips" },
     { n: String(totalPhotos), l: "travel photos" },
-    { n: "97–99", l: "Lighthouse score" },
+    { n: "MIT", l: "open-source code" },
   ];
   const cards: { icon: PixelKind; title: string; text: string }[] = [
-    { icon: "phone", title: "Build Digital Products", text: `I design and develop SaaS tools, websites, and platforms. SammaPix is my latest product — ${TOOL_COUNT} browser-based image tools used in 40+ countries.` },
+    { icon: "phone", title: "Build Digital Products", text: `I design and develop SaaS tools, websites, and platforms. SammaPix is my latest product — ${TOOL_COUNT} browser-based image tools.` },
     { icon: "img", title: "Travel Photography", text: `I document my travels through photography. ${sriLanka?.photos.length ?? 71} photos from Sri Lanka, shot and optimized using the tools I built.` },
-    { icon: "compress", title: "Web Performance", text: "I obsess over Core Web Vitals, image optimization, and making the web faster. SammaPix scores 97–99 on Lighthouse." },
+    { icon: "compress", title: "Web Performance", text: "I obsess over Core Web Vitals, image optimization, and making the web faster." },
   ];
   const featured = [
     { name: "Product Hunt", url: "https://www.producthunt.com/" },
@@ -167,7 +167,7 @@ export default function AboutPage() {
               a full toolkit. I made it public because if I needed these tools, other photographers probably did too.
             </p>
             <p className="m-0">
-              Today, SammaPix has {TOOL_COUNT} free tools used by photographers, bloggers, and developers in 40+ countries.
+              Today, SammaPix has {TOOL_COUNT} free tools used by photographers, bloggers, and developers.
               I also build{" "}
               <a href="https://sammagym.com" target="_blank" rel="noopener noreferrer" className="font-semibold text-ink underline underline-offset-2">
                 SammaGym

@@ -317,7 +317,7 @@ export default function PngToJpgClient() {
               Drop your PNG files here or click to browse
             </p>
             <p className="text-xs text-grey">
-              {isPro ? `Up to ${MAX_FILES_PRO} files` : `Up to ${MAX_FILES_FREE} files (Pro = ${MAX_FILES_PRO})`} · Browser-based, no upload
+              {isPro ? `Up to ${MAX_FILES_PRO} files` : `Up to ${fileLimit} files (Pro = ${MAX_FILES_PRO})`} · Browser-based, no upload
             </p>
           </div>
         )}
@@ -520,7 +520,7 @@ export default function PngToJpgClient() {
           <div className="mt-4 p-3 bg-[#FFF8EB] border border-yellow-200 rounded-md flex items-center gap-2">
             <AlertCircle className="h-4 w-4 text-yellow-700 shrink-0" strokeWidth={2} />
             <p className="text-xs text-yellow-900">
-              Free tier: max {MAX_FILES_FREE} files per batch. Upgrade to Pro for up to {MAX_FILES_PRO}.
+              Free tier: max {fileLimit} files per batch. Upgrade to Pro for up to {MAX_FILES_PRO}.
             </p>
           </div>
         )}

@@ -21,7 +21,7 @@ import ProUpsellModal from "@/components/ui/ProUpsellModal";
 import { incrementDownloadCount, shouldShowSuccessUpsell, markSuccessUpsellShown } from "@/lib/success-upsell";
 import FreeSignupAdBar from "@/components/ads/FreeSignupAdBar";
 import { recordBatchRun, shouldShowUpsell } from "@/lib/session-tracking";
-import { MAX_FILES_FREE, MAX_FILES_PRO } from "@/lib/constants";
+import { MAX_FILES_FREE, MAX_FILES_PRO, resolveFileLimit } from "@/lib/constants";
 import { trackEvent } from "@/lib/analytics";
 
 // ── Constants ──────────────────────────────────────────────────────────────────
@@ -502,7 +502,7 @@ export default function ResizePack({
 }: ResizePackProps = {}) {
   const { data: session } = useSession();
   const isPro = (session?.user as { plan?: string })?.plan === "pro";
-  const limit = isPro ? MAX_FILES_PRO : MAX_FILES_FREE;
+  const limit = resolveFileLimit({ isPro, isAuthenticated: !!session?.user, freeCap: MAX_FILES_FREE, proCap: MAX_FILES_PRO });
 
   // Derive initial w/h: platform first preset > explicit props > defaults
   const defaultW = platformPresets?.[0]?.width ?? initialWidth ?? 1080;
@@ -958,7 +958,7 @@ export default function ResizePack({
               </span>
             ) : (
               <p className="text-[11px] text-[#C4C4C4]">
-                Free: up to {MAX_FILES_FREE} files &middot;{" "}
+                Free: up to {limit} files &middot;{" "}
                 <Link
                   href="/dashboard/upgrade"
                   className="underline hover:text-grey"

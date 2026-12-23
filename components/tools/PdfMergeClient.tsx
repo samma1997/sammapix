@@ -316,7 +316,7 @@ export default function PdfMergeClient() {
               </p>
               {!isPro && (
                 <p className="text-[11px] text-[#C4C4C4]">
-                  Free: up to {MAX_FILES_FREE} PDFs &middot;{" "}
+                  Free: up to {fileLimit} PDFs &middot;{" "}
                   <Link href="/dashboard/upgrade" className="underline hover:text-[#737373]">
                     Pro: {MAX_FILES_PRO} PDFs
                   </Link>
@@ -347,7 +347,7 @@ export default function PdfMergeClient() {
             <div className="mt-4 flex items-start gap-2 px-4 py-3 border border-[#FDE68A] bg-[#FFFBEB] dark:bg-[#1C1700] dark:border-[#854D0E] rounded-md">
               <AlertCircle className="h-4 w-4 text-[#D97706] shrink-0 mt-0.5" strokeWidth={1.5} />
               <p className="text-xs text-[#B45309] dark:text-[#D97706]">
-                Free plan: {MAX_FILES_FREE} PDFs per batch.{" "}
+                Free plan: {fileLimit} PDFs per batch.{" "}
                 <Link href="/dashboard/upgrade" className="underline font-medium">
                   Upgrade to Pro
                 </Link>{" "}

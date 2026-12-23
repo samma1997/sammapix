@@ -5,7 +5,7 @@ import { useDropzone } from "react-dropzone";
 import { usePathname } from "next/navigation";
 import { Upload, ImageIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { ACCEPTED_MIME_TYPES, PLAN_LIMITS } from "@/lib/constants";
+import { ACCEPTED_MIME_TYPES, PLAN_LIMITS, MAX_FILES_PRO, resolveFileLimit } from "@/lib/constants";
 import { isValidImageFile } from "@/lib/utils";
 import { useImageStore } from "@/store/imageStore";
 import { useSession } from "next-auth/react";
@@ -29,7 +29,8 @@ export default function DropZone({ onFilesAdded, className, toolName = "compress
 
   const plan = (session?.user as { plan?: string } | undefined)?.plan ?? "free";
   const limits = useMemo(() => PLAN_LIMITS[plan] ?? PLAN_LIMITS.free, [plan]);
-  const maxFiles = limits.maxFiles;
+  // Con un account gratuito i file insieme sono 50, non 20 (stessa regola di ToolInterface).
+  const maxFiles = resolveFileLimit({ isPro: plan === "pro", isAuthenticated: !!session?.user, freeCap: limits.maxFiles, proCap: MAX_FILES_PRO });
   const maxFileSize = limits.maxFileSizeBytes;
   const isIt = usePathname().startsWith("/it");
 

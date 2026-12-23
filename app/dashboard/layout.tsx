@@ -2,7 +2,7 @@ import { headers } from "next/headers";
 import { getServerSession } from "next-auth";
 import { redirect } from "next/navigation";
 import { authOptions } from "@/lib/auth/options";
-import DashboardSidebar from "@/components/dashboard/DashboardSidebar";
+import DashFrame from "@/components/dashboard/shell/DashFrame";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -44,16 +44,15 @@ export default async function DashboardLayout({
   };
 
   return (
-    <div className="flex h-screen overflow-hidden bg-white">
-      <DashboardSidebar
-        userName={user.name ?? null}
-        userEmail={user.email ?? null}
-        userImage={user.image ?? null}
-        userPlan={user.plan ?? "free"}
-      />
-      <main className="flex-1 overflow-y-auto pt-12 md:pt-0">
-        {children}
-      </main>
-    </div>
+    <DashFrame
+      user={{
+        name: user.name ?? null,
+        email: user.email ?? null,
+        image: user.image ?? null,
+        plan: user.plan ?? "free",
+      }}
+    >
+      {children}
+    </DashFrame>
   );
 }

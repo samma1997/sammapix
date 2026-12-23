@@ -38,7 +38,7 @@ const STUDIO_ONLY_TEMPLATES: StudioTemplate[] = [
   {
     id: "print-border",
     label: "Print Border",
-    description: "Add a white border and upscale for print quality.",
+    description: "White border, then 2048 px at most.",
     steps: [
       { kind: "border", config: { color: "#FFFFFF", width: 30 } },
       { kind: "resize", config: { maxPx: 2048 } },
@@ -53,10 +53,10 @@ export const STUDIO_TEMPLATES: StudioTemplate[] = [
 
 // ── Edge style (mirrors StudioCanvas constants) ────────────────────────────────
 
-const EDGE_STYLE = { stroke: "#10B981", strokeWidth: 2 };
+const EDGE_STYLE = { stroke: "#0A0A0A", strokeWidth: 2 };
 const DEFAULT_EDGE_OPTIONS = {
   style: EDGE_STYLE,
-  markerEnd: { type: MarkerType.ArrowClosed, color: "#10B981" },
+  markerEnd: { type: MarkerType.ArrowClosed, color: "#0A0A0A" },
 };
 
 // ── ID counter (local — avoids collision with StudioCanvas counter) ────────────

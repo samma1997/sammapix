@@ -455,7 +455,7 @@ export default function AiLabelClient() {
               Drop your images here or click to browse
             </p>
             <p className="text-xs text-grey">
-              JPG, PNG, WebP · Up to {isPro ? MAX_FILES_PRO : MAX_FILES_FREE} files · Browser-based, no upload
+              JPG, PNG, WebP · Up to {isPro ? MAX_FILES_PRO : fileLimit} files · Browser-based, no upload
             </p>
           </div>
         )}
@@ -740,7 +740,7 @@ export default function AiLabelClient() {
           <div className="p-3 bg-[#FFF8EB] border border-yellow-200 rounded-md flex items-center gap-2">
             <AlertCircle className="h-4 w-4 text-yellow-700 shrink-0" strokeWidth={2} />
             <p className="text-xs text-yellow-900">
-              Free tier: max {MAX_FILES_FREE} files per batch. Upgrade to Pro for up to {MAX_FILES_PRO}.
+              Free tier: max {fileLimit} files per batch. Upgrade to Pro for up to {MAX_FILES_PRO}.
             </p>
           </div>
         )}

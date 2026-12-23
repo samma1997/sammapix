@@ -1,12 +1,6 @@
-import DashboardGifts from "@/components/dashboard/DashboardGifts";
-import type { Metadata } from "next";
+import { redirect } from "next/navigation";
 
-export const metadata: Metadata = {
-  title: "Gifts",
-  description: "Manage your sent and received SammaPix Pro gift subscriptions.",
-  robots: { index: false, follow: false },
-};
-
+// I regali fatti e ricevuti ora stanno in fondo alla pagina "Gift Pro".
 export default function GiftsPage() {
-  return <DashboardGifts />;
+  redirect("/dashboard/gift");
 }

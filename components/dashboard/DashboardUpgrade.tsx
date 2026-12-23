@@ -2,26 +2,25 @@
 
 import { useState, useEffect, useRef } from "react";
 import { useSearchParams } from "next/navigation";
-import Link from "next/link";
+import { DashPage, DAY_PASS, mb } from "@/components/dashboard/shell/DashAside";
+import { BTN_ON_INK, EASE, LINK, MONO, PageHead, useDayPass } from "@/components/dashboard/shell/dash-ui";
 import {
-  Zap,
-  Image,
-  Shield,
-  Sparkles,
-  Check,
-  Crown,
-  Coins,
-  X as XIcon,
-} from "lucide-react";
+  AI_OPS_FREE_PER_DAY, AI_OPS_PRO_PER_DAY, MAX_FILES_PRO, MAX_FILES_REGISTERED,
+  MAX_FILE_SIZE_FREE, MAX_FILE_SIZE_PRO, TRIAL_DAYS,
+} from "@/lib/constants";
 import { useFoundingStatus, applyFoundingDiscount } from "@/lib/hooks/useFoundingStatus";
-import FoundingSpotsCounter from "@/components/ui/FoundingSpotsCounter";
 import { fireBeginCheckoutEvent } from "@/lib/checkout-tracking";
 
-interface DashboardUpgradeProps {
-  userEmail: string | null;
-}
+// Free a sinistra, Pro a destra (rebrand 2026, tavola "Upgrade · B · Bilancia").
+const ROWS: [string, string | number, string | number][] = [
+  ["AI credits a day", AI_OPS_FREE_PER_DAY, AI_OPS_PRO_PER_DAY],
+  ["Files at once", MAX_FILES_REGISTERED, MAX_FILES_PRO],
+  ["File size", mb(MAX_FILE_SIZE_FREE), mb(MAX_FILE_SIZE_PRO)],
+  ["Node Studio steps", 3, "No limit"],
+  ["API free units a day", 25, 500],
+];
 
-export default function DashboardUpgrade({ userEmail }: DashboardUpgradeProps) {
+export default function DashboardUpgrade() {
   const searchParams = useSearchParams();
   const planParam = searchParams.get("plan");
   // Default to annual (better LTV, fixes churn) unless the user explicitly asked monthly.
@@ -34,6 +33,7 @@ export default function DashboardUpgrade({ userEmail }: DashboardUpgradeProps) {
     planParam === "annual" || planParam === "monthly" ? planParam : null
   );
   const savePercent = Math.round((1 - 65 / (9 * 12)) * 100);
+  const [dayBusy, dayPass] = useDayPass("dashboard_upgrade");
   const autoTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // Founding deal status — drives discounted price + counter.
@@ -102,255 +102,64 @@ export default function DashboardUpgrade({ userEmail }: DashboardUpgradeProps) {
     setAutoStarting(null);
   };
 
+  const price = annual ? annualFinal : monthlyFinal;
+  const perMonth = (annualFinalCents / 1200).toFixed(2);
+
   return (
-    <div className="py-10 px-4 sm:px-8">
-      <div className="max-w-2xl mx-auto">
-        {/* Auto-checkout banner — visible when arriving from /pricing or upsell with ?plan=X */}
-        {autoStarting && (
-          <div className="mb-6 flex items-center justify-between gap-3 px-4 py-3 rounded-lg border border-ink bg-lime/30">
-            <div className="flex items-center gap-3 min-w-0">
-              <div className="h-4 w-4 shrink-0 rounded-full border-2 border-ink border-t-transparent animate-spin" />
-              <p className="text-sm text-ink truncate">
-                Resuming your{" "}
-                <span className="font-semibold">
-                  {autoStarting === "annual" ? "Annual" : "Monthly"}
-                </span>{" "}
-                checkout…
-              </p>
-            </div>
-            <button
-              onClick={handleCancelAuto}
-              className="shrink-0 inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium text-grey hover:text-ink border border-hair rounded-md bg-white transition-colors"
-              aria-label="Cancel auto-checkout"
-            >
-              <XIcon className="h-3 w-3" strokeWidth={2} />
-              Cancel
-            </button>
-          </div>
-        )}
-
-        {/* Header */}
-        <div className="text-center mb-8">
-          <div className="inline-flex items-center gap-2 px-3 py-1 bg-lime/50 text-ink rounded-full text-xs font-medium mb-4">
-            <Crown className="h-3.5 w-3.5" strokeWidth={2} />
-            Pro Plan
-          </div>
-          <h1 className="font-display text-2xl font-bold text-ink tracking-tight mb-2">
-            Upgrade to Pro
-          </h1>
-          <p className="text-sm text-grey max-w-md mx-auto">
-            Unlock the full AI workflow. Cancel anytime, no questions asked.
-          </p>
+    <DashPage>
+      {autoStarting && (
+        <div role="status" className="flex items-center justify-between gap-4 rounded-2xl bg-ink px-5 py-4 text-[15px] text-white">
+          <span>Opening the payment page for Pro {autoStarting === "annual" ? "yearly" : "monthly"}…</span>
+          <button type="button" onClick={handleCancelAuto} className="shrink-0 font-bold text-lime underline underline-offset-4">Stop</button>
         </div>
+      )}
 
-        {/* Current plan indicator */}
-        <div className="mb-6 p-4 border border-hair rounded-lg bg-paper text-center">
-          <p className="text-sm text-grey">
-            You are on the{" "}
-            <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-paper border border-hair rounded text-xs font-semibold text-ink">
-              Free
-            </span>{" "}
-            plan
-          </p>
-        </div>
+      <PageHead crumb="Upgrade" title="Go Pro" sub={`More AI, bigger batches, longer chains. Try it free for ${TRIAL_DAYS} days.`} />
 
-        {/* Founding Member banner — shows live counter when active */}
-        {isFounding && (
-          <div className="mb-8 border-2 border-ink rounded-xl px-6 py-5 bg-lime/30 text-center">
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 bg-ink text-white rounded-full text-[10px] font-bold uppercase tracking-widest mb-3">
-              Limited offer
-            </div>
-            <p className="text-lg font-bold text-ink mb-1">
-              Founding Member Deal
-            </p>
-            <p className="text-sm text-grey">
-              Lock in{" "}
-              <span className="font-bold text-ink text-base">${monthlyFinal}/month forever</span>
-              {" "}— {founding!.percentOff}% off, never expires.
-            </p>
-            <FoundingSpotsCounter />
+      <div className="grid items-start gap-4 md:grid-cols-[1fr_1.2fr]">
+        <section className="order-2 flex flex-col gap-3.5 rounded-[18px] p-6 shadow-[inset_0_0_0_1.5px_#0A0A0A] md:order-1">
+          <span className={`text-grey ${MONO}`}>Free · now</span>
+          <span className="font-display text-[44px] font-bold leading-none tracking-[-0.05em]">$0</span>
+          {ROWS.map(([k, a]) => <div key={k} className="flex justify-between border-t border-hair pt-2.5 text-sm"><span className="text-grey">{k}</span><b>{a}</b></div>)}
+        </section>
+
+        <section className="order-1 flex flex-col gap-3.5 rounded-[18px] bg-ink p-6 text-white md:order-2">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className={`${MONO} text-lime`}>Pro</span>
+            {isFounding && <span className={`${MONO} bg-lime px-2 py-1 text-ink`}>Founding price · {founding!.spotsLeft} left</span>}
           </div>
-        )}
-
-        {/* Toggle */}
-        <div className="flex justify-center mb-8">
-          <div className="inline-flex items-center gap-1 p-1 bg-paper rounded-lg border border-hair">
-            <button
-              className={[
-                "px-4 py-2 text-sm font-medium rounded-md transition-all duration-150",
-                !annual
-                  ? "bg-white text-ink shadow-sm border border-hair"
-                  : "text-grey hover:text-grey",
-              ].join(" ")}
-              onClick={() => setAnnual(false)}
-            >
-              Monthly
-            </button>
-            <button
-              className={[
-                "px-4 py-2 text-sm font-medium rounded-md transition-all duration-150 flex items-center gap-1.5",
-                annual
-                  ? "bg-white text-ink shadow-sm border border-hair"
-                  : "text-grey hover:text-grey",
-              ].join(" ")}
-              onClick={() => setAnnual(true)}
-            >
-              Annual
-              <span className="text-[10px] font-semibold bg-[#16A34A] text-white px-1.5 py-0.5 rounded">
-                Save {savePercent}%
-              </span>
-            </button>
-          </div>
-        </div>
-
-        {/* Price card */}
-        <div className="border-2 border-ink rounded-xl p-8 bg-white ring-1 ring-ink mb-8">
-          <div className="text-center mb-8">
-            {isFounding && (
-              <div className="inline-flex items-center gap-1.5 px-2 py-0.5 bg-lime/50 text-ink rounded-full text-[10px] font-bold uppercase tracking-widest mb-3">
-                Founding member price
-              </div>
-            )}
-            <div className="flex items-baseline justify-center gap-1.5">
-              {isFounding && (
-                <span className="text-2xl font-medium text-grey/70 line-through mr-1">
-                  ${annual ? "65" : "9"}
-                </span>
-              )}
-              {!isFounding && annual && (
-                <span className="text-2xl font-medium text-grey/70 line-through mr-1">
-                  $108
-                </span>
-              )}
-              <span className="text-5xl font-bold text-ink tracking-tight">
-                ${annual ? annualFinal : monthlyFinal}
-              </span>
-              <span className="text-sm text-grey/70">
-                / {annual ? "year" : "month"}
-              </span>
-            </div>
-            {isFounding && (
-              <p className="mt-1 text-xs text-[#16A34A] font-semibold">
-                {founding!.percentOff}% off forever — never expires
-              </p>
-            )}
-            {!isFounding && annual && (
-              <p className="mt-1 text-xs text-[#16A34A] font-semibold">
-                Save $29 vs monthly billing
-              </p>
-            )}
-            <p className="mt-2 text-sm text-ink font-medium">
-              7 days free trial · no charge during trial
-            </p>
-          </div>
-
-          {/* Features */}
-          <div className="space-y-3 mb-8">
-            {[
-              { icon: Zap, text: "AI Workflow Pipeline", sub: "Blog, Instagram, E-commerce presets -- run everything in one click" },
-              { icon: Sparkles, text: "200 AI credits / day", sub: "AI Rename + AI Alt Text included daily" },
-              { icon: Image, text: "500 files per batch", sub: "Process full shoots at once" },
-              { icon: Coins, text: "Buy extra AI credits", sub: "When 200/day isn't enough -- credits never expire" },
-              { icon: Shield, text: "No ads", sub: "Clean workspace, no distractions" },
-              { icon: Check, text: "Install as desktop app", sub: "Works offline, launches instantly" },
-              { icon: Crown, text: "Priority support", sub: "Get help when you need it" },
-            ].map(({ icon: Icon, text, sub }) => (
-              <div key={text} className="flex items-start gap-3">
-                <Icon className="h-4 w-4 text-ink shrink-0 mt-0.5" strokeWidth={1.5} />
-                <div>
-                  <p className="text-sm font-medium text-ink">{text}</p>
-                  <p className="text-xs text-grey">{sub}</p>
-                </div>
-              </div>
+          <div role="radiogroup" aria-label="Billing" className="inline-flex self-start overflow-hidden rounded-full shadow-[inset_0_0_0_2px_#FFFFFF]">
+            {[false, true].map((y) => (
+              <button key={String(y)} type="button" role="radio" aria-checked={annual === y} onClick={() => setAnnual(y)} className={`px-[18px] py-2.5 text-sm font-bold transition-colors duration-200 ${EASE} ${annual === y ? "bg-lime text-ink" : "text-white hover:text-lime"}`}>
+                {y ? `Yearly · save ${savePercent}%` : "Monthly"}
+              </button>
             ))}
           </div>
-
-          {/* CTA */}
-          <button
-            onClick={() => handleCheckout()}
-            disabled={loading}
-            className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-ink hover:bg-ink/85 text-white text-base font-semibold rounded-lg transition-colors duration-150 disabled:opacity-60 shadow-sm"
-          >
-            {loading ? (
-              <div className="h-4 w-4 rounded-full border-2 border-white border-t-transparent animate-spin" />
-            ) : (
-              <Sparkles className="h-4 w-4" strokeWidth={1.5} />
-            )}
-            {isFounding
-              ? (annual
-                  ? `Lock $${annualFinal}/year forever — Start free trial`
-                  : `Lock $${monthlyFinal}/month forever — Start free trial`)
-              : (annual
-                  ? "Start 7-day free trial — $65/year"
-                  : "Start 7-day free trial — $9/month")
-            }
+          <div className="flex flex-col gap-1.5">
+            <div className="flex items-baseline gap-2.5">
+              <span className="font-display text-[64px] font-bold leading-[.9] tracking-[-0.06em] md:text-[80px]">${price}</span>
+              <span className="text-base text-[#A3A3A3]">{annual ? "a year" : "a month"}</span>
+              {isFounding && <s className="text-base text-[#A3A3A3]">${annual ? 65 : 9}</s>}
+            </div>
+            <span className="text-sm text-[#A3A3A3]">
+              {annual ? `That is $${perMonth} a month.` : `Or $${annualFinal} a year and save ${savePercent}%.`}
+              {isFounding ? " This price stays as long as you do." : ""}
+            </span>
+          </div>
+          {ROWS.map(([k, , b]) => <div key={k} className="flex justify-between border-t border-[#333] pt-2.5 text-sm"><span className="text-[#A3A3A3]">{k}</span><b className="text-lime">{b}</b></div>)}
+          <button type="button" onClick={() => handleCheckout()} disabled={loading} className={`${BTN_ON_INK} mt-1 h-[54px] text-base`}>
+            {loading ? "Opening the payment page…" : `Start ${TRIAL_DAYS}-day free trial`}
           </button>
-
-          {error && (
-            <p className="mt-3 text-center text-sm text-red-600">{error}</p>
-          )}
-
-          <p className="mt-3 text-center text-xs text-grey/70">
-            Cancel anytime &middot; 7-day money-back guarantee &middot; No charge during trial
-          </p>
-        </div>
-
-        {/* What you're missing -- comparison table */}
-        <div className="border border-hair rounded-xl p-6 bg-paper mb-6">
-          <h2 className="font-display text-sm font-semibold text-ink mb-4">
-            Free vs Pro -- what changes
-          </h2>
-          {/* Column headers */}
-          <div className="grid grid-cols-3 text-[10px] font-semibold uppercase tracking-widest text-grey/70 pb-2 mb-2 border-b border-hair">
-            <span>Feature</span>
-            <span className="text-center">Free (current)</span>
-            <span className="text-center">Pro</span>
-          </div>
-          <div className="space-y-0">
-            {[
-              { feature: "AI credits / day", free: "10", pro: "200" },
-              { feature: "Files per batch", free: "20", pro: "500" },
-              { feature: "Max file size", free: "10 MB", pro: "50 MB" },
-              { feature: "ZIP download", free: null, pro: true },
-              { feature: "AI Workflow Pipeline", free: null, pro: true },
-              { feature: "Buy extra credits", free: null, pro: true },
-              { feature: "Ads", free: "Yes", pro: "None" },
-              { feature: "Support", free: "Community", pro: "Priority" },
-            ].map(({ feature, free, pro }) => (
-              <div key={feature} className="grid grid-cols-3 text-xs py-2 border-b border-hair last:border-0">
-                <span className="text-grey">{feature}</span>
-                <span className="text-center text-grey/70 flex items-center justify-center">
-                  {free === null ? (
-                    <XIcon className="h-3.5 w-3.5 text-[#D4D4D4]" strokeWidth={1.5} />
-                  ) : (
-                    free
-                  )}
-                </span>
-                <span className="text-center font-medium text-ink flex items-center justify-center">
-                  {pro === true ? (
-                    <Check className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
-                  ) : (
-                    pro
-                  )}
-                </span>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Credits teaser */}
-        <div className="text-center">
-          <p className="text-xs text-grey/70">
-            Pro users can also buy extra AI credits when needed.
-          </p>
-          <Link
-            href="/dashboard/credits"
-            className="text-xs text-ink hover:underline"
-          >
-            View credit packages
-          </Link>
-        </div>
+          <span className="text-[13px] text-[#A3A3A3]">You pay nothing during the trial. Cancel any time. After the first payment, 7 days to ask for your money back.</span>
+          {error && <span role="alert" className="text-sm font-bold text-lime">{error}</span>}
+        </section>
       </div>
-    </div>
+
+      <section className="flex flex-col items-start gap-1.5 rounded-[14px] bg-paper px-5 py-[18px]">
+        <span className="text-[15px] font-bold">Need it just for today?</span>
+        <span className="text-sm text-grey">A Day Pass gives you Pro for 24 hours, {DAY_PASS}, paid once.</span>
+        <button type="button" onClick={dayPass} disabled={dayBusy} className={`mt-1 ${LINK}`}>{dayBusy ? "Opening the payment page…" : "Get a Day Pass"}</button>
+      </section>
+    </DashPage>
   );
 }

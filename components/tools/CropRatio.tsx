@@ -18,7 +18,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useSession } from "next-auth/react";
 import ProUpsellModal from "@/components/ui/ProUpsellModal";
-import { MAX_FILES_FREE, MAX_FILES_PRO } from "@/lib/constants";
+import { MAX_FILES_FREE, MAX_FILES_PRO, resolveFileLimit } from "@/lib/constants";
 import { trackEvent } from "@/lib/analytics";
 
 // ── Constants ──────────────────────────────────────────────────────────────────
@@ -700,7 +700,7 @@ export interface CropRatioProps {
 export default function CropRatio({ initialRatio }: CropRatioProps = {}) {
   const { data: session } = useSession();
   const isPro = (session?.user as { plan?: string })?.plan === "pro";
-  const limit = isPro ? MAX_FILES_PRO : MAX_FILES_FREE;
+  const limit = resolveFileLimit({ isPro, isAuthenticated: !!session?.user, freeCap: MAX_FILES_FREE, proCap: MAX_FILES_PRO });
 
   const [uiState, setUiState] = useState<UIState>("idle");
   const [isDragOver, setIsDragOver] = useState(false);

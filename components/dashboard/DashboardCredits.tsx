@@ -1,330 +1,129 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
-import Link from "next/link";
-import { Coins, ArrowRight, ChevronDown, ChevronUp, Loader2 } from "lucide-react";
+// Crediti AI (rebrand 2026, tavola "Credits · A · Banco"). I pacchetti devono restare uguali a lib/credits.ts.
+import React, { useState } from "react";
+import { DashPage } from "@/components/dashboard/shell/DashAside";
+import { useCredits } from "@/components/dashboard/shell/dash-data";
+import { BTN_LIME, CARD, CreditsBar, EASE, H2, MONO, PageHead } from "@/components/dashboard/shell/dash-ui";
+import { AI_OPS_FREE_PER_DAY, AI_OPS_PRO_PER_DAY } from "@/lib/constants";
 
-// ---------------------------------------------------------------------------
-// Package definitions- must match lib/credits.ts
-// ---------------------------------------------------------------------------
-
-const PACKAGES = [
-  {
-    id: "credits_1000",
-    name: "Starter",
-    credits: 1000,
-    priceUsd: 5,
-    perCredit: "$0.005",
-    highlighted: false,
-  },
-  {
-    id: "credits_5000",
-    name: "Standard",
-    credits: 5000,
-    priceUsd: 20,
-    perCredit: "$0.004",
-    highlighted: true,
-  },
-  {
-    id: "credits_25000",
-    name: "Scale",
-    credits: 25000,
-    priceUsd: 79,
-    perCredit: "$0.0032",
-    highlighted: false,
-  },
+const PACKS = [
+  { id: "credits_1000", name: "Starter", credits: 1000, usd: 5, each: "$0.005" },
+  { id: "credits_5000", name: "Standard", credits: 5000, usd: 20, each: "$0.004" },
+  { id: "credits_25000", name: "Scale", credits: 25000, usd: 79, each: "$0.00316" },
 ] as const;
+type PackId = (typeof PACKS)[number]["id"];
 
-type PackageId = (typeof PACKAGES)[number]["id"];
-
-// ---------------------------------------------------------------------------
-// FAQ data
-// ---------------------------------------------------------------------------
-
-const FAQ_ITEMS = [
-  {
-    q: "Do credits expire?",
-    a: "No, credits never expire. Once purchased they stay in your account indefinitely.",
-  },
-  {
-    q: "Can I use credits without Pro?",
-    a: "Yes, credits work on any plan. You can buy credits on the Free plan and use them right away.",
-  },
-  {
-    q: "What happens to unused daily operations?",
-    a: "Daily operations reset at midnight UTC. They don\u2019t carry over to the next day. Credits, however, never expire.",
-  },
+const STEPS = [
+  ["Free ones first", `${AI_OPS_FREE_PER_DAY} a day, ${AI_OPS_PRO_PER_DAY} with Pro. New ones at midnight UTC.`],
+  ["Then your credits", "1 credit per AI action, only when the daily ones run out."],
+  ["They never expire", "Unused credits stay in your account."],
+];
+const USES = ["AI Rename", "AI Alt Text", "AI Organize", "Image to Text", "Extract Document", "Transcribe"];
+const FAQ = [
+  ["Do credits expire?", "No. Once bought, they stay in your account."],
+  ["Can I use credits without Pro?", "Yes, credits work on any plan. You can buy them on Free and use them right away."],
+  ["What happens to the free daily ones I don’t use?", "They start again at midnight UTC and do not add up. Bought credits do."],
 ];
 
-// ---------------------------------------------------------------------------
-// Sub-components
-// ---------------------------------------------------------------------------
-
-function BalanceDisplay({ balance, loading }: { balance: number | null; loading: boolean }) {
-  return (
-    <div className="mb-8 border border-hair rounded-lg p-6 bg-paper">
-      <div className="flex items-center gap-3">
-        <div className="h-10 w-10 rounded-full bg-lime/50 flex items-center justify-center shrink-0">
-          <Coins className="h-5 w-5 text-ink" strokeWidth={1.5} />
-        </div>
-        <div>
-          {loading ? (
-            <div className="flex items-center gap-2">
-              <Loader2 className="h-4 w-4 text-grey/70 animate-spin" strokeWidth={1.5} />
-              <span className="text-sm text-grey/70">Loading balance…</span>
-            </div>
-          ) : balance === null || balance === 0 ? (
-            <p className="text-sm text-grey">
-              No credits- buy some below.
-            </p>
-          ) : (
-            <p className="text-sm text-grey">
-              You have{" "}
-              <span className="text-2xl font-bold text-ink mx-1">
-                {balance.toLocaleString()}
-              </span>{" "}
-              credit{balance !== 1 ? "s" : ""} remaining.
-            </p>
-          )}
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function PackageCard({
-  pkg,
-  onBuy,
-  purchasing,
-}: {
-  pkg: (typeof PACKAGES)[number];
-  onBuy: (id: PackageId) => void;
-  purchasing: PackageId | null;
-}) {
-  const isBuying = purchasing === pkg.id;
-
-  return (
-    <div
-      className={[
-        "relative flex flex-col border rounded-lg p-5 transition-shadow",
-        pkg.highlighted
-          ? "border-ink shadow-[0_0_0_1px_#0A0A0A] bg-white"
-          : "border-hair bg-white hover:border-ink",
-      ].join(" ")}
-    >
-      {/* Best value badge */}
-      {pkg.highlighted && (
-        <div className="absolute -top-3 left-1/2 -translate-x-1/2">
-          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-widest bg-ink text-white">
-            Best value
-          </span>
-        </div>
-      )}
-
-      <div className="mb-4 mt-1">
-        <h3 className="font-display text-sm font-semibold text-ink mb-0.5">
-          {pkg.name}
-        </h3>
-        <p className="text-2xl font-bold text-ink mt-3">
-          {pkg.credits.toLocaleString()}
-          <span className="text-sm font-normal text-grey ml-1">
-            credits
-          </span>
-        </p>
-        <p className="text-lg font-semibold text-ink mt-1">
-          ${pkg.priceUsd}
-        </p>
-        <p className="text-xs text-grey mt-0.5">
-          {pkg.perCredit} per credit
-        </p>
-      </div>
-
-      <button
-        onClick={() => onBuy(pkg.id)}
-        disabled={!!purchasing}
-        className={[
-          "mt-auto flex items-center justify-center gap-1.5 w-full px-4 py-2 rounded-md text-sm font-medium transition-colors",
-          pkg.highlighted
-            ? "bg-ink hover:bg-ink/85 text-white disabled:opacity-60"
-            : "bg-ink hover:bg-ink/85 text-white disabled:opacity-60",
-        ].join(" ")}
-      >
-        {isBuying ? (
-          <>
-            <Loader2 className="h-3.5 w-3.5 animate-spin" strokeWidth={1.5} />
-            Redirecting…
-          </>
-        ) : (
-          <>
-            Buy now
-            <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
-          </>
-        )}
-      </button>
-    </div>
-  );
-}
-
-function FaqItem({ q, a }: { q: string; a: string }) {
-  const [open, setOpen] = useState(false);
-  return (
-    <div className="border-b border-hair last:border-b-0">
-      <button
-        onClick={() => setOpen((v) => !v)}
-        className="w-full flex items-center justify-between gap-4 py-3 text-left"
-      >
-        <span className="text-sm font-medium text-ink">{q}</span>
-        {open ? (
-          <ChevronUp className="h-4 w-4 text-grey/70 shrink-0" strokeWidth={1.5} />
-        ) : (
-          <ChevronDown className="h-4 w-4 text-grey/70 shrink-0" strokeWidth={1.5} />
-        )}
-      </button>
-      {open && (
-        <p className="pb-3 text-sm text-grey leading-relaxed">{a}</p>
-      )}
-    </div>
-  );
-}
-
-// ---------------------------------------------------------------------------
-// Main component
-// ---------------------------------------------------------------------------
-
-interface DashboardCreditsProps {
-  purchased?: number | null;
-  canceled?: boolean;
-}
-
-export default function DashboardCredits({ purchased, canceled }: DashboardCreditsProps) {
-  const [balance, setBalance] = useState<number | null>(null);
-  const [loadingBalance, setLoadingBalance] = useState(true);
-  const [purchasing, setPurchasing] = useState<PackageId | null>(null);
+export default function DashboardCredits({ purchased, canceled }: { purchased: number | null; canceled: boolean }) {
+  const balance = useCredits();
+  const [sel, setSel] = useState<PackId>("credits_5000");
+  const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const pack = PACKS.find((p) => p.id === sel)!;
 
-  useEffect(() => {
-    setLoadingBalance(true);
-    fetch("/api/credits/balance")
-      .then((r) => r.json())
-      .then((data: { credits?: number }) => {
-        setBalance(data.credits ?? 0);
-      })
-      .catch(() => setBalance(0))
-      .finally(() => setLoadingBalance(false));
-  }, []);
-
-  async function handleBuy(packageId: PackageId) {
+  const buy = async () => {
+    setBusy(true);
     setError(null);
-    setPurchasing(packageId);
     try {
-      const res = await fetch("/api/credits/purchase", {
+      const r = await fetch("/api/credits/purchase", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ packageId }),
+        body: JSON.stringify({ packageId: sel }),
       });
-      const data = (await res.json()) as { url?: string; error?: string };
-      if (!res.ok || !data.url) {
-        setError(data.error ?? "Something went wrong. Please try again.");
-        setPurchasing(null);
-        return;
-      }
-      window.location.href = data.url;
+      const d = (await r.json().catch(() => ({}))) as { url?: string; error?: string };
+      if (r.ok && d.url) { window.location.href = d.url; return; }
+      setError(d.error ?? "The payment page did not open. Please try again.");
     } catch {
-      setError("Network error. Please try again.");
-      setPurchasing(null);
+      setError("No connection. Please try again.");
     }
-  }
+    setBusy(false);
+  };
 
   return (
-    <div className="max-w-2xl mx-auto px-6 py-8 pb-16">
-      {/* Header */}
-      <div className="mb-6">
-        <h1 className="font-display text-2xl font-bold text-ink tracking-tight mb-1.5">
-          AI Credits
-        </h1>
-        <p className="text-sm text-grey">
-          Buy AI credits. Credits never expire.
-        </p>
-      </div>
+    <DashPage>
+      <PageHead crumb="Credits" title="AI credits" sub="For when the free daily ones are not enough. They never expire." />
 
-      {/* Purchase success / cancel banners */}
-      {purchased != null && purchased > 0 && (
-        <div className="mb-6 flex items-center gap-3 border border-[#16A34A]/30 bg-[#16A34A]/5 rounded-lg px-4 py-3">
-          <span className="text-sm text-[#16A34A] font-medium">
-            {purchased.toLocaleString()} credits added to your account.
-          </span>
+      {purchased ? (
+        <p role="status" className="m-0 rounded-2xl bg-ink px-5 py-4 text-[15px] text-white"><b className="text-lime">Done.</b> {purchased.toLocaleString("en-US")} credits are being added to your account.</p>
+      ) : canceled ? (
+        <p role="status" className="m-0 rounded-2xl bg-ink px-5 py-4 text-[15px] text-white">Payment stopped. You were not charged.</p>
+      ) : null}
+
+      <section className={`${CARD} flex flex-col gap-6 p-5 md:flex-row md:items-center md:justify-between md:p-[26px]`}>
+        <div className="flex flex-col gap-1.5">
+          <span className={`text-grey ${MONO}`}>Your credits</span>
+          <span className="font-display text-[52px] font-bold leading-[.95] tracking-[-0.05em] md:text-[64px]">{balance === null ? "–" : balance.toLocaleString("en-US")}</span>
         </div>
-      )}
-      {canceled && (
-        <div className="mb-6 flex items-center gap-3 border border-hair rounded-lg px-4 py-3 bg-paper">
-          <span className="text-sm text-grey">
-            Purchase canceled. No charge was made.
-          </span>
+        <div className="w-full md:max-w-[320px]"><CreditsBar /></div>
+      </section>
+
+      <section className="flex flex-col gap-[18px]">
+        <h2 className={H2}>Choose a package</h2>
+        <div role="radiogroup" aria-label="Credit package" className="grid gap-3 md:grid-cols-3 md:gap-4">
+          {PACKS.map((p) => {
+            const on = p.id === sel;
+            return (
+              <button key={p.id} type="button" role="radio" aria-checked={on} onClick={() => setSel(p.id)} className={`flex flex-col gap-2 rounded-2xl p-5 text-left shadow-[inset_0_0_0_2px_#0A0A0A] transition-[transform,background-color] duration-200 ${EASE} active:scale-[.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${on ? "bg-lime" : "bg-white hover:bg-paper"}`}>
+                <span className="flex w-full items-center justify-between">
+                  <span className={MONO}>{p.name}</span>
+                  <span className="inline-flex h-[18px] w-[18px] items-center justify-center rounded-full shadow-[inset_0_0_0_2px_#0A0A0A]">{on && <span className="h-2 w-2 rounded-full bg-ink" />}</span>
+                </span>
+                <span className="font-display text-[34px] font-bold leading-none tracking-[-0.04em] xl:text-[40px]">{p.credits.toLocaleString("en-US")}</span>
+                <span className={`text-[13px] ${on ? "" : "text-grey"}`}>credits</span>
+                <span className="mt-1 flex w-full flex-wrap items-baseline justify-between gap-x-2 border-t border-ink pt-2.5">
+                  <span className="font-display text-[26px] font-bold">${p.usd}</span>
+                  <span className="font-mono text-[10px] font-bold uppercase tracking-[0.06em]">{p.each} / credit</span>
+                </span>
+                {p.id === "credits_25000" && <span className="self-start bg-ink px-[7px] py-[3px] font-mono text-[10px] font-bold uppercase text-lime">Lowest price per credit</span>}
+              </button>
+            );
+          })}
         </div>
-      )}
-
-      {/* Balance display */}
-      <BalanceDisplay balance={balance} loading={loadingBalance} />
-
-      {/* Package cards */}
-      <div className="mb-8">
-        <h2 className="font-display text-sm font-semibold text-ink mb-4">
-          Choose a package
-        </h2>
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          {PACKAGES.map((pkg) => (
-            <PackageCard
-              key={pkg.id}
-              pkg={pkg}
-              onBuy={handleBuy}
-              purchasing={purchasing}
-            />
-          ))}
+        <div className="flex flex-col gap-3 md:flex-row md:items-center md:gap-4">
+          <button type="button" onClick={buy} disabled={busy} className={`${BTN_LIME} h-14 w-full md:w-auto`}>{busy ? "Opening the payment page…" : `Buy ${pack.credits.toLocaleString("en-US")} credits · $${pack.usd}`}</button>
+          <span className="text-[13px] text-grey">Secure payment with Stripe. One time, no subscription.</span>
         </div>
-        {error && (
-          <p className="mt-3 text-sm text-[#DC2626]">{error}</p>
-        )}
-      </div>
+        {error && <p role="alert" className="m-0 text-sm font-bold text-[#B42318]">{error}</p>}
+      </section>
 
-      {/* What uses credits */}
-      <div className="mb-8 border border-hair rounded-lg p-5">
-        <h2 className="font-display text-sm font-semibold text-ink mb-3">
-          What uses credits
-        </h2>
-        <ul className="space-y-2 mb-3">
-          {[
-            { label: "AI Rename", cost: "1 credit" },
-            { label: "AI Alt Text", cost: "1 credit" },
-            { label: "AI Organize", cost: "1 credit" },
-            { label: "Workflow step (AI)", cost: "2 credits" },
-          ].map(({ label, cost }) => (
-            <li key={label} className="flex items-center justify-between">
-              <span className="text-sm text-grey">{label}</span>
-              <span className="text-xs font-medium text-grey bg-paper border border-hair px-2 py-0.5 rounded">
-                {cost}
-              </span>
+      <section className="flex flex-col gap-[18px]">
+        <h2 className={H2}>How credits are used</h2>
+        <ol className="m-0 grid list-none overflow-hidden rounded-2xl border-2 border-ink p-0 md:grid-cols-3">
+          {STEPS.map(([t, d], i) => (
+            <li key={t} className={`flex flex-col gap-2 p-5 ${i === 1 ? "border-y-2 border-ink bg-lime md:border-x-2 md:border-y-0" : ""}`}>
+              <span className={MONO}>Step {i + 1}</span>
+              <span className="font-display text-xl font-bold tracking-[-0.02em]">{t}</span>
+              <span className={`text-sm leading-normal ${i === 1 ? "" : "text-grey"}`}>{d}</span>
             </li>
           ))}
-        </ul>
-        <p className="text-xs text-grey border-t border-hair pt-3 leading-relaxed">
-          Pro users get 200 free AI credits/day. Credits are for when you need more.{" "}
-          <Link href="/dashboard/upgrade" className="text-ink hover:underline underline-offset-2">
-            View plans
-          </Link>
-        </p>
-      </div>
+        </ol>
+      </section>
 
-      {/* FAQ */}
-      <div className="border border-hair rounded-lg px-5">
-        <h2 className="font-display text-sm font-semibold text-ink py-4 border-b border-hair">
-          Frequently asked questions
-        </h2>
-        <div>
-          {FAQ_ITEMS.map((item) => (
-            <FaqItem key={item.q} q={item.q} a={item.a} />
-          ))}
-        </div>
-      </div>
-    </div>
+      <section className="flex flex-col gap-3">
+        <h2 className={H2}>What uses credits</h2>
+        <ul className="m-0 list-none p-0">
+          {USES.map((u) => <li key={u} className="flex items-center justify-between border-b border-hair py-3 text-[15px]"><span>{u}</span><span className={MONO}>1 credit</span></li>)}
+        </ul>
+      </section>
+
+      <section className="flex flex-col gap-[18px]">
+        <h2 className={H2}>Questions</h2>
+        <dl className="m-0 border-t-2 border-ink">
+          {FAQ.map(([q, a]) => <div key={q} className="border-b border-hair py-4"><dt className="text-[17px] font-bold">{q}</dt><dd className="m-0 mt-1.5 text-sm leading-normal text-grey">{a}</dd></div>)}
+        </dl>
+      </section>
+    </DashPage>
   );
 }

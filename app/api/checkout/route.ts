@@ -1,3 +1,4 @@
+import { TRIAL_DAYS } from "@/lib/constants";
 import { NextRequest, NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth/options";
@@ -21,7 +22,6 @@ const ALLOWED_ORIGINS = [
 ];
 
 // 7-day free trial for all plans
-const TRIAL_DAYS = 7;
 
 // Founding member coupon - first 200 subscribers get 43% off forever
 const FOUNDING_COUPON_ID = process.env.STRIPE_FOUNDING_COUPON_ID || "";

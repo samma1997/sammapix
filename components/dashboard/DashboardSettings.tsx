@@ -1,491 +1,145 @@
 "use client";
 
+// Impostazioni (rebrand 2026, tavola "Settings · C · Tessera"): tessera del membro in alto,
+// poi lavoro, piano, uso di oggi e privacy.
 import React, { useEffect, useState } from "react";
-import { signOut } from "next-auth/react";
 import Link from "next/link";
+import { signOut } from "next-auth/react";
+import PixelIcon from "@/components/brand/PixelIcon";
+import { DashPage, mb } from "@/components/dashboard/shell/DashAside";
+import { initials, useCredits } from "@/components/dashboard/shell/dash-data";
+import { BTN_LIME, CARD, CreditsBar, EASE, H2, LINK, MONO, PageHead } from "@/components/dashboard/shell/dash-ui";
 import {
-  User,
-  Crown,
-  CreditCard,
-  LogOut,
-  ArrowRight,
-  Shield,
-  Palette,
-  BarChart2,
-  Coins,
-} from "lucide-react";
+  AI_OPS_FREE_PER_DAY, AI_OPS_PRO_PER_DAY, MAX_FILES_PRO, MAX_FILES_REGISTERED,
+  MAX_FILE_SIZE_FREE, MAX_FILE_SIZE_PRO, PRICE_PRO_MONTHLY,
+} from "@/lib/constants";
+import { PERSONAS, PERSONA_KEY } from "@/lib/dashboard/dash-tools";
 import type { Persona } from "@/types/persona";
 
-const LS_PERSONA_KEY = "sammapix-persona";
+interface Props { userName: string | null; userEmail: string | null; userImage: string | null; userPlan: string }
+const BOX = `${CARD} flex flex-col gap-4 p-5 md:p-[26px]`;
+const Row = ({ k, v }: { k: string; v: string }) => (
+  <div className="flex justify-between gap-4 border-b border-hair py-3.5 text-[15px]"><dt className="text-grey">{k}</dt><dd className="m-0 text-right font-bold">{v}</dd></div>
+);
 
-// ─── UsageBar sub-component ───────────────────────────────────────────────────
+export default function DashboardSettings({ userName, userEmail, userImage, userPlan }: Props) {
+  const pro = userPlan === "pro";
+  const via = userImage?.includes("avatars.githubusercontent.com") ? "GitHub" : userImage?.includes("googleusercontent.com") ? "Google" : null;
+  const credits = useCredits();
+  const [persona, setPersona] = useState<string | null>(null);
+  const [opening, setOpening] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
-function UsageBar({
-  label,
-  used,
-  max,
-  unlimited,
-}: {
-  label: string;
-  used: number;
-  max: number;
-  unlimited: boolean;
-}) {
-  const pct = unlimited ? 0 : Math.min(100, (used / max) * 100);
-  const isAtLimit = !unlimited && used >= max;
-
-  return (
-    <div>
-      <div className="flex items-center justify-between mb-1.5">
-        <span className="text-xs font-medium text-grey">{label}</span>
-        {unlimited ? (
-          <span className="text-xs text-ink font-medium">Unlimited</span>
-        ) : (
-          <span
-            className={`text-xs font-medium ${
-              isAtLimit ? "text-[#DC2626]" : "text-grey"
-            }`}
-          >
-            {used}/{max}
-          </span>
-        )}
-      </div>
-      {!unlimited && (
-        <div className="h-1.5 bg-paper rounded-full overflow-hidden">
-          <div
-            className={`h-full rounded-full transition-all duration-300 ${
-              isAtLimit ? "bg-[#DC2626]" : "bg-ink"
-            }`}
-            style={{ width: `${pct}%` }}
-          />
-        </div>
-      )}
-    </div>
-  );
-}
-
-const PERSONA_LABELS: Record<Persona, string> = {
-  photographer: "Photographer",
-  blogger: "Blogger / Content Creator",
-  ecommerce: "E-commerce Seller",
-  developer: "Developer",
-  social: "Social Media Manager",
-};
-
-interface DashboardSettingsProps {
-  userName: string | null;
-  userEmail: string | null;
-  userImage: string | null;
-  userPlan: string;
-}
-
-export default function DashboardSettings({
-  userName,
-  userEmail,
-  userImage,
-  userPlan,
-}: DashboardSettingsProps) {
-  const isPro = userPlan === "pro";
-
-  const [persona, setPersona] = useState<Persona | "skipped" | null>(null);
-  const [portalLoading, setPortalLoading] = useState(false);
-  const [portalError, setPortalError] = useState<string | null>(null);
-  const [aiUsage, setAiUsage] = useState<{ used: number; limit: number } | null>(null);
-  const [creditBalance, setCreditBalance] = useState<number | null>(null);
-
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-    const storedPersona = localStorage.getItem(LS_PERSONA_KEY) as Persona | "skipped" | null;
-    setPersona(storedPersona);
-
-    // Fetch real AI usage from Redis-backed endpoint
-    fetch("/api/ai/usage", { credentials: "include" })
-      .then((r) => r.json())
-      .then((data: { used?: number; limit?: number }) => {
-        setAiUsage({ used: data.used ?? 0, limit: data.limit ?? 10 });
-      })
-      .catch(() => setAiUsage({ used: 0, limit: 10 }));
-
-    fetch("/api/credits/balance")
-      .then((r) => r.json())
-      .then((data: { credits?: number }) => {
-        setCreditBalance(data.credits ?? 0);
-      })
-      .catch(() => setCreditBalance(0));
-  }, []);
-
-  const [showPersonaSelect, setShowPersonaSelect] = useState(false);
-
-  const handleClearPersona = () => {
-    setShowPersonaSelect(true);
-  };
-
-  const handleSelectPersona = (p: Persona) => {
-    localStorage.setItem(LS_PERSONA_KEY, p);
+  useEffect(() => { setPersona(localStorage.getItem(PERSONA_KEY)); }, []);
+  const pick = (p: Persona) => {
+    localStorage.setItem(PERSONA_KEY, p);
     setPersona(p);
-    setShowPersonaSelect(false);
+    window.dispatchEvent(new CustomEvent("sammapix-persona-change", { detail: p }));
   };
 
-
-
-  const handleOpenPortal = async () => {
-    setPortalLoading(true);
-    setPortalError(null);
+  const billing = async () => {
+    setOpening(true);
+    setError(null);
     try {
-      const res = await fetch("/api/billing/portal", { method: "POST" });
-      const data = await res.json();
-      if (data.url) {
-        window.location.href = data.url;
-      } else {
-        setPortalError(data.error ?? "Could not open billing portal.");
-      }
+      const r = await fetch("/api/billing/portal", { method: "POST" });
+      const d = (await r.json().catch(() => ({}))) as { url?: string; error?: string };
+      if (d.url) { window.location.href = d.url; return; }
+      setError(d.error ?? "The billing page did not open. Please try again.");
     } catch {
-      setPortalError("Network error. Please try again.");
-    } finally {
-      setPortalLoading(false);
+      setError("No connection. Please try again.");
     }
+    setOpening(false);
   };
 
-  // Detect provider from email domain heuristic is unreliable;
-  // we show "Google" / "GitHub" based on the image URL instead.
-  const isGithubUser =
-    userImage?.includes("avatars.githubusercontent.com") ?? false;
-  const providerLabel = isGithubUser ? "GitHub" : "Google";
-
-  const personaLabel =
-    persona && persona !== "skipped"
-      ? PERSONA_LABELS[persona as Persona] ?? persona
-      : null;
-
-
   return (
-    <div className="py-10 px-4 sm:px-8">
-      <div className="max-w-2xl mx-auto space-y-5">
-        {/* Page header */}
-        <div className="mb-6">
-          <h1 className="font-display text-xl font-semibold text-ink tracking-tight">
-            Settings
-          </h1>
-          <p className="text-sm text-grey mt-0.5">
-            Manage your profile, subscription and preferences.
-          </p>
+    <DashPage>
+      <PageHead crumb="Settings" title="Settings" />
+
+      <section className="flex flex-col gap-6 rounded-[20px] bg-ink p-5 text-white md:p-8 xl:flex-row xl:items-center xl:gap-7">
+        <div className="flex min-w-0 flex-1 items-center gap-4 md:gap-7">
+          <span className="inline-flex h-14 w-14 shrink-0 items-center justify-center bg-lime font-display text-xl font-bold text-ink md:h-[72px] md:w-[72px] md:text-[26px]">{initials(userName, userEmail)}</span>
+          <div className="flex min-w-0 flex-col gap-1.5">
+            <span className={`${MONO} text-lime`}>SammaPix member</span>
+            <span className="break-words font-display text-[28px] font-bold leading-none tracking-[-0.04em] md:text-[40px]">{userName ?? userEmail?.split("@")[0]}</span>
+            <span className="break-words text-sm text-[#A3A3A3]">{userEmail}{via ? ` · signed in with ${via}` : ""}</span>
+          </div>
         </div>
+        <div className="flex w-full flex-col gap-2 xl:w-[300px]">
+          <span className={`${MONO} text-lime`}>Plan</span>
+          <span className="mb-1 font-display text-[26px] font-bold leading-none">{pro ? "Pro" : "Free"}</span>
+          <CreditsBar dark />
+        </div>
+      </section>
 
-        {/* ── Section 1: Profile ─────────────────────────────────── */}
-        <section className="border border-hair rounded-md bg-white">
-          <div className="flex items-center gap-2 px-5 py-3.5 border-b border-hair">
-            <User className="h-4 w-4 text-grey" strokeWidth={1.5} />
-            <h2 className="font-display text-sm font-semibold text-ink">
-              Profile
-            </h2>
+      <section className={BOX}>
+        <h2 className={H2}>Preferences</h2>
+        <div className="flex flex-col gap-2.5">
+          <span className={`text-grey ${MONO}`}>Your role</span>
+          <span className="text-[13px] text-grey">We use it to suggest tools on your dashboard. It stays in this browser.</span>
+          <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Your role">
+            {PERSONAS.map((p) => (
+              <button key={p.id} type="button" role="radio" aria-checked={persona === p.id} onClick={() => pick(p.id)} className={`rounded-full px-3.5 py-2.5 text-sm font-bold shadow-[inset_0_0_0_2px_#0A0A0A] transition-[transform,background-color] duration-200 ${EASE} active:scale-95 ${persona === p.id ? "bg-lime" : "bg-white hover:bg-paper"}`}>{p.label}</button>
+            ))}
           </div>
+        </div>
+      </section>
 
-          <div className="px-5 py-4 space-y-4">
-            {/* Avatar + name */}
-            <div className="flex items-center gap-4">
-              {userImage ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  src={userImage}
-                  alt={userName ?? ""}
-                  className="h-12 w-12 rounded-full border border-hair shrink-0"
-                />
-              ) : (
-                <div className="h-12 w-12 rounded-full bg-paper border border-hair flex items-center justify-center shrink-0">
-                  <User className="h-5 w-5 text-grey" strokeWidth={1.5} />
-                </div>
-              )}
-              <div className="flex-1 min-w-0">
-                <p className="text-sm font-medium text-ink truncate">
-                  {userName ?? " - "}
-                </p>
-                <p className="text-xs text-grey truncate">{userEmail ?? " - "}</p>
-              </div>
-              <div
-                className={[
-                  "flex items-center gap-1.5 px-2.5 py-1 rounded text-xs font-semibold shrink-0",
-                  isPro
-                    ? "bg-ink text-white"
-                    : "bg-paper text-grey border border-hair",
-                ].join(" ")}
-              >
-                {isPro && <Crown className="h-3 w-3" />}
-                {isPro ? "Pro" : "Free"}
-              </div>
-            </div>
-
-            {/* Meta rows */}
-            <div className="divide-y divide-hair">
-              <Row label="Signed in with" value={providerLabel} />
-              <Row label="Email" value={userEmail ?? " - "} />
-            </div>
-          </div>
-        </section>
-
-        {/* ── Section 2: Subscription ────────────────────────────── */}
-        <section className="border border-hair rounded-md bg-white">
-          <div className="flex items-center gap-2 px-5 py-3.5 border-b border-hair">
-            <CreditCard className="h-4 w-4 text-grey" strokeWidth={1.5} />
-            <h2 className="font-display text-sm font-semibold text-ink">
-              Subscription
-            </h2>
-          </div>
-
-          <div className="px-5 py-4 space-y-4">
-            {isPro ? (
-              <>
-                <div className="divide-y divide-hair">
-                  <Row label="Current plan" value="Pro" />
-                  <Row label="Status" value="Active" />
-                  <Row label="Billing" value="Managed via Stripe" />
-                </div>
-
-                {portalError && (
-                  <p className="text-xs text-[#DC2626]">{portalError}</p>
-                )}
-
-                <button
-                  onClick={handleOpenPortal}
-                  disabled={portalLoading}
-                  className="inline-flex items-center gap-2 px-4 py-2 border border-hair rounded-md text-sm font-medium text-grey bg-white hover:bg-paper transition-colors disabled:opacity-60"
-                >
-                  {portalLoading ? (
-                    <div className="h-4 w-4 rounded-full border-2 border-ink border-t-transparent animate-spin" />
-                  ) : (
-                    <CreditCard className="h-4 w-4" strokeWidth={1.5} />
-                  )}
-                  Manage subscription
-                </button>
-
-                <p className="text-[11px] text-grey/70">
-                  Cancel anytime- you keep Pro access until the end of the billing period.
-                </p>
-              </>
+      <div className="grid gap-5 xl:grid-cols-2">
+        <section className={BOX}>
+          <h2 className={H2}>Plan</h2>
+          <dl className="m-0">
+            <Row k="Current plan" v={pro ? "Pro" : "Free"} />
+            <Row k="AI credits" v={`${pro ? AI_OPS_PRO_PER_DAY : AI_OPS_FREE_PER_DAY} a day`} />
+            <Row k="Files at once" v={String(pro ? MAX_FILES_PRO : MAX_FILES_REGISTERED)} />
+            <Row k="File size" v={mb(pro ? MAX_FILE_SIZE_PRO : MAX_FILE_SIZE_FREE)} />
+          </dl>
+          <div className="mt-auto flex flex-col items-start gap-3">
+            {pro ? (
+              <button type="button" onClick={billing} disabled={opening} className={`${BTN_LIME} h-[46px]`}>{opening ? "Opening…" : "Manage billing"}</button>
             ) : (
-              <>
-                <div className="divide-y divide-hair">
-                  <Row label="Current plan" value="Free" />
-                  <Row label="AI Renames" value="10 / day" />
-                  <Row label="Batch limit" value="20 files" />
-                </div>
-
-                <Link
-                  href="/dashboard/upgrade"
-                  className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink/85 transition-colors"
-                >
-                  <Crown className="h-4 w-4" strokeWidth={1.5} />
-                  Upgrade to Pro- $9/mo
-                  <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
-                </Link>
-              </>
+              <Link href="/dashboard/upgrade" className={`${BTN_LIME} h-[46px]`}>See Pro · ${PRICE_PRO_MONTHLY} a month</Link>
             )}
+            <span className="text-[13px] text-grey">{pro ? "Invoices, card and cancellation, on Stripe." : "On Pro, this is where you manage billing on Stripe."}</span>
+            {error && <span role="alert" className="text-[13px] font-bold text-[#B42318]">{error}</span>}
           </div>
         </section>
 
-        {/* ── Section 3: Usage ───────────────────────────────────── */}
-        <section className="border border-hair rounded-md bg-white">
-          <div className="flex items-center gap-2 px-5 py-3.5 border-b border-hair">
-            <BarChart2 className="h-4 w-4 text-grey" strokeWidth={1.5} />
-            <h2 className="font-display text-sm font-semibold text-ink">
-              Usage today
-            </h2>
+        <section className={BOX}>
+          <h2 className={H2}>Usage today</h2>
+          <CreditsBar />
+          <div className="flex items-baseline justify-between border-t border-hair pt-3.5">
+            <span className="text-[15px] text-grey">Credits you own</span>
+            <span className="font-display text-[22px] font-bold">{credits === null ? "–" : credits.toLocaleString("en-US")}</span>
           </div>
-
-          <div className="px-5 py-4 space-y-4">
-            {aiUsage === null ? (
-              <div className="flex items-center gap-2">
-                <div className="h-4 w-4 rounded-full border-2 border-ink border-t-transparent animate-spin" />
-                <span className="text-xs text-grey/70">Loading usage...</span>
-              </div>
-            ) : (
-              <UsageBar label="AI Usage" used={aiUsage.used} max={aiUsage.limit} unlimited={isPro} />
-            )}
-
-            {/* Credit balance row */}
-            <div className="pt-1 border-t border-hair">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-1.5">
-                  <Coins className="h-3.5 w-3.5 text-grey/70" strokeWidth={1.5} />
-                  <span className="text-xs font-medium text-grey">Credits</span>
-                </div>
-                {creditBalance === null ? (
-                  <span className="text-xs text-grey/70">…</span>
-                ) : creditBalance === 0 ? (
-                  <Link
-                    href="/dashboard/credits"
-                    className="text-xs text-ink hover:underline underline-offset-2"
-                  >
-                    Buy credits
-                  </Link>
-                ) : (
-                  <Link
-                    href="/dashboard/credits"
-                    className="text-xs font-medium text-grey hover:text-ink transition-colors"
-                  >
-                    {creditBalance.toLocaleString()} remaining
-                  </Link>
-                )}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ── Section 5: Persona / Preferences ──────────────────── */}
-        <section className="border border-hair rounded-md bg-white">
-          <div className="flex items-center gap-2 px-5 py-3.5 border-b border-hair">
-            <Palette className="h-4 w-4 text-grey" strokeWidth={1.5} />
-            <h2 className="font-display text-sm font-semibold text-ink">
-              Preferences
-            </h2>
-          </div>
-
-          <div className="px-5 py-4 space-y-4">
-            {/* Role */}
-            <div>
-              <div className="flex items-center justify-between mb-2">
-                <span className="text-xs text-grey">Role</span>
-                <button
-                  onClick={handleClearPersona}
-                  className="text-xs text-ink hover:underline"
-                >
-                  {showPersonaSelect ? "Cancel" : "Change"}
-                </button>
-              </div>
-              {showPersonaSelect ? (
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                  {(Object.entries(PERSONA_LABELS) as [Persona, string][]).map(([key, label]) => (
-                    <button
-                      key={key}
-                      onClick={() => handleSelectPersona(key)}
-                      className={`px-3 py-2 text-xs font-medium rounded-md border transition-colors text-left ${
-                        persona === key
-                          ? "border-ink bg-lime/50 text-ink"
-                          : "border-hair text-grey hover:bg-paper"
-                      }`}
-                    >
-                      {label}
-                    </button>
-                  ))}
-                </div>
-              ) : (
-                <p className="text-xs text-ink">
-                  {personaLabel ?? "Not set"}
-                </p>
-              )}
-            </div>
-
-          </div>
-        </section>
-
-        {/* ── Section 4: Data & Privacy ──────────────────────────── */}
-        <section className="border border-hair rounded-md bg-white">
-          <div className="flex items-center gap-2 px-5 py-3.5 border-b border-hair">
-            <Shield className="h-4 w-4 text-grey" strokeWidth={1.5} />
-            <h2 className="font-display text-sm font-semibold text-ink">
-              Data &amp; Privacy
-            </h2>
-          </div>
-
-          <div className="px-5 py-4 space-y-3">
-            <PrivacyItem
-              icon="lock"
-              text="Your images never leave your browser. All processing is done locally."
-            />
-            <PrivacyItem
-              icon="ai"
-              text="AI Rename sends thumbnails to Google Gemini for analysis. No images are stored."
-            />
-
-            <div className="pt-2 border-t border-hair">
-              <p className="text-xs text-grey">
-                To delete your account, contact{" "}
-                <a
-                  href="mailto:support@sammapix.com"
-                  className="text-grey underline underline-offset-2 hover:text-ink transition-colors"
-                >
-                  support@sammapix.com
-                </a>
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {/* ── Section 6: Sign Out ────────────────────────────────── */}
-        <section className="border border-hair rounded-md bg-white">
-          <div className="px-5 py-4">
-            <button
-              onClick={() => signOut({ callbackUrl: "/" })}
-              className="flex items-center gap-2 text-sm text-grey hover:text-[#DC2626] transition-colors"
-            >
-              <LogOut className="h-4 w-4" strokeWidth={1.5} />
-              Sign out
-            </button>
-          </div>
+          <Link href="/dashboard/credits" className={`self-start ${LINK}`}>Buy credits</Link>
         </section>
       </div>
-    </div>
-  );
-}
 
-/* ── Sub-components ───────────────────────────────────────────── */
-
-function Row({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="flex items-center justify-between py-2.5 gap-4">
-      <span className="text-xs text-grey shrink-0">{label}</span>
-      <span className="text-xs text-ink text-right truncate">
-        {value}
-      </span>
-    </div>
-  );
-}
-
-function PrivacyItem({ icon, text }: { icon: "lock" | "ai"; text: string }) {
-  return (
-    <div className="flex items-start gap-2.5">
-      <div className="h-5 w-5 rounded bg-paper border border-hair flex items-center justify-center shrink-0 mt-0.5">
-        {icon === "lock" ? (
-          <svg
-            width="10"
-            height="10"
-            viewBox="0 0 12 12"
-            fill="none"
-            className="text-grey"
-          >
-            <rect
-              x="2"
-              y="5"
-              width="8"
-              height="6"
-              rx="1"
-              stroke="currentColor"
-              strokeWidth="1.2"
-            />
-            <path
-              d="M4 5V3.5a2 2 0 0 1 4 0V5"
-              stroke="currentColor"
-              strokeWidth="1.2"
-            />
-          </svg>
-        ) : (
-          <svg
-            width="10"
-            height="10"
-            viewBox="0 0 12 12"
-            fill="none"
-            className="text-grey"
-          >
-            <circle cx="6" cy="6" r="4.5" stroke="currentColor" strokeWidth="1.2" />
-            <path
-              d="M6 4v2.5l1.5 1"
-              stroke="currentColor"
-              strokeWidth="1.2"
-              strokeLinecap="round"
-            />
-          </svg>
-        )}
-      </div>
-      <p className="text-xs text-grey leading-relaxed">{text}</p>
-    </div>
+      <section className={BOX}>
+        <h2 className={H2}>Data &amp; privacy</h2>
+        <div className="flex items-start gap-3.5 rounded-xl p-4 shadow-[inset_0_0_0_1.5px_#0A0A0A]">
+          <PixelIcon kind="lock" size={26} />
+          <div className="flex flex-col gap-1">
+            <span className="text-[15px] font-bold">Compress, resize, convert</span>
+            <span className="text-sm leading-normal text-grey">They run in your browser. Your photo is not uploaded. The exceptions, like HEIC, say so on their page.</span>
+          </div>
+        </div>
+        <div className="flex items-start gap-3.5 rounded-xl p-4 shadow-[inset_0_0_0_1.5px_#0A0A0A]">
+          <PixelIcon kind="ai" size={26} />
+          <div className="flex flex-col gap-1">
+            <span className="text-[15px] font-bold">AI tools (rename, alt text…)</span>
+            <span className="text-sm leading-normal text-grey">A copy of the file goes to our server and to Google Gemini, so the AI can read it.</span>
+          </div>
+        </div>
+        <div className="flex flex-col items-start justify-between gap-2.5 rounded-xl p-4 shadow-[inset_0_0_0_2px_#0A0A0A] sm:flex-row sm:items-center">
+          <div className="flex flex-col gap-1">
+            <span className="text-[15px] font-bold">Delete your account</span>
+            <span className="text-sm text-grey">Write to support@sammapix.com and we delete it.</span>
+          </div>
+          <a href="mailto:support@sammapix.com?subject=Delete%20my%20account" className={LINK}>Email support</a>
+        </div>
+        <button type="button" onClick={() => signOut({ callbackUrl: "/" })} className="self-start text-sm font-bold underline-offset-4 hover:underline">Sign out</button>
+      </section>
+    </DashPage>
   );
 }

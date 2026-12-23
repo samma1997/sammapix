@@ -150,7 +150,7 @@ export async function POST(req: NextRequest) {
       const months = parseInt(metadata.months ?? "1", 10);
       const plan = metadata.plan === "annual" ? "annual" : "monthly";
 
-      const { saveGiftCode } = await import("@/lib/gift-codes");
+      const { saveGiftCode, rememberSentGift } = await import("@/lib/gift-codes");
       await saveGiftCode(giftCode, {
         code: giftCode,
         senderName: metadata.senderName ?? "",
@@ -167,6 +167,8 @@ export async function POST(req: NextRequest) {
         redeemerEmail: undefined,
         createdAt: new Date(checkoutSession.created * 1000),
       });
+      const senderEmail = metadata.senderEmail ?? checkoutSession.customer_email;
+      if (senderEmail) await rememberSentGift(senderEmail, giftCode);
     }
 
     console.log(`[gift/webhook] Gift code ${giftCode} marked as paid (session: ${checkoutSession.id})`);

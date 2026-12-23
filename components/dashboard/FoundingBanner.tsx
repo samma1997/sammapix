@@ -2,8 +2,6 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Sparkles, X } from "lucide-react";
-import { TOOL_COUNT } from "@/lib/constants";
 import { useFoundingStatus } from "@/lib/hooks/useFoundingStatus";
 
 // Sticky-on-top banner shown to free users when the Founding coupon is still
@@ -51,46 +49,20 @@ export default function FoundingBanner({ isPro }: FoundingBannerProps) {
   };
 
   return (
-    <div className="mb-4 md:mb-6 rounded-xl border border-[#FED7AA] dark:border-[#7C2D12] bg-gradient-to-r from-[#FFF7ED] to-[#FFEDD5] dark:from-[#1F1410] dark:to-[#2A1A0F] overflow-hidden">
-      <div className="flex items-stretch gap-3 p-3.5 md:p-4">
-        <div className="hidden sm:flex flex-shrink-0 h-10 w-10 rounded-full bg-[#F97316] items-center justify-center text-white">
-          <Sparkles className="h-5 w-5" />
-        </div>
-        <div className="flex-1 min-w-0 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
-          <div className="flex-1 min-w-0">
-            <div className="flex items-center gap-2 mb-0.5 flex-wrap">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-white bg-[#F97316] px-1.5 py-0.5 rounded">
-                Founding · {founding.spotsLeft} left
-              </span>
-              {percentOff > 0 ? (
-                <span className="text-[11px] font-semibold text-[#7C2D12] dark:text-[#FED7AA]">
-                  {percentOff}% off forever
-                </span>
-              ) : null}
-            </div>
-            <p className="text-sm font-semibold text-[#7C2D12] dark:text-[#FED7AA]">
-              Lock ${monthlyPrice}/mo for life — all {TOOL_COUNT} tools, no price hikes
-            </p>
-            <p className="hidden sm:block text-xs text-[#9A3412] dark:text-[#FDBA74] mt-0.5">
-              The first {founding.totalSpots} users keep this price forever. After spot {founding.totalSpots}, it&apos;s gone.
-            </p>
-          </div>
-          <Link
-            href="/dashboard/upgrade"
-            className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg bg-[#F97316] hover:bg-[#EA580C] text-white text-sm font-semibold transition-colors whitespace-nowrap"
-          >
-            Claim spot
-            <ArrowRight className="h-4 w-4" />
-          </Link>
-        </div>
-        <button
-          type="button"
-          onClick={handleDismiss}
-          aria-label="Dismiss founding banner"
-          className="flex-shrink-0 -mr-1 -mt-1 p-1.5 self-start rounded-md text-[#9A3412] dark:text-[#FDBA74] hover:bg-[#FED7AA]/40 dark:hover:bg-[#7C2D12]/40 transition-colors"
-        >
-          <X className="h-4 w-4" />
-        </button>
+    <div className="flex flex-col gap-3 rounded-2xl bg-ink px-5 py-4 text-white sm:flex-row sm:items-center sm:gap-5">
+      <div className="flex min-w-0 flex-1 flex-col gap-1">
+        <span className="font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-lime">
+          Founding price · {founding.spotsLeft} of {founding.totalSpots} left
+        </span>
+        <p className="m-0 text-[15px] font-bold">
+          Pro at ${monthlyPrice} a month, for as long as you stay.
+        </p>
+      </div>
+      <div className="flex items-center gap-4">
+        <Link href="/dashboard/upgrade" className="inline-flex h-11 items-center justify-center whitespace-nowrap rounded-xl bg-lime px-5 text-sm font-bold text-ink transition-colors duration-200 hover:bg-white">
+          Get this price
+        </Link>
+        <button type="button" onClick={handleDismiss} className="text-[13px] text-[#A3A3A3] underline underline-offset-4 hover:text-white">Not now</button>
       </div>
     </div>
   );

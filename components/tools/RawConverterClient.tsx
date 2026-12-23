@@ -352,7 +352,7 @@ export default function RawConverterClient() {
         output_format: outputFormat,
       });
 
-      if (!isPro && rawFiles.length > MAX_FILES_FREE) {
+      if (!isPro && rawFiles.length > fileLimit) {
         setShowFilesUpsell(true);
         setShowProBanner(true);
       }
@@ -526,7 +526,7 @@ export default function RawConverterClient() {
         }}
         trigger="files"
         filesDropped={files.length}
-        freeLimit={MAX_FILES_FREE}
+        freeLimit={fileLimit}
       />
       {successUpsellOpen && (
         <ProUpsellModal open={successUpsellOpen} onClose={() => setSuccessUpsellOpen(false)} trigger="success" />
@@ -593,7 +593,7 @@ export default function RawConverterClient() {
                 </span>
               ) : (
                 <p className="text-[11px] text-[#C4C4C4]">
-                  Free: up to {MAX_FILES_FREE} files &middot;{" "}
+                  Free: up to {fileLimit} files &middot;{" "}
                   <Link href="/dashboard/upgrade" className="underline hover:text-grey">
                     Pro: {MAX_FILES_PRO}
                   </Link>

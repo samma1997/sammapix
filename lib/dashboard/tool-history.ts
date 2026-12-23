@@ -11,6 +11,7 @@
 
 const RECENT_KEY = "sammapix-recent-tools";
 const FAV_KEY    = "sammapix-fav-tools";
+const WHEN_KEY   = "sammapix-recent-when"; // { slug: millisecondi }
 const RECENT_CAP = 12;
 
 function dispatch() {
@@ -28,6 +29,9 @@ export function recordToolUse(slug: string): void {
     // Dedup: remove previous occurrence of this slug, then unshift
     const next = [slug, ...prev.filter((s) => s !== slug)].slice(0, RECENT_CAP);
     localStorage.setItem(RECENT_KEY, JSON.stringify(next));
+    const when = getRecentWhen();
+    when[slug] = Date.now();
+    localStorage.setItem(WHEN_KEY, JSON.stringify(Object.fromEntries(next.filter((s) => when[s]).map((s) => [s, when[s]]))));
     dispatch();
   } catch {
     // localStorage unavailable or quota exceeded — silently ignore
@@ -41,6 +45,27 @@ export function getRecentSlugs(): string[] {
     return raw ? (JSON.parse(raw) as string[]) : [];
   } catch {
     return [];
+  }
+}
+
+/** Quando ogni tool è stato aperto l'ultima volta (manca per i più vecchi). */
+export function getRecentWhen(): Record<string, number> {
+  if (typeof window === "undefined") return {};
+  try {
+    return (JSON.parse(localStorage.getItem(WHEN_KEY) || "{}") as Record<string, number>) || {};
+  } catch {
+    return {};
+  }
+}
+
+export function clearRecents(): void {
+  if (typeof window === "undefined") return;
+  try {
+    localStorage.removeItem(RECENT_KEY);
+    localStorage.removeItem(WHEN_KEY);
+    dispatch();
+  } catch {
+    // silent
   }
 }
 

@@ -133,7 +133,8 @@ function forFile(name: string): Item[] {
 const TRY = ["open rar", "compress jpg", "merge pdf"];
 const TRY_IT = ["apri rar", "comprimi jpg", "unisci pdf"];
 
-export default function NavSearch({ placeholder, variant = "nav" }: { placeholder: string; variant?: "nav" | "hero" }) {
+export default function NavSearch({ placeholder, variant = "nav", toHref }: { placeholder: string; variant?: "nav" | "hero" | "dash"; toHref?: (href: string) => string }) {
+  const dash = variant === "dash";
   const hero = variant === "hero";
   const it = (usePathname() || "").startsWith("/it");
   const tt = (en: string, itText: string) => (it ? itText : en);
@@ -175,9 +176,9 @@ export default function NavSearch({ placeholder, variant = "nav" }: { placeholde
       setOpen(false);
       setQ("");
       setFile(null);
-      router.push(it.href);
+      router.push(toHref ? toHref(it.href) : it.href);
     },
-    [router]
+    [router, toHref]
   );
 
   const onDrop = (e: React.DragEvent) => {
@@ -187,12 +188,14 @@ export default function NavSearch({ placeholder, variant = "nav" }: { placeholde
   };
 
   return (
-    <div ref={boxRef} className={`relative w-full ${hero ? "flex max-w-[760px] flex-col" : "max-w-[520px]"}`} onDragOver={(e) => e.preventDefault()} onDrop={onDrop}>
+    <div ref={boxRef} className={`relative w-full ${hero ? "flex max-w-[760px] flex-col" : dash ? "" : "max-w-[520px]"}`} onDragOver={(e) => e.preventDefault()} onDrop={onDrop}>
       <label
         className={
           hero
             ? "group flex h-[58px] items-center gap-3 rounded-[14px] bg-white pl-4 pr-2 text-ink shadow-[inset_0_0_0_2px_#0A0A0A] transition-shadow duration-200 hover:shadow-[inset_0_0_0_2px_#0A0A0A,0_0_0_4px_#CCFF4D] focus-within:shadow-[inset_0_0_0_2px_#0A0A0A,0_0_0_4px_#CCFF4D] md:h-[72px] md:pl-[22px]"
-            : "flex h-11 items-center gap-2.5 rounded-[10px] bg-paper px-3.5 text-sm text-[#8A8A85] focus-within:shadow-[inset_0_0_0_1.5px_#0A0A0A]"
+            : dash
+              ? "flex h-[46px] items-center gap-2.5 rounded-xl bg-white px-4 text-[15px] text-[#737373] shadow-[inset_0_0_0_1.5px_#0A0A0A] focus-within:shadow-[inset_0_0_0_1.5px_#0A0A0A,0_0_0_4px_#CCFF4D]"
+              : "flex h-11 items-center gap-2.5 rounded-[10px] bg-paper px-3.5 text-sm text-[#8A8A85] focus-within:shadow-[inset_0_0_0_1.5px_#0A0A0A]"
         }
       >
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg>

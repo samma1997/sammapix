@@ -470,3 +470,6 @@ export const ADMIN_EMAILS = [
   "samma1997@gmail.com",
   "lucasamm97@gmail.com",
 ];
+
+/** Prova gratuita di Pro, in giorni (Stripe trial_period_days). */
+export const TRIAL_DAYS = 7;

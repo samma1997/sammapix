@@ -877,7 +877,7 @@ export default function WorkflowBuilderClient() {
           JPG, PNG, WebP, GIF, AVIF, HEIC
         </p>
         <p className="text-[11px] text-grey/70 mt-2">
-          Free: {MAX_FILES_FREE} files per run &middot; Pro: {MAX_FILES_PRO}
+          Free: {fileLimit} files per run &middot; Pro: {MAX_FILES_PRO}
           {dailyUsage !== null && (
             <span className="ml-2">
               &middot; Today: {dailyUsage.used}/{dailyUsage.limit} images

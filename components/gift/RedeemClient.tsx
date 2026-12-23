@@ -3,7 +3,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { useSession } from "next-auth/react";
 import Link from "next/link";
-import { Gift, Check, AlertCircle, ArrowRight, Loader2 } from "lucide-react";
+import { Logo } from "@/components/brand/Brand";
 
 type RedeemState = "loading" | "invalid" | "ready" | "redeeming" | "success";
 
@@ -11,22 +11,6 @@ interface GiftInfo {
   senderName: string;
   months: number;
   message?: string;
-  color: string;
-}
-
-const COLOR_GRADIENTS: Record<string, string> = {
-  indigo: "from-ink to-ink",
-  violet: "from-violet-500 to-violet-700",
-  blue: "from-blue-500 to-blue-700",
-  emerald: "from-emerald-500 to-emerald-700",
-  rose: "from-rose-500 to-rose-700",
-  amber: "from-amber-500 to-amber-700",
-  cyan: "from-cyan-500 to-cyan-700",
-  fuchsia: "from-fuchsia-500 to-fuchsia-700",
-};
-
-function getGradient(color: string): string {
-  return COLOR_GRADIENTS[color] || COLOR_GRADIENTS.indigo;
 }
 
 export default function RedeemClient({ code }: { code: string }) {
@@ -47,12 +31,17 @@ export default function RedeemClient({ code }: { code: string }) {
         setState("invalid");
         return;
       }
-      const data = await res.json();
+      // Il server risponde { data: { valid, redeemed, senderName, ... } }
+      const { data } = await res.json();
+      if (!data?.valid || data.redeemed) {
+        setErrorMessage(data?.redeemed ? "This gift has already been used." : "We can’t find this gift. Check that the link is complete.");
+        setState("invalid");
+        return;
+      }
       setGiftInfo({
         senderName: data.senderName,
         months: data.months,
         message: data.message,
-        color: data.color || "indigo",
       });
       setState("ready");
     } catch {
@@ -89,176 +78,55 @@ export default function RedeemClient({ code }: { code: string }) {
     }
   };
 
-  // Loading state
-  if (state === "loading") {
-    return (
-      <div className="min-h-[60vh] flex items-center justify-center">
-        <div className="text-center">
-          <Loader2
-            className="w-8 h-8 animate-spin text-grey/70 mx-auto mb-4"
-            strokeWidth={1.5}
-          />
-          <p className="text-sm text-grey">
-            Checking your gift code...
-          </p>
-        </div>
-      </div>
-    );
-  }
+  const wrap = "mx-auto flex min-h-[60vh] w-full max-w-[560px] flex-col justify-center gap-6 px-4 py-12 text-ink";
+  const btn = "inline-flex h-[52px] items-center justify-center rounded-xl px-6 text-[15px] font-bold transition-[transform,background-color,color] duration-200 ease-[cubic-bezier(.32,.72,0,1)] active:scale-[.97] disabled:opacity-50";
+  const title = "m-0 font-display text-[34px] font-bold leading-none tracking-[-0.05em] md:text-[48px]";
+  const long = (m: number) => (m === 12 ? "1 year" : `${m} month${m > 1 ? "s" : ""}`);
 
-  // Invalid / error state
   if (state === "invalid") {
     return (
-      <div className="min-h-[60vh] flex items-center justify-center px-4">
-        <div className="max-w-md w-full text-center">
-          <div className="w-14 h-14 rounded-full bg-red-50 flex items-center justify-center mx-auto mb-5">
-            <AlertCircle
-              className="w-7 h-7 text-red-500"
-              strokeWidth={1.5}
-            />
-          </div>
-          <h1 className="font-display text-xl font-semibold text-ink mb-2">
-            Gift code not valid
-          </h1>
-          <p className="text-sm text-grey mb-8 leading-relaxed">
-            {errorMessage}
-          </p>
-          <Link
-            href="/"
-            className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium rounded-md border border-hair text-ink bg-white hover:bg-paper transition-colors"
-          >
-            Go to homepage
-            <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
-          </Link>
-        </div>
+      <div className={wrap} role="alert">
+        <h1 className={title}>This gift doesn’t open.</h1>
+        <p className="m-0 text-base text-grey">{errorMessage}</p>
+        <Link href="/" className={`${btn} self-start bg-ink text-white hover:bg-lime hover:text-ink`}>Go to SammaPix</Link>
       </div>
     );
   }
 
-  // Success state
-  if (state === "success" && giftInfo) {
+  if (!giftInfo) {
+    return <div className={wrap}><p role="status" className="m-0 text-base text-grey">Opening your gift…</p></div>;
+  }
+
+  if (state === "success") {
     return (
-      <div className="min-h-[60vh] flex items-center justify-center px-4">
-        <div className="max-w-md w-full text-center">
-          <div className="w-14 h-14 rounded-full bg-green-50 flex items-center justify-center mx-auto mb-5">
-            <Check
-              className="w-7 h-7 text-green-600"
-              strokeWidth={1.5}
-            />
-          </div>
-          <h1 className="font-display text-xl font-semibold text-ink mb-2">
-            Gift redeemed!
-          </h1>
-          <p className="text-sm text-grey mb-8 leading-relaxed">
-            You now have {giftInfo.months} month{giftInfo.months > 1 ? "s" : ""} of
-            SammaPix Pro.
-          </p>
-          <Link
-            href="/dashboard"
-            className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium rounded-md bg-ink text-white hover:bg-ink/85 transition-colors"
-          >
-            Go to Dashboard
-            <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
-          </Link>
-        </div>
+      <div className={wrap}>
+        <h1 className={title}>Done. You have Pro.</h1>
+        <p className="m-0 text-base text-grey">{long(giftInfo.months)} of SammaPix Pro, from {giftInfo.senderName}.</p>
+        <Link href="/dashboard" className={`${btn} self-start bg-lime text-ink shadow-[inset_0_0_0_2px_#0A0A0A] hover:bg-ink hover:text-lime`}>Open your dashboard</Link>
       </div>
     );
   }
 
-  // Ready state
-  if (state === "ready" && giftInfo) {
-    const isLoggedIn = sessionStatus === "authenticated" && !!session;
-    const isSessionLoading = sessionStatus === "loading";
-
-    return (
-      <div className="min-h-[60vh] flex items-center justify-center px-4 py-12">
-        <div className="max-w-md w-full">
-          {/* Gift card visual */}
-          <div
-            className={`relative overflow-hidden rounded-lg bg-gradient-to-br ${getGradient(
-              giftInfo.color
-            )} p-6 text-white mb-6`}
-          >
-            <div className="absolute top-0 right-0 w-32 h-32 opacity-10">
-              <Gift className="w-full h-full" strokeWidth={0.5} />
-            </div>
-            <div className="relative z-10">
-              <Gift className="w-6 h-6 mb-4 opacity-80" strokeWidth={1.5} />
-              <p className="text-sm opacity-80 mb-1">A gift from</p>
-              <p className="text-lg font-semibold mb-3">{giftInfo.senderName}</p>
-              <div className="h-px bg-white/20 mb-3" />
-              <p className="text-sm font-medium opacity-90">
-                {giftInfo.months} month{giftInfo.months > 1 ? "s" : ""} of SammaPix
-                Pro
-              </p>
-              {giftInfo.message && (
-                <p className="mt-3 text-sm italic opacity-75 leading-relaxed">
-                  &ldquo;{giftInfo.message}&rdquo;
-                </p>
-              )}
-            </div>
-          </div>
-
-          {/* Action area */}
-          <div className="bg-white border border-hair rounded-md p-5">
-            {isSessionLoading ? (
-              <div className="flex items-center justify-center py-2">
-                <Loader2
-                  className="w-5 h-5 animate-spin text-grey/70"
-                  strokeWidth={1.5}
-                />
-              </div>
-            ) : isLoggedIn ? (
-              <>
-                <p className="text-sm text-grey mb-4 text-center leading-relaxed">
-                  Signed in as{" "}
-                  <span className="text-ink font-medium">
-                    {session.user?.email}
-                  </span>
-                </p>
-                <button
-                  onClick={handleRedeem}
-                  disabled={isRedeeming}
-                  className="w-full flex items-center justify-center gap-2 px-5 py-3 text-sm font-medium rounded-md bg-ink text-white hover:bg-ink/85 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-                >
-                  {isRedeeming ? (
-                    <>
-                      <Loader2
-                        className="w-4 h-4 animate-spin"
-                        strokeWidth={1.5}
-                      />
-                      Redeeming...
-                    </>
-                  ) : (
-                    <>
-                      <Gift className="w-4 h-4" strokeWidth={1.5} />
-                      Redeem your gift
-                    </>
-                  )}
-                </button>
-              </>
-            ) : (
-              <>
-                <p className="text-sm text-grey mb-4 text-center leading-relaxed">
-                  Sign in to your account to redeem this gift.
-                </p>
-                <Link
-                  href={`/auth/signin?callbackUrl=/gift/redeem/${encodeURIComponent(
-                    code
-                  )}`}
-                  className="w-full flex items-center justify-center gap-2 px-5 py-3 text-sm font-medium rounded-md bg-ink text-white hover:bg-ink/85 transition-colors"
-                >
-                  Sign in to redeem your gift
-                  <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
-                </Link>
-              </>
-            )}
-          </div>
-        </div>
+  return (
+    <div className={wrap}>
+      <h1 className={title}>You got a gift.</h1>
+      <div className="flex flex-col gap-5 rounded-[20px] bg-ink p-6 text-white md:p-[30px]">
+        <div className="flex items-center gap-2.5"><Logo size={22} /><span className="font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-lime">Gift</span></div>
+        <span className="break-words text-[15px] text-[#A3A3A3]">From {giftInfo.senderName}</span>
+        <span className="font-display text-[48px] font-bold leading-[.95] tracking-[-0.05em] md:text-[56px]">{long(giftInfo.months)}<br /><span className="text-lime">of Pro</span></span>
+        {giftInfo.message && <p className="m-0 whitespace-pre-wrap break-words border-t border-[#333] pt-4 text-[15px] leading-normal">{giftInfo.message}</p>}
       </div>
-    );
-  }
-
-  // Fallback (should not reach here)
-  return null;
+      {sessionStatus === "authenticated" && session ? (
+        <>
+          <button type="button" onClick={handleRedeem} disabled={isRedeeming} className={`${btn} bg-lime text-ink shadow-[inset_0_0_0_2px_#0A0A0A] hover:bg-ink hover:text-lime`}>{isRedeeming ? "Opening…" : "Use your gift"}</button>
+          <p className="m-0 text-center text-sm text-grey">Pro goes to {session.user?.email}</p>
+        </>
+      ) : (
+        <>
+          <Link href={`/auth/signin?callbackUrl=/gift/redeem/${encodeURIComponent(code)}`} className={`${btn} bg-lime text-ink shadow-[inset_0_0_0_2px_#0A0A0A] hover:bg-ink hover:text-lime`}>Sign in to use it</Link>
+          <p className="m-0 text-center text-sm text-grey">A free account is enough. No card needed.</p>
+        </>
+      )}
+    </div>
+  );
 }

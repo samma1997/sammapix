@@ -1,512 +1,155 @@
 "use client";
 
-import React, { useState, useMemo } from "react";
-import { useSession } from "next-auth/react";
-import { Gift, Mail, Link2, Check } from "lucide-react";
-import { cn } from "@/lib/utils";
-
-// ─── Constants ───────────────────────────────────────────────────────────────
+// Regala Pro (rebrand 2026, tavola "Gift · A · Banco"): durata, invio, anteprima e i regali fatti o ricevuti.
+import React, { useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { DashPage } from "@/components/dashboard/shell/DashAside";
+import { useDashUser } from "@/components/dashboard/shell/dash-data";
+import { BTN_LIME, CARD, EASE, H2, LINK, MONO, PageHead, useCopy } from "@/components/dashboard/shell/dash-ui";
+import { Logo } from "@/components/brand/Brand";
+import { APP_URL, PRICE_PRO_MONTHLY, PRICE_PRO_YEARLY } from "@/lib/constants";
 
 const PLANS = [
-  { id: "monthly" as const, name: "Pro Monthly", price: 7, period: "/month", months: 1, tagline: "Perfect for a quick gift" },
-  { id: "annual" as const, name: "Pro Annual", price: 60, period: "/year", months: 12, tagline: "Save $24 — best value", savings: "$24" },
+  { id: "monthly", months: 1, name: "1 month", big: "1 month", price: PRICE_PRO_MONTHLY },
+  { id: "annual", months: 12, name: "1 year", big: "1 year", price: PRICE_PRO_YEARLY },
 ] as const;
+type Mine = {
+  sent: { code: string; to: string; months: number; at: string; redeemed: boolean }[];
+  received: { code: string; from: string; months: number; at: string }[];
+};
+const INPUT = "h-[46px] w-full rounded-[10px] bg-white px-3.5 text-sm text-ink shadow-[inset_0_0_0_1.5px_#0A0A0A] outline-none placeholder:text-[#737373] focus:shadow-[inset_0_0_0_2.5px_#0A0A0A]";
+const long = (m: number) => (m === 12 ? "1 year" : `${m} month${m > 1 ? "s" : ""}`);
+const day = (d: string) => new Date(d).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
 
-const ACCENT_COLORS = [
-  { value: "#0A0A0A", label: "Indigo" },
-  { value: "#EC4899", label: "Pink" },
-  { value: "#10B981", label: "Green" },
-  { value: "#F59E0B", label: "Amber" },
-  { value: "#3B82F6", label: "Blue" },
-  { value: "#EF4444", label: "Red" },
-] as const;
-
-type DeliveryMethod = "email" | "link";
-
-// ─── Gift Card Preview ──────────────────────────────────────────────────────
-
-function GiftCardPreview({
-  color,
-  recipientName,
-  senderName,
-  months,
-  message,
-}: {
-  color: string;
-  recipientName: string;
-  senderName: string;
-  months: number;
-  message: string;
-}) {
-  const durationLabel = months === 12 ? "1 year" : `${months} month${months > 1 ? "s" : ""}`;
-
-  return (
-    <div
-      className="relative overflow-hidden rounded-xl shadow-lg"
-      style={{ minHeight: 340 }}
-    >
-      {/* Background gradient */}
-      <div
-        className="absolute inset-0"
-        style={{
-          background: `linear-gradient(135deg, ${color}22 0%, ${color}44 40%, ${color}66 100%)`,
-        }}
-      />
-      <div
-        className="absolute top-0 right-0 h-40 w-40 rounded-full opacity-20 blur-3xl"
-        style={{ background: color }}
-      />
-      <div
-        className="absolute bottom-0 left-0 h-32 w-32 rounded-full opacity-15 blur-2xl"
-        style={{ background: color }}
-      />
-
-      {/* Content */}
-      <div className="relative flex h-full min-h-[340px] flex-col justify-between p-8">
-        {/* Logo */}
-        <div className="flex items-center gap-2">
-          <Gift className="h-5 w-5" style={{ color }} strokeWidth={1.5} />
-          <span className="text-sm font-semibold tracking-tight text-ink">
-            SammaPix
-          </span>
-          <span
-            className="rounded px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white"
-            style={{ background: color }}
-          >
-            Pro
-          </span>
-        </div>
-
-        {/* Main text */}
-        <div className="space-y-3">
-          <h3 className="font-display text-2xl font-semibold tracking-tight text-ink">
-            {recipientName ? `A gift for ${recipientName}` : "A gift for you"}
-          </h3>
-          <p className="text-sm leading-relaxed text-grey">
-            {senderName || "Someone"} has gifted you{" "}
-            <span className="font-medium text-ink">
-              {durationLabel}
-            </span>{" "}
-            of SammaPix Pro
-          </p>
-          {message && (
-            <p className="mt-2 border-l-2 pl-3 text-sm italic text-grey"
-              style={{ borderColor: color }}
-            >
-              {message}
-            </p>
-          )}
-        </div>
-
-        {/* Footer */}
-        <p className="text-xs text-grey/70">sammapix.com</p>
-      </div>
-    </div>
-  );
+function Field({ label, children }: { label: string; children: React.ReactNode }) {
+  return <label className="flex flex-col gap-1.5"><span className="font-mono text-[10px] font-bold uppercase tracking-[0.06em] text-grey">{label}</span>{children}</label>;
 }
 
-// ─── Main Client Component ──────────────────────────────────────────────────
-
 export default function GiftClient() {
-  const { data: session } = useSession();
+  const { name } = useDashUser();
+  const canceled = useSearchParams().get("canceled") === "true";
+  const [planId, setPlanId] = useState<"monthly" | "annual">("annual");
+  const [byEmail, setByEmail] = useState(true);
+  const [from, setFrom] = useState(name ?? "");
+  const [to, setTo] = useState("");
+  const [email, setEmail] = useState("");
+  const [message, setMessage] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [mine, setMine] = useState<Mine | null>(null);
+  const [copied, copy] = useCopy();
+  const plan = PLANS.find((p) => p.id === planId)!;
 
-  // Form state
-  const [selectedPlanId, setSelectedPlanId] = useState<"monthly" | "annual">("monthly");
-  const [accentColor, setAccentColor] = useState<string>(ACCENT_COLORS[0].value);
-  const [deliveryMethod, setDeliveryMethod] = useState<DeliveryMethod>("email");
-  const [recipientName, setRecipientName] = useState("");
-  const [recipientEmail, setRecipientEmail] = useState("");
-  const [senderName, setSenderName] = useState(session?.user?.name || "");
-  const [giftMessage, setGiftMessage] = useState("");
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  useEffect(() => {
+    fetch("/api/gift/mine").then((r) => (r.ok ? r.json() : null)).then((d) => d && setMine(d)).catch(() => {});
+  }, []);
 
-  // Pre-fill sender name when session loads
-  React.useEffect(() => {
-    if (session?.user?.name && !senderName) {
-      setSenderName(session.user.name);
-    }
-  }, [session?.user?.name, senderName]);
-
-  // Derived values
-  const selectedPlan = PLANS.find((p) => p.id === selectedPlanId)!;
-  const totalPrice = selectedPlan.price;
-  const selectedDuration = selectedPlan.months;
-
-  const canSubmit = useMemo(() => {
-    if (deliveryMethod === "email") {
-      return recipientName.trim() !== "" && recipientEmail.trim() !== "";
-    }
-    return true;
-  }, [deliveryMethod, recipientName, recipientEmail]);
-
-  async function handleSubmit() {
-    if (!canSubmit || isSubmitting) return;
-    setIsSubmitting(true);
-
+  const pay = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (busy) return;
+    setBusy(true);
+    setError(null);
     try {
-      const res = await fetch("/api/gift/create", {
+      const r = await fetch("/api/gift/create", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          plan: selectedPlanId,
-          months: selectedDuration,
-          color: accentColor,
-          recipientName: recipientName.trim() || undefined,
-          recipientEmail: deliveryMethod === "email" ? recipientEmail.trim() : undefined,
-          senderName: senderName.trim() || undefined,
-          message: giftMessage.trim() || undefined,
+          plan: planId,
+          color: "indigo", // il server vuole uno dei suoi nomi; la nuova card è sempre nera e lime
+          recipientName: to.trim() || undefined,
+          recipientEmail: byEmail ? email.trim() : undefined,
+          senderName: from.trim(),
+          message: message.trim() || undefined,
         }),
       });
-
-      if (!res.ok) {
-        const data = await res.json().catch(() => ({}));
-        throw new Error(data.error || "Something went wrong");
-      }
-
-      const { url } = await res.json();
-      if (url) {
-        window.location.href = url;
-      }
-    } catch (err) {
-      console.error("Gift creation failed:", err);
-      alert(err instanceof Error ? err.message : "Failed to create gift. Please try again.");
-    } finally {
-      setIsSubmitting(false);
+      const d = (await r.json().catch(() => ({}))) as { url?: string; error?: string };
+      if (r.ok && d.url) { window.location.href = d.url; return; }
+      setError(d.error ?? "The payment page did not open. Please try again.");
+    } catch {
+      setError("No connection. Please try again.");
     }
-  }
+    setBusy(false);
+  };
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
-      {/* Page header */}
-      <div className="mb-10 text-center">
-        <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-hair bg-paper px-4 py-1.5 text-sm text-grey">
-          <Gift className="h-4 w-4" strokeWidth={1.5} />
-          Gift a subscription
-        </div>
-        <h1 className="font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
-          Give the gift of perfect images
-        </h1>
-        <p className="mt-3 text-base text-grey">
-          Send someone a SammaPix Pro subscription. They will love it.
-        </p>
-      </div>
+    <DashPage>
+      <PageHead crumb="Gifts" title="Gift Pro" sub="Pay once. They get Pro for a month or a year, no card needed on their side." />
+      {canceled && <p role="status" className="m-0 rounded-2xl bg-ink px-5 py-4 text-[15px] text-white">Payment stopped. You were not charged.</p>}
 
-      {/* Two-column layout */}
-      <div className="flex flex-col-reverse gap-10 lg:flex-row lg:gap-12">
-        {/* ── Left column: Form (60%) ───────────────────────────────── */}
-        <div className="w-full lg:w-[60%]">
-          {/* Plan Selection */}
-          <section className="mb-8">
-            <h2 className="font-display mb-3 text-sm font-medium uppercase tracking-wider text-grey">
-              Choose a plan
-            </h2>
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              {PLANS.map((plan) => {
-                const isActive = selectedPlanId === plan.id;
-                return (
-                  <button
-                    key={plan.id}
-                    type="button"
-                    onClick={() => setSelectedPlanId(plan.id)}
-                    className={cn(
-                      "relative rounded-lg border-2 p-5 text-left transition",
-                      isActive
-                        ? "border-ink bg-white"
-                        : "border-hair bg-white hover:border-[#D4D4D4]"
-                    )}
-                  >
-                    {"savings" in plan && plan.savings && (
-                      <span className="absolute -top-2.5 right-3 rounded-full bg-[#10B981] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white">
-                        Save {plan.savings}
-                      </span>
-                    )}
-                    <div className="flex items-center gap-3">
-                      <div className={cn(
-                        "flex h-5 w-5 items-center justify-center rounded-full border-2",
-                        isActive
-                          ? "border-ink"
-                          : "border-[#D4D4D4]"
-                      )}>
-                        {isActive && (
-                          <div className="h-2.5 w-2.5 rounded-full bg-ink" />
-                        )}
-                      </div>
-                      <div>
-                        <span className="text-base font-semibold text-ink">
-                          {plan.name}
-                        </span>
-                        <div className="mt-0.5 flex items-baseline gap-1">
-                          <span className="text-lg font-semibold text-ink">
-                            ${plan.price}
-                          </span>
-                          <span className="text-sm text-grey/70">
-                            {plan.period}
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-                    <p className="mt-2 text-xs text-grey">
-                      {plan.tagline}
-                    </p>
-                  </button>
-                );
-              })}
-            </div>
-          </section>
-
-          {/* Total */}
-          <section className="mb-8 rounded-lg border border-hair bg-paper px-5 py-4">
-            <div className="flex items-baseline justify-between">
-              <span className="text-sm font-medium text-grey">Total</span>
-              <span className="text-2xl font-semibold tracking-tight text-ink">
-                ${totalPrice}.00
-              </span>
-            </div>
-            <p className="mt-1 text-right text-xs text-grey/70">
-              {selectedPlanId === "annual" ? "12 months of Pro" : "1 month of Pro"}
-              {selectedPlanId === "annual" && (
-                <span className="ml-1 text-[#10B981]"> — save $24 vs monthly</span>
-              )}
-            </p>
-          </section>
-
-          {/* Personalize */}
-          <section className="mb-8">
-            <h2 className="font-display mb-4 text-sm font-medium uppercase tracking-wider text-grey">
-              Customize your gift
-            </h2>
-
-            {/* Color picker */}
-            <div className="mb-6">
-              <label className="mb-2 block text-sm text-grey">
-                Card accent color
-              </label>
-              <div className="flex gap-3">
-                {ACCENT_COLORS.map((c) => (
-                  <button
-                    key={c.value}
-                    type="button"
-                    aria-label={`Select ${c.label} color`}
-                    onClick={() => setAccentColor(c.value)}
-                    className={cn(
-                      "relative h-9 w-9 rounded-full transition-transform hover:scale-110",
-                      accentColor === c.value && "ring-2 ring-offset-2 ring-offset-white"
-                    )}
-                    style={{
-                      background: c.value,
-                      ...(accentColor === c.value ? { ringColor: c.value } : {}),
-                    }}
-                  >
-                    {accentColor === c.value && (
-                      <Check className="absolute inset-0 m-auto h-4 w-4 text-white" strokeWidth={2.5} />
-                    )}
+      <form onSubmit={pay} className="flex flex-col gap-7">
+        <div className="grid items-start gap-7 xl:grid-cols-[1.15fr_1fr]">
+          <div className="flex flex-col gap-7">
+            <section className="flex flex-col gap-3.5">
+              <h2 className={H2}>1 · How long</h2>
+              <div role="radiogroup" aria-label="How long" className="grid grid-cols-2 gap-2.5">
+                {PLANS.map((p) => (
+                  <button key={p.id} type="button" role="radio" aria-checked={planId === p.id} onClick={() => setPlanId(p.id)} className={`flex flex-col gap-1.5 rounded-[14px] p-5 text-left shadow-[inset_0_0_0_2px_#0A0A0A] transition-[transform,background-color] duration-200 ${EASE} active:scale-[.98] ${planId === p.id ? "bg-lime" : "bg-white hover:bg-paper"}`}>
+                    <span className={MONO}>{p.name}</span>
+                    <span className="font-display text-[40px] font-bold leading-none tracking-[-0.04em]">${p.price}</span>
+                    <span className="text-[13px]">Paid once</span>
                   </button>
                 ))}
               </div>
-            </div>
+            </section>
 
-            {/* Delivery method toggle */}
-            <div className="mb-6">
-              <label className="mb-2 block text-sm text-grey">
-                Delivery method
-              </label>
-              <div className="inline-flex rounded-lg border border-hair bg-paper p-1">
-                <button
-                  type="button"
-                  onClick={() => setDeliveryMethod("email")}
-                  className={cn(
-                    "flex items-center gap-2 rounded-md px-4 py-2 text-sm font-medium transition",
-                    deliveryMethod === "email"
-                      ? "bg-white text-ink shadow-sm"
-                      : "text-grey hover:text-grey"
-                  )}
-                >
-                  <Mail className="h-4 w-4" strokeWidth={1.5} />
-                  Send an email
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setDeliveryMethod("link")}
-                  className={cn(
-                    "flex items-center gap-2 rounded-md px-4 py-2 text-sm font-medium transition",
-                    deliveryMethod === "link"
-                      ? "bg-white text-ink shadow-sm"
-                      : "text-grey hover:text-grey"
-                  )}
-                >
-                  <Link2 className="h-4 w-4" strokeWidth={1.5} />
-                  Get a shareable link
-                </button>
+            <section className="flex flex-col gap-3.5">
+              <h2 className={H2}>2 · How to send it</h2>
+              <div role="radiogroup" aria-label="How to send it" className="inline-flex self-start overflow-hidden rounded-full shadow-[inset_0_0_0_2px_#0A0A0A]">
+                {[true, false].map((v) => (
+                  <button key={String(v)} type="button" role="radio" aria-checked={byEmail === v} onClick={() => setByEmail(v)} className={`px-[18px] py-2.5 text-sm font-bold transition-colors duration-200 ${EASE} ${byEmail === v ? "bg-ink text-white" : "text-ink hover:bg-paper"}`}>{v ? "Send by email" : "Get a link"}</button>
+                ))}
               </div>
-            </div>
+              <Field label="Your name"><input required maxLength={100} value={from} onChange={(e) => setFrom(e.target.value)} placeholder="So they know it is you" className={INPUT} autoComplete="name" /></Field>
+              <Field label="Their name (optional)"><input maxLength={100} value={to} onChange={(e) => setTo(e.target.value)} placeholder="Their name" className={INPUT} /></Field>
+              {byEmail && <Field label="Their email"><input required type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="name@example.com" className={INPUT} /></Field>}
+              <Field label="Message (optional)"><textarea rows={3} maxLength={500} value={message} onChange={(e) => setMessage(e.target.value)} placeholder="Write something nice" className={`${INPUT} min-h-[96px] resize-y py-3`} /></Field>
+              <span className="text-[13px] text-grey">{byEmail ? "We email them the gift after you pay. You also get the link." : "After you pay you get a link to send however you like. It works for one year."}</span>
+            </section>
+          </div>
 
-            {/* Form fields */}
-            <div className="space-y-4">
-              {deliveryMethod === "email" ? (
-                <>
-                  <InputField
-                    label="Recipient name"
-                    value={recipientName}
-                    onChange={setRecipientName}
-                    placeholder="Their name"
-                    required
-                  />
-                  <InputField
-                    label="Recipient email"
-                    value={recipientEmail}
-                    onChange={setRecipientEmail}
-                    placeholder="their@email.com"
-                    type="email"
-                    required
-                  />
-                  <InputField
-                    label="Your name"
-                    value={senderName}
-                    onChange={setSenderName}
-                    placeholder="Your name"
-                  />
-                  <TextareaField
-                    label="Gift message"
-                    value={giftMessage}
-                    onChange={setGiftMessage}
-                    placeholder="Write a personal message (optional)"
-                    maxLength={200}
-                  />
-                </>
-              ) : (
-                <>
-                  <InputField
-                    label="Recipient name"
-                    value={recipientName}
-                    onChange={setRecipientName}
-                    placeholder="Their name (optional)"
-                  />
-                  <InputField
-                    label="Your name"
-                    value={senderName}
-                    onChange={setSenderName}
-                    placeholder="Your name"
-                  />
-                  <TextareaField
-                    label="Gift message"
-                    value={giftMessage}
-                    onChange={setGiftMessage}
-                    placeholder="Write a personal message (optional)"
-                    maxLength={200}
-                  />
-                </>
-              )}
+          <section className="flex flex-col gap-3.5 xl:sticky xl:top-6">
+            <span className={`text-grey ${MONO}`}>Preview</span>
+            <div className="flex flex-col gap-5 rounded-[20px] bg-ink p-6 text-white md:p-[30px]">
+              <div className="flex items-center gap-2.5"><Logo size={22} /><span className={`${MONO} text-lime`}>Gift</span></div>
+              <span className="break-words text-[15px] text-[#A3A3A3]">A gift for {to.trim() || "you"}{from.trim() ? `, from ${from.trim()}` : ""}</span>
+              <span className="font-display text-[48px] font-bold leading-[.95] tracking-[-0.05em] md:text-[56px]">{plan.big}<br /><span className="text-lime">of Pro</span></span>
+              {message.trim() && <p className="m-0 whitespace-pre-wrap break-words border-t border-[#333] pt-4 text-[15px] leading-normal">{message.trim()}</p>}
+              <span className="font-mono text-xs font-bold text-[#A3A3A3]">sammapix.com</span>
             </div>
           </section>
-
-          {/* CTA */}
-          <button
-            type="button"
-            onClick={handleSubmit}
-            disabled={!canSubmit || isSubmitting}
-            className={cn(
-              "flex w-full items-center justify-center gap-2 rounded-lg px-6 py-3.5 text-base font-medium transition",
-              canSubmit && !isSubmitting
-                ? "bg-ink text-white hover:bg-ink/85 active:bg-[#404040]"
-                : "cursor-not-allowed bg-[#E5E5E5] text-grey/70"
-            )}
-          >
-            {isSubmitting ? (
-              <span className="inline-block h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" />
-            ) : (
-              <Gift className="h-5 w-5" strokeWidth={1.5} />
-            )}
-            {isSubmitting ? "Creating gift..." : "Continue to payment"}
-          </button>
         </div>
 
-        {/* ── Right column: Preview (40%) ──────────────────────────── */}
-        <div className="w-full lg:sticky lg:top-24 lg:w-[40%] lg:self-start">
-          <h2 className="font-display mb-3 text-sm font-medium uppercase tracking-wider text-grey">
-            Preview
-          </h2>
-          <GiftCardPreview
-            color={accentColor}
-            recipientName={recipientName}
-            senderName={senderName}
-            months={selectedDuration}
-            message={giftMessage}
-          />
-          <p className="mt-3 text-center text-xs text-grey/70">
-            This is how the gift card will look
-          </p>
+        <div className="flex flex-col gap-4 border-t-[1.5px] border-ink pt-4 md:flex-row md:items-center md:justify-between">
+          <div className="flex items-baseline gap-2.5">
+            <span className={`text-grey ${MONO}`}>Total</span>
+            <span className="font-display text-[34px] font-bold leading-none tracking-[-0.03em]">${plan.price}</span>
+            <span className="text-[13px] text-grey">paid once</span>
+          </div>
+          <button type="submit" disabled={busy} className={`${BTN_LIME} h-[52px] w-full md:w-auto`}>{busy ? "Opening the payment page…" : "Continue to payment"}</button>
         </div>
-      </div>
-    </div>
-  );
-}
+        {error && <p role="alert" className="m-0 text-sm font-bold text-[#B42318]">{error}</p>}
+      </form>
 
-// ─── Reusable Field Components ──────────────────────────────────────────────
-
-function InputField({
-  label,
-  value,
-  onChange,
-  placeholder,
-  type = "text",
-  required = false,
-}: {
-  label: string;
-  value: string;
-  onChange: (v: string) => void;
-  placeholder: string;
-  type?: string;
-  required?: boolean;
-}) {
-  return (
-    <div>
-      <label className="mb-1.5 block text-sm text-grey">
-        {label}
-        {required && <span className="ml-0.5 text-[#EF4444]">*</span>}
-      </label>
-      <input
-        type={type}
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
-        placeholder={placeholder}
-        required={required}
-        className="w-full rounded-md border border-hair bg-white px-3.5 py-2.5 text-sm text-ink placeholder-grey/70 outline-none transition focus:border-ink focus:ring-1 focus:ring-ink"
-      />
-    </div>
-  );
-}
-
-function TextareaField({
-  label,
-  value,
-  onChange,
-  placeholder,
-  maxLength,
-}: {
-  label: string;
-  value: string;
-  onChange: (v: string) => void;
-  placeholder: string;
-  maxLength?: number;
-}) {
-  return (
-    <div>
-      <div className="mb-1.5 flex items-baseline justify-between">
-        <label className="text-sm text-grey">{label}</label>
-        {maxLength && (
-          <span className="text-xs text-grey/70">
-            {value.length}/{maxLength}
-          </span>
-        )}
-      </div>
-      <textarea
-        value={value}
-        onChange={(e) => onChange(maxLength ? e.target.value.slice(0, maxLength) : e.target.value)}
-        placeholder={placeholder}
-        maxLength={maxLength}
-        rows={3}
-        className="w-full resize-none rounded-md border border-hair bg-white px-3.5 py-2.5 text-sm text-ink placeholder-grey/70 outline-none transition focus:border-ink focus:ring-1 focus:ring-ink"
-      />
-    </div>
+      <section className="flex flex-col gap-3.5">
+        <h2 className={H2}>Your gifts</h2>
+        <div className="grid gap-3 md:grid-cols-2">
+          <div className={`${CARD} flex flex-col gap-2 p-5`}>
+            <span className={`text-grey ${MONO}`}>Sent</span>
+            {mine?.sent.length ? mine.sent.map((g) => (
+              <div key={g.code} className="flex items-center justify-between gap-3 border-t border-hair pt-3 text-sm">
+                <span className="flex min-w-0 flex-col"><b className="truncate">{long(g.months)} for {g.to}</b><span className="text-[13px] text-grey">{day(g.at)} · {g.redeemed ? "used" : "not used yet"}</span></span>
+                {!g.redeemed && <button type="button" onClick={() => copy(`${APP_URL}/gift/redeem/${g.code}`, g.code)} className={`shrink-0 ${LINK}`}>{copied === g.code ? "Copied" : "Copy link"}</button>}
+              </div>
+            )) : <><span className="text-[15px] font-bold">No gifts sent yet</span><span className="text-sm text-grey">Each gift you buy shows up here with its link.</span></>}
+          </div>
+          <div className={`${CARD} flex flex-col gap-2 p-5`}>
+            <span className={`text-grey ${MONO}`}>Received</span>
+            {mine?.received.length ? mine.received.map((g) => (
+              <div key={g.code} className="flex flex-col border-t border-hair pt-3 text-sm"><b>{long(g.months)} from {g.from}</b><span className="text-[13px] text-grey">{day(g.at)}</span></div>
+            )) : <><span className="text-[15px] font-bold">No gifts received yet</span><span className="text-sm text-grey">When you use a gift, it shows up here.</span></>}
+          </div>
+        </div>
+      </section>
+    </DashPage>
   );
 }

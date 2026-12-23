@@ -16,7 +16,7 @@ import JSZip from "jszip";
 import { saveAs } from "file-saver";
 import Link from "next/link";
 import { useSession } from "next-auth/react";
-import { MAX_FILES_FREE, MAX_FILES_PRO } from "@/lib/constants";
+import { MAX_FILES_FREE, MAX_FILES_PRO, resolveFileLimit } from "@/lib/constants";
 import ProUpsellModal from "@/components/ui/ProUpsellModal";
 import { trackEvent } from "@/lib/analytics";
 import { incrementDownloadCount, shouldShowSuccessUpsell, markSuccessUpsellShown } from "@/lib/success-upsell";
@@ -184,13 +184,13 @@ async function convertFile(
 
 // ── Pro Upsell Banner ─────────────────────────────────────────────────────────
 
-const ProUpsellBanner = ({ onDismiss }: { onDismiss: () => void }) => (
+const ProUpsellBanner = ({ limit, onDismiss }: { limit: number; onDismiss: () => void }) => (
   <div className="flex items-start justify-between gap-3 px-4 py-3 border border-[#FDE68A] bg-[#FFFBEB] rounded-md">
     <div className="flex items-start gap-2">
       <AlertCircle className="h-4 w-4 text-[#D97706] shrink-0 mt-0.5" strokeWidth={1.5} />
       <div>
         <p className="text-xs font-medium text-[#92400E] mb-0.5">
-          Free plan limit reached- {MAX_FILES_FREE} files max
+          Free plan limit reached: {limit} files at once
         </p>
         <p className="text-xs text-[#B45309]">
           Upgrade to Pro to convert up to {MAX_FILES_PRO} HEIC files at once.{" "}
@@ -361,7 +361,7 @@ const ProgressBar = ({ progress, message }: ProgressBarProps) => (
 export default function HeicConverter() {
   const { data: session } = useSession();
   const isPro = (session?.user as { plan?: string })?.plan === "pro";
-  const fileLimit = isPro ? MAX_FILES_PRO : MAX_FILES_FREE;
+  const fileLimit = resolveFileLimit({ isPro, isAuthenticated: !!session?.user, freeCap: MAX_FILES_FREE, proCap: MAX_FILES_PRO });
 
   const [uiState, setUiState] = useState<UIState>("idle");
   const [files, setFiles] = useState<ConvertedFile[]>([]);
@@ -383,7 +383,7 @@ export default function HeicConverter() {
 
       trackEvent("tool_used", { tool_name: "heic", files_count: heicFiles.length });
 
-      if (!isPro && heicFiles.length > MAX_FILES_FREE) {
+      if (!isPro && heicFiles.length > fileLimit) {
         setShowProBanner(true);
       }
 
@@ -643,7 +643,7 @@ export default function HeicConverter() {
               </span>
             ) : (
               <p className="text-[11px] text-[#C4C4C4]">
-                Free: up to {MAX_FILES_FREE} files &middot;{" "}
+                Free: up to {fileLimit} files &middot;{" "}
                 <Link href="/dashboard/upgrade" className="underline hover:text-grey">
                   Pro: {MAX_FILES_PRO}
                 </Link>
@@ -668,7 +668,7 @@ export default function HeicConverter() {
         <div className="space-y-4">
           {/* Pro upsell banner */}
           {showProBanner && (
-            <ProUpsellBanner onDismiss={() => setShowProBanner(false)} />
+            <ProUpsellBanner limit={fileLimit} onDismiss={() => setShowProBanner(false)} />
           )}
 
           {/* Summary bar */}

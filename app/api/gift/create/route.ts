@@ -23,7 +23,7 @@ const GIFT_PLANS = {
 const CreateGiftSchema = z.object({
   plan: z.enum(["monthly", "annual"]),
   months: z.number().optional(), // ignored, derived from plan
-  recipientName: z.string().min(1).max(100).trim(),
+  recipientName: z.string().trim().max(100).optional().transform((v) => v || "there"),
   recipientEmail: z.string().email().optional().or(z.literal("").transform(() => undefined)),
   senderName: z.string().min(1).max(100).trim(),
   message: z.string().max(500).trim().optional(),

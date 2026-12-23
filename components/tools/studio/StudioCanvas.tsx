@@ -17,9 +17,11 @@ import {
   type IsValidConnection,
   type OnNodesChange,
   type OnEdgesChange,
+  type ReactFlowInstance,
   MarkerType,
 } from "@xyflow/react";
-import { Play, Plus, Loader2, AlertTriangle, ChevronDown, LayoutTemplate, X as XIcon } from "lucide-react";
+import Link from "next/link";
+import { Play, Loader2, ChevronDown, X as XIcon } from "lucide-react";
 import { useSession } from "next-auth/react";
 
 import { NODE_SPECS, isProcessingKind, type NodeKind } from "@/lib/studio/nodes";
@@ -27,28 +29,36 @@ import { runGraph, type StudioGraph } from "@/lib/studio/executor";
 import { STUDIO_TEMPLATES, expandTemplate } from "@/lib/studio/templates";
 import {
   studioNodeTypes,
+  InputPicker,
+  KIND_ICON,
+  NodeFace,
+  NodeSettings,
   StudioCallbacksContext,
+  StudioViewContext,
   StudioSourceContext,
   type StudioCallbacks,
   type StudioNodeData,
   type StudioFlowNode,
   type NodeStatus,
 } from "./StudioNode";
+import PixelIcon from "@/components/brand/PixelIcon";
+import { BTN_LIME, BTN_ON_INK, EASE, MONO } from "@/components/dashboard/shell/dash-css";
+import { PRICE_PRO_MONTHLY } from "@/lib/constants";
 
 // ── Constants ──────────────────────────────────────────────────────────────────
 
 /** Max processing nodes (non-input, non-output) allowed on the free plan. */
 const FREE_MAX_STEPS = 3;
 
-// Green wire style
+// Fili neri tra i blocchi
 const EDGE_STYLE = {
-  stroke: "#10B981",
+  stroke: "#0A0A0A",
   strokeWidth: 2,
 };
 
 const DEFAULT_EDGE_OPTIONS = {
   style: EDGE_STYLE,
-  markerEnd: { type: MarkerType.ArrowClosed, color: "#10B981" },
+  markerEnd: { type: MarkerType.ArrowClosed, color: "#0A0A0A" },
 };
 
 // ── ID generator ───────────────────────────────────────────────────────────────
@@ -201,110 +211,132 @@ function wouldCreateCycle(
   return false;
 }
 
-// ── Palette button ─────────────────────────────────────────────────────────────
+// ── Catena lineare ────────────────────────────────────────────────────────────
 
-function PaletteButton({
-  kind,
-  onClick,
-}: {
-  kind: NodeKind;
-  onClick: () => void;
-}) {
-  const spec = NODE_SPECS[kind];
+/** Ordine Input → … → Output se il grafo è una catena unica, altrimenti null. */
+function chainOf(nodes: StudioFlowNode[], edges: Edge[]): StudioFlowNode[] | null {
+  const start = nodes.filter((n) => n.data.kind === "input");
+  if (start.length !== 1 || edges.length !== nodes.length - 1) return null;
+  const out: StudioFlowNode[] = [start[0]];
+  while (out.length < nodes.length) {
+    const next = edges.filter((e) => e.source === out[out.length - 1].id);
+    const node = next.length === 1 ? nodes.find((n) => n.id === next[0].target) : undefined;
+    if (!node || out.includes(node)) return null;
+    out.push(node);
+  }
+  return out[out.length - 1].data.kind === "output" ? out : null;
+}
 
+/** Rimette in fila i blocchi della catena, alla stessa distanza. */
+function lineUp(nodes: StudioFlowNode[], edges: Edge[], gap: number): StudioFlowNode[] {
+  const chain = chainOf(nodes, edges);
+  if (!chain) return nodes;
+  return nodes.map((n) => ({ ...n, position: { x: 40 + chain.indexOf(n) * gap, y: 200 } }));
+}
+
+const wire = (source: string, target: string): Edge => ({ id: `e-${source}-${target}`, source, target, ...DEFAULT_EDGE_OPTIONS });
+
+function useNarrow(max: number): boolean {
+  const [phone, setPhone] = useState(false);
+  React.useEffect(() => {
+    const q = window.matchMedia(`(max-width: ${max}px)`);
+    const on = () => setPhone(q.matches);
+    on();
+    q.addEventListener("change", on);
+    return () => q.removeEventListener("change", on);
+  }, [max]);
+  return phone;
+}
+
+// ── Blocchi da aggiungere ─────────────────────────────────────────────────────
+
+const GROUPS: { label: string; kinds: NodeKind[] }[] = [
+  { label: "Size & shape", kinds: ["resize", "crop", "rotate", "flip", "round"] },
+  { label: "Look", kinds: ["filter", "adjust", "blur", "pixelate", "border", "background", "watermark"] },
+  { label: "File", kinds: ["compress", "webp", "convert", "exif-strip"] },
+  { label: "AI", kinds: ["ai-rename"] },
+];
+
+function Palette({ onAdd, wrap = false }: { onAdd: (kind: NodeKind) => void; wrap?: boolean }) {
   return (
-    <button
-      onClick={onClick}
-      className="flex items-center gap-2 w-full px-2.5 py-2 rounded-lg text-left transition-colors hover:bg-paper group"
-    >
-      <span
-        className="w-2 h-2 rounded-full shrink-0 transition-transform group-hover:scale-125"
-        style={{ background: spec.accent }}
-      />
-      <span className="text-xs font-medium text-grey group-hover:text-ink">
-        {spec.label}
-      </span>
-    </button>
+    <div className="flex flex-col gap-5">
+      <span className={`${MONO} text-ink`}>{wrap ? "Add a block" : "Blocks · click to add"}</span>
+      {GROUPS.map((g) => (
+        <div key={g.label} className="flex flex-col gap-2">
+          <span className={`${MONO} text-grey`}>{g.label}</span>
+          <div className={wrap ? "flex flex-wrap gap-1.5" : "flex flex-col gap-1.5"}>
+            {g.kinds.map((k) => (
+              <button
+                key={k}
+                type="button"
+                onClick={() => onAdd(k)}
+                title={NODE_SPECS[k].description}
+                className={`flex items-center gap-2.5 rounded-[10px] bg-white px-3 text-left font-bold text-ink shadow-[inset_0_0_0_1.5px_#0A0A0A] transition-[transform,background-color] duration-200 ${EASE} hover:bg-lime active:scale-[.97] ${wrap ? "min-h-[44px] text-[13px]" : "py-2.5 text-sm"}`}
+              >
+                <PixelIcon kind={KIND_ICON[k]} size={18} />
+                {NODE_SPECS[k].label}
+              </button>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
   );
 }
 
-// ── Templates dropdown ─────────────────────────────────────────────────────────
+// ── Modelli pronti ────────────────────────────────────────────────────────────
 
 function TemplatesDropdown({ onSelect }: { onSelect: (id: string) => void }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
-  // Close on outside click
   React.useEffect(() => {
     if (!open) return;
-    function handler(e: MouseEvent) {
-      if (ref.current && !ref.current.contains(e.target as Node)) {
-        setOpen(false);
-      }
-    }
-    document.addEventListener("mousedown", handler);
-    return () => document.removeEventListener("mousedown", handler);
+    const down = (e: MouseEvent) => { if (!ref.current?.contains(e.target as Node)) setOpen(false); };
+    const key = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
+    document.addEventListener("mousedown", down);
+    document.addEventListener("keydown", key);
+    return () => { document.removeEventListener("mousedown", down); document.removeEventListener("keydown", key); };
   }, [open]);
 
   return (
     <div ref={ref} className="relative">
       <button
+        type="button"
         onClick={() => setOpen((o) => !o)}
-        className="flex items-center gap-1.5 px-3 py-1.5 border border-hair hover:border-ink text-grey hover:text-ink text-xs rounded-lg transition-colors"
+        aria-expanded={open}
+        className={`inline-flex h-11 items-center gap-2 rounded-xl px-4 text-sm font-bold text-ink shadow-[inset_0_0_0_1.5px_#0A0A0A] transition-colors duration-200 ${EASE} ${open ? "bg-lime" : "bg-white hover:bg-lime"}`}
       >
-        <LayoutTemplate className="h-3.5 w-3.5" strokeWidth={1.75} />
-        Templates
-        <ChevronDown
-          className="h-3 w-3 transition-transform"
-          strokeWidth={2}
-          style={{ transform: open ? "rotate(180deg)" : "rotate(0deg)" }}
-        />
+        Templates <span className="font-mono text-xs">{STUDIO_TEMPLATES.length}</span>
+        <ChevronDown className={`h-4 w-4 transition-transform duration-200 ${EASE} ${open ? "rotate-180" : ""}`} strokeWidth={2.25} />
       </button>
-
       {open && (
-        <div className="absolute top-full mt-1.5 right-0 w-56 rounded-xl border border-hair bg-white shadow-lg z-50 overflow-hidden">
-          <div className="px-3 py-2 border-b border-hair">
-            <p className="text-[10px] font-semibold text-grey/70 uppercase tracking-widest">
-              Load Template
-            </p>
-          </div>
-          <div className="p-1.5 space-y-0.5">
-            {STUDIO_TEMPLATES.map((tpl) => (
-              <button
-                key={tpl.id}
-                onClick={() => {
-                  onSelect(tpl.id);
-                  setOpen(false);
-                }}
-                className="w-full text-left px-2.5 py-2 rounded-lg hover:bg-paper group transition-colors"
-              >
-                <p className="text-xs font-semibold text-ink group-hover:text-ink">
-                  {tpl.label}
-                </p>
-                <p className="text-[10px] text-grey/70 leading-snug mt-0.5">
-                  {tpl.description}
-                </p>
-              </button>
-            ))}
-          </div>
+        <div className="absolute left-0 top-[calc(100%+8px)] z-50 max-h-[420px] w-[min(320px,calc(100vw-36px))] overflow-y-auto overscroll-contain rounded-2xl bg-white py-1 shadow-[0_0_0_2px_#0A0A0A,0_18px_40px_rgba(0,0,0,0.12)]">
+          {STUDIO_TEMPLATES.map((tpl) => (
+            <button
+              key={tpl.id}
+              type="button"
+              onClick={() => { onSelect(tpl.id); setOpen(false); }}
+              className="flex w-full flex-col gap-0.5 px-4 py-2.5 text-left hover:bg-lime focus-visible:bg-lime focus-visible:outline-none"
+            >
+              <span className="text-sm font-bold text-ink">{tpl.label}</span>
+              <span className="text-[13px] leading-snug text-grey">{tpl.description}</span>
+            </button>
+          ))}
         </div>
       )}
     </div>
   );
 }
 
-// ── Handle hover CSS (injected once) ──────────────────────────────────────────
-
-const HANDLE_HOVER_CSS = `
-.studio-handle:hover {
-  transform: scale(1.35) !important;
-  box-shadow: 0 0 0 3px rgba(16,185,129,0.35), 0 0 8px rgba(16,185,129,0.5) !important;
-}
+const HANDLE_CSS = `
+.studio-handle { transition: background-color .15s, box-shadow .15s; }
+.studio-handle:hover { background: #CCFF4D !important; box-shadow: 0 0 0 2px #0A0A0A; }
+.studio-flow .react-flow__controls { box-shadow: 0 0 0 1.5px #0A0A0A; border-radius: 10px; overflow: hidden; }
+.studio-flow .react-flow__controls-button { width: 32px; height: 32px; border-bottom: 1px solid #0A0A0A; }
+.studio-flow .react-flow__controls-button:hover { background: #CCFF4D; }
+.studio-flow .react-flow__edge.animated path { stroke-dasharray: 6; }
 `;
-
-function GlobalHandleStyles() {
-  return <style>{HANDLE_HOVER_CSS}</style>;
-}
 
 // ── Main canvas ────────────────────────────────────────────────────────────────
 
@@ -316,17 +348,33 @@ export interface StudioCanvasProps {
 }
 
 export default function StudioCanvas({ initialGraph, disableOnboarding }: StudioCanvasProps = {}) {
+  // Nella dashboard: blocchi compatti e pannello a destra. Nelle pagine combo: impostazioni dentro i blocchi.
+  const compact = !initialGraph;
+  const gap = compact ? 224 : 288;
+  const phone = useNarrow(compact ? 767 : 1023);
+  const [roomy, setRoomy] = useState(false); // pagine combo: la colonna dei blocchi solo se c'è spazio
+  const flow = useRef<ReactFlowInstance<StudioFlowNode, Edge> | null>(null);
   const { data: session, status: sessionStatus } = useSession();
   const user = session?.user as { plan?: string } | undefined;
   const isPro = user?.plan === "pro";
   const isAuthenticated = sessionStatus === "authenticated";
 
-  const { nodes: initNodes, edges: initEdges } = initialGraph ?? buildInitialGraph();
+  const [{ nodes: initNodes, edges: initEdges }] = useState(() => {
+    const g = initialGraph ?? buildInitialGraph();
+    return { nodes: lineUp(g.nodes, g.edges, gap), edges: g.edges };
+  });
   const [nodes, setNodes, onNodesChangeRaw] = useNodesState<StudioFlowNode>(initNodes);
   const [edges, setEdges, onEdgesChangeRaw] = useEdgesState(initEdges);
 
   const [running, setRunning] = useState(false);
   const [showUpsell, setShowUpsell] = useState(false);
+  const [notice, setNotice] = useState<string | null>(null);
+  const [selectedId, setSelectedId] = useState<string | null>(() => initNodes.find((n) => isProcessingKind(n.data.kind))?.id ?? null);
+
+  // Dopo ogni cambio di blocchi, riporta tutta la catena nella vista.
+  const refit = useCallback(() => {
+    setTimeout(() => flow.current?.fitView({ padding: 0.14, maxZoom: 1, duration: 320 }), 60);
+  }, []);
 
   // ── Dirty state ───────────────────────────────────────────────────────────────
   // `hasRun` tracks whether at least one run has produced results.
@@ -361,8 +409,11 @@ export default function StudioCanvas({ initialGraph, disableOnboarding }: Studio
       const tpl = STUDIO_TEMPLATES.find((t) => t.id === templateId);
       if (!tpl) return;
       const { nodes: tplNodes, edges: tplEdges } = expandTemplate(tpl);
-      setNodes(tplNodes);
+      setNodes(lineUp(tplNodes, tplEdges, gap));
       setEdges(tplEdges);
+      setSelectedId(tplNodes.find((n) => isProcessingKind(n.data.kind))?.id ?? null);
+      setNotice(null);
+      refit();
       setHasRun(false);
       setDirty(false);
       setShowAiRenameWarning(false);
@@ -377,7 +428,7 @@ export default function StudioCanvas({ initialGraph, disableOnboarding }: Studio
         setTriggerPickerForNode(inputNode.id);
       }
     },
-    [setNodes, setEdges, isPro, dismissOnboarding]
+    [setNodes, setEdges, isPro, dismissOnboarding, gap, refit]
   );
 
   // ── Auto-run (FIX 5) ──────────────────────────────────────────────────────────
@@ -470,6 +521,7 @@ export default function StudioCanvas({ initialGraph, disableOnboarding }: Studio
   const handleFilesChange = useCallback(
     (nodeId: string, files: File[]) => {
       patchNodeData(nodeId, { files });
+      setNotice(null);
       // New file upload: only structural if we already ran (triggers re-run hint)
       if (hasRun) setDirty(true);
 
@@ -486,16 +538,24 @@ export default function StudioCanvas({ initialGraph, disableOnboarding }: Studio
     [patchNodeData, hasRun]
   );
 
-  // Delete a node and every edge touching it.
+  // Toglie un blocco e ricuce la catena: quello prima si attacca a quello dopo.
   const handleDelete = useCallback(
     (nodeId: string) => {
-      setNodes((prev) => prev.filter((n) => n.id !== nodeId));
-      setEdges((prev) =>
-        prev.filter((e) => e.source !== nodeId && e.target !== nodeId)
-      );
+      const target = nodes.find((n) => n.id === nodeId);
+      if (!target || !isProcessingKind(target.data.kind)) return;
+      const into = edges.filter((e) => e.target === nodeId);
+      const from = edges.filter((e) => e.source === nodeId);
+      const nextNodes = nodes.filter((n) => n.id !== nodeId);
+      const nextEdges = edges.filter((e) => e.source !== nodeId && e.target !== nodeId);
+      if (into.length === 1 && from.length === 1) nextEdges.push(wire(into[0].source, from[0].target));
+      setNodes(lineUp(nextNodes, nextEdges, gap));
+      setEdges(nextEdges);
+      setSelectedId((cur) => (cur === nodeId ? null : cur));
+      setShowUpsell(false);
       if (hasRun) setDirty(true);
+      refit();
     },
-    [setNodes, setEdges, hasRun]
+    [nodes, edges, setNodes, setEdges, hasRun, gap, refit]
   );
 
   const callbacks = useMemo<StudioCallbacks>(
@@ -580,25 +640,28 @@ export default function StudioCanvas({ initialGraph, disableOnboarding }: Studio
           return;
         }
       }
-      const spec = NODE_SPECS[kind];
       const id = nextNodeId();
       const newNode: StudioFlowNode = {
         id,
         type: "studioNode",
-        position: {
-          x: 100 + Math.random() * 200,
-          y: 100 + Math.random() * 200,
-        },
-        data: {
-          kind,
-          config: { ...spec.defaultConfig },
-          status: "idle",
-        },
+        position: { x: 120 + Math.random() * 160, y: 360 },
+        data: { kind, config: { ...NODE_SPECS[kind].defaultConfig }, status: "idle" },
       };
-      setNodes((prev) => [...prev, newNode]);
+      // Entra subito nella catena, prima dell'uscita. Se la catena è stata smontata a mano, resta libero.
+      const output = nodes.find((n) => n.data.kind === "output");
+      const last = output ? edges.filter((e) => e.target === output.id) : [];
+      let nextEdges = edges;
+      if (output && last.length === 1) {
+        nextEdges = [...edges.filter((e) => e !== last[0]), wire(last[0].source, id), wire(id, output.id)];
+      }
+      const nextNodes = [...nodes, newNode];
+      setNodes(lineUp(nextNodes, nextEdges, gap));
+      setEdges(nextEdges);
+      setSelectedId(id);
       if (hasRun) setDirty(true);
+      refit();
     },
-    [nodes, isPro, setNodes, hasRun]
+    [nodes, edges, isPro, setNodes, setEdges, hasRun, gap, refit]
   );
 
   // ── Load template ─────────────────────────────────────────────────────────────
@@ -608,8 +671,14 @@ export default function StudioCanvas({ initialGraph, disableOnboarding }: Studio
       const tpl = STUDIO_TEMPLATES.find((t) => t.id === templateId);
       if (!tpl) return;
       const { nodes: tplNodes, edges: tplEdges } = expandTemplate(tpl);
-      setNodes(tplNodes);
+      // Le foto già scelte restano al loro posto.
+      const kept = nodesRef.current.find((n) => n.data.kind === "input")?.data.files ?? [];
+      tplNodes.forEach((n) => { if (n.data.kind === "input") n.data = { ...n.data, files: kept }; });
+      setNodes(lineUp(tplNodes, tplEdges, gap));
       setEdges(tplEdges);
+      setSelectedId(tplNodes.find((n) => isProcessingKind(n.data.kind))?.id ?? null);
+      setNotice(null);
+      refit();
       // Reset all run-state when a template loads
       setHasRun(false);
       setDirty(false);
@@ -622,7 +691,7 @@ export default function StudioCanvas({ initialGraph, disableOnboarding }: Studio
         }
       }
     },
-    [setNodes, setEdges, isPro]
+    [setNodes, setEdges, isPro, gap, refit]
   );
 
   // ── Run pipeline ─────────────────────────────────────────────────────────────
@@ -644,7 +713,7 @@ export default function StudioCanvas({ initialGraph, disableOnboarding }: Studio
 
     if (uploaded.length === 0) {
       // Silent auto-run with no files: do nothing (no alert)
-      if (!opts?.silent) alert("Upload images in the Input node first.");
+      if (!opts?.silent) setNotice("Choose your photos in the Input block first.");
       return;
     }
 
@@ -664,6 +733,7 @@ export default function StudioCanvas({ initialGraph, disableOnboarding }: Studio
       }))
     );
 
+    setNotice(null);
     setRunning(true);
     setDirty(false);
     resetEdges();
@@ -704,9 +774,11 @@ export default function StudioCanvas({ initialGraph, disableOnboarding }: Studio
         },
       });
       setHasRun(true);
+      const done = currentNodes.find((n) => n.data.kind === "output");
+      if (done) setSelectedId(done.id);
     } catch (err) {
       const msg = err instanceof Error ? err.message : String(err);
-      alert(`Pipeline error: ${msg}`);
+      setNotice(`Something stopped the chain: ${msg}`);
     } finally {
       setRunning(false);
     }
@@ -742,285 +814,224 @@ export default function StudioCanvas({ initialGraph, disableOnboarding }: Studio
     prevDirty.current = dirty;
   }, [dirty, setNodes]);
 
+  // Nelle pagine tool la lavagna nasce nascosta: appena ha una misura vera, si inquadra la catena.
+  const watchSize = useCallback((el: HTMLDivElement | null) => {
+    if (!el) return;
+    let width = 0;
+    const ro = new ResizeObserver(([entry]) => {
+      const w = Math.round(entry.contentRect.width);
+      if (w > 0 && w !== width) { setRoomy(w >= 1150); refit(); }
+      width = w;
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [refit]);
+
   // ── Render ────────────────────────────────────────────────────────────────────
 
-  const allKinds: NodeKind[] = [
-    "input",
-    "resize",
-    "crop",
-    "rotate",
-    "flip",
-    "adjust",
-    "filter",
-    "blur",
-    "pixelate",
-    "convert",
-    "compress",
-    "webp",
-    "border",
-    "background",
-    "round",
-    "watermark",
-    "exif-strip",
-    "ai-rename",
-    "output",
-  ];
+  const chain = useMemo(() => chainOf(nodes, edges), [nodes, edges]);
+  const stepIds = (chain ?? nodes).filter((n) => isProcessingKind(n.data.kind) && (chain || edges.some((e) => e.target === n.id))).map((n) => n.id).join(",");
+  const view = useMemo(
+    () => ({ compact, selectedId, steps: new Map(stepIds.split(",").filter(Boolean).map((id, i) => [id, i + 1])) }),
+    [compact, selectedId, stepIds]
+  );
+  const stepCount = nodes.filter((n) => isProcessingKind(n.data.kind)).length;
+  const selected = nodes.find((n) => n.id === selectedId);
 
-  return (
-    <div className="flex h-full min-h-0 relative">
-      <GlobalHandleStyles />
+  const counter = (
+    <span className="inline-flex items-center gap-2.5">
+      <span className={`whitespace-nowrap font-mono text-xs font-bold uppercase tracking-[0.06em] ${!isPro && stepCount > FREE_MAX_STEPS ? "text-[#B42318]" : "text-ink"}`}>
+        {isPro ? `${stepCount} ${stepCount === 1 ? "step" : "steps"} · no limit` : `${stepCount} / ${FREE_MAX_STEPS} steps`}
+      </span>
+      {!isPro && (
+        <span aria-hidden="true" className="inline-flex gap-[3px]">
+          {Array.from({ length: FREE_MAX_STEPS }, (_, i) => (
+            <span key={i} className={`h-2 w-[18px] shadow-[inset_0_0_0_1.5px_#0A0A0A] transition-colors duration-200 ${EASE} ${i < stepCount ? "bg-lime" : "bg-white"}`} />
+          ))}
+        </span>
+      )}
+    </span>
+  );
 
-      {/* Onboarding overlay — shown once on first visit (FIX 5) */}
-      {showOnboarding && (
-        <div
-          className="absolute inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm"
-          style={{ transition: "opacity 0.2s cubic-bezier(0.32,0.72,0,1)" }}
-        >
-          <div className="relative w-full max-w-md mx-4 rounded-2xl border border-[#2A2A2A] bg-[#141414] shadow-2xl p-6">
-            {/* Close */}
-            <button
-              onClick={dismissOnboarding}
-              className="absolute top-3 right-3 flex items-center justify-center h-7 w-7 rounded-lg text-grey hover:text-white hover:bg-[#2A2A2A] transition-colors"
-              aria-label="Close"
-            >
-              <XIcon className="h-4 w-4" strokeWidth={2} />
-            </button>
+  const runButton = (
+    <button type="button" onClick={() => handleRun()} disabled={running} className={`${BTN_LIME} h-12 md:h-11`}>
+      {running ? <Loader2 className="h-4 w-4 animate-spin" strokeWidth={2.5} /> : <Play className="h-3.5 w-3.5 fill-current" strokeWidth={2.5} />}
+      {running ? "Running…" : dirty ? "Run again" : "Run"}
+    </button>
+  );
 
-            <div className="mb-5">
-              <p className="text-[10px] font-semibold text-ink uppercase tracking-widest mb-1">
-                Image Studio
-              </p>
-              <h2 className="font-display text-lg font-bold text-white leading-snug">
-                Build an image pipeline
-              </h2>
-              <p className="text-sm text-grey/70 mt-1 leading-relaxed">
-                Chain nodes to resize, compress, watermark and more. Pick a starting point below.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-3 gap-3 mb-4">
-              {/* Web Ready */}
-              <button
-                onClick={() => loadTemplateAndPick("optimize-images")}
-                className="flex flex-col items-start gap-2 rounded-xl border border-[#2A2A2A] hover:border-ink bg-[#1E1E1E] hover:bg-lime/50 px-3 py-3 text-left transition-colors group"
-              >
-                <span className="text-lg">🌐</span>
-                <span className="text-xs font-semibold text-white group-hover:text-ink leading-tight">
-                  Web Ready
-                </span>
-                <span className="text-[10px] text-grey leading-snug">
-                  Resize, compress, WebP
-                </span>
-              </button>
-
-              {/* Social Post */}
-              <button
-                onClick={() => loadTemplateAndPick("instagram-ready")}
-                className="flex flex-col items-start gap-2 rounded-xl border border-[#2A2A2A] hover:border-[#10B981] bg-[#1E1E1E] hover:bg-[#10B981]/10 px-3 py-3 text-left transition-colors group"
-              >
-                <span className="text-lg">📸</span>
-                <span className="text-xs font-semibold text-white group-hover:text-[#10B981] leading-tight">
-                  Social Post
-                </span>
-                <span className="text-[10px] text-grey leading-snug">
-                  4:5, watermark
-                </span>
-              </button>
-
-              {/* Start blank */}
-              <button
-                onClick={dismissOnboarding}
-                className="flex flex-col items-start gap-2 rounded-xl border border-[#2A2A2A] hover:border-[#737373] bg-[#1E1E1E] hover:bg-[#2A2A2A] px-3 py-3 text-left transition-colors group"
-              >
-                <span className="text-lg">+</span>
-                <span className="text-xs font-semibold text-white leading-tight">
-                  Start blank
-                </span>
-                <span className="text-[10px] text-grey leading-snug">
-                  Empty canvas
-                </span>
-              </button>
-            </div>
-
-            <p className="text-[10px] text-grey text-center">
-              You can always load templates later from the Templates menu.
-            </p>
-          </div>
+  const strips = (
+    <>
+      {showUpsell && (
+        <div role="status" className="flex flex-col items-start gap-3 rounded-xl bg-ink px-4 py-3.5 text-white sm:flex-row sm:items-center sm:justify-between">
+          <span className="text-sm leading-normal"><b>Free: {FREE_MAX_STEPS} steps per chain.</b> Pro: as many as you want.</span>
+          <span className="flex items-center gap-2">
+            <Link href="/dashboard/upgrade" className={`${BTN_ON_INK} h-10 !px-4 !text-sm`}>Go Pro · ${PRICE_PRO_MONTHLY} a month</Link>
+            <button type="button" onClick={() => setShowUpsell(false)} aria-label="Close" className="flex h-10 w-8 items-center justify-center hover:text-lime"><XIcon className="h-4 w-4" strokeWidth={2.25} /></button>
+          </span>
         </div>
       )}
-
-      {/* Palette sidebar */}
-      <div className="w-44 shrink-0 border-r border-hair bg-white flex flex-col">
-        <div className="px-3 pt-3 pb-2 border-b border-hair">
-          <p className="text-[10px] font-semibold text-grey/70 uppercase tracking-widest">
-            Nodes
-          </p>
+      {showAiRenameWarning && (
+        <div role="alert" className="flex items-center justify-between gap-3 rounded-xl bg-lime px-4 py-3 text-sm text-ink shadow-[inset_0_0_0_1.5px_#0A0A0A]">
+          <span><b>AI Rename needs an account.</b> <Link href="/auth/signin" className="font-bold underline underline-offset-4">Sign in</Link> or remove that block.</span>
+          <button type="button" onClick={() => setShowAiRenameWarning(false)} aria-label="Close" className="flex h-8 w-8 shrink-0 items-center justify-center"><XIcon className="h-4 w-4" strokeWidth={2.25} /></button>
         </div>
-        <div className="flex-1 overflow-y-auto p-2 space-y-0.5">
-          {allKinds.map((kind) => (
-            <PaletteButton
-              key={kind}
-              kind={kind}
-              onClick={() => addNode(kind)}
-            />
-          ))}
+      )}
+      {notice && (
+        <div role="alert" className="flex items-center justify-between gap-3 rounded-xl bg-white px-4 py-3 text-sm font-bold text-ink shadow-[inset_0_0_0_1.5px_#0A0A0A]">
+          <span>{notice}</span>
+          <button type="button" onClick={() => setNotice(null)} aria-label="Close" className="flex h-8 w-8 shrink-0 items-center justify-center"><XIcon className="h-4 w-4" strokeWidth={2.25} /></button>
         </div>
+      )}
+    </>
+  );
 
-        {/* Step count */}
-        <div className="px-3 py-2 border-t border-hair">
-          {isPro ? (
-            <p className="text-[10px] text-grey/70">unlimited steps</p>
-          ) : (
-            <>
-              <p className="text-[10px] text-grey/70">
-                {nodes.filter((n) => isProcessingKind(n.data.kind)).length}/{FREE_MAX_STEPS} steps
-              </p>
-              {nodes.filter((n) => isProcessingKind(n.data.kind)).length >= FREE_MAX_STEPS && (
-                <a
-                  href="/dashboard/upgrade"
-                  className="text-[10px] text-ink hover:underline"
-                >
-                  Upgrade for more
-                </a>
-              )}
-            </>
-          )}
-        </div>
-      </div>
+  const settings = (
+    <div className="flex flex-col gap-3.5">
+      <span className={`${MONO} text-grey`}>Selected block</span>
+      {selected ? (
+        <>
+          <span className="flex items-center gap-3">
+            <PixelIcon kind={KIND_ICON[selected.data.kind]} size={30} />
+            <span className="font-display text-2xl font-bold tracking-[-0.03em]">{NODE_SPECS[selected.data.kind].label}</span>
+          </span>
+          <p className="m-0 text-sm leading-normal text-grey">{NODE_SPECS[selected.data.kind].description}</p>
+          <NodeSettings key={selected.id} id={selected.id} data={selected.data} listen={selected.data.kind === "input"} />
+        </>
+      ) : (
+        <p className="m-0 text-sm leading-normal text-grey">Click a block in the chain to see its settings.</p>
+      )}
+    </div>
+  );
 
-      {/* Canvas area */}
-      <div className="flex-1 flex flex-col min-h-0 min-w-0">
-        {/* Toolbar */}
-        <div className="flex items-center gap-3 px-4 py-2 border-b border-hair bg-white">
-          <p className="text-[11px] text-grey/70 flex-1">
-            Drag from a node&apos;s green dot to another to connect. Upload images in the Input node, then Run.
-          </p>
+  const footNote = (
+    <span className="inline-flex items-center gap-2 text-[13px] leading-snug text-grey">
+      <PixelIcon kind="lock" size={16} />Every block runs in your browser, except AI Rename.
+    </span>
+  );
 
-          {/* AI Rename auth warning */}
-          {showAiRenameWarning && (
-            <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#EDE9FE] border border-[#0A0A0A]">
-              <AlertTriangle
-                className="h-3.5 w-3.5 text-[#6D28D9] shrink-0"
-                strokeWidth={2}
-              />
-              <p className="text-[11px] text-[#6D28D9] font-medium">
-                AI Rename requires login.{" "}
-                <a href="/auth/signin" className="underline hover:no-underline">
-                  Sign in
-                </a>{" "}
-                or remove the AI Rename node.
-              </p>
-              <button
-                onClick={() => setShowAiRenameWarning(false)}
-                className="text-[#6D28D9] hover:opacity-70 text-xs font-bold leading-none ml-1"
-              >
-                x
-              </button>
-            </div>
-          )}
-
-          {/* Upsell banner */}
-          {showUpsell && (
-            <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#FEF3C7] border border-[#FCD34D]">
-              <AlertTriangle
-                className="h-3.5 w-3.5 text-[#92400E] shrink-0"
-                strokeWidth={2}
-              />
-              <p className="text-[11px] text-[#92400E] font-medium">
-                Free plan: 3 steps max.{" "}
-                <a
-                  href="/dashboard/upgrade"
-                  className="underline hover:no-underline"
-                >
-                  Upgrade to Pro
-                </a>{" "}
-                for unlimited nodes and connections.
-              </p>
-              <button
-                onClick={() => setShowUpsell(false)}
-                className="text-[#92400E] hover:opacity-70 text-xs font-bold leading-none ml-1"
-              >
-                x
-              </button>
-            </div>
-          )}
-
-          {/* Templates dropdown */}
-          <TemplatesDropdown onSelect={loadTemplate} />
-
-          {/* Run button — pulses with attention ring when dirty */}
-          <div className="relative">
-            {dirty && !running && (
-              <span
-                className="absolute inset-0 rounded-lg animate-ping"
-                style={{ background: "#0A0A0A", opacity: 0.35 }}
-              />
-            )}
-            <button
-              onClick={() => handleRun()}
-              disabled={running}
-              className={[
-                "relative flex items-center gap-1.5 px-4 py-1.5 text-white text-xs font-semibold rounded-lg transition-colors shadow-sm",
-                dirty && !running
-                  ? "bg-[#0A0A0A] hover:bg-[#0A0A0A]"
-                  : "bg-ink hover:bg-ink/85 disabled:opacity-60",
-              ].join(" ")}
-            >
-              {running ? (
-                <Loader2 className="h-3.5 w-3.5 animate-spin" strokeWidth={2} />
-              ) : (
-                <Play className="h-3.5 w-3.5" strokeWidth={2} />
-              )}
-              {running ? "Running..." : dirty ? "Run to update" : "Run"}
+  const welcome = showOnboarding && (
+    <div className="fixed inset-0 z-[60] flex items-center justify-center bg-ink/60 p-4" onClick={dismissOnboarding}>
+      <div role="dialog" aria-modal="true" aria-labelledby="studio-welcome" onClick={(e) => e.stopPropagation()} className="relative w-full max-w-[520px] rounded-2xl bg-white p-6 text-ink shadow-[0_0_0_2px_#0A0A0A] md:p-8">
+        <button type="button" autoFocus onClick={dismissOnboarding} aria-label="Close" className="absolute right-3 top-3 flex h-10 w-10 items-center justify-center rounded-lg hover:bg-lime"><XIcon className="h-5 w-5" strokeWidth={2.25} /></button>
+        <span className={`${MONO} text-grey`}>Node Studio</span>
+        <h2 id="studio-welcome" className="m-0 mt-2 font-display text-[28px] font-bold leading-none tracking-[-0.04em] md:text-[34px]">Where do you start?</h2>
+        <p className="m-0 mt-3 text-[15px] leading-normal text-grey">Put image tools in a row and run them on all your photos in one go.</p>
+        <div className="mt-6 flex flex-col">
+          {([
+            ["Get photos ready for the web", "Resize, compress, WebP", "optimize-images"],
+            ["Prepare an Instagram post", "Crop, resize, compress", "instagram-ready"],
+          ] as const).map(([title, sub, id]) => (
+            <button key={id} type="button" onClick={() => loadTemplateAndPick(id)} className="group flex items-center justify-between gap-4 border-t border-ink py-4 text-left hover:bg-lime">
+              <span className="flex flex-col gap-0.5"><span className="font-display text-lg font-bold">{title}</span><span className="text-sm text-grey">{sub}</span></span>
+              <span aria-hidden="true" className="pr-2 text-lg">→</span>
             </button>
-          </div>
-
-          <button
-            onClick={() => addNode("resize")}
-            className="flex items-center gap-1 px-2.5 py-1.5 border border-hair hover:border-ink text-grey text-xs rounded-lg transition-colors"
-            title="Add a node"
-          >
-            <Plus className="h-3.5 w-3.5" strokeWidth={2} />
+          ))}
+          <button type="button" onClick={dismissOnboarding} className="flex items-center justify-between gap-4 border-y border-ink py-4 text-left hover:bg-lime">
+            <span className="flex flex-col gap-0.5"><span className="font-display text-lg font-bold">Build it myself</span><span className="text-sm text-grey">Start from Resize and Compress</span></span>
+            <span aria-hidden="true" className="pr-2 text-lg">→</span>
           </button>
-        </div>
-
-        {/* ReactFlow */}
-        <div className="flex-1 min-h-0">
-          <StudioCallbacksContext.Provider value={callbacks}>
-           <StudioSourceContext.Provider value={firstInputFile}>
-            <ReactFlow
-              nodes={nodes}
-              edges={edges}
-              onNodesChange={onNodesChange}
-              onEdgesChange={onEdgesChange}
-              onConnect={onConnect}
-              isValidConnection={isValidConnection}
-              nodeTypes={studioNodeTypes}
-              defaultEdgeOptions={DEFAULT_EDGE_OPTIONS}
-              connectionRadius={45}
-              fitView
-              fitViewOptions={{ padding: 0.25 }}
-              minZoom={0.2}
-              panOnScroll
-              deleteKeyCode="Delete"
-              proOptions={{ hideAttribution: true }}
-            >
-              <Background
-                variant={BackgroundVariant.Dots}
-                gap={18}
-                size={1}
-                color="#D4D4D4"
-                className="dark:[--background-dot-color:#2A2A2A]"
-              />
-              <Controls
-                className="!bg-white !border-hair !shadow-sm"
-                showInteractive={false}
-              />
-            </ReactFlow>
-           </StudioSourceContext.Provider>
-          </StudioCallbacksContext.Provider>
         </div>
       </div>
     </div>
+  );
+
+  const canvas = (
+    <ReactFlow
+      className="studio-flow"
+      nodes={nodes}
+      edges={edges}
+      onInit={(i) => { flow.current = i; }}
+      onNodesChange={onNodesChange}
+      onEdgesChange={onEdgesChange}
+      onNodeClick={(_, n) => setSelectedId(n.id)}
+      onConnect={onConnect}
+      isValidConnection={isValidConnection}
+      onBeforeDelete={async ({ nodes: gone, edges: cut }) => {
+        if (gone.length === 0) return cut.length > 0;
+        gone.forEach((n) => handleDelete(n.id));
+        return false;
+      }}
+      nodeTypes={studioNodeTypes}
+      defaultEdgeOptions={DEFAULT_EDGE_OPTIONS}
+      connectionRadius={45}
+      fitView
+      fitViewOptions={{ padding: 0.14, maxZoom: 1 }}
+      minZoom={0.2}
+      zoomOnScroll={false}
+      preventScrolling={false}
+      deleteKeyCode={["Delete", "Backspace"]}
+      proOptions={{ hideAttribution: true }}
+    >
+      <Background variant={BackgroundVariant.Dots} gap={18} size={1.5} color="#C9C9C0" bgColor="#F6F6F1" />
+      <Controls showInteractive={false} />
+    </ReactFlow>
+  );
+
+  // Telefono: niente lavagna da trascinare, la catena è una lista dall'alto in basso.
+  const list = (
+    <div className="flex flex-col gap-5">
+      <div className="bg-paper p-[18px] shadow-[inset_0_0_0_1px_#0A0A0A] [background-image:radial-gradient(#C9C9C0_1px,transparent_1px)] [background-size:16px_16px]">
+        {(chain ?? nodes).map((n, i) => (
+          <React.Fragment key={n.id}>
+            {i > 0 && <span aria-hidden="true" className="ml-6 block h-3.5 w-0.5 bg-ink" />}
+            <div className={`relative transition-colors duration-200 ${EASE} ${n.data.kind === "output" ? "bg-ink text-white" : n.id === selectedId ? "bg-lime" : "bg-white"} ${n.data.status === "error" ? "shadow-[0_0_0_2px_#B42318]" : n.data.status === "running" ? "shadow-[0_0_0_2px_#0A0A0A,0_0_0_5px_#CCFF4D]" : "shadow-[0_0_0_2px_#0A0A0A]"}`}>
+              <button type="button" onClick={() => setSelectedId(n.id)} aria-pressed={n.id === selectedId} className="flex w-full items-center p-3 pr-12 text-left">
+                <NodeFace data={n.data} step={view.steps.get(n.id)} row />
+              </button>
+              {isProcessingKind(n.data.kind) && (
+                <button type="button" onClick={() => handleDelete(n.id)} aria-label={`Remove ${NODE_SPECS[n.data.kind].label}`} className="absolute right-0 top-0 flex h-11 w-11 items-center justify-center text-grey">
+                  <XIcon className="h-4 w-4" strokeWidth={2.25} />
+                </button>
+              )}
+              {n.data.kind === "input" && n.id !== selectedId && <div className="px-3 pb-3"><InputPicker files={n.data.files} nodeId={n.id} listen /></div>}
+            </div>
+          </React.Fragment>
+        ))}
+      </div>
+      {strips}
+      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-ink pt-3.5">{counter}{runButton}</div>
+      <div className="rounded-[14px] p-4 shadow-[inset_0_0_0_1.5px_#0A0A0A]">{settings}</div>
+      {compact && <div><TemplatesDropdown onSelect={loadTemplate} /></div>}
+      <Palette onAdd={addNode} wrap />
+      {footNote}
+    </div>
+  );
+
+  return (
+    <StudioCallbacksContext.Provider value={callbacks}>
+      <StudioSourceContext.Provider value={firstInputFile}>
+        <StudioViewContext.Provider value={view}>
+          <style>{HANDLE_CSS}</style>
+          {welcome}
+          {phone ? (
+            <div className={compact ? "px-[18px] pb-7 pt-5" : "p-3"}>{list}</div>
+          ) : (
+            <div className="flex h-full min-h-0 flex-col bg-white text-ink">
+              <div className={`flex shrink-0 flex-wrap items-center justify-between gap-x-5 gap-y-3 ${compact ? "border-b border-ink px-8 pb-6 xl:px-11" : "border-b-[1.5px] border-ink px-4 py-3"}`}>
+                {compact ? <TemplatesDropdown onSelect={loadTemplate} /> : <span className={`${MONO} text-grey`}>Choose photos · Run · Download</span>}
+                <div className="flex items-center gap-[18px]">{counter}{runButton}</div>
+              </div>
+              <div ref={watchSize} className={`flex min-h-0 flex-1 ${compact ? "h-[720px] flex-none" : ""}`}>
+                {(compact || roomy) && (
+                  <aside className={`shrink-0 overflow-y-auto overscroll-contain border-r border-ink ${compact ? "w-[230px] px-[22px] py-6" : "w-[190px] p-4"}`}>
+                    <Palette onAdd={addNode} />
+                  </aside>
+                )}
+                <div className="flex min-w-0 flex-1 flex-col">
+                  <div className="relative min-h-0 flex-1">
+                    {canvas}
+                    <div className="absolute inset-x-5 bottom-5 z-10 flex flex-col gap-2 pl-10 empty:hidden">{strips}</div>
+                  </div>
+                  {compact && <div className="flex items-center justify-between gap-4 border-t border-ink px-6 py-3.5">{footNote}</div>}
+                </div>
+                {compact && <aside className="w-[300px] shrink-0 overflow-y-auto overscroll-contain border-l border-ink px-[22px] py-6">{settings}</aside>}
+              </div>
+              {compact && <div className="border-t border-ink" />}
+            </div>
+          )}
+        </StudioViewContext.Provider>
+      </StudioSourceContext.Provider>
+    </StudioCallbacksContext.Provider>
   );
 }

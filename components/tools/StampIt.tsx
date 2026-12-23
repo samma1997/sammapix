@@ -20,7 +20,7 @@ import {
 import Link from "next/link";
 import { useSession } from "next-auth/react";
 import ProUpsellModal from "@/components/ui/ProUpsellModal";
-import { MAX_FILES_FREE, MAX_FILES_PRO } from "@/lib/constants";
+import { MAX_FILES_FREE, MAX_FILES_PRO, resolveFileLimit } from "@/lib/constants";
 
 // ── Constants ──────────────────────────────────────────────────────────────────
 
@@ -297,7 +297,7 @@ const StampSlider = ({ min, max, value, onChange, label, unit = "" }: SliderProp
 export default function StampIt() {
   const { data: session } = useSession();
   const isPro = (session?.user as { plan?: string })?.plan === "pro";
-  const maxFiles = isPro ? MAX_FILES_PRO : MAX_FILES_FREE;
+  const maxFiles = resolveFileLimit({ isPro, isAuthenticated: !!session?.user, freeCap: MAX_FILES_FREE, proCap: MAX_FILES_PRO });
 
   // UI state
   const [uiState, setUiState] = useState<UIState>("idle");
@@ -537,10 +537,10 @@ export default function StampIt() {
       />
 
       {/* Pro badge banner */}
-      {!isPro && entries.length >= MAX_FILES_FREE && (
+      {!isPro && entries.length >= maxFiles && (
         <div className="mb-4 flex items-center justify-between gap-4 px-4 py-3 bg-paper border border-hair rounded-md">
           <p className="text-sm text-grey">
-            Free plan: up to {MAX_FILES_FREE} images. Upgrade to Pro for {MAX_FILES_PRO}.
+            Free plan: up to {maxFiles} images. Upgrade to Pro for {MAX_FILES_PRO}.
           </p>
           <Link
             href="/dashboard/upgrade"
@@ -575,7 +575,7 @@ export default function StampIt() {
               JPG, PNG, WebP- up to {maxFiles} images
               {!isPro && (
                 <span className="ml-1.5 inline-flex items-center gap-1 text-[10px] font-medium bg-paper border border-hair text-grey px-1.5 py-0.5 rounded">
-                  Free: {MAX_FILES_FREE} &bull; <Link href="/dashboard/upgrade" className="text-ink hover:underline" onClick={(e) => e.stopPropagation()}>Pro: {MAX_FILES_PRO}</Link>
+                  Free: {maxFiles} &bull; <Link href="/dashboard/upgrade" className="text-ink hover:underline" onClick={(e) => e.stopPropagation()}>Pro: {MAX_FILES_PRO}</Link>
                 </span>
               )}
             </p>

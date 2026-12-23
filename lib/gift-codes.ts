@@ -3,6 +3,7 @@
  *
  * Keys:
  *   gift:{CODE}       — JSON blob, 1-year TTL
+ *   gifts_sent:{email} / gifts_received:{email} — SET of codes, for "Your gifts"
  *   gift_lock:{CODE}  — Distributed lock for markRedeemed (SET NX, 30 s TTL)
  *
  * All operations gracefully handle the case where Redis is unavailable
@@ -83,6 +84,23 @@ export async function getGiftCode(code: string): Promise<GiftCodeData | undefine
   }
 }
 
+/** Remember a code under the person who paid for it or redeemed it. */
+async function rememberGift(kind: "sent" | "received", email: string, code: string): Promise<void> {
+  const key = `gifts_${kind}:${email.toLowerCase()}`;
+  await exec(["SADD", key, code.toUpperCase()]);
+  await exec(["EXPIRE", key, GIFT_TTL]);
+}
+export const rememberSentGift = (email: string, code: string) => rememberGift("sent", email, code);
+
+/** Paid gifts of one person, newest first. */
+export async function listGifts(kind: "sent" | "received", email: string): Promise<GiftCodeData[]> {
+  const codes = (await exec<string[]>(["SMEMBERS", `gifts_${kind}:${email.toLowerCase()}`])) ?? [];
+  const gifts = await Promise.all(codes.slice(0, 100).map(getGiftCode));
+  return gifts
+    .filter((g): g is GiftCodeData => !!g && g.paid)
+    .sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime());
+}
+
 /**
  * Mark a gift code as paid (called from the Stripe webhook on
  * `checkout.session.completed`).
@@ -93,6 +111,7 @@ export async function markPaid(code: string): Promise<boolean> {
   entry.paid = true;
   const payload = JSON.stringify({ ...entry, createdAt: entry.createdAt.toISOString() });
   await exec(["SET", giftKey(code), payload, "EX", GIFT_TTL]);
+  await rememberSentGift(entry.senderEmail, code);
   return true;
 }
 
@@ -121,6 +140,7 @@ export async function markRedeemed(code: string, redeemerEmail: string): Promise
     entry.redeemerEmail = redeemerEmail;
     const payload = JSON.stringify({ ...entry, createdAt: entry.createdAt.toISOString() });
     await exec(["SET", giftKey(code), payload, "EX", GIFT_TTL]);
+    await rememberGift("received", redeemerEmail, code);
     return true;
   } finally {
     // Release lock regardless of outcome

@@ -437,7 +437,7 @@ export default function ComboClient({ toolName, steps: initialSteps, requiresLog
               <ImportSourceButtons onFilesImported={onDrop} disabled={needsAuthForAi} />
             </div>
             <p className="text-[11px] text-grey/70 mt-2">
-              Free: {MAX_FILES_FREE} files per batch &middot; Pro: {MAX_FILES_PRO}
+              Free: {fileLimit} files per batch &middot; Pro: {MAX_FILES_PRO}
               {dailyUsage !== null && (
                 <span className="ml-2 text-grey/70">
                   &middot; Today: {dailyUsage.used}/{dailyUsage.limit} images
@@ -627,7 +627,7 @@ export default function ComboClient({ toolName, steps: initialSteps, requiresLog
         onClose={() => setShowProModal(false)}
         trigger={proModalTrigger}
         filesDropped={files.length}
-        freeLimit={MAX_FILES_FREE}
+        freeLimit={fileLimit}
       />
     </section>
   );

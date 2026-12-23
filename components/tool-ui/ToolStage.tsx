@@ -9,6 +9,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import PixelIcon from "@/components/brand/PixelIcon";
 import type { ToolKind } from "@/lib/tool-kind";
+import { takeHandoff } from "@/lib/dashboard/file-handoff";
 
 export type StageText = {
   steps: [string, string, string];
@@ -32,7 +33,7 @@ const GHOST: Record<ToolKind, { k: "img" | "pdf" | "vid" | "arch" | "app"; w: nu
 
 function Stepper({ steps, cur }: { steps: [string, string, string]; cur: number }) {
   return (
-    <ol className="m-0 flex list-none p-0 shadow-[inset_0_0_0_1.5px_#0A0A0A]">
+    <ol className="m-0 flex list-none border-[1.5px] border-ink p-0">
       {steps.map((t, i) => {
         const tone = i === cur ? "bg-lime text-ink" : i < cur ? "bg-ink text-white" : "bg-white text-[#A3A3A3]";
         return (
@@ -50,7 +51,7 @@ function Stepper({ steps, cur }: { steps: [string, string, string]; cur: number 
   );
 }
 
-export default function ToolStage({ kind, text, children }: { kind: ToolKind; text: StageText; children: React.ReactNode }) {
+export default function ToolStage({ kind, text, children, slug }: { kind: ToolKind; text: StageText; children: React.ReactNode; slug?: string }) {
   const toolRef = useRef<HTMLDivElement>(null);
   const pickRef = useRef<HTMLInputElement>(null);
   const [phase, setPhase] = useState<0 | 1 | 2>(0); // 0 vuoto · 1 file dato al tool · 2 scaricato
@@ -59,24 +60,6 @@ export default function ToolStage({ kind, text, children }: { kind: ToolKind; te
   const [input, setInput] = useState<{ accept: string; multiple: boolean }>({ accept: "", multiple: false });
 
   const [direct, setDirect] = useState(false); // tool senza file (generatori, testo): si mostra subito
-
-  // accept / multiple dal tool vero, così il bottone sceglie gli stessi file. Il tool arriva
-  // caricato a parte (dynamic), quindi si aspetta che compaia il suo input; se dopo 2,5 s non
-  // c'è nessun input file, il tool non parte da un file e si mostra così com'è.
-  useEffect(() => {
-    const root = toolRef.current;
-    if (!root) return;
-    const read = () => {
-      const el = root.querySelector<HTMLInputElement>('input[type="file"]');
-      if (el) { setInput({ accept: el.accept, multiple: el.multiple }); return true; }
-      return false;
-    };
-    if (read()) return;
-    const mo = new MutationObserver(() => { if (read()) { mo.disconnect(); clearTimeout(t); } });
-    mo.observe(root, { childList: true, subtree: true });
-    const t = setTimeout(() => { mo.disconnect(); if (!read()) setDirect(true); }, 2500);
-    return () => { mo.disconnect(); clearTimeout(t); };
-  }, [run]);
 
   const hand = useCallback((files: FileList | File[]) => {
     const list = Array.from(files);
@@ -91,6 +74,30 @@ export default function ToolStage({ kind, text, children }: { kind: ToolKind; te
     setOver(false);
     requestAnimationFrame(() => toolRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" }));
   }, []);
+
+  // accept / multiple dal tool vero, così il bottone sceglie gli stessi file. Il tool arriva
+  // caricato a parte (dynamic), quindi si aspetta che compaia il suo input; se dopo 2,5 s non
+  // c'è nessun input file, il tool non parte da un file e si mostra così com'è.
+  useEffect(() => {
+    const root = toolRef.current;
+    if (!root) return;
+    const read = () => {
+      const el = root.querySelector<HTMLInputElement>('input[type="file"]');
+      if (el) {
+        setInput({ accept: el.accept, multiple: el.multiple });
+        // File già scelto nella Home della dashboard: il tool parte subito con quello.
+        const ready = slug ? takeHandoff(slug) : null;
+        if (ready) hand(ready);
+        return true;
+      }
+      return false;
+    };
+    if (read()) return;
+    const mo = new MutationObserver(() => { if (read()) { mo.disconnect(); clearTimeout(t); } });
+    mo.observe(root, { childList: true, subtree: true });
+    const t = setTimeout(() => { mo.disconnect(); if (!read()) setDirect(true); }, 2500);
+    return () => { mo.disconnect(); clearTimeout(t); };
+  }, [run, slug, hand]);
 
   // Il file si può lasciare cadere su tutta la pagina, finché il tool è vuoto.
   useEffect(() => {

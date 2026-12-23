@@ -1,101 +1,12 @@
 "use client";
 
-import React, { useEffect } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import dynamic from "next/dynamic";
 import { recordToolUse } from "@/lib/dashboard/tool-history";
 import Link from "next/link";
-import HowToUse from "@/components/tools/HowToUse";
-import {
-  IconCompress,
-  IconWebP,
-  IconPngToJpg,
-  IconWebpToJpg,
-  IconWebpToPng,
-  IconSvgToPng,
-  IconGifToMp4,
-  IconIcoGenerator,
-  IconPdfMerge,
-  IconColorPicker,
-  IconAIRename,
-  IconEXIF,
-  IconFilmLab,
-  IconStampIt,
-  IconCropRatio,
-  IconTwinHunt,
-  IconGeoSort,
-  IconTravelMap,
-  IconResizePack,
-  IconCull,
-  IconHEIC,
-  IconRemoveBg,
-  IconUpscale,
-  IconPassportPhoto,
-  IconJpgToPdf,
-  IconJxl,
-  IconUnrar,
-  IconOpen7z,
-  IconPdfCompress,
-  IconPdfRotate,
-  IconPdfUnlock,
-  IconPdfPageNumbers,
-  IconPdfProtect,
-  IconRotateImage,
-  IconFlipImage,
-  IconAddBorder,
-  IconRoundImage,
-  IconAddText,
-  IconImageToBase64,
-  IconCollageMaker,
-  IconRemovePdfPages,
-  IconPdfWatermark,
-  IconPdfSign,
-  IconPdfOrganize,
-  IconCropPdf,
-  IconFlattenPdf,
-  IconTxtToPdf,
-  IconRarToZip,
-  IconSevenZToZip,
-  IconTarToZip,
-  IconMinecraftExtractor,
-  IconApkExtractor,
-  IconIpaExtractor,
-  IconIsoExtractor,
-  IconBarcodeGenerator,
-  IconQrCodeGenerator,
-  IconQrCodeReader,
-  IconBarcodeReader,
-  IconHashGenerator,
-  IconUrlEncodeDecode,
-  IconPasswordGenerator,
-  IconCompressVideo,
-  IconConvertVideo,
-  IconVideoToGif,
-  IconMuteVideo,
-  IconResizeVideo,
-  IconTrimVideo,
-  IconExtractAudio,
-  IconZipCreator,
-  IconTarGz,
-  IconRawConverter,
-  IconRedactPdf,
-  IconBlurCensor,
-  IconInstagramGrid,
-  IconAiLabel,
-  IconAvifToJpg,
-  IconConvertToAvif,
-  IconAiLabelVideo,
-  IconJsonFormatter,
-  Icon3dViewer,
-  IconExtractJar,
-  IconOpenGz,
-  IconOpenXz,
-  IconWordToPdf,
-  IconOpenCab,
-  IconAspectRatio,
-} from "@/components/ui/ToolCard";
-
-// ─── Lazy-load tool components to keep bundle lean ──────────────────────────
+import DashToolView from "@/components/dashboard/DashToolView";
+import { dashTool } from "@/lib/dashboard/dash-tools";
 
 const CompressClient = dynamic(() => import("@/components/tools/CompressClient"));
 const WebpClient = dynamic(() => import("@/components/tools/WebpClient"));
@@ -302,147 +213,6 @@ const TOOL_MAP: Record<string, React.ComponentType<any>> = {
 };
 
 // ─── Extra icons not in ToolCard.tsx ──────────────────────────────────────────
-
-const IconSmartSort: React.FC<{ accent: string }> = ({ accent }) => (
-  <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <style>{`
-      @keyframes ss-sort { 0%, 100% { transform: translateX(0); opacity: 0.5; } 50% { transform: translateX(4px); opacity: 1; } }
-      .ss-a { animation: ss-sort 2s ease-in-out infinite; }
-      .ss-b { animation: ss-sort 2s ease-in-out 0.3s infinite; }
-    `}</style>
-    <rect x="2" y="6" width="14" height="12" rx="2" fill={accent} fillOpacity="0.15" stroke={accent} strokeWidth="1.25"/>
-    <rect x="4" y="8" width="6" height="4" rx="1" fill={accent} fillOpacity="0.3"/>
-    <rect x="2" y="22" width="14" height="12" rx="2" fill={accent} fillOpacity="0.15" stroke={accent} strokeWidth="1.25"/>
-    <g className="ss-a"><path d="M20 12 L26 8" stroke={accent} strokeWidth="1.25" strokeLinecap="round"/></g>
-    <g className="ss-b"><path d="M20 28 L26 22" stroke={accent} strokeWidth="1.25" strokeLinecap="round"/></g>
-    <rect x="28" y="4" width="18" height="14" rx="2.5" fill={accent} fillOpacity="0.08" stroke={accent} strokeWidth="1.25"/>
-    <text x="37" y="13" fontSize="5" fill={accent} textAnchor="middle" fontWeight="700" fontFamily="monospace">A</text>
-    <rect x="28" y="22" width="18" height="14" rx="2.5" fill={accent} fillOpacity="0.08" stroke={accent} strokeWidth="1.25"/>
-    <text x="37" y="31" fontSize="5" fill={accent} textAnchor="middle" fontWeight="700" fontFamily="monospace">B</text>
-  </svg>
-);
-
-const IconBatchName: React.FC<{ accent: string }> = ({ accent }) => (
-  <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <style>{`
-      @keyframes dt-bn-count { 0%, 33% { opacity: 1; } 34%, 66% { opacity: 0.4; } 67%, 100% { opacity: 1; } }
-      .dt-bn-n1 { animation: dt-bn-count 3s ease-in-out 0s infinite; }
-      .dt-bn-n2 { animation: dt-bn-count 3s ease-in-out 1s infinite; }
-      .dt-bn-n3 { animation: dt-bn-count 3s ease-in-out 2s infinite; }
-    `}</style>
-    <rect x="6" y="4" width="28" height="10" rx="2" fill={accent} fillOpacity="0.1" stroke={accent} strokeWidth="1.25"/>
-    <text className="dt-bn-n1" x="20" y="12" fontSize="6" fill={accent} textAnchor="middle" fontWeight="700" fontFamily="monospace">001</text>
-    <rect x="6" y="18" width="28" height="10" rx="2" fill={accent} fillOpacity="0.1" stroke={accent} strokeWidth="1.25"/>
-    <text className="dt-bn-n2" x="20" y="26" fontSize="6" fill={accent} textAnchor="middle" fontWeight="700" fontFamily="monospace">002</text>
-    <rect x="6" y="32" width="28" height="10" rx="2" fill={accent} fillOpacity="0.1" stroke={accent} strokeWidth="1.25"/>
-    <text className="dt-bn-n3" x="20" y="40" fontSize="6" fill={accent} textAnchor="middle" fontWeight="700" fontFamily="monospace">003</text>
-    <path d="M38 14 L42 14 M38 24 L42 24 M38 34 L42 34" stroke={accent} strokeWidth="1.5" strokeLinecap="round" strokeOpacity="0.4"/>
-    <path d="M40 10 L40 38" stroke={accent} strokeWidth="1" strokeLinecap="round" strokeOpacity="0.2"/>
-  </svg>
-);
-
-// ─── Tool icon + accent color map ────────────────────────────────────────────
-
-const TOOL_ICONS: Record<string, { Icon: React.FC<{ accent: string }>; accent: string }> = {
-  compress:    { Icon: IconCompress,   accent: "#6366F1" },
-  webp:        { Icon: IconWebP,       accent: "#10B981" },
-  "png-to-jpg": { Icon: IconPngToJpg, accent: "#6366F1" },
-  "webp-to-jpg": { Icon: IconWebpToJpg, accent: "#10B981" },
-  "webp-to-png": { Icon: IconWebpToPng, accent: "#8B5CF6" },
-  "svg-to-png": { Icon: IconSvgToPng,  accent: "#F97316" },
-  "gif-to-mp4": { Icon: IconGifToMp4,  accent: "#EC4899" },
-  "ico-generator": { Icon: IconIcoGenerator, accent: "#0EA5E9" },
-  "pdf-merge": { Icon: IconPdfMerge,   accent: "#DC2626" },
-  "color-picker": { Icon: IconColorPicker, accent: "#A855F7" },
-  "ai-rename": { Icon: IconAIRename,   accent: "#8B5CF6" },
-  "alt-text":  { Icon: IconAIRename,   accent: "#8B5CF6" },
-  "extract-document": { Icon: IconAIRename, accent: "#6366F1" },
-  exif:        { Icon: IconEXIF,       accent: "#EF4444" },
-  filmlab:     { Icon: IconFilmLab,    accent: "#F59E0B" },
-  stampit:     { Icon: IconStampIt,    accent: "#06B6D4" },
-  croproatio:  { Icon: IconCropRatio,  accent: "#EC4899" },
-  twinhunt:    { Icon: IconTwinHunt,   accent: "#F97316" },
-  geosort:     { Icon: IconGeoSort,    accent: "#22C55E" },
-  travelmap:   { Icon: IconTravelMap,  accent: "#3B82F6" },
-  resizepack:  { Icon: IconResizePack, accent: "#14B8A6" },
-  cull:        { Icon: IconCull,       accent: "#F43F5E" },
-  heic:        { Icon: IconHEIC,       accent: "#6366F1" },
-  smartsort:   { Icon: IconSmartSort,   accent: "#22C55E" },
-  weblift:     { Icon: IconWebP,       accent: "#3B82F6" },
-  blogdrop:    { Icon: IconCompress,   accent: "#8B5CF6" },
-  transcribe:  { Icon: IconEXIF,       accent: "#0891B2" },
-  batchname:   { Icon: IconBatchName, accent: "#F59E0B" },
-  "ai-organize": { Icon: IconAIRename, accent: "#8B5CF6" },
-  "remove-bg":   { Icon: IconRemoveBg, accent: "#EC4899" },
-  upscale:       { Icon: IconUpscale,  accent: "#8B5CF6" },
-  "passport-photo": { Icon: IconPassportPhoto, accent: "#3B82F6" },
-  "image-to-text": { Icon: IconAIRename, accent: "#F59E0B" },
-  "jpg-to-pdf": { Icon: IconJpgToPdf, accent: "#DC2626" },
-  jxl: { Icon: IconJxl, accent: "#F59E0B" },
-  "color-match": { Icon: IconColorPicker, accent: "#F59E0B" },
-  "photo-enhance": { Icon: IconUpscale, accent: "#8B5CF6" },
-  unrar: { Icon: IconUnrar, accent: "#0EA5E9" },
-  "open-7z": { Icon: IconOpen7z, accent: "#8B5CF6" },
-  "pdf-compress": { Icon: IconPdfCompress, accent: "#EF4444" },
-  "pdf-rotate":   { Icon: IconPdfRotate,   accent: "#EF4444" },
-  "pdf-unlock":   { Icon: IconPdfUnlock,   accent: "#EF4444" },
-  "pdf-page-numbers": { Icon: IconPdfPageNumbers, accent: "#EF4444" },
-  "pdf-protect":      { Icon: IconPdfProtect,     accent: "#EF4444" },
-  "rotate-image":     { Icon: IconRotateImage,    accent: "#0EA5E9" },
-  "flip-image":       { Icon: IconFlipImage,      accent: "#0EA5E9" },
-  "add-border":       { Icon: IconAddBorder,      accent: "#0EA5E9" },
-  "round-image":      { Icon: IconRoundImage,     accent: "#0EA5E9" },
-  "add-text-to-image": { Icon: IconAddText,       accent: "#0EA5E9" },
-  "image-to-base64":   { Icon: IconImageToBase64, accent: "#6366F1" },
-  "collage-maker":     { Icon: IconCollageMaker,  accent: "#0EA5E9" },
-  "remove-pdf-pages":  { Icon: IconRemovePdfPages, accent: "#EF4444" },
-  "pdf-watermark":     { Icon: IconPdfWatermark,   accent: "#EF4444" },
-  "pdf-sign":          { Icon: IconPdfSign,        accent: "#EF4444" },
-  "pdf-organize":      { Icon: IconPdfOrganize,    accent: "#EF4444" },
-  "crop-pdf":          { Icon: IconCropPdf,        accent: "#EF4444" },
-  "flatten-pdf":       { Icon: IconFlattenPdf,     accent: "#EF4444" },
-  "txt-to-pdf":        { Icon: IconTxtToPdf,       accent: "#EF4444" },
-  "rar-to-zip":           { Icon: IconRarToZip,             accent: "#0EA5E9" },
-  "7z-to-zip":            { Icon: IconSevenZToZip,          accent: "#0EA5E9" },
-  "tar-to-zip":           { Icon: IconTarToZip,             accent: "#0EA5E9" },
-  "minecraft-extractor":  { Icon: IconMinecraftExtractor,   accent: "#0EA5E9" },
-  "apk-extractor":        { Icon: IconApkExtractor,         accent: "#0EA5E9" },
-  "ipa-extractor":        { Icon: IconIpaExtractor,         accent: "#0EA5E9" },
-  "iso-extractor":        { Icon: IconIsoExtractor,         accent: "#0EA5E9" },
-  "barcode-generator":   { Icon: IconBarcodeGenerator,     accent: "#6366F1" },
-  "qr-code-generator":   { Icon: IconQrCodeGenerator,      accent: "#6366F1" },
-  "qr-code-reader":      { Icon: IconQrCodeReader,         accent: "#6366F1" },
-  "barcode-reader":      { Icon: IconBarcodeReader,        accent: "#6366F1" },
-  "hash-generator":      { Icon: IconHashGenerator,        accent: "#6366F1" },
-  "url-encode-decode":   { Icon: IconUrlEncodeDecode,      accent: "#6366F1" },
-  "password-generator":  { Icon: IconPasswordGenerator,    accent: "#6366F1" },
-  "convert-video":           { Icon: IconConvertVideo,          accent: "#0891B2" },
-  "compress-video":          { Icon: IconCompressVideo,         accent: "#7C3AED" },
-  "video-to-gif":            { Icon: IconVideoToGif,            accent: "#E11D48" },
-  "mute-video":              { Icon: IconMuteVideo,             accent: "#64748B" },
-  "resize-video":            { Icon: IconResizeVideo,           accent: "#2563EB" },
-  "trim-video":              { Icon: IconTrimVideo,             accent: "#D97706" },
-  "extract-audio":           { Icon: IconExtractAudio,          accent: "#059669" },
-  "zip-creator":             { Icon: IconZipCreator,            accent: "#0EA5E9" },
-  "tar-gz":                  { Icon: IconTarGz,                 accent: "#0EA5E9" },
-  "raw-converter":           { Icon: IconRawConverter,          accent: "#F59E0B" },
-  "pdf-split":               { Icon: IconRemovePdfPages,        accent: "#EF4444" },
-  "blur-censor":             { Icon: IconBlurCensor,            accent: "#8B5CF6" },
-  "redact-pdf":              { Icon: IconRedactPdf,             accent: "#EF4444" },
-  "instagram-grid-splitter": { Icon: IconInstagramGrid,         accent: "#EC4899" },
-  "ai-label":                { Icon: IconAiLabel,               accent: "#6366F1" },
-  "avif-to-jpg":             { Icon: IconAvifToJpg,             accent: "#6366F1" },
-  "convert-to-avif":         { Icon: IconConvertToAvif,         accent: "#6366F1" },
-  "ai-label-video":          { Icon: IconAiLabelVideo,          accent: "#6366F1" },
-  "json-formatter":          { Icon: IconJsonFormatter,         accent: "#6366F1" },
-  "3d-viewer":               { Icon: Icon3dViewer,              accent: "#6366F1" },
-  "extract-jar":             { Icon: IconExtractJar,            accent: "#6366F1" },
-  "open-gz":                 { Icon: IconOpenGz,                accent: "#0EA5E9" },
-  "open-xz":                 { Icon: IconOpenXz,                accent: "#0EA5E9" },
-  "word-to-pdf":             { Icon: IconWordToPdf,             accent: "#6366F1" },
-  "open-cab":                { Icon: IconOpenCab,               accent: "#8B5CF6" },
-  "aspect-ratio":            { Icon: IconAspectRatio,           accent: "#6366F1" },
-};
 
 // ─── Combo tool configs ──────────────────────────────────────────────────────
 
@@ -1532,78 +1302,43 @@ function ComboWrapper({ config }: { config: ComboConfig }) {
 
 // ─── Page ────────────────────────────────────────────────────────────────────
 
+const ComboInDash = dynamic(() => import("@/components/tools/ComboInDash"));
+
 export default function DashboardToolPage() {
-  const params = useParams();
-  const slug = params.tool as string;
-
-  // Record tool usage for "Recently Used" section in dashboard home
-  useEffect(() => {
-    if (slug) recordToolUse(slug);
-  }, [slug]);
-
-  // Check if it's a combo tool
-  const comboConfig = COMBO_CONFIGS[slug];
+  const slug = useParams().tool as string;
+  const known = dashTool(slug);
+  const config = COMBO_CONFIGS[slug];
   const ToolComponent = TOOL_MAP[slug];
   const data = TOOL_DATA[slug];
+  const isLanding = !config && !ToolComponent && !!known; // combo di lib/combos (Instagram, YouTube...)
+  const [meta, setMeta] = useState<{ label: string; tagline: string } | null>(null);
+  const onMeta = useCallback((m: { label: string; tagline: string } | null) => setMeta(m), []);
+  const exists = isLanding || (!!data && (!!ToolComponent || !!config));
 
-  if (!data || (!ToolComponent && !comboConfig)) {
+  // Serve a "Recently used" nella Home della dashboard.
+  useEffect(() => {
+    if (slug && exists) recordToolUse(slug);
+  }, [slug, exists]);
+
+  if (!exists) {
     return (
-      <div className="flex flex-col items-center justify-center min-h-[60vh] text-center px-4">
-        <p className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mb-2">
-          Tool not found
-        </p>
-        <Link
-          href="/dashboard"
-          className="text-sm text-[#6366F1] hover:underline"
-        >
-          Back to Dashboard
-        </Link>
+      <div className="flex min-h-[60vh] flex-col items-start justify-center gap-4 px-4 md:px-11">
+        <h1 className="m-0 font-display text-[34px] font-bold leading-none tracking-[-0.045em] md:text-[44px]">There is no tool here.</h1>
+        <Link href="/dashboard/tools" className="inline-flex h-[50px] items-center rounded-xl bg-ink px-6 text-[15px] font-bold text-white hover:bg-lime hover:text-ink">See all tools</Link>
       </div>
     );
   }
 
-  // Wide tools (multi-zone layouts) need a wider header to align with their content.
-  const isWideTool = slug === "color-match" || slug === "photo-enhance";
-  const headerWidthClass = isWideTool ? "max-w-6xl" : "max-w-3xl";
-
   return (
-    <div className="min-h-screen bg-white dark:bg-[#191919]">
-      {/* Tool header */}
-      <div className="px-4 sm:px-6 pt-8 pb-6">
-        <div className={`${headerWidthClass} mx-auto`}>
-          <Link
-            href="/dashboard"
-            className="inline-flex items-center gap-1 text-xs text-[#737373] dark:text-[#A3A3A3] hover:text-[#171717] dark:hover:text-[#E5E5E5] transition-colors mb-4"
-          >
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
-            Back to tools
-          </Link>
-          {TOOL_ICONS[slug] && (
-            <div
-              className="w-14 h-14 rounded-xl flex items-center justify-center mb-4"
-              style={{ backgroundColor: `${TOOL_ICONS[slug].accent}14` }}
-            >
-              {React.createElement(TOOL_ICONS[slug].Icon, { accent: TOOL_ICONS[slug].accent })}
-            </div>
-          )}
-          <h1 className="text-xl font-semibold text-[#171717] dark:text-[#E5E5E5] mb-1">
-            {data.label}
-          </h1>
-          <p className="text-sm text-[#737373] dark:text-[#A3A3A3]">
-            {data.tagline}
-          </p>
-        </div>
-      </div>
-
-      {/* Tool component */}
-      {comboConfig ? (
-        <ComboWrapper config={comboConfig} />
-      ) : ToolComponent ? (
-        <ToolComponent />
-      ) : null}
-
-      {/* How to use */}
-      <HowToUse toolName={data.label} steps={data.steps} proTip={data.proTip} />
-    </div>
+    <DashToolView
+      key={slug}
+      slug={slug}
+      label={data?.label ?? meta?.label ?? known?.name ?? ""}
+      tagline={data?.tagline ?? meta?.tagline ?? ""}
+      steps={data?.steps}
+      proTip={data?.proTip}
+    >
+      {config ? <ComboWrapper config={config} /> : ToolComponent ? <ToolComponent /> : <ComboInDash slug={slug} onMeta={onMeta} />}
+    </DashToolView>
   );
 }

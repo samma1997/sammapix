@@ -388,7 +388,7 @@ export default function AddBorderClient() {
             <p className="text-xs text-[#737373] dark:text-[#A3A3A3]">
               {isPro
                 ? `Up to ${MAX_FILES_PRO} files`
-                : `Up to ${MAX_FILES_FREE} files (Pro = ${MAX_FILES_PRO})`}{" "}
+                : `Up to ${fileLimit} files (Pro = ${MAX_FILES_PRO})`}{" "}
               · JPG, PNG, WebP and more · No upload
             </p>
           </div>
@@ -650,7 +650,7 @@ export default function AddBorderClient() {
           <div className="mt-4 p-3 bg-[#FFF8EB] dark:bg-yellow-950/20 border border-yellow-200 dark:border-yellow-900 rounded-md flex items-center gap-2">
             <AlertCircle className="h-4 w-4 text-yellow-700 dark:text-yellow-500 shrink-0" strokeWidth={2} />
             <p className="text-xs text-yellow-900 dark:text-yellow-200">
-              Free tier: max {MAX_FILES_FREE} files per batch. Upgrade to Pro for up to{" "}
+              Free tier: max {fileLimit} files per batch. Upgrade to Pro for up to{" "}
               {MAX_FILES_PRO}.
             </p>
           </div>

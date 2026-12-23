@@ -438,7 +438,7 @@ export default function SvgToPngClient() {
             <div className="mt-4 flex items-start gap-2 px-4 py-3 border border-[#FDE68A] bg-[#FFFBEB] dark:bg-[#1C1700] dark:border-[#854D0E] rounded-md">
               <AlertCircle className="h-4 w-4 text-[#D97706] shrink-0 mt-0.5" strokeWidth={1.5} />
               <p className="text-xs text-[#B45309] dark:text-[#D97706]">
-                Free plan: {MAX_FILES_FREE} files max.{" "}
+                Free plan: {fileLimit} files max.{" "}
                 <Link href="/dashboard/upgrade" className="underline font-medium">
                   Upgrade to Pro
                 </Link>{" "}
