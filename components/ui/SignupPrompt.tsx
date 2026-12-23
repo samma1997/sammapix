@@ -93,11 +93,11 @@ export default function SignupPrompt() {
     <div
       role="complementary"
       aria-label="Sign up prompt"
-      className="fixed bottom-0 left-0 right-0 z-40 bg-[#171717] text-white shadow-lg"
+      className="fixed bottom-0 left-0 right-0 z-40 bg-ink text-white border-t-[1.5px] border-lime"
     >
       <div className="max-w-5xl mx-auto px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         {/* Message */}
-        <p className="text-sm text-[#D4D4D4] leading-snug">
+        <p className="text-sm text-white/70 leading-snug">
           <span className="font-semibold text-white">
             {isIt ? "Registrati gratis e ricevi 20 crediti AI" : "Sign up free and get 20 AI credits"}
           </span>
@@ -110,14 +110,14 @@ export default function SignupPrompt() {
         <div className="flex items-center gap-3 flex-shrink-0">
           <Link
             href="/api/auth/signin"
-            className="inline-flex items-center justify-center px-4 py-2 rounded-md bg-white text-[#171717] text-sm font-semibold hover:bg-[#E5E5E5] transition-colors whitespace-nowrap"
+            className="inline-flex items-center justify-center px-4 py-2 rounded-full bg-lime text-ink text-sm font-semibold hover:bg-white transition-colors whitespace-nowrap"
           >
             {isIt ? "Iscriviti gratis" : "Sign up free"}
           </Link>
           <button
             onClick={dismiss}
             aria-label="Dismiss"
-            className="p-1.5 rounded-sm text-[#A3A3A3] hover:text-white transition-colors"
+            className="p-1.5 rounded-full text-white/60 hover:text-white transition-colors"
           >
             <X className="h-4 w-4" strokeWidth={1.5} />
           </button>
