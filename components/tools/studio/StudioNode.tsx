@@ -70,10 +70,12 @@ export const StudioSourceContext = createContext<File | null>(null);
 export interface StudioView {
   compact: boolean;
   selectedId: string | null;
+  /** blocco appena aggiunto: si evidenzia per un attimo */
+  addedId: string | null;
   /** id del blocco → numero del passo */
   steps: Map<string, number>;
 }
-export const StudioViewContext = createContext<StudioView>({ compact: false, selectedId: null, steps: new Map() });
+export const StudioViewContext = createContext<StudioView>({ compact: false, selectedId: null, addedId: null, steps: new Map() });
 
 const PORT_STYLE: React.CSSProperties = {
   background: "#0A0A0A",
@@ -1173,7 +1175,7 @@ function StudioNodeInner({ id, data }: NodeProps<StudioFlowNode>) {
   const { kind, status } = data;
   const spec = NODE_SPECS[kind];
   const cbs = useContext(StudioCallbacksContext);
-  const { compact, selectedId, steps } = useContext(StudioViewContext);
+  const { compact, selectedId, addedId, steps } = useContext(StudioViewContext);
   const out = kind === "output";
   const on = compact && selectedId === id;
 
@@ -1183,7 +1185,7 @@ function StudioNodeInner({ id, data }: NodeProps<StudioFlowNode>) {
         `group relative text-ink transition-[background-color,box-shadow] duration-200 ${EASE}`,
         compact ? "w-[168px] cursor-pointer p-4" : "w-[232px]",
         compact && out ? "bg-ink text-white" : on ? "bg-lime" : "bg-white",
-        status === "error" ? "shadow-[0_0_0_2px_#B42318]" : status === "running" || (on && out) ? "shadow-[0_0_0_2px_#0A0A0A,0_0_0_6px_#CCFF4D]" : "shadow-[0_0_0_2px_#0A0A0A]",
+        status === "error" ? "shadow-[0_0_0_2px_#B42318]" : status === "running" || addedId === id || (on && out) ? "shadow-[0_0_0_2px_#0A0A0A,0_0_0_6px_#CCFF4D]" : "shadow-[0_0_0_2px_#0A0A0A]",
       ].join(" ")}
     >
       {spec.inputs.length > 0 && <Handle type="target" position={Position.Left} className="studio-handle" style={PORT_STYLE} />}

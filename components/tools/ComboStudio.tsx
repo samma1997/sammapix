@@ -26,7 +26,7 @@ export default function ComboStudio({ toolName, steps }: ComboStudioProps) {
   const graph = useMemo(() => buildComboGraph(steps), [steps]);
 
   return (
-    <section aria-label={`${toolName}: the steps`} className="overflow-hidden bg-white shadow-[0_0_0_1.5px_#0A0A0A] lg:h-[640px]">
+    <section aria-label={`${toolName}: the steps`} className="overflow-hidden bg-white shadow-[0_0_0_1.5px_#0A0A0A]">
       <StudioCanvas initialGraph={graph} disableOnboarding />
     </section>
   );

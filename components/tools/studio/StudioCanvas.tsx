@@ -257,10 +257,13 @@ const GROUPS: { label: string; kinds: NodeKind[] }[] = [
   { label: "AI", kinds: ["ai-rename"] },
 ];
 
+/** Tipo dei dati quando si trascina un blocco dalla colonna alla lavagna. */
+const BLOCK_MIME = "application/x-sammapix-block";
+
 function Palette({ onAdd, wrap = false }: { onAdd: (kind: NodeKind) => void; wrap?: boolean }) {
   return (
     <div className="flex flex-col gap-5">
-      <span className={`${MONO} text-ink`}>{wrap ? "Add a block" : "Blocks · click to add"}</span>
+      <span className={`${MONO} text-ink`}>{wrap ? "Add a block" : "Click or drag to add"}</span>
       {GROUPS.map((g) => (
         <div key={g.label} className="flex flex-col gap-2">
           <span className={`${MONO} text-grey`}>{g.label}</span>
@@ -270,6 +273,8 @@ function Palette({ onAdd, wrap = false }: { onAdd: (kind: NodeKind) => void; wra
                 key={k}
                 type="button"
                 onClick={() => onAdd(k)}
+                draggable={!wrap}
+                onDragStart={(e) => { e.dataTransfer.setData(BLOCK_MIME, k); e.dataTransfer.effectAllowed = "copy"; }}
                 title={NODE_SPECS[k].description}
                 className={`flex items-center gap-2.5 rounded-[10px] bg-white px-3 text-left font-bold text-ink shadow-[inset_0_0_0_1.5px_#0A0A0A] transition-[transform,background-color] duration-200 ${EASE} hover:bg-lime active:scale-[.97] ${wrap ? "min-h-[44px] text-[13px]" : "py-2.5 text-sm"}`}
               >
@@ -348,11 +353,13 @@ export interface StudioCanvasProps {
 }
 
 export default function StudioCanvas({ initialGraph, disableOnboarding }: StudioCanvasProps = {}) {
-  // Nella dashboard: blocchi compatti e pannello a destra. Nelle pagine combo: impostazioni dentro i blocchi.
-  const compact = !initialGraph;
+  // Nella dashboard: blocchi compatti e pannello a destra. Nelle pagine combo larghe: impostazioni dentro i blocchi.
+  // Nelle pagine combo più strette: blocchi compatti e impostazioni sotto la lavagna.
+  const dash = !initialGraph;
+  const phone = useNarrow(767);
+  const [roomy, setRoomy] = useState(false);
+  const compact = dash || !roomy;
   const gap = compact ? 224 : 288;
-  const phone = useNarrow(compact ? 767 : 1023);
-  const [roomy, setRoomy] = useState(false); // pagine combo: la colonna dei blocchi solo se c'è spazio
   const flow = useRef<ReactFlowInstance<StudioFlowNode, Edge> | null>(null);
   const { data: session, status: sessionStatus } = useSession();
   const user = session?.user as { plan?: string } | undefined;
@@ -369,12 +376,31 @@ export default function StudioCanvas({ initialGraph, disableOnboarding }: Studio
   const [running, setRunning] = useState(false);
   const [showUpsell, setShowUpsell] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
+  const [addedId, setAddedId] = useState<string | null>(null); // blocco appena entrato: lampeggia e si fa vedere
+  const [over, setOver] = useState(false); // un blocco trascinato è sopra la lavagna
   const [selectedId, setSelectedId] = useState<string | null>(() => initNodes.find((n) => isProcessingKind(n.data.kind))?.id ?? null);
 
   // Dopo ogni cambio di blocchi, riporta tutta la catena nella vista.
   const refit = useCallback(() => {
     setTimeout(() => flow.current?.fitView({ padding: 0.14, maxZoom: 1, duration: 320 }), 60);
   }, []);
+
+  // Cambia la larghezza dei blocchi: si rimettono in fila alla distanza giusta.
+  const lastGap = useRef(gap);
+  React.useEffect(() => {
+    if (lastGap.current === gap) return;
+    lastGap.current = gap;
+    setNodes((prev) => lineUp(prev, edges, gap));
+    refit();
+  }, [gap, edges, setNodes, refit]);
+
+  // Il blocco aggiunto lampeggia. Sul telefono la catena sta sopra: la pagina ci torna da sola.
+  React.useEffect(() => {
+    if (!addedId) return;
+    if (phone) document.getElementById(`studio-${addedId}`)?.scrollIntoView({ behavior: "smooth", block: "center" });
+    const t = setTimeout(() => setAddedId(null), 1400);
+    return () => clearTimeout(t);
+  }, [addedId, phone]);
 
   // ── Dirty state ───────────────────────────────────────────────────────────────
   // `hasRun` tracks whether at least one run has produced results.
@@ -631,12 +657,13 @@ export default function StudioCanvas({ initialGraph, disableOnboarding }: Studio
   // ── Add node ─────────────────────────────────────────────────────────────────
 
   const addNode = useCallback(
-    (kind: NodeKind) => {
+    (kind: NodeKind, dropX?: number) => {
       // Gate: only processing nodes (non-input, non-output) count toward the free limit.
       if (!isPro && isProcessingKind(kind)) {
         const currentSteps = nodes.filter((n) => isProcessingKind(n.data.kind)).length;
         if (currentSteps >= FREE_MAX_STEPS) {
           setShowUpsell(true);
+          if (phone) setTimeout(() => document.getElementById("studio-limit")?.scrollIntoView({ behavior: "smooth", block: "center" }), 60);
           return;
         }
       }
@@ -647,21 +674,30 @@ export default function StudioCanvas({ initialGraph, disableOnboarding }: Studio
         position: { x: 120 + Math.random() * 160, y: 360 },
         data: { kind, config: { ...NODE_SPECS[kind].defaultConfig }, status: "idle" },
       };
-      // Entra subito nella catena, prima dell'uscita. Se la catena è stata smontata a mano, resta libero.
+      // Con un clic entra prima dell'uscita. Trascinato, entra tra i due blocchi dove lo lasci.
+      // Se la catena è stata smontata a mano, resta libero.
       const output = nodes.find((n) => n.data.kind === "output");
-      const last = output ? edges.filter((e) => e.target === output.id) : [];
+      const line = chainOf(nodes, edges);
+      let link = output ? edges.filter((e) => e.target === output.id) : [];
+      if (line && dropX !== undefined) {
+        const before = line.filter((n) => n.position.x + (gap - 56) / 2 < dropX).length;
+        const at = Math.min(Math.max(before, 1), line.length - 1);
+        link = edges.filter((e) => e.source === line[at - 1].id && e.target === line[at].id);
+      }
       let nextEdges = edges;
-      if (output && last.length === 1) {
-        nextEdges = [...edges.filter((e) => e !== last[0]), wire(last[0].source, id), wire(id, output.id)];
+      if (link.length === 1) {
+        nextEdges = [...edges.filter((e) => e !== link[0]), wire(link[0].source, id), wire(id, link[0].target)];
       }
       const nextNodes = [...nodes, newNode];
       setNodes(lineUp(nextNodes, nextEdges, gap));
       setEdges(nextEdges);
       setSelectedId(id);
+      setAddedId(id);
+      setShowUpsell(false);
       if (hasRun) setDirty(true);
       refit();
     },
-    [nodes, edges, isPro, setNodes, setEdges, hasRun, gap, refit]
+    [nodes, edges, isPro, setNodes, setEdges, hasRun, gap, refit, phone]
   );
 
   // ── Load template ─────────────────────────────────────────────────────────────
@@ -832,8 +868,8 @@ export default function StudioCanvas({ initialGraph, disableOnboarding }: Studio
   const chain = useMemo(() => chainOf(nodes, edges), [nodes, edges]);
   const stepIds = (chain ?? nodes).filter((n) => isProcessingKind(n.data.kind) && (chain || edges.some((e) => e.target === n.id))).map((n) => n.id).join(",");
   const view = useMemo(
-    () => ({ compact, selectedId, steps: new Map(stepIds.split(",").filter(Boolean).map((id, i) => [id, i + 1])) }),
-    [compact, selectedId, stepIds]
+    () => ({ compact, selectedId, addedId, steps: new Map(stepIds.split(",").filter(Boolean).map((id, i) => [id, i + 1])) }),
+    [compact, selectedId, addedId, stepIds]
   );
   const stepCount = nodes.filter((n) => isProcessingKind(n.data.kind)).length;
   const selected = nodes.find((n) => n.id === selectedId);
@@ -863,8 +899,8 @@ export default function StudioCanvas({ initialGraph, disableOnboarding }: Studio
   const strips = (
     <>
       {showUpsell && (
-        <div role="status" className="flex flex-col items-start gap-3 rounded-xl bg-ink px-4 py-3.5 text-white sm:flex-row sm:items-center sm:justify-between">
-          <span className="text-sm leading-normal"><b>Free: {FREE_MAX_STEPS} steps per chain.</b> Pro: as many as you want.</span>
+        <div id="studio-limit" role="status" className="flex flex-col items-start gap-3 rounded-xl bg-ink px-4 py-3.5 text-white sm:flex-row sm:items-center sm:justify-between">
+          <span className="text-sm leading-normal">{stepCount >= FREE_MAX_STEPS ? <><b>You already use {stepCount} blocks.</b> Free allows {FREE_MAX_STEPS}. Remove one with the × to swap it.</> : <b>Free: {FREE_MAX_STEPS} steps per chain.</b>}</span>
           <span className="flex items-center gap-2">
             <Link href="/dashboard/upgrade" className={`${BTN_ON_INK} h-10 !px-4 !text-sm`}>Go Pro · ${PRICE_PRO_MONTHLY} a month</Link>
             <button type="button" onClick={() => setShowUpsell(false)} aria-label="Close" className="flex h-10 w-8 items-center justify-center hover:text-lime"><XIcon className="h-4 w-4" strokeWidth={2.25} /></button>
@@ -975,7 +1011,7 @@ export default function StudioCanvas({ initialGraph, disableOnboarding }: Studio
         {(chain ?? nodes).map((n, i) => (
           <React.Fragment key={n.id}>
             {i > 0 && <span aria-hidden="true" className="ml-6 block h-3.5 w-0.5 bg-ink" />}
-            <div className={`relative transition-colors duration-200 ${EASE} ${n.data.kind === "output" ? "bg-ink text-white" : n.id === selectedId ? "bg-lime" : "bg-white"} ${n.data.status === "error" ? "shadow-[0_0_0_2px_#B42318]" : n.data.status === "running" ? "shadow-[0_0_0_2px_#0A0A0A,0_0_0_5px_#CCFF4D]" : "shadow-[0_0_0_2px_#0A0A0A]"}`}>
+            <div id={`studio-${n.id}`} className={`relative transition-colors duration-200 ${EASE} ${n.data.kind === "output" ? "bg-ink text-white" : n.id === selectedId ? "bg-lime" : "bg-white"} ${n.data.status === "error" ? "shadow-[0_0_0_2px_#B42318]" : n.data.status === "running" || n.id === addedId ? "shadow-[0_0_0_2px_#0A0A0A,0_0_0_5px_#CCFF4D]" : "shadow-[0_0_0_2px_#0A0A0A]"}`}>
               <button type="button" onClick={() => setSelectedId(n.id)} aria-pressed={n.id === selectedId} className="flex w-full items-center p-3 pr-12 text-left">
                 <NodeFace data={n.data} step={view.steps.get(n.id)} row />
               </button>
@@ -992,7 +1028,7 @@ export default function StudioCanvas({ initialGraph, disableOnboarding }: Studio
       {strips}
       <div className="flex flex-wrap items-center justify-between gap-3 border-t border-ink pt-3.5">{counter}{runButton}</div>
       <div className="rounded-[14px] p-4 shadow-[inset_0_0_0_1.5px_#0A0A0A]">{settings}</div>
-      {compact && <div><TemplatesDropdown onSelect={loadTemplate} /></div>}
+      {dash && <div><TemplatesDropdown onSelect={loadTemplate} /></div>}
       <Palette onAdd={addNode} wrap />
       {footNote}
     </div>
@@ -1005,29 +1041,49 @@ export default function StudioCanvas({ initialGraph, disableOnboarding }: Studio
           <style>{HANDLE_CSS}</style>
           {welcome}
           {phone ? (
-            <div className={compact ? "px-[18px] pb-7 pt-5" : "p-3"}>{list}</div>
+            <div className={dash ? "px-[18px] pb-7 pt-5" : "p-3"}>{list}</div>
           ) : (
             <div className="flex h-full min-h-0 flex-col bg-white text-ink">
-              <div className={`flex shrink-0 flex-wrap items-center justify-between gap-x-5 gap-y-3 ${compact ? "border-b border-ink px-8 pb-6 xl:px-11" : "border-b-[1.5px] border-ink px-4 py-3"}`}>
-                {compact ? <TemplatesDropdown onSelect={loadTemplate} /> : <span className={`${MONO} text-grey`}>Choose photos · Run · Download</span>}
+              {/* Pagine combo: la foto scelta al passo 1 entra da qui, qualunque blocco sia selezionato. */}
+              {!dash && nodes.filter((n) => n.data.kind === "input").map((n) => (
+                <div key={n.id} hidden><InputPicker files={n.data.files} nodeId={n.id} /></div>
+              ))}
+              <div className={`flex shrink-0 flex-wrap items-center justify-between gap-x-5 gap-y-3 ${dash ? "border-b border-ink px-8 pb-6 xl:px-11" : "border-b-[1.5px] border-ink px-4 py-3"}`}>
+                <TemplatesDropdown onSelect={loadTemplate} />
                 <div className="flex items-center gap-[18px]">{counter}{runButton}</div>
               </div>
-              <div ref={watchSize} className={`flex min-h-0 flex-1 ${compact ? "h-[720px] flex-none" : ""}`}>
-                {(compact || roomy) && (
-                  <aside className={`shrink-0 overflow-y-auto overscroll-contain border-r border-ink ${compact ? "w-[230px] px-[22px] py-6" : "w-[190px] p-4"}`}>
-                    <Palette onAdd={addNode} />
-                  </aside>
-                )}
+              <div ref={watchSize} className={`flex min-h-0 flex-none ${dash ? "h-[720px]" : roomy ? "h-[580px]" : "h-[500px]"}`}>
+                <aside className={`shrink-0 overflow-y-auto overscroll-contain border-r border-ink ${dash ? "w-[230px] px-[22px] py-6" : "w-[190px] p-4"}`}>
+                  <Palette onAdd={addNode} />
+                </aside>
                 <div className="flex min-w-0 flex-1 flex-col">
-                  <div className="relative min-h-0 flex-1">
+                  <div
+                    className={`relative min-h-0 flex-1 ${over ? "shadow-[inset_0_0_0_4px_#CCFF4D]" : ""}`}
+                    onDragOver={(e) => {
+                      if (!e.dataTransfer.types.includes(BLOCK_MIME)) return;
+                      e.preventDefault();
+                      e.dataTransfer.dropEffect = "copy";
+                      setOver(true);
+                    }}
+                    onDragLeave={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setOver(false); }}
+                    onDrop={(e) => {
+                      const kind = e.dataTransfer.getData(BLOCK_MIME) as NodeKind;
+                      setOver(false);
+                      if (!kind || !NODE_SPECS[kind]) return;
+                      e.preventDefault();
+                      e.stopPropagation();
+                      addNode(kind, flow.current?.screenToFlowPosition({ x: e.clientX, y: e.clientY }).x);
+                    }}
+                  >
                     {canvas}
                     <div className="absolute inset-x-5 bottom-5 z-10 flex flex-col gap-2 pl-10 empty:hidden">{strips}</div>
                   </div>
-                  {compact && <div className="flex items-center justify-between gap-4 border-t border-ink px-6 py-3.5">{footNote}</div>}
+                  {dash && <div className="flex items-center justify-between gap-4 border-t border-ink px-6 py-3.5">{footNote}</div>}
                 </div>
-                {compact && <aside className="w-[300px] shrink-0 overflow-y-auto overscroll-contain border-l border-ink px-[22px] py-6">{settings}</aside>}
+                {dash && <aside className="w-[300px] shrink-0 overflow-y-auto overscroll-contain border-l border-ink px-[22px] py-6">{settings}</aside>}
               </div>
-              {compact && <div className="border-t border-ink" />}
+              {!dash && compact && <div className="border-t-[1.5px] border-ink p-5">{settings}</div>}
+              {dash && <div className="border-t border-ink" />}
             </div>
           )}
         </StudioViewContext.Provider>
