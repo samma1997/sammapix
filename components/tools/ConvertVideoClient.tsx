@@ -5,6 +5,7 @@ import { RotateCcw, Download, AlertCircle, FileVideo, Loader2, X, ArrowRight } f
 import Link from "next/link";
 import { useSession } from "next-auth/react";
 import ProUpsellModal from "@/components/ui/ProUpsellModal";
+import { capBitrate } from "@/lib/video-bitrate";
 
 // ── Constants ─────────────────────────────────────────────────────────────────
 
@@ -202,7 +203,20 @@ export default function ConvertVideoClient({ initialFormat }: ConvertVideoClient
         output,
         // Specify the container's preferred codec: Mediabunny copies the stream
         // when the source already matches (instant remux), else transcodes.
-        video: { codec: fmt.codec },
+        // A bitrate forces a transcode, so it is set only when one is needed anyway:
+        // without it a light MP4 came out as a WebM several times larger.
+        video: {
+          codec: fmt.codec,
+          ...(meta.codec !== fmt.codec
+            ? {
+                bitrate: capBitrate(
+                  Math.max(400_000, 5_000_000 * ((meta.width * meta.height) / (1920 * 1080))),
+                  { bytes: file.size, durationSec: meta.durationSec, codec: meta.codec },
+                  1
+                ),
+              }
+            : {}),
+        },
       });
       cancelRef.current = () => {
         conversion.cancel().catch(() => {});

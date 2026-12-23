@@ -26,6 +26,7 @@ import {
   type LUTApplyResult,
 } from "@/lib/lut-engine";
 import { CINEMATIC_LOOKS, generateLookLut, type CinematicLook, type LookParams } from "@/lib/lut-looks";
+import { saveAs } from "file-saver";
 import { useSession } from "next-auth/react";
 import { recordBatchRun, shouldShowUpsell } from "@/lib/session-tracking";
 import ProUpsellModal, { type UpsellTrigger } from "@/components/ui/ProUpsellModal";
@@ -616,7 +617,6 @@ export default function ColorMatchClient() {
       return;
     }
     const JSZip = (await import("jszip")).default;
-    const { saveAs } = await import("file-saver");
     const zip = new JSZip();
     for (const f of done) {
       const base = f.file.name.replace(/\.[^.]+$/, "");

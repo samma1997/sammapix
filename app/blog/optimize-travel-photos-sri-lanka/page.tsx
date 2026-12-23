@@ -142,7 +142,7 @@ export default function OptimizeTravelPhotosSriLankaPage() {
       <BlogArticleLayout
         title="How to Organize Travel Photos: My Sri Lanka Workflow [2026]"
         slug="optimize-travel-photos-sri-lanka"
-        description="In March 2025 I spent 16 days traveling across Sri Lanka- from Colombo's temples to Ella's tea plantations to the southern coast. I came home with 71 photos totaling over 350MB. Here's the exact browser-based workflow I used to compress, AI-rename, and convert all of them to web-ready files in under 5 minutes, without uploading a single image to any server."
+        description="In March 2025 I spent 16 days traveling across Sri Lanka, from Colombo's temples to Ella's tea plantations to the southern coast. I came home with 71 photos totaling over 350MB. Here's the exact browser-based workflow I used to compress, AI-rename, and convert all of them to web-ready files in under 5 minutes, without uploading a single image to any server."
         date="2026-03-24"
         dateFormatted="March 24, 2026"
         tags={["Workflow"]}
@@ -184,7 +184,7 @@ export default function OptimizeTravelPhotosSriLankaPage() {
         ctaBlock={
           <div className="bg-paper border border-hair rounded-md p-6">
             <h3 className="font-display text-base font-semibold text-ink mb-2">
-              Optimize your travel photos now- free, no upload
+              Optimize your travel photos now, free, no upload
             </h3>
             <p className="text-sm text-grey mb-4">
               Drop your travel photos into SammaPix and compress, rename, and
@@ -360,7 +360,7 @@ export default function OptimizeTravelPhotosSriLankaPage() {
         <p className="text-sm text-grey leading-relaxed mb-3">
           The results were immediate. Average file size dropped from 5MB to
           about 1.2MB per image. Total folder size went from 358MB to roughly
-          87MB- a 75.7% reduction. And when I opened the compressed files
+          87MB, a 75.7% reduction. And when I opened the compressed files
           side by side with the originals at 100% zoom, I genuinely could not
           tell which was which.
         </p>
@@ -368,7 +368,7 @@ export default function OptimizeTravelPhotosSriLankaPage() {
           That is the thing about quality 80 on modern JPEG encoders: the data
           being thrown away is data the human eye cannot perceive at normal
           viewing distances. The compressed version of this Dambulla Cave Temple
-          photo is 1.1MB instead of 4.8MB- and it looks identical:
+          photo is 1.1MB instead of 4.8MB, and it looks identical:
         </p>
 
         <figure className="my-8">
@@ -479,7 +479,7 @@ export default function OptimizeTravelPhotosSriLankaPage() {
         <p className="text-sm text-grey leading-relaxed mb-3">
           I dragged the 71 compressed and renamed JPEGs into the converter. A
           few seconds later, every file was WebP. The total folder size dropped
-          from 87MB to about 65MB- another 25% reduction on top of the
+          from 87MB to about 65MB, another 25% reduction on top of the
           compression savings.
         </p>
 
@@ -577,7 +577,7 @@ export default function OptimizeTravelPhotosSriLankaPage() {
           laptop. The files never left my machine. The compression runs in a
           Web Worker using the Canvas API, the WebP conversion uses the
           browser&apos;s native encoder, and the AI rename sends only a tiny
-          thumbnail to the AI model- never the full-resolution original.
+          thumbnail to the AI model, never the full-resolution original.
         </p>
         <p className="text-sm text-grey leading-relaxed mb-3">
           There is also a speed advantage. Uploading 358MB of photos to a

@@ -60,9 +60,9 @@ const CONVERSIONS: Record<string, ConversionData> = {
     toLabel: "JPG",
     toolPath: "/tools/heic",
     toolLabel: "Open HEIC Converter",
-    tagline: "Convert iPhone HEIC photos to universally-compatible JPG- free and instant.",
+    tagline: "Convert iPhone HEIC photos to universally-compatible JPG, free and instant.",
     whyCopy:
-      "HEIC is Apple's default photo format since iOS 11. It offers excellent compression but most Windows PCs, websites, and apps cannot open it natively. Converting HEIC to JPG makes your photos work everywhere- from email attachments to social media uploads- without any software installs on the recipient's side.",
+      "HEIC is Apple's default photo format since iOS 11. It offers excellent compression but most Windows PCs, websites, and apps cannot open it natively. Converting HEIC to JPG makes your photos work everywhere, from email attachments to social media uploads, without any software installs on the recipient's side.",
     qualityNote:
       "Converting HEIC to JPG involves recompression. At quality 80–90 the visual difference is invisible to the human eye, and the resulting file is typically 40–60 % smaller than the original HEIC.",
     technicalNote:
@@ -129,11 +129,11 @@ const CONVERSIONS: Record<string, ConversionData> = {
     toLabel: "PNG",
     toolPath: "/tools/heic",
     toolLabel: "Open HEIC Converter",
-    tagline: "Convert iPhone HEIC photos to lossless PNG- free and instant.",
+    tagline: "Convert iPhone HEIC photos to lossless PNG, free and instant.",
     whyCopy:
       "While JPG is the most common conversion target, PNG gives you a pixel-perfect lossless copy of your HEIC photo. This is the right choice when you need to edit the image further in Photoshop or Figma, use it as a design asset, or need to preserve exact colour data without any generation loss.",
     qualityNote:
-      "PNG is lossless: the output contains every pixel from the original HEIC image without compression artefacts. The file size will be larger than JPG but you gain zero quality loss- ideal for source files you will edit later.",
+      "PNG is lossless: the output contains every pixel from the original HEIC image without compression artefacts. The file size will be larger than JPG but you gain zero quality loss, ideal for source files you will edit later.",
     technicalNote:
       "Photos up to 4.4 MB are sent to our server, converted and sent back; bigger ones are decoded in your browser with a WebAssembly HEIC decoder (libheif). The pixels are then exported with the Canvas API.",
     formatTable: [
@@ -173,7 +173,7 @@ const CONVERSIONS: Record<string, ConversionData> = {
       },
       {
         q: "Why is my HEIC to PNG output so much larger than the original?",
-        a: "HEIC uses the highly efficient HEVC codec. PNG stores pixels without lossy compression. A 2 MB HEIC file can become 8–20 MB as PNG- this is normal and expected.",
+        a: "HEIC uses the highly efficient HEVC codec. PNG stores pixels without lossy compression. A 2 MB HEIC file can become 8–20 MB as PNG, this is normal and expected.",
       },
       {
         q: "When should I convert HEIC to PNG instead of JPG?",
@@ -181,7 +181,7 @@ const CONVERSIONS: Record<string, ConversionData> = {
       },
       {
         q: "Can I convert HEIC to PNG in bulk?",
-        a: "Yes. SammaPix supports batch conversion- drop all your HEIC files at once and download the PNG results as a ZIP archive.",
+        a: "Yes. SammaPix supports batch conversion, drop all your HEIC files at once and download the PNG results as a ZIP archive.",
       },
     ],
     related: ["heic-to-jpg", "png-to-webp", "png-to-jpg"],
@@ -197,13 +197,13 @@ const CONVERSIONS: Record<string, ConversionData> = {
     toLabel: "WebP",
     toolPath: "/tools/webp",
     toolLabel: "Open WebP Converter",
-    tagline: "Shrink PNG files by up to 80 %- convert to WebP free, browser-based, no upload.",
+    tagline: "Shrink PNG files by up to 80 %, convert to WebP free, browser-based, no upload.",
     whyCopy:
       "WebP replaces PNG with dramatically smaller files at the same visual quality. For websites and web apps, serving WebP instead of PNG means faster page loads, lower bandwidth costs, and better Core Web Vitals scores. All major browsers have supported WebP since 2020, making the switch risk-free for most projects.",
     qualityNote:
       "WebP lossless mode produces files 26 % smaller than PNG on average. WebP lossy mode at quality 80 produces files that look identical to PNG but are up to 80 % smaller. SammaPix lets you choose the quality level.",
     technicalNote:
-      "Conversion uses the browser's native Canvas API: the PNG is drawn onto a canvas element and exported via `canvas.toBlob('image/webp', quality)`. No server required- it all runs in your browser's JavaScript engine.",
+      "Conversion uses the browser's native Canvas API: the PNG is drawn onto a canvas element and exported via `canvas.toBlob('image/webp', quality)`. No server required, it all runs in your browser's JavaScript engine.",
     formatTable: [
       {
         format: "PNG",
@@ -245,7 +245,7 @@ const CONVERSIONS: Record<string, ConversionData> = {
       },
       {
         q: "Should I convert my PNG logo to WebP?",
-        a: "If your logo contains transparency (alpha channel), WebP handles transparency just like PNG- so yes, converting is safe. Just use WebP lossless mode to preserve crisp edges.",
+        a: "If your logo contains transparency (alpha channel), WebP handles transparency just like PNG, so yes, converting is safe. Just use WebP lossless mode to preserve crisp edges.",
       },
       {
         q: "Can Next.js and WordPress serve WebP automatically?",
@@ -267,9 +267,9 @@ const CONVERSIONS: Record<string, ConversionData> = {
     toLabel: "WebP",
     toolPath: "/tools/webp",
     toolLabel: "Open WebP Converter",
-    tagline: "Convert JPG to WebP and cut file size by 25–35 %- free, instant, no upload.",
+    tagline: "Convert JPG to WebP and cut file size by 25–35 %, free, instant, no upload.",
     whyCopy:
-      "JPG is a great format but WebP goes further. Google's WebP codec delivers 25–35 % smaller files than JPG at equivalent visual quality. For e-commerce sites, blogs, and portfolios with large photo galleries, switching to WebP directly improves Largest Contentful Paint (LCP)- the Core Web Vitals metric tied to search rankings.",
+      "JPG is a great format but WebP goes further. Google's WebP codec delivers 25–35 % smaller files than JPG at equivalent visual quality. For e-commerce sites, blogs, and portfolios with large photo galleries, switching to WebP directly improves Largest Contentful Paint (LCP), the Core Web Vitals metric tied to search rankings.",
     qualityNote:
       "At quality 75–80, WebP matches JPG quality at 25–35 % smaller file size. The difference is especially noticeable on photos with smooth gradients and detailed textures.",
     technicalNote:
@@ -311,7 +311,7 @@ const CONVERSIONS: Record<string, ConversionData> = {
       },
       {
         q: "How much smaller will my WebP file be?",
-        a: "On average, WebP files are 25–35 % smaller than equivalent JPG files. The exact saving depends on image content- photos with fine detail and smooth skies benefit most.",
+        a: "On average, WebP files are 25–35 % smaller than equivalent JPG files. The exact saving depends on image content, photos with fine detail and smooth skies benefit most.",
       },
       {
         q: "Will Google rank my page higher if I use WebP?",
@@ -336,7 +336,7 @@ const CONVERSIONS: Record<string, ConversionData> = {
     toLabel: "WebP",
     toolPath: "/tools/webp",
     toolLabel: "Open WebP Converter",
-    tagline: "Convert JPEG to WebP and cut file size by 25–35 %- free, browser-based, no upload.",
+    tagline: "Convert JPEG to WebP and cut file size by 25–35 %, free, browser-based, no upload.",
     whyCopy:
       "JPEG and JPG are the same format - JPEG is the original name, JPG became common on Windows where extensions were limited to 3 characters. Both convert to WebP identically. WebP delivers 25–35 % better compression than JPEG at equivalent quality, making it the recommended format for all web images as of 2024.",
     qualityNote:
@@ -384,7 +384,7 @@ const CONVERSIONS: Record<string, ConversionData> = {
       },
       {
         q: "Is WebP better than JPEG for email?",
-        a: "No- email clients like Outlook and older Gmail versions do not render WebP. Keep JPEG for email attachments. Use WebP for images served on the web through a browser.",
+        a: "No, email clients like Outlook and older Gmail versions do not render WebP. Keep JPEG for email attachments. Use WebP for images served on the web through a browser.",
       },
       {
         q: "How do I serve WebP on my website while keeping JPEG as a fallback?",
@@ -405,13 +405,13 @@ const CONVERSIONS: Record<string, ConversionData> = {
     toLabel: "JPG",
     toolPath: "/tools/compress",
     toolLabel: "Open Compress & Convert Tool",
-    tagline: "Convert WebP back to JPG for universal compatibility- free, browser-based, no upload.",
+    tagline: "Convert WebP back to JPG for universal compatibility, free, browser-based, no upload.",
     whyCopy:
       "WebP is ideal for web delivery, but some apps, email clients, and older software cannot open WebP files. Converting WebP to JPG restores maximum compatibility. Common scenarios include sharing photos with family via email, uploading to legacy CMS platforms, or exporting assets for print workflows that require JPEG.",
     qualityNote:
       "Converting WebP to JPG involves re-encoding from one lossy format to another. At quality 85 the output looks identical to the source. If the original WebP was created from a JPG, the round-trip loss is minimal at high quality settings.",
     technicalNote:
-      "SammaPix converts WebP to JPG entirely in the browser using the Canvas API: the WebP is drawn onto a canvas and exported via `canvas.toBlob('image/jpeg', quality)`. No server upload is needed- this is why the tool is listed under Compress & Convert rather than a dedicated server-side converter.",
+      "SammaPix converts WebP to JPG entirely in the browser using the Canvas API: the WebP is drawn onto a canvas and exported via `canvas.toBlob('image/jpeg', quality)`. No server upload is needed, this is why the tool is listed under Compress & Convert rather than a dedicated server-side converter.",
     formatTable: [
       {
         format: "WebP",
@@ -449,7 +449,7 @@ const CONVERSIONS: Record<string, ConversionData> = {
       },
       {
         q: "Does converting WebP to JPG lose quality?",
-        a: "Yes, slightly- both formats are lossy. At quality 85–90 the difference is invisible. If the source WebP was high quality to begin with, the output JPG will look excellent.",
+        a: "Yes, slightly, both formats are lossy. At quality 85–90 the difference is invisible. If the source WebP was high quality to begin with, the output JPG will look excellent.",
       },
       {
         q: "Can I open WebP files in Photoshop?",
@@ -474,9 +474,9 @@ const CONVERSIONS: Record<string, ConversionData> = {
     toLabel: "JPG",
     toolPath: "/tools/compress",
     toolLabel: "Open Compress & Convert Tool",
-    tagline: "Convert PNG to JPG and reduce file size by 60–80 %- free, browser-based, no upload.",
+    tagline: "Convert PNG to JPG and reduce file size by 60–80 %, free, browser-based, no upload.",
     whyCopy:
-      "PNG files are lossless and often 3–5 times larger than the equivalent JPG. For photographs, blog images, and any image without transparency, JPG delivers excellent quality at a fraction of the file size. Converting PNG to JPG is one of the easiest wins for website performance- smaller images mean faster load times and better Google PageSpeed scores.",
+      "PNG files are lossless and often 3–5 times larger than the equivalent JPG. For photographs, blog images, and any image without transparency, JPG delivers excellent quality at a fraction of the file size. Converting PNG to JPG is one of the easiest wins for website performance, smaller images mean faster load times and better Google PageSpeed scores.",
     qualityNote:
       "A typical photo PNG of 4 MB often compresses to a 800 KB – 1 MB JPG at quality 85 with no visible difference. Images with transparency will have their transparent areas filled with white (the JPG format does not support alpha channels).",
     technicalNote:
@@ -526,7 +526,7 @@ const CONVERSIONS: Record<string, ConversionData> = {
       },
       {
         q: "Is it better to convert PNG to JPG or PNG to WebP?",
-        a: "For maximum compatibility (email, older software) choose JPG. For web delivery where you want the smallest possible file size, choose WebP- it will be 25–35 % smaller than the JPG at the same quality.",
+        a: "For maximum compatibility (email, older software) choose JPG. For web delivery where you want the smallest possible file size, choose WebP, it will be 25–35 % smaller than the JPG at the same quality.",
       },
     ],
     related: ["png-to-webp", "jpg-to-webp", "webp-to-jpg"],
@@ -956,9 +956,9 @@ const CONVERSIONS: Record<string, ConversionData> = {
     toLabel: "PNG",
     toolPath: "/tools/compress",
     toolLabel: "Open Image Converter",
-    tagline: "Convert JPG photos to lossless PNG- free, browser-based, no upload required.",
+    tagline: "Convert JPG photos to lossless PNG, free, browser-based, no upload required.",
     whyCopy:
-      "JPG is perfect for photographs but its lossy compression introduces artefacts around text, sharp edges, and flat-colour areas. Converting JPG to PNG gives you a lossless file that preserves the current quality without further degradation- ideal for screenshots with text, design assets, logos extracted from photos, or any image you plan to edit further in Photoshop or Figma.",
+      "JPG is perfect for photographs but its lossy compression introduces artefacts around text, sharp edges, and flat-colour areas. Converting JPG to PNG gives you a lossless file that preserves the current quality without further degradation, ideal for screenshots with text, design assets, logos extracted from photos, or any image you plan to edit further in Photoshop or Figma.",
     qualityNote:
       "The output PNG will be a lossless copy of the decoded JPG pixels. Since the JPG was already lossy, you cannot recover lost detail, but converting to PNG ensures no further quality loss occurs during subsequent edits or saves. File size will increase significantly because PNG uses lossless compression.",
     technicalNote:
@@ -996,7 +996,7 @@ const CONVERSIONS: Record<string, ConversionData> = {
     faqs: [
       {
         q: "Does converting JPG to PNG improve image quality?",
-        a: "No. JPG is lossy- once pixels are discarded during JPG compression, they cannot be recovered. Converting to PNG preserves the current quality and prevents further degradation, but it does not restore lost detail.",
+        a: "No. JPG is lossy, once pixels are discarded during JPG compression, they cannot be recovered. Converting to PNG preserves the current quality and prevents further degradation, but it does not restore lost detail.",
       },
       {
         q: "Why is the PNG file so much larger than the JPG?",
@@ -1024,11 +1024,11 @@ const CONVERSIONS: Record<string, ConversionData> = {
     toLabel: "ICO",
     toolPath: "/tools/compress",
     toolLabel: "Open Image Converter",
-    tagline: "Convert PNG images to ICO favicon format- perfect for websites, free and instant.",
+    tagline: "Convert PNG images to ICO favicon format, perfect for websites, free and instant.",
     whyCopy:
-      "Every website needs a favicon, and the ICO format remains the most universally supported favicon format across all browsers, including older versions of Internet Explorer. While modern browsers accept PNG favicons, ICO files can contain multiple resolutions (16x16, 32x32, 48x48) in a single file, ensuring your icon looks crisp everywhere- from browser tabs to bookmark bars to desktop shortcuts.",
+      "Every website needs a favicon, and the ICO format remains the most universally supported favicon format across all browsers, including older versions of Internet Explorer. While modern browsers accept PNG favicons, ICO files can contain multiple resolutions (16x16, 32x32, 48x48) in a single file, ensuring your icon looks crisp everywhere, from browser tabs to bookmark bars to desktop shortcuts.",
     qualityNote:
-      "ICO files store pixel data at multiple resolutions. The conversion from PNG is lossless at each resolution- SammaPix generates crisp, perfectly scaled icons from your source PNG. For best results, start with a square PNG of at least 256x256 pixels.",
+      "ICO files store pixel data at multiple resolutions. The conversion from PNG is lossless at each resolution, SammaPix generates crisp, perfectly scaled icons from your source PNG. For best results, start with a square PNG of at least 256x256 pixels.",
     technicalNote:
       "The PNG is loaded in the browser, resized to standard favicon dimensions (16x16, 32x32, 48x48) using high-quality bicubic interpolation on a Canvas element, and then encoded into the ICO container format. The entire process happens client-side with no server upload.",
     formatTable: [
@@ -1072,7 +1072,7 @@ const CONVERSIONS: Record<string, ConversionData> = {
       },
       {
         q: "Can an ICO file contain multiple sizes?",
-        a: "Yes- that is the main advantage of ICO over PNG for favicons. A single ICO file can contain 16x16 (browser tab), 32x32 (bookmark bar), and 48x48 (Windows taskbar) versions, and the browser picks the right size automatically.",
+        a: "Yes, that is the main advantage of ICO over PNG for favicons. A single ICO file can contain 16x16 (browser tab), 32x32 (bookmark bar), and 48x48 (Windows taskbar) versions, and the browser picks the right size automatically.",
       },
       {
         q: "How do I add the ICO favicon to my website?",
@@ -1092,7 +1092,7 @@ const CONVERSIONS: Record<string, ConversionData> = {
     toLabel: "GIF",
     toolPath: "/tools/webp",
     toolLabel: "Open WebP Converter",
-    tagline: "Convert WebP images to GIF for maximum compatibility- free, instant, browser-based.",
+    tagline: "Convert WebP images to GIF for maximum compatibility, free, instant, browser-based.",
     whyCopy:
       "WebP is great for the modern web, but GIF remains the universal format for animations shared on social media, messaging apps, and platforms that do not yet support animated WebP. If you need to share an animation on platforms like older email clients, forums, or Slack channels that do not render WebP, converting to GIF ensures your animation plays everywhere.",
     qualityNote:
@@ -1144,7 +1144,7 @@ const CONVERSIONS: Record<string, ConversionData> = {
       },
       {
         q: "When should I keep WebP instead of converting to GIF?",
-        a: "Keep WebP whenever your target platform supports it- the quality is better and the file is smaller. Convert to GIF only when you need universal compatibility, such as sharing on platforms that cannot display WebP.",
+        a: "Keep WebP whenever your target platform supports it, the quality is better and the file is smaller. Convert to GIF only when you need universal compatibility, such as sharing on platforms that cannot display WebP.",
       },
     ],
     related: ["gif-to-webp", "webp-to-jpg", "webp-to-png"],
@@ -1505,9 +1505,9 @@ const CONVERSIONS: Record<string, ConversionData> = {
     toLabel: "PNG",
     toolPath: "/tools/compress",
     toolLabel: "Open Image Converter",
-    tagline: "Convert TIFF to PNG for lossless web-friendly images- free, browser-based, no upload.",
+    tagline: "Convert TIFF to PNG for lossless web-friendly images, free, browser-based, no upload.",
     whyCopy:
-      "TIFF is the standard for professional scanning and print production, but TIFF files are enormous and most web platforms reject them. Converting TIFF to PNG gives you a lossless, web-compatible format that preserves every pixel from your original scan or photograph. PNG is supported everywhere- from browsers to design tools to social media- making it the ideal lossless alternative to TIFF for everyday use.",
+      "TIFF is the standard for professional scanning and print production, but TIFF files are enormous and most web platforms reject them. Converting TIFF to PNG gives you a lossless, web-compatible format that preserves every pixel from your original scan or photograph. PNG is supported everywhere, from browsers to design tools to social media, making it the ideal lossless alternative to TIFF for everyday use.",
     qualityNote:
       "Both TIFF and PNG are lossless formats, so the conversion preserves every pixel without any quality loss. The output PNG will be smaller than the TIFF because PNG uses more efficient lossless compression algorithms (Deflate vs LZW). File sizes are still larger than lossy formats like JPG.",
     technicalNote:
@@ -1553,7 +1553,7 @@ const CONVERSIONS: Record<string, ConversionData> = {
       },
       {
         q: "When should I convert TIFF to PNG instead of JPG?",
-        a: "Choose PNG when you need to preserve lossless quality- for example, scanned documents with text, medical images, or design assets you plan to edit further. Choose JPG when you need the smallest file size and slight quality loss is acceptable.",
+        a: "Choose PNG when you need to preserve lossless quality, for example, scanned documents with text, medical images, or design assets you plan to edit further. Choose JPG when you need the smallest file size and slight quality loss is acceptable.",
       },
       {
         q: "Can I convert multi-page TIFF files to PNG?",
@@ -1573,9 +1573,9 @@ const CONVERSIONS: Record<string, ConversionData> = {
     toLabel: "PNG",
     toolPath: "/tools/compress",
     toolLabel: "Open Image Converter",
-    tagline: "Convert BMP bitmaps to PNG- lossless, smaller, and universally compatible.",
+    tagline: "Convert BMP bitmaps to PNG, lossless, smaller, and universally compatible.",
     whyCopy:
-      "BMP files store uncompressed pixel data, making them unnecessarily large for modern use. Converting BMP to PNG gives you a lossless file that is significantly smaller thanks to PNG's Deflate compression, while preserving every pixel and supporting transparency. PNG is the modern replacement for BMP in virtually every scenario- from web graphics to design assets to document embedding.",
+      "BMP files store uncompressed pixel data, making them unnecessarily large for modern use. Converting BMP to PNG gives you a lossless file that is significantly smaller thanks to PNG's Deflate compression, while preserving every pixel and supporting transparency. PNG is the modern replacement for BMP in virtually every scenario, from web graphics to design assets to document embedding.",
     qualityNote:
       "Both BMP and PNG can store lossless pixel data, so the conversion is zero-loss. The output PNG is a perfect pixel-for-pixel copy of the BMP, but typically 50-80% smaller thanks to PNG's efficient compression. If the BMP contains 24-bit colour, the PNG will be identical in quality.",
     technicalNote:
@@ -1641,7 +1641,7 @@ const CONVERSIONS: Record<string, ConversionData> = {
     toLabel: "JPG",
     toolPath: "/tools/compress",
     toolLabel: "Open Image Converter",
-    tagline: "Convert GIF images to JPG for smaller files and universal compatibility- free and instant.",
+    tagline: "Convert GIF images to JPG for smaller files and universal compatibility, free and instant.",
     whyCopy:
       "Static GIF files are often used for simple graphics, but they are limited to 256 colours and use inefficient compression. Converting static GIFs to JPG typically results in smaller files with much better colour reproduction. This is especially useful for GIF screenshots, memes with photographic backgrounds, or any non-animated GIF where the 256-colour palette creates visible banding.",
     qualityNote:
@@ -1685,7 +1685,7 @@ const CONVERSIONS: Record<string, ConversionData> = {
       },
       {
         q: "Does converting GIF to JPG improve quality?",
-        a: "For photographic content, yes- JPG supports millions of colours while GIF is limited to 256. This means smoother gradients, more accurate skin tones, and no colour banding. For simple line art or text, GIF may actually look sharper.",
+        a: "For photographic content, yes, JPG supports millions of colours while GIF is limited to 256. This means smoother gradients, more accurate skin tones, and no colour banding. For simple line art or text, GIF may actually look sharper.",
       },
       {
         q: "What happens to GIF transparency when converting to JPG?",
@@ -1693,7 +1693,7 @@ const CONVERSIONS: Record<string, ConversionData> = {
       },
       {
         q: "Is GIF to JPG useful for memes and social media?",
-        a: "Yes- many meme images are saved as static GIFs with poor colour quality. Converting to JPG typically reduces file size while dramatically improving colour reproduction, making the image look better on social media.",
+        a: "Yes, many meme images are saved as static GIFs with poor colour quality. Converting to JPG typically reduces file size while dramatically improving colour reproduction, making the image look better on social media.",
       },
     ],
     related: ["gif-to-webp", "jpg-to-webp", "png-to-jpg"],
@@ -1709,7 +1709,7 @@ const CONVERSIONS: Record<string, ConversionData> = {
     toLabel: "PNG",
     toolPath: "/tools/compress",
     toolLabel: "Open Image Converter",
-    tagline: "Convert AVIF images to lossless PNG- full compatibility, free, no upload.",
+    tagline: "Convert AVIF images to lossless PNG, full compatibility, free, no upload.",
     whyCopy:
       "AVIF offers cutting-edge compression but many desktop applications, design tools, and older browsers cannot open AVIF files. Converting AVIF to PNG gives you a lossless, universally-compatible file that works in every image editor, design tool, and operating system. This is the right choice when you need to edit AVIF images in software that does not yet support the format.",
     qualityNote:
@@ -1778,11 +1778,11 @@ const CONVERSIONS: Record<string, ConversionData> = {
     toLabel: "WebP",
     toolPath: "/tools/heic",
     toolLabel: "Open HEIC Converter",
-    tagline: "Convert iPhone HEIC photos to WebP- maximum compression with excellent quality, free.",
+    tagline: "Convert iPhone HEIC photos to WebP, maximum compression with excellent quality, free.",
     whyCopy:
-      "HEIC is Apple's efficient photo format, but it is not supported outside the Apple ecosystem. WebP is the ideal web format, offering even better compression than HEIC with universal browser support. Converting HEIC directly to WebP gives you the smallest possible file for web delivery- perfect for uploading photos to your website, blog, or e-commerce store with optimal Core Web Vitals scores.",
+      "HEIC is Apple's efficient photo format, but it is not supported outside the Apple ecosystem. WebP is the ideal web format, offering even better compression than HEIC with universal browser support. Converting HEIC directly to WebP gives you the smallest possible file for web delivery, perfect for uploading photos to your website, blog, or e-commerce store with optimal Core Web Vitals scores.",
     qualityNote:
-      "Both HEIC and WebP are modern high-efficiency formats. At quality 80, WebP produces files roughly the same size as HEIC with indistinguishable visual quality. The output is ideal for web use- dramatically smaller than JPG while looking identical.",
+      "Both HEIC and WebP are modern high-efficiency formats. At quality 80, WebP produces files roughly the same size as HEIC with indistinguishable visual quality. The output is ideal for web use, dramatically smaller than JPG while looking identical.",
     technicalNote:
       "Photos up to 4.4 MB are sent to our server, converted and sent back; bigger ones are decoded in your browser with a WebAssembly HEIC decoder (libheif). The pixels are then exported with the Canvas API.",
     formatTable: [
@@ -1847,7 +1847,7 @@ const CONVERSIONS: Record<string, ConversionData> = {
     toLabel: "JPG",
     toolPath: "/tools/compress",
     toolLabel: "Open Image Converter",
-    tagline: "Rasterize SVG vector graphics to JPG- choose your resolution, free and instant.",
+    tagline: "Rasterize SVG vector graphics to JPG, choose your resolution, free and instant.",
     whyCopy:
       "SVG is ideal for scalable web graphics, but many platforms require raster formats. Email clients block SVG for security reasons, social media sites require JPG or PNG uploads, and some CMS platforms cannot handle SVG files. Converting SVG to JPG gives you a compact raster image that works everywhere. JPG is the better choice over PNG when file size matters and the image does not need transparency.",
     qualityNote:
@@ -1917,9 +1917,9 @@ const CONVERSIONS: Record<string, ConversionData> = {
     toLabel: "JPG",
     toolPath: "/tools/jxl",
     toolLabel: "Open JXL Converter",
-    tagline: "Convert JPEG XL files to universally-compatible JPG- free, browser-based, no upload.",
+    tagline: "Convert JPEG XL files to universally-compatible JPG, free, browser-based, no upload.",
     whyCopy:
-      "JPEG XL (JXL) is a next-generation image format that offers 30-60% better compression than JPEG. However, most applications, email clients, and social media platforms cannot open JXL files yet. Converting JXL to JPG ensures your images work everywhere- from WordPress uploads to email attachments.",
+      "JPEG XL (JXL) is a next-generation image format that offers 30-60% better compression than JPEG. However, most applications, email clients, and social media platforms cannot open JXL files yet. Converting JXL to JPG ensures your images work everywhere, from WordPress uploads to email attachments.",
     qualityNote:
       "Converting JXL to JPG involves re-encoding. At quality 85-90 the output is visually identical to the JXL source. File size will increase somewhat since JPG compression is less efficient than JXL.",
     technicalNote:
@@ -1950,7 +1950,7 @@ const CONVERSIONS: Record<string, ConversionData> = {
     toLabel: "PNG",
     toolPath: "/tools/jxl",
     toolLabel: "Open JXL Converter",
-    tagline: "Convert JPEG XL files to lossless PNG- free, browser-based, no upload.",
+    tagline: "Convert JPEG XL files to lossless PNG, free, browser-based, no upload.",
     whyCopy:
       "PNG gives you a pixel-perfect lossless copy of your JXL image. This is the right choice when you need to edit the image further in Photoshop or Figma, use it as a design asset, or need transparency support that JXL had in the original file.",
     qualityNote:
@@ -1980,7 +1980,7 @@ const CONVERSIONS: Record<string, ConversionData> = {
     toLabel: "WebP",
     toolPath: "/tools/jxl",
     toolLabel: "Open JXL Converter",
-    tagline: "Convert JPEG XL to WebP for broad browser compatibility- free, browser-based.",
+    tagline: "Convert JPEG XL to WebP for broad browser compatibility, free, browser-based.",
     whyCopy:
       "While JXL offers better compression than WebP, WebP has much wider browser support (97%+ globally). Converting JXL to WebP gives you a good balance of compression efficiency and compatibility for web delivery.",
     qualityNote:
@@ -2009,7 +2009,7 @@ const CONVERSIONS: Record<string, ConversionData> = {
     toLabel: "JPEG XL",
     toolPath: "/tools/jxl",
     toolLabel: "Open JXL Converter",
-    tagline: "Convert JPG to JPEG XL for 30-60% smaller files- free, browser-based.",
+    tagline: "Convert JPG to JPEG XL for 30-60% smaller files, free, browser-based.",
     whyCopy:
       "JPEG XL compresses photographic images 30-60% better than JPEG at equivalent visual quality. Converting your JPG files to JXL saves storage space and bandwidth. As browser support grows (Safari 17+, Chrome returning), JXL is becoming a viable delivery format.",
     qualityNote:
@@ -2040,11 +2040,11 @@ const CONVERSIONS: Record<string, ConversionData> = {
     toLabel: "JPEG XL",
     toolPath: "/tools/jxl",
     toolLabel: "Open JXL Converter",
-    tagline: "Convert PNG to JPEG XL for dramatically smaller lossless files- free, browser-based.",
+    tagline: "Convert PNG to JPEG XL for dramatically smaller lossless files, free, browser-based.",
     whyCopy:
       "JPEG XL lossless compression produces files approximately 35% smaller than PNG while maintaining identical quality. For large PNG files (screenshots, design assets, medical images), converting to JXL can save significant storage space.",
     qualityNote:
-      "At quality 100, JXL operates in lossless mode- every pixel is preserved exactly. At lower quality settings, JXL uses lossy compression for even smaller files with minimal visual impact.",
+      "At quality 100, JXL operates in lossless mode, every pixel is preserved exactly. At lower quality settings, JXL uses lossy compression for even smaller files with minimal visual impact.",
     technicalNote:
       "PNG is drawn to a Canvas, pixel data extracted via getImageData(), then encoded to JXL using the WebAssembly encoder. All processing happens in your browser.",
     formatTable: [
@@ -2070,7 +2070,7 @@ const CONVERSIONS: Record<string, ConversionData> = {
     toLabel: "JPEG XL",
     toolPath: "/tools/jxl",
     toolLabel: "Open JXL Converter",
-    tagline: "Upgrade WebP images to JPEG XL for even smaller files- free, browser-based.",
+    tagline: "Upgrade WebP images to JPEG XL for even smaller files, free, browser-based.",
     whyCopy:
       "JPEG XL offers 10-30% better compression than WebP for photographic content. If you already have a WebP workflow and want to future-proof your assets, converting to JXL gives you an additional size reduction while maintaining equivalent quality.",
     qualityNote:

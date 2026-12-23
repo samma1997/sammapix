@@ -201,7 +201,7 @@ const EditPanel = ({
             {status === "error" && (
               <span className="inline-flex items-center gap-1.5 text-sm text-[#DC2626]">
                 <XCircle className="h-4 w-4" />
-                {errorMsg || "Error- try again"}
+                {errorMsg || "Error, try again"}
               </span>
             )}
           </div>

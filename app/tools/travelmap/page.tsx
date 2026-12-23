@@ -63,7 +63,7 @@ const features = [
     icon: <Globe className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "Counts countries",
     description:
-      "TravelMap automatically groups your photos by country and shows a country breakdown with photo counts- see exactly which countries you covered.",
+      "TravelMap automatically groups your photos by country and shows a country breakdown with photo counts, see exactly which countries you covered.",
   },
   {
     icon: <Navigation className="h-5 w-5 text-ink" strokeWidth={1.5} />,
@@ -81,7 +81,7 @@ const features = [
     icon: <Camera className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "Works with any camera",
     description:
-      "iPhone HEIC, Android JPG, mirrorless cameras with GPS- if the file has GPS in its EXIF, TravelMap plots it. Sorted chronologically by capture date.",
+      "iPhone HEIC, Android JPG, mirrorless cameras with GPS, if the file has GPS in its EXIF, TravelMap plots it. Sorted chronologically by capture date.",
   },
   {
     icon: <MapPin className="h-5 w-5 text-ink" strokeWidth={1.5} />,
@@ -120,11 +120,11 @@ const faqs = [
   },
   {
     q: "Does this work with iPhone photos?",
-    a: "Yes. iPhone photos in HEIC format include GPS coordinates in EXIF data by default- as long as Location Services was enabled for the Camera app when the photo was taken. TravelMap reads HEIC and JPG equally well.",
+    a: "Yes. iPhone photos in HEIC format include GPS coordinates in EXIF data by default, as long as Location Services was enabled for the Camera app when the photo was taken. TravelMap reads HEIC and JPG equally well.",
   },
   {
     q: "How accurate is the distance calculation?",
-    a: "TravelMap uses the Haversine formula to calculate great-circle distance (straight-line as the crow flies) between consecutive GPS points. It does not account for roads or actual travel routes- think of it as a lower-bound estimate of the distance your journey covered.",
+    a: "TravelMap uses the Haversine formula to calculate great-circle distance (straight-line as the crow flies) between consecutive GPS points. It does not account for roads or actual travel routes, think of it as a lower-bound estimate of the distance your journey covered.",
   },
 ];
 
@@ -178,7 +178,7 @@ export default function TravelMapPage() {
             TravelMap is a free browser-based tool that reads GPS coordinates from your photo EXIF data and visualizes them on an interactive map powered by OpenStreetMap. Each photo appears as a numbered pin, color-coded by country, connected by a dashed line in chronological order of capture date.
           </p>
           <p className="text-[15px] md:text-base text-grey leading-[1.65]">
-            TravelMap calculates total distance traveled using the Haversine formula, counts countries visited, and shows a breakdown of photos per country. It supports JPG and HEIC files. No photo data is ever uploaded- only GPS coordinates are sent to the reverse geocoding API to resolve location names.
+            TravelMap calculates total distance traveled using the Haversine formula, counts countries visited, and shows a breakdown of photos per country. It supports JPG and HEIC files. No photo data is ever uploaded, only GPS coordinates are sent to the reverse geocoding API to resolve location names.
           </p>
         </div>
       </section>
@@ -321,7 +321,7 @@ export default function TravelMapPage() {
                 name: "Does TravelMap upload my photos to a server?",
                 acceptedAnswer: {
                   "@type": "Answer",
-                  text: "No. TravelMap is completely private. GPS coordinates are extracted from your photos entirely in the browser. Only the GPS coordinates are sent to OpenStreetMap for reverse geocoding to get location names- your actual photos never leave your device.",
+                  text: "No. TravelMap is completely private. GPS coordinates are extracted from your photos entirely in the browser. Only the GPS coordinates are sent to OpenStreetMap for reverse geocoding to get location names, your actual photos never leave your device.",
                 },
               },
               {
@@ -329,7 +329,7 @@ export default function TravelMapPage() {
                 name: "How accurate is the distance calculation?",
                 acceptedAnswer: {
                   "@type": "Answer",
-                  text: "TravelMap uses the Haversine formula to calculate great-circle distance (straight-line as the crow flies) between consecutive GPS points. It does not account for roads or actual travel routes- think of it as a lower-bound estimate of the distance your journey covered.",
+                  text: "TravelMap uses the Haversine formula to calculate great-circle distance (straight-line as the crow flies) between consecutive GPS points. It does not account for roads or actual travel routes, think of it as a lower-bound estimate of the distance your journey covered.",
                 },
               },
               {

@@ -81,7 +81,7 @@ const features = [
     icon: <FileImage className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "Works with HEIC",
     description:
-      "iPhone photos in HEIC format are fully supported. Preview and cull directly- no conversion step needed.",
+      "iPhone photos in HEIC format are fully supported. Preview and cull directly, no conversion step needed.",
   },
   {
     icon: <Shield className="h-5 w-5 text-ink" strokeWidth={1.5} />,
@@ -115,7 +115,7 @@ export default function CullPage() {
         steps={[
           {
             title: "Drop your shoot photos",
-            desc: "Upload JPG or HEIC photos from your shoot- up to 20 files on the free plan. Photos load in full-screen review mode.",
+            desc: "Upload JPG or HEIC photos from your shoot, up to 20 files on the free plan. Photos load in full-screen review mode.",
           },
           {
             title: "Rate with keyboard shortcuts",
@@ -310,7 +310,7 @@ export default function CullPage() {
                 name: "How do I quickly select the best photos?",
                 acceptedAnswer: {
                   "@type": "Answer",
-                  text: "Cull uses keyboard shortcuts: press K to keep a photo, X to reject it. Arrow keys let you navigate without touching the mouse. This workflow is 10x faster than clicking buttons- you can review 100 photos in just a few minutes.",
+                  text: "Cull uses keyboard shortcuts: press K to keep a photo, X to reject it. Arrow keys let you navigate without touching the mouse. This workflow is 10x faster than clicking buttons, you can review 100 photos in just a few minutes.",
                 },
               },
               {
@@ -318,7 +318,7 @@ export default function CullPage() {
                 name: "Does Cull work with iPhone HEIC photos?",
                 acceptedAnswer: {
                   "@type": "Answer",
-                  text: "Yes. Cull fully supports HEIC format (iPhone photos). Preview and cull directly- no conversion step needed. Just drop your HEIC files and they will be displayed and processed like any JPG.",
+                  text: "Yes. Cull fully supports HEIC format (iPhone photos). Preview and cull directly, no conversion step needed. Just drop your HEIC files and they will be displayed and processed like any JPG.",
                 },
               },
               {

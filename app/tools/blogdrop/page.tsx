@@ -56,7 +56,7 @@ const features = [
   {
     title: "Blog-optimized sizing",
     description:
-      "Automatically resize to 1200px max width- the optimal size for most blog layouts and CMS platforms.",
+      "Automatically resize to 1200px max width, the optimal size for most blog layouts and CMS platforms.",
   },
   {
     title: "SEO-ready filenames",
@@ -66,7 +66,7 @@ const features = [
   {
     title: "4-step pipeline, zero effort",
     description:
-      "Compress, resize, convert, and rename all happen automatically. Upload and download- that's it.",
+      "Compress, resize, convert, and rename all happen automatically. Upload and download, that's it.",
   },
 ];
 

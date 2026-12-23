@@ -67,13 +67,13 @@ const features = [
     icon: <MapPin className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "Remove GPS for privacy",
     description:
-      "Photos taken with a smartphone contain precise GPS coordinates. One click removes location data only- keeping all other metadata intact.",
+      "Photos taken with a smartphone contain precise GPS coordinates. One click removes location data only, keeping all other metadata intact.",
   },
   {
     icon: <Shield className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "Strip all EXIF",
     description:
-      "Remove every piece of metadata from a photo in one step. Camera model, timestamps, software- all gone. Ideal before sharing images publicly.",
+      "Remove every piece of metadata from a photo in one step. Camera model, timestamps, software, all gone. Ideal before sharing images publicly.",
   },
   {
     icon: <Download className="h-5 w-5 text-ink" strokeWidth={1.5} />,
@@ -108,7 +108,7 @@ const faqs = [
   },
   {
     q: "Is my GPS actually removed?",
-    a: "Yes. When you click 'Remove GPS', the GPS IFD block is deleted from the EXIF structure using piexifjs, a well-tested library. The resulting file contains zero GPS fields. You can verify this by reloading the cleaned file- the GPS section will show 'No data'.",
+    a: "Yes. When you click 'Remove GPS', the GPS IFD block is deleted from the EXIF structure using piexifjs, a well-tested library. The resulting file contains zero GPS fields. You can verify this by reloading the cleaned file, the GPS section will show 'No data'.",
   },
   {
     q: "What metadata does EXIF contain?",
@@ -116,7 +116,7 @@ const faqs = [
   },
   {
     q: "Are my photos uploaded to a server?",
-    a: "No. Everything happens entirely in your browser. The files are never sent to any server. EXIF is read using the exifr library running locally, and metadata is removed using piexifjs- both run 100% client-side. Your photos stay on your device.",
+    a: "No. Everything happens entirely in your browser. The files are never sent to any server. EXIF is read using the exifr library running locally, and metadata is removed using piexifjs, both run 100% client-side. Your photos stay on your device.",
   },
 ];
 
@@ -295,7 +295,7 @@ export default function ExifPage() {
                     "name": "Does removing EXIF data reduce image quality?",
                     "acceptedAnswer": {
                       "@type": "Answer",
-                      "text": "No. EXIF data is metadata stored separately from the actual image pixels. Removing it does not affect image quality, visual appearance, or file size. The photo looks identical- only the hidden metadata is removed. SammaPix removes EXIF without re-encoding the image."
+                      "text": "No. EXIF data is metadata stored separately from the actual image pixels. Removing it does not affect image quality, visual appearance, or file size. The photo looks identical, only the hidden metadata is removed. SammaPix removes EXIF without re-encoding the image."
                     }
                   },
                   {

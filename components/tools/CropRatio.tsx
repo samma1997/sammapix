@@ -1078,7 +1078,7 @@ export default function CropRatio({ initialRatio }: CropRatioProps = {}) {
               Drop images here or click to browse
             </p>
             <p className="text-xs text-grey">
-              JPG, PNG, WebP- up to {limit} images
+              JPG, PNG, WebP, up to {limit} images
             </p>
             {!isPro && (
               <Link
@@ -1183,7 +1183,7 @@ export default function CropRatio({ initialRatio }: CropRatioProps = {}) {
           <label className="block text-xs font-medium text-grey uppercase tracking-wider mb-3">
             Max Output Dimension{" "}
             <span className="text-grey normal-case font-normal tracking-normal">
-              (optional- leave blank to keep original size)
+              (optional, leave blank to keep original size)
             </span>
           </label>
           <div className="flex items-center gap-2">

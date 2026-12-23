@@ -5,6 +5,7 @@ import { RotateCcw, Download, AlertCircle, Scaling, Loader2, X } from "lucide-re
 import Link from "next/link";
 import { useSession } from "next-auth/react";
 import ProUpsellModal from "@/components/ui/ProUpsellModal";
+import { capBitrate } from "@/lib/video-bitrate";
 
 const ACCENT = "#2563EB"; // blue
 const FREE_LIMIT_DESKTOP = 500 * 1024 * 1024;
@@ -16,7 +17,7 @@ const ACCEPT_EXT = [".mp4", ".mov", ".webm", ".mkv", ".m4v", ".avi", ".3gp"];
 const HEIGHTS = [1080, 720, 480, 360];
 
 type UIState = "idle" | "ready" | "processing" | "results";
-interface VideoMeta { width: number; height: number; durationSec: number; hasAudio: boolean }
+interface VideoMeta { width: number; height: number; durationSec: number; codec: string | null; hasAudio: boolean }
 
 function isMobile() {
   if (typeof navigator === "undefined") return false;
@@ -97,7 +98,7 @@ export default function ResizeVideoClient() {
       if (!track) { setError("No video track found in this file."); return; }
       const durationSec = await input.computeDuration();
       const allTracks = await input.getTracks();
-      const m: VideoMeta = { width: track.displayWidth, height: track.displayHeight, durationSec, hasAudio: allTracks.some((t) => t.type === "audio") };
+      const m: VideoMeta = { width: track.displayWidth, height: track.displayHeight, durationSec, codec: track.codec, hasAudio: allTracks.some((t) => t.type === "audio") };
       setMeta(m);
       setFile(f);
       // default: largest preset strictly smaller than source height
@@ -123,7 +124,12 @@ export default function ResizeVideoClient() {
       const output = new MB.Output({ format: new MB.Mp4OutputFormat({ fastStart: "in-memory" }), target: new MB.BufferTarget() });
       const conversion = await MB.Conversion.init({
         input, output,
-        video: { codec: "avc", width: out.width, height: out.height, fit: "contain", bitrate: bitrateFor(out.width, out.height) },
+        video: { codec: "avc", width: out.width, height: out.height, fit: "contain", bitrate: capBitrate(
+          bitrateFor(out.width, out.height),
+          { bytes: file.size, durationSec: meta.durationSec, codec: meta.codec },
+          // Meno pixel, meno dati; ingrandendo si resta sul bitrate di partenza.
+          Math.min(1, ((out.width * out.height) / (meta.width * meta.height)) ** 0.75)
+        ) },
       });
       cancelRef.current = () => { conversion.cancel().catch(() => {}); };
       conversion.onProgress = (p: number) => {

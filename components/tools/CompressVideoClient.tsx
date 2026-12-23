@@ -16,6 +16,7 @@ import {
 import Link from "next/link";
 import { useSession } from "next-auth/react";
 import ProUpsellModal from "@/components/ui/ProUpsellModal";
+import { capBitrate } from "@/lib/video-bitrate";
 
 // ── Constants ─────────────────────────────────────────────────────────────────
 
@@ -52,6 +53,10 @@ const BASE_1080P_BITRATE: Record<Preset, number> = {
   balanced: 4_000_000,
   small: 2_000_000,
 };
+
+// Quota massima del bitrate originale per ogni preset: un video già leggero deve
+// comunque uscire più piccolo.
+const SOURCE_SHARE: Record<Preset, number> = { high: 0.85, balanced: 0.6, small: 0.4 };
 
 const PRESET_LABEL: Record<Preset, { label: string; sub: string }> = {
   high: { label: "High", sub: "near-identical" },
@@ -300,14 +305,22 @@ export default function CompressVideoClient({ initialTargetMB }: CompressVideoCl
         : { width: 0, height: 0 };
 
   // Video bitrate to use, depending on the chosen mode.
-  const effectiveVideoBitrate =
+  const wantedVideoBitrate =
     meta && sizeMode === "target"
       ? bitrateForTarget(targetMB, meta.durationSec, meta.hasAudio)
       : targetBitrate(preset, outDims.width, outDims.height);
+  const effectiveVideoBitrate =
+    meta && file
+      ? capBitrate(
+          wantedVideoBitrate,
+          { bytes: file.size, durationSec: meta.durationSec, codec: meta.codec },
+          sizeMode === "target" ? SOURCE_SHARE.high : SOURCE_SHARE[preset]
+        )
+      : wantedVideoBitrate;
 
   const predictedBytes =
     meta && meta.durationSec > 0
-      ? sizeMode === "target"
+      ? sizeMode === "target" && effectiveVideoBitrate === wantedVideoBitrate
         ? Math.round(targetMB * 1024 * 1024)
         : Math.round(
             ((effectiveVideoBitrate + (meta.hasAudio ? 128_000 : 0)) * meta.durationSec) / 8

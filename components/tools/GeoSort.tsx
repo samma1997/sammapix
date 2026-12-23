@@ -380,7 +380,7 @@ export default function GeoSortClient() {
         <div
           role="button"
           tabIndex={0}
-          aria-label="Drop zone- click or drag photos to upload"
+          aria-label="Drop zone, click or drag photos to upload"
           className={[
             "border-2 border-dashed rounded-lg p-12 text-center cursor-pointer transition-colors",
             isDragOver
@@ -463,7 +463,7 @@ export default function GeoSortClient() {
           </div>
           <p className="text-xs text-grey truncate">{progressMessage}</p>
           <p className="text-xs text-grey mt-2">
-            Nominatim requires 1 request/sec- please wait
+            Nominatim requires 1 request/sec, please wait
           </p>
         </div>
       )}
@@ -555,7 +555,7 @@ export default function GeoSortClient() {
                 </button>
 
                 <p className="text-center text-xs text-grey">
-                  The CSV lists each filename and its destination folder- sort files manually without re-downloading.
+                  The CSV lists each filename and its destination folder, sort files manually without re-downloading.
                 </p>
               </>
             ) : (

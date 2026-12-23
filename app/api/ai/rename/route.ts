@@ -51,7 +51,7 @@ async function checkAndIncrement(
   limit: number
 ): Promise<{ allowed: boolean; used: number; remaining: number }> {
   const key = getRateLimitKey(email);
-  const ttl = 60 * 60 * 26; // 26 hours- ensures daily reset even with timezone drift
+  const ttl = 60 * 60 * 26; // 26 hours, ensures daily reset even with timezone drift
 
   // Try Redis first
   const current = await getInt(key);
@@ -239,7 +239,7 @@ Return ONLY valid JSON (no markdown, no code blocks, just raw JSON):
 Rules for filename:
 - Describe EXACTLY what you see (objects, people, scene, colors, actions)
 - Use lowercase ${filenameLang} words, numbers, and hyphens ONLY
-- No accented characters (è, à, ü, ö, etc.)- use plain equivalents (e, a, u, o)
+- No accented characters (è, à, ü, ö, etc.), use plain equivalents (e, a, u, o)
 - 3-6 words ideal, max 8 words
 - Be specific: "golden-retriever-puppy-park" not "dog-photo"
 - No words like "image", "photo", "picture", "file"

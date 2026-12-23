@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "How to Convert iPhone HEIC Photos to JPG Free (No Software)",
     description:
-      "HEIC files not opening on your PC or Windows app? This guide shows every method to convert HEIC to JPG free- from iPhone settings to a browser tool that needs zero installs.",
+      "HEIC files not opening on your PC or Windows app? This guide shows every method to convert HEIC to JPG free, from iPhone settings to a browser tool that needs zero installs.",
     url: `${APP_URL}/blog/iphone-heic-to-jpg-guide`,
     type: "article",
     publishedTime: "2026-02-12",
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "How to Convert iPhone HEIC Photos to JPG Free (No Software)",
     description:
-      "HEIC files not opening? Learn the fastest way to convert iPhone HEIC photos to JPG- free, no software, works entirely in your browser.",
+      "HEIC files not opening? Learn the fastest way to convert iPhone HEIC photos to JPG, free, no software, works entirely in your browser.",
     creator: "@lucasammarco",
   },
 };
@@ -118,7 +118,7 @@ const faqSchema = {
       name: "Why can't I open HEIC files on my PC?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Windows does not natively support HEIC without an optional codec installed from the Microsoft Store. Most non-Apple software- including older versions of Photoshop, web browsers, and most social platforms- requires JPG. Converting HEIC to JPG solves the compatibility issue immediately.",
+        text: "Windows does not natively support HEIC without an optional codec installed from the Microsoft Store. Most non-Apple software, including older versions of Photoshop, web browsers, and most social platforms, requires JPG. Converting HEIC to JPG solves the compatibility issue immediately.",
       },
     },
     {
@@ -196,7 +196,7 @@ export default function IphoneHeicToJpgGuidePage() {
         ctaBlock={
           <div className="bg-paper border border-hair rounded-md p-6">
             <h3 className="font-display text-base font-semibold text-ink mb-2">
-              Convert HEIC to JPG free- right now
+              Convert HEIC to JPG free, right now
             </h3>
             <p className="text-sm text-grey mb-4">
               Drop your iPhone HEIC photos into SammaPix and get JPGs instantly. Batch conversion, ZIP download, no account. Photos up to 4.4 MB are converted on our server and not stored, bigger ones in your browser.
@@ -248,7 +248,7 @@ export default function IphoneHeicToJpgGuidePage() {
           >
             HEVC (H.265) compression
           </a>
-          {" "} - the same video codec used for 4K video- to compress still images. The
+          {" "} - the same video codec used for 4K video, to compress still images. The
           result is a file that is typically 40–50% smaller than an equivalent JPEG while
           maintaining the same perceptual quality. A 3 MB JPEG photo taken on an iPhone
           might be stored as a 1.5 MB HEIC file with no visible difference.
@@ -388,7 +388,7 @@ export default function IphoneHeicToJpgGuidePage() {
           Method 2: Convert using Mac Preview (no extra software)
         </h2>
         <p className="text-sm text-grey leading-relaxed mb-3">
-          If you are on a Mac, Preview- the built-in image viewer- can convert HEIC to JPG
+          If you are on a Mac, Preview, the built-in image viewer, can convert HEIC to JPG
           directly. macOS has supported HEIC natively since macOS High Sierra (10.13).
         </p>
 
@@ -431,7 +431,7 @@ export default function IphoneHeicToJpgGuidePage() {
         <p className="text-sm text-grey leading-relaxed mb-3">
           Preview batch conversion works well for occasional use, but it has limitations:
           you need to have the HEIC files on your Mac first, it does not give you a progress
-          indicator for large batches, and there is no ZIP download- you get individual
+          indicator for large batches, and there is no ZIP download, you get individual
           JPG files in the folder you specified.
         </p>
 
@@ -506,7 +506,7 @@ export default function IphoneHeicToJpgGuidePage() {
             {
               step: "1",
               title: "Open the HEIC Converter",
-              body: "Go to sammapix.com/tools/heic in any modern browser (Chrome, Firefox, Safari, Edge). The converter loads instantly- there is no installation or plugin required.",
+              body: "Go to sammapix.com/tools/heic in any modern browser (Chrome, Firefox, Safari, Edge). The converter loads instantly, there is no installation or plugin required.",
             },
             {
               step: "2",
@@ -526,7 +526,7 @@ export default function IphoneHeicToJpgGuidePage() {
             {
               step: "5",
               title: "Download your JPG files",
-              body: "Download converted files individually, or use the Download All as ZIP button to get everything in one archive. Files are named identically to your originals- just with the .jpg extension.",
+              body: "Download converted files individually, or use the Download All as ZIP button to get everything in one archive. Files are named identically to your originals, just with the .jpg extension.",
             },
           ].map(({ step, title, body }) => (
             <div key={step} className="flex gap-4">
@@ -589,7 +589,7 @@ export default function IphoneHeicToJpgGuidePage() {
             },
             {
               title: "Quality control",
-              detail: "Adjust output quality per batch. Get the exact balance of file size and visual quality you need- whether that is a compact 70 for social media or a crisp 90 for printing.",
+              detail: "Adjust output quality per batch. Get the exact balance of file size and visual quality you need, whether that is a compact 70 for social media or a crisp 90 for printing.",
             },
             {
               title: "Works everywhere",
@@ -620,7 +620,7 @@ export default function IphoneHeicToJpgGuidePage() {
         </p>
         <p className="text-sm text-grey leading-relaxed mb-3">
           A direct HEIC-to-JPG conversion preserves full resolution. A photo from an
-          iPhone 15 Pro is 48 megapixels- the JPG output will be several megabytes even
+          iPhone 15 Pro is 48 megapixels, the JPG output will be several megabytes even
           at quality 85. Before uploading to a blog, e-commerce site, or portfolio, run
           the files through{" "}
           <Link
@@ -638,7 +638,7 @@ export default function IphoneHeicToJpgGuidePage() {
         </p>
         <p className="text-sm text-grey leading-relaxed mb-3">
           If you are publishing photos to a website, consider converting from JPG to WebP
-          instead of- or after - HEIC conversion. WebP delivers 25–35% smaller files than
+          instead of, or after - HEIC conversion. WebP delivers 25–35% smaller files than
           JPEG at equivalent quality, and browser support is now above 97% globally. You can
           use{" "}
           <Link
@@ -663,8 +663,8 @@ export default function IphoneHeicToJpgGuidePage() {
         <p className="text-sm text-grey leading-relaxed mb-3">
           iPhone photos embed GPS coordinates, device model, and capture timestamp in their
           EXIF metadata. When you convert HEIC to JPG, this metadata typically transfers to
-          the output file. Before sharing photos publicly- on a website, social media, or
-          with people you do not know- consider stripping the EXIF data. This is a
+          the output file. Before sharing photos publicly, on a website, social media, or
+          with people you do not know, consider stripping the EXIF data. This is a
           meaningful privacy step that prevents recipients from knowing exactly where a
           photo was taken.
         </p>
@@ -682,7 +682,7 @@ export default function IphoneHeicToJpgGuidePage() {
               },
               {
                 q: "Why can't I open HEIC files on my PC?",
-                a: "Windows does not natively support HEIC without an optional codec installed from the Microsoft Store. Most non-Apple software- including older versions of Photoshop, web browsers, and most social platforms- requires JPG. Converting HEIC to JPG solves the compatibility issue immediately without changing how photos look.",
+                a: "Windows does not natively support HEIC without an optional codec installed from the Microsoft Store. Most non-Apple software, including older versions of Photoshop, web browsers, and most social platforms, requires JPG. Converting HEIC to JPG solves the compatibility issue immediately without changing how photos look.",
               },
               {
                 q: "Does converting HEIC to JPG reduce quality?",

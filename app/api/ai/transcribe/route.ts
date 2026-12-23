@@ -132,7 +132,7 @@ export async function POST(req: NextRequest) {
   const isVideo = mimeType.startsWith("video/");
   const dailyLimit = isPro ? AI_OPS_PRO_PER_DAY : AI_OPS_FREE_PER_DAY;
   const rateLimitKey = `ai_ops:${email}:${todayStr()}`;
-  const ttl = 60 * 60 * 26; // 26 hours- ensures daily reset even with timezone drift
+  const ttl = 60 * 60 * 26; // 26 hours, ensures daily reset even with timezone drift
 
   // Check current usage
   const current = await getInt(rateLimitKey);
@@ -219,9 +219,9 @@ Rules:
 - Each segment should cover approximately 5-10 seconds of speech
 - Timestamps are in decimal seconds (e.g. 62.5 = 1 minute 2.5 seconds)
 - Preserve original punctuation, capitalization, and speaker pauses
-- If there are multiple speakers, do not add speaker labels- just transcribe the speech
+- If there are multiple speakers, do not add speaker labels, just transcribe the speech
 - If the audio contains no speech, return segments: [] and fullText: ""
-- Be precise and accurate- this will be used for subtitles`;
+- Be precise and accurate, this will be used for subtitles`;
 
     const result = await model.generateContent([
       prompt,

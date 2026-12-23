@@ -158,7 +158,7 @@ export default function VsOptimizillaPage() {
               WebP conversion, a format Optimizilla doesn&apos;t support
             </h3>
             <p className="m-0 text-[15px] leading-[1.65] text-grey md:text-base">
-              Optimizilla compresses JPEG and PNG- it does not convert to WebP. WebP is now supported by all modern browsers and produces files 25-34% smaller than JPEG at equivalent quality. SammaPix converts any image to WebP in-browser in a single click, making it the better choice for anyone focused on web performance or improving Core Web Vitals.
+              Optimizilla compresses JPEG and PNG, it does not convert to WebP. WebP is now supported by all modern browsers and produces files 25-34% smaller than JPEG at equivalent quality. SammaPix converts any image to WebP in-browser in a single click, making it the better choice for anyone focused on web performance or improving Core Web Vitals.
             </p>
           </div>
           <div>
@@ -167,7 +167,7 @@ export default function VsOptimizillaPage() {
               AI rename, the feature Optimizilla will never have
             </h3>
             <p className="m-0 text-[15px] leading-[1.65] text-grey md:text-base">
-              After compressing in Optimizilla, your files retain their original names- <code className="bg-paper px-1.5 py-0.5 font-mono text-[13px] text-ink">DSC_0042-min.jpg</code> tells Google nothing about the image content. SammaPix&apos;s AI rename uses Google Gemini to analyze the image and suggest a descriptive, SEO-friendly filename like <code className="bg-paper px-1.5 py-0.5 font-mono text-[13px] text-ink">mountain-lake-sunrise-reflection.webp</code>. This directly improves image search ranking and accessibility.
+              After compressing in Optimizilla, your files retain their original names, <code className="bg-paper px-1.5 py-0.5 font-mono text-[13px] text-ink">DSC_0042-min.jpg</code> tells Google nothing about the image content. SammaPix&apos;s AI rename uses Google Gemini to analyze the image and suggest a descriptive, SEO-friendly filename like <code className="bg-paper px-1.5 py-0.5 font-mono text-[13px] text-ink">mountain-lake-sunrise-reflection.webp</code>. This directly improves image search ranking and accessibility.
             </p>
           </div>
           <div>
@@ -231,7 +231,7 @@ export default function VsOptimizillaPage() {
           <Link href="/tools/webp" className="group flex items-center justify-between gap-4 rounded-2xl bg-white p-5 shadow-[inset_0_0_0_1.5px_#0A0A0A] transition-colors duration-200 ease-[cubic-bezier(.32,.72,0,1)] hover:bg-lime">
             <div>
               <p className="m-0 font-display text-lg font-bold tracking-[-0.02em] text-ink">Convert to WebP</p>
-              <p className="m-0 mt-1 text-sm leading-snug text-grey group-hover:text-ink">Convert any image to WebP- faster pages, smaller files</p>
+              <p className="m-0 mt-1 text-sm leading-snug text-grey group-hover:text-ink">Convert any image to WebP, faster pages, smaller files</p>
             </div>
             <ArrowRight className="h-5 w-5 shrink-0 text-ink" strokeWidth={1.5} />
           </Link>

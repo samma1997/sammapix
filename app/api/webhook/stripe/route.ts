@@ -79,7 +79,7 @@ export async function POST(req: NextRequest) {
   if (isPlaceholder) {
     // In development without a configured secret, warn loudly but still reject.
     // Use `stripe listen --forward-to localhost:3000/api/webhook/stripe` locally.
-    console.error("[stripe/webhook] STRIPE_WEBHOOK_SECRET is not configured- request rejected");
+    console.error("[stripe/webhook] STRIPE_WEBHOOK_SECRET is not configured, request rejected");
     return NextResponse.json({ error: "Webhook secret not configured" }, { status: 500 });
   }
 

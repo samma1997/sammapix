@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Social Media Image Sizes 2026: Complete Cheat Sheet",
     description:
-      "Instagram, Facebook, X, LinkedIn, TikTok, YouTube, and Pinterest- every image dimension and aspect ratio you need in 2026.",
+      "Instagram, Facebook, X, LinkedIn, TikTok, YouTube, and Pinterest, every image dimension and aspect ratio you need in 2026.",
     creator: "@lucasammarco",
   },
 };
@@ -116,7 +116,7 @@ export default function ImageSizesSocialMedia2026Page() {
       <BlogArticleLayout
         title="The Complete Guide to Image Sizes for Social Media in 2026"
         slug="image-sizes-social-media-2026"
-        description="Upload the wrong dimensions and every platform will crop, stretch, or compress your image into something unrecognizable. This guide covers every social media image size you need in 2026 - Instagram, Facebook, X, LinkedIn, TikTok, YouTube, and Pinterest- with exact pixel dimensions, aspect ratios, and file size limits, all in one place."
+        description="Upload the wrong dimensions and every platform will crop, stretch, or compress your image into something unrecognizable. This guide covers every social media image size you need in 2026 - Instagram, Facebook, X, LinkedIn, TikTok, YouTube, and Pinterest, with exact pixel dimensions, aspect ratios, and file size limits, all in one place."
         date="2026-03-01"
         dateFormatted="March 1, 2026"
         tags={["Performance"]}
@@ -154,14 +154,14 @@ export default function ImageSizesSocialMedia2026Page() {
               loading="eager"
             />
             <figcaption className="text-xs text-grey/70 mt-2 text-center">
-              Each platform enforces its own image dimensions- getting them right is the difference between a sharp post and a blurry crop - Photo by Unsplash
+              Each platform enforces its own image dimensions, getting them right is the difference between a sharp post and a blurry crop - Photo by Unsplash
             </figcaption>
           </figure>
         }
         ctaBlock={
           <div className="bg-paper border border-hair rounded-md p-6">
             <h3 className="font-display text-base font-semibold text-ink mb-2">
-              Resize images for any social platform- free, in your browser
+              Resize images for any social platform, free, in your browser
             </h3>
             <p className="text-sm text-grey mb-4">
               Use SammaPix ResizePack to batch-resize photos to exact platform dimensions, or CropRatio to crop to any aspect ratio. All free, all in your browser.
@@ -197,7 +197,7 @@ export default function ImageSizesSocialMedia2026Page() {
           Every major social platform applies automatic cropping, compression, and resizing to uploaded images. Upload a 4:3 landscape photo to an Instagram Story and the platform will crop it to 9:16, cutting your subject out of frame. Post a Facebook cover photo at the wrong dimensions and it will be compressed into a blurry mess across all device sizes.
         </p>
         <p className="text-sm text-grey leading-relaxed mb-4">
-          The stakes are higher in 2026 because the feeds are more competitive than ever. Blurry thumbnails, cropped headshots, and distorted banners are not just aesthetic problems- they signal a lack of attention to detail that drives users to scroll past. A correctly sized image, on the other hand, takes full advantage of the display space the algorithm gives you.
+          The stakes are higher in 2026 because the feeds are more competitive than ever. Blurry thumbnails, cropped headshots, and distorted banners are not just aesthetic problems, they signal a lack of attention to detail that drives users to scroll past. A correctly sized image, on the other hand, takes full advantage of the display space the algorithm gives you.
         </p>
         <p className="text-sm text-grey leading-relaxed mb-4">
           Platforms also penalize heavily compressed uploads differently depending on the image type. Profile photos processed at low quality lose detail on retina displays. YouTube thumbnails that exceed the 2 MB limit get re-encoded by YouTube at lower quality, softening text and faces. Knowing the exact constraints lets you deliver the best possible image within each platform&apos;s processing pipeline.
@@ -269,7 +269,7 @@ export default function ImageSizesSocialMedia2026Page() {
           {[
             "The 4:5 portrait format (1080 × 1350 px) takes up the most vertical space in the feed, giving you more real estate than a square post. It is the recommended format for still images designed to stop the scroll.",
             "Instagram compresses images on upload. To minimize quality loss, upload JPEG files at 85–95% quality or higher. Avoid uploading already-compressed files a second time.",
-            "For Reels, the safe zone for text and UI elements is the central 1080 × 1420 px area- the top and bottom are partially obscured by the interface on most devices.",
+            "For Reels, the safe zone for text and UI elements is the central 1080 × 1420 px area, the top and bottom are partially obscured by the interface on most devices.",
             "Profile photos are displayed as circles. Keep your subject centered and avoid important details near the edges.",
           ].map((item) => (
             <li key={item.slice(0, 30)} className="flex items-start gap-2 text-sm text-grey leading-relaxed">
@@ -332,7 +332,7 @@ export default function ImageSizesSocialMedia2026Page() {
         <ul className="space-y-2 mb-6 pl-4">
           {[
             "Facebook applies heavy compression to cover photos. Upload at the minimum recommended file size (under 100 KB for cover photos) to prevent double-compression artifacts. PNG files with fewer than 100 colors avoid JPEG re-encoding entirely.",
-            "Shared link images should use the 1.91:1 ratio. Facebook pulls the og:image tag from the shared URL- always set this meta tag on your web pages to control how links appear in the feed.",
+            "Shared link images should use the 1.91:1 ratio. Facebook pulls the og:image tag from the shared URL, always set this meta tag on your web pages to control how links appear in the feed.",
             "Profile photos are displayed at 170 × 170 px on desktop but 128 × 128 px on smartphones. Upload at least 320 × 320 px to ensure sharpness at all display densities.",
           ].map((item) => (
             <li key={item.slice(0, 30)} className="flex items-start gap-2 text-sm text-grey leading-relaxed">
@@ -382,7 +382,7 @@ export default function ImageSizesSocialMedia2026Page() {
         </h3>
         <ul className="space-y-2 mb-6 pl-4">
           {[
-            "The timeline crops images to a 16:9 preview. Designing images at exactly 1600 × 900 px ensures what you see in preview is exactly what the user sees without tapping- critical for text-heavy graphics.",
+            "The timeline crops images to a 16:9 preview. Designing images at exactly 1600 × 900 px ensures what you see in preview is exactly what the user sees without tapping, critical for text-heavy graphics.",
             "X accepts JPEG, PNG, GIF, and WebP. For photographs, JPEG is the most efficient choice and avoids any re-encoding artifacts from format conversion on the platform's side.",
             "X uses the twitter:image meta tag for link card images. Always set this on your web pages alongside og:image, since Twitter reads its own tags preferentially.",
           ].map((item) => (
@@ -455,7 +455,7 @@ export default function ImageSizesSocialMedia2026Page() {
           Ready to resize? Use <Link href="/resize/tiktok" className="font-semibold underline">Resize for TikTok</Link> to batch-resize photos to vertical (9:16) dimensions.
         </p>
         <p className="text-sm text-grey leading-relaxed mb-4">
-          TikTok is primarily a video platform, and its image standards are defined around vertical video. Photo posts and carousels are also supported as of 2023 and growing in popularity for editorial and product content. The platform&apos;s UI elements occupy significant space at the top and bottom of the frame- design your key content to sit in the central safe zone.
+          TikTok is primarily a video platform, and its image standards are defined around vertical video. Photo posts and carousels are also supported as of 2023 and growing in popularity for editorial and product content. The platform&apos;s UI elements occupy significant space at the top and bottom of the frame, design your key content to sit in the central safe zone.
         </p>
         <div className="overflow-x-auto -mx-4 sm:mx-0 mb-6">
           <table className="w-full text-sm mb-6 min-w-[520px]">
@@ -541,7 +541,7 @@ export default function ImageSizesSocialMedia2026Page() {
         <ul className="space-y-2 mb-6 pl-4">
           {[
             "YouTube channel banners are the most complex image on this list. The full 2560 × 1440 px canvas is displayed on TVs; desktop shows only the central 1546 × 423 px band; mobile shows 1546 × 423 px; tablets show a wider band. Design text and logos in the center 1235 × 338 px safe zone to ensure visibility on all devices.",
-            "Thumbnails must be under 2 MB. YouTube re-encodes images that exceed this limit, causing visible quality degradation on titles and faces. Compress your thumbnail to under 2 MB before uploading- use SammaPix Compress to do this without visible quality loss.",
+            "Thumbnails must be under 2 MB. YouTube re-encodes images that exceed this limit, causing visible quality degradation on titles and faces. Compress your thumbnail to under 2 MB before uploading, use SammaPix Compress to do this without visible quality loss.",
             "The minimum thumbnail size is 640 × 360 px, but 1280 × 720 px is the standard. Higher-resolution screens will show visible pixelation below this threshold.",
           ].map((item) => (
             <li key={item.slice(0, 30)} className="flex items-start gap-2 text-sm text-grey leading-relaxed">
@@ -596,11 +596,11 @@ export default function ImageSizesSocialMedia2026Page() {
           How to resize images for social media with SammaPix
         </h2>
         <p className="text-sm text-grey leading-relaxed mb-4">
-          Resizing each image to the correct dimensions for every platform manually- especially when managing multiple accounts- is time-consuming work. SammaPix provides two tools that handle this efficiently, entirely in your browser without uploading your files to any server.
+          Resizing each image to the correct dimensions for every platform manually, especially when managing multiple accounts, is time-consuming work. SammaPix provides two tools that handle this efficiently, entirely in your browser without uploading your files to any server.
         </p>
 
         <h3 className="font-display text-base font-semibold text-ink mt-8 mb-3">
-          ResizePack- batch resize to exact dimensions
+          ResizePack, batch resize to exact dimensions
         </h3>
         <p className="text-sm text-grey leading-relaxed mb-4">
           <Link
@@ -609,7 +609,7 @@ export default function ImageSizesSocialMedia2026Page() {
           >
             ResizePack
           </Link>{" "}
-          lets you drop multiple images and output them at a set of target dimensions in one operation. You can define pixel dimensions- for example, 1080 × 1080 px for Instagram square posts- and process an entire folder of images in seconds. The output maintains maximum quality using canvas-based client-side processing. Useful for:
+          lets you drop multiple images and output them at a set of target dimensions in one operation. You can define pixel dimensions, for example, 1080 × 1080 px for Instagram square posts, and process an entire folder of images in seconds. The output maintains maximum quality using canvas-based client-side processing. Useful for:
         </p>
         <ul className="space-y-2 mb-6 pl-4">
           {[
@@ -625,10 +625,10 @@ export default function ImageSizesSocialMedia2026Page() {
         </ul>
 
         <h3 className="font-display text-base font-semibold text-ink mt-8 mb-3">
-          CropRatio- crop to exact aspect ratios
+          CropRatio, crop to exact aspect ratios
         </h3>
         <p className="text-sm text-grey leading-relaxed mb-4">
-          When you need to crop an existing image to a specific social media ratio - 4:5 for Instagram portrait, 9:16 for Stories, 16:9 for YouTube thumbnails- {" "}
+          When you need to crop an existing image to a specific social media ratio - 4:5 for Instagram portrait, 9:16 for Stories, 16:9 for YouTube thumbnails, {" "}
           <Link
             href="/tools/croproatio"
             className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
@@ -642,7 +642,7 @@ export default function ImageSizesSocialMedia2026Page() {
         <div className="border border-hair rounded-md overflow-hidden mt-8 mb-8">
           <div className="px-5 py-4 bg-paper border-b border-hair">
             <p className="text-xs font-semibold uppercase tracking-wide text-grey/70">
-              Free tools- no upload, no signup
+              Free tools, no upload, no signup
             </p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-hair">
@@ -674,14 +674,14 @@ export default function ImageSizesSocialMedia2026Page() {
           Image format recommendations for social media
         </h2>
         <p className="text-sm text-grey leading-relaxed mb-4">
-          Choosing the right file format before uploading matters as much as choosing the right dimensions. Each platform applies its own encoding pipeline on upload- but the format you provide determines how much quality the platform has to work with before its compression kicks in.
+          Choosing the right file format before uploading matters as much as choosing the right dimensions. Each platform applies its own encoding pipeline on upload, but the format you provide determines how much quality the platform has to work with before its compression kicks in.
         </p>
 
         <h3 className="font-display text-base font-semibold text-ink mt-8 mb-3">
-          JPEG- the universal choice for social media photos
+          JPEG, the universal choice for social media photos
         </h3>
         <p className="text-sm text-grey leading-relaxed mb-4">
-          JPEG remains the most reliable format for uploading photographs to social media. Every major platform is optimized to handle JPEG, supports its metadata conventions, and applies its own re-encoding on top of it. Upload at 85–95% quality- higher than this rarely improves visible quality but increases file size, and lower than 80% will show compression artifacts after the platform re-encodes the image again.
+          JPEG remains the most reliable format for uploading photographs to social media. Every major platform is optimized to handle JPEG, supports its metadata conventions, and applies its own re-encoding on top of it. Upload at 85–95% quality, higher than this rarely improves visible quality but increases file size, and lower than 80% will show compression artifacts after the platform re-encodes the image again.
         </p>
         <p className="text-sm text-grey leading-relaxed mb-4">
           For most platforms - Instagram, Facebook, X, LinkedIn - JPEG is the format that gives platforms the cleanest source material to work from. Use{" "}
@@ -695,20 +695,20 @@ export default function ImageSizesSocialMedia2026Page() {
         </p>
 
         <h3 className="font-display text-base font-semibold text-ink mt-8 mb-3">
-          PNG- for graphics, logos, and screenshots
+          PNG, for graphics, logos, and screenshots
         </h3>
         <p className="text-sm text-grey leading-relaxed mb-4">
-          For any image that contains flat areas of color, text overlays, or a transparent background- such as a logo, infographic, or screenshot - PNG is the correct choice. JPEG compression introduces visible artifacts on hard edges and flat fills that PNG encoding avoids entirely through its lossless compression model.
+          For any image that contains flat areas of color, text overlays, or a transparent background, such as a logo, infographic, or screenshot - PNG is the correct choice. JPEG compression introduces visible artifacts on hard edges and flat fills that PNG encoding avoids entirely through its lossless compression model.
         </p>
         <p className="text-sm text-grey leading-relaxed mb-4">
           Some platforms, notably Facebook, also serve PNG files with less aggressive re-encoding than JPEG in certain contexts. For cover photos and page logos, PNG often yields sharper final output.
         </p>
 
         <h3 className="font-display text-base font-semibold text-ink mt-8 mb-3">
-          WebP- for your own website, not direct social uploads
+          WebP, for your own website, not direct social uploads
         </h3>
         <p className="text-sm text-grey leading-relaxed mb-4">
-          WebP is the ideal format for images on your own website- blog posts, landing pages, and portfolio galleries. It delivers 25–35% smaller files than JPEG at equivalent quality and is supported by all modern browsers. Use{" "}
+          WebP is the ideal format for images on your own website, blog posts, landing pages, and portfolio galleries. It delivers 25–35% smaller files than JPEG at equivalent quality and is supported by all modern browsers. Use{" "}
           <Link
             href="/tools/webp"
             className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
@@ -768,7 +768,7 @@ export default function ImageSizesSocialMedia2026Page() {
           Double compression
         </h3>
         <p className="text-sm text-grey leading-relaxed mb-4">
-          Every social platform re-encodes your uploaded image with its own compression algorithm. If you upload an image that has already been compressed aggressively- for example, a JPEG at 60% quality- the platform compounds the existing artifacts with its own pass, producing visibly degraded output. Always upload from a high-quality source file and let the platform apply its single compression pass.
+          Every social platform re-encodes your uploaded image with its own compression algorithm. If you upload an image that has already been compressed aggressively, for example, a JPEG at 60% quality, the platform compounds the existing artifacts with its own pass, producing visibly degraded output. Always upload from a high-quality source file and let the platform apply its single compression pass.
         </p>
 
         <h3 className="font-display text-base font-semibold text-ink mt-8 mb-3">
@@ -782,7 +782,7 @@ export default function ImageSizesSocialMedia2026Page() {
           Wrong aspect ratio leading to forced cropping
         </h3>
         <p className="text-sm text-grey leading-relaxed mb-4">
-          Platforms never leave letterbox bars around images- they crop to fill the container. If your image does not match the expected aspect ratio for the placement, the platform crops it, often removing the most important part of the frame. Use{" "}
+          Platforms never leave letterbox bars around images, they crop to fill the container. If your image does not match the expected aspect ratio for the placement, the platform crops it, often removing the most important part of the frame. Use{" "}
           <Link
             href="/tools/croproatio"
             className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
@@ -801,7 +801,7 @@ export default function ImageSizesSocialMedia2026Page() {
             {[
               {
                 q: "What is the universal best image size for social media in 2026?",
-                a: "There is no single universal size- each platform and placement has its own specifications. However, 1080 × 1080 px at 1:1 is the most versatile single size: it works as an Instagram square post, a Facebook feed image, a LinkedIn post, and a Pinterest square pin without cropping. For anything else, resize to the exact dimensions listed for each platform in this guide.",
+                a: "There is no single universal size, each platform and placement has its own specifications. However, 1080 × 1080 px at 1:1 is the most versatile single size: it works as an Instagram square post, a Facebook feed image, a LinkedIn post, and a Pinterest square pin without cropping. For anything else, resize to the exact dimensions listed for each platform in this guide.",
               },
               {
                 q: "What happens if I upload an image that is too small?",
@@ -809,7 +809,7 @@ export default function ImageSizesSocialMedia2026Page() {
               },
               {
                 q: "Should I compress my images before uploading to social media?",
-                a: "You should reduce the file size enough to speed up the upload, but not so aggressively that you introduce visible artifacts. A good rule of thumb is to target 85–90% JPEG quality- below the platform's quality threshold so you are not paying a file size penalty, but above the threshold where artifacts become visible after the platform's own re-encoding pass.",
+                a: "You should reduce the file size enough to speed up the upload, but not so aggressively that you introduce visible artifacts. A good rule of thumb is to target 85–90% JPEG quality, below the platform's quality threshold so you are not paying a file size penalty, but above the threshold where artifacts become visible after the platform's own re-encoding pass.",
               },
               {
                 q: "Why do my Instagram images look blurry after upload?",
@@ -817,7 +817,7 @@ export default function ImageSizesSocialMedia2026Page() {
               },
               {
                 q: "Do image sizes change frequently?",
-                a: "Platform specifications change with feature updates- typically once or twice per year per platform. YouTube banner dimensions changed with the introduction of the channel page redesign. Instagram story safe zones shifted with the introduction of the Reels tab UI. Bookmark this guide and check back after major platform redesigns.",
+                a: "Platform specifications change with feature updates, typically once or twice per year per platform. YouTube banner dimensions changed with the introduction of the channel page redesign. Instagram story safe zones shifted with the introduction of the Reels tab UI. Bookmark this guide and check back after major platform redesigns.",
               },
               {
                 q: "What is the best tool to resize images for social media for free?",

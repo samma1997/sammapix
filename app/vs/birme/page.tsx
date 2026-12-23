@@ -176,7 +176,7 @@ export default function VsBirmePage() {
               WebP conversion, a format Birme doesn&apos;t output
             </h3>
             <p className="m-0 text-[15px] leading-[1.65] text-grey md:text-base">
-              Birme outputs JPEG and PNG- it does not convert to WebP. WebP files are 25-34% smaller at comparable quality and improve Core Web Vitals scores. SammaPix converts any image to WebP in-browser for free, making it the better choice for anyone optimizing a website for speed.
+              Birme outputs JPEG and PNG, it does not convert to WebP. WebP files are 25-34% smaller at comparable quality and improve Core Web Vitals scores. SammaPix converts any image to WebP in-browser for free, making it the better choice for anyone optimizing a website for speed.
             </p>
           </div>
           <div>
@@ -231,7 +231,7 @@ export default function VsBirmePage() {
           <Link href="/tools/compress" className="group flex items-center justify-between gap-4 rounded-2xl bg-white p-5 shadow-[inset_0_0_0_1.5px_#0A0A0A] transition-colors duration-200 ease-[cubic-bezier(.32,.72,0,1)] hover:bg-lime">
             <div>
               <p className="m-0 font-display text-lg font-bold tracking-[-0.02em] text-ink">Image Compressor</p>
-              <p className="m-0 mt-1 text-sm leading-snug text-grey group-hover:text-ink">Compress JPG, PNG, WebP- no upload required</p>
+              <p className="m-0 mt-1 text-sm leading-snug text-grey group-hover:text-ink">Compress JPG, PNG, WebP, no upload required</p>
             </div>
             <ArrowRight className="h-5 w-5 shrink-0 text-ink" strokeWidth={1.5} />
           </Link>

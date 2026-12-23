@@ -282,7 +282,7 @@ export default function AltTextClient() {
               onClick={() => signIn()}
               className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-ink text-white rounded-md hover:bg-ink/85 transition-colors"
             >
-              Sign in- it&apos;s free
+              Sign in, it&apos;s free
             </button>
           </div>
         </div>

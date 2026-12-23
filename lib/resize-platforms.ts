@@ -52,9 +52,9 @@ const ALL_PLATFORMS: ResizePlatform[] = [
     titleKeyword: "Instagram",
     seoTitle: "Instagram Image Size 2026: Post, Story, Reels — Free Online",
     metaDescription:
-      "Resize images for Instagram- square post 1080×1080, portrait 1080×1350, landscape 1080×566, Story 1080×1920. Free online, no upload.",
+      "Resize images for Instagram, square post 1080×1080, portrait 1080×1350, landscape 1080×566, Story 1080×1920. Free online, no upload.",
     ogDescription:
-      "Free online tool to resize photos for every Instagram format. Square, portrait, landscape, Story and Reels- exact pixel dimensions in seconds.",
+      "Free online tool to resize photos for every Instagram format. Square, portrait, landscape, Story and Reels, exact pixel dimensions in seconds.",
     keywords: [
       "resize image for instagram",
       "instagram image size",
@@ -73,7 +73,7 @@ const ALL_PLATFORMS: ResizePlatform[] = [
     ],
     steps: [
       "Open ResizePack, drop your image and select the Instagram preset that matches your post type (Square, Portrait, Landscape or Story).",
-      "Review the preview- use CropRatio to crop to the exact ratio first if your photo has the wrong proportions.",
+      "Review the preview, use CropRatio to crop to the exact ratio first if your photo has the wrong proportions.",
       "Click Resize, then Download. Your image is ready to upload directly to Instagram without any quality loss from re-compression.",
     ],
     faqs: [
@@ -83,7 +83,7 @@ const ALL_PLATFORMS: ResizePlatform[] = [
       },
       {
         q: "Will Instagram compress my photo if I resize it first?",
-        a: "Instagram always re-encodes uploads, but providing an image at exactly the right dimensions (1080 px wide) prevents Instagram from upscaling or downscaling before its own compression- resulting in the sharpest possible output.",
+        a: "Instagram always re-encodes uploads, but providing an image at exactly the right dimensions (1080 px wide) prevents Instagram from upscaling or downscaling before its own compression, resulting in the sharpest possible output.",
       },
       {
         q: "What file format should I use for Instagram?",
@@ -105,9 +105,9 @@ const ALL_PLATFORMS: ResizePlatform[] = [
     titleKeyword: "Facebook",
     seoTitle: "Facebook Image Size 2026: Post, Cover, Profile — Free Online",
     metaDescription:
-      "Resize images for Facebook- post 1200×630, cover 820×312, profile 170×170, Story 1080×1920. Free online, no upload.",
+      "Resize images for Facebook, post 1200×630, cover 820×312, profile 170×170, Story 1080×1920. Free online, no upload.",
     ogDescription:
-      "Resize photos for every Facebook format instantly. Post, cover photo, profile picture, Story- exact pixel dimensions, free and private.",
+      "Resize photos for every Facebook format instantly. Post, cover photo, profile picture, Story, exact pixel dimensions, free and private.",
     keywords: [
       "resize image for facebook",
       "facebook image size",
@@ -127,7 +127,7 @@ const ALL_PLATFORMS: ResizePlatform[] = [
     steps: [
       "Drop your image into ResizePack and choose the Facebook preset - Post, Cover, Profile or Story.",
       "If your cover or post image has important content near the edges, use CropRatio first to control exactly what gets included at 820×312 or 1200×630.",
-      "Download the resized file and upload directly to Facebook. No extra steps needed- the image will display at full sharpness on both desktop and mobile.",
+      "Download the resized file and upload directly to Facebook. No extra steps needed, the image will display at full sharpness on both desktop and mobile.",
     ],
     faqs: [
       {
@@ -140,7 +140,7 @@ const ALL_PLATFORMS: ResizePlatform[] = [
       },
       {
         q: "What resolution should a Facebook profile picture be?",
-        a: "Upload at least 170×170 px. Facebook scales it down for display, but a higher-resolution source means sharper output when displayed at larger sizes- for example, when someone clicks your profile.",
+        a: "Upload at least 170×170 px. Facebook scales it down for display, but a higher-resolution source means sharper output when displayed at larger sizes, for example, when someone clicks your profile.",
       },
       {
         q: "Does Facebook compress uploaded images?",
@@ -158,9 +158,9 @@ const ALL_PLATFORMS: ResizePlatform[] = [
     titleKeyword: "Twitter and X",
     seoTitle: "Twitter (X) Image Size 2026: Post, Header, Profile — Free",
     metaDescription:
-      "Resize images for Twitter / X- post 1600×900, header 1500×500, profile 400×400. Free online, no upload required.",
+      "Resize images for Twitter / X, post 1600×900, header 1500×500, profile 400×400. Free online, no upload required.",
     ogDescription:
-      "Resize photos for Twitter and X in seconds. Post image, header banner, profile picture- all correct dimensions, processed locally in your browser.",
+      "Resize photos for Twitter and X in seconds. Post image, header banner, profile picture, all correct dimensions, processed locally in your browser.",
     keywords: [
       "resize image for twitter",
       "twitter image size 2026",
@@ -210,7 +210,7 @@ const ALL_PLATFORMS: ResizePlatform[] = [
     titleKeyword: "LinkedIn",
     seoTitle: "LinkedIn Image Size 2026: Post, Cover, Profile — Free Online",
     metaDescription:
-      "Resize images for LinkedIn- post 1200×627, cover 1584×396, profile 400×400. Free online, no upload required.",
+      "Resize images for LinkedIn, post 1200×627, cover 1584×396, profile 400×400. Free online, no upload required.",
     ogDescription:
       "Resize photos for LinkedIn posts, cover banners, and profile pictures. Correct dimensions for a professional appearance, processed locally in your browser.",
     keywords: [
@@ -231,7 +231,7 @@ const ALL_PLATFORMS: ResizePlatform[] = [
     steps: [
       "Open ResizePack, drop your image and choose the LinkedIn preset - Post, Cover or Profile.",
       "For the cover banner (1584×396, a 4:1 ratio), crop horizontally with CropRatio first so your subject is well-framed in the wide banner area.",
-      "Download the resized image and upload to LinkedIn. Professional appearances matter on this network- exact dimensions prevent any blurriness from LinkedIn's scaling.",
+      "Download the resized image and upload to LinkedIn. Professional appearances matter on this network, exact dimensions prevent any blurriness from LinkedIn's scaling.",
     ],
     faqs: [
       {
@@ -262,7 +262,7 @@ const ALL_PLATFORMS: ResizePlatform[] = [
     titleKeyword: "YouTube Thumbnail",
     seoTitle: "YouTube Thumbnail Size 2026: 1280×720 — Free Online Resizer",
     metaDescription:
-      "Resize images for YouTube- thumbnail 1280×720, channel banner 2560×1440, profile 800×800. Free online, no upload required.",
+      "Resize images for YouTube, thumbnail 1280×720, channel banner 2560×1440, profile 800×800. Free online, no upload required.",
     ogDescription:
       "Resize YouTube thumbnails, channel banners, and profile pictures to the exact dimensions YouTube requires. Free, fast, and processed locally in your browser.",
     keywords: [
@@ -276,19 +276,19 @@ const ALL_PLATFORMS: ResizePlatform[] = [
       "youtube thumbnail template",
     ],
     sizes: [
-      { type: "Video Thumbnail", width: 1280, height: 720, note: "16:9- max 2 MB" },
+      { type: "Video Thumbnail", width: 1280, height: 720, note: "16:9, max 2 MB" },
       { type: "Channel Banner", width: 2560, height: 1440, note: "Safe area: 1546×423 px" },
       { type: "Profile Picture", width: 800, height: 800, note: "Minimum 98×98 px" },
     ],
     steps: [
       "Drop your thumbnail into ResizePack and choose the YouTube Thumbnail preset (1280×720 px, 16:9).",
-      "Thumbnails need strong contrast and readable text at small sizes- crop tightly around the subject using CropRatio at 16:9, then resize.",
+      "Thumbnails need strong contrast and readable text at small sizes, crop tightly around the subject using CropRatio at 16:9, then resize.",
       "Keep the exported JPEG under 2 MB (YouTube's limit). Use the Compress tool to reduce file size if needed, then upload directly in YouTube Studio.",
     ],
     faqs: [
       {
         q: "What is the ideal YouTube thumbnail size?",
-        a: "1280×720 px in 16:9 ratio is the ideal YouTube thumbnail size. It is displayed at multiple sizes- from tiny grid previews to full-width suggestions. Maximum file size is 2 MB. YouTube accepts JPG, PNG, GIF, and WebP.",
+        a: "1280×720 px in 16:9 ratio is the ideal YouTube thumbnail size. It is displayed at multiple sizes, from tiny grid previews to full-width suggestions. Maximum file size is 2 MB. YouTube accepts JPG, PNG, GIF, and WebP.",
       },
       {
         q: "What size is the YouTube channel banner?",
@@ -300,7 +300,7 @@ const ALL_PLATFORMS: ResizePlatform[] = [
       },
       {
         q: "How do I make a YouTube thumbnail stand out?",
-        a: "Use high contrast between the subject and background, a bold font for text overlays, and keep the most important element in the center-left third- that's where the eye naturally goes in thumbnail grids.",
+        a: "Use high contrast between the subject and background, a bold font for text overlays, and keep the most important element in the center-left third, that's where the eye naturally goes in thumbnail grids.",
       },
     ],
     related: ["instagram", "twitter", "linkedin"],
@@ -314,9 +314,9 @@ const ALL_PLATFORMS: ResizePlatform[] = [
     titleKeyword: "Pinterest",
     seoTitle: "Pinterest Pin Size 2026: Standard, Square, Long — Free Resizer",
     metaDescription:
-      "Resize images for Pinterest- standard pin 1000×1500, square pin 1000×1000, long pin 1000×2100. Free online, no upload required.",
+      "Resize images for Pinterest, standard pin 1000×1500, square pin 1000×1000, long pin 1000×2100. Free online, no upload required.",
     ogDescription:
-      "Resize photos for Pinterest pins in the right vertical dimensions. Standard, square, and long pin formats- free and processed locally in your browser.",
+      "Resize photos for Pinterest pins in the right vertical dimensions. Standard, square, and long pin formats, free and processed locally in your browser.",
     keywords: [
       "resize image for pinterest",
       "pinterest pin size 2026",
@@ -328,19 +328,19 @@ const ALL_PLATFORMS: ResizePlatform[] = [
       "pinterest long pin dimensions",
     ],
     sizes: [
-      { type: "Standard Pin", width: 1000, height: 1500, note: "2:3 ratio- most common" },
+      { type: "Standard Pin", width: 1000, height: 1500, note: "2:3 ratio, most common" },
       { type: "Square Pin", width: 1000, height: 1000, note: "1:1 ratio" },
       { type: "Long Pin", width: 1000, height: 2100, note: "Infographic / step-by-step" },
     ],
     steps: [
       "Open ResizePack, drop your image and select the Pinterest preset - Standard Pin (2:3), Square Pin (1:1) or Long Pin.",
-      "Pinterest is a visual discovery platform- taller images take up more feed space. For Standard Pins, crop to 2:3 first with CropRatio to frame your subject perfectly.",
+      "Pinterest is a visual discovery platform, taller images take up more feed space. For Standard Pins, crop to 2:3 first with CropRatio to frame your subject perfectly.",
       "Download and upload directly to Pinterest. Include keyword-rich alt text and a description when pinning for maximum SEO visibility on the platform.",
     ],
     faqs: [
       {
         q: "What is the best Pinterest pin size in 2026?",
-        a: "The recommended Pinterest pin size is 1000×1500 px (2:3 ratio). Pinterest supports aspect ratios from 1:1 to 2:3- taller images perform better because they take up more vertical space in users' feeds.",
+        a: "The recommended Pinterest pin size is 1000×1500 px (2:3 ratio). Pinterest supports aspect ratios from 1:1 to 2:3, taller images perform better because they take up more vertical space in users' feeds.",
       },
       {
         q: "Are long pins (1000×2100) still effective on Pinterest?",
@@ -368,7 +368,7 @@ const ALL_PLATFORMS: ResizePlatform[] = [
     metaDescription:
       "Resize images for TikTok: video frame 1080×1920, square 1080×1080, profile 200×200. Free online, no upload required.",
     ogDescription:
-      "Resize photos for TikTok to the correct vertical and square dimensions. Video cover, photo mode, profile picture- free and processed locally in your browser.",
+      "Resize photos for TikTok to the correct vertical and square dimensions. Video cover, photo mode, profile picture, free and processed locally in your browser.",
     keywords: [
       "resize image for tiktok",
       "tiktok image size 2026",
@@ -386,7 +386,7 @@ const ALL_PLATFORMS: ResizePlatform[] = [
     ],
     steps: [
       "Drop your image into ResizePack and select the TikTok preset - Video (9:16 vertical) or Square (1:1 photo mode).",
-      "TikTok crops the top and bottom of vertical videos slightly on some devices- keep faces and key text within the central 1080×1500 px safe area. Use CropRatio first to adjust framing.",
+      "TikTok crops the top and bottom of vertical videos slightly on some devices, keep faces and key text within the central 1080×1500 px safe area. Use CropRatio first to adjust framing.",
       "Download and use as a video cover image or in TikTok's photo slideshow mode. For video uploads the cover image must match the video resolution.",
     ],
     faqs: [
@@ -420,7 +420,7 @@ const ALL_PLATFORMS: ResizePlatform[] = [
     metaDescription:
       "Exact Discord image sizes: server icon 512×512, banner 960×540, emoji 128×128, sticker 320×320. Resize in your browser, no upload, no signup. Free.",
     ogDescription:
-      "Resize photos for Discord servers and profiles. Server icon, banner, avatar, emoji, sticker- exact pixel dimensions, free and processed locally.",
+      "Resize photos for Discord servers and profiles. Server icon, banner, avatar, emoji, sticker, exact pixel dimensions, free and processed locally.",
     keywords: [
       "discord image size",
       "discord server icon size",
@@ -443,7 +443,7 @@ const ALL_PLATFORMS: ResizePlatform[] = [
     ],
     steps: [
       "Drop your image into ResizePack and select the Discord preset that matches your need - Server Icon, Banner, Emoji, Sticker or Splash.",
-      "Discord crops server icons into circles, so center your subject. For emojis and stickers, make sure the design reads clearly at small sizes- use CropRatio first if needed.",
+      "Discord crops server icons into circles, so center your subject. For emojis and stickers, make sure the design reads clearly at small sizes, use CropRatio first if needed.",
       "Download the resized file and upload directly to your Discord server settings. The image will display crisp on both desktop and mobile clients.",
     ],
     faqs: [
@@ -481,7 +481,7 @@ const ALL_PLATFORMS: ResizePlatform[] = [
     metaDescription:
       "Exact Slack image sizes: workspace icon 132×132, profile 512×512, emoji 128×128, shared image 2000×2000. Resize in your browser, no upload required. Free.",
     ogDescription:
-      "Resize photos for Slack workspaces and profiles. Workspace icon, profile picture, shared images, custom emoji- exact dimensions, free and private.",
+      "Resize photos for Slack workspaces and profiles. Workspace icon, profile picture, shared images, custom emoji, exact dimensions, free and private.",
     keywords: [
       "slack image size",
       "slack workspace icon size",
@@ -534,9 +534,9 @@ const ALL_PLATFORMS: ResizePlatform[] = [
     titleKeyword: "Twitch image sizes",
     seoTitle: "Twitch Image Size 2026: Banner, Panel, Profile — Free Online",
     metaDescription:
-      "Resize images for Twitch- profile 256×256, offline banner 1920×1080, panel 320×160, emote 112×112. Free online, no upload.",
+      "Resize images for Twitch, profile 256×256, offline banner 1920×1080, panel 320×160, emote 112×112. Free online, no upload.",
     ogDescription:
-      "Resize photos for your Twitch channel. Profile picture, offline banner, panels, emotes, overlays and thumbnails- exact pixel dimensions, free and private.",
+      "Resize photos for your Twitch channel. Profile picture, offline banner, panels, emotes, overlays and thumbnails, exact pixel dimensions, free and private.",
     keywords: [
       "twitch image size",
       "twitch profile picture size",
@@ -573,7 +573,7 @@ const ALL_PLATFORMS: ResizePlatform[] = [
       },
       {
         q: "What are the Twitch emote size requirements?",
-        a: "Twitch emotes must be uploaded in three sizes: 28×28, 56×56, and 112×112 px. The largest size (112×112) is the source- Twitch scales down from it. Maximum file size is 25 KB per emote. PNG with transparent background is recommended.",
+        a: "Twitch emotes must be uploaded in three sizes: 28×28, 56×56, and 112×112 px. The largest size (112×112) is the source, Twitch scales down from it. Maximum file size is 25 KB per emote. PNG with transparent background is recommended.",
       },
       {
         q: "What size are Twitch panels?",
@@ -597,7 +597,7 @@ const ALL_PLATFORMS: ResizePlatform[] = [
     metaDescription:
       "Exact Telegram image sizes: profile 512×512, channel photo 512×512, sticker 512×512. Resize to the right size in your browser with no upload and no signup. Free.",
     ogDescription:
-      "Resize photos for Telegram profiles, channels, and stickers. Exact pixel dimensions for every Telegram image type- free, fast, and processed locally.",
+      "Resize photos for Telegram profiles, channels, and stickers. Exact pixel dimensions for every Telegram image type, free, fast, and processed locally.",
     keywords: [
       "telegram image size",
       "telegram profile photo size",
@@ -618,7 +618,7 @@ const ALL_PLATFORMS: ResizePlatform[] = [
     ],
     steps: [
       "Open ResizePack, drop your image and select the Telegram preset - Profile Photo, Channel Photo, Sticker or Inline Bot Result.",
-      "Telegram displays profile photos as circles, so center your subject. For stickers, one side must be exactly 512 px- the other can be shorter. Use CropRatio to frame it first.",
+      "Telegram displays profile photos as circles, so center your subject. For stickers, one side must be exactly 512 px, the other can be shorter. Use CropRatio to frame it first.",
       "Download and upload to Telegram. For stickers, use the @Stickers bot to create your sticker pack. Profile and channel photos are set directly in the app settings.",
     ],
     faqs: [
@@ -650,9 +650,9 @@ const ALL_PLATFORMS: ResizePlatform[] = [
     titleKeyword: "Threads image sizes",
     seoTitle: "Threads Image Size 2026: Post, Profile, Carousel — Free",
     metaDescription:
-      "Resize images for Threads- profile photo 320×320, image post 1080×1350, carousel 1080×1080. Free online, no upload required.",
+      "Resize images for Threads, profile photo 320×320, image post 1080×1350, carousel 1080×1080. Free online, no upload required.",
     ogDescription:
-      "Resize photos for Threads by Meta. Profile picture, image posts, and carousel images at the exact dimensions- free and processed locally in your browser.",
+      "Resize photos for Threads by Meta. Profile picture, image posts, and carousel images at the exact dimensions, free and processed locally in your browser.",
     keywords: [
       "threads image size",
       "threads profile photo size",
@@ -704,9 +704,9 @@ const ALL_PLATFORMS: ResizePlatform[] = [
     titleKeyword: "Mastodon image sizes",
     seoTitle: "Mastodon Image Size 2026: Avatar, Header, Post — Free Online",
     metaDescription:
-      "Resize images for Mastodon- avatar 400×400, header 1500×500, media attachment 1920×1080, custom emoji 50×50+. Free online tool.",
+      "Resize images for Mastodon, avatar 400×400, header 1500×500, media attachment 1920×1080, custom emoji 50×50+. Free online tool.",
     ogDescription:
-      "Resize photos for Mastodon profiles and posts. Avatar, header image, media attachments, custom emoji- exact dimensions, free and processed locally.",
+      "Resize photos for Mastodon profiles and posts. Avatar, header image, media attachments, custom emoji, exact dimensions, free and processed locally.",
     keywords: [
       "mastodon image size",
       "mastodon avatar size",

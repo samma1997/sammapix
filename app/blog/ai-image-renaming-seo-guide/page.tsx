@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "How AI Image Renaming Boosts Your SEO (2026 Guide)",
     description:
-      "Discover how AI-powered image renaming turns IMG_0001.jpg into golden-gate-bridge-sunset-san-francisco.jpg- and why that difference matters for your Google rankings.",
+      "Discover how AI-powered image renaming turns IMG_0001.jpg into golden-gate-bridge-sunset-san-francisco.jpg, and why that difference matters for your Google rankings.",
     url: `${APP_URL}/blog/ai-image-renaming-seo-guide`,
     type: "article",
     publishedTime: "2026-03-10",
@@ -127,7 +127,7 @@ const faqSchema = {
       name: "What is the difference between alt text and image filename for SEO?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "The filename tells Google about the image before it crawls the page. The alt text gives context within the HTML document and is also shown to screen readers. Both are important SEO signals- filename for discoverability, alt text for contextual relevance.",
+        text: "The filename tells Google about the image before it crawls the page. The alt text gives context within the HTML document and is also shown to screen readers. Both are important SEO signals, filename for discoverability, alt text for contextual relevance.",
       },
     },
     {
@@ -151,7 +151,7 @@ export default function AiImageRenamingSeoGuidePage() {
       <BlogArticleLayout
         title={POST_TITLE}
         slug="ai-image-renaming-seo-guide"
-        description="Every image on your website carries a hidden SEO signal that most publishers ignore entirely: the filename. Renaming IMG_0023.jpg to golden-gate-bridge-sunset-san-francisco.jpg takes seconds and can meaningfully improve your visibility in Google Image Search. AI image rename SEO tools now do this automatically- at scale, across hundreds of images- without you writing a single filename manually."
+        description="Every image on your website carries a hidden SEO signal that most publishers ignore entirely: the filename. Renaming IMG_0023.jpg to golden-gate-bridge-sunset-san-francisco.jpg takes seconds and can meaningfully improve your visibility in Google Image Search. AI image rename SEO tools now do this automatically, at scale, across hundreds of images, without you writing a single filename manually."
         date={POST_DATE}
         dateFormatted={POST_DATE_FORMATTED}
         tags={["SEO"]}
@@ -196,7 +196,7 @@ export default function AiImageRenamingSeoGuidePage() {
             <p className="text-sm text-grey mb-4">
               Drop your images into SammaPix AI Rename and get keyword-rich,
               SEO-optimized filenames generated automatically by Gemini Flash.
-              Free account required- sign in with Google or GitHub in one
+              Free account required, sign in with Google or GitHub in one
               click.
             </p>
             <Link
@@ -284,7 +284,7 @@ export default function AiImageRenamingSeoGuidePage() {
         <p className="text-sm text-grey leading-relaxed mb-4">
           Every camera, smartphone, and screenshot tool generates filenames
           automatically. They are designed for the camera&apos;s internal file
-          management- not for search engines or human readers. The result is
+          management, not for search engines or human readers. The result is
           a collection of filenames that convey zero semantic information:
         </p>
 
@@ -332,7 +332,7 @@ export default function AiImageRenamingSeoGuidePage() {
 
         <p className="text-sm text-grey leading-relaxed mb-4">
           Modern AI vision models can analyze an image and identify its
-          content with remarkable accuracy- subjects, scenes, objects,
+          content with remarkable accuracy, subjects, scenes, objects,
           colors, spatial relationships, and contextual details. This is the
           same category of technology that powers Google Lens, Apple&apos;s
           Visual Look Up, and Pinterest&apos;s visual search.
@@ -342,8 +342,8 @@ export default function AiImageRenamingSeoGuidePage() {
           When you drop an image into an AI rename tool, the process works
           as follows. First, a thumbnail of the image is generated
           client-side to reduce the data payload. This thumbnail is then
-          sent to a vision model- in SammaPix&apos;s case, Google Gemini
-          Flash- which analyzes the visual content. The model returns a
+          sent to a vision model, in SammaPix&apos;s case, Google Gemini
+          Flash, which analyzes the visual content. The model returns a
           structured description of what it sees. The tool then applies
           SEO naming rules to that description: lowercase only, words
           separated by hyphens, relevant primary subject first, location or
@@ -467,7 +467,7 @@ export default function AiImageRenamingSeoGuidePage() {
         <p className="text-sm text-grey leading-relaxed mb-4">
           The technical pipeline works in three steps. First, the tool
           generates a thumbnail of your image locally using the browser
-          Canvas API- typically at 512 pixels on the longest side, which
+          Canvas API, typically at 512 pixels on the longest side, which
           is more than sufficient for content recognition while keeping
           the API payload small. Second, the thumbnail is sent to Gemini
           Flash with a structured prompt that instructs the model to
@@ -482,7 +482,7 @@ export default function AiImageRenamingSeoGuidePage() {
           You can rename a single image or drop an entire batch of files.
           The tool processes them in parallel and presents a preview of
           each suggested filename before you download. You can edit any
-          suggestion manually if you want to adjust the output- the AI
+          suggestion manually if you want to adjust the output, the AI
           gives you a strong starting point, but you always have final
           control. Download your renamed images individually or as a ZIP
           archive.
@@ -649,7 +649,7 @@ export default function AiImageRenamingSeoGuidePage() {
           . It serves two critical functions: it describes the image to
           Google&apos;s crawler in the context of the page, and it provides
           text to screen readers for accessibility. Alt text should describe
-          the image as it relates to the page content- not as a generic
+          the image as it relates to the page content, not as a generic
           description and not as a keyword dump.
         </p>
 
@@ -757,7 +757,7 @@ export default function AiImageRenamingSeoGuidePage() {
 
         <p className="text-sm text-grey leading-relaxed mb-4">
           For each image, the tool displays the original filename alongside
-          the AI-generated suggestion. Review each suggestion- in our
+          the AI-generated suggestion. Review each suggestion, in our
           testing, Gemini Flash is accurate on about 95% of images without
           any manual correction needed. For the edge cases (abstract art,
           macro photography with ambiguous subjects), you can click the
@@ -784,7 +784,7 @@ export default function AiImageRenamingSeoGuidePage() {
         <p className="text-sm text-grey leading-relaxed mb-4">
           Upload the renamed images to your CMS, e-commerce platform, or
           image hosting service. Take the opportunity to update the alt
-          text for each image to match the new descriptive filename- use
+          text for each image to match the new descriptive filename, use
           the filename as a starting point, then rephrase it as a natural
           sentence. For example,{" "}
           <code className="bg-paper px-1.5 py-0.5 rounded text-xs font-mono">
@@ -798,8 +798,8 @@ export default function AiImageRenamingSeoGuidePage() {
         </p>
 
         <p className="text-sm text-grey leading-relaxed mb-4">
-          If you also need to reduce file sizes before uploading- which is
-          almost always a good idea for web performance- run your images
+          If you also need to reduce file sizes before uploading, which is
+          almost always a good idea for web performance, run your images
           through the{" "}
           <Link
             href="/tools/compress"
@@ -840,7 +840,7 @@ export default function AiImageRenamingSeoGuidePage() {
           Yes. Google&apos;s own documentation confirms that image filenames
           are a relevance signal for Google Images. While filename alone
           is not a ranking factor for your main page results, it directly
-          affects discoverability in Google Image Search- which is
+          affects discoverability in Google Image Search, which is
           responsible for approximately one in five all web searches. For
           content-heavy sites, photography portfolios, food blogs, and
           e-commerce stores, optimizing image filenames is one of the
@@ -871,7 +871,7 @@ export default function AiImageRenamingSeoGuidePage() {
           The filename is part of the image URL and gives Google an initial
           relevance signal before the full page is crawled. The alt text
           lives in the HTML and provides contextual relevance within the
-          page- it also serves as accessibility text for screen readers.
+          page, it also serves as accessibility text for screen readers.
           Both are important. A descriptive filename without good alt text
           leaves half the signal unused, and vice versa. The two work
           together to reinforce topical relevance.
@@ -897,7 +897,7 @@ export default function AiImageRenamingSeoGuidePage() {
           leaves relevant context out. More than five starts to look like
           keyword stuffing to Google&apos;s algorithms and produces unwieldy
           filenames. The sweet spot is a filename that reads naturally and
-          accurately describes the image- if it sounds like an honest
+          accurately describes the image, if it sounds like an honest
           description of what you see in the image, it is probably correct.
         </p>
 

@@ -355,7 +355,7 @@ export default function CullClient() {
         <div
           role="button"
           tabIndex={0}
-          aria-label="Drop zone- click or drag photos to start culling"
+          aria-label="Drop zone, click or drag photos to start culling"
           className={[
             "border-2 border-dashed rounded-lg p-12 text-center cursor-pointer transition-colors",
             isDragOver
@@ -466,7 +466,7 @@ export default function CullClient() {
             </div>
 
             <p className="text-[11px] text-grey max-w-xs">
-              HEIC photos are being converted in the background- this only happens once
+              HEIC photos are being converted in the background, this only happens once
             </p>
           </div>
         </div>

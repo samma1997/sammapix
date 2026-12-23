@@ -156,7 +156,7 @@ export default function SpeedUpWebsiteImageOptimizationPage() {
       <BlogArticleLayout
         title="How to Speed Up Your Website with Image Optimization (Complete Guide)" 
         slug="how-to-speed-up-website-with-image-optimization"
-        description="Images account for 50-75% of total page weight on most websites. Optimizing images is the single most impactful action to improve page speed, directly affecting Core Web Vitals scores like LCP (Largest Contentful Paint). This guide gives you the exact workflow professionals use- from resizing to lazy loading- along with platform-specific tips for WordPress and e-commerce sites."
+        description="Images account for 50-75% of total page weight on most websites. Optimizing images is the single most impactful action to improve page speed, directly affecting Core Web Vitals scores like LCP (Largest Contentful Paint). This guide gives you the exact workflow professionals use, from resizing to lazy loading, along with platform-specific tips for WordPress and e-commerce sites."
         date="2026-03-22"
         dateFormatted="March 22, 2026"
         tags={["Performance"]}
@@ -227,7 +227,7 @@ export default function SpeedUpWebsiteImageOptimizationPage() {
                 HTTP Archive data
               </a>{" "}
               consistently shows that images account for roughly 1.5MB of that
-              total- more than all JavaScript, CSS, and HTML combined. When a
+              total, more than all JavaScript, CSS, and HTML combined. When a
               page takes four seconds to load, images are the culprit in nearly
               every case.
             </p>
@@ -236,7 +236,7 @@ export default function SpeedUpWebsiteImageOptimizationPage() {
               research found that every 100ms of additional load time reduces
               conversions by approximately 1%. For an e-commerce store doing
               $50,000 per month, a two-second improvement in load time is worth
-              roughly $12,000 in additional annual revenue- with zero additional
+              roughly $12,000 in additional annual revenue, with zero additional
               traffic required.
             </p>
             <p className="text-sm text-grey leading-relaxed mb-3">
@@ -272,8 +272,8 @@ export default function SpeedUpWebsiteImageOptimizationPage() {
               display size, multiplied by 2 for retina screens. For a standard
               blog post with an 800px column, the correct image width is 1600px.
               For a 1200px hero image, upload at 2400px. A photo resized from
-              5000px to 1600px loses around 90% of its pixel count- and
-              therefore 80-90% of its uncompressed file size- before any
+              5000px to 1600px loses around 90% of its pixel count, and
+              therefore 80-90% of its uncompressed file size, before any
               compression is even applied.
             </p>
 
@@ -303,7 +303,7 @@ export default function SpeedUpWebsiteImageOptimizationPage() {
               >
                 SammaPix WebP converter
               </Link>
-              . No upload required- conversion happens entirely in your browser.
+              . No upload required, conversion happens entirely in your browser.
             </p>
 
             <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
@@ -369,7 +369,7 @@ export default function SpeedUpWebsiteImageOptimizationPage() {
             </div>
             <p className="text-sm text-grey leading-relaxed mb-3">
               With this markup, a mobile user on a 375px screen downloads the
-              400px image instead of the 1600px version- a 94% reduction in
+              400px image instead of the 1600px version, a 94% reduction in
               pixel count before compression is even counted.
             </p>
 
@@ -443,7 +443,7 @@ export default function SpeedUpWebsiteImageOptimizationPage() {
             </p>
             <p className="text-sm text-grey leading-relaxed mb-3">
               Your hero image is almost certainly your LCP element. Compress it
-              aggressively- target under 150KB if possible. Add
+              aggressively, target under 150KB if possible. Add
               <code className="mx-1 px-1.5 py-0.5 bg-paper rounded text-xs font-mono text-ink">fetchpriority=&quot;high&quot;</code>
               to tell the browser to prioritize it above other resources. If
               your hero is set as a CSS background image, move it to an
@@ -456,14 +456,14 @@ export default function SpeedUpWebsiteImageOptimizationPage() {
             </h3>
 
             <p className="text-sm text-grey leading-relaxed mb-3">
-              CLS measures visual stability- how much the page jumps around as
+              CLS measures visual stability, how much the page jumps around as
               content loads. Images without explicit
               <code className="mx-1 px-1.5 py-0.5 bg-paper rounded text-xs font-mono text-ink">width</code>
               and
               <code className="mx-1 px-1.5 py-0.5 bg-paper rounded text-xs font-mono text-ink">height</code>
               attributes cause the browser to reserve no space for them during
               initial layout. When the image finally loads, the entire page
-              reflows- buttons move, text jumps, users accidentally click the
+              reflows, buttons move, text jumps, users accidentally click the
               wrong thing.
             </p>
             <p className="text-sm text-grey leading-relaxed mb-3">

@@ -67,7 +67,7 @@ const features = [
     icon: <Eye className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "WCAG 2.1 compliant",
     description:
-      "Generated alt texts follow web accessibility guidelines- descriptive, meaningful, and appropriate length (50-125 characters) for screen readers.",
+      "Generated alt texts follow web accessibility guidelines, descriptive, meaningful, and appropriate length (50-125 characters) for screen readers.",
     highlight: false,
   },
   {
@@ -218,7 +218,7 @@ export default function AltTextPage() {
                 name: "How long should alt text be?",
                 acceptedAnswer: {
                   "@type": "Answer",
-                  text: "WCAG recommends keeping alt text concise- typically 50-125 characters. SammaPix AI generates alt texts within this range automatically. Decorative images that convey no information can use empty alt text (alt='').",
+                  text: "WCAG recommends keeping alt text concise, typically 50-125 characters. SammaPix AI generates alt texts within this range automatically. Decorative images that convey no information can use empty alt text (alt='').",
                 },
               },
               {
@@ -226,7 +226,7 @@ export default function AltTextPage() {
                 name: "How many alt texts can I generate for free?",
                 acceptedAnswer: {
                   "@type": "Answer",
-                  text: "Free accounts get 10 AI credits per day after signing in. Pro accounts unlock 200 per day. Signing in is free- no credit card required.",
+                  text: "Free accounts get 10 AI credits per day after signing in. Pro accounts unlock 200 per day. Signing in is free, no credit card required.",
                 },
               },
               {

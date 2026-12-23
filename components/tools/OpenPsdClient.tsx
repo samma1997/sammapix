@@ -16,6 +16,7 @@ import { useDropzone } from "react-dropzone";
 import { Upload, Download, Trash2, Loader2, CheckCircle2, AlertCircle, X, FileImage } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { trackEvent } from "@/lib/analytics";
+import { saveAs } from "file-saver";
 import { useSession } from "next-auth/react";
 import ProUpsellModal, { type UpsellTrigger } from "@/components/ui/ProUpsellModal";
 import { resolveFileLimit } from "@/lib/constants";
@@ -170,7 +171,6 @@ export default function OpenPsdClient() {
       return;
     }
     const JSZip = (await import("jszip")).default;
-    const { saveAs } = await import("file-saver");
     const zip = new JSZip();
     for (const f of done) zip.file(`${f.file.name.replace(/\.psd$/i, "")}.png`, f.pngBlob!);
     const blob = await zip.generateAsync({ type: "blob" });

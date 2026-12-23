@@ -173,14 +173,14 @@ export default function OptimizeImagesCoreWebVitals2026Page() {
               loading="eager"
             />
             <figcaption className="text-xs text-grey/70 mt-2 text-center">
-              Core Web Vitals scores are heavily influenced by image optimization- the single highest-leverage performance improvement
+              Core Web Vitals scores are heavily influenced by image optimization, the single highest-leverage performance improvement
             </figcaption>
           </figure>
         }
         ctaBlock={
           <div className="bg-paper border border-hair rounded-md p-6">
             <h3 className="font-display text-base font-semibold text-ink mb-2">
-              Optimize your images for Core Web Vitals- free
+              Optimize your images for Core Web Vitals, free
             </h3>
             <p className="text-sm text-grey mb-4">
               Compress, convert to WebP, and resize your images in one workflow.
@@ -499,7 +499,7 @@ export default function OptimizeImagesCoreWebVitals2026Page() {
         <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
           <p className="text-sm font-medium text-ink mb-2">Complete CWV image optimization workflow</p>
           <p className="text-sm text-grey mb-3">
-            Resize, convert to WebP, compress, and strip EXIF- all in your browser, all free. No signup needed.
+            Resize, convert to WebP, compress, and strip EXIF, all in your browser, all free. No signup needed.
           </p>
           <div className="flex flex-wrap gap-3">
             <Link href="/tools/resizepack" className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-ink">

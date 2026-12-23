@@ -47,7 +47,7 @@ export async function convertToWebP(file: File, quality = 0.85): Promise<Blob> {
           if (blob) {
             resolve(blob);
           } else {
-            reject(new Error("WebP conversion failed- canvas returned null"));
+            reject(new Error("WebP conversion failed, canvas returned null"));
           }
         },
         "image/webp",

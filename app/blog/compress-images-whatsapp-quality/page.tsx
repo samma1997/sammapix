@@ -167,10 +167,10 @@ export default function CompressImagesWhatsappQualityPage() {
         ]}
         summary={[
           "WhatsApp compresses all images to roughly 70-100KB and resizes them to about 1600px wide, regardless of the original file size.",
-          "Sending as a document preserves full quality but removes the inline preview- most recipients will not bother opening it.",
+          "Sending as a document preserves full quality but removes the inline preview, most recipients will not bother opening it.",
           "The best strategy is to pre-compress images to 200-300KB at 1920px width in JPEG format at quality 80. WhatsApp will apply minimal additional compression.",
           "WhatsApp on Android compresses more aggressively (60-80KB) than iOS (80-100KB). Desktop applies the least compression.",
-          "Never send PNG or WebP through WhatsApp chat- the app converts them to JPEG internally, adding an extra lossy compression step.",
+          "Never send PNG or WebP through WhatsApp chat, the app converts them to JPEG internally, adding an extra lossy compression step.",
         ]}
         heroImage={
           <figure>
@@ -183,14 +183,14 @@ export default function CompressImagesWhatsappQualityPage() {
               loading="eager"
             />
             <figcaption className="text-xs text-grey/70 mt-2 text-center">
-              WhatsApp compresses every photo you share- but you can take control of the quality
+              WhatsApp compresses every photo you share, but you can take control of the quality
             </figcaption>
           </figure>
         }
         ctaBlock={
           <div className="bg-paper border border-hair rounded-md p-6">
             <h3 className="font-display text-base font-semibold text-ink mb-2">
-              Compress your photos for WhatsApp- free, no upload
+              Compress your photos for WhatsApp, free, no upload
             </h3>
             <p className="text-sm text-grey mb-4">
               Drop your images into SammaPix Compress, set quality to 80, and
@@ -235,7 +235,7 @@ export default function CompressImagesWhatsappQualityPage() {
         </p>
 
         <p className="text-sm text-grey leading-relaxed mb-3">
-          The result is that a 5MB photo from your phone arrives at the other end as a roughly 80KB image with noticeably less detail, especially in areas with fine textures, gradients, or small text. If you then forward that image to another chat, it gets compressed again, creating visible artifacts through generation loss- the same problem that makes a screenshot of a screenshot look terrible.
+          The result is that a 5MB photo from your phone arrives at the other end as a roughly 80KB image with noticeably less detail, especially in areas with fine textures, gradients, or small text. If you then forward that image to another chat, it gets compressed again, creating visible artifacts through generation loss, the same problem that makes a screenshot of a screenshot look terrible.
         </p>
 
         <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
@@ -372,7 +372,7 @@ export default function CompressImagesWhatsappQualityPage() {
         </ul>
 
         <p className="text-sm text-grey leading-relaxed mb-3">
-          Sending as document is best reserved for situations where the recipient specifically needs the full resolution file- sharing photos for printing, sending raw files to an editor, or delivering final deliverables to a client.
+          Sending as document is best reserved for situations where the recipient specifically needs the full resolution file, sharing photos for printing, sending raw files to an editor, or delivering final deliverables to a client.
         </p>
 
         {/* ── Section 5 ────────────────────────────────────── */}
@@ -386,7 +386,7 @@ export default function CompressImagesWhatsappQualityPage() {
         </p>
 
         <p className="text-sm text-grey leading-relaxed mb-3">
-          The logic is straightforward: if WhatsApp targets roughly 1600px and 70-100KB, and you send an image that is already 1920px and 250KB, WhatsApp only needs to make minor adjustments rather than dramatically crushing a 5MB file. You control the compression quality- not WhatsApp&apos;s aggressive automatic algorithm.
+          The logic is straightforward: if WhatsApp targets roughly 1600px and 70-100KB, and you send an image that is already 1920px and 250KB, WhatsApp only needs to make minor adjustments rather than dramatically crushing a 5MB file. You control the compression quality, not WhatsApp&apos;s aggressive automatic algorithm.
         </p>
 
         <p className="text-sm text-grey leading-relaxed mb-3">
@@ -519,7 +519,7 @@ export default function CompressImagesWhatsappQualityPage() {
         </h2>
 
         <p className="text-sm text-grey leading-relaxed mb-3">
-          If you regularly share albums or multiple photos through WhatsApp- for example, event photos, property listings, or product catalogs- the batch workflow saves significant time:
+          If you regularly share albums or multiple photos through WhatsApp, for example, event photos, property listings, or product catalogs, the batch workflow saves significant time:
         </p>
 
         <ul className="mb-4">
@@ -574,7 +574,7 @@ export default function CompressImagesWhatsappQualityPage() {
         </p>
 
         <p className="text-sm text-grey leading-relaxed mb-3">
-          According to Meta, WhatsApp users share over 6.9 billion photos daily. That volume of image transfer is the reason WhatsApp compresses so aggressively- without compression, the bandwidth costs would be staggering, especially given that many of WhatsApp&apos;s heaviest-use markets (India, Brazil, Indonesia, Nigeria) have slower and more expensive mobile data connections.
+          According to Meta, WhatsApp users share over 6.9 billion photos daily. That volume of image transfer is the reason WhatsApp compresses so aggressively, without compression, the bandwidth costs would be staggering, especially given that many of WhatsApp&apos;s heaviest-use markets (India, Brazil, Indonesia, Nigeria) have slower and more expensive mobile data connections.
         </p>
 
         <p className="text-sm text-grey leading-relaxed mb-3">
@@ -620,7 +620,7 @@ export default function CompressImagesWhatsappQualityPage() {
           Using a desktop editor to resize to exactly 1600px
         </h3>
         <p className="text-sm text-grey leading-relaxed mb-3">
-          If you resize to exactly 1600px, WhatsApp might still resize slightly (to accommodate different device screen sizes). Using 1920px gives a safety margin- WhatsApp will resize to ~1600px, but the quality is higher because it is scaling down from a slightly larger source rather than resampling at the same resolution.
+          If you resize to exactly 1600px, WhatsApp might still resize slightly (to accommodate different device screen sizes). Using 1920px gives a safety margin, WhatsApp will resize to ~1600px, but the quality is higher because it is scaling down from a slightly larger source rather than resampling at the same resolution.
         </p>
 
         {/* ── Tool CTA #3 ──────────────────────────────────── */}

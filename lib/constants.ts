@@ -249,7 +249,7 @@ export const DAY_PASS_VIDEO_PRICE = 499; // $4.99 in cents
 export const APP_NAME = "SammaPix";
 export const APP_URL = process.env.NEXT_PUBLIC_APP_URL || "https://sammapix.com";
 export const APP_DESCRIPTION =
-  "The fastest free image optimizer. Compress, convert to WebP, and AI-rename your images- no signup needed.";
+  "The fastest free image optimizer. Compress, convert to WebP, and AI-rename your images, no signup needed.";
 
 // Blog post slugs - must match actual directories
 export const BLOG_SLUGS = [

@@ -15,7 +15,7 @@ const ToolStage = dynamic(() => import("@/components/tool-ui/ToolStage"));
 export const metadata: Metadata = {
   title: "AI Video Transcription - Free Subtitle Generator",
   description:
-    "Transcribe any video or audio with AI. Get subtitles in SRT format and a full text transcript instantly. Powered by Google Gemini. Free- no signup to try.",
+    "Transcribe any video or audio with AI. Get subtitles in SRT format and a full text transcript instantly. Powered by Google Gemini. Free, no signup to try.",
   keywords: [
     "video transcription free",
     "ai video transcription",
@@ -51,7 +51,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "AI Video Transcription - Free Subtitle Generator",
     description:
-      "Transcribe any video or audio with AI. Get subtitles in SRT format and a full text transcript instantly. Powered by Google Gemini. Free- no signup to try.",
+      "Transcribe any video or audio with AI. Get subtitles in SRT format and a full text transcript instantly. Powered by Google Gemini. Free, no signup to try.",
   },
 };
 
@@ -76,7 +76,7 @@ const features = [
     ),
     title: "Powered by Google Gemini",
     description:
-      "Your video or audio is analysed by Gemini 2.5 Flash- one of the most accurate speech-recognition models available- returning a timestamped transcript within seconds.",
+      "Your video or audio is analysed by Gemini 2.5 Flash, one of the most accurate speech-recognition models available, returning a timestamped transcript within seconds.",
     highlight: true,
   },
   {
@@ -90,7 +90,7 @@ const features = [
     icon: <Globe className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "Multi-language detection",
     description:
-      "Gemini automatically detects the spoken language - English, Italian, French, Spanish, German, Japanese and many more- without any configuration.",
+      "Gemini automatically detects the spoken language - English, Italian, French, Spanish, German, Japanese and many more, without any configuration.",
     highlight: false,
   },
 ];
@@ -149,7 +149,7 @@ export default function TranscribePage() {
             Why transcribe your videos?
           </h2>
           <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-4">
-            Video transcription unlocks content you have already produced. A transcript can be repurposed into a blog post, newsletter, social media captions, or a detailed show notes page- all without writing a single word from scratch. For SEO, Google cannot index the audio inside your video; a transcript gives search engines full access to your spoken content.
+            Video transcription unlocks content you have already produced. A transcript can be repurposed into a blog post, newsletter, social media captions, or a detailed show notes page, all without writing a single word from scratch. For SEO, Google cannot index the audio inside your video; a transcript gives search engines full access to your spoken content.
           </p>
           <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-6">
             Subtitles dramatically increase accessibility. Studies show that 85% of Facebook videos are watched on mute. Adding subtitles keeps viewers engaged regardless of their environment or hearing ability.
@@ -160,8 +160,8 @@ export default function TranscribePage() {
           </h2>
           <ul className="text-[15px] md:text-base text-grey leading-[1.65] space-y-2 list-none pl-0 mb-6">
             {[
-              "MP4, WebM, MOV- common video formats",
-              "MP3, WAV, AAC, M4A, OGG- audio files",
+              "MP4, WebM, MOV, common video formats",
+              "MP3, WAV, AAC, M4A, OGG, audio files",
               "Maximum file size: 100 MB",
               "All languages supported by Google Gemini",
             ].map((item) => (

@@ -141,7 +141,7 @@ export default function VsCompressorIoPage() {
               Files never leave your browser: Compressor.io uploads to their server
             </h3>
             <p className="m-0 text-[15px] leading-[1.65] text-grey md:text-base">
-              Every image you compress with Compressor.io is uploaded to their servers for processing. SammaPix runs entirely client-side using WebAssembly and the Canvas API- your files are processed locally and never transmitted anywhere. This matters for client photos, confidential screenshots, or any image containing sensitive information.
+              Every image you compress with Compressor.io is uploaded to their servers for processing. SammaPix runs entirely client-side using WebAssembly and the Canvas API, your files are processed locally and never transmitted anywhere. This matters for client photos, confidential screenshots, or any image containing sensitive information.
             </p>
           </div>
           <div>

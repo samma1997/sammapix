@@ -177,7 +177,7 @@ export default function BatchCompressImagesNoSignupFreePage() {
         ctaBlock={
           <div className="bg-paper border border-hair rounded-md p-6">
             <h3 className="font-display text-base font-semibold text-ink mb-2">
-              Batch compress your images- free, private, no signup
+              Batch compress your images, free, private, no signup
             </h3>
             <p className="text-sm text-grey mb-4">
               Drop up to 20 images into SammaPix Compress and process them all at once.
@@ -233,7 +233,7 @@ export default function BatchCompressImagesNoSignupFreePage() {
         </h2>
 
         <p className="text-sm text-grey leading-relaxed mb-3">
-          Modern web browsers are powerful enough to compress images locally without sending them anywhere. This is not a compromise- it is how image compression should work. The technology stack involves three layers.
+          Modern web browsers are powerful enough to compress images locally without sending them anywhere. This is not a compromise, it is how image compression should work. The technology stack involves three layers.
         </p>
 
         <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
@@ -395,7 +395,7 @@ export default function BatchCompressImagesNoSignupFreePage() {
         </p>
 
         <p className="text-sm text-grey leading-relaxed mb-3">
-          When evaluating image compression tools, consider the <strong className="text-ink">friction-to-value ratio</strong>. The best tools deliver value (compressed images) with the least friction (no signup, no upload wait, no file limits). Browser-based tools inherently win on every friction dimension because the processing is free for the tool provider- there are no server costs to offset with signups or limits.
+          When evaluating image compression tools, consider the <strong className="text-ink">friction-to-value ratio</strong>. The best tools deliver value (compressed images) with the least friction (no signup, no upload wait, no file limits). Browser-based tools inherently win on every friction dimension because the processing is free for the tool provider, there are no server costs to offset with signups or limits.
         </p>
 
         <p className="text-sm text-grey leading-relaxed mb-3">
@@ -455,7 +455,7 @@ export default function BatchCompressImagesNoSignupFreePage() {
             <strong className="text-ink">Drag and drop up to 20 images</strong> at once (or click to browse). Supports JPEG, PNG, WebP, GIF, AVIF, and HEIC.
           </li>
           <li className="text-sm text-grey ml-5 list-decimal">
-            <strong className="text-ink">Set your quality level.</strong> 80 is the sweet spot for web use- it delivers 50-80% file size reduction with no visible quality difference. Go lower for smaller files, higher for maximum fidelity.
+            <strong className="text-ink">Set your quality level.</strong> 80 is the sweet spot for web use, it delivers 50-80% file size reduction with no visible quality difference. Go lower for smaller files, higher for maximum fidelity.
           </li>
           <li className="text-sm text-grey ml-5 list-decimal">
             <strong className="text-ink">Watch the compression happen</strong> in real time. Each file shows its original size, compressed size, and percentage saved.
@@ -564,7 +564,7 @@ export default function BatchCompressImagesNoSignupFreePage() {
         <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
           <p className="text-sm font-medium text-ink mb-2">Full image optimization workflow</p>
           <p className="text-sm text-grey mb-3">
-            Resize, convert to WebP, compress, strip EXIF, and rename for SEO- all in your browser, all free.
+            Resize, convert to WebP, compress, strip EXIF, and rename for SEO, all in your browser, all free.
           </p>
           <div className="flex flex-wrap gap-3">
             <Link href="/tools/resizepack" className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-ink">
@@ -596,7 +596,7 @@ export default function BatchCompressImagesNoSignupFreePage() {
           This is particularly useful for iPhone users. iPhones shoot in{" "}
           <Link href="/blog/iphone-heic-to-jpg-guide" className="text-ink hover:underline">HEIC format</Link>{" "}
           by default, which is not universally supported. You can convert HEIC to JPEG or WebP using the{" "}
-          <Link href="/tools/heic" className="text-ink hover:underline">HEIC Converter</Link>, then compress the result- all on your phone, all in the browser.
+          <Link href="/tools/heic" className="text-ink hover:underline">HEIC Converter</Link>, then compress the result, all on your phone, all in the browser.
         </p>
 
         <p className="text-sm text-grey leading-relaxed mb-3">

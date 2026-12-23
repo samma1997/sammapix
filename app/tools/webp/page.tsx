@@ -60,7 +60,7 @@ const features = [
     icon: <TrendingUp className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "Up to 30% smaller files",
     description:
-      "WebP consistently produces smaller files than JPEG and PNG at equivalent visual quality- improving your Core Web Vitals score.",
+      "WebP consistently produces smaller files than JPEG and PNG at equivalent visual quality, improving your Core Web Vitals score.",
   },
   {
     icon: <Shield className="h-5 w-5 text-ink" strokeWidth={1.5} />,
@@ -100,7 +100,7 @@ export default function WebpPage() {
         steps={[
           {
             title: "Drop your images",
-            desc: "Drag and drop JPG, PNG or GIF files onto the upload area- or click to select them.",
+            desc: "Drag and drop JPG, PNG or GIF files onto the upload area, or click to select them.",
           },
           {
             title: "Files convert automatically",
@@ -155,7 +155,7 @@ export default function WebpPage() {
             WebP is a modern image format developed by Google that provides
             superior compression for web images. It supports both lossy and
             lossless compression, transparency (like PNG), and animation (like
-            GIF)- all in a single format that is 25–34% smaller than JPEG.
+            GIF), all in a single format that is 25–34% smaller than JPEG.
           </p>
           <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-4">
             Google PageSpeed Insights and Lighthouse actively flag JPEG and PNG

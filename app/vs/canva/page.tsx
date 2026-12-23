@@ -199,7 +199,7 @@ export default function VsCanvaPage() {
           <Link href="/tools/webp" className="group flex items-center justify-between gap-4 rounded-2xl bg-white p-5 shadow-[inset_0_0_0_1.5px_#0A0A0A] transition-colors duration-200 ease-[cubic-bezier(.32,.72,0,1)] hover:bg-lime">
             <div>
               <p className="m-0 font-display text-lg font-bold tracking-[-0.02em] text-ink">Convert to WebP</p>
-              <p className="m-0 mt-1 text-sm leading-snug text-grey group-hover:text-ink">Convert any image to WebP- free, in-browser, no upload</p>
+              <p className="m-0 mt-1 text-sm leading-snug text-grey group-hover:text-ink">Convert any image to WebP, free, in-browser, no upload</p>
             </div>
             <ArrowRight className="h-5 w-5 shrink-0 text-ink" strokeWidth={1.5} />
           </Link>

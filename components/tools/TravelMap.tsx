@@ -730,7 +730,7 @@ export default function TravelMapClient() {
         <div
           role="button"
           tabIndex={0}
-          aria-label="Drop zone- click or drag travel photos to upload"
+          aria-label="Drop zone, click or drag travel photos to upload"
           className={[
             "border-2 border-dashed rounded-lg p-12 text-center cursor-pointer transition-colors",
             isDragOver
@@ -870,7 +870,7 @@ export default function TravelMapClient() {
                   Fetching location names... {geocodingProgress.current}/{geocodingProgress.total}
                 </p>
                 <p className="text-xs text-grey">
-                  1 request/sec (Nominatim limit)- map is already usable
+                  1 request/sec (Nominatim limit), map is already usable
                 </p>
               </div>
               <div className="shrink-0 w-24 h-1.5 bg-hair rounded-full overflow-hidden">

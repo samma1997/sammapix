@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "How to Remove EXIF Data and Protect Your Privacy",
     description:
-      "Your photos reveal more than you think. Hidden EXIF metadata includes your GPS location, device serial number, and timestamp. Here is how to strip it- for free, in seconds.",
+      "Your photos reveal more than you think. Hidden EXIF metadata includes your GPS location, device serial number, and timestamp. Here is how to strip it, for free, in seconds.",
     url: `${APP_URL}/blog/remove-exif-protect-privacy`,
     type: "article",
     publishedTime: "2026-02-06",
@@ -87,7 +87,7 @@ const howToSchema = {
   "@type": "HowTo",
   name: "How to Remove EXIF Data from Photos Using SammaPix EXIF Viewer",
   description:
-    "Step-by-step guide to stripping EXIF metadata- including GPS location- from your photos for free using SammaPix EXIF Viewer.",
+    "Step-by-step guide to stripping EXIF metadata, including GPS location, from your photos for free using SammaPix EXIF Viewer.",
   step: [
     {
       "@type": "HowToStep",
@@ -111,7 +111,7 @@ const howToSchema = {
       "@type": "HowToStep",
       position: 4,
       name: "Remove EXIF and download",
-      text: "Click Remove EXIF to strip all GPS fields and metadata. Download the clean file- the original on your device is untouched.",
+      text: "Click Remove EXIF to strip all GPS fields and metadata. Download the clean file, the original on your device is untouched.",
     },
     {
       "@type": "HowToStep",
@@ -211,7 +211,7 @@ export default function RemoveExifProtectPrivacyPage() {
         <div className="flex items-start gap-3 bg-paper border border-hair rounded-md px-4 py-4 mb-8">
           <AlertTriangle className="h-4 w-4 text-ink mt-0.5 shrink-0" strokeWidth={1.5} />
           <p className="text-sm text-ink leading-relaxed">
-            A photo taken at your home and shared online can reveal your precise home address to anyone who downloads it- even if it is posted on a private listing or a public social feed. GPS metadata embedded in the file does this automatically.
+            A photo taken at your home and shared online can reveal your precise home address to anyone who downloads it, even if it is posted on a private listing or a public social feed. GPS metadata embedded in the file does this automatically.
           </p>
         </div>
 
@@ -219,17 +219,17 @@ export default function RemoveExifProtectPrivacyPage() {
           What is EXIF data?
         </h2>
         <p className="text-sm text-grey leading-relaxed mb-3">
-          EXIF stands for Exchangeable Image File Format. It is a standard for embedding technical metadata directly inside digital image files- specifically JPEG, TIFF, and RAW formats. The standard was developed by the Japan Electronic Industries Development Association in 1995 and is now used by virtually every digital camera and smartphone camera app in the world.
+          EXIF stands for Exchangeable Image File Format. It is a standard for embedding technical metadata directly inside digital image files, specifically JPEG, TIFF, and RAW formats. The standard was developed by the Japan Electronic Industries Development Association in 1995 and is now used by virtually every digital camera and smartphone camera app in the world.
         </p>
         <p className="text-sm text-grey leading-relaxed mb-3">
-          When you press the shutter, the camera writes a block of data into the file alongside the image pixels. This block is invisible when you view the photo but can be read by any software that knows where to look- including free online tools, desktop apps, and command-line utilities. The full technical specification is documented on the{" "}
+          When you press the shutter, the camera writes a block of data into the file alongside the image pixels. This block is invisible when you view the photo but can be read by any software that knows where to look, including free online tools, desktop apps, and command-line utilities. The full technical specification is documented on the{" "}
           <a href="https://en.wikipedia.org/wiki/Exif" target="_blank" rel="noopener noreferrer" className="text-ink hover:underline">EXIF Wikipedia page</a>.
         </p>
 
         {/* EXIF fields grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6 mt-4">
           {[
-            { icon: MapPin, title: "GPS Coordinates", detail: "Latitude, longitude, altitude- accurate to within a few meters on modern smartphones." },
+            { icon: MapPin, title: "GPS Coordinates", detail: "Latitude, longitude, altitude, accurate to within a few meters on modern smartphones." },
             { icon: Eye, title: "Camera & Device", detail: "Camera make, model, lens type, focal length, aperture, shutter speed, ISO." },
             { icon: Shield, title: "Timestamp", detail: "Exact date and time the photo was taken, often to the millisecond." },
             { icon: AlertTriangle, title: "Device Serial / Software", detail: "Camera serial number, firmware version, editing software used (e.g. Lightroom, Photoshop)." },
@@ -253,12 +253,12 @@ export default function RemoveExifProtectPrivacyPage() {
 
         <h3 className="font-display text-sm font-semibold text-ink mt-6 mb-2">Home address from a Marketplace listing</h3>
         <p className="text-sm text-grey leading-relaxed mb-3">
-          Selling something on Craigslist, Facebook Marketplace, or Vinted? If you photograph the item at home and upload the original file, the GPS coordinates in the EXIF data reveal your home address to every buyer- and everyone else who downloads the image. Stalking cases have been traced back to exactly this scenario.
+          Selling something on Craigslist, Facebook Marketplace, or Vinted? If you photograph the item at home and upload the original file, the GPS coordinates in the EXIF data reveal your home address to every buyer, and everyone else who downloads the image. Stalking cases have been traced back to exactly this scenario.
         </p>
 
         <h3 className="font-display text-sm font-semibold text-ink mt-6 mb-2">The John McAfee case (2012)</h3>
         <p className="text-sm text-grey leading-relaxed mb-3">
-          Vice Media published an exclusive interview with John McAfee while he was in hiding in Guatemala. The accompanying iPhone photos had GPS coordinates embedded in their EXIF data. The coordinates were publicly readable in the published images, revealing McAfee&apos;s exact location to authorities. He was found and detained shortly after. The error- leaving GPS metadata intact in published photos, was entirely avoidable.
+          Vice Media published an exclusive interview with John McAfee while he was in hiding in Guatemala. The accompanying iPhone photos had GPS coordinates embedded in their EXIF data. The coordinates were publicly readable in the published images, revealing McAfee&apos;s exact location to authorities. He was found and detained shortly after. The error, leaving GPS metadata intact in published photos, was entirely avoidable.
         </p>
 
         <h3 className="font-display text-sm font-semibold text-ink mt-6 mb-2">Military operational security</h3>
@@ -268,7 +268,7 @@ export default function RemoveExifProtectPrivacyPage() {
 
         <h3 className="font-display text-sm font-semibold text-ink mt-6 mb-2">Routine and pattern exposure</h3>
         <p className="text-sm text-grey leading-relaxed mb-3">
-          A series of photos posted to a public social account over time can map an entire daily routine. GPS timestamps reveal where you work, where your children attend school, and what routes you travel regularly. This kind of pattern data is exactly what stalkers and abusive ex-partners look for- and it is sitting in plain sight for anyone who knows to look at EXIF metadata.
+          A series of photos posted to a public social account over time can map an entire daily routine. GPS timestamps reveal where you work, where your children attend school, and what routes you travel regularly. This kind of pattern data is exactly what stalkers and abusive ex-partners look for, and it is sitting in plain sight for anyone who knows to look at EXIF metadata.
         </p>
 
         <figure className="my-8">
@@ -292,7 +292,7 @@ export default function RemoveExifProtectPrivacyPage() {
           Instagram, Facebook, and X (Twitter) do strip most EXIF metadata when you upload a photo through their apps. Discord, WhatsApp, and other platforms behave differently &mdash; see our{" "}
           <Link href="/blog/which-apps-strip-photo-metadata" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">
             complete comparison of 12 apps tested for metadata stripping
-          </Link>. This sounds reassuring- but it is not a reliable privacy strategy.
+          </Link>. This sounds reassuring, but it is not a reliable privacy strategy.
         </p>
         <ul className="space-y-2 mb-4 pl-4">
           {[
@@ -308,7 +308,7 @@ export default function RemoveExifProtectPrivacyPage() {
           ))}
         </ul>
         <p className="text-sm text-grey leading-relaxed mb-3">
-          The only reliable approach is to strip EXIF data from the source file before you share it anywhere- so the metadata never reaches any platform in the first place.
+          The only reliable approach is to strip EXIF data from the source file before you share it anywhere, so the metadata never reaches any platform in the first place.
         </p>
 
         <h2 id="how-to-remove-exif" className="text-lg font-semibold text-ink mt-10 mb-3">
@@ -322,10 +322,10 @@ export default function RemoveExifProtectPrivacyPage() {
         <div className="space-y-4 mb-8">
           {[
             { step: "1", title: "Open EXIF Viewer", body: "Go to sammapix.com/tools/exif. No account needed. The tool loads entirely in your browser using client-side JavaScript." },
-            { step: "2", title: "Drop your photos", body: "Drag one or more photos onto the drop zone, or click to select files. EXIF Viewer supports JPG, JPEG, and TIFF- the formats that embed EXIF GPS data. PNG files generally do not embed GPS data." },
+            { step: "2", title: "Drop your photos", body: "Drag one or more photos onto the drop zone, or click to select files. EXIF Viewer supports JPG, JPEG, and TIFF, the formats that embed EXIF GPS data. PNG files generally do not embed GPS data." },
             { step: "3", title: "Inspect the metadata", body: "EXIF Viewer shows a full breakdown of every metadata field in the file. Find the GPS section and note the GPSLatitude, GPSLongitude, and GPSAltitude values. This is the location data embedded in your photo." },
             { step: "4", title: "Choose what to remove", body: 'Select "Remove GPS only" to strip just the location fields while preserving camera settings metadata (useful if you are a photographer keeping technical data), or select "Remove all EXIF" to strip everything.' },
-            { step: "5", title: "Download the clean file", body: "The downloaded file has the metadata removed. Your original file on your device is untouched- only the downloaded copy is clean. The image itself is pixel-identical to the original." },
+            { step: "5", title: "Download the clean file", body: "The downloaded file has the metadata removed. Your original file on your device is untouched, only the downloaded copy is clean. The image itself is pixel-identical to the original." },
             { step: "6", title: "Verify before sharing", body: "Drop the downloaded file back into EXIF Viewer to confirm the GPS section is gone. When the GPS fields are absent, the file is safe to share publicly." },
           ].map(({ step, title, body }) => (
             <div key={step} className="flex gap-4">
@@ -343,7 +343,7 @@ export default function RemoveExifProtectPrivacyPage() {
         {/* CTA inline */}
         <Link href="/tools/exif" className="flex items-center justify-between gap-4 bg-ink text-white rounded-md px-6 py-5 hover:bg-ink/85 transition-colors group mt-2 mb-8">
           <div>
-            <p className="text-xs font-medium text-grey/70 uppercase tracking-wide mb-1">Free tool- no upload, no signup</p>
+            <p className="text-xs font-medium text-grey/70 uppercase tracking-wide mb-1">Free tool, no upload, no signup</p>
             <p className="text-sm font-semibold text-white leading-snug">Strip EXIF data from your photos now - SammaPix EXIF Viewer</p>
           </div>
           <ArrowRight className="h-4 w-4 text-grey group-hover:text-white group-hover:translate-x-0.5 transition-all shrink-0" strokeWidth={1.5} />
@@ -363,17 +363,17 @@ export default function RemoveExifProtectPrivacyPage() {
 
         <p className="text-sm font-semibold text-ink mt-4 mb-1">Be careful with iMessage and email</p>
         <p className="text-sm text-grey leading-relaxed mb-3">
-          WhatsApp strips EXIF before sending. iMessage does not- photos sent via iMessage retain all original metadata including GPS. Email attachments also preserve metadata. If you are sending photos that include sensitive GPS data (your home, a private event, a confidential location), strip them first.
+          WhatsApp strips EXIF before sending. iMessage does not, photos sent via iMessage retain all original metadata including GPS. Email attachments also preserve metadata. If you are sending photos that include sensitive GPS data (your home, a private event, a confidential location), strip them first.
         </p>
 
         <p className="text-sm font-semibold text-ink mt-4 mb-1">Disable GPS for your camera app if you do not need it</p>
         <p className="text-sm text-grey leading-relaxed mb-3">
-          On iPhone: Settings &rarr; Privacy &amp; Security &rarr; Location Services &rarr; Camera &rarr; Never. On Android: Camera settings &rarr; Location tag &rarr; Off. Photos taken without GPS enabled will never have coordinates to worry about. The downside is losing location data for travel photography- so it is a tradeoff worth considering per use case.
+          On iPhone: Settings &rarr; Privacy &amp; Security &rarr; Location Services &rarr; Camera &rarr; Never. On Android: Camera settings &rarr; Location tag &rarr; Off. Photos taken without GPS enabled will never have coordinates to worry about. The downside is losing location data for travel photography, so it is a tradeoff worth considering per use case.
         </p>
 
         <p className="text-sm font-semibold text-ink mt-4 mb-1">Use a dedicated workflow for client photos</p>
         <p className="text-sm text-grey leading-relaxed mb-3">
-          If you are a photographer delivering images to clients, EXIF data contains your camera serial number, lens details, and shooting settings. Some clients or agencies specify that delivered files should have metadata stripped- particularly in line with{" "}
+          If you are a photographer delivering images to clients, EXIF data contains your camera serial number, lens details, and shooting settings. Some clients or agencies specify that delivered files should have metadata stripped, particularly in line with{" "}
           <a href="https://iptc.org/standards/photo-metadata/" target="_blank" rel="noopener noreferrer" className="text-ink hover:underline">IPTC photo metadata standards</a>. Build EXIF removal into your export workflow rather than doing it manually per job.
         </p>
 
@@ -381,7 +381,7 @@ export default function RemoveExifProtectPrivacyPage() {
         <p className="text-sm text-grey leading-relaxed mb-3">
           If you are also optimizing images for web use,{" "}
           <Link href="/tools/compress" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">SammaPix Compress</Link>{" "}
-          strips all EXIF metadata automatically as part of the compression process. You get a lighter file with no metadata in a single operation- no separate EXIF removal step needed.
+          strips all EXIF metadata automatically as part of the compression process. You get a lighter file with no metadata in a single operation, no separate EXIF removal step needed.
         </p>
 
         <figure className="my-8">
@@ -432,10 +432,10 @@ export default function RemoveExifProtectPrivacyPage() {
           </h2>
           <div className="space-y-6">
             {[
-              { q: "Does removing EXIF data affect image quality?", a: "No. EXIF metadata is stored in a separate block from the image pixel data. Removing it does not re-encode the image and causes no quality loss. The file will be slightly smaller- the metadata block is typically a few kilobytes- but the visual content is identical." },
-              { q: "Does Instagram remove EXIF data from uploaded photos?", a: "Instagram strips most EXIF metadata including GPS when you upload through their app. However, this is not a guarantee- platform policies change, and many other contexts (email, iMessage, marketplaces) do not strip metadata. The safest approach is always to strip GPS from the source file before sharing." },
+              { q: "Does removing EXIF data affect image quality?", a: "No. EXIF metadata is stored in a separate block from the image pixel data. Removing it does not re-encode the image and causes no quality loss. The file will be slightly smaller, the metadata block is typically a few kilobytes, but the visual content is identical." },
+              { q: "Does Instagram remove EXIF data from uploaded photos?", a: "Instagram strips most EXIF metadata including GPS when you upload through their app. However, this is not a guarantee, platform policies change, and many other contexts (email, iMessage, marketplaces) do not strip metadata. The safest approach is always to strip GPS from the source file before sharing." },
               { q: "Can I remove EXIF from a RAW file?", a: "RAW files (CR2, NEF, ARW, etc.) contain EXIF data but the metadata is interleaved with proprietary camera data in ways that vary by manufacturer. Browser-based tools like EXIF Viewer work best with JPEG and TIFF. For RAW files, ExifTool is the most reliable option for safe metadata removal without corrupting the file." },
-              { q: "What is the difference between GPS metadata and other EXIF data?", a: "GPS metadata (GPSLatitude, GPSLongitude, GPSAltitude, GPSTimeStamp) is the most privacy-sensitive EXIF data because it directly reveals your physical location. Other EXIF data (camera model, shutter speed, ISO) is less sensitive but can still reveal what equipment you own or software you use. You can strip GPS only, or strip all EXIF- the choice depends on your use case." },
+              { q: "What is the difference between GPS metadata and other EXIF data?", a: "GPS metadata (GPSLatitude, GPSLongitude, GPSAltitude, GPSTimeStamp) is the most privacy-sensitive EXIF data because it directly reveals your physical location. Other EXIF data (camera model, shutter speed, ISO) is less sensitive but can still reveal what equipment you own or software you use. You can strip GPS only, or strip all EXIF, the choice depends on your use case." },
               { q: "Does converting a JPEG to PNG or WebP remove EXIF data?", a: "Converting formats strips EXIF data in most cases - PNG and WebP formats do not use the EXIF standard, so converting from JPEG typically removes the metadata block. However, some tools re-embed EXIF data during conversion. If privacy is the goal, explicitly strip metadata rather than relying on format conversion to do it." },
             ].map(({ q, a }) => (
               <div key={q}>

@@ -18,6 +18,7 @@ import {
 import { cn } from "@/lib/utils";
 import { enhancePhoto, type PhotoEnhanceResult } from "@/lib/photo-enhance";
 import { trackEvent } from "@/lib/analytics";
+import { saveAs } from "file-saver";
 import { useSession } from "next-auth/react";
 import { recordBatchRun, shouldShowUpsell } from "@/lib/session-tracking";
 import ProUpsellModal from "@/components/ui/ProUpsellModal";
@@ -285,7 +286,6 @@ export default function PhotoEnhanceClient() {
     if (done.length === 0) return;
 
     const JSZip = (await import("jszip")).default;
-    const { saveAs } = await import("file-saver");
 
     const zip = new JSZip();
     for (const f of done) {

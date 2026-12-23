@@ -52,10 +52,10 @@ export default function FileList({ onAiRename, onDownloadSuccess }: FileListProp
       {/* Header */}
       <div className="flex items-center justify-between">
         <p className="text-sm font-medium text-grey dark:text-[#E5E5E5]">
-          {items.length} {items.length === 1 ? "file" : "file"}
+          {items.length} {items.length === 1 || isIt ? "file" : "files"}
           {hasDoneFiles && (
             <span className="text-grey dark:text-[#525252] font-normal ml-1">
-             - {doneFiles.length} {isIt ? "pronti" : "done"}
+             · {doneFiles.length} {isIt ? "pronti" : "done"}
             </span>
           )}
         </p>

@@ -174,7 +174,7 @@ export default function ImageOptimizationChecklist2026Page() {
         ctaBlock={
           <div className="bg-paper border border-hair rounded-md p-6">
             <h3 className="font-display text-base font-semibold text-ink mb-2">
-              Start optimizing your images now- free, no upload
+              Start optimizing your images now, free, no upload
             </h3>
             <p className="text-sm text-grey mb-4">
               SammaPix Compress reduces file sizes by 50-80% with no visible quality loss.
@@ -223,7 +223,7 @@ export default function ImageOptimizationChecklist2026Page() {
 
         <section id="before-upload">
           <h2 className="font-display text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
-            Section 1: Before upload- preparing your images (8 steps)
+            Section 1: Before upload, preparing your images (8 steps)
           </h2>
 
           <p className="text-sm text-grey leading-relaxed mb-3">
@@ -413,7 +413,7 @@ export default function ImageOptimizationChecklist2026Page() {
             <div>
               <p className="text-sm font-medium text-ink mb-1">Create multiple sizes for responsive srcset</p>
               <p className="text-sm text-grey leading-relaxed">
-                A single image size cannot serve every device optimally. A 1600px hero image is overkill for a 375px mobile screen. Generate multiple sizes- typically 400w, 800w, 1200w, and 1600w- so the browser can select the best match via <code className="text-xs bg-paper px-1.5 py-0.5 rounded">srcset</code>. This can reduce image downloads by 40-60% on mobile devices compared to serving a single large image.
+                A single image size cannot serve every device optimally. A 1600px hero image is overkill for a 375px mobile screen. Generate multiple sizes, typically 400w, 800w, 1200w, and 1600w, so the browser can select the best match via <code className="text-xs bg-paper px-1.5 py-0.5 rounded">srcset</code>. This can reduce image downloads by 40-60% on mobile devices compared to serving a single large image.
               </p>
             </div>
           </div>
@@ -440,7 +440,7 @@ export default function ImageOptimizationChecklist2026Page() {
 
         <section id="html-implementation">
           <h2 className="font-display text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
-            Section 2: HTML implementation- the code that serves your images (5 steps)
+            Section 2: HTML implementation, the code that serves your images (5 steps)
           </h2>
 
           <p className="text-sm text-grey leading-relaxed mb-3">
@@ -580,7 +580,7 @@ export default function ImageOptimizationChecklist2026Page() {
         {/* ── Tool CTA #2 ──────────────────────────────────── */}
 
         <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
-          <p className="text-sm font-medium text-ink mb-2">Full image optimization workflow- all in your browser</p>
+          <p className="text-sm font-medium text-ink mb-2">Full image optimization workflow, all in your browser</p>
           <p className="text-sm text-grey mb-3">
             Resize, convert to WebP, compress, strip EXIF, rename for SEO, and generate alt text. All free, all private, no signup.
           </p>
@@ -725,7 +725,7 @@ export default function ImageOptimizationChecklist2026Page() {
         <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
           <p className="text-sm font-medium text-ink mb-2">Optimize images before every publish</p>
           <p className="text-sm text-grey mb-3">
-            Use SammaPix as your pre-upload workflow. Compress, convert, resize, strip metadata- all in your browser, all free.
+            Use SammaPix as your pre-upload workflow. Compress, convert, resize, strip metadata, all in your browser, all free.
           </p>
           <div className="flex flex-wrap gap-3">
             <Link href="/tools/compress" className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-ink">
@@ -953,7 +953,7 @@ export default function ImageOptimizationChecklist2026Page() {
               <Link href="/blog/ai-image-renaming-seo-guide" className="text-ink hover:underline">AI image renaming for SEO: the complete guide</Link>
             </li>
             <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
-              <Link href="/blog/batch-compress-images-no-signup-free" className="text-ink hover:underline">Batch compress images free- no signup, no upload</Link>
+              <Link href="/blog/batch-compress-images-no-signup-free" className="text-ink hover:underline">Batch compress images free, no signup, no upload</Link>
             </li>
             <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
               <Link href="/blog/best-image-format-for-web-2026" className="text-ink hover:underline">The best image format for web in 2026</Link>

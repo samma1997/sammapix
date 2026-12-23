@@ -581,7 +581,7 @@ export default function ExifLens() {
         <div
           role="button"
           tabIndex={0}
-          aria-label="Drop zone- click or drag photos to upload"
+          aria-label="Drop zone, click or drag photos to upload"
           className={[
             "border-2 border-dashed rounded-lg p-12 text-center cursor-pointer transition-colors",
             isDragOver
@@ -767,7 +767,7 @@ export default function ExifLens() {
                       </div>
                       <span className="text-sm font-medium text-ink">All EXIF data</span>
                     </div>
-                    <p className="text-xs text-grey pl-5.5">Complete clean- removes GPS, camera, date, everything.</p>
+                    <p className="text-xs text-grey pl-5.5">Complete clean, removes GPS, camera, date, everything.</p>
                   </button>
                 </div>
               </div>
@@ -779,7 +779,7 @@ export default function ExifLens() {
                     <AlertCircle className="h-4 w-4 text-ink shrink-0 mt-0.5" strokeWidth={1.5} />
                     <div>
                       <p className="text-xs font-medium text-ink mb-0.5">
-                        HEIC files take 15–30s each- please keep this tab open
+                        HEIC files take 15–30s each, please keep this tab open
                       </p>
                       <p className="text-xs text-ink">
                         {heicCount} HEIC file{heicCount !== 1 ? "s" : ""} detected. They will be converted to JPEG server-side before stripping EXIF. Output files will be saved as .jpg. Keep this tab open during processing.

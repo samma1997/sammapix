@@ -134,7 +134,7 @@ const faqSchema = {
       name: "Does converting HEIC to WebP remove EXIF data?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "It depends on the tool. Some converters strip EXIF metadata during conversion, while others preserve it. HEIC photos from iPhones contain GPS coordinates, camera settings, and timestamps. If privacy is a concern, use a dedicated EXIF remover after converting to WebP- or use a workflow that includes EXIF stripping as a step. SammaPix EXIF Remover removes all metadata including GPS location data.",
+        text: "It depends on the tool. Some converters strip EXIF metadata during conversion, while others preserve it. HEIC photos from iPhones contain GPS coordinates, camera settings, and timestamps. If privacy is a concern, use a dedicated EXIF remover after converting to WebP, or use a workflow that includes EXIF stripping as a step. SammaPix EXIF Remover removes all metadata including GPS location data.",
       },
     },
   ],
@@ -166,10 +166,10 @@ export default function HeicToWebpConverterGuidePage() {
           { id: "faq", title: "FAQ" },
         ]}
         summary={[
-          "Every iPhone since the iPhone 7 (2017) shoots HEIC by default- that is 1.46 billion active iPhones worldwide producing HEIC photos.",
+          "Every iPhone since the iPhone 7 (2017) shoots HEIC by default, that is 1.46 billion active iPhones worldwide producing HEIC photos.",
           "Converting HEIC to JPG introduces generation loss: you are re-encoding lossy data into an older, less efficient lossy format.",
           "HEIC to WebP preserves more quality AND produces files 25-34% smaller than the equivalent JPG conversion.",
-          "WebP has 97%+ browser support in 2026- JPG is only necessary for legacy printing services and very old software.",
+          "WebP has 97%+ browser support in 2026, JPG is only necessary for legacy printing services and very old software.",
           "AVIF offers even better compression than WebP, but WebP has broader support (97% vs 93%) and is the safer choice today.",
         ]}
         heroImage={
@@ -183,7 +183,7 @@ export default function HeicToWebpConverterGuidePage() {
               loading="eager"
             />
             <figcaption className="text-xs text-grey/70 mt-2 text-center">
-              Every iPhone since 2017 shoots in HEIC format- converting to WebP instead of JPG preserves more quality
+              Every iPhone since 2017 shoots in HEIC format, converting to WebP instead of JPG preserves more quality
             </figcaption>
           </figure>
         }
@@ -259,7 +259,7 @@ export default function HeicToWebpConverterGuidePage() {
         </p>
 
         <p className="text-sm text-grey leading-relaxed mb-3">
-          Think of it like photocopying a photocopy. The original is sharp, but each copy of a copy gets progressively blurrier. HEIC to JPG is exactly this: you are making a lossy copy of a lossy original, using an older and less efficient copying method. The result is predictably worse on both dimensions- larger file size and lower quality. Read more about how{" "}
+          Think of it like photocopying a photocopy. The original is sharp, but each copy of a copy gets progressively blurrier. HEIC to JPG is exactly this: you are making a lossy copy of a lossy original, using an older and less efficient copying method. The result is predictably worse on both dimensions, larger file size and lower quality. Read more about how{" "}
           <Link href="/blog/compress-images-without-losing-quality" className="text-ink hover:underline">image compression works without losing quality</Link>{" "}
           to understand why this matters.
         </p>
@@ -294,7 +294,7 @@ export default function HeicToWebpConverterGuidePage() {
         </ul>
 
         <p className="text-sm text-grey leading-relaxed mb-3">
-          The bottom line: HEIC and WebP are both modern formats that speak the same &quot;language&quot; of efficient compression. Converting between them is like translating between two closely related languages- very little is lost. Converting HEIC to JPG is like translating a modern novel into an ancient language with a limited alphabet. Something is inevitably lost.
+          The bottom line: HEIC and WebP are both modern formats that speak the same &quot;language&quot; of efficient compression. Converting between them is like translating between two closely related languages, very little is lost. Converting HEIC to JPG is like translating a modern novel into an ancient language with a limited alphabet. Something is inevitably lost.
         </p>
 
         {/* -- Tool CTA #1 -------------------------------------- */}
@@ -526,7 +526,7 @@ export default function HeicToWebpConverterGuidePage() {
         </ul>
 
         <p className="text-sm text-grey leading-relaxed mb-3">
-          For all web-facing use cases in 2026- website images, social media, blog posts, e-commerce listings- WebP is the correct choice over JPG. If you need JPG for a specific use case, check the{" "}
+          For all web-facing use cases in 2026, website images, social media, blog posts, e-commerce listings, WebP is the correct choice over JPG. If you need JPG for a specific use case, check the{" "}
           <Link href="/blog/iphone-heic-to-jpg-guide" className="text-ink hover:underline">HEIC to JPG conversion guide</Link>{" "}
           for the best approach.
         </p>
@@ -693,7 +693,7 @@ export default function HeicToWebpConverterGuidePage() {
         </ul>
 
         <p className="text-sm text-grey leading-relaxed mb-3">
-          When you convert HEIC to another format, some converters preserve this metadata and some strip it. If you are publishing photos on a website or sharing them publicly, you should always strip EXIF data, especially GPS coordinates. Publishing a photo with GPS data reveals your exact location- your home address, your workplace, or the locations you frequent.
+          When you convert HEIC to another format, some converters preserve this metadata and some strip it. If you are publishing photos on a website or sharing them publicly, you should always strip EXIF data, especially GPS coordinates. Publishing a photo with GPS data reveals your exact location, your home address, your workplace, or the locations you frequent.
         </p>
 
         <p className="text-sm text-grey leading-relaxed mb-3">

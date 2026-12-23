@@ -148,7 +148,7 @@ export default function CompressImagesWithoutLosingQualityPage() {
       <BlogArticleLayout
         title="Compress Images Without Losing Quality: 5 Methods Tested"
         slug="compress-images-without-losing-quality"
-        description="Image compression is one of the highest-leverage performance optimizations available to any website. A page that loads in 1.5 seconds gets significantly more conversions than one that loads in 3.5 seconds- and oversized images are the single most common reason for slow load times. This guide explains exactly how image compression works and how to reduce image size without any visible quality loss."
+        description="Image compression is one of the highest-leverage performance optimizations available to any website. A page that loads in 1.5 seconds gets significantly more conversions than one that loads in 3.5 seconds, and oversized images are the single most common reason for slow load times. This guide explains exactly how image compression works and how to reduce image size without any visible quality loss."
         date="2026-03-07"
         dateFormatted="March 7, 2026"
         tags={["Performance"]}
@@ -188,7 +188,7 @@ export default function CompressImagesWithoutLosingQualityPage() {
         ctaBlock={
           <div className="bg-paper border border-hair rounded-md p-6">
             <h3 className="font-display text-base font-semibold text-ink mb-2">
-              Compress your images now- free, no upload
+              Compress your images now, free, no upload
             </h3>
             <p className="text-sm text-grey mb-4">
               Drop your images into SammaPix Compress and reduce file sizes
@@ -215,8 +215,8 @@ export default function CompressImagesWithoutLosingQualityPage() {
         <p className="text-sm text-grey leading-relaxed mb-3">
           Google uses page loading speed as a direct ranking signal through
           its Core Web Vitals framework. The Largest Contentful Paint (LCP)
-          metric- which measures how quickly the main content of a page
-          loads- is almost always dominated by an image. According to{" "}
+          metric, which measures how quickly the main content of a page
+          loads, is almost always dominated by an image. According to{" "}
           <a
             href="https://web.dev/articles/lcp"
             target="_blank"
@@ -246,7 +246,7 @@ export default function CompressImagesWithoutLosingQualityPage() {
           images. Mobile data plans are expensive in many markets. Large
           images increase bounce rates on slow connections. Cloud storage
           and CDN bandwidth costs scale directly with asset sizes.
-          Compressing your images is free performance improvement- with no
+          Compressing your images is free performance improvement, with no
           downside when done correctly.
         </p>
 
@@ -266,7 +266,7 @@ export default function CompressImagesWithoutLosingQualityPage() {
 
         <p className="text-sm text-grey leading-relaxed mb-3">
           Lossless compression reduces file size by encoding data more
-          efficiently- but preserves every single pixel from the original.
+          efficiently, but preserves every single pixel from the original.
           When you decompress a losslessly compressed image, the result is
           bit-for-bit identical to the source. No information is discarded.
         </p>
@@ -274,14 +274,14 @@ export default function CompressImagesWithoutLosingQualityPage() {
           The tradeoff is that lossless compression has a ceiling. You
           typically achieve 10–30% file size reduction on photographs. For
           images with large uniform color regions (logos, screenshots,
-          diagrams), the reduction can be much higher- sometimes 60% or
+          diagrams), the reduction can be much higher, sometimes 60% or
           more.
         </p>
         <p className="text-sm text-grey leading-relaxed mb-3">
           PNG is the dominant lossless format on the web. It is ideal for
           graphics, logos, and any image where pixel accuracy is required.
-          When you cannot afford to lose a single detail- medical imaging,
-          print production, product photography before editing- lossless is
+          When you cannot afford to lose a single detail, medical imaging,
+          print production, product photography before editing, lossless is
           the correct choice.
         </p>
 
@@ -407,10 +407,10 @@ export default function CompressImagesWithoutLosingQualityPage() {
         </p>
         <ul className="mb-4">
           <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
-            <strong className="text-ink">Best for:</strong> all web images- photographs, graphics, icons, anything
+            <strong className="text-ink">Best for:</strong> all web images, photographs, graphics, icons, anything
           </li>
           <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
-            <strong className="text-ink">Browser support:</strong> 97%+ as of 2026- effectively universal
+            <strong className="text-ink">Browser support:</strong> 97%+ as of 2026, effectively universal
           </li>
           <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
             <strong className="text-ink">Supports:</strong> transparency, animation, both lossy and lossless modes
@@ -462,7 +462,7 @@ export default function CompressImagesWithoutLosingQualityPage() {
 
         <p className="text-sm text-grey leading-relaxed mb-3">
           Most image compression tools use a quality scale from 0 to 100.
-          The number does not represent a percentage of the original- it
+          The number does not represent a percentage of the original, it
           controls how aggressively the compression algorithm discards
           data. The relationship between quality value and perceptual
           output is nonlinear.
@@ -474,7 +474,7 @@ export default function CompressImagesWithoutLosingQualityPage() {
 
         <ul className="mb-4">
           <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
-            <strong className="text-ink">Quality 90–100:</strong> Maximum quality, near-lossless. For archival or print use. Unnecessary for web display- file sizes are disproportionately large.
+            <strong className="text-ink">Quality 90–100:</strong> Maximum quality, near-lossless. For archival or print use. Unnecessary for web display, file sizes are disproportionately large.
           </li>
           <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
             <strong className="text-ink">Quality 80–85:</strong> Excellent quality, imperceptible artifacts for most photos. The recommended range for high-quality web images such as hero images and product photography.
@@ -589,7 +589,7 @@ export default function CompressImagesWithoutLosingQualityPage() {
 
         <p className="text-sm text-grey leading-relaxed mb-3">
           Open the compressed file at 100% zoom and compare it to the
-          original. Look specifically at fine details- hair, fabric
+          original. Look specifically at fine details, hair, fabric
           texture, text, sky gradients. If you see obvious blocking or
           color banding, increase quality by 5 points. For most photos at
           quality 80, the compressed version is indistinguishable from the
@@ -650,7 +650,7 @@ export default function CompressImagesWithoutLosingQualityPage() {
         <p className="text-sm text-grey leading-relaxed mb-3">
           The difference between quality 100 and quality 82 is invisible
           on screen. The file size difference can be 3x or more. Quality
-          100 is not &ldquo;better&rdquo; for web display- it is just larger.
+          100 is not &ldquo;better&rdquo; for web display, it is just larger.
           Save quality 95–100 for archival originals only.
         </p>
 
@@ -685,7 +685,7 @@ export default function CompressImagesWithoutLosingQualityPage() {
                 <td className="px-4 py-2.5 text-ink font-medium">WebP</td>
                 <td className="px-4 py-2.5 text-grey">Both</td>
                 <td className="px-4 py-2.5 text-grey">Yes</td>
-                <td className="px-4 py-2.5 text-grey">Everything- modern default</td>
+                <td className="px-4 py-2.5 text-grey">Everything, modern default</td>
               </tr>
               <tr>
                 <td className="px-4 py-2.5 text-ink font-medium">AVIF</td>

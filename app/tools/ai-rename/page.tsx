@@ -67,7 +67,7 @@ const features = [
     icon: <Search className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "SEO-optimized filenames",
     description:
-      "AI generates filenames that match how people search- descriptive, lowercase, with hyphens. Exactly what Google recommends for image SEO.",
+      "AI generates filenames that match how people search, descriptive, lowercase, with hyphens. Exactly what Google recommends for image SEO.",
     highlight: false,
   },
   {
@@ -103,7 +103,7 @@ export default function AiRenamePage() {
         steps={[
           {
             title: "Drop your images",
-            desc: "Upload any JPG, PNG or WebP photos. A thumbnail is sent to AI for analysis- your original files stay on your device.",
+            desc: "Upload any JPG, PNG or WebP photos. A thumbnail is sent to AI for analysis, your original files stay on your device.",
           },
           {
             title: "AI analyzes content",
@@ -157,7 +157,7 @@ export default function AiRenamePage() {
             What is AI Image Rename?
           </h2>
           <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-6">
-            AI Image Rename is a free tool that uses Google Gemini AI to automatically generate SEO-friendly filenames for your photos. Upload an image, and Gemini analyzes it visually and produces a descriptive, lowercase, hyphenated filename- the exact format Google recommends for image SEO. Free accounts get 10 AI credits per day. Each rename takes under 3 seconds.
+            AI Image Rename is a free tool that uses Google Gemini AI to automatically generate SEO-friendly filenames for your photos. Upload an image, and Gemini analyzes it visually and produces a descriptive, lowercase, hyphenated filename, the exact format Google recommends for image SEO. Free accounts get 10 AI credits per day. Each rename takes under 3 seconds.
           </p>
           <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Why image filenames matter for SEO
@@ -177,7 +177,7 @@ export default function AiRenamePage() {
           <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-4">
             Manually renaming hundreds of product photos or blog images is
             tedious and time-consuming. SammaPix AI Rename automates this
-            entirely- upload your images, click rename, and download files with
+            entirely, upload your images, click rename, and download files with
             descriptive SEO-optimized filenames.
           </p>
           <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
@@ -270,7 +270,7 @@ export default function AiRenamePage() {
                 name: "How does the AI generate filenames?",
                 acceptedAnswer: {
                   "@type": "Answer",
-                  text: "SammaPix sends a thumbnail of your image to Google Gemini Flash, which analyzes it visually and generates a descriptive, lowercase, hyphenated filename. The AI produces names that match how people search- exactly what Google recommends for image SEO.",
+                  text: "SammaPix sends a thumbnail of your image to Google Gemini Flash, which analyzes it visually and generates a descriptive, lowercase, hyphenated filename. The AI produces names that match how people search, exactly what Google recommends for image SEO.",
                 },
               },
               {
@@ -286,7 +286,7 @@ export default function AiRenamePage() {
                 name: "Is my image data safe with Google Gemini?",
                 acceptedAnswer: {
                   "@type": "Answer",
-                  text: "SammaPix sends only a thumbnail to Gemini for analysis- never your full-resolution image. The thumbnail is processed by Gemini to generate a filename description, then discarded. Your original images always stay on your device.",
+                  text: "SammaPix sends only a thumbnail to Gemini for analysis, never your full-resolution image. The thumbnail is processed by Gemini to generate a filename description, then discarded. Your original images always stay on your device.",
                 },
               },
             ],

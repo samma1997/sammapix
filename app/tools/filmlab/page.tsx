@@ -58,7 +58,7 @@ export const metadata: Metadata = {
 const features = [
   {
     icon: <Shield className="h-5 w-5 text-ink" strokeWidth={1.5} />,
-    title: "100% browser-based- nothing uploaded",
+    title: "100% browser-based, nothing uploaded",
     description:
       "All image processing runs on your device using the Canvas API. Your photos never leave your browser.",
   },
@@ -156,7 +156,7 @@ export default function FilmLabPage() {
             FilmLab is a free browser-based photo editing tool that applies analog film looks to your photos. It includes 14 presets: 6 classic film stocks (Kodak Gold, Fuji Pro 400H, Ilford HP5, Cinematic Teal, Faded 70s, Cross Process) and 8 exclusive Samma signature presets. Each preset adjusts grain, vignette, fade, temperature, contrast, saturation, and split toning.
           </p>
           <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-6">
-            FilmLab processes images fully in the browser using the Canvas API- your photos never leave your device. Live preview updates within 100ms as you adjust sliders. Apply the same look to a full batch and download all results as a ZIP.
+            FilmLab processes images fully in the browser using the Canvas API, your photos never leave your device. Live preview updates within 100ms as you adjust sliders. Apply the same look to a full batch and download all results as a ZIP.
           </p>
           <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             How FilmLab analog effects work
@@ -164,7 +164,7 @@ export default function FilmLabPage() {
           <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-4">
             FilmLab applies a multi-step processing pipeline directly in your browser using the Canvas API.
             Each photo goes through temperature shift, contrast adjustment, saturation control, fade (black lift),
-            random grain noise, radial vignette darkening and optional split toning for highlights and shadows- all in that order.
+            random grain noise, radial vignette darkening and optional split toning for highlights and shadows, all in that order.
           </p>
           <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-4">
             The live preview updates as you move sliders, with a 100ms debounce to keep the UI responsive.
@@ -208,15 +208,15 @@ export default function FilmLabPage() {
             </li>
             <li className="flex items-start gap-2">
               <span className="text-ink mt-0.5"> - </span>
-              Vignette works best on portraits- keep it under 40 for landscapes
+              Vignette works best on portraits, keep it under 40 for landscapes
             </li>
             <li className="flex items-start gap-2">
               <span className="text-ink mt-0.5"> - </span>
-              Fade lifts the blacks like old print film- pair it with a slight contrast boost
+              Fade lifts the blacks like old print film, pair it with a slight contrast boost
             </li>
             <li className="flex items-start gap-2">
               <span className="text-ink mt-0.5"> - </span>
-              Split toning adds the most cinematic feel- try orange highlights + teal shadows
+              Split toning adds the most cinematic feel, try orange highlights + teal shadows
             </li>
           </ul>
         </div>

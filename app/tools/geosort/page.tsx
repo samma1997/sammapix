@@ -61,7 +61,7 @@ const features = [
   },
   {
     icon: <Zap className="h-5 w-5 text-ink" strokeWidth={1.5} />,
-    title: "Smart- only 2-3 API calls for a full trip",
+    title: "Smart, only 2-3 API calls for a full trip",
     description:
       "200 photos from Japan? GeoSort detects they're all in the same area and makes just 2–3 location lookups instead of 200. Done in seconds.",
   },
@@ -69,13 +69,13 @@ const features = [
     icon: <FolderOpen className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "Auto-organizes by country",
     description:
-      "Photos are grouped into folders like Japan/, Thailand/, Italy/. Mixed trips sorted in seconds- no manual work.",
+      "Photos are grouped into folders like Japan/, Thailand/, Italy/. Mixed trips sorted in seconds, no manual work.",
   },
   {
     icon: <FileText className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "ZIP or sorting guide for large batches",
     description:
-      "Small batch? Download a ZIP. Big shoot (200+ RAW files at 7 MB each)? Download a lightweight CSV guide with filename → folder- no need to re-download 1.4 GB.",
+      "Small batch? Download a ZIP. Big shoot (200+ RAW files at 7 MB each)? Download a lightweight CSV guide with filename → folder, no need to re-download 1.4 GB.",
   },
   {
     icon: <Shield className="h-5 w-5 text-ink" strokeWidth={1.5} />,
@@ -87,12 +87,12 @@ const features = [
     icon: <Smartphone className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "Works with iPhone & Android",
     description:
-      "Supports JPG and HEIC (iPhone format). Photos from any camera with GPS are supported- travel, street, landscape.",
+      "Supports JPG and HEIC (iPhone format). Photos from any camera with GPS are supported, travel, street, landscape.",
   },
 ];
 
 const steps = [
-  { n: "1", title: "Drop your photos", desc: "Select or drag JPG / HEIC files from any trip- mix multiple destinations freely." },
+  { n: "1", title: "Drop your photos", desc: "Select or drag JPG / HEIC files from any trip, mix multiple destinations freely." },
   { n: "2", title: "Sort by Location reads GPS", desc: "Each photo's GPS coordinates are extracted from EXIF data directly in the browser." },
   { n: "3", title: "Grouped by country", desc: "Coordinates are reverse-geocoded to a country name. Photos without GPS go to _unsorted/." },
   { n: "4", title: "Download ZIP", desc: "One click downloads a ZIP with subfolders ready to use: Japan/, Thailand/, Italy/ …" },
@@ -196,7 +196,7 @@ export default function GeoSortPage() {
           <div className="space-y-5">
             {[
               {
-                q: "My photos ended up in _unsorted- why?",
+                q: "My photos ended up in _unsorted, why?",
                 a: "Photos go to _unsorted when they have no GPS data in the EXIF. This happens when location was disabled on the camera/phone, or if the EXIF was stripped by a social media platform before you downloaded the photo.",
               },
               {
@@ -208,8 +208,8 @@ export default function GeoSortPage() {
                 a: "No. Everything runs inside your browser. The GPS coordinates are sent to OpenStreetMap only to get the country name (no photo data), and the ZIP is created locally on your device.",
               },
               {
-                q: "I have 200 RAW files at 7 MB each- will it crash?",
-                a: "No. GeoSort reads only the EXIF header of each file (a few KB), not the full image. For geocoding, it detects photos taken in the same area and makes just 2–3 API calls instead of 200- so it finishes in seconds. For the download: if your total batch exceeds 150 MB, GeoSort automatically offers a sorting guide (.csv) instead of a ZIP. Open the CSV, see which file goes in which folder, and move them manually- no need to re-download gigabytes you already have.",
+                q: "I have 200 RAW files at 7 MB each, will it crash?",
+                a: "No. GeoSort reads only the EXIF header of each file (a few KB), not the full image. For geocoding, it detects photos taken in the same area and makes just 2–3 API calls instead of 200, so it finishes in seconds. For the download: if your total batch exceeds 150 MB, GeoSort automatically offers a sorting guide (.csv) instead of a ZIP. Open the CSV, see which file goes in which folder, and move them manually, no need to re-download gigabytes you already have.",
               },
             ].map((faq) => (
               <div key={faq.q} className="pb-5 border-b border-hair last:border-0">

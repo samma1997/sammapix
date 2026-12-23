@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "How to Crop Photos to Perfect Ratios for Print and Social Media",
     description:
-      "Every crop photo ratio explained: 1:1, 4:3, 3:2, 16:9, 9:16, and 5:4- with use cases for Instagram, print, widescreen, and Stories. Includes DPI and composition guidance.",
+      "Every crop photo ratio explained: 1:1, 4:3, 3:2, 16:9, 9:16, and 5:4, with use cases for Instagram, print, widescreen, and Stories. Includes DPI and composition guidance.",
     url: `${APP_URL}/blog/crop-photos-perfect-ratios`,
     type: "article",
     publishedTime: "2026-02-20",
@@ -111,7 +111,7 @@ export default function CropPhotoPerfectRatiosPage() {
       <BlogArticleLayout
         title="How to Crop Photos to Perfect Ratios for Print and Social Media"
         slug="crop-photos-perfect-ratios"
-        description="Cropping a photo sounds simple- until your Instagram post gets cut off, your 4x6 print has white bars on both sides, or your YouTube thumbnail is pillarboxed. Every platform and every print size expects a specific crop photo ratio, and getting it wrong costs you resolution, composition, and credibility. This guide covers every ratio you will encounter, when to use each one, and how to apply them without guesswork."
+        description="Cropping a photo sounds simple, until your Instagram post gets cut off, your 4x6 print has white bars on both sides, or your YouTube thumbnail is pillarboxed. Every platform and every print size expects a specific crop photo ratio, and getting it wrong costs you resolution, composition, and credibility. This guide covers every ratio you will encounter, when to use each one, and how to apply them without guesswork."
         date="2026-02-20"
         dateFormatted="February 20, 2026"
         tags={["Tools"]}
@@ -151,10 +151,10 @@ export default function CropPhotoPerfectRatiosPage() {
         ctaBlock={
           <div className="bg-paper border border-hair rounded-md p-6">
             <h3 className="font-display text-base font-semibold text-ink mb-2">
-              Crop, resize, and compress- all free, all in your browser
+              Crop, resize, and compress, all free, all in your browser
             </h3>
             <p className="text-sm text-grey mb-4">
-              Use SammaPix Crop & Ratio to batch-crop to any ratio, ResizePack to hit exact pixel targets, and Compress to reduce file size without visible quality loss- all free, all in your browser.
+              Use SammaPix Crop & Ratio to batch-crop to any ratio, ResizePack to hit exact pixel targets, and Compress to reduce file size without visible quality loss, all free, all in your browser.
             </p>
             <div className="flex flex-wrap gap-3">
               <Link
@@ -198,7 +198,7 @@ export default function CropPhotoPerfectRatiosPage() {
             aspect ratio
           </a>{" "}
           is the proportional relationship between an image&apos;s width
-          and height, expressed as two numbers separated by a colon- for
+          and height, expressed as two numbers separated by a colon, for
           example 16:9 or 4:3. It describes shape, not size. A 1920x1080
           pixel screen and a 3840x2160 pixel screen share the same 16:9
           aspect ratio even though their resolutions differ by a factor of
@@ -208,7 +208,7 @@ export default function CropPhotoPerfectRatiosPage() {
           When you crop a photo, you are trimming it to match a specific
           ratio. If the target ratio does not match your original image,
           you will lose part of the frame. The goal is to crop
-          intentionally- preserving your subject while satisfying the
+          intentionally, preserving your subject while satisfying the
           dimension requirements of your destination platform or print
           size.
         </p>
@@ -249,7 +249,7 @@ export default function CropPhotoPerfectRatiosPage() {
           Square crops work best for portraits (face fills the frame
           symmetrically), product shots on white backgrounds, and detail
           shots where the subject is centered. They struggle with
-          landscapes and wide architectural shots- avoid forcing a
+          landscapes and wide architectural shots, avoid forcing a
           horizontal scene into a square unless you have a strong central
           subject to anchor it.
         </p>
@@ -281,8 +281,8 @@ export default function CropPhotoPerfectRatiosPage() {
         <p className="text-sm text-grey leading-relaxed mb-4">
           The 3:2 ratio comes from 35mm film photography and is baked into
           virtually every full-frame and crop-sensor DSLR and mirrorless
-          camera. A standard 4x6 inch print- the most common consumer
-          print size globally- is exactly 3:2. So is a 6x4 inch, 12x8
+          camera. A standard 4x6 inch print, the most common consumer
+          print size globally, is exactly 3:2. So is a 6x4 inch, 12x8
           inch, or any other doubling of those dimensions.
         </p>
         <p className="text-sm text-grey leading-relaxed mb-4">
@@ -304,7 +304,7 @@ export default function CropPhotoPerfectRatiosPage() {
           images, and LinkedIn article cover photos.
         </p>
         <p className="text-sm text-grey leading-relaxed mb-4">
-          Cropping a portrait or square photo to 16:9 is aggressive- you
+          Cropping a portrait or square photo to 16:9 is aggressive, you
           lose a significant portion of the vertical dimension. Plan for
           this when shooting: if you know an image is destined for a
           widescreen crop, compose loosely and avoid placing critical
@@ -327,7 +327,7 @@ export default function CropPhotoPerfectRatiosPage() {
           the width. The result only works if the primary subject is
           vertically centered in the original frame. A better approach is
           to shoot vertical from the start when you know the destination is
-          Stories- or use a tool that lets you place the crop manually
+          Stories, or use a tool that lets you place the crop manually
           rather than automatically centering it.
         </p>
 
@@ -336,7 +336,7 @@ export default function CropPhotoPerfectRatiosPage() {
         </h3>
 
         <p className="text-sm text-grey leading-relaxed mb-4">
-          The 5:4 ratio corresponds to the 8x10 inch print- one of the
+          The 5:4 ratio corresponds to the 8x10 inch print, one of the
           most popular portrait print sizes in photography studios. It is
           slightly more square than 4:3, which makes it flattering for
           portrait work and less claustrophobic than a strict square.
@@ -529,7 +529,7 @@ export default function CropPhotoPerfectRatiosPage() {
 
         <p className="text-sm text-grey leading-relaxed mb-4">
           A 12-megapixel smartphone camera produces images around
-          4000×3000 pixels- enough for a sharp 13×10 inch print at
+          4000×3000 pixels, enough for a sharp 13×10 inch print at
           300 DPI. Modern cameras at 24–50 megapixels produce images
           that can be printed at 20×13 inches or larger without
           interpolation. The limitation is always the crop: the more you
@@ -556,7 +556,7 @@ export default function CropPhotoPerfectRatiosPage() {
         <p className="text-sm text-grey leading-relaxed mb-4">
           The most technically correct crop can still produce a weak image
           if the composition is off. Cropping is not just a mechanical
-          operation- it is a creative one. The crop is your second chance
+          operation, it is a creative one. The crop is your second chance
           to nail the composition you intended when you pressed the
           shutter.
         </p>
@@ -577,7 +577,7 @@ export default function CropPhotoPerfectRatiosPage() {
           toward a 1:1 square from a wider shot, shift the crop box so
           the main subject lands on an intersection point. The result will
           feel intentional rather than mechanical. Most photo editing apps
-          display a thirds grid overlay when you are in crop mode- use it
+          display a thirds grid overlay when you are in crop mode, use it
           every time.
         </p>
 
@@ -601,7 +601,7 @@ export default function CropPhotoPerfectRatiosPage() {
         <p className="text-sm text-grey leading-relaxed mb-4">
           A tilted horizon is one of the most jarring problems in
           photography. Always check your horizon line before finalizing a
-          crop. Most tools let you rotate and crop simultaneously- use
+          crop. Most tools let you rotate and crop simultaneously, use
           the rotate function first, then finalize the ratio. Straightening
           after the fact costs you pixels around the edges, so account
           for this in your composition.
@@ -613,8 +613,8 @@ export default function CropPhotoPerfectRatiosPage() {
 
         <p className="text-sm text-grey leading-relaxed mb-4">
           Cropping one photo manually is straightforward. Cropping fifty
-          photos to the same ratio- all with correct compositions, without
-          the platform auto-cropping them incorrectly- is tedious and
+          photos to the same ratio, all with correct compositions, without
+          the platform auto-cropping them incorrectly, is tedious and
           error-prone if done one by one.
         </p>
         <p className="text-sm text-grey leading-relaxed mb-4">
@@ -682,7 +682,7 @@ export default function CropPhotoPerfectRatiosPage() {
           >
             SammaPix Compress
           </Link>{" "}
-          to reduce file sizes for web delivery- maintaining your exact
+          to reduce file sizes for web delivery, maintaining your exact
           crop dimensions at a fraction of the original file weight.
         </p>
 
@@ -699,7 +699,7 @@ export default function CropPhotoPerfectRatiosPage() {
           landscape (1.91:1, which is close to 16:9 but cropped to
           Instagram&apos;s container), and portrait (4:5). The 4:5 portrait
           ratio takes up the most vertical space in the feed and therefore
-          gets more visual attention- use it for single-subject photos
+          gets more visual attention, use it for single-subject photos
           where vertical framing works. Square 1:1 is the safest for
           carousel posts because all images display consistently.
         </p>
@@ -712,7 +712,7 @@ export default function CropPhotoPerfectRatiosPage() {
           YouTube thumbnails must be 16:9. The minimum dimensions are
           1280×720 pixels, but 1920×1080 is recommended for retina
           displays. Thumbnails that do not match 16:9 will have black bars
-          added automatically- always crop to the correct ratio before
+          added automatically, always crop to the correct ratio before
           uploading.
         </p>
 
@@ -724,7 +724,7 @@ export default function CropPhotoPerfectRatiosPage() {
           Pinterest favors vertical content. The optimal ratio for standard
           pins is 2:3 (1000×1500 pixels), and for Idea Pins (the
           full-screen format), 9:16. Images that are too wide get cropped
-          to a square in the feed, which can ruin compositions- always
+          to a square in the feed, which can ruin compositions, always
           crop vertically before uploading to Pinterest.
         </p>
 
@@ -735,7 +735,7 @@ export default function CropPhotoPerfectRatiosPage() {
         <p className="text-sm text-grey leading-relaxed mb-4">
           Most consumer photo labs in 2026 use automated cropping when the
           image ratio does not match the selected print size. The software
-          crops from the center by default- which means it will cut off
+          crops from the center by default, which means it will cut off
           people&apos;s heads, miss the key subject in a landscape, or
           produce awkward compositions consistently. Always pre-crop to
           the target print ratio before uploading to any online lab.
@@ -753,7 +753,7 @@ export default function CropPhotoPerfectRatiosPage() {
         <p className="text-sm text-grey leading-relaxed mb-4">
           For feed posts: 4:5 (portrait) for maximum visual impact, or
           1:1 (square) for consistent carousel appearances. For Stories
-          and Reels: 9:16. Avoid 16:9 landscape in the feed- it renders
+          and Reels: 9:16. Avoid 16:9 landscape in the feed, it renders
           small relative to portrait and square posts.
         </p>
 
@@ -761,7 +761,7 @@ export default function CropPhotoPerfectRatiosPage() {
           What ratio is a standard 4x6 photo print?
         </h3>
         <p className="text-sm text-grey leading-relaxed mb-4">
-          A 4x6 inch print is exactly 3:2- the native ratio of virtually
+          A 4x6 inch print is exactly 3:2, the native ratio of virtually
           all DSLR and mirrorless cameras. If you shoot with one of these
           cameras and print 4x6, you can print the full frame with no
           cropping. Smartphone photos (typically 4:3) will require a small
@@ -776,7 +776,7 @@ export default function CropPhotoPerfectRatiosPage() {
           At 240 DPI (acceptable for photos viewed at arm&apos;s length),
           the minimum is 1920×2400 pixels. Any modern smartphone with
           12 megapixels or more produces images with sufficient resolution
-          for this size- provided you have not cropped heavily.
+          for this size, provided you have not cropped heavily.
         </p>
 
         <h3 className="font-display text-base font-semibold text-ink mt-8 mb-3">
@@ -785,7 +785,7 @@ export default function CropPhotoPerfectRatiosPage() {
         <p className="text-sm text-grey leading-relaxed mb-4">
           Technically yes, but the result is rarely good. Cropping a
           landscape photo to a 9:16 vertical removes roughly 75% of the
-          horizontal width- most subjects will be cut off. A better
+          horizontal width, most subjects will be cut off. A better
           approach: place the photo as a background element in a 9:16
           canvas with blurred edges, or use an app that lets you position
           a small landscape image within a 9:16 frame with a colored or

@@ -177,7 +177,7 @@ export default function VsFilterPixelPage() {
               WebP export: FilterPixel has limited format support
             </h3>
             <p className="m-0 text-[15px] leading-[1.65] text-grey md:text-base">
-              FilterPixel focuses on optimizing existing formats, primarily JPG and PNG- but does not offer format conversion to WebP. WebP is now supported in all major browsers and delivers 25–34% smaller file sizes than JPEG at equivalent visual quality. For anyone building websites with Core Web Vitals in mind, WebP is the default output format of choice. SammaPix converts any image to WebP in one click, in the browser, for free, no additional tools needed.
+              FilterPixel focuses on optimizing existing formats, primarily JPG and PNG, but does not offer format conversion to WebP. WebP is now supported in all major browsers and delivers 25–34% smaller file sizes than JPEG at equivalent visual quality. For anyone building websites with Core Web Vitals in mind, WebP is the default output format of choice. SammaPix converts any image to WebP in one click, in the browser, for free, no additional tools needed.
             </p>
           </div>
           <div>

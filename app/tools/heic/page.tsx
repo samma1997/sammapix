@@ -153,7 +153,7 @@ export default function HeicPage() {
             HEIC (High Efficiency Image Container) is Apple&apos;s default photo format since iOS 11.
             It uses the HEIF (High Efficiency Image Format) standard developed by the Moving Picture
             Experts Group (MPEG). HEIC files are roughly half the size of equivalent JPEG files at
-            the same visual quality, which is why Apple switched to it- iPhone storage is limited
+            the same visual quality, which is why Apple switched to it, iPhone storage is limited
             and HEIC saves significant space.
           </p>
 
@@ -188,7 +188,7 @@ export default function HeicPage() {
           </h3>
           <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-6">
             WebP is Google&apos;s modern image format supported by all major browsers since 2020. It
-            produces files 25–34% smaller than JPEG at equivalent quality- making it ideal for
+            produces files 25–34% smaller than JPEG at equivalent quality, making it ideal for
             websites, e-commerce product images, and any web publishing workflow. If you&apos;re
             optimizing iPhone photos for the web, converting HEIC directly to WebP skips an
             intermediate JPG step and preserves more quality.
@@ -207,7 +207,7 @@ export default function HeicPage() {
           </p>
           <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-4">
             Your HEIC file is sent over an encrypted HTTPS connection, converted in memory, and the
-            JPG or WebP result is returned immediately. No files are stored on our servers- the
+            JPG or WebP result is returned immediately. No files are stored on our servers, the
             conversion is ephemeral. We validate the actual file magic bytes (not just the
             extension) to ensure only genuine HEIC/HEIF files are processed.
           </p>
@@ -218,7 +218,7 @@ export default function HeicPage() {
           <p className="text-[15px] md:text-base text-grey leading-[1.65]">
             The quality slider controls the compression level of the output file. At 85% (the
             default), the result is visually indistinguishable from the original at a significantly
-            smaller file size. At 60%, you get the smallest possible file- useful for thumbnails or
+            smaller file size. At 60%, you get the smallest possible file, useful for thumbnails or
             email attachments. At 100%, virtually no lossy compression is applied.
           </p>
         </div>

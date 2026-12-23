@@ -4,6 +4,7 @@ import React, { useState, useCallback, useRef, useEffect } from "react";
 import { RotateCcw, Download, AlertCircle, Loader2, X, Play } from "lucide-react";
 import Link from "next/link";
 import { useSession } from "next-auth/react";
+import { capBitrate } from "@/lib/video-bitrate";
 import ProUpsellModal from "@/components/ui/ProUpsellModal";
 
 const ACCENT = "#0A0A0A"; // indigo — matches the AI category
@@ -287,7 +288,7 @@ export default function AiLabelVideoClient() {
         output,
         video: {
           codec: "avc",
-          bitrate: bitrateFor(W, H),
+          bitrate: capBitrate(bitrateFor(W, H), { bytes: file.size, durationSec: meta.durationSec }, 1.3),
           forceTranscode: true,
           process: (sample: import("mediabunny").VideoSample) => {
             sample.draw(ctx, 0, 0, W, H);

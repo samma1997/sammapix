@@ -905,7 +905,7 @@ export default function ResizePack({
         <div
           role="button"
           tabIndex={0}
-          aria-label="Drop zone- click or drag images to resize"
+          aria-label="Drop zone, click or drag images to resize"
           className={[
             "border-2 border-dashed rounded-lg p-12 text-center cursor-pointer transition-colors",
             isDragOver
@@ -1144,17 +1144,17 @@ export default function ResizePack({
                       {
                         value: "cover",
                         label: "Cover",
-                        desc: "Crop to fill- no distortion",
+                        desc: "Crop to fill, no distortion",
                       },
                       {
                         value: "contain",
                         label: "Contain",
-                        desc: "Fit inside- white bars",
+                        desc: "Fit inside, white bars",
                       },
                       {
                         value: "stretch",
                         label: "Stretch",
-                        desc: "Exact dimensions- may distort",
+                        desc: "Exact dimensions, may distort",
                       },
                     ] as { value: FitMode; label: string; desc: string }[]
                   ).map((opt) => (
@@ -1175,11 +1175,11 @@ export default function ResizePack({
                 </div>
                 <p className="text-[11px] text-grey mt-2">
                   {fitMode === "cover" &&
-                    "Crops from center to fill exactly- no distortion, some edges may be cut."}
+                    "Crops from center to fill exactly, no distortion, some edges may be cut."}
                   {fitMode === "contain" &&
-                    "Fits the entire image inside- adds white padding if ratio differs."}
+                    "Fits the entire image inside, adds white padding if ratio differs."}
                   {fitMode === "stretch" &&
-                    "Forces exact dimensions- image may look distorted."}
+                    "Forces exact dimensions, image may look distorted."}
                 </p>
               </div>
             )}

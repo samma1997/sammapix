@@ -572,7 +572,7 @@ export default function StampIt() {
           <div className="text-center">
             <p className="text-sm font-medium text-ink">Drop images here</p>
             <p className="text-xs text-grey mt-1">
-              JPG, PNG, WebP- up to {maxFiles} images
+              JPG, PNG, WebP, up to {maxFiles} images
               {!isPro && (
                 <span className="ml-1.5 inline-flex items-center gap-1 text-[10px] font-medium bg-paper border border-hair text-grey px-1.5 py-0.5 rounded">
                   Free: {maxFiles} &bull; <Link href="/dashboard/upgrade" className="text-ink hover:underline" onClick={(e) => e.stopPropagation()}>Pro: {MAX_FILES_PRO}</Link>
@@ -833,7 +833,7 @@ export default function StampIt() {
                     Position
                   </p>
                   {tiled && (
-                    <span className="text-[10px] text-grey italic">Filigrana mode- position ignored</span>
+                    <span className="text-[10px] text-grey italic">Filigrana mode, position ignored</span>
                   )}
                 </div>
                 <div className="grid grid-cols-3 gap-1.5 w-32">
@@ -876,7 +876,7 @@ export default function StampIt() {
                       Filigrana mode
                     </span>
                     <p className="text-xs text-grey mt-0.5">
-                      Staggered diagonal grid across the entire image- impossible to crop out. Like Shutterstock.
+                      Staggered diagonal grid across the entire image, impossible to crop out. Like Shutterstock.
                     </p>
                   </div>
                 </label>

@@ -49,7 +49,7 @@ export const metadata: Metadata = {
     template: `%s | ${APP_NAME}`,
   },
   description:
-    "Compress JPG, PNG, WebP images for free. Convert to WebP. AI-powered SEO filename generator. 100% client-side- images never leave your browser.",
+    "Compress JPG, PNG, WebP images for free. Convert to WebP. AI-powered SEO filename generator. Most tools run right in your browser.",
   keywords: [
     "image compressor",
     "webp converter",
@@ -226,7 +226,7 @@ export default async function RootLayout({
                   "description":
                     htmlLang === "it"
                       ? "L'ottimizzatore di immagini gratis più veloce. Comprimi, converti in WebP e rinomina le foto con AI, senza registrazione."
-                      : "The fastest free image optimizer. Compress, convert to WebP, and AI-rename your images- no signup needed.",
+                      : "The fastest free image optimizer. Compress, convert to WebP, and AI-rename your images, no signup needed.",
                   "potentialAction": {
                     "@type": "SearchAction",
                     "target": "https://sammapix.com/tools?q={search_term_string}",

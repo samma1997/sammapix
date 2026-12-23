@@ -476,12 +476,12 @@ function FilmSlider({ label, value, min, max, onChange }: SliderProps) {
               {value >= 0 ? (
                 <div
                   className="absolute h-1 bg-ink rounded-full"
-                  style={{ left: "50%", width: `${pct / 2}%` }}
+                  style={{ left: "50%", width: `${pct - 50}%` }}
                 />
               ) : (
                 <div
                   className="absolute h-1 bg-ink rounded-full"
-                  style={{ right: "50%", width: `${(100 - pct) / 2}%` }}
+                  style={{ right: "50%", width: `${50 - pct}%` }}
                 />
               )}
             </>
@@ -632,7 +632,7 @@ function DropZone({ onFiles }: DropZoneProps) {
         <p className="text-sm text-grey">
           Drop photos here or <span className="text-ink font-medium">click to browse</span>
         </p>
-        <p className="text-xs text-grey mt-1">JPG, PNG, WebP, HEIC- multiple files supported</p>
+        <p className="text-xs text-grey mt-1">JPG, PNG, WebP, HEIC, multiple files supported</p>
       </div>
     </div>
   );

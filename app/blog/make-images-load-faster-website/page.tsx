@@ -8,7 +8,7 @@ import AffiliateBanner from "@/components/ads/AffiliateBanner";
 export const metadata: Metadata = {
   title: "Make Images Load Faster: 7 Proven Methods (2026)",
   description:
-    "Speed up your website with 7 image optimization techniques. Compress, convert to WebP, lazy load, use CDN, and more- improve Core Web Vitals and LCP scores.",
+    "Speed up your website with 7 image optimization techniques. Compress, convert to WebP, lazy load, use CDN, and more, improve Core Web Vitals and LCP scores.",
   alternates: {
     canonical: `${APP_URL}/blog/make-images-load-faster-website`,
   },
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Make Images Load Faster: 7 Proven Methods (2026)",
     description:
-      "Speed up your website with 7 image optimization techniques. Compress, convert to WebP, lazy load, use CDN, and more- improve Core Web Vitals and LCP scores.",
+      "Speed up your website with 7 image optimization techniques. Compress, convert to WebP, lazy load, use CDN, and more, improve Core Web Vitals and LCP scores.",
     url: `${APP_URL}/blog/make-images-load-faster-website`,
     type: "article",
     publishedTime: "2026-01-18",
@@ -45,7 +45,7 @@ const articleSchema = {
   "@type": "Article",
   headline: "Make Images Load Faster: 7 Proven Methods (2026)",
   description:
-    "Speed up your website with 7 image optimization techniques. Compress, convert to WebP, lazy load, use CDN, and more- improve Core Web Vitals and LCP scores.",
+    "Speed up your website with 7 image optimization techniques. Compress, convert to WebP, lazy load, use CDN, and more, improve Core Web Vitals and LCP scores.",
   url: `${APP_URL}/blog/make-images-load-faster-website`,
   datePublished: "2026-01-18",
   dateModified: "2026-01-18",
@@ -160,7 +160,7 @@ export default function MakeImagesLoadFasterPage() {
       <BlogArticleLayout
         title="Make Images Load Faster: 7 Proven Methods (2026)"
         slug="make-images-load-faster-website"
-        description="Images are almost always the single largest contributor to slow page loads. A page with unoptimized images can take 5+ seconds to show its main content- costing rankings, conversions, and users. This guide covers 7 proven, practical methods to make images load faster on any website, with code examples you can use today."
+        description="Images are almost always the single largest contributor to slow page loads. A page with unoptimized images can take 5+ seconds to show its main content, costing rankings, conversions, and users. This guide covers 7 proven, practical methods to make images load faster on any website, with code examples you can use today."
         date="2026-01-18"
         dateFormatted="January 18, 2026"
         tags={["Performance"]}
@@ -195,17 +195,17 @@ export default function MakeImagesLoadFasterPage() {
               loading="eager"
             />
             <figcaption className="text-xs text-grey/70 mt-2 text-center">
-              Image weight is the number one cause of poor LCP scores- optimizing it is the highest-leverage performance win available - Photo by Carlos Muza on Unsplash
+              Image weight is the number one cause of poor LCP scores, optimizing it is the highest-leverage performance win available - Photo by Carlos Muza on Unsplash
             </figcaption>
           </figure>
         }
         ctaBlock={
           <div className="bg-paper border border-hair rounded-md p-6">
             <h3 className="font-display text-base font-semibold text-ink mb-2">
-              Optimize your images now- free, no upload required
+              Optimize your images now, free, no upload required
             </h3>
             <p className="text-sm text-grey mb-4">
-              Drop your images into SammaPix and compress, convert to WebP, or resize- all in your browser. Your files never leave your device.
+              Drop your images into SammaPix and compress, convert to WebP, or resize, all in your browser. Your files never leave your device.
             </p>
             <div className="flex flex-wrap gap-3">
               <Link
@@ -241,7 +241,7 @@ export default function MakeImagesLoadFasterPage() {
 
         <p className="text-sm text-grey leading-relaxed mb-4">
           Google ranks pages using Core Web Vitals, and the most important
-          metric - Largest Contentful Paint (LCP)- is dominated by images.
+          metric - Largest Contentful Paint (LCP), is dominated by images.
           According to{" "}
           <a
             href="https://web.dev/articles/lcp"
@@ -260,7 +260,7 @@ export default function MakeImagesLoadFasterPage() {
           Beyond rankings, the business case is equally strong. A 1-second
           improvement in page load time correlates with a 7% increase in
           conversions, according to studies from Akamai and Deloitte.
-          Mobile users on slower connections are even more sensitive- if
+          Mobile users on slower connections are even more sensitive, if
           your images are not optimized, you are actively losing customers.
         </p>
 
@@ -293,7 +293,7 @@ export default function MakeImagesLoadFasterPage() {
           Compression is the most immediate, highest-impact action you can
           take to make images load faster. A raw photograph from a modern
           smartphone often weighs 4–8 MB. The same image, correctly
-          compressed for web display, should be under 200 KB- a reduction
+          compressed for web display, should be under 200 KB, a reduction
           of 95% or more with no visible quality loss at normal screen sizes.
         </p>
 
@@ -318,7 +318,7 @@ export default function MakeImagesLoadFasterPage() {
 
         <div className="bg-paper border border-hair rounded-md p-5 my-6">
           <p className="text-sm font-medium text-ink mb-2">
-            Compress your images in seconds- no upload required
+            Compress your images in seconds, no upload required
           </p>
           <p className="text-sm text-grey mb-3">
             The{" "}
@@ -329,7 +329,7 @@ export default function MakeImagesLoadFasterPage() {
               SammaPix Compress tool
             </Link>{" "}
             runs entirely in your browser. Drag in a batch of images, adjust
-            the quality slider, and download- your files never leave your
+            the quality slider, and download, your files never leave your
             device.
           </p>
           <Link
@@ -350,7 +350,7 @@ export default function MakeImagesLoadFasterPage() {
           JPEG and PNG served most of the web for decades, but they are no
           longer the best options for file size. WebP, developed by Google,
           produces files that are 25–34% smaller than JPEG at equivalent
-          perceptual quality. AVIF- based on the AV1 video codec- can
+          perceptual quality. AVIF, based on the AV1 video codec, can
           compress even further, often 40–50% smaller than JPEG, though
           encoding is slower and browser support, while growing, is slightly
           behind WebP.
@@ -360,7 +360,7 @@ export default function MakeImagesLoadFasterPage() {
           Browser support for WebP now exceeds 97% globally. For the vast
           majority of websites, you can safely default to WebP for all
           photographic content with zero compatibility concerns. AVIF support
-          sits above 90% and continues to grow- it is appropriate if you
+          sits above 90% and continues to grow, it is appropriate if you
           want to push file sizes as low as possible for a modern audience.
         </p>
 
@@ -423,8 +423,8 @@ export default function MakeImagesLoadFasterPage() {
         </h2>
 
         <p className="text-sm text-grey leading-relaxed mb-4">
-          Serving an oversized image is one of the most common- and most
-          wasteful- image performance mistakes. A photo from a modern
+          Serving an oversized image is one of the most common, and most
+          wasteful, image performance mistakes. A photo from a modern
           smartphone is 4000 pixels wide or more. If that image displays in
           a 800px blog column, the browser downloads roughly 25 times more
           pixels than it ever renders. Every extra pixel is wasted bandwidth,
@@ -461,7 +461,7 @@ export default function MakeImagesLoadFasterPage() {
               SammaPix Resize Pack tool
             </Link>{" "}
             lets you set a target width and resize a whole folder of images
-            at once- then download them as a ZIP. No upload, no account.
+            at once, then download them as a ZIP. No upload, no account.
           </p>
           <Link
             href="/tools/resizepack"
@@ -482,7 +482,7 @@ export default function MakeImagesLoadFasterPage() {
             loading="lazy"
           />
           <figcaption className="text-xs text-grey/70 mt-2 text-center">
-            Implementing these techniques in code takes minutes- the performance gains last permanently - Photo by Fotis Fotopoulos on Unsplash
+            Implementing these techniques in code takes minutes, the performance gains last permanently - Photo by Fotis Fotopoulos on Unsplash
           </figcaption>
         </figure>
 
@@ -497,7 +497,7 @@ export default function MakeImagesLoadFasterPage() {
           loading defers the download of off-screen images until the user
           scrolls near them. On a long article page with 10 images, lazy
           loading the 8 below-the-fold images can cut initial page weight
-          by 70% or more- dramatically improving LCP and Time to
+          by 70% or more, dramatically improving LCP and Time to
           Interactive.
         </p>
 
@@ -516,7 +516,7 @@ export default function MakeImagesLoadFasterPage() {
 
         <div className="bg-paper rounded-lg p-4 my-4 overflow-x-auto">
           <pre className="text-xs font-mono text-grey leading-relaxed">
-{`<!-- Load immediately- use for hero/above-the-fold images -->
+{`<!-- Load immediately, use for hero/above-the-fold images -->
 <img
   src="hero.webp"
   alt="Hero image"
@@ -525,7 +525,7 @@ export default function MakeImagesLoadFasterPage() {
   height="600"
 />
 
-<!-- Defer loading- use for all below-the-fold images -->
+<!-- Defer loading, use for all below-the-fold images -->
 <img
   src="article-photo.webp"
   alt="Article photo"
@@ -546,7 +546,7 @@ export default function MakeImagesLoadFasterPage() {
           shifts (which hurt Cumulative Layout Shift scores). Second, never
           apply{" "}
           <code className="text-xs bg-paper px-1.5 py-0.5 rounded font-mono text-grey">loading=&quot;lazy&quot;</code>{" "}
-          to your hero or above-the-fold image- that would delay the LCP
+          to your hero or above-the-fold image, that would delay the LCP
           element and actively hurt your score.
         </p>
 
@@ -555,8 +555,8 @@ export default function MakeImagesLoadFasterPage() {
         </h3>
 
         <p className="text-sm text-grey leading-relaxed mb-4">
-          For more control over when lazy loading triggers- or for
-          frameworks that do not support the native attribute- the
+          For more control over when lazy loading triggers, or for
+          frameworks that do not support the native attribute, the
           Intersection Observer API provides a JavaScript-based alternative:
         </p>
 
@@ -598,7 +598,7 @@ lazyImages.forEach((img) => observer.observe(img));`}
 
         <p className="text-sm text-grey leading-relaxed mb-4">
           Serving one fixed-width image to all devices is inefficient. A
-          desktop user with a 1400px viewport gets a huge image- which is
+          desktop user with a 1400px viewport gets a huge image, which is
           appropriate. But a mobile user with a 390px viewport receives the
           same massive file, even though their browser will downsample it to
           fit. Responsive images solve this by letting the browser select
@@ -642,7 +642,7 @@ lazyImages.forEach((img) => observer.observe(img));`}
           In this example, a mobile user at 390px viewport width receives
           the 400px image (roughly 40 KB). A desktop user at 1400px receives
           the 1200px or 1600px version. The browser makes the decision
-          automatically, factoring in device pixel ratio as well- so
+          automatically, factoring in device pixel ratio as well, so
           retina users get the higher-resolution image without you needing
           to write any JavaScript.
         </p>
@@ -651,7 +651,7 @@ lazyImages.forEach((img) => observer.observe(img));`}
           When writing the{" "}
           <code className="text-xs bg-paper px-1.5 py-0.5 rounded font-mono text-grey">sizes</code>{" "}
           value, work from smallest viewport to largest and describe the
-          actual rendered width of the image- not the viewport. The final
+          actual rendered width of the image, not the viewport. The final
           value (with no media condition) is the fallback. Be specific: a
           vague{" "}
           <code className="text-xs bg-paper px-1.5 py-0.5 rounded font-mono text-grey">100vw</code>{" "}
@@ -699,7 +699,7 @@ lazyImages.forEach((img) => observer.observe(img));`}
           If your site has global traffic, adding a CDN is non-negotiable
           for image load speed. For domestic-only traffic, a CDN still
           improves performance by reducing load on your origin server and
-          enabling HTTP/2 multiplexing- but the impact is less dramatic.
+          enabling HTTP/2 multiplexing, but the impact is less dramatic.
           The good news is that Cloudflare&apos;s free tier covers most use
           cases and requires no code changes.
         </p>
@@ -875,7 +875,7 @@ lazyImages.forEach((img) => observer.observe(img));`}
           under the Performance tab). Your LCP score should drop
           significantly, and the Opportunities section will confirm which
           image-related improvements have been applied. Aim for a LCP under
-          2.5 seconds for a &ldquo;Good&rdquo; score- a target that is
+          2.5 seconds for a &ldquo;Good&rdquo; score, a target that is
           entirely achievable once images are properly optimized.
         </p>
 
@@ -893,7 +893,7 @@ lazyImages.forEach((img) => observer.observe(img));`}
           Resizing to the correct display dimensions combined with
           compression. Serving a 4000px photo in a 800px column wastes more
           bandwidth than almost any other optimization mistake. Resize first,
-          then compress- this combination typically reduces file size by
+          then compress, this combination typically reduces file size by
           90%+ compared to a raw camera file, with no visible difference on
           screen.
         </p>
@@ -927,7 +927,7 @@ lazyImages.forEach((img) => observer.observe(img));`}
         </h3>
         <p className="text-sm text-grey leading-relaxed mb-4">
           Run your URL through Google PageSpeed Insights (free, no account
-          required). Look at the Opportunities section- it will specifically
+          required). Look at the Opportunities section, it will specifically
           flag oversized images, next-gen format suggestions, and images
           that are not lazy loaded. The Diagnostics section shows exactly
           which images are contributing most to page weight and load time.
@@ -953,7 +953,7 @@ lazyImages.forEach((img) => observer.observe(img));`}
           sites. Methods 5–7 (responsive images, CDN, and picture element)
           add meaningful additional gains and are worth implementing for any
           site with significant traffic or a global audience. Even applying
-          just the first two methods- compress and convert to WebP- will
+          just the first two methods, compress and convert to WebP, will
           measurably improve your LCP score.
         </p>
             <div className="my-8">

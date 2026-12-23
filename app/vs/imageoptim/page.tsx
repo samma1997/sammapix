@@ -180,7 +180,7 @@ export default function VsImageOptimPage() {
       <div className="flex flex-col items-start bg-ink p-6 text-white md:p-14">
         <h2 className="m-0 mb-3 font-display text-[28px] font-bold leading-[1.02] tracking-[-0.04em] text-white md:text-[44px]">Need a web-based ImageOptim alternative?</h2>
         <p className="m-0 mb-7 max-w-[640px] text-[15px] leading-[1.6] text-[#D4D4D4] md:text-lg">
-          SammaPix works on any device, converts to WebP, and renames your files with AI- free.
+          SammaPix works on any device, converts to WebP, and renames your files with AI, free.
         </p>
         <Link href="/">
           <button className="inline-flex h-12 items-center gap-2 whitespace-nowrap rounded-xl px-6 text-[15px] font-bold transition-[transform,background-color,color] duration-200 ease-[cubic-bezier(.32,.72,0,1)] active:scale-[.97] bg-lime text-ink hover:bg-white">

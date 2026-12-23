@@ -171,7 +171,7 @@ export default function DropZone({ onFilesAdded, className, toolName = "compress
               </span>
             </p>
             <p className="text-xs text-grey mt-1">
-              {isIt ? `PNG, JPG, WebP, GIF, HEIC, fino a ${Math.round(maxFileSize / (1024 * 1024))}MB ciascuno` : `PNG, JPG, WebP, GIF, HEIC- up to ${Math.round(maxFileSize / (1024 * 1024))}MB each`}
+              {isIt ? `PNG, JPG, WebP, GIF, HEIC, fino a ${Math.round(maxFileSize / (1024 * 1024))}MB ciascuno` : `PNG, JPG, WebP, GIF, HEIC, up to ${Math.round(maxFileSize / (1024 * 1024))}MB each`}
             </p>
             {heicNote && (
               <p className="text-xs font-medium text-grey mt-1" role="status">

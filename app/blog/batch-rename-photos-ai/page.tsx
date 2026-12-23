@@ -618,7 +618,7 @@ export default function BatchRenamePhotosAIPage() {
           once using artificial intelligence. Instead of naming each file
           manually, AI analyzes the image content and generates descriptive,
           keyword-rich filenames that describe what is in each photo. This
-          works for any image type- portraits, landscapes, products, food,
+          works for any image type, portraits, landscapes, products, food,
           animals, etc.
         </p>
 

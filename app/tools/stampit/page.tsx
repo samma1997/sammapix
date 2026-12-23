@@ -34,7 +34,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Watermark Photos Free Online - Batch & Logo",
     description:
-      "Watermark photos instantly- text or logo. Tiled anti-crop mode, 9 positions, batch ZIP. Free, browser-based, zero uploads.",
+      "Watermark photos instantly, text or logo. Tiled anti-crop mode, 9 positions, batch ZIP. Free, browser-based, zero uploads.",
     url: `${APP_URL}/tools/stampit`,
     siteName: "SammaPix",
     type: "website",
@@ -66,7 +66,7 @@ const features = [
     icon: <Layers className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "Tiled anti-crop mode",
     description:
-      "Repeats the watermark across the entire image in a diagonal grid- making it impossible to crop out.",
+      "Repeats the watermark across the entire image in a diagonal grid, making it impossible to crop out.",
   },
   {
     icon: <Archive className="h-5 w-5 text-ink" strokeWidth={1.5} />,
@@ -101,7 +101,7 @@ export default function StampItPage() {
         steps={[
           {
             title: "Drop your photos",
-            desc: "Upload JPG, PNG or WebP images- drag and drop or click to browse. Batch upload is supported.",
+            desc: "Upload JPG, PNG or WebP images, drag and drop or click to browse. Batch upload is supported.",
           },
           {
             title: "Add text or logo watermark",
@@ -153,17 +153,17 @@ export default function StampItPage() {
             What is StampIt?
           </h2>
           <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-4">
-            StampIt is a free browser-based batch watermarking tool. Add text or logo watermarks to multiple images at once using 9 position options (top-left, center, bottom-right, and more), adjustable opacity, and font size. For maximum protection, tiled filigrana mode repeats your watermark in a diagonal grid across the entire image- making it impossible to crop out.
+            StampIt is a free browser-based batch watermarking tool. Add text or logo watermarks to multiple images at once using 9 position options (top-left, center, bottom-right, and more), adjustable opacity, and font size. For maximum protection, tiled filigrana mode repeats your watermark in a diagonal grid across the entire image, making it impossible to crop out.
           </p>
           <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-6">
-            StampIt supports SVG logos and text watermarks. All processing runs in the browser using the Canvas API- your images are never uploaded to any server. Download all watermarked images in a single ZIP archive.
+            StampIt supports SVG logos and text watermarks. All processing runs in the browser using the Canvas API, your images are never uploaded to any server. Download all watermarked images in a single ZIP archive.
           </p>
           <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             How batch image watermarking works
           </h2>
           <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-4">
             StampIt uses the browser&apos;s native Canvas API to draw watermarks
-            directly onto your images- no server, no upload. Drop your images,
+            directly onto your images, no server, no upload. Drop your images,
             configure the watermark text or logo, choose a position and opacity,
             then hit apply. All images are processed concurrently.
           </p>
@@ -183,7 +183,7 @@ export default function StampItPage() {
             </li>
             <li className="flex items-start gap-2">
               <span className="text-ink mt-0.5"> - </span>
-              When sending proofs to clients- they can preview but not use the full image
+              When sending proofs to clients, they can preview but not use the full image
             </li>
             <li className="flex items-start gap-2">
               <span className="text-ink mt-0.5"> - </span>
@@ -293,7 +293,7 @@ export default function StampItPage() {
                 name: "Where should I place a watermark?",
                 acceptedAnswer: {
                   "@type": "Answer",
-                  text: "Common placements are bottom-right (subtle), bottom-center (visible), or center (maximum visibility). For copyright protection, use tiled mode which repeats the watermark diagonally across the entire image- this makes it virtually impossible to crop out.",
+                  text: "Common placements are bottom-right (subtle), bottom-center (visible), or center (maximum visibility). For copyright protection, use tiled mode which repeats the watermark diagonally across the entire image, this makes it virtually impossible to crop out.",
                 },
               },
               {

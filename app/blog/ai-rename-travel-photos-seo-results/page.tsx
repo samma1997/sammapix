@@ -180,7 +180,7 @@ export default function AiRenameTravelPhotosSeoResultsPage() {
         ctaBlock={
           <div className="bg-paper border border-hair rounded-md p-6">
             <h3 className="font-display text-base font-semibold text-ink mb-2">
-              Rename your photos with AI- free, instant
+              Rename your photos with AI, free, instant
             </h3>
             <p className="text-sm text-grey mb-4">
               Drop your images into SammaPix AI Rename and get descriptive,
@@ -208,7 +208,7 @@ export default function AiRenameTravelPhotosSeoResultsPage() {
           I spent 16 days traveling across Sri Lanka in March 2025. Colombo,
           Kandy, Nuwara Eliya, the hill country train to Ella, the southern
           coast, and back to Negombo. I came home with 71 photos shot on an
-          iPhone 13 Pro- temples, wildlife, tea plantations, street scenes,
+          iPhone 13 Pro, temples, wildlife, tea plantations, street scenes,
           portraits, landscapes across 11 different locations.
         </p>
         <p className="text-sm text-grey leading-relaxed mb-3">
@@ -513,7 +513,7 @@ export default function AiRenameTravelPhotosSeoResultsPage() {
           The AI recognized Gangaramaya Temple, Sigiriya Rock Fortress, Dambulla
           Cave Temple, the Temple of the Sacred Tooth Relic in Kandy, and
           Coconut Tree Hill in Mirissa. These are not generic &ldquo;temple&rdquo;
-          or &ldquo;mountain&rdquo; labels- they are the actual place names,
+          or &ldquo;mountain&rdquo; labels, they are the actual place names,
           which carry significantly more SEO weight.
         </p>
 
@@ -550,7 +550,7 @@ export default function AiRenameTravelPhotosSeoResultsPage() {
           </code>
           with hyphens separating words, all lowercase, no special characters.
           This consistency is something you would struggle to maintain if
-          renaming 71 files manually- your naming convention would drift by
+          renaming 71 files manually, your naming convention would drift by
           file 20.
         </p>
 
@@ -641,7 +641,7 @@ export default function AiRenameTravelPhotosSeoResultsPage() {
             </strong> and sign in (the tool requires a free account to prevent API abuse)
           </li>
           <li className="text-sm text-grey ml-5 mb-1.5 list-decimal">
-            <strong className="text-ink">Drag your photos</strong> onto the drop zone- you can do up to 20 at a time on the free plan
+            <strong className="text-ink">Drag your photos</strong> onto the drop zone, you can do up to 20 at a time on the free plan
           </li>
           <li className="text-sm text-grey ml-5 mb-1.5 list-decimal">
             <strong className="text-ink">Review the suggested names</strong> - the AI generates a preview so you can adjust before committing

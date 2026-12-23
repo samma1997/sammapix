@@ -174,7 +174,6 @@ export default function ConvertToAvifClient() {
     setProgress(0);
     setAvifUnsupported(false);
 
-    const qualityDecimal = quality / 100;
     let anyUnsupported = false;
 
     for (let i = 0; i < items.length; i++) {
@@ -183,7 +182,7 @@ export default function ConvertToAvifClient() {
         prev.map((p) => (p.id === it.id ? { ...p, status: "processing" } : p))
       );
       try {
-        const blob = await convertToAvif(it.file, qualityDecimal);
+        const blob = await convertToAvif(it.file, quality);
         if (blob === null) {
           // Browser does not support AVIF encoding
           anyUnsupported = true;

@@ -7,7 +7,7 @@ import BlogArticleLayout from "@/components/blog/BlogArticleLayout";
 export const metadata: Metadata = {
   title: "How to Organize Travel Photos by Country Automatically (Free)",
   description:
-    "Stop sorting travel photos by hand. Learn how GPS EXIF data lets you organize travel photos by country automatically- free, in-browser, no software needed.",
+    "Stop sorting travel photos by hand. Learn how GPS EXIF data lets you organize travel photos by country automatically, free, in-browser, no software needed.",
   alternates: {
     canonical:
       `${APP_URL}/blog/organize-travel-photos-by-country`,
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "How to Organize Travel Photos by Country Automatically (Free)",
     description:
-      "GPS EXIF data makes automatic photo organization possible. Here is the complete guide to sorting your travel archive by country- no manual work required.",
+      "GPS EXIF data makes automatic photo organization possible. Here is the complete guide to sorting your travel archive by country, no manual work required.",
     url: `${APP_URL}/blog/organize-travel-photos-by-country`,
     type: "article",
     publishedTime: "2026-02-28",
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "How to Organize Travel Photos by Country Automatically (Free)",
     description:
-      "GPS EXIF data makes automatic photo organization possible. Here is the complete guide to sorting your travel archive by country- no manual work required.",
+      "GPS EXIF data makes automatic photo organization possible. Here is the complete guide to sorting your travel archive by country, no manual work required.",
     creator: "@lucasammarco",
   },
 };
@@ -48,7 +48,7 @@ const articleSchema = {
   headline:
     "How to Organize Travel Photos by Country Automatically (Free)",
   description:
-    "Stop sorting travel photos by hand. Learn how GPS EXIF data lets you organize travel photos by country automatically- free, in-browser, no software needed.",
+    "Stop sorting travel photos by hand. Learn how GPS EXIF data lets you organize travel photos by country automatically, free, in-browser, no software needed.",
   url: `${APP_URL}/blog/organize-travel-photos-by-country`,
   datePublished: "2026-02-28",
   dateModified: "2026-02-28",
@@ -113,7 +113,7 @@ const faqSchema = {
       name: "How do I organize travel photos by country automatically?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "If your photos have GPS data embedded in their EXIF metadata, a tool like SammaPix Sort by Location can read those coordinates, reverse-geocode them to a country name, and group your files accordingly- all without manual sorting.",
+        text: "If your photos have GPS data embedded in their EXIF metadata, a tool like SammaPix Sort by Location can read those coordinates, reverse-geocode them to a country name, and group your files accordingly, all without manual sorting.",
       },
     },
     {
@@ -156,7 +156,7 @@ export default function OrganizeTravelPhotosByCountryPage() {
       <BlogArticleLayout
         title="How to Organize Travel Photos by Country Automatically (Free)" 
         slug="organize-travel-photos-by-country"
-        description="You come home from a two-week trip with 1,400 photos dumped into a single folder. Half are from Italy, a third from Croatia, the rest from Slovenia. Sorting them by hand would take hours. There is a better way- and it starts with data that is already inside every photo your phone has ever taken."
+        description="You come home from a two-week trip with 1,400 photos dumped into a single folder. Half are from Italy, a third from Croatia, the rest from Slovenia. Sorting them by hand would take hours. There is a better way, and it starts with data that is already inside every photo your phone has ever taken."
         date="2026-02-28"
         dateFormatted="February 28, 2026"
         tags={["Tools"]}
@@ -185,7 +185,7 @@ export default function OrganizeTravelPhotosByCountryPage() {
               src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=800&auto=format&fit=crop&q=80"
               width={800}
               height={632}
-              alt="Travel photos spread across a map- organizing travel photography by country"
+              alt="Travel photos spread across a map, organizing travel photography by country"
               className="w-full rounded-lg"
               loading="eager"
             />
@@ -197,7 +197,7 @@ export default function OrganizeTravelPhotosByCountryPage() {
         ctaBlock={
           <div className="bg-paper border border-hair rounded-md p-6">
             <h3 className="font-display text-base font-semibold text-ink mb-2">
-              Sort your travel photos by country- free
+              Sort your travel photos by country, free
             </h3>
             <p className="text-sm text-grey mb-4">
               Drop your photos into Sort by Location and get them organized by country and city in under two minutes. No account, no upload, no software needed. Everything runs locally in your browser.
@@ -223,14 +223,14 @@ export default function OrganizeTravelPhotosByCountryPage() {
               The average smartphone user takes more than 2,000 photos per
               year. Frequent travelers can easily double that figure across a
               single trip season. The result is a photo library that grows
-              faster than any human can reasonably organize- files named
+              faster than any human can reasonably organize, files named
               IMG_4521.jpg sitting beside IMG_4522.jpg, with no indication of
               whether they were taken in Dubrovnik or Dolomites.
             </p>
 
             <p className="text-sm text-grey leading-relaxed mb-4">
               Most people default to one of two coping strategies. The first is
-              to do nothing- letting the camera roll become an ever-expanding
+              to do nothing, letting the camera roll become an ever-expanding
               pile that is technically accessible but practically useless for
               revisiting specific trips. The second is to spend a dedicated
               afternoon manually moving files into folders like{" "}
@@ -243,7 +243,7 @@ export default function OrganizeTravelPhotosByCountryPage() {
             <p className="text-sm text-grey leading-relaxed mb-4">
               Neither approach is sustainable. What you need is a system that
               reads the location data already embedded in your files and
-              organizes them for you- automatically, without any manual
+              organizes them for you, automatically, without any manual
               tagging or renaming.
             </p>
 
@@ -263,7 +263,7 @@ export default function OrganizeTravelPhotosByCountryPage() {
               the correct folder. For 100 photos from a short weekend trip,
               this might take 20 minutes. For 1,400 photos from a three-country
               European trip, you are looking at two to three hours of focused
-              work- and a high rate of errors, since similar landscapes can
+              work, and a high rate of errors, since similar landscapes can
               look nearly identical across borders.
             </p>
 
@@ -284,7 +284,7 @@ export default function OrganizeTravelPhotosByCountryPage() {
                 <strong className="text-grey">Automatic (GPS-based):</strong> Under 60 seconds, consistent, repeatable
               </li>
               <li>
-                <strong className="text-grey">Requirement:</strong> Photos must have GPS EXIF data embedded- which most smartphone photos do by default
+                <strong className="text-grey">Requirement:</strong> Photos must have GPS EXIF data embedded, which most smartphone photos do by default
               </li>
             </ul>
 
@@ -295,7 +295,7 @@ export default function OrganizeTravelPhotosByCountryPage() {
             <p className="text-sm text-grey leading-relaxed mb-4">
               Every photo file contains a block of hidden metadata called EXIF
               data (Exchangeable Image File Format). This metadata records the
-              technical conditions of the shot- shutter speed, aperture, ISO,
+              technical conditions of the shot, shutter speed, aperture, ISO,
               lens focal length, and camera model. When location services are
               enabled on your phone, it also records the GPS coordinates of
               where the photo was taken: latitude and longitude, accurate to
@@ -406,7 +406,7 @@ export default function OrganizeTravelPhotosByCountryPage() {
               </li>
               <li>
                 <strong className="text-grey">Drop your photos.</strong>{" "}
-                Drag your entire trip folder- or a selection of photos, into
+                Drag your entire trip folder, or a selection of photos, into
                 the drop zone. You can add hundreds of files at once. GeoSort
                 reads only the EXIF metadata from each file; it does not
                 process the full image data for sorting.
@@ -430,14 +430,14 @@ export default function OrganizeTravelPhotosByCountryPage() {
               <li>
                 <strong className="text-grey">Download the sorted archive.</strong>{" "}
                 Click Download and Sort by Location packages your photos into a ZIP
-                file with the folder structure you selected- ready to drop
+                file with the folder structure you selected, ready to drop
                 straight into your hard drive, iCloud, or Google Drive.
               </li>
             </ol>
 
             <p className="text-sm text-grey leading-relaxed mb-4">
-              The entire process- from dropping 1,400 photos to downloading
-              the sorted ZIP- typically takes under two minutes on a modern
+              The entire process, from dropping 1,400 photos to downloading
+              the sorted ZIP, typically takes under two minutes on a modern
               laptop. The bottleneck is the download, not the sorting itself.
             </p>
 
@@ -461,7 +461,7 @@ export default function OrganizeTravelPhotosByCountryPage() {
               </Link>{" "}
               reads the same GPS EXIF data as Sort by Location, but instead of grouping
               files into folders, it plots each photo as a pin on a world map.
-              You get a visual journey- a geographic record of everywhere you
+              You get a visual journey, a geographic record of everywhere you
               have been and everything you photographed there.
             </p>
 
@@ -473,11 +473,11 @@ export default function OrganizeTravelPhotosByCountryPage() {
             <ul className="text-sm text-grey leading-relaxed mb-4 list-disc pl-5 space-y-2">
               <li>
                 Use <strong className="text-grey">Sort by Location</strong> to sort your full photo archive into
-                country and city folders- this is your organized file storage.
+                country and city folders, this is your organized file storage.
               </li>
               <li>
                 Use <strong className="text-grey">Photo Map</strong> with your best selects to create a
-                shareable visual story of the trip- this is your
+                shareable visual story of the trip, this is your
                 documentation and presentation layer.
               </li>
               <li>
@@ -495,7 +495,7 @@ export default function OrganizeTravelPhotosByCountryPage() {
 
             <p className="text-sm text-grey leading-relaxed mb-4">
               This combination replaces what would otherwise require dedicated
-              photo management software- and it runs entirely in your browser
+              photo management software, and it runs entirely in your browser
               at zero cost.
             </p>
 
@@ -540,7 +540,7 @@ export default function OrganizeTravelPhotosByCountryPage() {
 
             <p className="text-sm text-grey leading-relaxed mb-4">
               Going forward, the simplest fix is to ensure location services
-              are enabled for your camera app before every trip- and to keep
+              are enabled for your camera app before every trip, and to keep
               your phone out of airplane mode, or to re-enable location briefly
               each morning so the GPS log stays current.
             </p>
@@ -552,7 +552,7 @@ export default function OrganizeTravelPhotosByCountryPage() {
             <p className="text-sm text-grey leading-relaxed mb-4">
               The best photo organization system is the one you actually use
               consistently. Here is a post-trip workflow that takes under an
-              hour even after the longest trips- and produces a clean,
+              hour even after the longest trips, and produces a clean,
               navigable archive that will still make sense in five years.
             </p>
 
@@ -608,7 +608,7 @@ export default function OrganizeTravelPhotosByCountryPage() {
                 </Link>{" "}
                 or a dedicated EXIF remover to strip GPS coordinates from the
                 exported files. The GPS data is invaluable for personal
-                organization- but you may not want to broadcast the precise
+                organization, but you may not want to broadcast the precise
                 location of every photo you post online.
               </li>
               <li>
@@ -646,8 +646,8 @@ export default function OrganizeTravelPhotosByCountryPage() {
             </p>
 
             <p className="text-sm text-grey leading-relaxed mb-4">
-              For photos you share publicly- especially those taken at your
-              home, workplace, or frequently visited locations- removing GPS
+              For photos you share publicly, especially those taken at your
+              home, workplace, or frequently visited locations, removing GPS
               data before sharing is a simple and important habit. You can do
               this in bulk with the SammaPix EXIF tools before exporting your
               sharing-ready copies. Keep the originals with GPS intact in your

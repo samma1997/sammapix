@@ -210,7 +210,7 @@ export default function VsILoveImgPage() {
               File privacy, iLoveIMG uploads your files to their servers
             </h3>
             <p className="m-0 text-[15px] leading-[1.65] text-grey md:text-base">
-              iLoveIMG transmits every image you process to their remote servers. While they state files are deleted after a few hours, your data still travels across the internet. SammaPix compresses and converts everything locally using WebAssembly and the Canvas API- your files never leave your device, making it the only truly private option.
+              iLoveIMG transmits every image you process to their remote servers. While they state files are deleted after a few hours, your data still travels across the internet. SammaPix compresses and converts everything locally using WebAssembly and the Canvas API, your files never leave your device, making it the only truly private option.
             </p>
           </div>
           <div>

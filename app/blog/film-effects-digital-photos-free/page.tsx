@@ -7,7 +7,7 @@ import BlogArticleLayout from "@/components/blog/BlogArticleLayout";
 export const metadata: Metadata = {
   title: "Add Film Effects to Digital Photos Free (No Photoshop)",
   description:
-    "Learn how to add realistic film effects to digital photos for free- grain, color shifts, fading, vignette, and light leaks- without Photoshop. Includes Kodak Portra, Fuji Superia, and Ilford HP5 looks.",
+    "Learn how to add realistic film effects to digital photos for free, grain, color shifts, fading, vignette, and light leaks, without Photoshop. Includes Kodak Portra, Fuji Superia, and Ilford HP5 looks.",
   alternates: {
     canonical:
       "https://sammapix.com/blog/film-effects-digital-photos-free",
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Add Film Effects to Digital Photos Free (No Photoshop)",
     description:
-      "Grain, color shifts, vignette, and light leaks- recreate the look of Kodak Portra, Fuji Superia, and Ilford HP5 on any digital photo. Free, in-browser, no Photoshop.",
+      "Grain, color shifts, vignette, and light leaks, recreate the look of Kodak Portra, Fuji Superia, and Ilford HP5 on any digital photo. Free, in-browser, no Photoshop.",
     url: "https://sammapix.com/blog/film-effects-digital-photos-free",
     type: "article",
     publishedTime: "2026-02-14",
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Add Film Effects to Digital Photos Free (No Photoshop)",
     description:
-      "Grain, color shifts, vignette, and light leaks- recreate the look of Kodak Portra, Fuji Superia, and Ilford HP5 on any digital photo. Free, in-browser.",
+      "Grain, color shifts, vignette, and light leaks, recreate the look of Kodak Portra, Fuji Superia, and Ilford HP5 on any digital photo. Free, in-browser.",
     creator: "@lucasammarco",
   },
 };
@@ -48,7 +48,7 @@ const articleSchema = {
   headline:
     "How to Add Film Effects to Digital Photos for Free (No Photoshop)",
   description:
-    "Learn how to add realistic film effects to digital photos for free- grain, color shifts, fading, vignette, and light leaks- without Photoshop. Includes Kodak Portra, Fuji Superia, and Ilford HP5 looks.",
+    "Learn how to add realistic film effects to digital photos for free, grain, color shifts, fading, vignette, and light leaks, without Photoshop. Includes Kodak Portra, Fuji Superia, and Ilford HP5 looks.",
   url: "https://sammapix.com/blog/film-effects-digital-photos-free",
   datePublished: "2026-02-14",
   dateModified: "2026-02-14",
@@ -114,7 +114,7 @@ export default function FilmEffectsDigitalPhotosFreePage() {
       <BlogArticleLayout
         title="How to Add Film Effects to Digital Photos for Free (No Photoshop)"
         slug="film-effects-digital-photos-free"
-        description="Film photography is having a genuine renaissance- but buying, loading, and developing actual film costs money and time most of us do not have. The good news: you can get film effect photos for free on any digital image, in a browser, without touching Photoshop. This guide covers everything from the science behind the analog look to a step-by-step walkthrough using free tools."
+        description="Film photography is having a genuine renaissance, but buying, loading, and developing actual film costs money and time most of us do not have. The good news: you can get film effect photos for free on any digital image, in a browser, without touching Photoshop. This guide covers everything from the science behind the analog look to a step-by-step walkthrough using free tools."
         date="2026-02-14"
         dateFormatted="February 14, 2026"
         tags={["Creative"]}
@@ -143,7 +143,7 @@ export default function FilmEffectsDigitalPhotosFreePage() {
               src="https://images.unsplash.com/photo-1495745966610-2a67f2297e5e?w=800&q=80"
               width={800}
               height={1200}
-              alt="Vintage film camera on a wooden surface- the analog aesthetic that film effects replicate"
+              alt="Vintage film camera on a wooden surface, the analog aesthetic that film effects replicate"
               className="w-full rounded-lg"
               loading="eager"
             />
@@ -155,7 +155,7 @@ export default function FilmEffectsDigitalPhotosFreePage() {
         ctaBlock={
           <div className="bg-paper border border-hair rounded-md p-6">
             <h3 className="font-display text-base font-semibold text-ink mb-2">
-              Try FilmLab- free, in your browser
+              Try FilmLab, free, in your browser
             </h3>
             <p className="text-sm text-grey mb-4">
               Apply Kodak Portra, Fuji Superia, Ilford HP5, and more to any digital photo. No Photoshop, no account, no upload. Everything runs locally on your device.
@@ -200,8 +200,8 @@ export default function FilmEffectsDigitalPhotosFreePage() {
           </a>
           . Kodak restarted several discontinued emulsions. Fujifilm
           raised prices on Superia and Velvia rather than discontinuing
-          them. New cameras using old film formats- from Lomography and
-          Reto- are selling out. The analog revival is not a niche
+          them. New cameras using old film formats, from Lomography and
+          Reto, are selling out. The analog revival is not a niche
           hipster moment. It is a broad cultural shift.
         </p>
 
@@ -211,7 +211,7 @@ export default function FilmEffectsDigitalPhotosFreePage() {
           sterile. Every photo is sharp, noise-free, and correctly
           exposed. Film, by contrast, is imperfect in ways that feel
           human. The grain, the slight color casts, the unpredictable
-          exposures- these imperfections create warmth and personality
+          exposures, these imperfections create warmth and personality
           that a technically correct digital image often lacks.
         </p>
 
@@ -219,7 +219,7 @@ export default function FilmEffectsDigitalPhotosFreePage() {
           But film photography has real barriers. A roll of Kodak Portra
           400 costs $18 to $22. Developing and scanning adds another $15
           to $30. You shoot 36 frames and wait days for results. Most
-          people want the look without the commitment- and that is
+          people want the look without the commitment, and that is
           exactly what film effect digital processing delivers.
         </p>
 
@@ -242,7 +242,7 @@ export default function FilmEffectsDigitalPhotosFreePage() {
 
         <p className="text-sm text-grey leading-relaxed mb-4">
           Grain is the most recognizable film characteristic. It comes
-          from the silver halide crystals in the film emulsion- the
+          from the silver halide crystals in the film emulsion, the
           particles that react to light to create the image. Faster films
           (higher ISO) use larger crystals to capture more light, which
           produces coarser, more visible grain. Ilford HP5 at ISO 400 has
@@ -253,7 +253,7 @@ export default function FilmEffectsDigitalPhotosFreePage() {
         <p className="text-sm text-grey leading-relaxed mb-4">
           Digital noise and film grain are fundamentally different. Digital
           noise appears as uniform colored pixel clusters, often with a
-          magenta or green cast. Film grain is organic- irregular,
+          magenta or green cast. Film grain is organic, irregular,
           luminance-based, and distributed unevenly across the frame.
           Good film grain simulation uses luminance variation rather than
           random color noise, and applies more grain to the midtones and
@@ -266,7 +266,7 @@ export default function FilmEffectsDigitalPhotosFreePage() {
 
         <p className="text-sm text-grey leading-relaxed mb-4">
           Every film stock renders color differently. This is not a
-          defect- it is part of what gives each stock its character.
+          defect, it is part of what gives each stock its character.
           Kodak Portra is famous for warm, flattering skin tones with a
           slight orange-amber bias. Fuji Superia pulls slightly toward
           green in the shadows and cyan in the highlights. Kodak Ektar
@@ -276,7 +276,7 @@ export default function FilmEffectsDigitalPhotosFreePage() {
 
         <p className="text-sm text-grey leading-relaxed mb-4">
           Digitally, color shift is achieved through curves adjustments
-          and color grading- pushing specific channels in specific tonal
+          and color grading, pushing specific channels in specific tonal
           regions. A Portra look lifts the red and yellow channels in
           the midtones. A Fuji Superia look adds a hint of green to the
           shadows. These are precise, channel-specific adjustments- 
@@ -297,8 +297,8 @@ export default function FilmEffectsDigitalPhotosFreePage() {
         </p>
 
         <p className="text-sm text-grey leading-relaxed mb-4">
-          Combined with a subtle color cast in the lifted blacks- often
-          a cool cyan or warm amber depending on the stock- shadow
+          Combined with a subtle color cast in the lifted blacks, often
+          a cool cyan or warm amber depending on the stock, shadow
           fading is one of the most effective ways to give a digital
           photo an analog feel. It reads immediately as film even without
           grain.
@@ -309,7 +309,7 @@ export default function FilmEffectsDigitalPhotosFreePage() {
         </h3>
 
         <p className="text-sm text-grey leading-relaxed mb-4">
-          Optical vignetting- the darkening of image corners- occurs
+          Optical vignetting, the darkening of image corners, occurs
           naturally in many film camera and lens combinations. Wide
           apertures on fast lenses produce the most visible vignetting.
           It draws the eye toward the center of the frame and creates a
@@ -319,7 +319,7 @@ export default function FilmEffectsDigitalPhotosFreePage() {
         <p className="text-sm text-grey leading-relaxed mb-4">
           Digital vignetting applied too aggressively looks fake and
           heavy-handed. The analog look uses a gentle, wide-radius
-          vignette that barely darkens the corners- you often feel it
+          vignette that barely darkens the corners, you often feel it
           more than you see it. The feathering should be gradual, not
           a sharp circle darkened around the edges.
         </p>
@@ -340,7 +340,7 @@ export default function FilmEffectsDigitalPhotosFreePage() {
         <p className="text-sm text-grey leading-relaxed mb-4">
           Used sparingly, a digital light leak overlay adds an authentic
           handmade quality. Used heavily, it looks like an Instagram
-          filter from 2013. The key is subtlety- a single soft streak
+          filter from 2013. The key is subtlety, a single soft streak
           of warm orange in one corner, with the blend mode set to
           Screen or Lighten so it only affects bright areas.
         </p>
@@ -355,12 +355,12 @@ export default function FilmEffectsDigitalPhotosFreePage() {
             src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=80"
             width={800}
             height={533}
-            alt="Film photography landscape- the warm tonal rendering characteristic of iconic film stocks"
+            alt="Film photography landscape, the warm tonal rendering characteristic of iconic film stocks"
             className="w-full rounded-lg"
             loading="lazy"
           />
           <figcaption className="text-xs text-grey/70 mt-2 text-center">
-            The distinct tonal quality of analog film- something every
+            The distinct tonal quality of analog film, something every
             digital shooter wants to recreate - Photo via Unsplash
           </figcaption>
         </figure>
@@ -387,7 +387,7 @@ export default function FilmEffectsDigitalPhotosFreePage() {
           is the most beloved color negative film ever made. It was
           designed for portrait photography, which means it renders
           human skin with extraordinary warmth and flattery. The color
-          signature is warm- golden-amber highlights, creamy midtones,
+          signature is warm, golden-amber highlights, creamy midtones,
           and shadows with a slight magenta-red push. Contrast is
           moderate. Grain is fine and almost invisible at box speed.
         </p>
@@ -419,7 +419,7 @@ export default function FilmEffectsDigitalPhotosFreePage() {
           Superia looks excellent in urban environments, overcast light,
           and scenes with a lot of greenery. It is the film that many
           street photographers in Japan shot through the 1990s and early
-          2000s- and the association has given it a particular nostalgic
+          2000s, and the association has given it a particular nostalgic
           quality. To simulate Superia: push the shadow tones toward
           cool green, add a slight cyan cast to the highlights, and use
           medium-fine grain with a very slight blue channel bias.
@@ -432,7 +432,7 @@ export default function FilmEffectsDigitalPhotosFreePage() {
         <p className="text-sm text-grey leading-relaxed mb-4">
           Ilford HP5 is one of the most versatile black and white films
           ever made. Rated at ISO 400, it can be pushed to ISO 1600 or
-          3200 with results that remain usable- even desirable for
+          3200 with results that remain usable, even desirable for
           documentary and street work. The grain becomes substantial when
           pushed, with a bold, irregular structure that feels utterly
           different from digital noise. Tonal rendering is broad, with
@@ -456,7 +456,7 @@ export default function FilmEffectsDigitalPhotosFreePage() {
         <p className="text-sm text-grey leading-relaxed mb-4">
           Most online filters apply a single LUT (look-up table) to the
           entire image and call it done. The result looks like a filter
-          rather than actual film- flat, uniform, clearly artificial.
+          rather than actual film, flat, uniform, clearly artificial.
           SammaPix{" "}
           <Link
             href="/tools/filmlab"
@@ -470,7 +470,7 @@ export default function FilmEffectsDigitalPhotosFreePage() {
 
         <p className="text-sm text-grey leading-relaxed mb-4">
           Film Filters processes images entirely in your browser using the
-          Canvas API- no uploads, no server processing, no waiting for
+          Canvas API, no uploads, no server processing, no waiting for
           a file to come back from a cloud service. The entire operation
           happens locally and instantly. Privacy-first is a design
           principle, not a feature: your photos never leave your device.
@@ -482,7 +482,7 @@ export default function FilmEffectsDigitalPhotosFreePage() {
           tonal zone. The color grading applies per-channel curve
           adjustments specific to each stock profile. Shadow fading lifts
           the true black point independently from the rest of the tone
-          curve. Every parameter is adjustable- you can push a Portra
+          curve. Every parameter is adjustable, you can push a Portra
           preset further or dial it back to near-neutral, depending
           on what your specific image needs.
         </p>
@@ -494,7 +494,7 @@ export default function FilmEffectsDigitalPhotosFreePage() {
 
         <p className="text-sm text-grey leading-relaxed mb-4">
           Here is the exact process for applying professional film effects
-          to any digital photo using SammaPix FilmLab- no Photoshop,
+          to any digital photo using SammaPix FilmLab, no Photoshop,
           no subscription, no account required.
         </p>
 
@@ -537,7 +537,7 @@ export default function FilmEffectsDigitalPhotosFreePage() {
           </li>
           <li>
             <strong className="text-ink">Step 6 - Add a light leak (optional).</strong>{" "}
-            Toggle the light leak overlay and select a position- corner,
+            Toggle the light leak overlay and select a position, corner,
             edge, or diagonal. Keep the opacity below 30% for a result
             that reads as authentic rather than applied.
           </li>
@@ -552,7 +552,7 @@ export default function FilmEffectsDigitalPhotosFreePage() {
         <p className="text-sm text-grey leading-relaxed mb-4">
           The whole process takes under two minutes per photo. For
           batches of images you want to process with consistent
-          settings- for a travel series, a portrait session, or a
+          settings, for a travel series, a portrait session, or a
           social media set - Film Filters lets you apply the same preset
           to multiple images in sequence, keeping your look coherent
           across the entire collection.
@@ -656,7 +656,7 @@ export default function FilmEffectsDigitalPhotosFreePage() {
             <strong className="text-ink">Reduce grain on clean subjects.</strong>{" "}
             Heavy grain on a smooth sky or a clean background wall looks
             applied. Real film grain reads most convincingly in textured
-            subjects- skin, fabric, stone, foliage. Dial grain back when
+            subjects, skin, fabric, stone, foliage. Dial grain back when
             your backgrounds are minimal.
           </li>
           <li>
@@ -666,7 +666,7 @@ export default function FilmEffectsDigitalPhotosFreePage() {
             at the full image, it is too strong.
           </li>
           <li>
-            <strong className="text-ink">Use light leaks sparingly- or not at all.</strong>{" "}
+            <strong className="text-ink">Use light leaks sparingly, or not at all.</strong>{" "}
             Light leaks are the most recognizable tell that a photo has
             been processed. They work on some images and ruin others.
             When in doubt, leave them out. The color grading and grain
@@ -677,7 +677,7 @@ export default function FilmEffectsDigitalPhotosFreePage() {
             Film tends to be shot with more intentional exposure than
             digital. A source image that is 0.3 to 0.5 stops darker than
             what an automatic meter would choose often responds better
-            to film emulation- the shadows have more character and the
+            to film emulation, the shadows have more character and the
             highlights do not clip.
           </li>
           <li>
@@ -698,7 +698,7 @@ export default function FilmEffectsDigitalPhotosFreePage() {
             >
               SammaPix Compress
             </Link>{" "}
-            to optimize the file size for web or email- without losing
+            to optimize the file size for web or email, without losing
             the grain quality that makes the look work.
           </li>
         </ul>
@@ -789,7 +789,7 @@ export default function FilmEffectsDigitalPhotosFreePage() {
           Do film effects work on photos taken with a smartphone?
         </h3>
         <p className="text-sm text-grey leading-relaxed mb-4">
-          Yes- and often better than you might expect. Modern smartphone
+          Yes, and often better than you might expect. Modern smartphone
           cameras produce images that are technically excellent but can
           feel overly clean and processed. Film emulation addresses
           exactly this: it adds the organic imperfection and warmth that

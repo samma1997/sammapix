@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import FreeSignupAdBar from "@/components/ads/FreeSignupAdBar";
+import { saveAs } from "file-saver";
 import { useSession } from "next-auth/react";
 import { useSearchParams } from "next/navigation";
 import { trackEvent } from "@/lib/analytics";
@@ -390,7 +391,6 @@ export default function WordToPdfClient() {
     setZipBuilding(true);
     try {
       const JSZip = (await import("jszip")).default;
-      const { saveAs } = await import("file-saver");
       const zip = new JSZip();
       for (const entry of done) {
         zip.file(`${stripExtension(entry.file.name)}.pdf`, entry.pdfBlob!);

@@ -229,7 +229,7 @@ export default function TranscribeClient() {
 
       // If WAV is still over 4MB, it's too long- return original and let server handle error
       if (wavFile.size > 4 * 1024 * 1024) {
-        console.warn(`[Transcribe] Extracted WAV is ${(wavFile.size / 1024 / 1024).toFixed(1)}MB- may exceed upload limit`);
+        console.warn(`[Transcribe] Extracted WAV is ${(wavFile.size / 1024 / 1024).toFixed(1)}MB, may exceed upload limit`);
       }
 
       return wavFile;
@@ -321,7 +321,7 @@ export default function TranscribeClient() {
     } catch (err) {
       const msg = err instanceof Error ? err.message : String(err);
       if (msg.includes("Failed to fetch") || msg.includes("NetworkError")) {
-        setError("Connection failed. The file may be too large- try a smaller file (under 25 MB works best).");
+        setError("Connection failed. The file may be too large, try a smaller file (under 25 MB works best).");
       } else if (msg.includes("timeout") || msg.includes("aborted")) {
         setError("Request timed out. Try a shorter audio/video file.");
       } else {
@@ -376,7 +376,7 @@ export default function TranscribeClient() {
               onClick={() => signIn(undefined, { callbackUrl: "/tools/transcribe" })}
               className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-ink text-white rounded-md hover:bg-ink/85 transition-colors"
             >
-              Sign in- it&apos;s free
+              Sign in, it&apos;s free
             </button>
           </div>
         </div>
@@ -425,7 +425,7 @@ export default function TranscribeClient() {
                 Drop a video or audio file here
               </p>
               <p className="text-xs text-grey mt-1">
-                MP4, WebM, MOV, MP3, WAV, M4A- up to 100 MB
+                MP4, WebM, MOV, MP3, WAV, M4A, up to 100 MB
               </p>
             </div>
             <p className="text-xs text-grey">
@@ -486,12 +486,12 @@ export default function TranscribeClient() {
               <div className="flex items-center gap-2">
                 <Loader2 className="h-4 w-4 animate-spin text-ink" strokeWidth={1.5} />
                 <span className="text-sm text-grey">
-                  {status === "uploading" ? "Extracting audio & uploading..." : "Transcribing with AI- this may take a minute..."}
+                  {status === "uploading" ? "Extracting audio & uploading..." : "Transcribing with AI, this may take a minute..."}
                 </span>
               </div>
               {status === "uploading" && (
                 <p className="text-[10px] text-grey">
-                  Audio is extracted from your video locally before sending- this keeps uploads small and fast.
+                  Audio is extracted from your video locally before sending, this keeps uploads small and fast.
                 </p>
               )}
             </div>
@@ -570,7 +570,7 @@ export default function TranscribeClient() {
               {/* Full transcript textarea (editable) */}
               <div className="space-y-1.5">
                 <label className="block text-[10px] font-medium text-grey uppercase tracking-wide">
-                  Full transcript- edit freely
+                  Full transcript, edit freely
                 </label>
                 <textarea
                   value={editedText}
@@ -658,7 +658,7 @@ export default function TranscribeClient() {
 
       {/* Privacy note */}
       <p className="text-xs text-grey text-center">
-        Your file is sent to Google Gemini for transcription and immediately discarded- never stored.
+        Your file is sent to Google Gemini for transcription and immediately discarded, never stored.
       </p>
     </div>
   );

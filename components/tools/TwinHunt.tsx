@@ -560,7 +560,7 @@ export default function TwinHunt() {
         <div
           role="button"
           tabIndex={0}
-          aria-label="Drop zone- click or drag photos to find duplicates"
+          aria-label="Drop zone, click or drag photos to find duplicates"
           className={[
             "border-2 border-dashed rounded-lg p-12 text-center cursor-pointer transition-colors",
             isDragOver

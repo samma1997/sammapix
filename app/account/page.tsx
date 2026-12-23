@@ -128,7 +128,7 @@ export default function AccountPage() {
                   <Crown className="h-3.5 w-3.5 text-white" />
                 </div>
                 <div>
-                  <p className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5]">Pro plan- active</p>
+                  <p className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5]">Pro plan, active</p>
                   <p className="text-xs text-[#737373]">All limits unlocked · No ads</p>
                 </div>
               </div>

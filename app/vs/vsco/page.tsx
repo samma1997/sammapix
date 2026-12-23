@@ -160,7 +160,7 @@ export default function VsVscoPage() {
               Batch processing: VSCO doesn&apos;t have it
             </h3>
             <p className="m-0 text-[15px] leading-[1.65] text-grey md:text-base">
-              VSCO is designed for one photo at a time. You can copy and paste settings between photos, but there&apos;s no true batch processing or bulk export. SammaPix lets you drop up to 20 images at once (free plan) or 500 on Pro, compress them all, convert to WebP, rename with AI, and download a ZIP- in one session. For travel photographers publishing to WordPress or a static site, this difference alone saves hours per week.
+              VSCO is designed for one photo at a time. You can copy and paste settings between photos, but there&apos;s no true batch processing or bulk export. SammaPix lets you drop up to 20 images at once (free plan) or 500 on Pro, compress them all, convert to WebP, rename with AI, and download a ZIP, in one session. For travel photographers publishing to WordPress or a static site, this difference alone saves hours per week.
             </p>
           </div>
           <div>
@@ -256,7 +256,7 @@ export default function VsVscoPage() {
       <div className="flex flex-col items-start bg-ink p-6 text-white md:p-14">
         <h2 className="m-0 mb-3 font-display text-[28px] font-bold leading-[1.02] tracking-[-0.04em] text-white md:text-[44px]">Optimize your travel photos in minutes</h2>
         <p className="m-0 mb-7 max-w-[640px] text-[15px] leading-[1.6] text-[#D4D4D4] md:text-lg">
-          Batch compress, convert to WebP, strip EXIF, and rename with AI- all in the browser, all free.
+          Batch compress, convert to WebP, strip EXIF, and rename with AI, all in the browser, all free.
         </p>
         <Link href="/">
           <button className="inline-flex h-12 items-center gap-2 whitespace-nowrap rounded-xl px-6 text-[15px] font-bold transition-[transform,background-color,color] duration-200 ease-[cubic-bezier(.32,.72,0,1)] active:scale-[.97] bg-lime text-ink hover:bg-white">

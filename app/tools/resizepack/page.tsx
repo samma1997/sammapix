@@ -101,7 +101,7 @@ export default function ResizePackPage() {
         steps={[
           {
             title: "Drop your photos",
-            desc: "Upload JPG, PNG or WebP images- drag and drop or click to browse. Batch upload is supported.",
+            desc: "Upload JPG, PNG or WebP images, drag and drop or click to browse. Batch upload is supported.",
           },
           {
             title: "Select a platform preset",
@@ -153,16 +153,16 @@ export default function ResizePackPage() {
             What is ResizePack?
           </h2>
           <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-4">
-            ResizePack is a free browser-based batch image resizer. Resize multiple JPG, PNG, and WebP images at once- by exact pixel dimensions, percentage, or using built-in social media presets for Instagram, Twitter/X, LinkedIn, and YouTube. Download all resized images in a single ZIP archive.
+            ResizePack is a free browser-based batch image resizer. Resize multiple JPG, PNG, and WebP images at once, by exact pixel dimensions, percentage, or using built-in social media presets for Instagram, Twitter/X, LinkedIn, and YouTube. Download all resized images in a single ZIP archive.
           </p>
           <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-6">
-            ResizePack includes 6 social media presets and supports cover and contain fit modes for precise cropping. All resizing runs in the browser using the Canvas API- no files are uploaded to any server.
+            ResizePack includes 6 social media presets and supports cover and contain fit modes for precise cropping. All resizing runs in the browser using the Canvas API, no files are uploaded to any server.
           </p>
           <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             How batch image resizing works
           </h2>
           <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-4">
-            SammaPix resizes images using the browser&apos;s native Canvas API- no
+            SammaPix resizes images using the browser&apos;s native Canvas API, no
             server involved. Drop your images, choose pixel dimensions or a
             percentage scale, optionally lock the aspect ratio, and hit resize.
             All images are processed concurrently in your browser.
@@ -363,7 +363,7 @@ export default function ResizePackPage() {
                 name: "Does resizing reduce image quality?",
                 acceptedAnswer: {
                   "@type": "Answer",
-                  text: "Resizing itself does not reduce quality- it only changes dimensions. However, resizing to much smaller sizes may cause some quality loss due to interpolation. If you're downsizing by more than 50%, consider using ResizePack's moderate compression settings to maintain quality.",
+                  text: "Resizing itself does not reduce quality, it only changes dimensions. However, resizing to much smaller sizes may cause some quality loss due to interpolation. If you're downsizing by more than 50%, consider using ResizePack's moderate compression settings to maintain quality.",
                 },
               },
               {
