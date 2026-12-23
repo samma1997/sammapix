@@ -24,7 +24,7 @@ export default function TermsPage() {
   return (
     <div className="mx-auto max-w-[800px] px-4 pb-16 pt-8 text-ink sm:px-6 md:pt-14">
       <header className="mb-10 border-b-[1.5px] border-ink pb-8">
-        <p className="m-0 font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-grey">Legal · Last updated March 20, 2026</p>
+        <p className="m-0 font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-grey">Legal · Last updated December 23, 2026</p>
         <h1 className="m-0 mt-3 font-display text-[40px] font-bold leading-[1.02] tracking-[-0.05em] md:text-[60px]">
           Terms <span className="bg-lime px-1.5">of Service</span>
         </h1>
@@ -71,13 +71,13 @@ export default function TermsPage() {
           </p>
           <ul className="mt-2 pl-5 list-disc space-y-1">
             <li>
-              <strong className="text-[#404040] dark:text-[#D4D4D4]">Client-side processing.</strong> The majority of tools — including Compress, Convert to WebP, HEIC Convert, Batch Resize, Crop, Watermark, Film Filters, Find Duplicates, Photo Cull, EXIF Viewer, PDF to Image, Batch Rename, Web Optimize, Blog Ready, and AI Organize (local sort) — process all image data entirely within your web browser. For these tools, no image data is transmitted to our servers or any third party at any point.
+              <strong className="text-[#404040] dark:text-[#D4D4D4]">Client-side processing.</strong> The majority of tools — including Compress, Convert to WebP, Batch Resize, Crop, Watermark, Film Filters, Find Duplicates, Photo Cull, EXIF Viewer, PDF to Image, Batch Rename, Web Optimize, Blog Ready, and AI Organize (local sort) — process all image data entirely within your web browser. For these tools, no image data is transmitted to our servers or any third party at any point. The HEIC converter also works in your browser for photos larger than 4.4 MB; smaller HEIC photos are converted on our server and sent straight back.
             </li>
             <li>
-              <strong className="text-[#404040] dark:text-[#D4D4D4]">AI tools requiring data transmission.</strong> The AI Rename, AI Alt Text, AI Photo Sort, AI Organize (cloud-assisted), and Transcribe tools send a reduced-resolution thumbnail (or, for Transcribe, the audio file) to Google&apos;s Gemini API for analysis. A signed-in account is required to use these tools. See Section 8 for more detail.
+              <strong className="text-[#404040] dark:text-[#D4D4D4]">AI tools requiring data transmission.</strong> The AI Rename, AI Alt Text, AI Organize, Image to Text (OCR), Extract Document, and Transcribe tools send data through our server to Google&apos;s Gemini API for analysis: a reduced copy of the image for AI Rename and AI Alt Text, and the full file for AI Organize (images), Image to Text, Extract Document and Transcribe. The Privacy Policy lists exactly what each tool sends. A signed-in account is required to use these tools. See Section 8 for more detail.
             </li>
             <li>
-              <strong className="text-[#404040] dark:text-[#D4D4D4]">No server-side file storage.</strong> SammaPix does not store any user-uploaded files on its servers, whether for client-side or AI tools. All file processing is ephemeral. Once your browser session ends or you navigate away, your files are no longer accessible through the Service. We provide no backup or recovery mechanism for your files. See Section 6 for the critical disclaimer regarding file liability.
+              <strong className="text-[#404040] dark:text-[#D4D4D4]">No server-side file storage.</strong> SammaPix does not store any user-uploaded files on its servers, whether for client-side tools, the HEIC converter, AI tools or the API. All file processing is ephemeral. Once your browser session ends or you navigate away, your files are no longer accessible through the Service. We provide no backup or recovery mechanism for your files. See Section 6 for the critical disclaimer regarding file liability.
             </li>
           </ul>
           <p className="mt-3">
@@ -187,7 +187,7 @@ export default function TermsPage() {
               6.2 No File Storage — No Recovery
             </p>
             <p>
-              SammaPix does not store any file you process through the Service on its servers or any persistent storage medium. All processing is ephemeral: files exist in your browser&apos;s memory for the duration of the processing operation and are not retained by SammaPix in any form after processing completes or your session ends.
+              SammaPix does not store any file you process through the Service on its servers or any persistent storage medium. All processing is ephemeral: files exist in your browser&apos;s memory (or, for the HEIC converter, AI tools and the API, briefly in our server&apos;s memory) for the duration of the processing operation and are not retained by SammaPix in any form after processing completes or your session ends.
             </p>
             <p>
               <strong className="text-[#404040] dark:text-[#D4D4D4]">SammaPix provides no backup mechanism, no file recovery service, and no guarantee of access to processed files after download.</strong> If you fail to download a processed file before navigating away, refreshing the page, or closing your browser, that file is permanently inaccessible through the Service and SammaPix has no ability to restore it.
@@ -250,7 +250,7 @@ export default function TermsPage() {
             8. AI Tools — Disclaimer and Limitations
           </h2>
           <p>
-            The following tools are powered by the Google Gemini 2.5 Flash API: AI Rename, AI Alt Text, AI Organize, AI Photo Sort, and Transcribe. When you use these tools, a reduced-resolution thumbnail of your image (or, for Transcribe, the audio file) is transmitted to Google&apos;s servers for processing. A signed-in account is required.
+            The following tools are powered by the Google Gemini 2.5 Flash API: AI Rename, AI Alt Text, AI Organize, Image to Text (OCR), Extract Document, and Transcribe. When you use these tools, a reduced copy of your image or the full file, depending on the tool (see the Privacy Policy), is transmitted to Google&apos;s servers for processing. A signed-in account is required.
           </p>
           <p className="mt-3">
             <strong className="text-[#404040] dark:text-[#D4D4D4]">AI outputs are provided strictly &ldquo;as is&rdquo; and without warranty of any kind.</strong> SammaPix makes no representations and provides no guarantees regarding the accuracy, completeness, relevance, suitability, or fitness for any particular purpose of any AI-generated output, including but not limited to:
@@ -309,7 +309,7 @@ export default function TermsPage() {
             You retain full ownership of all images, audio files, and other content you process through the Service (&ldquo;Your Content&rdquo;). These Terms do not grant SammaPix any ownership interest in Your Content.
           </p>
           <p className="mt-3">
-            By using the AI tools, you grant SammaPix a limited, non-exclusive, royalty-free, temporary licence to transmit the relevant thumbnail or audio data to our AI processing partners (Google Gemini) solely for the purpose of generating the requested output on your behalf. This licence is strictly limited to what is technically necessary to provide the Service and does not include any right to store, display, sublicense, or use Your Content for any other purpose.
+            By using the AI tools, you grant SammaPix a limited, non-exclusive, royalty-free, temporary licence to transmit the relevant image, document or audio data to our AI processing partners (Google Gemini) solely for the purpose of generating the requested output on your behalf. This licence is strictly limited to what is technically necessary to provide the Service and does not include any right to store, display, sublicense, or use Your Content for any other purpose.
           </p>
           <p className="mt-4 font-medium text-[#404040] dark:text-[#D4D4D4]">SammaPix Intellectual Property</p>
           <p className="mt-2">

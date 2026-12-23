@@ -45,7 +45,7 @@ export default function TerminiItPage() {
           Termini di Servizio
         </h1>
         <p className="text-sm text-[#A3A3A3] dark:text-[#737373]">
-          Ultimo aggiornamento: 8 luglio 2026
+          Ultimo aggiornamento: 23 dicembre 2026
         </p>
       </div>
 
@@ -90,13 +90,13 @@ export default function TerminiItPage() {
           </p>
           <ul className="mt-2 pl-5 list-disc space-y-1">
             <li>
-              <strong className="text-[#404040] dark:text-[#D4D4D4]">Elaborazione lato client.</strong> La maggior parte degli strumenti, tra cui Comprimi, Converti in WebP, Convertitore HEIC, Ridimensionamento Batch, Ritaglia, Filigrana, Filtri Fotografici, Trova Duplicati, Selezione Foto, Visualizzatore EXIF, PDF in Immagine, Rinomina in Batch, Ottimizza per Web, Pronto per il Blog e AI Organizza (ordinamento locale), elabora tutti i dati delle immagini interamente nel tuo browser web. Per questi strumenti, nessun dato delle immagini viene trasmesso ai nostri server o a terze parti in nessun momento.
+              <strong className="text-[#404040] dark:text-[#D4D4D4]">Elaborazione lato client.</strong> La maggior parte degli strumenti, tra cui Comprimi, Converti in WebP, Ridimensionamento Batch, Ritaglia, Filigrana, Filtri Fotografici, Trova Duplicati, Selezione Foto, Visualizzatore EXIF, PDF in Immagine, Rinomina in Batch, Ottimizza per Web, Pronto per il Blog e AI Organizza (ordinamento locale), elabora tutti i dati delle immagini interamente nel tuo browser web. Per questi strumenti, nessun dato delle immagini viene trasmesso ai nostri server o a terze parti in nessun momento. Anche il convertitore HEIC lavora nel browser per le foto oltre 4,4 MB; le foto HEIC più piccole vengono convertite sul nostro server e rimandate subito indietro.
             </li>
             <li>
-              <strong className="text-[#404040] dark:text-[#D4D4D4]">Strumenti AI che richiedono la trasmissione di dati.</strong> Gli strumenti AI Rinomina, AI Alt Text, AI Ordina Foto, AI Organizza (assistito dal cloud) e Trascrivi inviano un&apos;anteprima a risoluzione ridotta (o, per Trascrivi, il file audio) all&apos;API Gemini di Google per l&apos;analisi. Per utilizzare questi strumenti è necessario un account registrato. Vedi la Sezione 8 per ulteriori dettagli.
+              <strong className="text-[#404040] dark:text-[#D4D4D4]">Strumenti AI che richiedono la trasmissione di dati.</strong> Gli strumenti AI Rinomina, AI Alt Text, AI Organizza, Immagine in Testo (OCR), Estrai Documento e Trascrivi inviano dati, tramite il nostro server, all&apos;API Gemini di Google per l&apos;analisi: una copia ridotta dell&apos;immagine per AI Rinomina e AI Alt Text, il file intero per AI Organizza (immagini), Immagine in Testo, Estrai Documento e Trascrivi. L&apos;Informativa sulla Privacy elenca cosa invia ogni strumento. Per utilizzare questi strumenti è necessario un account registrato. Vedi la Sezione 8 per ulteriori dettagli.
             </li>
             <li>
-              <strong className="text-[#404040] dark:text-[#D4D4D4]">Nessuna archiviazione lato server dei file.</strong> SammaPix non archivia sui propri server alcun file caricato dagli utenti, né per gli strumenti lato client né per gli strumenti AI. Tutta l&apos;elaborazione dei file è effimera. Una volta terminata la sessione del browser o dopo aver navigato altrove, i tuoi file non sono più accessibili tramite il Servizio. Non forniamo alcun meccanismo di backup o recupero dei file. Vedi la Sezione 6 per le limitazioni di responsabilità critiche relative ai file.
+              <strong className="text-[#404040] dark:text-[#D4D4D4]">Nessuna archiviazione lato server dei file.</strong> SammaPix non archivia sui propri server alcun file caricato dagli utenti, né per gli strumenti lato client, né per il convertitore HEIC, gli strumenti AI o l&apos;API. Tutta l&apos;elaborazione dei file è effimera. Una volta terminata la sessione del browser o dopo aver navigato altrove, i tuoi file non sono più accessibili tramite il Servizio. Non forniamo alcun meccanismo di backup o recupero dei file. Vedi la Sezione 6 per le limitazioni di responsabilità critiche relative ai file.
             </li>
           </ul>
           <p className="mt-3">
@@ -206,7 +206,7 @@ export default function TerminiItPage() {
               6.2 Nessuna Archiviazione dei File: Nessun Recupero Possibile
             </p>
             <p>
-              SammaPix non archivia alcun file elaborato tramite il Servizio sui propri server o su qualsiasi supporto di archiviazione persistente. Tutta l&apos;elaborazione è effimera: i file esistono nella memoria del browser per la durata dell&apos;operazione di elaborazione e non vengono conservati da SammaPix in alcuna forma dopo il completamento dell&apos;elaborazione o al termine della sessione.
+              SammaPix non archivia alcun file elaborato tramite il Servizio sui propri server o su qualsiasi supporto di archiviazione persistente. Tutta l&apos;elaborazione è effimera: i file esistono nella memoria del browser (o, per il convertitore HEIC, gli strumenti AI e l&apos;API, per poco tempo nella memoria del nostro server) per la durata dell&apos;operazione di elaborazione e non vengono conservati da SammaPix in alcuna forma dopo il completamento dell&apos;elaborazione o al termine della sessione.
             </p>
             <p>
               <strong className="text-[#404040] dark:text-[#D4D4D4]">SammaPix non fornisce alcun meccanismo di backup, alcun servizio di recupero file e nessuna garanzia di accesso ai file elaborati dopo il download.</strong> Se non scarichi un file elaborato prima di navigare altrove, aggiornare la pagina o chiudere il browser, quel file è permanentemente inaccessibile tramite il Servizio e SammaPix non ha alcuna possibilità di ripristinarlo.
@@ -269,7 +269,7 @@ export default function TerminiItPage() {
             8. Strumenti AI: Limitazioni di Responsabilità e Avvertenze
           </h2>
           <p>
-            I seguenti strumenti sono basati sull&apos;API Google Gemini 2.5 Flash: AI Rinomina, AI Alt Text, AI Organizza, AI Ordina Foto e Trascrivi. Quando utilizzi questi strumenti, un&apos;anteprima a risoluzione ridotta della tua immagine (o, per Trascrivi, il file audio) viene trasmessa ai server di Google per l&apos;elaborazione. È necessario un account registrato.
+            I seguenti strumenti sono basati sull&apos;API Google Gemini 2.5 Flash: AI Rinomina, AI Alt Text, AI Organizza, Immagine in Testo (OCR), Estrai Documento e Trascrivi. Quando utilizzi questi strumenti, una copia ridotta della tua immagine o il file intero, a seconda dello strumento (vedi l&apos;Informativa sulla Privacy), viene trasmessa ai server di Google per l&apos;elaborazione. È necessario un account registrato.
           </p>
           <p className="mt-3">
             <strong className="text-[#404040] dark:text-[#D4D4D4]">Gli output AI sono forniti esclusivamente &ldquo;così come sono&rdquo; e senza alcuna garanzia di alcun tipo.</strong> SammaPix non rilascia dichiarazioni né fornisce garanzie riguardo all&apos;accuratezza, completezza, pertinenza, idoneità o adeguatezza per qualsiasi scopo specifico di qualsiasi output generato dall&apos;AI, inclusi, a titolo esemplificativo:
@@ -328,7 +328,7 @@ export default function TerminiItPage() {
             Mantieni la piena titolarità di tutte le immagini, i file audio e gli altri contenuti che elabori tramite il Servizio (&ldquo;I Tuoi Contenuti&rdquo;). I presenti Termini non attribuiscono a SammaPix alcun interesse di proprietà sui Tuoi Contenuti.
           </p>
           <p className="mt-3">
-            Utilizzando gli strumenti AI, concedi a SammaPix una licenza limitata, non esclusiva, a titolo gratuito e temporanea per trasmettere i dati di anteprima o audio rilevanti ai nostri partner di elaborazione AI (Google Gemini) al solo scopo di generare l&apos;output richiesto per tuo conto. Questa licenza è strettamente limitata a quanto tecnicamente necessario per fornire il Servizio e non include alcun diritto di archiviare, visualizzare, sublicenziare o utilizzare I Tuoi Contenuti per qualsiasi altro scopo.
+            Utilizzando gli strumenti AI, concedi a SammaPix una licenza limitata, non esclusiva, a titolo gratuito e temporanea per trasmettere i dati di immagine, documento o audio rilevanti ai nostri partner di elaborazione AI (Google Gemini) al solo scopo di generare l&apos;output richiesto per tuo conto. Questa licenza è strettamente limitata a quanto tecnicamente necessario per fornire il Servizio e non include alcun diritto di archiviare, visualizzare, sublicenziare o utilizzare I Tuoi Contenuti per qualsiasi altro scopo.
           </p>
           <p className="mt-4 font-medium text-[#404040] dark:text-[#D4D4D4]">Proprietà Intellettuale di SammaPix</p>
           <p className="mt-2">

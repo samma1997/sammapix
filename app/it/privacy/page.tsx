@@ -45,7 +45,7 @@ export default function PrivacyItPage() {
           Informativa sulla Privacy
         </h1>
         <p className="text-sm text-[#A3A3A3] dark:text-[#737373]">
-          Ultimo aggiornamento: 8 luglio 2026
+          Ultimo aggiornamento: 23 dicembre 2026
         </p>
       </div>
 
@@ -96,7 +96,7 @@ export default function PrivacyItPage() {
           </h2>
 
           <p className="font-medium text-[#404040] dark:text-[#D4D4D4]">
-            Per la grande maggioranza degli strumenti, le tue immagini non lasciano mai il tuo dispositivo.
+            Per la maggior parte degli strumenti, le tue immagini non lasciano mai il tuo dispositivo. Le eccezioni sono elencate qui sotto: il convertitore HEIC per le foto più piccole, gli strumenti AI e l&apos;API per sviluppatori.
           </p>
           <p className="mt-2">
             I seguenti strumenti elaborano tutti i dati delle immagini interamente nel tuo browser web, utilizzando la CPU locale e le API del browser. Nessun dato relativo alle immagini viene trasmesso ai server di SammaPix o a terze parti in nessun momento del processo:
@@ -104,7 +104,6 @@ export default function PrivacyItPage() {
           <ul className="mt-2 pl-5 list-disc space-y-1 columns-2">
             <li>Comprimi (JPG, PNG, WebP, GIF, AVIF)</li>
             <li>Converti in WebP</li>
-            <li>Convertitore HEIC</li>
             <li>Ridimensionamento Batch</li>
             <li>Ritaglia e Proporzioni</li>
             <li>Filigrana</li>
@@ -119,27 +118,40 @@ export default function PrivacyItPage() {
           </ul>
 
           <p className="mt-4 font-medium text-[#404040] dark:text-[#D4D4D4]">
-            Strumenti AI: trasmissione limitata e temporanea a Google Gemini
+            Convertitore HEIC: le foto fino a 4,4 MB vengono convertite sul nostro server
           </p>
           <p className="mt-2">
-            I seguenti strumenti richiedono un account registrato e inviano dati all&apos;API Google Gemini 2.5 Flash per l&apos;analisi AI. In ogni caso viene trasmessa solo un&apos;anteprima a risoluzione ridotta (massimo 512 pixel sul lato più lungo), non il file originale completo:
+            Quando converti una foto HEIC/HEIF fino a 4,4 MB, il file viene inviato al server di SammaPix, convertito e rimandato subito al tuo browser. Le foto HEIC più grandi vengono convertite nel tuo browser e non vengono trasmesse. Il server tiene il file in memoria solo per la conversione e non lo archivia. Questo strumento non richiede un account e non invia la foto a terze parti.
+          </p>
+
+          <p className="mt-4 font-medium text-[#404040] dark:text-[#D4D4D4]">
+            Strumenti AI: trasmissione temporanea a Google Gemini
+          </p>
+          <p className="mt-2">
+            I seguenti strumenti richiedono un account registrato e inviano dati, tramite il server di SammaPix, all&apos;API Google Gemini 2.5 Flash per l&apos;analisi AI. Cosa viene inviato dipende dallo strumento:
           </p>
           <ul className="mt-2 pl-5 list-disc space-y-1">
             <li>
-              <strong className="text-[#404040] dark:text-[#D4D4D4]">AI Rinomina</strong> — genera un nome file descrittivo e ottimizzato per la SEO a partire dal contenuto visivo dell&apos;anteprima.
+              <strong className="text-[#404040] dark:text-[#D4D4D4]">AI Rinomina</strong> — invia una copia ridotta dell&apos;immagine (al massimo 1024 pixel sul lato più lungo) e genera un nome file descrittivo e ottimizzato per la SEO.
             </li>
             <li>
-              <strong className="text-[#404040] dark:text-[#D4D4D4]">AI Alt Text</strong> — genera una descrizione di accessibilità a partire dal contenuto visivo dell&apos;anteprima.
+              <strong className="text-[#404040] dark:text-[#D4D4D4]">AI Alt Text</strong> — invia una copia ridotta dell&apos;immagine (al massimo 512 pixel sul lato più lungo) e genera una descrizione di accessibilità.
             </li>
             <li>
-              <strong className="text-[#404040] dark:text-[#D4D4D4]">AI Ordina Foto / AI Organizza</strong> — categorizza le immagini per contenuto visivo per l&apos;organizzazione in batch.
+              <strong className="text-[#404040] dark:text-[#D4D4D4]">AI Organizza</strong> — invia l&apos;immagine intera per le immagini, e i primi 1.000 caratteri di testo per i documenti, per dividere i file in categorie.
             </li>
             <li>
-              <strong className="text-[#404040] dark:text-[#D4D4D4]">Trascrivi</strong> — invia il file audio (non un&apos;anteprima) a Google Gemini per la conversione da parlato a testo.
+              <strong className="text-[#404040] dark:text-[#D4D4D4]">Immagine in Testo (OCR)</strong> — invia l&apos;immagine intera (fino a 20 MB) per estrarne il testo.
+            </li>
+            <li>
+              <strong className="text-[#404040] dark:text-[#D4D4D4]">Estrai Documento</strong> — invia il file intero (fino a 20 MB) per estrarne il contenuto.
+            </li>
+            <li>
+              <strong className="text-[#404040] dark:text-[#D4D4D4]">Trascrivi</strong> — invia il file audio intero (fino a 100 MB) per la conversione da parlato a testo.
             </li>
           </ul>
           <p className="mt-3">
-            SammaPix non conserva alcuna copia dell&apos;anteprima o del file audio dopo il completamento della chiamata API a Google Gemini. L&apos;anteprima o il file audio esiste in modo transitorio nella memoria del server esclusivamente per effettuare la richiesta API e non viene registrato, memorizzato nella cache o archiviato.
+            SammaPix non conserva alcuna copia dei dati inviati a Google Gemini dopo il completamento della chiamata API. I dati esistono in modo transitorio nella memoria del server esclusivamente per effettuare la richiesta API e SammaPix non li memorizza nella cache né li archivia.
           </p>
           <p className="mt-3">
             Il trattamento dei dati inviati all&apos;API Gemini da parte di Google è disciplinato dalla propria informativa sulla privacy e dai{" "}
@@ -154,7 +166,14 @@ export default function PrivacyItPage() {
             . Non siamo responsabili delle pratiche di trattamento dei dati di Google. Ti invitiamo a consultare la documentazione di Google prima di utilizzare gli strumenti AI se hai dubbi sui dati che stai inviando.
           </p>
           <p className="mt-3">
-            La base giuridica per la trasmissione dei dati di anteprima a Google Gemini è l&apos;esecuzione del contratto con te (art. 6, par. 1, lett. b) GDPR), ovvero la fornitura delle funzionalità degli strumenti AI da te richieste.
+            La base giuridica per la trasmissione di questi dati a Google Gemini è l&apos;esecuzione del contratto con te (art. 6, par. 1, lett. b) GDPR), ovvero la fornitura delle funzionalità degli strumenti AI da te richieste.
+          </p>
+
+          <p className="mt-4 font-medium text-[#404040] dark:text-[#D4D4D4]">
+            API per sviluppatori e server MCP
+          </p>
+          <p className="mt-2">
+            Se usi l&apos;API o il server MCP di SammaPix con una chiave API, i file che invii vengono elaborati sul server di SammaPix, che restituisce il risultato nella risposta. I file restano in memoria solo per la richiesta e non vengono archiviati. Le operazioni dell&apos;API non inviano i tuoi file a terze parti.
           </p>
         </section>
 

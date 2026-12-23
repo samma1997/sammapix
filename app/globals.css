@@ -529,3 +529,4 @@ body:has(main[data-nf]) footer { display: none; }
 .blog-art.legal > section + section { border-top: 1px solid #E5E5E0; padding-top: 2rem; }
 .blog-art.legal h2 { margin-top: 0; }
 .blog-art.legal code, .blog-art.legal .bg-\[\#F5F5F5\] { background: #F6F6F1; font-family: var(--font-mono), ui-monospace, monospace; font-size: 0.85em; }
+.blog-art.legal p.font-medium { font-weight: 700; color: #0A0A0A; margin-top: 1.6em; }
