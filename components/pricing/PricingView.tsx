@@ -277,7 +277,7 @@ export default function PricingView() {
         {/* Telefono: 3 linguette, parte su Day Pass */}
         <div className="mt-6 flex flex-col gap-3 md:hidden">
           <p className="m-0 font-mono text-[10px] font-bold uppercase tracking-[0.06em] text-grey">{t.tap}</p>
-          <div className="grid grid-cols-3 overflow-hidden rounded-xl shadow-[inset_0_0_0_1.5px_#0A0A0A]" role="tablist">
+          <div className="grid grid-cols-3 overflow-hidden rounded-xl border-[1.5px] border-ink" role="tablist">
             {plans.map((p, i) => (
               <button
                 key={p.key}

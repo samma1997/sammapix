@@ -22,7 +22,7 @@ export default function MultiplexAd({ className = "" }: { className?: string }) 
 
   return (
     <div className={`my-10 ${className}`}>
-      <p className="text-[10px] uppercase tracking-wide text-[#A3A3A3] dark:text-[#525252] mb-1.5">
+      <p className="text-[10px] uppercase tracking-wide text-grey dark:text-[#525252] mb-1.5">
         Sponsored
       </p>
       <AdUnit adSlot={AD_SLOTS.multiplex} adFormat="autorelaxed" className="rounded-lg overflow-hidden" />

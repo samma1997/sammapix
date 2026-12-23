@@ -43,7 +43,7 @@ export default function BlogClient() {
         {/* Search */}
         <div className="relative mb-6">
           <Search
-            className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#A3A3A3] dark:text-[#737373]"
+            className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-grey dark:text-[#737373]"
             strokeWidth={1.5}
           />
           <input
@@ -52,13 +52,13 @@ export default function BlogClient() {
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search articles..."
             aria-label="Search articles"
-            className="border-[1.5px] border-ink rounded-[10px] pl-9 pr-9 py-3 text-[15px] w-full focus:border-ink focus:outline-none bg-white dark:bg-[#1E1E1E] text-[#171717] dark:text-[#E5E5E5] placeholder:text-[#A3A3A3] dark:placeholder:text-[#737373]"
+            className="border-[1.5px] border-ink rounded-[10px] pl-9 pr-9 py-3 text-[15px] w-full focus:border-ink focus:outline-none bg-white dark:bg-[#1E1E1E] text-[#171717] dark:text-[#E5E5E5] placeholder:text-[#767676] dark:placeholder:text-[#737373]"
           />
           {query && (
             <button
               onClick={() => setQuery("")}
               aria-label="Clear search"
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-[#A3A3A3] dark:text-[#737373] hover:text-[#525252] dark:hover:text-[#A3A3A3] transition-colors"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-grey dark:text-[#737373] hover:text-[#525252] dark:hover:text-[#A3A3A3] transition-colors"
             >
               <X className="h-3.5 w-3.5" strokeWidth={1.5} />
             </button>
@@ -84,7 +84,7 @@ export default function BlogClient() {
 
         {/* Results count — only when filtering */}
         {(query || activeCategory !== "All") && filtered.length > 0 && (
-          <p className="text-xs text-[#A3A3A3] dark:text-[#737373] mb-6">
+          <p className="text-xs text-grey dark:text-[#737373] mb-6">
             {filtered.length} {filtered.length === 1 ? "article" : "articles"}
             {activeCategory !== "All" && ` in ${activeCategory}`}
             {query && ` for "${query}"`}
@@ -94,7 +94,7 @@ export default function BlogClient() {
         {/* Empty state */}
         {filtered.length === 0 && (
           <div className="py-20 text-center">
-            <p className="text-sm text-[#737373] dark:text-[#A3A3A3] mb-4">
+            <p className="text-sm text-grey dark:text-[#A3A3A3] mb-4">
               No articles found
               {query && (
                 <>
@@ -146,18 +146,18 @@ export default function BlogClient() {
                   <h2 className="font-display text-[18px] tracking-[-0.02em] font-bold text-[#171717] dark:text-[#E5E5E5] leading-snug mb-2 line-clamp-2 group-hover:text-[#404040] dark:group-hover:text-white transition-colors">
                     {post.title}
                   </h2>
-                  <p className="text-xs text-[#737373] dark:text-[#A3A3A3] leading-relaxed mb-4 line-clamp-2">
+                  <p className="text-xs text-grey dark:text-[#A3A3A3] leading-relaxed mb-4 line-clamp-2">
                     {post.description}
                   </p>
                   <div className="flex items-center justify-between">
                     <time
                       dateTime={post.date}
-                      className="text-[11px] text-[#A3A3A3] dark:text-[#737373]"
+                      className="text-[11px] text-grey dark:text-[#737373]"
                     >
                       {formatDate(post.date)}
                     </time>
                     <ArrowRight
-                      className="h-3.5 w-3.5 text-[#D4D4D4] dark:text-[#525252] group-hover:text-[#737373] dark:group-hover:text-[#A3A3A3] group-hover:translate-x-0.5 transition-all"
+                      className="h-3.5 w-3.5 text-grey dark:text-[#525252] group-hover:text-[#737373] dark:group-hover:text-[#A3A3A3] group-hover:translate-x-0.5 transition-all"
                       strokeWidth={1.5}
                     />
                   </div>
