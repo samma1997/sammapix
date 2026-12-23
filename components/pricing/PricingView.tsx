@@ -119,11 +119,12 @@ export default function PricingView() {
   const proPeriod = annual ? (isIt ? "all’anno" : "per year") : isIt ? "al mese" : "per month";
   const fullCents = annual ? (isIt ? 6499 : 6500) : isIt ? 899 : 900;
   const nowCents = annual ? annualCents : monthlyCents;
+  const offPercent = Math.round((1 - nowCents / fullCents) * 100);
   // Con lo sconto founding attivo si vede anche il prezzo pieno, altrimenti la cifra non si capisce.
   const proPer: React.ReactNode = nowCents < fullCents ? (
     <>
       {proPeriod} · <s>{curr}{fmt(fullCents)}</s>{" "}
-      <b className="text-lime">{Math.round((1 - nowCents / fullCents) * 100)}% {isIt ? "di sconto" : "off"}</b>
+      <b className="text-lime">{offPercent}% {isIt ? "di sconto" : "off"}</b>
     </>
   ) : proPeriod;
 
@@ -191,7 +192,7 @@ export default function PricingView() {
           type="button"
           aria-pressed={annual === a}
           onClick={() => setAnnual(a)}
-          className={`h-10 rounded-full px-4 text-sm font-bold transition-colors duration-150 ${annual === a ? "bg-ink text-white" : "bg-transparent text-ink hover:bg-lime"}`}
+          className={`h-10 whitespace-nowrap rounded-full px-4 text-sm font-bold transition-colors duration-150 ${annual === a ? "bg-ink text-white" : "bg-transparent text-ink hover:bg-lime"}`}
         >
           {a ? t.yearly : t.monthly}
         </button>
@@ -227,7 +228,7 @@ export default function PricingView() {
       <ul className="m-0 list-none p-0">
         {t.rows.map((r, i) => (
           <li key={r} className={`flex items-center gap-2.5 border-b py-2.5 text-[13px] ${p.key === "pro" ? "border-[#2E2E2E]" : "border-ink/15"}`}>
-            <PixelIcon kind={icons[i]} size={16} />
+            <PixelIcon kind={icons[i]} size={16} className={p.key === "pro" ? "[&_path:first-child]:fill-white" : undefined} />
             <span className="flex-1">{r}</span>
             <span className="font-bold">{values[p.key][i]}</span>
           </li>
@@ -253,14 +254,23 @@ export default function PricingView() {
             </h1>
             <p className="m-0 max-w-[640px] text-[15px] leading-[1.5] text-grey md:text-lg">{t.sub}</p>
           </div>
-          <div className="hidden lg:block">{toggle}</div>
+          <div className="hidden md:block">{toggle}</div>
         </div>
+
+        {/* Perché il Pro costa meno del listino: condizioni vere del coupon founding su Stripe */}
+        {nowCents < fullCents && founding && founding.spotsLeft > 0 && (
+          <p className="m-0 mt-6 rounded-xl bg-lime px-4 py-3 text-[14px] leading-[1.45] text-ink shadow-[inset_0_0_0_1.5px_#0A0A0A] md:mt-8 md:px-5 md:text-[15px]">
+            <b>{isIt ? `Prezzo founding: ${offPercent}% di sconto sul Pro.` : `Founding price: ${offPercent}% off Pro.`}</b>{" "}
+            {isIt
+              ? `Per i primi ${founding.totalSpots} iscritti, ne restano ${founding.spotsLeft}. Tieni questo prezzo finché resti abbonato.`
+              : `For the first ${founding.totalSpots} members, ${founding.spotsLeft} spots left. You keep this price for as long as you stay subscribed.`}
+          </p>
+        )}
 
         <span id="day-pass" className="block scroll-mt-24" aria-hidden="true" />
         {/* Computer: una sola tabella */}
         <div className="mt-8 hidden overflow-hidden rounded-2xl border-[1.5px] border-ink md:grid md:grid-cols-[1.3fr_1fr_1fr_1fr]">
-          <div className="border-b-[1.5px] border-r-[1.5px] border-ink p-5 lg:hidden">{toggle}</div>
-          <div className="hidden border-b-[1.5px] border-r-[1.5px] border-ink lg:block" />
+          <div className="border-b-[1.5px] border-r-[1.5px] border-ink" />
           {plans.map((p, i) => (
             <div key={p.key} className={`flex flex-col gap-1 border-b-[1.5px] border-ink p-5 lg:p-6 ${i < 2 ? "border-r-[1.5px]" : ""} ${p.head}`}>
               <span className="font-mono text-[11px] font-bold uppercase tracking-[0.06em]">{p.name}</span>
