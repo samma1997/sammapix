@@ -119,55 +119,55 @@ export default function ComprimiADimensionePage() {
   };
 
   return (
-    <div className="max-w-3xl mx-auto px-4 sm:px-6 py-14">
+    <div className="mx-auto max-w-[1100px] px-4 py-10 text-ink md:px-14 md:py-14">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-[#A3A3A3] mb-10">
-        <Link href="/it" className="hover:text-[#525252] transition-colors">
+      <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-grey">
+        <Link href="/it" className="hover:text-ink">
           {APP_NAME}
         </Link>
         <span>/</span>
-        <span className="text-[#525252]">Comprimi a dimensione</span>
+        <span className="text-ink">Comprimi a dimensione</span>
       </nav>
 
-      <h1 className="text-2xl font-bold text-[#171717] dark:text-[#E5E5E5] mb-3">
+      <h1 className="mb-4 font-display text-[40px] font-bold leading-[1.02] tracking-[-0.05em] md:text-[60px]">
         Comprimi la tua immagine alla dimensione esatta
       </h1>
-      <p className="text-sm text-[#737373] leading-relaxed mb-10">
+      <p className="mb-10 max-w-[720px] text-[16px] leading-[1.5] text-grey md:text-[18px]">
         Scegli la dimensione target e SammaPix comprime la tua foto esattamente a quel peso,
         direttamente nel browser. Nessun upload, nessun server: i tuoi file restano sempre privati.
       </p>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {SIZES.map(({ slug, label, description }) => (
           <Link
             key={slug}
             href={`/compress-to/${slug}`}
-            className="group p-4 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md bg-white dark:bg-[#191919] hover:bg-[#FAFAFA] dark:hover:bg-[#1F1F1F] transition-colors"
+            className="group rounded-2xl bg-white p-5 shadow-[inset_0_0_0_1.5px_#0A0A0A] transition-colors hover:bg-paper"
           >
             <div className="flex items-center justify-between mb-1.5">
-              <p className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5]">{label}</p>
+              <p className="text-[16px] font-bold">{label}</p>
               <ArrowRight
-                className="h-3.5 w-3.5 text-[#A3A3A3] group-hover:text-[#525252] dark:group-hover:text-[#A3A3A3] transition-colors"
+                className="h-3.5 w-3.5 text-grey transition-transform duration-200 ease-[cubic-bezier(.32,.72,0,1)] group-hover:translate-x-0.5 group-hover:text-ink"
                 strokeWidth={1.5}
               />
             </div>
-            <p className="text-xs text-[#737373] leading-relaxed">{description}</p>
+            <p className="text-[13px] leading-relaxed text-grey">{description}</p>
           </Link>
         ))}
       </div>
 
-      <div className="mt-12 pt-8 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <h2 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">Esplora altro</h2>
+      <div className="mt-12 border-t-[1.5px] border-ink pt-8">
+        <h2 className="mb-4 font-display text-[24px] font-bold tracking-[-0.04em] md:text-[30px]">Esplora altro</h2>
         <div className="flex flex-wrap gap-2">
           {EXPLORE.map((l) => (
             <Link
               key={l.href}
               href={l.href}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md text-[#525252] hover:border-[#A3A3A3] hover:text-[#171717] dark:text-[#E5E5E5] bg-white dark:bg-[#1E1E1E] transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[13px] font-bold shadow-[inset_0_0_0_1.5px_#0A0A0A] transition-colors hover:bg-lime"
             >
               {l.name} <ArrowRight className="h-3 w-3" strokeWidth={1.5} />
             </Link>

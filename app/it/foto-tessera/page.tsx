@@ -78,21 +78,21 @@ export default function FotoTesseraPage() {
   };
 
   return (
-    <div className="max-w-3xl mx-auto px-4 sm:px-6 py-14">
+    <div className="mx-auto max-w-[1100px] px-4 py-10 text-ink md:px-14 md:py-14">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-[#A3A3A3] mb-10">
-        <Link href="/it" className="hover:text-[#525252] transition-colors">
+      <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-grey">
+        <Link href="/it" className="hover:text-ink">
           {APP_NAME}
         </Link>
         <span>/</span>
-        <span className="text-[#525252]">Foto tessera</span>
+        <span className="text-ink">Foto tessera</span>
       </nav>
 
-      <h1 className="text-2xl font-bold text-[#171717] dark:text-[#E5E5E5] mb-3">
+      <h1 className="mb-4 font-display text-[40px] font-bold leading-[1.02] tracking-[-0.05em] md:text-[60px]">
         Crea la tua foto tessera online, gratis
       </h1>
-      <p className="text-sm text-[#737373] leading-relaxed mb-6">
+      <p className="mb-6 max-w-[720px] text-[16px] leading-[1.5] text-grey">
         Prepara la foto tessera per carta d'identità, passaporto, patente e documenti nel formato
         35x45 mm con sfondo bianco, direttamente nel tuo browser. Nessun upload, nessun server: la
         foto resta sul tuo dispositivo.
@@ -100,34 +100,34 @@ export default function FotoTesseraPage() {
 
       <Link
         href="/passport-photo/italy"
-        className="inline-flex items-center gap-2 rounded-md bg-[#171717] dark:bg-white text-white dark:text-[#171717] text-sm font-medium px-5 py-2.5 hover:bg-[#262626] dark:hover:bg-[#E5E5E5] transition-colors mb-12"
+        className="mb-12 inline-flex h-12 items-center gap-2 rounded-full bg-ink px-6 text-[15px] font-bold text-white transition-colors duration-200 hover:bg-lime hover:text-ink"
       >
         Crea la foto tessera <ArrowRight className="h-4 w-4" strokeWidth={2} />
       </Link>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {USI.map((u) => (
-          <div key={u.title} className="p-4 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md bg-white dark:bg-[#191919]">
-            <p className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-1">{u.title}</p>
-            <p className="text-xs text-[#737373] leading-relaxed">{u.body}</p>
+          <div key={u.title} className="rounded-2xl bg-white p-5 shadow-[inset_0_0_0_1.5px_#0A0A0A]">
+            <p className="mb-1 text-[16px] font-bold">{u.title}</p>
+            <p className="text-[13px] leading-relaxed text-grey">{u.body}</p>
           </div>
         ))}
       </div>
 
       <div className="mt-14">
-        <h2 className="text-xs text-[#A3A3A3] uppercase tracking-widest mb-6">Domande frequenti</h2>
+        <h2 className="mb-6 font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-grey">Domande frequenti</h2>
         <div className="space-y-6">
           {FAQS.map((f) => (
             <div key={f.question}>
-              <h3 className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5]">{f.question}</h3>
-              <p className="mt-1.5 text-sm text-[#737373] leading-relaxed">{f.answer}</p>
+              <h3 className="text-[15px] font-bold">{f.question}</h3>
+              <p className="mt-1.5 text-[15px] leading-relaxed text-grey">{f.answer}</p>
             </div>
           ))}
         </div>
       </div>
 
-      <div className="mt-12 pt-8 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <h2 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">Esplora altro</h2>
+      <div className="mt-12 border-t-[1.5px] border-ink pt-8">
+        <h2 className="mb-4 font-display text-[24px] font-bold tracking-[-0.04em] md:text-[30px]">Esplora altro</h2>
         <div className="flex flex-wrap gap-2">
           {[
             { name: "Comprimi a dimensione", href: "/it/comprimi-a-dimensione" },
@@ -137,7 +137,7 @@ export default function FotoTesseraPage() {
             <Link
               key={l.href}
               href={l.href}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md text-[#525252] hover:border-[#A3A3A3] hover:text-[#171717] dark:text-[#E5E5E5] bg-white dark:bg-[#1E1E1E] transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[13px] font-bold shadow-[inset_0_0_0_1.5px_#0A0A0A] transition-colors hover:bg-lime"
             >
               {l.name} <ArrowRight className="h-3 w-3" strokeWidth={1.5} />
             </Link>
