@@ -43,18 +43,26 @@ export default function SignInPage() {
   const fromTool = toolName(callbackUrl);
   const [providers, setProviders] = useState<Record<string, ClientSafeProvider> | null>(null);
   const [loading, setLoading] = useState<string | null>(null);
-  const [devEmail, setDevEmail] = useState("lucasamm97@gmail.com");
+  const [failed, setFailed] = useState(false);
+  const [devEmail, setDevEmail] = useState("");
 
   useEffect(() => {
-    getProviders().then(setProviders);
+    // Serve solo a sapere se c'è il dev-login: i bottoni veri non lo aspettano.
+    getProviders().then(setProviders).catch(() => {});
   }, []);
 
   const handleSignIn = async (providerId: string) => {
     setLoading(providerId);
+    setFailed(false);
     try {
+      // Se il servizio di accesso non risponde lo diciamo qui, invece di
+      // mandare la persona su una pagina di errore.
+      const available = providers ?? (await getProviders());
+      if (!available?.[providerId]) throw new Error("sign-in unavailable");
       await signIn(providerId, { callbackUrl });
     } catch {
       setLoading(null);
+      setFailed(true);
     }
   };
 
@@ -94,26 +102,20 @@ export default function SignInPage() {
           </p>
 
           <div className="mt-6 flex flex-col gap-3">
-            {providers ? (
-              <>
-                {providers["google"] &&
-                  providerBtn(
-                    "google",
-                    "Google",
-                    <span className="grid h-6 w-6 place-items-center rounded-full text-[12px] font-bold shadow-[inset_0_0_0_1.5px_#0A0A0A]">G</span>
-                  )}
-                {providers["github"] &&
-                  providerBtn(
-                    "github",
-                    "GitHub",
-                    <span className="grid h-6 w-6 place-items-center rounded-full bg-ink text-[9px] font-bold text-white">GH</span>
-                  )}
-              </>
-            ) : (
-              <>
-                <div className="h-14 animate-pulse rounded-xl bg-paper motion-reduce:animate-none" />
-                <div className="h-14 animate-pulse rounded-xl bg-paper motion-reduce:animate-none" />
-              </>
+            {providerBtn(
+              "google",
+              "Google",
+              <span className="grid h-6 w-6 place-items-center rounded-full text-[12px] font-bold shadow-[inset_0_0_0_1.5px_#0A0A0A]">G</span>
+            )}
+            {providerBtn(
+              "github",
+              "GitHub",
+              <span className="grid h-6 w-6 place-items-center rounded-full bg-ink text-[9px] font-bold text-white">GH</span>
+            )}
+            {failed && (
+              <p role="alert" className="m-0 text-[14px] leading-[1.45] text-[#B42318]">
+                Sign in is not working right now. Try again in a minute. The free tools work without an account.
+              </p>
             )}
           </div>
 
