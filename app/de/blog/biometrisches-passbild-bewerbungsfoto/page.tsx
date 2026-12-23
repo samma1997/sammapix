@@ -249,7 +249,7 @@ export default function Page() {
         ]}
         heroImage={
           <figure>
-            <Link href="/de/portfolio">
+            <Link href="/portfolio">
               <img
                 src="/luca-sammarco.jpg"
                 alt="Foto von Luca Sammarco, Gründer von SammaPix, Porträt für Passbild-Guide"
@@ -259,7 +259,7 @@ export default function Page() {
             </Link>
             <figcaption className="text-xs text-grey/70 mt-2 text-center">
               Ein gutes Porträtfoto ist der Ausgangspunkt für ein gültiges biometrisches Passbild. Foto aus dem{" "}
-              <Link href="/de/portfolio" className="underline">
+              <Link href="/portfolio" className="underline">
                 Portfolio
               </Link>
               .

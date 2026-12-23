@@ -5,7 +5,6 @@ import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { X, ArrowRight, Sparkles } from "lucide-react";
 import ComboFlowDemo from "@/components/tools/ComboFlowDemo";
-import { COMBO_SLUGS } from "@/lib/combos";
 
 /**
  * CombosLaunchModal — a visual, one-time announcement of the one-click combos,
@@ -15,18 +14,13 @@ import { COMBO_SLUGS } from "@/lib/combos";
  */
 
 const LS_KEY = "sammapix-combos-modal-seen";
-const COMBO_PATHS = new Set(COMBO_SLUGS.map((s) => `/tools/${s}`));
 
 export default function CombosLaunchModal() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
 
-  const hiddenHere =
-    !pathname ||
-    pathname.startsWith("/dashboard") ||
-    pathname.startsWith("/auth") ||
-    pathname === "/combos" ||
-    COMBO_PATHS.has(pathname);
+  // Only where people are choosing a tool: anywhere else it would cover what they came for.
+  const hiddenHere = pathname !== "/" && pathname !== "/tools";
 
   useEffect(() => {
     if (hiddenHere) return;

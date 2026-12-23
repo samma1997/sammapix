@@ -641,7 +641,7 @@ export default function HowToAddMadeWithAiLabelPage() {
               AI Label Tool
             </Link>
             <Link
-              href="/tools/watermark"
+              href="/tools/stampit"
               className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-hair rounded-md text-grey hover:border-ink hover:text-ink bg-white transition-colors"
             >
               Watermark Images

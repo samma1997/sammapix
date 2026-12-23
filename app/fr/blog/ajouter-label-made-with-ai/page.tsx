@@ -753,12 +753,12 @@ export default function Page() {
             </Link>
           </li>
           <li>
-            <Link href="/blog/how-to-remove-metadata-from-photos" className="underline">
+            <Link href="/blog/how-to-remove-exif-data-from-photos" className="underline">
               How to remove metadata from photos (EXIF)
             </Link>
           </li>
           <li>
-            <Link href="/blog/how-to-add-watermark-to-photo" className="underline">
+            <Link href="/blog/batch-watermark-photos-free" className="underline">
               How to add a watermark to a photo
             </Link>
           </li>

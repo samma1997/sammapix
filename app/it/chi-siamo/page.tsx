@@ -76,7 +76,7 @@ export default function ChiSiamoPage() {
     <div className="min-h-screen bg-white text-ink">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }} />
 
-      <div className="grid gap-8 px-4 pb-16 pt-7 md:grid-cols-[minmax(0,380px)_1fr] md:gap-14 md:px-14 md:pb-24 md:pt-14">
+      <div className="grid gap-8 px-4 pb-16 pt-7 md:grid-cols-[minmax(0,260px)_1fr] md:gap-10 md:px-10 lg:grid-cols-[minmax(0,380px)_1fr] lg:gap-14 lg:px-14 md:pb-24 md:pt-14">
         <aside className="md:sticky md:top-24 md:self-start">
           <div className="rounded-2xl p-5 shadow-[inset_0_0_0_1.5px_#0A0A0A] md:p-6">
             <div className="flex items-center gap-4 md:block">
@@ -145,7 +145,7 @@ export default function ChiSiamoPage() {
             <p className="m-0 mt-2 text-[15px] text-ink/80">
               {totalPhotos} foto da {allTrips.length} viaggi, tutte ottimizzate con SammaPix.
             </p>
-            <div className="mt-6 grid grid-cols-2 gap-2.5 md:mt-8 md:grid-cols-3 md:gap-3.5">
+            <div className="mt-6 grid grid-cols-2 gap-2.5 md:mt-8 md:gap-3.5 lg:grid-cols-3">
               {allTrips.map((trip) => (
                 <Link key={trip.slug} href={`/about/${trip.slug}`} className="group relative block aspect-[3/4] overflow-hidden rounded-xl bg-ink">
                   <Image
@@ -157,10 +157,10 @@ export default function ChiSiamoPage() {
                     unoptimized
                   />
                   <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/75 to-transparent" />
-                  <div className="absolute bottom-3 left-3 md:bottom-4 md:left-4">
-                    <p className="m-0 font-display text-[16px] font-bold text-white md:text-[20px]">{trip.destination}</p>
+                  <div className="absolute inset-x-3 bottom-3 lg:inset-x-4 lg:bottom-4">
+                    <p className="m-0 font-display text-[16px] font-bold leading-[1.15] text-white md:text-[20px]">{trip.destination}</p>
                     <p className="m-0 font-mono text-[9px] font-bold uppercase tracking-[0.06em] text-lime md:text-[10px]">
-                      {new Date(trip.startDate).getFullYear()} · {trip.photos.length} foto
+                      {trip.photos.length} foto
                     </p>
                   </div>
                 </Link>

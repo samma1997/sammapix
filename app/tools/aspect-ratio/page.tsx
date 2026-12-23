@@ -375,7 +375,7 @@ export default function AspectRatioPage() {
           </div>
           <p className="text-[15px] md:text-base text-grey mb-6 leading-[1.65]">
             Need to resize after cropping? Use the{" "}
-            <Link href="/tools/resize" className="text-ink hover:underline">
+            <Link href="/tools/resizepack" className="text-ink hover:underline">
               image resizer
             </Link>{" "}
             to scale to any exact pixel size. For compressing the result, see{" "}

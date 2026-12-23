@@ -225,7 +225,7 @@ export default function ApplyLUTBatchPage() {
               Apply your .cube to 50 photos — free, in 30 seconds
             </h3>
             <p className="text-sm text-grey mb-4">
-              Drop your <code className="text-[#F59E0B] font-mono">.cube</code> file plus up to 50 photos.
+              Drop your <code className="text-[#0A0A0A] font-mono">.cube</code> file plus up to 50 photos.
               SammaPix applies the LUT to all of them and downloads a ZIP.
               Works with Mastin, VSCO, IWLTBAP and any Adobe-spec LUT.
             </p>
@@ -241,8 +241,8 @@ export default function ApplyLUTBatchPage() {
           </div>
         }
       >
-        <div className="mb-8 p-4 bg-paper border-l-4 border-[#F59E0B] rounded-r-md">
-          <p className="text-xs font-semibold text-[#F59E0B] mb-1.5 uppercase tracking-wide">
+        <div className="mb-8 p-4 bg-paper border-l-4 border-[#0A0A0A] rounded-r-md">
+          <p className="text-xs font-semibold text-[#0A0A0A] mb-1.5 uppercase tracking-wide">
             TL;DR — the fastest free path
           </p>
           <p className="text-sm text-grey leading-relaxed">

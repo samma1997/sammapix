@@ -836,7 +836,7 @@ module.exports = {
           <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
             <strong className="text-ink">
               <Link
-                href="/compress"
+                href="/tools/compress"
                 className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
               >
                 SammaPix Compress
@@ -1020,7 +1020,7 @@ for f in *.jpg; do cwebp -q 80 "$f" -o "\${f%.jpg}.webp"; done`}</pre>
               <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
             <Link
-              href="/compress"
+              href="/tools/compress"
               className="inline-flex items-center gap-2 px-4 py-2 border border-hair text-grey text-sm font-medium rounded-md hover:bg-paper transition-colors"
             >
               Compress Images

@@ -215,7 +215,7 @@ export default function ImageCompressionStatistics2026Page() {
               SammaPix compresses and converts images to WebP/AVIF right in your browser. No upload, no server, no quality loss. Free.
             </p>
             <Link
-              href="/compress"
+              href="/tools/compress"
               className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
             >
               Compress images free
@@ -743,7 +743,7 @@ export default function ImageCompressionStatistics2026Page() {
             <strong className="text-ink">Compress everything.</strong>{" "}
             If your images aren&apos;t optimized, you&apos;re leaving 30-80% file size savings on the table. Use a tool like{" "}
             <Link
-              href="/compress"
+              href="/tools/compress"
               className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
             >
               SammaPix Compress

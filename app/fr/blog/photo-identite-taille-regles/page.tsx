@@ -905,12 +905,12 @@ export default function Page() {
             </Link>
           </li>
           <li>
-            <Link href="/blog/how-to-compress-images-without-losing-quality" className="underline">
+            <Link href="/blog/how-to-compress-an-image-without-losing-quality" className="underline">
               How to compress images without losing quality
             </Link>
           </li>
           <li>
-            <Link href="/blog/how-to-remove-metadata-from-photos" className="underline">
+            <Link href="/blog/how-to-remove-exif-data-from-photos" className="underline">
               How to remove metadata from photos (EXIF)
             </Link>
           </li>

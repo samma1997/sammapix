@@ -63,7 +63,7 @@ export default function TerminiItPage() {
               href="https://sammapix.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[#6366F1] hover:underline"
+              className="text-ink hover:underline"
             >
               sammapix.com
             </a>{" "}
@@ -116,7 +116,7 @@ export default function TerminiItPage() {
             <li>Fornire informazioni accurate, aggiornate e complete al momento della registrazione e mantenerle aggiornate.</li>
             <li>Mantenere al sicuro le credenziali del tuo account e non condividerle con terze parti.</li>
             <li>Notificarci tempestivamente all&apos;indirizzo{" "}
-              <a href="mailto:luca@sammapix.com" className="text-[#6366F1] hover:underline">
+              <a href="mailto:luca@sammapix.com" className="text-ink hover:underline">
                 luca@sammapix.com
               </a>{" "}
               qualora venissi a conoscenza o avessi il sospetto di accessi non autorizzati al tuo account.
@@ -161,7 +161,7 @@ export default function TerminiItPage() {
           <p className="font-medium text-[#404040] dark:text-[#D4D4D4]">Piano Free</p>
           <p className="mt-2">
             Il piano Free è disponibile gratuitamente per tutti gli utenti. Gli utenti del piano Free possono utilizzare il Servizio nel rispetto dei limiti di utilizzo in vigore al momento dell&apos;uso, inclusi, a titolo esemplificativo, i limiti giornalieri sui crediti AI e sul numero di file in batch. Gli utenti del piano Free potrebbero visualizzare pubblicità erogata da Google AdSense. I limiti specifici applicabili al piano Free sono descritti nella{" "}
-            <Link href="/prezzi" className="text-[#6366F1] hover:underline">
+            <Link href="/it/prezzi" className="text-ink hover:underline">
               pagina Prezzi
             </Link>
             {" "}e possono essere aggiornati in qualsiasi momento.
@@ -170,7 +170,7 @@ export default function TerminiItPage() {
           <p className="mt-4 font-medium text-[#404040] dark:text-[#D4D4D4]">Piano Pro</p>
           <p className="mt-2">
             Il piano Pro è un abbonamento a pagamento attualmente al prezzo di 9 USD al mese o 65 USD all&apos;anno (ove sia offerto il piano annuale). Gli abbonati al piano Pro ricevono limiti di utilizzo più elevati, la rimozione della pubblicità, download batch in ZIP e ulteriori vantaggi descritti nella{" "}
-            <Link href="/prezzi" className="text-[#6366F1] hover:underline">
+            <Link href="/it/prezzi" className="text-ink hover:underline">
               pagina Prezzi
             </Link>
             . I nuovi abbonati Pro ricevono una prova gratuita di 7 giorni. Al termine del periodo di prova, il tuo metodo di pagamento verrà addebitato automaticamente, salvo cancellazione prima della scadenza della prova.
@@ -239,7 +239,7 @@ export default function TerminiItPage() {
           <p className="mt-4 font-medium text-[#404040] dark:text-[#D4D4D4]">Cancellazione</p>
           <p className="mt-2">
             Puoi cancellare il tuo abbonamento Pro in qualsiasi momento dalla dashboard del tuo account o contattandoci all&apos;indirizzo{" "}
-            <a href="mailto:luca@sammapix.com" className="text-[#6366F1] hover:underline">
+            <a href="mailto:luca@sammapix.com" className="text-ink hover:underline">
               luca@sammapix.com
             </a>
             . A seguito della cancellazione, il tuo abbonamento rimarrà attivo e conserverai le funzionalità Pro fino alla fine del periodo di fatturazione a pagamento in corso, dopodiché il tuo account tornerà automaticamente al piano Free. Non addebitiamo commissioni di cancellazione.
@@ -248,7 +248,7 @@ export default function TerminiItPage() {
           <p className="mt-4 font-medium text-[#404040] dark:text-[#D4D4D4]">Rimborsi</p>
           <p className="mt-2">
             Offriamo una garanzia soddisfatti o rimborsati di 7 giorni per i nuovi abbonati Pro sul loro primo abbonamento. Se non sei soddisfatto entro i primi 7 giorni del tuo abbonamento a pagamento iniziale (non del periodo di prova gratuita), contattaci all&apos;indirizzo{" "}
-            <a href="mailto:luca@sammapix.com" className="text-[#6366F1] hover:underline">
+            <a href="mailto:luca@sammapix.com" className="text-ink hover:underline">
               luca@sammapix.com
             </a>{" "}
             per un rimborso completo. Al di fuori di tale periodo, le quote di abbonamento non sono rimborsabili, salvo quanto richiesto dalla normativa obbligatoria a tutela dei consumatori applicabile nella tua giurisdizione o a nostra esclusiva discrezione.
@@ -311,7 +311,7 @@ export default function TerminiItPage() {
           </p>
           <p className="mt-3">
             Puoi terminare il tuo account in qualsiasi momento dalle impostazioni del tuo account o contattandoci. A seguito della cancellazione dell&apos;account, i tuoi dati personali verranno eliminati entro 30 giorni in conformità con la nostra{" "}
-            <Link href="/it/privacy" className="text-[#6366F1] hover:underline">
+            <Link href="/it/privacy" className="text-ink hover:underline">
               Informativa sulla Privacy
             </Link>
             .
@@ -437,7 +437,7 @@ export default function TerminiItPage() {
           </p>
           <p className="mt-3">
             La consegna delle email è gestita da Resend, Inc. Consulta la nostra{" "}
-            <Link href="/it/privacy" className="text-[#6366F1] hover:underline">
+            <Link href="/it/privacy" className="text-ink hover:underline">
               Informativa sulla Privacy
             </Link>{" "}
             per i dettagli su come viene trattato il tuo indirizzo email.
@@ -461,12 +461,12 @@ export default function TerminiItPage() {
               href="https://ec.europa.eu/consumers/odr"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[#6366F1] hover:underline"
+              className="text-ink hover:underline"
             >
               ec.europa.eu/consumers/odr
             </a>
             . Il nostro indirizzo email per quella piattaforma è{" "}
-            <a href="mailto:luca@sammapix.com" className="text-[#6366F1] hover:underline">
+            <a href="mailto:luca@sammapix.com" className="text-ink hover:underline">
               luca@sammapix.com
             </a>
             .
@@ -497,7 +497,7 @@ export default function TerminiItPage() {
           <ul className="pl-5 list-disc space-y-2">
             <li>
               <strong className="text-[#404040] dark:text-[#D4D4D4]">Accordo integrale.</strong> I presenti Termini, unitamente alla nostra{" "}
-              <Link href="/it/privacy" className="text-[#6366F1] hover:underline">
+              <Link href="/it/privacy" className="text-ink hover:underline">
                 Informativa sulla Privacy
               </Link>
               , costituiscono l&apos;accordo integrale tra te e SammaPix in relazione al Servizio e sostituiscono tutti i precedenti e contemporanei accordi, dichiarazioni e intese.
@@ -534,7 +534,7 @@ export default function TerminiItPage() {
           <ul className="mt-2 pl-5 list-disc space-y-1">
             <li>
               Email:{" "}
-              <a href="mailto:luca@sammapix.com" className="text-[#6366F1] hover:underline">
+              <a href="mailto:luca@sammapix.com" className="text-ink hover:underline">
                 luca@sammapix.com
               </a>
             </li>
@@ -544,7 +544,7 @@ export default function TerminiItPage() {
                 href="https://sammapix.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[#6366F1] hover:underline"
+                className="text-ink hover:underline"
               >
                 sammapix.com
               </a>

@@ -148,6 +148,9 @@ interface RateBucket {
 
 const RATE_LIMIT_WINDOW_MS = 60_000; // 1 minute
 const RATE_LIMIT_MAX = 60; // max requests per window for unauthenticated visitors
+// Next.js prefetches every visible link on its own (127 on /tools): those in-page requests
+// have their own, larger allowance, or a normal visitor gets a 429 on the first click.
+const RATE_LIMIT_MAX_IN_PAGE = 600;
 
 const rateLimitMap = new Map<string, RateBucket>();
 
@@ -162,7 +165,7 @@ function pruneIfNeeded() {
   }
 }
 
-function isRateLimited(ip: string): boolean {
+function isRateLimited(ip: string, max = RATE_LIMIT_MAX): boolean {
   pruneIfNeeded();
   const now = Date.now();
   const bucket = rateLimitMap.get(ip);
@@ -173,7 +176,7 @@ function isRateLimited(ip: string): boolean {
   }
 
   bucket.count++;
-  return bucket.count > RATE_LIMIT_MAX;
+  return bucket.count > max;
 }
 
 // ── Suspicious pattern detection ──────────────────────────────────────────────
@@ -353,7 +356,12 @@ export async function middleware(request: NextRequest, event: NextFetchEvent) {
       request.headers.get("x-real-ip") ||
       "unknown";
 
-    if (ip !== "unknown" && isRateLimited(ip)) {
+    const inPage =
+      request.headers.get("sec-fetch-dest") === "empty" &&
+      request.headers.get("sec-fetch-site") === "same-origin";
+    const limited = inPage ? isRateLimited(`${ip}|in-page`, RATE_LIMIT_MAX_IN_PAGE) : isRateLimited(ip);
+
+    if (ip !== "unknown" && limited) {
       return new NextResponse("Too Many Requests. Please slow down.", {
         status: 429,
         headers: {

@@ -112,7 +112,7 @@ const breadcrumbSchema = {
 const tools = [
   {
     name: "SammaPix",
-    url: "/compress",
+    url: "/tools/compress",
     tagline: "Client-side, no limits, no account",
     pros: [
       "100% client-side- files never leave your browser",
@@ -283,7 +283,7 @@ export default function BestImageCompressionTools2026Page() {
                           Compress JPG, PNG, WebP, GIF, and AVIF in bulk. Files never leave your browser. No account, no watermarks, no file size caps.
                         </p>
                         <Link
-                          href="/compress"
+                          href="/tools/compress"
                           className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
                         >
                           Open Compress tool
@@ -457,7 +457,7 @@ export default function BestImageCompressionTools2026Page() {
             <p className="text-sm text-grey leading-relaxed mb-3">
               Use{" "}
               <Link
-                href="/compress"
+                href="/tools/compress"
                 className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
               >
                 SammaPix Compress
@@ -542,7 +542,7 @@ export default function BestImageCompressionTools2026Page() {
 
             {/* CTA inline */}
             <Link
-              href="/compress"
+              href="/tools/compress"
               className="flex items-center justify-between gap-4 bg-ink text-white rounded-md px-6 py-5 hover:bg-ink/85 transition-colors group mt-6 mb-8"
             >
               <div>

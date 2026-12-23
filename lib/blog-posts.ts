@@ -182,21 +182,21 @@ export const POSTS: Post[] = [
 export const ALL_CATEGORIES: PostTag[] = ["Tools", "SEO", "Performance", "Privacy", "Workflow", "Creative"];
 
 export const TAG_GRADIENTS: Record<PostTag, string> = {
-  Tools: "from-emerald-500/15 to-teal-500/15 dark:from-emerald-500/8 dark:to-teal-500/8",
-  SEO: "from-violet-500/15 to-indigo-500/15 dark:from-violet-500/8 dark:to-indigo-500/8",
-  Performance: "from-blue-500/15 to-cyan-500/15 dark:from-blue-500/8 dark:to-cyan-500/8",
-  Privacy: "from-rose-500/15 to-pink-500/15 dark:from-rose-500/8 dark:to-pink-500/8",
-  Workflow: "from-amber-500/15 to-orange-500/15 dark:from-amber-500/8 dark:to-orange-500/8",
-  Creative: "from-fuchsia-500/15 to-purple-500/15 dark:from-fuchsia-500/8 dark:to-purple-500/8",
+  Tools: "from-paper to-paper",
+  SEO: "from-paper to-paper",
+  Performance: "from-paper to-paper",
+  Privacy: "from-paper to-paper",
+  Workflow: "from-paper to-paper",
+  Creative: "from-paper to-paper",
 };
 
 export const TAG_COLORS: Record<PostTag, string> = {
-  Tools: "text-emerald-700 dark:text-emerald-400",
-  SEO: "text-violet-700 dark:text-violet-400",
-  Performance: "text-blue-700 dark:text-blue-400",
-  Privacy: "text-rose-700 dark:text-rose-400",
-  Workflow: "text-amber-700 dark:text-amber-400",
-  Creative: "text-fuchsia-700 dark:text-fuchsia-400",
+  Tools: "text-ink",
+  SEO: "text-ink",
+  Performance: "text-ink",
+  Privacy: "text-ink",
+  Workflow: "text-ink",
+  Creative: "text-ink",
 };
 
 export function formatDate(dateStr: string): string {

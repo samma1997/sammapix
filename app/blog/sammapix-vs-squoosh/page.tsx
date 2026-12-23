@@ -494,7 +494,7 @@ export default function SammaPixVsSquooshPage() {
           alongside compression. After compressing a batch, you can immediately
           resize them using the{" "}
           <Link
-            href="/tools/resize"
+            href="/tools/resizepack"
             className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
           >
             resize tool

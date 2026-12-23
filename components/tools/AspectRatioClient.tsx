@@ -343,7 +343,7 @@ function RatioToPxTab({ initialRatio }: { initialRatio?: string }) {
                   </Link>
                 )}
                 <Link
-                  href="/tools/resize"
+                  href="/tools/resizepack"
                   className="flex items-center justify-center gap-2 w-full h-12 rounded-xl bg-white text-[15px] font-bold text-ink shadow-[inset_0_0_0_1.5px_#0A0A0A] transition-colors duration-150 hover:bg-lime"
                 >
                   Resize to {finalW}x{finalH}
@@ -583,7 +583,7 @@ function ResizeTab() {
               {copied ? "Copied!" : `Copy ${finalNewW}x${finalNewH}`}
             </button>
             <Link
-              href="/tools/resize"
+              href="/tools/resizepack"
               className="mt-2 flex items-center justify-center gap-2 w-full h-12 rounded-xl bg-ink text-[15px] font-bold text-white transition-colors duration-150 hover:bg-lime hover:text-ink"
             >
               Resize image to {finalNewW}x{finalNewH}

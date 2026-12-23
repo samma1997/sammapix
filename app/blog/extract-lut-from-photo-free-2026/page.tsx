@@ -228,7 +228,7 @@ export default function ExtractLUTArticlePage() {
             </h3>
             <p className="text-sm text-grey mb-4">
               Drop one reference photo. We build a real 3D LUT and let you download it as a standard{" "}
-              <code className="text-[#F59E0B] font-mono">.cube</code> file for Lightroom, Premiere or DaVinci.
+              <code className="text-[#0A0A0A] font-mono">.cube</code> file for Lightroom, Premiere or DaVinci.
               Or apply it to a batch of 50 photos in your browser.
             </p>
             <div className="flex flex-wrap gap-3">
@@ -243,8 +243,8 @@ export default function ExtractLUTArticlePage() {
           </div>
         }
       >
-        <div className="mb-8 p-4 bg-paper border-l-4 border-[#F59E0B] rounded-r-md">
-          <p className="text-xs font-semibold text-[#F59E0B] mb-1.5 uppercase tracking-wide">
+        <div className="mb-8 p-4 bg-paper border-l-4 border-[#0A0A0A] rounded-r-md">
+          <p className="text-xs font-semibold text-[#0A0A0A] mb-1.5 uppercase tracking-wide">
             TL;DR — the 30-second answer
           </p>
           <p className="text-sm text-grey leading-relaxed">

@@ -68,7 +68,7 @@ export default function PrivacyItPage() {
             <p>Italia</p>
             <p>
               Email:{" "}
-              <a href="mailto:luca@sammapix.com" className="text-[#6366F1] hover:underline">
+              <a href="mailto:luca@sammapix.com" className="text-ink hover:underline">
                 luca@sammapix.com
               </a>
             </p>
@@ -78,7 +78,7 @@ export default function PrivacyItPage() {
                 href="https://sammapix.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[#6366F1] hover:underline"
+                className="text-ink hover:underline"
               >
                 sammapix.com
               </a>
@@ -156,7 +156,7 @@ export default function PrivacyItPage() {
               href="https://ai.google.dev/gemini-api/terms"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[#6366F1] hover:underline"
+              className="text-ink hover:underline"
             >
               Termini aggiuntivi del Servizio API Gemini
             </a>
@@ -262,7 +262,7 @@ export default function PrivacyItPage() {
               href="https://stripe.com/privacy"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[#6366F1] hover:underline"
+              className="text-ink hover:underline"
             >
               Privacy Policy di Stripe
             </a>
@@ -302,7 +302,7 @@ export default function PrivacyItPage() {
               href="https://www.facebook.com/privacy/policies/cookies"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[#6366F1] hover:underline"
+              className="text-ink hover:underline"
             >
               controlli sui cookie di Meta
             </a>
@@ -349,7 +349,7 @@ export default function PrivacyItPage() {
               href="https://adssettings.google.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[#6366F1] hover:underline"
+              className="text-ink hover:underline"
             >
               Impostazioni Annunci Google
             </a>
@@ -358,7 +358,7 @@ export default function PrivacyItPage() {
               href="https://optout.aboutads.info"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[#6366F1] hover:underline"
+              className="text-ink hover:underline"
             >
               modulo di opt-out della Digital Advertising Alliance
             </a>
@@ -389,7 +389,7 @@ export default function PrivacyItPage() {
           <p className="mt-3 font-medium text-[#404040] dark:text-[#D4D4D4]">Email di marketing</p>
           <p className="mt-1">
             Se hai acconsentito alle comunicazioni di marketing, o laddove consentito dalla normativa applicabile (ad esempio la disposizione di soft opt-in per i clienti esistenti prevista dal Codice Privacy italiano e dalla Direttiva ePrivacy), potremmo inviarti aggiornamenti sui prodotti, annunci di nuove funzionalità, suggerimenti e offerte promozionali. Queste email vengono inviate sulla base giuridica del tuo consenso o del legittimo interesse (art. 6, par. 1, lett. a) o f) GDPR). Puoi disiscriverti dalle email di marketing in qualsiasi momento cliccando sul link di disiscrizione in qualsiasi email di marketing o contattandoci all&apos;indirizzo{" "}
-            <a href="mailto:luca@sammapix.com" className="text-[#6366F1] hover:underline">
+            <a href="mailto:luca@sammapix.com" className="text-ink hover:underline">
               luca@sammapix.com
             </a>
             . La disiscrizione dalle email di marketing non influisce sulla ricezione delle email transazionali.
@@ -400,7 +400,7 @@ export default function PrivacyItPage() {
               href="https://resend.com/privacy"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[#6366F1] hover:underline"
+              className="text-ink hover:underline"
             >
               Privacy Policy di Resend
             </a>
@@ -716,7 +716,7 @@ export default function PrivacyItPage() {
           </ul>
           <p className="mt-4">
             Per esercitare uno qualsiasi di questi diritti, contattaci all&apos;indirizzo{" "}
-            <a href="mailto:luca@sammapix.com" className="text-[#6366F1] hover:underline">
+            <a href="mailto:luca@sammapix.com" className="text-ink hover:underline">
               luca@sammapix.com
             </a>
             . Daremo riscontro alla tua richiesta entro 72 ore e risponderemo nel merito entro 30 giorni. Qualora le richieste siano complesse o numerose, potremmo prorogare il termine di risposta di ulteriori due mesi, nel qual caso ti informeremo entro il periodo iniziale di 30 giorni.
@@ -730,7 +730,7 @@ export default function PrivacyItPage() {
               href="https://www.garanteprivacy.it"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[#6366F1] hover:underline"
+              className="text-ink hover:underline"
             >
               Garante per la protezione dei dati personali
             </a>
@@ -748,7 +748,7 @@ export default function PrivacyItPage() {
           </p>
           <p className="mt-3">
             Se sei un genitore o tutore legale e ritieni che tuo figlio di età inferiore ai 16 anni ci abbia fornito dati personali, ti preghiamo di contattarci immediatamente all&apos;indirizzo{" "}
-            <a href="mailto:luca@sammapix.com" className="text-[#6366F1] hover:underline">
+            <a href="mailto:luca@sammapix.com" className="text-ink hover:underline">
               luca@sammapix.com
             </a>
             {" "}e adotteremo le misure appropriate.
@@ -795,7 +795,7 @@ export default function PrivacyItPage() {
           <ul className="mt-2 pl-5 list-disc space-y-1">
             <li>
               Email:{" "}
-              <a href="mailto:luca@sammapix.com" className="text-[#6366F1] hover:underline">
+              <a href="mailto:luca@sammapix.com" className="text-ink hover:underline">
                 luca@sammapix.com
               </a>
             </li>
@@ -806,7 +806,7 @@ export default function PrivacyItPage() {
                 href="https://sammapix.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[#6366F1] hover:underline"
+                className="text-ink hover:underline"
               >
                 sammapix.com
               </a>

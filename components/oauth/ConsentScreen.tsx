@@ -36,14 +36,14 @@ export default function ConsentScreen({ nonce, clientName, userEmail }: Props) {
 
   return (
     <main className="min-h-screen flex items-center justify-center bg-paper px-4 py-10">
-      <div className="max-w-md w-full rounded-2xl border border-hair bg-white p-7">
+      <div className="max-w-md w-full rounded-2xl bg-white p-7 shadow-[inset_0_0_0_1.5px_#0A0A0A]">
         <div className="flex items-center gap-2 mb-5">
-          <div className="h-9 w-9 rounded-lg bg-lime/50 flex items-center justify-center">
+          <div className="h-9 w-9 bg-lime shadow-[inset_0_0_0_1.5px_#0A0A0A] flex items-center justify-center">
             <Bot className="h-5 w-5 text-ink" strokeWidth={1.5} />
           </div>
           <div>
-            <p className="text-sm font-semibold text-ink">Authorize {clientName}</p>
-            <p className="text-xs text-grey/70">wants to connect to your SammaPix account</p>
+            <p className="m-0 font-display text-[20px] font-bold leading-[1.1] tracking-[-0.03em] text-ink">Authorize {clientName}</p>
+            <p className="m-0 mt-1 text-[13px] text-grey">wants to connect to your SammaPix account</p>
           </div>
         </div>
 
@@ -68,20 +68,20 @@ export default function ConsentScreen({ nonce, clientName, userEmail }: Props) {
           <button
             onClick={deny}
             disabled={busy !== null}
-            className="flex-1 rounded-lg border border-hair px-4 py-2.5 text-sm font-medium text-grey hover:bg-paper disabled:opacity-50"
+            className="flex-1 rounded-[10px] px-4 py-3 text-[15px] font-bold text-ink shadow-[inset_0_0_0_1.5px_#0A0A0A] hover:bg-paper disabled:opacity-50"
           >
             {busy === "deny" ? "…" : "Deny"}
           </button>
           <button
             onClick={approve}
             disabled={busy !== null}
-            className="flex-1 rounded-lg bg-ink px-4 py-2.5 text-sm font-medium text-white hover:bg-ink/85 disabled:opacity-50"
+            className="flex-1 rounded-[10px] bg-ink px-4 py-3 text-[15px] font-bold text-white hover:bg-lime hover:text-ink disabled:opacity-50"
           >
             {busy === "approve" ? "Authorizing…" : "Approve"}
           </button>
         </div>
 
-        <p className="text-[11px] text-grey/70 text-center mt-4">You can revoke access anytime from your SammaPix dashboard.</p>
+        <p className="text-[13px] text-grey text-center mt-4">Access ends after 30 days if the app does not use it. To end it sooner, disconnect SammaPix in the app.</p>
       </div>
     </main>
   );

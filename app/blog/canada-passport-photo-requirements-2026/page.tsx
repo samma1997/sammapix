@@ -684,7 +684,7 @@ export default function CanadaPassportPhotoRequirements2026Page() {
             <Link href="/compress-to/200kb" className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-hair rounded-md text-grey hover:border-ink hover:text-ink bg-white transition-colors">
               Compress to 200KB
             </Link>
-            <Link href="/tools/resize" className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-hair rounded-md text-grey hover:border-ink hover:text-ink bg-white transition-colors">
+            <Link href="/tools/resizepack" className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-hair rounded-md text-grey hover:border-ink hover:text-ink bg-white transition-colors">
               Resize Image
             </Link>
           </div>

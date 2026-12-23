@@ -623,7 +623,7 @@ export default function BestFreeOptimizillaAlternativePage() {
           <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
             <strong className="text-ink">
               <Link
-                href="/tools/resize"
+                href="/tools/resizepack"
                 className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
               >
                 Image resize

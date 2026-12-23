@@ -200,7 +200,7 @@ export default function Page() {
         ]}
         heroImage={
           <figure>
-            <Link href="/de/portfolio">
+            <Link href="/portfolio">
               <img
                 src="/luca-sammarco.jpg"
                 alt="Foto von Luca Sammarco, Gründer von SammaPix, bei der Arbeit mit visuellen Inhalten"
@@ -211,7 +211,7 @@ export default function Page() {
             <figcaption className="text-xs text-grey/70 mt-2 text-center">
               KI-Bilder zu erstellen ist schnell. Sie korrekt zu kennzeichnen ist der Teil, den viele
               übersehen. Foto aus dem{" "}
-              <Link href="/de/portfolio" className="underline">
+              <Link href="/portfolio" className="underline">
                 Portfolio
               </Link>
               .

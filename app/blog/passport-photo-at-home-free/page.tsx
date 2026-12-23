@@ -109,7 +109,7 @@ const faqSchema = {
       name: "How much does a passport photo cost at a studio?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Typically $10-15 in the US, \u20ac10-15 in Europe, \u20b9100-200 in India. SammaPix does it for free, directly in your browser.",
+        text: "Typically $10-15 in the US, €10-15 in Europe, ₹100-200 in India. SammaPix does it for free, directly in your browser.",
       },
     },
     {
@@ -117,7 +117,7 @@ const faqSchema = {
       name: "Does SammaPix work for Indian passport photos?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Yes. SammaPix supports Indian passport (35\u00d745mm), Indian e-Visa (2\u00d72\"), and exam forms (JEE, NEET, UPSC) with exact KB compression.",
+        text: "Yes. SammaPix supports Indian passport (35×45mm), Indian e-Visa (2×2\"), and exam forms (JEE, NEET, UPSC) with exact KB compression.",
       },
     },
     {
@@ -152,19 +152,19 @@ export default function PassportPhotoAtHomeFreePage() {
         readingTime={8}
         headings={[
           { id: "what-you-need", title: "What you need (spoiler: just your phone)" },
-          { id: "step-1-take-the-photo", title: "Step 1 \u2014 Take the photo right" },
-          { id: "step-2-make-it-compliant", title: "Step 2 \u2014 Use SammaPix to make it compliant" },
+          { id: "step-1-take-the-photo", title: "Step 1 — Take the photo right" },
+          { id: "step-2-make-it-compliant", title: "Step 2 — Use SammaPix to make it compliant" },
           { id: "country-requirements", title: "Country-specific requirements (the confusing part)" },
           { id: "common-mistakes", title: "Common mistakes that get your photo rejected" },
           { id: "compress-for-upload", title: "How to compress for upload requirements" },
           { id: "faq", title: "FAQ" },
         ]}
         summary={[
-          "Any modern smartphone camera is good enough for a passport photo \u2014 the key is lighting, angle, and correct dimensions.",
-          "SammaPix\u2019s Passport Photo tool handles background removal, cropping, and compliance for 140+ countries automatically.",
-          "Different countries have wildly different size requirements \u2014 US uses 2\u00d72\", UK uses 35\u00d745mm, India uses 35\u00d745mm (not 2\u00d72\" for domestic passport).",
+          "Any modern smartphone camera is good enough for a passport photo — the key is lighting, angle, and correct dimensions.",
+          "SammaPix’s Passport Photo tool handles background removal, cropping, and compliance for 140+ countries automatically.",
+          "Different countries have wildly different size requirements — US uses 2×2\", UK uses 35×45mm, India uses 35×45mm (not 2×2\" for domestic passport).",
           "Common rejection reasons include shadows, wrong background color, glasses, and head size outside the 70-80% range.",
-          "India, JEE, NEET, and UPSC forms require specific file sizes (10-200KB) \u2014 use SammaPix compress-to for exact KB control.",
+          "India, JEE, NEET, and UPSC forms require specific file sizes (10-200KB) — use SammaPix compress-to for exact KB control.",
         ]}
         heroImage={
           <figure>
@@ -214,7 +214,7 @@ export default function PassportPhotoAtHomeFreePage() {
         </p>
         <ul className="space-y-3 mb-6 pl-4">
           {[
-            { label: "Phone with camera", detail: "any modern smartphone works \u2014 even a 3-year-old budget phone has enough resolution" },
+            { label: "Phone with camera", detail: "any modern smartphone works — even a 3-year-old budget phone has enough resolution" },
             { label: "White wall or plain background", detail: "a plain door or bedsheet works too" },
             { label: "Natural light", detail: "stand near a window, avoid direct sunlight" },
             { label: "A friend to take the photo", detail: "or use a timer and prop your phone at eye level" },
@@ -222,7 +222,7 @@ export default function PassportPhotoAtHomeFreePage() {
           ].map(({ label, detail }) => (
             <li key={label} className="flex items-start gap-2 text-sm text-grey leading-relaxed">
               <span className="mt-2 h-1.5 w-1.5 rounded-full bg-hair shrink-0" />
-              <span><strong className="text-ink">{label}</strong> \u2014 {detail}</span>
+              <span><strong className="text-ink">{label}</strong> — {detail}</span>
             </li>
           ))}
         </ul>
@@ -239,11 +239,11 @@ export default function PassportPhotoAtHomeFreePage() {
         </p>
         <ul className="space-y-3 mb-6 pl-4">
           {[
-            "Stand 1\u20132 meters from a white or light-colored wall",
-            "Face the camera straight on \u2014 no tilting your head",
+            "Stand 1–2 meters from a white or light-colored wall",
+            "Face the camera straight on — no tilting your head",
             "Neutral expression, mouth closed",
-            "Both ears visible \u2014 no hair covering them",
-            "No glasses (most countries now require this \u2014 the US has required it since 2016)",
+            "Both ears visible — no hair covering them",
+            "No glasses (most countries now require this — the US has required it since 2016)",
             "No shadows on your face or the background",
             "Phone at eye level, not from above or below",
           ].map((item) => (
@@ -443,10 +443,10 @@ export default function PassportPhotoAtHomeFreePage() {
         </p>
         <ul className="space-y-2 mb-4 pl-4">
           {[
-            "Indian passport online application: 10\u2013200KB",
-            "JEE Main application: 10\u2013200KB",
-            "NEET application: 10\u2013200KB",
-            "UPSC application: 10\u2013200KB",
+            "Indian passport online application: 10–200KB",
+            "JEE Main application: 10–200KB",
+            "NEET application: 10–200KB",
+            "UPSC application: 10–200KB",
           ].map((item) => (
             <li key={item} className="flex items-start gap-2 text-sm text-grey leading-relaxed">
               <span className="mt-2 h-1.5 w-1.5 rounded-full bg-hair shrink-0" />
@@ -499,23 +499,23 @@ export default function PassportPhotoAtHomeFreePage() {
             {[
               {
                 q: "Can I take a passport photo with my phone?",
-                a: "Yes. Any modern smartphone camera is sufficient. The key is lighting, background, and correct dimensions. SammaPix handles the cropping, background removal, and compliance automatically \u2014 you just need to take a well-lit, straight-on photo.",
+                a: "Yes. Any modern smartphone camera is sufficient. The key is lighting, background, and correct dimensions. SammaPix handles the cropping, background removal, and compliance automatically — you just need to take a well-lit, straight-on photo.",
               },
               {
                 q: "How much does a passport photo cost at a studio?",
-                a: "Typically $10\u201315 in the US, \u20ac10\u201315 in Europe, \u20b9100\u2013200 in India. SammaPix does it for free, directly in your browser. No signup, no watermark, no limit on how many photos you can create.",
+                a: "Typically $10–15 in the US, €10–15 in Europe, ₹100–200 in India. SammaPix does it for free, directly in your browser. No signup, no watermark, no limit on how many photos you can create.",
               },
               {
                 q: "Does SammaPix work for Indian passport photos?",
-                a: "Yes. SammaPix supports Indian passport (35\u00d745mm), Indian e-Visa (2\u00d72\"), and exam forms (JEE, NEET, UPSC) with exact KB compression. The tool has separate presets for each \u2014 select the right one from the country dropdown.",
+                a: "Yes. SammaPix supports Indian passport (35×45mm), Indian e-Visa (2×2\"), and exam forms (JEE, NEET, UPSC) with exact KB compression. The tool has separate presets for each — select the right one from the country dropdown.",
               },
               {
                 q: "Do I need a white background?",
-                a: "Most countries require white or light grey. You do not need to have a perfect white wall \u2014 SammaPix\u2019s AI automatically removes your background and replaces it with pure white, regardless of what was behind you.",
+                a: "Most countries require white or light grey. You do not need to have a perfect white wall — SammaPix’s AI automatically removes your background and replaces it with pure white, regardless of what was behind you.",
               },
               {
                 q: "Can I use the same photo for passport and visa?",
-                a: "Not always. Different countries have different size requirements. For example, a US passport photo is 2\u00d72\" while a UK passport photo is 35\u00d745mm. SammaPix has presets for 140+ countries and visa types, so you can generate the correct format for each from the same original photo.",
+                a: "Not always. Different countries have different size requirements. For example, a US passport photo is 2×2\" while a UK passport photo is 35×45mm. SammaPix has presets for 140+ countries and visa types, so you can generate the correct format for each from the same original photo.",
               },
             ].map(({ q, a }) => (
               <div key={q}>

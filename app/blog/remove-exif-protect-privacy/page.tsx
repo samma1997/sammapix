@@ -376,7 +376,7 @@ export default function RemoveExifProtectPrivacyPage() {
         <p className="text-sm font-semibold text-ink mt-4 mb-1">Compress and strip in one step</p>
         <p className="text-sm text-grey leading-relaxed mb-3">
           If you are also optimizing images for web use,{" "}
-          <Link href="/compress" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">SammaPix Compress</Link>{" "}
+          <Link href="/tools/compress" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">SammaPix Compress</Link>{" "}
           strips all EXIF metadata automatically as part of the compression process. You get a lighter file with no metadata in a single operation- no separate EXIF removal step needed.
         </p>
 

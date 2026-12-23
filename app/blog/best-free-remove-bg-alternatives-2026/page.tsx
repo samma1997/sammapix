@@ -5,9 +5,9 @@ import { APP_URL } from "@/lib/constants";
 import BlogArticleLayout from "@/components/blog/BlogArticleLayout";
 
 export const metadata: Metadata = {
-  title: "Free Background Remover AI: Save \u20AC9/Month vs Remove.bg",
+  title: "Free Background Remover AI: Save €9/Month vs Remove.bg",
   description:
-    "Remove.bg \u20AC0.36/image. 7 free alternatives tested. AI background removal in browser, no upload, no signup. Tested on real photos.",
+    "Remove.bg €0.36/image. 7 free alternatives tested. AI background removal in browser, no upload, no signup. Tested on real photos.",
   alternates: {
     canonical: `${APP_URL}/blog/best-free-remove-bg-alternatives-2026`,
   },
@@ -20,8 +20,8 @@ export const metadata: Metadata = {
     "background remover no signup",
   ],
   openGraph: {
-    title: "Free Background Remover AI: Save \u20AC9/Month vs Remove.bg",
-    description: "Remove.bg \u20AC9/month. 7 free alternatives tested on real photos. Browser-based, no upload.",
+    title: "Free Background Remover AI: Save €9/Month vs Remove.bg",
+    description: "Remove.bg €9/month. 7 free alternatives tested on real photos. Browser-based, no upload.",
     url: `${APP_URL}/blog/best-free-remove-bg-alternatives-2026`,
     type: "article",
     publishedTime: "2026-04-12",
@@ -29,8 +29,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Free Background Remover AI: Save \u20AC9/Month vs Remove.bg",
-    description: "7 free AI background removers tested. No upload, browser-based. Save \u20AC9/month.",
+    title: "Free Background Remover AI: Save €9/Month vs Remove.bg",
+    description: "7 free AI background removers tested. No upload, browser-based. Save €9/month.",
     creator: "@lucasammarco",
   },
 };
@@ -44,7 +44,7 @@ const articleSchema = {
   "@context": "https://schema.org",
   "@type": "Article",
   headline: POST_TITLE,
-  description: "Remove.bg charges \u20AC0.36 per image. Here are 7 free alternatives for background removal tested on real photos.",
+  description: "Remove.bg charges €0.36 per image. Here are 7 free alternatives for background removal tested on real photos.",
   url: POST_URL,
   datePublished: POST_DATE,
   dateModified: "2026-05-04",
@@ -76,7 +76,7 @@ const faqSchema = {
     {
       "@type": "Question",
       name: "How much does remove.bg actually cost?",
-      acceptedAnswer: { "@type": "Answer", text: "Remove.bg's lowest plan is 25 credits for \u20AC9 (\u2248\u20AC0.36 per image or ~$0.39 USD). Volume discounts bring the price down at higher tiers, but there is no truly free unlimited option. The free preview is limited to low resolution." },
+      acceptedAnswer: { "@type": "Answer", text: "Remove.bg's lowest plan is 25 credits for €9 (≈€0.36 per image or ~$0.39 USD). Volume discounts bring the price down at higher tiers, but there is no truly free unlimited option. The free preview is limited to low resolution." },
     },
     {
       "@type": "Question",
@@ -91,7 +91,7 @@ const faqSchema = {
     {
       "@type": "Question",
       name: "Is it safe to upload photos to online background removers?",
-      acceptedAnswer: { "@type": "Answer", text: "Most online tools upload your images to their servers for processing. If privacy matters, use a browser-based tool like SammaPix that processes everything locally on your device \u2014 your images never leave your computer. This is especially important for confidential product photos or personal images." },
+      acceptedAnswer: { "@type": "Answer", text: "Most online tools upload your images to their servers for processing. If privacy matters, use a browser-based tool like SammaPix that processes everything locally on your device — your images never leave your computer. This is especially important for confidential product photos or personal images." },
     },
   ],
 };
@@ -102,7 +102,7 @@ export default function BestFreeRemoveBgAlternatives2026() {
       <BlogArticleLayout
         title={POST_TITLE}
         slug="best-free-remove-bg-alternatives-2026"
-        description="Remove.bg charges \u20AC0.36 per image. Here are 7 free alternatives for background removal tested on real photos \u2014 product shots, portraits, and complex edges."
+        description="Remove.bg charges €0.36 per image. Here are 7 free alternatives for background removal tested on real photos — product shots, portraits, and complex edges."
         date={POST_DATE}
         dateFormatted={POST_DATE_FORMATTED}
         tags={["Tools"]}
@@ -122,11 +122,11 @@ export default function BestFreeRemoveBgAlternatives2026() {
           { id: "faq", title: "FAQ" },
         ]}
         summary={[
-          "Remove.bg charges \u20AC0.36 per image (~$0.39 USD) at its lowest plan. The free preview is limited to low resolution with a watermark.",
-          "SammaPix removes backgrounds entirely in your browser using RMBG-1.4 AI model \u2014 your images never leave your device, no signup required.",
+          "Remove.bg charges €0.36 per image (~$0.39 USD) at its lowest plan. The free preview is limited to low resolution with a watermark.",
+          "SammaPix removes backgrounds entirely in your browser using RMBG-1.4 AI model — your images never leave your device, no signup required.",
           "For product photos on clean backgrounds, most free alternatives produce results comparable to remove.bg.",
           "The biggest quality differences show on complex edges: wispy hair, semi-transparent objects, and busy backgrounds. Remove.bg still leads there.",
-          "If you process more than 25 images per month, the free alternatives save you \u20AC9+/month with no visible quality trade-off for standard use cases.",
+          "If you process more than 25 images per month, the free alternatives save you €9+/month with no visible quality trade-off for standard use cases.",
         ]}
         heroImage={
           <figure>
@@ -216,7 +216,7 @@ export default function BestFreeRemoveBgAlternatives2026() {
             { label: "AI model", detail: "RMBG-1.4 by BRIA AI (via HuggingFace Transformers)" },
             { label: "Price", detail: "Free (10 AI ops/day, Pro for 200/day)" },
             { label: "Batch", detail: "Yes, up to 20 images at once" },
-            { label: "Privacy", detail: "100% client-side \u2014 images never leave your device" },
+            { label: "Privacy", detail: "100% client-side — images never leave your device" },
           ].map(({ label, detail }) => (
             <li key={label} className="flex items-start gap-2 text-sm text-grey leading-relaxed">
               <span className="mt-2 h-1.5 w-1.5 rounded-full bg-hair shrink-0" />
@@ -457,8 +457,8 @@ export default function BestFreeRemoveBgAlternatives2026() {
             { label: "You need privacy and batch processing", detail: "SammaPix. Everything stays on your device, process up to 20 images at once." },
             { label: "You sell on Etsy, Amazon, or Shopify", detail: "PhotoRoom. Product staging and mockups built in." },
             { label: "You need the absolute best edge quality", detail: "Clipdrop or remove.bg. They handle wispy hair and transparency better." },
-            { label: "You\u2019re a developer with large batches", detail: "rembg. Unlimited local processing, multiple models, scriptable." },
-            { label: "You already pay for Canva Pro", detail: "Use Canva\u2019s built-in remover. No reason to pay for another tool." },
+            { label: "You’re a developer with large batches", detail: "rembg. Unlimited local processing, multiple models, scriptable." },
+            { label: "You already pay for Canva Pro", detail: "Use Canva’s built-in remover. No reason to pay for another tool." },
             { label: "You need a few high-res images occasionally", detail: "Pixian.ai at $0.05/image. No subscription, pay only when needed." },
           ].map(({ label, detail }) => (
             <li key={label} className="flex items-start gap-2 text-sm text-grey leading-relaxed">
@@ -496,7 +496,7 @@ export default function BestFreeRemoveBgAlternatives2026() {
           <div className="space-y-6">
             {[
               { q: "Is there a free alternative to remove.bg?", a: "Yes. SammaPix processes images entirely in your browser using AI (RMBG-1.4 model) with no upload to any server. PhotoRoom, Pixlr, and Canva also offer free tiers, though they process on their servers and may add watermarks or limit resolution." },
-              { q: "How much does remove.bg actually cost?", a: "Remove.bg\u2019s lowest plan is 25 credits for \u20AC9 (\u2248\u20AC0.36 per image or ~$0.39 USD). Volume discounts bring the price down at higher tiers, but there is no truly free unlimited option." },
+              { q: "How much does remove.bg actually cost?", a: "Remove.bg’s lowest plan is 25 credits for €9 (≈€0.36 per image or ~$0.39 USD). Volume discounts bring the price down at higher tiers, but there is no truly free unlimited option." },
               { q: "Can free background removers handle hair and complex edges?", a: "Modern AI models like RMBG-1.4 and U2-Net handle hair, fur, and semi-transparent objects surprisingly well. Remove.bg still has an edge on the most complex cases, but for standard use cases, free alternatives produce comparable results." },
               { q: "Which background remover is best for product photos?", a: "For products on solid backgrounds, most free tools work excellently. SammaPix, PhotoRoom, and Pixian.ai all handle clean-edge products with near-perfect results." },
               { q: "Is it safe to upload photos to online background removers?", a: "Most tools upload images to servers. If privacy matters, use SammaPix (browser-based, nothing uploaded) or rembg (local CLI). This is especially important for confidential product photos or personal images." },

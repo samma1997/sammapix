@@ -28,7 +28,7 @@ export default function WelcomePage() {
     <div className="min-h-screen bg-white relative overflow-hidden">
       <style>{`
         @keyframes wbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
-        @keyframes wpulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(99,102,241,.5)}50%{transform:scale(1.06);box-shadow:0 0 0 8px rgba(99,102,241,0)}}
+        @keyframes wpulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(10,10,10,.35)}50%{transform:scale(1.06);box-shadow:0 0 0 8px rgba(10,10,10,0)}}
         @keyframes wfade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
         .w-arrow{animation:wbob 1.8s ease-in-out infinite}
         .w-pin{animation:wpulse 2s ease-in-out infinite}
@@ -38,7 +38,7 @@ export default function WelcomePage() {
 
       {/* Clean top-right hint: the extensions area is up in the browser toolbar */}
       <div className="hidden md:flex fixed top-2.5 right-5 z-40 items-center gap-2 w-arrow pointer-events-none text-ink">
-        <div className="rounded-full bg-ink text-white text-[13px] font-semibold px-3.5 py-2 shadow-[0_6px_20px_-6px_rgba(0,0,0,0.4)] whitespace-nowrap">
+        <div className="rounded-full bg-ink text-white text-[13px] font-bold px-3.5 py-2 whitespace-nowrap">
           Find the <span className="align-middle">🧩</span> up here → pin SammaPix
         </div>
         <svg width="24" height="28" viewBox="0 0 24 28" fill="none" aria-hidden="true">
@@ -49,11 +49,11 @@ export default function WelcomePage() {
       {/* HERO */}
       <section className="px-4 sm:px-6 pt-20 sm:pt-24 pb-10 text-center">
         <div className="max-w-2xl mx-auto w-in">
-          <div className="inline-flex items-center justify-center h-16 w-16 rounded-2xl bg-[#F5F3FF] mb-6 shadow-[0_8px_24px_-8px_rgba(139,92,246,0.5)]">
+          <div className="inline-flex items-center justify-center h-16 w-16 bg-lime mb-6 shadow-[inset_0_0_0_1.5px_#0A0A0A]">
             <Mark size={34} />
           </div>
-          <h1 className="font-display text-4xl sm:text-5xl font-semibold tracking-tight text-ink leading-[1.05]">
-            You&apos;re in. Now pin it 👆
+          <h1 className="font-display text-[42px] sm:text-[64px] font-bold tracking-[-0.045em] text-ink leading-[1]">
+            You&apos;re in. Now <span className="bg-lime px-2">pin it</span>
           </h1>
           <p className="mt-5 text-base sm:text-lg text-grey">
             Pin SammaPix to your toolbar so the whole image toolbox is always one click away — no more digging through menus.
@@ -63,45 +63,45 @@ export default function WelcomePage() {
 
       {/* PIN STEP — the star, with a live-looking Chrome bar */}
       <section className="px-4 sm:px-6 pb-6">
-        <div className="max-w-3xl mx-auto rounded-2xl border border-hair bg-paper p-6 sm:p-8 w-in" style={{ animationDelay: "80ms" }}>
+        <div className="max-w-3xl mx-auto rounded-2xl bg-paper p-6 sm:p-8 shadow-[inset_0_0_0_1.5px_#0A0A0A] w-in" style={{ animationDelay: "80ms" }}>
           <div className="grid md:grid-cols-2 gap-8 items-center">
             <div>
-              <span className="text-xs font-semibold tracking-wider uppercase text-ink">3 seconds · one time</span>
-              <h2 className="font-display mt-2 text-2xl font-semibold tracking-tight text-ink">
+              <span className="font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-ink">3 seconds · one time</span>
+              <h2 className="font-display mt-2 text-[28px] font-bold tracking-[-0.04em] text-ink">
                 Pin SammaPix
               </h2>
               <ol className="mt-4 space-y-3.5">
                 <li className="flex gap-3 text-[15px] text-ink">
-                  <span className="flex-none h-6 w-6 rounded-full bg-ink text-white text-xs font-semibold inline-flex items-center justify-center">1</span>
+                  <span className="flex-none h-7 w-7 bg-lime text-ink font-mono text-xs font-bold shadow-[inset_0_0_0_1.5px_#0A0A0A] inline-flex items-center justify-center">1</span>
                   <span>Click the <b>puzzle icon</b> <span className="align-middle">🧩</span> at the top-right of Chrome.</span>
                 </li>
                 <li className="flex gap-3 text-[15px] text-ink">
-                  <span className="flex-none h-6 w-6 rounded-full bg-ink text-white text-xs font-semibold inline-flex items-center justify-center">2</span>
+                  <span className="flex-none h-7 w-7 bg-lime text-ink font-mono text-xs font-bold shadow-[inset_0_0_0_1.5px_#0A0A0A] inline-flex items-center justify-center">2</span>
                   <span>Click the <b>pin</b> next to <b>SammaPix — Image Tools</b>.</span>
                 </li>
               </ol>
             </div>
 
-            <div className="rounded-xl border border-hair bg-white shadow-[0_16px_40px_-16px_rgba(23,23,23,0.35)] overflow-hidden">
-              <div className="flex items-center gap-2 px-3 py-2.5 border-b border-[#F0F0F0]">
+            <div className="rounded-xl border-[1.5px] border-ink bg-white overflow-hidden">
+              <div className="flex items-center gap-2 px-3 py-2.5 border-b border-hair">
                 <div className="flex gap-1.5">
-                  <span className="h-2.5 w-2.5 rounded-full bg-[#E5E5E5]" /><span className="h-2.5 w-2.5 rounded-full bg-[#E5E5E5]" /><span className="h-2.5 w-2.5 rounded-full bg-[#E5E5E5]" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-hair" /><span className="h-2.5 w-2.5 rounded-full bg-hair" /><span className="h-2.5 w-2.5 rounded-full bg-hair" />
                 </div>
-                <div className="flex-1 h-6 rounded-full bg-[#F1F1F4]" />
-                <div className="h-7 w-7 rounded-lg bg-[#EDEDF2] inline-flex items-center justify-center text-sm ring-2 ring-ink">🧩</div>
+                <div className="flex-1 h-6 rounded-full bg-paper" />
+                <div className="h-7 w-7 rounded-lg bg-lime inline-flex items-center justify-center text-sm ring-2 ring-ink">🧩</div>
               </div>
               <div className="p-3">
-                <div className="flex items-center justify-between gap-2 rounded-lg border border-ink bg-[#F5F3FF] px-3 py-2.5">
+                <div className="flex items-center justify-between gap-2 rounded-lg border border-ink bg-lime px-3 py-2.5">
                   <div className="flex items-center gap-2.5 min-w-0">
                     <Mark size={20} />
                     <span className="text-[13px] font-medium text-ink truncate">SammaPix — Image Tools</span>
                   </div>
-                  <span className="w-pin flex-none h-7 w-7 rounded-md bg-ink text-white inline-flex items-center justify-center text-sm" title="Pin">📌</span>
+                  <span className="w-pin flex-none h-7 w-7 rounded-md bg-ink text-white inline-flex items-center justify-center text-sm" title="Pin"><svg width="14" height="14" viewBox="0 0 14 14" fill="#CCFF4D" aria-hidden="true"><path d="M4 0h6v2H9v4h2v2H8v6H6V8H3V6h2V2H4z" /></svg></span>
                 </div>
                 {[0, 1].map((i) => (
                   <div key={i} className="mt-2 flex items-center gap-2.5 rounded-lg px-3 py-2.5 opacity-35">
-                    <div className="h-5 w-5 rounded bg-[#E5E5E5]" />
-                    <div className="h-3 w-24 rounded bg-[#E5E5E5]" />
+                    <div className="h-5 w-5 rounded bg-hair" />
+                    <div className="h-3 w-24 rounded bg-hair" />
                   </div>
                 ))}
               </div>
@@ -114,8 +114,8 @@ export default function WelcomePage() {
       <section className="px-4 sm:px-6 py-12 sm:py-16">
         <div className="max-w-4xl mx-auto grid md:grid-cols-2 gap-10 items-center w-in" style={{ animationDelay: "160ms" }}>
           <div>
-            <span className="text-xs font-semibold tracking-wider uppercase text-ink">This is what you got</span>
-            <h2 className="font-display mt-2 text-2xl sm:text-3xl font-semibold tracking-tight text-ink">
+            <span className="font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-ink">This is what you got</span>
+            <h2 className="font-display mt-2 text-[30px] sm:text-[40px] font-bold leading-[1.05] tracking-[-0.045em] text-ink">
               Click the icon, the toolbox opens
             </h2>
             <p className="mt-3 text-[15px] leading-relaxed text-grey">
@@ -123,12 +123,12 @@ export default function WelcomePage() {
             </p>
             <ul className="mt-4 space-y-2.5">
               {[
-                { e: "🗜️", t: "Compress a photo — watch the size drop live" },
-                { e: "📦", t: "Open a RAR or 7z, no software needed" },
-                { e: "🖼️", t: "Grab every image on a page, in bulk" },
+                { t: "Compress a photo — watch the size drop live" },
+                { t: "Open a RAR or 7z, no software needed" },
+                { t: "Grab every image on a page, in bulk" },
               ].map((c) => (
                 <li key={c.t} className="flex items-center gap-3 text-sm text-ink">
-                  <span className="text-base">{c.e}</span>{c.t}
+                  <span className="h-2 w-2 flex-none bg-ink" aria-hidden="true" />{c.t}
                 </li>
               ))}
             </ul>
@@ -138,10 +138,9 @@ export default function WelcomePage() {
             </p>
           </div>
           <div className="relative mx-auto w-full max-w-[280px]">
-            <div className="absolute -inset-6 bg-[radial-gradient(closest-side,rgba(139,92,246,0.16),transparent)]" aria-hidden="true" />
-            <div className="relative rounded-2xl border border-hair bg-white shadow-[0_20px_50px_-20px_rgba(23,23,23,0.3)] overflow-hidden">
-              <div className="flex gap-1.5 px-3.5 py-2.5 border-b border-[#F0F0F0] bg-paper">
-                <span className="h-2.5 w-2.5 rounded-full bg-[#E5E5E5]" /><span className="h-2.5 w-2.5 rounded-full bg-[#E5E5E5]" /><span className="h-2.5 w-2.5 rounded-full bg-[#E5E5E5]" />
+            <div className="relative rounded-2xl border-[1.5px] border-ink bg-white overflow-hidden">
+              <div className="flex gap-1.5 px-3.5 py-2.5 border-b border-hair bg-paper">
+                <span className="h-2.5 w-2.5 rounded-full bg-hair" /><span className="h-2.5 w-2.5 rounded-full bg-hair" /><span className="h-2.5 w-2.5 rounded-full bg-hair" />
               </div>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/chrome/panel-home.png" alt="SammaPix toolbox" loading="lazy" className="block w-full h-auto" />

@@ -158,22 +158,22 @@ export default function InstagramImageQualityLossFixPage() {
           { id: "faq", title: "FAQ" },
         ]}
         summary={[
-          "Instagram re-compresses every photo you upload \u2014 a 1.6MB file can become 125KB, a 13x reduction that destroys detail.",
+          "Instagram re-compresses every photo you upload — a 1.6MB file can become 125KB, a 13x reduction that destroys detail.",
           "The biggest quality killer is uploading at the wrong dimensions. If your photo is 4000px wide, Instagram resizes it to 1080px AND re-compresses it.",
-          "Upload JPEG at 90\u201395% quality, exactly 1080px wide, in sRGB color profile. This gives Instagram the least reason to re-compress.",
-          "Enable 'Upload at highest quality' in Instagram settings (it\u2019s off by default) \u2014 it reduces compression aggressiveness.",
+          "Upload JPEG at 90–95% quality, exactly 1080px wide, in sRGB color profile. This gives Instagram the least reason to re-compress.",
+          "Enable 'Upload at highest quality' in Instagram settings (it’s off by default) — it reduces compression aggressiveness.",
           "The fix is always preventive: once Instagram compresses your photo, the quality loss is permanent.",
         ]}
         heroImage={
           <figure>
             <img
               src="https://images.unsplash.com/photo-1611162616475-46b635cb6868?w=800&q=80"
-              alt="Phone displaying Instagram feed with photos \u2014 representing image quality and compression"
+              alt="Phone displaying Instagram feed with photos — representing image quality and compression"
               className="w-full rounded-lg"
               loading="eager"
             />
             <figcaption className="text-xs text-grey/70 mt-2 text-center">
-              That blurry feeling after posting isn&rsquo;t your imagination \u2014 Photo by Alexander Shatov on Unsplash
+              That blurry feeling after posting isn&rsquo;t your imagination — Photo by Alexander Shatov on Unsplash
             </figcaption>
           </figure>
         }
@@ -238,7 +238,7 @@ export default function InstagramImageQualityLossFixPage() {
         <ul className="space-y-3 mb-6 pl-4">
           {[
             { label: "Gradients and skies", detail: "Smooth color transitions get banded into visible steps. Sunset photos are the worst hit." },
-            { label: "Fine detail and texture", detail: "Hair, fabric, foliage, and skin texture get smeared. The photo looks \u201Cplastic.\u201D" },
+            { label: "Fine detail and texture", detail: "Hair, fabric, foliage, and skin texture get smeared. The photo looks “plastic.”" },
             { label: "Text and sharp edges", detail: "Any overlay text, logos, or graphics with hard lines get JPEG artifacts (the blocky halo effect)." },
             { label: "Dark or low-light photos", detail: "Noise in dark areas gets amplified by re-compression, creating ugly blotchy patches." },
           ].map(({ label, detail }) => (
@@ -284,13 +284,13 @@ export default function InstagramImageQualityLossFixPage() {
             <tbody>
               {[
                 { setting: "Format", value: "JPEG" },
-                { setting: "Quality", value: "90\u201395% (sweet spot)" },
+                { setting: "Quality", value: "90–95% (sweet spot)" },
                 { setting: "Color profile", value: "sRGB (not Adobe RGB or ProPhoto)" },
-                { setting: "Feed post (square)", value: "1080 \u00D7 1080 px" },
-                { setting: "Feed post (portrait)", value: "1080 \u00D7 1350 px" },
-                { setting: "Feed post (landscape)", value: "1080 \u00D7 566 px" },
-                { setting: "Stories / Reels", value: "1080 \u00D7 1920 px" },
-                { setting: "File size", value: "Under 1MB (ideally 300\u2013600KB)" },
+                { setting: "Feed post (square)", value: "1080 × 1080 px" },
+                { setting: "Feed post (portrait)", value: "1080 × 1350 px" },
+                { setting: "Feed post (landscape)", value: "1080 × 566 px" },
+                { setting: "Stories / Reels", value: "1080 × 1920 px" },
+                { setting: "File size", value: "Under 1MB (ideally 300–600KB)" },
               ].map(({ setting, value }) => (
                 <tr key={setting} className="border-b border-hair">
                   <td className="px-3 py-2 text-ink font-medium">{setting}</td>
@@ -386,11 +386,11 @@ export default function InstagramImageQualityLossFixPage() {
 
         <ul className="space-y-3 mb-6 pl-4">
           {[
-            { label: "Don\u2019t upload at full camera resolution", detail: "A 6000x4000 photo from your camera gives Instagram maximum work to do. It resizes, re-encodes, and the result is worse than if you\u2019d resized yourself." },
-            { label: "Don\u2019t upload PNG for photos", detail: "Instagram converts to JPEG anyway. Starting from PNG means a bigger quality drop. Use PNG only for graphics with sharp lines and text." },
-            { label: "Don\u2019t upload from desktop if possible", detail: "The desktop web uploader has been reported to apply additional compression. The mobile app gives better results." },
-            { label: "Don\u2019t over-sharpen", detail: "Sharpening amplifies the artifacts that JPEG compression creates. If you sharpen, do it subtly. Instagram\u2019s compression will make over-sharpened halos look terrible." },
-            { label: "Don\u2019t add text overlays before compressing", detail: "Text with hard edges is where JPEG compression is most visible. If you must add text, do it as the very last step after resizing." },
+            { label: "Don’t upload at full camera resolution", detail: "A 6000x4000 photo from your camera gives Instagram maximum work to do. It resizes, re-encodes, and the result is worse than if you’d resized yourself." },
+            { label: "Don’t upload PNG for photos", detail: "Instagram converts to JPEG anyway. Starting from PNG means a bigger quality drop. Use PNG only for graphics with sharp lines and text." },
+            { label: "Don’t upload from desktop if possible", detail: "The desktop web uploader has been reported to apply additional compression. The mobile app gives better results." },
+            { label: "Don’t over-sharpen", detail: "Sharpening amplifies the artifacts that JPEG compression creates. If you sharpen, do it subtly. Instagram’s compression will make over-sharpened halos look terrible." },
+            { label: "Don’t add text overlays before compressing", detail: "Text with hard edges is where JPEG compression is most visible. If you must add text, do it as the very last step after resizing." },
           ].map(({ label, detail }) => (
             <li key={label} className="flex items-start gap-2 text-sm text-grey leading-relaxed">
               <span className="mt-2 h-1.5 w-1.5 rounded-full bg-hair shrink-0" />
@@ -430,19 +430,19 @@ export default function InstagramImageQualityLossFixPage() {
             {[
               {
                 q: "Why does Instagram make my photos blurry?",
-                a: "Instagram re-compresses every photo you upload to reduce file size and bandwidth. A 1.6MB photo can be compressed down to 125KB \u2014 a 13x reduction. This aggressive compression causes visible quality loss, especially in areas with fine detail, gradients, or text.",
+                a: "Instagram re-compresses every photo you upload to reduce file size and bandwidth. A 1.6MB photo can be compressed down to 125KB — a 13x reduction. This aggressive compression causes visible quality loss, especially in areas with fine detail, gradients, or text.",
               },
               {
                 q: "What is the best image size for Instagram in 2026?",
-                a: "For feed posts, upload at exactly 1080px wide (1080\u00D71080 for square, 1080\u00D71350 for portrait, 1080\u00D7566 for landscape). For Stories and Reels, use 1080\u00D71920. Uploading at these exact dimensions prevents Instagram from resizing your photo, which causes additional quality loss.",
+                a: "For feed posts, upload at exactly 1080px wide (1080×1080 for square, 1080×1350 for portrait, 1080×566 for landscape). For Stories and Reels, use 1080×1920. Uploading at these exact dimensions prevents Instagram from resizing your photo, which causes additional quality loss.",
               },
               {
                 q: "Does Instagram's 'Upload at highest quality' setting actually work?",
-                a: "It helps, but it does not prevent compression entirely. The setting reduces the aggressiveness of Instagram\u2019s compression algorithm, but your photo is still re-encoded. The biggest quality gains come from uploading at the correct dimensions and format before Instagram touches the file.",
+                a: "It helps, but it does not prevent compression entirely. The setting reduces the aggressiveness of Instagram’s compression algorithm, but your photo is still re-encoded. The biggest quality gains come from uploading at the correct dimensions and format before Instagram touches the file.",
               },
               {
                 q: "Should I upload JPEG or PNG to Instagram?",
-                a: "JPEG at 90\u201395% quality in sRGB color profile. Instagram converts everything to JPEG internally, so uploading PNG just means Instagram does a more aggressive conversion. A well-optimized JPEG gives Instagram less reason to re-compress heavily.",
+                a: "JPEG at 90–95% quality in sRGB color profile. Instagram converts everything to JPEG internally, so uploading PNG just means Instagram does a more aggressive conversion. A well-optimized JPEG gives Instagram less reason to re-compress heavily.",
               },
               {
                 q: "Can I fix Instagram quality loss after posting?",

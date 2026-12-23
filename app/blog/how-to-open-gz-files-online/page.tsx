@@ -199,8 +199,8 @@ export default function HowToOpenGzFilesPage() {
       >
 
         {/* Quick Answer */}
-        <div className="mb-8 p-4 bg-paper border-l-4 border-[#0EA5E9] rounded-r-md">
-          <p className="text-xs font-semibold text-[#0EA5E9] mb-1.5 uppercase tracking-wide">
+        <div className="mb-8 p-4 bg-paper border-l-4 border-[#0A0A0A] rounded-r-md">
+          <p className="text-xs font-semibold text-[#0A0A0A] mb-1.5 uppercase tracking-wide">
             Quick Answer
           </p>
           <p className="text-sm text-grey leading-relaxed">
@@ -278,7 +278,7 @@ export default function HowToOpenGzFilesPage() {
             <tbody>
               <tr>
                 <td className="p-3 border border-hair text-grey font-medium">
-                  <Link href="/tools/open-gz" className="text-[#0EA5E9] hover:underline">SammaPix online</Link>
+                  <Link href="/tools/open-gz" className="text-[#0A0A0A] hover:underline">SammaPix online</Link>
                 </td>
                 <td className="p-3 border border-hair text-grey">None (browser)</td>
                 <td className="p-3 border border-hair text-grey">Yes</td>
@@ -311,7 +311,7 @@ export default function HowToOpenGzFilesPage() {
         </h2>
         <p className="text-sm text-grey leading-relaxed mb-3">
           The{" "}
-          <Link href="/tools/open-gz" className="text-[#0EA5E9] hover:underline">SammaPix GZ File Opener</Link>{" "}
+          <Link href="/tools/open-gz" className="text-[#0A0A0A] hover:underline">SammaPix GZ File Opener</Link>{" "}
           reads your .gz or .gzip file in the browser using libarchive compiled to WebAssembly. It decompresses the archive, lists all the contents, and lets you download individual files or the whole extraction as ZIP. Nothing is sent to a server, which matters when the file is a database dump or a log containing user data.
         </p>
         <ol className="mb-4 space-y-3">
@@ -375,7 +375,7 @@ gzip filename`}</pre>
         <ul className="mb-4 space-y-2">
           <li className="text-sm text-grey ml-5 list-disc">
             <strong className="text-ink">Browser tool (recommended):</strong>{" "}
-            <Link href="/tools/open-gz" className="text-[#0EA5E9] hover:underline">sammapix.com/tools/open-gz</Link> handles both plain .gz and .tar.gz with no install.
+            <Link href="/tools/open-gz" className="text-[#0A0A0A] hover:underline">sammapix.com/tools/open-gz</Link> handles both plain .gz and .tar.gz with no install.
           </li>
           <li className="text-sm text-grey ml-5 list-disc">
             <strong className="text-ink">7-Zip:</strong> Right-click the .gz and choose 7-Zip, then Extract here. For a tar.gz this creates a .tar first; right-click that .tar and extract again to reach the actual files.
@@ -464,12 +464,12 @@ gzip filename`}</pre>
         <div className="mt-10 pt-6 border-t border-hair">
           <p className="text-xs text-grey/70 mb-3">Related archive tools on SammaPix:</p>
           <div className="flex flex-wrap gap-3">
-            <Link href="/tools/open-gz" className="text-xs text-[#0EA5E9] hover:underline">GZ File Opener</Link>
-            <Link href="/tools/open-xz" className="text-xs text-[#0EA5E9] hover:underline">XZ File Opener</Link>
-            <Link href="/tools/tar-gz" className="text-xs text-[#0EA5E9] hover:underline">tar.gz Extractor</Link>
-            <Link href="/tools/open-7z" className="text-xs text-[#0EA5E9] hover:underline">Open 7z Online</Link>
-            <Link href="/tools/unrar" className="text-xs text-[#0EA5E9] hover:underline">Open RAR Online</Link>
-            <Link href="/tools/zip-creator" className="text-xs text-[#0EA5E9] hover:underline">ZIP Creator</Link>
+            <Link href="/tools/open-gz" className="text-xs text-[#0A0A0A] hover:underline">GZ File Opener</Link>
+            <Link href="/tools/open-xz" className="text-xs text-[#0A0A0A] hover:underline">XZ File Opener</Link>
+            <Link href="/tools/tar-gz" className="text-xs text-[#0A0A0A] hover:underline">tar.gz Extractor</Link>
+            <Link href="/tools/open-7z" className="text-xs text-[#0A0A0A] hover:underline">Open 7z Online</Link>
+            <Link href="/tools/unrar" className="text-xs text-[#0A0A0A] hover:underline">Open RAR Online</Link>
+            <Link href="/tools/zip-creator" className="text-xs text-[#0A0A0A] hover:underline">ZIP Creator</Link>
           </div>
         </div>
       </BlogArticleLayout>

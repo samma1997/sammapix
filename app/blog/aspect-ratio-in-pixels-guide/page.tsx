@@ -481,7 +481,7 @@ export default function AspectRatioInPixelsGuidePage() {
           </li>
           <li>
             <strong>Resize (change the total pixel count):</strong> After cropping, use the{" "}
-            <Link href="/tools/resize">
+            <Link href="/tools/resizepack">
               image resizer
             </Link>{" "}
             to scale the cropped image to the exact pixel dimensions you need (e.g. 1080 x 1920 px for a 9:16 Reel).

@@ -58,7 +58,7 @@ export default function TermsPage() {
               href="https://sammapix.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[#6366F1] hover:underline"
+              className="text-ink hover:underline"
             >
               sammapix.com
             </a>{" "}
@@ -111,7 +111,7 @@ export default function TermsPage() {
             <li>Provide accurate, current, and complete information at registration and keep that information updated.</li>
             <li>Keep your account credentials secure and not share them with any third party.</li>
             <li>Notify us promptly at{" "}
-              <a href="mailto:luca@sammapix.com" className="text-[#6366F1] hover:underline">
+              <a href="mailto:luca@sammapix.com" className="text-ink hover:underline">
                 luca@sammapix.com
               </a>{" "}
               if you become aware of or suspect any unauthorised access to your account.
@@ -156,7 +156,7 @@ export default function TermsPage() {
           <p className="font-medium text-[#404040] dark:text-[#D4D4D4]">Free Plan</p>
           <p className="mt-2">
             The Free plan is available to all users without charge. Free plan users may use the Service subject to the usage limits in effect at the time of use, including but not limited to daily limits on AI credits and batch file counts. Free plan users may see advertising served by Google AdSense. The specific limits applicable to the Free plan are described on the{" "}
-            <Link href="/pricing" className="text-[#6366F1] hover:underline">
+            <Link href="/pricing" className="text-ink hover:underline">
               Pricing page
             </Link>
             {" "}and may be updated at any time.
@@ -165,7 +165,7 @@ export default function TermsPage() {
           <p className="mt-4 font-medium text-[#404040] dark:text-[#D4D4D4]">Pro Plan</p>
           <p className="mt-2">
             The Pro plan is a paid subscription currently priced at USD 9 per month or USD 65 per year (where the annual plan is offered). Pro plan subscribers receive higher usage limits, removal of advertising, ZIP batch downloads, and additional benefits as described on the{" "}
-            <Link href="/pricing" className="text-[#6366F1] hover:underline">
+            <Link href="/pricing" className="text-ink hover:underline">
               Pricing page
             </Link>
             . New Pro subscribers receive a 7-day free trial. After the trial period, your payment method will be charged automatically unless you cancel before the trial ends.
@@ -234,7 +234,7 @@ export default function TermsPage() {
           <p className="mt-4 font-medium text-[#404040] dark:text-[#D4D4D4]">Cancellation</p>
           <p className="mt-2">
             You may cancel your Pro subscription at any time from your account dashboard or by contacting us at{" "}
-            <a href="mailto:luca@sammapix.com" className="text-[#6366F1] hover:underline">
+            <a href="mailto:luca@sammapix.com" className="text-ink hover:underline">
               luca@sammapix.com
             </a>
             . Upon cancellation, your subscription will remain active and you will retain Pro features until the end of the current paid billing period, after which your account will automatically revert to the Free plan. We do not charge cancellation fees.
@@ -243,7 +243,7 @@ export default function TermsPage() {
           <p className="mt-4 font-medium text-[#404040] dark:text-[#D4D4D4]">Refunds</p>
           <p className="mt-2">
             We offer a 7-day money-back guarantee for new Pro subscribers on their first subscription. If you are not satisfied within the first 7 days of your initial paid subscription (not the free trial), contact us at{" "}
-            <a href="mailto:luca@sammapix.com" className="text-[#6366F1] hover:underline">
+            <a href="mailto:luca@sammapix.com" className="text-ink hover:underline">
               luca@sammapix.com
             </a>{" "}
             for a full refund. Outside of this period, subscription fees are non-refundable except where required by mandatory consumer protection law applicable in your jurisdiction, or at our sole discretion.
@@ -306,7 +306,7 @@ export default function TermsPage() {
           </p>
           <p className="mt-3">
             You may terminate your account at any time from your account settings or by contacting us. Upon account deletion, your personal data will be erased within 30 days in accordance with our{" "}
-            <Link href="/privacy" className="text-[#6366F1] hover:underline">
+            <Link href="/privacy" className="text-ink hover:underline">
               Privacy Policy
             </Link>
             .
@@ -432,7 +432,7 @@ export default function TermsPage() {
           </p>
           <p className="mt-3">
             Email delivery is handled by Resend, Inc. See our{" "}
-            <Link href="/privacy" className="text-[#6366F1] hover:underline">
+            <Link href="/privacy" className="text-ink hover:underline">
               Privacy Policy
             </Link>{" "}
             for details on how your email address is processed.
@@ -456,12 +456,12 @@ export default function TermsPage() {
               href="https://ec.europa.eu/consumers/odr"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[#6366F1] hover:underline"
+              className="text-ink hover:underline"
             >
               ec.europa.eu/consumers/odr
             </a>
             . Our contact email for that platform is{" "}
-            <a href="mailto:luca@sammapix.com" className="text-[#6366F1] hover:underline">
+            <a href="mailto:luca@sammapix.com" className="text-ink hover:underline">
               luca@sammapix.com
             </a>
             .
@@ -492,7 +492,7 @@ export default function TermsPage() {
           <ul className="pl-5 list-disc space-y-2">
             <li>
               <strong className="text-[#404040] dark:text-[#D4D4D4]">Entire agreement.</strong> These Terms, together with our{" "}
-              <Link href="/privacy" className="text-[#6366F1] hover:underline">
+              <Link href="/privacy" className="text-ink hover:underline">
                 Privacy Policy
               </Link>
               , constitute the entire agreement between you and SammaPix with respect to the Service and supersede all prior and contemporaneous agreements, representations, and understandings.
@@ -529,7 +529,7 @@ export default function TermsPage() {
           <ul className="mt-2 pl-5 list-disc space-y-1">
             <li>
               Email:{" "}
-              <a href="mailto:luca@sammapix.com" className="text-[#6366F1] hover:underline">
+              <a href="mailto:luca@sammapix.com" className="text-ink hover:underline">
                 luca@sammapix.com
               </a>
             </li>
@@ -539,7 +539,7 @@ export default function TermsPage() {
                 href="https://sammapix.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[#6366F1] hover:underline"
+                className="text-ink hover:underline"
               >
                 sammapix.com
               </a>
