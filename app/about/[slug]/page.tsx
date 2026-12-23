@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import { Crumbs } from "@/components/seo/SeoParts";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getAllTrips } from "@/lib/destinations";
@@ -134,38 +135,18 @@ export default async function TripPage({
       {/* ------------------------------------------------------------------ */}
       {/* Header minimal                                                      */}
       {/* ------------------------------------------------------------------ */}
-      <div className="px-4 sm:px-6 py-8 max-w-6xl mx-auto">
-        {/* Breadcrumb */}
-        <nav
-          aria-label="Breadcrumb"
-          className="flex items-center gap-2 text-xs text-gray-400 dark:text-[#737373] mb-6"
-        >
-          <Link
-            href="/about"
-            className="hover:text-gray-600 dark:hover:text-[#A3A3A3] transition-colors"
-          >
-            about
-          </Link>
-          <span aria-hidden="true">/</span>
-          <span className="text-gray-600 dark:text-[#A3A3A3]">
-            {trip.destination.toLowerCase()}
-          </span>
-        </nav>
-
-        {/* Titolo + date + contatore */}
-        <h1 className="text-2xl font-semibold text-gray-900 dark:text-[#E5E5E5] tracking-tight">
-          {trip.destination}
-        </h1>
-        <p className="text-sm text-gray-400 dark:text-[#737373] mt-1">
-          {formatDateRange(trip.startDate, trip.endDate)}
-          {" \u00b7 "}
-          {trip.photos.length} photographs
+      <header className="mx-auto max-w-6xl px-4 pb-8 pt-8 text-ink sm:px-6 md:pt-12">
+        <Crumbs items={[{ label: "Portfolio", href: "/portfolio" }, { label: trip.destination }]} />
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <h1 className="m-0 font-display text-[44px] font-bold leading-none tracking-[-0.05em] md:text-[72px]">{trip.destination}</h1>
+          <p className="m-0 font-mono text-[12px] font-bold uppercase tracking-[0.06em]">
+            {formatDateRange(trip.startDate, trip.endDate)} · <span className="bg-lime px-1.5 py-0.5">{trip.photos.length} photos</span>
+          </p>
+        </div>
+        <p className="m-0 mt-4 max-w-xl text-[14px] leading-[1.5] text-grey">
+          Free for personal use: print it or set it as your wallpaper. © Luca Sammarco · Not for commercial use.
         </p>
-        <p className="text-xs text-gray-400 dark:text-[#737373] mt-3 max-w-xl leading-relaxed">
-          Free for personal use \u2014 print it or set it as your wallpaper.{" "}
-          &copy; Luca Sammarco &middot; Not for commercial use.
-        </p>
-      </div>
+      </header>
 
       {/* ------------------------------------------------------------------ */}
       {/* Printed photo book — in alto, prima delle foto (solo trip col libro) */}
@@ -185,12 +166,9 @@ export default async function TripPage({
       {/* ------------------------------------------------------------------ */}
       {/* Back link                                                           */}
       {/* ------------------------------------------------------------------ */}
-      <div className="px-4 sm:px-6 pb-16 max-w-6xl mx-auto">
-        <Link
-          href="/about"
-          className="text-sm text-gray-400 dark:text-[#737373] hover:text-gray-600 dark:hover:text-[#A3A3A3] transition-colors"
-        >
-          &larr; back to about
+      <div className="mx-auto max-w-6xl px-4 pb-16 sm:px-6">
+        <Link href="/portfolio" className="inline-flex h-11 items-center rounded-[10px] bg-ink px-5 text-[15px] font-bold text-white hover:bg-lime hover:text-ink">
+          ← All trips
         </Link>
       </div>
     </>

@@ -46,13 +46,13 @@ export default function PhotoBookSection({ book }: { book: PhotoBook }) {
       <section
         ref={sectionRef}
         aria-label={`${book.title} ${book.year}, the printed book`}
-        className="border-y border-gray-100 dark:border-[#262626] bg-white dark:bg-[#0a0a0a] scroll-mt-4"
+        className="scroll-mt-4 border-y-[1.5px] border-ink bg-paper text-ink"
       >
         <div className="max-w-5xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
           <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
             {/* LEFT, main image + thumbnails */}
             <div>
-              <div className="relative aspect-[4/3] rounded-md overflow-hidden bg-gray-50 dark:bg-[#111]">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-white shadow-[0_0_0_1.5px_#0A0A0A]">
                 <Image
                   key={main}
                   src={main}
@@ -71,10 +71,10 @@ export default function PhotoBookSection({ book }: { book: PhotoBook }) {
                       key={img.src}
                       onClick={() => setMain(img.src)}
                       aria-label={`Show ${img.label}`}
-                      className={`relative aspect-square rounded-sm overflow-hidden transition ${
+                      className={`relative aspect-square overflow-hidden rounded-lg transition ${
                         active
-                          ? "ring-2 ring-gray-900 dark:ring-white"
-                          : "ring-1 ring-gray-200 dark:ring-[#333] opacity-70 hover:opacity-100"
+                          ? "shadow-[0_0_0_2px_#0A0A0A,0_0_0_5px_#CCFF4D]"
+                          : "shadow-[0_0_0_1px_#0A0A0A] opacity-70 hover:opacity-100"
                       }`}
                     >
                       <Image
@@ -92,23 +92,23 @@ export default function PhotoBookSection({ book }: { book: PhotoBook }) {
 
             {/* RIGHT, the story */}
             <div>
-              <p className="text-[11px] tracking-[0.28em] uppercase text-gray-400 dark:text-[#737373]">
+              <p className="m-0 font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-grey">
                 {book.kicker}
               </p>
-              <h2 className="mt-2 font-serif text-3xl sm:text-4xl tracking-tight text-gray-900 dark:text-[#E5E5E5]">
+              <h2 className="m-0 mt-2 font-display text-[40px] font-bold leading-none tracking-[-0.05em] md:text-[52px]">
                 {book.title}{" "}
-                <span className="text-gray-300 dark:text-[#525252]">{book.year}</span>
+                <span className="bg-lime px-1.5">{book.year}</span>
               </h2>
 
               <div className="mt-4 space-y-3">
                 {book.paragraphs.map((p, i) => (
-                  <p key={i} className="text-sm leading-relaxed text-gray-600 dark:text-[#A3A3A3]">
+                  <p key={i} className="m-0 text-[15px] leading-[1.6] text-ink/80">
                     {p}
                   </p>
                 ))}
               </div>
 
-              <p className="mt-4 text-sm leading-relaxed text-gray-900 dark:text-[#E5E5E5] font-medium">
+              <p className="m-0 mt-4 text-[15px] font-bold leading-[1.5]">
                 {book.costLine}
               </p>
 
@@ -116,7 +116,7 @@ export default function PhotoBookSection({ book }: { book: PhotoBook }) {
                 {book.specs.map((s) => (
                   <li
                     key={s}
-                    className="text-[11px] tracking-wide text-gray-500 dark:text-[#A3A3A3] border border-gray-200 dark:border-[#333] rounded-full px-3 py-1"
+                    className="rounded-full bg-white px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.06em] shadow-[inset_0_0_0_1px_#0A0A0A]"
                   >
                     {s}
                   </li>
@@ -127,7 +127,7 @@ export default function PhotoBookSection({ book }: { book: PhotoBook }) {
                 href={waHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-6 inline-flex items-center gap-2 rounded-md bg-[#25D366] text-white text-sm font-medium px-5 py-2.5 hover:bg-[#1EBE5A] transition-colors"
+                className="mt-6 inline-flex h-12 items-center gap-2 rounded-[10px] bg-ink px-5 text-[15px] font-bold text-white transition-colors duration-150 hover:bg-lime hover:text-ink"
               >
                 <WhatsAppIcon className="h-4 w-4 fill-current" />
                 Request on WhatsApp
@@ -149,13 +149,13 @@ export default function PhotoBookSection({ book }: { book: PhotoBook }) {
             drawerOpen ? "w-[248px] opacity-100" : "w-0 opacity-0"
           }`}
         >
-          <div className="w-[248px] h-full bg-white dark:bg-[#111] border border-gray-200 dark:border-[#262626] rounded-l-xl shadow-2xl p-4 flex flex-col gap-3">
+          <div className="flex h-full w-[248px] flex-col gap-3 rounded-l-xl bg-white p-4 text-ink shadow-[inset_0_0_0_1.5px_#0A0A0A,0_12px_32px_rgba(0,0,0,.18)]">
             <div className="flex gap-3">
               <div className="relative w-14 h-[74px] shrink-0 rounded-sm overflow-hidden ring-1 ring-gray-100 dark:ring-[#262626]">
                 <Image src={book.images.front} alt="" fill sizes="56px" className="object-cover" />
               </div>
               <div>
-                <p className="font-serif text-lg leading-tight text-gray-900 dark:text-[#E5E5E5]">
+                <p className="m-0 font-display text-[18px] font-bold leading-tight tracking-[-0.03em]">
                   {book.title} {book.year}
                 </p>
                 <p className="text-[11px] text-gray-500 dark:text-[#737373] mt-0.5">
@@ -170,7 +170,7 @@ export default function PhotoBookSection({ book }: { book: PhotoBook }) {
               href={waHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 rounded-md bg-[#25D366] text-white text-sm font-medium px-4 py-2.5 hover:bg-[#1EBE5A] transition-colors"
+              className="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-ink px-4 text-sm font-bold text-white transition-colors duration-150 hover:bg-lime hover:text-ink"
             >
               <WhatsAppIcon className="h-4 w-4 fill-current" />
               Request on WhatsApp
@@ -188,7 +188,7 @@ export default function PhotoBookSection({ book }: { book: PhotoBook }) {
         <button
           onClick={() => setDrawerOpen((o) => !o)}
           aria-label={drawerOpen ? "Close" : `Request the ${book.title} book`}
-          className="self-center flex items-center gap-2 bg-gray-900 dark:bg-white text-white dark:text-gray-900 rounded-l-lg px-2.5 py-4 shadow-lg"
+          className="flex items-center gap-2 self-center rounded-l-lg bg-ink px-2.5 py-4 text-lime shadow-lg"
           style={{ writingMode: "vertical-rl" }}
         >
           <span className="rotate-180 text-xs font-medium tracking-wide flex items-center gap-2">
