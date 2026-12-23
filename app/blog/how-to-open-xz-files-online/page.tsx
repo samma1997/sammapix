@@ -324,7 +324,7 @@ export default function HowToOpenXzFilesPage() {
             <strong className="text-ink">Drop your file.</strong> Drag an .xz file onto the drop zone.
           </li>
           <li className="text-sm text-grey ml-5 list-decimal">
-            <strong className="text-ink">Browse and download.</strong> For tar.xz you see the full file tree. For a plain .xz the single extracted file downloads automatically.
+            <strong className="text-ink">Browse and download.</strong> For tar.xz you see the full file tree. For a plain .xz you see the single extracted file, ready to download.
           </li>
         </ol>
 

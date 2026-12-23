@@ -25,6 +25,7 @@ import { saveAs } from "file-saver";
 import { useSession } from "next-auth/react";
 import { useSearchParams } from "next/navigation";
 import { trackEvent } from "@/lib/analytics";
+import { plainXzToTarXz } from "@/lib/xz-wrap";
 
 // Constants
 
@@ -101,7 +102,16 @@ async function ensureArchiveInit(): Promise<void> {
 async function openArchive(file: File): Promise<LibArchiveObj> {
   await ensureArchiveInit();
   const { Archive } = await import("libarchive.js");
-  return (await Archive.open(file)) as unknown as LibArchiveObj;
+  const open = async (f: File) => (await Archive.open(f)) as unknown as LibArchiveObj;
+  if (/\.(tar\.xz|txz)$/i.test(file.name)) return open(file);
+  // Name does not say tar: if there is no archive inside, it is a single compressed file.
+  let archive: LibArchiveObj | null = null;
+  try {
+    archive = await open(file);
+    if ((await archive.getFilesArray()).length > 0) return archive;
+  } catch { /* not an archive: handled below */ }
+  try { await archive?.close(); } catch { /* ignore */ }
+  return open(await plainXzToTarXz(file));
 }
 
 // Component

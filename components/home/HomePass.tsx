@@ -91,7 +91,7 @@ export default function HomePass({ pricingHref = "/pricing", it = false }: { pri
               <PixelIcon kind={r.icon} size={27} className="hidden md:block" />
               {r.label}
             </span>
-            <span className="px-2 py-3 text-[13px] text-[#8A8A85] md:px-6 md:py-5 md:text-lg">{r.free}</span>
+            <span className="px-2 py-3 text-[13px] text-grey md:px-6 md:py-5 md:text-lg">{r.free}</span>
             <span className="flex items-center self-stretch bg-lime px-2 py-3 text-[13px] font-bold md:px-6 md:py-5 md:font-display md:text-[22px] md:tracking-[-0.02em]">
               {r.pass}
             </span>
