@@ -13,6 +13,22 @@ import MetaViewContent from "@/components/tracking/MetaViewContent";
 // Static params
 // ---------------------------------------------------------------------------
 
+// Countries with their own full guide.
+const COUNTRY_GUIDES: Record<string, { label: string; href: string }[]> = {
+  us: [
+    { label: "US passport photo rules 2026", href: "/blog/us-passport-photo-requirements-2026" },
+    { label: "DV lottery photo rules", href: "/blog/dv-lottery-photo-requirements" },
+  ],
+  "us-visa": [{ label: "DV lottery photo rules", href: "/blog/dv-lottery-photo-requirements" }],
+  uk: [{ label: "UK passport photo rules 2026", href: "/blog/uk-passport-photo-requirements-2026" }],
+  canada: [{ label: "Canada passport photo rules 2026", href: "/blog/canada-passport-photo-requirements-2026" }],
+  india: [{ label: "UPSC photo and signature size 2026", href: "/blog/upsc-photo-signature-size-2026" }],
+  germany: [{ label: "Biometrisches Passbild (Deutsch)", href: "/de/blog/biometrisches-passbild-bewerbungsfoto" }],
+  france: [{ label: "Photo d'identité (Français)", href: "/fr/blog/photo-identite-taille-regles" }],
+  spain: [{ label: "Foto para DNI y pasaporte (Español)", href: "/es/blog/foto-dni-pasaporte-tamano" }],
+  italy: [{ label: "Foto tessera a casa (Italiano)", href: "/it/blog/come-fare-una-foto-tessera-a-casa" }],
+};
+
 export async function generateStaticParams() {
   return getAllPassportPresets().map((p) => ({ country: p.country }));
 }
@@ -220,6 +236,7 @@ export default async function PassportPhotoCountryPage({
         <ChipCloud
           title="You may also need"
           items={[
+            ...(COUNTRY_GUIDES[country] ?? []),
             { label: "Passport photo requirements 2026", href: "/blog/passport-photo-requirements-2026" },
             { label: "Remove the background", href: "/tools/remove-bg" },
             { label: "Resize to passport size", href: "/resize/passport" },

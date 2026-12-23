@@ -55,7 +55,7 @@ export default function TermsPage() {
           <p>
             By accessing or using SammaPix at{" "}
             <a
-              href="https://sammapix.com"
+              href="https://www.sammapix.com"
               target="_blank"
               rel="noopener noreferrer"
               className="text-ink hover:underline"
@@ -536,7 +536,7 @@ export default function TermsPage() {
             <li>
               Website:{" "}
               <a
-                href="https://sammapix.com"
+                href="https://www.sammapix.com"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-ink hover:underline"

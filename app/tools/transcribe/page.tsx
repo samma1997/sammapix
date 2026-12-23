@@ -179,7 +179,7 @@ export default function TranscribePage() {
             SRT (SubRip Text) is the most widely supported subtitle format. It contains numbered segments, each with a start and end timestamp and the spoken text. YouTube, Vimeo, DaVinci Resolve, Premiere Pro, and virtually every video platform and editor accept .srt files directly.
           </p>
           <div className="rounded-2xl bg-paper p-5">
-            <pre className="text-[13px] font-mono text-grey whitespace-pre leading-[1.65]">
+            <pre className="text-[13px] font-mono text-grey whitespace-pre overflow-x-auto leading-[1.65]">
 {`1
 00:00:00,000 --> 00:00:03,500
 Welcome to today's tutorial.

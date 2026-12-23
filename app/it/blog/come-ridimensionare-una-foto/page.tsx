@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     "Come ridimensionare una foto nel browser, gratis e senza upload. Le misure giuste per Instagram, WhatsApp, Facebook e fototessera, in pixel o in centimetri, da iPhone, Android o Mac.",
   alternates: {
     canonical: URL,
-    languages: { it: URL, "x-default": `${APP_URL}/resize` },
+    languages: { it: URL, "x-default": URL },
   },
   keywords: [
     "ridimensionare foto",

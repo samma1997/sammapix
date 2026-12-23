@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     "Come fare una fototessera a casa con iPhone o Android, gratis. Le dimensioni giuste per carta d’identità, passaporto e patente, con sfondo bianco, senza andare dal fotografo.",
   alternates: {
     canonical: URL,
-    languages: { it: URL, "x-default": `${APP_URL}/passport-photo` },
+    languages: { it: URL, "x-default": URL },
   },
   keywords: [
     "come fare una foto tessera",

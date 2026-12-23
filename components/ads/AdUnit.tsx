@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { useSession } from "next-auth/react";
 
@@ -27,6 +27,8 @@ export default function AdUnit({
   const pathname = usePathname();
   const { status } = useSession();
   const initialized = useRef(false);
+  const probe = useRef<HTMLDivElement>(null);
+  const [hasRoom, setHasRoom] = useState(false);
 
   // ── Regola: annunci SOLO per utenti anonimi (non loggati). ──────────────────
   // Se l'utente fa accesso (free o Pro), zero annunci: il "niente pubblicita'"
@@ -38,21 +40,29 @@ export default function AdUnit({
   const isProd = process.env.NODE_ENV === "production";
   const showAd = isAnonymous && !inDashboard;
 
+  // Places hidden at this screen size (side columns on a phone) get no <ins> at all:
+  // AdSense raises an error on them and fills the first empty <ins> it finds, visible or not.
   useEffect(() => {
-    if (!showAd || !isProd || initialized.current) return;
+    if (showAd && isProd && probe.current?.offsetWidth) setHasRoom(true);
+  }, [showAd, isProd]);
+
+  useEffect(() => {
+    if (!hasRoom || !showAd || !isProd || initialized.current) return;
     initialized.current = true;
     try {
       (window.adsbygoogle = window.adsbygoogle || []).push({});
     } catch {
       // AdSense not loaded or blocked
     }
-  }, [showAd, isProd]);
+  }, [hasRoom, showAd, isProd]);
 
   // Loggati (free/Pro), dashboard, o sessione ancora in caricamento: niente annuncio.
   if (!showAd) return null;
 
   // In sviluppo: niente annuncio nè placeholder (fastidiosi mentre si sviluppa).
   if (!isProd) return null;
+
+  if (!hasRoom) return <div ref={probe} className="w-full" aria-hidden="true" />;
 
   // Native in-article unit uses a specific layout + fluid format.
   if (layout === "in-article") {

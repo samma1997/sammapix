@@ -172,7 +172,7 @@ export default function UrlEncodeDecodeClient() {
         </div>
 
         {/* Encode variant options */}
-        <div className="flex items-center gap-4">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
           <p className="text-xs font-semibold text-grey uppercase tracking-wide">
             {mode === "encode" ? "Encode mode" : "Decode mode"}
           </p>

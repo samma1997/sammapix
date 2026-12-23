@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     "Hai scaricato un’immagine WebP e non si apre? Ecco come convertire WebP in JPG nel browser, gratis e senza caricare nulla, da Windows, Mac, iPhone o Android.",
   alternates: {
     canonical: URL,
-    languages: { it: URL, "x-default": `${APP_URL}/convert` },
+    languages: { it: URL, "x-default": URL },
   },
   keywords: [
     "convertire webp in jpg",

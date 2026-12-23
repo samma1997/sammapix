@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     canonical: URL,
     languages: {
       fr: URL,
-      "x-default": `${APP_URL}/blog`,
+      "x-default": URL,
     },
   },
   keywords: [

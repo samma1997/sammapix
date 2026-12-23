@@ -7,7 +7,10 @@ export const metadata: Metadata = {
   title: "Blog - Image Optimization Tips & Photography Guides",
   description:
     "Learn how to compress images, optimize for SEO, remove EXIF data, sort photos by GPS, and more. Free guides for photographers and web developers.",
-  alternates: { canonical: `${APP_URL}/blog` },
+  alternates: {
+    canonical: `${APP_URL}/blog`,
+    languages: { en: `${APP_URL}/blog`, it: `${APP_URL}/it/blog`, "x-default": `${APP_URL}/blog` },
+  },
   openGraph: {
     title: "SammaPix Blog - Image Optimization & Photography Guides",
     description:

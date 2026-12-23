@@ -1,3 +1,5 @@
+import { misspelledUrls } from "./lib/misspelled-urls.mjs";
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   // Disable source maps in production to prevent code inspection
@@ -58,6 +60,7 @@ const nextConfig = {
       // Tool shortcut redirects (fix 404s from Semrush audit)
       { source: '/compress', destination: '/tools/compress', permanent: true },
       { source: '/tools/resize', destination: '/tools/resizepack', permanent: true },
+      ...misspelledUrls,
     ];
   },
   images: {

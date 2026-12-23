@@ -17,8 +17,8 @@ export function getAspectCanonical(slug: string): string {
 // (Definitional intent: "what size is 9:16" → 1080×1920, etc.)
 const NAMED_SIZES: Record<string, { use: string; px: string }[]> = {
   "16-9": [
-    { use: "HD (720p)", px: "1280 × 720" },
     { use: "Full HD (1080p)", px: "1920 × 1080" },
+    { use: "HD (720p)", px: "1280 × 720" },
     { use: "4K UHD", px: "3840 × 2160" },
     { use: "YouTube thumbnail", px: "1280 × 720" },
   ],
