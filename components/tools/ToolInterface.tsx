@@ -15,7 +15,7 @@ const AiRenameModal = dynamic(() => import("@/components/ai/AiRenameModal"), { s
 const ProUpsellModal = dynamic(() => import("@/components/ui/ProUpsellModal"), { ssr: false });
 import { useImageStore } from "@/store/imageStore";
 import { cn } from "@/lib/utils";
-import { AI_OPS_FREE_PER_DAY, MAX_FILES_FREE, MAX_FILES_PRO, resolveFileLimit } from "@/lib/constants";
+import { AI_OPS_FREE_PER_DAY, AI_OPS_PRO_PER_DAY, PRICE_PRO_MONTHLY, MAX_FILES_FREE, MAX_FILES_PRO, resolveFileLimit } from "@/lib/constants";
 import { trackEvent } from "@/lib/analytics";
 import { incrementDownloadCount, shouldShowSuccessUpsell, markSuccessUpsellShown } from "@/lib/success-upsell";
 
@@ -231,7 +231,7 @@ export default function ToolInterface({ defaultMode, toolName, compactHero, embe
               {isIt ? "Ti serve di più? Passa a Pro." : "Need more? Go Pro."}
             </h2>
             <p className="text-gray-500 mb-6 text-sm leading-relaxed">
-              {isIt ? "File illimitati, 200 rinomine AI al giorno, download ZIP in blocco e zero pubblicità, tutto a €8,99/mese." : "Unlimited files, 200 AI renames/day, bulk ZIP download, and zero ads- all for $9/month."}
+              {isIt ? `${MAX_FILES_PRO} file alla volta, ${AI_OPS_PRO_PER_DAY} rinomine AI al giorno, download ZIP in blocco e zero pubblicità, tutto a €8,99/mese.` : `${MAX_FILES_PRO} files at a time, ${AI_OPS_PRO_PER_DAY} AI renames a day, bulk ZIP download and zero ads, all for $${PRICE_PRO_MONTHLY}/month.`}
             </p>
             <Link href={isIt ? "/it/prezzi" : "/dashboard/upgrade"}>
               <button className="inline-flex items-center gap-2 px-5 py-2.5 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors">

@@ -3,8 +3,10 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ArrowRight, Download, Zap, Shield } from "lucide-react";
 import { getAllTargets, getTarget } from "@/lib/compress-targets";
-import { APP_URL } from "@/lib/constants";
+import { APP_URL, MAX_FILES_FREE } from "@/lib/constants";
 import CompressTargetToolEmbed from "@/components/tools/CompressTargetToolEmbed";
+import ToolStage from "@/components/tool-ui/ToolStage";
+import { toolKind, stageTextIt } from "@/lib/tool-kind";
 
 export function generateStaticParams() {
   return getAllTargets().map((t) => ({ dimensione: t.slug }));
@@ -107,35 +109,35 @@ export default async function ComprimiADimensioneLeafPage({
   ];
 
   return (
-    <main className="min-h-screen bg-white dark:bg-[#191919]">
+    <main className="min-h-screen bg-white text-ink">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       {/* Breadcrumb */}
-      <nav aria-label="Breadcrumb" className="px-4 sm:px-6 pt-6">
-        <div className="max-w-3xl mx-auto">
-          <ol className="flex items-center gap-1.5 text-xs text-[#A3A3A3]">
-            <li><Link href="/it" className="hover:text-[#525252] transition-colors">SammaPix</Link></li>
+      <nav aria-label="Breadcrumb" className="px-4 pt-6 md:px-14">
+        <div className="mx-auto max-w-[1000px]">
+          <ol className="flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-grey">
+            <li><Link href="/it" className="hover:text-ink">SammaPix</Link></li>
             <li aria-hidden="true">/</li>
-            <li><Link href="/it/comprimi-a-dimensione" className="hover:text-[#525252] transition-colors">Comprimi a dimensione</Link></li>
+            <li><Link href="/it/comprimi-a-dimensione" className="hover:text-ink">Comprimi a dimensione</Link></li>
             <li aria-hidden="true">/</li>
-            <li className="text-[#525252]">A {size}</li>
+            <li className="text-ink">A {size}</li>
           </ol>
         </div>
       </nav>
 
       {/* Hero */}
-      <section className="px-4 sm:px-6 pt-10 pb-12">
-        <div className="max-w-3xl mx-auto">
-          <h1 className="text-2xl font-bold text-[#171717] dark:text-[#E5E5E5] mb-4">
+      <section className="px-4 pb-12 pt-8 md:px-14">
+        <div className="mx-auto max-w-[1000px]">
+          <h1 className="mb-4 font-display text-[36px] font-bold leading-[1.02] tracking-[-0.05em] md:text-[60px]">
             Comprimi immagine a {size}, gratis e nel browser
           </h1>
-          <p className="text-sm text-[#737373] leading-relaxed mb-6 max-w-xl">
+          <p className="mb-6 max-w-[640px] text-[16px] leading-[1.5] text-grey md:text-lg">
             Riduci il peso delle tue foto esattamente a {size} senza caricarle su nessun server.
             Tutto avviene nel tuo browser: gratis, veloce e privato.
           </p>
           <a
             href="#tool"
-            className="inline-flex items-center gap-2 bg-[#171717] dark:bg-[#E5E5E5] text-white dark:text-[#171717] rounded-md px-4 py-2 text-sm font-medium hover:bg-[#262626] dark:hover:bg-white transition-colors"
+            className="inline-flex h-12 items-center gap-2 rounded-full bg-ink px-6 text-[15px] font-bold text-white transition-colors duration-200 hover:bg-lime hover:text-ink"
           >
             Comprimi a {size} ora <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
           </a>
@@ -143,23 +145,25 @@ export default async function ComprimiADimensioneLeafPage({
       </section>
 
       {/* Tool */}
-      <section id="tool" className="border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <CompressTargetToolEmbed targetKB={Math.round(target.sizeBytes / 1024)} />
+      <section id="tool" className="border-t border-hair px-[18px] py-6 md:px-14 md:py-8">
+        <ToolStage kind={toolKind("compress")} text={stageTextIt("compress")}>
+          <CompressTargetToolEmbed targetKB={Math.round(target.sizeBytes / 1024)} />
+        </ToolStage>
       </section>
 
       {/* Come funziona */}
-      <section className="px-4 sm:px-6 py-12 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <div className="max-w-3xl mx-auto">
-          <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mb-4">
+      <section className="border-t border-ink px-4 py-10 md:px-14 md:py-14">
+        <div className="mx-auto max-w-[1000px]">
+          <h2 className="mb-5 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] md:text-[36px]">
             Come comprimere a {size}
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {steps.map((text, i) => (
-              <div key={i} className="p-5 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md bg-white dark:bg-[#1E1E1E]">
-                <div className="h-7 w-7 rounded-full bg-[#F5F5F5] dark:bg-[#252525] border border-[#E5E5E5] dark:border-[#2A2A2A] flex items-center justify-center mb-4">
-                  <span className="text-xs font-semibold text-[#525252]">{i + 1}</span>
+              <div key={i} className="rounded-2xl bg-white p-5 shadow-[inset_0_0_0_1.5px_#0A0A0A]">
+                <div className="mb-4 flex h-8 w-8 items-center justify-center bg-lime font-mono text-[13px] font-bold">
+                  <span className="font-mono text-[11px] font-bold text-ink">{i + 1}</span>
                 </div>
-                <p className="text-sm text-[#737373] leading-relaxed">{text}</p>
+                <p className="text-[15px] leading-[1.55] text-grey">{text}</p>
               </div>
             ))}
           </div>
@@ -167,14 +171,14 @@ export default async function ComprimiADimensioneLeafPage({
       </section>
 
       {/* FAQ */}
-      <section className="px-4 sm:px-6 py-12 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <div className="max-w-2xl mx-auto">
-          <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mb-4">Domande frequenti</h2>
+      <section className="border-t border-ink px-4 py-10 md:px-14 md:py-14">
+        <div className="mx-auto max-w-[1000px]">
+          <h2 className="mb-5 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] md:text-[36px]">Domande frequenti</h2>
           <div className="space-y-0">
             {faqs.map((f, i) => (
-              <div key={i} className="py-5 border-b border-[#E5E5E5] dark:border-[#2A2A2A] last:border-0">
-                <h3 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-1.5">{f.q}</h3>
-                <p className="text-sm text-[#737373] leading-relaxed">{f.a}</p>
+              <div key={i} className="border-b border-hair py-5 last:border-0">
+                <h3 className="mb-1.5 text-[16px] font-bold">{f.q}</h3>
+                <p className="text-[15px] leading-[1.55] text-grey">{f.a}</p>
               </div>
             ))}
           </div>
@@ -183,17 +187,17 @@ export default async function ComprimiADimensioneLeafPage({
 
       {/* Correlate */}
       {related.length > 0 && (
-        <section className="px-4 sm:px-6 py-12 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-          <div className="max-w-3xl mx-auto">
-            <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mb-4">Comprimi ad altre dimensioni</h2>
+        <section className="border-t border-ink px-4 py-10 md:px-14 md:py-14">
+          <div className="mx-auto max-w-[1000px]">
+            <h2 className="mb-5 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] md:text-[36px]">Comprimi ad altre dimensioni</h2>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               {related.map((r) => (
                 <Link
                   key={r.slug}
                   href={`/it/comprimi-a/${r.slug}`}
-                  className="group p-4 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md bg-white dark:bg-[#1E1E1E] hover:border-[#A3A3A3] dark:hover:border-[#404040] transition-colors"
+                  className="group rounded-2xl bg-white p-4 shadow-[inset_0_0_0_1.5px_#0A0A0A] transition-colors hover:bg-paper"
                 >
-                  <p className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5]">Comprimi a {r.sizeLabel}</p>
+                  <p className="text-[16px] font-bold">Comprimi a {r.sizeLabel}</p>
                 </Link>
               ))}
             </div>
@@ -202,19 +206,19 @@ export default async function ComprimiADimensioneLeafPage({
       )}
 
       {/* Perché SammaPix */}
-      <section className="px-4 sm:px-6 py-12 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <div className="max-w-3xl mx-auto">
-          <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mb-4">Perché SammaPix</h2>
+      <section className="border-t border-ink px-4 py-10 md:px-14 md:py-14">
+        <div className="mx-auto max-w-[1000px]">
+          <h2 className="mb-5 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] md:text-[36px]">Perché SammaPix</h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {[
               { icon: Shield, title: "100% privato", desc: "La compressione avviene nel tuo browser. Le immagini non lasciano mai il dispositivo, niente viene caricato su alcun server." },
               { icon: Zap, title: "Risultato immediato", desc: "Nessuna attesa per l'elaborazione sul server. Comprimi le foto in un istante usando l'hardware del tuo dispositivo." },
-              { icon: Download, title: "Gratis, senza limiti", desc: "Comprimi quante immagini vuoi. Nessuna filigrana, nessuna registrazione, nessun limite giornaliero." },
+              { icon: Download, title: "Gratis, senza account", desc: `${MAX_FILES_FREE} foto alla volta, nessuna filigrana, nessuna registrazione, nessun limite giornaliero.` },
             ].map((item) => (
-              <div key={item.title} className="p-5 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md bg-white dark:bg-[#1E1E1E]">
-                <item.icon className="h-4 w-4 text-[#525252] mb-3" strokeWidth={1.5} />
-                <p className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-1.5">{item.title}</p>
-                <p className="text-sm text-[#737373] leading-relaxed">{item.desc}</p>
+              <div key={item.title} className="rounded-2xl bg-white p-5 shadow-[inset_0_0_0_1.5px_#0A0A0A]">
+                <item.icon className="mb-3 h-5 w-5 text-ink" strokeWidth={1.5} />
+                <p className="mb-1.5 text-[16px] font-bold">{item.title}</p>
+                <p className="text-[15px] leading-[1.55] text-grey">{item.desc}</p>
               </div>
             ))}
           </div>
