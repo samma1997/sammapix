@@ -1,7 +1,11 @@
 // Icone a pixel 9x9 del rebrand (generate dalle griglie del canvas: tools.py e pipe.py). Nero + lime.
-export type PixelKind = "arch" | "img" | "pdf" | "vid" | "app" | "resize" | "crop" | "compress" | "convert" | "exif" | "watermark" | "out" | "dl" | "big" | "node" | "lock" | "user" | "phone" | "scale" | "server" | "ai" | "ads" | "clock";
+export type PixelKind = "arch" | "img" | "pdf" | "vid" | "app" | "resize" | "crop" | "compress" | "convert" | "exif" | "watermark" | "out" | "dl" | "big" | "node" | "lock" | "user" | "phone" | "scale" | "server" | "ai" | "ads" | "clock" | "list";
 
 const P: Record<PixelKind, [string, string]> = {
+  "list": [
+    "M1 1h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM5 1h1v1h-1zM6 1h1v1h-1zM7 1h1v1h-1zM1 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM1 7h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1z",
+    ""
+  ],
   "ads": [
     "M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM7 0h1v1h-1zM8 0h1v1h-1zM0 1h1v1h-1zM8 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM8 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM8 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM0 5h1v1h-1zM2 5h1v1h-1zM4 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM0 6h1v1h-1zM8 6h1v1h-1zM0 7h1v1h-1zM1 7h1v1h-1zM2 7h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM8 7h1v1h-1z",
     ""
