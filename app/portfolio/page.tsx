@@ -5,10 +5,16 @@ import type { Metadata } from "next";
 import { getAllTrips } from "@/lib/destinations";
 import { APP_URL } from "@/lib/constants";
 
+// Counted from the data, so the description stays true when a trip is added.
+const ALL_TRIPS = getAllTrips();
+const PHOTO_TOTAL = ALL_TRIPS.reduce((n, t) => n + t.photoCount, 0);
+const PLACES = Array.from(new Set(ALL_TRIPS.map((t) => t.country))).join(", ");
+const DESCRIPTION = `Travel photography by Luca Sammarco: ${PHOTO_TOTAL} photographs from ${ALL_TRIPS.length} trips (${PLACES}), with the story of each journey.`;
+
 export const metadata: Metadata = {
   title: "Portfolio - Luca Sammarco Photography",
   description:
-    "Photography portfolio organized by travel destination. 71 curated travel photographs from Sri Lanka with stories from each journey.",
+    DESCRIPTION,
   alternates: {
     canonical: `${APP_URL}/portfolio`,
     languages: {
@@ -20,7 +26,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Portfolio - Luca Sammarco Photography",
     description:
-      "Photography portfolio organized by travel destination. 71 curated travel photographs from Sri Lanka.",
+      DESCRIPTION,
     url: `${APP_URL}/portfolio`,
     type: "website",
     images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "SammaPix" }],
@@ -28,7 +34,7 @@ export const metadata: Metadata = {
 };
 
 export default function PortfolioPage() {
-  const trips = getAllTrips();
+  const trips = ALL_TRIPS;
 
   // Schema JSON-LD
   const jsonLd = {
@@ -65,25 +71,23 @@ export default function PortfolioPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <div className="py-10 px-4 sm:px-6">
-        <div className="max-w-5xl mx-auto">
-
-          {/* Page header- minimal, stile Notion */}
-          <header className="mb-10">
-            <h1 className="text-sm font-normal text-gray-400 lowercase tracking-wide">
-              portfolio
-            </h1>
-            <div className="mt-3 h-px bg-gray-100 w-full" />
-          </header>
-
-          {/* Trip grid- fotografico, card con immagine e overlay testo */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-            {trips.map((trip) => (
-              <TripCard key={trip.slug} trip={trip} />
-            ))}
+      <main className="mx-auto max-w-[1200px] bg-white px-4 pb-16 pt-8 text-ink md:px-14 md:pt-14">
+        <header className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p className="m-0 font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-grey">Travel photography · Luca Sammarco</p>
+            <h1 className="m-0 mt-3 font-display text-[44px] font-bold leading-none tracking-[-0.05em] md:text-[72px]">Portfolio</h1>
           </div>
+          <p className="m-0 font-mono text-[12px] font-bold uppercase tracking-[0.06em]">
+            <span className="bg-lime px-1.5 py-0.5">{trips.length} trips</span> · {PHOTO_TOTAL} photos
+          </p>
+        </header>
+
+        <div className="mt-8 grid grid-cols-2 gap-3 md:mt-10 md:grid-cols-3 md:gap-4">
+          {trips.map((trip) => (
+            <TripCard key={trip.slug} trip={trip} />
+          ))}
         </div>
-      </div>
+      </main>
     </>
   );
 }
@@ -97,6 +101,7 @@ interface TripCardProps {
     destination: string;
     startDate: string;
     coverSrc: string;
+    photoCount: number;
   };
 }
 
@@ -104,32 +109,20 @@ function TripCard({ trip }: TripCardProps) {
   const year = new Date(trip.startDate).getFullYear();
 
   return (
-    <Link
-      href={`/about/${trip.slug}`}
-      aria-label={`${trip.destination} ${year}`}
-      className="group relative block aspect-[3/4] overflow-hidden bg-gray-100"
-    >
-      <Image
-        src={trip.coverSrc}
-        alt={`${trip.destination} travel photography ${year}`}
-        fill
-        sizes="(max-width: 640px) 50vw, 33vw"
-        className="object-cover transition-transform duration-[600ms] ease-out group-hover:scale-[1.02]"
-        unoptimized
-      />
-
-      {/* Gradient bottom overlay */}
-      <div
-        className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/0 to-transparent"
-        aria-hidden="true"
-      />
-
-      {/* Testo overlay bottom */}
-      <div className="absolute bottom-0 left-0 right-0 px-3 pb-3">
-        <p className="text-white text-sm font-bold leading-tight">
-          {trip.destination}
-        </p>
-        <p className="text-white/60 text-xs mt-0.5">{year}</p>
+    <Link href={`/about/${trip.slug}`} aria-label={`${trip.destination}, ${year}, ${trip.photoCount} photos`} className="group block">
+      <div className="relative aspect-[3/4] overflow-hidden rounded-xl bg-paper shadow-[0_0_0_1.5px_#0A0A0A]">
+        <Image
+          src={trip.coverSrc}
+          alt={`${trip.destination} travel photography ${year}`}
+          fill
+          sizes="(max-width: 768px) 50vw, 33vw"
+          className="object-cover transition-transform duration-[600ms] ease-[cubic-bezier(.32,.72,0,1)] group-hover:scale-[1.03]"
+          unoptimized
+        />
+      </div>
+      <div className="mt-2.5 flex items-baseline justify-between gap-2">
+        <p className="m-0 text-[15px] font-bold leading-tight md:text-[17px]">{trip.destination}</p>
+        <p className="m-0 shrink-0 font-mono text-[10px] font-bold uppercase tracking-[0.06em] text-grey">{trip.photoCount} photos</p>
       </div>
     </Link>
   );
