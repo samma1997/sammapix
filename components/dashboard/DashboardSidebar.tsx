@@ -81,6 +81,7 @@ import {
 import { ADMIN_EMAILS } from "@/lib/constants";
 import SidebarReferralBadge from "@/components/referral/SidebarReferralBadge";
 import type { Persona } from "@/types/persona";
+import { Logo, Wordmark } from "@/components/brand/Brand";
 
 const LS_PERSONA_KEY = "sammapix-persona";
 
@@ -454,10 +455,8 @@ export default function DashboardSidebar({
           aria-label="SammaPix -- dashboard"
           onClick={() => setMobileOpen(false)}
         >
-          <img src="/icon-512.png" alt="SammaPix" width={20} height={20} className="rounded-[6px]" />
-          <span className="font-semibold text-ink text-sm tracking-tight">
-            SammaPix
-          </span>
+          <Logo size={24} className="h-6 w-6" />
+          <Wordmark size={13} className="h-[11px] w-auto text-ink" />
         </Link>
         <button
           className="md:hidden p-1 text-grey/70 hover:text-grey rounded"
@@ -745,8 +744,8 @@ export default function DashboardSidebar({
           aria-label="SammaPix — dashboard"
           onClick={() => setMobileOpen(false)}
         >
-          <img src="/icon-512.png" alt="SammaPix" width={20} height={20} className="rounded-[6px]" />
-          <span className="font-semibold text-ink text-sm tracking-tight">SammaPix</span>
+          <Logo size={22} className="h-[22px] w-[22px]" />
+          <Wordmark size={12} className="h-[10px] w-auto text-ink" />
         </Link>
         <button
           className="p-2 rounded-md text-grey hover:bg-paper transition-colors"

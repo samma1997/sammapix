@@ -319,7 +319,7 @@ export default function UpscalePage() {
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
         <div className="max-w-[760px] text-center">
           <p className="text-xs uppercase tracking-wide text-grey mb-5">
-            Trusted by creators worldwide
+            In numbers
           </p>
           <div className="grid grid-cols-3 gap-4">
             <div>

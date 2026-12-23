@@ -189,14 +189,14 @@ export default function CompressPage() {
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
         <div className="max-w-[760px] text-center">
           <p className="text-xs uppercase tracking-wide text-grey mb-5">
-            Trusted by creators worldwide
+            In numbers
           </p>
           <div className="grid grid-cols-3 gap-4">
             <div>
               <p className="text-2xl sm:text-3xl font-semibold text-ink">
-                1M+
+                {MAX_FILES_FREE}
               </p>
-              <p className="text-xs text-grey mt-1">Images compressed</p>
+              <p className="text-xs text-grey mt-1">Files at a time, free</p>
             </div>
             <div>
               <p className="text-2xl sm:text-3xl font-semibold text-ink">

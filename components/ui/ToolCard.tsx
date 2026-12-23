@@ -2214,35 +2214,13 @@ export const IconCropPdf: React.FC<{ accent: string }> = ({ accent }) => (
 
 // ─── Badge Component ──────────────────────────────────────────────────────────
 
-const BADGE_STYLES: Record<string, string> = {
-  "100% Free":        "bg-emerald-50 text-emerald-700 border-emerald-200",
-  "Free":             "bg-emerald-50 text-emerald-700 border-emerald-200",
-  "No Signup":        "bg-gray-50 text-gray-500 border-gray-200",
-  "AI-powered":       "bg-violet-50 text-violet-700 border-violet-200",
-  "Gemini Flash":     "bg-violet-50 text-violet-600 border-violet-200",
-  "Privacy":          "bg-red-50 text-red-600 border-red-200",
-  "HEIC support":     "bg-amber-50 text-amber-700 border-amber-200",
-  "HEIC":             "bg-amber-50 text-amber-700 border-amber-200",
-  "iPhone":           "bg-amber-50 text-amber-700 border-amber-200",
-  "GPS":              "bg-blue-50 text-blue-700 border-blue-200",
-  "pHash":            "bg-orange-50 text-orange-700 border-orange-200",
-  "Social presets":   "bg-pink-50 text-pink-700 border-pink-200",
-  "Batch":            "bg-gray-50 text-gray-600 border-gray-200",
-  "Up to 90% smaller":"bg-emerald-50 text-emerald-700 border-emerald-200",
-  "25-34% smaller":   "bg-emerald-50 text-emerald-700 border-emerald-200",
-  "9 ratios":         "bg-gray-50 text-gray-600 border-gray-200",
-  "14 presets":       "bg-amber-50 text-amber-700 border-amber-200",
-  "Star rating":      "bg-yellow-50 text-yellow-700 border-yellow-200",
-  "MP4/WebM":         "bg-blue-50 text-blue-700 border-blue-200",
-  "Combo":            "bg-paper text-ink border-hair",
-};
-
-const DEFAULT_BADGE = "bg-gray-50 text-gray-500 border-gray-200";
-
+// Etichette delle schede (rebrand 2026): tutte uguali, mono su contorno nero; "Free" in lime.
 function ToolBadge({ label }: { label: string }) {
-  const cls = BADGE_STYLES[label] ?? DEFAULT_BADGE;
+  const free = label === "Free" || label === "100% Free";
   return (
-    <span className={`inline-flex items-center text-[10px] font-medium px-2 py-0.5 rounded border ${cls}`}>
+    <span
+      className={`inline-flex items-center px-1.5 py-[3px] font-mono text-[10px] font-bold uppercase tracking-[0.04em] shadow-[inset_0_0_0_1px_#0A0A0A] ${free ? "bg-lime" : "bg-white"}`}
+    >
       {label}
     </span>
   );
@@ -3523,8 +3501,8 @@ export const ToolCard: React.FC<{ tool: ToolCardData }> = ({ tool }) => {
   return (
     <Link
       href={href}
-      className="group h-full flex items-start gap-4 p-4 sm:p-5 border border-gray-200 rounded-xl bg-white
-                 hover:border-gray-300 hover:shadow-[0_4px_16px_rgba(0,0,0,0.08)]
+      className="group h-full flex items-start gap-4 p-4 sm:p-5 border border-hair rounded-xl bg-white
+                 hover:border-hair hover:shadow-[0_4px_16px_rgba(0,0,0,0.08)]
                  hover:-translate-y-0.5 transition-all duration-200 ease-out"
       aria-label={`Open ${name} tool`}
     >
@@ -3545,7 +3523,7 @@ export const ToolCard: React.FC<{ tool: ToolCardData }> = ({ tool }) => {
         <div className="flex items-start justify-between gap-2 mb-1">
           <span className="text-[15px] font-semibold text-ink leading-tight">{name}</span>
         </div>
-        <p className="text-sm text-gray-500 leading-snug mb-2.5 flex-1">{tagline}</p>
+        <p className="text-sm text-grey leading-snug mb-2.5 flex-1">{tagline}</p>
         <div className="flex flex-wrap gap-1.5">
           {badges.map((b) => (
             <ToolBadge key={b} label={b} />

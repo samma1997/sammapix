@@ -1,11 +1,11 @@
 {
   "name": "SammaPix — AI Photo Workflow",
   "short_name": "SammaPix",
-  "description": "Compress, rename with AI, resize, convert — all in one pipeline. 32 free browser-based tools.",
+  "description": "Open, compress, convert and rename files with free tools. Most of them run right in your browser.",
   "start_url": "/dashboard",
   "display": "standalone",
   "background_color": "#ffffff",
-  "theme_color": "#8B5CF6",
+  "theme_color": "#0A0A0A",
   "orientation": "any",
   "icons": [
     { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },

@@ -461,7 +461,7 @@ export default function TryProPage() {
         <div className="max-w-3xl mx-auto">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {[
-              { title: "100% browser-based", desc: "Your images never leave your device. Zero server uploads.", Icon: Check, color: "text-[#16A34A]" },
+              { title: "Mostly in your browser", desc: "Compress, resize, convert and most tools run on your device. AI tools send a copy to our server.", Icon: Check, color: "text-ink" },
               { title: "Cancel anytime", desc: "No contracts. Cancel in one click. Keep access until period ends.", Icon: Check, color: "text-[#16A34A]" },
               { title: "30-day money-back", desc: "Not happy? Full refund within 30 days, no questions asked.", Icon: Check, color: "text-[#16A34A]" },
               { title: "Desktop app", desc: "Install SammaPix on your desktop- works offline, launches instantly.", Icon: Download, color: "text-[#6366F1]" },

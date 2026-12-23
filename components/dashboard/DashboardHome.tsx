@@ -33,6 +33,7 @@ import type { LucideIcon } from "lucide-react";
 import type { Persona } from "@/types/persona";
 import DashboardReferralCard from "@/components/referral/DashboardReferralCard";
 import FoundingBanner from "@/components/dashboard/FoundingBanner";
+import { AI_OPS_PRO_PER_DAY } from "@/lib/constants";
 import {
   ToolCard,
   IconCompress,
@@ -1994,7 +1995,7 @@ export default function DashboardHome({ userName, userPlan }: DashboardHomeProps
                   disabled={checkoutLoading}
                   className="text-ink hover:underline"
                 >
-                  {checkoutLoading ? "Redirecting..." : "Upgrade for unlimited"}
+                  {checkoutLoading ? "Redirecting..." : `Upgrade for ${AI_OPS_PRO_PER_DAY} a day`}
                 </button>
               </>
             )}
@@ -2035,7 +2036,7 @@ export default function DashboardHome({ userName, userPlan }: DashboardHomeProps
                     <ArrowRight className="h-2.5 w-2.5 text-grey/70" strokeWidth={2.5} />
                   </React.Fragment>
                 ))}
-                <span className="inline-block px-1.5 py-0.5 rounded bg-[#16A34A]/10 text-[#16A34A]">ZIP</span>
+                <span className="inline-block px-1.5 py-0.5 bg-lime font-mono text-ink">ZIP</span>
               </div>
             </Link>
           ))}
