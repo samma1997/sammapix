@@ -1,6 +1,7 @@
 import React from "react";
 import type { Metadata } from "next";
-import { ToolsPageClient } from "@/components/tools/ToolsPageClient";
+import AllToolsBrowser from "@/components/tools/AllToolsBrowser";
+import { ALL_TOOLS } from "@/lib/all-tools";
 import { TOOLS } from "@/lib/tools-metadata";
 import { TOOL_COUNT } from "@/lib/constants";
 
@@ -80,48 +81,38 @@ export default function ToolsPage() {
   };
 
   return (
-    <div className="min-h-screen bg-white dark:bg-[#191919]">
+    <main className="min-h-screen bg-white text-ink">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(toolsSchema) }}
       />
 
-      {/* Hero */}
-      <section className="border-b border-gray-100 dark:border-[#2A2A2A] bg-[#FAFAFA] dark:bg-[#191919]">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
-          <p className="text-xs font-medium text-gray-400 dark:text-[#525252] uppercase tracking-widest mb-4">
-            All Tools
-          </p>
-          <h1 className="text-2xl sm:text-3xl font-semibold text-[#171717] dark:text-[#E5E5E5] leading-tight mb-3 max-w-xl">
-            Everything you need to optimize, rename, resize and organize your images
+      <section className="flex flex-col gap-4 px-4 pb-6 pt-7 md:gap-6 md:px-14 md:pb-10 md:pt-14">
+        <div className="flex flex-col gap-2 md:gap-3">
+          <p className="m-0 font-mono text-[10px] font-semibold uppercase tracking-[0.04em] text-grey md:text-xs">All tools</p>
+          <h1 className="m-0 font-display text-[34px] font-bold leading-[0.98] tracking-[-0.045em] md:text-[64px] md:tracking-[-0.05em]">
+            {ALL_TOOLS.length} free tools.<br />Pick what you want to do.
           </h1>
-          <p className="text-sm text-gray-500 dark:text-[#737373] max-w-lg leading-relaxed">
-            {TOOL_COUNT} free browser-based tools. No uploads, no signup needed for most tools.
-          </p>
+          <p className="m-0 text-[15px] leading-[1.5] text-grey md:text-lg">Most run right in your browser, no upload. No signup for most tools.</p>
         </div>
+        <AllToolsBrowser />
       </section>
 
-      {/* Client component: search, tabs, grid, use cases, trust */}
-      <ToolsPageClient />
-
-      {/* Comparison table */}
-      <section className="py-12 px-4 sm:px-6 border-t border-gray-100 dark:border-[#2A2A2A] bg-[#FAFAFA] dark:bg-[#1E1E1E]">
-        <div className="max-w-5xl mx-auto">
-          <h2 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-6">
-            Tool Comparison at a Glance
-          </h2>
-          <div className="overflow-x-auto">
-            <table className="w-full text-sm border-collapse">
-              <thead>
-                <tr className="border-b border-gray-200 dark:border-[#2A2A2A]">
-                  <th className="text-left py-3 px-2 text-xs font-medium text-gray-500 dark:text-[#A3A3A3] uppercase">Tool</th>
-                  <th className="text-left py-3 px-2 text-xs font-medium text-gray-500 dark:text-[#A3A3A3] uppercase">What it does</th>
-                  <th className="text-center py-3 px-2 text-xs font-medium text-gray-500 dark:text-[#A3A3A3] uppercase">Free?</th>
-                  <th className="text-center py-3 px-2 text-xs font-medium text-gray-500 dark:text-[#A3A3A3] uppercase">Needs login?</th>
-                </tr>
-              </thead>
-              <tbody>
-                {[
+      {/* Comparison table (serve a Google) */}
+      <section className="bg-paper px-4 py-10 md:px-14 md:py-16">
+        <h2 className="m-0 font-display text-[26px] font-bold leading-none tracking-[-0.045em] md:text-[40px]">Tool comparison at a glance</h2>
+        <div className="mt-5 overflow-x-auto rounded-[14px] bg-white shadow-[inset_0_0_0_1.5px_#0A0A0A] md:mt-7">
+          <table className="w-full min-w-[640px] border-collapse text-sm">
+            <thead>
+              <tr className="bg-ink text-left font-mono text-[10px] font-bold uppercase tracking-[0.06em] text-white">
+                <th className="px-4 py-3">Tool</th>
+                <th className="px-4 py-3">What it does</th>
+                <th className="px-4 py-3">Free?</th>
+                <th className="px-4 py-3">Needs login?</th>
+              </tr>
+            </thead>
+            <tbody>
+              {[
                   // ── Single tools ──
                   { name: "Compress",        fn: "Reduce file size for JPG, PNG, WebP, GIF",           free: true, login: false },
                   { name: "WebP Converter",  fn: "Convert any image to modern WebP format",            free: true, login: false },
@@ -151,37 +142,21 @@ export default function ToolsPage() {
                   { name: "Enhance Resolution", fn: "AI upscale images 2x or 4x without losing quality",  free: true, login: false },
                   { name: "Passport Photo",     fn: "Auto crop + white background for passport/visa photos", free: true, login: false },
                   { name: "Open RAR Online",   fn: "Extract RAR archives in-browser — no upload, no software", free: true, login: false },
-                ].map((row) => (
-                  <tr
-                    key={row.name}
-                    className="border-b border-gray-100 dark:border-[#2A2A2A] hover:bg-white dark:hover:bg-[#252525] transition-colors"
-                  >
-                    <td className="py-2.5 px-2 font-medium text-[#171717] dark:text-[#E5E5E5] text-sm">{row.name}</td>
-                    <td className="py-2.5 px-2 text-gray-600 dark:text-[#A3A3A3] text-sm">{row.fn}</td>
-                    <td className="py-2.5 px-2 text-center">
-                      {row.free ? (
-                        <span className="text-green-600 text-sm">Yes</span>
-                      ) : (
-                        <span className="text-xs text-[#737373]">Pro</span>
-                      )}
-                    </td>
-                    <td className="py-2.5 px-2 text-center">
-                      {row.login ? (
-                        <span className="text-xs text-[#737373]">Yes (free)</span>
-                      ) : (
-                        <span className="text-green-600 text-sm">No</span>
-                      )}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <p className="text-xs text-gray-500 dark:text-[#737373] mt-4">
-            All tools process images in your browser. AI tools send only a thumbnail to Google Gemini. Free tier includes 10 AI credits/day.
-          </p>
+              ].map((row) => (
+                <tr key={row.name} className="border-t border-hair">
+                  <td className="px-4 py-2.5 font-bold">{row.name}</td>
+                  <td className="px-4 py-2.5 text-grey">{row.fn}</td>
+                  <td className="px-4 py-2.5 font-bold">{row.free ? "Yes" : "Pro"}</td>
+                  <td className="px-4 py-2.5 font-bold">{row.login ? "Free account" : "No"}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
+        <p className="m-0 mt-4 text-[13px] leading-[1.6] text-grey">
+          Most tools work in your browser. AI tools send a copy of your file (for photos, a small thumbnail) to our server and Google Gemini. HEIC photos up to 4.4 MB are converted on our server.
+        </p>
       </section>
-    </div>
+    </main>
   );
 }
