@@ -24,7 +24,7 @@ import { resolveFileLimit } from "@/lib/constants";
 
 // ── Constants ─────────────────────────────────────────────────────────────────
 const MAX_FILES_FREE = 20;
-const MAX_FILES_PRO = 200;
+const MAX_FILES_PRO = 500;
 const MAX_FILE_SIZE = 50 * 1024 * 1024; // 50 MB
 const ACCEPT = "image/*,.jpg,.jpeg,.png,.webp,.gif,.avif,.bmp";
 
@@ -304,7 +304,7 @@ export default function RoundImageClient() {
             onClick={() => fileInputRef.current?.click()}
             className={`border-2 border-dashed rounded-md p-10 text-center cursor-pointer transition-colors ${
               isDragOver
-                ? "border-ink bg-[#0EA5E915] "
+                ? "border-ink bg-lime/50 "
                 : "border-hair bg-white hover:border-ink"
             }`}
           >
@@ -351,7 +351,7 @@ export default function RoundImageClient() {
                       onClick={() => setShape(s)}
                       className={`px-3 py-1.5 text-xs rounded border transition-colors ${
                         shape === s
-                          ? "border-ink bg-[#0EA5E910] text-ink font-medium"
+                          ? "border-ink bg-lime/50 text-ink font-medium"
                           : "border-hair text-grey hover:border-ink hover:text-ink"
                       }`}
                     >
@@ -515,7 +515,7 @@ export default function RoundImageClient() {
             open={zipUpsellOpen}
             onClose={() => setZipUpsellOpen(false)}
             trigger="zip"
-            freeLimit={5}
+            freeLimit={fileLimit}
           />
         )}
 

@@ -243,29 +243,29 @@ export default function ResizePhotoSignatureIndianExamsPage() {
         }
         ctaBlock={
           <div className="bg-paper border border-hair rounded-md p-6">
-            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
+            <h3 className="font-display text-base font-semibold text-ink mb-2">
               Resize your exam photo and signature for free
             </h3>
-            <p className="text-sm text-gray-600 mb-4">
+            <p className="text-sm text-grey mb-4">
               All tools run entirely in your browser. No file is uploaded, no account needed. Prepare your photo and signature in under two minutes.
             </p>
             <div className="flex flex-wrap gap-3">
               <Link
                 href="/tools/resizepack"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
               >
                 Resize to Exact Pixels
                 <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
               </Link>
               <Link
                 href="/compress-to/20kb"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-white text-gray-700 text-sm font-medium rounded-md border border-gray-200 hover:bg-gray-50 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-white text-grey text-sm font-medium rounded-md border border-hair hover:bg-paper transition-colors"
               >
                 Compress to 20 KB
               </Link>
               <Link
                 href="/tools/passport-photo"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-white text-gray-700 text-sm font-medium rounded-md border border-gray-200 hover:bg-gray-50 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-white text-grey text-sm font-medium rounded-md border border-hair hover:bg-paper transition-colors"
               >
                 White Background Photo
               </Link>
@@ -274,24 +274,24 @@ export default function ResizePhotoSignatureIndianExamsPage() {
         }
       >
         {/* Quick answer box */}
-        <div className="mb-8 p-4 bg-gray-50 border-l-4 border-ink rounded-r-md">
+        <div className="mb-8 p-4 bg-paper border-l-4 border-ink rounded-r-md">
           <p className="text-xs font-semibold text-ink mb-1.5 uppercase tracking-wide">
             Quick Answer
           </p>
-          <p className="text-sm text-gray-700 leading-relaxed">
+          <p className="text-sm text-grey leading-relaxed">
             For UPSC: photo at 200x230 px, 20 to 300 KB, JPEG, white background. Signature: 350 to 500 px wide, 20 to 100 KB.
             For SSC: photo roughly 3.5x4.5 cm, up to 100 KB, JPEG. Signature: 10 to 30 KB, black ink on white.
             For IBPS, RRB, and state PSCs: requirements vary, so always check the current notification.
             Use{" "}
-            <Link href="/tools/resizepack" className="text-gray-900 underline underline-offset-2">
+            <Link href="/tools/resizepack" className="text-ink underline underline-offset-2">
               Resizepack
             </Link>{" "}
             for pixel dimensions,{" "}
-            <Link href="/compress-to/20kb" className="text-gray-900 underline underline-offset-2">
+            <Link href="/compress-to/20kb" className="text-ink underline underline-offset-2">
               compress-to
             </Link>{" "}
             for KB targets, and{" "}
-            <Link href="/tools/passport-photo" className="text-gray-900 underline underline-offset-2">
+            <Link href="/tools/passport-photo" className="text-ink underline underline-offset-2">
               Passport Photo
             </Link>{" "}
             for a clean white background. All free, all client-side (no upload).
@@ -392,7 +392,7 @@ export default function ResizePhotoSignatureIndianExamsPage() {
         </p>
         <p className="text-sm text-grey leading-relaxed mb-4">
           If your original photo does not have a white background, the easiest fix is to use{" "}
-          <Link href="/tools/passport-photo" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
+          <Link href="/tools/passport-photo" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">
             the SammaPix Passport Photo tool
           </Link>. Upload your photo, and the tool automatically removes the background and replaces it with a clean white one. No app installation needed, no upload to any server.
         </p>
@@ -403,7 +403,7 @@ export default function ResizePhotoSignatureIndianExamsPage() {
         </p>
         <p className="text-sm text-grey leading-relaxed mb-4">
           Common framing mistakes include too much space above the head (leaving a large white area at the top), the face being too small in the frame, and the face being off-center. After applying a white background, use{" "}
-          <Link href="/tools/croproatio" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
+          <Link href="/tools/croproatio" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">
             the SammaPix CropRatio tool
           </Link>{" "}
           to crop the image to the correct aspect ratio before resizing.
@@ -440,27 +440,27 @@ export default function ResizePhotoSignatureIndianExamsPage() {
           <li className="flex items-start gap-2 text-sm text-grey leading-relaxed">
             <span className="mt-2 h-1.5 w-1.5 rounded-full bg-ink shrink-0" />
             <span><strong className="text-ink">Crop tightly around the signature.</strong> Leave only a few pixels of white margin on each side. Large amounts of white space around a small signature increase the file size unnecessarily and sometimes cause portals to reject the image as not matching the expected format. Use{" "}
-              <Link href="/tools/croproatio" className="text-gray-900 underline underline-offset-2 decoration-gray-300">
+              <Link href="/tools/croproatio" className="text-ink underline underline-offset-2 decoration-[#A3A3A3]">
                 CropRatio
               </Link>{" "} or any crop tool to cut close to the signature edges.</span>
           </li>
           <li className="flex items-start gap-2 text-sm text-grey leading-relaxed">
             <span className="mt-2 h-1.5 w-1.5 rounded-full bg-ink shrink-0" />
             <span><strong className="text-ink">Compress to the KB limit.</strong> A tightly cropped signature image on white paper is easy to compress significantly without any visible quality loss. Use{" "}
-              <Link href="/compress-to/20kb" className="text-gray-900 underline underline-offset-2 decoration-gray-300">
+              <Link href="/compress-to/20kb" className="text-ink underline underline-offset-2 decoration-[#A3A3A3]">
                 sammapix.com/compress-to/20kb
               </Link>{" "}
               for a 20 KB target, or{" "}
-              <Link href="/tools/compress" className="text-gray-900 underline underline-offset-2 decoration-gray-300">
+              <Link href="/tools/compress" className="text-ink underline underline-offset-2 decoration-[#A3A3A3]">
                 the compress tool
               </Link>{" "}
               to manually dial in any target size.</span>
           </li>
         </ul>
 
-        <div className="p-4 bg-red-50 border border-red-200 rounded-md mb-6">
-          <p className="text-xs font-semibold text-red-700 mb-1 uppercase tracking-wide">Common signature mistake</p>
-          <p className="text-sm text-red-800 leading-relaxed">
+        <div className="p-4 bg-white border border-[#B42318] rounded-md mb-6">
+          <p className="text-xs font-semibold text-[#B42318] mb-1 uppercase tracking-wide">Common signature mistake</p>
+          <p className="text-sm text-[#B42318] leading-relaxed">
             Do not create your signature by typing your name in a cursive font and screenshotting it. Several portals explicitly state that the signature must be handwritten. Typed or digitally styled name images are rejected during document verification, sometimes weeks after the initial application was accepted by the portal.
           </p>
         </div>
@@ -476,7 +476,7 @@ export default function ResizePhotoSignatureIndianExamsPage() {
         <h3 className="font-display text-base font-semibold text-ink mt-8 mb-3">Step 1: get a clean white-background photo</h3>
         <p className="text-sm text-grey leading-relaxed mb-4">
           Open{" "}
-          <Link href="/tools/passport-photo" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
+          <Link href="/tools/passport-photo" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">
             sammapix.com/tools/passport-photo
           </Link>{" "}
           and upload your photo. The tool removes the existing background and replaces it with a solid white background that meets exam requirements. Download the result as a JPEG before moving to the next step. Skip this step if your original photo already has a proper white background.
@@ -485,7 +485,7 @@ export default function ResizePhotoSignatureIndianExamsPage() {
         <h3 className="font-display text-base font-semibold text-ink mt-8 mb-3">Step 2: crop to the correct aspect ratio</h3>
         <p className="text-sm text-grey leading-relaxed mb-4">
           Open{" "}
-          <Link href="/tools/croproatio" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
+          <Link href="/tools/croproatio" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">
             sammapix.com/tools/croproatio
           </Link>{" "}
           and upload the white-background photo. Set the crop area to match the aspect ratio specified in the notification. For UPSC (200x230), that is a portrait ratio of approximately 0.87:1. Adjust the crop box so the face is centered and well-framed, then download the cropped image. For signatures, crop tightly around the handwriting.
@@ -494,7 +494,7 @@ export default function ResizePhotoSignatureIndianExamsPage() {
         <h3 className="font-display text-base font-semibold text-ink mt-8 mb-3">Step 3: resize to the exact pixel dimensions</h3>
         <p className="text-sm text-grey leading-relaxed mb-4">
           Open{" "}
-          <Link href="/tools/resizepack" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
+          <Link href="/tools/resizepack" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">
             sammapix.com/tools/resizepack
           </Link>{" "}
           and upload your cropped image. Enter the exact pixel width and height from the exam notification (for example, 200 for width and 230 for height for UPSC). Select JPEG as the output format. Download the resized image. This is the step that sets the pixel dimensions to exactly what the portal expects.
@@ -506,14 +506,14 @@ export default function ResizePhotoSignatureIndianExamsPage() {
         </p>
         <p className="text-sm text-grey leading-relaxed mb-4">
           The fastest method: use{" "}
-          <Link href="/compress-to/20kb" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
+          <Link href="/compress-to/20kb" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">
             sammapix.com/compress-to/20kb
           </Link>{" "}
           for a 20 KB signature target, or replace the number in the URL for any other target: compress-to/50kb, compress-to/100kb, compress-to/300kb. The tool automatically finds the right JPEG quality level to hit exactly that file size. For signatures going into portals that require 20 KB or less, this is the most reliable approach available.
         </p>
         <p className="text-sm text-grey leading-relaxed mb-4">
           Alternatively, use{" "}
-          <Link href="/tools/compress" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
+          <Link href="/tools/compress" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">
             sammapix.com/tools/compress
           </Link>{" "}
           to manually adjust the JPEG quality slider and watch the resulting file size update in real time. This gives you finer control if the portal has both a minimum and maximum KB requirement and you want to land precisely in the middle.
@@ -640,11 +640,11 @@ export default function ResizePhotoSignatureIndianExamsPage() {
         </div>
 
         {/* Privacy callout */}
-        <div className="mt-6 p-5 rounded-md border border-green-200 bg-green-50">
-          <h3 className="font-display text-sm font-semibold text-green-800 mb-2">
+        <div className="mt-6 p-5 rounded-md border border-ink bg-lime/40">
+          <h3 className="font-display text-sm font-semibold text-ink mb-2">
             Your files never leave your device
           </h3>
-          <p className="text-sm text-green-700 leading-relaxed">
+          <p className="text-sm text-ink leading-relaxed">
             All SammaPix tools use client-side processing. Your photo and signature are processed entirely within your browser. No file is sent to any server. This matters specifically for exam documents, which are identity-linked images that you should not upload to unknown third-party services. Confirm your privacy by checking your browser&apos;s network tab: you will see no outgoing file transfer when using any SammaPix image tool.
           </p>
         </div>
@@ -692,7 +692,7 @@ export default function ResizePhotoSignatureIndianExamsPage() {
         </div>
 
         {/* FAQ Section */}
-        <div className="mt-10 pt-8 border-t border-gray-100">
+        <div className="mt-10 pt-8 border-t border-hair">
           <h2 id="faq" className="text-lg font-semibold text-ink mb-6">
             FAQ
           </h2>

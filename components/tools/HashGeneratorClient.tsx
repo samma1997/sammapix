@@ -366,7 +366,7 @@ export default function HashGeneratorClient() {
                     onClick={() => fileInputRef.current?.click()}
                     className={`border-2 border-dashed rounded-xl p-8 text-center cursor-pointer transition-colors ${
                       isDragOver
-                        ? "border-ink bg-[#0A0A0A15]"
+                        ? "border-ink bg-lime/50"
                         : "border-hair bg-white hover:border-ink"
                     }`}
                   >

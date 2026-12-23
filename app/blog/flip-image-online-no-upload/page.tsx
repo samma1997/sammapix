@@ -286,17 +286,17 @@ export default function FlipImageOnlineNoUploadPage() {
         }
         ctaBlock={
           <div className="bg-paper border border-hair rounded-md p-6">
-            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
+            <h3 className="font-display text-base font-semibold text-ink mb-2">
               Flip your images right now, no upload needed
             </h3>
-            <p className="text-sm text-gray-600 mb-4">
+            <p className="text-sm text-grey mb-4">
               SammaPix Flip Image runs entirely in your browser via the Canvas API. Choose horizontal flip, vertical
               flip, or both. Batch flip 20 photos at once. Download individually or as ZIP. Free, no signup.
             </p>
             <div className="flex flex-wrap gap-3 items-center">
               <Link
                 href="/tools/flip-image"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
               >
                 Open Flip Image, Free
                 <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -320,97 +320,97 @@ export default function FlipImageOnlineNoUploadPage() {
 
         {/* ── Section 1: The upload problem ──────────────────────────────── */}
 
-        <h2 id="the-upload-problem" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="the-upload-problem" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           The problem: most image flippers upload your photo
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           You need to flip a photo — a mirrored selfie that needs correcting, a product shot that should face the other direction, a scanned page that came out reversed, or a design asset that needs to be mirrored for layout symmetry. You search for &ldquo;flip image online&rdquo; and land on one of the popular tools.
         </p>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           You drag the image in. A progress bar fills. The file uploads to their server, gets processed remotely, and you get the flipped version back. A horizontal flip is one of the simplest image operations that exist — it is literally multiplying one coordinate axis by -1. There is no technical reason this needs a server.
         </p>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           For a photo of a coffee cup this is a minor inconvenience. But what if the image is a scanned ID card that came out reversed, a legal document, a photo of handwritten notes you need to correct, or a private image you have no intention of sharing with a third-party server? Every upload to an unknown service is a risk you are accepting without needing to.
         </p>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           I built{" "}
           <Link href="/tools/flip-image" className="text-ink hover:underline">SammaPix Flip Image</Link>{" "}
           to flip images entirely inside your browser. No server is involved at any point. The tool uses the HTML Canvas API — a built-in browser technology available in every modern browser. A flip is a mathematical transformation of pixel coordinates, and modern browsers are more than capable of doing it locally in milliseconds.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           What &ldquo;no upload&rdquo; actually means
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           When you drop an image into SammaPix Flip Image, your browser reads the file using the{" "}
-          <a href="https://developer.mozilla.org/en-US/docs/Web/API/FileReader" target="_blank" rel="noopener noreferrer" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">FileReader API</a>{" "}
+          <a href="https://developer.mozilla.org/en-US/docs/Web/API/FileReader" target="_blank" rel="noopener noreferrer" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">FileReader API</a>{" "}
           — a standard browser API for reading local files without network access. The image is decoded into pixel data and passed to an{" "}
-          <a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement" target="_blank" rel="noopener noreferrer" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">HTML Canvas element</a>.{" "}
+          <a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement" target="_blank" rel="noopener noreferrer" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">HTML Canvas element</a>.{" "}
           The canvas applies the flip transform and exports the result as a{" "}
-          <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">blob:</code>{" "}
+          <code className="text-xs bg-paper px-1 py-0.5 rounded font-mono">blob:</code>{" "}
           URL downloaded directly from browser memory. Zero network requests carry your image to any remote server.
         </p>
 
         {/* ── Section 2: Flip vs rotate ──────────────────────────────────── */}
 
-        <h2 id="flip-vs-rotate" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="flip-vs-rotate" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Flip vs rotate: what is the actual difference?
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Many people search for &ldquo;flip image&rdquo; when they actually need &ldquo;rotate image,&rdquo; or vice versa. Understanding the difference takes about thirty seconds and will save you from applying the wrong transformation repeatedly.
         </p>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
-          <strong className="text-gray-800">Rotating</strong> turns the image around a central point by a given angle. Rotating 90 degrees clockwise makes the top of the image become the right side. Rotating 180 degrees puts the image upside down — but not mirrored. Every pixel moves to a position rotated around the center. See the{" "}
+        <p className="text-sm text-grey leading-relaxed mb-3">
+          <strong className="text-ink">Rotating</strong> turns the image around a central point by a given angle. Rotating 90 degrees clockwise makes the top of the image become the right side. Rotating 180 degrees puts the image upside down — but not mirrored. Every pixel moves to a position rotated around the center. See the{" "}
           <Link href="/blog/rotate-image-online-no-upload" className="text-ink hover:underline">Rotate Image guide</Link>{" "}
           for a full explanation of how that works.
         </p>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
-          <strong className="text-gray-800">Flipping</strong> reflects the image across an axis. A horizontal flip (also called mirror) reflects left to right: what was on the left side now appears on the right. The image content appears as its mirror image. A vertical flip reflects top to bottom: the top becomes the bottom. The image appears upside down but not mirrored left-to-right.
+        <p className="text-sm text-grey leading-relaxed mb-3">
+          <strong className="text-ink">Flipping</strong> reflects the image across an axis. A horizontal flip (also called mirror) reflects left to right: what was on the left side now appears on the right. The image content appears as its mirror image. A vertical flip reflects top to bottom: the top becomes the bottom. The image appears upside down but not mirrored left-to-right.
         </p>
 
         <div className="overflow-x-auto mb-6">
           <table className="w-full text-sm border-collapse">
             <thead>
               <tr>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Transform</th>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">What it does</th>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Common use case</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Transform</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">What it does</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Common use case</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Horizontal flip (mirror)</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Reflects left to right. Scale(-1, 1) on the X axis.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Correcting reversed selfies, creating mirror symmetry effects, fixing scanned pages that came out reversed.</td>
+                <td className="p-3 border border-hair text-grey font-medium">Horizontal flip (mirror)</td>
+                <td className="p-3 border border-hair text-grey">Reflects left to right. Scale(-1, 1) on the X axis.</td>
+                <td className="p-3 border border-hair text-grey">Correcting reversed selfies, creating mirror symmetry effects, fixing scanned pages that came out reversed.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Vertical flip</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Reflects top to bottom. Scale(1, -1) on the Y axis.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Water reflection effects, certain design layouts, correcting upside-down images where the text also needs to remain readable.</td>
+                <td className="p-3 border border-hair text-grey font-medium">Vertical flip</td>
+                <td className="p-3 border border-hair text-grey">Reflects top to bottom. Scale(1, -1) on the Y axis.</td>
+                <td className="p-3 border border-hair text-grey">Water reflection effects, certain design layouts, correcting upside-down images where the text also needs to remain readable.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Both flip axes</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Scale(-1, -1). Equivalent to rotating 180 degrees for most images.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Point symmetry effects, certain creative design operations.</td>
+                <td className="p-3 border border-hair text-grey font-medium">Both flip axes</td>
+                <td className="p-3 border border-hair text-grey">Scale(-1, -1). Equivalent to rotating 180 degrees for most images.</td>
+                <td className="p-3 border border-hair text-grey">Point symmetry effects, certain creative design operations.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Rotate 90/180/270</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Turns the image. Different from flip — pixel mapping uses a rotation matrix.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Correcting sideways phone photos, fixing EXIF orientation errors, straightening scanned documents.</td>
+                <td className="p-3 border border-hair text-grey font-medium">Rotate 90/180/270</td>
+                <td className="p-3 border border-hair text-grey">Turns the image. Different from flip — pixel mapping uses a rotation matrix.</td>
+                <td className="p-3 border border-hair text-grey">Correcting sideways phone photos, fixing EXIF orientation errors, straightening scanned documents.</td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The most common confusion: people who need to fix a sideways phone photo often try &ldquo;flip&rdquo; first and get a mirrored version instead of the correct orientation. If your photo is sideways, you need{" "}
           <Link href="/tools/rotate-image" className="text-ink hover:underline">rotate</Link>,{" "}
           not flip. If your photo shows the correct content but appears as a mirror reflection of what you intended, you need flip.
@@ -418,136 +418,136 @@ export default function FlipImageOnlineNoUploadPage() {
 
         {/* ── Section 3: How browser flip works ──────────────────────────── */}
 
-        <h2 id="how-browser-flip-works" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="how-browser-flip-works" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           How browser-based image flipping actually works
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Understanding the mechanism helps you trust the result. Here is what happens under the hood when you click Flip:
         </p>
 
         <ol className="mb-4 space-y-3">
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">FileReader reads the image from your device.</strong> The file is loaded into browser memory as an ArrayBuffer. No network request is made. The read is entirely local — the same mechanism your device&apos;s photo app uses to open an image file.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">FileReader reads the image from your device.</strong> The file is loaded into browser memory as an ArrayBuffer. No network request is made. The read is entirely local — the same mechanism your device&apos;s photo app uses to open an image file.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">The browser decodes the image into a bitmap.</strong> The compressed image file (JPEG, PNG, WebP, etc.) is decoded into a raw pixel array — an ImageBitmap object in browser memory. This is the same operation that happens when a browser renders any image on a webpage.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">The browser decodes the image into a bitmap.</strong> The compressed image file (JPEG, PNG, WebP, etc.) is decoded into a raw pixel array — an ImageBitmap object in browser memory. This is the same operation that happens when a browser renders any image on a webpage.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">A Canvas element is created with the same dimensions as the input.</strong> Unlike rotation (where 90 or 270 degrees swap width and height), a flip preserves the original image dimensions exactly. A 1200 x 900 image comes out as 1200 x 900 after flipping in either direction.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">A Canvas element is created with the same dimensions as the input.</strong> Unlike rotation (where 90 or 270 degrees swap width and height), a flip preserves the original image dimensions exactly. A 1200 x 900 image comes out as 1200 x 900 after flipping in either direction.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">The canvas context is scaled and the image is drawn.</strong> For a horizontal flip, the canvas 2D context coordinate system is translated to the canvas width on the X axis and then scaled by (-1, 1) — this inverts all X coordinates so that pixel at position (x, y) is mapped to (width - x, y). For a vertical flip, the translation and scale apply to the Y axis. The image is then drawn at the origin of this transformed coordinate system.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">The canvas context is scaled and the image is drawn.</strong> For a horizontal flip, the canvas 2D context coordinate system is translated to the canvas width on the X axis and then scaled by (-1, 1) — this inverts all X coordinates so that pixel at position (x, y) is mapped to (width - x, y). For a vertical flip, the translation and scale apply to the Y axis. The image is then drawn at the origin of this transformed coordinate system.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">The result is exported and offered for download.</strong> The canvas is converted to a Blob using the same format as the input where possible. The Blob is served via a temporary{" "}
-            <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">blob:</code> URL and downloaded directly. Nothing leaves your device.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">The result is exported and offered for download.</strong> The canvas is converted to a Blob using the same format as the input where possible. The Blob is served via a temporary{" "}
+            <code className="text-xs bg-paper px-1 py-0.5 rounded font-mono">blob:</code> URL and downloaded directly. Nothing leaves your device.
           </li>
         </ol>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The Canvas API has been a browser standard since HTML5 (2014) and is available in every modern browser including Chrome, Safari, Firefox, and Edge. The scale(-1, 1) transform for image flipping has been supported and stable since the Canvas API was introduced. It is fast, well-tested, and requires no network access.
         </p>
 
         {/* ── Section 4: Horizontal vs vertical ──────────────────────────── */}
 
-        <h2 id="horizontal-vs-vertical" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="horizontal-vs-vertical" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Horizontal flip vs vertical flip: which one do you need?
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           This is where most people get confused. The naming convention is not always consistent across tools, and the intuition can be misleading.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Horizontal flip (mirror left-right)
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           A horizontal flip reflects the image across the vertical center axis. The left side becomes the right side and vice versa. Text in the image appears reversed (like reading in a mirror). This is what people commonly call &ldquo;mirroring&rdquo; an image.
         </p>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
             Correcting a selfie saved in mirror orientation (front camera saved the preview as-is instead of flipping)
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
             Creating a symmetric pair for a design layout (logo or product shot that should face both directions)
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
             Correcting a scanned page where the original was placed face-down reversed on the scanner bed
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
             Achieving a mirror symmetry creative effect for art or photography
           </li>
         </ul>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Vertical flip (mirror top-bottom)
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           A vertical flip reflects the image across the horizontal center axis. The top becomes the bottom and vice versa. The image appears upside down. This is less common for practical corrections but is widely used for creative effects.
         </p>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
             Creating a water reflection effect in a landscape or architecture photo (the original image flipped and placed below itself)
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
             Certain print layout configurations where the image is intended to be read from the other direction
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
             Correcting images that were captured by a camera mounted upside down (aerial photography rigs, document scanners with certain mount configurations)
           </li>
         </ul>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           A quick rule of thumb: if your image looks like it was shot in a mirror (reversed left-right), use horizontal flip. If your image looks like it was taken by a camera mounted upside down but is not mirrored, use vertical flip. If both axes are wrong, apply both.
         </p>
 
         {/* ── Section 5: Batch flip ──────────────────────────────────────── */}
 
-        <h2 id="batch-flip" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="batch-flip" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           How to flip a batch of images at once
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Flipping one image is trivial on any tool. The real time cost is when you have 10 or 20 photos that all need the same flip — product shots that should all face right for a layout, event selfies that all saved in mirror orientation, or a batch of scanned slides that all came out reversed.
         </p>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           SammaPix Flip Image supports batch flipping natively. Drop up to 20 images at once onto the dropzone. All files are loaded into browser memory simultaneously. You choose a flip direction — horizontal, vertical, or both — and that transform is applied to every image in the batch. The Canvas pipeline processes each file sequentially in milliseconds.
         </p>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           When all flips are complete, you can:
         </p>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
-            <strong className="text-gray-800">Download each file individually.</strong> Click the download button next to any image to save it on its own.
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
+            <strong className="text-ink">Download each file individually.</strong> Click the download button next to any image to save it on its own.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
-            <strong className="text-gray-800">Download all as a ZIP.</strong> Click Download All as ZIP to get every flipped image packaged into a single archive. The ZIP is assembled in-browser using the JSZip library — no server involved.
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
+            <strong className="text-ink">Download all as a ZIP.</strong> Click Download All as ZIP to get every flipped image packaged into a single archive. The ZIP is assembled in-browser using the JSZip library — no server involved.
           </li>
         </ul>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           For e-commerce photographers who need all product photos facing the same direction, or for designers who need a complete set of mirrored assets for a symmetric layout, this saves the kind of repetitive work that otherwise requires opening each image individually in a desktop editor.
         </p>
 
         {/* ── Tool CTA #1 ────────────────────────────────────────────────── */}
 
         <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
-          <p className="text-sm font-medium text-gray-900 mb-2">Flip your images in your browser now</p>
-          <p className="text-sm text-gray-600 mb-3">
+          <p className="text-sm font-medium text-ink mb-2">Flip your images in your browser now</p>
+          <p className="text-sm text-grey mb-3">
             Batch flip up to 20 images. Choose horizontal flip, vertical flip, or both. Download all as ZIP.
             No upload. No signup. Free.
           </p>
           <Link
             href="/tools/flip-image"
-            className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
           >
             Open Flip Image, Free <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
           </Link>
@@ -555,88 +555,88 @@ export default function FlipImageOnlineNoUploadPage() {
 
         {/* ── Section 6: Step by step ───────────────────────────────────── */}
 
-        <h2 id="step-by-step" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="step-by-step" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           How to flip an image online without uploading it, step by step
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The full process takes under a minute for a batch of 20 images:
         </p>
 
         <ol className="mb-4 space-y-3">
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Go to sammapix.com/tools/flip-image</strong> in Chrome, Safari, Firefox, or Edge. No account required.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Go to sammapix.com/tools/flip-image</strong> in Chrome, Safari, Firefox, or Edge. No account required.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Drop your images onto the dropzone</strong> or click to browse. You can select multiple files at once. Accepted formats include JPEG, PNG, WebP, GIF, and AVIF. Files are loaded into browser memory immediately.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Drop your images onto the dropzone</strong> or click to browse. You can select multiple files at once. Accepted formats include JPEG, PNG, WebP, GIF, and AVIF. Files are loaded into browser memory immediately.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Choose your flip direction.</strong> Select Flip Horizontal to mirror left-to-right. Select Flip Vertical to mirror top-to-bottom. Both options can be applied together if your image needs both axes corrected.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Choose your flip direction.</strong> Select Flip Horizontal to mirror left-to-right. Select Flip Vertical to mirror top-to-bottom. Both options can be applied together if your image needs both axes corrected.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Click Flip.</strong> Each image is processed through the Canvas pipeline in sequence. A preview of each flipped image appears below. Processing is nearly instant on modern hardware.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Click Flip.</strong> Each image is processed through the Canvas pipeline in sequence. A preview of each flipped image appears below. Processing is nearly instant on modern hardware.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Review the results.</strong> The flipped previews are shown with the original filename and the same dimensions as the source (flipping does not change image dimensions).
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Review the results.</strong> The flipped previews are shown with the original filename and the same dimensions as the source (flipping does not change image dimensions).
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Download individually or as ZIP.</strong> Click the download icon next to any image, or click Download All as ZIP to get everything in one archive. No network request occurs. Files are served from browser memory.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Download individually or as ZIP.</strong> Click the download icon next to any image, or click Download All as ZIP to get everything in one archive. No network request occurs. Files are served from browser memory.
           </li>
         </ol>
 
         {/* ── Section 7: Selfie fix ─────────────────────────────────────── */}
 
-        <h2 id="selfie-fix" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="selfie-fix" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Why selfies appear mirrored and how to fix them
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           One of the most common reasons people look for a flip tool is mirrored selfies. If you have taken a selfie and the result looks like a mirror reflection of what you intended — text on your shirt appears backwards, your parting is on the wrong side, or a background element that should be on your left appears on your right — this is a camera software behavior, not a hardware limitation.
         </p>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Front-facing cameras show a live mirror preview because it feels natural. You are used to seeing yourself in a mirror, and the preview mimics that. When the photo is saved, different phones and apps handle this differently:
         </p>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
-            <strong className="text-gray-800">iOS (iPhone):</strong> By default, the iPhone Camera app flips the final saved photo automatically, so the photo looks the way others see you (not the mirror preview). Since iOS 14, there is a &ldquo;Mirror Front Camera&rdquo; setting in Camera settings that, when enabled, saves the photo as the mirror of the preview — some people enable this intentionally.
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
+            <strong className="text-ink">iOS (iPhone):</strong> By default, the iPhone Camera app flips the final saved photo automatically, so the photo looks the way others see you (not the mirror preview). Since iOS 14, there is a &ldquo;Mirror Front Camera&rdquo; setting in Camera settings that, when enabled, saves the photo as the mirror of the preview — some people enable this intentionally.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
-            <strong className="text-gray-800">Android:</strong> Behavior varies by manufacturer and app. Some Android camera apps save selfies as the mirror of the preview; others flip them. Google Camera flips them; Samsung&apos;s default camera app historically saved them mirrored (behavior has changed across versions).
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
+            <strong className="text-ink">Android:</strong> Behavior varies by manufacturer and app. Some Android camera apps save selfies as the mirror of the preview; others flip them. Google Camera flips them; Samsung&apos;s default camera app historically saved them mirrored (behavior has changed across versions).
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
-            <strong className="text-gray-800">Third-party apps:</strong> Social apps like Instagram, Snapchat, and TikTok frequently save selfies in mirror orientation because users expect to see themselves as they appeared in the preview.
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
+            <strong className="text-ink">Third-party apps:</strong> Social apps like Instagram, Snapchat, and TikTok frequently save selfies in mirror orientation because users expect to see themselves as they appeared in the preview.
           </li>
         </ul>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
-          The fix in all cases is a <strong className="text-gray-800">horizontal flip</strong> of the saved photo. This corrects the mirror orientation and produces the version of the photo that matches how others see you — or, if you prefer the mirror look, you already have it and no correction is needed.
+        <p className="text-sm text-grey leading-relaxed mb-3">
+          The fix in all cases is a <strong className="text-ink">horizontal flip</strong> of the saved photo. This corrects the mirror orientation and produces the version of the photo that matches how others see you — or, if you prefer the mirror look, you already have it and no correction is needed.
         </p>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           SammaPix Flip Image lets you do this correction in-browser in seconds. Drop the mirrored selfie, click Flip Horizontal, download. No upload. No app install. Works on desktop and mobile browsers.
         </p>
 
         {/* ── Section 8: Quality impact ──────────────────────────────────── */}
 
-        <h2 id="quality-impact" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="quality-impact" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Does flipping an image affect its quality?
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           This is a common concern with any online image tool. The answer for flipping is simpler and more reassuring than for rotation:
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Flipping is pixel-exact: no interpolation
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           A flip maps every source pixel to exactly one destination pixel. Pixel at position (x, y) maps to (width - 1 - x, y) for a horizontal flip. This is a perfect one-to-one mapping with no rounding, no interpolation, and no averaging of neighboring pixel values. It is mathematically exact in a way that arbitrary-angle rotation (which requires bilinear interpolation) is not.
         </p>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The only quality consideration is the export step. If your source image is a JPEG and the output is JPEG, there is one generation of re-compression. The browser canvas exports at approximately 92 percent JPEG quality by default, which is visually indistinguishable from the original at normal viewing sizes. If you start with a PNG, the output PNG is mathematically identical to the input with reflected coordinates — there is zero quality loss of any kind.
         </p>
 
@@ -644,26 +644,26 @@ export default function FlipImageOnlineNoUploadPage() {
           <table className="w-full text-sm border-collapse">
             <thead>
               <tr>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Input format</th>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Quality impact</th>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Notes</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Input format</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Quality impact</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Notes</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">JPEG</td>
-                <td className="p-3 border border-gray-200 text-gray-600">One re-compression cycle at ~92% quality. Visually negligible for most uses.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">If you need zero re-encoding, use a lossless JPEG flip tool — but for web and social use, canvas output at 92% is more than adequate.</td>
+                <td className="p-3 border border-hair text-grey font-medium">JPEG</td>
+                <td className="p-3 border border-hair text-grey">One re-compression cycle at ~92% quality. Visually negligible for most uses.</td>
+                <td className="p-3 border border-hair text-grey">If you need zero re-encoding, use a lossless JPEG flip tool — but for web and social use, canvas output at 92% is more than adequate.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">PNG</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Zero pixel-level quality loss. PNG is lossless; the pixel mapping is exact.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Ideal for screenshots, design assets, graphics with transparency.</td>
+                <td className="p-3 border border-hair text-grey font-medium">PNG</td>
+                <td className="p-3 border border-hair text-grey">Zero pixel-level quality loss. PNG is lossless; the pixel mapping is exact.</td>
+                <td className="p-3 border border-hair text-grey">Ideal for screenshots, design assets, graphics with transparency.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">WebP</td>
-                <td className="p-3 border border-gray-200 text-gray-600">One re-encoding cycle. Modern browsers export WebP from canvas at high quality.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">WebP support in canvas export is well established in Chrome and Edge; Safari supports it since v14.</td>
+                <td className="p-3 border border-hair text-grey font-medium">WebP</td>
+                <td className="p-3 border border-hair text-grey">One re-encoding cycle. Modern browsers export WebP from canvas at high quality.</td>
+                <td className="p-3 border border-hair text-grey">WebP support in canvas export is well established in Chrome and Edge; Safari supports it since v14.</td>
               </tr>
             </tbody>
           </table>
@@ -672,15 +672,15 @@ export default function FlipImageOnlineNoUploadPage() {
         {/* ── Tool CTA #2 ────────────────────────────────────────────────── */}
 
         <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
-          <p className="text-sm font-medium text-gray-900 mb-2">Your images stay on your device</p>
-          <p className="text-sm text-gray-600 mb-3">
+          <p className="text-sm font-medium text-ink mb-2">Your images stay on your device</p>
+          <p className="text-sm text-grey mb-3">
             No upload, no account, no server. Supports JPEG, PNG, WebP, GIF, AVIF. Batch 20 files. Horizontal and vertical flip.
             ZIP download. Free.
           </p>
           <div className="flex flex-wrap gap-3">
             <Link
               href="/tools/flip-image"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
             >
               Open Flip Image, Free <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
@@ -695,11 +695,11 @@ export default function FlipImageOnlineNoUploadPage() {
 
         {/* ── Section 9: Comparison table ───────────────────────────────── */}
 
-        <h2 id="comparison-table" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="comparison-table" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Browser-based vs upload-based image flippers: honest comparison
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Here is an objective comparison across the dimensions that matter when choosing a tool for flipping images online:
         </p>
 
@@ -707,46 +707,46 @@ export default function FlipImageOnlineNoUploadPage() {
           <table className="w-full text-sm border-collapse">
             <thead>
               <tr>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Dimension</th>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Upload-based (iLoveIMG, Canva, Adobe Express)</th>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Browser-based (SammaPix)</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Dimension</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Upload-based (iLoveIMG, Canva, Adobe Express)</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Browser-based (SammaPix)</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Privacy</td>
-                <td className="p-3 border border-gray-200 text-gray-600">File uploaded to a remote server. You trust their security and deletion policies.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">File never leaves your device. Verifiable via browser Network inspector.</td>
+                <td className="p-3 border border-hair text-grey font-medium">Privacy</td>
+                <td className="p-3 border border-hair text-grey">File uploaded to a remote server. You trust their security and deletion policies.</td>
+                <td className="p-3 border border-hair text-grey">File never leaves your device. Verifiable via browser Network inspector.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Batch processing</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Many free plans limit batch size or require a subscription for bulk flipping.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Up to 20 images per session. Download all as ZIP. Free.</td>
+                <td className="p-3 border border-hair text-grey font-medium">Batch processing</td>
+                <td className="p-3 border border-hair text-grey">Many free plans limit batch size or require a subscription for bulk flipping.</td>
+                <td className="p-3 border border-hair text-grey">Up to 20 images per session. Download all as ZIP. Free.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Speed</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Depends on upload speed and server load. Slow on large images or poor connections.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Instant on modern hardware. No network latency. Processing is done by your device CPU/GPU.</td>
+                <td className="p-3 border border-hair text-grey font-medium">Speed</td>
+                <td className="p-3 border border-hair text-grey">Depends on upload speed and server load. Slow on large images or poor connections.</td>
+                <td className="p-3 border border-hair text-grey">Instant on modern hardware. No network latency. Processing is done by your device CPU/GPU.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">File size limits</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Free plans often cap at 5 to 25 MB per file.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Limited by device memory. No artificial cap imposed by the tool.</td>
+                <td className="p-3 border border-hair text-grey font-medium">File size limits</td>
+                <td className="p-3 border border-hair text-grey">Free plans often cap at 5 to 25 MB per file.</td>
+                <td className="p-3 border border-hair text-grey">Limited by device memory. No artificial cap imposed by the tool.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Signup required</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Often required beyond basic free use. Some require an account for ZIP downloads.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">No account required. No signup. No watermark on output.</td>
+                <td className="p-3 border border-hair text-grey font-medium">Signup required</td>
+                <td className="p-3 border border-hair text-grey">Often required beyond basic free use. Some require an account for ZIP downloads.</td>
+                <td className="p-3 border border-hair text-grey">No account required. No signup. No watermark on output.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Works offline</td>
-                <td className="p-3 border border-gray-200 text-gray-600">No — requires internet to upload and process.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">After the page loads, flipping works without an internet connection.</td>
+                <td className="p-3 border border-hair text-grey font-medium">Works offline</td>
+                <td className="p-3 border border-hair text-grey">No — requires internet to upload and process.</td>
+                <td className="p-3 border border-hair text-grey">After the page loads, flipping works without an internet connection.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Quality preservation</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Varies — server-side processing pipelines may apply additional compression or re-encoding.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Pixel-exact flip with no interpolation. Single JPEG re-encoding at ~92% quality for JPEG inputs.</td>
+                <td className="p-3 border border-hair text-grey font-medium">Quality preservation</td>
+                <td className="p-3 border border-hair text-grey">Varies — server-side processing pipelines may apply additional compression or re-encoding.</td>
+                <td className="p-3 border border-hair text-grey">Pixel-exact flip with no interpolation. Single JPEG re-encoding at ~92% quality for JPEG inputs.</td>
               </tr>
             </tbody>
           </table>
@@ -754,70 +754,70 @@ export default function FlipImageOnlineNoUploadPage() {
 
         {/* ── Section 10: Verify no upload ──────────────────────────────── */}
 
-        <h2 id="verify-no-upload" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="verify-no-upload" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           How to verify no upload happens
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           You do not need to take my word for it. Here is how to verify this yourself in under two minutes:
         </p>
 
         <ol className="mb-4 space-y-3">
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Open DevTools.</strong> Press F12 (Windows/Linux) or Command Option I (Mac) in your browser. On Safari you may need to enable the Develop menu first in Settings → Advanced.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Open DevTools.</strong> Press F12 (Windows/Linux) or Command Option I (Mac) in your browser. On Safari you may need to enable the Develop menu first in Settings → Advanced.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Go to the Network tab.</strong> Click the Network panel in DevTools. If you see existing requests, clear them.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Go to the Network tab.</strong> Click the Network panel in DevTools. If you see existing requests, clear them.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Drop your images and click Flip.</strong> Watch the Network panel as the tool processes each file.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Drop your images and click Flip.</strong> Watch the Network panel as the tool processes each file.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Observe: no outgoing requests.</strong> You will see no network activity during the flip or download. The only requests that appear are the initial page load assets (JavaScript, CSS). Nothing carries your image to any server.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Observe: no outgoing requests.</strong> You will see no network activity during the flip or download. The only requests that appear are the initial page load assets (JavaScript, CSS). Nothing carries your image to any server.
           </li>
         </ol>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           If you want to be extra thorough, enable the &ldquo;Preserve log&rdquo; option in the Network tab before starting. You will still see zero outgoing requests carrying your image bytes. The image is read by FileReader, transformed in canvas memory, and the result is served via a{" "}
-          <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">blob:</code>{" "}
+          <code className="text-xs bg-paper px-1 py-0.5 rounded font-mono">blob:</code>{" "}
           URL — entirely local.
         </p>
 
         {/* ── Section 11: Related tools ─────────────────────────────────── */}
 
-        <h2 id="related-image-tools" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="related-image-tools" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Other image tools that run in your browser
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           SammaPix offers a full suite of browser-based image tools, all with no upload and no server processing. Here is when to use each:
         </p>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800"><Link href="/tools/flip-image" className="text-ink hover:underline">Flip Image</Link></strong>: mirror any image horizontally or vertically. Batch up to 20 files, download as ZIP. This is the tool this article is about.
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink"><Link href="/tools/flip-image" className="text-ink hover:underline">Flip Image</Link></strong>: mirror any image horizontally or vertically. Batch up to 20 files, download as ZIP. This is the tool this article is about.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800"><Link href="/tools/rotate-image" className="text-ink hover:underline">Rotate Image</Link></strong>: rotate any image 90/180/270 or a custom angle. Use this to correct a sideways phone photo. See the guide{" "}
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink"><Link href="/tools/rotate-image" className="text-ink hover:underline">Rotate Image</Link></strong>: rotate any image 90/180/270 or a custom angle. Use this to correct a sideways phone photo. See the guide{" "}
             <Link href="/blog/rotate-image-online-no-upload" className="text-ink hover:underline">Rotate an Image Online Without Uploading It</Link>.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800"><Link href="/tools/compress" className="text-ink hover:underline">Compress Images</Link></strong>: reduce file size by re-encoding at a lower quality level. Useful after flipping if you need the output for web or email. See the guide{" "}
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink"><Link href="/tools/compress" className="text-ink hover:underline">Compress Images</Link></strong>: reduce file size by re-encoding at a lower quality level. Useful after flipping if you need the output for web or email. See the guide{" "}
             <Link href="/blog/compress-images-without-losing-quality" className="text-ink hover:underline">Compress images without losing quality</Link>.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800"><Link href="/tools/croproatio" className="text-ink hover:underline">Crop to Ratio</Link></strong>: crop images to exact aspect ratios — 1:1, 4:3, 16:9, 4:5 for Instagram. Useful after flipping to then crop to the right platform dimensions.
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink"><Link href="/tools/croproatio" className="text-ink hover:underline">Crop to Ratio</Link></strong>: crop images to exact aspect ratios — 1:1, 4:3, 16:9, 4:5 for Instagram. Useful after flipping to then crop to the right platform dimensions.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800"><Link href="/tools/resizepack" className="text-ink hover:underline">Resize Images</Link></strong>: resize flipped images to exact pixel dimensions or a percentage.
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink"><Link href="/tools/resizepack" className="text-ink hover:underline">Resize Images</Link></strong>: resize flipped images to exact pixel dimensions or a percentage.
           </li>
         </ul>
 
         {/* ── Tool CTA #3 ────────────────────────────────────────────────── */}
 
-        <div data-tts-skip className="bg-gray-50 border border-gray-200 rounded-md p-5 mb-8">
-          <p className="text-sm font-medium text-gray-900 mb-2">All your image editing needs, all in-browser</p>
-          <p className="text-sm text-gray-600 mb-3">
+        <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
+          <p className="text-sm font-medium text-ink mb-2">All your image editing needs, all in-browser</p>
+          <p className="text-sm text-grey mb-3">
             Flip, rotate, compress, crop, and resize without uploading your images anywhere.
             All tools run locally in your browser via Canvas API. No server. No signup. No watermark.
           </p>
@@ -852,13 +852,13 @@ export default function FlipImageOnlineNoUploadPage() {
         {/* ── FAQ ──────────────────────────────────────────────────────────── */}
 
         <section id="faq">
-          <h2 className="font-display text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+          <h2 className="font-display text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
             FAQ
           </h2>
           {faqSchema.mainEntity.map((item, i) => (
             <div key={i} className="mb-6">
-              <h3 className="font-display text-base font-medium text-gray-900 mb-2">{item.name}</h3>
-              <p className="text-sm text-gray-600 leading-relaxed">{item.acceptedAnswer.text}</p>
+              <h3 className="font-display text-base font-medium text-ink mb-2">{item.name}</h3>
+              <p className="text-sm text-grey leading-relaxed">{item.acceptedAnswer.text}</p>
             </div>
           ))}
         </section>

@@ -49,39 +49,39 @@ export default function ReferralWelcomeModal() {
   return (
     <Dialog.Root open={open} onOpenChange={(v) => { if (!v) handleClose(); }}>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-50 bg-black/30 backdrop-blur-[2px] data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0" />
+        <Dialog.Overlay className="fixed inset-0 z-50 bg-[rgba(10,10,10,0.5)] backdrop-blur-[4px] data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0" />
         <Dialog.Content
-          className="fixed left-1/2 top-1/2 z-50 w-full max-w-sm -translate-x-1/2 -translate-y-1/2 rounded-xl border border-hair bg-white p-6 shadow-lg data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 duration-200"
+          className="fixed left-1/2 top-1/2 z-50 w-[calc(100vw-2rem)] max-w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-2xl bg-white p-6 shadow-[inset_0_0_0_1.5px_#0A0A0A,0_24px_60px_-20px_rgba(10,10,10,0.45)] data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 duration-200"
           aria-describedby="referral-welcome-desc"
         >
           <Dialog.Close asChild>
             <button
-              className="absolute right-4 top-4 rounded-sm p-1 text-grey/70 hover:text-grey transition-colors"
+              className="absolute right-3 top-3 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-white text-ink shadow-[inset_0_0_0_1.5px_#0A0A0A] transition-colors hover:bg-lime focus:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2"
               aria-label="Close"
             >
-              <X className="h-4 w-4" strokeWidth={1.5} />
+              <X className="h-4 w-4" strokeWidth={2} />
             </button>
           </Dialog.Close>
 
           {/* Sparkle icon */}
-          <div className="w-14 h-14 rounded-2xl bg-lime/50 flex items-center justify-center mx-auto mb-5">
-            <Sparkles className="h-7 w-7 text-ink" strokeWidth={1.5} />
+          <div className="flex h-12 w-12 items-center justify-center bg-lime text-ink shadow-[inset_0_0_0_1.5px_#0A0A0A] mb-4">
+            <Sparkles className="h-6 w-6" strokeWidth={1.5} />
           </div>
 
-          <Dialog.Title className="text-center text-lg font-semibold text-ink mb-2">
-            You&apos;re in &mdash; and you&apos;ve got 50 bonus AI credits
+          <Dialog.Title className="pr-8 font-display text-[22px] font-bold leading-[1.15] tracking-tight text-ink mb-2">
+            You&apos;re in, with 50 bonus AI credits
           </Dialog.Title>
 
           <p
             id="referral-welcome-desc"
-            className="text-center text-sm text-grey mb-6 leading-relaxed"
+            className="text-sm text-grey mb-5 leading-relaxed"
           >
-            Welcome to SammaPix! Your referral bonus has been applied. Use AI Rename, Alt Text, Transcribe, and more &mdash; 50 operations on us.
+            Welcome to SammaPix! Your referral bonus has been applied. Use AI Rename, Alt Text, Transcribe, and more: 50 operations on us.
           </p>
 
           <button
             onClick={handleExplore}
-            className="flex items-center justify-center gap-2 w-full px-4 py-2.5 bg-ink hover:bg-[#7C3AED] text-white text-sm font-semibold rounded-lg transition-colors"
+            className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-lime hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 disabled:opacity-60"
           >
             Explore tools
             <ArrowRight className="h-4 w-4" strokeWidth={1.5} />

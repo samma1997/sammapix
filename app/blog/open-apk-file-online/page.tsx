@@ -264,17 +264,17 @@ export default function OpenApkFileOnlinePage() {
         }
         ctaBlock={
           <div className="bg-paper border border-hair rounded-md p-6">
-            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
+            <h3 className="font-display text-base font-semibold text-ink mb-2">
               Open your APK file right now, no upload needed
             </h3>
-            <p className="text-sm text-gray-600 mb-4">
+            <p className="text-sm text-grey mb-4">
               SammaPix APK Extractor reads APK and XAPK files entirely in your browser via JSZip. Browse AndroidManifest.xml, res/, assets/, and everything else.
               No Android required. No upload. Free, no signup.
             </p>
             <div className="flex flex-wrap gap-3 items-center">
               <Link
                 href="/tools/apk-extractor"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
               >
                 Open APK Extractor, Free
                 <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -298,43 +298,43 @@ export default function OpenApkFileOnlinePage() {
 
         {/* ── Section 1: APK is a ZIP ───────────────────────────────────────── */}
 
-        <h2 id="apk-is-a-zip" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="apk-is-a-zip" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           An APK is just a ZIP: the key insight that unlocks everything
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           APK stands for Android Package Kit. Android&apos;s package installer reads APK files when you install an app on your phone. But what the installer actually receives is a ZIP archive — the .apk extension is a naming convention, not a fundamentally different file format.
         </p>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           You can verify this yourself right now: take any .apk file, rename it to .zip, and open it with your operating system&apos;s built-in ZIP handler. On Windows, double-click to open in Explorer. On macOS, double-click to extract with Archive Utility. You will see the full folder structure inside — classes.dex, res/, assets/, AndroidManifest.xml, META-INF/ — exactly as if you had used a dedicated tool.
         </p>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           This is not a hack or an undocumented feature. Google publicly documented the APK format as a ZIP archive. The choice was deliberate: ZIP is an open, patent-free standard with tooling in every programming language and operating system. Building Android&apos;s package format on top of ZIP meant developers could use existing ZIP tools to inspect, build, and debug APKs without proprietary utilities.
         </p>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The same principle applies in the browser: JSZip — which reads ZIP archives in JavaScript — can open an APK file just as well as any .zip. That is exactly what the{" "}
           <Link href="/tools/apk-extractor" className="text-ink hover:underline">SammaPix APK Extractor</Link>{" "}
           does. No special APK-parsing code required. The file never needs to leave your device.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           The ZIP magic bytes: how tools identify the format
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
-          File format identification does not rely on extensions alone. ZIP archives always start with the bytes <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">50 4B 03 04</code> (hex), which spell &quot;PK&quot; — the initials of Phil Katz, who invented the ZIP format. If you open an APK in a hex editor, you will see exactly those bytes at offset 0. This is why 7-Zip, WinRAR, and other archive tools can open APKs without any APK-specific support: they detect the ZIP signature and proceed normally. A file&apos;s extension is for the OS; a file&apos;s magic bytes are the real format fingerprint.
+        <p className="text-sm text-grey leading-relaxed mb-3">
+          File format identification does not rely on extensions alone. ZIP archives always start with the bytes <code className="text-xs bg-paper px-1 py-0.5 rounded font-mono">50 4B 03 04</code> (hex), which spell &quot;PK&quot; — the initials of Phil Katz, who invented the ZIP format. If you open an APK in a hex editor, you will see exactly those bytes at offset 0. This is why 7-Zip, WinRAR, and other archive tools can open APKs without any APK-specific support: they detect the ZIP signature and proceed normally. A file&apos;s extension is for the OS; a file&apos;s magic bytes are the real format fingerprint.
         </p>
 
         {/* ── Section 2: What you can read ─────────────────────────────────── */}
 
-        <h2 id="what-you-can-read" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="what-you-can-read" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           What you can read directly and what requires a decompiler
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Not every file inside an APK is immediately human-readable after extraction. Google chose to compile many resource files to binary formats at build time for performance. Here is an honest breakdown:
         </p>
 
@@ -342,129 +342,129 @@ export default function OpenApkFileOnlinePage() {
           <table className="w-full text-sm border-collapse">
             <thead>
               <tr>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">File / folder</th>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Readable after extraction?</th>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Notes</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">File / folder</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Readable after extraction?</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Notes</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">res/drawable/*.png, *.webp</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Yes, directly.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Image files are stored raw. Open with any image viewer after download.</td>
+                <td className="p-3 border border-hair text-grey font-medium">res/drawable/*.png, *.webp</td>
+                <td className="p-3 border border-hair text-grey">Yes, directly.</td>
+                <td className="p-3 border border-hair text-grey">Image files are stored raw. Open with any image viewer after download.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">assets/ (fonts, HTML, JSON, SQLite)</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Yes, directly.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Raw files, never compiled. Fonts, HTML/JS/CSS, JSON config, SQLite databases open as-is.</td>
+                <td className="p-3 border border-hair text-grey font-medium">assets/ (fonts, HTML, JSON, SQLite)</td>
+                <td className="p-3 border border-hair text-grey">Yes, directly.</td>
+                <td className="p-3 border border-hair text-grey">Raw files, never compiled. Fonts, HTML/JS/CSS, JSON config, SQLite databases open as-is.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">META-INF/MANIFEST.MF, CERT.SF</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Yes, plain text.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Lists all files with their SHA digests. Readable in any text editor.</td>
+                <td className="p-3 border border-hair text-grey font-medium">META-INF/MANIFEST.MF, CERT.SF</td>
+                <td className="p-3 border border-hair text-grey">Yes, plain text.</td>
+                <td className="p-3 border border-hair text-grey">Lists all files with their SHA digests. Readable in any text editor.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">AndroidManifest.xml</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Binary AXML — not plain XML.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Requires apktool or an AXML decoder. Permission strings may be partially visible in hex.</td>
+                <td className="p-3 border border-hair text-grey font-medium">AndroidManifest.xml</td>
+                <td className="p-3 border border-hair text-grey">Binary AXML — not plain XML.</td>
+                <td className="p-3 border border-hair text-grey">Requires apktool or an AXML decoder. Permission strings may be partially visible in hex.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">res/layout/*.xml</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Binary AXML — not plain XML.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Compiled like the manifest. Requires apktool to decode to plain XML.</td>
+                <td className="p-3 border border-hair text-grey font-medium">res/layout/*.xml</td>
+                <td className="p-3 border border-hair text-grey">Binary AXML — not plain XML.</td>
+                <td className="p-3 border border-hair text-grey">Compiled like the manifest. Requires apktool to decode to plain XML.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">resources.arsc</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Binary compiled resource table.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Maps resource IDs to values. Readable with aapt2 or apktool decode.</td>
+                <td className="p-3 border border-hair text-grey font-medium">resources.arsc</td>
+                <td className="p-3 border border-hair text-grey">Binary compiled resource table.</td>
+                <td className="p-3 border border-hair text-grey">Maps resource IDs to values. Readable with aapt2 or apktool decode.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">classes.dex, classes2.dex</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Binary bytecode — not Java source.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Requires jadx or BytecodeViewer to decompile to approximate Java source code.</td>
+                <td className="p-3 border border-hair text-grey font-medium">classes.dex, classes2.dex</td>
+                <td className="p-3 border border-hair text-grey">Binary bytecode — not Java source.</td>
+                <td className="p-3 border border-hair text-grey">Requires jadx or BytecodeViewer to decompile to approximate Java source code.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">lib/*.so</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Binary ELF native library.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Requires a disassembler (Ghidra, IDA Pro) to analyse native code.</td>
+                <td className="p-3 border border-hair text-grey font-medium">lib/*.so</td>
+                <td className="p-3 border border-hair text-grey">Binary ELF native library.</td>
+                <td className="p-3 border border-hair text-grey">Requires a disassembler (Ghidra, IDA Pro) to analyse native code.</td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The practical takeaway: if you need images, fonts, bundled HTML/JS, SQLite databases, or signing metadata — the browser extractor is all you need. If you need to read the app logic from source or decode the manifest to human-readable XML — add apktool or jadx to your workflow.
         </p>
 
         {/* ── Section 3: File structure guide ──────────────────────────────── */}
 
-        <h2 id="file-structure-guide" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="file-structure-guide" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           A practical guide to every folder and file inside an APK
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           When you open an APK with the browser tool, the file list can look overwhelming. Here is what each entry is and why it matters:
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           AndroidManifest.xml — the entry point
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
-          This is the first file to look at when inspecting an APK. Even in binary form, it declares the app&apos;s package name, version, and permissions. A permission like <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">android.permission.ACCESS_FINE_LOCATION</code> or <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">android.permission.READ_CONTACTS</code> will often be partially visible as a string in the binary, even without full decoding. For a fully structured read, use apktool to decode the AXML to plain XML.
+        <p className="text-sm text-grey leading-relaxed mb-3">
+          This is the first file to look at when inspecting an APK. Even in binary form, it declares the app&apos;s package name, version, and permissions. A permission like <code className="text-xs bg-paper px-1 py-0.5 rounded font-mono">android.permission.ACCESS_FINE_LOCATION</code> or <code className="text-xs bg-paper px-1 py-0.5 rounded font-mono">android.permission.READ_CONTACTS</code> will often be partially visible as a string in the binary, even without full decoding. For a fully structured read, use apktool to decode the AXML to plain XML.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           classes.dex — the compiled app logic
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The .dex file is the heart of the app. All the Java and Kotlin code the developer wrote was compiled, optimised, and translated into Dalvik bytecode stored here. Larger apps have multiple .dex files (classes.dex, classes2.dex, classes3.dex...) due to the 64k method limit per dex file, a constraint called multidex. This file is binary. You cannot read it directly. Decompiling it with jadx converts it to approximate Java source code — useful for security research or understanding an app&apos;s behaviour, but that is a separate workflow.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           res/ — compiled app resources
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
-          The <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">res/</code> folder contains resources generated by the Android build tools. Image files (PNG, WebP, JPEG) inside <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">res/drawable/</code> and <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">res/mipmap/</code> are stored as raw images and open in any viewer. XML files — layouts in <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">res/layout/</code>, animators, drawables defined in XML — are compiled to binary AXML and require a decoder to read as text. The <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">resources.arsc</code> file at the APK root is the compiled resource table mapping resource IDs to their actual values.
+        <p className="text-sm text-grey leading-relaxed mb-3">
+          The <code className="text-xs bg-paper px-1 py-0.5 rounded font-mono">res/</code> folder contains resources generated by the Android build tools. Image files (PNG, WebP, JPEG) inside <code className="text-xs bg-paper px-1 py-0.5 rounded font-mono">res/drawable/</code> and <code className="text-xs bg-paper px-1 py-0.5 rounded font-mono">res/mipmap/</code> are stored as raw images and open in any viewer. XML files — layouts in <code className="text-xs bg-paper px-1 py-0.5 rounded font-mono">res/layout/</code>, animators, drawables defined in XML — are compiled to binary AXML and require a decoder to read as text. The <code className="text-xs bg-paper px-1 py-0.5 rounded font-mono">resources.arsc</code> file at the APK root is the compiled resource table mapping resource IDs to their actual values.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           assets/ — raw bundled content
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
-          This is the most accessible folder for inspection. Files in <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">assets/</code> are never compiled — they are copied verbatim from the developer&apos;s project into the APK. Common finds: TTF and OTF font files, HTML/CSS/JS bundles for WebView-based screens, JSON configuration files (API endpoints, feature flags), SQLite database schema files (.db, .sqlite), certificate files (.pem, .crt), and game data (maps, levels, audio). If you are a developer looking to understand how a competitor structured their app&apos;s bundled web content, this is where to look.
+        <p className="text-sm text-grey leading-relaxed mb-3">
+          This is the most accessible folder for inspection. Files in <code className="text-xs bg-paper px-1 py-0.5 rounded font-mono">assets/</code> are never compiled — they are copied verbatim from the developer&apos;s project into the APK. Common finds: TTF and OTF font files, HTML/CSS/JS bundles for WebView-based screens, JSON configuration files (API endpoints, feature flags), SQLite database schema files (.db, .sqlite), certificate files (.pem, .crt), and game data (maps, levels, audio). If you are a developer looking to understand how a competitor structured their app&apos;s bundled web content, this is where to look.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           lib/ — native CPU architecture libraries
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
-          Apps using the Android NDK (C/C++ native code) ship compiled .so (shared object) files in <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">lib/</code>, organised by architecture. <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">lib/arm64-v8a/</code> contains 64-bit ARM libraries (modern Android phones). <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">lib/x86_64/</code> contains 64-bit x86 libraries (often used in emulators). These are ELF binaries. The presence of multiple architectures means the APK is universally compatible. A game-heavy APK may have large .so files here for its native rendering engine.
+        <p className="text-sm text-grey leading-relaxed mb-3">
+          Apps using the Android NDK (C/C++ native code) ship compiled .so (shared object) files in <code className="text-xs bg-paper px-1 py-0.5 rounded font-mono">lib/</code>, organised by architecture. <code className="text-xs bg-paper px-1 py-0.5 rounded font-mono">lib/arm64-v8a/</code> contains 64-bit ARM libraries (modern Android phones). <code className="text-xs bg-paper px-1 py-0.5 rounded font-mono">lib/x86_64/</code> contains 64-bit x86 libraries (often used in emulators). These are ELF binaries. The presence of multiple architectures means the APK is universally compatible. A game-heavy APK may have large .so files here for its native rendering engine.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           META-INF/ — signing and integrity metadata
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
-          The <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">META-INF/</code> folder is what makes an APK trustworthy. It contains <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">MANIFEST.MF</code> (a list of every file in the APK and its SHA-1 or SHA-256 hash), <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">CERT.SF</code> (the signed version of the manifest), and <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">CERT.RSA</code> (the developer&apos;s signing certificate). Android verifies these signatures during installation to confirm the APK has not been tampered with. MANIFEST.MF and CERT.SF are plain text — you can open them in a text editor and read the file list and hash values directly.
+        <p className="text-sm text-grey leading-relaxed mb-3">
+          The <code className="text-xs bg-paper px-1 py-0.5 rounded font-mono">META-INF/</code> folder is what makes an APK trustworthy. It contains <code className="text-xs bg-paper px-1 py-0.5 rounded font-mono">MANIFEST.MF</code> (a list of every file in the APK and its SHA-1 or SHA-256 hash), <code className="text-xs bg-paper px-1 py-0.5 rounded font-mono">CERT.SF</code> (the signed version of the manifest), and <code className="text-xs bg-paper px-1 py-0.5 rounded font-mono">CERT.RSA</code> (the developer&apos;s signing certificate). Android verifies these signatures during installation to confirm the APK has not been tampered with. MANIFEST.MF and CERT.SF are plain text — you can open them in a text editor and read the file list and hash values directly.
         </p>
 
         {/* ── Tool CTA #1 ──────────────────────────────────────────────────────── */}
 
         <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
-          <p className="text-sm font-medium text-gray-900 mb-2">Browse inside your APK right now</p>
-          <p className="text-sm text-gray-600 mb-3">
+          <p className="text-sm font-medium text-ink mb-2">Browse inside your APK right now</p>
+          <p className="text-sm text-grey mb-3">
             JSZip reads the archive locally. Browse AndroidManifest.xml, res/, assets/, META-INF/. Download individual files or grab everything as a ZIP.
             No upload, no Android required, no signup. Free.
           </p>
           <Link
             href="/tools/apk-extractor"
-            className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
           >
             Open APK Extractor, Free <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
           </Link>
@@ -472,76 +472,76 @@ export default function OpenApkFileOnlinePage() {
 
         {/* ── Section 4: Step by step ───────────────────────────────────────── */}
 
-        <h2 id="step-by-step" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="step-by-step" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           How to open an APK file online, step by step
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The full process takes under a minute for most APK files:
         </p>
 
         <ol className="mb-4 space-y-3">
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Go to sammapix.com/tools/apk-extractor</strong> in Chrome, Safari, Firefox, or Edge. No account required.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Go to sammapix.com/tools/apk-extractor</strong> in Chrome, Safari, Firefox, or Edge. No account required.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Drop your .apk or .xapk file onto the dropzone</strong> or click to browse for it. The file is read locally by the File API — nothing leaves your device.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Drop your .apk or .xapk file onto the dropzone</strong> or click to browse for it. The file is read locally by the File API — nothing leaves your device.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Browse the file list.</strong> JSZip reads the archive and shows you every file inside — folder structure, names, and sizes. Identify the files you need: images in res/mipmap/ for the icon, fonts in assets/, or signing metadata in META-INF/.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Browse the file list.</strong> JSZip reads the archive and shows you every file inside — folder structure, names, and sizes. Identify the files you need: images in res/mipmap/ for the icon, fonts in assets/, or signing metadata in META-INF/.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Download what you need.</strong> Click any file to download it individually. For images and assets, they open directly in your browser or image viewer. For binary files like classes.dex, the raw bytes download — you will need additional tools to process them further.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Download what you need.</strong> Click any file to download it individually. For images and assets, they open directly in your browser or image viewer. For binary files like classes.dex, the raw bytes download — you will need additional tools to process them further.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Or download everything as ZIP.</strong> Use the Download All as ZIP button to get the entire APK contents in a single archive with the original folder structure preserved.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Or download everything as ZIP.</strong> Use the Download All as ZIP button to get the entire APK contents in a single archive with the original folder structure preserved.
           </li>
         </ol>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Typical use cases for this workflow: extracting icon images (res/mipmap/ic_launcher.png) for documentation, pulling bundled font files from assets/, checking which split APKs are included in an XAPK, inspecting META-INF/MANIFEST.MF to verify file integrity, or confirming a specific file was included in a release build before distribution.
         </p>
 
         {/* ── Section 5: Privacy and security ──────────────────────────────── */}
 
-        <h2 id="privacy-and-security" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="privacy-and-security" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Privacy and security: why opening an APK without installing matters
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Installing an unknown APK on an Android device carries real risk. Android&apos;s permission system contains the damage once an app is installed — but a malicious app installed from an unknown source can still send data to remote servers, read storage, or exploit vulnerabilities before you notice.
         </p>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Inspecting an APK before installing it lets you do a preliminary check without any execution risk:
         </p>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
-            <strong className="text-gray-800">Check the permissions.</strong> Even in binary AXML, permission strings are often partially visible. Look for <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">android.permission.SEND_SMS</code>, <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">android.permission.READ_CONTACTS</code>, or <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">android.permission.ACCESS_FINE_LOCATION</code> in a hex viewer or via apktool decode. Permissions that do not match the app&apos;s stated purpose are a red flag.
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
+            <strong className="text-ink">Check the permissions.</strong> Even in binary AXML, permission strings are often partially visible. Look for <code className="text-xs bg-paper px-1 py-0.5 rounded font-mono">android.permission.SEND_SMS</code>, <code className="text-xs bg-paper px-1 py-0.5 rounded font-mono">android.permission.READ_CONTACTS</code>, or <code className="text-xs bg-paper px-1 py-0.5 rounded font-mono">android.permission.ACCESS_FINE_LOCATION</code> in a hex viewer or via apktool decode. Permissions that do not match the app&apos;s stated purpose are a red flag.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
-            <strong className="text-gray-800">Inspect assets/ for hardcoded endpoints.</strong> JSON config files or plain-text files in assets/ may contain API base URLs or server addresses. If an app claims to be a simple calculator but its assets/ contains references to a remote API collecting device data, that is worth investigating before installing.
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
+            <strong className="text-ink">Inspect assets/ for hardcoded endpoints.</strong> JSON config files or plain-text files in assets/ may contain API base URLs or server addresses. If an app claims to be a simple calculator but its assets/ contains references to a remote API collecting device data, that is worth investigating before installing.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
-            <strong className="text-gray-800">Verify the signing certificate in META-INF/.</strong> CERT.RSA contains the developer&apos;s signing certificate. Tools like <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">keytool -printcert -file CERT.RSA</code> display the certificate&apos;s subject, issuer, and validity period. An APK claiming to be from a major company but signed with an unknown certificate is suspicious.
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
+            <strong className="text-ink">Verify the signing certificate in META-INF/.</strong> CERT.RSA contains the developer&apos;s signing certificate. Tools like <code className="text-xs bg-paper px-1 py-0.5 rounded font-mono">keytool -printcert -file CERT.RSA</code> display the certificate&apos;s subject, issuer, and validity period. An APK claiming to be from a major company but signed with an unknown certificate is suspicious.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
-            <strong className="text-gray-800">Confirm the package name matches expectations.</strong> The binary AndroidManifest.xml contains the package name (e.g. <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">com.google.android.apps.maps</code>) as a readable string. A fake APK mimicking a legitimate app may use a slightly different package name.
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
+            <strong className="text-ink">Confirm the package name matches expectations.</strong> The binary AndroidManifest.xml contains the package name (e.g. <code className="text-xs bg-paper px-1 py-0.5 rounded font-mono">com.google.android.apps.maps</code>) as a readable string. A fake APK mimicking a legitimate app may use a slightly different package name.
           </li>
         </ul>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Opening the APK in a browser tool carries zero execution risk: JSZip reads the archive structure and presents you with file names. Nothing in the APK runs. This is a passive inspection, not an installation.
         </p>
 
         {/* ── Section 6: Comparison table ──────────────────────────────────── */}
 
-        <h2 id="comparison-table" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="comparison-table" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           All the ways to open an APK: honest comparison
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Here is an objective look at every approach to opening an APK and what each is suited for:
         </p>
 
@@ -549,92 +549,92 @@ export default function OpenApkFileOnlinePage() {
           <table className="w-full text-sm border-collapse">
             <thead>
               <tr>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Method</th>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Install required</th>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Readable manifest</th>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Decompiles bytecode</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Method</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Install required</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Readable manifest</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Decompiles bytecode</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">SammaPix APK Extractor (browser)</td>
-                <td className="p-3 border border-gray-200 text-gray-600">No</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Binary only (strings partially visible)</td>
-                <td className="p-3 border border-gray-200 text-gray-600">No</td>
+                <td className="p-3 border border-hair text-grey font-medium">SammaPix APK Extractor (browser)</td>
+                <td className="p-3 border border-hair text-grey">No</td>
+                <td className="p-3 border border-hair text-grey">Binary only (strings partially visible)</td>
+                <td className="p-3 border border-hair text-grey">No</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Rename to .zip + OS extractor</td>
-                <td className="p-3 border border-gray-200 text-gray-600">No (extension rename only)</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Binary only</td>
-                <td className="p-3 border border-gray-200 text-gray-600">No</td>
+                <td className="p-3 border border-hair text-grey font-medium">Rename to .zip + OS extractor</td>
+                <td className="p-3 border border-hair text-grey">No (extension rename only)</td>
+                <td className="p-3 border border-hair text-grey">Binary only</td>
+                <td className="p-3 border border-hair text-grey">No</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">7-Zip or WinRAR (desktop)</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Yes</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Binary only</td>
-                <td className="p-3 border border-gray-200 text-gray-600">No</td>
+                <td className="p-3 border border-hair text-grey font-medium">7-Zip or WinRAR (desktop)</td>
+                <td className="p-3 border border-hair text-grey">Yes</td>
+                <td className="p-3 border border-hair text-grey">Binary only</td>
+                <td className="p-3 border border-hair text-grey">No</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">apktool (desktop, open source)</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Yes (Java required)</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Yes — decodes AXML to plain XML</td>
-                <td className="p-3 border border-gray-200 text-gray-600">No (Smali disassembly only)</td>
+                <td className="p-3 border border-hair text-grey font-medium">apktool (desktop, open source)</td>
+                <td className="p-3 border border-hair text-grey">Yes (Java required)</td>
+                <td className="p-3 border border-hair text-grey">Yes — decodes AXML to plain XML</td>
+                <td className="p-3 border border-hair text-grey">No (Smali disassembly only)</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">jadx (desktop, open source)</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Yes (Java required)</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Yes</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Yes — decompiles .dex to Java source</td>
+                <td className="p-3 border border-hair text-grey font-medium">jadx (desktop, open source)</td>
+                <td className="p-3 border border-hair text-grey">Yes (Java required)</td>
+                <td className="p-3 border border-hair text-grey">Yes</td>
+                <td className="p-3 border border-hair text-grey">Yes — decompiles .dex to Java source</td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           For most people — developers checking their own builds, designers extracting icon assets, or users doing a quick pre-install inspection — the browser-based approach covers everything needed. For security researchers or reverse engineers who need source-level insight, jadx is the tool to reach for after the initial inspection.
         </p>
 
         {/* ── Section 7: Verify no upload ──────────────────────────────────── */}
 
-        <h2 id="verify-no-upload" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="verify-no-upload" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           How to verify no upload happens
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           You do not need to trust my word. Here is how to verify this yourself in under two minutes using your browser&apos;s built-in developer tools:
         </p>
 
         <ol className="mb-4 space-y-3">
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Open DevTools.</strong> Press F12 (Windows/Linux) or Command Option I (Mac). On Safari, enable the Develop menu first via Settings → Advanced.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Open DevTools.</strong> Press F12 (Windows/Linux) or Command Option I (Mac). On Safari, enable the Develop menu first via Settings → Advanced.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Click the Network tab.</strong> Clear any existing requests by clicking the clear button. Enable &quot;Preserve log&quot; to ensure no requests are hidden during processing.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Click the Network tab.</strong> Clear any existing requests by clicking the clear button. Enable &quot;Preserve log&quot; to ensure no requests are hidden during processing.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Drop your APK file and wait for the file list to appear.</strong> Watch the Network panel during the entire process.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Drop your APK file and wait for the file list to appear.</strong> Watch the Network panel during the entire process.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Observe: zero outgoing file requests.</strong> The only requests you will see are the initial page load assets (JavaScript, CSS). No request carries your APK data to any server. Your file stays entirely in browser memory.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Observe: zero outgoing file requests.</strong> The only requests you will see are the initial page load assets (JavaScript, CSS). No request carries your APK data to any server. Your file stays entirely in browser memory.
           </li>
         </ol>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           This is the same verification method privacy researchers use to audit tools claiming to be client-side. If your file was being uploaded, you would see a POST or PUT request in the Network panel carrying its bytes. You will see none.
         </p>
 
         {/* ── Tool CTA #2 ──────────────────────────────────────────────────────── */}
 
         <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
-          <p className="text-sm font-medium text-gray-900 mb-2">Your APK file stays on your device</p>
-          <p className="text-sm text-gray-600 mb-3">
+          <p className="text-sm font-medium text-ink mb-2">Your APK file stays on your device</p>
+          <p className="text-sm text-grey mb-3">
             No upload, no account, no server. JSZip reads the archive locally. Browse files, download individually or as ZIP.
             Verify with DevTools. Free.
           </p>
           <div className="flex flex-wrap gap-3">
             <Link
               href="/tools/apk-extractor"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
             >
               Open APK Extractor, Free <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
@@ -649,37 +649,37 @@ export default function OpenApkFileOnlinePage() {
 
         {/* ── Section 8: Related archive tools ─────────────────────────────── */}
 
-        <h2 id="related-archive-tools" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="related-archive-tools" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Other archive tools that run in your browser
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           SammaPix offers a full suite of browser-based archive tools, all with no upload and no server processing:
         </p>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800"><Link href="/tools/apk-extractor" className="text-ink hover:underline">APK Extractor</Link></strong>: open .apk and .xapk files in your browser. JSZip reads the ZIP-based archive locally. Browse, inspect, and download contents. The tool covered in this article.
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink"><Link href="/tools/apk-extractor" className="text-ink hover:underline">APK Extractor</Link></strong>: open .apk and .xapk files in your browser. JSZip reads the ZIP-based archive locally. Browse, inspect, and download contents. The tool covered in this article.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800"><Link href="/tools/unrar" className="text-ink hover:underline">Unrar</Link></strong>: extract the contents of a RAR archive directly in the browser. Preview file list, download individual files or grab everything as a ZIP. Powered by libarchive.wasm.
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink"><Link href="/tools/unrar" className="text-ink hover:underline">Unrar</Link></strong>: extract the contents of a RAR archive directly in the browser. Preview file list, download individual files or grab everything as a ZIP. Powered by libarchive.wasm.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800"><Link href="/tools/open-7z" className="text-ink hover:underline">Open 7Z</Link></strong>: extract 7-Zip archives in your browser. Same libarchive.wasm engine, no upload. Useful when you receive a .7z file and do not have 7-Zip installed.
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink"><Link href="/tools/open-7z" className="text-ink hover:underline">Open 7Z</Link></strong>: extract 7-Zip archives in your browser. Same libarchive.wasm engine, no upload. Useful when you receive a .7z file and do not have 7-Zip installed.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800"><Link href="/tools/rar-to-zip" className="text-ink hover:underline">RAR to ZIP</Link></strong>: convert a RAR archive to a universally compatible ZIP, entirely in your browser. libarchive.wasm extracts, JSZip repackages.
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink"><Link href="/tools/rar-to-zip" className="text-ink hover:underline">RAR to ZIP</Link></strong>: convert a RAR archive to a universally compatible ZIP, entirely in your browser. libarchive.wasm extracts, JSZip repackages.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800"><Link href="/tools/minecraft-extractor" className="text-ink hover:underline">Minecraft Extractor</Link></strong>: open .mcpack, .mcworld, and .mctemplate files — all ZIP-based, all handled in browser memory. Like APK files, Minecraft packs are just ZIPs with custom extensions.
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink"><Link href="/tools/minecraft-extractor" className="text-ink hover:underline">Minecraft Extractor</Link></strong>: open .mcpack, .mcworld, and .mctemplate files — all ZIP-based, all handled in browser memory. Like APK files, Minecraft packs are just ZIPs with custom extensions.
           </li>
         </ul>
 
         {/* ── Tool CTA #3 ──────────────────────────────────────────────────────── */}
 
-        <div data-tts-skip className="bg-gray-50 border border-gray-200 rounded-md p-5 mb-8">
-          <p className="text-sm font-medium text-gray-900 mb-2">All your archive needs, all in-browser</p>
-          <p className="text-sm text-gray-600 mb-3">
+        <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
+          <p className="text-sm font-medium text-ink mb-2">All your archive needs, all in-browser</p>
+          <p className="text-sm text-grey mb-3">
             Open APK, extract RAR, open 7Z, convert RAR to ZIP, open Minecraft packs — without uploading files anywhere.
             All tools run locally in your browser. No server. No signup. No watermark.
           </p>
@@ -720,13 +720,13 @@ export default function OpenApkFileOnlinePage() {
         {/* ── FAQ ────────────────────────────────────────────────────────────── */}
 
         <section id="faq">
-          <h2 className="font-display text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+          <h2 className="font-display text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
             FAQ
           </h2>
           {faqSchema.mainEntity.map((item, i) => (
             <div key={i} className="mb-6">
-              <h3 className="font-display text-base font-medium text-gray-900 mb-2">{item.name}</h3>
-              <p className="text-sm text-gray-600 leading-relaxed">{item.acceptedAnswer.text}</p>
+              <h3 className="font-display text-base font-medium text-ink mb-2">{item.name}</h3>
+              <p className="text-sm text-grey leading-relaxed">{item.acceptedAnswer.text}</p>
             </div>
           ))}
         </section>

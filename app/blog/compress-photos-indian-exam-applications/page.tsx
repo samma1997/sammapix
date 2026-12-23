@@ -183,23 +183,23 @@ export default function CompressPhotosIndianExamApplicationsPage() {
         }
         ctaBlock={
           <div className="bg-paper border border-hair rounded-md p-6">
-            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
+            <h3 className="font-display text-base font-semibold text-ink mb-2">
               Compress your exam photo now &mdash; free, instant
             </h3>
-            <p className="text-sm text-gray-600 mb-4">
+            <p className="text-sm text-grey mb-4">
               Drop your photo, set the target size (50KB, 100KB, 200KB), download. Works on phone and computer. No signup, no app, no upload to servers.
             </p>
             <div className="flex flex-wrap gap-3">
               <Link
                 href="/tools/compress"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
               >
                 Open Compress Tool
                 <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
               </Link>
               <Link
                 href="/compress-to/100kb"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-white text-gray-700 text-sm font-medium rounded-md border border-gray-200 hover:bg-gray-50 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-white text-grey text-sm font-medium rounded-md border border-hair hover:bg-paper transition-colors"
               >
                 Compress to 100KB
               </Link>
@@ -224,7 +224,7 @@ export default function CompressPhotosIndianExamApplicationsPage() {
             { label: "Vague error messages", detail: "NTA and other portals often show generic errors like \"invalid file\" or just fail silently. You have no idea which requirement you are violating." },
           ].map(({ label, detail }) => (
             <li key={label} className="flex items-start gap-2 text-sm text-grey leading-relaxed">
-              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-300 shrink-0" />
+              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-hair shrink-0" />
               <span><strong className="text-ink">{label}</strong> &mdash; {detail}</span>
             </li>
           ))}
@@ -314,7 +314,7 @@ export default function CompressPhotosIndianExamApplicationsPage() {
         </p>
         <p className="text-sm text-grey leading-relaxed mb-4">
           The safe strategy: compress your photo to under 100KB. This fits within every exam&apos;s requirements. Use{" "}
-          <Link href="/compress-to/100kb" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
+          <Link href="/compress-to/100kb" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">
             SammaPix Compress to 100KB
           </Link>
           {" "}to hit that target automatically.
@@ -333,7 +333,7 @@ export default function CompressPhotosIndianExamApplicationsPage() {
           </li>
           <li className="text-sm text-grey leading-relaxed">
             <strong className="text-ink">Open{" "}
-            <Link href="/tools/compress" className="underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
+            <Link href="/tools/compress" className="underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">
               SammaPix Compress
             </Link></strong> &mdash; go to sammapix.com/tools/compress in any browser on your phone or computer. No app install, no signup.
           </li>
@@ -345,7 +345,7 @@ export default function CompressPhotosIndianExamApplicationsPage() {
           </li>
           <li className="text-sm text-grey leading-relaxed">
             <strong className="text-ink">Check the size</strong> &mdash; SammaPix shows the compressed file size instantly. Need exactly under 100KB? Use the dedicated{" "}
-            <Link href="/compress-to/100kb" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
+            <Link href="/compress-to/100kb" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">
               Compress to 100KB
             </Link>
             {" "}tool instead &mdash; it automatically finds the right quality level for your exact target.
@@ -379,36 +379,36 @@ export default function CompressPhotosIndianExamApplicationsPage() {
         </p>
         <ul className="space-y-3 mb-6 pl-4">
           <li className="flex items-start gap-2 text-sm text-grey leading-relaxed">
-            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-300 shrink-0" />
+            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-hair shrink-0" />
             <span>
-              <Link href="/compress-to/50kb" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors font-medium">
+              <Link href="/compress-to/50kb" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors font-medium">
                 Compress to 50KB
               </Link>
               {" "}&mdash; for SSC GD and other strict forms that cap at 50KB
             </span>
           </li>
           <li className="flex items-start gap-2 text-sm text-grey leading-relaxed">
-            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-300 shrink-0" />
+            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-hair shrink-0" />
             <span>
-              <Link href="/compress-to/100kb" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors font-medium">
+              <Link href="/compress-to/100kb" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors font-medium">
                 Compress to 100KB
               </Link>
               {" "}&mdash; the safe target for JEE, NEET, and GATE. Fits within every exam&apos;s range.
             </span>
           </li>
           <li className="flex items-start gap-2 text-sm text-grey leading-relaxed">
-            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-300 shrink-0" />
+            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-hair shrink-0" />
             <span>
-              <Link href="/compress-to/200kb" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors font-medium">
+              <Link href="/compress-to/200kb" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors font-medium">
                 Compress to 200KB
               </Link>
               {" "}&mdash; for UPSC and more lenient forms that allow up to 200&ndash;300KB
             </span>
           </li>
           <li className="flex items-start gap-2 text-sm text-grey leading-relaxed">
-            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-300 shrink-0" />
+            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-hair shrink-0" />
             <span>
-              <Link href="/compress-to/20kb" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors font-medium">
+              <Link href="/compress-to/20kb" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors font-medium">
                 Compress to 20KB
               </Link>
               {" "}&mdash; for signature files that need to be under 30KB
@@ -434,18 +434,18 @@ export default function CompressPhotosIndianExamApplicationsPage() {
             "Crop tightly around the signature before compressing \u2014 remove all extra whitespace around the edges",
           ].map((item) => (
             <li key={item} className="flex items-start gap-2 text-sm text-grey leading-relaxed">
-              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-300 shrink-0" />
+              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-hair shrink-0" />
               {item}
             </li>
           ))}
         </ul>
         <p className="text-sm text-grey leading-relaxed mb-4">
           Use{" "}
-          <Link href="/compress-to/20kb" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
+          <Link href="/compress-to/20kb" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">
             Compress to 20KB
           </Link>
           {" "}for NEET signatures or{" "}
-          <Link href="/compress-to/30kb" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
+          <Link href="/compress-to/30kb" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">
             Compress to 30KB
           </Link>
           {" "}if your exam allows a slightly larger file. The tool automatically finds the right quality to hit the target without making the signature unreadable.
@@ -460,18 +460,18 @@ export default function CompressPhotosIndianExamApplicationsPage() {
         </p>
         <p className="text-sm text-grey leading-relaxed mb-4">
           SammaPix has a dedicated{" "}
-          <Link href="/passport-photo/india" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
+          <Link href="/passport-photo/india" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">
             India Passport Photo
           </Link>
           {" "}tool that crops your photo to the exact 3.5&times;4.5cm dimensions and removes the background with AI, replacing it with pure white. You can also use the{" "}
-          <Link href="/tools/passport-photo" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
+          <Link href="/tools/passport-photo" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">
             Passport Photo tool
           </Link>
           {" "}to select India as your country and get the right dimensions automatically.
         </p>
         <p className="text-sm text-grey leading-relaxed mb-4">
           <strong className="text-ink">Important:</strong> the passport photo tool handles dimensions and background. You still need to compress the output file separately to meet the exam&apos;s file size requirement. Crop first with the passport tool, then compress with{" "}
-          <Link href="/compress-to/100kb" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
+          <Link href="/compress-to/100kb" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">
             Compress to 100KB
           </Link>
           .
@@ -506,7 +506,7 @@ export default function CompressPhotosIndianExamApplicationsPage() {
         </div>
 
         {/* FAQ Section */}
-        <div className="mt-10 pt-8 border-t border-gray-100">
+        <div className="mt-10 pt-8 border-t border-hair">
           <h2 id="faq" className="text-lg font-semibold text-ink mb-6">
             FAQ
           </h2>

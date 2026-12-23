@@ -288,7 +288,7 @@ export default function AiLabelPage() {
                     name: "Is this tool free?",
                     acceptedAnswer: {
                       "@type": "Answer",
-                      text: "Yes, completely free. No signup required. You can label up to 20 images per batch on the free tier. Pro users can process up to 200 files and download all as a ZIP.",
+                      text: "Yes, completely free. No signup required. You can label up to 20 images per batch on the free tier. Pro users can process up to 500 files and download all as a ZIP.",
                     },
                   },
                   {

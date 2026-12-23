@@ -139,7 +139,7 @@ export default async function RootLayout({
       <html lang="en" className={fontVars} suppressHydrationWarning>
         <head>
         </head>
-        <body className="font-sans antialiased bg-white dark:bg-[#191919] text-gray-900 dark:text-[#E5E5E5] min-h-screen">
+        <body className="font-sans antialiased bg-white dark:bg-[#191919] text-ink dark:text-[#E5E5E5] min-h-screen">
           {children}
         </body>
       </html>
@@ -157,7 +157,7 @@ export default async function RootLayout({
         <meta name="apple-mobile-web-app-title" content="SammaPix" />
         <link rel="apple-touch-icon" href="/icon-192.png" />
       </head>
-      <body className="font-sans antialiased bg-white dark:bg-[#191919] text-gray-900 dark:text-[#E5E5E5] min-h-screen flex flex-col transition-colors duration-150" data-sp-v="2" data-sp-o="LS">{/*
+      <body className="font-sans antialiased bg-white dark:bg-[#191919] text-ink dark:text-[#E5E5E5] min-h-screen flex flex-col transition-colors duration-150" data-sp-v="2" data-sp-o="LS">{/*
         ═══════════════════════════════════════════════════════════════
         SammaPix — Copyright 2026 Luca Sammarco. All rights reserved.
         Unauthorized reproduction, scraping, mirroring, or derivative

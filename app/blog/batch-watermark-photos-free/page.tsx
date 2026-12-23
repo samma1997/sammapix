@@ -137,17 +137,17 @@ export default function BatchWatermarkPhotosFreePage() {
         ]}
         ctaBlock={
           <div className="bg-paper border border-hair rounded-md p-6">
-                        <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
+                        <h3 className="font-display text-base font-semibold text-ink mb-2">
                           Protect your photos with a watermark- free, no signup
                         </h3>
-                        <p className="text-sm text-gray-600 mb-4">
+                        <p className="text-sm text-grey mb-4">
                           Add text, logo, or QR code watermarks to your entire photo
                           batch in seconds with SammaPix Watermark. Runs entirely in your
                           browser- your images never leave your device.
                         </p>
                         <Link
                           href="/tools/stampit"
-                          className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+                          className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
                         >
                           Open StampIt
                           <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -176,7 +176,7 @@ export default function BatchWatermarkPhotosFreePage() {
                 href="https://www.copyright.gov/help/faq/faq-general.html"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
+                className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
               >
                 U.S. copyright law
               </a>
@@ -203,31 +203,31 @@ export default function BatchWatermarkPhotosFreePage() {
 
             <ul className="text-sm text-grey leading-relaxed mb-4 list-disc pl-5 space-y-2">
               <li>
-                <strong className="text-gray-800">
+                <strong className="text-ink">
                   Professional photographers
                 </strong>{" "}
                 sharing portfolio images online before client delivery
               </li>
               <li>
-                <strong className="text-gray-800">
+                <strong className="text-ink">
                   Stock photographers
                 </strong>{" "}
                 who need to display preview versions of images for sale
               </li>
               <li>
-                <strong className="text-gray-800">
+                <strong className="text-ink">
                   Content creators and bloggers
                 </strong>{" "}
                 who publish original photography with their work
               </li>
               <li>
-                <strong className="text-gray-800">
+                <strong className="text-ink">
                   Businesses and agencies
                 </strong>{" "}
                 protecting proprietary product images or marketing materials
               </li>
               <li>
-                <strong className="text-gray-800">
+                <strong className="text-ink">
                   Social media creators
                 </strong>{" "}
                 building a visual brand across platforms
@@ -264,7 +264,7 @@ export default function BatchWatermarkPhotosFreePage() {
                 href="https://photographylife.com/how-to-watermark-photos"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
+                className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
               >
                 Photography Life
               </a>
@@ -311,7 +311,7 @@ export default function BatchWatermarkPhotosFreePage() {
             </p>
 
             {/* Second Unsplash image */}
-            <div className="my-8 rounded-md overflow-hidden border border-gray-100">
+            <div className="my-8 rounded-md overflow-hidden border border-hair">
               <img
                 src="https://images.unsplash.com/photo-1452587925148-ce544e77e70d?w=800&q=80"
                 alt="Camera equipment laid out for a photography session"
@@ -320,7 +320,7 @@ export default function BatchWatermarkPhotosFreePage() {
                 height={533}
                 loading="lazy"
               />
-              <p className="text-xs text-gray-400 px-3 py-2 bg-gray-50">
+              <p className="text-xs text-grey px-3 py-2 bg-paper">
                 Photo by{" "}
                 <a
                   href="https://unsplash.com/photos/photo-1452587925148-ce544e77e70d"
@@ -386,7 +386,7 @@ export default function BatchWatermarkPhotosFreePage() {
             <p className="text-sm text-grey leading-relaxed mb-4">
               <Link
                 href="/tools/stampit"
-                className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
+                className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
               >
                 SammaPix StampIt
               </Link>{" "}
@@ -404,7 +404,7 @@ export default function BatchWatermarkPhotosFreePage() {
               Go to{" "}
               <Link
                 href="/tools/stampit"
-                className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
+                className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
               >
                 sammapix.com/tools/stampit
               </Link>
@@ -482,7 +482,7 @@ export default function BatchWatermarkPhotosFreePage() {
               watermarked images through the{" "}
               <Link
                 href="/tools/compress"
-                className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
+                className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
               >
                 SammaPix Compress tool
               </Link>{" "}
@@ -491,17 +491,17 @@ export default function BatchWatermarkPhotosFreePage() {
 
             {/* CTA box */}
             <div className="my-8 bg-paper border border-hair rounded-md p-6">
-              <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
+              <h3 className="font-display text-base font-semibold text-ink mb-2">
                 Batch watermark your photos now- free, no signup
               </h3>
-              <p className="text-sm text-gray-600 mb-4">
+              <p className="text-sm text-grey mb-4">
                 Drop your images into Watermark and apply text, logo, or QR code
                 watermarks to your entire photo batch in seconds. Runs entirely
                 in your browser- your files never leave your device.
               </p>
               <Link
                 href="/tools/stampit"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
               >
                 Open StampIt
                 <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -526,14 +526,14 @@ export default function BatchWatermarkPhotosFreePage() {
 
             <ul className="text-sm text-grey leading-relaxed mb-4 list-disc pl-5 space-y-2">
               <li>
-                <strong className="text-gray-800">
+                <strong className="text-ink">
                   Bottom-right corner
                 </strong>{" "}
                 is the industry standard for non-intrusive watermarks. It is
                 visible but does not interfere with the main subject.
               </li>
               <li>
-                <strong className="text-gray-800">
+                <strong className="text-ink">
                   Center placement at 30–40% opacity
                 </strong>{" "}
                 is harder to crop out and more effective as a deterrent, but
@@ -541,7 +541,7 @@ export default function BatchWatermarkPhotosFreePage() {
                 theft is a serious concern.
               </li>
               <li>
-                <strong className="text-gray-800">
+                <strong className="text-ink">
                   Avoid pure white space
                 </strong>{" "}
                 in corners- a watermark placed over a white sky or blank
@@ -549,7 +549,7 @@ export default function BatchWatermarkPhotosFreePage() {
                 fill tool. Place it over areas with varied texture and tone.
               </li>
               <li>
-                <strong className="text-gray-800">
+                <strong className="text-ink">
                   Tiled watermarks
                 </strong>{" "}
                 (the watermark repeated across the entire image as a diagonal
@@ -588,7 +588,7 @@ export default function BatchWatermarkPhotosFreePage() {
               the{" "}
               <Link
                 href="/tools/resizepack"
-                className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
+                className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
               >
                 SammaPix ResizePack
               </Link>{" "}
@@ -677,7 +677,7 @@ export default function BatchWatermarkPhotosFreePage() {
               is appropriate.
             </p>
 
-            <hr className="my-8 border-gray-100" />
+            <hr className="my-8 border-hair" />
 
             <h2 id="faq" className="text-lg font-semibold text-ink mt-10 mb-4">
               FAQ

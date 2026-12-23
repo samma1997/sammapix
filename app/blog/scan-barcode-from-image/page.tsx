@@ -279,17 +279,17 @@ export default function ScanBarcodeFromImagePage() {
         }
         ctaBlock={
           <div className="bg-paper border border-hair rounded-md p-6">
-            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
+            <h3 className="font-display text-base font-semibold text-ink mb-2">
               Scan a barcode from any picture — free, no upload
             </h3>
-            <p className="text-sm text-gray-600 mb-4">
+            <p className="text-sm text-grey mb-4">
               Upload a product photo, screenshot, or any image with a barcode. ZXing decodes it locally in your browser.
               EAN-13, UPC-A, CODE128, CODE39, ITF, QR. No signup, no server.
             </p>
             <div className="flex flex-wrap gap-3 items-center">
               <Link
                 href="/tools/barcode-reader"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
               >
                 Open Barcode Reader, Free
                 <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -313,82 +313,82 @@ export default function ScanBarcodeFromImagePage() {
 
         {/* ── Section 1: Why camera scanning fails on digital images ───────── */}
 
-        <h2 id="why-cant-camera-scan" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="why-cant-camera-scan" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Why your camera scanner does not work on digital images
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Your phone&apos;s camera scanner — whether it is the built-in camera app, Google Lens, or a dedicated barcode scanning app — is designed to read a physical barcode that is in front of the camera in the real world. The barcode is printed on packaging or a label. The camera captures a live video frame. The app decodes the barcode from that frame.
         </p>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           When you try to camera-scan a barcode that is already a digital image on your screen, several problems occur:
         </p>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800">Moire pattern interference.</strong> Your phone screen displays images as a grid of pixels (usually 300-460 pixels per inch). Your phone camera also captures in a pixel grid. When two pixel grids at slightly different spacings are photographed, they create a moire interference pattern — diagonal waves of alternating light and dark bands across the image. For barcodes, this interference corrupts the bar widths that the decoder relies on.
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink">Moire pattern interference.</strong> Your phone screen displays images as a grid of pixels (usually 300-460 pixels per inch). Your phone camera also captures in a pixel grid. When two pixel grids at slightly different spacings are photographed, they create a moire interference pattern — diagonal waves of alternating light and dark bands across the image. For barcodes, this interference corrupts the bar widths that the decoder relies on.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800">Screen reflections and glare.</strong> Screens reflect ambient light. Depending on the environment, the barcode area may have reflections that wash out the contrast between bars and spaces, causing decode failures.
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink">Screen reflections and glare.</strong> Screens reflect ambient light. Depending on the environment, the barcode area may have reflections that wash out the contrast between bars and spaces, causing decode failures.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800">Distance and focus issues.</strong> Holding your phone at the right distance from your screen to get the barcode in frame while keeping it in focus is awkward. Too close and the barcode is out of focus. Too far and the barcode is too small to decode.
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink">Distance and focus issues.</strong> Holding your phone at the right distance from your screen to get the barcode in frame while keeping it in focus is awkward. Too close and the barcode is out of focus. Too far and the barcode is too small to decode.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800">The image may not be on a physical screen at all.</strong> If someone sent you a photo via WhatsApp and you want to decode the barcode in it, the barcode is inside a file on your device — not displayed on any screen. There is nothing to point your camera at.
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink">The image may not be on a physical screen at all.</strong> If someone sent you a photo via WhatsApp and you want to decode the barcode in it, the barcode is inside a file on your device — not displayed on any screen. There is nothing to point your camera at.
           </li>
         </ul>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The solution is a barcode reader that accepts the image file directly, processes the pixel data digitally, and returns the decoded value — without involving a camera at any stage. ZXing running in your browser does exactly this.
         </p>
 
         {/* ── Section 2: Common scenarios ─────────────────────────────────── */}
 
-        <h2 id="common-scenarios" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="common-scenarios" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Common scenarios: when you have a barcode picture, not a physical barcode
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The need to scan a barcode from an image rather than a physical product comes up more often than most people expect. Here are the most frequent situations:
         </p>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800">Product photo from a supplier or colleague.</strong> A supplier sends you a product photo via email or WhatsApp to show you the item. You need the EAN-13 or UPC-A barcode number to check your inventory database, create a product listing, or verify it matches a known GTIN. The barcode is in the photo. You cannot scan the physical product because you do not have it.
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink">Product photo from a supplier or colleague.</strong> A supplier sends you a product photo via email or WhatsApp to show you the item. You need the EAN-13 or UPC-A barcode number to check your inventory database, create a product listing, or verify it matches a known GTIN. The barcode is in the photo. You cannot scan the physical product because you do not have it.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800">E-commerce listing from a competitor or marketplace.</strong> You found a product listing on Amazon or a competitor&apos;s site with a product image showing the barcode. You want to identify the product or find it from other suppliers using the barcode number.
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink">E-commerce listing from a competitor or marketplace.</strong> You found a product listing on Amazon or a competitor&apos;s site with a product image showing the barcode. You want to identify the product or find it from other suppliers using the barcode number.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800">Inventory photos from an audit or stocktake.</strong> You photographed shelves, bins, or product stacks during a physical inventory audit. You are back at your desk and need to extract barcode values from the photos without going back to the warehouse. Upload the photos one at a time to decode the barcodes shown.
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink">Inventory photos from an audit or stocktake.</strong> You photographed shelves, bins, or product stacks during a physical inventory audit. You are back at your desk and need to extract barcode values from the photos without going back to the warehouse. Upload the photos one at a time to decode the barcodes shown.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800">Screenshot of a shopping app or website.</strong> You screenshotted a product from a shopping app, an online supermarket, or a brand&apos;s website. The product image or packaging label shows a barcode. You want the barcode number to compare prices, check availability elsewhere, or track the product.
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink">Screenshot of a shopping app or website.</strong> You screenshotted a product from a shopping app, an online supermarket, or a brand&apos;s website. The product image or packaging label shows a barcode. You want the barcode number to compare prices, check availability elsewhere, or track the product.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800">Shipping confirmation or tracking document.</strong> A delivery confirmation email or PDF has a CODE128 shipping barcode. You want the tracking number without having to read the small human-readable text printed under the barcode or manually type it in.
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink">Shipping confirmation or tracking document.</strong> A delivery confirmation email or PDF has a CODE128 shipping barcode. You want the tracking number without having to read the small human-readable text printed under the barcode or manually type it in.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800">Checking a generated barcode before printing.</strong> You used a barcode generator and want to verify that the downloaded PNG or SVG decodes to the correct value before placing it on labels or packaging. Upload the generated image to confirm.
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink">Checking a generated barcode before printing.</strong> You used a barcode generator and want to verify that the downloaded PNG or SVG decodes to the correct value before placing it on labels or packaging. Upload the generated image to confirm.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800">Old photo archive.</strong> You have archived product photos from years ago and need to retrieve barcode values for products you no longer have in stock. The images exist in your photo library or on a hard drive.
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink">Old photo archive.</strong> You have archived product photos from years ago and need to retrieve barcode values for products you no longer have in stock. The images exist in your photo library or on a hard drive.
           </li>
         </ul>
 
         {/* ── Tool CTA #1 ────────────────────────────────────────────────── */}
 
         <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
-          <p className="text-sm font-medium text-gray-900 mb-2">Scan a barcode from any product photo — no upload, free</p>
-          <p className="text-sm text-gray-600 mb-3">
+          <p className="text-sm font-medium text-ink mb-2">Scan a barcode from any product photo — no upload, free</p>
+          <p className="text-sm text-grey mb-3">
             ZXing decodes EAN-13, UPC-A, CODE128, CODE39, ITF, and QR barcodes from JPEG, PNG, or WebP images locally in your browser. Copy the decoded value instantly.
           </p>
           <div className="flex flex-wrap gap-3">
             <Link
               href="/tools/barcode-reader"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
             >
               Open Barcode Reader, Free <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
@@ -403,11 +403,11 @@ export default function ScanBarcodeFromImagePage() {
 
         {/* ── Section 3: Image quality guide ──────────────────────────────── */}
 
-        <h2 id="image-quality" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="image-quality" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Image quality guide: what makes a barcode picture scannable
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Not every product photo decodes reliably. The factors below determine whether ZXing can successfully extract the barcode value from an image:
         </p>
 
@@ -415,109 +415,109 @@ export default function ScanBarcodeFromImagePage() {
           <table className="w-full text-sm border-collapse">
             <thead>
               <tr>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Factor</th>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Ideal</th>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">What goes wrong when it is poor</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Factor</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Ideal</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">What goes wrong when it is poor</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Sharpness</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Each bar edge is sharp and clearly defined at pixel level.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Blur blends dark bars into light spaces, making bar width measurement impossible. Even slight blur on individual bars causes decode failure.</td>
+                <td className="p-3 border border-hair text-grey font-medium">Sharpness</td>
+                <td className="p-3 border border-hair text-grey">Each bar edge is sharp and clearly defined at pixel level.</td>
+                <td className="p-3 border border-hair text-grey">Blur blends dark bars into light spaces, making bar width measurement impossible. Even slight blur on individual bars causes decode failure.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Contrast</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Dark bars clearly darker than white spaces. High contrast ratio.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Low contrast makes binarization unreliable. Shadows, colored backgrounds, or faded print all reduce contrast and cause misreads.</td>
+                <td className="p-3 border border-hair text-grey font-medium">Contrast</td>
+                <td className="p-3 border border-hair text-grey">Dark bars clearly darker than white spaces. High contrast ratio.</td>
+                <td className="p-3 border border-hair text-grey">Low contrast makes binarization unreliable. Shadows, colored backgrounds, or faded print all reduce contrast and cause misreads.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Angle</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Face-on. Perpendicular to the barcode surface. Zero tilt.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Perspective distortion changes the apparent width ratios of bars, causing incorrect decoding. ZXing handles mild angles (up to ~15 degrees) but fails at steeper angles.</td>
+                <td className="p-3 border border-hair text-grey font-medium">Angle</td>
+                <td className="p-3 border border-hair text-grey">Face-on. Perpendicular to the barcode surface. Zero tilt.</td>
+                <td className="p-3 border border-hair text-grey">Perspective distortion changes the apparent width ratios of bars, causing incorrect decoding. ZXing handles mild angles (up to ~15 degrees) but fails at steeper angles.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Barcode size in image</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Barcode fills 50-80% of the image width. Narrow bars at least 2-3 pixels wide.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">If the barcode is tiny relative to the image, the narrow bars may be only 1 pixel wide — too small for reliable width measurement. Crop to zoom in.</td>
+                <td className="p-3 border border-hair text-grey font-medium">Barcode size in image</td>
+                <td className="p-3 border border-hair text-grey">Barcode fills 50-80% of the image width. Narrow bars at least 2-3 pixels wide.</td>
+                <td className="p-3 border border-hair text-grey">If the barcode is tiny relative to the image, the narrow bars may be only 1 pixel wide — too small for reliable width measurement. Crop to zoom in.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Quiet zone</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Clear white margin on both sides of the barcode. At least 5-10 bar-widths of empty space.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Without a quiet zone, ZXing cannot find the start of the barcode. Text, artwork, or other barcodes too close to the quiet zone cause failure.</td>
+                <td className="p-3 border border-hair text-grey font-medium">Quiet zone</td>
+                <td className="p-3 border border-hair text-grey">Clear white margin on both sides of the barcode. At least 5-10 bar-widths of empty space.</td>
+                <td className="p-3 border border-hair text-grey">Without a quiet zone, ZXing cannot find the start of the barcode. Text, artwork, or other barcodes too close to the quiet zone cause failure.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Compression artifacts</td>
-                <td className="p-3 border border-gray-200 text-gray-600">PNG or high-quality JPEG (quality 80+). Minimal JPEG compression.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Heavy JPEG compression creates blockiness and noise at bar edges. This is especially common in images shared via social media or messaging apps that compress photos aggressively.</td>
+                <td className="p-3 border border-hair text-grey font-medium">Compression artifacts</td>
+                <td className="p-3 border border-hair text-grey">PNG or high-quality JPEG (quality 80+). Minimal JPEG compression.</td>
+                <td className="p-3 border border-hair text-grey">Heavy JPEG compression creates blockiness and noise at bar edges. This is especially common in images shared via social media or messaging apps that compress photos aggressively.</td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
-          <strong className="text-gray-800">The single most impactful fix for failed decodes is cropping.</strong> Most product photos show the entire product — barcode, label, packaging, and background. The barcode occupies maybe 5-10% of the image. Crop the image so the barcode fills 60-80% of the frame. This gives ZXing more pixels per bar, making the width measurement more accurate and the decode more reliable.
+        <p className="text-sm text-grey leading-relaxed mb-3">
+          <strong className="text-ink">The single most impactful fix for failed decodes is cropping.</strong> Most product photos show the entire product — barcode, label, packaging, and background. The barcode occupies maybe 5-10% of the image. Crop the image so the barcode fills 60-80% of the frame. This gives ZXing more pixels per bar, making the width measurement more accurate and the decode more reliable.
         </p>
 
         {/* ── Section 4: Step-by-step ──────────────────────────────────────── */}
 
-        <h2 id="how-to-scan" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="how-to-scan" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           How to scan a barcode from an image, step by step
         </h2>
 
         <ol className="mb-4 space-y-3">
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Locate the image.</strong> Find the image file containing the barcode. It may be in your Downloads folder (if received via email), your camera roll (if you took the photo or received it via WhatsApp), or on your desktop (if you took a screenshot).
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Locate the image.</strong> Find the image file containing the barcode. It may be in your Downloads folder (if received via email), your camera roll (if you took the photo or received it via WhatsApp), or on your desktop (if you took a screenshot).
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Crop if needed.</strong> If the barcode is a small part of a large image, crop the image so the barcode fills most of the frame. On macOS, open the image in Preview and use the crop tool (Cmd+K). On Windows, use Photos or Paint. On iOS, use the Photos edit/crop feature. On Android, use the Gallery crop feature.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Crop if needed.</strong> If the barcode is a small part of a large image, crop the image so the barcode fills most of the frame. On macOS, open the image in Preview and use the crop tool (Cmd+K). On Windows, use Photos or Paint. On iOS, use the Photos edit/crop feature. On Android, use the Gallery crop feature.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Open sammapix.com/tools/barcode-reader</strong> in your browser. Works in Chrome, Firefox, Safari, Edge, and mobile browsers.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Open sammapix.com/tools/barcode-reader</strong> in your browser. Works in Chrome, Firefox, Safari, Edge, and mobile browsers.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Upload the image.</strong> Click the upload area or drag and drop the file. The image stays in your browser — no server upload occurs. Alternatively, if your device has a camera and the barcode is physically accessible, tap the camera button for live scanning mode.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Upload the image.</strong> Click the upload area or drag and drop the file. The image stays in your browser — no server upload occurs. Alternatively, if your device has a camera and the barcode is physically accessible, tap the camera button for live scanning mode.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Read the decoded result.</strong> The barcode format (EAN-13, UPC-A, CODE128, etc.) and the decoded value appear immediately. If ZXing cannot detect the barcode, an error message is shown.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Read the decoded result.</strong> The barcode format (EAN-13, UPC-A, CODE128, etc.) and the decoded value appear immediately. If ZXing cannot detect the barcode, an error message is shown.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Copy the value.</strong> Click Copy to copy the decoded barcode value to your clipboard. Use it to search in a product database, enter it in an inventory system, or verify it against your records.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Copy the value.</strong> Click Copy to copy the decoded barcode value to your clipboard. Use it to search in a product database, enter it in an inventory system, or verify it against your records.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">If decode fails, try a cropped version.</strong> Go back to step 2, crop the image more tightly around the barcode, and re-upload. For stubborn cases, also try increasing the contrast in a photo editor before uploading.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">If decode fails, try a cropped version.</strong> Go back to step 2, crop the image more tightly around the barcode, and re-upload. For stubborn cases, also try increasing the contrast in a photo editor before uploading.
           </li>
         </ol>
 
         {/* ── Section 5: Mobile guide ──────────────────────────────────────── */}
 
-        <h2 id="mobile-guide" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="mobile-guide" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Mobile guide: scanning a barcode from a photo on iPhone or Android
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The barcode reader works in mobile browsers without installing any app. Here is the flow on iOS and Android:
         </p>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
-          <strong className="text-gray-800">On iPhone (Safari):</strong> Open Safari and go to sammapix.com/tools/barcode-reader. Tap the upload area. iOS will show the standard file picker — tap &quot;Photo Library&quot; to select from your camera roll, or &quot;Files&quot; to browse your file storage. Select the image containing the barcode. ZXing processes it locally in the Safari browser. The decoded value appears on screen.
+        <p className="text-sm text-grey leading-relaxed mb-3">
+          <strong className="text-ink">On iPhone (Safari):</strong> Open Safari and go to sammapix.com/tools/barcode-reader. Tap the upload area. iOS will show the standard file picker — tap &quot;Photo Library&quot; to select from your camera roll, or &quot;Files&quot; to browse your file storage. Select the image containing the barcode. ZXing processes it locally in the Safari browser. The decoded value appears on screen.
         </p>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
-          <strong className="text-gray-800">On Android (Chrome):</strong> Open Chrome and go to sammapix.com/tools/barcode-reader. Tap the upload area. Android will show a file picker — choose &quot;Photos&quot; or &quot;Gallery&quot; to select from your camera roll. Select the image. ZXing processes it locally in Chrome. The decoded value appears on screen.
+        <p className="text-sm text-grey leading-relaxed mb-3">
+          <strong className="text-ink">On Android (Chrome):</strong> Open Chrome and go to sammapix.com/tools/barcode-reader. Tap the upload area. Android will show a file picker — choose &quot;Photos&quot; or &quot;Gallery&quot; to select from your camera roll. Select the image. ZXing processes it locally in Chrome. The decoded value appears on screen.
         </p>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           If the image you need is in a chat app (WhatsApp, Telegram, iMessage), save it to your camera roll first, then follow the steps above. Most chat apps offer a &quot;Save to Photos&quot; option when you long-press a received image.
         </p>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           On mobile, the camera button in the barcode reader also lets you switch to live camera scanning mode. If the barcode is on a physical object in front of you and you are on a mobile device, the live camera mode is faster than taking a photo and uploading it.
         </p>
 
         {/* ── Section 6: vs Scanner app ────────────────────────────────────── */}
 
-        <h2 id="vs-scanner-app" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="vs-scanner-app" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Browser reader vs scanner app: honest comparison
         </h2>
 
@@ -525,61 +525,61 @@ export default function ScanBarcodeFromImagePage() {
           <table className="w-full text-sm border-collapse">
             <thead>
               <tr>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Scenario</th>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Scanner app (camera)</th>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Browser reader (image upload)</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Scenario</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Scanner app (camera)</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Browser reader (image upload)</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Physical product in hand</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Best. Point and scan. Instant.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Works (use camera mode), but scanner app is faster for physical barcodes.</td>
+                <td className="p-3 border border-hair text-grey font-medium">Physical product in hand</td>
+                <td className="p-3 border border-hair text-grey">Best. Point and scan. Instant.</td>
+                <td className="p-3 border border-hair text-grey">Works (use camera mode), but scanner app is faster for physical barcodes.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Barcode in a photo on your device</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Cannot. Scanner apps read live camera, not image files.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Best. Upload the image, decoded in seconds.</td>
+                <td className="p-3 border border-hair text-grey font-medium">Barcode in a photo on your device</td>
+                <td className="p-3 border border-hair text-grey">Cannot. Scanner apps read live camera, not image files.</td>
+                <td className="p-3 border border-hair text-grey">Best. Upload the image, decoded in seconds.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Barcode received via WhatsApp/email</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Possible but awkward: display image on one device, scan with another device&apos;s camera.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Best. Save image, upload, decoded instantly without a second device.</td>
+                <td className="p-3 border border-hair text-grey font-medium">Barcode received via WhatsApp/email</td>
+                <td className="p-3 border border-hair text-grey">Possible but awkward: display image on one device, scan with another device&apos;s camera.</td>
+                <td className="p-3 border border-hair text-grey">Best. Save image, upload, decoded instantly without a second device.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Barcode in a PDF</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Cannot scan from a PDF directly. Would need to print the PDF first.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Take a screenshot of the PDF page or convert it to an image, then upload.</td>
+                <td className="p-3 border border-hair text-grey font-medium">Barcode in a PDF</td>
+                <td className="p-3 border border-hair text-grey">Cannot scan from a PDF directly. Would need to print the PDF first.</td>
+                <td className="p-3 border border-hair text-grey">Take a screenshot of the PDF page or convert it to an image, then upload.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Desktop computer without phone nearby</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Not applicable — scanner apps are phone-based.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Best. Open in any desktop browser, upload the image file directly.</td>
+                <td className="p-3 border border-hair text-grey font-medium">Desktop computer without phone nearby</td>
+                <td className="p-3 border border-hair text-grey">Not applicable — scanner apps are phone-based.</td>
+                <td className="p-3 border border-hair text-grey">Best. Open in any desktop browser, upload the image file directly.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Batch of product photos to process</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Not practical. Each requires pointing camera at a screen.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Efficient. Upload each photo sequentially, copy each decoded value.</td>
+                <td className="p-3 border border-hair text-grey font-medium">Batch of product photos to process</td>
+                <td className="p-3 border border-hair text-grey">Not practical. Each requires pointing camera at a screen.</td>
+                <td className="p-3 border border-hair text-grey">Efficient. Upload each photo sequentially, copy each decoded value.</td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The two tools are complementary rather than competing. Use a camera scanner for physical products in hand. Use a browser-based image reader for barcodes that exist as digital images.
         </p>
 
         {/* ── Tool CTA #2 ────────────────────────────────────────────────── */}
 
         <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
-          <p className="text-sm font-medium text-gray-900 mb-2">Scan a barcode from any picture — no scanner app, no upload</p>
-          <p className="text-sm text-gray-600 mb-3">
+          <p className="text-sm font-medium text-ink mb-2">Scan a barcode from any picture — no scanner app, no upload</p>
+          <p className="text-sm text-grey mb-3">
             Works on desktop and mobile browsers. EAN-13, UPC-A, CODE128, CODE39, ITF, QR. ZXing decodes locally in seconds. Free.
           </p>
           <div className="flex flex-wrap gap-3">
             <Link
               href="/tools/barcode-reader"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
             >
               Open Barcode Reader, Free <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
@@ -594,109 +594,109 @@ export default function ScanBarcodeFromImagePage() {
 
         {/* ── Section 7: From WhatsApp/chat ───────────────────────────────── */}
 
-        <h2 id="from-whatsapp" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="from-whatsapp" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Scanning barcodes from WhatsApp, email, and chat apps
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Receiving product photos via messaging apps is one of the most common reasons people search for a way to scan a barcode from an image. The flow is slightly different depending on the platform:
         </p>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800">WhatsApp (mobile).</strong> Long-press the received image and tap &quot;Save to Photos&quot; (iOS) or &quot;Save to Gallery&quot; (Android). Then open sammapix.com/tools/barcode-reader in your browser and select the saved image from your photo library. Note: WhatsApp compresses photos by default. If you are the sender, send the image as a &quot;Document&quot; to preserve full quality, which improves decode reliability.
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink">WhatsApp (mobile).</strong> Long-press the received image and tap &quot;Save to Photos&quot; (iOS) or &quot;Save to Gallery&quot; (Android). Then open sammapix.com/tools/barcode-reader in your browser and select the saved image from your photo library. Note: WhatsApp compresses photos by default. If you are the sender, send the image as a &quot;Document&quot; to preserve full quality, which improves decode reliability.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800">WhatsApp (desktop).</strong> Right-click the received image and select &quot;Download&quot;. Open sammapix.com/tools/barcode-reader in your browser and drag the downloaded image file into the upload area.
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink">WhatsApp (desktop).</strong> Right-click the received image and select &quot;Download&quot;. Open sammapix.com/tools/barcode-reader in your browser and drag the downloaded image file into the upload area.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800">Email (desktop).</strong> Download the image attachment. Open sammapix.com/tools/barcode-reader and upload the downloaded file.
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink">Email (desktop).</strong> Download the image attachment. Open sammapix.com/tools/barcode-reader and upload the downloaded file.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800">Email (mobile).</strong> Tap the attachment to open it. Use the share/save options to save to your Photos or Files. Then upload from the barcode reader.
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink">Email (mobile).</strong> Tap the attachment to open it. Use the share/save options to save to your Photos or Files. Then upload from the barcode reader.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800">Slack, Teams, Telegram.</strong> Right-click (desktop) or long-press (mobile) the image to download or save it. Then upload to the barcode reader. Telegram preserves original image quality when sent as a file — always send as file if the barcode needs reliable decoding.
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink">Slack, Teams, Telegram.</strong> Right-click (desktop) or long-press (mobile) the image to download or save it. Then upload to the barcode reader. Telegram preserves original image quality when sent as a file — always send as file if the barcode needs reliable decoding.
           </li>
         </ul>
 
         {/* ── Section 8: From PDF ─────────────────────────────────────────── */}
 
-        <h2 id="from-pdf" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="from-pdf" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Scanning a barcode from a PDF document
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           PDFs with embedded barcodes — shipping confirmations, event tickets, invoices, boarding passes — are common. The barcode reader accepts image files, not PDF files directly. The bridge is a screenshot or a PDF-to-image conversion.
         </p>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800">Screenshot method (fastest).</strong> Open the PDF in any viewer. Navigate to the page with the barcode. Take a screenshot: Cmd+Shift+4 on macOS (drag to select the barcode area), Win+Shift+S on Windows (drag to select). On iOS, press Side+Volume Up buttons. The screenshot captures the barcode at screen resolution — usually high enough for reliable decoding. Upload the screenshot to the barcode reader.
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink">Screenshot method (fastest).</strong> Open the PDF in any viewer. Navigate to the page with the barcode. Take a screenshot: Cmd+Shift+4 on macOS (drag to select the barcode area), Win+Shift+S on Windows (drag to select). On iOS, press Side+Volume Up buttons. The screenshot captures the barcode at screen resolution — usually high enough for reliable decoding. Upload the screenshot to the barcode reader.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800">PDF to Image method (highest quality).</strong> Use the <Link href="/tools/pdf-to-image" className="text-ink hover:underline">SammaPix PDF to Image</Link> tool to export the relevant page as a high-resolution PNG. Upload that PNG to the barcode reader. The PDF page is rendered at full vector quality — any barcode in the page will decode reliably regardless of how small it appears in the PDF viewer.
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink">PDF to Image method (highest quality).</strong> Use the <Link href="/tools/pdf-to-image" className="text-ink hover:underline">SammaPix PDF to Image</Link> tool to export the relevant page as a high-resolution PNG. Upload that PNG to the barcode reader. The PDF page is rendered at full vector quality — any barcode in the page will decode reliably regardless of how small it appears in the PDF viewer.
           </li>
         </ul>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           For CODE128 barcodes on shipping labels (common in courier delivery confirmations), the screenshot method is usually sufficient — shipping label barcodes are printed at high contrast and large size. For small barcodes on densely designed invoices or event tickets, the PDF to Image conversion produces better results.
         </p>
 
         {/* ── Section 9: Privacy ──────────────────────────────────────────── */}
 
-        <h2 id="privacy" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="privacy" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Privacy: no upload, no server
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           When you scan a barcode from an image in a business or professional context, the image and the decoded value may contain information you would prefer to keep private. Product photos can reveal your supplier relationships. Shipping labels expose your logistics providers and order volumes. Invoice barcodes contain reference numbers linking to confidential contracts.
         </p>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Many barcode readers available online are server-based. Your image is uploaded, decoded on a remote server, and the value is sent back. You have no visibility into how long the image is stored, what logs are kept, or who has access. Tools that claim &quot;we do not store your data&quot; are making an assertion you cannot independently verify.
         </p>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           ZXing running in your browser eliminates this entirely. The image file is read by your browser from local storage. ZXing processes the Canvas pixel data within your browser&apos;s sandboxed JavaScript environment. The decoded value is displayed locally. No network request is made at any point during or after decoding.
         </p>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           You can independently verify this using browser DevTools (F12, Network tab). Watch the requests panel while you upload an image and wait for the decode result. You will see requests for static assets (the page, the ZXing library), but no request that carries your image data or barcode value to any external server.
         </p>
 
         {/* ── Section 10: Related tools ───────────────────────────────────── */}
 
-        <h2 id="related-tools" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="related-tools" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Related tools
         </h2>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800"><Link href="/tools/barcode-reader" className="text-ink hover:underline">Barcode Reader</Link></strong>: decode EAN-13, EAN-8, UPC-A, CODE128, CODE39, ITF, and QR codes from any image. ZXing runs locally. No upload, no account. See{" "}
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink"><Link href="/tools/barcode-reader" className="text-ink hover:underline">Barcode Reader</Link></strong>: decode EAN-13, EAN-8, UPC-A, CODE128, CODE39, ITF, and QR codes from any image. ZXing runs locally. No upload, no account. See{" "}
             <Link href="/blog/barcode-reader-online" className="text-ink hover:underline">barcode reader guide</Link>.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800"><Link href="/tools/barcode-generator" className="text-ink hover:underline">Barcode Generator</Link></strong>: generate a barcode from any value — CODE128, EAN-13, EAN-8, UPC-A, CODE39, ITF-14. Download PNG or SVG. No upload, no account. See{" "}
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink"><Link href="/tools/barcode-generator" className="text-ink hover:underline">Barcode Generator</Link></strong>: generate a barcode from any value — CODE128, EAN-13, EAN-8, UPC-A, CODE39, ITF-14. Download PNG or SVG. No upload, no account. See{" "}
             <Link href="/blog/barcode-generator-online" className="text-ink hover:underline">barcode generator guide</Link>.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800"><Link href="/tools/qr-code-reader" className="text-ink hover:underline">QR Code Reader</Link></strong>: decode any QR code from an image or live camera. jsQR runs locally. No upload. See{" "}
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink"><Link href="/tools/qr-code-reader" className="text-ink hover:underline">QR Code Reader</Link></strong>: decode any QR code from an image or live camera. jsQR runs locally. No upload. See{" "}
             <Link href="/blog/qr-code-reader-online" className="text-ink hover:underline">QR code reader guide</Link>.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800"><Link href="/tools/pdf-to-image" className="text-ink hover:underline">PDF to Image</Link></strong>: convert PDF pages to high-resolution PNG images. Useful when a barcode you need to decode is embedded in a PDF — export the page as an image and upload it to the barcode reader.
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink"><Link href="/tools/pdf-to-image" className="text-ink hover:underline">PDF to Image</Link></strong>: convert PDF pages to high-resolution PNG images. Useful when a barcode you need to decode is embedded in a PDF — export the page as an image and upload it to the barcode reader.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800"><Link href="/tools/heic" className="text-ink hover:underline">HEIC Converter</Link></strong>: convert iPhone HEIC photos to JPEG before uploading to the barcode reader. HEIC is not natively supported in all browsers — converting to JPEG first guarantees compatibility.
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink"><Link href="/tools/heic" className="text-ink hover:underline">HEIC Converter</Link></strong>: convert iPhone HEIC photos to JPEG before uploading to the barcode reader. HEIC is not natively supported in all browsers — converting to JPEG first guarantees compatibility.
           </li>
         </ul>
 
         {/* ── Tool CTA #3 ────────────────────────────────────────────────── */}
 
-        <div data-tts-skip className="bg-gray-50 border border-gray-200 rounded-md p-5 mb-8">
-          <p className="text-sm font-medium text-gray-900 mb-2">Scan and generate barcodes — all in your browser</p>
-          <p className="text-sm text-gray-600 mb-3">
+        <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
+          <p className="text-sm font-medium text-ink mb-2">Scan and generate barcodes — all in your browser</p>
+          <p className="text-sm text-grey mb-3">
             Read barcodes from product photos, generate barcodes for labels, decode QR codes from screenshots — without uploading anything. No server. No signup. No watermark.
           </p>
           <div className="flex flex-wrap gap-3">
@@ -718,13 +718,13 @@ export default function ScanBarcodeFromImagePage() {
         {/* ── FAQ ──────────────────────────────────────────────────────────── */}
 
         <section id="faq">
-          <h2 className="font-display text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+          <h2 className="font-display text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
             FAQ
           </h2>
           {faqSchema.mainEntity.map((item, i) => (
             <div key={i} className="mb-6">
-              <h3 className="font-display text-base font-medium text-gray-900 mb-2">{item.name}</h3>
-              <p className="text-sm text-gray-600 leading-relaxed">{item.acceptedAnswer.text}</p>
+              <h3 className="font-display text-base font-medium text-ink mb-2">{item.name}</h3>
+              <p className="text-sm text-grey leading-relaxed">{item.acceptedAnswer.text}</p>
             </div>
           ))}
         </section>

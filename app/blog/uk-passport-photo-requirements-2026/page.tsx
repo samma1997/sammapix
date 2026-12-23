@@ -245,23 +245,23 @@ export default function UKPassportPhotoRequirements2026Page() {
         }
         ctaBlock={
           <div className="bg-paper border border-hair rounded-md p-6">
-            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
+            <h3 className="font-display text-base font-semibold text-ink mb-2">
               Prepare your UK passport photo free, right now
             </h3>
-            <p className="text-sm text-gray-600 mb-4">
+            <p className="text-sm text-grey mb-4">
               Use SammaPix Passport Photo to crop to the exact 45x35mm UK spec in seconds. Your photo never leaves your device. No account, no upload, no cost.
             </p>
             <div className="flex flex-wrap gap-3">
               <Link
                 href="/tools/passport-photo"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
               >
                 Open Passport Photo Tool
                 <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
               </Link>
               <Link
                 href="/tools/compress"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-white text-gray-700 text-sm font-medium rounded-md border border-gray-200 hover:bg-gray-50 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-white text-grey text-sm font-medium rounded-md border border-hair hover:bg-paper transition-colors"
               >
                 Compress Photo
               </Link>
@@ -270,13 +270,13 @@ export default function UKPassportPhotoRequirements2026Page() {
         }
       >
         {/* Quick answer box */}
-        <div className="mb-8 p-4 bg-gray-50 border-l-4 border-ink rounded-r-md">
+        <div className="mb-8 p-4 bg-paper border-l-4 border-ink rounded-r-md">
           <p className="text-xs font-semibold text-ink mb-1.5 uppercase tracking-wide">
             Quick Answer
           </p>
-          <p className="text-sm text-gray-700 leading-relaxed">
+          <p className="text-sm text-grey leading-relaxed">
             A UK passport photo must be <strong>45mm tall by 35mm wide</strong> when printed. For digital submissions, the image must be at least <strong>600 pixels wide by 750 pixels tall</strong>. The background must be <strong>plain light grey or cream</strong> (pure white is out of spec). The face (crown to chin) must measure <strong>29 to 34mm</strong> on the printed photo. Glasses are not allowed. Prepare yours for free at{" "}
-            <Link href="/tools/passport-photo" className="text-gray-900 underline underline-offset-2">
+            <Link href="/tools/passport-photo" className="text-ink underline underline-offset-2">
               sammapix.com/tools/passport-photo
             </Link>{" "}
             with no upload required.
@@ -328,7 +328,7 @@ export default function UKPassportPhotoRequirements2026Page() {
               </tr>
               <tr className="border-b border-hair bg-paper">
                 <td className="px-4 py-2.5 text-xs font-medium text-ink">Glasses</td>
-                <td className="px-4 py-2.5 text-xs font-medium text-red-600">Not allowed</td>
+                <td className="px-4 py-2.5 text-xs font-medium text-[#B42318]">Not allowed</td>
                 <td className="px-4 py-2.5 text-xs">Banned since 2018. Prescription glasses must be removed.</td>
               </tr>
               <tr className="border-b border-hair">
@@ -397,11 +397,11 @@ export default function UKPassportPhotoRequirements2026Page() {
         </p>
         <p className="text-sm text-grey leading-relaxed mb-4">
           Use the{" "}
-          <Link href="/tools/passport-photo" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
+          <Link href="/tools/passport-photo" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">
             SammaPix Passport Photo tool
           </Link>{" "}
           to crop your image to the correct 4:5 ratio with the UK preset. If you need to hit a specific pixel dimension such as exactly 600x750, follow up with{" "}
-          <Link href="/tools/resizepack" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
+          <Link href="/tools/resizepack" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">
             Resizepack
           </Link>.
         </p>
@@ -422,11 +422,11 @@ export default function UKPassportPhotoRequirements2026Page() {
 
         <ul className="space-y-3 mb-6 pl-4">
           <li className="flex items-start gap-2 text-sm text-grey leading-relaxed">
-            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-green-400 shrink-0" />
+            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-lime shrink-0" />
             <span><strong className="text-ink">Acceptable:</strong> plain light grey, plain cream, plain off-white with a slight warm tone.</span>
           </li>
           <li className="flex items-start gap-2 text-sm text-grey leading-relaxed">
-            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-red-400 shrink-0" />
+            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-[#B42318] shrink-0" />
             <span><strong className="text-ink">Not acceptable:</strong> pure white (#FFFFFF or very close to it), any colour other than neutral, patterns, visible shadows, gradients, or textures.</span>
           </li>
           <li className="flex items-start gap-2 text-sm text-grey leading-relaxed">
@@ -589,7 +589,7 @@ export default function UKPassportPhotoRequirements2026Page() {
             },
           ].map(({ label, detail }) => (
             <div key={label} className="flex items-start gap-3 text-sm text-grey leading-relaxed">
-              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-red-400 shrink-0" />
+              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-[#B42318] shrink-0" />
               <span>
                 <strong className="text-ink">{label}:</strong>{" "}
                 {detail}
@@ -625,7 +625,7 @@ export default function UKPassportPhotoRequirements2026Page() {
         </div>
 
         {/* Disclaimer box */}
-        <div className="mt-8 p-4 bg-gray-50 border border-hair rounded-md">
+        <div className="mt-8 p-4 bg-paper border border-hair rounded-md">
           <p className="text-xs font-semibold text-grey mb-1.5 uppercase tracking-wide">
             Official source
           </p>
@@ -644,7 +644,7 @@ export default function UKPassportPhotoRequirements2026Page() {
         </div>
 
         {/* FAQ Section */}
-        <div className="mt-10 pt-8 border-t border-gray-100">
+        <div className="mt-10 pt-8 border-t border-hair">
           <h2 id="faq" className="text-lg font-semibold text-ink mb-6">
             FAQ
           </h2>

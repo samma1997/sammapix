@@ -201,23 +201,23 @@ export default function EuAiActLabelAiContentPage() {
         }
         ctaBlock={
           <div className="bg-paper border border-hair rounded-md p-6">
-            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
+            <h3 className="font-display text-base font-semibold text-ink mb-2">
               Add a &ldquo;Made with AI&rdquo; label free, in your browser
             </h3>
-            <p className="text-sm text-gray-600 mb-4">
+            <p className="text-sm text-grey mb-4">
               Use the SammaPix AI Label tool to add a visible, compliant AI disclosure label to any image. Choose the text, position, and style. The image never leaves your device.
             </p>
             <div className="flex flex-wrap gap-3">
               <Link
                 href="/tools/ai-label"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
               >
                 Open AI Label Tool
                 <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
               </Link>
               <Link
                 href="/tools/stampit"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-white text-gray-700 text-sm font-medium rounded-md border border-gray-200 hover:bg-gray-50 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-white text-grey text-sm font-medium rounded-md border border-hair hover:bg-paper transition-colors"
               >
                 Try Stampit Watermark
               </Link>
@@ -233,13 +233,13 @@ export default function EuAiActLabelAiContentPage() {
         </div>
 
         {/* Quick Answer box */}
-        <div className="mb-8 p-4 bg-gray-50 border-l-4 border-ink rounded-r-md">
+        <div className="mb-8 p-4 bg-paper border-l-4 border-ink rounded-r-md">
           <p className="text-xs font-semibold text-ink mb-1.5 uppercase tracking-wide">
             Quick Answer
           </p>
-          <p className="text-sm text-gray-700 leading-relaxed">
+          <p className="text-sm text-grey leading-relaxed">
             Yes. From 2 August 2026, EU AI Act Article 50 requires that AI-generated or AI-manipulated images, audio, and video carry a visible, human-perceptible disclosure when published. The invisible machine-readable watermark that the AI tool embeds is not enough on its own. Deployers who publish content must add a label that a person can clearly see. Use the free{" "}
-            <Link href="/tools/ai-label" className="text-gray-900 underline underline-offset-2">
+            <Link href="/tools/ai-label" className="text-ink underline underline-offset-2">
               SammaPix AI Label tool
             </Link>{" "}
             to add a compliant label to your images in under a minute, without uploading anything.
@@ -270,7 +270,7 @@ export default function EuAiActLabelAiContentPage() {
             href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1689"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
+            className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
           >
             EU Lex database (Regulation 2024/1689)
           </a>{" "}
@@ -279,7 +279,7 @@ export default function EuAiActLabelAiContentPage() {
             href="https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
+            className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
           >
             digital strategy pages
           </a>.
@@ -427,7 +427,7 @@ export default function EuAiActLabelAiContentPage() {
           <p className="text-xs font-semibold text-grey uppercase tracking-wide mb-2">Practical note</p>
           <p className="text-sm text-grey leading-relaxed">
             The safest approach, even for content that might qualify for the artistic exception, is to add a discreet label anyway. A small &ldquo;AI-generated&rdquo; text overlay in a corner takes seconds to add and eliminates any ambiguity about compliance. Use the free{" "}
-            <Link href="/tools/ai-label" className="text-gray-900 underline underline-offset-2">
+            <Link href="/tools/ai-label" className="text-ink underline underline-offset-2">
               SammaPix AI Label tool
             </Link>{" "}
             to add it without disrupting your workflow.
@@ -459,9 +459,9 @@ export default function EuAiActLabelAiContentPage() {
                 <td className="px-4 py-2.5 text-xs font-medium text-ink">2 August 2025</td>
                 <td className="px-4 py-2.5 text-xs">GPAI model obligations and governance chapter apply.</td>
               </tr>
-              <tr className="border-b border-hair bg-green-50">
-                <td className="px-4 py-2.5 text-xs font-medium text-green-700">2 August 2026</td>
-                <td className="px-4 py-2.5 text-xs font-medium text-green-700">Article 50 transparency obligations apply. Visible AI content labeling required for new content published to EU audiences.</td>
+              <tr className="border-b border-hair bg-lime/40">
+                <td className="px-4 py-2.5 text-xs font-medium text-ink">2 August 2026</td>
+                <td className="px-4 py-2.5 text-xs font-medium text-ink">Article 50 transparency obligations apply. Visible AI content labeling required for new content published to EU audiences.</td>
               </tr>
               <tr className="bg-paper">
                 <td className="px-4 py-2.5 text-xs font-medium text-ink">2 December 2026</td>
@@ -499,19 +499,19 @@ export default function EuAiActLabelAiContentPage() {
 
         <ul className="space-y-3 mb-6 pl-4">
           <li className="flex items-start gap-2 text-sm text-grey leading-relaxed">
-            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-300 shrink-0" />
+            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-hair shrink-0" />
             <span>A text overlay directly on the image reading &ldquo;Made with AI,&rdquo; &ldquo;AI-generated,&rdquo; or &ldquo;AI-assisted.&rdquo;</span>
           </li>
           <li className="flex items-start gap-2 text-sm text-grey leading-relaxed">
-            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-300 shrink-0" />
+            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-hair shrink-0" />
             <span>A small badge or watermark in a corner of the image, clearly readable at normal viewing size.</span>
           </li>
           <li className="flex items-start gap-2 text-sm text-grey leading-relaxed">
-            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-300 shrink-0" />
+            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-hair shrink-0" />
             <span>A caption immediately below the image stating that the image is AI-generated.</span>
           </li>
           <li className="flex items-start gap-2 text-sm text-grey leading-relaxed">
-            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-300 shrink-0" />
+            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-hair shrink-0" />
             <span>For video and audio: a spoken disclosure at the start or a persistent on-screen label throughout.</span>
           </li>
         </ul>
@@ -523,7 +523,7 @@ export default function EuAiActLabelAiContentPage() {
         <h3 className="font-display text-base font-semibold text-ink mt-8 mb-3">Step-by-step: adding a compliant label with SammaPix</h3>
         <p className="text-sm text-grey leading-relaxed mb-4">
           The{" "}
-          <Link href="/tools/ai-label" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
+          <Link href="/tools/ai-label" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">
             SammaPix AI Label tool
           </Link>{" "}
           is free, runs entirely in your browser, and requires no account or file upload. Here is how to use it:
@@ -550,7 +550,7 @@ export default function EuAiActLabelAiContentPage() {
 
         <p className="text-sm text-grey leading-relaxed mb-4">
           For teams publishing at volume, you can also use{" "}
-          <Link href="/tools/stampit" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
+          <Link href="/tools/stampit" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">
             SammaPix Stampit
           </Link>{" "}
           for batch watermarking across large image sets. The workflow is the same and the output is compliant with a visible disclosure on every image.
@@ -602,7 +602,7 @@ export default function EuAiActLabelAiContentPage() {
         </div>
 
         {/* FAQ Section */}
-        <div className="mt-10 pt-8 border-t border-gray-100">
+        <div className="mt-10 pt-8 border-t border-hair">
           <h2 id="faq" className="text-lg font-semibold text-ink mb-6">
             FAQ
           </h2>

@@ -118,70 +118,70 @@ export default function MuteVideoArticle() {
         }
         ctaBlock={
           <div className="bg-paper border border-hair rounded-md p-6">
-            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">Mute your video now</h3>
-            <p className="text-sm text-gray-600 mb-4">SammaPix Mute Video runs entirely in your browser. Drop an MP4, MOV or WebM, remove the audio, and download. Instant, no quality loss, no upload, no watermark.</p>
+            <h3 className="font-display text-base font-semibold text-ink mb-2">Mute your video now</h3>
+            <p className="text-sm text-grey mb-4">SammaPix Mute Video runs entirely in your browser. Drop an MP4, MOV or WebM, remove the audio, and download. Instant, no quality loss, no upload, no watermark.</p>
             <div className="flex flex-wrap gap-3 items-center">
-              <Link href="/tools/mute-video" className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors">Open Mute Video, Free <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} /></Link>
+              <Link href="/tools/mute-video" className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors">Open Mute Video, Free <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} /></Link>
               <Link href="/tools/extract-audio" className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-ink">Extract the audio instead <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} /></Link>
             </div>
           </div>
         }
       >
-        <h2 id="sound-has-to-go" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">When the sound has to go</h2>
-        <p className="text-[15px] leading-7 text-gray-700 mb-4">
+        <h2 id="sound-has-to-go" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">When the sound has to go</h2>
+        <p className="text-[15px] leading-7 text-grey mb-4">
           The video looks great, but the audio is a problem. Maybe there is a conversation in the background you do not want to share. Maybe the music playing in the room is copyrighted and would get the post taken down. Maybe you just want a clean, silent clip to add your own soundtrack to later. Whatever the reason, you want to keep the picture exactly as it is and remove only the sound.
         </p>
-        <p className="text-[15px] leading-7 text-gray-700 mb-4">
+        <p className="text-[15px] leading-7 text-grey mb-4">
           That is muting, and it is one of the simplest, fastest edits there is, especially when it runs in your browser with nothing uploaded.
         </p>
 
-        <h2 id="instant-lossless" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">Why muting is instant and lossless</h2>
-        <p className="text-[15px] leading-7 text-gray-700 mb-4">
+        <h2 id="instant-lossless" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">Why muting is instant and lossless</h2>
+        <p className="text-[15px] leading-7 text-grey mb-4">
           A video file holds two streams: the picture and the sound. Muting simply drops the audio stream and rewraps the existing video stream into a new file. Crucially, the video is not decoded and re-encoded, it is copied exactly as it was. That means there is zero quality loss, the picture is identical down to the pixel, and the whole thing finishes almost instantly, even for a long clip. Compare that to tools that re-process the entire video just to remove the sound.
         </p>
 
-        <h2 id="how-to" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">How to mute a video in your browser</h2>
-        <ol className="list-decimal pl-5 space-y-3 text-[15px] leading-7 text-gray-700 mb-4">
-          <li><strong className="text-gray-900">Drop your video.</strong> Open <Link href="/tools/mute-video" className="text-ink hover:underline">the Mute Video tool</Link> and drag an MP4, MOV, WebM or MKV onto the page. It is read locally, never uploaded.</li>
-          <li><strong className="text-gray-900">Remove the audio.</strong> Click the button. The video is kept exactly as is and the sound track is dropped.</li>
-          <li><strong className="text-gray-900">Download.</strong> The muted MP4 is ready almost instantly because the video is not re-encoded.</li>
+        <h2 id="how-to" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">How to mute a video in your browser</h2>
+        <ol className="list-decimal pl-5 space-y-3 text-[15px] leading-7 text-grey mb-4">
+          <li><strong className="text-ink">Drop your video.</strong> Open <Link href="/tools/mute-video" className="text-ink hover:underline">the Mute Video tool</Link> and drag an MP4, MOV, WebM or MKV onto the page. It is read locally, never uploaded.</li>
+          <li><strong className="text-ink">Remove the audio.</strong> Click the button. The video is kept exactly as is and the sound track is dropped.</li>
+          <li><strong className="text-ink">Download.</strong> The muted MP4 is ready almost instantly because the video is not re-encoded.</li>
         </ol>
 
         {/* CTA 1 */}
         <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
-          <p className="text-sm text-gray-700 mb-3">Just need the sound gone? Drop the clip and download the silent version.</p>
+          <p className="text-sm text-grey mb-3">Just need the sound gone? Drop the clip and download the silent version.</p>
           <Link href="/tools/mute-video" className="inline-flex items-center gap-2 text-sm font-medium text-ink hover:text-ink">Open the Mute Video tool <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} /></Link>
         </div>
 
-        <h2 id="reasons" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">Common reasons to remove audio</h2>
-        <ul className="list-disc pl-5 space-y-2 text-[15px] leading-7 text-gray-700 mb-4">
-          <li><strong className="text-gray-900">Privacy:</strong> remove a background conversation or a voice you do not want shared.</li>
-          <li><strong className="text-gray-900">Copyright:</strong> strip music that could get a post muted or taken down.</li>
-          <li><strong className="text-gray-900">Clean slate:</strong> get a silent clip so you can add your own voiceover or soundtrack.</li>
-          <li><strong className="text-gray-900">Noise:</strong> drop wind, traffic or room noise that distracts from the visuals.</li>
+        <h2 id="reasons" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">Common reasons to remove audio</h2>
+        <ul className="list-disc pl-5 space-y-2 text-[15px] leading-7 text-grey mb-4">
+          <li><strong className="text-ink">Privacy:</strong> remove a background conversation or a voice you do not want shared.</li>
+          <li><strong className="text-ink">Copyright:</strong> strip music that could get a post muted or taken down.</li>
+          <li><strong className="text-ink">Clean slate:</strong> get a silent clip so you can add your own voiceover or soundtrack.</li>
+          <li><strong className="text-ink">Noise:</strong> drop wind, traffic or room noise that distracts from the visuals.</li>
         </ul>
-        <p className="text-[15px] leading-7 text-gray-700 mb-4">
+        <p className="text-[15px] leading-7 text-grey mb-4">
           If you want to keep the sound separately before muting, you can also <Link href="/tools/extract-audio" className="text-ink hover:underline">extract the audio</Link> as an MP3 first.
         </p>
 
-        <h2 id="privacy" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">Why no upload matters</h2>
-        <p className="text-[15px] leading-7 text-gray-700 mb-4">
+        <h2 id="privacy" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">Why no upload matters</h2>
+        <p className="text-[15px] leading-7 text-grey mb-4">
           Often the very reason you are muting a video is privacy, a voice or conversation you do not want out there. Uploading that clip to a server to remove the audio rather defeats the purpose. SammaPix does the whole thing in your browser, so the file never leaves your device. It is the same principle behind every SammaPix tool, explained more in the{" "}
           <Link href="/blog/browser-based-image-tools-privacy-guide" className="text-ink hover:underline">guide to browser-based privacy tools</Link>.
         </p>
 
         {/* CTA 2 */}
-        <div data-tts-skip className="bg-gray-50 border border-gray-200 rounded-md p-5 mb-8">
-          <h3 className="font-display text-base font-semibold text-gray-900 mb-2">Remove the audio from a video, no upload</h3>
-          <p className="text-sm text-gray-600 mb-3">Instant, no quality loss, no watermark, all in your browser.</p>
-          <Link href="/tools/mute-video" className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors">Open Mute Video <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} /></Link>
+        <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
+          <h3 className="font-display text-base font-semibold text-ink mb-2">Remove the audio from a video, no upload</h3>
+          <p className="text-sm text-grey mb-3">Instant, no quality loss, no watermark, all in your browser.</p>
+          <Link href="/tools/mute-video" className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors">Open Mute Video <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} /></Link>
         </div>
 
-        <h2 id="faq" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">FAQ</h2>
+        <h2 id="faq" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">FAQ</h2>
         {faqSchema.mainEntity.map((item) => (
           <div key={item.name} className="mb-5">
-            <h3 className="font-display text-base font-medium text-gray-900 mb-2">{item.name}</h3>
-            <p className="text-[15px] leading-7 text-gray-700">{item.acceptedAnswer.text}</p>
+            <h3 className="font-display text-base font-medium text-ink mb-2">{item.name}</h3>
+            <p className="text-[15px] leading-7 text-grey">{item.acceptedAnswer.text}</p>
           </div>
         ))}
       </BlogArticleLayout>

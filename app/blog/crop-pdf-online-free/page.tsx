@@ -279,17 +279,17 @@ export default function CropPdfOnlineFreePage() {
         }
         ctaBlock={
           <div className="bg-paper border border-hair rounded-md p-6">
-            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
+            <h3 className="font-display text-base font-semibold text-ink mb-2">
               Crop your PDF right now, no upload needed
             </h3>
-            <p className="text-sm text-gray-600 mb-4">
+            <p className="text-sm text-grey mb-4">
               SammaPix PDF Crop runs entirely in your browser via pdf.js and pdf-lib. Set per-side margins — top,
               right, bottom, left — preview the result live, and download. Text stays selectable. Free, no signup.
             </p>
             <div className="flex flex-wrap gap-3 items-center">
               <Link
                 href="/tools/crop-pdf"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
               >
                 Open PDF Crop, Free
                 <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -313,98 +313,98 @@ export default function CropPdfOnlineFreePage() {
 
         {/* ── Section 1: The upload problem ──────────────────────────────── */}
 
-        <h2 id="the-upload-problem" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="the-upload-problem" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           The problem: most PDF crop tools upload your file
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           You have a scanned contract or a PDF exported from Word and it is surrounded by thick white margins. You search for &quot;crop PDF online&quot; and land on iLovePDF, Smallpdf, or Adobe Acrobat Online. You drag the file in. A progress bar fills. The file uploads to their server, gets processed remotely, and you download the result.
         </p>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The cropping worked. But your document spent time on a server you have no visibility into. Their privacy policy says files are deleted within an hour — you cannot verify that claim, and you cannot know whether the file transited other systems during processing.
         </p>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           For bank statements, medical reports, signed contracts, and anything containing personal or financial data, this is a real concern. I built{" "}
           <Link href="/tools/crop-pdf" className="text-ink hover:underline">SammaPix PDF Crop</Link>{" "}
           to solve this by keeping the entire crop process inside your browser. No server is involved at any point.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           What &ldquo;no upload&rdquo; actually means
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           When you drop a PDF into SammaPix PDF Crop, your browser reads the file using the{" "}
-          <a href="https://developer.mozilla.org/en-US/docs/Web/API/FileReader" target="_blank" rel="noopener noreferrer" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">FileReader API</a>{" "}
+          <a href="https://developer.mozilla.org/en-US/docs/Web/API/FileReader" target="_blank" rel="noopener noreferrer" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">FileReader API</a>{" "}
           — a standard browser API for reading local files without network access. The file stays in browser memory throughout. Processing uses{" "}
-          <a href="https://mozilla.github.io/pdf.js/" target="_blank" rel="noopener noreferrer" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">pdf.js</a>{" "}
+          <a href="https://mozilla.github.io/pdf.js/" target="_blank" rel="noopener noreferrer" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">pdf.js</a>{" "}
           (Mozilla&apos;s open-source PDF renderer, used to generate the live preview) and{" "}
-          <a href="https://pdf-lib.js.org/" target="_blank" rel="noopener noreferrer" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">pdf-lib</a>{" "}
+          <a href="https://pdf-lib.js.org/" target="_blank" rel="noopener noreferrer" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">pdf-lib</a>{" "}
           (an open-source JavaScript library for reading and writing PDF files). The output is served as a{" "}
-          <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">blob:</code>{" "}
+          <code className="text-xs bg-paper px-1 py-0.5 rounded font-mono">blob:</code>{" "}
           URL and downloaded directly from memory. Zero network requests carry your file.
         </p>
 
         {/* ── Section 2: How browser crop works ────────────────────────── */}
 
-        <h2 id="how-browser-crop-works" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="how-browser-crop-works" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           How browser-based PDF cropping actually works
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Understanding the mechanism explains why this approach preserves quality while being fast and private. Here is what happens under the hood when you crop a PDF in the browser:
         </p>
 
         <ol className="mb-4 space-y-3">
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">pdf.js renders a live preview of the page.</strong> When you drop the PDF, pdf.js reads and renders the first page into a canvas element. This preview updates as you adjust the margin values, so you can see exactly how much content remains visible before committing to a crop.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">pdf.js renders a live preview of the page.</strong> When you drop the PDF, pdf.js reads and renders the first page into a canvas element. This preview updates as you adjust the margin values, so you can see exactly how much content remains visible before committing to a crop.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">You enter per-side margin values.</strong> The top, right, bottom, and left margin inputs are independent. You can crop 20 points from the left without touching any other side. The preview updates instantly.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">You enter per-side margin values.</strong> The top, right, bottom, and left margin inputs are independent. You can crop 20 points from the left without touching any other side. The preview updates instantly.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">pdf-lib sets the CropBox on each page.</strong> This is the critical step. pdf-lib reads the existing page dimensions (the MediaBox, which defines the full physical page size), subtracts your margin values from each side, and writes the resulting rectangle as the{" "}
-            <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">CropBox</code>{" "}
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">pdf-lib sets the CropBox on each page.</strong> This is the critical step. pdf-lib reads the existing page dimensions (the MediaBox, which defines the full physical page size), subtracts your margin values from each side, and writes the resulting rectangle as the{" "}
+            <code className="text-xs bg-paper px-1 py-0.5 rounded font-mono">CropBox</code>{" "}
             in the page dictionary. This is a standard PDF property defined in ISO 32000. No content is re-rendered, re-encoded, or touched.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">The modified PDF is offered for download.</strong> The updated PDF bytes are stored as a Blob in browser memory and downloaded directly. Nothing leaves your device.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">The modified PDF is offered for download.</strong> The updated PDF bytes are stored as a Blob in browser memory and downloaded directly. Nothing leaves your device.
           </li>
         </ol>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The key insight is that the PDF format has a built-in, standardized way to specify the visible display area of each page. pdf-lib simply writes that rectangle into the file. No pixels are touched, no content is re-encoded — which is why text stays selectable and quality stays identical.
         </p>
 
         {/* ── Section 3: CropBox explained ──────────────────────────────── */}
 
-        <h2 id="cropbox-explained" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="cropbox-explained" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           What setCropBox does — and what it does not do
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The PDF specification defines five page boundary boxes. The two you need to understand for cropping are:
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           MediaBox — the full physical page
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The MediaBox defines the full extent of the page, including any content outside the visible display area. Think of it as the physical sheet of paper — it encompasses everything. When a PDF viewer opens a file, the MediaBox sets the maximum dimensions of the page.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           CropBox — the visible display area
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The CropBox defines the region of the page that PDF viewers display and print. When you set a CropBox smaller than the MediaBox, the viewer shows only the CropBox area. Content between the CropBox boundary and the MediaBox boundary is still present in the file — it is simply hidden from the viewer.
         </p>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           This has a practical implication: cropping via setCropBox is lossless. The original content is preserved. If you open the cropped PDF in a viewer that exposes the MediaBox (some professional tools do), you could still see the hidden content. For most use cases — trimming scanner borders, removing excess whitespace for e-reader display, fitting content to a tighter layout — this is exactly the right tool. For full content deletion, you would need a dedicated redaction tool like{" "}
           <Link href="/tools/redact-pdf" className="text-ink hover:underline">PDF Redact</Link>.
         </p>
@@ -413,21 +413,21 @@ export default function CropPdfOnlineFreePage() {
           <table className="w-full text-sm border-collapse">
             <thead>
               <tr>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Property</th>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">What it defines</th>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Effect of cropping</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Property</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">What it defines</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Effect of cropping</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-mono text-xs">MediaBox</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Full physical page size (unchanged by cropping)</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Not modified — original dimensions preserved</td>
+                <td className="p-3 border border-hair text-grey font-mono text-xs">MediaBox</td>
+                <td className="p-3 border border-hair text-grey">Full physical page size (unchanged by cropping)</td>
+                <td className="p-3 border border-hair text-grey">Not modified — original dimensions preserved</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-mono text-xs">CropBox</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Visible display area shown to the viewer</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Set to MediaBox minus your margin values</td>
+                <td className="p-3 border border-hair text-grey font-mono text-xs">CropBox</td>
+                <td className="p-3 border border-hair text-grey">Visible display area shown to the viewer</td>
+                <td className="p-3 border border-hair text-grey">Set to MediaBox minus your margin values</td>
               </tr>
             </tbody>
           </table>
@@ -435,88 +435,88 @@ export default function CropPdfOnlineFreePage() {
 
         {/* ── Section 4: Per-side margins ───────────────────────────────── */}
 
-        <h2 id="per-side-margins" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="per-side-margins" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Per-side margin control: top, right, bottom, left
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The most powerful aspect of the SammaPix PDF Crop tool is independent control over each side of the margin. Most online cropping tools offer only a single &ldquo;margin&rdquo; value that applies equally to all four sides. That is rarely what you need in practice.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Typical real-world scenarios
         </h3>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
-            <strong className="text-gray-800">Flatbed scanner border on three sides:</strong> the scanner glass produces a thin black border along the top, left, and bottom but not the right. You need different values for each affected side.
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
+            <strong className="text-ink">Flatbed scanner border on three sides:</strong> the scanner glass produces a thin black border along the top, left, and bottom but not the right. You need different values for each affected side.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
-            <strong className="text-gray-800">Bound document scan:</strong> a book or folder scanned with a wide binding margin on the left. You want to trim only the left side to balance the layout without touching the right margin.
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
+            <strong className="text-ink">Bound document scan:</strong> a book or folder scanned with a wide binding margin on the left. You want to trim only the left side to balance the layout without touching the right margin.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
-            <strong className="text-gray-800">Header and footer removal:</strong> a PDF with a large header on top and a footer at the bottom that you want hidden. Crop only top and bottom, leaving the left and right untouched.
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
+            <strong className="text-ink">Header and footer removal:</strong> a PDF with a large header on top and a footer at the bottom that you want hidden. Crop only top and bottom, leaving the left and right untouched.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
-            <strong className="text-gray-800">E-reader or tablet optimization:</strong> a two-column academic paper with wide outer margins. Crop the outer margins on both sides to maximize the text area on the screen. We cover this in depth in the companion article{" "}
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
+            <strong className="text-ink">E-reader or tablet optimization:</strong> a two-column academic paper with wide outer margins. Crop the outer margins on both sides to maximize the text area on the screen. We cover this in depth in the companion article{" "}
             <Link href="/blog/crop-pdf-margins-no-upload" className="text-ink hover:underline">How to Remove White Margins from a PDF (No Upload)</Link>.
           </li>
         </ul>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The tool translates each margin input into the corresponding change to the CropBox coordinates. For a standard A4 page (595 x 842 points), cropping 40 points from the left and 20 from the top produces a CropBox of{" "}
-          <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">[40, 0, 595, 822]</code>{" "}
+          <code className="text-xs bg-paper px-1 py-0.5 rounded font-mono">[40, 0, 595, 822]</code>{" "}
           — precise arithmetic applied directly to the page dictionary.
         </p>
 
         {/* ── Section 5: Text quality preserved ─────────────────────────── */}
 
-        <h2 id="text-quality-preserved" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="text-quality-preserved" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Text stays selectable — no rasterization
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Some PDF crop tools work by rendering every page to a pixel image (rasterization), cropping the image, and assembling a new PDF from the cropped images. This approach produces a visually cropped PDF but destroys all structure:
         </p>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
-            <strong className="text-gray-800">Text becomes an image.</strong> You cannot select, copy, or search the text in the output PDF.
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
+            <strong className="text-ink">Text becomes an image.</strong> You cannot select, copy, or search the text in the output PDF.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
-            <strong className="text-gray-800">Quality degrades.</strong> Re-encoding pages as JPEG introduces compression artifacts, especially on sharp text edges and fine line graphics.
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
+            <strong className="text-ink">Quality degrades.</strong> Re-encoding pages as JPEG introduces compression artifacts, especially on sharp text edges and fine line graphics.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
-            <strong className="text-gray-800">File size changes unpredictably.</strong> Rasterization can inflate a 1 MB text PDF to 5 MB or more, depending on the page resolution and JPEG quality settings used by the tool.
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
+            <strong className="text-ink">File size changes unpredictably.</strong> Rasterization can inflate a 1 MB text PDF to 5 MB or more, depending on the page resolution and JPEG quality settings used by the tool.
           </li>
         </ul>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           SammaPix PDF Crop does none of these things. pdf-lib modifies only the{" "}
-          <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">CropBox</code>{" "}
+          <code className="text-xs bg-paper px-1 py-0.5 rounded font-mono">CropBox</code>{" "}
           entry in the page dictionary. The page content stream is completely untouched. After cropping:
         </p>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">Text is still selectable and copyable</li>
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">The document is still searchable (Cmd+F / Ctrl+F)</li>
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">Images remain at their original resolution and quality</li>
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">Vector graphics stay crisp at any zoom level</li>
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">Hyperlinks remain active</li>
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">File size is essentially unchanged</li>
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">Text is still selectable and copyable</li>
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">The document is still searchable (Cmd+F / Ctrl+F)</li>
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">Images remain at their original resolution and quality</li>
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">Vector graphics stay crisp at any zoom level</li>
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">Hyperlinks remain active</li>
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">File size is essentially unchanged</li>
         </ul>
 
         {/* ── Tool CTA #1 ────────────────────────────────────────────────── */}
 
         <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
-          <p className="text-sm font-medium text-gray-900 mb-2">Crop your PDF margins in your browser, no upload</p>
-          <p className="text-sm text-gray-600 mb-3">
+          <p className="text-sm font-medium text-ink mb-2">Crop your PDF margins in your browser, no upload</p>
+          <p className="text-sm text-grey mb-3">
             No upload, no rasterization, no quality loss. Text stays selectable. Per-side margin control.
             Live preview via pdf.js. Free, no signup.
           </p>
           <Link
             href="/tools/crop-pdf"
-            className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
           >
             Open PDF Crop, Free <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
           </Link>
@@ -524,95 +524,95 @@ export default function CropPdfOnlineFreePage() {
 
         {/* ── Section 6: Step by step ───────────────────────────────────── */}
 
-        <h2 id="step-by-step" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="step-by-step" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           How to crop a PDF without uploading it, step by step
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The full process takes under a minute for most documents:
         </p>
 
         <ol className="mb-4 space-y-3">
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Go to sammapix.com/tools/crop-pdf</strong> in Chrome, Safari, Firefox, or Edge. No account required.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Go to sammapix.com/tools/crop-pdf</strong> in Chrome, Safari, Firefox, or Edge. No account required.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Drop your PDF onto the dropzone</strong> or click to browse for it. pdf.js renders a live preview of the first page. You will see the current page with its existing margins, so you have a reference point before making any adjustments.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Drop your PDF onto the dropzone</strong> or click to browse for it. pdf.js renders a live preview of the first page. You will see the current page with its existing margins, so you have a reference point before making any adjustments.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Enter your crop values for each side.</strong> Type the amount to remove from the top, right, bottom, and left. The values are in points by default (1 point = 1/72 inch; an A4 page is 595 x 842 pt). The preview updates as you type.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Enter your crop values for each side.</strong> Type the amount to remove from the top, right, bottom, and left. The values are in points by default (1 point = 1/72 inch; an A4 page is 595 x 842 pt). The preview updates as you type.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Review the preview.</strong> Confirm the visible area looks correct and that no important content is being cut off. Adjust the margin values if needed.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Review the preview.</strong> Confirm the visible area looks correct and that no important content is being cut off. Adjust the margin values if needed.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Click Crop PDF.</strong> pdf-lib sets the CropBox on every page using the margin values you entered. This is applied uniformly across all pages in the document.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Click Crop PDF.</strong> pdf-lib sets the CropBox on every page using the margin values you entered. This is applied uniformly across all pages in the document.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Download the result.</strong> The cropped PDF is served from browser memory as a Blob. No network request occurs.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Download the result.</strong> The cropped PDF is served from browser memory as a Blob. No network request occurs.
           </li>
         </ol>
 
         {/* ── Section 7: Use cases ──────────────────────────────────────── */}
 
-        <h2 id="use-cases" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="use-cases" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           When you need to crop a PDF: common scenarios
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           PDF cropping comes up in a handful of recurring workflows. Here are the most common ones:
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Removing scanner borders from scanned documents
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Flatbed scanners almost always capture a thin black or gray border around the document — the edge of the scan bed. This border is irrelevant and distracting. Cropping a few points from each side removes it cleanly, producing a borderless scan. Per-side control is essential here because the border is rarely perfectly uniform.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Preparing PDFs for e-reader or tablet reading
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Academic papers, technical reports, and book chapters exported as PDFs often have wide margins designed for A4 or Letter paper. On an e-reader or tablet, those margins consume screen space and force the text to render smaller. Cropping the margins — especially on academic two-column layouts with wide outer margins — significantly increases the readable text size. See the full guide at{" "}
           <Link href="/blog/crop-pdf-margins-no-upload" className="text-ink hover:underline">How to Remove White Margins from a PDF (No Upload)</Link>.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Cropping a print-ready PDF before screen sharing
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Print-ready PDFs include bleed and slug areas — extra space outside the trim edge used during printing. When sharing PDFs for review or presentation, those areas look unprofessional on screen. Cropping to the TrimBox area (the actual intended page size) removes the bleed and slug without affecting any content.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Hiding a header or footer before sharing
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           If a PDF has a prominent header with your organization name or a footer with internal document codes that should not be visible in a shared version, cropping the top or bottom margin is a fast way to hide them. Keep in mind that setCropBox hides rather than deletes — if complete removal is required, use{" "}
           <Link href="/tools/redact-pdf" className="text-ink hover:underline">PDF Redact</Link>{" "}
           instead.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Matching a non-standard crop for a slide deck export
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Presentation tools sometimes export slides with additional white space around the slide area — especially when exporting to PDF from Keynote, Google Slides, or LibreOffice Impress. Cropping those borders makes the slides fill the page correctly when viewed or re-imported.
         </p>
 
         {/* ── Section 8: Comparison table ───────────────────────────────── */}
 
-        <h2 id="comparison-table" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="comparison-table" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Browser-based vs upload-based PDF cropping: honest comparison
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Here is an objective comparison of the two approaches across the dimensions that matter most:
         </p>
 
@@ -620,46 +620,46 @@ export default function CropPdfOnlineFreePage() {
           <table className="w-full text-sm border-collapse">
             <thead>
               <tr>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Dimension</th>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Upload-based (iLovePDF, Smallpdf, Adobe Online)</th>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Browser-based (SammaPix)</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Dimension</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Upload-based (iLovePDF, Smallpdf, Adobe Online)</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Browser-based (SammaPix)</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Privacy</td>
-                <td className="p-3 border border-gray-200 text-gray-600">File uploaded to a remote server. You trust their security and deletion policies.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">File never leaves your device. Verifiable via browser Network inspector.</td>
+                <td className="p-3 border border-hair text-grey font-medium">Privacy</td>
+                <td className="p-3 border border-hair text-grey">File uploaded to a remote server. You trust their security and deletion policies.</td>
+                <td className="p-3 border border-hair text-grey">File never leaves your device. Verifiable via browser Network inspector.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Text selectability after cropping</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Depends on the tool. Some rasterize pages (text becomes image). Good tools set the CropBox.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Always preserved. pdf-lib only sets the CropBox — no rasterization, ever.</td>
+                <td className="p-3 border border-hair text-grey font-medium">Text selectability after cropping</td>
+                <td className="p-3 border border-hair text-grey">Depends on the tool. Some rasterize pages (text becomes image). Good tools set the CropBox.</td>
+                <td className="p-3 border border-hair text-grey">Always preserved. pdf-lib only sets the CropBox — no rasterization, ever.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Per-side margin control</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Varies. Many offer only a single symmetric margin value.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Yes. Independent top, right, bottom, left inputs.</td>
+                <td className="p-3 border border-hair text-grey font-medium">Per-side margin control</td>
+                <td className="p-3 border border-hair text-grey">Varies. Many offer only a single symmetric margin value.</td>
+                <td className="p-3 border border-hair text-grey">Yes. Independent top, right, bottom, left inputs.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">File size change after cropping</td>
-                <td className="p-3 border border-gray-200 text-gray-600">May increase or decrease significantly if the tool rasterizes pages.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Essentially zero change. Only the CropBox dictionary entry is updated.</td>
+                <td className="p-3 border border-hair text-grey font-medium">File size change after cropping</td>
+                <td className="p-3 border border-hair text-grey">May increase or decrease significantly if the tool rasterizes pages.</td>
+                <td className="p-3 border border-hair text-grey">Essentially zero change. Only the CropBox dictionary entry is updated.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Live preview before cropping</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Varies. Some require uploading and processing to see the result.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Yes. pdf.js renders a live preview that updates as you type margin values.</td>
+                <td className="p-3 border border-hair text-grey font-medium">Live preview before cropping</td>
+                <td className="p-3 border border-hair text-grey">Varies. Some require uploading and processing to see the result.</td>
+                <td className="p-3 border border-hair text-grey">Yes. pdf.js renders a live preview that updates as you type margin values.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">File size limits</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Free plans typically cap at 5 to 25 MB. Larger files need a subscription.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Limited by device memory. No artificial cap. No server involved.</td>
+                <td className="p-3 border border-hair text-grey font-medium">File size limits</td>
+                <td className="p-3 border border-hair text-grey">Free plans typically cap at 5 to 25 MB. Larger files need a subscription.</td>
+                <td className="p-3 border border-hair text-grey">Limited by device memory. No artificial cap. No server involved.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Signup required</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Often required beyond basic free use.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">No account required.</td>
+                <td className="p-3 border border-hair text-grey font-medium">Signup required</td>
+                <td className="p-3 border border-hair text-grey">Often required beyond basic free use.</td>
+                <td className="p-3 border border-hair text-grey">No account required.</td>
               </tr>
             </tbody>
           </table>
@@ -667,45 +667,45 @@ export default function CropPdfOnlineFreePage() {
 
         {/* ── Section 9: Verify no upload ───────────────────────────────── */}
 
-        <h2 id="verify-no-upload" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="verify-no-upload" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           How to verify no upload happens
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           You do not have to take my word for it. Here is how to confirm this yourself in under two minutes:
         </p>
 
         <ol className="mb-4 space-y-3">
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Open DevTools.</strong> Press F12 (Windows/Linux) or Command Option I (Mac) in your browser. On Safari, enable the Develop menu first in Settings → Advanced.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Open DevTools.</strong> Press F12 (Windows/Linux) or Command Option I (Mac) in your browser. On Safari, enable the Develop menu first in Settings → Advanced.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Go to the Network tab.</strong> Click Network in DevTools. Clear any existing entries.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Go to the Network tab.</strong> Click Network in DevTools. Clear any existing entries.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Drop your PDF, adjust margins, and click Crop PDF.</strong> Watch the Network panel as the live preview renders and as you click Download.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Drop your PDF, adjust margins, and click Crop PDF.</strong> Watch the Network panel as the live preview renders and as you click Download.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Observe: no outgoing requests carrying your file.</strong> The only network activity is the initial page load (JavaScript and CSS assets). During preview rendering, margin adjustments, and download, the Network panel shows zero outgoing requests. The PDF is processed and served entirely from browser memory.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Observe: no outgoing requests carrying your file.</strong> The only network activity is the initial page load (JavaScript and CSS assets). During preview rendering, margin adjustments, and download, the Network panel shows zero outgoing requests. The PDF is processed and served entirely from browser memory.
           </li>
         </ol>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           This is the standard method used by privacy researchers to audit browser-based tools. It is conclusive: if no network request carries your PDF bytes, the file stayed on your device.
         </p>
 
         {/* ── Tool CTA #2 ────────────────────────────────────────────────── */}
 
         <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
-          <p className="text-sm font-medium text-gray-900 mb-2">Your PDF stays on your device</p>
-          <p className="text-sm text-gray-600 mb-3">
+          <p className="text-sm font-medium text-ink mb-2">Your PDF stays on your device</p>
+          <p className="text-sm text-grey mb-3">
             No upload, no account, no server. Per-side margin control. Live preview. Text stays selectable.
             The CropBox is set by pdf-lib on every page. Free.
           </p>
           <div className="flex flex-wrap gap-3">
             <Link
               href="/tools/crop-pdf"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
             >
               Open PDF Crop, Free <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
@@ -720,40 +720,40 @@ export default function CropPdfOnlineFreePage() {
 
         {/* ── Section 10: Related PDF tools ────────────────────────────── */}
 
-        <h2 id="related-pdf-tools" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="related-pdf-tools" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Other PDF tools that run in your browser
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           SammaPix offers a full suite of browser-based PDF tools. All of them run locally with no upload and no server processing:
         </p>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800"><Link href="/tools/crop-pdf" className="text-ink hover:underline">PDF Crop</Link></strong>: set CropBox margins per side — top, right, bottom, left. Live preview. Text stays selectable. No upload.
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink"><Link href="/tools/crop-pdf" className="text-ink hover:underline">PDF Crop</Link></strong>: set CropBox margins per side — top, right, bottom, left. Live preview. Text stays selectable. No upload.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800"><Link href="/tools/pdf-compress" className="text-ink hover:underline">PDF Compress</Link></strong>: reduce file size by rasterizing and re-encoding page images. Best for scanned documents and image-heavy PDFs. Read the full guide at{" "}
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink"><Link href="/tools/pdf-compress" className="text-ink hover:underline">PDF Compress</Link></strong>: reduce file size by rasterizing and re-encoding page images. Best for scanned documents and image-heavy PDFs. Read the full guide at{" "}
             <Link href="/blog/compress-pdf-online-no-upload" className="text-ink hover:underline">Compress a PDF online without uploading it</Link>.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800"><Link href="/tools/pdf-rotate" className="text-ink hover:underline">PDF Rotate</Link></strong>: fix sideways pages permanently. Rotation is written into the page Rotate property — not a viewer-level display setting. Read the full guide at{" "}
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink"><Link href="/tools/pdf-rotate" className="text-ink hover:underline">PDF Rotate</Link></strong>: fix sideways pages permanently. Rotation is written into the page Rotate property — not a viewer-level display setting. Read the full guide at{" "}
             <Link href="/blog/rotate-pdf-online-no-upload" className="text-ink hover:underline">Rotate a PDF online without uploading it</Link>.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800"><Link href="/tools/remove-pdf-pages" className="text-ink hover:underline">Remove PDF Pages</Link></strong>: delete any page or range of pages from a PDF. Thumbnail grid and range input. Read the full guide at{" "}
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink"><Link href="/tools/remove-pdf-pages" className="text-ink hover:underline">Remove PDF Pages</Link></strong>: delete any page or range of pages from a PDF. Thumbnail grid and range input. Read the full guide at{" "}
             <Link href="/blog/delete-pages-from-pdf-online" className="text-ink hover:underline">Delete pages from a PDF online free</Link>.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800"><Link href="/tools/pdf-organize" className="text-ink hover:underline">PDF Organize</Link></strong>: reorder pages by dragging thumbnails, then download the rearranged PDF. No upload.
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink"><Link href="/tools/pdf-organize" className="text-ink hover:underline">PDF Organize</Link></strong>: reorder pages by dragging thumbnails, then download the rearranged PDF. No upload.
           </li>
         </ul>
 
         {/* ── Tool CTA #3 ────────────────────────────────────────────────── */}
 
-        <div data-tts-skip className="bg-gray-50 border border-gray-200 rounded-md p-5 mb-8">
-          <p className="text-sm font-medium text-gray-900 mb-2">All your PDF needs, all in-browser</p>
-          <p className="text-sm text-gray-600 mb-3">
+        <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
+          <p className="text-sm font-medium text-ink mb-2">All your PDF needs, all in-browser</p>
+          <p className="text-sm text-grey mb-3">
             Crop, compress, rotate, remove pages, and organize PDFs without uploading them anywhere.
             All tools run locally in your browser via pdf.js and pdf-lib. No server. No signup. No watermark.
           </p>
@@ -794,13 +794,13 @@ export default function CropPdfOnlineFreePage() {
         {/* ── FAQ ──────────────────────────────────────────────────────────── */}
 
         <section id="faq">
-          <h2 className="font-display text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+          <h2 className="font-display text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
             FAQ
           </h2>
           {faqSchema.mainEntity.map((item, i) => (
             <div key={i} className="mb-6">
-              <h3 className="font-display text-base font-medium text-gray-900 mb-2">{item.name}</h3>
-              <p className="text-sm text-gray-600 leading-relaxed">{item.acceptedAnswer.text}</p>
+              <h3 className="font-display text-base font-medium text-ink mb-2">{item.name}</h3>
+              <p className="text-sm text-grey leading-relaxed">{item.acceptedAnswer.text}</p>
             </div>
           ))}
         </section>

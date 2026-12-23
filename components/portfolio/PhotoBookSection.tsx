@@ -151,19 +151,19 @@ export default function PhotoBookSection({ book }: { book: PhotoBook }) {
         >
           <div className="flex h-full w-[248px] flex-col gap-3 rounded-l-xl bg-white p-4 text-ink shadow-[inset_0_0_0_1.5px_#0A0A0A,0_12px_32px_rgba(0,0,0,.18)]">
             <div className="flex gap-3">
-              <div className="relative w-14 h-[74px] shrink-0 rounded-sm overflow-hidden ring-1 ring-gray-100 dark:ring-[#262626]">
+              <div className="relative w-14 h-[74px] shrink-0 rounded-sm overflow-hidden ring-1 ring-hair dark:ring-[#262626]">
                 <Image src={book.images.front} alt="" fill sizes="56px" className="object-cover" />
               </div>
               <div>
                 <p className="m-0 font-display text-[18px] font-bold leading-tight tracking-[-0.03em]">
                   {book.title} {book.year}
                 </p>
-                <p className="text-[11px] text-gray-500 dark:text-[#737373] mt-0.5">
+                <p className="text-[11px] text-grey dark:text-[#737373] mt-0.5">
                   Printed photo book
                 </p>
               </div>
             </div>
-            <p className="text-xs leading-relaxed text-gray-600 dark:text-[#A3A3A3]">
+            <p className="text-xs leading-relaxed text-grey dark:text-[#A3A3A3]">
               {book.costLine}
             </p>
             <a
@@ -177,7 +177,7 @@ export default function PhotoBookSection({ book }: { book: PhotoBook }) {
             </a>
             <button
               onClick={scrollToBook}
-              className="text-[11px] text-gray-400 hover:text-gray-600 dark:hover:text-[#A3A3A3] transition-colors"
+              className="text-[11px] text-grey hover:text-grey dark:hover:text-[#A3A3A3] transition-colors"
             >
               See the book &uarr;
             </button>

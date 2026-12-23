@@ -238,23 +238,23 @@ export default function ResizePhotoTo20KBPage() {
         }
         ctaBlock={
           <div className="bg-paper border border-hair rounded-md p-6">
-            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
+            <h3 className="font-display text-base font-semibold text-ink mb-2">
               Compress your photo to an exact KB target, free
             </h3>
-            <p className="text-sm text-gray-600 mb-4">
+            <p className="text-sm text-grey mb-4">
               Drop your photo and the tool compresses it to exactly 10KB, 20KB, 50KB, 100KB, or 200KB. Everything runs in your browser. No upload, no signup, no data sent anywhere.
             </p>
             <div className="flex flex-wrap gap-3">
               <Link
                 href="/compress-to/20kb"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
               >
                 Compress to 20KB
                 <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
               </Link>
               <Link
                 href="/tools/compress"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-white text-gray-700 text-sm font-medium rounded-md border border-gray-200 hover:bg-gray-50 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-white text-grey text-sm font-medium rounded-md border border-hair hover:bg-paper transition-colors"
               >
                 General Compress Tool
               </Link>
@@ -262,33 +262,33 @@ export default function ResizePhotoTo20KBPage() {
           </div>
         }
       >
-        <div className="mb-8 p-4 bg-gray-50 border-l-4 border-ink rounded-r-md">
+        <div className="mb-8 p-4 bg-paper border-l-4 border-ink rounded-r-md">
           <p className="text-xs font-semibold text-ink mb-1.5 uppercase tracking-wide">
             Quick Answer
           </p>
-          <p className="text-sm text-gray-700 leading-relaxed">
+          <p className="text-sm text-grey leading-relaxed">
             Go to{" "}
-            <Link href="/compress-to/20kb" className="text-gray-900 underline underline-offset-2">
+            <Link href="/compress-to/20kb" className="text-ink underline underline-offset-2">
               sammapix.com/compress-to/20kb
             </Link>
             , drop your photo, and download the compressed version. For other targets, use{" "}
-            <Link href="/compress-to/10kb" className="text-gray-900 underline underline-offset-2">
+            <Link href="/compress-to/10kb" className="text-ink underline underline-offset-2">
               /compress-to/10kb
             </Link>
             ,{" "}
-            <Link href="/compress-to/50kb" className="text-gray-900 underline underline-offset-2">
+            <Link href="/compress-to/50kb" className="text-ink underline underline-offset-2">
               /compress-to/50kb
             </Link>
             ,{" "}
-            <Link href="/compress-to/100kb" className="text-gray-900 underline underline-offset-2">
+            <Link href="/compress-to/100kb" className="text-ink underline underline-offset-2">
               /compress-to/100kb
             </Link>
             , or{" "}
-            <Link href="/compress-to/200kb" className="text-gray-900 underline underline-offset-2">
+            <Link href="/compress-to/200kb" className="text-ink underline underline-offset-2">
               /compress-to/200kb
             </Link>
             . If your target is 20KB or smaller, first reduce pixel dimensions using the{" "}
-            <Link href="/tools/resizepack" className="text-gray-900 underline underline-offset-2">
+            <Link href="/tools/resizepack" className="text-ink underline underline-offset-2">
               resize tool
             </Link>
             , then compress. Everything runs in your browser. Nothing is uploaded.
@@ -407,7 +407,7 @@ export default function ResizePhotoTo20KBPage() {
 
         <p className="text-sm text-grey leading-relaxed mb-4">
           The most searched target globally is 20KB, driven primarily by state-level PSC portals across India and older municipal systems. If you are unsure which tool to use, start with the{" "}
-          <Link href="/compress-to/20kb" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
+          <Link href="/compress-to/20kb" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">
             compress to 20KB tool
           </Link>
           , which works for all targets at or above 20KB as well by simply downloading a file that is well within the budget.
@@ -553,17 +553,17 @@ export default function ResizePhotoTo20KBPage() {
               </tr>
               <tr className="border-b border-hair bg-paper">
                 <td className="px-4 py-2.5 text-xs font-medium text-ink">Typical size for a 400x500 portrait</td>
-                <td className="px-4 py-2.5 text-xs font-medium text-green-600">8 to 25 KB</td>
-                <td className="px-4 py-2.5 text-xs font-medium text-red-600">80 to 200 KB</td>
+                <td className="px-4 py-2.5 text-xs font-medium text-ink">8 to 25 KB</td>
+                <td className="px-4 py-2.5 text-xs font-medium text-[#B42318]">80 to 200 KB</td>
               </tr>
               <tr className="border-b border-hair">
                 <td className="px-4 py-2.5 text-xs font-medium text-ink">Can hit a 20KB target cleanly?</td>
-                <td className="px-4 py-2.5 text-xs font-medium text-green-600">Yes, easily</td>
-                <td className="px-4 py-2.5 text-xs font-medium text-red-600">Only with significant pixel reduction</td>
+                <td className="px-4 py-2.5 text-xs font-medium text-ink">Yes, easily</td>
+                <td className="px-4 py-2.5 text-xs font-medium text-[#B42318]">Only with significant pixel reduction</td>
               </tr>
               <tr className="border-b border-hair bg-paper">
                 <td className="px-4 py-2.5 text-xs font-medium text-ink">Accepted by government forms?</td>
-                <td className="px-4 py-2.5 text-xs font-medium text-green-600">Yes, universally</td>
+                <td className="px-4 py-2.5 text-xs font-medium text-ink">Yes, universally</td>
                 <td className="px-4 py-2.5 text-xs font-medium text-ink">Sometimes (check requirements)</td>
               </tr>
               <tr>
@@ -583,11 +583,11 @@ export default function ResizePhotoTo20KBPage() {
         </p>
         <p className="text-sm text-grey leading-relaxed mb-4">
           If your photo is a PNG, open the{" "}
-          <Link href="/tools/compress" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
+          <Link href="/tools/compress" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">
             SammaPix compress tool
           </Link>
           , which automatically converts to JPG and compresses in one step. Alternatively, use the{" "}
-          <Link href="/compress-to/20kb" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
+          <Link href="/compress-to/20kb" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">
             compress-to/20kb tool
           </Link>
           , which handles PNG input and outputs a JPG under your target size.
@@ -664,7 +664,7 @@ export default function ResizePhotoTo20KBPage() {
         </div>
 
         {/* FAQ Section */}
-        <div className="mt-10 pt-8 border-t border-gray-100">
+        <div className="mt-10 pt-8 border-t border-hair">
           <h2 id="faq" className="text-lg font-semibold text-ink mb-6">
             FAQ
           </h2>

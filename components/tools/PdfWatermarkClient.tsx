@@ -393,7 +393,7 @@ export default function PdfWatermarkClient() {
               className={[
                 "border-2 border-dashed rounded-lg p-8 sm:p-12 text-center cursor-pointer transition-colors",
                 isDragOver
-                  ? "border-[#B42318] bg-white"
+                  ? "border-ink bg-lime/40"
                   : "border-ink bg-paper hover:border-ink hover:bg-paper ",
               ].join(" ")}
               onClick={() => pdfInputRef.current?.click()}
@@ -417,7 +417,7 @@ export default function PdfWatermarkClient() {
               <div className="flex flex-col items-center gap-3">
                 <div className="h-12 w-12 rounded-lg border border-hair bg-white flex items-center justify-center">
                   <Stamp
-                    className={["h-6 w-6 transition-colors", isDragOver ? "text-[#B42318]" : "text-grey"].join(" ")}
+                    className={["h-6 w-6 transition-colors", isDragOver ? "text-ink" : "text-grey"].join(" ")}
                     strokeWidth={1.5}
                   />
                 </div>
@@ -454,8 +454,8 @@ export default function PdfWatermarkClient() {
             <div className="space-y-4">
               {/* Source file card */}
               <div className="flex items-center gap-3 px-3 py-3 border border-hair rounded-md bg-white ">
-                <div className="w-9 h-10 rounded-sm bg-white border border-[#B42318] flex items-center justify-center flex-shrink-0">
-                  <FileText className="h-4 w-4 text-[#B42318]" strokeWidth={1.5} />
+                <div className="w-9 h-10 rounded-sm bg-lime border border-ink flex items-center justify-center flex-shrink-0">
+                  <FileText className="h-4 w-4 text-ink" strokeWidth={1.5} />
                 </div>
                 <div className="flex-1 min-w-0">
                   <p className="text-xs font-medium text-ink truncate">
@@ -486,7 +486,7 @@ export default function PdfWatermarkClient() {
                         className={[
                           "px-3 py-2 text-xs font-medium rounded border transition-colors flex items-center gap-1.5 justify-center",
                           mode === m
-                            ? "border-[#B42318] bg-white text-[#B42318] "
+                            ? "border-ink bg-ink text-white "
                             : "border-hair text-grey hover:border-ink",
                         ].join(" ")}
                       >
@@ -511,7 +511,7 @@ export default function PdfWatermarkClient() {
                             className={[
                               "px-2 py-1 text-[11px] font-semibold rounded border transition-colors font-mono",
                               text === t
-                                ? "border-[#B42318] bg-white text-[#B42318] "
+                                ? "border-ink bg-ink text-white "
                                 : "border-hair text-grey hover:border-ink",
                             ].join(" ")}
                           >
@@ -530,7 +530,7 @@ export default function PdfWatermarkClient() {
                         maxLength={80}
                         onChange={(e) => setText(e.target.value)}
                         placeholder="Your watermark text"
-                        className="w-full px-3 py-2 text-xs border border-ink rounded bg-white text-ink focus:outline-none focus:border-[#B42318]"
+                        className="w-full px-3 py-2 text-xs border border-ink rounded bg-white text-ink focus:outline-none focus:border-ink"
                       />
                     </div>
 
@@ -545,7 +545,7 @@ export default function PdfWatermarkClient() {
                             className={[
                               "px-2 py-1.5 text-[11px] font-medium rounded border transition-colors",
                               position === p.value
-                                ? "border-[#B42318] bg-white text-[#B42318] "
+                                ? "border-ink bg-ink text-white "
                                 : "border-hair text-grey hover:border-ink",
                             ].join(" ")}
                           >
@@ -640,7 +640,7 @@ export default function PdfWatermarkClient() {
                       />
                       {logoFile ? (
                         <div className="flex items-center gap-2 px-3 py-2 border border-hair rounded-md bg-white ">
-                          <ImageIcon className="h-4 w-4 text-[#B42318] shrink-0" strokeWidth={1.5} />
+                          <ImageIcon className="h-4 w-4 text-ink shrink-0" strokeWidth={1.5} />
                           <span className="text-xs text-ink truncate flex-1">{logoFile.name}</span>
                           <button
                             onClick={() => logoInputRef.current?.click()}
@@ -671,7 +671,7 @@ export default function PdfWatermarkClient() {
                             className={[
                               "px-2 py-1.5 text-[11px] font-medium rounded border transition-colors",
                               logoPosition === p.value
-                                ? "border-[#B42318] bg-white text-[#B42318] "
+                                ? "border-ink bg-ink text-white "
                                 : "border-hair text-grey hover:border-ink",
                             ].join(" ")}
                           >
@@ -739,7 +739,7 @@ export default function PdfWatermarkClient() {
           {uiState === "processing" && (
             <div className="mt-6 border border-hair rounded-lg p-8 bg-white ">
               <div className="flex flex-col items-center gap-3">
-                <Loader2 className="h-8 w-8 animate-spin text-[#B42318]" strokeWidth={1.5} />
+                <Loader2 className="h-8 w-8 animate-spin text-ink" strokeWidth={1.5} />
                 <p className="text-sm text-grey font-medium">
                   Adding watermark&hellip;
                 </p>

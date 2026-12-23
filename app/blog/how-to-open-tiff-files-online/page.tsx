@@ -124,16 +124,16 @@ export default function Page() {
         }
         ctaBlock={
           <div className="bg-paper border border-hair rounded-md p-6">
-            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
+            <h3 className="font-display text-base font-semibold text-ink mb-2">
               Open your TIFF right now, no install needed
             </h3>
-            <p className="text-sm text-gray-600 mb-4">
+            <p className="text-sm text-grey mb-4">
               SammaPix Open TIFF runs entirely in your browser. Drop your .tif / .tiff file, see it full
               size, and download it as PNG or JPG. Your file never leaves your device.
             </p>
             <Link
               href="/tools/open-tiff"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
             >
               Open TIFF Online, Free
               <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -141,9 +141,9 @@ export default function Page() {
           </div>
         }
       >
-        <div className="mb-8 p-4 bg-gray-50 border-l-4 border-ink rounded-r-md">
+        <div className="mb-8 p-4 bg-paper border-l-4 border-ink rounded-r-md">
           <p className="text-xs font-semibold text-ink mb-1.5 uppercase tracking-wide">Quick Answer</p>
-          <p className="text-sm text-gray-700 leading-relaxed">
+          <p className="text-sm text-grey leading-relaxed">
             Web browsers can&apos;t display TIFF files, so dropping a .tif into Chrome just downloads it.
             To actually see one, use a tool that decodes TIFF: <Link href="/tools/open-tiff" className="text-ink hover:underline">SammaPix Open TIFF</Link>{" "}
             renders it in your browser with no install and nothing uploaded, then exports PNG or JPG. On a
@@ -165,34 +165,34 @@ export default function Page() {
         <div className="overflow-x-auto my-5">
           <table className="w-full text-sm border-collapse">
             <thead>
-              <tr className="border-b border-gray-200 text-left">
+              <tr className="border-b border-hair text-left">
                 <th className="py-2 pr-4 font-semibold">Method</th>
                 <th className="py-2 pr-4 font-semibold">Best for</th>
                 <th className="py-2 pr-4 font-semibold">Install?</th>
                 <th className="py-2 font-semibold">Uploads?</th>
               </tr>
             </thead>
-            <tbody className="text-gray-600">
-              <tr className="border-b border-gray-100">
-                <td className="py-2 pr-4"><strong className="text-gray-900">SammaPix Open TIFF</strong></td>
+            <tbody className="text-grey">
+              <tr className="border-b border-hair">
+                <td className="py-2 pr-4"><strong className="text-ink">SammaPix Open TIFF</strong></td>
                 <td className="py-2 pr-4">Viewing &amp; converting anywhere</td>
                 <td className="py-2 pr-4">No</td>
                 <td className="py-2">No (in-browser)</td>
               </tr>
-              <tr className="border-b border-gray-100">
-                <td className="py-2 pr-4"><strong className="text-gray-900">Preview (Mac)</strong></td>
+              <tr className="border-b border-hair">
+                <td className="py-2 pr-4"><strong className="text-ink">Preview (Mac)</strong></td>
                 <td className="py-2 pr-4">Quick view on macOS</td>
                 <td className="py-2 pr-4">Built-in</td>
                 <td className="py-2">No</td>
               </tr>
-              <tr className="border-b border-gray-100">
-                <td className="py-2 pr-4"><strong className="text-gray-900">IrfanView</strong></td>
+              <tr className="border-b border-hair">
+                <td className="py-2 pr-4"><strong className="text-ink">IrfanView</strong></td>
                 <td className="py-2 pr-4">Windows, multi-page TIFF</td>
                 <td className="py-2 pr-4">Yes</td>
                 <td className="py-2">No (local app)</td>
               </tr>
               <tr>
-                <td className="py-2 pr-4"><strong className="text-gray-900">GIMP</strong></td>
+                <td className="py-2 pr-4"><strong className="text-ink">GIMP</strong></td>
                 <td className="py-2 pr-4">Editing a TIFF free</td>
                 <td className="py-2 pr-4">Yes</td>
                 <td className="py-2">No (local app)</td>
@@ -256,15 +256,15 @@ export default function Page() {
         <h2 id="faq">FAQ</h2>
         <div className="space-y-5 mt-4">
           <div>
-            <p className="font-semibold text-gray-900">What&apos;s the difference between .tif and .tiff?</p>
+            <p className="font-semibold text-ink">What&apos;s the difference between .tif and .tiff?</p>
             <p>Nothing — they&apos;re the same format, just two spellings of the extension. Any TIFF tool opens both.</p>
           </div>
           <div>
-            <p className="font-semibold text-gray-900">Will converting TIFF to JPG lose quality?</p>
+            <p className="font-semibold text-ink">Will converting TIFF to JPG lose quality?</p>
             <p>JPG is lossy, so there&apos;s some compression loss, but for most scans and photos it&apos;s invisible at high quality and the file shrinks dramatically. Use PNG if you need lossless output.</p>
           </div>
           <div>
-            <p className="font-semibold text-gray-900">Can I open a TIFF on my phone?</p>
+            <p className="font-semibold text-ink">Can I open a TIFF on my phone?</p>
             <p>Yes — SammaPix Open TIFF runs in the mobile browser, so you can view and convert a TIFF on a phone or tablet without any app.</p>
           </div>
         </div>

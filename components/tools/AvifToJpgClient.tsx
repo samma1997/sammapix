@@ -19,7 +19,7 @@ import { resolveFileLimit } from "@/lib/constants";
 
 // ── Constants ─────────────────────────────────────────────────────────────
 const MAX_FILES_FREE = 20;
-const MAX_FILES_PRO = 200;
+const MAX_FILES_PRO = 500;
 const ACCEPT = ".avif,image/avif";
 
 type FileStatus = "pending" | "processing" | "done" | "error";
@@ -290,7 +290,7 @@ export default function AvifToJpgClient() {
             onClick={() => fileInputRef.current?.click()}
             className={`border-2 border-dashed rounded-md p-10 text-center cursor-pointer transition-colors ${
               isDragOver
-                ? "border-ink bg-[#0A0A0A15]"
+                ? "border-ink bg-lime/50"
                 : "border-hair bg-white hover:border-ink"
             }`}
           >
@@ -345,7 +345,7 @@ export default function AvifToJpgClient() {
                       onClick={() => setBackground("white")}
                       className={`px-3 py-1.5 text-xs rounded border ${
                         background === "white"
-                          ? "border-ink bg-[#0A0A0A15] text-ink font-medium"
+                          ? "border-ink bg-lime/50 text-ink font-medium"
                           : "border-hair text-grey hover:text-ink"
                       }`}
                     >
@@ -356,7 +356,7 @@ export default function AvifToJpgClient() {
                       onClick={() => setBackground("black")}
                       className={`px-3 py-1.5 text-xs rounded border ${
                         background === "black"
-                          ? "border-ink bg-[#0A0A0A15] text-ink font-medium"
+                          ? "border-ink bg-lime/50 text-ink font-medium"
                           : "border-hair text-grey hover:text-ink"
                       }`}
                     >
@@ -527,7 +527,7 @@ export default function AvifToJpgClient() {
             open={zipUpsellOpen}
             onClose={() => setZipUpsellOpen(false)}
             trigger="zip"
-            freeLimit={5}
+            freeLimit={fileLimit}
           />
         )}
         {successUpsellOpen && (

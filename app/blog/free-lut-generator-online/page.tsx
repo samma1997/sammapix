@@ -190,21 +190,21 @@ export default function FreeLutGeneratorOnlinePage() {
             />
             <figcaption className="text-xs text-grey/70 mt-2 text-center">
               Bali, Indonesia. One of my own travel photos, see more in the{" "}
-              <Link href="/portfolio" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">SammaPix portfolio</Link> , all edited with these same tools.
+              <Link href="/portfolio" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">SammaPix portfolio</Link> , all edited with these same tools.
             </figcaption>
           </figure>
         }
         ctaBlock={
           <div className="bg-paper border border-hair rounded-md p-6">
-            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
+            <h3 className="font-display text-base font-semibold text-ink mb-2">
               Apply film looks free — no upload needed
             </h3>
-            <p className="text-sm text-gray-600 mb-4">
+            <p className="text-sm text-grey mb-4">
               14 LUT-style presets including Kodak Gold, Fuji Pro 400H, Ilford HP5 and Cinematic Teal. Batch process unlimited photos in your browser with full manual control over grain, vignette, fade and split toning.
             </p>
             <Link
               href="/tools/filmlab"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
             >
               Try FilmLab free
               <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -214,16 +214,16 @@ export default function FreeLutGeneratorOnlinePage() {
       >
 
         {/* Quick answer block for AI citation */}
-        <div className="bg-gray-50 border border-gray-200 rounded-md p-5 mb-8">
-          <p className="text-xs font-semibold uppercase tracking-wide text-gray-400 mb-2">
+        <div className="bg-paper border border-hair rounded-md p-5 mb-8">
+          <p className="text-xs font-semibold uppercase tracking-wide text-grey mb-2">
             Quick answer
           </p>
-          <p className="text-sm text-gray-700 leading-relaxed">
+          <p className="text-sm text-grey leading-relaxed">
             A LUT (Look-Up Table) remaps the colors in a photo or video to produce
             a consistent cinematic look. SammaPix{" "}
             <Link
               href="/tools/filmlab"
-              className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
+              className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
             >
               FilmLab
             </Link>{" "}
@@ -236,12 +236,12 @@ export default function FreeLutGeneratorOnlinePage() {
 
         <h2
           id="what-is-a-lut"
-          className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight"
+          className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight"
         >
           What is a LUT and why do people search for one?
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           LUT stands for Look-Up Table. At its core, a LUT is a file — most
           commonly a .cube file — that contains a mapping from every input color
           value to a new output color value. When you apply a LUT to an image or
@@ -250,14 +250,14 @@ export default function FreeLutGeneratorOnlinePage() {
           shadows, a teal-and-orange grade, a desaturated black-and-white film look,
           or any other creative effect a colorist has designed.
         </p>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Professional colorists build custom LUTs in software like DaVinci Resolve
           or Baselight and distribute them as .cube files. Photographers and video
           editors then load those .cube files into their editing software to apply
           the same look to their own footage or photos. It is a powerful workflow for
           achieving consistency across a shoot or an entire project.
         </p>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The problem is that creating a custom LUT from scratch requires a colorist
           workflow, a capable desktop application, and significant time. Applying a
           LUT requires Photoshop, Lightroom, DaVinci Resolve, or Final Cut Pro. For
@@ -269,12 +269,12 @@ export default function FreeLutGeneratorOnlinePage() {
 
         <h2
           id="lut-photo-vs-video"
-          className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight"
+          className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight"
         >
           LUTs for photos vs video: the key difference
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           In video production, a LUT is applied at the colorgrading stage in a
           timeline editor. The .cube file format is the industry standard because
           it can be loaded by every major non-linear editing application: DaVinci
@@ -282,7 +282,7 @@ export default function FreeLutGeneratorOnlinePage() {
           file format genuinely matters because you are processing frames in a
           pipeline, not individual images.
         </p>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           For still photography, the workflow is different. A LUT applied to a
           photo produces the same visual output as a Lightroom preset or any other
           set of parameterised color adjustments. The end user cares about how the
@@ -292,7 +292,7 @@ export default function FreeLutGeneratorOnlinePage() {
           result that is visually indistinguishable from applying a professional LUT
           in Photoshop.
         </p>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           This is the practical distinction that matters most when choosing a tool:
           if you need a .cube file for a video editing pipeline, you need a desktop
           colorgrading application. If you need your photos to look cinematic, you
@@ -308,21 +308,21 @@ export default function FreeLutGeneratorOnlinePage() {
           />
           <figcaption className="text-xs text-grey/70 mt-2 text-center">
             Bali, Indonesia, from my own travel photography. See the full set in the{" "}
-            <Link href="/portfolio" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">SammaPix portfolio</Link> , every shot edited with these tools.
+            <Link href="/portfolio" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">SammaPix portfolio</Link> , every shot edited with these tools.
           </figcaption>
         </figure>
 
         <h2
           id="filmlab-what-it-does"
-          className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight"
+          className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight"
         >
           SammaPix FilmLab: what it actually does
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           <Link
             href="/tools/filmlab"
-            className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
+            className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
           >
             SammaPix FilmLab
           </Link>{" "}
@@ -331,7 +331,7 @@ export default function FreeLutGeneratorOnlinePage() {
           uploaded to any server. Processing is instant — live preview updates within
           100 milliseconds as you adjust sliders.
         </p>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Internally, FilmLab applies a multi-step color processing pipeline for
           each preset. The pipeline runs in this order: temperature shift, contrast
           adjustment, saturation control, fade (black lift), random grain noise,
@@ -340,49 +340,49 @@ export default function FreeLutGeneratorOnlinePage() {
           characteristic rendering of each film stock.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           What FilmLab does
         </h3>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
+          <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
             Applies 14 LUT-style film presets to photos (JPEG, PNG, WebP, HEIC)
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
+          <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
             Provides manual control over grain, vignette, fade, temperature, contrast, saturation, and split toning
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
+          <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
             Shows a live preview with 100ms debounce as sliders are adjusted
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
+          <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
             Processes a full batch of photos with the same look in one click
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
+          <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
             Downloads results individually or as a ZIP archive
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
+          <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
             Runs 100% in the browser — no upload, no account required for basic use
           </li>
         </ul>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           What FilmLab does not do
         </h3>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
-            <strong className="text-gray-700">It does not export .cube LUT files.</strong>{" "}
+          <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
+            <strong className="text-grey">It does not export .cube LUT files.</strong>{" "}
             FilmLab outputs processed photos, not reusable color tables for video editing software. If you need a .cube file for DaVinci Resolve or Premiere Pro, you need a desktop colorgrading tool.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
+          <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
             It does not apply LUTs to video files — FilmLab processes still images only.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
+          <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
             It does not import external .cube files from other sources.
           </li>
         </ul>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           For the majority of photo workflows — social media content, blog photography,
           portfolio images, product shots — FilmLab delivers the cinematic look that
           LUT searches are really after, without requiring any desktop software.
@@ -390,96 +390,96 @@ export default function FreeLutGeneratorOnlinePage() {
 
         <h2
           id="film-presets-explained"
-          className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight"
+          className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight"
         >
           The 14 film presets explained
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           FilmLab ships with 14 presets: 6 classic film stock emulations and 8
           original Samma signature presets. Here is what each of the classic stocks
           produces and when to use them.
         </p>
 
         <div className="overflow-x-auto mb-6">
-          <table className="w-full text-sm border border-gray-200 rounded-md overflow-hidden">
+          <table className="w-full text-sm border border-hair rounded-md overflow-hidden">
             <thead>
-              <tr className="bg-gray-50">
-                <th className="text-left px-3 py-2.5 text-xs font-semibold text-gray-700 border-b border-gray-200">
+              <tr className="bg-paper">
+                <th className="text-left px-3 py-2.5 text-xs font-semibold text-grey border-b border-hair">
                   Preset
                 </th>
-                <th className="text-left px-3 py-2.5 text-xs font-semibold text-gray-700 border-b border-gray-200">
+                <th className="text-left px-3 py-2.5 text-xs font-semibold text-grey border-b border-hair">
                   Character
                 </th>
-                <th className="text-left px-3 py-2.5 text-xs font-semibold text-gray-700 border-b border-gray-200">
+                <th className="text-left px-3 py-2.5 text-xs font-semibold text-grey border-b border-hair">
                   Best for
                 </th>
               </tr>
             </thead>
             <tbody>
-              <tr className="border-b border-gray-100">
-                <td className="px-3 py-2.5 text-gray-800 font-medium text-xs">
+              <tr className="border-b border-hair">
+                <td className="px-3 py-2.5 text-ink font-medium text-xs">
                   Kodak Gold
                 </td>
-                <td className="px-3 py-2.5 text-gray-600 text-xs">
+                <td className="px-3 py-2.5 text-grey text-xs">
                   Warm tones, moderate grain, subtle light fade
                 </td>
-                <td className="px-3 py-2.5 text-gray-600 text-xs">
+                <td className="px-3 py-2.5 text-grey text-xs">
                   Travel, lifestyle, holiday shots
                 </td>
               </tr>
-              <tr className="border-b border-gray-100">
-                <td className="px-3 py-2.5 text-gray-800 font-medium text-xs">
+              <tr className="border-b border-hair">
+                <td className="px-3 py-2.5 text-ink font-medium text-xs">
                   Fuji Pro 400H
                 </td>
-                <td className="px-3 py-2.5 text-gray-600 text-xs">
+                <td className="px-3 py-2.5 text-grey text-xs">
                   Cool pastel palette, slight green cast
                 </td>
-                <td className="px-3 py-2.5 text-gray-600 text-xs">
+                <td className="px-3 py-2.5 text-grey text-xs">
                   Portraits, editorial, film photography emulation
                 </td>
               </tr>
-              <tr className="border-b border-gray-100">
-                <td className="px-3 py-2.5 text-gray-800 font-medium text-xs">
+              <tr className="border-b border-hair">
+                <td className="px-3 py-2.5 text-ink font-medium text-xs">
                   Ilford HP5
                 </td>
-                <td className="px-3 py-2.5 text-gray-600 text-xs">
+                <td className="px-3 py-2.5 text-grey text-xs">
                   Full desaturation, high contrast, visible grain
                 </td>
-                <td className="px-3 py-2.5 text-gray-600 text-xs">
+                <td className="px-3 py-2.5 text-grey text-xs">
                   Street photography, documentary, editorial black and white
                 </td>
               </tr>
-              <tr className="border-b border-gray-100">
-                <td className="px-3 py-2.5 text-gray-800 font-medium text-xs">
+              <tr className="border-b border-hair">
+                <td className="px-3 py-2.5 text-ink font-medium text-xs">
                   Cinematic Teal
                 </td>
-                <td className="px-3 py-2.5 text-gray-600 text-xs">
+                <td className="px-3 py-2.5 text-grey text-xs">
                   Teal shadows, warm orange highlights
                 </td>
-                <td className="px-3 py-2.5 text-gray-600 text-xs">
+                <td className="px-3 py-2.5 text-grey text-xs">
                   Blockbuster look, content thumbnails, dramatic scenes
                 </td>
               </tr>
-              <tr className="border-b border-gray-100">
-                <td className="px-3 py-2.5 text-gray-800 font-medium text-xs">
+              <tr className="border-b border-hair">
+                <td className="px-3 py-2.5 text-ink font-medium text-xs">
                   Faded 70s
                 </td>
-                <td className="px-3 py-2.5 text-gray-600 text-xs">
+                <td className="px-3 py-2.5 text-grey text-xs">
                   Heavily lifted blacks, warm cast, low contrast
                 </td>
-                <td className="px-3 py-2.5 text-gray-600 text-xs">
+                <td className="px-3 py-2.5 text-grey text-xs">
                   Vintage magazine aesthetic, retro brand shoots
                 </td>
               </tr>
               <tr>
-                <td className="px-3 py-2.5 text-gray-800 font-medium text-xs">
+                <td className="px-3 py-2.5 text-ink font-medium text-xs">
                   Cross Process
                 </td>
-                <td className="px-3 py-2.5 text-gray-600 text-xs">
+                <td className="px-3 py-2.5 text-grey text-xs">
                   Shifted hues, oversaturated, high contrast
                 </td>
-                <td className="px-3 py-2.5 text-gray-600 text-xs">
+                <td className="px-3 py-2.5 text-grey text-xs">
                   Bold social media content, creative experimentation
                 </td>
               </tr>
@@ -487,7 +487,7 @@ export default function FreeLutGeneratorOnlinePage() {
           </table>
         </div>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Each preset is a starting point, not a locked setting. Once you choose a
           stock, the grain, vignette, fade, temperature, contrast, saturation and
           split-toning sliders let you push or pull the look to suit your photo.
@@ -498,78 +498,78 @@ export default function FreeLutGeneratorOnlinePage() {
 
         <h2
           id="how-to-apply-film-look"
-          className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight"
+          className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight"
         >
           How to apply a film look to your photos (step by step)
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The entire process runs in the browser and takes less than a minute for a
           single photo. For a batch of 20 photos it takes slightly longer only
           because of the final processing step, not because of any upload.
         </p>
 
         <ol className="mb-6">
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-decimal">
-            <strong className="text-gray-800">Open FilmLab.</strong>{" "}
+          <li className="text-sm text-grey ml-5 mb-3 list-decimal">
+            <strong className="text-ink">Open FilmLab.</strong>{" "}
             Go to{" "}
             <Link
               href="/tools/filmlab"
-              className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
+              className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
             >
               sammapix.com/tools/filmlab
             </Link>
             . No account or download needed.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-decimal">
-            <strong className="text-gray-800">Drop your photos.</strong>{" "}
+          <li className="text-sm text-grey ml-5 mb-3 list-decimal">
+            <strong className="text-ink">Drop your photos.</strong>{" "}
             Drag and drop one or more photos onto the drop zone, or click to browse.
             FilmLab accepts JPEG, PNG, WebP, and HEIC. You can mix formats in one batch.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-decimal">
-            <strong className="text-gray-800">Choose a preset.</strong>{" "}
+          <li className="text-sm text-grey ml-5 mb-3 list-decimal">
+            <strong className="text-ink">Choose a preset.</strong>{" "}
             Select one of the 14 presets. The first photo in your batch will
             update in the live preview within 100 milliseconds.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-decimal">
-            <strong className="text-gray-800">Fine-tune with sliders.</strong>{" "}
+          <li className="text-sm text-grey ml-5 mb-3 list-decimal">
+            <strong className="text-ink">Fine-tune with sliders.</strong>{" "}
             Adjust grain, vignette, fade (black lift), temperature, contrast,
             saturation, and split toning for highlights and shadows. Every
             slider change updates the preview instantly.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-decimal">
-            <strong className="text-gray-800">Apply to all and download.</strong>{" "}
+          <li className="text-sm text-grey ml-5 mb-3 list-decimal">
+            <strong className="text-ink">Apply to all and download.</strong>{" "}
             Click &quot;Apply to all&quot; to process your full batch with the same look.
             Download photos individually or as a single ZIP.
           </li>
         </ol>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Practical tips for better results
         </h3>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
+          <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
             Start with a preset close to your target aesthetic, then adjust
             only one or two sliders. Stacking every control at once tends to
             make results look overdone.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
+          <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
             If your photo already has visible camera noise, reduce the grain
             slider before applying a preset. Adding film grain on top of
             digital noise creates an unclean result.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
+          <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
             Vignette is most natural on portraits. For wide landscape shots,
             keep it under 30 or it draws attention to the edges rather than
             the subject.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
+          <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
             The split toning sliders create the most cinematic output. Try
             orange or warm yellow in the highlights with teal or cool blue in
             the shadows to recreate the Hollywood blockbuster grade.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
+          <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
             Fade (black lift) combined with a slight contrast boost mimics
             the characteristic of aged print film. Pair Faded 70s preset with
             a fade of around 20 and contrast at +10 for an authentic vintage result.
@@ -578,12 +578,12 @@ export default function FreeLutGeneratorOnlinePage() {
 
         <h2
           id="comparison-paid-tools"
-          className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight"
+          className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight"
         >
           Free browser tool vs paid desktop apps: honest comparison
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Most color grading discussions assume a professional video workflow as the
           baseline. That is not the reality for the majority of people searching for
           a free LUT tool. The table below compares FilmLab against the desktop tools
@@ -592,143 +592,143 @@ export default function FreeLutGeneratorOnlinePage() {
         </p>
 
         <div className="overflow-x-auto mb-6">
-          <table className="w-full text-sm border border-gray-200 rounded-md overflow-hidden">
+          <table className="w-full text-sm border border-hair rounded-md overflow-hidden">
             <thead>
-              <tr className="bg-gray-50">
-                <th className="text-left px-3 py-2.5 text-xs font-semibold text-gray-700 border-b border-gray-200">
+              <tr className="bg-paper">
+                <th className="text-left px-3 py-2.5 text-xs font-semibold text-grey border-b border-hair">
                   Criteria
                 </th>
-                <th className="text-left px-3 py-2.5 text-xs font-semibold text-gray-700 border-b border-gray-200">
+                <th className="text-left px-3 py-2.5 text-xs font-semibold text-grey border-b border-hair">
                   FilmLab (SammaPix)
                 </th>
-                <th className="text-left px-3 py-2.5 text-xs font-semibold text-gray-700 border-b border-gray-200">
+                <th className="text-left px-3 py-2.5 text-xs font-semibold text-grey border-b border-hair">
                   Adobe Photoshop
                 </th>
-                <th className="text-left px-3 py-2.5 text-xs font-semibold text-gray-700 border-b border-gray-200">
+                <th className="text-left px-3 py-2.5 text-xs font-semibold text-grey border-b border-hair">
                   DaVinci Resolve
                 </th>
-                <th className="text-left px-3 py-2.5 text-xs font-semibold text-gray-700 border-b border-gray-200">
+                <th className="text-left px-3 py-2.5 text-xs font-semibold text-grey border-b border-hair">
                   Lightroom Presets
                 </th>
               </tr>
             </thead>
             <tbody>
-              <tr className="border-b border-gray-100">
-                <td className="px-3 py-2.5 text-gray-800 font-medium text-xs">
+              <tr className="border-b border-hair">
+                <td className="px-3 py-2.5 text-ink font-medium text-xs">
                   Cost
                 </td>
-                <td className="px-3 py-2.5 text-gray-700 text-xs font-medium">
+                <td className="px-3 py-2.5 text-grey text-xs font-medium">
                   Free
                 </td>
-                <td className="px-3 py-2.5 text-gray-600 text-xs">
+                <td className="px-3 py-2.5 text-grey text-xs">
                   ~$22/month (Creative Cloud)
                 </td>
-                <td className="px-3 py-2.5 text-gray-600 text-xs">
+                <td className="px-3 py-2.5 text-grey text-xs">
                   Free (Studio $295 one-time)
                 </td>
-                <td className="px-3 py-2.5 text-gray-600 text-xs">
+                <td className="px-3 py-2.5 text-grey text-xs">
                   ~$12/month + preset packs $10–$200
                 </td>
               </tr>
-              <tr className="border-b border-gray-100">
-                <td className="px-3 py-2.5 text-gray-800 font-medium text-xs">
+              <tr className="border-b border-hair">
+                <td className="px-3 py-2.5 text-ink font-medium text-xs">
                   Install required
                 </td>
-                <td className="px-3 py-2.5 text-gray-700 text-xs font-medium">
+                <td className="px-3 py-2.5 text-grey text-xs font-medium">
                   No — runs in browser
                 </td>
-                <td className="px-3 py-2.5 text-gray-600 text-xs">
+                <td className="px-3 py-2.5 text-grey text-xs">
                   Yes — 3+ GB download
                 </td>
-                <td className="px-3 py-2.5 text-gray-600 text-xs">
+                <td className="px-3 py-2.5 text-grey text-xs">
                   Yes — 2+ GB download
                 </td>
-                <td className="px-3 py-2.5 text-gray-600 text-xs">
+                <td className="px-3 py-2.5 text-grey text-xs">
                   Yes — requires Lightroom app
                 </td>
               </tr>
-              <tr className="border-b border-gray-100">
-                <td className="px-3 py-2.5 text-gray-800 font-medium text-xs">
+              <tr className="border-b border-hair">
+                <td className="px-3 py-2.5 text-ink font-medium text-xs">
                   Film look presets
                 </td>
-                <td className="px-3 py-2.5 text-gray-700 text-xs font-medium">
+                <td className="px-3 py-2.5 text-grey text-xs font-medium">
                   14 included (free)
                 </td>
-                <td className="px-3 py-2.5 text-gray-600 text-xs">
+                <td className="px-3 py-2.5 text-grey text-xs">
                   Via .cube import or paid packs
                 </td>
-                <td className="px-3 py-2.5 text-gray-600 text-xs">
+                <td className="px-3 py-2.5 text-grey text-xs">
                   Via .cube import (many free packs available)
                 </td>
-                <td className="px-3 py-2.5 text-gray-600 text-xs">
+                <td className="px-3 py-2.5 text-grey text-xs">
                   Paid preset packs (variable quality)
                 </td>
               </tr>
-              <tr className="border-b border-gray-100">
-                <td className="px-3 py-2.5 text-gray-800 font-medium text-xs">
+              <tr className="border-b border-hair">
+                <td className="px-3 py-2.5 text-ink font-medium text-xs">
                   Batch processing
                 </td>
-                <td className="px-3 py-2.5 text-gray-700 text-xs font-medium">
+                <td className="px-3 py-2.5 text-grey text-xs font-medium">
                   Yes — ZIP download
                 </td>
-                <td className="px-3 py-2.5 text-gray-600 text-xs">
+                <td className="px-3 py-2.5 text-grey text-xs">
                   Yes (Actions/Scripts)
                 </td>
-                <td className="px-3 py-2.5 text-gray-600 text-xs">
+                <td className="px-3 py-2.5 text-grey text-xs">
                   Yes (timeline-based)
                 </td>
-                <td className="px-3 py-2.5 text-gray-600 text-xs">
+                <td className="px-3 py-2.5 text-grey text-xs">
                   Yes (sync settings)
                 </td>
               </tr>
-              <tr className="border-b border-gray-100">
-                <td className="px-3 py-2.5 text-gray-800 font-medium text-xs">
+              <tr className="border-b border-hair">
+                <td className="px-3 py-2.5 text-ink font-medium text-xs">
                   Privacy (no upload)
                 </td>
-                <td className="px-3 py-2.5 text-gray-700 text-xs font-medium">
+                <td className="px-3 py-2.5 text-grey text-xs font-medium">
                   Yes — 100% local
                 </td>
-                <td className="px-3 py-2.5 text-gray-600 text-xs">
+                <td className="px-3 py-2.5 text-grey text-xs">
                   Yes — local desktop app
                 </td>
-                <td className="px-3 py-2.5 text-gray-600 text-xs">
+                <td className="px-3 py-2.5 text-grey text-xs">
                   Yes — local desktop app
                 </td>
-                <td className="px-3 py-2.5 text-gray-600 text-xs">
+                <td className="px-3 py-2.5 text-grey text-xs">
                   Cloud sync optional
                 </td>
               </tr>
-              <tr className="border-b border-gray-100">
-                <td className="px-3 py-2.5 text-gray-800 font-medium text-xs">
+              <tr className="border-b border-hair">
+                <td className="px-3 py-2.5 text-ink font-medium text-xs">
                   Exports .cube LUT files
                 </td>
-                <td className="px-3 py-2.5 text-gray-600 text-xs">
+                <td className="px-3 py-2.5 text-grey text-xs">
                   No
                 </td>
-                <td className="px-3 py-2.5 text-gray-600 text-xs">
+                <td className="px-3 py-2.5 text-grey text-xs">
                   No (applies them, does not create)
                 </td>
-                <td className="px-3 py-2.5 text-gray-700 text-xs font-medium">
+                <td className="px-3 py-2.5 text-grey text-xs font-medium">
                   Yes (Studio version)
                 </td>
-                <td className="px-3 py-2.5 text-gray-600 text-xs">
+                <td className="px-3 py-2.5 text-grey text-xs">
                   No
                 </td>
               </tr>
               <tr>
-                <td className="px-3 py-2.5 text-gray-800 font-medium text-xs">
+                <td className="px-3 py-2.5 text-ink font-medium text-xs">
                   Video support
                 </td>
-                <td className="px-3 py-2.5 text-gray-600 text-xs">
+                <td className="px-3 py-2.5 text-grey text-xs">
                   No — photos only
                 </td>
-                <td className="px-3 py-2.5 text-gray-600 text-xs">
+                <td className="px-3 py-2.5 text-grey text-xs">
                   Limited
                 </td>
-                <td className="px-3 py-2.5 text-gray-700 text-xs font-medium">
+                <td className="px-3 py-2.5 text-grey text-xs font-medium">
                   Yes — primary use case
                 </td>
-                <td className="px-3 py-2.5 text-gray-600 text-xs">
+                <td className="px-3 py-2.5 text-grey text-xs">
                   No
                 </td>
               </tr>
@@ -736,13 +736,13 @@ export default function FreeLutGeneratorOnlinePage() {
           </table>
         </div>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The table shows a clear pattern. If you need to create or export actual
           .cube LUT files for a video pipeline, DaVinci Resolve Studio is the
           correct answer — and it is free in its base version. FilmLab is not
           designed for that use case and does not attempt it.
         </p>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           If you need to apply a consistent cinematic look to photos — for Instagram,
           a blog, a portfolio, a brand shoot — FilmLab is faster to start, costs
           nothing, and requires no installation. It handles the 95% of LUT-related
@@ -752,56 +752,56 @@ export default function FreeLutGeneratorOnlinePage() {
 
         <h2
           id="when-to-use-filmlab"
-          className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight"
+          className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight"
         >
           When FilmLab is the right tool — and when it is not
         </h2>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           FilmLab is the right choice if:
         </h3>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
+          <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
             You want to apply a consistent film look to photos for social media,
             a blog, a portfolio, or a brand shoot
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
+          <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
             You do not want to install or pay for desktop software
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
+          <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
             You want to batch process a set of photos with the same look quickly
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
+          <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
             You want full manual control over the look without a subscription
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
+          <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
             You are working with HEIC files from an iPhone and do not want to
             convert them first
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
+          <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
             Privacy matters — your photos should not leave your device
           </li>
         </ul>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Use a desktop app instead if:
         </h3>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
+          <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
             You need to export a .cube LUT file for DaVinci Resolve, Premiere Pro,
             or Final Cut Pro — use DaVinci Resolve (free for most users)
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
+          <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
             You need to apply a color grade to video footage — FilmLab handles
             still images only
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
+          <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
             You are doing professional print-production retouching that requires
             non-destructive RAW editing — use Lightroom or Capture One
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
+          <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
             You need to load a third-party .cube file that you already own —
             FilmLab does not currently support external LUT file import
           </li>
@@ -809,23 +809,23 @@ export default function FreeLutGeneratorOnlinePage() {
 
         <h2
           id="color-match-tip"
-          className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight"
+          className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight"
         >
           Bonus: match colors across your whole photo set
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Once you have applied a film look to your photos in FilmLab, a common
           next step is ensuring consistent color temperature across a set of images
           shot in different lighting conditions. If some photos are warmer or cooler
           than others despite using the same preset, the underlying white balance
           differences in the originals are showing through.
         </p>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           SammaPix includes a{" "}
           <Link
             href="/tools/color-match"
-            className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
+            className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
           >
             color match tool
           </Link>{" "}
@@ -833,38 +833,38 @@ export default function FreeLutGeneratorOnlinePage() {
           photos to match it. Running your FilmLab output through{" "}
           <Link
             href="/tools/color-match"
-            className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
+            className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
           >
             color match
           </Link>{" "}
           with one anchor image tightens the consistency of a batch further.
           Both tools run entirely in the browser — no upload, no account.
         </p>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           If you also need to reduce file size after applying the film look —
           for web publishing, social media, or email — the{" "}
           <Link
             href="/tools/compress"
-            className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
+            className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
           >
             SammaPix compress tool
           </Link>{" "}
           handles JPEG, PNG, WebP, and HEIC in the same browser tab with no upload.
         </p>
 
-        <hr className="my-8 border-gray-100" />
+        <hr className="my-8 border-hair" />
 
         <h2
           id="faq"
-          className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight"
+          className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight"
         >
           FAQ
         </h2>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           What is a LUT and how does it work on photos?
         </h3>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           A LUT (Look-Up Table) is a mathematical map that transforms every color
           in your image to a new color value, producing a consistent cinematic or
           film look. In video editing software, LUTs are loaded as .cube files.
@@ -872,20 +872,20 @@ export default function FreeLutGeneratorOnlinePage() {
           adjustments — which is what SammaPix FilmLab does entirely in your browser.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Does SammaPix FilmLab export .cube LUT files?
         </h3>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           No. FilmLab applies film looks directly to your photos and exports the
           finished images with the look baked in. It does not export .cube files for
           video editing pipelines. If you need a .cube file for DaVinci Resolve or
           Premiere Pro, DaVinci Resolve (free in its base version) is the correct tool.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Which film presets are available in SammaPix FilmLab?
         </h3>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           FilmLab includes 14 presets: 6 classic film stocks — Kodak Gold, Fuji
           Pro 400H, Ilford HP5, Cinematic Teal, Faded 70s, and Cross Process —
           plus 8 exclusive Samma signature presets. Each preset can be fine-tuned
@@ -893,30 +893,30 @@ export default function FreeLutGeneratorOnlinePage() {
           split-toning sliders.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Is there a free online tool to apply film looks to photos without Photoshop?
         </h3>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Yes. SammaPix FilmLab applies 14 LUT-style film presets to your photos
           directly in your browser — no upload, no Photoshop, no Lightroom, no
           subscription. Drop your photos, choose a preset, adjust the sliders,
           and download the results. Everything runs locally on your device.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Can I apply the same film look to multiple photos at once?
         </h3>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Yes. Upload your full batch, set your look using a preset and the sliders,
           then click &quot;Apply to all.&quot; FilmLab processes every photo with identical
           settings and lets you download all results as a single ZIP archive. File
           format mixing — JPEG, PNG, WebP, HEIC — is supported in the same batch.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Are my photos uploaded to a server when using FilmLab?
         </h3>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           No. All image processing in FilmLab runs entirely in your browser using
           the Canvas API. Your photos never leave your device. You can verify this
           by opening your browser&apos;s network inspector while using the tool: you

@@ -20,7 +20,7 @@ import { resolveFileLimit } from "@/lib/constants";
 // ── Constants ─────────────────────────────────────────────────────────────────
 
 const MAX_FILES_FREE = 10;
-const MAX_FILES_PRO = 100;
+const MAX_FILES_PRO = 500;
 const MAX_FILE_SIZE = 50 * 1024 * 1024;
 
 type Quality = "high" | "balanced" | "small";

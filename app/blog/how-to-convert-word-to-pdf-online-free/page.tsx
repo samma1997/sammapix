@@ -179,17 +179,17 @@ export default function HowToConvertWordToPdfPage() {
         }
         ctaBlock={
           <div className="bg-paper border border-hair rounded-md p-6">
-            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
+            <h3 className="font-display text-base font-semibold text-ink mb-2">
               Convert Word to PDF right now, no upload needed
             </h3>
-            <p className="text-sm text-gray-600 mb-4">
+            <p className="text-sm text-grey mb-4">
               Drop your .docx file. It converts in your browser using docx-preview and jsPDF.
               Nothing is uploaded. Free for single files.
             </p>
             <div className="flex flex-wrap gap-3 items-center">
               <Link
                 href="/tools/word-to-pdf"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
               >
                 Open Word to PDF, Free
                 <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -370,24 +370,24 @@ export default function HowToConvertWordToPdfPage() {
             <tbody>
               <tr>
                 <td className="px-3 py-2 border border-hair">Adobe Acrobat Online</td>
-                <td className="px-3 py-2 border border-hair text-red-600">Yes</td>
+                <td className="px-3 py-2 border border-hair text-[#B42318]">Yes</td>
                 <td className="px-3 py-2 border border-hair">Stored temporarily on Adobe servers</td>
               </tr>
               <tr className="bg-paper">
                 <td className="px-3 py-2 border border-hair">Smallpdf</td>
-                <td className="px-3 py-2 border border-hair text-red-600">Yes</td>
+                <td className="px-3 py-2 border border-hair text-[#B42318]">Yes</td>
                 <td className="px-3 py-2 border border-hair">Stored for 1 hour by default</td>
               </tr>
               <tr>
                 <td className="px-3 py-2 border border-hair">ILovePDF</td>
-                <td className="px-3 py-2 border border-hair text-red-600">Yes</td>
+                <td className="px-3 py-2 border border-hair text-[#B42318]">Yes</td>
                 <td className="px-3 py-2 border border-hair">2 hours on free plan</td>
               </tr>
               <tr className="bg-paper">
                 <td className="px-3 py-2 border border-hair">
                   <Link href="/tools/word-to-pdf" className="text-ink hover:underline font-medium">SammaPix Word to PDF</Link>
                 </td>
-                <td className="px-3 py-2 border border-hair text-green-600 font-medium">No</td>
+                <td className="px-3 py-2 border border-hair text-ink font-medium">No</td>
                 <td className="px-3 py-2 border border-hair">File never leaves your browser</td>
               </tr>
             </tbody>

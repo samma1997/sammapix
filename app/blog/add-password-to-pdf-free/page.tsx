@@ -270,10 +270,10 @@ export default function AddPasswordToPdfFreePage() {
         }
         ctaBlock={
           <div className="bg-paper border border-hair rounded-md p-6">
-            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
+            <h3 className="font-display text-base font-semibold text-ink mb-2">
               Add a password to your PDF free, no upload needed
             </h3>
-            <p className="text-sm text-gray-600 mb-4">
+            <p className="text-sm text-grey mb-4">
               SammaPix PDF Protect encrypts your PDF in your browser via @cantoo/pdf-lib. AES-256 open-password
               encryption. Your unprotected file never reaches any server. Honest about forgotten-password risk.
               Free, no signup.
@@ -281,7 +281,7 @@ export default function AddPasswordToPdfFreePage() {
             <div className="flex flex-wrap gap-3 items-center">
               <Link
                 href="/tools/pdf-protect"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
               >
                 Open PDF Protect, Free
                 <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -305,83 +305,83 @@ export default function AddPasswordToPdfFreePage() {
 
         {/* ── Section 1: Why not upload ──────────────────────────────────── */}
 
-        <h2 id="why-not-upload" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="why-not-upload" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Why you should not upload sensitive PDFs to add a password
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Search for &quot;add password to PDF free&quot; and you will find dozens of tools: iLovePDF, Smallpdf, Adobe Online, PDF24, and many more. Most of them work. But there is a sequence of events that almost no one thinks about carefully:
         </p>
 
         <ol className="mb-4 space-y-2">
-          <li className="text-sm text-gray-600 ml-5 list-decimal">You drag your PDF — a contract, a financial statement, a medical record — onto the website.</li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">The unprotected file travels over the internet to their server.</li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">Their server reads the entire document content.</li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">Their server applies the password and sends the encrypted version back to you.</li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">Their privacy policy says the file is deleted after one hour. You cannot verify this.</li>
+          <li className="text-sm text-grey ml-5 list-decimal">You drag your PDF — a contract, a financial statement, a medical record — onto the website.</li>
+          <li className="text-sm text-grey ml-5 list-decimal">The unprotected file travels over the internet to their server.</li>
+          <li className="text-sm text-grey ml-5 list-decimal">Their server reads the entire document content.</li>
+          <li className="text-sm text-grey ml-5 list-decimal">Their server applies the password and sends the encrypted version back to you.</li>
+          <li className="text-sm text-grey ml-5 list-decimal">Their privacy policy says the file is deleted after one hour. You cannot verify this.</li>
         </ol>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The paradox is clear: to protect a document from unauthorized access, you sent the unprotected document to a company you do not know and granted them access to it. The encrypted version you downloaded is secure. The version that traveled to their server was not.
         </p>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           For most documents — a recipe PDF, a presentation — this does not matter much. But for the documents most likely to need a password (contracts, tax documents, medical records, confidential reports), sending an unprotected copy to a third-party server is a meaningful risk.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           The alternative: encryption in your browser
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Modern browsers can run the full AES-256 encryption process locally, without any server involvement. When you use{" "}
           <Link href="/tools/pdf-protect" className="text-ink hover:underline">SammaPix PDF Protect</Link>,{" "}
           the PDF is read into browser memory via the FileReader API, encrypted by{" "}
-          <a href="https://github.com/cantoo-scribe/pdf-lib" target="_blank" rel="noopener noreferrer" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">@cantoo/pdf-lib</a>{" "}
+          <a href="https://github.com/cantoo-scribe/pdf-lib" target="_blank" rel="noopener noreferrer" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">@cantoo/pdf-lib</a>{" "}
           using your password, and downloaded directly from memory as a Blob. No version of your file — protected or unprotected — ever leaves your device. You can verify this by watching the Network tab in DevTools while the tool runs.
         </p>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The privacy guarantee is not a claim that depends on trusting a privacy policy. It is a structural property of the tool&apos;s architecture that you can audit yourself in under two minutes.
         </p>
 
         {/* ── Section 2: Open vs owner password ─────────────────────────── */}
 
-        <h2 id="open-vs-owner-password" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="open-vs-owner-password" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Open password vs owner password: which one you actually need
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Before adding a password to your PDF, it is important to understand that the PDF specification defines two entirely different types of &quot;password&quot; that do completely different things. Knowing the difference tells you exactly what protection you are getting.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Open password: real encryption that controls access
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           An open password (also called a user password or document-open password) encrypts the actual content of the PDF using AES-256. The file binary becomes ciphertext — meaningless data without the decryption key. Any PDF viewer that tries to open the file will display a password prompt. Without the correct password, nothing is readable.
         </p>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           This is what you need if:
         </p>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">You want to control who can view the document at all.</li>
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">You are sending a document to a specific person and want to ensure only they can open it.</li>
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">You are storing a sensitive document in cloud storage or on a shared device.</li>
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">You want to control who can view the document at all.</li>
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">You are sending a document to a specific person and want to ensure only they can open it.</li>
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">You are storing a sensitive document in cloud storage or on a shared device.</li>
         </ul>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Owner password: permission flags, not real encryption
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           An owner password (also called a permissions password or restrictions password) works completely differently. It does not encrypt the content — the PDF opens freely in any viewer without any password. What the owner password does is set permission flags in the file that instruct compliant PDF viewers to block specific actions: printing, copying text, editing, or filling forms.
         </p>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           This is often called &quot;PDF protection&quot; but it is more accurately &quot;PDF restrictions.&quot; Anyone can read the document. The restrictions only work on software that chooses to enforce them — the underlying content is accessible to any tool that ignores the flags.
         </p>
 
@@ -389,32 +389,32 @@ export default function AddPasswordToPdfFreePage() {
           <table className="w-full text-sm border-collapse">
             <thead>
               <tr>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">What you want</th>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Password type needed</th>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Tool</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">What you want</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Password type needed</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Tool</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600">Prevent the PDF from being opened without a password</td>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Open password (user password) — encrypts content</td>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium text-green-700"><Link href="/tools/pdf-protect" className="text-ink hover:underline">SammaPix PDF Protect</Link></td>
+                <td className="p-3 border border-hair text-grey">Prevent the PDF from being opened without a password</td>
+                <td className="p-3 border border-hair text-grey font-medium">Open password (user password) — encrypts content</td>
+                <td className="p-3 border border-hair text-grey font-medium text-ink"><Link href="/tools/pdf-protect" className="text-ink hover:underline">SammaPix PDF Protect</Link></td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600">Allow viewing but block printing or copying</td>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Owner password (permissions password) — sets flags only</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Adobe Acrobat Pro or a permissions-aware PDF editor</td>
+                <td className="p-3 border border-hair text-grey">Allow viewing but block printing or copying</td>
+                <td className="p-3 border border-hair text-grey font-medium">Owner password (permissions password) — sets flags only</td>
+                <td className="p-3 border border-hair text-grey">Adobe Acrobat Pro or a permissions-aware PDF editor</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600">Remove printing/copying restrictions from a locked PDF</td>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Remove owner-password flags</td>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium text-green-700"><Link href="/tools/pdf-unlock" className="text-ink hover:underline">SammaPix PDF Unlock</Link></td>
+                <td className="p-3 border border-hair text-grey">Remove printing/copying restrictions from a locked PDF</td>
+                <td className="p-3 border border-hair text-grey font-medium">Remove owner-password flags</td>
+                <td className="p-3 border border-hair text-grey font-medium text-ink"><Link href="/tools/pdf-unlock" className="text-ink hover:underline">SammaPix PDF Unlock</Link></td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           SammaPix PDF Protect adds an open password — real AES-256 content encryption. If your goal is to control who can view the document, this is the right tool. If you have the opposite problem (a PDF that opens freely but blocks printing or copying), see{" "}
           <Link href="/tools/pdf-unlock" className="text-ink hover:underline">SammaPix PDF Unlock</Link>{" "}
           and the guide{" "}
@@ -424,14 +424,14 @@ export default function AddPasswordToPdfFreePage() {
         {/* ── Tool CTA #1 ────────────────────────────────────────────────── */}
 
         <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
-          <p className="text-sm font-medium text-gray-900 mb-2">Add a password to your PDF without uploading it</p>
-          <p className="text-sm text-gray-600 mb-3">
+          <p className="text-sm font-medium text-ink mb-2">Add a password to your PDF without uploading it</p>
+          <p className="text-sm text-grey mb-3">
             AES-256 encryption in your browser. Your unprotected file never reaches any server.
             Honest about forgotten-password risk. Free, no signup.
           </p>
           <Link
             href="/tools/pdf-protect"
-            className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
           >
             Open PDF Protect, Free <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
           </Link>
@@ -439,183 +439,183 @@ export default function AddPasswordToPdfFreePage() {
 
         {/* ── Section 3: Step by step ───────────────────────────────────── */}
 
-        <h2 id="how-to-add-password-free" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="how-to-add-password-free" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           How to add a password to a PDF free, step by step
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The full process takes under a minute:
         </p>
 
         <ol className="mb-4 space-y-3">
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Open sammapix.com/tools/pdf-protect</strong> in Chrome, Safari, Firefox, or Edge. No account required. The tool loads entirely in your browser.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Open sammapix.com/tools/pdf-protect</strong> in Chrome, Safari, Firefox, or Edge. No account required. The tool loads entirely in your browser.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Drop your PDF onto the dropzone</strong> or click to browse. The file is loaded into browser memory using the FileReader API. No network request is made.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Drop your PDF onto the dropzone</strong> or click to browse. The file is loaded into browser memory using the FileReader API. No network request is made.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Type your password.</strong> Choose a strong, unique password. This is what anyone will need to enter to open the file. It is not stored anywhere — if you forget it, the file cannot be recovered. Store the password in a password manager (1Password, Bitwarden, Apple Keychain) before proceeding.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Type your password.</strong> Choose a strong, unique password. This is what anyone will need to enter to open the file. It is not stored anywhere — if you forget it, the file cannot be recovered. Store the password in a password manager (1Password, Bitwarden, Apple Keychain) before proceeding.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Click Protect PDF.</strong> @cantoo/pdf-lib applies AES-256 encryption in your browser. Typical PDFs process in under a second.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Click Protect PDF.</strong> @cantoo/pdf-lib applies AES-256 encryption in your browser. Typical PDFs process in under a second.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Download the protected PDF.</strong> The encrypted file is served from browser memory as a Blob URL. Click Download. No network request carries your file anywhere.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Download the protected PDF.</strong> The encrypted file is served from browser memory as a Blob URL. Click Download. No network request carries your file anywhere.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Test the protection.</strong> Open the downloaded PDF in a different application. Try entering the wrong password first — confirm it is rejected. Then enter the correct password and confirm the document opens. This takes 30 seconds and confirms the encryption is working.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Test the protection.</strong> Open the downloaded PDF in a different application. Try entering the wrong password first — confirm it is rejected. Then enter the correct password and confirm the document opens. This takes 30 seconds and confirms the encryption is working.
           </li>
         </ol>
 
         {/* ── Section 4: Encryption algorithm ──────────────────────────── */}
 
-        <h2 id="encryption-algorithm" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="encryption-algorithm" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           What encryption is used and what it means for security
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           SammaPix PDF Protect uses AES-256 (Advanced Encryption Standard, 256-bit key). This is the highest encryption level defined in the PDF 2.0 specification (ISO 32000-2) and the same algorithm used by governments and financial institutions to protect classified data.
         </p>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The practical implication: with a strong password, a brute-force attack against AES-256 is computationally infeasible with current and foreseeable technology. The weakness in most real-world PDF security is not the encryption algorithm — it is weak, guessable, or reused passwords.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           What makes a password strong enough?
         </h3>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
-            <strong className="text-gray-800">Length over complexity.</strong> A 16-character random password is stronger than an 8-character password with symbols and numbers. Longer is better.
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
+            <strong className="text-ink">Length over complexity.</strong> A 16-character random password is stronger than an 8-character password with symbols and numbers. Longer is better.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
-            <strong className="text-gray-800">Avoid dictionary words.</strong> Phrases like &quot;password123&quot; or &quot;Summer2026!&quot; are cracked quickly by dictionary attacks. Random character strings are far more resistant.
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
+            <strong className="text-ink">Avoid dictionary words.</strong> Phrases like &quot;password123&quot; or &quot;Summer2026!&quot; are cracked quickly by dictionary attacks. Random character strings are far more resistant.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
-            <strong className="text-gray-800">Use a password generator.</strong> Password managers (1Password, Bitwarden, Apple Keychain) include generators that create strong, random passwords and store them securely. Use one.
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
+            <strong className="text-ink">Use a password generator.</strong> Password managers (1Password, Bitwarden, Apple Keychain) include generators that create strong, random passwords and store them securely. Use one.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
-            <strong className="text-gray-800">Unique per document.</strong> Use a different password for each protected PDF. If one password is ever compromised, the others remain secure.
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
+            <strong className="text-ink">Unique per document.</strong> Use a different password for each protected PDF. If one password is ever compromised, the others remain secure.
           </li>
         </ul>
 
         {/* ── Section 5: Forgotten password ─────────────────────────────── */}
 
-        <h2 id="forgotten-password" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="forgotten-password" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           What happens if you forget the password: the honest answer
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Most online PDF tools do not address this question clearly. Here is the complete truth:
         </p>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
-          <strong className="text-gray-800">If you forget the password you set, the PDF content is not recoverable.</strong>
+        <p className="text-sm text-grey leading-relaxed mb-3">
+          <strong className="text-ink">If you forget the password you set, the PDF content is not recoverable.</strong>
         </p>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The password is not stored anywhere. AES-256 encryption does not have a backdoor. The tool runs in your browser and involves no server — there is no account system that could store or reset it. The encrypted file is just a sequence of ciphertext that requires the correct decryption key to become readable content.
         </p>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           This is the correct behavior for a secure encryption tool. Tools that offer &quot;forgot my password&quot; recovery either use weak encryption that can be broken, or they have a server-side backdoor — meaning they can access your encrypted content without your password. Either way, the protection is compromised.
         </p>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The practical consequence: before you download a password-protected PDF, make sure the password is saved somewhere secure. Here are the options in order of reliability:
         </p>
 
         <ol className="mb-4 space-y-2">
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">A password manager</strong> (1Password, Bitwarden, Apple Keychain, Dashlane). This is the best option — the password is encrypted locally, backed up, and accessible when you need it.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">A password manager</strong> (1Password, Bitwarden, Apple Keychain, Dashlane). This is the best option — the password is encrypted locally, backed up, and accessible when you need it.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">A separate encrypted note</strong> (not in the same document or the same email as the PDF).
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">A separate encrypted note</strong> (not in the same document or the same email as the PDF).
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">A backup of the unprotected original</strong>. If you keep the original unprotected PDF, you can always re-protect it with a new password if needed.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">A backup of the unprotected original</strong>. If you keep the original unprotected PDF, you can always re-protect it with a new password if needed.
           </li>
         </ol>
 
         {/* ── Section 6: Password best practices ────────────────────────── */}
 
-        <h2 id="password-best-practices" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="password-best-practices" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Password best practices for PDF protection
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Beyond choosing a strong password, there are a few operational practices that significantly improve the security and usability of password-protected PDFs:
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Send the password separately
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           If you are sharing a password-protected PDF with someone, do not include the password in the same email as the PDF. An attacker who intercepts the email gets both the encrypted file and the key to open it. Send the password through a different channel — a phone call, a text message (SMS or Signal), or a separate email sent at a different time.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Use a consistent naming convention for protected files
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
-          A naming convention like <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">contract-acme-2026-protected.pdf</code> makes it easy to identify which files are protected and find the corresponding passwords in your password manager. The word &quot;protected&quot; in the filename is a reminder, not a security measure — the encryption is what matters.
+        <p className="text-sm text-grey leading-relaxed mb-3">
+          A naming convention like <code className="text-xs bg-paper px-1 py-0.5 rounded font-mono">contract-acme-2026-protected.pdf</code> makes it easy to identify which files are protected and find the corresponding passwords in your password manager. The word &quot;protected&quot; in the filename is a reminder, not a security measure — the encryption is what matters.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Inform the recipient before sending
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Let the recipient know a password-protected PDF is coming and how they will receive the password. Many people are confused when a PDF asks for a password and may assume the file is corrupted. A brief message like &quot;I am sending you a protected PDF. The password is coming via text&quot; prevents confusion and ensures they know the file is legitimate.
         </p>
 
         {/* ── Section 7: When to use owner password ─────────────────────── */}
 
-        <h2 id="when-owner-password" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="when-owner-password" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           When to use an owner password instead (restrict printing or copying)
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           There are cases where you want to share a PDF that anyone can view, but you want to discourage printing, copying, or editing. This is not content protection — it is usage restriction. The PDF content is readable; you are only telling compliant viewers to disable certain actions.
         </p>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Common use cases for owner-password restrictions:
         </p>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
-            <strong className="text-gray-800">Digital contracts and signed documents.</strong> E-signature platforms like DocuSign apply restrictions to prevent post-signature modification. The signed document is viewable by all parties but cannot be edited.
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
+            <strong className="text-ink">Digital contracts and signed documents.</strong> E-signature platforms like DocuSign apply restrictions to prevent post-signature modification. The signed document is viewable by all parties but cannot be edited.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
-            <strong className="text-gray-800">Educational materials and reports.</strong> Distributing PDFs where you want to discourage text extraction — though note that these restrictions can be removed by browser-based tools like{" "}
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
+            <strong className="text-ink">Educational materials and reports.</strong> Distributing PDFs where you want to discourage text extraction — though note that these restrictions can be removed by browser-based tools like{" "}
             <Link href="/tools/pdf-unlock" className="text-ink hover:underline">PDF Unlock</Link>.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
-            <strong className="text-gray-800">Invoices and receipts.</strong> Some invoicing tools add restrictions by default to create &quot;read-only&quot; documents, though this is often more inconvenient than effective.
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
+            <strong className="text-ink">Invoices and receipts.</strong> Some invoicing tools add restrictions by default to create &quot;read-only&quot; documents, though this is often more inconvenient than effective.
           </li>
         </ul>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           For owner-password restrictions, you need a PDF editor that supports this feature (Adobe Acrobat Pro, PDFelement, or similar). SammaPix PDF Protect adds open-password encryption, not owner-password restrictions. The two tools serve different purposes.
         </p>
 
         {/* ── Tool CTA #2 ────────────────────────────────────────────────── */}
 
         <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
-          <p className="text-sm font-medium text-gray-900 mb-2">Your PDF stays on your device throughout</p>
-          <p className="text-sm text-gray-600 mb-3">
+          <p className="text-sm font-medium text-ink mb-2">Your PDF stays on your device throughout</p>
+          <p className="text-sm text-grey mb-3">
             AES-256 encryption free in your browser. No upload, no account. Honest: forgotten password means file not recoverable.
             Verifiable via DevTools. Free.
           </p>
           <div className="flex flex-wrap gap-3">
             <Link
               href="/tools/pdf-protect"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
             >
               Open PDF Protect, Free <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
@@ -630,69 +630,69 @@ export default function AddPasswordToPdfFreePage() {
 
         {/* ── Section 8: Verify no upload ───────────────────────────────── */}
 
-        <h2 id="verify-no-upload" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="verify-no-upload" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           How to verify no upload happens when you add a password
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           This is the method security researchers use to audit tools that claim to be privacy-safe. It takes under two minutes and gives you a definitive answer:
         </p>
 
         <ol className="mb-4 space-y-3">
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Open DevTools.</strong> Press F12 (Windows/Linux) or Command Option I (Mac). On Safari, enable the Develop menu first under Settings → Advanced.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Open DevTools.</strong> Press F12 (Windows/Linux) or Command Option I (Mac). On Safari, enable the Develop menu first under Settings → Advanced.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Go to the Network tab.</strong> Clear existing entries with the clear button so you start with a clean log.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Go to the Network tab.</strong> Clear existing entries with the clear button so you start with a clean log.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Drop your PDF, enter a password, and click Protect PDF.</strong> Watch the Network panel continuously from the moment you drop the file to the moment you click Download.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Drop your PDF, enter a password, and click Protect PDF.</strong> Watch the Network panel continuously from the moment you drop the file to the moment you click Download.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Observe: zero outgoing requests carrying your file.</strong> You will see requests for static page assets when the tool loads. During encryption and download, the Network panel will be silent. Nothing sends your PDF bytes to any server.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Observe: zero outgoing requests carrying your file.</strong> You will see requests for static page assets when the tool loads. During encryption and download, the Network panel will be silent. Nothing sends your PDF bytes to any server.
           </li>
         </ol>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           For comparison: run the same test on iLovePDF or Smallpdf. You will see a large outgoing POST request carrying your PDF bytes to their server. The difference is visible, measurable, and definitive.
         </p>
 
         {/* ── Section 9: Related PDF tools ─────────────────────────────── */}
 
-        <h2 id="related-pdf-tools" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="related-pdf-tools" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Other PDF tools that run in your browser
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           SammaPix offers a full suite of browser-based PDF tools. All process locally with no upload and no server:
         </p>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800"><Link href="/tools/pdf-protect" className="text-ink hover:underline">PDF Protect</Link></strong>: add AES-256 open-password encryption to any PDF in your browser. File never leaves your device. See the full guide at{" "}
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink"><Link href="/tools/pdf-protect" className="text-ink hover:underline">PDF Protect</Link></strong>: add AES-256 open-password encryption to any PDF in your browser. File never leaves your device. See the full guide at{" "}
             <Link href="/blog/password-protect-pdf-online-no-upload" className="text-ink hover:underline">Password protect a PDF online without uploading it</Link>.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800"><Link href="/tools/pdf-unlock" className="text-ink hover:underline">PDF Unlock</Link></strong>: remove printing, copying, and editing restrictions from PDFs that open without a password (owner-password restrictions). The complement to PDF Protect. See the guide at{" "}
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink"><Link href="/tools/pdf-unlock" className="text-ink hover:underline">PDF Unlock</Link></strong>: remove printing, copying, and editing restrictions from PDFs that open without a password (owner-password restrictions). The complement to PDF Protect. See the guide at{" "}
             <Link href="/blog/remove-pdf-password-restrictions" className="text-ink hover:underline">How to remove PDF printing and copying restrictions</Link>.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800"><Link href="/tools/pdf-compress" className="text-ink hover:underline">PDF Compress</Link></strong>: reduce file size before encrypting. Smaller PDFs transfer faster and take up less storage. See the full guide at{" "}
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink"><Link href="/tools/pdf-compress" className="text-ink hover:underline">PDF Compress</Link></strong>: reduce file size before encrypting. Smaller PDFs transfer faster and take up less storage. See the full guide at{" "}
             <Link href="/blog/compress-pdf-online-no-upload" className="text-ink hover:underline">Compress a PDF online without uploading it</Link>.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800"><Link href="/tools/pdf-split" className="text-ink hover:underline">PDF Split</Link></strong>: extract only the pages you need before protecting. Protect just the sensitive section of a larger document.
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink"><Link href="/tools/pdf-split" className="text-ink hover:underline">PDF Split</Link></strong>: extract only the pages you need before protecting. Protect just the sensitive section of a larger document.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800"><Link href="/tools/pdf-merge" className="text-ink hover:underline">PDF Merge</Link></strong>: combine multiple documents into one before applying a single password. Useful for document packages.
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink"><Link href="/tools/pdf-merge" className="text-ink hover:underline">PDF Merge</Link></strong>: combine multiple documents into one before applying a single password. Useful for document packages.
           </li>
         </ul>
 
         {/* ── Tool CTA #3 ────────────────────────────────────────────────── */}
 
-        <div data-tts-skip className="bg-gray-50 border border-gray-200 rounded-md p-5 mb-8">
-          <p className="text-sm font-medium text-gray-900 mb-2">All your PDF needs, all in-browser</p>
-          <p className="text-sm text-gray-600 mb-3">
+        <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
+          <p className="text-sm font-medium text-ink mb-2">All your PDF needs, all in-browser</p>
+          <p className="text-sm text-grey mb-3">
             Protect, unlock, compress, split, and merge PDFs without uploading them anywhere.
             All tools run locally via @cantoo/pdf-lib and pdf.js. No server. No signup. No watermark.
           </p>
@@ -733,13 +733,13 @@ export default function AddPasswordToPdfFreePage() {
         {/* ── FAQ ──────────────────────────────────────────────────────────── */}
 
         <section id="faq">
-          <h2 className="font-display text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+          <h2 className="font-display text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
             FAQ
           </h2>
           {faqSchema.mainEntity.map((item, i) => (
             <div key={i} className="mb-6">
-              <h3 className="font-display text-base font-medium text-gray-900 mb-2">{item.name}</h3>
-              <p className="text-sm text-gray-600 leading-relaxed">{item.acceptedAnswer.text}</p>
+              <h3 className="font-display text-base font-medium text-ink mb-2">{item.name}</h3>
+              <p className="text-sm text-grey leading-relaxed">{item.acceptedAnswer.text}</p>
             </div>
           ))}
         </section>

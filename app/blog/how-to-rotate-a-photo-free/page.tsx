@@ -272,17 +272,17 @@ export default function HowToRotateAPhotoFreePage() {
         }
         ctaBlock={
           <div className="bg-paper border border-hair rounded-md p-6">
-            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
+            <h3 className="font-display text-base font-semibold text-ink mb-2">
               Rotate your photos free, right now
             </h3>
-            <p className="text-sm text-gray-600 mb-4">
+            <p className="text-sm text-grey mb-4">
               Batch rotate up to 20 photos. Any angle: 90, 180, 270, or a custom decimal for straightening scans.
               Download individually or as ZIP. Runs in your browser — no upload, no app, no signup.
             </p>
             <div className="flex flex-wrap gap-3 items-center">
               <Link
                 href="/tools/rotate-image"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
               >
                 Open Rotate Image, Free
                 <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -306,120 +306,120 @@ export default function HowToRotateAPhotoFreePage() {
 
         {/* ── Section 1: Four scenarios ──────────────────────────────────── */}
 
-        <h2 id="four-scenarios" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="four-scenarios" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Four scenarios where you need to rotate photos free
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           There are four distinct situations that bring people to look for a free photo rotation tool, and each one has slightly different requirements:
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           1. Phone photos appearing sideways on a computer
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           You took a portrait photo on your phone and it looks fine in your photos app. But when you open it on Windows, share it to a web form, or upload it to a CMS, it appears sideways. The underlying pixel data is actually sideways — your phone compensated by embedding an EXIF Orientation tag. When a system ignores or strips that tag, you see the raw, sideways pixels. Fix: rotate 90 or 270 degrees to bake the correct orientation into the pixels.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           2. Scanned documents that came out tilted or upside down
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           You scanned a stack of documents and some came out upside down (180 degrees off) or at a slight angle (2 to 5 degrees) because the page was not placed perfectly. Flat-angle scans need a custom rotation, not just a preset. Fix: use 180 degrees for upside-down pages, or a custom angle like 2.5 degrees for slightly tilted ones.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           3. A batch of event photos all shot in the wrong orientation
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Someone handed you 15 photos from an event where the photographer held the camera sideways the entire time. You could rotate them one by one in any photo app, but that takes 10 to 15 minutes of clicking. Fix: batch rotate all 15 at once, choose 90 degrees, and download a ZIP with all corrected photos.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           4. Landscape photos with a tilted horizon
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           You took a landscape or ocean photo and the horizon is visibly tilted by 3 or 4 degrees. No preset fixes this. Fix: use a custom angle like 3.2 degrees to level the horizon. The Canvas API handles sub-degree precision accurately.
         </p>
 
         {/* ── Section 2: Single photo step-by-step ──────────────────────── */}
 
-        <h2 id="how-to-rotate-single" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="how-to-rotate-single" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           How to rotate a single photo free, step by step
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           This works on desktop and mobile browsers. No app install, no account, no upload:
         </p>
 
         <ol className="mb-4 space-y-3">
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Go to sammapix.com/tools/rotate-image</strong> in any modern browser — Chrome, Safari, Firefox, or Edge. On mobile: open your browser, type the URL, and proceed.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Go to sammapix.com/tools/rotate-image</strong> in any modern browser — Chrome, Safari, Firefox, or Edge. On mobile: open your browser, type the URL, and proceed.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Drop your photo or tap to browse.</strong> On desktop, drag the file from your file manager. On mobile, tap the dropzone and your camera roll or files app will open. Select your photo. It loads into browser memory — no upload.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Drop your photo or tap to browse.</strong> On desktop, drag the file from your file manager. On mobile, tap the dropzone and your camera roll or files app will open. Select your photo. It loads into browser memory — no upload.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Pick your angle.</strong> Click 90 degrees (clockwise quarter turn), 180 degrees (upside down), or 270 degrees (counter-clockwise quarter turn). If you need a specific angle, click the custom field and type it.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Pick your angle.</strong> Click 90 degrees (clockwise quarter turn), 180 degrees (upside down), or 270 degrees (counter-clockwise quarter turn). If you need a specific angle, click the custom field and type it.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Click Rotate.</strong> The Canvas API processes the image in milliseconds. A preview of the rotated photo appears immediately below.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Click Rotate.</strong> The Canvas API processes the image in milliseconds. A preview of the rotated photo appears immediately below.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Download the result.</strong> Click the download button. The rotated photo is saved to your downloads folder directly from browser memory. No network request occurs.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Download the result.</strong> Click the download button. The rotated photo is saved to your downloads folder directly from browser memory. No network request occurs.
           </li>
         </ol>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Total time from opening the tool to having the rotated photo saved: under 30 seconds for most users.
         </p>
 
         {/* ── Section 3: Batch rotation ──────────────────────────────────── */}
 
-        <h2 id="batch-rotate-multiple" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="batch-rotate-multiple" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           How to rotate multiple photos at once (batch)
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Rotating photos one by one is fine for a single image. For a batch of 10 or 20, you need to process all of them with the same angle and download them together. Here is the workflow:
         </p>
 
         <ol className="mb-4 space-y-3">
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Select all photos at once in your file browser.</strong> On Windows: Ctrl+A to select all, or Ctrl+click individual files. On Mac: Command+A or Command+click. On mobile: use the multi-select option in your photos app or Files app. Select up to 20 files.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Select all photos at once in your file browser.</strong> On Windows: Ctrl+A to select all, or Ctrl+click individual files. On Mac: Command+A or Command+click. On mobile: use the multi-select option in your photos app or Files app. Select up to 20 files.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Drag all selected files onto the dropzone.</strong> Or click the dropzone and navigate to the folder, then select all files in the file picker dialog. All files load simultaneously into browser memory. You will see thumbnails of each photo appear in the queue.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Drag all selected files onto the dropzone.</strong> Or click the dropzone and navigate to the folder, then select all files in the file picker dialog. All files load simultaneously into browser memory. You will see thumbnails of each photo appear in the queue.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Choose a single rotation angle for the whole batch.</strong> This applies uniformly to every photo. If some photos need a different angle from others, process them in separate batches.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Choose a single rotation angle for the whole batch.</strong> This applies uniformly to every photo. If some photos need a different angle from others, process them in separate batches.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Click Rotate.</strong> Each photo is processed through the Canvas pipeline in sequence. You will see each rotated preview appear as it completes. For 20 high-resolution photos, the full batch typically completes in 5 to 15 seconds on modern hardware.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Click Rotate.</strong> Each photo is processed through the Canvas pipeline in sequence. You will see each rotated preview appear as it completes. For 20 high-resolution photos, the full batch typically completes in 5 to 15 seconds on modern hardware.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Click Download All as ZIP.</strong> All rotated photos are packaged into a single ZIP archive in browser memory using the JSZip library, then downloaded to your device. No server contact. Original filenames are preserved.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Click Download All as ZIP.</strong> All rotated photos are packaged into a single ZIP archive in browser memory using the JSZip library, then downloaded to your device. No server contact. Original filenames are preserved.
           </li>
         </ol>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           For photographers who receive event photo dumps where every photo is in the wrong orientation, this workflow turns a 15-minute manual task into under 2 minutes — without installing any software.
         </p>
 
         {/* ── Tool CTA #1 ────────────────────────────────────────────────── */}
 
         <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
-          <p className="text-sm font-medium text-gray-900 mb-2">Batch rotate up to 20 photos at once, free</p>
-          <p className="text-sm text-gray-600 mb-3">
+          <p className="text-sm font-medium text-ink mb-2">Batch rotate up to 20 photos at once, free</p>
+          <p className="text-sm text-grey mb-3">
             Drop 20 photos, choose your angle, click Rotate, download all as ZIP. Entirely in-browser. No upload. No signup.
           </p>
           <Link
             href="/tools/rotate-image"
-            className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
           >
             Open Rotate Image, Free <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
           </Link>
@@ -427,53 +427,53 @@ export default function HowToRotateAPhotoFreePage() {
 
         {/* ── Section 4: Custom angle ────────────────────────────────────── */}
 
-        <h2 id="custom-angle-straighten" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="custom-angle-straighten" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Custom angle: how to straighten crooked scans and tilted horizons
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The custom angle feature is the part that separates this tool from a simple &ldquo;rotate 90 degrees&rdquo; button. Here is how to use it for the two most common real-world needs:
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Straightening a crooked scan
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           When a document comes out of the scanner at a slight tilt, the tell-tale sign is that the text lines are not parallel to the bottom edge of the image. To measure the tilt angle accurately:
         </p>
 
         <ol className="mb-4 space-y-2">
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
+          <li className="text-sm text-grey ml-5 list-decimal">
             Open the scanned image in any viewer that shows ruler or grid lines (Windows Photos, macOS Preview, Google Photos).
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
+          <li className="text-sm text-grey ml-5 list-decimal">
             Look at a long horizontal text line. Estimate by eye how many degrees it is tilted — a text line that drops 1 cm over 20 cm of width is tilted about 2.9 degrees.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
+          <li className="text-sm text-grey ml-5 list-decimal">
             In SammaPix Rotate Image, type that angle in the custom field. If the text tilts downward to the right, rotate counterclockwise (type a negative value or use 360 minus your angle — for example 357 for a 3-degree counterclockwise rotation).
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
+          <li className="text-sm text-grey ml-5 list-decimal">
             Click Rotate, check the preview, and adjust by 0.5 degree increments if needed. Most document scans need 1 to 4 degrees of correction.
           </li>
         </ol>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Leveling a tilted horizon in a landscape photo
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           A tilted horizon is the most common composition problem in outdoor photography. The horizon line should be perfectly horizontal. To correct it:
         </p>
 
         <ol className="mb-4 space-y-2">
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
+          <li className="text-sm text-grey ml-5 list-decimal">
             Look at the horizon line. Estimate whether it tilts up to the left or the right, and by roughly how much. A noticeable tilt is typically 2 to 5 degrees.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
+          <li className="text-sm text-grey ml-5 list-decimal">
             Type a small counterclockwise angle (354 to 358 degrees) to correct a left-tilting horizon, or a small clockwise angle (2 to 6 degrees) for a right-tilting horizon.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
+          <li className="text-sm text-grey ml-5 list-decimal">
             After rotating, the canvas expands to contain the full rotated image, which means there will be small white or transparent triangles at the corners. After downloading, use{" "}
             <Link href="/tools/croproatio" className="text-ink hover:underline">SammaPix Crop to Ratio</Link>{" "}
             to trim those edges if needed.
@@ -482,104 +482,104 @@ export default function HowToRotateAPhotoFreePage() {
 
         {/* ── Section 5: Rotate on phone ─────────────────────────────────── */}
 
-        <h2 id="rotate-on-phone" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="rotate-on-phone" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           How to rotate photos on your phone without an app
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           You can rotate photos on your iPhone or Android phone entirely in the browser — no app download needed:
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           On iPhone (Safari or Chrome)
         </h3>
 
         <ol className="mb-4 space-y-2">
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
+          <li className="text-sm text-grey ml-5 list-decimal">
             Open Safari or Chrome on your iPhone.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
+          <li className="text-sm text-grey ml-5 list-decimal">
             Go to sammapix.com/tools/rotate-image.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
+          <li className="text-sm text-grey ml-5 list-decimal">
             Tap the dropzone. iOS will show the standard file picker — tap &ldquo;Photo Library&rdquo; to select from your camera roll. You can select multiple photos using the multi-select option in the picker.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
+          <li className="text-sm text-grey ml-5 list-decimal">
             Choose your angle and tap Rotate. Tap Download or Download All as ZIP to save the result to your Files app or camera roll.
           </li>
         </ol>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           On Android (Chrome)
         </h3>
 
         <ol className="mb-4 space-y-2">
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
+          <li className="text-sm text-grey ml-5 list-decimal">
             Open Chrome on your Android device.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
+          <li className="text-sm text-grey ml-5 list-decimal">
             Go to sammapix.com/tools/rotate-image.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
+          <li className="text-sm text-grey ml-5 list-decimal">
             Tap the dropzone to open the file picker. Select from your gallery or tap &ldquo;Files&rdquo; to browse. Android supports multi-select in the picker.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
+          <li className="text-sm text-grey ml-5 list-decimal">
             Choose your angle, tap Rotate, and download. Rotated files save to your Downloads folder.
           </li>
         </ol>
 
         {/* ── Section 6: EXIF permanent fix ─────────────────────────────── */}
 
-        <h2 id="exif-the-real-fix" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="exif-the-real-fix" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           The permanent fix: why baking rotation into pixels beats EXIF
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           When most built-in photo apps &ldquo;rotate&rdquo; a photo, they actually just update the EXIF Orientation tag and do not touch the underlying pixel data. This is fast and non-destructive, but it creates a fragile result: any system that does not read EXIF will show the photo in the wrong orientation again.
         </p>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Systems that commonly ignore EXIF Orientation include:
         </p>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
             Upload forms on web platforms (many strip EXIF on upload, leaving the pixel orientation as-is)
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
             CMS platforms including some versions of WordPress without EXIF-aware image handling
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
             Image processing pipelines that strip metadata for privacy (like WhatsApp, which strips EXIF on upload)
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
             Email clients that render images without EXIF interpretation
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
             Older desktop software and image viewers
           </li>
         </ul>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           SammaPix Rotate Image bakes the rotation into the pixel data and resets the EXIF Orientation tag to 1 (normal). After that, every system — regardless of EXIF support — displays the photo correctly because the pixels themselves are in the right orientation. This is the permanent, universal fix.
         </p>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The only trade-off is that baking the rotation is technically &ldquo;destructive&rdquo; in the sense that it modifies the pixel data. For 90, 180, and 270 degree rotations this is effectively lossless for PNG and involves only a minor JPEG re-compression for JPEG inputs. This is a good trade for the universal compatibility it provides.
         </p>
 
         {/* ── Tool CTA #2 ────────────────────────────────────────────────── */}
 
         <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
-          <p className="text-sm font-medium text-gray-900 mb-2">Bake rotation into your photos permanently</p>
-          <p className="text-sm text-gray-600 mb-3">
+          <p className="text-sm font-medium text-ink mb-2">Bake rotation into your photos permanently</p>
+          <p className="text-sm text-grey mb-3">
             Fix EXIF orientation problems for good. Every viewer will see the correct orientation.
             No upload, no account. Free.
           </p>
           <div className="flex flex-wrap gap-3">
             <Link
               href="/tools/rotate-image"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
             >
               Open Rotate Image, Free <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
@@ -594,11 +594,11 @@ export default function HowToRotateAPhotoFreePage() {
 
         {/* ── Section 7: Format and quality ─────────────────────────────── */}
 
-        <h2 id="format-quality" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="format-quality" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Format and quality: JPEG vs PNG when rotating
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The output quality depends on the input format and the rotation type. Here is what to expect:
         </p>
 
@@ -606,36 +606,36 @@ export default function HowToRotateAPhotoFreePage() {
           <table className="w-full text-sm border-collapse">
             <thead>
               <tr>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Input format</th>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">90/180/270 rotation quality</th>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Custom angle quality</th>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Output format</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Input format</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">90/180/270 rotation quality</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Custom angle quality</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Output format</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">JPEG</td>
-                <td className="p-3 border border-gray-200 text-gray-600">One re-compression at ~92% quality. Visually negligible. File size similar to original.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Bilinear interpolation + one re-compression. Very slight softness at high zoom. Imperceptible at normal viewing size.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">JPEG</td>
+                <td className="p-3 border border-hair text-grey font-medium">JPEG</td>
+                <td className="p-3 border border-hair text-grey">One re-compression at ~92% quality. Visually negligible. File size similar to original.</td>
+                <td className="p-3 border border-hair text-grey">Bilinear interpolation + one re-compression. Very slight softness at high zoom. Imperceptible at normal viewing size.</td>
+                <td className="p-3 border border-hair text-grey">JPEG</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">PNG</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Lossless. Every pixel maps exactly. Zero quality loss.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Bilinear interpolation only. Very slight softness on sharp edges at extreme zoom. Lossless output encoding.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">PNG</td>
+                <td className="p-3 border border-hair text-grey font-medium">PNG</td>
+                <td className="p-3 border border-hair text-grey">Lossless. Every pixel maps exactly. Zero quality loss.</td>
+                <td className="p-3 border border-hair text-grey">Bilinear interpolation only. Very slight softness on sharp edges at extreme zoom. Lossless output encoding.</td>
+                <td className="p-3 border border-hair text-grey">PNG</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">WebP</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Decoded to bitmap, rotated, re-encoded. Quality depends on original compression setting.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Same as JPEG custom angle — bilinear plus re-encoding.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">PNG (for max fidelity)</td>
+                <td className="p-3 border border-hair text-grey font-medium">WebP</td>
+                <td className="p-3 border border-hair text-grey">Decoded to bitmap, rotated, re-encoded. Quality depends on original compression setting.</td>
+                <td className="p-3 border border-hair text-grey">Same as JPEG custom angle — bilinear plus re-encoding.</td>
+                <td className="p-3 border border-hair text-grey">PNG (for max fidelity)</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">GIF</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Decoded as PNG, rotated, exported as PNG. Single frame only (animated GIFs export the first frame).</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Same as PNG custom angle.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">PNG</td>
+                <td className="p-3 border border-hair text-grey font-medium">GIF</td>
+                <td className="p-3 border border-hair text-grey">Decoded as PNG, rotated, exported as PNG. Single frame only (animated GIFs export the first frame).</td>
+                <td className="p-3 border border-hair text-grey">Same as PNG custom angle.</td>
+                <td className="p-3 border border-hair text-grey">PNG</td>
               </tr>
             </tbody>
           </table>
@@ -643,11 +643,11 @@ export default function HowToRotateAPhotoFreePage() {
 
         {/* ── Section 8: Comparison ─────────────────────────────────────── */}
 
-        <h2 id="comparison" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="comparison" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Free rotation options compared: browser, app, OS built-in
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Here is an honest comparison of the free options available for rotating photos:
         </p>
 
@@ -655,96 +655,96 @@ export default function HowToRotateAPhotoFreePage() {
           <table className="w-full text-sm border-collapse">
             <thead>
               <tr>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Option</th>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Custom angle</th>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Batch</th>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">No upload</th>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">App install</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Option</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Custom angle</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Batch</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">No upload</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">App install</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">SammaPix Rotate Image (this guide)</td>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium text-green-700">Yes — any decimal 0 to 360</td>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium text-green-700">Yes — up to 20, ZIP download</td>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium text-green-700">Yes — Canvas API, in-browser</td>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium text-green-700">No — browser only</td>
+                <td className="p-3 border border-hair text-grey font-medium">SammaPix Rotate Image (this guide)</td>
+                <td className="p-3 border border-hair text-grey font-medium text-ink">Yes — any decimal 0 to 360</td>
+                <td className="p-3 border border-hair text-grey font-medium text-ink">Yes — up to 20, ZIP download</td>
+                <td className="p-3 border border-hair text-grey font-medium text-ink">Yes — Canvas API, in-browser</td>
+                <td className="p-3 border border-hair text-grey font-medium text-ink">No — browser only</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Windows Photos (right-click Rotate)</td>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium text-red-600">No — 90 degree only</td>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium text-red-600">No — one at a time</td>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium text-green-700">Yes</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Built-in on Windows</td>
+                <td className="p-3 border border-hair text-grey font-medium">Windows Photos (right-click Rotate)</td>
+                <td className="p-3 border border-hair text-grey font-medium text-[#B42318]">No — 90 degree only</td>
+                <td className="p-3 border border-hair text-grey font-medium text-[#B42318]">No — one at a time</td>
+                <td className="p-3 border border-hair text-grey font-medium text-ink">Yes</td>
+                <td className="p-3 border border-hair text-grey">Built-in on Windows</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">macOS Preview</td>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium text-red-600">No — 90 degree only (EXIF update, not pixel bake)</td>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium text-red-600">No — one at a time</td>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium text-green-700">Yes</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Built-in on Mac</td>
+                <td className="p-3 border border-hair text-grey font-medium">macOS Preview</td>
+                <td className="p-3 border border-hair text-grey font-medium text-[#B42318]">No — 90 degree only (EXIF update, not pixel bake)</td>
+                <td className="p-3 border border-hair text-grey font-medium text-[#B42318]">No — one at a time</td>
+                <td className="p-3 border border-hair text-grey font-medium text-ink">Yes</td>
+                <td className="p-3 border border-hair text-grey">Built-in on Mac</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">iOS Photos app</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Yes (Edit mode slider) — but writes EXIF only</td>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium text-red-600">No</td>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium text-green-700">Yes</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Built-in on iPhone</td>
+                <td className="p-3 border border-hair text-grey font-medium">iOS Photos app</td>
+                <td className="p-3 border border-hair text-grey">Yes (Edit mode slider) — but writes EXIF only</td>
+                <td className="p-3 border border-hair text-grey font-medium text-[#B42318]">No</td>
+                <td className="p-3 border border-hair text-grey font-medium text-ink">Yes</td>
+                <td className="p-3 border border-hair text-grey">Built-in on iPhone</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">iLoveIMG (online, upload-based)</td>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium text-red-600">No — preset only</td>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium text-green-700">Yes (limited on free)</td>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium text-red-600">No — server upload</td>
-                <td className="p-3 border border-gray-200 text-gray-600">No</td>
+                <td className="p-3 border border-hair text-grey font-medium">iLoveIMG (online, upload-based)</td>
+                <td className="p-3 border border-hair text-grey font-medium text-[#B42318]">No — preset only</td>
+                <td className="p-3 border border-hair text-grey font-medium text-ink">Yes (limited on free)</td>
+                <td className="p-3 border border-hair text-grey font-medium text-[#B42318]">No — server upload</td>
+                <td className="p-3 border border-hair text-grey">No</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">GIMP (desktop app)</td>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium text-green-700">Yes</td>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium text-green-700">Yes (Script-Fu)</td>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium text-green-700">Yes</td>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium text-red-600">Yes — install required</td>
+                <td className="p-3 border border-hair text-grey font-medium">GIMP (desktop app)</td>
+                <td className="p-3 border border-hair text-grey font-medium text-ink">Yes</td>
+                <td className="p-3 border border-hair text-grey font-medium text-ink">Yes (Script-Fu)</td>
+                <td className="p-3 border border-hair text-grey font-medium text-ink">Yes</td>
+                <td className="p-3 border border-hair text-grey font-medium text-[#B42318]">Yes — install required</td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           For the combination of custom angle + batch processing + no upload + no app install, the browser-based option is the only viable free choice.
         </p>
 
         {/* ── Section 9: After rotating ──────────────────────────────────── */}
 
-        <h2 id="related-tools" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="related-tools" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           What to do after rotating: crop, compress, resize
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           After rotating, you may need to do additional processing before the photo is ready for its intended use. All of these tools run in your browser with no upload:
         </p>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800"><Link href="/tools/croproatio" className="text-ink hover:underline">Crop to Ratio</Link></strong>: after rotating a landscape photo by a custom angle, there will be blank corners. Crop those away by setting a ratio (16:9, 4:3, etc.) and the tool crops to fill. Also see the guide{" "}
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink"><Link href="/tools/croproatio" className="text-ink hover:underline">Crop to Ratio</Link></strong>: after rotating a landscape photo by a custom angle, there will be blank corners. Crop those away by setting a ratio (16:9, 4:3, etc.) and the tool crops to fill. Also see the guide{" "}
             <Link href="/blog/crop-photos-perfect-ratios" className="text-ink hover:underline">How to crop photos to perfect ratios for print and social media</Link>.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800"><Link href="/tools/compress" className="text-ink hover:underline">Compress Images</Link></strong>: reduce the file size of your rotated photos before uploading to a website, emailing, or sharing. See the guide{" "}
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink"><Link href="/tools/compress" className="text-ink hover:underline">Compress Images</Link></strong>: reduce the file size of your rotated photos before uploading to a website, emailing, or sharing. See the guide{" "}
             <Link href="/blog/compress-images-without-losing-quality" className="text-ink hover:underline">Compress images without losing quality</Link>.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800"><Link href="/tools/resizepack" className="text-ink hover:underline">Resize Images</Link></strong>: after a 90 or 270 degree rotation, a portrait photo becomes landscape and the dimensions change. Resize to a specific target width and height before uploading.
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink"><Link href="/tools/resizepack" className="text-ink hover:underline">Resize Images</Link></strong>: after a 90 or 270 degree rotation, a portrait photo becomes landscape and the dimensions change. Resize to a specific target width and height before uploading.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800"><Link href="/tools/remove-bg" className="text-ink hover:underline">Remove Background</Link></strong>: for product photos or portrait photos you rotated to the correct orientation, remove the background for use on a white-background e-commerce listing or presentation.
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink"><Link href="/tools/remove-bg" className="text-ink hover:underline">Remove Background</Link></strong>: for product photos or portrait photos you rotated to the correct orientation, remove the background for use on a white-background e-commerce listing or presentation.
           </li>
         </ul>
 
         {/* ── Tool CTA #3 ────────────────────────────────────────────────── */}
 
-        <div data-tts-skip className="bg-gray-50 border border-gray-200 rounded-md p-5 mb-8">
-          <p className="text-sm font-medium text-gray-900 mb-2">Rotate, then do everything else — all in-browser</p>
-          <p className="text-sm text-gray-600 mb-3">
+        <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
+          <p className="text-sm font-medium text-ink mb-2">Rotate, then do everything else — all in-browser</p>
+          <p className="text-sm text-grey mb-3">
             Rotate, crop, compress, resize, and remove backgrounds without uploading your images anywhere.
             All tools run locally in your browser. No server. No signup. No watermark.
           </p>
@@ -779,13 +779,13 @@ export default function HowToRotateAPhotoFreePage() {
         {/* ── FAQ ──────────────────────────────────────────────────────────── */}
 
         <section id="faq">
-          <h2 className="font-display text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+          <h2 className="font-display text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
             FAQ
           </h2>
           {faqSchema.mainEntity.map((item, i) => (
             <div key={i} className="mb-6">
-              <h3 className="font-display text-base font-medium text-gray-900 mb-2">{item.name}</h3>
-              <p className="text-sm text-gray-600 leading-relaxed">{item.acceptedAnswer.text}</p>
+              <h3 className="font-display text-base font-medium text-ink mb-2">{item.name}</h3>
+              <p className="text-sm text-grey leading-relaxed">{item.acceptedAnswer.text}</p>
             </div>
           ))}
         </section>

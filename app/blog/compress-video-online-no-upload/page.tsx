@@ -231,10 +231,10 @@ export default function CompressVideoOnlineNoUploadPage() {
         }
         ctaBlock={
           <div className="bg-paper border border-hair rounded-md p-6">
-            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
+            <h3 className="font-display text-base font-semibold text-ink mb-2">
               Compress your video right now, nothing uploaded
             </h3>
-            <p className="text-sm text-gray-600 mb-4">
+            <p className="text-sm text-grey mb-4">
               SammaPix Compress Video runs entirely in your browser with WebCodecs. Drop any MP4, MOV, WebM
               or MKV file, shrink it up to 80 percent in seconds, and compare before and after side by side.
               Your video never leaves your device.
@@ -242,7 +242,7 @@ export default function CompressVideoOnlineNoUploadPage() {
             <div className="flex flex-wrap gap-3 items-center">
               <Link
                 href="/tools/compress-video"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
               >
                 Open Compress Video, Free
                 <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -260,11 +260,11 @@ export default function CompressVideoOnlineNoUploadPage() {
 
         {/* ── Section 1: hook ─────────────────────────────────────────────── */}
 
-        <h2 id="the-clip-that-wouldnt-send" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="the-clip-that-wouldnt-send" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           The 90 second clip that would not send
         </h2>
 
-        <p className="text-[15px] leading-7 text-gray-700 mb-4">
+        <p className="text-[15px] leading-7 text-grey mb-4">
           You film something worth keeping. A first birthday, a product demo, a clip from a trip. It is
           90 seconds long, shot in 4K on a phone, and when you go to send it the file is 480 megabytes.
           Email rejects it at the 25 megabyte mark. WhatsApp refuses anything over 16. The messaging app
@@ -273,7 +273,7 @@ export default function CompressVideoOnlineNoUploadPage() {
           make you wait in a queue.
         </p>
 
-        <p className="text-[15px] leading-7 text-gray-700 mb-4">
+        <p className="text-[15px] leading-7 text-grey mb-4">
           There is a better way, and it has only become practical in the last couple of years. Modern
           browsers can now re-encode video using the same hardware chip your phone uses to record it.
           That means you can compress a video right on the page, in seconds, with nothing uploaded
@@ -284,58 +284,58 @@ export default function CompressVideoOnlineNoUploadPage() {
 
         {/* ── Section 2: why huge ─────────────────────────────────────────── */}
 
-        <h2 id="why-videos-are-huge" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="why-videos-are-huge" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Why video files get so large
         </h2>
 
-        <p className="text-[15px] leading-7 text-gray-700 mb-4">
+        <p className="text-[15px] leading-7 text-grey mb-4">
           A video is just a stream of still images shown quickly, plus a sound track. Three numbers decide
           how big that stream is: resolution, bitrate, and frame rate. They multiply together, which is
           why files balloon so fast.
         </p>
 
-        <ul className="list-disc pl-5 space-y-2 text-[15px] leading-7 text-gray-700 mb-4">
+        <ul className="list-disc pl-5 space-y-2 text-[15px] leading-7 text-grey mb-4">
           <li>
-            <strong className="text-gray-900">Resolution</strong> is how many pixels are in
+            <strong className="text-ink">Resolution</strong> is how many pixels are in
             each frame. 4K is 3840 by 2160, which is 8.3 million pixels. 1080p is 1920 by 1080, just 2.1
             million. That is four times fewer pixels for 1080p before anything else changes.
           </li>
           <li>
-            <strong className="text-gray-900">Bitrate</strong> is how much data the camera
+            <strong className="text-ink">Bitrate</strong> is how much data the camera
             spends per second to describe the motion. Phones often record 4K at 50 to 100 megabits per
             second, which is wildly more than you need for sharing.
           </li>
           <li>
-            <strong className="text-gray-900">Frame rate</strong> is how many images per
+            <strong className="text-ink">Frame rate</strong> is how many images per
             second, usually 30 or 60. Sixty frames doubles the work compared to thirty.
           </li>
         </ul>
 
-        <p className="text-[15px] leading-7 text-gray-700 mb-4">
+        <p className="text-[15px] leading-7 text-grey mb-4">
           Put real numbers on it and the problem is obvious.
         </p>
 
         <div className="overflow-x-auto mb-6">
           <table className="w-full text-sm border-collapse">
             <thead>
-              <tr className="border-b border-gray-200">
-                <th className="text-left py-2 pr-4 font-semibold text-gray-900">Recording</th>
-                <th className="text-left py-2 pr-4 font-semibold text-gray-900">Typical bitrate</th>
-                <th className="text-left py-2 font-semibold text-gray-900">Size per minute</th>
+              <tr className="border-b border-hair">
+                <th className="text-left py-2 pr-4 font-semibold text-ink">Recording</th>
+                <th className="text-left py-2 pr-4 font-semibold text-ink">Typical bitrate</th>
+                <th className="text-left py-2 font-semibold text-ink">Size per minute</th>
               </tr>
             </thead>
-            <tbody className="text-gray-700">
-              <tr className="border-b border-gray-100">
+            <tbody className="text-grey">
+              <tr className="border-b border-hair">
                 <td className="py-2 pr-4">4K 60fps (phone)</td>
                 <td className="py-2 pr-4">~100 Mbps</td>
                 <td className="py-2">~750 MB</td>
               </tr>
-              <tr className="border-b border-gray-100">
+              <tr className="border-b border-hair">
                 <td className="py-2 pr-4">4K 30fps (phone)</td>
                 <td className="py-2 pr-4">~50 Mbps</td>
                 <td className="py-2">~375 MB</td>
               </tr>
-              <tr className="border-b border-gray-100">
+              <tr className="border-b border-hair">
                 <td className="py-2 pr-4">1080p 30fps</td>
                 <td className="py-2 pr-4">~8 Mbps</td>
                 <td className="py-2">~60 MB</td>
@@ -349,7 +349,7 @@ export default function CompressVideoOnlineNoUploadPage() {
           </table>
         </div>
 
-        <p className="text-[15px] leading-7 text-gray-700 mb-4">
+        <p className="text-[15px] leading-7 text-grey mb-4">
           The key insight is that almost none of that 4K data survives the journey to a human eye. Your
           recipient watches on a phone screen, a laptop, or a chat window. At that size, well-compressed
           1080p is indistinguishable from the 4K original, while being roughly a tenth of the size.
@@ -357,19 +357,19 @@ export default function CompressVideoOnlineNoUploadPage() {
 
         {/* ── Section 3: two ways ─────────────────────────────────────────── */}
 
-        <h2 id="two-ways-to-compress" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="two-ways-to-compress" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           The two ways to compress a video (and why most are slow)
         </h2>
 
-        <p className="text-[15px] leading-7 text-gray-700 mb-4">
+        <p className="text-[15px] leading-7 text-grey mb-4">
           There are really only two places a video can be re-encoded: on a server, or on your own device.
           Almost every popular online compressor uses the first approach.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Server-side: upload, wait, download
         </h3>
-        <p className="text-[15px] leading-7 text-gray-700 mb-4">
+        <p className="text-[15px] leading-7 text-grey mb-4">
           The classic online compressor uploads your whole file, re-encodes it on their machines, and
           hands you a link. This has two costs. First, your footage leaves your device and sits on
           someone else's server, where you have no real control over how long it is kept. Second, you pay
@@ -378,10 +378,10 @@ export default function CompressVideoOnlineNoUploadPage() {
           minutes before any compression starts.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Browser-side: nothing leaves your device
         </h3>
-        <p className="text-[15px] leading-7 text-gray-700 mb-4">
+        <p className="text-[15px] leading-7 text-grey mb-4">
           The modern approach does the entire job locally. There are two ways to do this in a browser, and
           the difference between them is enormous. The older method ships FFmpeg compiled to WebAssembly.
           It runs, but only on the CPU, with no access to your device's dedicated video hardware, so a
@@ -389,7 +389,7 @@ export default function CompressVideoOnlineNoUploadPage() {
           work to the same hardware encoder your phone uses to record video in real time.
         </p>
 
-        <p className="text-[15px] leading-7 text-gray-700 mb-4">
+        <p className="text-[15px] leading-7 text-grey mb-4">
           In controlled benchmarks the WebCodecs path is around fifteen times faster than FFmpeg in
           WebAssembly for the same job. That is the difference between a tool that feels instant and one
           that makes you stare at a progress bar. SammaPix is built on WebCodecs for exactly this reason.
@@ -398,7 +398,7 @@ export default function CompressVideoOnlineNoUploadPage() {
         {/* ── CTA 1 ───────────────────────────────────────────────────────── */}
 
         <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
-          <p className="text-sm text-gray-700 mb-3">
+          <p className="text-sm text-grey mb-3">
             Want to skip the theory and just shrink a file? Drop it into the tool and watch the estimated
             size update live before you commit.
           </p>
@@ -413,55 +413,55 @@ export default function CompressVideoOnlineNoUploadPage() {
 
         {/* ── Section 4: how to ───────────────────────────────────────────── */}
 
-        <h2 id="how-to-compress-in-browser" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="how-to-compress-in-browser" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           How to compress a video in your browser
         </h2>
 
-        <p className="text-[15px] leading-7 text-gray-700 mb-4">
+        <p className="text-[15px] leading-7 text-grey mb-4">
           The whole flow takes well under a minute for a typical clip. Here is exactly what happens.
         </p>
 
-        <ol className="list-decimal pl-5 space-y-3 text-[15px] leading-7 text-gray-700 mb-4">
+        <ol className="list-decimal pl-5 space-y-3 text-[15px] leading-7 text-grey mb-4">
           <li>
-            <strong className="text-gray-900">Drop your video.</strong> Open{" "}
+            <strong className="text-ink">Drop your video.</strong> Open{" "}
             <Link href="/tools/compress-video" className="text-ink hover:underline">the Compress Video tool</Link>{" "}
             and drag an MP4, MOV, WebM, MKV or AVI file onto the page. It is read locally, never uploaded.
             The tool immediately reads its resolution, length and codec.
           </li>
           <li>
-            <strong className="text-gray-900">Pick a quality.</strong> Choose High,
+            <strong className="text-ink">Pick a quality.</strong> Choose High,
             Balanced, or Small. If your clip is 4K, leave the one tap Downscale to 1080p toggle on, it
             saves around 75 percent on its own. The estimated output size updates live as you change
             settings.
           </li>
           <li>
-            <strong className="text-gray-900">Compress.</strong> Hit the button.
+            <strong className="text-ink">Compress.</strong> Hit the button.
             Encoding runs on your device's hardware via WebCodecs, with a real progress percentage and a
             time estimate. A 4K clip of a couple of minutes finishes in seconds on a modern laptop.
           </li>
           <li>
-            <strong className="text-gray-900">Compare and download.</strong> A
+            <strong className="text-ink">Compare and download.</strong> A
             synchronized before/after player plays both versions at the same frame so you can judge the
             quality. When you are happy, download the MP4.
           </li>
         </ol>
 
-        <p className="text-[15px] leading-7 text-gray-700 mb-4">
+        <p className="text-[15px] leading-7 text-grey mb-4">
           There is no account, no watermark, and no upload step. The original never moves off your machine.
         </p>
 
         {/* ── Section 5: resolution ───────────────────────────────────────── */}
 
-        <h2 id="resolution-biggest-lever" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="resolution-biggest-lever" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Resolution: the single biggest lever
         </h2>
 
-        <p className="text-[15px] leading-7 text-gray-700 mb-4">
+        <p className="text-[15px] leading-7 text-grey mb-4">
           If you only remember one thing from this article, make it this: for most uses, dropping 4K to
           1080p is the most effective thing you can do, and it costs you nothing you will ever notice.
         </p>
 
-        <p className="text-[15px] leading-7 text-gray-700 mb-4">
+        <p className="text-[15px] leading-7 text-grey mb-4">
           The reason is the pixel math. 4K has four times the pixels of 1080p. Before you touch any quality
           setting, throwing away three quarters of the pixels removes roughly three quarters of the data
           the encoder has to store. And nobody watching a clip in a chat window, an email, or a social
@@ -469,7 +469,7 @@ export default function CompressVideoOnlineNoUploadPage() {
           difference.
         </p>
 
-        <p className="text-[15px] leading-7 text-gray-700 mb-4">
+        <p className="text-[15px] leading-7 text-grey mb-4">
           That is why SammaPix detects 4K footage automatically and turns the Downscale to 1080p toggle on
           for you. You can switch it off if you genuinely need to keep 4K, for example footage you plan to
           edit or project on a large screen. But for sharing, 1080p plus a sensible quality preset is the
@@ -478,11 +478,11 @@ export default function CompressVideoOnlineNoUploadPage() {
 
         {/* ── Section 6: presets ──────────────────────────────────────────── */}
 
-        <h2 id="quality-presets" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="quality-presets" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Quality presets, bitrate and what they actually do
         </h2>
 
-        <p className="text-[15px] leading-7 text-gray-700 mb-4">
+        <p className="text-[15px] leading-7 text-grey mb-4">
           After resolution, the second lever is bitrate, the amount of data spent per second of video.
           Lower bitrate means a smaller file but, past a point, visible blocky artifacts. SammaPix wraps
           this in three plain language presets so you do not have to think in megabits.
@@ -491,19 +491,19 @@ export default function CompressVideoOnlineNoUploadPage() {
         <div className="overflow-x-auto mb-6">
           <table className="w-full text-sm border-collapse">
             <thead>
-              <tr className="border-b border-gray-200">
-                <th className="text-left py-2 pr-4 font-semibold text-gray-900">Preset</th>
-                <th className="text-left py-2 pr-4 font-semibold text-gray-900">Best for</th>
-                <th className="text-left py-2 font-semibold text-gray-900">Result</th>
+              <tr className="border-b border-hair">
+                <th className="text-left py-2 pr-4 font-semibold text-ink">Preset</th>
+                <th className="text-left py-2 pr-4 font-semibold text-ink">Best for</th>
+                <th className="text-left py-2 font-semibold text-ink">Result</th>
               </tr>
             </thead>
-            <tbody className="text-gray-700">
-              <tr className="border-b border-gray-100">
+            <tbody className="text-grey">
+              <tr className="border-b border-hair">
                 <td className="py-2 pr-4">High</td>
                 <td className="py-2 pr-4">Footage you may keep or re-edit</td>
                 <td className="py-2">Near identical to the source, moderate savings</td>
               </tr>
-              <tr className="border-b border-gray-100">
+              <tr className="border-b border-hair">
                 <td className="py-2 pr-4">Balanced</td>
                 <td className="py-2 pr-4">General sharing, the default</td>
                 <td className="py-2">Looks great, usually 60 to 75 percent smaller</td>
@@ -517,10 +517,10 @@ export default function CompressVideoOnlineNoUploadPage() {
           </table>
         </div>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           What about the audio?
         </h3>
-        <p className="text-[15px] leading-7 text-gray-700 mb-4">
+        <p className="text-[15px] leading-7 text-grey mb-4">
           Audio is a tiny fraction of a video's size, so there is little to gain by re-compressing it and a
           lot to lose. SammaPix copies the original audio track through untouched whenever the output
           format allows it. Your sound stays exactly as recorded, with zero quality loss, while all the
@@ -529,11 +529,11 @@ export default function CompressVideoOnlineNoUploadPage() {
 
         {/* ── Section 7: whatsapp/email ───────────────────────────────────── */}
 
-        <h2 id="compress-for-whatsapp-email" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="compress-for-whatsapp-email" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Compress video for WhatsApp, email and Slack
         </h2>
 
-        <p className="text-[15px] leading-7 text-gray-700 mb-4">
+        <p className="text-[15px] leading-7 text-grey mb-4">
           Most of the time people compress a video to get under a specific limit. Here are the common ones
           and how to hit them.
         </p>
@@ -541,24 +541,24 @@ export default function CompressVideoOnlineNoUploadPage() {
         <div className="overflow-x-auto mb-6">
           <table className="w-full text-sm border-collapse">
             <thead>
-              <tr className="border-b border-gray-200">
-                <th className="text-left py-2 pr-4 font-semibold text-gray-900">Destination</th>
-                <th className="text-left py-2 pr-4 font-semibold text-gray-900">Limit</th>
-                <th className="text-left py-2 font-semibold text-gray-900">Settings to try</th>
+              <tr className="border-b border-hair">
+                <th className="text-left py-2 pr-4 font-semibold text-ink">Destination</th>
+                <th className="text-left py-2 pr-4 font-semibold text-ink">Limit</th>
+                <th className="text-left py-2 font-semibold text-ink">Settings to try</th>
               </tr>
             </thead>
-            <tbody className="text-gray-700">
-              <tr className="border-b border-gray-100">
+            <tbody className="text-grey">
+              <tr className="border-b border-hair">
                 <td className="py-2 pr-4">WhatsApp</td>
                 <td className="py-2 pr-4">16 MB</td>
                 <td className="py-2">1080p, Small preset</td>
               </tr>
-              <tr className="border-b border-gray-100">
+              <tr className="border-b border-hair">
                 <td className="py-2 pr-4">Gmail and most email</td>
                 <td className="py-2 pr-4">25 MB</td>
                 <td className="py-2">1080p, Small or Balanced</td>
               </tr>
-              <tr className="border-b border-gray-100">
+              <tr className="border-b border-hair">
                 <td className="py-2 pr-4">Slack (free)</td>
                 <td className="py-2 pr-4">~1 GB but practical limits apply</td>
                 <td className="py-2">1080p, Balanced</td>
@@ -572,7 +572,7 @@ export default function CompressVideoOnlineNoUploadPage() {
           </table>
         </div>
 
-        <p className="text-[15px] leading-7 text-gray-700 mb-4">
+        <p className="text-[15px] leading-7 text-grey mb-4">
           Because the estimated size updates live, you do not have to guess. Pick your resolution and
           preset, watch the number, and adjust until it sits comfortably under the limit before you export.
           If a clip simply will not fit at a watchable quality, the honest fix is to trim it shorter rather
@@ -582,7 +582,7 @@ export default function CompressVideoOnlineNoUploadPage() {
         {/* ── CTA 2 ───────────────────────────────────────────────────────── */}
 
         <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
-          <p className="text-sm text-gray-700 mb-3">
+          <p className="text-sm text-grey mb-3">
             Need to get under WhatsApp's 64 MB or email's 25 MB limit? Set 1080p plus the Small preset and
             watch the live size land where you need it.
           </p>
@@ -597,28 +597,28 @@ export default function CompressVideoOnlineNoUploadPage() {
 
         {/* ── Section 8: formats ──────────────────────────────────────────── */}
 
-        <h2 id="mp4-webm-av1" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="mp4-webm-av1" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           MP4 vs WebM vs AV1: which format to pick
         </h2>
 
-        <p className="text-[15px] leading-7 text-gray-700 mb-4">
+        <p className="text-[15px] leading-7 text-grey mb-4">
           The container and codec you choose affect both compatibility and how small the file gets. Here is
           the short version.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           MP4 with H.264: the safe default
         </h3>
-        <p className="text-[15px] leading-7 text-gray-700 mb-4">
+        <p className="text-[15px] leading-7 text-grey mb-4">
           MP4 using the H.264 codec plays on essentially every device, app, browser and social platform
           made in the last fifteen years. This is what SammaPix produces by default, and what you want for
           anything you are sending to other people. If you are unsure, this is the right choice.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           AV1: smallest files, newer playback
         </h3>
-        <p className="text-[15px] leading-7 text-gray-700 mb-4">
+        <p className="text-[15px] leading-7 text-grey mb-4">
           AV1 is a modern codec that produces files roughly 30 to 50 percent smaller than H.264 at the
           same visual quality. It is excellent for storage or for a website you control. The trade-off is
           that older devices may not play it smoothly. SammaPix offers AV1 as an advanced option and falls
@@ -626,10 +626,10 @@ export default function CompressVideoOnlineNoUploadPage() {
           universal playback.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           A note on HEVC and H.265
         </h3>
-        <p className="text-[15px] leading-7 text-gray-700 mb-4">
+        <p className="text-[15px] leading-7 text-grey mb-4">
           HEVC, also called H.265, compresses well but has patchy support outside Apple devices and is
           tangled in licensing. For sharing it tends to cause more headaches than it solves, which is why
           SammaPix sticks to H.264 for compatibility and AV1 for maximum compression.
@@ -637,17 +637,17 @@ export default function CompressVideoOnlineNoUploadPage() {
 
         {/* ── Section 9: quality ──────────────────────────────────────────── */}
 
-        <h2 id="does-quality-drop" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="does-quality-drop" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Does compressing actually reduce quality?
         </h2>
 
-        <p className="text-[15px] leading-7 text-gray-700 mb-4">
+        <p className="text-[15px] leading-7 text-grey mb-4">
           Honestly, yes, compression is a trade-off by definition. The real question is whether the loss is
           visible, and for sensible settings the answer is no. The trick is that you stay in control and
           can see the result before you commit.
         </p>
 
-        <p className="text-[15px] leading-7 text-gray-700 mb-4">
+        <p className="text-[15px] leading-7 text-grey mb-4">
           This is what the synchronized before/after player is for. It shows the original and the compressed
           version side by side, locked to the same frame, so you can scrub through and look for any
           difference on the exact moments that matter. On normal footage at 1080p with the Balanced preset,
@@ -655,7 +655,7 @@ export default function CompressVideoOnlineNoUploadPage() {
           shot, step up to High or keep more resolution. You are never guessing.
         </p>
 
-        <p className="text-[15px] leading-7 text-gray-700 mb-4">
+        <p className="text-[15px] leading-7 text-grey mb-4">
           One thing to avoid: never re-compress an already compressed video over and over. Each pass throws
           away a little more. Compress once from the highest quality source you have, and keep that
           original.
@@ -663,11 +663,11 @@ export default function CompressVideoOnlineNoUploadPage() {
 
         {/* ── Section 10: privacy ─────────────────────────────────────────── */}
 
-        <h2 id="privacy-no-upload" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="privacy-no-upload" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Why no upload matters for video
         </h2>
 
-        <p className="text-[15px] leading-7 text-gray-700 mb-4">
+        <p className="text-[15px] leading-7 text-grey mb-4">
           Photos carry hidden metadata like GPS coordinates. Video carries all of that and more: location,
           device, timestamps, and of course the footage itself, which often shows people, homes, documents,
           or work that is not meant for a stranger's server. The moment you upload a clip to a free online
@@ -675,7 +675,7 @@ export default function CompressVideoOnlineNoUploadPage() {
           they say they do.
         </p>
 
-        <p className="text-[15px] leading-7 text-gray-700 mb-4">
+        <p className="text-[15px] leading-7 text-grey mb-4">
           Browser-side compression removes that question entirely. With SammaPix, the file is read by code
           running on your own device. It is never transmitted, never stored on a server, and never visible
           to anyone but you. For client work, anything filmed at home, or just personal clips you would
@@ -683,7 +683,7 @@ export default function CompressVideoOnlineNoUploadPage() {
           every SammaPix tool: the work happens where your files already are.
         </p>
 
-        <p className="text-[15px] leading-7 text-gray-700 mb-4">
+        <p className="text-[15px] leading-7 text-grey mb-4">
           If you want to strip the metadata out of your clips and photos as well, the same browser-first
           approach applies. You can read more in the{" "}
           <Link href="/blog/browser-based-image-tools-privacy-guide" className="text-ink hover:underline">
@@ -694,17 +694,17 @@ export default function CompressVideoOnlineNoUploadPage() {
 
         {/* ── CTA 3 (gray) ────────────────────────────────────────────────── */}
 
-        <div data-tts-skip className="bg-gray-50 border border-gray-200 rounded-md p-5 mb-8">
-          <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
+        <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
+          <h3 className="font-display text-base font-semibold text-ink mb-2">
             Compress a video without uploading it
           </h3>
-          <p className="text-sm text-gray-600 mb-3">
+          <p className="text-sm text-grey mb-3">
             MP4, MOV, WebM and MKV, up to 80 percent smaller, in seconds, with a before/after compare.
             Everything runs in your browser.
           </p>
           <Link
             href="/tools/compress-video"
-            className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
           >
             Open Compress Video
             <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -713,14 +713,14 @@ export default function CompressVideoOnlineNoUploadPage() {
 
         {/* ── FAQ ─────────────────────────────────────────────────────────── */}
 
-        <h2 id="faq" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="faq" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           FAQ
         </h2>
 
         {faqSchema.mainEntity.map((item) => (
           <div key={item.name} className="mb-5">
-            <h3 className="font-display text-base font-medium text-gray-900 mb-2">{item.name}</h3>
-            <p className="text-[15px] leading-7 text-gray-700">
+            <h3 className="font-display text-base font-medium text-ink mb-2">{item.name}</h3>
+            <p className="text-[15px] leading-7 text-grey">
               {item.acceptedAnswer.text}
             </p>
           </div>

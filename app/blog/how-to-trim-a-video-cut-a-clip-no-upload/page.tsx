@@ -118,63 +118,63 @@ export default function TrimVideoArticle() {
         }
         ctaBlock={
           <div className="bg-paper border border-hair rounded-md p-6">
-            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">Trim your video now</h3>
-            <p className="text-sm text-gray-600 mb-4">SammaPix Trim Video runs entirely in your browser. Drop a video, set the start and end with a live preview, and export the clip as MP4. No upload, no signup, no watermark.</p>
+            <h3 className="font-display text-base font-semibold text-ink mb-2">Trim your video now</h3>
+            <p className="text-sm text-grey mb-4">SammaPix Trim Video runs entirely in your browser. Drop a video, set the start and end with a live preview, and export the clip as MP4. No upload, no signup, no watermark.</p>
             <div className="flex flex-wrap gap-3 items-center">
-              <Link href="/tools/trim-video" className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors">Open Trim Video, Free <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} /></Link>
+              <Link href="/tools/trim-video" className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors">Open Trim Video, Free <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} /></Link>
               <Link href="/tools/compress-video" className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-ink">Compress the clip <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} /></Link>
             </div>
           </div>
         }
       >
-        <h2 id="keep-the-good-part" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">Keeping only the good part</h2>
-        <p className="text-[15px] leading-7 text-gray-700 mb-4">
+        <h2 id="keep-the-good-part" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">Keeping only the good part</h2>
+        <p className="text-[15px] leading-7 text-grey mb-4">
           You recorded a two minute clip but the moment you actually want is ten seconds in the middle. Or the start is shaky, the end runs long, and you just want the clean part. Trimming is the edit that solves this: you pick a start and an end, and everything outside that range is gone. It is the most common video edit there is, and it does not need heavy software.
         </p>
 
-        <h2 id="what-trimming-is" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">What trimming actually does</h2>
-        <p className="text-[15px] leading-7 text-gray-700 mb-4">
+        <h2 id="what-trimming-is" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">What trimming actually does</h2>
+        <p className="text-[15px] leading-7 text-grey mb-4">
           Trimming keeps the section of the video between the start and end you choose and writes it out as a new, shorter file. The audio comes along with it, in sync. SammaPix exports the trimmed clip as an MP4 that plays everywhere, and it preserves the quality of the original, so the only thing that changes is the length.
         </p>
 
-        <h2 id="how-to" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">How to trim a video in your browser</h2>
-        <ol className="list-decimal pl-5 space-y-3 text-[15px] leading-7 text-gray-700 mb-4">
-          <li><strong className="text-gray-900">Drop your video.</strong> Open <Link href="/tools/trim-video" className="text-ink hover:underline">the Trim Video tool</Link> and drag an MP4, MOV, WebM or MKV onto the page. It is read locally, never uploaded.</li>
-          <li><strong className="text-gray-900">Set start and end.</strong> Drag the two sliders to the moment you want. The preview jumps to each handle, and Preview clip plays just your selection.</li>
-          <li><strong className="text-gray-900">Trim and download.</strong> SammaPix exports the selected clip as an MP4 in your browser. Download it.</li>
+        <h2 id="how-to" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">How to trim a video in your browser</h2>
+        <ol className="list-decimal pl-5 space-y-3 text-[15px] leading-7 text-grey mb-4">
+          <li><strong className="text-ink">Drop your video.</strong> Open <Link href="/tools/trim-video" className="text-ink hover:underline">the Trim Video tool</Link> and drag an MP4, MOV, WebM or MKV onto the page. It is read locally, never uploaded.</li>
+          <li><strong className="text-ink">Set start and end.</strong> Drag the two sliders to the moment you want. The preview jumps to each handle, and Preview clip plays just your selection.</li>
+          <li><strong className="text-ink">Trim and download.</strong> SammaPix exports the selected clip as an MP4 in your browser. Download it.</li>
         </ol>
 
         {/* CTA 1 */}
         <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
-          <p className="text-sm text-gray-700 mb-3">Just need the good ten seconds? Drag the sliders and export.</p>
+          <p className="text-sm text-grey mb-3">Just need the good ten seconds? Drag the sliders and export.</p>
           <Link href="/tools/trim-video" className="inline-flex items-center gap-2 text-sm font-medium text-ink hover:text-ink">Open the Trim Video tool <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} /></Link>
         </div>
 
-        <h2 id="tips" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">Tips for a clean cut</h2>
-        <ul className="list-disc pl-5 space-y-2 text-[15px] leading-7 text-gray-700 mb-4">
-          <li><strong className="text-gray-900">Use the preview:</strong> play the selection before exporting so the cut lands exactly where you want.</li>
-          <li><strong className="text-gray-900">Trim before you compress:</strong> a shorter clip is a smaller file, so cut first, then <Link href="/tools/compress-video" className="text-ink hover:underline">compress</Link> if you need to hit a size limit.</li>
-          <li><strong className="text-gray-900">Short clips make great GIFs:</strong> a two or three second trim is ideal to turn into a <Link href="/tools/video-to-gif" className="text-ink hover:underline">GIF</Link>.</li>
+        <h2 id="tips" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">Tips for a clean cut</h2>
+        <ul className="list-disc pl-5 space-y-2 text-[15px] leading-7 text-grey mb-4">
+          <li><strong className="text-ink">Use the preview:</strong> play the selection before exporting so the cut lands exactly where you want.</li>
+          <li><strong className="text-ink">Trim before you compress:</strong> a shorter clip is a smaller file, so cut first, then <Link href="/tools/compress-video" className="text-ink hover:underline">compress</Link> if you need to hit a size limit.</li>
+          <li><strong className="text-ink">Short clips make great GIFs:</strong> a two or three second trim is ideal to turn into a <Link href="/tools/video-to-gif" className="text-ink hover:underline">GIF</Link>.</li>
         </ul>
 
-        <h2 id="privacy" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">Why no upload matters</h2>
-        <p className="text-[15px] leading-7 text-gray-700 mb-4">
+        <h2 id="privacy" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">Why no upload matters</h2>
+        <p className="text-[15px] leading-7 text-grey mb-4">
           Most online trimmers upload your whole video to a server, cut it there, and hand you the result. SammaPix does the trim in your browser, so the file never leaves your device. It is faster, more private, and the same principle behind every SammaPix tool, explained more in the{" "}
           <Link href="/blog/browser-based-image-tools-privacy-guide" className="text-ink hover:underline">guide to browser-based privacy tools</Link>.
         </p>
 
         {/* CTA 2 */}
-        <div data-tts-skip className="bg-gray-50 border border-gray-200 rounded-md p-5 mb-8">
-          <h3 className="font-display text-base font-semibold text-gray-900 mb-2">Cut a clip from any video, no upload</h3>
-          <p className="text-sm text-gray-600 mb-3">Set start and end with a live preview, export MP4, no watermark, all in your browser.</p>
-          <Link href="/tools/trim-video" className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors">Open Trim Video <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} /></Link>
+        <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
+          <h3 className="font-display text-base font-semibold text-ink mb-2">Cut a clip from any video, no upload</h3>
+          <p className="text-sm text-grey mb-3">Set start and end with a live preview, export MP4, no watermark, all in your browser.</p>
+          <Link href="/tools/trim-video" className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors">Open Trim Video <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} /></Link>
         </div>
 
-        <h2 id="faq" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">FAQ</h2>
+        <h2 id="faq" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">FAQ</h2>
         {faqSchema.mainEntity.map((item) => (
           <div key={item.name} className="mb-5">
-            <h3 className="font-display text-base font-medium text-gray-900 mb-2">{item.name}</h3>
-            <p className="text-[15px] leading-7 text-gray-700">{item.acceptedAnswer.text}</p>
+            <h3 className="font-display text-base font-medium text-ink mb-2">{item.name}</h3>
+            <p className="text-[15px] leading-7 text-grey">{item.acceptedAnswer.text}</p>
           </div>
         ))}
       </BlogArticleLayout>

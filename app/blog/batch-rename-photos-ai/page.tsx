@@ -192,10 +192,10 @@ export default function BatchRenamePhotosAIPage() {
         }
         ctaBlock={
           <div className="bg-paper border border-ink rounded-2xl p-6">
-            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
+            <h3 className="font-display text-base font-semibold text-ink mb-2">
               Start batch renaming with AI today
             </h3>
-            <p className="text-sm text-gray-600 mb-4">
+            <p className="text-sm text-grey mb-4">
               Transform generic filenames like IMG_0001.jpg into SEO-friendly
               names instantly. Free for {AI_OPS_FREE_PER_DAY} renames per day with a free
               account. Pro plan ${PRICE_PRO_MONTHLY}/month for {AI_OPS_PRO_PER_DAY} renames
@@ -203,7 +203,7 @@ export default function BatchRenamePhotosAIPage() {
             </p>
             <Link
               href="/tools/ai-rename"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
             >
               Try AI Rename, Free
               <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -217,24 +217,24 @@ export default function BatchRenamePhotosAIPage() {
           <p className="text-xs font-semibold text-ink mb-1.5 uppercase tracking-wide">
             Update — April 2026
           </p>
-          <p className="text-sm text-gray-700 leading-relaxed">
+          <p className="text-sm text-grey leading-relaxed">
             The standard AI Rename approach below produces neutral
             descriptive filenames. If you need to bias the AI toward a
             specific naming style — brand-first, ecommerce, Pinterest
             aesthetic, or with a niche keyword anchor — see our newer guide
             on{" "}
-            <Link href="/blog/ai-photo-renamer-custom-directive" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700">
+            <Link href="/blog/ai-photo-renamer-custom-directive" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey">
               AI photo renamer with custom directives
             </Link>
             .
           </p>
         </div>
 
-        <h2 id="why-filenames-matter" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="why-filenames-matter" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Why image filenames matter for SEO (and why you are probably getting it wrong)
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Google Image Search is one of the highest-traffic sources for
           photographers, e-commerce sites, and content creators. Unlike web
           pages, search engines cannot read image content directly. They use
@@ -242,28 +242,28 @@ export default function BatchRenamePhotosAIPage() {
         </p>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
-            <strong className="text-gray-800">Filename:</strong> &ldquo;woman-jogging-park-morning.jpg&rdquo; is more informative than &ldquo;IMG_4521.jpg&rdquo;
+          <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
+            <strong className="text-ink">Filename:</strong> &ldquo;woman-jogging-park-morning.jpg&rdquo; is more informative than &ldquo;IMG_4521.jpg&rdquo;
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
-            <strong className="text-gray-800">Alt text:</strong> the HTML alt attribute describing the image
+          <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
+            <strong className="text-ink">Alt text:</strong> the HTML alt attribute describing the image
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
-            <strong className="text-gray-800">Page context:</strong> surrounding text and headings
+          <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
+            <strong className="text-ink">Page context:</strong> surrounding text and headings
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
-            <strong className="text-gray-800">Image metadata:</strong> EXIF data, dimensions, file size
+          <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
+            <strong className="text-ink">Image metadata:</strong> EXIF data, dimensions, file size
           </li>
         </ul>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Filenames are one of the few signals you completely control.
           According to{" "}
           <a
             href="https://www.google.com/search/howsearchworks/crawling-indexing/"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
+            className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
           >
             Google&apos;s own documentation
           </a>
@@ -273,79 +273,79 @@ export default function BatchRenamePhotosAIPage() {
           machine&rdquo; than the same image named &ldquo;photo.jpg&rdquo;.
         </p>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The problem: most photographers and content creators use camera
           defaults or generic names. A typical DSLR produces 5000+ photos per
           project. Renaming them manually would take days. That is where AI
           comes in.
         </p>
 
-        <h2 id="how-ai-batch-renaming-works" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="how-ai-batch-renaming-works" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           How AI batch renaming works
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Modern AI models like Google Gemini can &ldquo;see&rdquo; images and describe
           them accurately. AI batch renaming takes advantage of this
           capability to generate descriptive names automatically.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           The process
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           You select a batch of photos and send them to the AI renamer. For
           each image, the AI:
         </p>
 
         <ol className="mb-4 list-decimal list-inside space-y-2">
-          <li className="text-sm text-gray-600">
+          <li className="text-sm text-grey">
             Analyzes the visual content (objects, people, scenery, activities)
           </li>
-          <li className="text-sm text-gray-600">
+          <li className="text-sm text-grey">
             Identifies dominant subjects and contextual details
           </li>
-          <li className="text-sm text-gray-600">
+          <li className="text-sm text-grey">
             Generates a concise, descriptive filename
           </li>
-          <li className="text-sm text-gray-600">
+          <li className="text-sm text-grey">
             Applies keyword-rich naming conventions for SEO
           </li>
-          <li className="text-sm text-gray-600">
+          <li className="text-sm text-grey">
             Proposes the new filename for your approval
           </li>
         </ol>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The entire batch processes in seconds to minutes, depending on
           quantity and internet speed. You can accept all suggestions, edit
           individual names, or reject and try again.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           What makes a good AI-generated filename?
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Not all AI-generated names are equal. The best filenames are:
         </p>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
-            <strong className="text-gray-800">Concise:</strong> 3-6 words max. Long filenames are harder to read and don&apos;t add SEO value after 50 characters.
+          <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
+            <strong className="text-ink">Concise:</strong> 3-6 words max. Long filenames are harder to read and don&apos;t add SEO value after 50 characters.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
-            <strong className="text-gray-800">Keyword-rich:</strong> include searchable terms that describe the photo (e.g., &ldquo;red-fox-snow-forest&rdquo; instead of &ldquo;animal-in-white-stuff&rdquo;).
+          <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
+            <strong className="text-ink">Keyword-rich:</strong> include searchable terms that describe the photo (e.g., &ldquo;red-fox-snow-forest&rdquo; instead of &ldquo;animal-in-white-stuff&rdquo;).
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
-            <strong className="text-gray-800">Hyphenated:</strong> use hyphens between words. Dashes help search engines parse word boundaries. Never use underscores for SEO filenames.
+          <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
+            <strong className="text-ink">Hyphenated:</strong> use hyphens between words. Dashes help search engines parse word boundaries. Never use underscores for SEO filenames.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
-            <strong className="text-gray-800">Lowercase:</strong> all lowercase. Uppercase doesn&apos;t hurt, but lowercase is convention and cleaner.
+          <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
+            <strong className="text-ink">Lowercase:</strong> all lowercase. Uppercase doesn&apos;t hurt, but lowercase is convention and cleaner.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
-            <strong className="text-gray-800">Accurate:</strong> no misleading or keyword-stuffed names. &ldquo;seagull-flying-beach&rdquo; is better than &ldquo;sexy-birdwatching-vacation-photos-beach-free-download&rdquo;.
+          <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
+            <strong className="text-ink">Accurate:</strong> no misleading or keyword-stuffed names. &ldquo;seagull-flying-beach&rdquo; is better than &ldquo;sexy-birdwatching-vacation-photos-beach-free-download&rdquo;.
           </li>
         </ul>
 
@@ -361,62 +361,62 @@ export default function BatchRenamePhotosAIPage() {
           </figcaption>
         </figure>
 
-        <h2 id="real-world-examples" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="real-world-examples" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Real-world examples: before and after
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Here is what AI batch renaming looks like in practice:
         </p>
 
         <div className="overflow-x-auto mb-6">
-          <table className="w-full text-sm border border-gray-200 rounded-md overflow-hidden">
+          <table className="w-full text-sm border border-hair rounded-md overflow-hidden">
             <thead>
-              <tr className="bg-gray-50">
-                <th className="text-left px-4 py-2.5 text-xs font-semibold text-gray-700 border-b border-gray-200">Original filename</th>
-                <th className="text-left px-4 py-2.5 text-xs font-semibold text-gray-700 border-b border-gray-200">AI-generated name</th>
-                <th className="text-left px-4 py-2.5 text-xs font-semibold text-gray-700 border-b border-gray-200">SEO improvement</th>
+              <tr className="bg-paper">
+                <th className="text-left px-4 py-2.5 text-xs font-semibold text-grey border-b border-hair">Original filename</th>
+                <th className="text-left px-4 py-2.5 text-xs font-semibold text-grey border-b border-hair">AI-generated name</th>
+                <th className="text-left px-4 py-2.5 text-xs font-semibold text-grey border-b border-hair">SEO improvement</th>
               </tr>
             </thead>
             <tbody>
-              <tr className="border-b border-gray-100">
-                <td className="px-4 py-2.5 text-gray-800 font-mono text-xs">IMG_5381.jpg</td>
-                <td className="px-4 py-2.5 text-gray-600 font-mono text-xs">woman-hiking-mountain-trail.jpg</td>
-                <td className="px-4 py-2.5 text-green-700 font-medium text-xs">Searchable for hiking, woman, mountain</td>
+              <tr className="border-b border-hair">
+                <td className="px-4 py-2.5 text-ink font-mono text-xs">IMG_5381.jpg</td>
+                <td className="px-4 py-2.5 text-grey font-mono text-xs">woman-hiking-mountain-trail.jpg</td>
+                <td className="px-4 py-2.5 text-ink font-medium text-xs">Searchable for hiking, woman, mountain</td>
               </tr>
-              <tr className="border-b border-gray-100">
-                <td className="px-4 py-2.5 text-gray-800 font-mono text-xs">DSC_2847.JPG</td>
-                <td className="px-4 py-2.5 text-gray-600 font-mono text-xs">golden-retriever-playing-beach-sunset.jpg</td>
-                <td className="px-4 py-2.5 text-green-700 font-medium text-xs">Strong for dog breed + location + time</td>
+              <tr className="border-b border-hair">
+                <td className="px-4 py-2.5 text-ink font-mono text-xs">DSC_2847.JPG</td>
+                <td className="px-4 py-2.5 text-grey font-mono text-xs">golden-retriever-playing-beach-sunset.jpg</td>
+                <td className="px-4 py-2.5 text-ink font-medium text-xs">Strong for dog breed + location + time</td>
               </tr>
-              <tr className="border-b border-gray-100">
-                <td className="px-4 py-2.5 text-gray-800 font-mono text-xs">PHOTO_20260315.jpg</td>
-                <td className="px-4 py-2.5 text-gray-600 font-mono text-xs">fresh-salad-with-tomato-cucumber-feta.jpg</td>
-                <td className="px-4 py-2.5 text-green-700 font-medium text-xs">Ranks for food photography queries</td>
+              <tr className="border-b border-hair">
+                <td className="px-4 py-2.5 text-ink font-mono text-xs">PHOTO_20260315.jpg</td>
+                <td className="px-4 py-2.5 text-grey font-mono text-xs">fresh-salad-with-tomato-cucumber-feta.jpg</td>
+                <td className="px-4 py-2.5 text-ink font-medium text-xs">Ranks for food photography queries</td>
               </tr>
-              <tr className="border-b border-gray-100">
-                <td className="px-4 py-2.5 text-gray-800 font-mono text-xs">pic1.jpg</td>
-                <td className="px-4 py-2.5 text-gray-600 font-mono text-xs">espresso-machine-gaggia-classic-counter.jpg</td>
-                <td className="px-4 py-2.5 text-green-700 font-medium text-xs">Targets specific product + context</td>
+              <tr className="border-b border-hair">
+                <td className="px-4 py-2.5 text-ink font-mono text-xs">pic1.jpg</td>
+                <td className="px-4 py-2.5 text-grey font-mono text-xs">espresso-machine-gaggia-classic-counter.jpg</td>
+                <td className="px-4 py-2.5 text-ink font-medium text-xs">Targets specific product + context</td>
               </tr>
               <tr>
-                <td className="px-4 py-2.5 text-gray-800 font-mono text-xs">vacation_photo_8.jpg</td>
-                <td className="px-4 py-2.5 text-gray-600 font-mono text-xs">piazza-san-marco-venice-italy-crowded.jpg</td>
-                <td className="px-4 py-2.5 text-green-700 font-medium text-xs">Local SEO + landmark name</td>
+                <td className="px-4 py-2.5 text-ink font-mono text-xs">vacation_photo_8.jpg</td>
+                <td className="px-4 py-2.5 text-grey font-mono text-xs">piazza-san-marco-venice-italy-crowded.jpg</td>
+                <td className="px-4 py-2.5 text-ink font-medium text-xs">Local SEO + landmark name</td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <h2 id="how-to-batch-rename" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="how-to-batch-rename" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           How to batch rename photos with SammaPix AI Rename
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The{" "}
           <Link
             href="/tools/ai-rename"
-            className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
+            className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
           >
             SammaPix AI Rename tool
           </Link>{" "}
@@ -424,110 +424,110 @@ export default function BatchRenamePhotosAIPage() {
           complex setup. Here is the workflow:
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Step 1 - Select your photos
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Open AI Rename and drag a folder of photos onto the upload area.
           You can select 5–200+ images at once depending on your plan. The
           tool accepts JPG, PNG, WebP, GIF, and HEIC formats. Mixed formats
           in a single batch work perfectly.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Step 2 - Configure naming style (optional)
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Choose how descriptive you want the names:
         </p>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
-            <strong className="text-gray-800">Short (3 words):</strong> &ldquo;woman-jogging-park.jpg&rdquo;
+          <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
+            <strong className="text-ink">Short (3 words):</strong> &ldquo;woman-jogging-park.jpg&rdquo;
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
-            <strong className="text-gray-800">Medium (5 words):</strong> &ldquo;woman-jogging-in-park-morning-light.jpg&rdquo;
+          <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
+            <strong className="text-ink">Medium (5 words):</strong> &ldquo;woman-jogging-in-park-morning-light.jpg&rdquo;
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
-            <strong className="text-gray-800">Detailed (7+ words):</strong> &ldquo;athletic-woman-jogging-on-forest-trail-at-sunrise.jpg&rdquo;
+          <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
+            <strong className="text-ink">Detailed (7+ words):</strong> &ldquo;athletic-woman-jogging-on-forest-trail-at-sunrise.jpg&rdquo;
           </li>
         </ul>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Step 3 - AI generates suggestions
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The AI analyzes each photo and proposes SEO-friendly names. The
           process takes 1–5 seconds per image depending on file size and
           internet speed. You see a preview of the new names side-by-side
           with your originals.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Step 4 - Review and edit
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Accept names as-is, edit individual suggestions, or reject and
           regenerate. You have full control. If the AI suggests something
           inaccurate, change it in place. This takes seconds per image.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Step 5 - Download renamed files
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Once you approve all names, download the renamed photos as
           individual files or as a ZIP archive. The original files stay in
           their original location. You get a new set with the SEO-friendly
           names applied.
         </p>
 
-        <h2 id="use-cases" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="use-cases" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Use cases where batch renaming with AI saves hours
         </h2>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Photographers and content creators
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           After a shoot, a photographer might have 500+ photos. Renaming them
           manually would take 8+ hours. AI Rename does it in 5–10 minutes,
           with SEO-optimized names ready to upload to stock photo sites
           (Unsplash, Pexels, Shutterstock) immediately.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           E-commerce teams
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Product photos with generic names like &ldquo;IMG_0001&rdquo; hurt your image
           search visibility. Rename to &ldquo;red-leather-handbag-large-capacity&rdquo;
           and you rank for product-specific searches. Batch process entire
           product catalogs in minutes.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Blog and content websites
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Each blog post uses 5–20 images. Descriptive filenames improve
           image search traffic and on-page SEO. Instead of uploading
           &ldquo;screenshot1.png&rdquo;, use &ldquo;wordpress-woocommerce-product-page-setup.png&rdquo;.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Travel and lifestyle blogs
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Geographic data in filenames helps local SEO. &ldquo;eiffel-tower-sunset-paris&rdquo;
           ranks better than &ldquo;vacation_pic_2.jpg&rdquo;. Batch rename 100+ travel
           photos with location and activity keywords instantly.
@@ -545,25 +545,25 @@ export default function BatchRenamePhotosAIPage() {
           </figcaption>
         </figure>
 
-        <h2 id="complementary-tools" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="complementary-tools" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Complementary tools: combine renaming with other optimizations
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           AI Rename is powerful on its own, but it works best as part of a
           complete image optimization workflow. After renaming, consider:
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Compress images for web
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           SEO-friendly filenames are worthless if your images take 10 seconds
           to load. After renaming, use{" "}
           <Link
             href="/tools/compress"
-            className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
+            className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
           >
             SammaPix Compress
           </Link>{" "}
@@ -571,43 +571,43 @@ export default function BatchRenamePhotosAIPage() {
           files = faster loading = better SEO rankings and user experience.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Convert to WebP for modern browsers
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           After renaming and compressing, convert images to WebP format for
           an additional 25–35% file size reduction. The{" "}
           <Link
             href="/tools/webp"
-            className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
+            className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
           >
             SammaPix WebP converter
           </Link>{" "}
           maintains all your new filenames while converting the format.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Remove EXIF data for privacy
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Before uploading renamed photos, consider removing EXIF metadata
           (GPS coordinates, camera model, timestamps). Good filenames improve
           SEO, but hidden location data is a privacy risk. Strip EXIF, keep
           filenames, publish with confidence.
         </p>
 
-        <hr className="my-8 border-gray-100" />
+        <hr className="my-8 border-hair" />
 
-        <h2 id="faq" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="faq" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           FAQ
         </h2>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           What is batch renaming photos with AI?
         </h3>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Batch renaming with AI automatically renames hundreds of photos at
           once using artificial intelligence. Instead of naming each file
           manually, AI analyzes the image content and generates descriptive,
@@ -616,10 +616,10 @@ export default function BatchRenamePhotosAIPage() {
           animals, etc.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Why does image filename matter for SEO?
         </h3>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Image filenames are a direct ranking signal for Google Image Search.
           A descriptive filename like &ldquo;woman-running-forest.jpg&rdquo; ranks better
           than &ldquo;IMG_0001.jpg&rdquo;. Google uses filenames to understand image
@@ -628,10 +628,10 @@ export default function BatchRenamePhotosAIPage() {
           highest-leverage SEO improvements available.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           How does SammaPix AI Rename work?
         </h3>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           SammaPix AI Rename uses Google Gemini 1.5 Flash to analyze each
           image and generate a descriptive filename. The AI examines the visual
           content, identifies objects, people, scenes, and activities, then
@@ -640,10 +640,10 @@ export default function BatchRenamePhotosAIPage() {
           images never leave your device or are stored on any server.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Can I batch rename photos without uploading them?
         </h3>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Your full-resolution images never leave your device or are stored on
           a server. AI Rename sends only a small thumbnail to Google Gemini
           for analysis. The analysis happens in seconds, and the thumbnail is
@@ -651,10 +651,10 @@ export default function BatchRenamePhotosAIPage() {
           stored, or retained.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Is batch renaming with AI free?
         </h3>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           SammaPix AI Rename is free for up to {AI_OPS_FREE_PER_DAY} renames per day with
           a free account. For more renames and larger batches, upgrade to
           SammaPix Pro for ${PRICE_PRO_MONTHLY}/month. Pro gives you {AI_OPS_PRO_PER_DAY} AI
@@ -662,10 +662,10 @@ export default function BatchRenamePhotosAIPage() {
           support.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           What file formats does AI Rename support?
         </h3>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           SammaPix AI Rename supports JPG, PNG, WebP, GIF, and HEIC formats.
           You can rename photos from iPhones (HEIC), DSLRs (after RAW
           conversion to JPG), smartphones, and web images all in the same

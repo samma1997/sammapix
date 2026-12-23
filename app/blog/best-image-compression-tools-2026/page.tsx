@@ -190,7 +190,7 @@ const tools = [
     ],
     bestFor: "Mac users who want to optimize images without any quality loss before publishing",
     rating: "Best for Mac",
-    ratingColor: "text-green-700 bg-green-50 border-green-200",
+    ratingColor: "text-ink bg-lime/40 border-ink",
   },
   {
     name: "Compressor.io",
@@ -209,7 +209,7 @@ const tools = [
     ],
     bestFor: "Quick one-off compressions when you need a clean, simple interface",
     rating: "Decent Runner-Up",
-    ratingColor: "text-gray-700 bg-gray-50 border-gray-200",
+    ratingColor: "text-grey bg-paper border-hair",
   },
   {
     name: "iLoveIMG",
@@ -229,7 +229,7 @@ const tools = [
     ],
     bestFor: "Users who want image editing tools (resize, crop) alongside basic compression",
     rating: "Feature-Rich but Average",
-    ratingColor: "text-gray-700 bg-gray-50 border-gray-200",
+    ratingColor: "text-grey bg-paper border-hair",
   },
 ];
 
@@ -276,15 +276,15 @@ export default function BestImageCompressionTools2026Page() {
         }
         ctaBlock={
           <div className="bg-paper border border-hair rounded-md p-6">
-                        <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
+                        <h3 className="font-display text-base font-semibold text-ink mb-2">
                           Try SammaPix Compress- free, no limits
                         </h3>
-                        <p className="text-sm text-gray-600 mb-4">
+                        <p className="text-sm text-grey mb-4">
                           Compress JPG, PNG, WebP, GIF, and AVIF in bulk. Files never leave your browser. No account, no watermarks, no file size caps.
                         </p>
                         <Link
                           href="/compress"
-                          className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+                          className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
                         >
                           Open Compress tool
                           <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -293,38 +293,38 @@ export default function BestImageCompressionTools2026Page() {
         }
       >
         {/* Article body content */}
-            <h2 id="why-compression-matters" className="text-lg font-semibold text-gray-900 mt-10 mb-3">
+            <h2 id="why-compression-matters" className="text-lg font-semibold text-ink mt-10 mb-3">
               Why image compression still matters in 2026
             </h2>
-            <p className="text-sm text-gray-600 leading-relaxed mb-3">
+            <p className="text-sm text-grey leading-relaxed mb-3">
               A DSLR or modern smartphone produces files between 5 MB and 30 MB per shot. A product photo or portfolio page loaded with uncompressed originals can hit 100 MB before the user clicks past the fold. That translates directly into slower load times, worse Core Web Vitals scores, and higher bounce rates- especially on mobile.
             </p>
-            <p className="text-sm text-gray-600 leading-relaxed mb-3">
+            <p className="text-sm text-grey leading-relaxed mb-3">
               According to{" "}
               <a
                 href="https://web.dev/articles/fast"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-600 transition-colors"
+                className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
               >
                 Google Web Vitals guidance
               </a>
               , images are consistently the single largest contributor to page weight on most websites. Compressing them correctly- without visible quality degradation- is one of the highest-ROI optimizations available, and it costs nothing when you use the right free tool.
             </p>
-            <p className="text-sm text-gray-600 leading-relaxed mb-3">
+            <p className="text-sm text-grey leading-relaxed mb-3">
               The challenge is that not every free compressor is created equal. File size limits, upload privacy concerns, batch caps, and output quality vary enormously. This comparison cuts through the noise. For a deeper dive into how browsers handle image formats, see the{" "}
               <a href="https://developer.mozilla.org/en-US/docs/Web/Media/Formats/Image_types" target="_blank" rel="noopener noreferrer" className="text-ink hover:underline">MDN guide to image file types</a>.
             </p>
 
             
 
-            <h2 id="testing-methodology" className="text-lg font-semibold text-gray-900 mt-10 mb-3">
+            <h2 id="testing-methodology" className="text-lg font-semibold text-ink mt-10 mb-3">
               What we tested and how
             </h2>
-            <p className="text-sm text-gray-600 leading-relaxed mb-3">
+            <p className="text-sm text-grey leading-relaxed mb-3">
               Each tool was tested with the same set of reference images: a 12 MP JPEG landscape photo from a mirrorless camera, a high-DPI PNG logo with transparency, a GIF animation, and a WebP banner image. We measured output file size reduction, visual quality at default settings, and any privacy or usability friction encountered along the way.
             </p>
-            <p className="text-sm text-gray-600 leading-relaxed mb-3">
+            <p className="text-sm text-grey leading-relaxed mb-3">
               We also paid attention to what happens to your files. Tools that upload images to cloud servers are noted clearly- because for many photographers and designers, that is a dealbreaker. Google&apos;s{" "}
               <a href="https://web.dev/learn/performance" target="_blank" rel="noopener noreferrer" className="text-ink hover:underline">web.dev performance course</a>{" "}
               covers the fundamentals of why image optimization matters so much for page load times.
@@ -343,7 +343,7 @@ export default function BestImageCompressionTools2026Page() {
             </figure>
 
             {/* Tools comparison */}
-            <h2 id="the-tools" className="text-lg font-semibold text-gray-900 mt-10 mb-6">
+            <h2 id="the-tools" className="text-lg font-semibold text-ink mt-10 mb-6">
               The tools
             </h2>
 
@@ -357,41 +357,41 @@ export default function BestImageCompressionTools2026Page() {
                   <div className="px-5 py-4 bg-paper border-b border-hair flex items-start justify-between gap-4">
                     <div>
                       <div className="flex items-center gap-2 mb-1">
-                        <h3 className="font-display text-sm font-semibold text-gray-900">
+                        <h3 className="font-display text-sm font-semibold text-ink">
                           {tool.name}
                         </h3>
                         <span className={`text-[10px] font-medium px-2 py-0.5 rounded border uppercase tracking-wide ${tool.ratingColor}`}>
                           {tool.rating}
                         </span>
                       </div>
-                      <p className="text-xs text-gray-500">{tool.tagline}</p>
+                      <p className="text-xs text-grey">{tool.tagline}</p>
                     </div>
                   </div>
 
                   {/* Pros and cons */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-hair">
                     <div className="px-5 py-4">
-                      <p className="text-[10px] font-semibold uppercase tracking-wide text-gray-400 mb-3">
+                      <p className="text-[10px] font-semibold uppercase tracking-wide text-grey mb-3">
                         Pros
                       </p>
                       <ul className="space-y-2">
                         {tool.pros.map((pro) => (
                           <li key={pro} className="flex items-start gap-2">
-                            <Check className="h-3.5 w-3.5 text-green-600 mt-0.5 shrink-0" strokeWidth={2} />
-                            <span className="text-xs text-gray-600 leading-relaxed">{pro}</span>
+                            <Check className="h-3.5 w-3.5 text-ink mt-0.5 shrink-0" strokeWidth={2} />
+                            <span className="text-xs text-grey leading-relaxed">{pro}</span>
                           </li>
                         ))}
                       </ul>
                     </div>
                     <div className="px-5 py-4">
-                      <p className="text-[10px] font-semibold uppercase tracking-wide text-gray-400 mb-3">
+                      <p className="text-[10px] font-semibold uppercase tracking-wide text-grey mb-3">
                         Cons
                       </p>
                       <ul className="space-y-2">
                         {tool.cons.map((con) => (
                           <li key={con} className="flex items-start gap-2">
-                            <X className="h-3.5 w-3.5 text-red-500 mt-0.5 shrink-0" strokeWidth={2} />
-                            <span className="text-xs text-gray-600 leading-relaxed">{con}</span>
+                            <X className="h-3.5 w-3.5 text-[#B42318] mt-0.5 shrink-0" strokeWidth={2} />
+                            <span className="text-xs text-grey leading-relaxed">{con}</span>
                           </li>
                         ))}
                       </ul>
@@ -400,38 +400,38 @@ export default function BestImageCompressionTools2026Page() {
 
                   {/* Best for */}
                   <div className="px-5 py-3 bg-paper border-t border-hair">
-                    <span className="text-[10px] font-semibold uppercase tracking-wide text-gray-400 mr-2">
+                    <span className="text-[10px] font-semibold uppercase tracking-wide text-grey mr-2">
                       Best for:
                     </span>
-                    <span className="text-xs text-gray-600">{tool.bestFor}</span>
+                    <span className="text-xs text-grey">{tool.bestFor}</span>
                   </div>
                 </div>
               ))}
             </div>
 
-            <h2 id="privacy-question" className="text-lg font-semibold text-gray-900 mt-12 mb-3">
+            <h2 id="privacy-question" className="text-lg font-semibold text-ink mt-12 mb-3">
               The privacy question most comparisons ignore
             </h2>
-            <p className="text-sm text-gray-600 leading-relaxed mb-3">
+            <p className="text-sm text-grey leading-relaxed mb-3">
               Most image compressor comparisons focus entirely on output file size. They rarely mention where your files go during compression. This matters more than most people realize.
             </p>
-            <p className="text-sm text-gray-600 leading-relaxed mb-3">
+            <p className="text-sm text-grey leading-relaxed mb-3">
               Tools like TinyPNG, Compressor.io, and iLoveIMG upload your images to their servers for processing. This is fine for many use cases- stock images, website graphics, public content. But if you are compressing client photos, product shots under NDA, family pictures, or anything with GPS metadata embedded, you are handing those files to a third party.
             </p>
-            <p className="text-sm text-gray-600 leading-relaxed mb-3">
+            <p className="text-sm text-grey leading-relaxed mb-3">
               SammaPix and Squoosh both process images entirely inside your browser using JavaScript and WebAssembly. The files never touch any server. For photographers dealing with client work, this is not a nice-to-have- it is a professional requirement.
             </p>
 
-            <h2 id="compression-quality" className="text-lg font-semibold text-gray-900 mt-10 mb-3">
+            <h2 id="compression-quality" className="text-lg font-semibold text-ink mt-10 mb-3">
               Compression quality: what the numbers do not show
             </h2>
-            <p className="text-sm text-gray-600 leading-relaxed mb-3">
+            <p className="text-sm text-grey leading-relaxed mb-3">
               Every tool in this comparison can achieve 60–80% file size reduction on a typical JPEG at default settings. The difference is in what you lose- or do not lose- along the way.
             </p>
-            <p className="text-sm text-gray-600 leading-relaxed mb-3">
+            <p className="text-sm text-grey leading-relaxed mb-3">
               TinyPNG uses smart lossy compression for PNGs that most people cannot perceive visually at all- it is genuinely impressive for that format. Squoosh gives you the most codec control and lets you tune quality with a side-by-side comparison until you find the exact tradeoff you want. SammaPix targets a sensible default (80% quality) that produces excellent results without any configuration needed.
             </p>
-            <p className="text-sm text-gray-600 leading-relaxed mb-3">
+            <p className="text-sm text-grey leading-relaxed mb-3">
               ImageOptim stands apart because it is fully lossless for its default mode- it removes invisible bloat and metadata without touching the pixel data at all. The file size reductions are smaller (typically 10–30% versus 50–80% for lossy tools), but there is genuinely zero quality impact.
             </p>
 
@@ -447,59 +447,59 @@ export default function BestImageCompressionTools2026Page() {
               </figcaption>
             </figure>
 
-            <h2 id="which-tool" className="text-lg font-semibold text-gray-900 mt-10 mb-3">
+            <h2 id="which-tool" className="text-lg font-semibold text-ink mt-10 mb-3">
               Which tool should you use in 2026?
             </h2>
 
-            <p className="text-sm font-semibold text-gray-800 mt-4 mb-1">
+            <p className="text-sm font-semibold text-ink mt-4 mb-1">
               For most photographers and web professionals
             </p>
-            <p className="text-sm text-gray-600 leading-relaxed mb-3">
+            <p className="text-sm text-grey leading-relaxed mb-3">
               Use{" "}
               <Link
                 href="/compress"
-                className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-600 transition-colors"
+                className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
               >
                 SammaPix Compress
               </Link>
               . It handles every format, batch processes with ZIP download, strips EXIF metadata for privacy, and runs entirely in your browser. It is the only tool in this list that covers compression, format conversion, metadata removal, and AI renaming in a single workflow- all free.
             </p>
 
-            <p className="text-sm font-semibold text-gray-800 mt-4 mb-1">
+            <p className="text-sm font-semibold text-ink mt-4 mb-1">
               For quick single PNG compression with no setup
             </p>
-            <p className="text-sm text-gray-600 leading-relaxed mb-3">
+            <p className="text-sm text-grey leading-relaxed mb-3">
               TinyPNG is still excellent for a fast single-file PNG or JPEG. It has earned its reputation. Just be aware of the 20-image and 5 MB limits on the free tier, and the fact that your files are processed on their servers.
             </p>
 
-            <p className="text-sm font-semibold text-gray-800 mt-4 mb-1">
+            <p className="text-sm font-semibold text-ink mt-4 mb-1">
               For codec experimentation and format research
             </p>
-            <p className="text-sm text-gray-600 leading-relaxed mb-3">
+            <p className="text-sm text-grey leading-relaxed mb-3">
               Squoosh is unmatched. If you want to compare MozJPEG versus AVIF versus WebP on a single image with full quality sliders, Squoosh is the right tool. It is maintained by the Google Chrome team and kept up to date with the latest codec implementations.
             </p>
 
-            <p className="text-sm font-semibold text-gray-800 mt-4 mb-1">
+            <p className="text-sm font-semibold text-ink mt-4 mb-1">
               For Mac users optimizing a local folder losslessly
             </p>
-            <p className="text-sm text-gray-600 leading-relaxed mb-3">
+            <p className="text-sm text-grey leading-relaxed mb-3">
               ImageOptim is the best Mac tool for lossless optimization. It is particularly useful for prepping images before committing them to version control or deploying a static site.
             </p>
 
             {/* Quick reference table */}
-            <h2 id="feature-comparison" className="text-lg font-semibold text-gray-900 mt-10 mb-4">
+            <h2 id="feature-comparison" className="text-lg font-semibold text-ink mt-10 mb-4">
               Quick reference: feature comparison
             </h2>
             <div className="overflow-x-auto -mx-4 sm:mx-0 mb-6">
               <table className="w-full text-xs border-collapse min-w-[560px]">
                 <thead>
                   <tr className="border-b border-hair">
-                    <th className="text-left py-2 px-3 font-semibold text-gray-700 bg-paper">Tool</th>
-                    <th className="text-center py-2 px-3 font-semibold text-gray-700 bg-paper">Client-side</th>
-                    <th className="text-center py-2 px-3 font-semibold text-gray-700 bg-paper">Batch</th>
-                    <th className="text-center py-2 px-3 font-semibold text-gray-700 bg-paper">EXIF strip</th>
-                    <th className="text-center py-2 px-3 font-semibold text-gray-700 bg-paper">WebP output</th>
-                    <th className="text-center py-2 px-3 font-semibold text-gray-700 bg-paper">Free limit</th>
+                    <th className="text-left py-2 px-3 font-semibold text-grey bg-paper">Tool</th>
+                    <th className="text-center py-2 px-3 font-semibold text-grey bg-paper">Client-side</th>
+                    <th className="text-center py-2 px-3 font-semibold text-grey bg-paper">Batch</th>
+                    <th className="text-center py-2 px-3 font-semibold text-grey bg-paper">EXIF strip</th>
+                    <th className="text-center py-2 px-3 font-semibold text-grey bg-paper">WebP output</th>
+                    <th className="text-center py-2 px-3 font-semibold text-grey bg-paper">Free limit</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -512,28 +512,28 @@ export default function BestImageCompressionTools2026Page() {
                     { name: "iLoveIMG", clientSide: false, batch: true, exif: false, webp: false, limit: "Monthly cap" },
                   ].map((row, i) => (
                     <tr key={row.name} className={`border-b border-hair ${i % 2 === 0 ? "" : "bg-paper"}`}>
-                      <td className="py-2 px-3 font-medium text-gray-800">{row.name}</td>
+                      <td className="py-2 px-3 font-medium text-ink">{row.name}</td>
                       <td className="py-2 px-3 text-center">
                         {row.clientSide
-                          ? <Check className="h-3.5 w-3.5 text-green-600 mx-auto" strokeWidth={2} />
-                          : <X className="h-3.5 w-3.5 text-red-500 mx-auto" strokeWidth={2} />}
+                          ? <Check className="h-3.5 w-3.5 text-ink mx-auto" strokeWidth={2} />
+                          : <X className="h-3.5 w-3.5 text-[#B42318] mx-auto" strokeWidth={2} />}
                       </td>
                       <td className="py-2 px-3 text-center">
                         {row.batch
-                          ? <Check className="h-3.5 w-3.5 text-green-600 mx-auto" strokeWidth={2} />
-                          : <X className="h-3.5 w-3.5 text-red-500 mx-auto" strokeWidth={2} />}
+                          ? <Check className="h-3.5 w-3.5 text-ink mx-auto" strokeWidth={2} />
+                          : <X className="h-3.5 w-3.5 text-[#B42318] mx-auto" strokeWidth={2} />}
                       </td>
                       <td className="py-2 px-3 text-center">
                         {row.exif
-                          ? <Check className="h-3.5 w-3.5 text-green-600 mx-auto" strokeWidth={2} />
-                          : <X className="h-3.5 w-3.5 text-red-500 mx-auto" strokeWidth={2} />}
+                          ? <Check className="h-3.5 w-3.5 text-ink mx-auto" strokeWidth={2} />
+                          : <X className="h-3.5 w-3.5 text-[#B42318] mx-auto" strokeWidth={2} />}
                       </td>
                       <td className="py-2 px-3 text-center">
                         {row.webp
-                          ? <Check className="h-3.5 w-3.5 text-green-600 mx-auto" strokeWidth={2} />
-                          : <X className="h-3.5 w-3.5 text-red-500 mx-auto" strokeWidth={2} />}
+                          ? <Check className="h-3.5 w-3.5 text-ink mx-auto" strokeWidth={2} />
+                          : <X className="h-3.5 w-3.5 text-[#B42318] mx-auto" strokeWidth={2} />}
                       </td>
-                      <td className="py-2 px-3 text-gray-500">{row.limit}</td>
+                      <td className="py-2 px-3 text-grey">{row.limit}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -560,8 +560,8 @@ export default function BestImageCompressionTools2026Page() {
             </Link>
 
             {/* FAQ */}
-            <div className="mt-10 pt-8 border-t border-gray-100">
-              <h2 id="faq" className="text-lg font-semibold text-gray-900 mb-6">
+            <div className="mt-10 pt-8 border-t border-hair">
+              <h2 id="faq" className="text-lg font-semibold text-ink mb-6">
                 FAQ
               </h2>
               <div className="space-y-6">
@@ -588,8 +588,8 @@ export default function BestImageCompressionTools2026Page() {
                   },
                 ].map(({ q, a }) => (
                   <div key={q}>
-                    <h3 className="font-display text-sm font-semibold text-gray-800 mb-1.5">{q}</h3>
-                    <p className="text-sm text-gray-500 leading-relaxed">{a}</p>
+                    <h3 className="font-display text-sm font-semibold text-ink mb-1.5">{q}</h3>
+                    <p className="text-sm text-grey leading-relaxed">{a}</p>
                   </div>
                 ))}
 
@@ -598,20 +598,20 @@ export default function BestImageCompressionTools2026Page() {
             </div>
 
             <div className="mt-12 pt-8 border-t border-hair">
-              <h3 className="font-display text-sm font-semibold text-gray-800 mb-3">
+              <h3 className="font-display text-sm font-semibold text-ink mb-3">
                 Looking for other free image tool alternatives?
               </h3>
-              <p className="text-sm text-gray-600 leading-relaxed mb-3">
+              <p className="text-sm text-grey leading-relaxed mb-3">
                 If you came here looking for paid-tool alternatives, we have similar comparisons for other image tasks:
               </p>
               <ul className="space-y-1.5 pl-4 mb-4">
-                <li className="text-sm text-gray-600 list-disc">
+                <li className="text-sm text-grey list-disc">
                   <Link href="/blog/best-free-topaz-gigapixel-alternatives-2026" className="text-ink hover:underline">Best free Topaz Gigapixel AI alternatives (image upscaling)</Link>
                 </li>
-                <li className="text-sm text-gray-600 list-disc">
+                <li className="text-sm text-grey list-disc">
                   <Link href="/blog/best-free-remove-bg-alternatives-2026" className="text-ink hover:underline">Best free Remove.bg alternatives (background removal)</Link>
                 </li>
-                <li className="text-sm text-gray-600 list-disc">
+                <li className="text-sm text-grey list-disc">
                   <Link href="/blog/compress-images-without-losing-quality" className="text-ink hover:underline">How to compress images without losing quality</Link>
                 </li>
               </ul>

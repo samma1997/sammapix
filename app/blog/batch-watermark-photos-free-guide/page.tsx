@@ -181,23 +181,23 @@ export default function BatchWatermarkPhotosFreeGuidePage() {
         }
         ctaBlock={
           <div className="bg-paper border border-hair rounded-md p-6">
-            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
+            <h3 className="font-display text-base font-semibold text-ink mb-2">
               Batch watermark your photos &mdash; free, in your browser
             </h3>
-            <p className="text-sm text-gray-600 mb-4">
+            <p className="text-sm text-grey mb-4">
               Add text or logo watermarks to up to 20 images at once. No signup, no server uploads, no Photoshop required. Your photos never leave your device.
             </p>
             <div className="flex flex-wrap gap-3">
               <Link
                 href="/tools/stampit"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
               >
                 Open StampIt
                 <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
               </Link>
               <Link
                 href="/tools/compress"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-white text-gray-700 text-sm font-medium rounded-md border border-gray-200 hover:bg-gray-50 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-white text-grey text-sm font-medium rounded-md border border-hair hover:bg-paper transition-colors"
               >
                 Compress After Watermarking
               </Link>
@@ -226,7 +226,7 @@ export default function BatchWatermarkPhotosFreeGuidePage() {
             ["Client proof workflow", "photographers use watermarks on draft images so clients can review without downloading final files"],
           ].map(([label, detail]) => (
             <li key={label} className="flex items-start gap-2 text-sm text-grey leading-relaxed">
-              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-300 shrink-0" />
+              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-hair shrink-0" />
               <span><strong className="text-ink">{label}</strong> &mdash; {detail}</span>
             </li>
           ))}
@@ -250,7 +250,7 @@ export default function BatchWatermarkPhotosFreeGuidePage() {
         </p>
         <p className="text-sm text-grey leading-relaxed mb-4">
           The gap is clear: a free tool that lets you batch watermark multiple photos at once, without uploading them to a server, without installing software, and without a subscription. That is exactly what{" "}
-          <Link href="/tools/stampit" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
+          <Link href="/tools/stampit" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">
             SammaPix StampIt
           </Link>
           {" "}was built to solve.
@@ -267,7 +267,7 @@ export default function BatchWatermarkPhotosFreeGuidePage() {
         <h3 className="font-display text-base font-medium text-ink mt-6 mb-3">Step 1: Open StampIt</h3>
         <p className="text-sm text-grey leading-relaxed mb-4">
           Go to{" "}
-          <Link href="/tools/stampit" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
+          <Link href="/tools/stampit" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">
             SammaPix StampIt
           </Link>
           . The tool loads instantly in any modern browser &mdash; Chrome, Firefox, Safari, or Edge. No plugin or extension needed.
@@ -392,7 +392,7 @@ export default function BatchWatermarkPhotosFreeGuidePage() {
         </div>
         <p className="text-sm text-grey leading-relaxed mb-4">
           These are starting points. The real test is always visual: apply the watermark, look at the result, and adjust. With{" "}
-          <Link href="/tools/stampit" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
+          <Link href="/tools/stampit" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">
             SammaPix StampIt
           </Link>
           , the preview updates in real time, so you can iterate without re-processing the entire batch.
@@ -415,7 +415,7 @@ export default function BatchWatermarkPhotosFreeGuidePage() {
             ["Test on different image types", "a watermark that looks great on a landscape photo might be invisible on a bright product shot. Always test your settings across a representative sample of your image types before committing to a batch"],
           ].map(([label, detail]) => (
             <li key={label} className="flex items-start gap-2 text-sm text-grey leading-relaxed">
-              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-300 shrink-0" />
+              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-hair shrink-0" />
               <span><strong className="text-ink">{label}</strong> &mdash; {detail}</span>
             </li>
           ))}
@@ -439,7 +439,7 @@ export default function BatchWatermarkPhotosFreeGuidePage() {
             ["Removal leaves artifacts", "even when AI tools successfully remove a watermark, the result often contains subtle artifacts &mdash; slight blurring, color shifts, or texture inconsistencies. For professional use, these artifacts make the stolen image lower quality than the original"],
           ].map(([label, detail]) => (
             <li key={label} className="flex items-start gap-2 text-sm text-grey leading-relaxed">
-              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-300 shrink-0" />
+              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-hair shrink-0" />
               <span><strong className="text-ink">{label}</strong> &mdash; {detail}</span>
             </li>
           ))}
@@ -458,7 +458,7 @@ export default function BatchWatermarkPhotosFreeGuidePage() {
         <ul className="space-y-3 mb-6 pl-4">
           {[
             ["Strip EXIF metadata before sharing", <>your photos contain hidden data including GPS coordinates, camera model, and exact timestamps. Before sharing online, use{" "}
-              <Link href="/tools/exif" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
+              <Link href="/tools/exif" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">
                 SammaPix EXIF Stripper
               </Link>
               {" "}to remove this metadata. It protects your privacy and prevents anyone from extracting information about where and when the photo was taken</>],
@@ -466,36 +466,36 @@ export default function BatchWatermarkPhotosFreeGuidePage() {
             ["Use reverse image search to find theft", "tools like Google Images reverse search and TinEye let you find where your images appear online. Run periodic checks on your most popular images. If you find unauthorized use, you have the watermark as evidence and the EXIF data (or lack thereof) to support your claim"],
             ["Embed copyright in image metadata", "before stripping all EXIF data, add a copyright notice to the IPTC fields. This metadata survives most sharing platforms and provides another layer of ownership proof"],
             ["Compress for web to reduce file utility", <>after watermarking, use{" "}
-              <Link href="/tools/compress" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
+              <Link href="/tools/compress" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">
                 SammaPix Compress
               </Link>
               {" "}to optimize the file size. A compressed, watermarked, reduced-resolution image is the hardest type to misuse commercially</>],
           ].map(([label, detail], idx) => (
             <li key={idx} className="flex items-start gap-2 text-sm text-grey leading-relaxed">
-              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-300 shrink-0" />
+              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-hair shrink-0" />
               <span><strong className="text-ink">{label as string}</strong> &mdash; {detail}</span>
             </li>
           ))}
         </ul>
         <p className="text-sm text-grey leading-relaxed mb-4">
           The recommended workflow for maximum protection: watermark with{" "}
-          <Link href="/tools/stampit" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
+          <Link href="/tools/stampit" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">
             StampIt
           </Link>
           , strip EXIF with{" "}
-          <Link href="/tools/exif" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
+          <Link href="/tools/exif" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">
             EXIF Stripper
           </Link>
           , compress with{" "}
-          <Link href="/tools/compress" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
+          <Link href="/tools/compress" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">
             Compress
           </Link>
           , and rename for SEO with{" "}
-          <Link href="/tools/ai-rename" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
+          <Link href="/tools/ai-rename" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">
             AI Rename
           </Link>
           . All four tools are free on{" "}
-          <Link href="/" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
+          <Link href="/" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">
             SammaPix
           </Link>
           , and everything runs in your browser.

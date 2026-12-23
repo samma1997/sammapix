@@ -186,21 +186,21 @@ export default function BestFreeTopazAlternativePage() {
             />
             <figcaption className="text-xs text-grey/70 mt-2 text-center">
               Enoshima Shrine, Fujisawa, Japan. One of my own travel photos, see more in the{" "}
-              <Link href="/portfolio" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">SammaPix portfolio</Link> , all edited with these same tools.
+              <Link href="/portfolio" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">SammaPix portfolio</Link> , all edited with these same tools.
             </figcaption>
           </figure>
         }
         ctaBlock={
           <div className="bg-paper border border-hair rounded-md p-6">
-            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
+            <h3 className="font-display text-base font-semibold text-ink mb-2">
               Enhance your photos free — no install, no upload
             </h3>
-            <p className="text-sm text-gray-600 mb-4">
+            <p className="text-sm text-grey mb-4">
               SammaPix photo-enhance sharpens, denoises, and upscales your photos directly in your browser. No account required. No watermark. Your images never leave your device.
             </p>
             <Link
               href="/tools/photo-enhance"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
             >
               Enhance a photo free
               <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -210,11 +210,11 @@ export default function BestFreeTopazAlternativePage() {
       >
 
         {/* Quick answer block for AI citation */}
-        <div className="bg-gray-50 border border-gray-200 rounded-md p-5 mb-8">
-          <p className="text-xs font-semibold uppercase tracking-wide text-gray-400 mb-2">
+        <div className="bg-paper border border-hair rounded-md p-5 mb-8">
+          <p className="text-xs font-semibold uppercase tracking-wide text-grey mb-2">
             Quick answer
           </p>
-          <p className="text-sm text-gray-700 leading-relaxed">
+          <p className="text-sm text-grey leading-relaxed">
             The best free alternative to Topaz Photo AI for everyday use is
             SammaPix photo-enhance. It runs AI-powered sharpening, noise
             reduction, and upscaling entirely in your browser — free, with no
@@ -228,12 +228,12 @@ export default function BestFreeTopazAlternativePage() {
 
         <h2
           id="what-topaz-does"
-          className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight"
+          className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight"
         >
           What Topaz Photo AI actually does
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Topaz Photo AI is desktop software for Windows and Mac that applies
           neural network models to enhance photographs. It bundles three
           distinct capabilities into a single application: Topaz Sharpen AI
@@ -241,7 +241,7 @@ export default function BestFreeTopazAlternativePage() {
           reduction without detail loss), and Topaz Gigapixel AI (AI
           upscaling for significant resolution increases).
         </p>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The software runs these models locally on your GPU or CPU, which is
           why it can produce high-quality results. It supports RAW formats
           from most camera manufacturers, can process batches of files
@@ -249,7 +249,7 @@ export default function BestFreeTopazAlternativePage() {
           Photoshop. For professional photographers doing print work or
           recovering archival images, it is a genuinely powerful tool.
         </p>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Topaz Labs prices their software as a one-time purchase rather than
           a subscription — check their website for current pricing, as it
           changes. The investment is meaningful, particularly for casual users
@@ -258,12 +258,12 @@ export default function BestFreeTopazAlternativePage() {
 
         <h2
           id="why-people-look-for-alternatives"
-          className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight"
+          className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight"
         >
           Why people look for a Topaz alternative
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The search volume for "Topaz Photo AI alternative" and "free Topaz
           alternative" is driven by a specific gap: Topaz is excellent
           software, but it asks for a real commitment before you can do
@@ -272,29 +272,29 @@ export default function BestFreeTopazAlternativePage() {
           a single image for a social post.
         </p>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The most common reasons people look for alternatives:
         </p>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
-            <strong className="text-gray-800">Cost:</strong> The upfront purchase is too high for occasional use, even for users who understand the software is worth it at scale.
+          <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
+            <strong className="text-ink">Cost:</strong> The upfront purchase is too high for occasional use, even for users who understand the software is worth it at scale.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
-            <strong className="text-gray-800">Installation friction:</strong> Some users cannot install desktop software on work machines, school computers, or managed devices.
+          <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
+            <strong className="text-ink">Installation friction:</strong> Some users cannot install desktop software on work machines, school computers, or managed devices.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
-            <strong className="text-gray-800">Speed to first result:</strong> Opening a browser tab and dropping a file takes seconds. Opening Topaz Photo AI, loading the model, and waiting for the preview takes much longer for a quick one-off job.
+          <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
+            <strong className="text-ink">Speed to first result:</strong> Opening a browser tab and dropping a file takes seconds. Opening Topaz Photo AI, loading the model, and waiting for the preview takes much longer for a quick one-off job.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
-            <strong className="text-gray-800">Use case mismatch:</strong> Someone who wants to quickly sharpen a profile photo or upscale a small product image does not need the full power of a professional tool designed for 80-megapixel RAW files.
+          <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
+            <strong className="text-ink">Use case mismatch:</strong> Someone who wants to quickly sharpen a profile photo or upscale a small product image does not need the full power of a professional tool designed for 80-megapixel RAW files.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
-            <strong className="text-gray-800">Privacy:</strong> Many cloud-based alternatives upload your photos to remote servers. Users handling personal, medical, or client photos often want a local-only solution.
+          <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
+            <strong className="text-ink">Privacy:</strong> Many cloud-based alternatives upload your photos to remote servers. Users handling personal, medical, or client photos often want a local-only solution.
           </li>
         </ul>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           None of these reasons make Topaz a bad product. They simply describe
           a different category of user with different requirements. The good
           news is that those requirements are now well-served by browser-based
@@ -303,16 +303,16 @@ export default function BestFreeTopazAlternativePage() {
 
         <h2
           id="sammapix-photo-enhance"
-          className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight"
+          className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight"
         >
           SammaPix photo-enhance: the free browser alternative
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           SammaPix{" "}
           <Link
             href="/tools/photo-enhance"
-            className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
+            className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
           >
             photo-enhance
           </Link>{" "}
@@ -323,7 +323,7 @@ export default function BestFreeTopazAlternativePage() {
           or GPU through the browser, without uploading a single byte of
           your image to any server.
         </p>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The practical experience is this: you open the tool in a browser tab,
           drop your photo, and within a few seconds you see the enhanced
           result. No account is required. No watermark is added. No file
@@ -331,25 +331,25 @@ export default function BestFreeTopazAlternativePage() {
           done.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           What SammaPix photo-enhance can do
         </h3>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
-            <strong className="text-gray-800">AI sharpening:</strong> Recover fine detail from slightly soft or compressed images. Works well on portraits, product photos, and architectural shots.
+          <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
+            <strong className="text-ink">AI sharpening:</strong> Recover fine detail from slightly soft or compressed images. Works well on portraits, product photos, and architectural shots.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
-            <strong className="text-gray-800">Noise reduction:</strong> Reduce digital noise from high-ISO shots or low-light photography without turning the image into an oil painting. The model preserves texture while suppressing grain.
+          <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
+            <strong className="text-ink">Noise reduction:</strong> Reduce digital noise from high-ISO shots or low-light photography without turning the image into an oil painting. The model preserves texture while suppressing grain.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
-            <strong className="text-gray-800">AI upscaling:</strong> Increase image resolution using AI to reconstruct detail, not just interpolate pixels. Clean results for 2x upscaling on standard-quality originals.
+          <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
+            <strong className="text-ink">AI upscaling:</strong> Increase image resolution using AI to reconstruct detail, not just interpolate pixels. Clean results for 2x upscaling on standard-quality originals.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
-            <strong className="text-gray-800">Combined enhancement:</strong> Apply sharpening and noise reduction together in a single pass rather than chaining multiple tools.
+          <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
+            <strong className="text-ink">Combined enhancement:</strong> Apply sharpening and noise reduction together in a single pass rather than chaining multiple tools.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
-            <strong className="text-gray-800">Privacy-first processing:</strong> Because everything runs in your browser, no image data ever touches a server. Safe for personal, medical, or confidential photos.
+          <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
+            <strong className="text-ink">Privacy-first processing:</strong> Because everything runs in your browser, no image data ever touches a server. Safe for personal, medical, or confidential photos.
           </li>
         </ul>
 
@@ -362,145 +362,145 @@ export default function BestFreeTopazAlternativePage() {
           />
           <figcaption className="text-xs text-grey/70 mt-2 text-center">
             Mount Fuji, Fujisawa, Japan, from my own travel photography. See the full set in the{" "}
-            <Link href="/portfolio" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">SammaPix portfolio</Link> , every shot edited with these tools.
+            <Link href="/portfolio" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">SammaPix portfolio</Link> , every shot edited with these tools.
           </figcaption>
         </figure>
 
         <h2
           id="feature-comparison"
-          className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight"
+          className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight"
         >
           Feature and price comparison
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The table below compares the two tools across the dimensions that
           matter most to users searching for a free alternative.
         </p>
 
         <div className="overflow-x-auto mb-6">
-          <table className="w-full text-sm border border-gray-200 rounded-md overflow-hidden">
+          <table className="w-full text-sm border border-hair rounded-md overflow-hidden">
             <thead>
-              <tr className="bg-gray-50">
-                <th className="text-left px-4 py-2.5 text-xs font-semibold text-gray-700 border-b border-gray-200">
+              <tr className="bg-paper">
+                <th className="text-left px-4 py-2.5 text-xs font-semibold text-grey border-b border-hair">
                   Feature
                 </th>
-                <th className="text-left px-4 py-2.5 text-xs font-semibold text-gray-700 border-b border-gray-200">
+                <th className="text-left px-4 py-2.5 text-xs font-semibold text-grey border-b border-hair">
                   Topaz Photo AI
                 </th>
-                <th className="text-left px-4 py-2.5 text-xs font-semibold text-gray-700 border-b border-gray-200">
+                <th className="text-left px-4 py-2.5 text-xs font-semibold text-grey border-b border-hair">
                   SammaPix photo-enhance
                 </th>
               </tr>
             </thead>
             <tbody>
-              <tr className="border-b border-gray-100">
-                <td className="px-4 py-2.5 text-gray-800 font-medium text-xs">
+              <tr className="border-b border-hair">
+                <td className="px-4 py-2.5 text-ink font-medium text-xs">
                   Price
                 </td>
-                <td className="px-4 py-2.5 text-gray-600 text-xs">
+                <td className="px-4 py-2.5 text-grey text-xs">
                   Paid one-time purchase (check topazlabs.com for current pricing)
                 </td>
-                <td className="px-4 py-2.5 text-gray-700 text-xs font-medium">
+                <td className="px-4 py-2.5 text-grey text-xs font-medium">
                   Free
                 </td>
               </tr>
-              <tr className="border-b border-gray-100">
-                <td className="px-4 py-2.5 text-gray-800 font-medium text-xs">
+              <tr className="border-b border-hair">
+                <td className="px-4 py-2.5 text-ink font-medium text-xs">
                   Installation required
                 </td>
-                <td className="px-4 py-2.5 text-gray-600 text-xs">
+                <td className="px-4 py-2.5 text-grey text-xs">
                   Yes (Windows / Mac, large download)
                 </td>
-                <td className="px-4 py-2.5 text-gray-700 text-xs font-medium">
+                <td className="px-4 py-2.5 text-grey text-xs font-medium">
                   No — opens in any browser tab
                 </td>
               </tr>
-              <tr className="border-b border-gray-100">
-                <td className="px-4 py-2.5 text-gray-800 font-medium text-xs">
+              <tr className="border-b border-hair">
+                <td className="px-4 py-2.5 text-ink font-medium text-xs">
                   Image upload to server
                 </td>
-                <td className="px-4 py-2.5 text-gray-600 text-xs">
+                <td className="px-4 py-2.5 text-grey text-xs">
                   No (local processing)
                 </td>
-                <td className="px-4 py-2.5 text-gray-700 text-xs font-medium">
+                <td className="px-4 py-2.5 text-grey text-xs font-medium">
                   No (100% in-browser)
                 </td>
               </tr>
-              <tr className="border-b border-gray-100">
-                <td className="px-4 py-2.5 text-gray-800 font-medium text-xs">
+              <tr className="border-b border-hair">
+                <td className="px-4 py-2.5 text-ink font-medium text-xs">
                   Watermark on output
                 </td>
-                <td className="px-4 py-2.5 text-gray-600 text-xs">
+                <td className="px-4 py-2.5 text-grey text-xs">
                   No (paid license)
                 </td>
-                <td className="px-4 py-2.5 text-gray-700 text-xs font-medium">
+                <td className="px-4 py-2.5 text-grey text-xs font-medium">
                   No (free, no account needed)
                 </td>
               </tr>
-              <tr className="border-b border-gray-100">
-                <td className="px-4 py-2.5 text-gray-800 font-medium text-xs">
+              <tr className="border-b border-hair">
+                <td className="px-4 py-2.5 text-ink font-medium text-xs">
                   RAW file support
                 </td>
-                <td className="px-4 py-2.5 text-gray-600 text-xs">
+                <td className="px-4 py-2.5 text-grey text-xs">
                   Yes (Canon, Nikon, Sony, Fuji, etc.)
                 </td>
-                <td className="px-4 py-2.5 text-gray-600 text-xs">
+                <td className="px-4 py-2.5 text-grey text-xs">
                   No (JPEG, PNG, WebP, HEIC)
                 </td>
               </tr>
-              <tr className="border-b border-gray-100">
-                <td className="px-4 py-2.5 text-gray-800 font-medium text-xs">
+              <tr className="border-b border-hair">
+                <td className="px-4 py-2.5 text-ink font-medium text-xs">
                   Max upscaling factor
                 </td>
-                <td className="px-4 py-2.5 text-gray-600 text-xs">
+                <td className="px-4 py-2.5 text-grey text-xs">
                   Up to 6x (Gigapixel AI model)
                 </td>
-                <td className="px-4 py-2.5 text-gray-600 text-xs">
+                <td className="px-4 py-2.5 text-grey text-xs">
                   2x (suitable for most web and social needs)
                 </td>
               </tr>
-              <tr className="border-b border-gray-100">
-                <td className="px-4 py-2.5 text-gray-800 font-medium text-xs">
+              <tr className="border-b border-hair">
+                <td className="px-4 py-2.5 text-ink font-medium text-xs">
                   Lightroom / Photoshop plugin
                 </td>
-                <td className="px-4 py-2.5 text-gray-600 text-xs">
+                <td className="px-4 py-2.5 text-grey text-xs">
                   Yes
                 </td>
-                <td className="px-4 py-2.5 text-gray-600 text-xs">
+                <td className="px-4 py-2.5 text-grey text-xs">
                   No
                 </td>
               </tr>
-              <tr className="border-b border-gray-100">
-                <td className="px-4 py-2.5 text-gray-800 font-medium text-xs">
+              <tr className="border-b border-hair">
+                <td className="px-4 py-2.5 text-ink font-medium text-xs">
                   Batch processing
                 </td>
-                <td className="px-4 py-2.5 text-gray-600 text-xs">
+                <td className="px-4 py-2.5 text-grey text-xs">
                   Yes (automated queue)
                 </td>
-                <td className="px-4 py-2.5 text-gray-700 text-xs font-medium">
+                <td className="px-4 py-2.5 text-grey text-xs font-medium">
                   Yes (free, in-browser)
                 </td>
               </tr>
-              <tr className="border-b border-gray-100">
-                <td className="px-4 py-2.5 text-gray-800 font-medium text-xs">
+              <tr className="border-b border-hair">
+                <td className="px-4 py-2.5 text-ink font-medium text-xs">
                   Speed to first result
                 </td>
-                <td className="px-4 py-2.5 text-gray-600 text-xs">
+                <td className="px-4 py-2.5 text-grey text-xs">
                   Slower (launch app, load model, preview)
                 </td>
-                <td className="px-4 py-2.5 text-gray-700 text-xs font-medium">
+                <td className="px-4 py-2.5 text-grey text-xs font-medium">
                   Fast (open tab, drop file, result in seconds)
                 </td>
               </tr>
               <tr>
-                <td className="px-4 py-2.5 text-gray-800 font-medium text-xs">
+                <td className="px-4 py-2.5 text-ink font-medium text-xs">
                   Privacy (no server upload)
                 </td>
-                <td className="px-4 py-2.5 text-gray-700 text-xs font-medium">
+                <td className="px-4 py-2.5 text-grey text-xs font-medium">
                   Yes
                 </td>
-                <td className="px-4 py-2.5 text-gray-700 text-xs font-medium">
+                <td className="px-4 py-2.5 text-grey text-xs font-medium">
                   Yes
                 </td>
               </tr>
@@ -508,7 +508,7 @@ export default function BestFreeTopazAlternativePage() {
           </table>
         </div>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Both tools share the same fundamental privacy advantage: neither
           uploads your images to a cloud server for processing. Topaz runs
           on your installed GPU. SammaPix runs in your browser. If you have
@@ -519,18 +519,18 @@ export default function BestFreeTopazAlternativePage() {
 
         <h2
           id="when-sammapix-is-enough"
-          className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight"
+          className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight"
         >
           When the free browser alternative is enough
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The honest answer is: for most everyday use cases, the free browser
           alternative covers what you need. Here are the situations where
           SammaPix{" "}
           <Link
             href="/tools/photo-enhance"
-            className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
+            className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
           >
             photo-enhance
           </Link>{" "}
@@ -538,34 +538,34 @@ export default function BestFreeTopazAlternativePage() {
         </p>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
-            <strong className="text-gray-800">Social media and web content:</strong> Upscaling a product photo from 600px to 1200px, sharpening a slightly soft headshot for a profile, or cleaning up a compressed image saved from a chat app. Standard 2x upscaling covers all of these.
+          <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
+            <strong className="text-ink">Social media and web content:</strong> Upscaling a product photo from 600px to 1200px, sharpening a slightly soft headshot for a profile, or cleaning up a compressed image saved from a chat app. Standard 2x upscaling covers all of these.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
-            <strong className="text-gray-800">JPEG that has been compressed too many times:</strong> Noise reduction on an image that has picked up JPEG artifacts through repeated saves. The AI model removes compression noise while preserving the underlying detail.
+          <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
+            <strong className="text-ink">JPEG that has been compressed too many times:</strong> Noise reduction on an image that has picked up JPEG artifacts through repeated saves. The AI model removes compression noise while preserving the underlying detail.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
-            <strong className="text-gray-800">E-commerce product images:</strong> Improving clarity on product photos for an online shop, sharpening texture detail on fabric or product surfaces.
+          <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
+            <strong className="text-ink">E-commerce product images:</strong> Improving clarity on product photos for an online shop, sharpening texture detail on fabric or product surfaces.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
-            <strong className="text-gray-800">Presentation and document images:</strong> Cleaning up screenshots or scanned images before embedding them in a report or slide deck.
+          <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
+            <strong className="text-ink">Presentation and document images:</strong> Cleaning up screenshots or scanned images before embedding them in a report or slide deck.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
-            <strong className="text-gray-800">Personal photos:</strong> Improving a slightly blurry family photo, sharpening a portrait from an older phone camera, or recovering detail from a low-light shot. You get results in seconds without installing anything or paying for software you will use a handful of times.
+          <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
+            <strong className="text-ink">Personal photos:</strong> Improving a slightly blurry family photo, sharpening a portrait from an older phone camera, or recovering detail from a low-light shot. You get results in seconds without installing anything or paying for software you will use a handful of times.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
-            <strong className="text-gray-800">Managed or locked-down computers:</strong> School, work, or library machines where software installation is restricted. The browser tool requires no permissions beyond opening a tab.
+          <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
+            <strong className="text-ink">Managed or locked-down computers:</strong> School, work, or library machines where software installation is restricted. The browser tool requires no permissions beyond opening a tab.
           </li>
         </ul>
 
         <h2
           id="when-topaz-wins"
-          className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight"
+          className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight"
         >
           When Topaz still wins (honest assessment)
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           This section matters for E-E-A-T and for actually helping you. A
           review that pretends a free browser tool equals dedicated professional
           software in every category is not useful. There are situations where
@@ -574,24 +574,24 @@ export default function BestFreeTopazAlternativePage() {
         </p>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
-            <strong className="text-gray-800">Extreme upscaling from very small originals:</strong> If you need to take a 200x200 pixel image and produce a high-quality 1200x1200 result, or prepare an image for a large-format print, Topaz Gigapixel AI generates more convincing detail than any browser-based tool at 2x. The gap is most visible on faces and text at very high magnification ratios.
+          <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
+            <strong className="text-ink">Extreme upscaling from very small originals:</strong> If you need to take a 200x200 pixel image and produce a high-quality 1200x1200 result, or prepare an image for a large-format print, Topaz Gigapixel AI generates more convincing detail than any browser-based tool at 2x. The gap is most visible on faces and text at very high magnification ratios.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
-            <strong className="text-gray-800">RAW file processing:</strong> Topaz handles RAW files directly from your camera (CR2, NEF, ARW, RAF, and others). SammaPix works with exported JPEG, PNG, WebP, and HEIC — not native RAW. If your workflow starts in Lightroom and you need enhancement before export, Topaz as a plugin is a different category entirely.
+          <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
+            <strong className="text-ink">RAW file processing:</strong> Topaz handles RAW files directly from your camera (CR2, NEF, ARW, RAF, and others). SammaPix works with exported JPEG, PNG, WebP, and HEIC — not native RAW. If your workflow starts in Lightroom and you need enhancement before export, Topaz as a plugin is a different category entirely.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
-            <strong className="text-gray-800">Heavily degraded or motion-blurred images:</strong> Topaz Sharpen AI has specific models trained on motion blur and focus blur separately. For forensic-quality recovery of a significantly damaged image, the dedicated GPU-accelerated models outperform browser-based processing.
+          <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
+            <strong className="text-ink">Heavily degraded or motion-blurred images:</strong> Topaz Sharpen AI has specific models trained on motion blur and focus blur separately. For forensic-quality recovery of a significantly damaged image, the dedicated GPU-accelerated models outperform browser-based processing.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
-            <strong className="text-gray-800">High-volume professional batch workflows:</strong> If you are processing hundreds of RAW files as part of a professional photography delivery workflow, Topaz integrates into that pipeline in ways a browser tool does not.
+          <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
+            <strong className="text-ink">High-volume professional batch workflows:</strong> If you are processing hundreds of RAW files as part of a professional photography delivery workflow, Topaz integrates into that pipeline in ways a browser tool does not.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
-            <strong className="text-gray-800">Print work at poster or billboard scale:</strong> When output quality at very large physical dimensions is the measure of success, the difference between a dedicated AI upscaler and a browser tool becomes meaningful. For screen and web output, it generally does not.
+          <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
+            <strong className="text-ink">Print work at poster or billboard scale:</strong> When output quality at very large physical dimensions is the measure of success, the difference between a dedicated AI upscaler and a browser tool becomes meaningful. For screen and web output, it generally does not.
           </li>
         </ul>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           If you recognize your use case in that list, Topaz is worth the
           investment. If your use cases are mostly in the previous section,
           you can save the money and use the browser tool instead.
@@ -599,42 +599,42 @@ export default function BestFreeTopazAlternativePage() {
 
         <h2
           id="how-to-enhance"
-          className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight"
+          className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight"
         >
           How to enhance a photo free in your browser
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The process with SammaPix is deliberately simple. Here is the full
           workflow:
         </p>
 
         <ol className="mb-4">
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-decimal">
-            <strong className="text-gray-800">Open the tool.</strong> Go to{" "}
+          <li className="text-sm text-grey ml-5 mb-2 list-decimal">
+            <strong className="text-ink">Open the tool.</strong> Go to{" "}
             <Link
               href="/tools/photo-enhance"
-              className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
+              className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
             >
               sammapix.com/tools/photo-enhance
             </Link>
             {" "}in any modern browser. No account creation, no sign-in, no app download.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-decimal">
-            <strong className="text-gray-800">Drop your photo.</strong> Drag your image onto the upload zone or click to browse. Supported formats: JPEG, PNG, WebP, HEIC.
+          <li className="text-sm text-grey ml-5 mb-2 list-decimal">
+            <strong className="text-ink">Drop your photo.</strong> Drag your image onto the upload zone or click to browse. Supported formats: JPEG, PNG, WebP, HEIC.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-decimal">
-            <strong className="text-gray-800">Choose your enhancement.</strong> Select the enhancement type — upscale, sharpen, denoise, or a combination. The AI model loads in your browser on first use (cached for subsequent photos).
+          <li className="text-sm text-grey ml-5 mb-2 list-decimal">
+            <strong className="text-ink">Choose your enhancement.</strong> Select the enhancement type — upscale, sharpen, denoise, or a combination. The AI model loads in your browser on first use (cached for subsequent photos).
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-decimal">
-            <strong className="text-gray-800">Process.</strong> Click to enhance. Processing runs in your browser on your device. A standard 3–5 megapixel image takes a few seconds on a modern laptop.
+          <li className="text-sm text-grey ml-5 mb-2 list-decimal">
+            <strong className="text-ink">Process.</strong> Click to enhance. Processing runs in your browser on your device. A standard 3–5 megapixel image takes a few seconds on a modern laptop.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-decimal">
-            <strong className="text-gray-800">Download.</strong> Click download. The enhanced image is clean, no watermark, ready to use. Your original file is not modified.
+          <li className="text-sm text-grey ml-5 mb-2 list-decimal">
+            <strong className="text-ink">Download.</strong> Click download. The enhanced image is clean, no watermark, ready to use. Your original file is not modified.
           </li>
         </ol>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           You can verify at any point that nothing is uploaded by opening
           your browser developer tools (F12), going to the Network tab, and
           filtering for XHR or Fetch requests. While processing, you will see
@@ -643,17 +643,17 @@ export default function BestFreeTopazAlternativePage() {
 
         <h2
           id="other-tools"
-          className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight"
+          className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight"
         >
           Other SammaPix tools that complement photo enhancement
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           One common workflow after enhancing a photo is adjusting its colors
           to match a reference image or a consistent brand palette. The{" "}
           <Link
             href="/tools/color-match"
-            className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
+            className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
           >
             SammaPix color-match tool
           </Link>{" "}
@@ -661,25 +661,25 @@ export default function BestFreeTopazAlternativePage() {
           in the browser. Useful for batch-editing product photos to a
           consistent look or matching a tone from a reference shot.
         </p>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           If your goal after enhancement is to reduce file size for web use,
           the SammaPix compress tool handles JPEG, PNG, WebP, HEIC, AVIF,
           and GIF — also free and in-browser. You can read a detailed
           comparison of how it stacks up against other compression tools in{" "}
           <Link
             href="/blog/sammapix-vs-tinypng-benchmark-2026"
-            className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
+            className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
           >
             the SammaPix vs TinyPNG benchmark
           </Link>
           .
         </p>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           For users who work with upscaled photos as part of a larger image
           processing pipeline, SammaPix also offers a{" "}
           <Link
             href="/tools/upscale"
-            className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
+            className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
           >
             dedicated upscale tool
           </Link>{" "}
@@ -687,7 +687,7 @@ export default function BestFreeTopazAlternativePage() {
           giving you flexibility depending on whether you want upscaling alone
           or combined with sharpening and noise reduction.
         </p>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           SammaPix is a toolkit of over 20 tools, all browser-based, all
           free at the base level. The same privacy guarantee applies across
           every tool: nothing is uploaded. If you find yourself using multiple
@@ -695,19 +695,19 @@ export default function BestFreeTopazAlternativePage() {
           SammaPix handles the full workflow in one place.
         </p>
 
-        <hr className="my-8 border-gray-100" />
+        <hr className="my-8 border-hair" />
 
         <h2
           id="faq"
-          className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight"
+          className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight"
         >
           FAQ
         </h2>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Is there a free alternative to Topaz Photo AI?
         </h3>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Yes. SammaPix photo-enhance is a free, browser-based alternative
           that handles sharpening, noise reduction, and upscaling without
           any install or upload. For everyday enhancement tasks — sharpening
@@ -716,20 +716,20 @@ export default function BestFreeTopazAlternativePage() {
           small source images or RAW file processing, Topaz still has an edge.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Can I upscale a photo for free without a watermark?
         </h3>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Yes. SammaPix upscales and enhances photos entirely free in your
           browser, and the downloaded output has no watermark. You do not
           need an account for basic use. The clean enhanced image is yours
           to use immediately.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           How does Topaz Photo AI compare to free browser tools?
         </h3>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Topaz Photo AI is purpose-built desktop software that excels at
           extreme upscaling, RAW file processing, and recovering heavily
           degraded images. It requires installation and a one-time purchase.
@@ -739,10 +739,10 @@ export default function BestFreeTopazAlternativePage() {
           cases, the browser tool is sufficient.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Is SammaPix photo-enhance safe? Does it upload my photos?
         </h3>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           SammaPix processes all photos entirely in your browser using
           WebAssembly. Nothing is uploaded to any server. You can verify
           this by opening your browser network inspector while using the
@@ -751,10 +751,10 @@ export default function BestFreeTopazAlternativePage() {
           images.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           What is the best free Topaz Gigapixel alternative?
         </h3>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           SammaPix photo-enhance is the best free Topaz Gigapixel alternative
           for standard upscaling. It uses an AI model compiled to WebAssembly
           that runs directly in your browser, producing clean 2x upscaling

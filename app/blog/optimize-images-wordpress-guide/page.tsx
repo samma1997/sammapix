@@ -181,8 +181,8 @@ const steps = [
     title: "Resize to correct dimensions",
     tool: "SammaPix ResizePack",
     href: "/tools/resizepack",
-    color: "text-green-700",
-    bg: "bg-green-50 border-green-200",
+    color: "text-ink",
+    bg: "bg-lime/40 border-ink",
     description:
       "A WordPress blog content area is typically 800–1200 px wide. Uploading a 6000 × 4000 px camera photo and relying on WordPress thumbnails still stores the 6000 px original on your server. Resize to the largest size you actually need before uploading.",
     details: [
@@ -255,29 +255,29 @@ export default function OptimizeImagesWordPressGuidePage() {
         }
         ctaBlock={
           <div className="bg-paper border border-hair rounded-md p-6">
-                        <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
+                        <h3 className="font-display text-base font-semibold text-ink mb-2">
                           Optimize your WordPress images before the next upload
                         </h3>
-                        <p className="text-sm text-gray-600 mb-4">
+                        <p className="text-sm text-grey mb-4">
                           Compress, convert to WebP, resize, and strip EXIF metadata in seconds- all in your browser, no upload required. Free with no limits.
                         </p>
                         <div className="flex flex-wrap gap-3">
                           <Link
                             href="/tools/compress"
-                            className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+                            className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
                           >
                             Compress images
                             <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
                           </Link>
                           <Link
                             href="/tools/webp"
-                            className="inline-flex items-center gap-2 px-4 py-2 border border-gray-200 text-gray-700 text-sm font-medium rounded-md hover:bg-gray-50 transition-colors"
+                            className="inline-flex items-center gap-2 px-4 py-2 border border-hair text-grey text-sm font-medium rounded-md hover:bg-paper transition-colors"
                           >
                             Convert to WebP
                           </Link>
                           <Link
                             href="/tools/resizepack"
-                            className="inline-flex items-center gap-2 px-4 py-2 border border-gray-200 text-gray-700 text-sm font-medium rounded-md hover:bg-gray-50 transition-colors"
+                            className="inline-flex items-center gap-2 px-4 py-2 border border-hair text-grey text-sm font-medium rounded-md hover:bg-paper transition-colors"
                           >
                             Resize images
                           </Link>
@@ -287,38 +287,38 @@ export default function OptimizeImagesWordPressGuidePage() {
       >
         {/* Article body content */}
             {/* Why image optimization matters */}
-            <h2 id="why-optimization-matters" className="text-lg font-semibold text-gray-900 mt-10 mb-3">
+            <h2 id="why-optimization-matters" className="text-lg font-semibold text-ink mt-10 mb-3">
               Why image optimization matters for WordPress
             </h2>
-            <p className="text-sm text-gray-600 leading-relaxed mb-3">
+            <p className="text-sm text-grey leading-relaxed mb-3">
               WordPress powers over 43% of all websites on the internet. It is the most common platform- and unoptimized images are the most common performance problem. When Google runs a Lighthouse audit on your site, images are almost always the first item flagged.
             </p>
-            <p className="text-sm text-gray-600 leading-relaxed mb-3">
+            <p className="text-sm text-grey leading-relaxed mb-3">
               The reason is direct: most WordPress users upload photos straight from their camera or phone. A single iPhone 15 photo can be 8–15 MB. A post with five hero images at that size downloads 40–75 MB before the page renders. On a 4G connection, that is a 10–15 second load time - Google considers anything above 2.5 seconds a failing LCP score.
             </p>
-            <p className="text-sm text-gray-600 leading-relaxed mb-3">
+            <p className="text-sm text-grey leading-relaxed mb-3">
               According to{" "}
               <a
                 href="https://web.dev/articles/lcp"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-600 transition-colors"
+                className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
               >
                 Google&apos;s Largest Contentful Paint guidance
               </a>
               , a &ldquo;good&rdquo; LCP score is under 2.5 seconds. LCP is almost always driven by the largest image on screen- typically a hero image, featured image, or product photo. The fastest path to a better LCP score is a smaller, properly formatted image delivered quickly.
             </p>
-            <p className="text-sm text-gray-600 leading-relaxed mb-3">
+            <p className="text-sm text-grey leading-relaxed mb-3">
               Core Web Vitals are a direct Google ranking signal since 2021. A poor LCP score does not just hurt user experience- it measurably suppresses your search rankings relative to competitors whose pages load faster.
             </p>
 
             
 
             {/* Common mistakes */}
-            <h2 id="common-mistakes" className="text-lg font-semibold text-gray-900 mt-10 mb-3">
+            <h2 id="common-mistakes" className="text-lg font-semibold text-ink mt-10 mb-3">
               The most common WordPress image mistakes
             </h2>
-            <p className="text-sm text-gray-600 leading-relaxed mb-3">
+            <p className="text-sm text-grey leading-relaxed mb-3">
               Before walking through the correct workflow, it helps to name what most people get wrong. These are the patterns that cause the most damage to WordPress performance:
             </p>
 
@@ -349,12 +349,12 @@ export default function OptimizeImagesWordPressGuidePage() {
                   key={mistake}
                   className="border border-hair rounded-md px-4 py-3"
                 >
-                  <p className="text-xs font-semibold text-gray-800 mb-1 flex items-center gap-2">
-                    <X className="h-3.5 w-3.5 text-red-500 shrink-0" strokeWidth={2} />
+                  <p className="text-xs font-semibold text-ink mb-1 flex items-center gap-2">
+                    <X className="h-3.5 w-3.5 text-[#B42318] shrink-0" strokeWidth={2} />
                     {mistake}
                   </p>
                   <p
-                    className="text-xs text-gray-500 leading-relaxed"
+                    className="text-xs text-grey leading-relaxed"
                     dangerouslySetInnerHTML={{ __html: impact }}
                   />
                 </div>
@@ -374,10 +374,10 @@ export default function OptimizeImagesWordPressGuidePage() {
             </figure>
 
             {/* The 4-step workflow */}
-            <h2 id="correct-workflow" className="text-lg font-semibold text-gray-900 mt-10 mb-2">
+            <h2 id="correct-workflow" className="text-lg font-semibold text-ink mt-10 mb-2">
               The correct workflow: optimize before you upload
             </h2>
-            <p className="text-sm text-gray-600 leading-relaxed mb-6">
+            <p className="text-sm text-grey leading-relaxed mb-6">
               The most effective approach is a four-step pre-upload workflow. Run these steps on every image before it touches your WordPress media library. All four can be done entirely in your browser- no uploads to third-party servers, no plugins required at this stage.
             </p>
 
@@ -391,11 +391,11 @@ export default function OptimizeImagesWordPressGuidePage() {
                     <div className="flex items-start justify-between gap-4">
                       <div>
                         <div className="flex items-center gap-2 mb-1">
-                          <span className="text-[10px] font-semibold text-gray-400 tracking-widest">
+                          <span className="text-[10px] font-semibold text-grey tracking-widest">
                             STEP {number}
                           </span>
                         </div>
-                        <h3 className="font-display text-sm font-semibold text-gray-900">
+                        <h3 className="font-display text-sm font-semibold text-ink">
                           {title}
                         </h3>
                         <Link
@@ -408,14 +408,14 @@ export default function OptimizeImagesWordPressGuidePage() {
                     </div>
                   </div>
                   <div className="px-5 py-4">
-                    <p className="text-sm text-gray-600 leading-relaxed mb-3">
+                    <p className="text-sm text-grey leading-relaxed mb-3">
                       {description}
                     </p>
                     <ul className="space-y-2">
                       {details.map((detail) => (
                         <li key={detail} className="flex items-start gap-2">
-                          <Check className="h-3.5 w-3.5 text-green-600 mt-0.5 shrink-0" strokeWidth={2} />
-                          <span className="text-xs text-gray-600 leading-relaxed">{detail}</span>
+                          <Check className="h-3.5 w-3.5 text-ink mt-0.5 shrink-0" strokeWidth={2} />
+                          <span className="text-xs text-grey leading-relaxed">{detail}</span>
                         </li>
                       ))}
                     </ul>
@@ -444,39 +444,39 @@ export default function OptimizeImagesWordPressGuidePage() {
             </Link>
 
             {/* WordPress image settings */}
-            <h2 id="wordpress-settings" className="text-lg font-semibold text-gray-900 mt-10 mb-3">
+            <h2 id="wordpress-settings" className="text-lg font-semibold text-ink mt-10 mb-3">
               WordPress image settings you should configure
             </h2>
-            <p className="text-sm text-gray-600 leading-relaxed mb-3">
+            <p className="text-sm text-grey leading-relaxed mb-3">
               Once your images are pre-optimized, there are several WordPress settings worth reviewing. These control how WordPress handles images after upload- including thumbnail generation, maximum upload size, and srcset behavior.
             </p>
 
-            <h3 className="font-display text-sm font-semibold text-gray-800 mt-6 mb-2">
+            <h3 className="font-display text-sm font-semibold text-ink mt-6 mb-2">
               Media settings (Settings &rarr; Media)
             </h3>
-            <p className="text-sm text-gray-600 leading-relaxed mb-3">
+            <p className="text-sm text-grey leading-relaxed mb-3">
               WordPress generates three default thumbnail sizes on every upload: thumbnail (150×150), medium (300×300), and large (1024×1024). It also keeps the full original. This means a single upload creates four files on disk.
             </p>
-            <p className="text-sm text-gray-600 leading-relaxed mb-3">
+            <p className="text-sm text-grey leading-relaxed mb-3">
               Review these sizes and align them with what your theme actually uses. There is no benefit to generating sizes your theme never requests. You can disable unused sizes or adjust dimensions under Settings &rarr; Media in the WordPress admin. The official{" "}
               <a
                 href="https://developer.wordpress.org/apis/handbook/file-header/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-600 transition-colors"
+                className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
               >
                 WordPress developer documentation
               </a>{" "}
               covers media handling in detail.
             </p>
 
-            <h3 className="font-display text-sm font-semibold text-gray-800 mt-6 mb-2">
+            <h3 className="font-display text-sm font-semibold text-ink mt-6 mb-2">
               Responsive images and srcset
             </h3>
-            <p className="text-sm text-gray-600 leading-relaxed mb-3">
-              WordPress automatically adds <code className="text-xs bg-paper px-1.5 py-0.5 rounded text-gray-700">srcset</code> attributes to images inserted via the block editor or <code className="text-xs bg-paper px-1.5 py-0.5 rounded text-gray-700">wp_get_attachment_image()</code>. This tells the browser to download only the size appropriate for the current viewport- a mobile visitor gets a 480 px image rather than a 1400 px one.
+            <p className="text-sm text-grey leading-relaxed mb-3">
+              WordPress automatically adds <code className="text-xs bg-paper px-1.5 py-0.5 rounded text-grey">srcset</code> attributes to images inserted via the block editor or <code className="text-xs bg-paper px-1.5 py-0.5 rounded text-grey">wp_get_attachment_image()</code>. This tells the browser to download only the size appropriate for the current viewport- a mobile visitor gets a 480 px image rather than a 1400 px one.
             </p>
-            <p className="text-sm text-gray-600 leading-relaxed mb-3">
+            <p className="text-sm text-grey leading-relaxed mb-3">
               This system works best when you have uploaded images wider than the largest display size you need, so WordPress has something to downscale from. If you uploaded a 1200 px image and your theme requests a 1400 px thumbnail, WordPress will serve the 1200 px original with no downscaling- this is why correct pre-upload resizing matters.
             </p>
 
@@ -493,22 +493,22 @@ export default function OptimizeImagesWordPressGuidePage() {
             </figure>
 
             {/* Lazy loading */}
-            <h2 id="lazy-loading" className="text-lg font-semibold text-gray-900 mt-10 mb-3">
+            <h2 id="lazy-loading" className="text-lg font-semibold text-ink mt-10 mb-3">
               Lazy loading in WordPress
             </h2>
-            <p className="text-sm text-gray-600 leading-relaxed mb-3">
-              WordPress has added the <code className="text-xs bg-paper px-1.5 py-0.5 rounded text-gray-700">loading=&quot;lazy&quot;</code> attribute to images automatically since version 5.5. This tells the browser to defer loading images that are below the fold- images not visible in the initial viewport are only downloaded when the user scrolls near them.
+            <p className="text-sm text-grey leading-relaxed mb-3">
+              WordPress has added the <code className="text-xs bg-paper px-1.5 py-0.5 rounded text-grey">loading=&quot;lazy&quot;</code> attribute to images automatically since version 5.5. This tells the browser to defer loading images that are below the fold- images not visible in the initial viewport are only downloaded when the user scrolls near them.
             </p>
-            <p className="text-sm text-gray-600 leading-relaxed mb-3">
-              The one important exception: your hero image or the Largest Contentful Paint image should never be lazy loaded. WordPress applies <code className="text-xs bg-paper px-1.5 py-0.5 rounded text-gray-700">loading=&quot;eager&quot;</code> to the first image in the content area since 6.3- but if your theme controls the hero image independently, verify that it is not lazy loaded.
+            <p className="text-sm text-grey leading-relaxed mb-3">
+              The one important exception: your hero image or the Largest Contentful Paint image should never be lazy loaded. WordPress applies <code className="text-xs bg-paper px-1.5 py-0.5 rounded text-grey">loading=&quot;eager&quot;</code> to the first image in the content area since 6.3- but if your theme controls the hero image independently, verify that it is not lazy loaded.
             </p>
-            <p className="text-sm text-gray-600 leading-relaxed mb-3">
+            <p className="text-sm text-grey leading-relaxed mb-3">
               You can read the full implementation details and browser compatibility notes in{" "}
               <a
                 href="https://web.dev/articles/browser-level-image-lazy-loading"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-600 transition-colors"
+                className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
               >
                 Google&apos;s guide to browser-level lazy loading
               </a>
@@ -516,48 +516,48 @@ export default function OptimizeImagesWordPressGuidePage() {
             </p>
 
             {/* CDN for images */}
-            <h2 id="cdn" className="text-lg font-semibold text-gray-900 mt-10 mb-3">
+            <h2 id="cdn" className="text-lg font-semibold text-ink mt-10 mb-3">
               CDN for WordPress images
             </h2>
-            <p className="text-sm text-gray-600 leading-relaxed mb-3">
+            <p className="text-sm text-grey leading-relaxed mb-3">
               Even perfectly compressed images load slowly if they are served from a single origin server far from the visitor. A Content Delivery Network (CDN) distributes your static assets- including images- across servers globally, so each visitor downloads images from a location geographically close to them.
             </p>
-            <p className="text-sm text-gray-600 leading-relaxed mb-3">
+            <p className="text-sm text-grey leading-relaxed mb-3">
               For WordPress, the simplest CDN path is Cloudflare. The free tier proxies your entire site through their global network, caching images at edge nodes worldwide. This alone can reduce image delivery latency by 50–80% for visitors outside your origin server&apos;s region.
             </p>
-            <p className="text-sm text-gray-600 leading-relaxed mb-3">
-              Alternatives include Bunny CDN (very affordable, excellent for WordPress), KeyCDN, and the Jetpack CDN feature (free for WordPress.com-connected sites). If your hosting plan includes a CDN - WP Engine, Kinsta, and Cloudways all do- make sure it is enabled for the <code className="text-xs bg-paper px-1.5 py-0.5 rounded text-gray-700">/wp-content/uploads/</code> path.
+            <p className="text-sm text-grey leading-relaxed mb-3">
+              Alternatives include Bunny CDN (very affordable, excellent for WordPress), KeyCDN, and the Jetpack CDN feature (free for WordPress.com-connected sites). If your hosting plan includes a CDN - WP Engine, Kinsta, and Cloudways all do- make sure it is enabled for the <code className="text-xs bg-paper px-1.5 py-0.5 rounded text-grey">/wp-content/uploads/</code> path.
             </p>
 
             {/* WebP delivery: plugins vs pre-conversion */}
-            <h2 id="webp-delivery" className="text-lg font-semibold text-gray-900 mt-10 mb-3">
+            <h2 id="webp-delivery" className="text-lg font-semibold text-ink mt-10 mb-3">
               WebP delivery: plugins vs pre-conversion
             </h2>
-            <p className="text-sm text-gray-600 leading-relaxed mb-3">
+            <p className="text-sm text-grey leading-relaxed mb-3">
               There are two approaches to serving WebP on WordPress. Understanding the difference helps you choose the one that fits your workflow.
             </p>
 
-            <h3 className="font-display text-sm font-semibold text-gray-800 mt-6 mb-2">
+            <h3 className="font-display text-sm font-semibold text-ink mt-6 mb-2">
               Plugin-based server-side conversion
             </h3>
-            <p className="text-sm text-gray-600 leading-relaxed mb-3">
-              Plugins like ShortPixel, Imagify, and WebP Express generate WebP versions of your uploaded JPEGs and PNGs on the server. They then serve the WebP version to browsers that support it (detected via the <code className="text-xs bg-paper px-1.5 py-0.5 rounded text-gray-700">Accept: image/webp</code> request header) and fall back to the original for browsers that do not.
+            <p className="text-sm text-grey leading-relaxed mb-3">
+              Plugins like ShortPixel, Imagify, and WebP Express generate WebP versions of your uploaded JPEGs and PNGs on the server. They then serve the WebP version to browsers that support it (detected via the <code className="text-xs bg-paper px-1.5 py-0.5 rounded text-grey">Accept: image/webp</code> request header) and fall back to the original for browsers that do not.
             </p>
-            <p className="text-sm text-gray-600 leading-relaxed mb-3">
+            <p className="text-sm text-grey leading-relaxed mb-3">
               The advantage: it handles conversion automatically. The disadvantage: your server stores both the original and the WebP version of every image and every thumbnail- potentially doubling your storage footprint. It also uses server CPU or an external API quota on every new upload.
             </p>
 
-            <h3 className="font-display text-sm font-semibold text-gray-800 mt-6 mb-2">
+            <h3 className="font-display text-sm font-semibold text-ink mt-6 mb-2">
               Pre-conversion before upload (recommended)
             </h3>
-            <p className="text-sm text-gray-600 leading-relaxed mb-3">
+            <p className="text-sm text-grey leading-relaxed mb-3">
               The cleaner approach is to convert images to WebP before uploading. WordPress 5.8+ accepts WebP uploads natively and generates WebP thumbnails from a WebP source. No plugin needed for WebP delivery- you are serving WebP directly, not converting on the fly.
             </p>
-            <p className="text-sm text-gray-600 leading-relaxed mb-3">
+            <p className="text-sm text-grey leading-relaxed mb-3">
               This approach means your media library contains only WebP files. Smaller originals, smaller thumbnails, no duplicate storage, no server-side conversion overhead. The{" "}
               <Link
                 href="/tools/webp"
-                className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-600 transition-colors"
+                className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
               >
                 SammaPix WebP Converter
               </Link>{" "}
@@ -577,10 +577,10 @@ export default function OptimizeImagesWordPressGuidePage() {
             </figure>
 
             {/* Plugin comparison */}
-            <h2 id="plugin-comparison" className="text-lg font-semibold text-gray-900 mt-10 mb-4">
+            <h2 id="plugin-comparison" className="text-lg font-semibold text-ink mt-10 mb-4">
               Comparison: SammaPix workflow vs Smush vs ShortPixel vs Imagify
             </h2>
-            <p className="text-sm text-gray-600 leading-relaxed mb-4">
+            <p className="text-sm text-grey leading-relaxed mb-4">
               All four approaches can produce well-optimized WordPress images. The differences come down to where optimization happens, what you store on disk, and what it costs.
             </p>
 
@@ -588,12 +588,12 @@ export default function OptimizeImagesWordPressGuidePage() {
               <table className="w-full text-xs border-collapse min-w-[580px]">
                 <thead>
                   <tr className="border-b border-hair">
-                    <th className="text-left py-2 px-3 font-semibold text-gray-700 bg-paper">Tool</th>
-                    <th className="text-left py-2 px-3 font-semibold text-gray-700 bg-paper">Approach</th>
-                    <th className="text-center py-2 px-3 font-semibold text-gray-700 bg-paper">WebP</th>
-                    <th className="text-center py-2 px-3 font-semibold text-gray-700 bg-paper">EXIF Strip</th>
-                    <th className="text-center py-2 px-3 font-semibold text-gray-700 bg-paper">Privacy</th>
-                    <th className="text-left py-2 px-3 font-semibold text-gray-700 bg-paper">Cost</th>
+                    <th className="text-left py-2 px-3 font-semibold text-grey bg-paper">Tool</th>
+                    <th className="text-left py-2 px-3 font-semibold text-grey bg-paper">Approach</th>
+                    <th className="text-center py-2 px-3 font-semibold text-grey bg-paper">WebP</th>
+                    <th className="text-center py-2 px-3 font-semibold text-grey bg-paper">EXIF Strip</th>
+                    <th className="text-center py-2 px-3 font-semibold text-grey bg-paper">Privacy</th>
+                    <th className="text-left py-2 px-3 font-semibold text-grey bg-paper">Cost</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -608,7 +608,7 @@ export default function OptimizeImagesWordPressGuidePage() {
                           : "bg-paper"
                       }`}
                     >
-                      <td className={`py-2 px-3 font-medium ${row.highlight ? "text-ink" : "text-gray-800"}`}>
+                      <td className={`py-2 px-3 font-medium ${row.highlight ? "text-ink" : "text-ink"}`}>
                         {row.name}
                         {row.highlight && (
                           <span className="ml-2 text-[10px] bg-paper text-ink px-1.5 py-0.5 rounded border border-hair uppercase tracking-wide font-medium">
@@ -616,38 +616,38 @@ export default function OptimizeImagesWordPressGuidePage() {
                           </span>
                         )}
                       </td>
-                      <td className="py-2 px-3 text-gray-500">{row.approach}</td>
+                      <td className="py-2 px-3 text-grey">{row.approach}</td>
                       <td className="py-2 px-3 text-center">
                         {row.webp
-                          ? <Check className="h-3.5 w-3.5 text-green-600 mx-auto" strokeWidth={2} />
-                          : <X className="h-3.5 w-3.5 text-red-500 mx-auto" strokeWidth={2} />}
+                          ? <Check className="h-3.5 w-3.5 text-ink mx-auto" strokeWidth={2} />
+                          : <X className="h-3.5 w-3.5 text-[#B42318] mx-auto" strokeWidth={2} />}
                       </td>
                       <td className="py-2 px-3 text-center">
                         {row.exifStrip
-                          ? <Check className="h-3.5 w-3.5 text-green-600 mx-auto" strokeWidth={2} />
-                          : <X className="h-3.5 w-3.5 text-red-500 mx-auto" strokeWidth={2} />}
+                          ? <Check className="h-3.5 w-3.5 text-ink mx-auto" strokeWidth={2} />
+                          : <X className="h-3.5 w-3.5 text-[#B42318] mx-auto" strokeWidth={2} />}
                       </td>
                       <td className="py-2 px-3 text-center">
                         {row.privacy
-                          ? <Check className="h-3.5 w-3.5 text-green-600 mx-auto" strokeWidth={2} />
-                          : <X className="h-3.5 w-3.5 text-red-500 mx-auto" strokeWidth={2} />}
+                          ? <Check className="h-3.5 w-3.5 text-ink mx-auto" strokeWidth={2} />
+                          : <X className="h-3.5 w-3.5 text-[#B42318] mx-auto" strokeWidth={2} />}
                       </td>
-                      <td className="py-2 px-3 text-gray-500">{row.cost}</td>
+                      <td className="py-2 px-3 text-grey">{row.cost}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
 
-            <p className="text-sm text-gray-600 leading-relaxed mb-3">
+            <p className="text-sm text-grey leading-relaxed mb-3">
               ShortPixel and Imagify are both excellent plugins for teams who need server-side automation- especially for large existing libraries with thousands of images already uploaded. The free quotas (100/month and 200/month respectively) are suitable for low-volume sites, but grow expensive at scale.
             </p>
-            <p className="text-sm text-gray-600 leading-relaxed mb-3">
+            <p className="text-sm text-grey leading-relaxed mb-3">
               Smush from WPMU DEV is the most widely installed WordPress image optimization plugin with over one million active installs. Its free tier compresses and strips EXIF metadata, but WebP conversion requires the paid Smush Pro plan. For most new WordPress projects in 2026, the pre-upload workflow using SammaPix avoids both plugin complexity and recurring costs.
             </p>
 
             {/* Summary checklist */}
-            <h2 id="checklist" className="text-lg font-semibold text-gray-900 mt-10 mb-3">
+            <h2 id="checklist" className="text-lg font-semibold text-ink mt-10 mb-3">
               Complete WordPress image optimization checklist for 2026
             </h2>
 
@@ -663,15 +663,15 @@ export default function OptimizeImagesWordPressGuidePage() {
                 { text: "Test Core Web Vitals with PageSpeed Insights after publishing image-heavy pages", done: true },
               ].map(({ text, done }) => (
                 <div key={text} className="flex items-start gap-3 px-4 py-3">
-                  <Check className={`h-3.5 w-3.5 mt-0.5 shrink-0 ${done ? "text-green-600" : "text-gray-300"}`} strokeWidth={2} />
-                  <span className="text-xs text-gray-600 leading-relaxed">{text}</span>
+                  <Check className={`h-3.5 w-3.5 mt-0.5 shrink-0 ${done ? "text-ink" : "text-[#A3A3A3]"}`} strokeWidth={2} />
+                  <span className="text-xs text-grey leading-relaxed">{text}</span>
                 </div>
               ))}
             </div>
 
             {/* FAQ */}
-            <div className="mt-10 pt-8 border-t border-gray-100">
-              <h2 id="faq" className="text-lg font-semibold text-gray-900 mb-6">
+            <div className="mt-10 pt-8 border-t border-hair">
+              <h2 id="faq" className="text-lg font-semibold text-ink mb-6">
                 Frequently asked questions
               </h2>
               <div className="space-y-6">
@@ -702,8 +702,8 @@ export default function OptimizeImagesWordPressGuidePage() {
                   },
                 ].map(({ q, a }) => (
                   <div key={q}>
-                    <h3 className="font-display text-sm font-semibold text-gray-800 mb-1.5">{q}</h3>
-                    <p className="text-sm text-gray-500 leading-relaxed">{a}</p>
+                    <h3 className="font-display text-sm font-semibold text-ink mb-1.5">{q}</h3>
+                    <p className="text-sm text-grey leading-relaxed">{a}</p>
                   </div>
                 ))}
 

@@ -180,17 +180,17 @@ export default function HowToOpenGzFilesPage() {
         }
         ctaBlock={
           <div className="bg-paper border border-hair rounded-md p-6">
-            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
+            <h3 className="font-display text-base font-semibold text-ink mb-2">
               Open your GZ right now, nothing to install
             </h3>
-            <p className="text-sm text-gray-600 mb-4">
+            <p className="text-sm text-grey mb-4">
               SammaPix GZ File Opener runs in your browser. Drop your .gz or .gzip, see the contents,
               and download the files. Works for plain GZ and tar.gz archives. Your file never leaves
               your device.
             </p>
             <Link
               href="/tools/open-gz"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
             >
               Open GZ File, Free <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
@@ -199,153 +199,153 @@ export default function HowToOpenGzFilesPage() {
       >
 
         {/* Quick Answer */}
-        <div className="mb-8 p-4 bg-gray-50 border-l-4 border-[#0EA5E9] rounded-r-md">
+        <div className="mb-8 p-4 bg-paper border-l-4 border-[#0EA5E9] rounded-r-md">
           <p className="text-xs font-semibold text-[#0EA5E9] mb-1.5 uppercase tracking-wide">
             Quick Answer
           </p>
-          <p className="text-sm text-gray-700 leading-relaxed">
+          <p className="text-sm text-grey leading-relaxed">
             The fastest way to open a .gz file without installing anything is the{" "}
-            <Link href="/tools/open-gz" className="text-gray-900 underline underline-offset-2">
+            <Link href="/tools/open-gz" className="text-ink underline underline-offset-2">
               SammaPix GZ File Opener
             </Link>
-            : drop your file in the browser tab, and you get the extracted contents immediately. Works for both plain .gz files and .tar.gz archives. Nothing is uploaded. On Linux or Mac you can also run <code className="text-xs px-1.5 py-0.5 bg-gray-100 rounded">gunzip file.gz</code> in the terminal.
+            : drop your file in the browser tab, and you get the extracted contents immediately. Works for both plain .gz files and .tar.gz archives. Nothing is uploaded. On Linux or Mac you can also run <code className="text-xs px-1.5 py-0.5 bg-paper rounded">gunzip file.gz</code> in the terminal.
           </p>
         </div>
 
-        <h2 id="what-is-gz" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="what-is-gz" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           What a GZ file actually is
         </h2>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
-          A <strong className="text-gray-800">.gz file</strong> is produced by the gzip compression algorithm, developed in the early 1990s as a free alternative to the compress utility on Unix systems. Gzip applies the DEFLATE algorithm (the same one used inside ZIP files) and typically achieves 60-70% size reduction on text-based files like logs, HTML, JSON, and SQL dumps.
+        <p className="text-sm text-grey leading-relaxed mb-3">
+          A <strong className="text-ink">.gz file</strong> is produced by the gzip compression algorithm, developed in the early 1990s as a free alternative to the compress utility on Unix systems. Gzip applies the DEFLATE algorithm (the same one used inside ZIP files) and typically achieves 60-70% size reduction on text-based files like logs, HTML, JSON, and SQL dumps.
         </p>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
-          An important distinction: <strong className="text-gray-800">gzip compresses exactly one file</strong>. It is not a container format. If you want to compress a folder, you first bundle it with tar to create a single .tar file, then compress that with gzip. The result is the familiar .tar.gz (also called .tgz). A plain .gz is most common for single files: a database dump, a large log file, or a compressed HTML page served by a web server.
+        <p className="text-sm text-grey leading-relaxed mb-3">
+          An important distinction: <strong className="text-ink">gzip compresses exactly one file</strong>. It is not a container format. If you want to compress a folder, you first bundle it with tar to create a single .tar file, then compress that with gzip. The result is the familiar .tar.gz (also called .tgz). A plain .gz is most common for single files: a database dump, a large log file, or a compressed HTML page served by a web server.
         </p>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           You encounter .gz files constantly in server and sysadmin work: nginx and Apache log rotation produces .gz files, database backup scripts create .sql.gz dumps, and Linux package repositories distribute packages as .deb.gz or within .tar.gz source archives.
         </p>
 
-        <h2 id="gz-vs-targz" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="gz-vs-targz" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           GZ vs tar.gz: the key difference
         </h2>
         <div className="overflow-x-auto mb-6">
           <table className="w-full text-sm border-collapse">
             <thead>
               <tr>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Extension</th>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">What it contains</th>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">After decompression</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Extension</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">What it contains</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">After decompression</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-mono text-xs">.gz</td>
-                <td className="p-3 border border-gray-200 text-gray-600">One compressed file</td>
-                <td className="p-3 border border-gray-200 text-gray-600">The original single file</td>
+                <td className="p-3 border border-hair text-grey font-mono text-xs">.gz</td>
+                <td className="p-3 border border-hair text-grey">One compressed file</td>
+                <td className="p-3 border border-hair text-grey">The original single file</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-mono text-xs">.tar.gz / .tgz</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Compressed tar bundle (many files)</td>
-                <td className="p-3 border border-gray-200 text-gray-600">A folder with all files</td>
+                <td className="p-3 border border-hair text-grey font-mono text-xs">.tar.gz / .tgz</td>
+                <td className="p-3 border border-hair text-grey">Compressed tar bundle (many files)</td>
+                <td className="p-3 border border-hair text-grey">A folder with all files</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-mono text-xs">.tar.xz</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Compressed tar bundle (xz/LZMA2)</td>
-                <td className="p-3 border border-gray-200 text-gray-600">A folder with all files</td>
+                <td className="p-3 border border-hair text-grey font-mono text-xs">.tar.xz</td>
+                <td className="p-3 border border-hair text-grey">Compressed tar bundle (xz/LZMA2)</td>
+                <td className="p-3 border border-hair text-grey">A folder with all files</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-mono text-xs">.tar.bz2</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Compressed tar bundle (bzip2)</td>
-                <td className="p-3 border border-gray-200 text-gray-600">A folder with all files</td>
+                <td className="p-3 border border-hair text-grey font-mono text-xs">.tar.bz2</td>
+                <td className="p-3 border border-hair text-grey">Compressed tar bundle (bzip2)</td>
+                <td className="p-3 border border-hair text-grey">A folder with all files</td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <h2 id="method-comparison" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="method-comparison" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Ways to open a GZ, compared
         </h2>
         <div className="overflow-x-auto mb-6">
           <table className="w-full text-sm border-collapse">
             <thead>
               <tr>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Method</th>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Install needed</th>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Windows?</th>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Upload risk</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Method</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Install needed</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Windows?</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Upload risk</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">
+                <td className="p-3 border border-hair text-grey font-medium">
                   <Link href="/tools/open-gz" className="text-[#0EA5E9] hover:underline">SammaPix online</Link>
                 </td>
-                <td className="p-3 border border-gray-200 text-gray-600">None (browser)</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Yes</td>
-                <td className="p-3 border border-gray-200 text-gray-600">None</td>
+                <td className="p-3 border border-hair text-grey">None (browser)</td>
+                <td className="p-3 border border-hair text-grey">Yes</td>
+                <td className="p-3 border border-hair text-grey">None</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">gunzip / tar command</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Built-in (Linux/Mac)</td>
-                <td className="p-3 border border-gray-200 text-gray-600">No (needs Git Bash/WSL)</td>
-                <td className="p-3 border border-gray-200 text-gray-600">None</td>
+                <td className="p-3 border border-hair text-grey font-medium">gunzip / tar command</td>
+                <td className="p-3 border border-hair text-grey">Built-in (Linux/Mac)</td>
+                <td className="p-3 border border-hair text-grey">No (needs Git Bash/WSL)</td>
+                <td className="p-3 border border-hair text-grey">None</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">7-Zip</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Desktop app (Windows)</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Yes</td>
-                <td className="p-3 border border-gray-200 text-gray-600">None</td>
+                <td className="p-3 border border-hair text-grey font-medium">7-Zip</td>
+                <td className="p-3 border border-hair text-grey">Desktop app (Windows)</td>
+                <td className="p-3 border border-hair text-grey">Yes</td>
+                <td className="p-3 border border-hair text-grey">None</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Mac double-click</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Built-in</td>
-                <td className="p-3 border border-gray-200 text-gray-600">No</td>
-                <td className="p-3 border border-gray-200 text-gray-600">None</td>
+                <td className="p-3 border border-hair text-grey font-medium">Mac double-click</td>
+                <td className="p-3 border border-hair text-grey">Built-in</td>
+                <td className="p-3 border border-hair text-grey">No</td>
+                <td className="p-3 border border-hair text-grey">None</td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <h2 id="method-1-online" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="method-1-online" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Method 1: Online, no upload (SammaPix GZ File Opener)
         </h2>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The{" "}
           <Link href="/tools/open-gz" className="text-[#0EA5E9] hover:underline">SammaPix GZ File Opener</Link>{" "}
           reads your .gz or .gzip file in the browser using libarchive compiled to WebAssembly. It decompresses the archive, lists all the contents, and lets you download individual files or the whole extraction as ZIP. Nothing is sent to a server, which matters when the file is a database dump or a log containing user data.
         </p>
         <ol className="mb-4 space-y-3">
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Open sammapix.com/tools/open-gz</strong> in any modern browser.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Open sammapix.com/tools/open-gz</strong> in any modern browser.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Drop your file.</strong> Drag a .gz or .gzip onto the drop zone.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Drop your file.</strong> Drag a .gz or .gzip onto the drop zone.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Browse and download.</strong> For tar.gz, you see the full file tree. For plain gz, the single extracted file downloads automatically.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Browse and download.</strong> For tar.gz, you see the full file tree. For plain gz, the single extracted file downloads automatically.
           </li>
         </ol>
 
         <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
-          <p className="text-sm font-medium text-gray-900 mb-2">Open a GZ with zero install</p>
-          <p className="text-sm text-gray-600 mb-3">
+          <p className="text-sm font-medium text-ink mb-2">Open a GZ with zero install</p>
+          <p className="text-sm text-grey mb-3">
             Drop the file, see the contents, download what you need. 100% in your browser, nothing uploaded.
           </p>
           <Link
             href="/tools/open-gz"
-            className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
           >
             Open GZ File, Free <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
           </Link>
         </div>
 
-        <h2 id="method-2-terminal" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="method-2-terminal" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Method 2: Terminal (Linux and Mac)
         </h2>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Both macOS and every Linux distribution include gunzip and tar by default.
         </p>
-        <pre className="text-xs bg-gray-50 border border-gray-200 rounded p-4 mb-4 overflow-x-auto leading-relaxed text-gray-800">{`# Decompress a plain .gz file (removes the .gz, leaves the original file)
+        <pre className="text-xs bg-paper border border-hair rounded p-4 mb-4 overflow-x-auto leading-relaxed text-ink">{`# Decompress a plain .gz file (removes the .gz, leaves the original file)
 gunzip file.gz
 
 # Decompress but keep the original .gz
@@ -362,106 +362,106 @@ tar -tzf archive.tar.gz
 
 # Compress a file with gzip
 gzip filename`}</pre>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
-          The <code className="text-xs px-1.5 py-0.5 bg-gray-100 rounded text-gray-800">gunzip</code> command is the most direct. It decompresses in place, deleting the .gz file and leaving the original. Use <code className="text-xs px-1.5 py-0.5 bg-gray-100 rounded text-gray-800">-k</code> to keep both. For tar.gz the <code className="text-xs px-1.5 py-0.5 bg-gray-100 rounded text-gray-800">tar -xzf</code> command handles both decompression and extraction in one step.
+        <p className="text-sm text-grey leading-relaxed mb-3">
+          The <code className="text-xs px-1.5 py-0.5 bg-paper rounded text-ink">gunzip</code> command is the most direct. It decompresses in place, deleting the .gz file and leaving the original. Use <code className="text-xs px-1.5 py-0.5 bg-paper rounded text-ink">-k</code> to keep both. For tar.gz the <code className="text-xs px-1.5 py-0.5 bg-paper rounded text-ink">tar -xzf</code> command handles both decompression and extraction in one step.
         </p>
 
-        <h2 id="method-3-windows" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="method-3-windows" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Method 3: Windows options
         </h2>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Windows has no native GZ support. Your options:
         </p>
         <ul className="mb-4 space-y-2">
-          <li className="text-sm text-gray-600 ml-5 list-disc">
-            <strong className="text-gray-800">Browser tool (recommended):</strong>{" "}
+          <li className="text-sm text-grey ml-5 list-disc">
+            <strong className="text-ink">Browser tool (recommended):</strong>{" "}
             <Link href="/tools/open-gz" className="text-[#0EA5E9] hover:underline">sammapix.com/tools/open-gz</Link> handles both plain .gz and .tar.gz with no install.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-disc">
-            <strong className="text-gray-800">7-Zip:</strong> Right-click the .gz and choose 7-Zip, then Extract here. For a tar.gz this creates a .tar first; right-click that .tar and extract again to reach the actual files.
+          <li className="text-sm text-grey ml-5 list-disc">
+            <strong className="text-ink">7-Zip:</strong> Right-click the .gz and choose 7-Zip, then Extract here. For a tar.gz this creates a .tar first; right-click that .tar and extract again to reach the actual files.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-disc">
-            <strong className="text-gray-800">Git Bash / WSL:</strong> If you have Git for Windows or WSL installed, you have a terminal with gunzip and tar available. Run the same commands as on Linux.
+          <li className="text-sm text-grey ml-5 list-disc">
+            <strong className="text-ink">Git Bash / WSL:</strong> If you have Git for Windows or WSL installed, you have a terminal with gunzip and tar available. Run the same commands as on Linux.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-disc">
-            <strong className="text-gray-800">Windows 11 tar command:</strong> The Windows 11 built-in tar supports .tar.gz: run <code className="text-xs px-1.5 py-0.5 bg-gray-100 rounded text-gray-800">tar -xzf file.tar.gz</code> in Command Prompt. Plain .gz files are not supported by the Windows tar.
+          <li className="text-sm text-grey ml-5 list-disc">
+            <strong className="text-ink">Windows 11 tar command:</strong> The Windows 11 built-in tar supports .tar.gz: run <code className="text-xs px-1.5 py-0.5 bg-paper rounded text-ink">tar -xzf file.tar.gz</code> in Command Prompt. Plain .gz files are not supported by the Windows tar.
           </li>
         </ul>
 
-        <h2 id="common-gz-files" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="common-gz-files" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Common GZ file types and what to do with them
         </h2>
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">Log files (.log.gz)</h3>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
-          Linux log rotation compresses old logs as .gz to save disk space. To read them: decompress with gunzip first, then open the resulting .log in any text editor or run <code className="text-xs px-1.5 py-0.5 bg-gray-100 rounded text-gray-800">zcat logfile.log.gz</code> to print to the terminal without saving.
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">Log files (.log.gz)</h3>
+        <p className="text-sm text-grey leading-relaxed mb-3">
+          Linux log rotation compresses old logs as .gz to save disk space. To read them: decompress with gunzip first, then open the resulting .log in any text editor or run <code className="text-xs px-1.5 py-0.5 bg-paper rounded text-ink">zcat logfile.log.gz</code> to print to the terminal without saving.
         </p>
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">Database dumps (.sql.gz)</h3>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
-          mysqldump and pg_dump commonly output .sql.gz. To restore: <code className="text-xs px-1.5 py-0.5 bg-gray-100 rounded text-gray-800">gunzip -c backup.sql.gz | mysql -u root -p dbname</code>. The browser tool is useful to peek at the SQL without restoring.
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">Database dumps (.sql.gz)</h3>
+        <p className="text-sm text-grey leading-relaxed mb-3">
+          mysqldump and pg_dump commonly output .sql.gz. To restore: <code className="text-xs px-1.5 py-0.5 bg-paper rounded text-ink">gunzip -c backup.sql.gz | mysql -u root -p dbname</code>. The browser tool is useful to peek at the SQL without restoring.
         </p>
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">Source code releases (.tar.gz)</h3>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
-          GitHub, GitLab, and most open-source projects offer .tar.gz releases. Extract with <code className="text-xs px-1.5 py-0.5 bg-gray-100 rounded text-gray-800">tar -xzf</code> or the browser tool.
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">Source code releases (.tar.gz)</h3>
+        <p className="text-sm text-grey leading-relaxed mb-3">
+          GitHub, GitLab, and most open-source projects offer .tar.gz releases. Extract with <code className="text-xs px-1.5 py-0.5 bg-paper rounded text-ink">tar -xzf</code> or the browser tool.
         </p>
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">Compressed web assets</h3>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">Compressed web assets</h3>
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Nginx and Apache serve pre-compressed .gz files to browsers that support gzip (which is essentially all of them). These are not meant to be manually opened; the browser decompresses them on the fly.
         </p>
 
         <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
-          <p className="text-sm font-medium text-gray-900 mb-2">Also working with XZ or TAR archives?</p>
-          <p className="text-sm text-gray-600 mb-3">
+          <p className="text-sm font-medium text-ink mb-2">Also working with XZ or TAR archives?</p>
+          <p className="text-sm text-grey mb-3">
             SammaPix has dedicated openers for each format. All run in your browser with no upload.
           </p>
           <div className="flex flex-wrap gap-3">
             <Link
               href="/tools/open-xz"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-gray-200 rounded text-xs font-medium text-gray-700 hover:border-gray-400 transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-hair rounded text-xs font-medium text-grey hover:border-hair transition-colors"
             >
               XZ File Opener
             </Link>
             <Link
               href="/tools/tar-gz"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-gray-200 rounded text-xs font-medium text-gray-700 hover:border-gray-400 transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-hair rounded text-xs font-medium text-grey hover:border-hair transition-colors"
             >
               tar.gz Extractor
             </Link>
             <Link
               href="/tools/open-7z"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-gray-200 rounded text-xs font-medium text-gray-700 hover:border-gray-400 transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-hair rounded text-xs font-medium text-grey hover:border-hair transition-colors"
             >
               Open 7z Online
             </Link>
           </div>
         </div>
 
-        <h2 id="errors" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="errors" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Common errors and fixes
         </h2>
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">&quot;gzip: invalid compressed data&quot;</h3>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">&quot;gzip: invalid compressed data&quot;</h3>
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The file is corrupted or the download was interrupted. Check the file size, download again from the original source, and retry.
         </p>
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">It extracted to a .tar, not the files</h3>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
-          You used a tool that only handled the gzip layer, not the tar layer. Use <code className="text-xs px-1.5 py-0.5 bg-gray-100 rounded text-gray-800">tar -xzf</code> instead of plain gunzip, or the browser tool which handles both in one step.
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">It extracted to a .tar, not the files</h3>
+        <p className="text-sm text-grey leading-relaxed mb-3">
+          You used a tool that only handled the gzip layer, not the tar layer. Use <code className="text-xs px-1.5 py-0.5 bg-paper rounded text-ink">tar -xzf</code> instead of plain gunzip, or the browser tool which handles both in one step.
         </p>
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">&quot;gunzip is not recognized&quot; on Windows</h3>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">&quot;gunzip is not recognized&quot; on Windows</h3>
+        <p className="text-sm text-grey leading-relaxed mb-3">
           gunzip is a Unix utility and is not built into Windows. Install Git for Windows (which includes Git Bash with gunzip), use WSL, or use the browser tool.
         </p>
 
         <section id="faq">
-          <h2 className="font-display text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">FAQ</h2>
+          <h2 className="font-display text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">FAQ</h2>
           {faqSchema.mainEntity.map((item, i) => (
             <div key={i} className="mb-6">
-              <h3 className="font-display text-base font-medium text-gray-900 mb-2">{item.name}</h3>
-              <p className="text-sm text-gray-600 leading-relaxed">{item.acceptedAnswer.text}</p>
+              <h3 className="font-display text-base font-medium text-ink mb-2">{item.name}</h3>
+              <p className="text-sm text-grey leading-relaxed">{item.acceptedAnswer.text}</p>
             </div>
           ))}
         </section>
 
-        <div className="mt-10 pt-6 border-t border-gray-100">
+        <div className="mt-10 pt-6 border-t border-hair">
           <p className="text-xs text-grey/70 mb-3">Related archive tools on SammaPix:</p>
           <div className="flex flex-wrap gap-3">
             <Link href="/tools/open-gz" className="text-xs text-[#0EA5E9] hover:underline">GZ File Opener</Link>

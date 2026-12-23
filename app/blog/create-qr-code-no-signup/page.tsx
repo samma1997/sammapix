@@ -271,17 +271,17 @@ export default function CreateQrCodeNoSignupPage() {
         }
         ctaBlock={
           <div className="bg-paper border border-hair rounded-md p-6">
-            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
+            <h3 className="font-display text-base font-semibold text-ink mb-2">
               Create a QR code right now — no account, no expiry
             </h3>
-            <p className="text-sm text-gray-600 mb-4">
+            <p className="text-sm text-grey mb-4">
               URL, text, Wi-Fi, email, vCard — generated entirely in your browser. No data upload, no server, no signup.
               PNG and SVG download. Free for commercial use.
             </p>
             <div className="flex flex-wrap gap-3 items-center">
               <Link
                 href="/tools/qr-code-generator"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
               >
                 Generate QR Code, Free
                 <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -299,61 +299,61 @@ export default function CreateQrCodeNoSignupPage() {
 
         {/* ── Section 1: Why signup required ────────────────────────────────── */}
 
-        <h2 id="why-signup-required" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="why-signup-required" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Why most QR code generators require an account
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           You land on a QR code generator website. You enter your URL, the preview looks good, you click Download. A modal appears: &quot;Sign up to download your QR code.&quot; You enter your email. Now you are in a drip email sequence and your QR code is tied to a free account that expires in 30 days.
         </p>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           This is not a coincidence. The vast majority of QR code generator businesses are built on the same architecture: dynamic QR codes hosted on their servers. Understanding why explains the account requirement.
         </p>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
-          A dynamic QR code does not encode your destination URL directly. Instead, it encodes a short redirect URL on the generator&apos;s own domain — something like <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">qrco.de/abc123</code>. Every time someone scans the code, their phone hits that redirect URL, which then forwards to your actual destination. The QR generator&apos;s server is in the middle of every single scan.
+        <p className="text-sm text-grey leading-relaxed mb-3">
+          A dynamic QR code does not encode your destination URL directly. Instead, it encodes a short redirect URL on the generator&apos;s own domain — something like <code className="text-xs bg-paper px-1 py-0.5 rounded font-mono">qrco.de/abc123</code>. Every time someone scans the code, their phone hits that redirect URL, which then forwards to your actual destination. The QR generator&apos;s server is in the middle of every single scan.
         </p>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           This architecture has real business value: you can change the destination URL without reprinting the code, and the server can log every scan for analytics. But it also means the service needs to maintain a database of redirect records, each associated with a user account. The account is not there to protect you — it is there to bind your QR codes to a paying customer relationship.
         </p>
 
         {/* ── Section 2: Dark patterns ──────────────────────────────────────── */}
 
-        <h2 id="dark-patterns" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="dark-patterns" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           The dark patterns: expiry, SVG paywalls, scan limits
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Once you understand the business model, the dark patterns become predictable. Here are the most common ones:
         </p>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800">QR codes that expire.</strong> Free dynamic codes are deleted after 30 to 90 days, or when the account downgrades. If your printed menu, brochure, or packaging still exists — those QR codes now scan to a broken page.
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink">QR codes that expire.</strong> Free dynamic codes are deleted after 30 to 90 days, or when the account downgrades. If your printed menu, brochure, or packaging still exists — those QR codes now scan to a broken page.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800">SVG locked behind a paywall.</strong> The free download is a 72 dpi low-resolution PNG. For print at 300 dpi or higher, you need SVG. SVG is a paid feature. For a business card or menu, you are forced to upgrade to get a usable file.
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink">SVG locked behind a paywall.</strong> The free download is a 72 dpi low-resolution PNG. For print at 300 dpi or higher, you need SVG. SVG is a paid feature. For a business card or menu, you are forced to upgrade to get a usable file.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800">Scan limits on free plans.</strong> Free accounts are capped at a certain number of scans per month (e.g. 50 or 100). Exceed the limit and scans fail — or redirect to an upgrade page — until the billing cycle resets.
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink">Scan limits on free plans.</strong> Free accounts are capped at a certain number of scans per month (e.g. 50 or 100). Exceed the limit and scans fail — or redirect to an upgrade page — until the billing cycle resets.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800">Watermarks on free downloads.</strong> Some generators add a watermark or logo to the PNG on free plans. This is unusable for any professional context.
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink">Watermarks on free downloads.</strong> Some generators add a watermark or logo to the PNG on free plans. This is unusable for any professional context.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800">Mandatory email capture for any download.</strong> Even generators that advertise &quot;free&quot; prominently require email verification before download. This captures your address for marketing regardless of whether you pay.
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink">Mandatory email capture for any download.</strong> Even generators that advertise &quot;free&quot; prominently require email verification before download. This captures your address for marketing regardless of whether you pay.
           </li>
         </ul>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           None of these constraints apply to a static QR code generator that runs entirely in your browser. Because there is no server infrastructure, no redirect database, and no account system, there is nothing to meter, expire, or lock behind a paywall.
         </p>
 
         {/* ── Section 3: What we don&apos;t do ─────────────────────────────────── */}
 
-        <h2 id="what-we-dont-do" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="what-we-dont-do" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           What the SammaPix generator does not do
         </h2>
 
@@ -361,99 +361,99 @@ export default function CreateQrCodeNoSignupPage() {
           <table className="w-full text-sm border-collapse">
             <thead>
               <tr>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">What we do NOT do</th>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Why not</th>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">What this means for you</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">What we do NOT do</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Why not</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">What this means for you</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Require an account</td>
-                <td className="p-3 border border-gray-200 text-gray-600">No server stores your codes. Nothing to associate with an account.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">No registration, no email, no password. Open and use immediately.</td>
+                <td className="p-3 border border-hair text-grey font-medium">Require an account</td>
+                <td className="p-3 border border-hair text-grey">No server stores your codes. Nothing to associate with an account.</td>
+                <td className="p-3 border border-hair text-grey">No registration, no email, no password. Open and use immediately.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Expire your QR codes</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Static codes encode data directly. No redirect server to take offline.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Your QR code works forever, as long as the destination URL exists.</td>
+                <td className="p-3 border border-hair text-grey font-medium">Expire your QR codes</td>
+                <td className="p-3 border border-hair text-grey">Static codes encode data directly. No redirect server to take offline.</td>
+                <td className="p-3 border border-hair text-grey">Your QR code works forever, as long as the destination URL exists.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Upload your data to a server</td>
-                <td className="p-3 border border-gray-200 text-gray-600">QR generation runs entirely in the browser via client-side JavaScript.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Wi-Fi passwords, contact details, and URLs never leave your device.</td>
+                <td className="p-3 border border-hair text-grey font-medium">Upload your data to a server</td>
+                <td className="p-3 border border-hair text-grey">QR generation runs entirely in the browser via client-side JavaScript.</td>
+                <td className="p-3 border border-hair text-grey">Wi-Fi passwords, contact details, and URLs never leave your device.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Limit scans on free plans</td>
-                <td className="p-3 border border-gray-200 text-gray-600">No redirect server = no scan counter. Scans go directly to destination.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Unlimited scans. No monthly cap.</td>
+                <td className="p-3 border border-hair text-grey font-medium">Limit scans on free plans</td>
+                <td className="p-3 border border-hair text-grey">No redirect server = no scan counter. Scans go directly to destination.</td>
+                <td className="p-3 border border-hair text-grey">Unlimited scans. No monthly cap.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Lock SVG behind a paywall</td>
-                <td className="p-3 border border-gray-200 text-gray-600">SVG is generated in browser just like PNG. No server cost difference.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">SVG download is free. Use it for print without upgrading.</td>
+                <td className="p-3 border border-hair text-grey font-medium">Lock SVG behind a paywall</td>
+                <td className="p-3 border border-hair text-grey">SVG is generated in browser just like PNG. No server cost difference.</td>
+                <td className="p-3 border border-hair text-grey">SVG download is free. Use it for print without upgrading.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Add a watermark</td>
-                <td className="p-3 border border-gray-200 text-gray-600">No branding agenda. The output is a clean, scannable QR code.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Clean output usable on any professional or commercial material.</td>
+                <td className="p-3 border border-hair text-grey font-medium">Add a watermark</td>
+                <td className="p-3 border border-hair text-grey">No branding agenda. The output is a clean, scannable QR code.</td>
+                <td className="p-3 border border-hair text-grey">Clean output usable on any professional or commercial material.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Track your scans</td>
-                <td className="p-3 border border-gray-200 text-gray-600">No redirect server = no scan data. Scans go directly to destination.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Complete privacy for the people who scan your codes.</td>
+                <td className="p-3 border border-hair text-grey font-medium">Track your scans</td>
+                <td className="p-3 border border-hair text-grey">No redirect server = no scan data. Scans go directly to destination.</td>
+                <td className="p-3 border border-hair text-grey">Complete privacy for the people who scan your codes.</td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The trade-off is that we also cannot offer scan analytics or the ability to edit the destination after printing. If those features matter to your use case, a paid dynamic QR code service is the right choice. For the majority of uses — menus, business cards, Wi-Fi access, posters — the constraints of a static code are not constraints at all.
         </p>
 
         {/* ── Section 4: Browser generation privacy ────────────────────────── */}
 
-        <h2 id="browser-generation" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="browser-generation" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           How browser-based generation keeps your data private
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The <Link href="/tools/qr-code-generator" className="text-ink hover:underline">SammaPix QR Code Generator</Link> uses a JavaScript QR encoding library that runs entirely in your browser tab. When you type a URL, Wi-Fi password, or contact details, the data is processed locally by your browser — it is never sent over the network.
         </p>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Here is what happens technically when you generate a QR code:
         </p>
 
         <ol className="mb-4 space-y-3">
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">You type your data.</strong> The input field value is read by a JavaScript event handler in your browser. Nothing is sent anywhere — the data exists only in your browser&apos;s memory.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">You type your data.</strong> The input field value is read by a JavaScript event handler in your browser. Nothing is sent anywhere — the data exists only in your browser&apos;s memory.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">The QR encoder runs locally.</strong> A QR code generation library (running entirely in your browser tab as JavaScript) converts the text into the matrix of modules. No server request is made.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">The QR encoder runs locally.</strong> A QR code generation library (running entirely in your browser tab as JavaScript) converts the text into the matrix of modules. No server request is made.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">The QR code is rendered in your browser.</strong> The module matrix is drawn to an HTML Canvas element or converted to SVG paths. The preview is displayed using local browser rendering — no image is fetched from a server.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">The QR code is rendered in your browser.</strong> The module matrix is drawn to an HTML Canvas element or converted to SVG paths. The preview is displayed using local browser rendering — no image is fetched from a server.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">The download is served from browser memory.</strong> Clicking Download PNG creates a PNG from the Canvas element in memory. Clicking Download SVG serializes the SVG path data. The file is offered as a download via a temporary blob URL — no network request carries file data.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">The download is served from browser memory.</strong> Clicking Download PNG creates a PNG from the Canvas element in memory. Clicking Download SVG serializes the SVG path data. The file is offered as a download via a temporary blob URL — no network request carries file data.
           </li>
         </ol>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           This matters most for Wi-Fi QR codes and vCard QR codes. A Wi-Fi QR code encodes your network password. A vCard QR code encodes your phone number, email address, and home or office address. Sending that data to a third-party server is an unnecessary privacy risk that browser-based generation eliminates entirely.
         </p>
 
         {/* ── Tool CTA #1 ────────────────────────────────────────────────── */}
 
         <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
-          <p className="text-sm font-medium text-gray-900 mb-2">Your QR code data stays in your browser</p>
-          <p className="text-sm text-gray-600 mb-3">
+          <p className="text-sm font-medium text-ink mb-2">Your QR code data stays in your browser</p>
+          <p className="text-sm text-grey mb-3">
             No upload, no server, no account. Wi-Fi passwords and contact details processed locally.
             PNG and SVG download. Free, no expiry.
           </p>
           <Link
             href="/tools/qr-code-generator"
-            className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
           >
             Open QR Code Generator, Free <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
           </Link>
@@ -461,110 +461,110 @@ export default function CreateQrCodeNoSignupPage() {
 
         {/* ── Section 5: Use cases ──────────────────────────────────────────── */}
 
-        <h2 id="use-cases" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="use-cases" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Use cases: poster, Wi-Fi, business card, restaurant menu
         </h2>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Restaurant or cafe menu
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Generate a URL QR code pointing to your menu PDF (hosted on Google Drive, Dropbox, or your website) or your online ordering page. Download as SVG and place it on table cards, window stickers, or printed placemats. No monthly fee to keep it working — the code scans directly to your URL with no intermediary.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Guest Wi-Fi access
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Generate a Wi-Fi QR code with your guest network name and password. Print it and mount it at reception, on coffee tables, or in guest rooms. Guests scan and connect automatically — no password typing, no misreading handwritten notes. Because the code is generated in the browser, the password is never sent to any server. When you change the Wi-Fi password, generate a new code and reprint.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Business card
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           A vCard QR code on a business card lets people scan your contact details directly into their phone — name, company, phone, email, website. No app required, no manual entry. Download SVG for vector-quality placement in your business card design file (Figma, Illustrator, InDesign, Canva). The code works forever with no account needed.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Event poster or flyer
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           A URL QR code on an event poster links to your event registration page, ticket sales, or event details. Download SVG, place it at any size on the poster layout. Because it is a static code, it works as long as the event page URL stays live — no subscription needed between now and the event date.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Airbnb or hotel room
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           A printed card with Wi-Fi and checkout instructions is standard in short-term rental properties. A Wi-Fi QR code eliminates the most common guest friction point — connecting to Wi-Fi. Pair it with a URL code linking to your house rules or local recommendations PDF.
         </p>
 
         {/* ── Section 6: Step by step ───────────────────────────────────────── */}
 
-        <h2 id="step-by-step" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="step-by-step" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Step by step: create a QR code without an account
         </h2>
 
         <ol className="mb-4 space-y-3">
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Open sammapix.com/tools/qr-code-generator</strong> in Chrome, Firefox, Safari, or Edge — on desktop or mobile. No email, no account, no browser extension.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Open sammapix.com/tools/qr-code-generator</strong> in Chrome, Firefox, Safari, or Edge — on desktop or mobile. No email, no account, no browser extension.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Select your data type.</strong> Choose URL, text, Wi-Fi, email, or vCard. The input form updates to show the relevant fields for the selected type.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Select your data type.</strong> Choose URL, text, Wi-Fi, email, or vCard. The input form updates to show the relevant fields for the selected type.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Enter your data.</strong> Type or paste the URL, message, Wi-Fi SSID and password, email address, or vCard fields. The QR code preview updates in real time. Scan the preview with your phone camera to verify it decodes correctly before downloading.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Enter your data.</strong> Type or paste the URL, message, Wi-Fi SSID and password, email address, or vCard fields. The QR code preview updates in real time. Scan the preview with your phone camera to verify it decodes correctly before downloading.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Choose PNG or SVG.</strong> PNG for digital use. SVG for print. Both are free.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Choose PNG or SVG.</strong> PNG for digital use. SVG for print. Both are free.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Download and use.</strong> The file is saved to your device directly from browser memory. Place it in your design, print it, or embed it on your website. No account required to keep using it. No expiry date.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Download and use.</strong> The file is saved to your device directly from browser memory. Place it in your design, print it, or embed it on your website. No account required to keep using it. No expiry date.
           </li>
         </ol>
 
         {/* ── Section 7: Verify no upload ───────────────────────────────────── */}
 
-        <h2 id="verify-no-upload" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="verify-no-upload" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           How to verify your data never leaves your browser
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           You do not need to take this on faith. Browser developer tools let you audit network traffic in real time. Here is how to check:
         </p>
 
         <ol className="mb-4 space-y-3">
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Open DevTools.</strong> Press F12 on Windows or Linux. Press Command Option I on Mac. On Safari, enable the Develop menu first: Settings &rarr; Advanced &rarr; Show features for web developers.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Open DevTools.</strong> Press F12 on Windows or Linux. Press Command Option I on Mac. On Safari, enable the Develop menu first: Settings &rarr; Advanced &rarr; Show features for web developers.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Go to the Network tab and clear it.</strong> Click the clear button (trash icon) to empty the request list. Enable &quot;Preserve log&quot; to prevent Chrome from clearing it on navigation.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Go to the Network tab and clear it.</strong> Click the clear button (trash icon) to empty the request list. Enable &quot;Preserve log&quot; to prevent Chrome from clearing it on navigation.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Type your data and download the QR code.</strong> Watch the Network panel while you type and while the download happens.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Type your data and download the QR code.</strong> Watch the Network panel while you type and while the download happens.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Observe: no outgoing requests carry your data.</strong> The only network activity you will see is the initial page load (JavaScript, CSS, fonts). Your URL, Wi-Fi password, or contact details do not appear in any request body. The download is a local blob URL — it does not touch the network at all.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Observe: no outgoing requests carry your data.</strong> The only network activity you will see is the initial page load (JavaScript, CSS, fonts). Your URL, Wi-Fi password, or contact details do not appear in any request body. The download is a local blob URL — it does not touch the network at all.
           </li>
         </ol>
 
         {/* ── Tool CTA #2 ────────────────────────────────────────────────── */}
 
         <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
-          <p className="text-sm font-medium text-gray-900 mb-2">Audit it yourself — no upload, guaranteed</p>
-          <p className="text-sm text-gray-600 mb-3">
+          <p className="text-sm font-medium text-ink mb-2">Audit it yourself — no upload, guaranteed</p>
+          <p className="text-sm text-grey mb-3">
             Open DevTools, watch the Network tab. Zero outgoing requests carrying your data. No account, no expiry, free for commercial use.
           </p>
           <div className="flex flex-wrap gap-3">
             <Link
               href="/tools/qr-code-generator"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
             >
               Open QR Code Generator, Free <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
@@ -579,33 +579,33 @@ export default function CreateQrCodeNoSignupPage() {
 
         {/* ── Section 8: Related tools ──────────────────────────────────────── */}
 
-        <h2 id="related-tools" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="related-tools" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Related tools
         </h2>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800"><Link href="/tools/qr-code-generator" className="text-ink hover:underline">QR Code Generator</Link></strong>: the tool covered in this guide. No account, no expiry, PNG and SVG free.
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink"><Link href="/tools/qr-code-generator" className="text-ink hover:underline">QR Code Generator</Link></strong>: the tool covered in this guide. No account, no expiry, PNG and SVG free.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800"><Link href="/blog/qr-code-generator-online" className="text-ink hover:underline">Free QR Code Generator Online — No Signup, No Expiry</Link></strong>: the companion article. Explains static vs dynamic QR codes, PNG vs SVG, and all supported data types in detail.
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink"><Link href="/blog/qr-code-generator-online" className="text-ink hover:underline">Free QR Code Generator Online — No Signup, No Expiry</Link></strong>: the companion article. Explains static vs dynamic QR codes, PNG vs SVG, and all supported data types in detail.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800"><Link href="/tools/image-to-base64" className="text-ink hover:underline">Image to Base64</Link></strong>: encode images to Base64 for embedding in HTML or CSS — useful when designing QR code landing pages with self-contained assets.
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink"><Link href="/tools/image-to-base64" className="text-ink hover:underline">Image to Base64</Link></strong>: encode images to Base64 for embedding in HTML or CSS — useful when designing QR code landing pages with self-contained assets.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800"><Link href="/tools/add-text-to-image" className="text-ink hover:underline">Add Text to Image</Link></strong>: add a label or call-to-action text to your QR code image before distributing — &quot;Scan for Wi-Fi&quot;, &quot;Scan to book&quot;, etc. No upload.
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink"><Link href="/tools/add-text-to-image" className="text-ink hover:underline">Add Text to Image</Link></strong>: add a label or call-to-action text to your QR code image before distributing — &quot;Scan for Wi-Fi&quot;, &quot;Scan to book&quot;, etc. No upload.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800"><Link href="/tools/pdf-merge" className="text-ink hover:underline">PDF Merge</Link></strong>: combine menu PDFs or information sheets that your QR code links to. Merge PDFs privately in your browser without uploading them anywhere.
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink"><Link href="/tools/pdf-merge" className="text-ink hover:underline">PDF Merge</Link></strong>: combine menu PDFs or information sheets that your QR code links to. Merge PDFs privately in your browser without uploading them anywhere.
           </li>
         </ul>
 
         {/* ── Tool CTA #3 ────────────────────────────────────────────────── */}
 
-        <div data-tts-skip className="bg-gray-50 border border-gray-200 rounded-md p-5 mb-8">
-          <p className="text-sm font-medium text-gray-900 mb-2">All in-browser — no account for any of these tools</p>
-          <p className="text-sm text-gray-600 mb-3">
+        <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
+          <p className="text-sm font-medium text-ink mb-2">All in-browser — no account for any of these tools</p>
+          <p className="text-sm text-grey mb-3">
             QR codes, image encoding, text overlays, PDF merge — without creating an account for any of them.
             No server. No signup. No watermark.
           </p>
@@ -628,13 +628,13 @@ export default function CreateQrCodeNoSignupPage() {
         {/* ── FAQ ──────────────────────────────────────────────────────────── */}
 
         <section id="faq">
-          <h2 className="font-display text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+          <h2 className="font-display text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
             FAQ
           </h2>
           {faqSchema.mainEntity.map((item, i) => (
             <div key={i} className="mb-6">
-              <h3 className="font-display text-base font-medium text-gray-900 mb-2">{item.name}</h3>
-              <p className="text-sm text-gray-600 leading-relaxed">{item.acceptedAnswer.text}</p>
+              <h3 className="font-display text-base font-medium text-ink mb-2">{item.name}</h3>
+              <p className="text-sm text-grey leading-relaxed">{item.acceptedAnswer.text}</p>
             </div>
           ))}
         </section>

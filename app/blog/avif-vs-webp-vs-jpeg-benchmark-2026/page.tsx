@@ -199,23 +199,23 @@ export default function AvifVsWebpVsJpegBenchmarkPage() {
         }
         ctaBlock={
           <div className="bg-paper border border-hair rounded-md p-6">
-            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
+            <h3 className="font-display text-base font-semibold text-ink mb-2">
               Convert your images to AVIF, free, no upload
             </h3>
-            <p className="text-sm text-gray-600 mb-4">
+            <p className="text-sm text-grey mb-4">
               SammaPix encodes your images to AVIF directly in your browser using a real WASM encoder. Nothing is uploaded. You can also open any AVIF file and convert it back to JPEG.
             </p>
             <div className="flex flex-wrap gap-3">
               <Link
                 href="/tools/convert-to-avif"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
               >
                 Convert to AVIF
                 <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
               </Link>
               <Link
                 href="/tools/avif-to-jpg"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-white text-gray-700 text-sm font-medium rounded-md border border-gray-200 hover:bg-gray-50 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-white text-grey text-sm font-medium rounded-md border border-hair hover:bg-paper transition-colors"
               >
                 Open AVIF (convert to JPG)
               </Link>
@@ -224,13 +224,13 @@ export default function AvifVsWebpVsJpegBenchmarkPage() {
         }
       >
         {/* Quick answer callout */}
-        <div className="mb-8 p-4 bg-gray-50 border-l-4 border-ink rounded-r-md">
+        <div className="mb-8 p-4 bg-paper border-l-4 border-ink rounded-r-md">
           <p className="text-xs font-semibold text-ink mb-1.5 uppercase tracking-wide">
             Quick Answer
           </p>
-          <p className="text-sm text-gray-700 leading-relaxed">
+          <p className="text-sm text-grey leading-relaxed">
             At equal perceptual quality (SSIM 0.98 vs. lossless source), AVIF is 27% smaller than JPEG and 29% smaller than WebP. WebP and JPEG perform almost identically at this quality level: WebP was 3% larger than JPEG in our 5-photo set. To convert your images to AVIF now, use our free browser-based tool at{" "}
-            <Link href="/tools/convert-to-avif" className="text-gray-900 underline underline-offset-2">
+            <Link href="/tools/convert-to-avif" className="text-ink underline underline-offset-2">
               sammapix.com/tools/convert-to-avif
             </Link>
             {" "}(no upload, no signup).
@@ -253,7 +253,7 @@ export default function AvifVsWebpVsJpegBenchmarkPage() {
                 <th className="text-left px-4 py-2.5 text-xs font-semibold text-grey border-b border-hair">Dimensions</th>
                 <th className="text-left px-4 py-2.5 text-xs font-semibold text-grey border-b border-hair">JPEG (MozJPEG)</th>
                 <th className="text-left px-4 py-2.5 text-xs font-semibold text-grey border-b border-hair">WebP</th>
-                <th className="text-left px-4 py-2.5 text-xs font-semibold text-grey border-b border-hair text-green-700">AVIF</th>
+                <th className="text-left px-4 py-2.5 text-xs font-semibold text-grey border-b border-hair text-ink">AVIF</th>
               </tr>
             </thead>
             <tbody className="text-grey">
@@ -262,42 +262,42 @@ export default function AvifVsWebpVsJpegBenchmarkPage() {
                 <td className="px-4 py-2.5 text-xs">1448x905</td>
                 <td className="px-4 py-2.5 text-xs">211K</td>
                 <td className="px-4 py-2.5 text-xs">220K</td>
-                <td className="px-4 py-2.5 text-xs font-semibold text-green-700">148K</td>
+                <td className="px-4 py-2.5 text-xs font-semibold text-ink">148K</td>
               </tr>
               <tr className="border-b border-hair bg-paper">
                 <td className="px-4 py-2.5 text-xs font-medium text-ink">Sunset</td>
                 <td className="px-4 py-2.5 text-xs">600x600</td>
                 <td className="px-4 py-2.5 text-xs">50K</td>
                 <td className="px-4 py-2.5 text-xs">49K</td>
-                <td className="px-4 py-2.5 text-xs font-semibold text-green-700">37K</td>
+                <td className="px-4 py-2.5 text-xs font-semibold text-ink">37K</td>
               </tr>
               <tr className="border-b border-hair">
                 <td className="px-4 py-2.5 text-xs font-medium text-ink">Wide 16:9</td>
                 <td className="px-4 py-2.5 text-xs">1672x941</td>
                 <td className="px-4 py-2.5 text-xs">243K</td>
                 <td className="px-4 py-2.5 text-xs">235K</td>
-                <td className="px-4 py-2.5 text-xs font-semibold text-green-700">154K</td>
+                <td className="px-4 py-2.5 text-xs font-semibold text-ink">154K</td>
               </tr>
               <tr className="border-b border-hair bg-paper">
                 <td className="px-4 py-2.5 text-xs font-medium text-ink">Film / RAW look</td>
                 <td className="px-4 py-2.5 text-xs">1448x905</td>
                 <td className="px-4 py-2.5 text-xs">276K</td>
                 <td className="px-4 py-2.5 text-xs">294K</td>
-                <td className="px-4 py-2.5 text-xs font-semibold text-green-700">236K</td>
+                <td className="px-4 py-2.5 text-xs font-semibold text-ink">236K</td>
               </tr>
               <tr className="border-b border-hair">
                 <td className="px-4 py-2.5 text-xs font-medium text-ink">Warm portrait</td>
                 <td className="px-4 py-2.5 text-xs">800x800</td>
                 <td className="px-4 py-2.5 text-xs">43K</td>
                 <td className="px-4 py-2.5 text-xs">48K</td>
-                <td className="px-4 py-2.5 text-xs font-semibold text-green-700">27K</td>
+                <td className="px-4 py-2.5 text-xs font-semibold text-ink">27K</td>
               </tr>
-              <tr className="bg-gray-50 font-semibold">
+              <tr className="bg-paper font-semibold">
                 <td className="px-4 py-2.5 text-xs font-bold text-ink">TOTAL</td>
                 <td className="px-4 py-2.5 text-xs text-grey/70">5 images</td>
                 <td className="px-4 py-2.5 text-xs text-ink">823K</td>
                 <td className="px-4 py-2.5 text-xs text-ink">846K</td>
-                <td className="px-4 py-2.5 text-xs font-bold text-green-700">602K</td>
+                <td className="px-4 py-2.5 text-xs font-bold text-ink">602K</td>
               </tr>
             </tbody>
           </table>
@@ -308,7 +308,7 @@ export default function AvifVsWebpVsJpegBenchmarkPage() {
         </p>
         <p className="text-sm text-grey leading-relaxed mb-4">
           Want to convert your own images to AVIF? The{" "}
-          <Link href="/tools/convert-to-avif" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
+          <Link href="/tools/convert-to-avif" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">
             SammaPix AVIF converter
           </Link>
           {" "}runs entirely in your browser. No upload. No account required.
@@ -355,7 +355,7 @@ export default function AvifVsWebpVsJpegBenchmarkPage() {
             "AVIF: sharp AVIF encoder (libavif + libaom), speed 6 (balanced, not the slowest possible).",
           ].map((item) => (
             <li key={item} className="flex items-start gap-2 text-sm text-grey leading-relaxed">
-              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-300 shrink-0" />
+              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-hair shrink-0" />
               {item}
             </li>
           ))}
@@ -405,16 +405,16 @@ export default function AvifVsWebpVsJpegBenchmarkPage() {
         </h2>
 
         <div className="space-y-4 mb-6">
-          <div className="p-4 bg-green-50 border border-green-200 rounded-md">
-            <p className="text-xs font-semibold text-green-700 mb-1 uppercase tracking-wide">Finding 1</p>
+          <div className="p-4 bg-lime/40 border border-ink rounded-md">
+            <p className="text-xs font-semibold text-ink mb-1 uppercase tracking-wide">Finding 1</p>
             <p className="text-sm text-ink font-semibold mb-1">AVIF is 27% smaller than JPEG at equal visual quality.</p>
             <p className="text-sm text-grey leading-relaxed">
               Total across 5 images: AVIF 602K versus JPEG 823K. This 27% reduction applies at SSIM 0.98, a high-quality threshold appropriate for production images.
             </p>
           </div>
 
-          <div className="p-4 bg-green-50 border border-green-200 rounded-md">
-            <p className="text-xs font-semibold text-green-700 mb-1 uppercase tracking-wide">Finding 2</p>
+          <div className="p-4 bg-lime/40 border border-ink rounded-md">
+            <p className="text-xs font-semibold text-ink mb-1 uppercase tracking-wide">Finding 2</p>
             <p className="text-sm text-ink font-semibold mb-1">AVIF is 29% smaller than WebP.</p>
             <p className="text-sm text-grey leading-relaxed">
               Total across 5 images: AVIF 602K versus WebP 846K. The gap between AVIF and WebP is slightly larger than the gap between AVIF and JPEG.
@@ -473,17 +473,17 @@ export default function AvifVsWebpVsJpegBenchmarkPage() {
             <tbody className="text-grey">
               <tr className="border-b border-hair">
                 <td className="px-4 py-2.5 text-xs font-medium text-ink">Chrome</td>
-                <td className="px-4 py-2.5 text-xs text-green-700">85 (Aug 2020)</td>
+                <td className="px-4 py-2.5 text-xs text-ink">85 (Aug 2020)</td>
                 <td className="px-4 py-2.5 text-xs">32 (Jan 2014)</td>
               </tr>
               <tr className="border-b border-hair bg-paper">
                 <td className="px-4 py-2.5 text-xs font-medium text-ink">Firefox</td>
-                <td className="px-4 py-2.5 text-xs text-green-700">93 (Sep 2021)</td>
+                <td className="px-4 py-2.5 text-xs text-ink">93 (Sep 2021)</td>
                 <td className="px-4 py-2.5 text-xs">65 (Jan 2019)</td>
               </tr>
               <tr className="border-b border-hair">
                 <td className="px-4 py-2.5 text-xs font-medium text-ink">Edge</td>
-                <td className="px-4 py-2.5 text-xs text-green-700">121 (Jan 2024)</td>
+                <td className="px-4 py-2.5 text-xs text-ink">121 (Jan 2024)</td>
                 <td className="px-4 py-2.5 text-xs">18 (2018)</td>
               </tr>
               <tr className="border-b border-hair bg-paper">
@@ -493,7 +493,7 @@ export default function AvifVsWebpVsJpegBenchmarkPage() {
               </tr>
               <tr className="last:border-b-0">
                 <td className="px-4 py-2.5 text-xs font-medium text-ink">Samsung Internet</td>
-                <td className="px-4 py-2.5 text-xs text-green-700">14 (Apr 2021)</td>
+                <td className="px-4 py-2.5 text-xs text-ink">14 (Apr 2021)</td>
                 <td className="px-4 py-2.5 text-xs">4 (2016)</td>
               </tr>
             </tbody>
@@ -505,7 +505,7 @@ export default function AvifVsWebpVsJpegBenchmarkPage() {
         </p>
         <p className="text-sm text-grey leading-relaxed mb-4">
           For more detail on the browser support landscape, see our dedicated article:{" "}
-          <Link href="/blog/can-i-use-webp-avif-browser-support-2026" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
+          <Link href="/blog/can-i-use-webp-avif-browser-support-2026" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">
             Can I use WebP and AVIF? Browser support in 2026
           </Link>
           .
@@ -513,7 +513,7 @@ export default function AvifVsWebpVsJpegBenchmarkPage() {
 
         <h3 className="font-display text-base font-semibold text-ink mt-8 mb-3">The right implementation pattern</h3>
         <p className="text-sm text-grey leading-relaxed mb-4">
-          Use the HTML <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">picture</code> element with AVIF as the primary source and JPEG as the fallback. The browser picks the first format it supports, so users on older Safari get JPEG and everyone else gets AVIF automatically.
+          Use the HTML <code className="text-xs bg-paper px-1 py-0.5 rounded font-mono">picture</code> element with AVIF as the primary source and JPEG as the fallback. The browser picks the first format it supports, so users on older Safari get JPEG and everyone else gets AVIF automatically.
         </p>
 
         <div className="my-4 bg-[#1A1A1A] rounded-md p-4 overflow-x-auto">
@@ -525,7 +525,7 @@ export default function AvifVsWebpVsJpegBenchmarkPage() {
         </div>
 
         <p className="text-sm text-grey leading-relaxed mb-4">
-          Next.js, Astro, and most modern image optimization libraries handle this automatically when you set <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">formats: ['image/avif', 'image/webp']</code> in your configuration. You do not need to manage the fallback manually.
+          Next.js, Astro, and most modern image optimization libraries handle this automatically when you set <code className="text-xs bg-paper px-1 py-0.5 rounded font-mono">formats: ['image/avif', 'image/webp']</code> in your configuration. You do not need to manage the fallback manually.
         </p>
 
         {/* Section 8: Practical takeaway and tools */}
@@ -538,11 +538,11 @@ export default function AvifVsWebpVsJpegBenchmarkPage() {
 
         <ul className="space-y-3 mb-6 pl-4">
           <li className="flex items-start gap-2 text-sm text-grey leading-relaxed">
-            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-green-400 shrink-0" />
+            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-lime shrink-0" />
             <span><strong className="text-ink">New web projects:</strong> use AVIF with JPEG fallback. The 27% size reduction is meaningful for page speed, Core Web Vitals, and bandwidth costs. Browser support is sufficient to make it the default.</span>
           </li>
           <li className="flex items-start gap-2 text-sm text-grey leading-relaxed">
-            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-green-400 shrink-0" />
+            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-lime shrink-0" />
             <span><strong className="text-ink">High-volume on-the-fly encoding:</strong> WebP is a reasonable choice if AVIF encode time is a bottleneck. The file size difference is real but so is the CPU cost of AVIF at scale.</span>
           </li>
           <li className="flex items-start gap-2 text-sm text-grey leading-relaxed">
@@ -550,7 +550,7 @@ export default function AvifVsWebpVsJpegBenchmarkPage() {
             <span><strong className="text-ink">Grainy or film-look images:</strong> AVIF still wins but by a smaller margin (14% over JPEG for the film-look image). If encode time matters, WebP or JPEG are reasonable alternatives here specifically.</span>
           </li>
           <li className="flex items-start gap-2 text-sm text-grey leading-relaxed">
-            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-300 shrink-0" />
+            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-hair shrink-0" />
             <span><strong className="text-ink">Existing JPEG-only pipelines:</strong> migrating to AVIF requires testing your encoding setup. The benchmark numbers are averages; individual images can vary. Always measure your actual images.</span>
           </li>
         </ul>
@@ -566,7 +566,7 @@ export default function AvifVsWebpVsJpegBenchmarkPage() {
 
         <p className="text-sm text-grey leading-relaxed mb-4">
           If you have received an AVIF file and need to open or convert it, use the{" "}
-          <Link href="/tools/avif-to-jpg" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
+          <Link href="/tools/avif-to-jpg" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">
             AVIF to JPG converter
           </Link>
           . Both tools are free, client-side only, and require no account.
@@ -574,7 +574,7 @@ export default function AvifVsWebpVsJpegBenchmarkPage() {
 
         <p className="text-sm text-grey leading-relaxed mb-4">
           For a broader look at format selection strategy, see our guide on{" "}
-          <Link href="/blog/best-image-format-for-web-2026" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
+          <Link href="/blog/best-image-format-for-web-2026" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">
             the best image format for the web in 2026
           </Link>
           .
@@ -603,7 +603,7 @@ export default function AvifVsWebpVsJpegBenchmarkPage() {
         </div>
 
         {/* FAQ Section */}
-        <div className="mt-10 pt-8 border-t border-gray-100">
+        <div className="mt-10 pt-8 border-t border-hair">
           <h2 id="faq" className="text-lg font-semibold text-ink mb-6">
             FAQ
           </h2>

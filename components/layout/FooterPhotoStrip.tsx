@@ -47,13 +47,13 @@ export default function FooterPhotoStrip({
   if (!shown.length) return null;
 
   return (
-    <div className="border-t border-gray-100 dark:border-[#2A2A2A] mt-10 pt-8">
+    <div className="border-t border-hair dark:border-[#2A2A2A] mt-10 pt-8">
       <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-4">
         <div>
-          <p className="text-xs font-medium text-gray-900 dark:text-[#E5E5E5]">
+          <p className="text-xs font-medium text-ink dark:text-[#E5E5E5]">
             {isIt ? "Fotografie di Luca" : "Photography by Luca"}
           </p>
-          <p className="mt-1 text-[13px] text-gray-400 dark:text-[#737373] max-w-md leading-relaxed">
+          <p className="mt-1 text-[13px] text-grey dark:text-[#737373] max-w-md leading-relaxed">
             {isIt
               ? "Sono un fotografo di viaggio. Ho costruito questi strumenti per gestire le mie foto, qui ne trovi alcune."
               : "I'm a travel photographer. I built these tools to handle my own photos, here are a few of them."}
@@ -61,7 +61,7 @@ export default function FooterPhotoStrip({
         </div>
         <Link
           href="/portfolio"
-          className="inline-flex items-center gap-1.5 text-[13px] font-medium text-gray-500 dark:text-[#A3A3A3] hover:text-gray-900 dark:hover:text-white transition-colors duration-150 shrink-0"
+          className="inline-flex items-center gap-1.5 text-[13px] font-medium text-grey dark:text-[#A3A3A3] hover:text-ink dark:hover:text-white transition-colors duration-150 shrink-0"
         >
           {isIt ? "Guarda tutto il portfolio" : "See the full portfolio"}
           <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -73,7 +73,7 @@ export default function FooterPhotoStrip({
             key={p.src}
             href="/portfolio"
             aria-label="View travel photography portfolio"
-            className="group relative aspect-square overflow-hidden rounded-md bg-gray-100 dark:bg-[#1C1C1C]"
+            className="group relative aspect-square overflow-hidden rounded-md bg-paper dark:bg-[#1C1C1C]"
           >
             <Image
               src={p.src}

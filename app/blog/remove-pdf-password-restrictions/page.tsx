@@ -278,10 +278,10 @@ export default function RemovePdfPasswordRestrictionsPage() {
         }
         ctaBlock={
           <div className="bg-paper border border-hair rounded-md p-6">
-            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
+            <h3 className="font-display text-base font-semibold text-ink mb-2">
               Enable PDF printing and copying now, no upload needed
             </h3>
-            <p className="text-sm text-gray-600 mb-4">
+            <p className="text-sm text-grey mb-4">
               SammaPix PDF Unlock removes printing, copying, and editing restrictions from PDFs that open without a
               password. Runs entirely in your browser via pdf-lib. Honest about user-password limits.
               Free, no signup.
@@ -289,7 +289,7 @@ export default function RemovePdfPasswordRestrictionsPage() {
             <div className="flex flex-wrap gap-3 items-center">
               <Link
                 href="/tools/pdf-unlock"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
               >
                 Open PDF Unlock, Free
                 <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -313,81 +313,81 @@ export default function RemovePdfPasswordRestrictionsPage() {
 
         {/* ── Section 1: Why printing is disabled ───────────────────────── */}
 
-        <h2 id="why-pdf-printing-disabled" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="why-pdf-printing-disabled" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Why your PDF printing or copying is disabled
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           You open a PDF. It displays perfectly — every page, every image, every line of text. But when you press Ctrl+P (or Cmd+P), nothing happens, or a message says printing is not allowed. You try to select a paragraph to copy it. The text refuses to highlight. You open it in Acrobat to add a comment. The editing tools are grayed out.
         </p>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The confusing part: you never entered a password to open this PDF. There was no lock icon, no password prompt. So why are these basic functions blocked?
         </p>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The answer is the PDF specification&apos;s owner-password system. The creator of the PDF used a tool that set an owner password and applied permission restrictions. The owner password does not encrypt the file — you can read it freely — but it instructs compliant PDF viewers (Adobe Reader, Chrome, Preview) to block specific actions. The viewer is following instructions embedded in the file.
         </p>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Because the content is not actually encrypted, those instructions — the permission flags — can be removed. And{" "}
           <Link href="/tools/pdf-unlock" className="text-ink hover:underline">SammaPix PDF Unlock</Link>{" "}
           does exactly that, entirely in your browser, with no file upload.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           The most common sources of restricted PDFs
         </h3>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
-            <strong className="text-gray-800">Government portals and official documents.</strong> Tax letters, benefit statements, official certificates, and visa-related PDFs often come with printing restrictions applied by the backend system.
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
+            <strong className="text-ink">Government portals and official documents.</strong> Tax letters, benefit statements, official certificates, and visa-related PDFs often come with printing restrictions applied by the backend system.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
-            <strong className="text-gray-800">E-signature platforms.</strong> Adobe Sign, DocuSign, and similar services lock the final signed document to prevent post-signature modification. A useful integrity measure, but an inconvenience when you need to print your own copy.
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
+            <strong className="text-ink">E-signature platforms.</strong> Adobe Sign, DocuSign, and similar services lock the final signed document to prevent post-signature modification. A useful integrity measure, but an inconvenience when you need to print your own copy.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
-            <strong className="text-gray-800">Invoicing and accounting software.</strong> Some SaaS tools apply owner-password restrictions to exported invoices as a default setting, often without the user knowing.
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
+            <strong className="text-ink">Invoicing and accounting software.</strong> Some SaaS tools apply owner-password restrictions to exported invoices as a default setting, often without the user knowing.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
-            <strong className="text-gray-800">Corporate and educational document distribution.</strong> IT-managed documents, LMS exports, and HR system outputs sometimes apply copying restrictions to limit content extraction.
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
+            <strong className="text-ink">Corporate and educational document distribution.</strong> IT-managed documents, LMS exports, and HR system outputs sometimes apply copying restrictions to limit content extraction.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
-            <strong className="text-gray-800">PDFs you created yourself.</strong> Some PDF export settings in Word, LibreOffice, and other applications can apply restrictions without a clear option to disable them.
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
+            <strong className="text-ink">PDFs you created yourself.</strong> Some PDF export settings in Word, LibreOffice, and other applications can apply restrictions without a clear option to disable them.
           </li>
         </ul>
 
         {/* ── Section 2: Owner vs user password ─────────────────────────── */}
 
-        <h2 id="owner-vs-user-password" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="owner-vs-user-password" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Owner password vs user password: the exact technical difference
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The PDF specification (ISO 32000) defines two distinct password types. Understanding the difference is the key to understanding what is removable and what is not.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           User password — open password — document-open password
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The user password encrypts the actual content of the PDF using AES-128 or AES-256 (depending on the PDF version). When a user password is set, the file binary is fully encrypted. Opening the PDF in any viewer requires typing the correct password, which is used as a key to decrypt the content. Without the correct password, there is nothing readable in the file — only encrypted bytes.
         </p>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           No browser-based tool — and no legitimate online tool — can bypass this without the correct password. If a service claims to unlock a user-password PDF without a password, it is either running a server-side brute-force attack against your file (uploading it to crack it), or it is simply not working and producing a broken output.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Owner password — permissions password — restrictions password
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The owner password works completely differently. It does not encrypt the content — the PDF bytes remain readable and accessible. What the owner password does is set a permissions integer in the PDF&apos;s encryption dictionary. This integer&apos;s individual bits control whether specific actions are allowed or denied.
         </p>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           A conforming PDF viewer reads this permissions integer and adjusts its UI accordingly — graying out Print, disabling text selection, locking the edit tools. But because the underlying content is accessible, pdf-lib can read the entire PDF, rewrite the encryption dictionary with all permission bits set to allowed, and produce a new PDF file that viewers treat as unrestricted.
         </p>
 
@@ -395,24 +395,24 @@ export default function RemovePdfPasswordRestrictionsPage() {
           <table className="w-full text-sm border-collapse">
             <thead>
               <tr>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Password type</th>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Encrypts content?</th>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">PDF opens without password?</th>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Can be removed in-browser?</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Password type</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Encrypts content?</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">PDF opens without password?</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Can be removed in-browser?</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">User password (open/view)</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Yes — AES-128 or AES-256</td>
-                <td className="p-3 border border-gray-200 text-gray-600">No — password required before viewing</td>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium text-red-600">No — requires the correct password</td>
+                <td className="p-3 border border-hair text-grey font-medium">User password (open/view)</td>
+                <td className="p-3 border border-hair text-grey">Yes — AES-128 or AES-256</td>
+                <td className="p-3 border border-hair text-grey">No — password required before viewing</td>
+                <td className="p-3 border border-hair text-grey font-medium text-[#B42318]">No — requires the correct password</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Owner password (permissions/restrictions)</td>
-                <td className="p-3 border border-gray-200 text-gray-600">No — only sets permission flags</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Yes — opens freely</td>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium text-green-700">Yes — pdf-lib rewrites the permission flags</td>
+                <td className="p-3 border border-hair text-grey font-medium">Owner password (permissions/restrictions)</td>
+                <td className="p-3 border border-hair text-grey">No — only sets permission flags</td>
+                <td className="p-3 border border-hair text-grey">Yes — opens freely</td>
+                <td className="p-3 border border-hair text-grey font-medium text-ink">Yes — pdf-lib rewrites the permission flags</td>
               </tr>
             </tbody>
           </table>
@@ -420,11 +420,11 @@ export default function RemovePdfPasswordRestrictionsPage() {
 
         {/* ── Section 3: Permission flags ────────────────────────────────── */}
 
-        <h2 id="the-permission-flags" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="the-permission-flags" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           The PDF permission flags: what each one controls
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The PDF specification defines the permissions integer as a 32-bit value. Different bits control different capabilities. Here are the flags that matter in practice:
         </p>
 
@@ -432,61 +432,61 @@ export default function RemovePdfPasswordRestrictionsPage() {
           <table className="w-full text-sm border-collapse">
             <thead>
               <tr>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Permission flag</th>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">What it controls</th>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">User-visible effect when blocked</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Permission flag</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">What it controls</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">User-visible effect when blocked</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Print (bit 3)</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Whether the document can be printed at all</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Print button grayed out or disabled in Adobe Reader, Chrome, Preview</td>
+                <td className="p-3 border border-hair text-grey font-medium">Print (bit 3)</td>
+                <td className="p-3 border border-hair text-grey">Whether the document can be printed at all</td>
+                <td className="p-3 border border-hair text-grey">Print button grayed out or disabled in Adobe Reader, Chrome, Preview</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Print high-quality (bit 12)</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Whether high-resolution printing is allowed (vs degraded quality only)</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Printing allowed but output is lower quality than the file's actual resolution</td>
+                <td className="p-3 border border-hair text-grey font-medium">Print high-quality (bit 12)</td>
+                <td className="p-3 border border-hair text-grey">Whether high-resolution printing is allowed (vs degraded quality only)</td>
+                <td className="p-3 border border-hair text-grey">Printing allowed but output is lower quality than the file's actual resolution</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Copy text and images (bit 5)</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Whether text can be selected, copied, or extracted</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Text selection does nothing; Ctrl+C copies nothing; PDF-to-text extraction is blocked</td>
+                <td className="p-3 border border-hair text-grey font-medium">Copy text and images (bit 5)</td>
+                <td className="p-3 border border-hair text-grey">Whether text can be selected, copied, or extracted</td>
+                <td className="p-3 border border-hair text-grey">Text selection does nothing; Ctrl+C copies nothing; PDF-to-text extraction is blocked</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Modify (bit 4)</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Whether the document can be modified (except form filling and annotations if those bits are set)</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Edit PDF tools in Acrobat are grayed out; page reordering and deletion are blocked</td>
+                <td className="p-3 border border-hair text-grey font-medium">Modify (bit 4)</td>
+                <td className="p-3 border border-hair text-grey">Whether the document can be modified (except form filling and annotations if those bits are set)</td>
+                <td className="p-3 border border-hair text-grey">Edit PDF tools in Acrobat are grayed out; page reordering and deletion are blocked</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Annotations and form filling (bits 6, 9)</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Whether comments, highlights, and form inputs are allowed</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Commenting and form tools are disabled; form fields may be read-only</td>
+                <td className="p-3 border border-hair text-grey font-medium">Annotations and form filling (bits 6, 9)</td>
+                <td className="p-3 border border-hair text-grey">Whether comments, highlights, and form inputs are allowed</td>
+                <td className="p-3 border border-hair text-grey">Commenting and form tools are disabled; form fields may be read-only</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Accessibility copy (bit 10)</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Whether assistive technology (screen readers) can access text</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Screen readers cannot read the document aloud, even though it visually displays</td>
+                <td className="p-3 border border-hair text-grey font-medium">Accessibility copy (bit 10)</td>
+                <td className="p-3 border border-hair text-grey">Whether assistive technology (screen readers) can access text</td>
+                <td className="p-3 border border-hair text-grey">Screen readers cannot read the document aloud, even though it visually displays</td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           SammaPix PDF Unlock removes all of these restrictions simultaneously by rewriting the permissions integer to set all bits to allowed. You do not need to choose which restrictions to remove — the tool clears all of them in one step.
         </p>
 
         {/* ── Tool CTA #1 ────────────────────────────────────────────────── */}
 
         <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
-          <p className="text-sm font-medium text-gray-900 mb-2">Enable printing and copying on your PDF now</p>
-          <p className="text-sm text-gray-600 mb-3">
+          <p className="text-sm font-medium text-ink mb-2">Enable printing and copying on your PDF now</p>
+          <p className="text-sm text-grey mb-3">
             Works on PDFs that open without a password. Removes all permission restrictions in one click.
             No upload. No signup. Free.
           </p>
           <Link
             href="/tools/pdf-unlock"
-            className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
           >
             Open PDF Unlock, Free <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
           </Link>
@@ -494,71 +494,71 @@ export default function RemovePdfPasswordRestrictionsPage() {
 
         {/* ── Section 4: How restrictions are removed ────────────────────── */}
 
-        <h2 id="how-restrictions-are-removed" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="how-restrictions-are-removed" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           How restrictions are removed in-browser with pdf-lib
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The technical process that makes in-browser restriction removal possible relies on one key fact: the owner-password system in the PDF specification was never designed as strong content protection. It was designed as a set of usage instructions communicated to compliant viewers. The PDF specification itself acknowledges that the security of this system depends on viewers choosing to enforce it.
         </p>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Here is what pdf-lib does when removing restrictions:
         </p>
 
         <ol className="mb-4 space-y-3">
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Parses the PDF binary structure.</strong> pdf-lib reads the PDF cross-reference table to locate all objects in the file, including the encryption dictionary (the <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">/Encrypt</code> object).
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Parses the PDF binary structure.</strong> pdf-lib reads the PDF cross-reference table to locate all objects in the file, including the encryption dictionary (the <code className="text-xs bg-paper px-1 py-0.5 rounded font-mono">/Encrypt</code> object).
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Reads the permission flags.</strong> Inside the encryption dictionary, the <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">/P</code> entry contains the 32-bit permissions integer. pdf-lib reads this value and determines which flags are currently set.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Reads the permission flags.</strong> Inside the encryption dictionary, the <code className="text-xs bg-paper px-1 py-0.5 rounded font-mono">/P</code> entry contains the 32-bit permissions integer. pdf-lib reads this value and determines which flags are currently set.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Rewrites the PDF without the encryption dictionary.</strong> pdf-lib produces a new PDF object tree in which the <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">/Encrypt</code> entry is removed from the document&apos;s trailer dictionary. Without an encryption dictionary, the PDF is treated as having no security policy by any compliant viewer.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Rewrites the PDF without the encryption dictionary.</strong> pdf-lib produces a new PDF object tree in which the <code className="text-xs bg-paper px-1 py-0.5 rounded font-mono">/Encrypt</code> entry is removed from the document&apos;s trailer dictionary. Without an encryption dictionary, the PDF is treated as having no security policy by any compliant viewer.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">The page content streams are not touched.</strong> All text, fonts, images, vector graphics, links, and form fields are copied as-is from the original PDF to the output. No re-rendering, no re-encoding, no quality loss.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">The page content streams are not touched.</strong> All text, fonts, images, vector graphics, links, and form fields are copied as-is from the original PDF to the output. No re-rendering, no re-encoding, no quality loss.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">The result is a clean, unrestricted PDF.</strong> The output PDF has no encryption dictionary. Any viewer that opens it sees a document with no security policy and enables all actions — printing, copying, editing — by default.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">The result is a clean, unrestricted PDF.</strong> The output PDF has no encryption dictionary. Any viewer that opens it sees a document with no security policy and enables all actions — printing, copying, editing — by default.
           </li>
         </ol>
 
         {/* ── Section 5: Step by step ───────────────────────────────────── */}
 
-        <h2 id="step-by-step" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="step-by-step" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           How to remove PDF printing and copying restrictions, step by step
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The full process takes under a minute:
         </p>
 
         <ol className="mb-4 space-y-3">
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Confirm your PDF opens without a password.</strong> Try opening it in Chrome or Preview. If it displays without asking for a password, you have an owner-password restriction — the tool can help. If it asks for a password to open, you have user-password encryption — enter the password in your viewer, then export a copy without encryption from that viewer.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Confirm your PDF opens without a password.</strong> Try opening it in Chrome or Preview. If it displays without asking for a password, you have an owner-password restriction — the tool can help. If it asks for a password to open, you have user-password encryption — enter the password in your viewer, then export a copy without encryption from that viewer.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Go to sammapix.com/tools/pdf-unlock</strong> in Chrome, Safari, Firefox, or Edge. No account required.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Go to sammapix.com/tools/pdf-unlock</strong> in Chrome, Safari, Firefox, or Edge. No account required.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Drop your PDF onto the dropzone.</strong> The tool reads the file in browser memory and displays the detected restrictions. You will see exactly which permissions are currently blocked.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Drop your PDF onto the dropzone.</strong> The tool reads the file in browser memory and displays the detected restrictions. You will see exactly which permissions are currently blocked.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Click Remove Restrictions.</strong> pdf-lib processes the PDF in your browser. The content is not modified. Processing completes in a few seconds.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Click Remove Restrictions.</strong> pdf-lib processes the PDF in your browser. The content is not modified. Processing completes in a few seconds.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Download the unlocked PDF.</strong> Click Download. The file is served from browser memory as a Blob. No network request occurs. Open it in Adobe Reader or Chrome — printing, copying, and editing are now enabled.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Download the unlocked PDF.</strong> Click Download. The file is served from browser memory as a Blob. No network request occurs. Open it in Adobe Reader or Chrome — printing, copying, and editing are now enabled.
           </li>
         </ol>
 
         {/* ── Section 6: Printing to PDF vs unlocking ────────────────────── */}
 
-        <h2 id="printing-to-pdf-vs-unlocking" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="printing-to-pdf-vs-unlocking" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Printing to a new PDF vs unlocking: which is better?
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           A common workaround people try before finding a proper unlock tool is to open the PDF in Chrome or Preview and use &quot;Print to PDF&quot; to create a new unrestricted copy. This workaround sometimes works around the printing restriction, but it has significant downsides compared to proper restriction removal:
         </p>
 
@@ -566,119 +566,119 @@ export default function RemovePdfPasswordRestrictionsPage() {
           <table className="w-full text-sm border-collapse">
             <thead>
               <tr>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Method</th>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Text selectable?</th>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Quality preserved?</th>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">File size</th>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Links active?</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Method</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Text selectable?</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Quality preserved?</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">File size</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Links active?</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Print to PDF (Chrome, Preview)</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Often no — pages are rasterized to images</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Reduced — JPEG compression artifacts on text</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Often much larger</td>
-                <td className="p-3 border border-gray-200 text-gray-600">No — links become images</td>
+                <td className="p-3 border border-hair text-grey font-medium">Print to PDF (Chrome, Preview)</td>
+                <td className="p-3 border border-hair text-grey">Often no — pages are rasterized to images</td>
+                <td className="p-3 border border-hair text-grey">Reduced — JPEG compression artifacts on text</td>
+                <td className="p-3 border border-hair text-grey">Often much larger</td>
+                <td className="p-3 border border-hair text-grey">No — links become images</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">SammaPix PDF Unlock (pdf-lib)</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Yes — content is unchanged</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Identical to original</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Essentially unchanged</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Yes — structure preserved</td>
+                <td className="p-3 border border-hair text-grey font-medium">SammaPix PDF Unlock (pdf-lib)</td>
+                <td className="p-3 border border-hair text-grey">Yes — content is unchanged</td>
+                <td className="p-3 border border-hair text-grey">Identical to original</td>
+                <td className="p-3 border border-hair text-grey">Essentially unchanged</td>
+                <td className="p-3 border border-hair text-grey">Yes — structure preserved</td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The print-to-PDF approach rasterizes the document — it takes screenshots of each page and assembles them into a new PDF. Text becomes part of an image. Fonts are gone. Links are gone. The resulting file is often larger and lower quality than the original. This is why proper restriction removal with pdf-lib is the right approach: it produces an identical output with the permission flags stripped, nothing more.
         </p>
 
         {/* ── Section 7: What you cannot do ─────────────────────────────── */}
 
-        <h2 id="what-you-cannot-do" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="what-you-cannot-do" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           What you cannot do: user-password encryption is not bypassable
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The SammaPix PDF Unlock tool is honest about its limits, which is the single most important thing to look for in any security tool. Here is exactly what it cannot do:
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Cannot unlock a PDF that requires a password to open
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           If the PDF asks for a password before displaying, the content is AES-encrypted. pdf-lib cannot read the encrypted content without the correct password — it is just unreadable bytes. The tool detects this immediately and tells you clearly: &quot;This PDF requires a password to open. Enter the password in your PDF viewer to access it.&quot; No fake progress bar. No misleading output.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Cannot crack or brute-force passwords
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The tool does not attempt dictionary attacks, brute-force, or any form of password cracking. These techniques require server-side computation and would mean uploading your file somewhere. The tool operates entirely in-browser and makes no such attempts.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           What to do if your PDF needs a password to open
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           If you know the password, open the PDF in Adobe Reader or macOS Preview using the password. Then use File → Export as PDF (or Save As, without the password) to create an unencrypted copy. If you have forgotten the password to your own PDF, you need a dedicated password recovery tool — not a restriction remover.
         </p>
 
         {/* ── Section 8: Verify removal ──────────────────────────────────── */}
 
-        <h2 id="verify-removal" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="verify-removal" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           How to verify the restrictions were successfully removed
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           After downloading the unlocked PDF, use these checks to confirm the restrictions are gone:
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           In Adobe Reader
         </h3>
 
         <ol className="mb-4 space-y-2">
-          <li className="text-sm text-gray-600 ml-5 list-decimal">Open the unlocked PDF in Adobe Reader.</li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">Go to File → Properties → Security tab.</li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">Security Method should read &quot;No Security&quot;.</li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">All Document Restrictions should show &quot;Allowed&quot;.</li>
+          <li className="text-sm text-grey ml-5 list-decimal">Open the unlocked PDF in Adobe Reader.</li>
+          <li className="text-sm text-grey ml-5 list-decimal">Go to File → Properties → Security tab.</li>
+          <li className="text-sm text-grey ml-5 list-decimal">Security Method should read &quot;No Security&quot;.</li>
+          <li className="text-sm text-grey ml-5 list-decimal">All Document Restrictions should show &quot;Allowed&quot;.</li>
         </ol>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           In Chrome
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Open the PDF in Chrome. Press Ctrl+P (Windows/Linux) or Cmd+P (Mac). The print dialog should appear normally. Try selecting text — it should highlight and be copyable with Ctrl+C.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           In macOS Preview
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Open in Preview and try File → Print. If the dialog opens without error, printing is allowed. Try selecting a paragraph of text. If you can highlight and copy it, the copying restriction has been removed.
         </p>
 
         {/* ── Tool CTA #2 ────────────────────────────────────────────────── */}
 
         <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
-          <p className="text-sm font-medium text-gray-900 mb-2">Your PDF stays on your device</p>
-          <p className="text-sm text-gray-600 mb-3">
+          <p className="text-sm font-medium text-ink mb-2">Your PDF stays on your device</p>
+          <p className="text-sm text-grey mb-3">
             No upload, no account, no server. Removes all owner-password restrictions in one click.
             Text stays selectable. File size unchanged. Free.
           </p>
           <div className="flex flex-wrap gap-3">
             <Link
               href="/tools/pdf-unlock"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
             >
               Open PDF Unlock, Free <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
@@ -693,40 +693,40 @@ export default function RemovePdfPasswordRestrictionsPage() {
 
         {/* ── Section 9: Related PDF tools ─────────────────────────────── */}
 
-        <h2 id="related-pdf-tools" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="related-pdf-tools" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Other PDF tools that run in your browser
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           SammaPix offers a full suite of browser-based PDF tools. All run locally with no upload and no server processing:
         </p>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800"><Link href="/tools/pdf-unlock" className="text-ink hover:underline">PDF Unlock</Link></strong>: remove printing, copying, and editing restrictions from PDFs that open without a password. See the overview guide at{" "}
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink"><Link href="/tools/pdf-unlock" className="text-ink hover:underline">PDF Unlock</Link></strong>: remove printing, copying, and editing restrictions from PDFs that open without a password. See the overview guide at{" "}
             <Link href="/blog/unlock-pdf-online-no-upload" className="text-ink hover:underline">Unlock a PDF online without uploading it</Link>.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800"><Link href="/tools/pdf-compress" className="text-ink hover:underline">PDF Compress</Link></strong>: reduce file size by rasterizing and re-encoding page images. Best for scanned documents. See the full guide at{" "}
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink"><Link href="/tools/pdf-compress" className="text-ink hover:underline">PDF Compress</Link></strong>: reduce file size by rasterizing and re-encoding page images. Best for scanned documents. See the full guide at{" "}
             <Link href="/blog/compress-pdf-online-no-upload" className="text-ink hover:underline">Compress a PDF online without uploading it</Link>.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800"><Link href="/tools/pdf-split" className="text-ink hover:underline">PDF Split</Link></strong>: extract specific pages or split a document into individual PDFs. After unlocking a restricted PDF, split out only the pages you need.
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink"><Link href="/tools/pdf-split" className="text-ink hover:underline">PDF Split</Link></strong>: extract specific pages or split a document into individual PDFs. After unlocking a restricted PDF, split out only the pages you need.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800"><Link href="/tools/pdf-merge" className="text-ink hover:underline">PDF Merge</Link></strong>: combine multiple PDFs into one. Useful for reassembling split pages after unlocking.
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink"><Link href="/tools/pdf-merge" className="text-ink hover:underline">PDF Merge</Link></strong>: combine multiple PDFs into one. Useful for reassembling split pages after unlocking.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800"><Link href="/tools/pdf-rotate" className="text-ink hover:underline">PDF Rotate</Link></strong>: rotate individual pages or the whole document permanently. Text stays selectable. See{" "}
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink"><Link href="/tools/pdf-rotate" className="text-ink hover:underline">PDF Rotate</Link></strong>: rotate individual pages or the whole document permanently. Text stays selectable. See{" "}
             <Link href="/blog/rotate-pdf-online-no-upload" className="text-ink hover:underline">Rotate a PDF online without uploading it</Link>.
           </li>
         </ul>
 
         {/* ── Tool CTA #3 ────────────────────────────────────────────────── */}
 
-        <div data-tts-skip className="bg-gray-50 border border-gray-200 rounded-md p-5 mb-8">
-          <p className="text-sm font-medium text-gray-900 mb-2">All your PDF needs, all in-browser</p>
-          <p className="text-sm text-gray-600 mb-3">
+        <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
+          <p className="text-sm font-medium text-ink mb-2">All your PDF needs, all in-browser</p>
+          <p className="text-sm text-grey mb-3">
             Unlock, compress, split, merge, and rotate PDFs without uploading them anywhere.
             All tools run locally in your browser via pdf-lib and pdf.js. No server. No signup. No watermark.
           </p>
@@ -767,13 +767,13 @@ export default function RemovePdfPasswordRestrictionsPage() {
         {/* ── FAQ ──────────────────────────────────────────────────────────── */}
 
         <section id="faq">
-          <h2 className="font-display text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+          <h2 className="font-display text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
             FAQ
           </h2>
           {faqSchema.mainEntity.map((item, i) => (
             <div key={i} className="mb-6">
-              <h3 className="font-display text-base font-medium text-gray-900 mb-2">{item.name}</h3>
-              <p className="text-sm text-gray-600 leading-relaxed">{item.acceptedAnswer.text}</p>
+              <h3 className="font-display text-base font-medium text-ink mb-2">{item.name}</h3>
+              <p className="text-sm text-grey leading-relaxed">{item.acceptedAnswer.text}</p>
             </div>
           ))}
         </section>

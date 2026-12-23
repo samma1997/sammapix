@@ -31,7 +31,7 @@ const ACCEPTED: Record<string, string[]> = {
 
 const MAX_FILE_SIZE = 15 * 1024 * 1024; // 15 MB
 const MAX_FILES_FREE = 20;
-const MAX_FILES_PRO = 100;
+const MAX_FILES_PRO = 500;
 
 const LOADING_MESSAGES = [
   "Warming up the AI brain…",
@@ -319,7 +319,7 @@ export default function PhotoEnhanceClient() {
         <div className="flex items-center justify-center gap-3">
           <div
             className={cn(
-              "rounded-lg bg-[#0A0A0A15] flex items-center justify-center flex-shrink-0",
+              "rounded-lg bg-lime/50 flex items-center justify-center flex-shrink-0",
               files.length === 0 ? "w-10 h-10" : "w-8 h-8"
             )}
           >

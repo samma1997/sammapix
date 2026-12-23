@@ -221,10 +221,10 @@ export default function ApplyLUTBatchPage() {
         }
         ctaBlock={
           <div className="bg-paper border border-hair rounded-md p-6">
-            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
+            <h3 className="font-display text-base font-semibold text-ink mb-2">
               Apply your .cube to 50 photos — free, in 30 seconds
             </h3>
-            <p className="text-sm text-gray-600 mb-4">
+            <p className="text-sm text-grey mb-4">
               Drop your <code className="text-[#F59E0B] font-mono">.cube</code> file plus up to 50 photos.
               SammaPix applies the LUT to all of them and downloads a ZIP.
               Works with Mastin, VSCO, IWLTBAP and any Adobe-spec LUT.
@@ -232,7 +232,7 @@ export default function ApplyLUTBatchPage() {
             <div className="flex flex-wrap gap-3">
               <Link
                 href="/tools/color-match"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
               >
                 Open the batch LUT applier
                 <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -241,11 +241,11 @@ export default function ApplyLUTBatchPage() {
           </div>
         }
       >
-        <div className="mb-8 p-4 bg-gray-50 border-l-4 border-[#F59E0B] rounded-r-md">
+        <div className="mb-8 p-4 bg-paper border-l-4 border-[#F59E0B] rounded-r-md">
           <p className="text-xs font-semibold text-[#F59E0B] mb-1.5 uppercase tracking-wide">
             TL;DR — the fastest free path
           </p>
-          <p className="text-sm text-gray-700 leading-relaxed">
+          <p className="text-sm text-grey leading-relaxed">
             Open the{" "}
             <Link href="/tools/color-match" className="text-ink underline">
               SammaPix LUT applier
@@ -409,7 +409,7 @@ export default function ApplyLUTBatchPage() {
           Single file:
         </p>
 
-        <pre className="bg-gray-100 text-xs font-mono text-ink p-3 rounded mb-4 overflow-x-auto">
+        <pre className="bg-paper text-xs font-mono text-ink p-3 rounded mb-4 overflow-x-auto">
           ffmpeg -i input.mp4 -vf lut3d=your.cube -c:a copy output.mp4
         </pre>
 
@@ -417,7 +417,7 @@ export default function ApplyLUTBatchPage() {
           Batch loop (bash, applies the same LUT to every .mp4 in a folder):
         </p>
 
-        <pre className="bg-gray-100 text-xs font-mono text-ink p-3 rounded mb-6 overflow-x-auto">{`for f in *.mp4; do
+        <pre className="bg-paper text-xs font-mono text-ink p-3 rounded mb-6 overflow-x-auto">{`for f in *.mp4; do
   ffmpeg -i "$f" -vf lut3d=your.cube -c:a copy "graded_$f"
 done`}</pre>
 
@@ -436,16 +436,16 @@ done`}</pre>
         <div className="overflow-x-auto mb-6">
           <table className="w-full text-sm">
             <thead>
-              <tr className="border-b border-gray-200">
-                <th className="text-left py-2 px-3 text-xs font-medium text-gray-500 uppercase">Method</th>
-                <th className="text-left py-2 px-3 text-xs font-medium text-gray-500 uppercase">Cost</th>
-                <th className="text-left py-2 px-3 text-xs font-medium text-gray-500 uppercase">Stills?</th>
-                <th className="text-left py-2 px-3 text-xs font-medium text-gray-500 uppercase">Video?</th>
-                <th className="text-left py-2 px-3 text-xs font-medium text-gray-500 uppercase">Setup time</th>
+              <tr className="border-b border-hair">
+                <th className="text-left py-2 px-3 text-xs font-medium text-grey uppercase">Method</th>
+                <th className="text-left py-2 px-3 text-xs font-medium text-grey uppercase">Cost</th>
+                <th className="text-left py-2 px-3 text-xs font-medium text-grey uppercase">Stills?</th>
+                <th className="text-left py-2 px-3 text-xs font-medium text-grey uppercase">Video?</th>
+                <th className="text-left py-2 px-3 text-xs font-medium text-grey uppercase">Setup time</th>
               </tr>
             </thead>
             <tbody className="text-grey">
-              <tr className="border-b border-gray-100">
+              <tr className="border-b border-hair">
                 <td className="py-2 px-3">
                   <strong className="text-ink">SammaPix browser batch</strong>
                 </td>
@@ -454,21 +454,21 @@ done`}</pre>
                 <td className="py-2 px-3">No</td>
                 <td className="py-2 px-3">~10 sec</td>
               </tr>
-              <tr className="border-b border-gray-100">
+              <tr className="border-b border-hair">
                 <td className="py-2 px-3">Lightroom Classic batch sync</td>
                 <td className="py-2 px-3">$10&ndash;20/mo</td>
                 <td className="py-2 px-3">Yes (unlimited)</td>
                 <td className="py-2 px-3">No</td>
                 <td className="py-2 px-3">~3 min</td>
               </tr>
-              <tr className="border-b border-gray-100">
+              <tr className="border-b border-hair">
                 <td className="py-2 px-3">Premiere multi-clip selection</td>
                 <td className="py-2 px-3">$20/mo</td>
                 <td className="py-2 px-3">No</td>
                 <td className="py-2 px-3">Yes</td>
                 <td className="py-2 px-3">~2 min</td>
               </tr>
-              <tr className="border-b border-gray-100">
+              <tr className="border-b border-hair">
                 <td className="py-2 px-3">DaVinci Resolve free</td>
                 <td className="py-2 px-3">Free</td>
                 <td className="py-2 px-3">Yes (clumsy)</td>
@@ -546,16 +546,16 @@ done`}</pre>
         {/* SECONDARY CTA */}
         {/* ════════════════════════════════════════════════════════════ */}
 
-        <div className="my-10 bg-gray-50 border border-gray-200 rounded-md p-6">
-          <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
+        <div className="my-10 bg-paper border border-hair rounded-md p-6">
+          <h3 className="font-display text-base font-semibold text-ink mb-2">
             Try the batch applier on your own .cube file &mdash; free
           </h3>
-          <p className="text-sm text-gray-600 mb-4">
+          <p className="text-sm text-grey mb-4">
             Drop your .cube + 50 photos. Browser processes everything locally. No subscription. No upload. No watermark.
           </p>
           <Link
             href="/tools/color-match"
-            className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
           >
             Open LUT batch applier
             <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />

@@ -17,7 +17,7 @@ export default function ItRelatedArticles({ currentSlug }: { currentSlug: string
           <Link
             key={p.slug}
             href={`/it/blog/${p.slug}`}
-            className="block rounded-xl border border-gray-200 p-4 hover:border-gray-300 transition-colors"
+            className="block rounded-xl border border-hair p-4 hover:border-hair transition-colors"
           >
             <h3 className="font-display text-sm font-semibold text-ink tracking-tight">
               {p.title}

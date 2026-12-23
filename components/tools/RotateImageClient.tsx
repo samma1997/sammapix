@@ -25,7 +25,7 @@ import { resolveFileLimit } from "@/lib/constants";
 
 // ── Constants ─────────────────────────────────────────────────────────────────
 const MAX_FILES_FREE = 20;
-const MAX_FILES_PRO = 200;
+const MAX_FILES_PRO = 500;
 const MAX_FILE_SIZE = 50 * 1024 * 1024; // 50 MB
 const ACCEPT = "image/*,.jpg,.jpeg,.png,.webp,.gif,.avif,.bmp";
 
@@ -358,7 +358,7 @@ export default function RotateImageClient() {
             onClick={() => fileInputRef.current?.click()}
             className={`border-2 border-dashed rounded-md p-10 text-center cursor-pointer transition-colors ${
               isDragOver
-                ? "border-ink bg-[#0EA5E915] "
+                ? "border-ink bg-lime/50 "
                 : "border-hair bg-white hover:border-ink"
             }`}
           >
@@ -424,7 +424,7 @@ export default function RotateImageClient() {
                     180°
                   </button>
                   {appliedAngle !== 0 && (
-                    <span className="flex items-center px-3 py-1.5 text-xs rounded border border-ink bg-[#0EA5E910] text-ink font-semibold">
+                    <span className="flex items-center px-3 py-1.5 text-xs rounded border border-ink bg-lime/50 text-ink font-semibold">
                       {appliedAngle > 0 ? `+${appliedAngle}°` : `${appliedAngle}°`}
                     </span>
                   )}
@@ -475,7 +475,7 @@ export default function RotateImageClient() {
                       onClick={() => setBgMode(opt)}
                       className={`px-3 py-1.5 text-xs rounded border capitalize ${
                         bgMode === opt
-                          ? "border-ink bg-[#0EA5E910] text-ink font-medium"
+                          ? "border-ink bg-lime/50 text-ink font-medium"
                           : "border-hair text-grey hover:text-ink "
                       }`}
                     >
@@ -609,7 +609,7 @@ export default function RotateImageClient() {
             open={zipUpsellOpen}
             onClose={() => setZipUpsellOpen(false)}
             trigger="zip"
-            freeLimit={5}
+            freeLimit={fileLimit}
           />
         )}
 

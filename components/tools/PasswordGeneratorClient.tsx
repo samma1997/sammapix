@@ -79,8 +79,8 @@ function calcEntropy(
 type StrengthLabel = "Weak" | "Fair" | "Strong" | "Very strong";
 
 function getStrength(bits: number): { label: StrengthLabel; color: string; bg: string; width: string } {
-  if (bits < 40)  return { label: "Weak",        color: "text-[#B42318]",    bg: "bg-red-500",    width: "w-1/4"  };
-  if (bits < 60)  return { label: "Fair",         color: "text-ink",  bg: "bg-amber-500",  width: "w-2/4"  };
+  if (bits < 40)  return { label: "Weak",        color: "text-[#B42318]",    bg: "bg-[#B42318]",    width: "w-1/4"  };
+  if (bits < 60)  return { label: "Fair",         color: "text-ink",  bg: "bg-lime",  width: "w-2/4"  };
   if (bits < 90)  return { label: "Strong",       color: "text-ink",bg: "bg-lime",width: "w-3/4"  };
   return              { label: "Very strong",   color: "text-ink",  bg: "bg-ink", width: "w-full" };
 }

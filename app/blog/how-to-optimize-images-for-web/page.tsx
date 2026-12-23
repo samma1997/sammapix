@@ -146,16 +146,16 @@ export default function Page() {
         }
         ctaBlock={
           <div className="bg-paper border border-hair rounded-md p-6">
-            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
+            <h3 className="font-display text-base font-semibold text-ink mb-2">
               Optimize your images right now, free
             </h3>
-            <p className="text-sm text-gray-600 mb-4">
+            <p className="text-sm text-grey mb-4">
               The SammaPix Optimize Images combo resizes, compresses and converts to WebP in one pass — in batch,
               in your browser, nothing uploaded. Drop your photos, download the web-ready versions.
             </p>
             <Link
               href="/tools/optimize-images"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
             >
               Optimize Images Online, Free
               <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -164,9 +164,9 @@ export default function Page() {
         }
       >
         {/* ── Quick Answer ──────────────────────────────────────────────── */}
-        <div className="mb-8 p-4 bg-gray-50 border-l-4 border-ink rounded-r-md">
+        <div className="mb-8 p-4 bg-paper border-l-4 border-ink rounded-r-md">
           <p className="text-xs font-semibold text-ink mb-1.5 uppercase tracking-wide">Quick Answer</p>
-          <p className="text-sm text-gray-700 leading-relaxed">
+          <p className="text-sm text-grey leading-relaxed">
             To optimize images for the web, apply three things in order: <strong>resize</strong> to the real
             display size (cap the longest side at ~1920px), <strong>compress</strong> to about 80% quality, and{" "}
             <strong>convert to WebP</strong>. The quickest free way is the{" "}
@@ -195,24 +195,24 @@ export default function Page() {
         <div className="overflow-x-auto my-5">
           <table className="w-full text-sm border-collapse">
             <thead>
-              <tr className="border-b border-gray-200 text-left">
+              <tr className="border-b border-hair text-left">
                 <th className="py-2 pr-4 font-semibold">Lever</th>
                 <th className="py-2 pr-4 font-semibold">What it does</th>
                 <th className="py-2 font-semibold">Typical saving</th>
               </tr>
             </thead>
             <tbody>
-              <tr className="border-b border-gray-100">
+              <tr className="border-b border-hair">
                 <td className="py-2 pr-4 font-medium">Resize</td>
                 <td className="py-2 pr-4">Cuts the pixel dimensions to the real display size</td>
                 <td className="py-2">Huge (often 50-80%)</td>
               </tr>
-              <tr className="border-b border-gray-100">
+              <tr className="border-b border-hair">
                 <td className="py-2 pr-4 font-medium">Compress</td>
                 <td className="py-2 pr-4">Lowers quality to the point the eye can&apos;t tell</td>
                 <td className="py-2">30-60%</td>
               </tr>
-              <tr className="border-b border-gray-100">
+              <tr className="border-b border-hair">
                 <td className="py-2 pr-4 font-medium">WebP</td>
                 <td className="py-2 pr-4">Switches to a more efficient format</td>
                 <td className="py-2">A further 25-35%</td>

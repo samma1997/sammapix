@@ -193,15 +193,15 @@ export default function IphoneHeicToJpgGuidePage() {
         }
         ctaBlock={
           <div className="bg-paper border border-hair rounded-md p-6">
-            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
+            <h3 className="font-display text-base font-semibold text-ink mb-2">
               Convert HEIC to JPG free- right now
             </h3>
-            <p className="text-sm text-gray-600 mb-4">
+            <p className="text-sm text-grey mb-4">
               Drop your iPhone HEIC photos into SammaPix and get JPGs instantly. Batch conversion, ZIP download, no upload, no account. Files never leave your browser.
             </p>
             <Link
               href="/tools/heic"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
             >
               Open HEIC Converter
               <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -211,13 +211,13 @@ export default function IphoneHeicToJpgGuidePage() {
       >
 
         {/* ── Quick Answer ──────────────────────────────────────────────── */}
-        <div className="mb-8 p-4 bg-gray-50 border-l-4 border-ink rounded-r-md">
+        <div className="mb-8 p-4 bg-paper border-l-4 border-ink rounded-r-md">
           <p className="text-xs font-semibold text-ink mb-1.5 uppercase tracking-wide">
             Quick Answer
           </p>
-          <p className="text-sm text-gray-700 leading-relaxed">
+          <p className="text-sm text-grey leading-relaxed">
             To convert iPhone HEIC photos to JPG without installing software, use{" "}
-            <Link href="/tools/heic" className="text-gray-900 underline underline-offset-2">
+            <Link href="/tools/heic" className="text-ink underline underline-offset-2">
               SammaPix HEIC to JPG
             </Link>
             : drop the .heic files in your browser and download JPGs instantly — conversion runs locally, nothing is uploaded. HEIC (High Efficiency Image Container) is Apple&apos;s default format since iOS 11; it produces photos roughly half the size of JPG at the same quality, but most Windows software, older apps, and many upload forms do not support it.
@@ -228,21 +228,21 @@ export default function IphoneHeicToJpgGuidePage() {
 
 
         {/* Section 1 */}
-        <h2 className="font-display text-lg font-semibold text-gray-900 mt-10 mb-3" id="what-is-heic">
+        <h2 className="font-display text-lg font-semibold text-ink mt-10 mb-3" id="what-is-heic">
           What is HEIC and why does Apple use it?
         </h2>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           HEIC stands for High Efficiency Image Container. It is Apple&apos;s implementation
           of the HEIF (High Efficiency Image File Format) standard, which was developed
           by the Moving Picture Experts Group (MPEG) and adopted by Apple in iOS 11 in 2017.
         </p>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           At its core, HEIC uses{" "}
           <a
             href="https://support.apple.com/en-us/102586"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-600 transition-colors"
+            className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
           >
             HEVC (H.265) compression
           </a>
@@ -251,7 +251,7 @@ export default function IphoneHeicToJpgGuidePage() {
           maintaining the same perceptual quality. A 3 MB JPEG photo taken on an iPhone
           might be stored as a 1.5 MB HEIC file with no visible difference.
         </p>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Apple uses HEIC for three practical reasons. First, it saves storage on devices
           where 64 GB can fill quickly with 12-megapixel photos. Second, it supports
           advanced features like 16-bit color depth (versus JPEG&apos;s 8-bit), HDR image data,
@@ -259,7 +259,7 @@ export default function IphoneHeicToJpgGuidePage() {
           Live Photos and burst sequences). Third, it is the container used for Apple&apos;s
           ProRAW and ProRes workflows.
         </p>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The problem is compatibility. Despite being a technically superior format, HEIC
           has limited support outside the Apple ecosystem. Windows requires a paid or
           separately installed codec. Android does not support it natively. Most web
@@ -268,10 +268,10 @@ export default function IphoneHeicToJpgGuidePage() {
         </p>
 
         {/* Section 2 */}
-        <h2 className="font-display text-lg font-semibold text-gray-900 mt-10 mb-3" id="heic-vs-jpg">
+        <h2 className="font-display text-lg font-semibold text-ink mt-10 mb-3" id="heic-vs-jpg">
           HEIC vs JPG: an honest comparison
         </h2>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Understanding the difference between these two formats helps you decide when
           converting is worth it and when you might want to shoot in JPG from the start.
         </p>
@@ -280,9 +280,9 @@ export default function IphoneHeicToJpgGuidePage() {
           <table className="w-full text-xs border-collapse min-w-[480px]">
             <thead>
               <tr className="border-b border-hair">
-                <th className="text-left py-2 px-3 font-semibold text-gray-700 bg-paper">Feature</th>
-                <th className="text-center py-2 px-3 font-semibold text-gray-700 bg-paper">HEIC</th>
-                <th className="text-center py-2 px-3 font-semibold text-gray-700 bg-paper">JPG</th>
+                <th className="text-left py-2 px-3 font-semibold text-grey bg-paper">Feature</th>
+                <th className="text-center py-2 px-3 font-semibold text-grey bg-paper">HEIC</th>
+                <th className="text-center py-2 px-3 font-semibold text-grey bg-paper">JPG</th>
               </tr>
             </thead>
             <tbody>
@@ -300,26 +300,26 @@ export default function IphoneHeicToJpgGuidePage() {
                 { feature: "Editing software support", heic: "Limited", jpg: "Universal" },
               ].map((row, i) => (
                 <tr key={row.feature} className={`border-b border-hair ${i % 2 === 0 ? "" : "bg-paper"}`}>
-                  <td className="py-2 px-3 text-gray-600">{row.feature}</td>
-                  <td className="py-2 px-3 text-center text-gray-500">{row.heic}</td>
-                  <td className="py-2 px-3 text-center text-gray-500">{row.jpg}</td>
+                  <td className="py-2 px-3 text-grey">{row.feature}</td>
+                  <td className="py-2 px-3 text-center text-grey">{row.heic}</td>
+                  <td className="py-2 px-3 text-center text-grey">{row.jpg}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The verdict is clear: HEIC wins on technical quality and storage efficiency.
           JPG wins on compatibility. For any use case involving sharing, uploading, or
           working in cross-platform environments, JPG remains the practical standard.
         </p>
 
         {/* Section 3 */}
-        <h2 className="font-display text-lg font-semibold text-gray-900 mt-10 mb-3" id="method-1-iphone-settings">
+        <h2 className="font-display text-lg font-semibold text-ink mt-10 mb-3" id="method-1-iphone-settings">
           Method 1: Change your iPhone camera settings (prevent HEIC at source)
         </h2>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           If you regularly transfer photos to Windows PCs or non-Apple devices, the simplest
           long-term solution is to stop your iPhone from saving in HEIC. This does not help
           existing HEIC photos already on your device, but it means all future shots are
@@ -351,17 +351,17 @@ export default function IphoneHeicToJpgGuidePage() {
           ].map(({ step, title, body }) => (
             <div key={step} className="flex gap-4">
               <div className="flex-shrink-0 w-6 h-6 rounded-full bg-paper border border-hair flex items-center justify-center mt-0.5">
-                <span className="text-[11px] font-semibold text-gray-600">{step}</span>
+                <span className="text-[11px] font-semibold text-grey">{step}</span>
               </div>
               <div>
-                <p className="text-sm font-semibold text-gray-800 mb-1">{title}</p>
-                <p className="text-sm text-gray-500 leading-relaxed">{body}</p>
+                <p className="text-sm font-semibold text-ink mb-1">{title}</p>
+                <p className="text-sm text-grey leading-relaxed">{body}</p>
               </div>
             </div>
           ))}
         </div>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The trade-off is storage. HEIC&apos;s efficiency means that switching to Most
           Compatible will roughly double the space used per photo. On a 64 GB iPhone
           that fills up quickly, this may not be practical. The better approach for
@@ -370,10 +370,10 @@ export default function IphoneHeicToJpgGuidePage() {
         </p>
 
         <div className="border border-hair rounded-md px-4 py-3 mb-6">
-          <p className="text-xs font-semibold text-gray-800 mb-1">
+          <p className="text-xs font-semibold text-ink mb-1">
             Bonus: automatic conversion on transfer
           </p>
-          <p className="text-xs text-gray-500 leading-relaxed">
+          <p className="text-xs text-grey leading-relaxed">
             iOS has a built-in option to automatically convert HEIC to JPG when transferring
             to a Mac or PC. Go to Settings &gt; Photos and under Transfer to Mac or PC, select
             Automatic. This converts files during AirDrop or USB transfer without changing
@@ -382,15 +382,15 @@ export default function IphoneHeicToJpgGuidePage() {
         </div>
 
         {/* Section 4 */}
-        <h2 className="font-display text-lg font-semibold text-gray-900 mt-10 mb-3" id="method-2-mac-preview">
+        <h2 className="font-display text-lg font-semibold text-ink mt-10 mb-3" id="method-2-mac-preview">
           Method 2: Convert using Mac Preview (no extra software)
         </h2>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           If you are on a Mac, Preview- the built-in image viewer- can convert HEIC to JPG
           directly. macOS has supported HEIC natively since macOS High Sierra (10.13).
         </p>
 
-        <h3 className="font-display text-sm font-semibold text-gray-800 mt-6 mb-2">
+        <h3 className="font-display text-sm font-semibold text-ink mt-6 mb-2">
           Convert a single file
         </h3>
         <div className="space-y-3 mb-5">
@@ -402,13 +402,13 @@ export default function IphoneHeicToJpgGuidePage() {
             { step: "5", text: "Click Save. The JPG is saved alongside the original HEIC file." },
           ].map(({ step, text }) => (
             <div key={step} className="flex gap-3">
-              <span className="flex-shrink-0 text-[11px] font-semibold text-gray-400 mt-0.5 w-4">{step}.</span>
-              <p className="text-sm text-gray-600 leading-relaxed">{text}</p>
+              <span className="flex-shrink-0 text-[11px] font-semibold text-grey mt-0.5 w-4">{step}.</span>
+              <p className="text-sm text-grey leading-relaxed">{text}</p>
             </div>
           ))}
         </div>
 
-        <h3 className="font-display text-sm font-semibold text-gray-800 mt-6 mb-2">
+        <h3 className="font-display text-sm font-semibold text-ink mt-6 mb-2">
           Batch convert multiple HEIC files in Preview
         </h3>
         <div className="space-y-3 mb-5">
@@ -420,13 +420,13 @@ export default function IphoneHeicToJpgGuidePage() {
             { step: "5", text: "Choose a destination folder, set Format to JPEG, adjust quality, and click Choose. All files are converted and saved." },
           ].map(({ step, text }) => (
             <div key={step} className="flex gap-3">
-              <span className="flex-shrink-0 text-[11px] font-semibold text-gray-400 mt-0.5 w-4">{step}.</span>
-              <p className="text-sm text-gray-600 leading-relaxed">{text}</p>
+              <span className="flex-shrink-0 text-[11px] font-semibold text-grey mt-0.5 w-4">{step}.</span>
+              <p className="text-sm text-grey leading-relaxed">{text}</p>
             </div>
           ))}
         </div>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Preview batch conversion works well for occasional use, but it has limitations:
           you need to have the HEIC files on your Mac first, it does not give you a progress
           indicator for large batches, and there is no ZIP download- you get individual
@@ -442,7 +442,7 @@ export default function IphoneHeicToJpgGuidePage() {
             style={{ aspectRatio: "16/9", objectPosition: "center" }}
             loading="lazy"
           />
-          <figcaption className="mt-2 text-xs text-gray-400 text-center">
+          <figcaption className="mt-2 text-xs text-grey text-center">
             Modern iPhones store thousands of HEIC photos that need converting before sharing
             or transferring to non-Apple devices. Photo by{" "}
             <a
@@ -457,28 +457,28 @@ export default function IphoneHeicToJpgGuidePage() {
         </figure>
 
         {/* Section 5 */}
-        <h2 className="font-display text-lg font-semibold text-gray-900 mt-10 mb-3" id="method-3-browser">
+        <h2 className="font-display text-lg font-semibold text-ink mt-10 mb-3" id="method-3-browser">
           Method 3: Convert HEIC to JPG free in your browser (no software, no upload)
         </h2>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           For Windows users, non-Mac users, or anyone who wants to convert HEIC to JPG
           free without installing anything, a browser-based converter is the most practical
           option. The key word is <em>browser-based</em>- not every online tool is equal.
         </p>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Most online HEIC converters upload your files to a remote server for processing.
           That means your photos- which may contain personal content, location data, and
           identifiable information- leave your device and are stored on a third-party server,
           even if temporarily. For a family album or travel photos, this is a privacy concern
           worth taking seriously.
         </p>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           According to the{" "}
           <a
             href="https://web.dev/articles/browser-filesystem-access"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-600 transition-colors"
+            className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
           >
             Web File System Access API
           </a>
@@ -487,11 +487,11 @@ export default function IphoneHeicToJpgGuidePage() {
           pixel transformation, and re-encoding to JPEG can all happen locally using
           JavaScript APIs- your files never leave your device.
         </p>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           This is exactly how{" "}
           <Link
             href="/tools/heic"
-            className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-600 transition-colors"
+            className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
           >
             SammaPix HEIC Converter
           </Link>
@@ -501,10 +501,10 @@ export default function IphoneHeicToJpgGuidePage() {
         </p>
 
         {/* Section 6: Step by step SammaPix */}
-        <h2 className="font-display text-lg font-semibold text-gray-900 mt-10 mb-3" id="step-by-step-sammapix">
+        <h2 className="font-display text-lg font-semibold text-ink mt-10 mb-3" id="step-by-step-sammapix">
           Step-by-step: convert HEIC to JPG with SammaPix
         </h2>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           This method works on Windows, Mac, Linux, Android, and any device with a modern
           browser. No installation, no account, no file upload.
         </p>
@@ -539,11 +539,11 @@ export default function IphoneHeicToJpgGuidePage() {
           ].map(({ step, title, body }) => (
             <div key={step} className="flex gap-4">
               <div className="flex-shrink-0 w-6 h-6 rounded-full bg-paper border border-hair flex items-center justify-center mt-0.5">
-                <span className="text-[11px] font-semibold text-gray-600">{step}</span>
+                <span className="text-[11px] font-semibold text-grey">{step}</span>
               </div>
               <div>
-                <p className="text-sm font-semibold text-gray-800 mb-1">{title}</p>
-                <p className="text-sm text-gray-500 leading-relaxed">{body}</p>
+                <p className="text-sm font-semibold text-ink mb-1">{title}</p>
+                <p className="text-sm text-grey leading-relaxed">{body}</p>
               </div>
             </div>
           ))}
@@ -569,10 +569,10 @@ export default function IphoneHeicToJpgGuidePage() {
         </Link>
 
         {/* Section 7: Why SammaPix */}
-        <h2 className="font-display text-lg font-semibold text-gray-900 mt-10 mb-3" id="why-sammapix">
+        <h2 className="font-display text-lg font-semibold text-ink mt-10 mb-3" id="why-sammapix">
           Why use SammaPix to convert HEIC to JPG free?
         </h2>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           There are dozens of online HEIC converters. Here is what makes the SammaPix
           approach meaningfully different.
         </p>
@@ -608,32 +608,32 @@ export default function IphoneHeicToJpgGuidePage() {
               key={title}
               className="border border-hair rounded-md px-4 py-3"
             >
-              <p className="text-xs font-semibold text-gray-800 mb-1">{title}</p>
-              <p className="text-xs text-gray-500 leading-relaxed">{detail}</p>
+              <p className="text-xs font-semibold text-ink mb-1">{title}</p>
+              <p className="text-xs text-grey leading-relaxed">{detail}</p>
             </div>
           ))}
         </div>
 
         {/* Section 8: After converting */}
-        <h2 className="font-display text-lg font-semibold text-gray-900 mt-10 mb-3" id="after-converting">
+        <h2 className="font-display text-lg font-semibold text-ink mt-10 mb-3" id="after-converting">
           What to do with your JPG files after converting
         </h2>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Once you have converted your HEIC photos to JPG, a few additional optimisation
           steps can make a significant difference depending on your use case.
         </p>
 
-        <p className="text-sm font-semibold text-gray-800 mt-5 mb-1">
+        <p className="text-sm font-semibold text-ink mt-5 mb-1">
           Compress before uploading to a website or social media
         </p>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           A direct HEIC-to-JPG conversion preserves full resolution. A photo from an
           iPhone 15 Pro is 48 megapixels- the JPG output will be several megabytes even
           at quality 85. Before uploading to a blog, e-commerce site, or portfolio, run
           the files through{" "}
           <Link
             href="/tools/compress"
-            className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-600 transition-colors"
+            className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
           >
             SammaPix Compress
           </Link>
@@ -641,34 +641,34 @@ export default function IphoneHeicToJpgGuidePage() {
           load faster, rank better, and cost less to host.
         </p>
 
-        <p className="text-sm font-semibold text-gray-800 mt-5 mb-1">
+        <p className="text-sm font-semibold text-ink mt-5 mb-1">
           Convert to WebP for web delivery
         </p>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           If you are publishing photos to a website, consider converting from JPG to WebP
           instead of- or after - HEIC conversion. WebP delivers 25–35% smaller files than
           JPEG at equivalent quality, and browser support is now above 97% globally. You can
           use{" "}
           <Link
             href="/tools/webp"
-            className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-600 transition-colors"
+            className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
           >
             SammaPix WebP Converter
           </Link>
           {" "}to convert your JPGs to WebP in a second step, or read the{" "}
           <Link
             href="/blog/complete-guide-webp-format"
-            className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-600 transition-colors"
+            className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
           >
             Complete Guide to WebP
           </Link>
           {" "}to understand when it is the right choice.
         </p>
 
-        <p className="text-sm font-semibold text-gray-800 mt-5 mb-1">
+        <p className="text-sm font-semibold text-ink mt-5 mb-1">
           Remove location and privacy metadata
         </p>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           iPhone photos embed GPS coordinates, device model, and capture timestamp in their
           EXIF metadata. When you convert HEIC to JPG, this metadata typically transfers to
           the output file. Before sharing photos publicly- on a website, social media, or
@@ -678,8 +678,8 @@ export default function IphoneHeicToJpgGuidePage() {
         </p>
 
         {/* FAQ Section */}
-        <div className="mt-10 pt-8 border-t border-gray-100">
-          <h2 className="font-display text-lg font-semibold text-gray-900 mb-6" id="faq">
+        <div className="mt-10 pt-8 border-t border-hair">
+          <h2 className="font-display text-lg font-semibold text-ink mb-6" id="faq">
             Frequently asked questions
           </h2>
           <div className="space-y-6">
@@ -710,8 +710,8 @@ export default function IphoneHeicToJpgGuidePage() {
               },
             ].map(({ q, a }) => (
               <div key={q}>
-                <h3 className="font-display text-sm font-semibold text-gray-800 mb-1.5">{q}</h3>
-                <p className="text-sm text-gray-500 leading-relaxed">{a}</p>
+                <h3 className="font-display text-sm font-semibold text-ink mb-1.5">{q}</h3>
+                <p className="text-sm text-grey leading-relaxed">{a}</p>
               </div>
             ))}
           </div>

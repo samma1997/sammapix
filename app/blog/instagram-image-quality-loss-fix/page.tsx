@@ -179,23 +179,23 @@ export default function InstagramImageQualityLossFixPage() {
         }
         ctaBlock={
           <div className="bg-paper border border-hair rounded-md p-6">
-            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
+            <h3 className="font-display text-base font-semibold text-ink mb-2">
               Prepare your photos for Instagram &mdash; free, 30 seconds
             </h3>
-            <p className="text-sm text-gray-600 mb-4">
+            <p className="text-sm text-grey mb-4">
               Resize to 1080px, compress to the sweet spot, convert to JPEG. Everything runs in your browser &mdash; no upload, no signup.
             </p>
             <div className="flex flex-wrap gap-3">
               <Link
                 href="/resize/instagram"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
               >
                 Resize for Instagram
                 <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
               </Link>
               <Link
                 href="/tools/compress"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-white text-gray-700 text-sm font-medium rounded-md border border-gray-200 hover:bg-gray-50 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-white text-grey text-sm font-medium rounded-md border border-hair hover:bg-paper transition-colors"
               >
                 Compress Images
               </Link>
@@ -243,7 +243,7 @@ export default function InstagramImageQualityLossFixPage() {
             { label: "Dark or low-light photos", detail: "Noise in dark areas gets amplified by re-compression, creating ugly blotchy patches." },
           ].map(({ label, detail }) => (
             <li key={label} className="flex items-start gap-2 text-sm text-grey leading-relaxed">
-              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-300 shrink-0" />
+              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-hair shrink-0" />
               <span><strong className="text-ink">{label}</strong> &mdash; {detail}</span>
             </li>
           ))}
@@ -316,18 +316,18 @@ export default function InstagramImageQualityLossFixPage() {
         <ol className="space-y-3 mb-6 pl-4 list-decimal list-inside">
           <li className="text-sm text-grey leading-relaxed">
             <strong className="text-ink">Resize to Instagram dimensions</strong> &mdash; open the{" "}
-            <Link href="/resize/instagram" className="underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
+            <Link href="/resize/instagram" className="underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">
               Instagram resizer
             </Link>
             , drop your photo, select the format you need (square, portrait, or landscape). It crops and resizes to the exact pixel dimensions. For portrait posts specifically, you can also{" "}
-            <Link href="/crop/4-5" className="underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
+            <Link href="/crop/4-5" className="underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">
               crop to 4:5 ratio
             </Link>{" "}
             first so your composition is right before resizing.
           </li>
           <li className="text-sm text-grey leading-relaxed">
             <strong className="text-ink">Compress to 90&ndash;95% JPEG</strong> &mdash; open the{" "}
-            <Link href="/tools/compress" className="underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
+            <Link href="/tools/compress" className="underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">
               compress tool
             </Link>
             , set quality to 90%. This brings the file size to 300&ndash;600KB without visible quality loss. Instagram will re-compress less aggressively when the file is already optimized.
@@ -342,7 +342,7 @@ export default function InstagramImageQualityLossFixPage() {
 
         <p className="text-sm text-grey leading-relaxed mb-6">
           Everything in steps 1 and 2 runs in your browser &mdash; your photos are never uploaded to any server. The processing happens on your device using{" "}
-          <Link href="/blog/browser-based-image-tools-privacy-guide" className="underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
+          <Link href="/blog/browser-based-image-tools-privacy-guide" className="underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">
             client-side Canvas API
           </Link>
           , so there&rsquo;s no privacy concern.
@@ -393,7 +393,7 @@ export default function InstagramImageQualityLossFixPage() {
             { label: "Don\u2019t add text overlays before compressing", detail: "Text with hard edges is where JPEG compression is most visible. If you must add text, do it as the very last step after resizing." },
           ].map(({ label, detail }) => (
             <li key={label} className="flex items-start gap-2 text-sm text-grey leading-relaxed">
-              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-300 shrink-0" />
+              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-hair shrink-0" />
               <span><strong className="text-ink">{label}</strong> &mdash; {detail}</span>
             </li>
           ))}
@@ -422,7 +422,7 @@ export default function InstagramImageQualityLossFixPage() {
         </div>
 
         {/* FAQ */}
-        <div className="mt-10 pt-8 border-t border-gray-100">
+        <div className="mt-10 pt-8 border-t border-hair">
           <h2 id="faq" className="text-lg font-semibold text-ink mb-6">
             FAQ
           </h2>

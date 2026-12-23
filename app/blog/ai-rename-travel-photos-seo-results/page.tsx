@@ -177,10 +177,10 @@ export default function AiRenameTravelPhotosSeoResultsPage() {
         }
         ctaBlock={
           <div className="bg-paper border border-hair rounded-md p-6">
-            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
+            <h3 className="font-display text-base font-semibold text-ink mb-2">
               Rename your photos with AI- free, instant
             </h3>
-            <p className="text-sm text-gray-600 mb-4">
+            <p className="text-sm text-grey mb-4">
               Drop your images into SammaPix AI Rename and get descriptive,
               SEO-friendly filenames in seconds. The AI analyzes what each photo
               shows and generates keyword-rich names automatically. No manual
@@ -188,7 +188,7 @@ export default function AiRenameTravelPhotosSeoResultsPage() {
             </p>
             <Link
               href="/tools/ai-rename"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
             >
               Try SammaPix AI Rename, Free
               <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -198,24 +198,24 @@ export default function AiRenameTravelPhotosSeoResultsPage() {
       >
         {/* Article body content */}
 
-        <h2 id="the-problem" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="the-problem" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           The problem: 71 photos named IMG_something
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           I spent 16 days traveling across Sri Lanka in March 2025. Colombo,
           Kandy, Nuwara Eliya, the hill country train to Ella, the southern
           coast, and back to Negombo. I came home with 71 photos shot on an
           iPhone 13 Pro- temples, wildlife, tea plantations, street scenes,
           portraits, landscapes across 11 different locations.
         </p>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Every single photo was named by the camera: IMG_3570.JPG,
           IMG_3571.JPG, IMG_3572.JPG... all the way through IMG_5018.JPG.
           Seventy-one files where the filename tells you absolutely nothing
           about what the image actually shows.
         </p>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           If you are a photographer, blogger, or website owner, this is a
           problem you have probably ignored. I certainly had for years. But
           image filenames are one of the most overlooked and easiest SEO wins
@@ -235,17 +235,17 @@ export default function AiRenameTravelPhotosSeoResultsPage() {
           </figcaption>
         </figure>
 
-        <h2 id="why-filenames-matter" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="why-filenames-matter" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Why image filenames matter for SEO
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Google has been explicit about this. Their{" "}
           <a
             href="https://developers.google.com/search/docs/appearance/google-images"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
+            className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
           >
             image SEO best practices
           </a>{" "}
@@ -253,40 +253,40 @@ export default function AiRenameTravelPhotosSeoResultsPage() {
           the subject matter of the image. For example,
           my-new-black-kitten.jpg is better than IMG00023.JPG.&rdquo;
         </p>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Here is why image filenames carry weight in search:
         </p>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
-            <strong className="text-gray-800">Google Image Search ranking signal:</strong> The filename is one of the first signals Google uses to understand what an image depicts. A descriptive filename helps Google match your image to relevant search queries.
+          <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
+            <strong className="text-ink">Google Image Search ranking signal:</strong> The filename is one of the first signals Google uses to understand what an image depicts. A descriptive filename helps Google match your image to relevant search queries.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
-            <strong className="text-gray-800">URL structure:</strong> Image filenames become part of the image URL. Search engines parse URLs for keyword relevance, just as they do for page URLs.
+          <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
+            <strong className="text-ink">URL structure:</strong> Image filenames become part of the image URL. Search engines parse URLs for keyword relevance, just as they do for page URLs.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
-            <strong className="text-gray-800">Alt text correlation:</strong> When a filename is descriptive, the alt text tends to be more descriptive too. This creates a compounding SEO effect where multiple signals reinforce each other.
+          <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
+            <strong className="text-ink">Alt text correlation:</strong> When a filename is descriptive, the alt text tends to be more descriptive too. This creates a compounding SEO effect where multiple signals reinforce each other.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
-            <strong className="text-gray-800">Accessibility fallback:</strong> Screen readers sometimes reference filenames. A descriptive filename provides a baseline of context even if alt text is missing.
+          <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
+            <strong className="text-ink">Accessibility fallback:</strong> Screen readers sometimes reference filenames. A descriptive filename provides a baseline of context even if alt text is missing.
           </li>
         </ul>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The bottom line: every image named IMG_3570.JPG is a missed
           opportunity. And when you have 71 of them, that is 71 missed
           opportunities on a single page or portfolio.
         </p>
 
-        <h2 id="the-experiment" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="the-experiment" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           The experiment: AI rename on 71 real photos
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           I loaded all 71 Sri Lanka photos into{" "}
           <Link
             href="/tools/ai-rename"
-            className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
+            className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
           >
             SammaPix AI Rename
           </Link>
@@ -295,59 +295,59 @@ export default function AiRenameTravelPhotosSeoResultsPage() {
           generates a descriptive filename. The original full-resolution file
           never leaves your browser- only the thumbnail goes to the AI.
         </p>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The photos covered an extremely diverse range of subjects: Buddhist
           temples and statues, urban street markets, elephant encounters, cave
           temple interiors, mountain landscapes, tea factory interiors, train
           journeys, fishing harbors, coastal scenes, and intimate portraits.
           A real stress test for any AI vision system.
         </p>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Processing all 71 images took about 90 seconds. Here is what came out.
         </p>
 
-        <h2 id="real-results" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="real-results" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           The real results: 71 before/after filenames
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Here is a selection of the actual before and after filenames, grouped
           by location and subject type. Every filename shown below is real, not
           a hypothetical example.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Temples and religious sites
         </h3>
 
         <div className="overflow-x-auto mb-6">
-          <table className="w-full text-sm border border-gray-200 rounded-md overflow-hidden">
+          <table className="w-full text-sm border border-hair rounded-md overflow-hidden">
             <thead>
-              <tr className="bg-gray-50">
-                <th className="text-left px-4 py-2.5 text-xs font-semibold text-gray-700 border-b border-gray-200">Original</th>
-                <th className="text-left px-4 py-2.5 text-xs font-semibold text-gray-700 border-b border-gray-200">AI-generated name</th>
+              <tr className="bg-paper">
+                <th className="text-left px-4 py-2.5 text-xs font-semibold text-grey border-b border-hair">Original</th>
+                <th className="text-left px-4 py-2.5 text-xs font-semibold text-grey border-b border-hair">AI-generated name</th>
               </tr>
             </thead>
             <tbody>
-              <tr className="border-b border-gray-100">
-                <td className="px-4 py-2.5 text-gray-600 font-mono text-xs">IMG_3570.JPG</td>
-                <td className="px-4 py-2.5 text-gray-800 font-mono text-xs">gangaramaya-temple-buddha-statues-stupa-colombo-sri-lanka</td>
+              <tr className="border-b border-hair">
+                <td className="px-4 py-2.5 text-grey font-mono text-xs">IMG_3570.JPG</td>
+                <td className="px-4 py-2.5 text-ink font-mono text-xs">gangaramaya-temple-buddha-statues-stupa-colombo-sri-lanka</td>
               </tr>
-              <tr className="border-b border-gray-100">
-                <td className="px-4 py-2.5 text-gray-600 font-mono text-xs">IMG_3575.JPG</td>
-                <td className="px-4 py-2.5 text-gray-800 font-mono text-xs">gangaramaya-temple-buddha-statues-interior-colombo-sri-lanka</td>
+              <tr className="border-b border-hair">
+                <td className="px-4 py-2.5 text-grey font-mono text-xs">IMG_3575.JPG</td>
+                <td className="px-4 py-2.5 text-ink font-mono text-xs">gangaramaya-temple-buddha-statues-interior-colombo-sri-lanka</td>
               </tr>
-              <tr className="border-b border-gray-100">
-                <td className="px-4 py-2.5 text-gray-600 font-mono text-xs">IMG_3580.JPG</td>
-                <td className="px-4 py-2.5 text-gray-800 font-mono text-xs">golden-buddha-statue-serene-face-colombo-sri-lanka</td>
+              <tr className="border-b border-hair">
+                <td className="px-4 py-2.5 text-grey font-mono text-xs">IMG_3580.JPG</td>
+                <td className="px-4 py-2.5 text-ink font-mono text-xs">golden-buddha-statue-serene-face-colombo-sri-lanka</td>
               </tr>
-              <tr className="border-b border-gray-100">
-                <td className="px-4 py-2.5 text-gray-600 font-mono text-xs">IMG_3700.JPG</td>
-                <td className="px-4 py-2.5 text-gray-800 font-mono text-xs">dambulla-cave-temple-reclining-buddha-sri-lanka-murals</td>
+              <tr className="border-b border-hair">
+                <td className="px-4 py-2.5 text-grey font-mono text-xs">IMG_3700.JPG</td>
+                <td className="px-4 py-2.5 text-ink font-mono text-xs">dambulla-cave-temple-reclining-buddha-sri-lanka-murals</td>
               </tr>
               <tr>
-                <td className="px-4 py-2.5 text-gray-600 font-mono text-xs">IMG_4055.JPG</td>
-                <td className="px-4 py-2.5 text-gray-800 font-mono text-xs">kandy-sri-lanka-temple-sacred-tooth-relic-daylight</td>
+                <td className="px-4 py-2.5 text-grey font-mono text-xs">IMG_4055.JPG</td>
+                <td className="px-4 py-2.5 text-ink font-mono text-xs">kandy-sri-lanka-temple-sacred-tooth-relic-daylight</td>
               </tr>
             </tbody>
           </table>
@@ -365,34 +365,34 @@ export default function AiRenameTravelPhotosSeoResultsPage() {
           </figcaption>
         </figure>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Landscapes and nature
         </h3>
 
         <div className="overflow-x-auto mb-6">
-          <table className="w-full text-sm border border-gray-200 rounded-md overflow-hidden">
+          <table className="w-full text-sm border border-hair rounded-md overflow-hidden">
             <thead>
-              <tr className="bg-gray-50">
-                <th className="text-left px-4 py-2.5 text-xs font-semibold text-gray-700 border-b border-gray-200">Original</th>
-                <th className="text-left px-4 py-2.5 text-xs font-semibold text-gray-700 border-b border-gray-200">AI-generated name</th>
+              <tr className="bg-paper">
+                <th className="text-left px-4 py-2.5 text-xs font-semibold text-grey border-b border-hair">Original</th>
+                <th className="text-left px-4 py-2.5 text-xs font-semibold text-grey border-b border-hair">AI-generated name</th>
               </tr>
             </thead>
             <tbody>
-              <tr className="border-b border-gray-100">
-                <td className="px-4 py-2.5 text-gray-600 font-mono text-xs">IMG_3812.JPG</td>
-                <td className="px-4 py-2.5 text-gray-800 font-mono text-xs">sigiriya-rock-fortress-panoramic-golden-hour-sri-lanka</td>
+              <tr className="border-b border-hair">
+                <td className="px-4 py-2.5 text-grey font-mono text-xs">IMG_3812.JPG</td>
+                <td className="px-4 py-2.5 text-ink font-mono text-xs">sigiriya-rock-fortress-panoramic-golden-hour-sri-lanka</td>
               </tr>
-              <tr className="border-b border-gray-100">
-                <td className="px-4 py-2.5 text-gray-600 font-mono text-xs">IMG_3815.JPG</td>
-                <td className="px-4 py-2.5 text-gray-800 font-mono text-xs">pidurangala-rock-panoramic-jungle-view-sri-lanka</td>
+              <tr className="border-b border-hair">
+                <td className="px-4 py-2.5 text-grey font-mono text-xs">IMG_3815.JPG</td>
+                <td className="px-4 py-2.5 text-ink font-mono text-xs">pidurangala-rock-panoramic-jungle-view-sri-lanka</td>
               </tr>
-              <tr className="border-b border-gray-100">
-                <td className="px-4 py-2.5 text-gray-600 font-mono text-xs">IMG_4105.JPG</td>
-                <td className="px-4 py-2.5 text-gray-800 font-mono text-xs">nuwara-eliya-tea-plantation-drone-sunset-sri-lanka</td>
+              <tr className="border-b border-hair">
+                <td className="px-4 py-2.5 text-grey font-mono text-xs">IMG_4105.JPG</td>
+                <td className="px-4 py-2.5 text-ink font-mono text-xs">nuwara-eliya-tea-plantation-drone-sunset-sri-lanka</td>
               </tr>
               <tr>
-                <td className="px-4 py-2.5 text-gray-600 font-mono text-xs">IMG_4390.JPG</td>
-                <td className="px-4 py-2.5 text-gray-800 font-mono text-xs">coconut-tree-hill-mirissa-sri-lanka-tropical-bay-view</td>
+                <td className="px-4 py-2.5 text-grey font-mono text-xs">IMG_4390.JPG</td>
+                <td className="px-4 py-2.5 text-ink font-mono text-xs">coconut-tree-hill-mirissa-sri-lanka-tropical-bay-view</td>
               </tr>
             </tbody>
           </table>
@@ -410,67 +410,67 @@ export default function AiRenameTravelPhotosSeoResultsPage() {
           </figcaption>
         </figure>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           People, culture, and street life
         </h3>
 
         <div className="overflow-x-auto mb-6">
-          <table className="w-full text-sm border border-gray-200 rounded-md overflow-hidden">
+          <table className="w-full text-sm border border-hair rounded-md overflow-hidden">
             <thead>
-              <tr className="bg-gray-50">
-                <th className="text-left px-4 py-2.5 text-xs font-semibold text-gray-700 border-b border-gray-200">Original</th>
-                <th className="text-left px-4 py-2.5 text-xs font-semibold text-gray-700 border-b border-gray-200">AI-generated name</th>
+              <tr className="bg-paper">
+                <th className="text-left px-4 py-2.5 text-xs font-semibold text-grey border-b border-hair">Original</th>
+                <th className="text-left px-4 py-2.5 text-xs font-semibold text-grey border-b border-hair">AI-generated name</th>
               </tr>
             </thead>
             <tbody>
-              <tr className="border-b border-gray-100">
-                <td className="px-4 py-2.5 text-gray-600 font-mono text-xs">IMG_4060.JPG</td>
-                <td className="px-4 py-2.5 text-gray-800 font-mono text-xs">kandy-sri-lanka-traditional-drummer-temple-ceremony</td>
+              <tr className="border-b border-hair">
+                <td className="px-4 py-2.5 text-grey font-mono text-xs">IMG_4060.JPG</td>
+                <td className="px-4 py-2.5 text-ink font-mono text-xs">kandy-sri-lanka-traditional-drummer-temple-ceremony</td>
               </tr>
-              <tr className="border-b border-gray-100">
-                <td className="px-4 py-2.5 text-gray-600 font-mono text-xs">IMG_4065.JPG</td>
-                <td className="px-4 py-2.5 text-gray-800 font-mono text-xs">kandy-sri-lanka-elderly-man-portrait-local-cafe-life</td>
+              <tr className="border-b border-hair">
+                <td className="px-4 py-2.5 text-grey font-mono text-xs">IMG_4065.JPG</td>
+                <td className="px-4 py-2.5 text-ink font-mono text-xs">kandy-sri-lanka-elderly-man-portrait-local-cafe-life</td>
               </tr>
-              <tr className="border-b border-gray-100">
-                <td className="px-4 py-2.5 text-gray-600 font-mono text-xs">IMG_5001.JPG</td>
-                <td className="px-4 py-2.5 text-gray-800 font-mono text-xs">negombo-sri-lanka-fisherman-holding-dried-fish-portrait</td>
+              <tr className="border-b border-hair">
+                <td className="px-4 py-2.5 text-grey font-mono text-xs">IMG_5001.JPG</td>
+                <td className="px-4 py-2.5 text-ink font-mono text-xs">negombo-sri-lanka-fisherman-holding-dried-fish-portrait</td>
               </tr>
               <tr>
-                <td className="px-4 py-2.5 text-gray-600 font-mono text-xs">IMG_4500.JPG</td>
-                <td className="px-4 py-2.5 text-gray-800 font-mono text-xs">matara-sri-lanka-coastline-palm-trees-indian-ocean-view</td>
+                <td className="px-4 py-2.5 text-grey font-mono text-xs">IMG_4500.JPG</td>
+                <td className="px-4 py-2.5 text-ink font-mono text-xs">matara-sri-lanka-coastline-palm-trees-indian-ocean-view</td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Wildlife and trains
         </h3>
 
         <div className="overflow-x-auto mb-6">
-          <table className="w-full text-sm border border-gray-200 rounded-md overflow-hidden">
+          <table className="w-full text-sm border border-hair rounded-md overflow-hidden">
             <thead>
-              <tr className="bg-gray-50">
-                <th className="text-left px-4 py-2.5 text-xs font-semibold text-gray-700 border-b border-gray-200">Original</th>
-                <th className="text-left px-4 py-2.5 text-xs font-semibold text-gray-700 border-b border-gray-200">AI-generated name</th>
+              <tr className="bg-paper">
+                <th className="text-left px-4 py-2.5 text-xs font-semibold text-grey border-b border-hair">Original</th>
+                <th className="text-left px-4 py-2.5 text-xs font-semibold text-grey border-b border-hair">AI-generated name</th>
               </tr>
             </thead>
             <tbody>
-              <tr className="border-b border-gray-100">
-                <td className="px-4 py-2.5 text-gray-600 font-mono text-xs">IMG_3640.JPG</td>
-                <td className="px-4 py-2.5 text-gray-800 font-mono text-xs">maharagama-sri-lanka-elephant-mahout-tropical-bond</td>
+              <tr className="border-b border-hair">
+                <td className="px-4 py-2.5 text-grey font-mono text-xs">IMG_3640.JPG</td>
+                <td className="px-4 py-2.5 text-ink font-mono text-xs">maharagama-sri-lanka-elephant-mahout-tropical-bond</td>
               </tr>
-              <tr className="border-b border-gray-100">
-                <td className="px-4 py-2.5 text-gray-600 font-mono text-xs">IMG_3750.JPG</td>
-                <td className="px-4 py-2.5 text-gray-800 font-mono text-xs">sri-lanka-toque-macaque-temple-spirit-wildlife</td>
+              <tr className="border-b border-hair">
+                <td className="px-4 py-2.5 text-grey font-mono text-xs">IMG_3750.JPG</td>
+                <td className="px-4 py-2.5 text-ink font-mono text-xs">sri-lanka-toque-macaque-temple-spirit-wildlife</td>
               </tr>
-              <tr className="border-b border-gray-100">
-                <td className="px-4 py-2.5 text-gray-600 font-mono text-xs">IMG_4200.JPG</td>
-                <td className="px-4 py-2.5 text-gray-800 font-mono text-xs">sri-lanka-ella-train-journey-jungle-hill-country</td>
+              <tr className="border-b border-hair">
+                <td className="px-4 py-2.5 text-grey font-mono text-xs">IMG_4200.JPG</td>
+                <td className="px-4 py-2.5 text-ink font-mono text-xs">sri-lanka-ella-train-journey-jungle-hill-country</td>
               </tr>
               <tr>
-                <td className="px-4 py-2.5 text-gray-600 font-mono text-xs">IMG_4210.JPG</td>
-                <td className="px-4 py-2.5 text-gray-800 font-mono text-xs">badulla-sri-lanka-smiling-train-conductor-rainy-day</td>
+                <td className="px-4 py-2.5 text-grey font-mono text-xs">IMG_4210.JPG</td>
+                <td className="px-4 py-2.5 text-ink font-mono text-xs">badulla-sri-lanka-smiling-train-conductor-rainy-day</td>
               </tr>
             </tbody>
           </table>
@@ -488,18 +488,18 @@ export default function AiRenameTravelPhotosSeoResultsPage() {
           </figcaption>
         </figure>
 
-        <h2 id="patterns" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="patterns" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           What the AI got right (and what I learned)
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           After reviewing all 71 renamed files, several patterns stood out:
         </p>
 
-        <p className="text-sm font-semibold text-gray-800 mt-4 mb-1">
+        <p className="text-sm font-semibold text-ink mt-4 mb-1">
           It identified specific landmarks.
         </p>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The AI recognized Gangaramaya Temple, Sigiriya Rock Fortress, Dambulla
           Cave Temple, the Temple of the Sacred Tooth Relic in Kandy, and
           Coconut Tree Hill in Mirissa. These are not generic &ldquo;temple&rdquo;
@@ -507,10 +507,10 @@ export default function AiRenameTravelPhotosSeoResultsPage() {
           which carry significantly more SEO weight.
         </p>
 
-        <p className="text-sm font-semibold text-gray-800 mt-4 mb-1">
+        <p className="text-sm font-semibold text-ink mt-4 mb-1">
           It included geographic context.
         </p>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Nearly every filename includes &ldquo;sri-lanka&rdquo; and the
           specific city or region (Colombo, Kandy, Nuwara Eliya, Matara,
           Negombo). This is critical for travel photography SEO because people
@@ -519,10 +519,10 @@ export default function AiRenameTravelPhotosSeoResultsPage() {
           &ldquo;Negombo fisherman.&rdquo;
         </p>
 
-        <p className="text-sm font-semibold text-gray-800 mt-4 mb-1">
+        <p className="text-sm font-semibold text-ink mt-4 mb-1">
           It captured mood and time of day.
         </p>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Filenames like &ldquo;sigiriya-rock-fortress-panoramic-golden-hour&rdquo;
           and &ldquo;nuwara-eliya-tea-plantation-drone-sunset&rdquo; include
           lighting and mood descriptors. These match how people actually
@@ -530,12 +530,12 @@ export default function AiRenameTravelPhotosSeoResultsPage() {
           &ldquo;Sri Lanka sunset tea plantation.&rdquo;
         </p>
 
-        <p className="text-sm font-semibold text-gray-800 mt-4 mb-1">
+        <p className="text-sm font-semibold text-ink mt-4 mb-1">
           The naming pattern is consistent.
         </p>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Every filename follows the same structure:
-          <code className="text-xs bg-gray-100 px-1.5 py-0.5 rounded mx-1">
+          <code className="text-xs bg-paper px-1.5 py-0.5 rounded mx-1">
             subject-descriptor-location-country
           </code>
           with hyphens separating words, all lowercase, no special characters.
@@ -556,42 +556,42 @@ export default function AiRenameTravelPhotosSeoResultsPage() {
           </figcaption>
         </figure>
 
-        <h2 id="alt-text-correlation" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="alt-text-correlation" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           The filename-to-alt-text pipeline
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Here is something I did not expect: once your filenames are
           descriptive, writing alt text becomes trivial. The filename
           essentially is the alt text, just with hyphens instead of spaces.
         </p>
 
         <div className="overflow-x-auto mb-6">
-          <table className="w-full text-sm border border-gray-200 rounded-md overflow-hidden">
+          <table className="w-full text-sm border border-hair rounded-md overflow-hidden">
             <thead>
-              <tr className="bg-gray-50">
-                <th className="text-left px-4 py-2.5 text-xs font-semibold text-gray-700 border-b border-gray-200">Filename</th>
-                <th className="text-left px-4 py-2.5 text-xs font-semibold text-gray-700 border-b border-gray-200">Natural alt text</th>
+              <tr className="bg-paper">
+                <th className="text-left px-4 py-2.5 text-xs font-semibold text-grey border-b border-hair">Filename</th>
+                <th className="text-left px-4 py-2.5 text-xs font-semibold text-grey border-b border-hair">Natural alt text</th>
               </tr>
             </thead>
             <tbody>
-              <tr className="border-b border-gray-100">
-                <td className="px-4 py-2.5 text-gray-600 font-mono text-xs">negombo-sri-lanka-fisherman-holding-dried-fish-portrait</td>
-                <td className="px-4 py-2.5 text-gray-800 text-xs">Negombo Sri Lanka fisherman holding dried fish portrait</td>
+              <tr className="border-b border-hair">
+                <td className="px-4 py-2.5 text-grey font-mono text-xs">negombo-sri-lanka-fisherman-holding-dried-fish-portrait</td>
+                <td className="px-4 py-2.5 text-ink text-xs">Negombo Sri Lanka fisherman holding dried fish portrait</td>
               </tr>
-              <tr className="border-b border-gray-100">
-                <td className="px-4 py-2.5 text-gray-600 font-mono text-xs">sigiriya-rock-fortress-monkeys-sunset-sri-lanka-jungle</td>
-                <td className="px-4 py-2.5 text-gray-800 text-xs">Sigiriya Rock Fortress with monkeys at sunset, Sri Lanka jungle</td>
+              <tr className="border-b border-hair">
+                <td className="px-4 py-2.5 text-grey font-mono text-xs">sigiriya-rock-fortress-monkeys-sunset-sri-lanka-jungle</td>
+                <td className="px-4 py-2.5 text-ink text-xs">Sigiriya Rock Fortress with monkeys at sunset, Sri Lanka jungle</td>
               </tr>
               <tr>
-                <td className="px-4 py-2.5 text-gray-600 font-mono text-xs">gampaha-sri-lanka-buddhist-temple-oil-lamps-devotion</td>
-                <td className="px-4 py-2.5 text-gray-800 text-xs">Gampaha Sri Lanka Buddhist temple oil lamps devotion</td>
+                <td className="px-4 py-2.5 text-grey font-mono text-xs">gampaha-sri-lanka-buddhist-temple-oil-lamps-devotion</td>
+                <td className="px-4 py-2.5 text-ink text-xs">Gampaha Sri Lanka Buddhist temple oil lamps devotion</td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           This creates a compounding SEO effect. The filename, the alt text,
           and the surrounding content all reinforce the same keywords. Google
           sees three consistent signals about what the image shows, rather than
@@ -611,44 +611,44 @@ export default function AiRenameTravelPhotosSeoResultsPage() {
           </figcaption>
         </figure>
 
-        <h2 id="how-to-do-it" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="how-to-do-it" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           How to rename your own photos with AI
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           If you want to replicate this workflow with your own photos, the
           process is straightforward:
         </p>
 
         <ol className="mb-4">
-          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-decimal">
-            <strong className="text-gray-800">Open{" "}
-              <Link href="/tools/ai-rename" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">SammaPix AI Rename</Link>
+          <li className="text-sm text-grey ml-5 mb-1.5 list-decimal">
+            <strong className="text-ink">Open{" "}
+              <Link href="/tools/ai-rename" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">SammaPix AI Rename</Link>
             </strong> and sign in (the tool requires a free account to prevent API abuse)
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-decimal">
-            <strong className="text-gray-800">Drag your photos</strong> onto the drop zone- you can do up to 20 at a time on the free plan
+          <li className="text-sm text-grey ml-5 mb-1.5 list-decimal">
+            <strong className="text-ink">Drag your photos</strong> onto the drop zone- you can do up to 20 at a time on the free plan
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-decimal">
-            <strong className="text-gray-800">Review the suggested names</strong> - the AI generates a preview so you can adjust before committing
+          <li className="text-sm text-grey ml-5 mb-1.5 list-decimal">
+            <strong className="text-ink">Review the suggested names</strong> - the AI generates a preview so you can adjust before committing
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-decimal">
-            <strong className="text-gray-800">Download</strong> the renamed files individually or as a ZIP archive
+          <li className="text-sm text-grey ml-5 mb-1.5 list-decimal">
+            <strong className="text-ink">Download</strong> the renamed files individually or as a ZIP archive
           </li>
         </ol>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           For best results, pair AI Rename with{" "}
           <Link
             href="/tools/compress"
-            className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
+            className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
           >
             SammaPix Compress
           </Link>{" "}
           and{" "}
           <Link
             href="/tools/webp"
-            className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
+            className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
           >
             WebP Convert
           </Link>
@@ -657,16 +657,16 @@ export default function AiRenameTravelPhotosSeoResultsPage() {
           manual effort.
         </p>
 
-        <hr className="my-8 border-gray-100" />
+        <hr className="my-8 border-hair" />
 
-        <h2 id="faq" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="faq" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           FAQ
         </h2>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Do image filenames actually affect SEO rankings?
         </h3>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Yes. Google has confirmed that image filenames are used as a ranking
           signal for Google Image Search. A file named
           &ldquo;gangaramaya-temple-buddha-statues-colombo-sri-lanka.webp&rdquo;
@@ -676,10 +676,10 @@ export default function AiRenameTravelPhotosSeoResultsPage() {
           which further strengthens image SEO signals.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           What makes a good SEO image filename?
         </h3>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           A good SEO image filename is descriptive, uses hyphens to separate
           words, includes relevant keywords naturally, and identifies the
           subject and location. For example:
@@ -689,10 +689,10 @@ export default function AiRenameTravelPhotosSeoResultsPage() {
           natural description of what the image shows.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Can AI accurately rename photos based on their content?
         </h3>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Modern AI vision models can identify subjects, locations, objects,
           activities, and even cultural contexts in photographs with high
           accuracy. In a test of 71 diverse travel photos from Sri Lanka, AI
@@ -701,10 +701,10 @@ export default function AiRenameTravelPhotosSeoResultsPage() {
           described the image content and included relevant SEO keywords.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           How many photos can I rename with AI at once?
         </h3>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           With SammaPix AI Rename, free users can rename up to 10 images per
           day, and Pro users get 200 per day. The tool processes images in
           batch, so you drag your files onto the drop zone and get all the

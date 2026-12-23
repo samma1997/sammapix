@@ -143,28 +143,28 @@ export default function BestFreeRemoveBgAlternatives2026() {
         }
         ctaBlock={
           <div className="bg-paper border border-hair rounded-md p-6">
-            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
+            <h3 className="font-display text-base font-semibold text-ink mb-2">
               Remove backgrounds for free &mdash; no upload, no signup
             </h3>
-            <p className="text-sm text-gray-600 mb-4">
+            <p className="text-sm text-grey mb-4">
               AI background removal that runs entirely in your browser. Your images never leave your device. Works on product photos, portraits, and complex edges.
             </p>
             <div className="flex flex-wrap gap-3">
-              <Link href="/tools/remove-bg" className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors">
+              <Link href="/tools/remove-bg" className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors">
                 Open Background Remover <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
               </Link>
-              <Link href="/tools/compress" className="inline-flex items-center gap-2 px-4 py-2 bg-white text-gray-700 text-sm font-medium rounded-md border border-gray-200 hover:bg-gray-50 transition-colors">
+              <Link href="/tools/compress" className="inline-flex items-center gap-2 px-4 py-2 bg-white text-grey text-sm font-medium rounded-md border border-hair hover:bg-paper transition-colors">
                 Compress Result
               </Link>
             </div>
           </div>
         }
       >
-        <div className="mb-8 p-4 bg-gray-50 border-l-4 border-ink rounded-r-md">
+        <div className="mb-8 p-4 bg-paper border-l-4 border-ink rounded-r-md">
           <p className="text-xs font-semibold text-ink mb-1.5 uppercase tracking-wide">
             TL;DR — best free remove.bg alternative
           </p>
-          <p className="text-sm text-gray-700 leading-relaxed">
+          <p className="text-sm text-grey leading-relaxed">
             <strong>SammaPix Clean Background</strong> (browser-based, zero upload) and{" "}
             <strong>PhotoRoom</strong> (mobile) are the two free alternatives that match remove.bg
             quality on product shots and portraits. We tested all 7 on real photos including
@@ -219,14 +219,14 @@ export default function BestFreeRemoveBgAlternatives2026() {
             { label: "Privacy", detail: "100% client-side \u2014 images never leave your device" },
           ].map(({ label, detail }) => (
             <li key={label} className="flex items-start gap-2 text-sm text-grey leading-relaxed">
-              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-300 shrink-0" />
+              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-hair shrink-0" />
               <span><strong className="text-ink">{label}</strong> &mdash; {detail}</span>
             </li>
           ))}
         </ul>
 
         <p className="text-sm text-grey leading-relaxed mb-4">
-          Full disclosure: this is our tool. SammaPix runs the <a href="https://huggingface.co/briaai/RMBG-1.4" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">RMBG-1.4 model</a> directly in your browser via WebAssembly. The model downloads once (~40MB), then everything processes locally. Your images are never uploaded anywhere.
+          Full disclosure: this is our tool. SammaPix runs the <a href="https://huggingface.co/briaai/RMBG-1.4" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">RMBG-1.4 model</a> directly in your browser via WebAssembly. The model downloads once (~40MB), then everything processes locally. Your images are never uploaded anywhere.
         </p>
 
         <p className="text-sm text-grey leading-relaxed mb-4">
@@ -234,7 +234,7 @@ export default function BestFreeRemoveBgAlternatives2026() {
         </p>
 
         <p className="text-sm text-grey leading-relaxed mb-6">
-          After removing the background, you can immediately <Link href="/tools/compress" className="underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">compress</Link> the result, <Link href="/tools/webp" className="underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">convert to WebP</Link>, or add a <Link href="/tools/stampit" className="underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">watermark</Link> &mdash; all without leaving the app or uploading to a server.
+          After removing the background, you can immediately <Link href="/tools/compress" className="underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">compress</Link> the result, <Link href="/tools/webp" className="underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">convert to WebP</Link>, or add a <Link href="/tools/stampit" className="underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">watermark</Link> &mdash; all without leaving the app or uploading to a server.
         </p>
 
         {/* ── 2. PHOTOROOM ──────────────────────────────────────────── */}
@@ -251,14 +251,14 @@ export default function BestFreeRemoveBgAlternatives2026() {
             { label: "Privacy", detail: "Images uploaded to server" },
           ].map(({ label, detail }) => (
             <li key={label} className="flex items-start gap-2 text-sm text-grey leading-relaxed">
-              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-300 shrink-0" />
+              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-hair shrink-0" />
               <span><strong className="text-ink">{label}</strong> &mdash; {detail}</span>
             </li>
           ))}
         </ul>
 
         <p className="text-sm text-grey leading-relaxed mb-4">
-          <a href="https://www.photoroom.com/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">PhotoRoom</a> is specifically built for e-commerce. The background removal is excellent, and the app adds mockup backgrounds, shadows, and product staging. The free tier adds a small watermark. The mobile app is particularly strong &mdash; many Etsy and Depop sellers use it from their phones.
+          <a href="https://www.photoroom.com/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">PhotoRoom</a> is specifically built for e-commerce. The background removal is excellent, and the app adds mockup backgrounds, shadows, and product staging. The free tier adds a small watermark. The mobile app is particularly strong &mdash; many Etsy and Depop sellers use it from their phones.
         </p>
 
         <p className="text-sm text-grey leading-relaxed mb-6">
@@ -279,14 +279,14 @@ export default function BestFreeRemoveBgAlternatives2026() {
             { label: "Privacy", detail: "Images uploaded to server" },
           ].map(({ label, detail }) => (
             <li key={label} className="flex items-start gap-2 text-sm text-grey leading-relaxed">
-              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-300 shrink-0" />
+              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-hair shrink-0" />
               <span><strong className="text-ink">{label}</strong> &mdash; {detail}</span>
             </li>
           ))}
         </ul>
 
         <p className="text-sm text-grey leading-relaxed mb-4">
-          <a href="https://pixian.ai/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">Pixian.ai</a> got significant attention on Hacker News (383 upvotes) for being a no-subscription alternative. You pay only when you need full-resolution output &mdash; at $0.05 per image, it&rsquo;s 7x cheaper than remove.bg. The quality is strong, particularly on product photos.
+          <a href="https://pixian.ai/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">Pixian.ai</a> got significant attention on Hacker News (383 upvotes) for being a no-subscription alternative. You pay only when you need full-resolution output &mdash; at $0.05 per image, it&rsquo;s 7x cheaper than remove.bg. The quality is strong, particularly on product photos.
         </p>
 
         <p className="text-sm text-grey leading-relaxed mb-6">
@@ -307,14 +307,14 @@ export default function BestFreeRemoveBgAlternatives2026() {
             { label: "Privacy", detail: "Images uploaded to server" },
           ].map(({ label, detail }) => (
             <li key={label} className="flex items-start gap-2 text-sm text-grey leading-relaxed">
-              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-300 shrink-0" />
+              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-hair shrink-0" />
               <span><strong className="text-ink">{label}</strong> &mdash; {detail}</span>
             </li>
           ))}
         </ul>
 
         <p className="text-sm text-grey leading-relaxed mb-4">
-          <a href="https://clipdrop.co/remove-background" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">Clipdrop</a>, backed by Stability AI (the team behind Stable Diffusion), offers some of the best AI-powered image editing tools available. The background removal quality rivals remove.bg on complex edges. The free tier has daily limits but outputs full resolution.
+          <a href="https://clipdrop.co/remove-background" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">Clipdrop</a>, backed by Stability AI (the team behind Stable Diffusion), offers some of the best AI-powered image editing tools available. The background removal quality rivals remove.bg on complex edges. The free tier has daily limits but outputs full resolution.
         </p>
 
         <p className="text-sm text-grey leading-relaxed mb-6">
@@ -335,14 +335,14 @@ export default function BestFreeRemoveBgAlternatives2026() {
             { label: "Privacy", detail: "Images uploaded to server" },
           ].map(({ label, detail }) => (
             <li key={label} className="flex items-start gap-2 text-sm text-grey leading-relaxed">
-              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-300 shrink-0" />
+              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-hair shrink-0" />
               <span><strong className="text-ink">{label}</strong> &mdash; {detail}</span>
             </li>
           ))}
         </ul>
 
         <p className="text-sm text-grey leading-relaxed mb-4">
-          <a href="https://pixlr.com/remove-background/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">Pixlr</a> is a well-established browser-based photo editor. The background removal tool is one of many features. Quality is decent for simple use cases but falls behind on complex edges. The free tier shows ads.
+          <a href="https://pixlr.com/remove-background/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">Pixlr</a> is a well-established browser-based photo editor. The background removal tool is one of many features. Quality is decent for simple use cases but falls behind on complex edges. The free tier shows ads.
         </p>
 
         <p className="text-sm text-grey leading-relaxed mb-6">
@@ -363,14 +363,14 @@ export default function BestFreeRemoveBgAlternatives2026() {
             { label: "Privacy", detail: "Images uploaded to server" },
           ].map(({ label, detail }) => (
             <li key={label} className="flex items-start gap-2 text-sm text-grey leading-relaxed">
-              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-300 shrink-0" />
+              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-hair shrink-0" />
               <span><strong className="text-ink">{label}</strong> &mdash; {detail}</span>
             </li>
           ))}
         </ul>
 
         <p className="text-sm text-grey leading-relaxed mb-4">
-          <a href="https://www.canva.com/features/background-remover/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">Canva</a>&rsquo;s background remover is locked behind their Pro plan at $12.99/month. If you already pay for Canva Pro for design work, it&rsquo;s a solid built-in feature. If you&rsquo;re paying $12.99 just for background removal, there are much cheaper options.
+          <a href="https://www.canva.com/features/background-remover/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">Canva</a>&rsquo;s background remover is locked behind their Pro plan at $12.99/month. If you already pay for Canva Pro for design work, it&rsquo;s a solid built-in feature. If you&rsquo;re paying $12.99 just for background removal, there are much cheaper options.
         </p>
 
         <p className="text-sm text-grey leading-relaxed mb-6">
@@ -392,14 +392,14 @@ export default function BestFreeRemoveBgAlternatives2026() {
             { label: "Privacy", detail: "100% local processing" },
           ].map(({ label, detail }) => (
             <li key={label} className="flex items-start gap-2 text-sm text-grey leading-relaxed">
-              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-300 shrink-0" />
+              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-hair shrink-0" />
               <span><strong className="text-ink">{label}</strong> &mdash; {detail}</span>
             </li>
           ))}
         </ul>
 
         <p className="text-sm text-grey leading-relaxed mb-4">
-          <a href="https://github.com/danielgatis/rembg" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">rembg</a> is the open-source standard for background removal. With over 16,000 GitHub stars, it supports multiple AI models and can process entire folders in a single command. If you&rsquo;re comfortable with `pip install rembg` and the terminal, this gives you unlimited batch processing with no cost and no upload.
+          <a href="https://github.com/danielgatis/rembg" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">rembg</a> is the open-source standard for background removal. With over 16,000 GitHub stars, it supports multiple AI models and can process entire folders in a single command. If you&rsquo;re comfortable with `pip install rembg` and the terminal, this gives you unlimited batch processing with no cost and no upload.
         </p>
 
         <p className="text-sm text-grey leading-relaxed mb-6">
@@ -434,7 +434,7 @@ export default function BestFreeRemoveBgAlternatives2026() {
                 { tool: "rembg", free: "Yes", batch: "Unlimited", privacy: "Local", best: "Developers" },
                 { tool: "Remove.bg", free: "Low-res", batch: "API", privacy: "Server", best: "Complex hair" },
               ].map(({ tool, free, batch, privacy, best }) => (
-                <tr key={tool} className={`border-b border-hair ${tool === "Remove.bg" ? "bg-red-50/50" : ""}`}>
+                <tr key={tool} className={`border-b border-hair ${tool === "Remove.bg" ? "bg-white" : ""}`}>
                   <td className="px-3 py-2 text-ink font-medium">{tool}</td>
                   <td className="px-3 py-2 text-grey">{free}</td>
                   <td className="px-3 py-2 text-grey">{batch}</td>
@@ -462,7 +462,7 @@ export default function BestFreeRemoveBgAlternatives2026() {
             { label: "You need a few high-res images occasionally", detail: "Pixian.ai at $0.05/image. No subscription, pay only when needed." },
           ].map(({ label, detail }) => (
             <li key={label} className="flex items-start gap-2 text-sm text-grey leading-relaxed">
-              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-300 shrink-0" />
+              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-hair shrink-0" />
               <span><strong className="text-ink">{label}</strong> &mdash; {detail}</span>
             </li>
           ))}
@@ -491,7 +491,7 @@ export default function BestFreeRemoveBgAlternatives2026() {
         </div>
 
         {/* FAQ */}
-        <div className="mt-10 pt-8 border-t border-gray-100">
+        <div className="mt-10 pt-8 border-t border-hair">
           <h2 id="faq" className="text-lg font-semibold text-ink mb-6">FAQ</h2>
           <div className="space-y-6">
             {[

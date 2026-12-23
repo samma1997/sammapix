@@ -378,7 +378,10 @@ export async function middleware(request: NextRequest, event: NextFetchEvent) {
   // 5. Logged-in users visiting public tool pages -> redirect to dashboard version
   if (token && pathname.startsWith("/tools/") && pathname !== "/tools") {
     const toolSlug = pathname.replace("/tools/", "");
-    const redirect = NextResponse.redirect(new URL(`/dashboard/tools/${toolSlug}`, request.url));
+    // Tieni i parametri: ?daypass=active apre la conferma d'acquisto.
+    const redirect = NextResponse.redirect(
+      new URL(`/dashboard/tools/${toolSlug}${request.nextUrl.search}`, request.url)
+    );
     return attachRefCookie(redirect, referralCookieResponse);
   }
 

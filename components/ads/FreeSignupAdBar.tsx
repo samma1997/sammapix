@@ -56,7 +56,7 @@ export default function FreeSignupAdBar({
             });
             signIn("google", { callbackUrl: pathname });
           }}
-          className="w-full flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-medium text-gray-700 dark:text-[#A3A3A3] bg-white dark:bg-[#1E1E1E] border border-gray-200 dark:border-[#2A2A2A] rounded-md hover:border-gray-300 dark:hover:border-[#3A3A3A] hover:text-gray-900 dark:hover:text-[#E5E5E5] transition-colors"
+          className="w-full flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-medium text-grey dark:text-[#A3A3A3] bg-white dark:bg-[#1E1E1E] border border-hair dark:border-[#2A2A2A] rounded-md hover:border-hair dark:hover:border-[#3A3A3A] hover:text-ink dark:hover:text-[#E5E5E5] transition-colors"
         >
           {label}
           <ArrowRight className="h-4 w-4 shrink-0" strokeWidth={1.5} />

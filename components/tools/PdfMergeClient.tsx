@@ -20,7 +20,7 @@ import { resolveFileLimit } from "@/lib/constants";
 // ── Constants ─────────────────────────────────────────────────────────────────
 
 const MAX_FILES_FREE = 10;
-const MAX_FILES_PRO = 50;
+const MAX_FILES_PRO = 500;
 const MAX_FILE_SIZE = 100 * 1024 * 1024;
 
 type UIState = "idle" | "merging" | "done";
@@ -268,7 +268,7 @@ export default function PdfMergeClient() {
             className={[
               "border-2 border-dashed rounded-lg p-8 sm:p-12 text-center cursor-pointer transition-colors",
               isDragOver
-                ? "border-[#B42318] bg-white"
+                ? "border-ink bg-lime/40"
                 : "border-ink bg-paper hover:border-ink hover:bg-paper ",
             ].join(" ")}
             onClick={() => fileInputRef.current?.click()}
@@ -298,7 +298,7 @@ export default function PdfMergeClient() {
                 <FileText
                   className={[
                     "h-6 w-6 transition-colors",
-                    isDragOver ? "text-[#B42318]" : "text-grey",
+                    isDragOver ? "text-ink" : "text-grey",
                   ].join(" ")}
                   strokeWidth={1.5}
                 />
@@ -366,7 +366,7 @@ export default function PdfMergeClient() {
                 </p>
                 <button
                   onClick={() => fileInputRef.current?.click()}
-                  className="inline-flex items-center gap-1 text-xs text-[#B42318] hover:text-[#B42318] font-medium"
+                  className="inline-flex items-center gap-1 text-xs text-ink underline underline-offset-2 font-medium"
                 >
                   <Plus className="h-3 w-3" strokeWidth={2} />
                   Add more
@@ -385,7 +385,7 @@ export default function PdfMergeClient() {
                     className="flex items-center gap-3 px-3 py-2.5 border border-hair rounded-md bg-white cursor-grab active:cursor-grabbing hover:border-ink transition-colors"
                   >
                     <GripVertical className="h-4 w-4 text-[#D4D4D4] shrink-0" strokeWidth={1.5} />
-                    <FileText className="h-4 w-4 text-[#B42318] shrink-0" strokeWidth={1.5} />
+                    <FileText className="h-4 w-4 text-ink shrink-0" strokeWidth={1.5} />
                     <div className="flex-1 min-w-0">
                       <p className="text-xs font-medium text-ink truncate">
                         {item.file.name}

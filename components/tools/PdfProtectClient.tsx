@@ -257,7 +257,7 @@ export default function PdfProtectClient() {
               className={[
                 "border-2 border-dashed rounded-lg p-8 sm:p-12 text-center cursor-pointer transition-colors",
                 isDragOver
-                  ? "border-[#B42318] bg-white"
+                  ? "border-ink bg-lime/40"
                   : "border-ink bg-paper hover:border-ink hover:bg-paper ",
               ].join(" ")}
               onClick={() => fileInputRef.current?.click()}
@@ -286,7 +286,7 @@ export default function PdfProtectClient() {
                   <Lock
                     className={[
                       "h-6 w-6 transition-colors",
-                      isDragOver ? "text-[#B42318]" : "text-grey",
+                      isDragOver ? "text-ink" : "text-grey",
                     ].join(" ")}
                     strokeWidth={1.5}
                   />
@@ -328,8 +328,8 @@ export default function PdfProtectClient() {
             <div className="space-y-4">
               {/* Source file card */}
               <div className="flex items-center gap-3 px-3 py-3 border border-hair rounded-md bg-white ">
-                <div className="w-9 h-10 rounded-sm bg-white border border-[#B42318] flex items-center justify-center flex-shrink-0">
-                  <FileText className="h-4 w-4 text-[#B42318]" strokeWidth={1.5} />
+                <div className="w-9 h-10 rounded-sm bg-lime border border-ink flex items-center justify-center flex-shrink-0">
+                  <FileText className="h-4 w-4 text-ink" strokeWidth={1.5} />
                 </div>
                 <div className="flex-1 min-w-0">
                   <p className="text-xs font-medium text-ink truncate">
@@ -374,7 +374,7 @@ export default function PdfProtectClient() {
                         setPasswordError(null);
                       }}
                       placeholder="Enter a strong password"
-                      className="w-full pr-9 pl-3 py-2.5 text-sm border border-ink rounded-md bg-paper text-ink placeholder:text-[#767676] focus:outline-none focus:ring-2 focus:ring-ink focus:border-[#B42318]"
+                      className="w-full pr-9 pl-3 py-2.5 text-sm border border-ink rounded-md bg-paper text-ink placeholder:text-[#767676] focus:outline-none focus:ring-2 focus:ring-ink focus:border-ink"
                       autoComplete="new-password"
                     />
                     <button
@@ -409,10 +409,10 @@ export default function PdfProtectClient() {
                       className={[
                         "w-full pr-9 pl-3 py-2.5 text-sm border rounded-md bg-paper text-ink placeholder:text-[#767676] focus:outline-none focus:ring-2 transition-colors",
                         passwordMismatch
-                          ? "border-[#B42318] focus:ring-ink focus:border-[#B42318]"
+                          ? "border-[#B42318] focus:ring-ink focus:border-ink"
                           : passwordsMatch
                           ? "border-ink focus:ring-ink focus:border-ink"
-                          : "border-hair focus:ring-ink focus:border-[#B42318]",
+                          : "border-hair focus:ring-ink focus:border-ink",
                       ].join(" ")}
                       autoComplete="new-password"
                     />
@@ -475,7 +475,7 @@ export default function PdfProtectClient() {
           {uiState === "processing" && (
             <div className="mt-6 border border-hair rounded-lg p-8 bg-white ">
               <div className="flex flex-col items-center gap-3">
-                <Loader2 className="h-8 w-8 animate-spin text-[#B42318]" strokeWidth={1.5} />
+                <Loader2 className="h-8 w-8 animate-spin text-ink" strokeWidth={1.5} />
                 <p className="text-sm text-grey font-medium">
                   Encrypting PDF&hellip;
                 </p>

@@ -285,7 +285,7 @@ export default function WebpToPngPage() {
                     name: "Is this WebP to PNG converter really free?",
                     acceptedAnswer: {
                       "@type": "Answer",
-                      text: "Yes, completely free. No signup required. Free tier supports up to 20 files per batch. Pro users can process up to 200 files per batch.",
+                      text: "Yes, completely free. No signup required. Free tier supports up to 20 files per batch. Pro users can process up to 500 files per batch.",
                     },
                   },
                   {

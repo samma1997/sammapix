@@ -70,7 +70,7 @@ export default function PostToolReferralNudge({ toolUseCount }: PostToolReferral
   if (!visible || !referralLink) return null;
 
   return (
-    <div className="border-l-4 border-[#0A0A0A] bg-violet-50 rounded-r-xl p-4 mt-4 animate-in slide-in-from-bottom-2 duration-300">
+    <div className="border-l-4 border-[#0A0A0A] bg-lime/40 rounded-r-xl p-4 mt-4 animate-in slide-in-from-bottom-2 duration-300">
       <div className="flex items-start gap-3">
         <div className="flex-1 min-w-0">
           <p className="text-sm font-medium text-ink mb-1">

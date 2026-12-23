@@ -268,16 +268,16 @@ export default function Page() {
         }
         ctaBlock={
           <div className="bg-paper border border-hair rounded-md p-6">
-            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
+            <h3 className="font-display text-base font-semibold text-ink mb-2">
               Passbild kostenlos im Browser erstellen
             </h3>
-            <p className="text-sm text-gray-600 mb-4">
+            <p className="text-sm text-grey mb-4">
               Foto hochladen, Land wählen, Hintergrund anpassen, fertig. Das Tool läuft vollständig
               im Browser ohne Upload auf externe Server. Kein Konto nötig, kostenlos.
             </p>
             <Link
               href="/tools/passport-photo"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
             >
               Passbild jetzt erstellen
               <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -290,7 +290,7 @@ export default function Page() {
         {/* ------------------------------------------------------------------ */}
         <h2
           id="schnelluebersicht"
-          className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight"
+          className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight"
         >
           Die wichtigsten Maße auf einen Blick
         </h2>
@@ -311,7 +311,7 @@ export default function Page() {
           Datenschutzaspekt. Wer die Hintergründe verstehen und häufige Fehler vermeiden möchte,
           findet sie in den folgenden Abschnitten.
         </p>
-        <p className="text-xs text-gray-500 border-l-2 border-gray-200 pl-3 mt-4">
+        <p className="text-xs text-grey border-l-2 border-hair pl-3 mt-4">
           Hinweis: Die offiziellen Vorgaben können je nach Bundesland, Ausweisdokument und
           Behörde leicht variieren. Prüfe die aktuellen Anforderungen beim zuständigen Bürgeramt
           oder der ausstellenden Behörde, bevor du das Foto einreichst.
@@ -322,7 +322,7 @@ export default function Page() {
         {/* ------------------------------------------------------------------ */}
         <h2
           id="masse-format"
-          className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight"
+          className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight"
         >
           Maße und Format im Detail
         </h2>
@@ -340,7 +340,7 @@ export default function Page() {
           wenn alle anderen Vorgaben erfüllt sind.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Pixelmaße für digitale Einreichungen
         </h3>
         <p>
@@ -367,35 +367,35 @@ export default function Page() {
         <div className="overflow-x-auto mt-4">
           <table className="w-full text-sm border-collapse">
             <thead>
-              <tr className="bg-gray-50">
-                <th className="text-left font-semibold p-3 border border-gray-200">
+              <tr className="bg-paper">
+                <th className="text-left font-semibold p-3 border border-hair">
                   Maß
                 </th>
-                <th className="text-left font-semibold p-3 border border-gray-200">
+                <th className="text-left font-semibold p-3 border border-hair">
                   Physisch (mm)
                 </th>
-                <th className="text-left font-semibold p-3 border border-gray-200">
+                <th className="text-left font-semibold p-3 border border-hair">
                   Digital (Pixel, 96 dpi)
                 </th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td className="p-3 border border-gray-200">Breite</td>
-                <td className="p-3 border border-gray-200">35 mm</td>
-                <td className="p-3 border border-gray-200">413 px</td>
+                <td className="p-3 border border-hair">Breite</td>
+                <td className="p-3 border border-hair">35 mm</td>
+                <td className="p-3 border border-hair">413 px</td>
               </tr>
-              <tr className="bg-gray-50/50">
-                <td className="p-3 border border-gray-200">Höhe</td>
-                <td className="p-3 border border-gray-200">45 mm</td>
-                <td className="p-3 border border-gray-200">531 px</td>
+              <tr className="bg-paper/50">
+                <td className="p-3 border border-hair">Höhe</td>
+                <td className="p-3 border border-hair">45 mm</td>
+                <td className="p-3 border border-hair">531 px</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200">
+                <td className="p-3 border border-hair">
                   Gesichtshöhe (Kinn bis Kopfoberkante)
                 </td>
-                <td className="p-3 border border-gray-200">32 bis 36 mm</td>
-                <td className="p-3 border border-gray-200">ca. 378 bis 425 px</td>
+                <td className="p-3 border border-hair">32 bis 36 mm</td>
+                <td className="p-3 border border-hair">ca. 378 bis 425 px</td>
               </tr>
             </tbody>
           </table>
@@ -406,7 +406,7 @@ export default function Page() {
         {/* ------------------------------------------------------------------ */}
         <h2
           id="gesichtshoehe"
-          className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight"
+          className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight"
         >
           Gesichtshöhe: der entscheidende Wert
         </h2>
@@ -433,7 +433,7 @@ export default function Page() {
         {/* ------------------------------------------------------------------ */}
         <h2
           id="hintergrund"
-          className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight"
+          className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight"
         >
           Hintergrund: Hellgrau, nicht Weiß
         </h2>
@@ -457,7 +457,7 @@ export default function Page() {
           Tageslicht im Hintergrund reichen für eine Ablehnung.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Hintergrund nachträglich anpassen
         </h3>
         <p>
@@ -476,7 +476,7 @@ export default function Page() {
         {/* ------------------------------------------------------------------ */}
         <h2
           id="ausdruck-pose"
-          className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight"
+          className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight"
         >
           Gesichtsausdruck und Pose
         </h2>
@@ -522,7 +522,7 @@ export default function Page() {
         {/* ------------------------------------------------------------------ */}
         <h2
           id="ablehnungsgruende"
-          className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight"
+          className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight"
         >
           Häufige Ablehnungsgründe
         </h2>
@@ -577,7 +577,7 @@ export default function Page() {
         {/* ------------------------------------------------------------------ */}
         <h2
           id="bewerbungsfoto"
-          className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight"
+          className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight"
         >
           Das Bewerbungsfoto im Lebenslauf
         </h2>
@@ -594,7 +594,7 @@ export default function Page() {
           Textverarbeitungsprogrammen haben diese Position bereits als Platzhalter vorgesehen.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Unterschiede zum Passbild
         </h3>
         <p>
@@ -629,7 +629,7 @@ export default function Page() {
           verwenden und das Verhältnis manuell auf 35:45 einstellen.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Digitale Bewerbung: Anforderungen an die Datei
         </h3>
         <p>
@@ -649,7 +649,7 @@ export default function Page() {
         {/* ------------------------------------------------------------------ */}
         <h2
           id="schritt-fuer-schritt"
-          className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight"
+          className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight"
         >
           Schritt-für-Schritt-Anleitung mit kostenlosen Browser-Tools
         </h2>
@@ -659,7 +659,7 @@ export default function Page() {
           laufen vollständig im Browser. Kein Foto verlässt dein Gerät.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Schritt 1: Passbild-Tool öffnen
         </h3>
         <p>
@@ -671,7 +671,7 @@ export default function Page() {
           Browser auf deinem Computer oder Smartphone.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Schritt 2: Foto hochladen
         </h3>
         <p>
@@ -681,7 +681,7 @@ export default function Page() {
           eine Smartphone-Aufnahme sein, solange die Kamera mindestens 8 Megapixel auflöst.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Schritt 3: Land und Format wählen
         </h3>
         <p>
@@ -691,7 +691,7 @@ export default function Page() {
           verschieben und zoomen.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Schritt 4: Hintergrund anpassen
         </h3>
         <p>
@@ -701,7 +701,7 @@ export default function Page() {
           herunterlädst.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Schritt 5: Passbild herunterladen
         </h3>
         <p>
@@ -711,7 +711,7 @@ export default function Page() {
           auf einem A4-Blatt anordnen.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Schritt 6 (optional): Dateigröße für digitale Einreichung anpassen
         </h3>
         <p>
@@ -729,7 +729,7 @@ export default function Page() {
         {/* ------------------------------------------------------------------ */}
         <h2
           id="datenschutz"
-          className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight"
+          className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight"
         >
           Datenschutz beim Ausweisfoto: warum kein Upload wichtig ist
         </h2>
@@ -754,12 +754,12 @@ export default function Page() {
         {/* ------------------------------------------------------------------ */}
         <h2
           id="faq"
-          className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight"
+          className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight"
         >
           Häufige Fragen
         </h2>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Welche Größe hat ein biometrisches Passbild?
         </h3>
         <p>
@@ -769,7 +769,7 @@ export default function Page() {
           variieren je nach Behörde, ein gängiger Richtwert ist 413 x 531 Pixel bei 96 dpi.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Welche Hintergrundfarbe ist beim Passbild vorgeschrieben?
         </h3>
         <p>
@@ -779,7 +779,7 @@ export default function Page() {
           die automatische Erkennung erschwert. Bunte oder gemusterte Hintergründe werden abgelehnt.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Kann ich ein biometrisches Passbild selbst machen?
         </h3>
         <p>
@@ -793,7 +793,7 @@ export default function Page() {
           hilft dabei, den Hintergrund anzupassen und das Bild auf die richtigen Maße zuzuschneiden.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Ist das Passbild-Tool von SammaPix kostenlos?
         </h3>
         <p>
@@ -805,7 +805,7 @@ export default function Page() {
           Server hochgeladen, was bei Ausweisdokumenten besonders wichtig ist.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Werden meine Fotos auf einen Server hochgeladen?
         </h3>
         <p>
@@ -815,7 +815,7 @@ export default function Page() {
           sensible Dokumente wie Ausweisfotos ist das ein wesentlicher Datenschutzvorteil.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Was sind häufige Ablehnungsgründe beim Passbild?
         </h3>
         <p>
@@ -826,7 +826,7 @@ export default function Page() {
           entsprechen.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Welche Größe hat ein Bewerbungsfoto im Lebenslauf?
         </h3>
         <p>
@@ -839,7 +839,7 @@ export default function Page() {
         {/* ------------------------------------------------------------------ */}
         {/* VERWANDTE ARTIKEL                                                   */}
         {/* ------------------------------------------------------------------ */}
-        <h2 className="font-display text-lg font-semibold text-gray-900 mt-8 mb-3">
+        <h2 className="font-display text-lg font-semibold text-ink mt-8 mb-3">
           Verwandte Artikel und Tools
         </h2>
         <ul className="list-disc pl-5 space-y-1">

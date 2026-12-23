@@ -691,7 +691,7 @@ export default function PdfSignClient() {
                       title={`Page ${i + 1}`}
                     >
                       <PageThumb canvas={canvas} />
-                      <span className="absolute bottom-0.5 right-0.5 text-[8px] font-semibold text-white bg-black/50 rounded px-0.5 tabular-nums">
+                      <span className="absolute bottom-0.5 right-0.5 text-[8px] font-semibold text-white bg-ink rounded px-0.5 tabular-nums">
                         {i + 1}
                       </span>
                     </button>

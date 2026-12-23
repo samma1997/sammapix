@@ -39,7 +39,7 @@ const ACCEPTED: Record<string, string[]> = {
 
 const MAX_FILE_SIZE = 20 * 1024 * 1024;
 const MAX_FILES_FREE = 50;
-const MAX_FILES_PRO = 300;
+const MAX_FILES_PRO = 500;
 
 type Status = "idle" | "processing" | "done" | "error";
 

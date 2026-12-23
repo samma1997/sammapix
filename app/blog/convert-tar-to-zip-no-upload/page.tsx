@@ -271,17 +271,17 @@ export default function ConvertTarToZipNoUploadPage() {
         }
         ctaBlock={
           <div className="bg-paper border border-hair rounded-md p-6">
-            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
+            <h3 className="font-display text-base font-semibold text-ink mb-2">
               Convert your TAR archive to ZIP without uploading
             </h3>
-            <p className="text-sm text-gray-600 mb-4">
+            <p className="text-sm text-grey mb-4">
               Drop any .tar, .tar.gz, .tgz, .tar.bz2, or .tar.xz file. libarchive.wasm extracts locally, JSZip repackages as ZIP.
               No server, no terminal, no signup. Verify with DevTools. Free.
             </p>
             <div className="flex flex-wrap gap-3 items-center">
               <Link
                 href="/tools/tar-to-zip"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
               >
                 Open TAR to ZIP, Free
                 <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -299,69 +299,69 @@ export default function ConvertTarToZipNoUploadPage() {
 
         {/* ── Section 1: The problem ───────────────────────────────────────── */}
 
-        <h2 id="the-problem" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="the-problem" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           The problem with TAR on Windows and the standard workarounds
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           You are on Windows. You receive a .tar.gz from a developer or download one from GitHub. File Explorer shows an icon it does not recognize. Double-clicking nothing. Every standard solution has a catch:
         </p>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800">Install 7-Zip.</strong> Works well, but requires downloading and installing a separate application. On work computers or locked-down environments, you may not have install permissions.
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink">Install 7-Zip.</strong> Works well, but requires downloading and installing a separate application. On work computers or locked-down environments, you may not have install permissions.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800">Use Windows Terminal with tar.exe.</strong> Windows 10 (build 17063) added a <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">tar.exe</code> command. But navigating to the right directory, writing the correct flags, and then using a second command to zip the result is not obvious for non-technical users.
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink">Use Windows Terminal with tar.exe.</strong> Windows 10 (build 17063) added a <code className="text-xs bg-paper px-1 py-0.5 rounded font-mono">tar.exe</code> command. But navigating to the right directory, writing the correct flags, and then using a second command to zip the result is not obvious for non-technical users.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800">Use WSL (Windows Subsystem for Linux).</strong> Powerful, but requires enabling WSL, installing a Linux distribution, and knowing Unix commands.
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink">Use WSL (Windows Subsystem for Linux).</strong> Powerful, but requires enabling WSL, installing a Linux distribution, and knowing Unix commands.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800">Upload to an online converter.</strong> Fast and easy — but puts your file on a server you do not control.
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink">Upload to an online converter.</strong> Fast and easy — but puts your file on a server you do not control.
           </li>
         </ul>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           There is a fifth option most people overlook: convert it in your browser, locally, with no upload and no install required. That is what this guide covers.
         </p>
 
         {/* ── Section 2: Why not upload ────────────────────────────────────── */}
 
-        <h2 id="why-not-upload" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="why-not-upload" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Why you should not upload TAR archives to convert them
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Online file converters are convenient, but they require uploading your file to a remote server. For many TAR archives, that is a genuine problem:
         </p>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
-            <strong className="text-gray-800">Source code archives</strong> often contain proprietary code, internal logic, or trade secrets. Uploading them to a third-party server exposes your IP.
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
+            <strong className="text-ink">Source code archives</strong> often contain proprietary code, internal logic, or trade secrets. Uploading them to a third-party server exposes your IP.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
-            <strong className="text-gray-800">System backups</strong> may include configuration files, database dumps, or files with API keys and credentials.
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
+            <strong className="text-ink">System backups</strong> may include configuration files, database dumps, or files with API keys and credentials.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
-            <strong className="text-gray-800">Unreleased software builds</strong> packaged as TAR archives should not be on a server before the public release.
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
+            <strong className="text-ink">Unreleased software builds</strong> packaged as TAR archives should not be on a server before the public release.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
-            <strong className="text-gray-800">npm packages</strong> (stored as .tgz) may include private packages from internal registries.
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
+            <strong className="text-ink">npm packages</strong> (stored as .tgz) may include private packages from internal registries.
           </li>
         </ul>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Online converters say files are deleted after a period. You cannot verify that. The only way to guarantee your file is never uploaded is to convert it locally — in your browser or with a desktop application.
         </p>
 
         {/* ── Section 3: What changes / what stays ────────────────────────── */}
 
-        <h2 id="what-changes-what-stays" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="what-changes-what-stays" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           What changes and what stays the same when converting TAR to ZIP
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Before converting, it is worth understanding exactly what the conversion does and does not do:
         </p>
 
@@ -369,98 +369,98 @@ export default function ConvertTarToZipNoUploadPage() {
           <table className="w-full text-sm border-collapse">
             <thead>
               <tr>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Aspect</th>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">In the original TAR</th>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">In the resulting ZIP</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Aspect</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">In the original TAR</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">In the resulting ZIP</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">File contents (bytes)</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Original bytes, no modification.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Same bytes. Checksums match.</td>
+                <td className="p-3 border border-hair text-grey font-medium">File contents (bytes)</td>
+                <td className="p-3 border border-hair text-grey">Original bytes, no modification.</td>
+                <td className="p-3 border border-hair text-grey">Same bytes. Checksums match.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Folder structure</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Full directory hierarchy preserved in TAR.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Same hierarchy reproduced in ZIP.</td>
+                <td className="p-3 border border-hair text-grey font-medium">Folder structure</td>
+                <td className="p-3 border border-hair text-grey">Full directory hierarchy preserved in TAR.</td>
+                <td className="p-3 border border-hair text-grey">Same hierarchy reproduced in ZIP.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Filenames</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Original names from TAR entries.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Same names. No renaming.</td>
+                <td className="p-3 border border-hair text-grey font-medium">Filenames</td>
+                <td className="p-3 border border-hair text-grey">Original names from TAR entries.</td>
+                <td className="p-3 border border-hair text-grey">Same names. No renaming.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Compression algorithm</td>
-                <td className="p-3 border border-gray-200 text-gray-600">gzip / bzip2 / xz (solid, whole-archive).</td>
-                <td className="p-3 border border-gray-200 text-gray-600">DEFLATE (per-file, less efficient for collections).</td>
+                <td className="p-3 border border-hair text-grey font-medium">Compression algorithm</td>
+                <td className="p-3 border border-hair text-grey">gzip / bzip2 / xz (solid, whole-archive).</td>
+                <td className="p-3 border border-hair text-grey">DEFLATE (per-file, less efficient for collections).</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Archive size</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Typically smaller (solid compression advantage).</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Typically larger. Contents are identical.</td>
+                <td className="p-3 border border-hair text-grey font-medium">Archive size</td>
+                <td className="p-3 border border-hair text-grey">Typically smaller (solid compression advantage).</td>
+                <td className="p-3 border border-hair text-grey">Typically larger. Contents are identical.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Unix permissions</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Stored in TAR headers (owner, group, mode).</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Not stored. ZIP has no native Unix permission support.</td>
+                <td className="p-3 border border-hair text-grey font-medium">Unix permissions</td>
+                <td className="p-3 border border-hair text-grey">Stored in TAR headers (owner, group, mode).</td>
+                <td className="p-3 border border-hair text-grey">Not stored. ZIP has no native Unix permission support.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Symbolic links</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Supported natively in TAR.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Not supported in standard ZIP. May be resolved or skipped.</td>
+                <td className="p-3 border border-hair text-grey font-medium">Symbolic links</td>
+                <td className="p-3 border border-hair text-grey">Supported natively in TAR.</td>
+                <td className="p-3 border border-hair text-grey">Not supported in standard ZIP. May be resolved or skipped.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Windows compatibility</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Not native. Requires 7-Zip or terminal.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Native. File Explorer opens ZIP without extra software.</td>
+                <td className="p-3 border border-hair text-grey font-medium">Windows compatibility</td>
+                <td className="p-3 border border-hair text-grey">Not native. Requires 7-Zip or terminal.</td>
+                <td className="p-3 border border-hair text-grey">Native. File Explorer opens ZIP without extra software.</td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           For the typical use case — sharing a source code archive or a collection of files with someone on Windows — the conversion produces a ZIP that is functionally equivalent in content. The size increase is a trade-off for universal compatibility.
         </p>
 
         {/* ── Section 4: Browser method ─────────────────────────────────────── */}
 
-        <h2 id="browser-method" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="browser-method" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           The browser method: no upload, no software, no terminal
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Modern browsers can run complex C libraries compiled to WebAssembly (WASM) at near-native speed. The{" "}
           <Link href="/tools/tar-to-zip" className="text-ink hover:underline">SammaPix TAR to ZIP tool</Link>{" "}
           uses two open-source libraries to convert your archive entirely in the browser:
         </p>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800">libarchive.wasm</strong> — a WebAssembly build of{" "}
-            <a href="https://github.com/libarchive/libarchive" target="_blank" rel="noopener noreferrer" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">libarchive</a>,
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink">libarchive.wasm</strong> — a WebAssembly build of{" "}
+            <a href="https://github.com/libarchive/libarchive" target="_blank" rel="noopener noreferrer" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">libarchive</a>,
             the same C library used by macOS Archive Utility, many Linux desktop environments, and pkg (FreeBSD). It handles TAR, gzip, bzip2, xz, and many other formats. Running in a Web Worker in your browser, it reads your TAR file, decompresses it, and extracts each entry without any network communication.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800">JSZip</strong> — an open-source JavaScript library with 10+ million weekly npm downloads. It receives the extracted files from libarchive, compresses each with DEFLATE, and assembles them into a standard ZIP archive in browser memory.
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink">JSZip</strong> — an open-source JavaScript library with 10+ million weekly npm downloads. It receives the extracted files from libarchive, compresses each with DEFLATE, and assembles them into a standard ZIP archive in browser memory.
           </li>
         </ul>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The resulting ZIP is never sent to a server. It is assembled entirely in your browser&apos;s RAM and downloaded via a blob URL — a temporary URL that points to in-memory data, not a remote file.
         </p>
 
         {/* ── Tool CTA #1 ────────────────────────────────────────────────── */}
 
         <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
-          <p className="text-sm font-medium text-gray-900 mb-2">Convert your TAR to ZIP in your browser — no upload</p>
-          <p className="text-sm text-gray-600 mb-3">
+          <p className="text-sm font-medium text-ink mb-2">Convert your TAR to ZIP in your browser — no upload</p>
+          <p className="text-sm text-grey mb-3">
             TAR, TAR.GZ, TGZ, TAR.BZ2, TAR.XZ — all supported. libarchive.wasm extracts locally,
             JSZip repackages. No terminal, no 7-Zip, no signup. Free.
           </p>
           <Link
             href="/tools/tar-to-zip"
-            className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
           >
             Open TAR to ZIP, Free <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
           </Link>
@@ -468,96 +468,96 @@ export default function ConvertTarToZipNoUploadPage() {
 
         {/* ── Section 5: Step by step ───────────────────────────────────── */}
 
-        <h2 id="step-by-step" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="step-by-step" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Step by step: convert TAR to ZIP in your browser
         </h2>
 
         <ol className="mb-4 space-y-3">
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Open sammapix.com/tools/tar-to-zip</strong> in Chrome, Firefox, Safari, or Edge. No account, no extension, no browser plugin needed.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Open sammapix.com/tools/tar-to-zip</strong> in Chrome, Firefox, Safari, or Edge. No account, no extension, no browser plugin needed.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Drop your TAR file</strong> onto the dropzone or click to browse. Supported: .tar, .tar.gz, .tgz, .tar.bz2, .tar.xz. The file is read in browser memory via the File API.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Drop your TAR file</strong> onto the dropzone or click to browse. Supported: .tar, .tar.gz, .tgz, .tar.bz2, .tar.xz. The file is read in browser memory via the File API.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Wait for the conversion.</strong> libarchive.wasm decompresses the outer compression layer, reads each TAR entry, and passes the files to JSZip. A progress indicator shows the current state. For archives under 100 MB, this usually takes a few seconds.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Wait for the conversion.</strong> libarchive.wasm decompresses the outer compression layer, reads each TAR entry, and passes the files to JSZip. A progress indicator shows the current state. For archives under 100 MB, this usually takes a few seconds.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Click Download ZIP.</strong> The ZIP is assembled in browser memory and downloaded to your device. No network request carries your data.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Click Download ZIP.</strong> The ZIP is assembled in browser memory and downloaded to your device. No network request carries your data.
           </li>
         </ol>
 
         {/* ── Section 6: Compare desktop methods ────────────────────────── */}
 
-        <h2 id="compare-desktop-methods" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="compare-desktop-methods" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Comparing with desktop methods: 7-Zip and tar CLI
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The browser method is not the only no-upload option. Here is how it compares to the two main desktop alternatives:
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           7-Zip (Windows GUI)
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           7-Zip can open TAR archives and convert them to ZIP. Open the TAR in 7-Zip, select all files, then right-click → Add to archive → select ZIP format. The file never uploads anywhere — everything happens locally. 7-Zip is the right choice for very large archives (multiple GB) or for batch converting many archives, because native code is faster than WASM for extremely large files. The downside: it requires installation and does not work on managed computers where you cannot install software.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           tar + zip on the command line (macOS/Linux/WSL)
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           On Unix-based systems, a one-liner covers the conversion:
         </p>
 
-        <pre className="bg-gray-50 border border-gray-200 rounded-md p-4 text-xs font-mono text-gray-700 overflow-x-auto mb-4">
+        <pre className="bg-paper border border-hair rounded-md p-4 text-xs font-mono text-grey overflow-x-auto mb-4">
           {`# Extract TAR.GZ, then repackage as ZIP\ntar -xzf archive.tar.gz && zip -r archive.zip ./archive-folder\n\n# For TAR.BZ2\ntar -xjf archive.tar.bz2 && zip -r archive.zip ./archive-folder\n\n# For TAR.XZ\ntar -xJf archive.tar.xz && zip -r archive.zip ./archive-folder`}
         </pre>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           This is the most efficient method on macOS or Linux. On Windows it requires WSL or Git Bash. The browser method is simpler for non-technical users and works without any setup — but the CLI is the better choice if you are already in a terminal environment.
         </p>
 
         {/* ── Section 7: Verify no upload ───────────────────────────────── */}
 
-        <h2 id="verify-no-upload" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="verify-no-upload" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           How to verify no upload happens
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           You do not need to trust my word. Here is how to audit this yourself in under two minutes using your browser&apos;s built-in developer tools:
         </p>
 
         <ol className="mb-4 space-y-3">
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Open DevTools.</strong> Press F12 on Windows/Linux, or Command Option I on Mac. On Safari, enable the Develop menu via Settings → Advanced first.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Open DevTools.</strong> Press F12 on Windows/Linux, or Command Option I on Mac. On Safari, enable the Develop menu via Settings → Advanced first.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Go to the Network tab.</strong> Clear existing requests. Enable "Preserve log" to ensure no requests are hidden.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Go to the Network tab.</strong> Clear existing requests. Enable "Preserve log" to ensure no requests are hidden.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Drop your TAR file and wait for the conversion to complete.</strong> Watch the Network panel throughout the entire process.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Drop your TAR file and wait for the conversion to complete.</strong> Watch the Network panel throughout the entire process.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Observe: zero outgoing file requests.</strong> You will see no POST or PUT requests carrying your file data. The only network activity is the initial page load (JavaScript bundles, the WebAssembly file). Your TAR file and the resulting ZIP exist only in browser memory.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Observe: zero outgoing file requests.</strong> You will see no POST or PUT requests carrying your file data. The only network activity is the initial page load (JavaScript bundles, the WebAssembly file). Your TAR file and the resulting ZIP exist only in browser memory.
           </li>
         </ol>
 
         {/* ── Tool CTA #2 ────────────────────────────────────────────────── */}
 
         <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
-          <p className="text-sm font-medium text-gray-900 mb-2">Your TAR stays on your device — always</p>
-          <p className="text-sm text-gray-600 mb-3">
+          <p className="text-sm font-medium text-ink mb-2">Your TAR stays on your device — always</p>
+          <p className="text-sm text-grey mb-3">
             No upload, no account, no server. libarchive.wasm extracts locally, JSZip repackages as ZIP.
             Verify with DevTools. Free.
           </p>
           <div className="flex flex-wrap gap-3">
             <Link
               href="/tools/tar-to-zip"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
             >
               Open TAR to ZIP, Free <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
@@ -572,34 +572,34 @@ export default function ConvertTarToZipNoUploadPage() {
 
         {/* ── Section 8: Related tools ──────────────────────────────────── */}
 
-        <h2 id="related-tools" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="related-tools" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Related archive tools
         </h2>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800"><Link href="/tools/tar-to-zip" className="text-ink hover:underline">TAR to ZIP</Link></strong>: the tool covered in this guide. Converts all TAR variants to ZIP in your browser, no upload.
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink"><Link href="/tools/tar-to-zip" className="text-ink hover:underline">TAR to ZIP</Link></strong>: the tool covered in this guide. Converts all TAR variants to ZIP in your browser, no upload.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800"><Link href="/tools/7z-to-zip" className="text-ink hover:underline">7Z to ZIP</Link></strong>: convert a 7Z archive to ZIP in your browser. See the companion guide{" "}
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink"><Link href="/tools/7z-to-zip" className="text-ink hover:underline">7Z to ZIP</Link></strong>: convert a 7Z archive to ZIP in your browser. See the companion guide{" "}
             <Link href="/blog/7z-to-zip-online" className="text-ink hover:underline">Convert 7Z to ZIP Online Free</Link>.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800"><Link href="/tools/rar-to-zip" className="text-ink hover:underline">RAR to ZIP</Link></strong>: convert a RAR archive to ZIP. Supports RAR4 and RAR5. Same no-upload approach.
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink"><Link href="/tools/rar-to-zip" className="text-ink hover:underline">RAR to ZIP</Link></strong>: convert a RAR archive to ZIP. Supports RAR4 and RAR5. Same no-upload approach.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800"><Link href="/tools/tar-gz" className="text-ink hover:underline">Extract TAR.GZ</Link></strong>: extract the contents of a .tar.gz archive directly — browse files and download individually or as ZIP without converting.
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink"><Link href="/tools/tar-gz" className="text-ink hover:underline">Extract TAR.GZ</Link></strong>: extract the contents of a .tar.gz archive directly — browse files and download individually or as ZIP without converting.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800"><Link href="/tools/zip-creator" className="text-ink hover:underline">ZIP Creator</Link></strong>: create a ZIP archive from individual files in your browser. No upload.
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink"><Link href="/tools/zip-creator" className="text-ink hover:underline">ZIP Creator</Link></strong>: create a ZIP archive from individual files in your browser. No upload.
           </li>
         </ul>
 
         {/* ── Tool CTA #3 ────────────────────────────────────────────────── */}
 
-        <div data-tts-skip className="bg-gray-50 border border-gray-200 rounded-md p-5 mb-8">
-          <p className="text-sm font-medium text-gray-900 mb-2">All archive conversions, all in-browser</p>
-          <p className="text-sm text-gray-600 mb-3">
+        <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
+          <p className="text-sm font-medium text-ink mb-2">All archive conversions, all in-browser</p>
+          <p className="text-sm text-grey mb-3">
             TAR to ZIP, 7Z to ZIP, RAR to ZIP, extract TAR.GZ — all without uploading.
             Every tool runs locally. No server. No signup. No watermark.
           </p>
@@ -625,13 +625,13 @@ export default function ConvertTarToZipNoUploadPage() {
         {/* ── FAQ ──────────────────────────────────────────────────────────── */}
 
         <section id="faq">
-          <h2 className="font-display text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+          <h2 className="font-display text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
             FAQ
           </h2>
           {faqSchema.mainEntity.map((item, i) => (
             <div key={i} className="mb-6">
-              <h3 className="font-display text-base font-medium text-gray-900 mb-2">{item.name}</h3>
-              <p className="text-sm text-gray-600 leading-relaxed">{item.acceptedAnswer.text}</p>
+              <h3 className="font-display text-base font-medium text-ink mb-2">{item.name}</h3>
+              <p className="text-sm text-grey leading-relaxed">{item.acceptedAnswer.text}</p>
             </div>
           ))}
         </section>

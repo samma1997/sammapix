@@ -378,7 +378,7 @@ export default function TxtToPdfClient() {
               className={[
                 "border-2 border-dashed rounded-lg p-8 sm:p-12 text-center cursor-pointer transition-colors",
                 isDragOver
-                  ? "border-[#B42318] bg-white"
+                  ? "border-ink bg-lime/40"
                   : "border-ink bg-paper hover:border-ink hover:bg-paper ",
               ].join(" ")}
               onClick={() => fileInputRef.current?.click()}
@@ -402,7 +402,7 @@ export default function TxtToPdfClient() {
               <div className="flex flex-col items-center gap-3">
                 <div className="h-12 w-12 rounded-lg border border-hair bg-white flex items-center justify-center">
                   <AlignLeft
-                    className={["h-6 w-6 transition-colors", isDragOver ? "text-[#B42318]" : "text-grey"].join(" ")}
+                    className={["h-6 w-6 transition-colors", isDragOver ? "text-ink" : "text-grey"].join(" ")}
                     strokeWidth={1.5}
                   />
                 </div>
@@ -446,7 +446,7 @@ export default function TxtToPdfClient() {
                 onChange={(e) => setPastedText(e.target.value)}
                 placeholder="Paste your text here..."
                 rows={10}
-                className="w-full px-3 py-2.5 text-xs font-mono border border-ink rounded-md bg-white text-ink placeholder:text-grey focus:outline-none focus:border-[#B42318] resize-y transition-colors"
+                className="w-full px-3 py-2.5 text-xs font-mono border border-ink rounded-md bg-white text-ink placeholder:text-grey focus:outline-none focus:border-ink resize-y transition-colors"
               />
               <p className="mt-1 text-[11px] text-grey text-right">
                 {pastedText.length.toLocaleString()} characters
@@ -457,8 +457,8 @@ export default function TxtToPdfClient() {
           {/* File info card (file mode, loaded) */}
           {inputMode === "file" && sourceFile && uiState === "idle" && (
             <div className="flex items-center gap-3 px-3 py-3 border border-hair rounded-md bg-white mb-4">
-              <div className="w-9 h-10 rounded-sm bg-white border border-[#B42318] flex items-center justify-center flex-shrink-0">
-                <FileText className="h-4 w-4 text-[#B42318]" strokeWidth={1.5} />
+              <div className="w-9 h-10 rounded-sm bg-lime border border-ink flex items-center justify-center flex-shrink-0">
+                <FileText className="h-4 w-4 text-ink" strokeWidth={1.5} />
               </div>
               <div className="flex-1 min-w-0">
                 <p className="text-xs font-medium text-ink truncate">
@@ -492,7 +492,7 @@ export default function TxtToPdfClient() {
                       className={[
                         "px-3 py-1.5 text-[11px] font-medium rounded border transition-colors",
                         pageSize === s
-                          ? "border-[#B42318] bg-white text-[#B42318] "
+                          ? "border-ink bg-ink text-white "
                           : "border-hair text-grey hover:border-ink",
                       ].join(" ")}
                     >
@@ -511,7 +511,7 @@ export default function TxtToPdfClient() {
                     className={[
                       "px-3 py-1.5 text-[11px] font-medium rounded border transition-colors",
                       fontChoice === "Courier"
-                        ? "border-[#B42318] bg-white text-[#B42318] "
+                        ? "border-ink bg-ink text-white "
                         : "border-hair text-grey hover:border-ink",
                     ].join(" ")}
                     style={{ fontFamily: "monospace" }}
@@ -523,7 +523,7 @@ export default function TxtToPdfClient() {
                     className={[
                       "px-3 py-1.5 text-[11px] font-medium rounded border transition-colors",
                       fontChoice === "Helvetica"
-                        ? "border-[#B42318] bg-white text-[#B42318] "
+                        ? "border-ink bg-ink text-white "
                         : "border-hair text-grey hover:border-ink",
                     ].join(" ")}
                   >
@@ -544,7 +544,7 @@ export default function TxtToPdfClient() {
                       max={24}
                       value={fontSize}
                       onChange={(e) => setFontSize(Math.max(7, Math.min(24, parseInt(e.target.value) || 11)))}
-                      className="w-full px-2 py-1.5 text-xs border border-ink rounded bg-white text-ink focus:outline-none focus:border-[#B42318] tabular-nums"
+                      className="w-full px-2 py-1.5 text-xs border border-ink rounded bg-white text-ink focus:outline-none focus:border-ink tabular-nums"
                     />
                   </div>
                   <div>
@@ -555,7 +555,7 @@ export default function TxtToPdfClient() {
                       max={120}
                       value={margin}
                       onChange={(e) => setMargin(Math.max(10, Math.min(120, parseInt(e.target.value) || 50)))}
-                      className="w-full px-2 py-1.5 text-xs border border-ink rounded bg-white text-ink focus:outline-none focus:border-[#B42318] tabular-nums"
+                      className="w-full px-2 py-1.5 text-xs border border-ink rounded bg-white text-ink focus:outline-none focus:border-ink tabular-nums"
                     />
                   </div>
                 </div>
@@ -583,7 +583,7 @@ export default function TxtToPdfClient() {
           {uiState === "processing" && (
             <div className="border border-hair rounded-lg p-8 bg-white ">
               <div className="flex flex-col items-center gap-3">
-                <Loader2 className="h-8 w-8 animate-spin text-[#B42318]" strokeWidth={1.5} />
+                <Loader2 className="h-8 w-8 animate-spin text-ink" strokeWidth={1.5} />
                 <p className="text-sm text-grey font-medium">
                   Converting to PDF&hellip;
                 </p>

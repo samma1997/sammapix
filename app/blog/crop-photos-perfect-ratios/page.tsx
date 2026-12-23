@@ -148,29 +148,29 @@ export default function CropPhotoPerfectRatiosPage() {
         }
         ctaBlock={
           <div className="bg-paper border border-hair rounded-md p-6">
-            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
+            <h3 className="font-display text-base font-semibold text-ink mb-2">
               Crop, resize, and compress- all free, all in your browser
             </h3>
-            <p className="text-sm text-gray-600 mb-4">
+            <p className="text-sm text-grey mb-4">
               Use SammaPix Crop & Ratio to batch-crop to any ratio, ResizePack to hit exact pixel targets, and Compress to reduce file size without visible quality loss- all free, all in your browser.
             </p>
             <div className="flex flex-wrap gap-3">
               <Link
                 href="/tools/croproatio"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
               >
                 Open CropRatio
                 <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
               </Link>
               <Link
                 href="/tools/resizepack"
-                className="inline-flex items-center gap-2 px-4 py-2 border border-gray-200 text-gray-700 text-sm font-medium rounded-md hover:bg-gray-50 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 border border-hair text-grey text-sm font-medium rounded-md hover:bg-paper transition-colors"
               >
                 Try ResizePack
               </Link>
               <Link
                 href="/tools/compress"
-                className="inline-flex items-center gap-2 px-4 py-2 border border-gray-200 text-gray-700 text-sm font-medium rounded-md hover:bg-gray-50 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 border border-hair text-grey text-sm font-medium rounded-md hover:bg-paper transition-colors"
               >
                 Try Compress
               </Link>
@@ -191,7 +191,7 @@ export default function CropPhotoPerfectRatiosPage() {
             href="https://en.wikipedia.org/wiki/Aspect_ratio_(image)"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
+            className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
           >
             aspect ratio
           </a>{" "}
@@ -221,7 +221,7 @@ export default function CropPhotoPerfectRatiosPage() {
           The six most common aspect ratios explained
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Each ratio below has a dedicated free cropper that locks the crop box to the exact proportions — jump straight to{" "}
           <Link href="/crop/1-1" className="text-ink hover:underline">crop to 1:1</Link>,{" "}
           <Link href="/crop/4-3" className="text-ink hover:underline">4:3</Link>,{" "}
@@ -348,26 +348,26 @@ export default function CropPhotoPerfectRatiosPage() {
         </h2>
 
         <div className="overflow-x-auto mb-6">
-          <table className="w-full text-sm border border-gray-200 rounded-md overflow-hidden">
+          <table className="w-full text-sm border border-hair rounded-md overflow-hidden">
             <thead>
-              <tr className="bg-gray-50">
-                <th className="text-left px-4 py-2.5 text-xs font-semibold text-gray-700 border-b border-gray-200">
+              <tr className="bg-paper">
+                <th className="text-left px-4 py-2.5 text-xs font-semibold text-grey border-b border-hair">
                   Ratio
                 </th>
-                <th className="text-left px-4 py-2.5 text-xs font-semibold text-gray-700 border-b border-gray-200">
+                <th className="text-left px-4 py-2.5 text-xs font-semibold text-grey border-b border-hair">
                   Pixels (common)
                 </th>
-                <th className="text-left px-4 py-2.5 text-xs font-semibold text-gray-700 border-b border-gray-200">
+                <th className="text-left px-4 py-2.5 text-xs font-semibold text-grey border-b border-hair">
                   Primary use cases
                 </th>
-                <th className="text-left px-4 py-2.5 text-xs font-semibold text-gray-700 border-b border-gray-200">
+                <th className="text-left px-4 py-2.5 text-xs font-semibold text-grey border-b border-hair">
                   Print size
                 </th>
               </tr>
             </thead>
             <tbody>
-              <tr className="border-b border-gray-100">
-                <td className="px-4 py-2.5 text-gray-800 font-medium">
+              <tr className="border-b border-hair">
+                <td className="px-4 py-2.5 text-ink font-medium">
                   1:1
                 </td>
                 <td className="px-4 py-2.5 text-grey">
@@ -380,8 +380,8 @@ export default function CropPhotoPerfectRatiosPage() {
                   4×4&Prime;, 5×5&Prime;
                 </td>
               </tr>
-              <tr className="border-b border-gray-100">
-                <td className="px-4 py-2.5 text-gray-800 font-medium">
+              <tr className="border-b border-hair">
+                <td className="px-4 py-2.5 text-ink font-medium">
                   4:3
                 </td>
                 <td className="px-4 py-2.5 text-grey">
@@ -394,8 +394,8 @@ export default function CropPhotoPerfectRatiosPage() {
                   4×3&Prime;, 8×6&Prime;
                 </td>
               </tr>
-              <tr className="border-b border-gray-100">
-                <td className="px-4 py-2.5 text-gray-800 font-medium">
+              <tr className="border-b border-hair">
+                <td className="px-4 py-2.5 text-ink font-medium">
                   3:2
                 </td>
                 <td className="px-4 py-2.5 text-grey">
@@ -408,8 +408,8 @@ export default function CropPhotoPerfectRatiosPage() {
                   4×6&Prime;, 6×9&Prime;, 8×12&Prime;
                 </td>
               </tr>
-              <tr className="border-b border-gray-100">
-                <td className="px-4 py-2.5 text-gray-800 font-medium">
+              <tr className="border-b border-hair">
+                <td className="px-4 py-2.5 text-ink font-medium">
                   16:9
                 </td>
                 <td className="px-4 py-2.5 text-grey">
@@ -422,8 +422,8 @@ export default function CropPhotoPerfectRatiosPage() {
                  - (screen format)
                 </td>
               </tr>
-              <tr className="border-b border-gray-100">
-                <td className="px-4 py-2.5 text-gray-800 font-medium">
+              <tr className="border-b border-hair">
+                <td className="px-4 py-2.5 text-ink font-medium">
                   9:16
                 </td>
                 <td className="px-4 py-2.5 text-grey">
@@ -437,7 +437,7 @@ export default function CropPhotoPerfectRatiosPage() {
                 </td>
               </tr>
               <tr>
-                <td className="px-4 py-2.5 text-gray-800 font-medium">
+                <td className="px-4 py-2.5 text-ink font-medium">
                   5:4
                 </td>
                 <td className="px-4 py-2.5 text-grey">
@@ -459,7 +459,7 @@ export default function CropPhotoPerfectRatiosPage() {
         </h2>
 
         {/* Second Unsplash image */}
-        <div className="mb-8 rounded-md overflow-hidden border border-gray-100">
+        <div className="mb-8 rounded-md overflow-hidden border border-hair">
           <img
             src="https://images.unsplash.com/photo-1493863641943-9b68992a8d07?w=800&q=80&auto=format&fit=crop"
             alt="Camera and photo prints laid out showing different print sizes and compositions"
@@ -478,7 +478,7 @@ export default function CropPhotoPerfectRatiosPage() {
             href="https://photographylife.com/dpi-for-printing-photos"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
+            className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
           >
             Photography Life
           </a>
@@ -494,31 +494,31 @@ export default function CropPhotoPerfectRatiosPage() {
 
         <ul className="text-sm text-grey leading-relaxed mb-4 list-disc pl-5 space-y-2">
           <li>
-            <strong className="text-gray-800">
+            <strong className="text-ink">
               4×6 inch print (3:2 ratio):
             </strong>{" "}
             1200×1800 px minimum at 300 DPI
           </li>
           <li>
-            <strong className="text-gray-800">
+            <strong className="text-ink">
               5×7 inch print (approx 5:7 ratio):
             </strong>{" "}
             1500×2100 px minimum at 300 DPI
           </li>
           <li>
-            <strong className="text-gray-800">
+            <strong className="text-ink">
               8×10 inch print (5:4 ratio):
             </strong>{" "}
             2400×3000 px minimum at 300 DPI
           </li>
           <li>
-            <strong className="text-gray-800">
+            <strong className="text-ink">
               11×14 inch print (approx 11:14 ratio):
             </strong>{" "}
             3300×4200 px minimum at 300 DPI
           </li>
           <li>
-            <strong className="text-gray-800">
+            <strong className="text-ink">
               12×18 inch print (2:3 ratio):
             </strong>{" "}
             3600×5400 px minimum at 300 DPI
@@ -538,7 +538,7 @@ export default function CropPhotoPerfectRatiosPage() {
           This is why cropping and resizing are connected decisions.{" "}
           <Link
             href="/tools/resizepack"
-            className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
+            className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
           >
             SammaPix ResizePack
           </Link>{" "}
@@ -619,7 +619,7 @@ export default function CropPhotoPerfectRatiosPage() {
           SammaPix{" "}
           <Link
             href="/tools/croproatio"
-            className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
+            className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
           >
             CropRatio
           </Link>{" "}
@@ -629,35 +629,35 @@ export default function CropPhotoPerfectRatiosPage() {
 
         <ul className="text-sm text-grey leading-relaxed mb-4 list-disc pl-5 space-y-2">
           <li>
-            <strong className="text-gray-800">
+            <strong className="text-ink">
               Drop your photos
             </strong>{" "}
            - drag a folder or individual files into the drop zone. The
             tool accepts JPG, PNG, and WebP with no upload limit.
           </li>
           <li>
-            <strong className="text-gray-800">
+            <strong className="text-ink">
               Select your target ratio
             </strong>{" "}
            - choose from presets (1:1, 4:3, 3:2, 16:9, 9:16, 5:4) or
             enter a custom ratio for unusual formats.
           </li>
           <li>
-            <strong className="text-gray-800">
+            <strong className="text-ink">
               Choose crop positioning
             </strong>{" "}
            - center, smart-crop to the detected face or subject, or
             define a focal point manually per image.
           </li>
           <li>
-            <strong className="text-gray-800">
+            <strong className="text-ink">
               Preview before export
             </strong>{" "}
            - review each crop in the thumbnail grid. Adjust any that look
             off before downloading.
           </li>
           <li>
-            <strong className="text-gray-800">
+            <strong className="text-ink">
               Download individually or as a ZIP
             </strong>{" "}
            - all processing happens in your browser. No files are uploaded
@@ -676,7 +676,7 @@ export default function CropPhotoPerfectRatiosPage() {
           After cropping, you can optionally pass your files through{" "}
           <Link
             href="/tools/compress"
-            className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
+            className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
           >
             SammaPix Compress
           </Link>{" "}
@@ -739,7 +739,7 @@ export default function CropPhotoPerfectRatiosPage() {
           the target print ratio before uploading to any online lab.
         </p>
 
-        <hr className="my-8 border-gray-100" />
+        <hr className="my-8 border-hair" />
 
         <h2 className="font-display text-lg font-semibold text-ink mt-10 mb-4" id="faq">
           FAQ

@@ -314,7 +314,7 @@ export default function ConvertToAvifPage() {
                     name: "Is this AVIF converter free?",
                     acceptedAnswer: {
                       "@type": "Answer",
-                      text: "Yes, completely free. No signup required. Free tier supports up to 20 files per batch. Pro users can process up to 200 files per batch and download ZIP archives of any size.",
+                      text: "Yes, completely free. No signup required. Free tier supports up to 20 files per batch. Pro users can process up to 500 files per batch and download ZIP archives of any size.",
                     },
                   },
                   {
@@ -346,7 +346,7 @@ export default function ConvertToAvifPage() {
                     name: "Can I convert multiple images to AVIF at once?",
                     acceptedAnswer: {
                       "@type": "Answer",
-                      text: "Yes. Free users can convert up to 20 images per batch. Pro users can convert up to 200 per batch. Results can be downloaded individually or all at once as a ZIP archive.",
+                      text: "Yes. Free users can convert up to 20 images per batch. Pro users can convert up to 500 per batch. Results can be downloaded individually or all at once as a ZIP archive.",
                     },
                   },
                   {

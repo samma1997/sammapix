@@ -25,7 +25,7 @@ import {
 
 // ── Constants ──────────────────────────────────────────────────────────────────
 const MAX_FILES_FREE = 20;
-const MAX_FILES_PRO = 200;
+const MAX_FILES_PRO = 500;
 const MAX_FILE_SIZE = 50 * 1024 * 1024; // 50 MB
 const ACCEPT = "image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp";
 
@@ -435,7 +435,7 @@ export default function AiLabelClient() {
             onClick={() => fileInputRef.current?.click()}
             className={`border-2 border-dashed rounded-md p-10 text-center cursor-pointer transition-colors ${
               isDragOver
-                ? "border-ink bg-[#0A0A0A15]"
+                ? "border-ink bg-lime/50"
                 : "border-hair bg-white hover:border-ink"
             }`}
           >
@@ -478,7 +478,7 @@ export default function AiLabelClient() {
                       onClick={() => setPreset(p)}
                       className={`px-2.5 py-1 text-xs rounded border transition-colors ${
                         preset === p
-                          ? "border-ink bg-[#0A0A0A15] text-ink font-medium"
+                          ? "border-ink bg-lime/50 text-ink font-medium"
                           : "border-hair text-grey hover:text-ink"
                       }`}
                     >
@@ -490,7 +490,7 @@ export default function AiLabelClient() {
                     onClick={() => setPreset("custom")}
                     className={`px-2.5 py-1 text-xs rounded border transition-colors ${
                       preset === "custom"
-                        ? "border-ink bg-[#0A0A0A15] text-ink font-medium"
+                        ? "border-ink bg-lime/50 text-ink font-medium"
                         : "border-hair text-grey hover:text-ink"
                     }`}
                   >
@@ -522,7 +522,7 @@ export default function AiLabelClient() {
                       onClick={() => setPosition(pos)}
                       className={`px-2.5 py-1 text-xs rounded border transition-colors ${
                         position === pos
-                          ? "border-ink bg-[#0A0A0A15] text-ink font-medium"
+                          ? "border-ink bg-lime/50 text-ink font-medium"
                           : "border-hair text-grey hover:text-ink"
                       }`}
                     >
@@ -546,7 +546,7 @@ export default function AiLabelClient() {
                         onClick={() => setLabelStyle(s)}
                         className={`px-2.5 py-1 text-xs rounded border transition-colors ${
                           labelStyle === s
-                            ? "border-ink bg-[#0A0A0A15] text-ink font-medium"
+                            ? "border-ink bg-lime/50 text-ink font-medium"
                             : "border-hair text-grey hover:text-ink"
                         }`}
                       >
@@ -568,7 +568,7 @@ export default function AiLabelClient() {
                         onClick={() => setLabelSize(sz)}
                         className={`w-8 py-1 text-xs rounded border transition-colors ${
                           labelSize === sz
-                            ? "border-ink bg-[#0A0A0A15] text-ink font-medium"
+                            ? "border-ink bg-lime/50 text-ink font-medium"
                             : "border-hair text-grey hover:text-ink"
                         }`}
                       >
@@ -751,7 +751,7 @@ export default function AiLabelClient() {
             open={zipUpsellOpen}
             onClose={() => setZipUpsellOpen(false)}
             trigger="zip"
-            freeLimit={5}
+            freeLimit={fileLimit}
           />
         )}
         {successUpsellOpen && (

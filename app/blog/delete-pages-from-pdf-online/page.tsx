@@ -278,17 +278,17 @@ export default function DeletePagesFromPdfOnlinePage() {
         }
         ctaBlock={
           <div className="bg-paper border border-hair rounded-md p-6">
-            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
+            <h3 className="font-display text-base font-semibold text-ink mb-2">
               Delete PDF pages right now, no upload needed
             </h3>
-            <p className="text-sm text-gray-600 mb-4">
+            <p className="text-sm text-grey mb-4">
               SammaPix Remove PDF Pages runs entirely in your browser via pdf.js and pdf-lib. Thumbnail grid for
               visual selection, or type a range like 2, 5-7. Remaining pages are never degraded. No upload, no signup, free.
             </p>
             <div className="flex flex-wrap gap-3 items-center">
               <Link
                 href="/tools/remove-pdf-pages"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
               >
                 Remove PDF Pages, Free
                 <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -312,152 +312,152 @@ export default function DeletePagesFromPdfOnlinePage() {
 
         {/* ── Section 1: The upload problem ──────────────────────────────── */}
 
-        <h2 id="the-upload-problem" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="the-upload-problem" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           The problem: PDF page removal tools upload your file
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           You receive a 12-page contract PDF. You need to share pages 3 through 8 with a colleague, but pages 1, 2, and 9 through 12 contain pricing details or signatures that should not circulate. You search for &quot;delete pages from PDF&quot; and land on iLovePDF, Smallpdf, or Adobe Acrobat Online.
         </p>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           You drag the file in. The entire 12-page contract uploads to their server. You select and delete the pages you do not want. You download the result. The task is done — but your full original document, including the pages you were trying to keep private, spent time on a server you have no visibility into.
         </p>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           For documents like contracts, bank statements, medical reports, and HR files, this defeats the purpose of removing pages for privacy. I built{" "}
           <Link href="/tools/remove-pdf-pages" className="text-ink hover:underline">SammaPix Remove PDF Pages</Link>{" "}
           to solve this: the entire page deletion process runs inside your browser. No server receives your document.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           What &quot;no upload&quot; actually means
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           When you drop a PDF into SammaPix Remove PDF Pages, your browser reads the file using the{" "}
-          <a href="https://developer.mozilla.org/en-US/docs/Web/API/FileReader" target="_blank" rel="noopener noreferrer" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">FileReader API</a>{" "}
+          <a href="https://developer.mozilla.org/en-US/docs/Web/API/FileReader" target="_blank" rel="noopener noreferrer" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">FileReader API</a>{" "}
           — a standard browser API that reads local files without network access. The file stays in browser memory throughout. Processing uses{" "}
-          <a href="https://mozilla.github.io/pdf.js/" target="_blank" rel="noopener noreferrer" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">pdf.js</a>{" "}
+          <a href="https://mozilla.github.io/pdf.js/" target="_blank" rel="noopener noreferrer" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">pdf.js</a>{" "}
           (Mozilla&apos;s open-source PDF renderer, used to generate the page thumbnails) and{" "}
-          <a href="https://pdf-lib.js.org/" target="_blank" rel="noopener noreferrer" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">pdf-lib</a>{" "}
+          <a href="https://pdf-lib.js.org/" target="_blank" rel="noopener noreferrer" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">pdf-lib</a>{" "}
           (an open-source JavaScript library that can read and write PDF files). The output is served as a{" "}
-          <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">blob:</code>{" "}
+          <code className="text-xs bg-paper px-1 py-0.5 rounded font-mono">blob:</code>{" "}
           URL and downloaded directly from memory. Zero network requests carry your file.
         </p>
 
         {/* ── Section 2: How browser deletion works ──────────────────────── */}
 
-        <h2 id="how-browser-deletion-works" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="how-browser-deletion-works" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           How browser-based PDF page deletion works
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Understanding the mechanism matters because it determines what happens to the pages you keep — and the answer is: nothing. Here is the process under the hood:
         </p>
 
         <ol className="mb-4 space-y-3">
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">pdf.js renders a thumbnail for each page.</strong> When you drop the PDF, pdf.js reads and renders every page into a small canvas element in the thumbnail grid. These previews let you identify which pages are redundant — cover pages, blank pages, repeated sections, duplicate scans — before deleting anything.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">pdf.js renders a thumbnail for each page.</strong> When you drop the PDF, pdf.js reads and renders every page into a small canvas element in the thumbnail grid. These previews let you identify which pages are redundant — cover pages, blank pages, repeated sections, duplicate scans — before deleting anything.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">You select the pages to delete.</strong> Click thumbnails to highlight them in red, or type a range expression (like <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">2, 5-7</code>) in the text field to select multiple pages at once. The thumbnail grid updates to show your selection before you commit.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">You select the pages to delete.</strong> Click thumbnails to highlight them in red, or type a range expression (like <code className="text-xs bg-paper px-1 py-0.5 rounded font-mono">2, 5-7</code>) in the text field to select multiple pages at once. The thumbnail grid updates to show your selection before you commit.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">pdf-lib creates a new PDF from the retained pages.</strong> pdf-lib loads the original PDF, identifies which page indices to keep (all pages not in your selection), and copies them — with all their content, metadata, and embedded objects — into a brand new PDF document. The deleted pages are simply excluded. No content from retained pages is touched.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">pdf-lib creates a new PDF from the retained pages.</strong> pdf-lib loads the original PDF, identifies which page indices to keep (all pages not in your selection), and copies them — with all their content, metadata, and embedded objects — into a brand new PDF document. The deleted pages are simply excluded. No content from retained pages is touched.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">The new PDF is offered for download.</strong> The rebuilt PDF bytes are stored as a Blob in browser memory and downloaded directly. Nothing leaves your device.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">The new PDF is offered for download.</strong> The rebuilt PDF bytes are stored as a Blob in browser memory and downloaded directly. Nothing leaves your device.
           </li>
         </ol>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The critical insight is that pdf-lib copies pages directly from the original PDF structure. It does not render pages to images, re-encode anything, or reprocess content. This is why the quality, text selectability, and file characteristics of retained pages are identical to the original.
         </p>
 
         {/* ── Section 3: Thumbnail selection ────────────────────────────── */}
 
-        <h2 id="thumbnail-selection" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="thumbnail-selection" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Thumbnail grid: selecting pages visually
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The thumbnail grid is the core interface of the tool. When you drop a PDF, pdf.js renders a miniature preview of every page in order. You can immediately see:
         </p>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
-            <strong className="text-gray-800">Which pages are blank</strong> — easily spotted as white thumbnails
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
+            <strong className="text-ink">Which pages are blank</strong> — easily spotted as white thumbnails
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
-            <strong className="text-gray-800">Which pages are duplicates</strong> — scanned pages where the scanner passed twice
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
+            <strong className="text-ink">Which pages are duplicates</strong> — scanned pages where the scanner passed twice
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
-            <strong className="text-gray-800">Which pages belong to the wrong section</strong> — for example, a confidential annex you need to strip before forwarding
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
+            <strong className="text-ink">Which pages belong to the wrong section</strong> — for example, a confidential annex you need to strip before forwarding
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
-            <strong className="text-gray-800">Which pages are in the wrong orientation</strong> — useful when combined with{" "}
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
+            <strong className="text-ink">Which pages are in the wrong orientation</strong> — useful when combined with{" "}
             <Link href="/tools/pdf-rotate" className="text-ink hover:underline">PDF Rotate</Link>{" "}
             to fix the document first before stripping unwanted pages
           </li>
         </ul>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Clicking a thumbnail highlights it in red (marking it for deletion). Clicking it again deselects it. You can select any combination of pages — adjacent, scattered, single, or all but a few — before clicking Remove Pages.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Select All for reverse workflows
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           If you need to keep only a small number of pages from a large document, click Select All to highlight every page, then click the thumbnails of the pages you want to keep to deselect them. Only the remaining highlighted pages are deleted. This is the faster approach when, for example, you want to keep pages 7 and 8 from a 30-page report.
         </p>
 
         {/* ── Section 4: Range selection ────────────────────────────────── */}
 
-        <h2 id="range-selection" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="range-selection" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Range selection: type 2, 5-7 to delete multiple pages at once
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           For longer documents, clicking individual thumbnails can be tedious. The text field accepts a range expression that lets you specify multiple pages and ranges in one step:
         </p>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
-            <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">3</code> — selects only page 3
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
+            <code className="text-xs bg-paper px-1 py-0.5 rounded font-mono">3</code> — selects only page 3
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
-            <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">1, 4, 9</code> — selects pages 1, 4, and 9 individually
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
+            <code className="text-xs bg-paper px-1 py-0.5 rounded font-mono">1, 4, 9</code> — selects pages 1, 4, and 9 individually
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
-            <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">5-7</code> — selects pages 5, 6, and 7 as a range
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
+            <code className="text-xs bg-paper px-1 py-0.5 rounded font-mono">5-7</code> — selects pages 5, 6, and 7 as a range
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
-            <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">2, 5-7, 11</code> — selects pages 2, 5, 6, 7, and 11 in one input
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
+            <code className="text-xs bg-paper px-1 py-0.5 rounded font-mono">2, 5-7, 11</code> — selects pages 2, 5, 6, 7, and 11 in one input
           </li>
         </ul>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           When you type or paste a range expression, the corresponding thumbnails are highlighted in the grid so you can visually confirm the selection before deleting. You can further refine the selection by clicking individual thumbnails after entering a range — the two methods compose freely.
         </p>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           This range syntax is familiar to anyone who has used the page range field in a printer dialog. It handles the most common scenarios for document trimming — removing the cover page and back matter, stripping an appendix block, or deleting a run of blank scanner pages — in a single step.
         </p>
 
         {/* ── Tool CTA #1 ────────────────────────────────────────────────── */}
 
         <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
-          <p className="text-sm font-medium text-gray-900 mb-2">Remove PDF pages in your browser, no upload</p>
-          <p className="text-sm text-gray-600 mb-3">
+          <p className="text-sm font-medium text-ink mb-2">Remove PDF pages in your browser, no upload</p>
+          <p className="text-sm text-grey mb-3">
             Thumbnail grid for visual selection. Type a range like 2, 5-7 for bulk deletion. Remaining pages are
             never degraded — text stays selectable, quality unchanged. Free, no signup.
           </p>
           <Link
             href="/tools/remove-pdf-pages"
-            className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
           >
             Open Remove PDF Pages, Free <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
           </Link>
@@ -465,126 +465,126 @@ export default function DeletePagesFromPdfOnlinePage() {
 
         {/* ── Section 5: Quality preserved ──────────────────────────────── */}
 
-        <h2 id="quality-preserved" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="quality-preserved" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Remaining pages are never degraded
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Some PDF tools that delete pages do so by rendering all retained pages to images and reassembling them into a new PDF. This approach — called rasterization — converts crisp vector text into blurry pixels, removes text selectability, and may alter the file size significantly. It is a sign that the tool was built for simplicity rather than correctness.
         </p>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           SammaPix Remove PDF Pages uses the correct approach: pdf-lib copies the raw page objects from the original PDF into the new document without any intermediate rendering step. This means:
         </p>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
-            <strong className="text-gray-800">Text stays selectable.</strong> You can still highlight, copy, and search text in the output PDF.
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
+            <strong className="text-ink">Text stays selectable.</strong> You can still highlight, copy, and search text in the output PDF.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
-            <strong className="text-gray-800">Image quality is unchanged.</strong> Photos and graphics in the retained pages are bit-for-bit identical to the original.
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
+            <strong className="text-ink">Image quality is unchanged.</strong> Photos and graphics in the retained pages are bit-for-bit identical to the original.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
-            <strong className="text-gray-800">Vector graphics stay crisp.</strong> Charts, logos, and line art scale perfectly at any zoom level.
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
+            <strong className="text-ink">Vector graphics stay crisp.</strong> Charts, logos, and line art scale perfectly at any zoom level.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
-            <strong className="text-gray-800">Hyperlinks remain active.</strong> Clickable links in the retained pages continue to work.
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
+            <strong className="text-ink">Hyperlinks remain active.</strong> Clickable links in the retained pages continue to work.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
-            <strong className="text-gray-800">File size is proportional.</strong> The output PDF is roughly the same ratio as the original — if you delete 4 of 12 pages, the output is approximately two-thirds the size. No artificial inflation from re-encoding.
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
+            <strong className="text-ink">File size is proportional.</strong> The output PDF is roughly the same ratio as the original — if you delete 4 of 12 pages, the output is approximately two-thirds the size. No artificial inflation from re-encoding.
           </li>
         </ul>
 
         {/* ── Section 6: Step by step ───────────────────────────────────── */}
 
-        <h2 id="step-by-step" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="step-by-step" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           How to delete pages from a PDF, step by step
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The full process takes under a minute for most documents:
         </p>
 
         <ol className="mb-4 space-y-3">
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Go to sammapix.com/tools/remove-pdf-pages</strong> in Chrome, Safari, Firefox, or Edge. No account required.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Go to sammapix.com/tools/remove-pdf-pages</strong> in Chrome, Safari, Firefox, or Edge. No account required.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Drop your PDF onto the dropzone</strong> or click to browse for it. pdf.js renders a thumbnail for each page. The page count and file size are shown.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Drop your PDF onto the dropzone</strong> or click to browse for it. pdf.js renders a thumbnail for each page. The page count and file size are shown.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Select the pages to delete</strong> by clicking their thumbnails (they highlight in red), or by typing a range expression like <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">1, 3, 5-7</code> in the text field. The two methods work together.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Select the pages to delete</strong> by clicking their thumbnails (they highlight in red), or by typing a range expression like <code className="text-xs bg-paper px-1 py-0.5 rounded font-mono">1, 3, 5-7</code> in the text field. The two methods work together.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Review the highlighted thumbnails</strong> to confirm your selection before deleting. Click a highlighted thumbnail to deselect it. Check that the pages marked red are the ones you actually want removed.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Review the highlighted thumbnails</strong> to confirm your selection before deleting. Click a highlighted thumbnail to deselect it. Check that the pages marked red are the ones you actually want removed.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Click Remove Pages.</strong> pdf-lib builds the output PDF from all non-selected pages. This is instant for short documents and a few seconds for very large PDFs.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Click Remove Pages.</strong> pdf-lib builds the output PDF from all non-selected pages. This is instant for short documents and a few seconds for very large PDFs.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Download the result.</strong> The new PDF is served from browser memory as a Blob. The output filename indicates the original filename with the deleted pages noted. No network request occurs.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Download the result.</strong> The new PDF is served from browser memory as a Blob. The output filename indicates the original filename with the deleted pages noted. No network request occurs.
           </li>
         </ol>
 
         {/* ── Section 7: Use cases ──────────────────────────────────────── */}
 
-        <h2 id="use-cases" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="use-cases" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           When you need to delete PDF pages: common scenarios
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Page deletion is one of the most practical PDF operations. Here are the cases I see most often:
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Removing blank pages from scanned documents
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
-          Flatbed scanners using automatic document feeders often produce a blank reverse-side page for every odd-numbered original. A 10-page double-sided scan becomes a 20-page PDF with 10 blank pages interspersed. Selecting every even page (type <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">2, 4, 6, 8, 10, 12, 14, 16, 18, 20</code> in the range field) removes them all at once.
+        <p className="text-sm text-grey leading-relaxed mb-3">
+          Flatbed scanners using automatic document feeders often produce a blank reverse-side page for every odd-numbered original. A 10-page double-sided scan becomes a 20-page PDF with 10 blank pages interspersed. Selecting every even page (type <code className="text-xs bg-paper px-1 py-0.5 rounded font-mono">2, 4, 6, 8, 10, 12, 14, 16, 18, 20</code> in the range field) removes them all at once.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Stripping a cover page or confidential annex before sharing
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           A proposal or report often has a cover page with pricing for one client that you need to replace before sending to another. Or an appendix contains rate cards or internal notes not meant for external recipients. Deleting those pages in your browser — without uploading the full document to a third-party server — is the only safe way to handle this.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Removing duplicate scanned pages
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           When feeding paper through a scanner, it is easy to double-feed a page. The resulting PDF has an exact duplicate of one page at an unexpected position. The thumbnail grid makes duplicates immediately visible — they look identical to the page before or after them. Click to select and delete.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Extracting the relevant section of a long report
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           A 60-page audit report has the financial summary on pages 12 to 18. You need to email only that section to the CFO. Use Select All, then deselect pages 12 through 18 (click their thumbnails to unhighlight them), then delete everything else. The output is a 7-page PDF with only the relevant section — without uploading the full 60-page document to any server. Alternatively, use{" "}
           <Link href="/tools/pdf-split" className="text-ink hover:underline">PDF Split</Link>{" "}
           which is designed specifically for page range extraction.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Deleting a mistakenly included page from a signed contract
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           During document assembly, an old draft page sometimes gets included by mistake. If the contract is not yet fully executed, you can delete that page and regenerate the document without re-signing everything. If the document is sensitive, doing this without uploading it anywhere is a meaningful protection.
         </p>
 
         {/* ── Section 8: Comparison table ───────────────────────────────── */}
 
-        <h2 id="comparison-table" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="comparison-table" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Browser-based vs upload-based page removal: honest comparison
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Here is an objective comparison of the two approaches across dimensions that matter:
         </p>
 
@@ -592,46 +592,46 @@ export default function DeletePagesFromPdfOnlinePage() {
           <table className="w-full text-sm border-collapse">
             <thead>
               <tr>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Dimension</th>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Upload-based (iLovePDF, Smallpdf, Adobe Online)</th>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Browser-based (SammaPix)</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Dimension</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Upload-based (iLovePDF, Smallpdf, Adobe Online)</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Browser-based (SammaPix)</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Privacy</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Full document (including pages you want to keep private) uploaded to a remote server.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">File never leaves your device. Verifiable via browser Network inspector.</td>
+                <td className="p-3 border border-hair text-grey font-medium">Privacy</td>
+                <td className="p-3 border border-hair text-grey">Full document (including pages you want to keep private) uploaded to a remote server.</td>
+                <td className="p-3 border border-hair text-grey">File never leaves your device. Verifiable via browser Network inspector.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Quality of retained pages</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Depends on the tool. Some rasterize retained pages (text becomes image). Good tools preserve quality.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Always preserved. pdf-lib copies page objects directly — no rasterization, ever.</td>
+                <td className="p-3 border border-hair text-grey font-medium">Quality of retained pages</td>
+                <td className="p-3 border border-hair text-grey">Depends on the tool. Some rasterize retained pages (text becomes image). Good tools preserve quality.</td>
+                <td className="p-3 border border-hair text-grey">Always preserved. pdf-lib copies page objects directly — no rasterization, ever.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Text selectability after deletion</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Depends on the tool. Lost if the tool rasterizes retained pages.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Always preserved. Page content is copied, not re-rendered.</td>
+                <td className="p-3 border border-hair text-grey font-medium">Text selectability after deletion</td>
+                <td className="p-3 border border-hair text-grey">Depends on the tool. Lost if the tool rasterizes retained pages.</td>
+                <td className="p-3 border border-hair text-grey">Always preserved. Page content is copied, not re-rendered.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Page selection method</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Varies. Most show a thumbnail view. Some only show page numbers.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Thumbnail grid (visual) + range text input (e.g. 2, 5-7). Both methods work together.</td>
+                <td className="p-3 border border-hair text-grey font-medium">Page selection method</td>
+                <td className="p-3 border border-hair text-grey">Varies. Most show a thumbnail view. Some only show page numbers.</td>
+                <td className="p-3 border border-hair text-grey">Thumbnail grid (visual) + range text input (e.g. 2, 5-7). Both methods work together.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">File size limits</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Free plans typically cap at 5 to 25 MB. Larger files need a subscription.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Limited by device memory. No artificial cap imposed.</td>
+                <td className="p-3 border border-hair text-grey font-medium">File size limits</td>
+                <td className="p-3 border border-hair text-grey">Free plans typically cap at 5 to 25 MB. Larger files need a subscription.</td>
+                <td className="p-3 border border-hair text-grey">Limited by device memory. No artificial cap imposed.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Signup required</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Often required beyond basic free use.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">No account required.</td>
+                <td className="p-3 border border-hair text-grey font-medium">Signup required</td>
+                <td className="p-3 border border-hair text-grey">Often required beyond basic free use.</td>
+                <td className="p-3 border border-hair text-grey">No account required.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Works offline</td>
-                <td className="p-3 border border-gray-200 text-gray-600">No. Requires upload.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">After the page loads, page deletion works without an internet connection.</td>
+                <td className="p-3 border border-hair text-grey font-medium">Works offline</td>
+                <td className="p-3 border border-hair text-grey">No. Requires upload.</td>
+                <td className="p-3 border border-hair text-grey">After the page loads, page deletion works without an internet connection.</td>
               </tr>
             </tbody>
           </table>
@@ -640,15 +640,15 @@ export default function DeletePagesFromPdfOnlinePage() {
         {/* ── Tool CTA #2 ────────────────────────────────────────────────── */}
 
         <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
-          <p className="text-sm font-medium text-gray-900 mb-2">Your PDF stays on your device</p>
-          <p className="text-sm text-gray-600 mb-3">
+          <p className="text-sm font-medium text-ink mb-2">Your PDF stays on your device</p>
+          <p className="text-sm text-grey mb-3">
             Thumbnail grid for visual selection. Type ranges like 2, 5-7 for fast bulk deletion.
             Retained pages are never rasterized — text stays selectable, quality unchanged. Free.
           </p>
           <div className="flex flex-wrap gap-3">
             <Link
               href="/tools/remove-pdf-pages"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
             >
               Open Remove PDF Pages, Free <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
@@ -663,69 +663,69 @@ export default function DeletePagesFromPdfOnlinePage() {
 
         {/* ── Section 9: Verify no upload ───────────────────────────────── */}
 
-        <h2 id="verify-no-upload" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="verify-no-upload" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           How to verify no upload happens
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           You do not have to take my word for it. Here is how to confirm this yourself in under two minutes:
         </p>
 
         <ol className="mb-4 space-y-3">
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Open DevTools.</strong> Press F12 (Windows/Linux) or Command Option I (Mac) in your browser. On Safari, enable the Develop menu first in Settings → Advanced.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Open DevTools.</strong> Press F12 (Windows/Linux) or Command Option I (Mac) in your browser. On Safari, enable the Develop menu first in Settings → Advanced.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Go to the Network tab.</strong> Click Network in DevTools. Clear any existing entries.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Go to the Network tab.</strong> Click Network in DevTools. Clear any existing entries.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Drop your PDF, select pages, and click Remove Pages.</strong> Watch the Network panel throughout this process and while clicking Download.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Drop your PDF, select pages, and click Remove Pages.</strong> Watch the Network panel throughout this process and while clicking Download.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Observe: no outgoing requests carrying your file.</strong> The only network activity is the initial page load (JavaScript and CSS assets). During thumbnail rendering, page selection, deletion, and download — the Network panel shows zero outgoing requests. The PDF is processed and served entirely from browser memory.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Observe: no outgoing requests carrying your file.</strong> The only network activity is the initial page load (JavaScript and CSS assets). During thumbnail rendering, page selection, deletion, and download — the Network panel shows zero outgoing requests. The PDF is processed and served entirely from browser memory.
           </li>
         </ol>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           This is the standard method used by privacy researchers to audit browser-based tools. It is conclusive: if no network request carries your PDF bytes, the file stayed on your device.
         </p>
 
         {/* ── Section 10: Related PDF tools ────────────────────────────── */}
 
-        <h2 id="related-pdf-tools" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="related-pdf-tools" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Other PDF tools that run in your browser
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           SammaPix offers a full suite of browser-based PDF tools. All of them run locally with no upload and no server processing:
         </p>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800"><Link href="/tools/remove-pdf-pages" className="text-ink hover:underline">Remove PDF Pages</Link></strong>: delete any page or range of pages from a PDF. Thumbnail grid + range input. No upload.
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink"><Link href="/tools/remove-pdf-pages" className="text-ink hover:underline">Remove PDF Pages</Link></strong>: delete any page or range of pages from a PDF. Thumbnail grid + range input. No upload.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800"><Link href="/tools/pdf-split" className="text-ink hover:underline">PDF Split</Link></strong>: extract a page range into a separate PDF, or split a document into individual pages. Read the full guide at{" "}
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink"><Link href="/tools/pdf-split" className="text-ink hover:underline">PDF Split</Link></strong>: extract a page range into a separate PDF, or split a document into individual pages. Read the full guide at{" "}
             <Link href="/blog/split-pdf-privately-no-upload" className="text-ink hover:underline">Split a PDF privately, no upload</Link>.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800"><Link href="/tools/pdf-rotate" className="text-ink hover:underline">PDF Rotate</Link></strong>: fix sideways pages permanently. Rotation is saved into the file via the page Rotate property — not a viewer-level display setting. Read the full guide at{" "}
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink"><Link href="/tools/pdf-rotate" className="text-ink hover:underline">PDF Rotate</Link></strong>: fix sideways pages permanently. Rotation is saved into the file via the page Rotate property — not a viewer-level display setting. Read the full guide at{" "}
             <Link href="/blog/rotate-pdf-online-no-upload" className="text-ink hover:underline">Rotate a PDF online without uploading it</Link>.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800"><Link href="/tools/pdf-compress" className="text-ink hover:underline">PDF Compress</Link></strong>: reduce file size by rasterizing and re-encoding page images. Best for scanned documents and image-heavy PDFs. Read the full guide at{" "}
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink"><Link href="/tools/pdf-compress" className="text-ink hover:underline">PDF Compress</Link></strong>: reduce file size by rasterizing and re-encoding page images. Best for scanned documents and image-heavy PDFs. Read the full guide at{" "}
             <Link href="/blog/compress-pdf-online-no-upload" className="text-ink hover:underline">Compress a PDF online without uploading it</Link>.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800"><Link href="/tools/pdf-merge" className="text-ink hover:underline">PDF Merge</Link></strong>: combine multiple PDFs into one. Useful when you need to reassemble a document after editing sections separately.
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink"><Link href="/tools/pdf-merge" className="text-ink hover:underline">PDF Merge</Link></strong>: combine multiple PDFs into one. Useful when you need to reassemble a document after editing sections separately.
           </li>
         </ul>
 
         {/* ── Tool CTA #3 ────────────────────────────────────────────────── */}
 
-        <div data-tts-skip className="bg-gray-50 border border-gray-200 rounded-md p-5 mb-8">
-          <p className="text-sm font-medium text-gray-900 mb-2">All your PDF needs, all in-browser</p>
-          <p className="text-sm text-gray-600 mb-3">
+        <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
+          <p className="text-sm font-medium text-ink mb-2">All your PDF needs, all in-browser</p>
+          <p className="text-sm text-grey mb-3">
             Remove pages, split, rotate, compress, and merge PDFs without uploading them anywhere.
             All tools run locally in your browser via pdf.js and pdf-lib. No server. No signup. No watermark.
           </p>
@@ -766,13 +766,13 @@ export default function DeletePagesFromPdfOnlinePage() {
         {/* ── FAQ ──────────────────────────────────────────────────────────── */}
 
         <section id="faq">
-          <h2 className="font-display text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+          <h2 className="font-display text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
             FAQ
           </h2>
           {faqSchema.mainEntity.map((item, i) => (
             <div key={i} className="mb-6">
-              <h3 className="font-display text-base font-medium text-gray-900 mb-2">{item.name}</h3>
-              <p className="text-sm text-gray-600 leading-relaxed">{item.acceptedAnswer.text}</p>
+              <h3 className="font-display text-base font-medium text-ink mb-2">{item.name}</h3>
+              <p className="text-sm text-grey leading-relaxed">{item.acceptedAnswer.text}</p>
             </div>
           ))}
         </section>

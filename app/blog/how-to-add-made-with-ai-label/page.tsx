@@ -262,23 +262,23 @@ export default function HowToAddMadeWithAiLabelPage() {
         }
         ctaBlock={
           <div className="bg-paper border border-hair rounded-md p-6">
-            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
+            <h3 className="font-display text-base font-semibold text-ink mb-2">
               Add a Made with AI label now, free, no upload
             </h3>
-            <p className="text-sm text-gray-600 mb-4">
+            <p className="text-sm text-grey mb-4">
               Drop your AI-generated images into the SammaPix AI Label tool. Pick your text, position and style, then download. Everything runs in your browser: no files are ever uploaded.
             </p>
             <div className="flex flex-wrap gap-3">
               <Link
                 href="/tools/ai-label"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
               >
                 Open AI Label Tool
                 <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
               </Link>
               <Link
                 href="/blog/eu-ai-act-label-ai-content"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-white text-gray-700 text-sm font-medium rounded-md border border-gray-200 hover:bg-gray-50 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-white text-grey text-sm font-medium rounded-md border border-hair hover:bg-paper transition-colors"
               >
                 Read the EU AI Act guide
               </Link>
@@ -287,17 +287,17 @@ export default function HowToAddMadeWithAiLabelPage() {
         }
       >
         {/* Quick answer block */}
-        <div className="mb-8 p-4 bg-gray-50 border-l-4 border-ink rounded-r-md">
+        <div className="mb-8 p-4 bg-paper border-l-4 border-ink rounded-r-md">
           <p className="text-xs font-semibold text-ink mb-1.5 uppercase tracking-wide">
             Quick Answer
           </p>
-          <p className="text-sm text-gray-700 leading-relaxed">
+          <p className="text-sm text-grey leading-relaxed">
             Open{" "}
-            <Link href="/tools/ai-label" className="text-gray-900 underline underline-offset-2">
+            <Link href="/tools/ai-label" className="text-ink underline underline-offset-2">
               sammapix.com/tools/ai-label
             </Link>
             , drop your image, choose a label text and position, click download. No upload, no signup, free. For the legal background on why you may need this, read{" "}
-            <Link href="/blog/eu-ai-act-label-ai-content" className="text-gray-900 underline underline-offset-2">
+            <Link href="/blog/eu-ai-act-label-ai-content" className="text-ink underline underline-offset-2">
               the EU AI Act disclosure guide
             </Link>
             .
@@ -316,7 +316,7 @@ export default function HowToAddMadeWithAiLabelPage() {
         </p>
         <p className="text-sm text-grey leading-relaxed mb-4">
           For a thorough legal breakdown of who must comply, what the exemptions are, and what machine-readable marking means,{" "}
-          <Link href="/blog/eu-ai-act-label-ai-content" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
+          <Link href="/blog/eu-ai-act-label-ai-content" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">
             read the full EU AI Act guide
           </Link>
           . This article focuses on the practical how-to: getting the label onto your images quickly, correctly, and without handing your files to a third-party server.
@@ -331,7 +331,7 @@ export default function HowToAddMadeWithAiLabelPage() {
         </h2>
         <p className="text-sm text-grey leading-relaxed mb-4">
           The{" "}
-          <Link href="/tools/ai-label" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
+          <Link href="/tools/ai-label" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">
             SammaPix AI Label tool
           </Link>{" "}
           runs entirely in your browser using the Canvas API. Every operation happens in local memory. No file is transmitted to any server at any point in the workflow. The result is a labeled copy of your image ready to publish or hand off to a client.
@@ -342,7 +342,7 @@ export default function HowToAddMadeWithAiLabelPage() {
         </h3>
         <p className="text-sm text-grey leading-relaxed mb-4">
           Navigate to{" "}
-          <Link href="/tools/ai-label" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
+          <Link href="/tools/ai-label" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">
             sammapix.com/tools/ai-label
           </Link>{" "}
           in any modern browser. Chrome, Firefox, Safari, and Edge all work. No extension, no plugin, and no account are required. The tool loads in a few seconds from a Vercel edge network, so the interface appears almost instantly regardless of your location.
@@ -403,7 +403,7 @@ export default function HowToAddMadeWithAiLabelPage() {
             "Center (rarely used for disclosure labels but available for specific design needs)",
           ].map((item) => (
             <li key={item} className="flex items-start gap-2 text-sm text-grey leading-relaxed">
-              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-300 shrink-0" />
+              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-hair shrink-0" />
               {item}
             </li>
           ))}
@@ -413,19 +413,19 @@ export default function HowToAddMadeWithAiLabelPage() {
         </p>
         <ul className="space-y-3 mb-6 pl-4">
           <li className="flex items-start gap-2 text-sm text-grey leading-relaxed">
-            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-800 shrink-0" />
+            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-ink shrink-0" />
             <span>
               <strong className="text-ink">Solid</strong> renders a fully opaque background behind the label text. Maximum legibility on any image. Appropriate when you want the disclosure to be unmissably visible.
             </span>
           </li>
           <li className="flex items-start gap-2 text-sm text-grey leading-relaxed">
-            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-400 shrink-0" />
+            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-hair shrink-0" />
             <span>
               <strong className="text-ink">Subtle</strong> uses a semi-transparent background so the underlying image shows through. A good choice for artistic and creative works where the regulation permits a lighter disclosure approach.
             </span>
           </li>
           <li className="flex items-start gap-2 text-sm text-grey leading-relaxed">
-            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-200 shrink-0" />
+            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-hair shrink-0" />
             <span>
               <strong className="text-ink">Outline</strong> draws the label text with a thin border and no filled background. The most minimal and unobtrusive option, suited to images with clean, predictable background areas.
             </span>
@@ -582,7 +582,7 @@ export default function HowToAddMadeWithAiLabelPage() {
           The tool writes only the downloaded copies. Your source files remain unchanged on your device. Maintaining a clean folder of originals lets you re-run the labeling step with different settings if a platform has different display requirements (for example, square crops for Instagram versus landscape for LinkedIn) without going back to the AI generator.
         </p>
         <p className="text-sm text-grey leading-relaxed mb-4">
-          A simple naming convention makes this sustainable: originals in a folder called <code className="text-xs bg-gray-100 px-1.5 py-0.5 rounded">raw</code>, labeled outputs in a folder called <code className="text-xs bg-gray-100 px-1.5 py-0.5 rounded">labeled</code>, published versions in a folder called <code className="text-xs bg-gray-100 px-1.5 py-0.5 rounded">live</code>. Three folders, zero confusion.
+          A simple naming convention makes this sustainable: originals in a folder called <code className="text-xs bg-paper px-1.5 py-0.5 rounded">raw</code>, labeled outputs in a folder called <code className="text-xs bg-paper px-1.5 py-0.5 rounded">labeled</code>, published versions in a folder called <code className="text-xs bg-paper px-1.5 py-0.5 rounded">live</code>. Three folders, zero confusion.
         </p>
 
         {/* Section 5: alternatives */}
@@ -618,7 +618,7 @@ export default function HowToAddMadeWithAiLabelPage() {
         </p>
         <p className="text-sm text-grey leading-relaxed mb-4">
           The practical conclusion: use a browser-based tool like{" "}
-          <Link href="/tools/ai-label" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
+          <Link href="/tools/ai-label" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">
             SammaPix AI Label
           </Link>{" "}
           for the visible human-readable disclosure. Rely on C2PA metadata from the generation platform (where available) for the machine-readable layer. Both together give you the most complete coverage of the Article 50 requirements.
@@ -662,7 +662,7 @@ export default function HowToAddMadeWithAiLabelPage() {
         </div>
 
         {/* FAQ Section */}
-        <div className="mt-10 pt-8 border-t border-gray-100">
+        <div className="mt-10 pt-8 border-t border-hair">
           <h2 id="faq" className="text-lg font-semibold text-ink mb-6">
             FAQ
           </h2>

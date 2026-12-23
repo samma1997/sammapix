@@ -169,17 +169,17 @@ export default function ComeConvertireWebpInJpgPage() {
         }
         ctaBlock={
           <div className="bg-paper border border-hair rounded-md p-6">
-            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
+            <h3 className="font-display text-base font-semibold text-ink mb-2">
               Converti i tuoi WebP in JPG, gratis e senza caricare nulla
             </h3>
-            <p className="text-sm text-gray-600 mb-4">
+            <p className="text-sm text-grey mb-4">
               Trascina il file WebP in SammaPix e scarica il JPG in un attimo.
               Tutto nel browser, l’immagine non lascia il dispositivo. Senza
               registrazione.
             </p>
             <Link
               href="/it/convertire-immagini"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
             >
               Converti WebP in JPG, gratis
               <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -187,7 +187,7 @@ export default function ComeConvertireWebpInJpgPage() {
           </div>
         }
       >
-        <h2 id="cos-e-webp" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="cos-e-webp" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Cos’è il formato WebP e perché lo trovi ovunque
         </h2>
         <p>
@@ -199,7 +199,7 @@ export default function ComeConvertireWebpInJpgPage() {
           formato WebP anche senza averlo scelto.
         </p>
 
-        <h2 id="perche-non-si-apre" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="perche-non-si-apre" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Perché un file WebP a volte non si apre
         </h2>
         <p>
@@ -212,7 +212,7 @@ export default function ComeConvertireWebpInJpgPage() {
           accetta tutto.
         </p>
 
-        <h2 id="convertire-nel-browser" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="convertire-nel-browser" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Come convertire WebP in JPG nel browser
         </h2>
         <p>
@@ -235,7 +235,7 @@ export default function ComeConvertireWebpInJpgPage() {
           <Link href="/it/tools/comprimere-immagini" className="underline">comprimere le immagini</Link>.
         </p>
 
-        <h2 id="per-dispositivo" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="per-dispositivo" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Da Windows, Mac, iPhone o Android
         </h2>
         <p>
@@ -248,7 +248,7 @@ export default function ComeConvertireWebpInJpgPage() {
           scaricati tanti.
         </p>
 
-        <h2 id="quando-tenere-webp" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="quando-tenere-webp" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Quando invece conviene tenere il WebP
         </h2>
         <p>
@@ -260,23 +260,23 @@ export default function ComeConvertireWebpInJpgPage() {
           scegliendo WebP come destinazione.
         </p>
 
-        <h2 id="faq" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="faq" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Domande frequenti
         </h2>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">Come convertire WebP in JPG gratis?</h3>
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">Come convertire WebP in JPG gratis?</h3>
         <p>
           Apri il browser, vai su SammaPix, trascina il file WebP e scarica il
           JPG. Tutto nel browser, senza programmi e senza upload.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">Perché non riesco ad aprire un file WebP?</h3>
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">Perché non riesco ad aprire un file WebP?</h3>
         <p>
           Perché molti programmi, soprattutto i più vecchi, non riconoscono il
           WebP. Convertendolo in JPG lo apri ovunque.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">Convertire WebP in JPG fa perdere qualità?</h3>
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">Convertire WebP in JPG fa perdere qualità?</h3>
         <p>
           A qualità alta la differenza è impercettibile, e in cambio ottieni un
           file compatibile con tutto.

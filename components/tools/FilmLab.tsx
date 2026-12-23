@@ -1054,7 +1054,7 @@ export default function FilmLab() {
                   )}
 
                   {entry.error && (
-                    <div className="absolute top-1.5 left-1.5 bg-red-600 text-white text-[10px] px-1.5 py-0.5 rounded">
+                    <div className="absolute top-1.5 left-1.5 bg-[#B42318] text-white text-[10px] px-1.5 py-0.5 rounded">
                       Error
                     </div>
                   )}

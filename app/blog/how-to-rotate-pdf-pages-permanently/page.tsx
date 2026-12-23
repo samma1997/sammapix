@@ -279,10 +279,10 @@ export default function HowToRotatePdfPagesPermanentlyPage() {
         }
         ctaBlock={
           <div className="bg-paper border border-hair rounded-md p-6">
-            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
+            <h3 className="font-display text-base font-semibold text-ink mb-2">
               Fix your PDF orientation permanently, no upload needed
             </h3>
-            <p className="text-sm text-gray-600 mb-4">
+            <p className="text-sm text-grey mb-4">
               SammaPix PDF Rotate writes the rotation into the PDF file itself using pdf-lib. The result opens correctly
               in every viewer — Adobe Reader, macOS Preview, Chrome, Firefox — on every device. Text stays selectable.
               No rasterization. Free, no signup.
@@ -290,7 +290,7 @@ export default function HowToRotatePdfPagesPermanentlyPage() {
             <div className="flex flex-wrap gap-3 items-center">
               <Link
                 href="/tools/pdf-rotate"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
               >
                 Open PDF Rotate, Free
                 <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -314,78 +314,78 @@ export default function HowToRotatePdfPagesPermanentlyPage() {
 
         {/* ── Section 1: The core problem ────────────────────────────────── */}
 
-        <h2 id="the-core-problem" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="the-core-problem" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Why your PDF rotation does not stick
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           You received a scanned document where three pages are sideways. You opened it in Preview, pressed Cmd+L a couple of times, and the pages look correct. You close the file, send it to a colleague, and they tell you the pages are still sideways in their viewer. Or you reopen the file yourself the next day and it is wrong again.
         </p>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           This is one of the most confusing PDF experiences people have, because the rotation looks like it worked. The issue is not that the rotation failed — it is that you applied the wrong kind of rotation. There are two fundamentally different ways to rotate a PDF page, and only one of them saves the change into the file.
         </p>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Understanding this distinction will save you significant frustration, and the fix — once you know it — takes under a minute and requires no software installation.
         </p>
 
         {/* ── Section 2: Viewer vs file rotation ────────────────────────── */}
 
-        <h2 id="viewer-vs-file-rotation" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="viewer-vs-file-rotation" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           The two types of PDF rotation: viewer vs file
         </h2>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Type 1: Viewer rotation (display preference only)
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           When a PDF viewer provides a rotation button or keyboard shortcut, it often applies that rotation as a display preference — changing how the viewer renders the page on your screen without modifying the underlying PDF file. The viewer stores this preference in its own cache or settings, not in the PDF. When a different application opens the same PDF file, it reads the original file without that preference and shows the page at its original (wrong) orientation.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Type 2: File rotation (Rotate property in the PDF page structure)
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
-          The PDF specification (ISO 32000) defines a <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">Rotate</code> property in the page dictionary. This is an integer (0, 90, 180, or 270) that instructs every viewer how many degrees to rotate the page before displaying it. When a tool writes this value into the PDF file and saves the result, the rotation is permanent and universal. Every viewer on every platform reads the file, finds the Rotate value, and renders the page correctly — automatically, without any user action.
+        <p className="text-sm text-grey leading-relaxed mb-3">
+          The PDF specification (ISO 32000) defines a <code className="text-xs bg-paper px-1 py-0.5 rounded font-mono">Rotate</code> property in the page dictionary. This is an integer (0, 90, 180, or 270) that instructs every viewer how many degrees to rotate the page before displaying it. When a tool writes this value into the PDF file and saves the result, the rotation is permanent and universal. Every viewer on every platform reads the file, finds the Rotate value, and renders the page correctly — automatically, without any user action.
         </p>
 
         <div className="overflow-x-auto mb-6">
           <table className="w-full text-sm border-collapse">
             <thead>
               <tr>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Property</th>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Viewer rotation</th>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">File rotation (Rotate key)</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Property</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Viewer rotation</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">File rotation (Rotate key)</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Where stored</td>
-                <td className="p-3 border border-gray-200 text-gray-600">In the viewer's own cache or preferences</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Inside the PDF file (page dictionary)</td>
+                <td className="p-3 border border-hair text-grey font-medium">Where stored</td>
+                <td className="p-3 border border-hair text-grey">In the viewer's own cache or preferences</td>
+                <td className="p-3 border border-hair text-grey">Inside the PDF file (page dictionary)</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Visible in same viewer</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Yes, as long as the cache exists</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Yes</td>
+                <td className="p-3 border border-hair text-grey font-medium">Visible in same viewer</td>
+                <td className="p-3 border border-hair text-grey">Yes, as long as the cache exists</td>
+                <td className="p-3 border border-hair text-grey">Yes</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Visible in other viewers</td>
-                <td className="p-3 border border-gray-200 text-gray-600">No — other apps read the original file</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Yes — every viewer reads the Rotate property</td>
+                <td className="p-3 border border-hair text-grey font-medium">Visible in other viewers</td>
+                <td className="p-3 border border-hair text-grey">No — other apps read the original file</td>
+                <td className="p-3 border border-hair text-grey">Yes — every viewer reads the Rotate property</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Visible to email recipients</td>
-                <td className="p-3 border border-gray-200 text-gray-600">No — they see the original orientation</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Yes — the rotation is in the file they receive</td>
+                <td className="p-3 border border-hair text-grey font-medium">Visible to email recipients</td>
+                <td className="p-3 border border-hair text-grey">No — they see the original orientation</td>
+                <td className="p-3 border border-hair text-grey">Yes — the rotation is in the file they receive</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Persists after reinstalling the viewer</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Usually not</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Yes — it is in the file, not the app</td>
+                <td className="p-3 border border-hair text-grey font-medium">Persists after reinstalling the viewer</td>
+                <td className="p-3 border border-hair text-grey">Usually not</td>
+                <td className="p-3 border border-hair text-grey">Yes — it is in the file, not the app</td>
               </tr>
             </tbody>
           </table>
@@ -393,69 +393,69 @@ export default function HowToRotatePdfPagesPermanentlyPage() {
 
         {/* ── Section 3: macOS Preview behavior ─────────────────────────── */}
 
-        <h2 id="macos-preview-behavior" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="macos-preview-behavior" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           macOS Preview: when it saves and when it does not
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           macOS Preview is the most common source of PDF rotation confusion because it behaves differently depending on exactly what you do. Here is a precise breakdown:
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           What saves the rotation permanently
         </h3>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
-            <strong className="text-gray-800">Tools → Rotate Left or Rotate Right</strong> (from the menu), followed by <strong className="text-gray-800">File → Save</strong> (Cmd+S) — This writes the rotation into the PDF and saves the file. When you send this file to someone, they will see the correct orientation.
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
+            <strong className="text-ink">Tools → Rotate Left or Rotate Right</strong> (from the menu), followed by <strong className="text-ink">File → Save</strong> (Cmd+S) — This writes the rotation into the PDF and saves the file. When you send this file to someone, they will see the correct orientation.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
-            <strong className="text-gray-800">File → Export as PDF</strong> after rotating — Exports a new PDF file with the rotation embedded.
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
+            <strong className="text-ink">File → Export as PDF</strong> after rotating — Exports a new PDF file with the rotation embedded.
           </li>
         </ul>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           What does NOT save the rotation permanently
         </h3>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
-            <strong className="text-gray-800">Pressing Cmd+L</strong> — This is the &quot;Rotate Left (counterclockwise)&quot; view keyboard shortcut. It changes the display without touching the file. It does not prompt you to save. The rotation exists only in Preview&apos;s memory for that session.
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
+            <strong className="text-ink">Pressing Cmd+L</strong> — This is the &quot;Rotate Left (counterclockwise)&quot; view keyboard shortcut. It changes the display without touching the file. It does not prompt you to save. The rotation exists only in Preview&apos;s memory for that session.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
-            <strong className="text-gray-800">Rotating via the toolbar button without saving</strong> — If you use the rotate button and close the window without choosing Save, Preview may auto-save the view state in its own database, which makes the file look correct when you reopen it in Preview on the same Mac. But the PDF file itself is unchanged, and it will appear wrong on other devices.
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
+            <strong className="text-ink">Rotating via the toolbar button without saving</strong> — If you use the rotate button and close the window without choosing Save, Preview may auto-save the view state in its own database, which makes the file look correct when you reopen it in Preview on the same Mac. But the PDF file itself is unchanged, and it will appear wrong on other devices.
           </li>
         </ul>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The source of confusion: Preview caches its view state per file, so the rotation appears to &quot;stick&quot; on your Mac even when the file was not modified. Open the same file on a Windows PC or an iPhone and the original (wrong) orientation reappears. If you check File → Revert To → Browse All Versions in Preview, you can confirm whether the file was actually changed.
         </p>
 
         {/* ── Section 4: Chrome behavior ─────────────────────────────────── */}
 
-        <h2 id="chrome-behavior" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="chrome-behavior" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Chrome PDF viewer: display-only, always
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Chrome&apos;s built-in PDF viewer (based on Google&apos;s PDFium engine) provides a rotation button in the toolbar. This is purely a display rotation — there is no mechanism to save it back to the PDF file. If you rotate a page in Chrome and then download the PDF, the downloaded file has the original orientation. There is no Save function for rotation in Chrome&apos;s PDF viewer.
         </p>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           This is by design: Chrome&apos;s PDF viewer is intended for reading and printing, not editing. The rotation exists only within your current browser tab and disappears when you navigate away or refresh the page.
         </p>
 
         {/* ── Tool CTA #1 ────────────────────────────────────────────────── */}
 
         <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
-          <p className="text-sm font-medium text-gray-900 mb-2">Save the rotation permanently into your PDF</p>
-          <p className="text-sm text-gray-600 mb-3">
+          <p className="text-sm font-medium text-ink mb-2">Save the rotation permanently into your PDF</p>
+          <p className="text-sm text-grey mb-3">
             SammaPix PDF Rotate uses pdf-lib to write the Rotate key into the PDF file. The result opens correctly
             in every viewer on every device. No upload, no rasterization, text stays selectable. Free, no signup.
           </p>
           <Link
             href="/tools/pdf-rotate"
-            className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
           >
             Open PDF Rotate, Free <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
           </Link>
@@ -463,170 +463,170 @@ export default function HowToRotatePdfPagesPermanentlyPage() {
 
         {/* ── Section 5: Adobe Reader behavior ──────────────────────────── */}
 
-        <h2 id="adobe-reader-behavior" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="adobe-reader-behavior" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Adobe Reader: the one tool that saves correctly (with conditions)
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Adobe Acrobat (the full paid version, not Adobe Reader) does support permanent page rotation via the Organize Pages panel. You can rotate one or more pages, save the file, and the rotation is written permanently into the PDF. Recipients will see the correct orientation in any viewer.
         </p>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Adobe Reader (the free version) does not support editing. The View menu rotation in Adobe Reader is a display preference only, not saved to the file. If your PDF is password-protected for editing (an owner password that allows reading but not changes), even Adobe Acrobat will not be able to write the rotation without the owner password.
         </p>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Adobe Acrobat costs $179.88 per year as a subscription. For occasional PDF rotation, a free browser-based tool is a significantly more practical option.
         </p>
 
         {/* ── Section 6: How the PDF Rotate key works ───────────────────── */}
 
-        <h2 id="how-pdf-rotate-key-works" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="how-pdf-rotate-key-works" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           How the PDF Rotate property works under the hood
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
-          The PDF format is a structured file format defined by ISO 32000. Each page in a PDF is represented as a page object — a dictionary of properties that describe the page content, dimensions, and rendering settings. One of those properties is <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">Rotate</code>.
+        <p className="text-sm text-grey leading-relaxed mb-3">
+          The PDF format is a structured file format defined by ISO 32000. Each page in a PDF is represented as a page object — a dictionary of properties that describe the page content, dimensions, and rendering settings. One of those properties is <code className="text-xs bg-paper px-1 py-0.5 rounded font-mono">Rotate</code>.
         </p>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The specification says: &quot;The number of degrees by which the page shall be rotated clockwise when displayed or printed. The value shall be a multiple of 90. Default value: 0.&quot;
         </p>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
-          So a page with <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">/Rotate 90</code> in its dictionary will be rotated 90 degrees clockwise by every compliant viewer before display. A page with <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">/Rotate 0</code> (or no Rotate entry at all, since 0 is the default) displays at its native orientation.
+        <p className="text-sm text-grey leading-relaxed mb-3">
+          So a page with <code className="text-xs bg-paper px-1 py-0.5 rounded font-mono">/Rotate 90</code> in its dictionary will be rotated 90 degrees clockwise by every compliant viewer before display. A page with <code className="text-xs bg-paper px-1 py-0.5 rounded font-mono">/Rotate 0</code> (or no Rotate entry at all, since 0 is the default) displays at its native orientation.
         </p>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           When you use SammaPix PDF Rotate:
         </p>
 
         <ol className="mb-4 space-y-2">
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            pdf-lib reads the current <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">Rotate</code> value for each selected page (defaulting to 0 if absent)
+          <li className="text-sm text-grey ml-5 list-decimal">
+            pdf-lib reads the current <code className="text-xs bg-paper px-1 py-0.5 rounded font-mono">Rotate</code> value for each selected page (defaulting to 0 if absent)
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
+          <li className="text-sm text-grey ml-5 list-decimal">
             It adds your chosen rotation (90, 180, or 270) to the existing value, modulo 360
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
+          <li className="text-sm text-grey ml-5 list-decimal">
             It writes the new value into the page&apos;s dictionary
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
+          <li className="text-sm text-grey ml-5 list-decimal">
             It serializes the modified PDF to bytes and makes them available for download
           </li>
         </ol>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The page content stream — which contains all the text characters, font references, image data, and vector paths — is not touched. Only the Rotate property in the page dictionary changes.
         </p>
 
         {/* ── Section 7: How to fix permanently ─────────────────────────── */}
 
-        <h2 id="how-to-fix-permanently" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="how-to-fix-permanently" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           How to permanently save a PDF rotation, step by step
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Here is the complete process using SammaPix PDF Rotate:
         </p>
 
         <ol className="mb-4 space-y-3">
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Go to sammapix.com/tools/pdf-rotate</strong> in any modern browser. No download, no account, no payment required.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Go to sammapix.com/tools/pdf-rotate</strong> in any modern browser. No download, no account, no payment required.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Drop your PDF.</strong> pdf.js renders a thumbnail for every page. You can see exactly which pages are in the wrong orientation before making any changes.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Drop your PDF.</strong> pdf.js renders a thumbnail for every page. You can see exactly which pages are in the wrong orientation before making any changes.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Select the sideways pages.</strong> Click their thumbnails. Use Select All if the whole document needs rotating.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Select the sideways pages.</strong> Click their thumbnails. Use Select All if the whole document needs rotating.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Click the correct rotation button.</strong> Rotate 90° (clockwise), Rotate 180° (upside down), or Rotate 270° (counter-clockwise). The thumbnails update immediately so you can confirm the result.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Click the correct rotation button.</strong> Rotate 90° (clockwise), Rotate 180° (upside down), or Rotate 270° (counter-clockwise). The thumbnails update immediately so you can confirm the result.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Click Download.</strong> pdf-lib writes the Rotate property into each affected page and produces the output PDF. Download it and replace the original file.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Click Download.</strong> pdf-lib writes the Rotate property into each affected page and produces the output PDF. Download it and replace the original file.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Verify in a second viewer.</strong> Open the downloaded file in Chrome or Firefox (different from the viewer you usually use). The pages should show in the correct orientation without any manual rotation. This confirms the Rotate property is correctly written into the file.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Verify in a second viewer.</strong> Open the downloaded file in Chrome or Firefox (different from the viewer you usually use). The pages should show in the correct orientation without any manual rotation. This confirms the Rotate property is correctly written into the file.
           </li>
         </ol>
 
         {/* ── Section 8: Why quality is unchanged ───────────────────────── */}
 
-        <h2 id="why-quality-unchanged" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="why-quality-unchanged" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Why the quality and text are unchanged after rotation
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Some people expect that rotating a PDF permanently would require re-encoding the pages — similar to how rotating a JPEG image re-encodes the pixel grid and can introduce quality loss. For PDF rotation via the Rotate property, this concern does not apply.
         </p>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The PDF Rotate property is an instruction to the viewer: &quot;display this page rotated by this many degrees.&quot; The page content itself is stored at its original orientation and resolution. Nothing is re-rendered or re-encoded. When the viewer reads the file, it renders the content at original quality and then applies the rotation as a display transformation — using GPU-accelerated rendering that introduces zero quality loss.
         </p>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The practical result: after downloading the rotated PDF from SammaPix PDF Rotate:
         </p>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">All text is still fully selectable and searchable</li>
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">All images are at their original resolution</li>
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">Hyperlinks remain active</li>
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">The file size is essentially identical to the original</li>
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">Accessibility features (screen reader support) are fully preserved</li>
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">All text is still fully selectable and searchable</li>
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">All images are at their original resolution</li>
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">Hyperlinks remain active</li>
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">The file size is essentially identical to the original</li>
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">Accessibility features (screen reader support) are fully preserved</li>
         </ul>
 
         {/* ── Section 9: Common scenarios ────────────────────────────────── */}
 
-        <h2 id="common-scenarios" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="common-scenarios" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Common rotation scenarios and the right fix for each
         </h2>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Scenario 1: Scanned document where a few pages are sideways
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           This is the most common case. The scanner fed the pages at a 90-degree angle for a few sheets. Use SammaPix PDF Rotate, click the sideways page thumbnails individually, apply Rotate 90° or 270° to bring them upright, and download. The other pages are untouched.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Scenario 2: An entire document scanned upside down
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Click Select All, then Rotate 180°. Every page is flipped. The thumbnails update to confirm. Download the corrected file.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Scenario 3: Mixed portrait and landscape pages in the wrong orientation
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           A document where some pages should be portrait and others landscape (for example, a report with embedded wide tables). Use the thumbnail grid to identify which pages need rotating, select only those, and apply the appropriate rotation. The per-page Rotate property means each page can have a different rotation value, giving you precise control.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Scenario 4: A PDF where Preview shows the correct orientation but others do not
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           This is exactly the viewer-cache situation described above. The PDF was not actually saved with the rotation — Preview stored it in its own state. The fix is to run the file through SammaPix PDF Rotate, which reads the actual PDF orientation (not Preview&apos;s cached state), applies the correct rotation, and saves it into the file. After this, the correct orientation is seen everywhere.
         </p>
 
         {/* ── Tool CTA #2 ────────────────────────────────────────────────── */}
 
         <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
-          <p className="text-sm font-medium text-gray-900 mb-2">Fix any PDF orientation scenario permanently</p>
-          <p className="text-sm text-gray-600 mb-3">
+          <p className="text-sm font-medium text-ink mb-2">Fix any PDF orientation scenario permanently</p>
+          <p className="text-sm text-grey mb-3">
             Per-page thumbnail preview, 90/180/270 degree rotation, Select All for the whole document.
             Text stays selectable. No upload. Works in every browser. Free.
           </p>
           <div className="flex flex-wrap gap-3">
             <Link
               href="/tools/pdf-rotate"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
             >
               Open PDF Rotate, Free <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
@@ -641,35 +641,35 @@ export default function HowToRotatePdfPagesPermanentlyPage() {
 
         {/* ── Section 10: Related PDF tools ─────────────────────────────── */}
 
-        <h2 id="related-pdf-tools" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="related-pdf-tools" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Other browser-based PDF tools from SammaPix
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           If you work with PDFs regularly, these tools handle the most common tasks without uploading your files anywhere:
         </p>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800"><Link href="/tools/pdf-rotate" className="text-ink hover:underline">PDF Rotate</Link></strong>: permanently fix page orientation using pdf-lib. Per-page or bulk, 90/180/270 degrees. Text stays selectable. No upload.
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink"><Link href="/tools/pdf-rotate" className="text-ink hover:underline">PDF Rotate</Link></strong>: permanently fix page orientation using pdf-lib. Per-page or bulk, 90/180/270 degrees. Text stays selectable. No upload.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800"><Link href="/tools/pdf-split" className="text-ink hover:underline">PDF Split</Link></strong>: extract specific pages or split the document into individual pages. Useful for removing the sideways pages before rotating and reinserting them.
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink"><Link href="/tools/pdf-split" className="text-ink hover:underline">PDF Split</Link></strong>: extract specific pages or split the document into individual pages. Useful for removing the sideways pages before rotating and reinserting them.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800"><Link href="/tools/pdf-merge" className="text-ink hover:underline">PDF Merge</Link></strong>: combine multiple PDFs into one. After rotating and downloading individual sections, merge them back into a single document.
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink"><Link href="/tools/pdf-merge" className="text-ink hover:underline">PDF Merge</Link></strong>: combine multiple PDFs into one. After rotating and downloading individual sections, merge them back into a single document.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800"><Link href="/tools/pdf-compress" className="text-ink hover:underline">PDF Compress</Link></strong>: reduce file size by re-encoding page images as JPEG. Best for scanned, image-heavy PDFs. Full guide at{" "}
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink"><Link href="/tools/pdf-compress" className="text-ink hover:underline">PDF Compress</Link></strong>: reduce file size by re-encoding page images as JPEG. Best for scanned, image-heavy PDFs. Full guide at{" "}
             <Link href="/blog/compress-pdf-online-no-upload" className="text-ink hover:underline">Compress a PDF online without uploading it</Link>.
           </li>
         </ul>
 
         {/* ── Tool CTA #3 ────────────────────────────────────────────────── */}
 
-        <div data-tts-skip className="bg-gray-50 border border-gray-200 rounded-md p-5 mb-8">
-          <p className="text-sm font-medium text-gray-900 mb-2">All PDF tasks, all in your browser</p>
-          <p className="text-sm text-gray-600 mb-3">
+        <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
+          <p className="text-sm font-medium text-ink mb-2">All PDF tasks, all in your browser</p>
+          <p className="text-sm text-grey mb-3">
             Rotate, compress, split, and merge PDFs without uploading them anywhere. Every tool uses pdf.js and pdf-lib
             running locally on your device. No server. No signup. No watermark.
           </p>
@@ -704,13 +704,13 @@ export default function HowToRotatePdfPagesPermanentlyPage() {
         {/* ── FAQ ──────────────────────────────────────────────────────────── */}
 
         <section id="faq">
-          <h2 className="font-display text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+          <h2 className="font-display text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
             FAQ
           </h2>
           {faqSchema.mainEntity.map((item, i) => (
             <div key={i} className="mb-6">
-              <h3 className="font-display text-base font-medium text-gray-900 mb-2">{item.name}</h3>
-              <p className="text-sm text-gray-600 leading-relaxed">{item.acceptedAnswer.text}</p>
+              <h3 className="font-display text-base font-medium text-ink mb-2">{item.name}</h3>
+              <p className="text-sm text-grey leading-relaxed">{item.acceptedAnswer.text}</p>
             </div>
           ))}
         </section>

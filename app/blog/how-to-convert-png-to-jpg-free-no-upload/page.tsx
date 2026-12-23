@@ -176,16 +176,16 @@ export default function HowToConvertPngToJpgPage() {
         }
         ctaBlock={
           <div className="bg-paper border border-hair rounded-md p-6">
-            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
+            <h3 className="font-display text-base font-semibold text-ink mb-2">
               Convert PNG to JPG now, no install
             </h3>
-            <p className="text-sm text-gray-600 mb-4">
+            <p className="text-sm text-grey mb-4">
               The SammaPix PNG to JPG converter runs in your browser. Drop your PNGs, pick a quality, and
               download smaller JPGs, in bulk. Nothing is uploaded to a server.
             </p>
             <Link
               href="/tools/png-to-jpg"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
             >
               Convert PNG to JPG, Free <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
@@ -194,137 +194,137 @@ export default function HowToConvertPngToJpgPage() {
       >
 
         {/* ── Quick Answer ──────────────────────────────────────────────── */}
-        <div className="mb-8 p-4 bg-gray-50 border-l-4 border-ink rounded-r-md">
+        <div className="mb-8 p-4 bg-paper border-l-4 border-ink rounded-r-md">
           <p className="text-xs font-semibold text-ink mb-1.5 uppercase tracking-wide">
             Quick Answer
           </p>
-          <p className="text-sm text-gray-700 leading-relaxed">
+          <p className="text-sm text-grey leading-relaxed">
             To convert PNG to JPG for free without uploading your image, use{" "}
-            <Link href="/tools/png-to-jpg" className="text-gray-900 underline underline-offset-2">
+            <Link href="/tools/png-to-jpg" className="text-ink underline underline-offset-2">
               SammaPix PNG to JPG
             </Link>
             : drop the file in your browser and the conversion runs locally — nothing leaves your device. PNG files are lossless and typically 5-10x larger than the equivalent JPG photo; converting saves storage and speeds up email and web uploads. Quality is adjustable so you control the size/quality tradeoff.
           </p>
         </div>
 
-        <h2 id="why-convert" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="why-convert" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Why convert PNG to JPG (and the cost)
         </h2>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
-          PNG is a <strong className="text-gray-800">lossless</strong> format: it stores every pixel exactly, which is wonderful for quality but terrible for size when the image is a photo. A photograph saved as PNG can be five to ten times larger than the same photo as JPG. That is why a screenshot of a photo, or an image exported as PNG by accident, balloons your storage and slows down web pages and emails.
+        <p className="text-sm text-grey leading-relaxed mb-3">
+          PNG is a <strong className="text-ink">lossless</strong> format: it stores every pixel exactly, which is wonderful for quality but terrible for size when the image is a photo. A photograph saved as PNG can be five to ten times larger than the same photo as JPG. That is why a screenshot of a photo, or an image exported as PNG by accident, balloons your storage and slows down web pages and emails.
         </p>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
-          JPG (also written JPEG) is <strong className="text-gray-800">lossy</strong>. It throws away detail the eye barely notices in exchange for dramatically smaller files. For a photographic image, converting PNG to JPG typically cuts the size by 70 to 90 percent with no visible quality loss. The cost is twofold: JPG cannot store transparency, and it is the wrong choice for sharp-edged graphics. Both matter, and we cover them below.
+        <p className="text-sm text-grey leading-relaxed mb-3">
+          JPG (also written JPEG) is <strong className="text-ink">lossy</strong>. It throws away detail the eye barely notices in exchange for dramatically smaller files. For a photographic image, converting PNG to JPG typically cuts the size by 70 to 90 percent with no visible quality loss. The cost is twofold: JPG cannot store transparency, and it is the wrong choice for sharp-edged graphics. Both matter, and we cover them below.
         </p>
 
-        <h2 id="transparency" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="transparency" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           The transparency gotcha
         </h2>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
-          This is the single thing that surprises people most. PNG supports transparency: a logo can have no background, so it sits cleanly on any colour. JPG has <strong className="text-gray-800">no transparency at all</strong>. When you convert a transparent PNG to JPG, every transparent pixel must be filled with a solid colour, and that colour is almost always white.
+        <p className="text-sm text-grey leading-relaxed mb-3">
+          This is the single thing that surprises people most. PNG supports transparency: a logo can have no background, so it sits cleanly on any colour. JPG has <strong className="text-ink">no transparency at all</strong>. When you convert a transparent PNG to JPG, every transparent pixel must be filled with a solid colour, and that colour is almost always white.
         </p>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           So a logo that looked perfect floating on your website suddenly has an ugly white rectangle behind it. If your PNG has a transparent background and you need to keep it, do not convert to JPG. Keep the PNG, or convert to{" "}
           <Link href="/tools/webp" className="text-ink hover:underline">WebP</Link>, which is smaller than PNG and keeps transparency. Convert to JPG only when a solid background is fine, such as a full-frame photo that has no transparency to begin with.
         </p>
 
-        <h2 id="method-online" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="method-online" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Method 1: Online, no upload (SammaPix)
         </h2>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The{" "}
           <Link href="/tools/png-to-jpg" className="text-ink hover:underline">SammaPix PNG to JPG converter</Link>{" "}
           does the conversion in your browser using the Canvas API. Nothing is uploaded, which keeps private images private and means it works the same on any device, including a Chromebook or a locked-down work laptop.
         </p>
         <ol className="mb-4 space-y-3">
-          <li className="text-sm text-gray-600 ml-5 list-decimal"><strong className="text-gray-800">Open sammapix.com/tools/png-to-jpg</strong> in any browser.</li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal"><strong className="text-gray-800">Drop your PNG files</strong> onto the page, one or many.</li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal"><strong className="text-gray-800">Choose a quality</strong> if you want, then convert.</li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal"><strong className="text-gray-800">Download</strong> the JPGs individually or as a ZIP.</li>
+          <li className="text-sm text-grey ml-5 list-decimal"><strong className="text-ink">Open sammapix.com/tools/png-to-jpg</strong> in any browser.</li>
+          <li className="text-sm text-grey ml-5 list-decimal"><strong className="text-ink">Drop your PNG files</strong> onto the page, one or many.</li>
+          <li className="text-sm text-grey ml-5 list-decimal"><strong className="text-ink">Choose a quality</strong> if you want, then convert.</li>
+          <li className="text-sm text-grey ml-5 list-decimal"><strong className="text-ink">Download</strong> the JPGs individually or as a ZIP.</li>
         </ol>
 
         <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
-          <p className="text-sm font-medium text-gray-900 mb-2">Convert PNG to JPG in seconds</p>
-          <p className="text-sm text-gray-600 mb-3">Drop your PNGs, pick a quality, download smaller JPGs. In bulk, 100% in your browser, nothing uploaded.</p>
-          <Link href="/tools/png-to-jpg" className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors">
+          <p className="text-sm font-medium text-ink mb-2">Convert PNG to JPG in seconds</p>
+          <p className="text-sm text-grey mb-3">Drop your PNGs, pick a quality, download smaller JPGs. In bulk, 100% in your browser, nothing uploaded.</p>
+          <Link href="/tools/png-to-jpg" className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors">
             Open the PNG to JPG Converter, Free <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
           </Link>
         </div>
 
-        <h2 id="bulk" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="bulk" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Convert PNG to JPG in bulk
         </h2>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Converting one image is easy anywhere. The pain is a folder of fifty PNGs. The browser tool handles the whole batch in one pass: drop them all in, convert, and download a single ZIP. Because it runs locally, there is no per-file upload wait and no daily limit to bump into. If you also want to shrink the JPGs further afterwards, send them through the{" "}
           <Link href="/tools/compress" className="text-ink hover:underline">Image Compressor</Link>.
         </p>
 
-        <h2 id="windows" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="windows" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Method 2: Windows (Paint and Photos)
         </h2>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
-          For a single file with no extra tools, open the PNG in <strong className="text-gray-800">Paint</strong>, click File, then Save As, then JPEG picture. Paint fills any transparency with white. The Photos app can also export, but Paint is the quickest. Windows has no simple built-in way to batch convert a whole folder to JPG, which is where the browser tool wins.
+        <p className="text-sm text-grey leading-relaxed mb-3">
+          For a single file with no extra tools, open the PNG in <strong className="text-ink">Paint</strong>, click File, then Save As, then JPEG picture. Paint fills any transparency with white. The Photos app can also export, but Paint is the quickest. Windows has no simple built-in way to batch convert a whole folder to JPG, which is where the browser tool wins.
         </p>
 
-        <h2 id="mac" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="mac" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Method 3: Mac (Preview)
         </h2>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
-          On a Mac, open the PNG in <strong className="text-gray-800">Preview</strong>, choose File, then Export, and pick JPEG from the Format menu. A quality slider lets you trade size for fidelity. Preview can also convert several at once: select multiple PNGs in Finder, open them together in Preview, select all in the sidebar, and Export. As always, transparency becomes white.
+        <p className="text-sm text-grey leading-relaxed mb-3">
+          On a Mac, open the PNG in <strong className="text-ink">Preview</strong>, choose File, then Export, and pick JPEG from the Format menu. A quality slider lets you trade size for fidelity. Preview can also convert several at once: select multiple PNGs in Finder, open them together in Preview, select all in the sidebar, and Export. As always, transparency becomes white.
         </p>
 
-        <h2 id="png-vs-jpg" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="png-vs-jpg" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           PNG vs JPG: when to use which
         </h2>
         <div className="overflow-x-auto mb-6">
           <table className="w-full text-sm border-collapse">
             <thead>
               <tr>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Use case</th>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Best format</th>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Why</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Use case</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Best format</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Why</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Photographs</td>
-                <td className="p-3 border border-gray-200 text-gray-600">JPG</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Much smaller, no visible loss</td>
+                <td className="p-3 border border-hair text-grey font-medium">Photographs</td>
+                <td className="p-3 border border-hair text-grey">JPG</td>
+                <td className="p-3 border border-hair text-grey">Much smaller, no visible loss</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Logos, icons</td>
-                <td className="p-3 border border-gray-200 text-gray-600">PNG</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Transparency, sharp edges</td>
+                <td className="p-3 border border-hair text-grey font-medium">Logos, icons</td>
+                <td className="p-3 border border-hair text-grey">PNG</td>
+                <td className="p-3 border border-hair text-grey">Transparency, sharp edges</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Screenshots with text</td>
-                <td className="p-3 border border-gray-200 text-gray-600">PNG</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Crisp text, no artefacts</td>
+                <td className="p-3 border border-hair text-grey font-medium">Screenshots with text</td>
+                <td className="p-3 border border-hair text-grey">PNG</td>
+                <td className="p-3 border border-hair text-grey">Crisp text, no artefacts</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Web photo, smallest size</td>
-                <td className="p-3 border border-gray-200 text-gray-600">WebP or AVIF</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Smaller than JPG, keeps transparency</td>
+                <td className="p-3 border border-hair text-grey font-medium">Web photo, smallest size</td>
+                <td className="p-3 border border-hair text-grey">WebP or AVIF</td>
+                <td className="p-3 border border-hair text-grey">Smaller than JPG, keeps transparency</td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <h2 id="dont-convert" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="dont-convert" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           When you should NOT convert
         </h2>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Skip the conversion if the image is a logo, an icon, a screenshot with text, or any graphic with hard edges and flat colour. JPG compression smears these with visible halos and blocks, and you lose any transparency. In those cases, if the PNG is too big, the right move is not JPG. Either keep the PNG, or convert to{" "}
           <Link href="/tools/webp" className="text-ink hover:underline">WebP</Link>, which is smaller and keeps transparency and crispness. For photos, JPG is the right call, and you can shrink it even more with the{" "}
           <Link href="/tools/compress" className="text-ink hover:underline">Image Compressor</Link>.
         </p>
 
         <section id="faq">
-          <h2 className="font-display text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">FAQ</h2>
+          <h2 className="font-display text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">FAQ</h2>
           {faqSchema.mainEntity.map((item, i) => (
             <div key={i} className="mb-6">
-              <h3 className="font-display text-base font-medium text-gray-900 mb-2">{item.name}</h3>
-              <p className="text-sm text-gray-600 leading-relaxed">{item.acceptedAnswer.text}</p>
+              <h3 className="font-display text-base font-medium text-ink mb-2">{item.name}</h3>
+              <p className="text-sm text-grey leading-relaxed">{item.acceptedAnswer.text}</p>
             </div>
           ))}
         </section>

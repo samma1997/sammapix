@@ -276,17 +276,17 @@ export default function ReducePdfFileSizeForEmailPage() {
         }
         ctaBlock={
           <div className="bg-paper border border-hair rounded-md p-6">
-            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
+            <h3 className="font-display text-base font-semibold text-ink mb-2">
               Shrink your PDF for email right now
             </h3>
-            <p className="text-sm text-gray-600 mb-4">
+            <p className="text-sm text-grey mb-4">
               SammaPix PDF Compress runs entirely in your browser. See the before and after file size before you
               download. Works best on scanned documents and image-heavy PDFs. No upload, no signup, free.
             </p>
             <div className="flex flex-wrap gap-3 items-center">
               <Link
                 href="/tools/pdf-compress"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
               >
                 Open PDF Compress, Free
                 <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -304,11 +304,11 @@ export default function ReducePdfFileSizeForEmailPage() {
 
         {/* ── Section 1: Email size limits ───────────────────────────────── */}
 
-        <h2 id="email-size-limits" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="email-size-limits" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Email attachment limits in 2026: what you are actually dealing with
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Every major email provider has a maximum attachment size. These limits have not changed much in years, even as PDFs have gotten larger due to higher-resolution scans and more images. Here are the current limits:
         </p>
 
@@ -316,121 +316,121 @@ export default function ReducePdfFileSizeForEmailPage() {
           <table className="w-full text-sm border-collapse">
             <thead>
               <tr>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Email provider</th>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Attachment limit (send)</th>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Notes</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Email provider</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Attachment limit (send)</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Notes</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Gmail</td>
-                <td className="p-3 border border-gray-200 text-gray-600">25 MB</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Files over 25 MB are automatically converted to Google Drive links</td>
+                <td className="p-3 border border-hair text-grey font-medium">Gmail</td>
+                <td className="p-3 border border-hair text-grey">25 MB</td>
+                <td className="p-3 border border-hair text-grey">Files over 25 MB are automatically converted to Google Drive links</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Outlook / Microsoft 365</td>
-                <td className="p-3 border border-gray-200 text-gray-600">20 MB (personal), up to 150 MB (enterprise, varies)</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Enterprise settings vary by IT admin. Personal and Hotmail capped at 20 MB.</td>
+                <td className="p-3 border border-hair text-grey font-medium">Outlook / Microsoft 365</td>
+                <td className="p-3 border border-hair text-grey">20 MB (personal), up to 150 MB (enterprise, varies)</td>
+                <td className="p-3 border border-hair text-grey">Enterprise settings vary by IT admin. Personal and Hotmail capped at 20 MB.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Yahoo Mail</td>
-                <td className="p-3 border border-gray-200 text-gray-600">25 MB</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Total per email including all attachments</td>
+                <td className="p-3 border border-hair text-grey font-medium">Yahoo Mail</td>
+                <td className="p-3 border border-hair text-grey">25 MB</td>
+                <td className="p-3 border border-hair text-grey">Total per email including all attachments</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Apple Mail / iCloud</td>
-                <td className="p-3 border border-gray-200 text-gray-600">20 MB</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Mail Drop sends larger files via iCloud link instead</td>
+                <td className="p-3 border border-hair text-grey font-medium">Apple Mail / iCloud</td>
+                <td className="p-3 border border-hair text-grey">20 MB</td>
+                <td className="p-3 border border-hair text-grey">Mail Drop sends larger files via iCloud link instead</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">ProtonMail</td>
-                <td className="p-3 border border-gray-200 text-gray-600">25 MB (free), up to 100 MB (paid)</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Encrypted attachments have higher overhead per MB</td>
+                <td className="p-3 border border-hair text-grey font-medium">ProtonMail</td>
+                <td className="p-3 border border-hair text-grey">25 MB (free), up to 100 MB (paid)</td>
+                <td className="p-3 border border-hair text-grey">Encrypted attachments have higher overhead per MB</td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           One important detail: these limits apply to the total email, including all attachments. If you attach a 18 MB PDF and a few other files, you may hit the 20 MB cap even though the PDF alone would have passed. Also, the recipient&apos;s server has its own limits, which may be stricter. If your recipient uses a corporate email server, their IT team may have set limits as low as 10 MB.
         </p>
 
         {/* ── Section 2: Why PDFs are large ─────────────────────────────── */}
 
-        <h2 id="why-pdfs-are-large" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="why-pdfs-are-large" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Why PDFs get so large
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Not all PDFs are created equal. Understanding what is inside your PDF helps you choose the right approach to reduce its size.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Scanned documents: the most common cause
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           When you scan a physical document, the scanner converts each page to a raster image (a grid of colored pixels). A typical office scanner runs at 300 DPI (dots per inch) in color. A single A4 page at 300 DPI color produces a raw image of about 2480 x 3508 pixels — roughly 25 megapixels. Even with internal JPEG compression, each scanned page might be 500 KB to 2 MB inside the PDF. A 20-page scan bundle can easily reach 20 to 40 MB.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Presentation exports
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           PowerPoint and Keynote PDFs are large because each slide is exported with full-resolution background images and embedded graphics. A 30-slide deck with full-bleed images can produce a 30 to 60 MB PDF even though the on-screen presentation looks the same at any file size.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Photo portfolios and brochures
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           PDFs exported from InDesign or Affinity Publisher for professional printing contain very high-resolution images intended for print (often 300 DPI). These are unnecessarily large for screen sharing or email. A print-ready brochure can be 100 MB or more.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Embedded fonts and metadata
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Even a text-only PDF can be large if it embeds entire font files (every character for every font used) rather than subsetting them (only the characters actually present in the document). A PDF that embeds four complete fonts might add 2 to 5 MB just for the font data.
         </p>
 
         {/* ── Section 3: Fastest fix ────────────────────────────────────── */}
 
-        <h2 id="fastest-fix" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="fastest-fix" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           The fastest fix: compress in your browser with no upload
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The typical workflow when a PDF is too big to email is to search for an online compressor and upload the file. That works, but it sends your document to a third-party server. For invoices, contracts, and financial records, that is an unnecessary privacy risk.
         </p>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           <Link href="/tools/pdf-compress" className="text-ink hover:underline">SammaPix PDF Compress</Link>{" "}
           compresses the PDF entirely in your browser using{" "}
-          <a href="https://mozilla.github.io/pdf.js/" target="_blank" rel="noopener noreferrer" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">pdf.js</a>{" "}
+          <a href="https://mozilla.github.io/pdf.js/" target="_blank" rel="noopener noreferrer" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">pdf.js</a>{" "}
           (Mozilla&apos;s open-source PDF renderer) and{" "}
-          <a href="https://pdf-lib.js.org/" target="_blank" rel="noopener noreferrer" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">pdf-lib</a>.
+          <a href="https://pdf-lib.js.org/" target="_blank" rel="noopener noreferrer" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">pdf-lib</a>.
           Each page is rendered on a canvas and re-encoded as a JPEG at your chosen quality level. The resulting PDF is assembled in memory and downloaded directly. No network request carries your file. You can verify this by opening your browser&apos;s DevTools Network tab while the tool runs.
         </p>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Honest limitation: rasterization converts pages to images, so text in the output is not selectable or searchable. For scanned documents (which were already image-based), this is a non-issue. For text-only PDFs where you need recipients to select text, the alternatives section at the end of this article covers your options.
         </p>
 
         {/* ── Tool CTA #1 ─────────────────────────────────────────────── */}
 
         <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
-          <p className="text-sm font-medium text-gray-900 mb-2">Compress your PDF for email now</p>
-          <p className="text-sm text-gray-600 mb-3">
+          <p className="text-sm font-medium text-ink mb-2">Compress your PDF for email now</p>
+          <p className="text-sm text-grey mb-3">
             No upload. See before and after size. Works best on scanned documents and image-heavy PDFs.
             Low, Medium, or High quality. Free, no signup.
           </p>
           <Link
             href="/tools/pdf-compress"
-            className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
           >
             Open PDF Compress, Free <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
           </Link>
@@ -438,42 +438,42 @@ export default function ReducePdfFileSizeForEmailPage() {
 
         {/* ── Section 4: Step by step ────────────────────────────────────── */}
 
-        <h2 id="step-by-step" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="step-by-step" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           How to reduce PDF size for email, step by step
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The whole process takes under two minutes for most PDFs:
         </p>
 
         <ol className="mb-4 space-y-3">
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Check the target size.</strong> Know your email provider&apos;s limit before you start. If you are sending to a corporate address, assume 10 to 20 MB is the cap.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Check the target size.</strong> Know your email provider&apos;s limit before you start. If you are sending to a corporate address, assume 10 to 20 MB is the cap.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Open SammaPix PDF Compress</strong> at sammapix.com/tools/pdf-compress. No account required. Works in Chrome, Safari, Firefox, or Edge.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Open SammaPix PDF Compress</strong> at sammapix.com/tools/pdf-compress. No account required. Works in Chrome, Safari, Firefox, or Edge.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Drop your PDF.</strong> Drag the file onto the dropzone or click to browse. The original file size is shown. Nothing is uploaded.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Drop your PDF.</strong> Drag the file onto the dropzone or click to browse. The original file size is shown. Nothing is uploaded.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Choose Medium quality.</strong> For most email use cases, Medium is the right balance. It typically produces 50 to 70 percent reduction on scanned documents while keeping everything clearly readable.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Choose Medium quality.</strong> For most email use cases, Medium is the right balance. It typically produces 50 to 70 percent reduction on scanned documents while keeping everything clearly readable.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Click Compress and review the result.</strong> The tool shows both the original and compressed file size. If the compressed size is still above your email limit, click back and choose Low quality for more aggressive compression.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Click Compress and review the result.</strong> The tool shows both the original and compressed file size. If the compressed size is still above your email limit, click back and choose Low quality for more aggressive compression.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Download and attach.</strong> Click Download. The compressed PDF saves directly to your device. Attach it to your email as normal.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Download and attach.</strong> Click Download. The compressed PDF saves directly to your device. Attach it to your email as normal.
           </li>
         </ol>
 
         {/* ── Section 5: How much reduction ─────────────────────────────── */}
 
-        <h2 id="how-much-reduction" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="how-much-reduction" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           How much size reduction can you expect?
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The result depends heavily on what is inside the PDF. Here are realistic expectations:
         </p>
 
@@ -481,115 +481,115 @@ export default function ReducePdfFileSizeForEmailPage() {
           <table className="w-full text-sm border-collapse">
             <thead>
               <tr>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">PDF type</th>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Original size example</th>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">After Medium compression</th>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">After Low compression</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">PDF type</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Original size example</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">After Medium compression</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">After Low compression</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">20-page scanned invoice bundle</td>
-                <td className="p-3 border border-gray-200 text-gray-600">25 MB</td>
-                <td className="p-3 border border-gray-200 text-gray-600">~8 MB (68% reduction)</td>
-                <td className="p-3 border border-gray-200 text-gray-600">~5 MB (80% reduction)</td>
+                <td className="p-3 border border-hair text-grey font-medium">20-page scanned invoice bundle</td>
+                <td className="p-3 border border-hair text-grey">25 MB</td>
+                <td className="p-3 border border-hair text-grey">~8 MB (68% reduction)</td>
+                <td className="p-3 border border-hair text-grey">~5 MB (80% reduction)</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">30-slide presentation PDF</td>
-                <td className="p-3 border border-gray-200 text-gray-600">40 MB</td>
-                <td className="p-3 border border-gray-200 text-gray-600">~16 MB (60% reduction)</td>
-                <td className="p-3 border border-gray-200 text-gray-600">~8 MB (80% reduction)</td>
+                <td className="p-3 border border-hair text-grey font-medium">30-slide presentation PDF</td>
+                <td className="p-3 border border-hair text-grey">40 MB</td>
+                <td className="p-3 border border-hair text-grey">~16 MB (60% reduction)</td>
+                <td className="p-3 border border-hair text-grey">~8 MB (80% reduction)</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Photo portfolio or brochure</td>
-                <td className="p-3 border border-gray-200 text-gray-600">50 MB</td>
-                <td className="p-3 border border-gray-200 text-gray-600">~20 MB (60% reduction)</td>
-                <td className="p-3 border border-gray-200 text-gray-600">~10 MB (80% reduction)</td>
+                <td className="p-3 border border-hair text-grey font-medium">Photo portfolio or brochure</td>
+                <td className="p-3 border border-hair text-grey">50 MB</td>
+                <td className="p-3 border border-hair text-grey">~20 MB (60% reduction)</td>
+                <td className="p-3 border border-hair text-grey">~10 MB (80% reduction)</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Text-only contract or report</td>
-                <td className="p-3 border border-gray-200 text-gray-600">2 MB</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Minimal; tool keeps original if output is larger</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Minimal</td>
+                <td className="p-3 border border-hair text-grey font-medium">Text-only contract or report</td>
+                <td className="p-3 border border-hair text-grey">2 MB</td>
+                <td className="p-3 border border-hair text-grey">Minimal; tool keeps original if output is larger</td>
+                <td className="p-3 border border-hair text-grey">Minimal</td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           These figures are representative, not guaranteed. The actual reduction depends on the original image quality inside the PDF. If the original was already aggressively compressed, re-compressing will have diminishing returns.
         </p>
 
         {/* ── Section 6: Still too big ───────────────────────────────────── */}
 
-        <h2 id="still-too-big" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="still-too-big" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           What to do if the compressed PDF is still too big
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           If even Low quality compression does not get the file under your email limit, here are three effective next steps:
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Option 1: Send a cloud storage link instead
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Upload the original PDF to Google Drive, Dropbox, OneDrive, or WeTransfer and paste the share link in the email. This bypasses attachment limits entirely. Most email clients render the link with a preview. It is the fastest solution when the file is simply too large for any compression to help (for example, a 200-page scan bundle).
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Option 2: Split out only the pages the recipient needs
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           If the recipient only needs pages 3 and 5 from a 40-page document, extract those pages first using{" "}
           <Link href="/tools/pdf-split" className="text-ink hover:underline">PDF Split</Link>,
           then compress the 2-page extract. A 2-page extract from a 40-page scan can be as small as 500 KB to 2 MB before any compression. This combination often reduces the final file by 95 percent or more. More details on this workflow are in the next section.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Option 3: Use a server-based Ghostscript tool for text-only PDFs
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           For text-heavy PDFs where rasterization does not help much, a Ghostscript-based tool (such as the command-line Ghostscript package, or a server-based tool that uses it) can compress streams and subset fonts without rasterizing. The trade-off is that these tools require either installing software or uploading your file.
         </p>
 
         {/* ── Section 7: Split then compress ────────────────────────────── */}
 
-        <h2 id="split-before-compress" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="split-before-compress" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           The split-then-compress strategy: often the fastest path
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The most effective approach to getting a PDF under an email limit is often not compression but page reduction: extract only the pages the recipient needs, then compress what is left. Here is why this works so well:
         </p>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           A 40-page scanned document at 25 MB contains roughly 625 KB per page. If the recipient needs 5 pages, those 5 pages contain about 3 MB of content before compression. Compress that at Medium quality and the result is roughly 1 MB — well within any email limit.
         </p>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Here is the workflow, all in your browser with no upload:
         </p>
 
         <ol className="mb-4 space-y-3">
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Open PDF Split</strong> at sammapix.com/tools/pdf-split. Drop your PDF and note the page count.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Open PDF Split</strong> at sammapix.com/tools/pdf-split. Drop your PDF and note the page count.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Extract the pages the recipient needs.</strong> Choose the Extract page range mode and enter the pages, for example: 3,5,8-10.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Extract the pages the recipient needs.</strong> Choose the Extract page range mode and enter the pages, for example: 3,5,8-10.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Download the extract</strong> and check its file size.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Download the extract</strong> and check its file size.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">If still too large, open PDF Compress</strong> and compress the extract. The file is already smaller, so compression is faster and the result is usually well under the email limit.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">If still too large, open PDF Compress</strong> and compress the extract. The file is already smaller, so compression is faster and the result is usually well under the email limit.
           </li>
         </ol>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           For a detailed guide to splitting, see{" "}
           <Link href="/blog/split-pdf-privately-no-upload" className="text-ink hover:underline">How to split a PDF privately, no upload</Link>.
         </p>
@@ -597,15 +597,15 @@ export default function ReducePdfFileSizeForEmailPage() {
         {/* ── Tool CTA #2 ─────────────────────────────────────────────── */}
 
         <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
-          <p className="text-sm font-medium text-gray-900 mb-2">Split out only what you need, then compress</p>
-          <p className="text-sm text-gray-600 mb-3">
+          <p className="text-sm font-medium text-ink mb-2">Split out only what you need, then compress</p>
+          <p className="text-sm text-grey mb-3">
             Both tools run in your browser with no upload. Extract the relevant pages with PDF Split,
             then shrink with PDF Compress. Often reduces the final file by 90 percent or more.
           </p>
           <div className="flex flex-wrap gap-3">
             <Link
               href="/tools/pdf-split"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
             >
               Open PDF Split, Free <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
@@ -620,64 +620,64 @@ export default function ReducePdfFileSizeForEmailPage() {
 
         {/* ── Section 8: Text-only PDFs ─────────────────────────────────── */}
 
-        <h2 id="text-only-pdfs" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="text-only-pdfs" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           What about text-only PDFs?
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           If your PDF contains primarily text with minimal images — a legal contract, a business report, an ebook — the browser-based rasterization approach produces limited size reduction. Here is why:
         </p>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The PDF format stores text as vector data: actual character codes, font references, and positioning information. This is inherently compact. A 50-page text PDF might be 500 KB to 2 MB. When you rasterize it (render each page as a pixel image), you replace that compact text representation with a much larger pixel grid, then re-compress that grid as JPEG. JPEG was designed for photographic content, not sharp high-contrast text. The result is often a file that is similar in size or larger than the original, which is why the tool keeps the original when the compressed output would be larger.
         </p>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           For text-only PDFs, the right approach depends on your requirements:
         </p>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
-            <strong className="text-gray-800">Selectable text must be preserved:</strong> use Ghostscript locally (free, command-line) or a server-based Ghostscript tool. This subsets fonts and compresses streams without rasterizing.
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
+            <strong className="text-ink">Selectable text must be preserved:</strong> use Ghostscript locally (free, command-line) or a server-based Ghostscript tool. This subsets fonts and compresses streams without rasterizing.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
-            <strong className="text-gray-800">Selectable text does not matter:</strong> use the Low quality setting in SammaPix PDF Compress. The file may not be much smaller, but the tool will keep the original if the output would be larger.
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
+            <strong className="text-ink">Selectable text does not matter:</strong> use the Low quality setting in SammaPix PDF Compress. The file may not be much smaller, but the tool will keep the original if the output would be larger.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
-            <strong className="text-gray-800">The text PDF is large because of embedded fonts:</strong> a server-side tool with font subsetting is the right fix.
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
+            <strong className="text-ink">The text PDF is large because of embedded fonts:</strong> a server-side tool with font subsetting is the right fix.
           </li>
         </ul>
 
         {/* ── Section 9: Related PDF tools ──────────────────────────────── */}
 
-        <h2 id="related-pdf-tools" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="related-pdf-tools" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Other browser-based PDF tools from SammaPix
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           If you regularly work with PDFs, these tools handle the most common tasks without uploading anything:
         </p>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800"><Link href="/tools/pdf-compress" className="text-ink hover:underline">PDF Compress</Link></strong>: reduce file size by re-encoding page images as JPEG. Best on scanned and image-heavy PDFs. Keeps the original if the output would be larger.
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink"><Link href="/tools/pdf-compress" className="text-ink hover:underline">PDF Compress</Link></strong>: reduce file size by re-encoding page images as JPEG. Best on scanned and image-heavy PDFs. Keeps the original if the output would be larger.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800"><Link href="/tools/pdf-split" className="text-ink hover:underline">PDF Split</Link></strong>: extract specific pages, split into individual page PDFs, or split every N pages. Works well as a first step before compressing.
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink"><Link href="/tools/pdf-split" className="text-ink hover:underline">PDF Split</Link></strong>: extract specific pages, split into individual page PDFs, or split every N pages. Works well as a first step before compressing.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800"><Link href="/tools/pdf-merge" className="text-ink hover:underline">PDF Merge</Link></strong>: combine multiple PDFs into one file. If you have split a document and need to recombine selected pages, use this.
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink"><Link href="/tools/pdf-merge" className="text-ink hover:underline">PDF Merge</Link></strong>: combine multiple PDFs into one file. If you have split a document and need to recombine selected pages, use this.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800"><Link href="/tools/jpg-to-pdf" className="text-ink hover:underline">JPG to PDF</Link></strong>: convert images to PDF. If you need to create a compact PDF from photos rather than compressing an existing one, start here.
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink"><Link href="/tools/jpg-to-pdf" className="text-ink hover:underline">JPG to PDF</Link></strong>: convert images to PDF. If you need to create a compact PDF from photos rather than compressing an existing one, start here.
           </li>
         </ul>
 
         {/* ── Tool CTA #3 ─────────────────────────────────────────────── */}
 
-        <div data-tts-skip className="bg-gray-50 border border-gray-200 rounded-md p-5 mb-8">
-          <p className="text-sm font-medium text-gray-900 mb-2">All PDF tasks, all in your browser</p>
-          <p className="text-sm text-gray-600 mb-3">
+        <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
+          <p className="text-sm font-medium text-ink mb-2">All PDF tasks, all in your browser</p>
+          <p className="text-sm text-grey mb-3">
             Compress, split, merge, or create PDFs without uploading them. Every tool runs locally via pdf.js and pdf-lib.
             No server. No signup. No watermark.
           </p>
@@ -712,13 +712,13 @@ export default function ReducePdfFileSizeForEmailPage() {
         {/* ── FAQ ──────────────────────────────────────────────────────────── */}
 
         <section id="faq">
-          <h2 className="font-display text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+          <h2 className="font-display text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
             FAQ
           </h2>
           {faqSchema.mainEntity.map((item, i) => (
             <div key={i} className="mb-6">
-              <h3 className="font-display text-base font-medium text-gray-900 mb-2">{item.name}</h3>
-              <p className="text-sm text-gray-600 leading-relaxed">{item.acceptedAnswer.text}</p>
+              <h3 className="font-display text-base font-medium text-ink mb-2">{item.name}</h3>
+              <p className="text-sm text-grey leading-relaxed">{item.acceptedAnswer.text}</p>
             </div>
           ))}
         </section>

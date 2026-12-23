@@ -178,16 +178,16 @@ export default function AspectRatioInPixelsGuidePage() {
         }
         ctaBlock={
           <div className="bg-paper border border-hair rounded-md p-6">
-            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
+            <h3 className="font-display text-base font-semibold text-ink mb-2">
               Calculate any aspect ratio to pixels instantly
             </h3>
-            <p className="text-sm text-gray-600 mb-4">
+            <p className="text-sm text-grey mb-4">
               The SammaPix Aspect Ratio Calculator converts any ratio to pixel dimensions and back.
               Pick 9:16, enter width 1080, get 1080x1920 in one click. No signup, no upload.
             </p>
             <Link
               href="/tools/aspect-ratio"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
             >
               Open Aspect Ratio Calculator <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
@@ -196,16 +196,16 @@ export default function AspectRatioInPixelsGuidePage() {
       >
 
         {/* Quick Answer */}
-        <div className="mb-8 p-4 bg-gray-50 border-l-4 border-ink rounded-r-md">
+        <div className="mb-8 p-4 bg-paper border-l-4 border-ink rounded-r-md">
           <p className="text-xs font-semibold text-ink mb-1.5 uppercase tracking-wide">
             Quick Reference
           </p>
-          <ul className="text-sm text-gray-700 leading-relaxed space-y-1">
-            <li><strong className="text-gray-900">9:16 in pixels:</strong> 1080 x 1920 (standard), 720 x 1280 (HD), 1440 x 2560 (2K)</li>
-            <li><strong className="text-gray-900">16:9 in pixels:</strong> 1920 x 1080 (1080p), 1280 x 720 (720p), 3840 x 2160 (4K)</li>
-            <li><strong className="text-gray-900">4:3 in pixels:</strong> 1024 x 768 (XGA), 1920 x 1440, 2048 x 1536 (iPad retina)</li>
-            <li><strong className="text-gray-900">1:1 in pixels:</strong> 1080 x 1080 (Instagram square), 720 x 720, 3000 x 3000</li>
-            <li><strong className="text-gray-900">4:5 in pixels:</strong> 1080 x 1350 (Instagram portrait feed)</li>
+          <ul className="text-sm text-grey leading-relaxed space-y-1">
+            <li><strong className="text-ink">9:16 in pixels:</strong> 1080 x 1920 (standard), 720 x 1280 (HD), 1440 x 2560 (2K)</li>
+            <li><strong className="text-ink">16:9 in pixels:</strong> 1920 x 1080 (1080p), 1280 x 720 (720p), 3840 x 2160 (4K)</li>
+            <li><strong className="text-ink">4:3 in pixels:</strong> 1024 x 768 (XGA), 1920 x 1440, 2048 x 1536 (iPad retina)</li>
+            <li><strong className="text-ink">1:1 in pixels:</strong> 1080 x 1080 (Instagram square), 720 x 720, 3000 x 3000</li>
+            <li><strong className="text-ink">4:5 in pixels:</strong> 1080 x 1350 (Instagram portrait feed)</li>
           </ul>
         </div>
 

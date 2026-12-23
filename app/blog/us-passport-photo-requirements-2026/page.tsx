@@ -233,23 +233,23 @@ export default function UsPassportPhotoRequirements2026Page() {
         }
         ctaBlock={
           <div className="bg-paper border border-hair rounded-md p-6">
-            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
+            <h3 className="font-display text-base font-semibold text-ink mb-2">
               Make your passport photo free in your browser
             </h3>
-            <p className="text-sm text-gray-600 mb-4">
+            <p className="text-sm text-grey mb-4">
               Use the SammaPix passport photo tool to crop and resize your photo to the exact 2x2 inch US spec. No upload, no account, no AI alterations. Runs 100% in your browser so your face and ID never leave your device.
             </p>
             <div className="flex flex-wrap gap-3">
               <Link
                 href="/tools/passport-photo"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
               >
                 Open Passport Photo Tool
                 <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
               </Link>
               <Link
                 href="/tools/compress"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-white text-gray-700 text-sm font-medium rounded-md border border-gray-200 hover:bg-gray-50 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-white text-grey text-sm font-medium rounded-md border border-hair hover:bg-paper transition-colors"
               >
                 Compress to KB Limit
               </Link>
@@ -258,13 +258,13 @@ export default function UsPassportPhotoRequirements2026Page() {
         }
       >
         {/* Quick answer callout */}
-        <div className="mb-8 p-4 bg-gray-50 border-l-4 border-ink rounded-r-md">
+        <div className="mb-8 p-4 bg-paper border-l-4 border-ink rounded-r-md">
           <p className="text-xs font-semibold text-ink mb-1.5 uppercase tracking-wide">
             Quick Answer
           </p>
-          <p className="text-sm text-gray-700 leading-relaxed">
+          <p className="text-sm text-grey leading-relaxed">
             A US passport photo must be exactly 2 x 2 inches (51 x 51 mm) printed. For digital applications, the image must be 600x600 to 1200x1200 pixels, JPEG, with a plain white or off-white background. Since January 2026, AI-edited and beauty-filtered photos are rejected. Use{" "}
-            <Link href="/tools/passport-photo" className="text-gray-900 underline underline-offset-2">
+            <Link href="/tools/passport-photo" className="text-ink underline underline-offset-2">
               the SammaPix passport photo tool
             </Link>{" "}
             to crop and resize to spec for free, with no upload required.
@@ -281,7 +281,7 @@ export default function UsPassportPhotoRequirements2026Page() {
             href="https://travel.state.gov/content/travel/en/passports/photos.html"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
+            className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
           >
             travel.state.gov
           </a>{" "}
@@ -340,13 +340,13 @@ export default function UsPassportPhotoRequirements2026Page() {
               </tr>
               <tr className="border-b border-hair">
                 <td className="px-4 py-2.5 text-xs font-medium text-ink">Glasses</td>
-                <td className="px-4 py-2.5 text-xs font-bold text-red-600">Not allowed (since 2016)</td>
+                <td className="px-4 py-2.5 text-xs font-bold text-[#B42318]">Not allowed (since 2016)</td>
                 <td className="px-4 py-2.5 text-xs">No exceptions. Remove all eyewear before the photo.</td>
               </tr>
-              <tr className="border-b border-hair bg-red-50">
+              <tr className="border-b border-hair bg-white">
                 <td className="px-4 py-2.5 text-xs font-medium text-ink">AI edits / beauty filters</td>
-                <td className="px-4 py-2.5 text-xs font-bold text-red-600">Rejected since Jan 2026</td>
-                <td className="px-4 py-2.5 text-xs font-medium text-red-600">Portrait blur, skin smoothing, AI background swap: all cause rejection.</td>
+                <td className="px-4 py-2.5 text-xs font-bold text-[#B42318]">Rejected since Jan 2026</td>
+                <td className="px-4 py-2.5 text-xs font-medium text-[#B42318]">Portrait blur, skin smoothing, AI background swap: all cause rejection.</td>
               </tr>
             </tbody>
           </table>
@@ -367,7 +367,7 @@ export default function UsPassportPhotoRequirements2026Page() {
         </p>
         <p className="text-sm text-grey leading-relaxed mb-4">
           The{" "}
-          <Link href="/tools/passport-photo" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
+          <Link href="/tools/passport-photo" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">
             SammaPix passport photo tool
           </Link>{" "}
           includes a US 2x2 preset that shows you the correct face placement zone with an overlay guide. You can drag and resize the crop until your face lands within the approved range, then export at exactly 600x600 pixels.
@@ -426,7 +426,7 @@ export default function UsPassportPhotoRequirements2026Page() {
             "Photo taken in the last 6 months.",
           ].map((item) => (
             <li key={item} className="flex items-start gap-2 text-sm text-grey leading-relaxed">
-              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-300 shrink-0" />
+              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-hair shrink-0" />
               {item}
             </li>
           ))}
@@ -445,19 +445,19 @@ export default function UsPassportPhotoRequirements2026Page() {
 
         <ul className="space-y-3 mb-6 pl-4">
           <li className="flex items-start gap-2 text-sm text-grey leading-relaxed">
-            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-red-400 shrink-0" />
+            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-[#B42318] shrink-0" />
             <span><strong className="text-ink">AI background removal and replacement:</strong> even if the resulting background appears white, the Department of State can detect that the background was digitally generated or swapped. You must photograph against a real white or off-white surface.</span>
           </li>
           <li className="flex items-start gap-2 text-sm text-grey leading-relaxed">
-            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-red-400 shrink-0" />
+            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-[#B42318] shrink-0" />
             <span><strong className="text-ink">Portrait mode blur / bokeh:</strong> the background must have natural depth, not artificial blur applied by computational photography modes. Disable portrait mode before taking the photo.</span>
           </li>
           <li className="flex items-start gap-2 text-sm text-grey leading-relaxed">
-            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-red-400 shrink-0" />
+            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-[#B42318] shrink-0" />
             <span><strong className="text-ink">Skin smoothing and beauty filters:</strong> filters that smooth skin texture, remove blemishes, change skin tone, or otherwise alter facial appearance are rejected. The photo must represent your actual appearance.</span>
           </li>
           <li className="flex items-start gap-2 text-sm text-grey leading-relaxed">
-            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-red-400 shrink-0" />
+            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-[#B42318] shrink-0" />
             <span><strong className="text-ink">AI-generated photos:</strong> any photo that was generated or substantially altered by AI (including photo restoration tools that reconstruct facial features) is rejected.</span>
           </li>
         </ul>
@@ -466,11 +466,11 @@ export default function UsPassportPhotoRequirements2026Page() {
           This rule change directly affects many of the online &quot;passport photo generator&quot; tools that use AI to extract your face from any selfie, artificially brighten or smooth it, and composite it onto a white background. Those photos are now non-compliant.
         </p>
 
-        <div className="my-6 p-4 bg-green-50 border border-green-200 rounded-md">
-          <p className="text-xs font-semibold text-green-700 mb-1.5 uppercase tracking-wide">
+        <div className="my-6 p-4 bg-lime/40 border border-ink rounded-md">
+          <p className="text-xs font-semibold text-ink mb-1.5 uppercase tracking-wide">
             Why SammaPix stays compliant
           </p>
-          <p className="text-sm text-green-800 leading-relaxed">
+          <p className="text-sm text-ink leading-relaxed">
             The{" "}
             <Link href="/tools/passport-photo" className="underline underline-offset-2">
               SammaPix passport photo tool
@@ -527,7 +527,7 @@ export default function UsPassportPhotoRequirements2026Page() {
 
         <p className="text-sm text-grey leading-relaxed mb-4">
           If your photo exceeds the 240 KB limit for visa or DV Lottery applications, use the{" "}
-          <Link href="/tools/compress" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
+          <Link href="/tools/compress" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">
             SammaPix compress tool
           </Link>{" "}
           to reduce the file size. You can target an exact KB ceiling and the tool will find the right JPEG quality to match. It runs entirely in your browser so the photo stays on your device.
@@ -574,7 +574,7 @@ export default function UsPassportPhotoRequirements2026Page() {
               <p className="text-sm font-semibold text-ink mb-1">Open the passport photo tool</p>
               <p className="text-sm text-grey leading-relaxed">
                 Go to{" "}
-                <Link href="/tools/passport-photo" className="text-gray-900 underline underline-offset-2">
+                <Link href="/tools/passport-photo" className="text-ink underline underline-offset-2">
                   sammapix.com/tools/passport-photo
                 </Link>{" "}
                 and select the US 2x2 preset. Drop in your photo from your device. The tool loads it locally in your browser: nothing is transmitted to any server.
@@ -614,7 +614,7 @@ export default function UsPassportPhotoRequirements2026Page() {
               <p className="text-sm font-semibold text-ink mb-1">Compress if needed for visa or DV Lottery</p>
               <p className="text-sm text-grey leading-relaxed">
                 If your application type requires a maximum of 240 KB (visa or DV Lottery), open the{" "}
-                <Link href="/tools/compress" className="text-gray-900 underline underline-offset-2">
+                <Link href="/tools/compress" className="text-ink underline underline-offset-2">
                   SammaPix compress tool
                 </Link>{" "}
                 and target 200 KB to leave a safe margin. Again, everything runs in your browser.
@@ -634,7 +634,7 @@ export default function UsPassportPhotoRequirements2026Page() {
                   href="https://travel.state.gov/content/travel/en/passports/photos.html"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-gray-900 underline underline-offset-2"
+                  className="text-ink underline underline-offset-2"
                 >
                   travel.state.gov
                 </a>{" "}
@@ -684,8 +684,8 @@ export default function UsPassportPhotoRequirements2026Page() {
             },
           ].map(({ label, detail }) => (
             <div key={label} className="flex items-start gap-3 p-3 border border-hair rounded-md bg-paper">
-              <span className="mt-0.5 h-4 w-4 rounded-full bg-red-100 flex items-center justify-center shrink-0">
-                <span className="h-1.5 w-1.5 rounded-full bg-red-400" />
+              <span className="mt-0.5 h-4 w-4 rounded-full bg-white flex items-center justify-center shrink-0">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#B42318]" />
               </span>
               <div>
                 <p className="text-xs font-semibold text-ink mb-0.5">{label}</p>
@@ -718,7 +718,7 @@ export default function UsPassportPhotoRequirements2026Page() {
         </div>
 
         {/* FAQ Section */}
-        <div className="mt-10 pt-8 border-t border-gray-100">
+        <div className="mt-10 pt-8 border-t border-hair">
           <h2 id="faq" className="text-lg font-semibold text-ink mb-6">
             FAQ
           </h2>

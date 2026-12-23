@@ -154,13 +154,13 @@ export default function FormatComparisonWidget() {
   const hasUnsupported = results.some((r) => !r.supported);
 
   return (
-    <div className="my-8 border border-gray-200 rounded-lg overflow-hidden">
+    <div className="my-8 border border-hair rounded-lg overflow-hidden">
       {/* Header */}
-      <div className="bg-gray-50 px-5 py-4 border-b border-gray-200">
-        <h3 className="font-display text-base font-semibold text-gray-900 mb-1">
+      <div className="bg-paper px-5 py-4 border-b border-hair">
+        <h3 className="font-display text-base font-semibold text-ink mb-1">
           Format Comparison Tool
         </h3>
-        <p className="text-xs text-gray-500">
+        <p className="text-xs text-grey">
           Drop an image below to see how JPEG, WebP, and AVIF compare on your
           actual file. Everything runs in your browser - nothing is uploaded.
         </p>
@@ -181,7 +181,7 @@ export default function FormatComparisonWidget() {
             ${
               dragOver
                 ? "border-ink bg-paper"
-                : "border-gray-300 hover:border-gray-400 bg-white"
+                : "border-hair hover:border-hair bg-white"
             }
           `}
         >
@@ -193,7 +193,7 @@ export default function FormatComparisonWidget() {
             className="hidden"
           />
           <svg
-            className={`w-8 h-8 ${dragOver ? "text-ink" : "text-gray-400"}`}
+            className={`w-8 h-8 ${dragOver ? "text-ink" : "text-grey"}`}
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"
@@ -205,18 +205,18 @@ export default function FormatComparisonWidget() {
               d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5"
             />
           </svg>
-          <p className="text-sm text-gray-600">
+          <p className="text-sm text-grey">
             {processing
               ? "Processing..."
               : "Drop an image here or click to browse"}
           </p>
-          <p className="text-xs text-gray-400">
+          <p className="text-xs text-grey">
             JPEG, PNG, WebP, HEIC, or any image format
           </p>
         </div>
 
         {error && (
-          <p className="mt-3 text-xs text-red-600">{error}</p>
+          <p className="mt-3 text-xs text-[#B42318]">{error}</p>
         )}
 
         {/* Results */}
@@ -228,14 +228,14 @@ export default function FormatComparisonWidget() {
                 <img
                   src={originalPreview}
                   alt="Original"
-                  className="w-12 h-12 rounded object-cover border border-gray-200"
+                  className="w-12 h-12 rounded object-cover border border-hair"
                 />
               )}
               <div>
-                <p className="font-medium text-gray-900">
+                <p className="font-medium text-ink">
                   {originalFile.name}
                 </p>
-                <p className="text-xs text-gray-500">
+                <p className="text-xs text-grey">
                   Original: {originalSizeKB.toFixed(1)} KB ({originalFile.type || "unknown"})
                 </p>
               </div>
@@ -246,16 +246,16 @@ export default function FormatComparisonWidget() {
               {/* Original bar */}
               <div>
                 <div className="flex items-center justify-between mb-1">
-                  <span className="text-xs font-medium text-gray-700">
+                  <span className="text-xs font-medium text-grey">
                     Original
                   </span>
-                  <span className="text-xs text-gray-500">
+                  <span className="text-xs text-grey">
                     {originalSizeKB.toFixed(1)} KB
                   </span>
                 </div>
-                <div className="h-6 bg-gray-100 rounded-md overflow-hidden">
+                <div className="h-6 bg-paper rounded-md overflow-hidden">
                   <div
-                    className="h-full bg-gray-400 rounded-md transition-all duration-700"
+                    className="h-full bg-hair rounded-md transition-all duration-700"
                     style={{
                       width: `${(originalSizeKB / maxSizeKB) * 100}%`,
                     }}
@@ -267,31 +267,31 @@ export default function FormatComparisonWidget() {
               {results.map((result) => (
                 <div key={result.format}>
                   <div className="flex items-center justify-between mb-1">
-                    <span className="text-xs font-medium text-gray-700">
+                    <span className="text-xs font-medium text-grey">
                       {result.format}
                       {!result.supported && (
-                        <span className="ml-1.5 text-[10px] text-red-500">
+                        <span className="ml-1.5 text-[10px] text-[#B42318]">
                           (not supported in this browser)
                         </span>
                       )}
                     </span>
-                    <span className="text-xs text-gray-500">
+                    <span className="text-xs text-grey">
                       {result.supported
                         ? `${result.sizeKB.toFixed(1)} KB`
                         : "N/A"}
                       {result.supported && result.savingsPercent > 0 && (
-                        <span className="ml-1.5 text-emerald-600 font-medium">
+                        <span className="ml-1.5 text-ink font-medium">
                           -{result.savingsPercent.toFixed(0)}%
                         </span>
                       )}
                       {result.supported && result.savingsPercent < 0 && (
-                        <span className="ml-1.5 text-red-500 font-medium">
+                        <span className="ml-1.5 text-[#B42318] font-medium">
                           +{Math.abs(result.savingsPercent).toFixed(0)}%
                         </span>
                       )}
                     </span>
                   </div>
-                  <div className="h-6 bg-gray-100 rounded-md overflow-hidden">
+                  <div className="h-6 bg-paper rounded-md overflow-hidden">
                     {result.supported ? (
                       <div
                         className="h-full rounded-md transition-all duration-700"
@@ -303,7 +303,7 @@ export default function FormatComparisonWidget() {
                       />
                     ) : (
                       <div className="h-full flex items-center pl-3">
-                        <span className="text-[10px] text-gray-400">
+                        <span className="text-[10px] text-grey">
                           Not available
                         </span>
                       </div>
@@ -318,46 +318,46 @@ export default function FormatComparisonWidget() {
               {results.map((result) => (
                 <div
                   key={result.format}
-                  className="border border-gray-200 rounded-lg p-4 bg-white"
+                  className="border border-hair rounded-lg p-4 bg-white"
                 >
                   <div className="flex items-center gap-2 mb-3">
                     <div
                       className="w-3 h-3 rounded-full"
                       style={{ backgroundColor: result.color }}
                     />
-                    <span className="text-sm font-semibold text-gray-900">
+                    <span className="text-sm font-semibold text-ink">
                       {result.format}
                     </span>
                   </div>
                   {result.supported ? (
                     <div className="space-y-2">
                       <div className="flex justify-between text-xs">
-                        <span className="text-gray-500">
+                        <span className="text-grey">
                           File size
                         </span>
-                        <span className="text-gray-800 font-medium">
+                        <span className="text-ink font-medium">
                           {result.sizeKB.toFixed(1)} KB
                         </span>
                       </div>
                       <div className="flex justify-between text-xs">
-                        <span className="text-gray-500">
+                        <span className="text-grey">
                           Compression ratio
                         </span>
-                        <span className="text-gray-800 font-medium">
+                        <span className="text-ink font-medium">
                           {result.ratio.toFixed(1)}x
                         </span>
                       </div>
                       <div className="flex justify-between text-xs">
-                        <span className="text-gray-500">
+                        <span className="text-grey">
                           Size savings
                         </span>
                         <span
                           className={`font-medium ${
                             result.savingsPercent > 0
-                              ? "text-emerald-600"
+                              ? "text-ink"
                               : result.savingsPercent < 0
-                              ? "text-red-500"
-                              : "text-gray-600"
+                              ? "text-[#B42318]"
+                              : "text-grey"
                           }`}
                         >
                           {result.savingsPercent > 0
@@ -369,7 +369,7 @@ export default function FormatComparisonWidget() {
                       </div>
                     </div>
                   ) : (
-                    <p className="text-xs text-gray-400">
+                    <p className="text-xs text-grey">
                       Your browser does not support encoding to {result.format}.
                       Try Chrome or Firefox for full format support.
                     </p>
@@ -380,8 +380,8 @@ export default function FormatComparisonWidget() {
 
             {/* Winner announcement */}
             {results.filter((r) => r.supported).length > 0 && (
-              <div className="bg-emerald-50 border border-emerald-200 rounded-lg p-4">
-                <p className="text-sm text-emerald-800">
+              <div className="bg-lime/40 border border-ink rounded-lg p-4">
+                <p className="text-sm text-ink">
                   <strong>Winner:</strong>{" "}
                   {(() => {
                     const supported = results.filter((r) => r.supported);
@@ -395,7 +395,7 @@ export default function FormatComparisonWidget() {
             )}
 
             {hasUnsupported && (
-              <p className="text-xs text-gray-400">
+              <p className="text-xs text-grey">
                 Note: AVIF encoding requires a browser that supports the
                 image/avif MIME type in Canvas.toBlob(). Chrome 113+ and Firefox
                 121+ support it. Safari does not support AVIF encoding via Canvas

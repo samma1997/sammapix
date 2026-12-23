@@ -119,9 +119,9 @@ const faqSchema = {
 };
 
 const th =
-  "text-left text-xs font-semibold text-gray-500 px-3 py-2 border-b border-gray-200";
+  "text-left text-xs font-semibold text-grey px-3 py-2 border-b border-hair";
 const td =
-  "text-sm text-gray-700 px-3 py-2 border-b border-gray-100 align-top";
+  "text-sm text-grey px-3 py-2 border-b border-hair align-top";
 
 export default function ImageApiForAgentsPage() {
   return (
@@ -166,15 +166,15 @@ export default function ImageApiForAgentsPage() {
         }
         ctaBlock={
           <div className="bg-paper border border-hair rounded-md p-6">
-            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
+            <h3 className="font-display text-base font-semibold text-ink mb-2">
               Connect your agent in seconds
             </h3>
-            <p className="text-sm text-gray-600 mb-4">
+            <p className="text-sm text-grey mb-4">
               Add the SammaPix MCP server to Claude, Cursor or any MCP client. 20+ image and PDF tools plus AI vision, OAuth (no key to paste), zero-retention, 25 free operations a day.
             </p>
             <Link
               href="/for-ai-agents"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
             >
               See the agent toolbox
               <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -182,11 +182,11 @@ export default function ImageApiForAgentsPage() {
           </div>
         }
       >
-        <div className="bg-gray-50 border border-gray-200 rounded-md p-5 mb-8">
-          <p className="text-xs font-semibold uppercase tracking-wide text-gray-400 mb-2">
+        <div className="bg-paper border border-hair rounded-md p-5 mb-8">
+          <p className="text-xs font-semibold uppercase tracking-wide text-grey mb-2">
             Quick answer
           </p>
-          <p id="quick-answer" className="text-sm text-gray-700 leading-relaxed">
+          <p id="quick-answer" className="text-sm text-grey leading-relaxed">
             There is no single &quot;cheapest&quot; image API for agents. TinyPNG is cheapest for pure
             compression at scale, calling Gemini directly is cheapest for raw AI vision, and Cloudinary
             has the lowest per-transform price but requires an $89+/month plan. SammaPix wins a different,
@@ -196,10 +196,10 @@ export default function ImageApiForAgentsPage() {
           </p>
         </div>
 
-        <h2 id="what-agents-need" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="what-agents-need" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           What an agent actually needs
         </h2>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           A human developer picks one API, reads the docs, and wires it into code. An AI agent is
           different. It wants to discover a capability, call it, and move on — ideally without you
           pre-provisioning keys or writing an integration for every format. That changes what
@@ -208,10 +208,10 @@ export default function ImageApiForAgentsPage() {
           predictable pay-as-you-go price with no surprise monthly bill.
         </p>
 
-        <h2 id="price-table" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="price-table" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Real per-operation prices (2026)
         </h2>
-        <p className="text-sm text-gray-600 leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           These are published prices as of September 2026, normalized to a single operation so you can
           compare like with like. We are not going to pretend one tool wins everything — it does not.
         </p>
@@ -265,7 +265,7 @@ export default function ImageApiForAgentsPage() {
             </tbody>
           </table>
         </div>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Read that honestly: if all you ever do is compress millions of images, TinyPNG&apos;s $0.002 wins.
           If you already run Cloudinary as your CDN, its per-transform price is unbeatable — as long as you
           are paying the monthly commit. If you just want raw AI vision and enjoy wiring up SDKs, Gemini
@@ -273,26 +273,26 @@ export default function ImageApiForAgentsPage() {
           agent needs a bit of everything, on demand, with no setup.
         </p>
 
-        <h2 id="pipeline" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="pipeline" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           The pipeline advantage: fewer tokens
         </h2>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           With a plain per-endpoint API, an agent that wants to crop, resize, convert and compress an image
           makes four calls, ships four intermediate files back and forth, and spends four rounds of tokens
-          describing what to do. SammaPix has a <strong className="text-gray-900">pipeline</strong>{" "}
+          describing what to do. SammaPix has a <strong className="text-ink">pipeline</strong>{" "}
           tool: the agent sends one request describing the whole chain and gets back only the final file.
           In a real run, a 314&nbsp;KB screenshot went through crop&nbsp;→&nbsp;resize&nbsp;→&nbsp;WebP&nbsp;→&nbsp;compress
           and came out at 8.7&nbsp;KB (−97%) — in a single call. For agents, where tokens are the real cost,
           that is the difference that matters.{" "}
-          <Link href="/blog/image-pipelines-for-ai-agents" className="text-gray-900 underline underline-offset-2">
+          <Link href="/blog/image-pipelines-for-ai-agents" className="text-ink underline underline-offset-2">
             See how to build image pipelines
           </Link>.
         </p>
 
-        <h2 id="privacy" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="privacy" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Zero-retention and no API key
         </h2>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Two friction points sink most agent integrations: pasting API keys and worrying about where files
           go. SammaPix removes both. Connection is OAuth 2.1 — the agent opens a link, you approve with
           Google, done. And every operation is zero-retention: files live only in memory for the request and
@@ -301,26 +301,26 @@ export default function ImageApiForAgentsPage() {
           a nice-to-have.
         </p>
 
-        <h2 id="when-to-use" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="when-to-use" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           When to use which
         </h2>
-        <ul className="text-sm text-gray-600 leading-relaxed mb-3 list-disc pl-5 space-y-2">
-          <li><strong className="text-gray-900">Pick SammaPix</strong> when an agent needs image + PDF + AI vision on demand, over one MCP connection, pay-as-you-go, with privacy.</li>
-          <li><strong className="text-gray-900">Pick Cloudinary</strong> when you already run it as your media CDN and can absorb the monthly commit.</li>
-          <li><strong className="text-gray-900">Pick TinyPNG</strong> when your only job is compressing images at very high volume.</li>
-          <li><strong className="text-gray-900">Pick Gemini direct</strong> when you only need AI vision and you are comfortable building and maintaining the integration.</li>
+        <ul className="text-sm text-grey leading-relaxed mb-3 list-disc pl-5 space-y-2">
+          <li><strong className="text-ink">Pick SammaPix</strong> when an agent needs image + PDF + AI vision on demand, over one MCP connection, pay-as-you-go, with privacy.</li>
+          <li><strong className="text-ink">Pick Cloudinary</strong> when you already run it as your media CDN and can absorb the monthly commit.</li>
+          <li><strong className="text-ink">Pick TinyPNG</strong> when your only job is compressing images at very high volume.</li>
+          <li><strong className="text-ink">Pick Gemini direct</strong> when you only need AI vision and you are comfortable building and maintaining the integration.</li>
         </ul>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Want the head-to-head detail? See{" "}
-          <Link href="/vs/cloudinary" className="text-gray-900 underline underline-offset-2">SammaPix vs Cloudinary</Link>{" "}and{" "}
-          <Link href="/vs/imgix" className="text-gray-900 underline underline-offset-2">SammaPix vs imgix</Link>, or the{" "}
-          <Link href="/blog/best-image-mcp-servers-2026" className="text-gray-900 underline underline-offset-2">best image MCP servers</Link> roundup.
+          <Link href="/vs/cloudinary" className="text-ink underline underline-offset-2">SammaPix vs Cloudinary</Link>{" "}and{" "}
+          <Link href="/vs/imgix" className="text-ink underline underline-offset-2">SammaPix vs imgix</Link>, or the{" "}
+          <Link href="/blog/best-image-mcp-servers-2026" className="text-ink underline underline-offset-2">best image MCP servers</Link> roundup.
         </p>
 
-        <h2 id="connect" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="connect" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           How to connect an agent to SammaPix
         </h2>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Add the remote MCP server to any MCP-compatible client (Claude, Cursor, and others):
         </p>
         <pre className="bg-[#0A0A0A] text-[#E5E5E5] text-xs rounded-md p-4 overflow-x-auto mb-3"><code>{`{
@@ -328,18 +328,18 @@ export default function ImageApiForAgentsPage() {
     "sammapix": { "url": "${APP_URL}/api/mcp" }
   }
 }`}</code></pre>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The client discovers the tools automatically and walks you through the one-time Google sign-in.
           Prefer raw HTTP? Grab a key on the{" "}
-          <Link href="/dashboard/api" className="text-gray-900 underline underline-offset-2">API page</Link>{" "}
+          <Link href="/dashboard/api" className="text-ink underline underline-offset-2">API page</Link>{" "}
           and call the REST endpoints. Full details on the{" "}
-          <Link href="/for-ai-agents" className="text-gray-900 underline underline-offset-2">for-AI-agents page</Link>.
+          <Link href="/for-ai-agents" className="text-ink underline underline-offset-2">for-AI-agents page</Link>.
         </p>
 
-        <h2 id="verdict" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="verdict" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Verdict
         </h2>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           If your workload is a single operation at huge scale, a specialist beats us on raw unit price, and
           we will happily tell you so. But most agents do not have a single-operation workload — they need to
           understand an image, reshape it, maybe turn it into a PDF, and do it now without setup. On that axis

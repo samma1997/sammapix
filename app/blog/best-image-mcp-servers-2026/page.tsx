@@ -106,9 +106,9 @@ const faqSchema = {
   ],
 };
 
-const H2 = "text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight";
-const H3 = "text-base font-semibold text-gray-900 mt-6 mb-2";
-const P = "text-sm text-gray-600 leading-relaxed mb-3";
+const H2 = "text-xl font-semibold text-ink mt-10 mb-3 tracking-tight";
+const H3 = "text-base font-semibold text-ink mt-6 mb-2";
+const P = "text-sm text-grey leading-relaxed mb-3";
 
 export default function BestImageMcpServersPage() {
   return (
@@ -150,13 +150,13 @@ export default function BestImageMcpServersPage() {
         }
         ctaBlock={
           <div className="bg-paper border border-hair rounded-md p-6">
-            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">Try the all-in-one server</h3>
-            <p className="text-sm text-gray-600 mb-4">
+            <h3 className="font-display text-base font-semibold text-ink mb-2">Try the all-in-one server</h3>
+            <p className="text-sm text-grey mb-4">
               SammaPix gives your agent 20+ image and PDF tools plus AI vision over one MCP connection. OAuth, zero-retention, free daily tier.
             </p>
             <Link
               href="/for-ai-agents"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
             >
               See the agent toolbox
               <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -164,12 +164,12 @@ export default function BestImageMcpServersPage() {
           </div>
         }
       >
-        <div className="bg-gray-50 border border-gray-200 rounded-md p-5 mb-8">
-          <p className="text-xs font-semibold uppercase tracking-wide text-gray-400 mb-2">Quick answer</p>
-          <p id="quick-answer" className="text-sm text-gray-700 leading-relaxed">
+        <div className="bg-paper border border-hair rounded-md p-5 mb-8">
+          <p className="text-xs font-semibold uppercase tracking-wide text-grey mb-2">Quick answer</p>
+          <p id="quick-answer" className="text-sm text-grey leading-relaxed">
             The best image MCP server depends on the job. For a general-purpose agent that needs to compress,
             convert, resize, crop, work with PDFs and understand images, an all-in-one server like{" "}
-            <strong className="text-gray-900">SammaPix</strong> is the most convenient:
+            <strong className="text-ink">SammaPix</strong> is the most convenient:
             one connection, 20+ tools plus AI vision, pay-as-you-go, OAuth with no key, and a pipeline that
             chains operations in a single call. For a single specialized task — AI upscaling or vectorizing —
             a dedicated server can be the better pick.
@@ -187,17 +187,17 @@ export default function BestImageMcpServersPage() {
 
         <h2 id="all-in-one" className={H2}>Best all-in-one: SammaPix</h2>
         <p className={P}>
-          <strong className="text-gray-900">SammaPix</strong> is a hosted, remote MCP
+          <strong className="text-ink">SammaPix</strong> is a hosted, remote MCP
           server with 20+ image and PDF tools — compress, convert, resize, crop, rotate, flip, watermark,
           round, border, plus PDF compress/split/merge/rotate and image-to-PDF — and AI vision tools
-          (describe, alt text, OCR, tags, filename). Its standout is the <strong className="text-gray-900">pipeline</strong>{" "}
+          (describe, alt text, OCR, tags, filename). Its standout is the <strong className="text-ink">pipeline</strong>{" "}
           tool, which chains several operations in one call so the agent spends tokens once instead of once
           per step. Connection is OAuth 2.1 (no key to paste), pricing is pay-as-you-go with a free daily
           tier, and every operation is zero-retention. It is the right default when an agent needs a bit of
           everything on demand. Full details on the{" "}
-          <Link href="/for-ai-agents" className="text-gray-900 underline underline-offset-2">for-AI-agents page</Link>,
+          <Link href="/for-ai-agents" className="text-ink underline underline-offset-2">for-AI-agents page</Link>,
           and a deeper price comparison in our{" "}
-          <Link href="/blog/image-api-for-ai-agents-comparison-2026" className="text-gray-900 underline underline-offset-2">image API comparison</Link>.
+          <Link href="/blog/image-api-for-ai-agents-comparison-2026" className="text-ink underline underline-offset-2">image API comparison</Link>.
         </p>
 
         <h2 id="specialists" className={H2}>Specialists worth knowing</h2>
@@ -231,16 +231,16 @@ export default function BestImageMcpServersPage() {
         </p>
 
         <h2 id="choose" className={H2}>How to choose</h2>
-        <ul className="text-sm text-gray-600 leading-relaxed mb-3 list-disc pl-5 space-y-2">
-          <li><strong className="text-gray-900">Need a bit of everything?</strong> Pick an all-in-one (SammaPix) so the agent has one connection to image + PDF + AI vision.</li>
-          <li><strong className="text-gray-900">Single specialized task?</strong> A dedicated server (upscaling, vectorizing) can be higher quality for that one job.</li>
-          <li><strong className="text-gray-900">Files must never leave your machine?</strong> Choose a local server and accept the hosting/maintenance overhead.</li>
-          <li><strong className="text-gray-900">Want no key and no monthly plan?</strong> Prefer a hosted server with OAuth and pay-as-you-go pricing.</li>
+        <ul className="text-sm text-grey leading-relaxed mb-3 list-disc pl-5 space-y-2">
+          <li><strong className="text-ink">Need a bit of everything?</strong> Pick an all-in-one (SammaPix) so the agent has one connection to image + PDF + AI vision.</li>
+          <li><strong className="text-ink">Single specialized task?</strong> A dedicated server (upscaling, vectorizing) can be higher quality for that one job.</li>
+          <li><strong className="text-ink">Files must never leave your machine?</strong> Choose a local server and accept the hosting/maintenance overhead.</li>
+          <li><strong className="text-ink">Want no key and no monthly plan?</strong> Prefer a hosted server with OAuth and pay-as-you-go pricing.</li>
         </ul>
         <p className={P}>
           Whatever you pick, once you have chosen a server the setup is the same: add its URL to your MCP
           client and authorize. We wrote a short guide on exactly that:{" "}
-          <Link href="/blog/image-pipelines-for-ai-agents" className="text-gray-900 underline underline-offset-2">how to build image pipelines for agents</Link>.
+          <Link href="/blog/image-pipelines-for-ai-agents" className="text-ink underline underline-offset-2">how to build image pipelines for agents</Link>.
         </p>
 
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />

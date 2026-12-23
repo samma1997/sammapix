@@ -285,7 +285,7 @@ export default function AvifToJpgPage() {
                     name: "Is this AVIF to JPG converter free?",
                     acceptedAnswer: {
                       "@type": "Answer",
-                      text: "Yes, completely free. No signup required. Free tier supports up to 20 files per batch. Pro users can process up to 200 files per batch.",
+                      text: "Yes, completely free. No signup required. Free tier supports up to 20 files per batch. Pro users can process up to 500 files per batch.",
                     },
                   },
                   {
@@ -317,7 +317,7 @@ export default function AvifToJpgPage() {
                     name: "Can I convert multiple AVIF files at once?",
                     acceptedAnswer: {
                       "@type": "Answer",
-                      text: "Yes. Free users can convert up to 20 AVIF files per batch. Pro users can convert up to 200 per batch. Results can be downloaded individually or all at once as a ZIP archive.",
+                      text: "Yes. Free users can convert up to 20 AVIF files per batch. Pro users can convert up to 500 per batch. Results can be downloaded individually or all at once as a ZIP archive.",
                     },
                   },
                   {

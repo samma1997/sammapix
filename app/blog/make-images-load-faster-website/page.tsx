@@ -199,29 +199,29 @@ export default function MakeImagesLoadFasterPage() {
         }
         ctaBlock={
           <div className="bg-paper border border-hair rounded-md p-6">
-            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
+            <h3 className="font-display text-base font-semibold text-ink mb-2">
               Optimize your images now- free, no upload required
             </h3>
-            <p className="text-sm text-gray-600 mb-4">
+            <p className="text-sm text-grey mb-4">
               Drop your images into SammaPix and compress, convert to WebP, or resize- all in your browser. Your files never leave your device.
             </p>
             <div className="flex flex-wrap gap-3">
               <Link
                 href="/tools/compress"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
               >
                 Compress Images
                 <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
               </Link>
               <Link
                 href="/tools/webp"
-                className="inline-flex items-center gap-2 px-4 py-2 border border-gray-200 text-gray-700 text-sm font-medium rounded-md hover:bg-gray-50 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 border border-hair text-grey text-sm font-medium rounded-md hover:bg-paper transition-colors"
               >
                 Convert to WebP
               </Link>
               <Link
                 href="/tools/resizepack"
-                className="inline-flex items-center gap-2 px-4 py-2 border border-gray-200 text-gray-700 text-sm font-medium rounded-md hover:bg-gray-50 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 border border-hair text-grey text-sm font-medium rounded-md hover:bg-paper transition-colors"
               >
                 Resize Images
               </Link>
@@ -245,7 +245,7 @@ export default function MakeImagesLoadFasterPage() {
             href="https://web.dev/articles/lcp"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
+            className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
           >
             web.dev&apos;s LCP documentation
           </a>
@@ -272,7 +272,7 @@ export default function MakeImagesLoadFasterPage() {
             href="https://web.dev/learn/images"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
+            className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
           >
             web.dev image learning path
           </a>{" "}
@@ -280,7 +280,7 @@ export default function MakeImagesLoadFasterPage() {
           these techniques.
         </p>
 
-        <hr className="my-8 border-gray-100" />
+        <hr className="my-8 border-hair" />
 
         {/* Method 1 */}
         <h2 className="font-display text-lg font-semibold text-ink mt-10 mb-4" id="method-1-compress">
@@ -315,14 +315,14 @@ export default function MakeImagesLoadFasterPage() {
         </p>
 
         <div className="bg-paper border border-hair rounded-md p-5 my-6">
-          <p className="text-sm font-medium text-gray-900 mb-2">
+          <p className="text-sm font-medium text-ink mb-2">
             Compress your images in seconds- no upload required
           </p>
           <p className="text-sm text-grey mb-3">
             The{" "}
             <Link
               href="/tools/compress"
-              className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
+              className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
             >
               SammaPix Compress tool
             </Link>{" "}
@@ -332,7 +332,7 @@ export default function MakeImagesLoadFasterPage() {
           </p>
           <Link
             href="/tools/compress"
-            className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
           >
             Open Compress Tool
             <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -372,34 +372,34 @@ export default function MakeImagesLoadFasterPage() {
         </p>
 
         <div className="bg-paper rounded-lg p-4 my-6">
-          <p className="text-xs font-medium text-gray-500 mb-2 uppercase tracking-wide">
+          <p className="text-xs font-medium text-grey mb-2 uppercase tracking-wide">
             Real-world savings at equivalent quality
           </p>
           <div className="space-y-1.5">
             <div className="flex items-center justify-between text-sm">
               <span className="text-grey">Original JPEG (quality 90)</span>
-              <span className="font-medium text-gray-800">420 KB</span>
+              <span className="font-medium text-ink">420 KB</span>
             </div>
             <div className="flex items-center justify-between text-sm">
               <span className="text-grey">WebP (quality 82)</span>
-              <span className="font-medium text-green-700">290 KB &mdash; 31% smaller</span>
+              <span className="font-medium text-ink">290 KB &mdash; 31% smaller</span>
             </div>
             <div className="flex items-center justify-between text-sm">
               <span className="text-grey">AVIF (quality 70)</span>
-              <span className="font-medium text-green-700">240 KB &mdash; 43% smaller</span>
+              <span className="font-medium text-ink">240 KB &mdash; 43% smaller</span>
             </div>
           </div>
         </div>
 
-        <div className="border border-gray-100 rounded-md p-5 my-6">
-          <p className="text-sm font-medium text-gray-900 mb-2">
+        <div className="border border-hair rounded-md p-5 my-6">
+          <p className="text-sm font-medium text-ink mb-2">
             Convert JPEG and PNG to WebP instantly
           </p>
           <p className="text-sm text-grey mb-3">
             Use the{" "}
             <Link
               href="/tools/webp"
-              className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
+              className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
             >
               SammaPix WebP converter
             </Link>{" "}
@@ -408,7 +408,7 @@ export default function MakeImagesLoadFasterPage() {
           </p>
           <Link
             href="/tools/webp"
-            className="inline-flex items-center gap-2 px-4 py-2 border border-gray-200 text-sm font-medium rounded-md text-gray-700 hover:bg-gray-50 transition-colors"
+            className="inline-flex items-center gap-2 px-4 py-2 border border-hair text-sm font-medium rounded-md text-grey hover:bg-paper transition-colors"
           >
             Convert to WebP
             <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -446,15 +446,15 @@ export default function MakeImagesLoadFasterPage() {
           more smaller than the unresized, uncompressed original.
         </p>
 
-        <div className="border border-gray-100 rounded-md p-5 my-6">
-          <p className="text-sm font-medium text-gray-900 mb-2">
+        <div className="border border-hair rounded-md p-5 my-6">
+          <p className="text-sm font-medium text-ink mb-2">
             Resize a batch of images to exact dimensions
           </p>
           <p className="text-sm text-grey mb-3">
             The{" "}
             <Link
               href="/tools/resizepack"
-              className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
+              className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
             >
               SammaPix Resize Pack tool
             </Link>{" "}
@@ -463,7 +463,7 @@ export default function MakeImagesLoadFasterPage() {
           </p>
           <Link
             href="/tools/resizepack"
-            className="inline-flex items-center gap-2 px-4 py-2 border border-gray-200 text-sm font-medium rounded-md text-gray-700 hover:bg-gray-50 transition-colors"
+            className="inline-flex items-center gap-2 px-4 py-2 border border-hair text-sm font-medium rounded-md text-grey hover:bg-paper transition-colors"
           >
             Open Resize Pack
             <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -497,21 +497,21 @@ export default function MakeImagesLoadFasterPage() {
           Interactive.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-3">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-3">
           Native lazy loading (recommended)
         </h3>
 
         <p className="text-sm text-grey leading-relaxed mb-4">
           Since 2019, all major browsers support the native{" "}
-          <code className="text-xs bg-paper px-1.5 py-0.5 rounded font-mono text-gray-700">loading</code>{" "}
+          <code className="text-xs bg-paper px-1.5 py-0.5 rounded font-mono text-grey">loading</code>{" "}
           attribute on{" "}
-          <code className="text-xs bg-paper px-1.5 py-0.5 rounded font-mono text-gray-700">img</code>{" "}
+          <code className="text-xs bg-paper px-1.5 py-0.5 rounded font-mono text-grey">img</code>{" "}
           elements. It requires a single attribute change and zero
           JavaScript:
         </p>
 
         <div className="bg-paper rounded-lg p-4 my-4 overflow-x-auto">
-          <pre className="text-xs font-mono text-gray-700 leading-relaxed">
+          <pre className="text-xs font-mono text-grey leading-relaxed">
 {`<!-- Load immediately- use for hero/above-the-fold images -->
 <img
   src="hero.webp"
@@ -535,18 +535,18 @@ export default function MakeImagesLoadFasterPage() {
         <p className="text-sm text-grey leading-relaxed mb-4">
           Two important rules when using native lazy loading. First, always
           include{" "}
-          <code className="text-xs bg-paper px-1.5 py-0.5 rounded font-mono text-gray-700">width</code>{" "}
+          <code className="text-xs bg-paper px-1.5 py-0.5 rounded font-mono text-grey">width</code>{" "}
           and{" "}
-          <code className="text-xs bg-paper px-1.5 py-0.5 rounded font-mono text-gray-700">height</code>{" "}
+          <code className="text-xs bg-paper px-1.5 py-0.5 rounded font-mono text-grey">height</code>{" "}
           attributes so the browser can reserve space and avoid layout
           shifts (which hurt Cumulative Layout Shift scores). Second, never
           apply{" "}
-          <code className="text-xs bg-paper px-1.5 py-0.5 rounded font-mono text-gray-700">loading=&quot;lazy&quot;</code>{" "}
+          <code className="text-xs bg-paper px-1.5 py-0.5 rounded font-mono text-grey">loading=&quot;lazy&quot;</code>{" "}
           to your hero or above-the-fold image- that would delay the LCP
           element and actively hurt your score.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-3">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-3">
           Intersection Observer for advanced control
         </h3>
 
@@ -557,7 +557,7 @@ export default function MakeImagesLoadFasterPage() {
         </p>
 
         <div className="bg-paper rounded-lg p-4 my-4 overflow-x-auto">
-          <pre className="text-xs font-mono text-gray-700 leading-relaxed">
+          <pre className="text-xs font-mono text-grey leading-relaxed">
 {`// Lazy load images using Intersection Observer
 const lazyImages = document.querySelectorAll('img[data-src]');
 
@@ -580,7 +580,7 @@ lazyImages.forEach((img) => observer.observe(img));`}
 
         <p className="text-sm text-grey leading-relaxed mb-4">
           The{" "}
-          <code className="text-xs bg-paper px-1.5 py-0.5 rounded font-mono text-gray-700">rootMargin: &apos;200px&apos;</code>{" "}
+          <code className="text-xs bg-paper px-1.5 py-0.5 rounded font-mono text-grey">rootMargin: &apos;200px&apos;</code>{" "}
           setting starts loading the image 200 pixels before it enters
           the viewport, eliminating any visible pop-in for users who
           scroll at normal speed. Adjust this value based on your image
@@ -603,16 +603,16 @@ lazyImages.forEach((img) => observer.observe(img));`}
 
         <p className="text-sm text-grey leading-relaxed mb-4">
           The{" "}
-          <code className="text-xs bg-paper px-1.5 py-0.5 rounded font-mono text-gray-700">srcset</code>{" "}
+          <code className="text-xs bg-paper px-1.5 py-0.5 rounded font-mono text-grey">srcset</code>{" "}
           attribute provides multiple image sources at different widths. The{" "}
-          <code className="text-xs bg-paper px-1.5 py-0.5 rounded font-mono text-gray-700">sizes</code>{" "}
+          <code className="text-xs bg-paper px-1.5 py-0.5 rounded font-mono text-grey">sizes</code>{" "}
           attribute tells the browser how wide the image will actually be
           displayed at each viewport breakpoint. Together, they allow the
           browser to download exactly the right image:
         </p>
 
         <div className="bg-paper rounded-lg p-4 my-4 overflow-x-auto">
-          <pre className="text-xs font-mono text-gray-700 leading-relaxed">
+          <pre className="text-xs font-mono text-grey leading-relaxed">
 {`<img
   src="photo-800.webp"
   srcset="
@@ -645,15 +645,15 @@ lazyImages.forEach((img) => observer.observe(img));`}
 
         <p className="text-sm text-grey leading-relaxed mb-4">
           When writing the{" "}
-          <code className="text-xs bg-paper px-1.5 py-0.5 rounded font-mono text-gray-700">sizes</code>{" "}
+          <code className="text-xs bg-paper px-1.5 py-0.5 rounded font-mono text-grey">sizes</code>{" "}
           value, work from smallest viewport to largest and describe the
           actual rendered width of the image- not the viewport. The final
           value (with no media condition) is the fallback. Be specific: a
           vague{" "}
-          <code className="text-xs bg-paper px-1.5 py-0.5 rounded font-mono text-gray-700">100vw</code>{" "}
+          <code className="text-xs bg-paper px-1.5 py-0.5 rounded font-mono text-grey">100vw</code>{" "}
           fallback tells the browser to download the full-width image on
           all screens, defeating the purpose of{" "}
-          <code className="text-xs bg-paper px-1.5 py-0.5 rounded font-mono text-gray-700">srcset</code>.
+          <code className="text-xs bg-paper px-1.5 py-0.5 rounded font-mono text-grey">srcset</code>.
         </p>
 
         {/* Method 6 */}
@@ -681,13 +681,13 @@ lazyImages.forEach((img) => observer.observe(img));`}
 
         <ul className="mb-4">
           <li className="text-sm text-grey ml-5 mb-2 list-disc">
-            <strong className="text-gray-800">Cloudflare CDN (free tier):</strong> Automatic caching on 300+ global PoPs with zero configuration changes to your site. Works by proxying your domain through Cloudflare&apos;s network. Includes image optimization via Polish (converts to WebP automatically on the edge).
+            <strong className="text-ink">Cloudflare CDN (free tier):</strong> Automatic caching on 300+ global PoPs with zero configuration changes to your site. Works by proxying your domain through Cloudflare&apos;s network. Includes image optimization via Polish (converts to WebP automatically on the edge).
           </li>
           <li className="text-sm text-grey ml-5 mb-2 list-disc">
-            <strong className="text-gray-800">Amazon CloudFront:</strong> AWS&apos;s CDN, tightly integrated with S3 for static asset hosting. Strong choice if your infrastructure is already on AWS. Pricing is usage-based with a generous free tier.
+            <strong className="text-ink">Amazon CloudFront:</strong> AWS&apos;s CDN, tightly integrated with S3 for static asset hosting. Strong choice if your infrastructure is already on AWS. Pricing is usage-based with a generous free tier.
           </li>
           <li className="text-sm text-grey ml-5 mb-2 list-disc">
-            <strong className="text-gray-800">Bunny CDN:</strong> Performance-focused CDN with transparent pricing and excellent support. Particularly cost-effective for media-heavy sites. Includes Bunny Optimizer for on-the-fly image resizing and format conversion.
+            <strong className="text-ink">Bunny CDN:</strong> Performance-focused CDN with transparent pricing and excellent support. Particularly cost-effective for media-heavy sites. Includes Bunny Optimizer for on-the-fly image resizing and format conversion.
           </li>
         </ul>
 
@@ -722,24 +722,24 @@ lazyImages.forEach((img) => observer.observe(img));`}
           for production websites is to serve WebP (or AVIF) to supported
           browsers while providing a JPEG or PNG fallback for the rare cases
           where support is absent. The{" "}
-          <code className="text-xs bg-paper px-1.5 py-0.5 rounded font-mono text-gray-700">&lt;picture&gt;</code>{" "}
+          <code className="text-xs bg-paper px-1.5 py-0.5 rounded font-mono text-grey">&lt;picture&gt;</code>{" "}
           element makes this possible with no JavaScript required.
         </p>
 
         <p className="text-sm text-grey leading-relaxed mb-4">
           The{" "}
-          <code className="text-xs bg-paper px-1.5 py-0.5 rounded font-mono text-gray-700">&lt;picture&gt;</code>{" "}
+          <code className="text-xs bg-paper px-1.5 py-0.5 rounded font-mono text-grey">&lt;picture&gt;</code>{" "}
           element contains one or more{" "}
-          <code className="text-xs bg-paper px-1.5 py-0.5 rounded font-mono text-gray-700">&lt;source&gt;</code>{" "}
+          <code className="text-xs bg-paper px-1.5 py-0.5 rounded font-mono text-grey">&lt;source&gt;</code>{" "}
           elements listing alternative formats, followed by a standard{" "}
-          <code className="text-xs bg-paper px-1.5 py-0.5 rounded font-mono text-gray-700">&lt;img&gt;</code>{" "}
+          <code className="text-xs bg-paper px-1.5 py-0.5 rounded font-mono text-grey">&lt;img&gt;</code>{" "}
           element as the fallback. The browser walks through the{" "}
-          <code className="text-xs bg-paper px-1.5 py-0.5 rounded font-mono text-gray-700">&lt;source&gt;</code>{" "}
+          <code className="text-xs bg-paper px-1.5 py-0.5 rounded font-mono text-grey">&lt;source&gt;</code>{" "}
           elements in order and uses the first one it supports:
         </p>
 
         <div className="bg-paper rounded-lg p-4 my-4 overflow-x-auto">
-          <pre className="text-xs font-mono text-gray-700 leading-relaxed">
+          <pre className="text-xs font-mono text-grey leading-relaxed">
 {`<picture>
   <!-- AVIF: best compression, ~90% browser support -->
   <source
@@ -786,17 +786,17 @@ lazyImages.forEach((img) => observer.observe(img));`}
 
         <p className="text-sm text-grey leading-relaxed mb-4">
           Note the{" "}
-          <code className="text-xs bg-paper px-1.5 py-0.5 rounded font-mono text-gray-700">decoding=&quot;async&quot;</code>{" "}
+          <code className="text-xs bg-paper px-1.5 py-0.5 rounded font-mono text-grey">decoding=&quot;async&quot;</code>{" "}
           attribute on the fallback{" "}
-          <code className="text-xs bg-paper px-1.5 py-0.5 rounded font-mono text-gray-700">img</code>.{" "}
+          <code className="text-xs bg-paper px-1.5 py-0.5 rounded font-mono text-grey">img</code>.{" "}
           This tells the browser to decode the image off the main thread,
           keeping the page responsive during heavy image loads. Use this on
           all large images alongside{" "}
-          <code className="text-xs bg-paper px-1.5 py-0.5 rounded font-mono text-gray-700">loading=&quot;lazy&quot;</code>{" "}
+          <code className="text-xs bg-paper px-1.5 py-0.5 rounded font-mono text-grey">loading=&quot;lazy&quot;</code>{" "}
           for maximum performance benefit.
         </p>
 
-        <hr className="my-8 border-gray-100" />
+        <hr className="my-8 border-hair" />
 
         <h2 className="font-display text-lg font-semibold text-ink mt-10 mb-4" id="checklist">
           Putting it all together: the practical optimization checklist
@@ -848,13 +848,13 @@ lazyImages.forEach((img) => observer.observe(img));`}
           ].map((item) => (
             <div
               key={item.step}
-              className="flex items-start gap-3 p-3 border border-gray-100 rounded-md"
+              className="flex items-start gap-3 p-3 border border-hair rounded-md"
             >
               <span className="text-xs font-mono font-medium text-grey bg-paper px-2 py-1 rounded shrink-0">
                 {item.step}
               </span>
               <div>
-                <p className="text-sm font-medium text-gray-800">
+                <p className="text-sm font-medium text-ink">
                   {item.action}
                 </p>
                 <p className="text-xs text-grey mt-0.5">{item.impact}</p>
@@ -873,14 +873,14 @@ lazyImages.forEach((img) => observer.observe(img));`}
           entirely achievable once images are properly optimized.
         </p>
 
-        <hr className="my-8 border-gray-100" />
+        <hr className="my-8 border-hair" />
 
         {/* FAQ */}
         <h2 className="font-display text-lg font-semibold text-ink mt-10 mb-4" id="faq">
           FAQ
         </h2>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           What is the single most effective way to make images load faster?
         </h3>
         <p className="text-sm text-grey leading-relaxed mb-4">
@@ -892,31 +892,31 @@ lazyImages.forEach((img) => observer.observe(img));`}
           screen.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Does lazy loading hurt SEO?
         </h3>
         <p className="text-sm text-grey leading-relaxed mb-4">
           No - Google&apos;s crawler supports native lazy loading via the{" "}
-          <code className="text-xs bg-paper px-1.5 py-0.5 rounded font-mono text-gray-700">loading=&quot;lazy&quot;</code>{" "}
+          <code className="text-xs bg-paper px-1.5 py-0.5 rounded font-mono text-grey">loading=&quot;lazy&quot;</code>{" "}
           attribute and will index lazily loaded images correctly. The one
           exception: do not lazy-load your hero or primary content image.
           Deferring the LCP element delays Google&apos;s measurement of your
           LCP score and can actively hurt rankings.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Should I use WebP or AVIF in 2026?
         </h3>
         <p className="text-sm text-grey leading-relaxed mb-4">
           Use both with a fallback chain via the{" "}
-          <code className="text-xs bg-paper px-1.5 py-0.5 rounded font-mono text-gray-700">&lt;picture&gt;</code>{" "}
+          <code className="text-xs bg-paper px-1.5 py-0.5 rounded font-mono text-grey">&lt;picture&gt;</code>{" "}
           element: AVIF as the first source (best compression), WebP as
           the second (excellent compression, near-universal support), and
           JPEG as the fallback. If you can only generate one format, WebP
           is the safe, high-value default.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           How do I know if my images are slowing down my site?
         </h3>
         <p className="text-sm text-grey leading-relaxed mb-4">
@@ -927,7 +927,7 @@ lazyImages.forEach((img) => observer.observe(img));`}
           which images are contributing most to page weight and load time.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           What is a good target image file size for the web?
         </h3>
         <p className="text-sm text-grey leading-relaxed mb-4">
@@ -938,7 +938,7 @@ lazyImages.forEach((img) => observer.observe(img));`}
           easily hit these targets after proper resizing.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Do I need to use all 7 methods?
         </h3>
         <p className="text-sm text-grey leading-relaxed mb-4">

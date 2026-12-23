@@ -252,17 +252,17 @@ export default function Page() {
         }
         ctaBlock={
           <div className="bg-paper border border-hair rounded-md p-6">
-            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
+            <h3 className="font-display text-base font-semibold text-ink mb-2">
               Prepara tu foto de DNI o pasaporte gratis
             </h3>
-            <p className="text-sm text-gray-600 mb-4">
+            <p className="text-sm text-grey mb-4">
               La herramienta Passport Photo de SammaPix ajusta las medidas, limpia el fondo y
               prepara la imagen lista para imprimir o adjuntar. Todo en el navegador, sin subir
               documentos a ningún servidor y sin registro obligatorio.
             </p>
             <Link
               href="/tools/passport-photo"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
             >
               Preparar foto gratis
               <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -275,7 +275,7 @@ export default function Page() {
         {/* ------------------------------------------------------------------ */}
         <h2
           id="diferencia-dni-pasaporte"
-          className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight"
+          className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight"
         >
           DNI y pasaporte: dos formatos distintos que se confunden con frecuencia
         </h2>
@@ -295,7 +295,7 @@ export default function Page() {
           correctas. El proceso ocurre completamente en tu navegador, sin subir ninguna imagen a
           servidores externos. Tus documentos de identidad no salen de tu dispositivo.
         </p>
-        <p className="text-xs text-gray-500 border-l-2 border-gray-200 pl-3 mt-4">
+        <p className="text-xs text-grey border-l-2 border-hair pl-3 mt-4">
           Nota: esta guía ofrece información de carácter general basada en los requisitos publicados
           por las autoridades competentes. Los requisitos oficiales pueden actualizarse. Verifica
           siempre en la web de la Policía Nacional o del Ministerio de Asuntos Exteriores antes de
@@ -307,7 +307,7 @@ export default function Page() {
         {/* ------------------------------------------------------------------ */}
         <h2
           id="medidas-dni"
-          className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight"
+          className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight"
         >
           Medidas de la foto del DNI español
         </h2>
@@ -325,7 +325,7 @@ export default function Page() {
           trámites consulares), el archivo debe tener las proporciones correctas y respetar el límite
           de peso que indique el formulario.
         </p>
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Tamaño en píxeles equivalente
         </h3>
         <p>
@@ -351,7 +351,7 @@ export default function Page() {
         {/* ------------------------------------------------------------------ */}
         <h2
           id="medidas-pasaporte"
-          className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight"
+          className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight"
         >
           Medidas de la foto del pasaporte
         </h2>
@@ -369,7 +369,7 @@ export default function Page() {
           en la parte superior (por encima de la cabeza) y en la parte inferior (por debajo de la
           barbilla). El encuadre es más ajustado que en otras fotos de carnet.
         </p>
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Tamaño en píxeles equivalente para el pasaporte
         </h3>
         <p>
@@ -382,67 +382,67 @@ export default function Page() {
           aplica automáticamente las proporciones correctas al seleccionar el tipo de documento,
           eliminando el riesgo de error en los cálculos manuales.
         </p>
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Tabla comparativa DNI frente a pasaporte
         </h3>
         <div className="overflow-x-auto mt-4">
           <table className="w-full text-sm border-collapse">
             <thead>
-              <tr className="bg-gray-50">
-                <th className="text-left font-semibold p-3 border border-gray-200">
+              <tr className="bg-paper">
+                <th className="text-left font-semibold p-3 border border-hair">
                   Documento
                 </th>
-                <th className="text-left font-semibold p-3 border border-gray-200">
+                <th className="text-left font-semibold p-3 border border-hair">
                   Medidas físicas
                 </th>
-                <th className="text-left font-semibold p-3 border border-gray-200">
+                <th className="text-left font-semibold p-3 border border-hair">
                   Píxeles aprox. (300 ppp)
                 </th>
-                <th className="text-left font-semibold p-3 border border-gray-200">
+                <th className="text-left font-semibold p-3 border border-hair">
                   Estándar
                 </th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td className="p-3 border border-gray-200 font-medium">
+                <td className="p-3 border border-hair font-medium">
                   DNI español
                 </td>
-                <td className="p-3 border border-gray-200">
+                <td className="p-3 border border-hair">
                   32 mm alto x 26 mm ancho
                 </td>
-                <td className="p-3 border border-gray-200">
+                <td className="p-3 border border-hair">
                   378 x 307 px
                 </td>
-                <td className="p-3 border border-gray-200">
+                <td className="p-3 border border-hair">
                   Propio (español)
                 </td>
               </tr>
-              <tr className="bg-gray-50/50">
-                <td className="p-3 border border-gray-200 font-medium">
+              <tr className="bg-paper/50">
+                <td className="p-3 border border-hair font-medium">
                   Pasaporte español
                 </td>
-                <td className="p-3 border border-gray-200">
+                <td className="p-3 border border-hair">
                   35 mm ancho x 45 mm alto
                 </td>
-                <td className="p-3 border border-gray-200">
+                <td className="p-3 border border-hair">
                   413 x 531 px
                 </td>
-                <td className="p-3 border border-gray-200">
+                <td className="p-3 border border-hair">
                   ICAO (internacional)
                 </td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 font-medium">
+                <td className="p-3 border border-hair font-medium">
                   Visado EE.UU. (DS-160)
                 </td>
-                <td className="p-3 border border-gray-200">
+                <td className="p-3 border border-hair">
                   51 mm x 51 mm (cuadrada)
                 </td>
-                <td className="p-3 border border-gray-200">
+                <td className="p-3 border border-hair">
                   600 x 600 px (mínimo)
                 </td>
-                <td className="p-3 border border-gray-200">
+                <td className="p-3 border border-hair">
                   ICAO (variante EE.UU.)
                 </td>
               </tr>
@@ -455,7 +455,7 @@ export default function Page() {
         {/* ------------------------------------------------------------------ */}
         <h2
           id="requisitos-fondo"
-          className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight"
+          className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight"
         >
           Requisitos de fondo, iluminación y encuadre
         </h2>
@@ -465,7 +465,7 @@ export default function Page() {
           frecuente cuando la foto se hace en casa sin prestar atención a los detalles.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           El fondo: uniforme y claro
         </h3>
         <p>
@@ -484,7 +484,7 @@ export default function Page() {
           blanco o por el color que requiera el documento de destino.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           La iluminación: uniforme y sin sombras en la cara
         </h3>
         <p>
@@ -495,7 +495,7 @@ export default function Page() {
           ambos lados del rostro para eliminar las sombras laterales.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           El encuadre: rostro centrado y bien proporcionado
         </h3>
         <p>
@@ -506,7 +506,7 @@ export default function Page() {
           vacío alrededor, la foto será rechazada.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           La expresión y los elementos del rostro
         </h3>
         <p>
@@ -523,7 +523,7 @@ export default function Page() {
         {/* ------------------------------------------------------------------ */}
         <h2
           id="motivos-rechazo"
-          className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight"
+          className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight"
         >
           Motivos de rechazo más frecuentes
         </h2>
@@ -587,7 +587,7 @@ export default function Page() {
         {/* ------------------------------------------------------------------ */}
         <h2
           id="como-hacerla-gratis"
-          className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight"
+          className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight"
         >
           Cómo hacer la foto del DNI o pasaporte gratis en el navegador
         </h2>
@@ -609,7 +609,7 @@ export default function Page() {
           Para documentos de identidad, esto no es un detalle menor.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Que necesitas antes de empezar
         </h3>
         <ul className="list-disc pl-5 space-y-2 mt-2">
@@ -637,7 +637,7 @@ export default function Page() {
         {/* ------------------------------------------------------------------ */}
         <h2
           id="paso-a-paso"
-          className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight"
+          className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight"
         >
           Paso a paso con SammaPix
         </h2>
@@ -647,7 +647,7 @@ export default function Page() {
           registro obligatorio para el uso básico y sin subir imágenes a ningún servidor externo.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Paso 1: hacer la foto base
         </h3>
         <p>
@@ -662,7 +662,7 @@ export default function Page() {
           quédate con la que tenga mejor iluminación en el rostro.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Paso 2: ajustar encuadre y fondo con Passport Photo
         </h3>
         <p>
@@ -680,7 +680,7 @@ export default function Page() {
           ojos estén a la altura correcta y que el fondo sea limpio y uniforme.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Paso 3: ajustar las dimensiones en píxeles si el formulario lo requiere
         </h3>
         <p>
@@ -693,7 +693,7 @@ export default function Page() {
           calidad de forma visible.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Paso 4: reducir el peso si hay límite de subida
         </h3>
         <p>
@@ -707,7 +707,7 @@ export default function Page() {
           descargues el archivo, para que puedas decidir el equilibrio calidad/peso adecuado.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Paso 5: descargar e imprimir o adjuntar
         </h3>
         <p>
@@ -724,7 +724,7 @@ export default function Page() {
         {/* ------------------------------------------------------------------ */}
         {/* NOTA SOBRE Verificación OFICIAL                                     */}
         {/* ------------------------------------------------------------------ */}
-        <h2 className="font-display text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 className="font-display text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Donde verificar los requisitos oficiales
         </h2>
         <p>
@@ -765,12 +765,12 @@ export default function Page() {
         {/* ------------------------------------------------------------------ */}
         <h2
           id="faq"
-          className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight"
+          className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight"
         >
           Preguntas frecuentes
         </h2>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           ¿Qué tamaño tiene la foto del DNI español?
         </h3>
         <p>
@@ -779,7 +779,7 @@ export default function Page() {
           estándar ICAO del pasaporte. A 300 ppp equivale a aproximadamente 378 x 307 píxeles.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           ¿Qué tamaño tiene la foto del pasaporte español?
         </h3>
         <p>
@@ -789,7 +789,7 @@ export default function Page() {
           aproximadamente 413 x 531 píxeles.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           ¿Puedo hacer la foto del DNI en casa?
         </h3>
         <p>
@@ -799,7 +799,7 @@ export default function Page() {
           superar la calidad de muchas fotos de cabina si se aplican correctamente las indicaciones.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           ¿Es gratis hacer la foto del DNI con SammaPix?
         </h3>
         <p>
@@ -812,7 +812,7 @@ export default function Page() {
           una cuenta.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           ¿Se suben mis fotos a algún servidor al usar la herramienta?
         </h3>
         <p>
@@ -822,7 +822,7 @@ export default function Page() {
           especialmente relevante: tus fotos nunca salen de tu navegador.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           ¿Qué fondo debe tener la foto del DNI?
         </h3>
         <p>
@@ -836,7 +836,7 @@ export default function Page() {
         {/* ------------------------------------------------------------------ */}
         {/* Guías RELACIONADAS                                                  */}
         {/* ------------------------------------------------------------------ */}
-        <h2 className="font-display text-lg font-semibold text-gray-900 mt-8 mb-3">
+        <h2 className="font-display text-lg font-semibold text-ink mt-8 mb-3">
           Guías relacionadas
         </h2>
         <ul className="list-disc pl-5 space-y-1">

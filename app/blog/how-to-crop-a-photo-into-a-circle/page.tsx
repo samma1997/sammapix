@@ -111,19 +111,19 @@ export default function Page() {
         }
         ctaBlock={
           <div className="bg-paper border border-hair rounded-md p-6">
-            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">Make a round profile picture, free</h3>
-            <p className="text-sm text-gray-600 mb-4">
+            <h3 className="font-display text-base font-semibold text-ink mb-2">Make a round profile picture, free</h3>
+            <p className="text-sm text-grey mb-4">
               The SammaPix Round Profile Picture combo crops to a square (drag to frame the face) and masks it to a circle — a transparent round PNG, in your browser.
             </p>
-            <Link href="/tools/profile-picture" className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors">
+            <Link href="/tools/profile-picture" className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors">
               Circle Crop, Free <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
           </div>
         }
       >
-        <div className="mb-8 p-4 bg-gray-50 border-l-4 border-ink rounded-r-md">
+        <div className="mb-8 p-4 bg-paper border-l-4 border-ink rounded-r-md">
           <p className="text-xs font-semibold text-ink mb-1.5 uppercase tracking-wide">Quick Answer</p>
-          <p className="text-sm text-gray-700 leading-relaxed">
+          <p className="text-sm text-grey leading-relaxed">
             To crop a photo into a circle, crop it to a square and apply a circle mask so the corners become transparent. The
             quickest free way is{" "}
             <Link href="/tools/profile-picture" className="text-ink hover:underline">SammaPix Round Profile Picture</Link>:

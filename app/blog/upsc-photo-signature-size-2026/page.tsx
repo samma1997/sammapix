@@ -246,23 +246,23 @@ export default function UpscPhotoSignatureSize2026Page() {
         }
         ctaBlock={
           <div className="bg-paper border border-hair rounded-md p-6">
-            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
+            <h3 className="font-display text-base font-semibold text-ink mb-2">
               Resize and compress your UPSC photo free, right now
             </h3>
-            <p className="text-sm text-gray-600 mb-4">
+            <p className="text-sm text-grey mb-4">
               Set pixels to 200x230, hit the 20 to 300 KB range, export as JPEG. Everything runs locally in your browser. Your face photo never leaves your device.
             </p>
             <div className="flex flex-wrap gap-3">
               <Link
                 href="/tools/resizepack"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
               >
                 Open ResizePack
                 <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
               </Link>
               <Link
                 href="/tools/compress"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-white text-gray-700 text-sm font-medium rounded-md border border-gray-200 hover:bg-gray-50 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-white text-grey text-sm font-medium rounded-md border border-hair hover:bg-paper transition-colors"
               >
                 Compress to target KB
               </Link>
@@ -271,17 +271,17 @@ export default function UpscPhotoSignatureSize2026Page() {
         }
       >
         {/* Quick answer box */}
-        <div className="mb-8 p-4 bg-gray-50 border-l-4 border-ink rounded-r-md">
+        <div className="mb-8 p-4 bg-paper border-l-4 border-ink rounded-r-md">
           <p className="text-xs font-semibold text-ink mb-1.5 uppercase tracking-wide">
             Quick Answer
           </p>
-          <p className="text-sm text-gray-700 leading-relaxed">
+          <p className="text-sm text-grey leading-relaxed">
             UPSC photograph: <strong className="text-ink">200x230 pixels, 20 to 300 KB, JPEG only, plain white background.</strong> UPSC signature: <strong className="text-ink">350 to 500 pixels wide, 20 to 100 KB, JPEG only, black ink on white paper.</strong> Use{" "}
-            <Link href="/tools/resizepack" className="text-gray-900 underline underline-offset-2">
+            <Link href="/tools/resizepack" className="text-ink underline underline-offset-2">
               SammaPix ResizePack
             </Link>{" "}
             to set pixels and{" "}
-            <Link href="/tools/compress" className="text-gray-900 underline underline-offset-2">
+            <Link href="/tools/compress" className="text-ink underline underline-offset-2">
               SammaPix Compress
             </Link>{" "}
             to hit the KB target. Both run in your browser, no upload. Always verify the final limits in the official UPSC notification for your specific cycle.
@@ -318,8 +318,8 @@ export default function UpscPhotoSignatureSize2026Page() {
               </tr>
               <tr className="border-b border-hair">
                 <td className="px-4 py-2.5 text-xs font-medium text-ink">File format</td>
-                <td className="px-4 py-2.5 text-xs font-semibold text-red-600">JPEG only (PNG rejected)</td>
-                <td className="px-4 py-2.5 text-xs font-semibold text-red-600">JPEG only (PNG rejected)</td>
+                <td className="px-4 py-2.5 text-xs font-semibold text-[#B42318]">JPEG only (PNG rejected)</td>
+                <td className="px-4 py-2.5 text-xs font-semibold text-[#B42318]">JPEG only (PNG rejected)</td>
               </tr>
               <tr className="border-b border-hair bg-paper">
                 <td className="px-4 py-2.5 text-xs font-medium text-ink">Background</td>
@@ -358,11 +358,11 @@ export default function UpscPhotoSignatureSize2026Page() {
         </p>
         <p className="text-sm text-grey leading-relaxed mb-4">
           Use{" "}
-          <Link href="/tools/resizepack" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
+          <Link href="/tools/resizepack" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">
             SammaPix ResizePack
           </Link>{" "}
           to enter exact pixel values. Or use{" "}
-          <Link href="/tools/croproatio" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
+          <Link href="/tools/croproatio" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">
             SammaPix CropRatio
           </Link>{" "}
           to first crop your photo to the 200:230 aspect ratio, then resize to the final pixel dimensions. This is the most reliable two-step sequence for passport-style photos.
@@ -374,11 +374,11 @@ export default function UpscPhotoSignatureSize2026Page() {
         </p>
         <p className="text-sm text-grey leading-relaxed mb-4">
           The sweet spot is 80 to 200 KB: good quality, well within the range, and the portal accepts it immediately. Use{" "}
-          <Link href="/tools/compress" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
+          <Link href="/tools/compress" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">
             SammaPix Compress
           </Link>{" "}
           or{" "}
-          <Link href="/compress-to/100kb" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
+          <Link href="/compress-to/100kb" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">
             Compress to 100 KB
           </Link>{" "}
           to target a specific size without guessing.
@@ -398,7 +398,7 @@ export default function UpscPhotoSignatureSize2026Page() {
         </p>
         <p className="text-sm text-grey leading-relaxed mb-4">
           If your photo has a non-white background, use{" "}
-          <Link href="/tools/passport-photo" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
+          <Link href="/tools/passport-photo" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">
             SammaPix Passport Photo
           </Link>{" "}
           to remove the background and replace it with white. The tool runs in your browser, processes the image locally, and produces a clean white-background portrait suitable for government applications.
@@ -425,11 +425,11 @@ export default function UpscPhotoSignatureSize2026Page() {
         <h3 className="font-display text-base font-semibold text-ink mt-8 mb-3">Pixel width: 350 to 500 pixels</h3>
         <p className="text-sm text-grey leading-relaxed mb-4">
           After scanning, the signature image needs to be cropped tightly around the signature (no large white margins) and then resized so the width falls between 350 and 500 pixels. Use{" "}
-          <Link href="/tools/croproatio" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
+          <Link href="/tools/croproatio" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">
             SammaPix CropRatio
           </Link>{" "}
           to crop the white space, then{" "}
-          <Link href="/tools/resizepack" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
+          <Link href="/tools/resizepack" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">
             SammaPix ResizePack
           </Link>{" "}
           to set the width to 400 pixels (a safe value within the 350 to 500 range).
@@ -438,7 +438,7 @@ export default function UpscPhotoSignatureSize2026Page() {
         <h3 className="font-display text-base font-semibold text-ink mt-8 mb-3">File size: 20 KB to 100 KB</h3>
         <p className="text-sm text-grey leading-relaxed mb-4">
           A signature at 400 pixels wide in JPEG format will typically be 15 to 60 KB depending on quality. Target 40 to 80 KB for the UPSC signature. If your file is below 20 KB, re-export at higher JPEG quality. If it is above 100 KB (rare at this pixel size), use{" "}
-          <Link href="/tools/compress" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
+          <Link href="/tools/compress" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">
             SammaPix Compress
           </Link>{" "}
           to bring it into range.
@@ -488,7 +488,7 @@ export default function UpscPhotoSignatureSize2026Page() {
             },
           ].map(({ label, fix }) => (
             <li key={label} className="flex items-start gap-2 text-sm text-grey leading-relaxed">
-              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-red-400 shrink-0" />
+              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-[#B42318] shrink-0" />
               <span>
                 <strong className="text-ink">{label}.</strong>{" "}
                 Fix: {fix}
@@ -518,7 +518,7 @@ export default function UpscPhotoSignatureSize2026Page() {
             <span>
               <strong className="text-ink">Fix the background if needed.</strong>{" "}
               Open{" "}
-              <Link href="/tools/passport-photo" className="text-gray-900 underline underline-offset-2">
+              <Link href="/tools/passport-photo" className="text-ink underline underline-offset-2">
                 SammaPix Passport Photo
               </Link>. Upload your photo. The tool removes the background and replaces it with white automatically. Download the result.
             </span>
@@ -528,7 +528,7 @@ export default function UpscPhotoSignatureSize2026Page() {
             <span>
               <strong className="text-ink">Crop to the 200:230 aspect ratio.</strong>{" "}
               Open{" "}
-              <Link href="/tools/croproatio" className="text-gray-900 underline underline-offset-2">
+              <Link href="/tools/croproatio" className="text-ink underline underline-offset-2">
                 SammaPix CropRatio
               </Link>. Set the ratio to 200:230 (or equivalently 20:23). Adjust the crop box so the face is centered with a small margin above the head. Apply and download.
             </span>
@@ -538,7 +538,7 @@ export default function UpscPhotoSignatureSize2026Page() {
             <span>
               <strong className="text-ink">Resize to exactly 200x230 pixels.</strong>{" "}
               Open{" "}
-              <Link href="/tools/resizepack" className="text-gray-900 underline underline-offset-2">
+              <Link href="/tools/resizepack" className="text-ink underline underline-offset-2">
                 SammaPix ResizePack
               </Link>. Upload the cropped image. Enter 200 for width and 230 for height. Apply and export as JPEG.
             </span>
@@ -548,7 +548,7 @@ export default function UpscPhotoSignatureSize2026Page() {
             <span>
               <strong className="text-ink">Check the file size and compress if needed.</strong>{" "}
               Right-click the downloaded file and check its size. If it is between 20 KB and 300 KB, you are done. If it falls outside that range, open{" "}
-              <Link href="/tools/compress" className="text-gray-900 underline underline-offset-2">
+              <Link href="/tools/compress" className="text-ink underline underline-offset-2">
                 SammaPix Compress
               </Link>{" "}
               and target 100 KB. Download the result.
@@ -603,7 +603,7 @@ export default function UpscPhotoSignatureSize2026Page() {
             <span>
               <strong className="text-ink">Crop tightly around the signature.</strong>{" "}
               Open{" "}
-              <Link href="/tools/croproatio" className="text-gray-900 underline underline-offset-2">
+              <Link href="/tools/croproatio" className="text-ink underline underline-offset-2">
                 SammaPix CropRatio
               </Link>. Use freeform crop mode to remove all excess white margins. Leave only a small amount of white space around the signature text itself. Apply and download.
             </span>
@@ -613,7 +613,7 @@ export default function UpscPhotoSignatureSize2026Page() {
             <span>
               <strong className="text-ink">Resize the width to 400 pixels.</strong>{" "}
               Open{" "}
-              <Link href="/tools/resizepack" className="text-gray-900 underline underline-offset-2">
+              <Link href="/tools/resizepack" className="text-ink underline underline-offset-2">
                 SammaPix ResizePack
               </Link>. Set width to 400 pixels and let the height scale proportionally. 400 px falls within the required 350 to 500 px range. Export as JPEG.
             </span>
@@ -623,7 +623,7 @@ export default function UpscPhotoSignatureSize2026Page() {
             <span>
               <strong className="text-ink">Check the file size.</strong>{" "}
               A 400-pixel-wide JPEG at standard quality will usually be between 30 and 70 KB. If it is within 20 to 100 KB, you are done. If it is above 100 KB, open{" "}
-              <Link href="/tools/compress" className="text-gray-900 underline underline-offset-2">
+              <Link href="/tools/compress" className="text-ink underline underline-offset-2">
                 SammaPix Compress
               </Link>{" "}
               and target 60 KB.
@@ -732,7 +732,7 @@ export default function UpscPhotoSignatureSize2026Page() {
         </div>
 
         {/* FAQ Section */}
-        <div className="mt-10 pt-8 border-t border-gray-100">
+        <div className="mt-10 pt-8 border-t border-hair">
           <h2 id="faq" className="text-lg font-semibold text-ink mb-6">
             FAQ
           </h2>

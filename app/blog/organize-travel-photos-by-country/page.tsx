@@ -194,15 +194,15 @@ export default function OrganizeTravelPhotosByCountryPage() {
         }
         ctaBlock={
           <div className="bg-paper border border-hair rounded-md p-6">
-            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
+            <h3 className="font-display text-base font-semibold text-ink mb-2">
               Sort your travel photos by country- free
             </h3>
-            <p className="text-sm text-gray-600 mb-4">
+            <p className="text-sm text-grey mb-4">
               Drop your photos into Sort by Location and get them organized by country and city in under two minutes. No account, no upload, no software needed. Everything runs locally in your browser.
             </p>
             <Link
               href="/tools/geosort"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
             >
               Open GeoSort
               <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -232,7 +232,7 @@ export default function OrganizeTravelPhotosByCountryPage() {
               pile that is technically accessible but practically useless for
               revisiting specific trips. The second is to spend a dedicated
               afternoon manually moving files into folders like{" "}
-              <code className="text-xs bg-gray-100 text-gray-700 px-1.5 py-0.5 rounded">
+              <code className="text-xs bg-paper text-grey px-1.5 py-0.5 rounded">
                 2025-05 / Italy / Venice
               </code>
               , which works once but does not scale.
@@ -276,13 +276,13 @@ export default function OrganizeTravelPhotosByCountryPage() {
 
             <ul className="text-sm text-grey leading-relaxed mb-4 list-disc pl-5 space-y-2">
               <li>
-                <strong className="text-gray-700">Manual:</strong> 2–3 hours for a typical trip, error-prone, does not scale
+                <strong className="text-grey">Manual:</strong> 2–3 hours for a typical trip, error-prone, does not scale
               </li>
               <li>
-                <strong className="text-gray-700">Automatic (GPS-based):</strong> Under 60 seconds, consistent, repeatable
+                <strong className="text-grey">Automatic (GPS-based):</strong> Under 60 seconds, consistent, repeatable
               </li>
               <li>
-                <strong className="text-gray-700">Requirement:</strong> Photos must have GPS EXIF data embedded- which most smartphone photos do by default
+                <strong className="text-grey">Requirement:</strong> Photos must have GPS EXIF data embedded- which most smartphone photos do by default
               </li>
             </ul>
 
@@ -303,7 +303,7 @@ export default function OrganizeTravelPhotosByCountryPage() {
             <p className="text-sm text-grey leading-relaxed mb-4">
               Those coordinates are what makes automatic sorting possible. A
               photo taken in Rome carries GPS data like{" "}
-              <code className="text-xs bg-gray-100 text-gray-700 px-1.5 py-0.5 rounded">
+              <code className="text-xs bg-paper text-grey px-1.5 py-0.5 rounded">
                 41.9028° N, 12.4964° E
               </code>
               . A reverse geocoding process converts those coordinates to a
@@ -321,7 +321,7 @@ export default function OrganizeTravelPhotosByCountryPage() {
               use the{" "}
               <Link
                 href="/tools/exif"
-                className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
+                className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
               >
                 SammaPix EXIF Viewer
               </Link>{" "}
@@ -338,7 +338,7 @@ export default function OrganizeTravelPhotosByCountryPage() {
                 href="https://support.apple.com/photos"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
+                className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
               >
                 Apple Photos location features
               </a>
@@ -348,7 +348,7 @@ export default function OrganizeTravelPhotosByCountryPage() {
                 href="https://support.google.com/photos"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
+                className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
               >
                 Google Photos Help Center
               </a>
@@ -356,7 +356,7 @@ export default function OrganizeTravelPhotosByCountryPage() {
             </p>
 
             {/* Second image */}
-            <div className="rounded-md overflow-hidden border border-gray-100 my-8">
+            <div className="rounded-md overflow-hidden border border-hair my-8">
               <img
                 src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=800&auto=format&fit=crop&q=80"
                 alt="Landscape travel photography - GPS tagged photo ready for automatic organization"
@@ -375,7 +375,7 @@ export default function OrganizeTravelPhotosByCountryPage() {
             <p className="text-sm text-grey leading-relaxed mb-4">
               <Link
                 href="/tools/geosort"
-                className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
+                className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
               >
                 SammaPix GeoSort
               </Link>{" "}
@@ -392,25 +392,25 @@ export default function OrganizeTravelPhotosByCountryPage() {
 
             <ol className="text-sm text-grey leading-relaxed mb-4 list-decimal pl-5 space-y-3">
               <li>
-                <strong className="text-gray-700">Open GeoSort.</strong>{" "}
+                <strong className="text-grey">Open GeoSort.</strong>{" "}
                 Navigate to{" "}
                 <Link
                   href="/tools/geosort"
-                  className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
+                  className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
                 >
                   sammapix.com/tools/geosort
                 </Link>
                 . No installation, no sign-in required.
               </li>
               <li>
-                <strong className="text-gray-700">Drop your photos.</strong>{" "}
+                <strong className="text-grey">Drop your photos.</strong>{" "}
                 Drag your entire trip folder- or a selection of photos- into
                 the drop zone. You can add hundreds of files at once. GeoSort
                 reads only the EXIF metadata from each file; it does not
                 process the full image data for sorting.
               </li>
               <li>
-                <strong className="text-gray-700">Choose your sorting depth.</strong>{" "}
+                <strong className="text-grey">Choose your sorting depth.</strong>{" "}
                 Select whether you want to sort by country only
                 (e.g., Italy), by country and city (e.g., Italy / Venice), or
                 by a custom hierarchy. Most travelers organizing a multi-country
@@ -418,7 +418,7 @@ export default function OrganizeTravelPhotosByCountryPage() {
                 as needed.
               </li>
               <li>
-                <strong className="text-gray-700">Preview the groups.</strong>{" "}
+                <strong className="text-grey">Preview the groups.</strong>{" "}
                 Before downloading anything, Sort by Location shows you a preview of
                 how your photos will be grouped. You can see exactly which
                 files will go into each country folder, and you can manually
@@ -426,7 +426,7 @@ export default function OrganizeTravelPhotosByCountryPage() {
                 signal logged just across a border).
               </li>
               <li>
-                <strong className="text-gray-700">Download the sorted archive.</strong>{" "}
+                <strong className="text-grey">Download the sorted archive.</strong>{" "}
                 Click Download and Sort by Location packages your photos into a ZIP
                 file with the folder structure you selected- ready to drop
                 straight into your hard drive, iCloud, or Google Drive.
@@ -453,7 +453,7 @@ export default function OrganizeTravelPhotosByCountryPage() {
             <p className="text-sm text-grey leading-relaxed mb-4">
               <Link
                 href="/tools/travelmap"
-                className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
+                className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
               >
                 SammaPix TravelMap
               </Link>{" "}
@@ -470,11 +470,11 @@ export default function OrganizeTravelPhotosByCountryPage() {
 
             <ul className="text-sm text-grey leading-relaxed mb-4 list-disc pl-5 space-y-2">
               <li>
-                Use <strong className="text-gray-700">Sort by Location</strong> to sort your full photo archive into
+                Use <strong className="text-grey">Sort by Location</strong> to sort your full photo archive into
                 country and city folders- this is your organized file storage.
               </li>
               <li>
-                Use <strong className="text-gray-700">Photo Map</strong> with your best selects to create a
+                Use <strong className="text-grey">Photo Map</strong> with your best selects to create a
                 shareable visual story of the trip- this is your
                 documentation and presentation layer.
               </li>
@@ -482,7 +482,7 @@ export default function OrganizeTravelPhotosByCountryPage() {
                 Use the{" "}
                 <Link
                   href="/tools/exif"
-                  className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
+                  className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
                 >
                   EXIF Viewer
                 </Link>{" "}
@@ -516,20 +516,20 @@ export default function OrganizeTravelPhotosByCountryPage() {
 
             <ul className="text-sm text-grey leading-relaxed mb-4 list-disc pl-5 space-y-2">
               <li>
-                <strong className="text-gray-700">DSLR or mirrorless cameras</strong>- most major manufacturers
+                <strong className="text-grey">DSLR or mirrorless cameras</strong>- most major manufacturers
                 (Canon, Nikon, Sony) offer Bluetooth companion apps that sync
                 GPS from your phone to the camera in real time. Canon Camera
                 Connect, Nikon SnapBridge, and Sony Imaging Edge all support
                 this. Enable it before your next trip.
               </li>
               <li>
-                <strong className="text-gray-700">Older archives without GPS</strong>- sort by date first using
+                <strong className="text-grey">Older archives without GPS</strong>- sort by date first using
                 your photo app&apos;s timeline view, then manually identify
                 trip boundaries and create date-named folders. This is still
                 significantly faster than inspecting photos individually.
               </li>
               <li>
-                <strong className="text-gray-700">Photos in airplane mode</strong>- these will have a timestamp
+                <strong className="text-grey">Photos in airplane mode</strong>- these will have a timestamp
                 but no GPS. On Apple Photos, you can edit location data
                 manually for individual images; on Google Photos you can do
                 the same through the Edit info panel.
@@ -555,7 +555,7 @@ export default function OrganizeTravelPhotosByCountryPage() {
             </p>
 
             <p className="text-sm text-grey leading-relaxed mb-4">
-              <strong className="text-gray-700">Within 48 hours of returning:</strong>
+              <strong className="text-grey">Within 48 hours of returning:</strong>
             </p>
 
             <ul className="text-sm text-grey leading-relaxed mb-4 list-disc pl-5 space-y-2">
@@ -563,7 +563,7 @@ export default function OrganizeTravelPhotosByCountryPage() {
                 Transfer photos from your phone and camera to a single folder
                 on your computer named with the trip date and destination- 
                 for example,{" "}
-                <code className="text-xs bg-gray-100 text-gray-700 px-1.5 py-0.5 rounded">
+                <code className="text-xs bg-paper text-grey px-1.5 py-0.5 rounded">
                   2025-09 Balkans
                 </code>
                 .
@@ -576,7 +576,7 @@ export default function OrganizeTravelPhotosByCountryPage() {
               <li>
                 Run Sort by Location on the remaining files to sort by country. Your
                 folder becomes{" "}
-                <code className="text-xs bg-gray-100 text-gray-700 px-1.5 py-0.5 rounded">
+                <code className="text-xs bg-paper text-grey px-1.5 py-0.5 rounded">
                   2025-09 Balkans / Croatia / Bosnia / Montenegro
                 </code>
                - done automatically.
@@ -584,7 +584,7 @@ export default function OrganizeTravelPhotosByCountryPage() {
             </ul>
 
             <p className="text-sm text-grey leading-relaxed mb-4">
-              <strong className="text-gray-700">Within the same week:</strong>
+              <strong className="text-grey">Within the same week:</strong>
             </p>
 
             <ul className="text-sm text-grey leading-relaxed mb-4 list-disc pl-5 space-y-2">
@@ -600,7 +600,7 @@ export default function OrganizeTravelPhotosByCountryPage() {
                 Before sharing any photo publicly, use the{" "}
                 <Link
                   href="/tools/exif"
-                  className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
+                  className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
                 >
                   EXIF Viewer
                 </Link>{" "}
@@ -617,7 +617,7 @@ export default function OrganizeTravelPhotosByCountryPage() {
             </ul>
 
             <p className="text-sm text-grey leading-relaxed mb-4">
-              <strong className="text-gray-700">Backup strategy:</strong> Always maintain at least two copies- 
+              <strong className="text-grey">Backup strategy:</strong> Always maintain at least two copies- 
               one on local storage and one in cloud (iCloud, Google Photos,
               or Backblaze). The GPS EXIF data survives cloud backup intact
               as long as you upload original-quality files rather than
@@ -652,20 +652,20 @@ export default function OrganizeTravelPhotosByCountryPage() {
               private archive for organization purposes. Read our guide on{" "}
               <Link
                 href="/blog/travel-photography-tips-beginners"
-                className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
+                className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
               >
                 travel photography tips for beginners
               </Link>{" "}
               for more on using GPS tagging strategically.
             </p>
 
-            <hr className="my-8 border-gray-100" />
+            <hr className="my-8 border-hair" />
 
             <h2 id="faq" className="text-lg font-semibold text-ink mt-10 mb-4" >
               Frequently asked questions
             </h2>
 
-            <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+            <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
               How do I organize travel photos by country automatically?
             </h3>
             <p className="text-sm text-grey leading-relaxed mb-4">
@@ -676,7 +676,7 @@ export default function OrganizeTravelPhotosByCountryPage() {
               minutes for a typical trip library.
             </p>
 
-            <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+            <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
               What is the best free tool to sort photos by location?
             </h3>
             <p className="text-sm text-grey leading-relaxed mb-4">
@@ -686,7 +686,7 @@ export default function OrganizeTravelPhotosByCountryPage() {
               to a server- everything runs locally in your browser.
             </p>
 
-            <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+            <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
               Can Apple Photos organize photos by country?
             </h3>
             <p className="text-sm text-grey leading-relaxed mb-4">
@@ -696,7 +696,7 @@ export default function OrganizeTravelPhotosByCountryPage() {
               SammaPix GeoSort.
             </p>
 
-            <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+            <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
               What if my photos do not have GPS data?
             </h3>
             <p className="text-sm text-grey leading-relaxed mb-4">
@@ -708,7 +708,7 @@ export default function OrganizeTravelPhotosByCountryPage() {
               in real time.
             </p>
 
-            <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+            <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
               Is it safe to use a browser tool to organize my photos?
             </h3>
             <p className="text-sm text-grey leading-relaxed mb-4">

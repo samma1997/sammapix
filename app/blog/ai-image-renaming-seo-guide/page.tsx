@@ -176,7 +176,7 @@ export default function AiImageRenamingSeoGuidePage() {
         ]}
         heroImage={
           <figure>
-            <div className="rounded-md overflow-hidden border border-gray-100">
+            <div className="rounded-md overflow-hidden border border-hair">
               <img
                 src="https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?w=800&q=80"
                 alt="Search engine optimization concept with magnifying glass on laptop"
@@ -190,10 +190,10 @@ export default function AiImageRenamingSeoGuidePage() {
         }
         ctaBlock={
           <div className="bg-paper border border-hair rounded-md p-6">
-            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
+            <h3 className="font-display text-base font-semibold text-ink mb-2">
               Rename your images for SEO in seconds
             </h3>
-            <p className="text-sm text-gray-600 mb-4">
+            <p className="text-sm text-grey mb-4">
               Drop your images into SammaPix AI Rename and get keyword-rich,
               SEO-optimized filenames generated automatically by Gemini Flash.
               Free account required- sign in with Google or GitHub in one
@@ -201,7 +201,7 @@ export default function AiImageRenamingSeoGuidePage() {
             </p>
             <Link
               href="/tools/ai-rename"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
             >
               Open AI Rename Tool
               <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -215,7 +215,7 @@ export default function AiImageRenamingSeoGuidePage() {
           <p className="text-xs font-semibold text-ink mb-1.5 uppercase tracking-wide">
             Update — April 2026
           </p>
-          <p className="text-sm text-gray-700 leading-relaxed">
+          <p className="text-sm text-grey leading-relaxed">
             Power users now have a way to bias the AI toward a specific
             naming style (brand-first, ecommerce, Pinterest, niche keyword)
             via custom directives. See our deep-dive on{" "}
@@ -238,7 +238,7 @@ export default function AiImageRenamingSeoGuidePage() {
             href="https://developers.google.com/search/docs/appearance/google-images"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
+            className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
           >
             Google&apos;s official image guidelines
           </a>
@@ -256,7 +256,7 @@ export default function AiImageRenamingSeoGuidePage() {
             href="https://moz.com/learn/seo/images"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
+            className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
           >
             Moz
           </a>
@@ -368,74 +368,74 @@ export default function AiImageRenamingSeoGuidePage() {
         </p>
 
         <div className="overflow-x-auto mb-6">
-          <table className="w-full text-sm border border-gray-200 rounded-md overflow-hidden">
+          <table className="w-full text-sm border border-hair rounded-md overflow-hidden">
             <thead>
-              <tr className="bg-gray-50">
-                <th className="text-left px-4 py-2.5 text-xs font-semibold text-gray-700 border-b border-gray-200">
+              <tr className="bg-paper">
+                <th className="text-left px-4 py-2.5 text-xs font-semibold text-grey border-b border-hair">
                   Before (camera default)
                 </th>
-                <th className="text-left px-4 py-2.5 text-xs font-semibold text-gray-700 border-b border-gray-200">
+                <th className="text-left px-4 py-2.5 text-xs font-semibold text-grey border-b border-hair">
                   After (AI rename)
                 </th>
               </tr>
             </thead>
             <tbody>
-              <tr className="border-b border-gray-100">
+              <tr className="border-b border-hair">
                 <td className="px-4 py-3">
-                  <code className="bg-paper px-1.5 py-0.5 rounded text-xs font-mono text-gray-600">
+                  <code className="bg-paper px-1.5 py-0.5 rounded text-xs font-mono text-grey">
                     IMG_0023.jpg
                   </code>
                 </td>
                 <td className="px-4 py-3">
-                  <code className="bg-paper px-1.5 py-0.5 rounded text-xs font-mono text-gray-800">
+                  <code className="bg-paper px-1.5 py-0.5 rounded text-xs font-mono text-ink">
                     golden-gate-bridge-sunset-san-francisco.jpg
                   </code>
                 </td>
               </tr>
-              <tr className="border-b border-gray-100">
+              <tr className="border-b border-hair">
                 <td className="px-4 py-3">
-                  <code className="bg-paper px-1.5 py-0.5 rounded text-xs font-mono text-gray-600">
+                  <code className="bg-paper px-1.5 py-0.5 rounded text-xs font-mono text-grey">
                     DSC_4891.jpg
                   </code>
                 </td>
                 <td className="px-4 py-3">
-                  <code className="bg-paper px-1.5 py-0.5 rounded text-xs font-mono text-gray-800">
+                  <code className="bg-paper px-1.5 py-0.5 rounded text-xs font-mono text-ink">
                     espresso-coffee-latte-art-white-ceramic-cup.jpg
                   </code>
                 </td>
               </tr>
-              <tr className="border-b border-gray-100">
+              <tr className="border-b border-hair">
                 <td className="px-4 py-3">
-                  <code className="bg-paper px-1.5 py-0.5 rounded text-xs font-mono text-gray-600">
+                  <code className="bg-paper px-1.5 py-0.5 rounded text-xs font-mono text-grey">
                     image (14).png
                   </code>
                 </td>
                 <td className="px-4 py-3">
-                  <code className="bg-paper px-1.5 py-0.5 rounded text-xs font-mono text-gray-800">
+                  <code className="bg-paper px-1.5 py-0.5 rounded text-xs font-mono text-ink">
                     minimal-dark-mode-dashboard-ui-analytics.png
                   </code>
                 </td>
               </tr>
-              <tr className="border-b border-gray-100">
+              <tr className="border-b border-hair">
                 <td className="px-4 py-3">
-                  <code className="bg-paper px-1.5 py-0.5 rounded text-xs font-mono text-gray-600">
+                  <code className="bg-paper px-1.5 py-0.5 rounded text-xs font-mono text-grey">
                     20260201_174302.jpg
                   </code>
                 </td>
                 <td className="px-4 py-3">
-                  <code className="bg-paper px-1.5 py-0.5 rounded text-xs font-mono text-gray-800">
+                  <code className="bg-paper px-1.5 py-0.5 rounded text-xs font-mono text-ink">
                     woman-hiking-mountain-trail-snow-winter-alps.jpg
                   </code>
                 </td>
               </tr>
               <tr>
                 <td className="px-4 py-3">
-                  <code className="bg-paper px-1.5 py-0.5 rounded text-xs font-mono text-gray-600">
+                  <code className="bg-paper px-1.5 py-0.5 rounded text-xs font-mono text-grey">
                     _MG_0112.CR2 (converted)
                   </code>
                 </td>
                 <td className="px-4 py-3">
-                  <code className="bg-paper px-1.5 py-0.5 rounded text-xs font-mono text-gray-800">
+                  <code className="bg-paper px-1.5 py-0.5 rounded text-xs font-mono text-ink">
                     red-maple-leaf-autumn-forest-ground-macro.jpg
                   </code>
                 </td>
@@ -488,7 +488,7 @@ export default function AiImageRenamingSeoGuidePage() {
           archive.
         </p>
 
-        <div className="my-8 rounded-md overflow-hidden border border-gray-100">
+        <div className="my-8 rounded-md overflow-hidden border border-hair">
           <img
             src="https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?w=800&q=80"
             alt="Website performance optimization chart on laptop screen"
@@ -672,7 +672,7 @@ export default function AiImageRenamingSeoGuidePage() {
             href="https://web.dev/learn/performance"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
+            className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
           >
             web.dev&apos;s performance guidelines
           </a>
@@ -681,33 +681,33 @@ export default function AiImageRenamingSeoGuidePage() {
         </p>
 
         <div className="overflow-x-auto mb-6">
-          <table className="w-full text-sm border border-gray-200 rounded-md overflow-hidden">
+          <table className="w-full text-sm border border-hair rounded-md overflow-hidden">
             <thead>
-              <tr className="bg-gray-50">
-                <th className="text-left px-4 py-2.5 text-xs font-semibold text-gray-700 border-b border-gray-200">Signal</th>
-                <th className="text-left px-4 py-2.5 text-xs font-semibold text-gray-700 border-b border-gray-200">SEO weight</th>
-                <th className="text-left px-4 py-2.5 text-xs font-semibold text-gray-700 border-b border-gray-200">Purpose</th>
-                <th className="text-left px-4 py-2.5 text-xs font-semibold text-gray-700 border-b border-gray-200">Required?</th>
+              <tr className="bg-paper">
+                <th className="text-left px-4 py-2.5 text-xs font-semibold text-grey border-b border-hair">Signal</th>
+                <th className="text-left px-4 py-2.5 text-xs font-semibold text-grey border-b border-hair">SEO weight</th>
+                <th className="text-left px-4 py-2.5 text-xs font-semibold text-grey border-b border-hair">Purpose</th>
+                <th className="text-left px-4 py-2.5 text-xs font-semibold text-grey border-b border-hair">Required?</th>
               </tr>
             </thead>
             <tbody>
-              <tr className="border-b border-gray-100">
-                <td className="px-4 py-2.5 text-gray-800 font-medium">Filename</td>
-                <td className="px-4 py-2.5 text-gray-600">High</td>
-                <td className="px-4 py-2.5 text-gray-600">Early relevance signal at crawl time</td>
-                <td className="px-4 py-2.5 text-gray-600">Yes (always present)</td>
+              <tr className="border-b border-hair">
+                <td className="px-4 py-2.5 text-ink font-medium">Filename</td>
+                <td className="px-4 py-2.5 text-grey">High</td>
+                <td className="px-4 py-2.5 text-grey">Early relevance signal at crawl time</td>
+                <td className="px-4 py-2.5 text-grey">Yes (always present)</td>
               </tr>
-              <tr className="border-b border-gray-100">
-                <td className="px-4 py-2.5 text-gray-800 font-medium">Alt text</td>
-                <td className="px-4 py-2.5 text-gray-600">Very high</td>
-                <td className="px-4 py-2.5 text-gray-600">Contextual relevance + accessibility</td>
-                <td className="px-4 py-2.5 text-gray-600">Yes (required for accessibility)</td>
+              <tr className="border-b border-hair">
+                <td className="px-4 py-2.5 text-ink font-medium">Alt text</td>
+                <td className="px-4 py-2.5 text-grey">Very high</td>
+                <td className="px-4 py-2.5 text-grey">Contextual relevance + accessibility</td>
+                <td className="px-4 py-2.5 text-grey">Yes (required for accessibility)</td>
               </tr>
               <tr>
-                <td className="px-4 py-2.5 text-gray-800 font-medium">Title attribute</td>
-                <td className="px-4 py-2.5 text-gray-600">Low</td>
-                <td className="px-4 py-2.5 text-gray-600">Tooltip on hover, minimal SEO value</td>
-                <td className="px-4 py-2.5 text-gray-600">Optional</td>
+                <td className="px-4 py-2.5 text-ink font-medium">Title attribute</td>
+                <td className="px-4 py-2.5 text-grey">Low</td>
+                <td className="px-4 py-2.5 text-grey">Tooltip on hover, minimal SEO value</td>
+                <td className="px-4 py-2.5 text-grey">Optional</td>
               </tr>
             </tbody>
           </table>
@@ -721,7 +721,7 @@ export default function AiImageRenamingSeoGuidePage() {
           Using the{" "}
           <Link
             href="/tools/ai-rename"
-            className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
+            className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
           >
             SammaPix AI Rename tool
           </Link>{" "}
@@ -803,14 +803,14 @@ export default function AiImageRenamingSeoGuidePage() {
           through the{" "}
           <Link
             href="/tools/compress"
-            className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
+            className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
           >
             SammaPix Compress tool
           </Link>{" "}
           or{" "}
           <Link
             href="/tools/webp"
-            className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
+            className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
           >
             Convert to WebP
           </Link>{" "}
@@ -820,14 +820,14 @@ export default function AiImageRenamingSeoGuidePage() {
           guide on{" "}
           <Link
             href="/blog/compress-images-without-losing-quality"
-            className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
+            className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
           >
             compressing images without losing quality
           </Link>
           .
         </p>
 
-        <hr className="my-8 border-gray-100" />
+        <hr className="my-8 border-hair" />
 
         <h2 id="faq" className="text-lg font-semibold text-ink mt-10 mb-4">
           Frequently asked questions

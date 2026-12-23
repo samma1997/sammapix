@@ -113,19 +113,19 @@ export default function Page() {
         }
         ctaBlock={
           <div className="bg-paper border border-hair rounded-md p-6">
-            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">Strip metadata now, privately</h3>
-            <p className="text-sm text-gray-600 mb-4">
+            <h3 className="font-display text-base font-semibold text-ink mb-2">Strip metadata now, privately</h3>
+            <p className="text-sm text-grey mb-4">
               The SammaPix Strip EXIF and Compress combo removes all GPS/camera/date data and shrinks the file — in batch, in your browser, nothing uploaded.
             </p>
-            <Link href="/tools/strip-exif-compress" className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors">
+            <Link href="/tools/strip-exif-compress" className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors">
               Remove Metadata, Free <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
           </div>
         }
       >
-        <div className="mb-8 p-4 bg-gray-50 border-l-4 border-ink rounded-r-md">
+        <div className="mb-8 p-4 bg-paper border-l-4 border-ink rounded-r-md">
           <p className="text-xs font-semibold text-ink mb-1.5 uppercase tracking-wide">Quick Answer</p>
-          <p className="text-sm text-gray-700 leading-relaxed">
+          <p className="text-sm text-grey leading-relaxed">
             To remove EXIF data from a photo, run it through a tool that strips the metadata block — ideally{" "}
             <strong>in your browser</strong> so the file is never uploaded. The quickest free way is{" "}
             <Link href="/tools/strip-exif-compress" className="text-ink hover:underline">SammaPix Strip EXIF and Compress</Link>,

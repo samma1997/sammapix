@@ -22,7 +22,7 @@ import { resolveFileLimit } from "@/lib/constants";
 
 const MAX_FILE_SIZE = 100 * 1024 * 1024;
 const MAX_FILES_FREE = 50;
-const MAX_FILES_PRO = 300;
+const MAX_FILES_PRO = 500;
 
 type Status = "idle" | "processing" | "done" | "error";
 

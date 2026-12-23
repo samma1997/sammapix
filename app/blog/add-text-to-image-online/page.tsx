@@ -283,17 +283,17 @@ export default function AddTextToImageOnlinePage() {
         }
         ctaBlock={
           <div className="bg-paper border border-hair rounded-md p-6">
-            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
+            <h3 className="font-display text-base font-semibold text-ink mb-2">
               Add text to your images right now, no upload needed
             </h3>
-            <p className="text-sm text-gray-600 mb-4">
+            <p className="text-sm text-grey mb-4">
               SammaPix Add Text to Image runs entirely in your browser via the Canvas API. Choose font, size, color,
               and outline. Live preview. No upload. No signup. Free.
             </p>
             <div className="flex flex-wrap gap-3 items-center">
               <Link
                 href="/tools/add-text-to-image"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
               >
                 Open Add Text to Image, Free
                 <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -317,125 +317,125 @@ export default function AddTextToImageOnlinePage() {
 
         {/* ── Section 1: The upload problem ──────────────────────────────── */}
 
-        <h2 id="the-upload-problem" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="the-upload-problem" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           The problem: most image text tools upload your photo
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           You want to write a label on a product photo. Add your website to a photo before sharing it. Put a name on an event image. Overlay a quote on a landscape shot. You search for &ldquo;add text to image online&rdquo; and you land on one of the popular tools.
         </p>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           You drag the image in. A progress bar appears. The file uploads to their server, gets processed remotely, and you get the result back. Compositing text onto an image is one of the simplest operations the HTML Canvas API was designed for. There is no reason it needs a server — any modern browser can do it locally in milliseconds.
         </p>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           For a product photo, the upload is an inconvenience. But if the image is a scanned document, a personal photo, a medical record, or a private image you are annotating before sending to a specific person — every upload to an unknown service is a risk you are accepting without needing to.
         </p>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           I built{" "}
           <Link href="/tools/add-text-to-image" className="text-ink hover:underline">SammaPix Add Text to Image</Link>{" "}
           to overlay text on images entirely inside your browser. No server is involved at any point. The tool uses the HTML Canvas API — a built-in browser technology for drawing, compositing, and exporting graphics locally. Writing text onto a Canvas element is one of its core design purposes.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           What &ldquo;no upload&rdquo; actually means
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           When you drop an image into SammaPix Add Text to Image, your browser reads the file using the{" "}
-          <a href="https://developer.mozilla.org/en-US/docs/Web/API/FileReader" target="_blank" rel="noopener noreferrer" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">FileReader API</a>{" "}
+          <a href="https://developer.mozilla.org/en-US/docs/Web/API/FileReader" target="_blank" rel="noopener noreferrer" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">FileReader API</a>{" "}
           — a standard browser API for reading local files without network access. The image is decoded into pixel data and drawn onto an{" "}
-          <a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement" target="_blank" rel="noopener noreferrer" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">HTML Canvas element</a>.{" "}
+          <a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement" target="_blank" rel="noopener noreferrer" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">HTML Canvas element</a>.{" "}
           Your text is rendered directly onto the canvas using{" "}
-          <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">fillText</code>{" "}
+          <code className="text-xs bg-paper px-1 py-0.5 rounded font-mono">fillText</code>{" "}
           and{" "}
-          <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">strokeText</code>,{" "}
+          <code className="text-xs bg-paper px-1 py-0.5 rounded font-mono">strokeText</code>,{" "}
           and the result is exported as a{" "}
-          <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">blob:</code>{" "}
+          <code className="text-xs bg-paper px-1 py-0.5 rounded font-mono">blob:</code>{" "}
           URL downloaded directly from browser memory. Zero network requests carry your image to any remote server.
         </p>
 
         {/* ── Section 2: How browser text works ────────────────────────────── */}
 
-        <h2 id="how-browser-text-works" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="how-browser-text-works" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           How browser-based text overlay actually works
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Understanding the mechanism helps you predict the output and know what controls matter. Here is what happens under the hood when you type text and click Download:
         </p>
 
         <ol className="mb-4 space-y-3">
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">FileReader reads the image from your device.</strong> The file is loaded into browser memory as an ArrayBuffer. No network request is made. The read is entirely local.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">FileReader reads the image from your device.</strong> The file is loaded into browser memory as an ArrayBuffer. No network request is made. The read is entirely local.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">The browser decodes the image into a bitmap.</strong> The compressed image file (JPEG, PNG, WebP, etc.) is decoded into a raw pixel array — an ImageBitmap object in browser memory.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">The browser decodes the image into a bitmap.</strong> The compressed image file (JPEG, PNG, WebP, etc.) is decoded into a raw pixel array — an ImageBitmap object in browser memory.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">A Canvas element is created at the same dimensions as the image.</strong> The canvas matches the original image size exactly. No resize or crop happens unless you choose it.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">A Canvas element is created at the same dimensions as the image.</strong> The canvas matches the original image size exactly. No resize or crop happens unless you choose it.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">The image is drawn onto the canvas.</strong> The full original image is composited as the background layer, preserving all pixel values.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">The image is drawn onto the canvas.</strong> The full original image is composited as the background layer, preserving all pixel values.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Text is rendered on top using the Canvas 2D text API.</strong> The canvas context sets the font (family + size), fill color, and outline (stroke) configuration. If an outline is enabled,{" "}
-            <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">strokeText</code>{" "}
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Text is rendered on top using the Canvas 2D text API.</strong> The canvas context sets the font (family + size), fill color, and outline (stroke) configuration. If an outline is enabled,{" "}
+            <code className="text-xs bg-paper px-1 py-0.5 rounded font-mono">strokeText</code>{" "}
             is called first (to draw the outline behind the fill), then{" "}
-            <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">fillText</code>{" "}
+            <code className="text-xs bg-paper px-1 py-0.5 rounded font-mono">fillText</code>{" "}
             renders the fill color on top. This produces crisp, legible text at any size.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">The result is exported and offered for download.</strong> The canvas is converted to a Blob using the same format as the input where possible. The Blob is served via a temporary{" "}
-            <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">blob:</code>{" "}
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">The result is exported and offered for download.</strong> The canvas is converted to a Blob using the same format as the input where possible. The Blob is served via a temporary{" "}
+            <code className="text-xs bg-paper px-1 py-0.5 rounded font-mono">blob:</code>{" "}
             URL and downloaded directly. Nothing leaves your device.
           </li>
         </ol>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The Canvas 2D text API has been a browser standard since HTML5 and is supported in every modern browser including Chrome, Safari, Firefox, and Edge. It is the same technology used by browser-based graphics editors, charting libraries, and game UIs. Rendering text on an image is one of its primary use cases.
         </p>
 
         {/* ── Section 3: Font, size, color ──────────────────────────────────── */}
 
-        <h2 id="font-size-color" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="font-size-color" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Choosing font, size, and color
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The three core parameters for text on an image are font family, font size, and fill color. Getting these right determines whether your text looks intentional or like an afterthought.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Font family
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The Canvas API renders any font available in the browser. Common choices and their typical use cases:
         </p>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
-            <strong className="text-gray-800">Sans-serif (Arial, Helvetica).</strong> Clean and readable at any size. Best for captions, labels, product annotations, and event text. Works well on both light and dark backgrounds.
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
+            <strong className="text-ink">Sans-serif (Arial, Helvetica).</strong> Clean and readable at any size. Best for captions, labels, product annotations, and event text. Works well on both light and dark backgrounds.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
-            <strong className="text-gray-800">Serif (Georgia, Times New Roman).</strong> Formal and editorial feel. Good for quotes on photography, date stamps on event photos, and print-style annotations.
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
+            <strong className="text-ink">Serif (Georgia, Times New Roman).</strong> Formal and editorial feel. Good for quotes on photography, date stamps on event photos, and print-style annotations.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
-            <strong className="text-gray-800">Monospace (Courier).</strong> Technical and code-adjacent. Useful for watermarking with version numbers, file identifiers, or technical annotations.
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
+            <strong className="text-ink">Monospace (Courier).</strong> Technical and code-adjacent. Useful for watermarking with version numbers, file identifiers, or technical annotations.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
-            <strong className="text-gray-800">Impact (when available).</strong> Bold and compressed. The classic font for meme-style text. Pairs with a thick white or black outline for maximum visibility on any background.
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
+            <strong className="text-ink">Impact (when available).</strong> Bold and compressed. The classic font for meme-style text. Pairs with a thick white or black outline for maximum visibility on any background.
           </li>
         </ul>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Font size
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Font size is specified in pixels and should be chosen relative to the image dimensions:
         </p>
 
@@ -443,81 +443,81 @@ export default function AddTextToImageOnlinePage() {
           <table className="w-full text-sm border-collapse">
             <thead>
               <tr>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Image width</th>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Recommended size range</th>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Use case</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Image width</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Recommended size range</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Use case</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">800px wide</td>
-                <td className="p-3 border border-gray-200 text-gray-600">18 to 28px</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Subtle watermark, small caption, copyright notice.</td>
+                <td className="p-3 border border-hair text-grey font-medium">800px wide</td>
+                <td className="p-3 border border-hair text-grey">18 to 28px</td>
+                <td className="p-3 border border-hair text-grey">Subtle watermark, small caption, copyright notice.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">1200px wide</td>
-                <td className="p-3 border border-gray-200 text-gray-600">28 to 48px</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Standard caption, label, event name, product annotation.</td>
+                <td className="p-3 border border-hair text-grey font-medium">1200px wide</td>
+                <td className="p-3 border border-hair text-grey">28 to 48px</td>
+                <td className="p-3 border border-hair text-grey">Standard caption, label, event name, product annotation.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">1920px wide (or more)</td>
-                <td className="p-3 border border-gray-200 text-gray-600">48 to 80px</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Large headline text, banner title, presentation slide annotation.</td>
+                <td className="p-3 border border-hair text-grey font-medium">1920px wide (or more)</td>
+                <td className="p-3 border border-hair text-grey">48 to 80px</td>
+                <td className="p-3 border border-hair text-grey">Large headline text, banner title, presentation slide annotation.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Any size (meme text)</td>
-                <td className="p-3 border border-gray-200 text-gray-600">5 to 10% of image height</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Classic meme-style text. Large, bold, with thick outline. See the caption article for details.</td>
+                <td className="p-3 border border-hair text-grey font-medium">Any size (meme text)</td>
+                <td className="p-3 border border-hair text-grey">5 to 10% of image height</td>
+                <td className="p-3 border border-hair text-grey">Classic meme-style text. Large, bold, with thick outline. See the caption article for details.</td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Fill color
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The fill color is the main color of the text characters. The color picker accepts any HEX or RGB value. Common choices:
         </p>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
-            <strong className="text-gray-800">White (#FFFFFF) with a black outline.</strong> The most universally visible combination. Works on dark, light, or mixed backgrounds. Standard for meme text, subtitles, and video captions.
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
+            <strong className="text-ink">White (#FFFFFF) with a black outline.</strong> The most universally visible combination. Works on dark, light, or mixed backgrounds. Standard for meme text, subtitles, and video captions.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
-            <strong className="text-gray-800">Black (#000000) with a white outline.</strong> Works well on light backgrounds. Good for adding a label to a light product photo or a name to a portrait shot.
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
+            <strong className="text-ink">Black (#000000) with a white outline.</strong> Works well on light backgrounds. Good for adding a label to a light product photo or a name to a portrait shot.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
-            <strong className="text-gray-800">Brand color with a dark outline.</strong> If you are annotating marketing images, using your brand HEX color creates consistent branded assets. Always pair with a contrasting outline.
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
+            <strong className="text-ink">Brand color with a dark outline.</strong> If you are annotating marketing images, using your brand HEX color creates consistent branded assets. Always pair with a contrasting outline.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
-            <strong className="text-gray-800">Semi-transparent gray.</strong> For subtle watermark text that does not overpower the image content. Achieved by setting the fill color to a gray with reduced opacity — for example, rgba(128, 128, 128, 0.5).
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
+            <strong className="text-ink">Semi-transparent gray.</strong> For subtle watermark text that does not overpower the image content. Achieved by setting the fill color to a gray with reduced opacity — for example, rgba(128, 128, 128, 0.5).
           </li>
         </ul>
 
         {/* ── Section 4: Outline readability ─────────────────────────────────── */}
 
-        <h2 id="outline-readability" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="outline-readability" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Text outline: the key to readability on any background
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The single biggest reason text on images looks unprofessional or becomes unreadable is the absence of an outline. A text outline — also called a stroke in Canvas terminology — is a border drawn around each character that contrasts with both the fill color and the background.
         </p>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Here is the problem an outline solves: a photo has areas of many different brightnesses. White text is invisible over a bright sky. Black text is invisible over a dark shadow. Any single-color text will disappear into some part of a typical photograph. An outline creates a guaranteed contrast layer between the text fill and whatever the background happens to be.
         </p>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The Canvas API renders the outline (stroke) before the fill, so the fill sits cleanly on top of the outline without color bleeding. This order matters — it is why the tool calls{" "}
-          <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">strokeText</code>{" "}
+          <code className="text-xs bg-paper px-1 py-0.5 rounded font-mono">strokeText</code>{" "}
           before{" "}
-          <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">fillText</code>.
+          <code className="text-xs bg-paper px-1 py-0.5 rounded font-mono">fillText</code>.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Recommended outline configurations
         </h3>
 
@@ -525,81 +525,81 @@ export default function AddTextToImageOnlinePage() {
           <table className="w-full text-sm border-collapse">
             <thead>
               <tr>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Use case</th>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Fill color</th>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Outline color</th>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Outline width</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Use case</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Fill color</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Outline color</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Outline width</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Meme / social caption</td>
-                <td className="p-3 border border-gray-200 text-gray-600">White</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Black</td>
-                <td className="p-3 border border-gray-200 text-gray-600">3 to 5px (relative to font size)</td>
+                <td className="p-3 border border-hair text-grey font-medium">Meme / social caption</td>
+                <td className="p-3 border border-hair text-grey">White</td>
+                <td className="p-3 border border-hair text-grey">Black</td>
+                <td className="p-3 border border-hair text-grey">3 to 5px (relative to font size)</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Photography label</td>
-                <td className="p-3 border border-gray-200 text-gray-600">White</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Dark gray (#333)</td>
-                <td className="p-3 border border-gray-200 text-gray-600">1 to 2px (subtle)</td>
+                <td className="p-3 border border-hair text-grey font-medium">Photography label</td>
+                <td className="p-3 border border-hair text-grey">White</td>
+                <td className="p-3 border border-hair text-grey">Dark gray (#333)</td>
+                <td className="p-3 border border-hair text-grey">1 to 2px (subtle)</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Product annotation on white bg</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Black</td>
-                <td className="p-3 border border-gray-200 text-gray-600">None needed</td>
-                <td className="p-3 border border-gray-200 text-gray-600">0px (outline disabled)</td>
+                <td className="p-3 border border-hair text-grey font-medium">Product annotation on white bg</td>
+                <td className="p-3 border border-hair text-grey">Black</td>
+                <td className="p-3 border border-hair text-grey">None needed</td>
+                <td className="p-3 border border-hair text-grey">0px (outline disabled)</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Subtle copyright watermark</td>
-                <td className="p-3 border border-gray-200 text-gray-600">White (50% opacity)</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Black (30% opacity)</td>
-                <td className="p-3 border border-gray-200 text-gray-600">1px</td>
+                <td className="p-3 border border-hair text-grey font-medium">Subtle copyright watermark</td>
+                <td className="p-3 border border-hair text-grey">White (50% opacity)</td>
+                <td className="p-3 border border-hair text-grey">Black (30% opacity)</td>
+                <td className="p-3 border border-hair text-grey">1px</td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The outline width is specified in pixels in the tool. For a 36px font, a 3px outline is a good starting point. For very large text (72px or more), a 4 to 6px outline reads better. For small watermark text (16 to 20px), a 1px outline is enough without making the text look heavy.
         </p>
 
         {/* ── Section 5: Positioning text ───────────────────────────────────── */}
 
-        <h2 id="positioning-text" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="positioning-text" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Positioning text on your image
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Position determines where on the image the text appears. The tool provides preset positions for common placements and allows you to drag the text to an exact position in the preview.
         </p>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
-            <strong className="text-gray-800">Top positions (top-left, top-center, top-right).</strong> Good for titles, event dates, and headlines placed above the main subject.
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
+            <strong className="text-ink">Top positions (top-left, top-center, top-right).</strong> Good for titles, event dates, and headlines placed above the main subject.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
-            <strong className="text-gray-800">Center.</strong> For large quote text or bold statements centered over the image. Works best on images with a clean central area — sky, water, or a plain background behind the main subject.
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
+            <strong className="text-ink">Center.</strong> For large quote text or bold statements centered over the image. Works best on images with a clean central area — sky, water, or a plain background behind the main subject.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
-            <strong className="text-gray-800">Bottom positions (bottom-left, bottom-center, bottom-right).</strong> The most common placement for captions, copyright notices, and social handles. Bottom-center is the standard for documentary-style captions. Bottom-right is the most common for watermarks because it is visible but not obtrusive.
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
+            <strong className="text-ink">Bottom positions (bottom-left, bottom-center, bottom-right).</strong> The most common placement for captions, copyright notices, and social handles. Bottom-center is the standard for documentary-style captions. Bottom-right is the most common for watermarks because it is visible but not obtrusive.
           </li>
         </ul>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The Canvas API positions text using x and y coordinates measured in pixels from the top-left corner of the canvas. The tool translates preset position names into these coordinates based on the image dimensions and font metrics (measured height and width of the rendered text). This ensures the text always fits within the image boundaries regardless of the combination of font and size chosen.
         </p>
 
         {/* ── Tool CTA #1 ────────────────────────────────────────────────── */}
 
         <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
-          <p className="text-sm font-medium text-gray-900 mb-2">Add text to your images in your browser now</p>
-          <p className="text-sm text-gray-600 mb-3">
+          <p className="text-sm font-medium text-ink mb-2">Add text to your images in your browser now</p>
+          <p className="text-sm text-grey mb-3">
             Font, size, color, outline, position. Live preview. No upload. No signup. Free.
           </p>
           <Link
             href="/tools/add-text-to-image"
-            className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
           >
             Open Add Text to Image, Free <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
           </Link>
@@ -607,60 +607,60 @@ export default function AddTextToImageOnlinePage() {
 
         {/* ── Section 6: Step by step ───────────────────────────────────── */}
 
-        <h2 id="step-by-step" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="step-by-step" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           How to add text to an image online, step by step
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The full process — from dropping the image to downloading the result — takes under a minute:
         </p>
 
         <ol className="mb-4 space-y-3">
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Go to sammapix.com/tools/add-text-to-image</strong> in Chrome, Safari, Firefox, or Edge. No account required.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Go to sammapix.com/tools/add-text-to-image</strong> in Chrome, Safari, Firefox, or Edge. No account required.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Drop your image onto the dropzone</strong> or click to browse. Accepted formats include JPEG, PNG, WebP, GIF, and AVIF. The file is loaded into browser memory immediately — no upload.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Drop your image onto the dropzone</strong> or click to browse. Accepted formats include JPEG, PNG, WebP, GIF, and AVIF. The file is loaded into browser memory immediately — no upload.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Type your text in the text field.</strong> The live preview updates instantly as you type. You can see exactly how the text will look on the image before downloading.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Type your text in the text field.</strong> The live preview updates instantly as you type. You can see exactly how the text will look on the image before downloading.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Choose your font family and size.</strong> Select from the available fonts and set the size in pixels. The preview updates in real time.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Choose your font family and size.</strong> Select from the available fonts and set the size in pixels. The preview updates in real time.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Set your fill color.</strong> Click the color picker to choose any color. For maximum versatility, start with white (#FFFFFF) and add a dark outline.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Set your fill color.</strong> Click the color picker to choose any color. For maximum versatility, start with white (#FFFFFF) and add a dark outline.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Enable the outline if needed.</strong> Toggle the outline option, choose the outline color, and set the width. A 2 to 4px black outline on white text is readable on any background.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Enable the outline if needed.</strong> Toggle the outline option, choose the outline color, and set the width. A 2 to 4px black outline on white text is readable on any background.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Choose the text position.</strong> Click a preset position (top-left, center, bottom-right, etc.) or drag the text in the preview to set an exact location.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Choose the text position.</strong> Click a preset position (top-left, center, bottom-right, etc.) or drag the text in the preview to set an exact location.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Click Download.</strong> The canvas is exported as a JPEG or PNG (matching your input format) and downloaded directly from browser memory. No network request occurs.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Click Download.</strong> The canvas is exported as a JPEG or PNG (matching your input format) and downloaded directly from browser memory. No network request occurs.
           </li>
         </ol>
 
         {/* ── Section 7: Copyright watermark ────────────────────────────────── */}
 
-        <h2 id="copyright-watermark" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="copyright-watermark" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Adding a copyright notice or text watermark to a photo
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           One of the most practical uses for this tool is adding a copyright notice or a domain watermark to photos before sharing them online. Here is the approach that works best:
         </p>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           For a text watermark, type your notice — for example, &copy; 2026 lucasammarco.com or &copy; YourBrand — and position it in the bottom-right or bottom-left corner. Choose a font size that is visible but not distracting: for a 1200px-wide photo, 18 to 24px is a good range. Use a semi-transparent fill (for example, white at 60% opacity) paired with a 1px dark outline. This makes the watermark readable without dominating the image.
         </p>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Unlike many free online text tools, SammaPix does not add its own watermark to your output. The only text in the exported image is the text you chose to add. This matters for professional use: a free tool that brands your photos with its own logo is not actually free.
         </p>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           For logo-based watermarks — overlaying a transparent PNG logo at a chosen opacity — the{" "}
           <Link href="/tools/stampit" className="text-ink hover:underline">SammaPix Stampit tool</Link>{" "}
           is designed for exactly that use case. It applies a PNG watermark to a batch of photos in one operation, with opacity and position control. Use Add Text to Image for text watermarks and Stampit for logo watermarks.
@@ -668,15 +668,15 @@ export default function AddTextToImageOnlinePage() {
 
         {/* ── Section 8: Quality impact ──────────────────────────────────── */}
 
-        <h2 id="quality-impact" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="quality-impact" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Does adding text affect image quality?
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Adding text through the Canvas API affects only the pixels where text is rendered. The underlying image pixels — the areas not covered by text or its outline — are reproduced exactly from the original image bitmap. There is no resampling, rescaling, or transformation of the background image.
         </p>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The one quality consideration is the re-encoding step at export. If your input is a JPEG, the output is re-encoded as JPEG at approximately 92 percent quality (the browser default for canvas.toBlob). This is one generation of re-compression — visually negligible for normal photography at standard viewing sizes. For PNG inputs, there is zero quality loss because PNG is a lossless format.
         </p>
 
@@ -684,26 +684,26 @@ export default function AddTextToImageOnlinePage() {
           <table className="w-full text-sm border-collapse">
             <thead>
               <tr>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Input format</th>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Quality impact</th>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Notes</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Input format</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Quality impact</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Notes</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">JPEG</td>
-                <td className="p-3 border border-gray-200 text-gray-600">One re-compression cycle at ~92% quality. Visually negligible.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Sufficient for social media, web, and standard print. Imperceptible at normal viewing sizes.</td>
+                <td className="p-3 border border-hair text-grey font-medium">JPEG</td>
+                <td className="p-3 border border-hair text-grey">One re-compression cycle at ~92% quality. Visually negligible.</td>
+                <td className="p-3 border border-hair text-grey">Sufficient for social media, web, and standard print. Imperceptible at normal viewing sizes.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">PNG</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Zero pixel-level quality loss. PNG is lossless.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Ideal for design assets, screenshots, and images with transparency where exact pixels matter.</td>
+                <td className="p-3 border border-hair text-grey font-medium">PNG</td>
+                <td className="p-3 border border-hair text-grey">Zero pixel-level quality loss. PNG is lossless.</td>
+                <td className="p-3 border border-hair text-grey">Ideal for design assets, screenshots, and images with transparency where exact pixels matter.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">WebP</td>
-                <td className="p-3 border border-gray-200 text-gray-600">One re-encoding cycle at high quality. Good browser support.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Good for web-optimized output. Chrome and Edge handle WebP canvas export natively.</td>
+                <td className="p-3 border border-hair text-grey font-medium">WebP</td>
+                <td className="p-3 border border-hair text-grey">One re-encoding cycle at high quality. Good browser support.</td>
+                <td className="p-3 border border-hair text-grey">Good for web-optimized output. Chrome and Edge handle WebP canvas export natively.</td>
               </tr>
             </tbody>
           </table>
@@ -712,14 +712,14 @@ export default function AddTextToImageOnlinePage() {
         {/* ── Tool CTA #2 ────────────────────────────────────────────────── */}
 
         <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
-          <p className="text-sm font-medium text-gray-900 mb-2">Your images stay on your device</p>
-          <p className="text-sm text-gray-600 mb-3">
+          <p className="text-sm font-medium text-ink mb-2">Your images stay on your device</p>
+          <p className="text-sm text-grey mb-3">
             No upload, no account, no server. Supports JPEG, PNG, WebP, GIF, AVIF. Font, outline, position, live preview. Free.
           </p>
           <div className="flex flex-wrap gap-3">
             <Link
               href="/tools/add-text-to-image"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
             >
               Open Add Text to Image, Free <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
@@ -734,11 +734,11 @@ export default function AddTextToImageOnlinePage() {
 
         {/* ── Section 9: Comparison table ───────────────────────────────── */}
 
-        <h2 id="comparison-table" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="comparison-table" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Browser-based vs upload-based image text tools: honest comparison
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Here is an objective comparison across the dimensions that matter when choosing a tool for adding text to images online:
         </p>
 
@@ -746,41 +746,41 @@ export default function AddTextToImageOnlinePage() {
           <table className="w-full text-sm border-collapse">
             <thead>
               <tr>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Dimension</th>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Upload-based (Canva, Adobe Express, BeFunky)</th>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Browser-based (SammaPix)</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Dimension</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Upload-based (Canva, Adobe Express, BeFunky)</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Browser-based (SammaPix)</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Privacy</td>
-                <td className="p-3 border border-gray-200 text-gray-600">File uploaded to a remote server. You trust their security and deletion policies.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">File never leaves your device. Verifiable via browser Network inspector.</td>
+                <td className="p-3 border border-hair text-grey font-medium">Privacy</td>
+                <td className="p-3 border border-hair text-grey">File uploaded to a remote server. You trust their security and deletion policies.</td>
+                <td className="p-3 border border-hair text-grey">File never leaves your device. Verifiable via browser Network inspector.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Watermark on output</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Many free plans add the tool&apos;s own watermark to your image.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">No watermark added by the tool. Only the text you choose appears in the output.</td>
+                <td className="p-3 border border-hair text-grey font-medium">Watermark on output</td>
+                <td className="p-3 border border-hair text-grey">Many free plans add the tool&apos;s own watermark to your image.</td>
+                <td className="p-3 border border-hair text-grey">No watermark added by the tool. Only the text you choose appears in the output.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Outline (stroke) support</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Available in most tools, sometimes behind a paid tier.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Built-in. Any color, any width in pixels. Free.</td>
+                <td className="p-3 border border-hair text-grey font-medium">Outline (stroke) support</td>
+                <td className="p-3 border border-hair text-grey">Available in most tools, sometimes behind a paid tier.</td>
+                <td className="p-3 border border-hair text-grey">Built-in. Any color, any width in pixels. Free.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Speed</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Depends on upload speed and server load. Slow on large images or poor connections.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Instant on modern hardware. Live preview updates as you type. No network latency.</td>
+                <td className="p-3 border border-hair text-grey font-medium">Speed</td>
+                <td className="p-3 border border-hair text-grey">Depends on upload speed and server load. Slow on large images or poor connections.</td>
+                <td className="p-3 border border-hair text-grey">Instant on modern hardware. Live preview updates as you type. No network latency.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Signup required</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Often required for downloading or removing the tool watermark.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">No account required. No signup. Download immediately.</td>
+                <td className="p-3 border border-hair text-grey font-medium">Signup required</td>
+                <td className="p-3 border border-hair text-grey">Often required for downloading or removing the tool watermark.</td>
+                <td className="p-3 border border-hair text-grey">No account required. No signup. Download immediately.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Works offline</td>
-                <td className="p-3 border border-gray-200 text-gray-600">No — requires internet to upload and process.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">After the page loads, text compositing works without an internet connection.</td>
+                <td className="p-3 border border-hair text-grey font-medium">Works offline</td>
+                <td className="p-3 border border-hair text-grey">No — requires internet to upload and process.</td>
+                <td className="p-3 border border-hair text-grey">After the page loads, text compositing works without an internet connection.</td>
               </tr>
             </tbody>
           </table>
@@ -788,63 +788,63 @@ export default function AddTextToImageOnlinePage() {
 
         {/* ── Section 10: Verify no upload ──────────────────────────────── */}
 
-        <h2 id="verify-no-upload" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="verify-no-upload" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           How to verify no upload happens
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           You do not need to take my word for it. Here is how to verify this yourself in under two minutes:
         </p>
 
         <ol className="mb-4 space-y-3">
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Open DevTools.</strong> Press F12 (Windows/Linux) or Command Option I (Mac) in your browser.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Open DevTools.</strong> Press F12 (Windows/Linux) or Command Option I (Mac) in your browser.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Go to the Network tab.</strong> Click the Network panel in DevTools. Clear any existing requests.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Go to the Network tab.</strong> Click the Network panel in DevTools. Clear any existing requests.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Drop your image, type text, and click Download.</strong> Watch the Network panel throughout.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Drop your image, type text, and click Download.</strong> Watch the Network panel throughout.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Observe: no outgoing requests.</strong> You will see no network activity during text compositing or download. The only requests are the initial page load assets (JavaScript, CSS). Nothing carries your image to any server.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Observe: no outgoing requests.</strong> You will see no network activity during text compositing or download. The only requests are the initial page load assets (JavaScript, CSS). Nothing carries your image to any server.
           </li>
         </ol>
 
         {/* ── Section 11: Related tools ──────────────────────────────────── */}
 
-        <h2 id="related-image-tools" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="related-image-tools" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Other image tools that run in your browser
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           SammaPix offers a full suite of browser-based image tools, all with no upload and no server processing. Here is when to use each in relation to text overlay:
         </p>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800"><Link href="/tools/add-text-to-image" className="text-ink hover:underline">Add Text to Image</Link></strong>: the tool this article covers. Font, size, color, outline, position. Live preview. No upload.
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink"><Link href="/tools/add-text-to-image" className="text-ink hover:underline">Add Text to Image</Link></strong>: the tool this article covers. Font, size, color, outline, position. Live preview. No upload.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800"><Link href="/tools/stampit" className="text-ink hover:underline">Stampit (Logo Watermark)</Link></strong>: overlay a transparent PNG logo watermark on a batch of photos. For logo-based watermarks rather than text.
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink"><Link href="/tools/stampit" className="text-ink hover:underline">Stampit (Logo Watermark)</Link></strong>: overlay a transparent PNG logo watermark on a batch of photos. For logo-based watermarks rather than text.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800"><Link href="/tools/add-border" className="text-ink hover:underline">Add Border</Link></strong>: add a solid-color border (white, black, or custom) around the image. Useful after adding text for a complete photo presentation. See the guide{" "}
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink"><Link href="/tools/add-border" className="text-ink hover:underline">Add Border</Link></strong>: add a solid-color border (white, black, or custom) around the image. Useful after adding text for a complete photo presentation. See the guide{" "}
             <Link href="/blog/add-border-to-image-online" className="text-ink hover:underline">Add a border to an image online free</Link>.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800"><Link href="/tools/croproatio" className="text-ink hover:underline">Crop to Ratio</Link></strong>: crop images to exact aspect ratios before adding text — useful when you need the final image in a specific format like 1:1 for Instagram or 16:9 for a banner.
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink"><Link href="/tools/croproatio" className="text-ink hover:underline">Crop to Ratio</Link></strong>: crop images to exact aspect ratios before adding text — useful when you need the final image in a specific format like 1:1 for Instagram or 16:9 for a banner.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800"><Link href="/tools/rotate-image" className="text-ink hover:underline">Rotate Image</Link></strong>: correct the orientation of a photo before adding text. Useful when the image came in sideways from a phone camera.
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink"><Link href="/tools/rotate-image" className="text-ink hover:underline">Rotate Image</Link></strong>: correct the orientation of a photo before adding text. Useful when the image came in sideways from a phone camera.
           </li>
         </ul>
 
         {/* ── Tool CTA #3 ────────────────────────────────────────────────── */}
 
-        <div data-tts-skip className="bg-gray-50 border border-gray-200 rounded-md p-5 mb-8">
-          <p className="text-sm font-medium text-gray-900 mb-2">All your image editing needs, all in-browser</p>
-          <p className="text-sm text-gray-600 mb-3">
+        <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
+          <p className="text-sm font-medium text-ink mb-2">All your image editing needs, all in-browser</p>
+          <p className="text-sm text-grey mb-3">
             Add text, watermark, borders, rotate, crop, and compress without uploading your images anywhere.
             All tools run locally in your browser via Canvas API. No server. No signup. No watermark.
           </p>
@@ -879,13 +879,13 @@ export default function AddTextToImageOnlinePage() {
         {/* ── FAQ ──────────────────────────────────────────────────────────── */}
 
         <section id="faq">
-          <h2 className="font-display text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+          <h2 className="font-display text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
             FAQ
           </h2>
           {faqSchema.mainEntity.map((item, i) => (
             <div key={i} className="mb-6">
-              <h3 className="font-display text-base font-medium text-gray-900 mb-2">{item.name}</h3>
-              <p className="text-sm text-gray-600 leading-relaxed">{item.acceptedAnswer.text}</p>
+              <h3 className="font-display text-base font-medium text-ink mb-2">{item.name}</h3>
+              <p className="text-sm text-grey leading-relaxed">{item.acceptedAnswer.text}</p>
             </div>
           ))}
         </section>

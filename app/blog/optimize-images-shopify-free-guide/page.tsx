@@ -183,23 +183,23 @@ export default function OptimizeImagesShopifyPage() {
         }
         ctaBlock={
           <div className="bg-paper border border-hair rounded-md p-6">
-            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
+            <h3 className="font-display text-base font-semibold text-ink mb-2">
               Optimize your Shopify images &mdash; free, before upload
             </h3>
-            <p className="text-sm text-gray-600 mb-4">
+            <p className="text-sm text-grey mb-4">
               Resize, compress, and convert to WebP in your browser. No app install, no monthly fee, no server uploads. Batch up to 20 images at once.
             </p>
             <div className="flex flex-wrap gap-3">
               <Link
                 href="/optimize-for/shopify"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
               >
                 Open the Shopify Image Optimizer
                 <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
               </Link>
               <Link
                 href="/tools/resizepack"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-white text-gray-700 text-sm font-medium rounded-md border border-gray-200 hover:bg-gray-50 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-white text-grey text-sm font-medium rounded-md border border-hair hover:bg-paper transition-colors"
               >
                 Resize for Shopify
               </Link>
@@ -221,7 +221,7 @@ export default function OptimizeImagesShopifyPage() {
             ["Wasted Shopify storage", "unoptimized images compound across hundreds of SKUs"],
           ].map(([label, detail]) => (
             <li key={label} className="flex items-start gap-2 text-sm text-grey leading-relaxed">
-              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-300 shrink-0" />
+              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-hair shrink-0" />
               <span><strong className="text-ink">{label}</strong> &mdash; {detail}</span>
             </li>
           ))}
@@ -276,7 +276,7 @@ export default function OptimizeImagesShopifyPage() {
         <h3 className="font-display text-base font-medium text-ink mt-6 mb-3">Step 1: Resize to the correct Shopify dimensions</h3>
         <p className="text-sm text-grey leading-relaxed mb-4">
           Use{" "}
-          <Link href="/tools/resizepack" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
+          <Link href="/tools/resizepack" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">
             SammaPix ResizePack
           </Link>
           {" "}to resize images to exact pixel dimensions. For product images, set output to 2048 x 2048 px. For slideshow images, use 1920 x 1080 px. Do not upscale small images &mdash; always start from a high-resolution source.
@@ -285,7 +285,7 @@ export default function OptimizeImagesShopifyPage() {
         <h3 className="font-display text-base font-medium text-ink mt-6 mb-3">Step 2: Compress to 80% quality</h3>
         <p className="text-sm text-grey leading-relaxed mb-4">
           Use{" "}
-          <Link href="/tools/compress" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
+          <Link href="/tools/compress" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">
             SammaPix Compress
           </Link>
           {" "}to reduce file size while maintaining visual quality. Set compression to 80% &mdash; the sweet spot for e-commerce photography. At 80%, the human eye cannot detect quality loss on a screen, but file sizes drop dramatically. Batch up to 20 images at once.
@@ -294,7 +294,7 @@ export default function OptimizeImagesShopifyPage() {
         <h3 className="font-display text-base font-medium text-ink mt-6 mb-3">Step 3: Convert to WebP</h3>
         <p className="text-sm text-grey leading-relaxed mb-4">
           Shopify Online Store 2.0 supports WebP natively. Use{" "}
-          <Link href="/tools/webp" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
+          <Link href="/tools/webp" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">
             SammaPix WebP Converter
           </Link>
           {" "}to convert your resized and compressed images. WebP files are typically 25&ndash;35% smaller than JPEG at the same visual quality. Upload the WebP files to Shopify &mdash; done.
@@ -338,7 +338,7 @@ export default function OptimizeImagesShopifyPage() {
                   <td className="px-4 py-2.5 text-xs font-medium text-ink">{image}</td>
                   <td className="px-4 py-2.5 text-xs">{before}</td>
                   <td className="px-4 py-2.5 text-xs">{after}</td>
-                  <td className="px-4 py-2.5 text-xs font-medium text-green-600">{savings}</td>
+                  <td className="px-4 py-2.5 text-xs font-medium text-ink">{savings}</td>
                 </tr>
               ))}
             </tbody>
@@ -360,8 +360,8 @@ export default function OptimizeImagesShopifyPage() {
 
         <h3 className="font-display text-base font-medium text-ink mt-6 mb-3">Filename and alt text are Shopify SEO signals</h3>
         <p className="text-sm text-grey leading-relaxed mb-4">
-          A file named <code className="text-xs bg-paper px-1.5 py-0.5 rounded text-gray-700">IMG_3847.jpg</code> gives Google nothing. A file named <code className="text-xs bg-paper px-1.5 py-0.5 rounded text-gray-700">mens-leather-wallet-brown-bifold.jpg</code> tells Google exactly what the product is.{" "}
-          <Link href="/tools/ai-rename" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
+          A file named <code className="text-xs bg-paper px-1.5 py-0.5 rounded text-grey">IMG_3847.jpg</code> gives Google nothing. A file named <code className="text-xs bg-paper px-1.5 py-0.5 rounded text-grey">mens-leather-wallet-brown-bifold.jpg</code> tells Google exactly what the product is.{" "}
+          <Link href="/tools/ai-rename" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">
             SammaPix AI Rename
           </Link>
           {" "}generates descriptive, SEO-friendly filenames based on image content.
@@ -374,7 +374,7 @@ export default function OptimizeImagesShopifyPage() {
 
         {/* Section: SammaPix vs Apps */}
         <h2 id="sammapix-vs-apps" className="text-lg font-semibold text-ink mt-10 mb-4">
-          <Link href="/" className="text-ink underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">SammaPix</Link> vs. Shopify image optimization apps
+          <Link href="/" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">SammaPix</Link> vs. Shopify image optimization apps
         </h2>
 
         <h3 className="font-display text-base font-medium text-ink mt-6 mb-3">Paid Shopify apps (TinyIMG, Crush.pics, etc.)</h3>
@@ -419,14 +419,14 @@ export default function OptimizeImagesShopifyPage() {
             "Write descriptive alt text after uploading in Shopify",
           ].map((item) => (
             <li key={item} className="flex items-start gap-2 text-sm text-grey leading-relaxed">
-              <span className="mt-1 text-green-500">&#10003;</span>
+              <span className="mt-1 text-ink">&#10003;</span>
               {item}
             </li>
           ))}
         </ul>
         <p className="text-sm text-grey leading-relaxed mb-4">
           All three optimization steps can be done for free at{" "}
-          <Link href="/" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
+          <Link href="/" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">
             SammaPix
           </Link>
           , directly in your browser, with batch support for up to 20 images at a time.

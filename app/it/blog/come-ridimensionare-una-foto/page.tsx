@@ -179,10 +179,10 @@ export default function ComeRidimensionareUnaFotoPage() {
         }
         ctaBlock={
           <div className="bg-paper border border-hair rounded-md p-6">
-            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
+            <h3 className="font-display text-base font-semibold text-ink mb-2">
               Ridimensiona le tue foto, gratis e senza caricare nulla
             </h3>
-            <p className="text-sm text-gray-600 mb-4">
+            <p className="text-sm text-grey mb-4">
               Imposta larghezza e altezza in pixel o centimetri, tieni le
               proporzioni bloccate e scarica la foto della misura giusta. Tutto
               nel browser, le foto non lasciano il dispositivo. Senza
@@ -190,7 +190,7 @@ export default function ComeRidimensionareUnaFotoPage() {
             </p>
             <Link
               href="/it/ridimensionare-immagini"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
             >
               Ridimensiona una foto, gratis
               <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -198,7 +198,7 @@ export default function ComeRidimensionareUnaFotoPage() {
           </div>
         }
       >
-        <h2 id="cosa-vuol-dire" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="cosa-vuol-dire" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Cosa vuol dire ridimensionare una foto
         </h2>
         <p>
@@ -210,7 +210,7 @@ export default function ComeRidimensionareUnaFotoPage() {
           proporzioni, e sfocarla se la ingrandisci troppo. Vediamo come evitarle.
         </p>
 
-        <h2 id="nel-browser" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="nel-browser" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Come ridimensionare una foto nel browser
         </h2>
         <p>
@@ -231,7 +231,7 @@ export default function ComeRidimensionareUnaFotoPage() {
           veloce e privato.
         </p>
 
-        <h2 id="per-i-social" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="per-i-social" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Le misure giuste per Instagram, WhatsApp e Facebook
         </h2>
         <p>
@@ -251,7 +251,7 @@ export default function ComeRidimensionareUnaFotoPage() {
           <Link href="/it/tools/comprimere-immagini" className="underline">comprimere le immagini</Link>.
         </p>
 
-        <h2 id="per-fototessera" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="per-fototessera" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Ridimensionare una foto per la fototessera
         </h2>
         <p>
@@ -262,7 +262,7 @@ export default function ComeRidimensionareUnaFotoPage() {
           <Link href="/it/foto-tessera" className="underline">foto tessera</Link>.
         </p>
 
-        <h2 id="pixel-o-cm" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="pixel-o-cm" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           In pixel o in centimetri
         </h2>
         <p>
@@ -277,7 +277,7 @@ export default function ComeRidimensionareUnaFotoPage() {
           per questo è utile poter passare da una misura all’altra.
         </p>
 
-        <h2 id="per-dispositivo" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="per-dispositivo" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Da iPhone, Android o Mac
         </h2>
         <p>
@@ -289,7 +289,7 @@ export default function ComeRidimensionareUnaFotoPage() {
           esempio per un sito o un catalogo.
         </p>
 
-        <h2 id="senza-deformare" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="senza-deformare" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Ridimensionare senza deformare né sfocare
         </h2>
         <p>
@@ -309,11 +309,11 @@ export default function ComeRidimensionareUnaFotoPage() {
           ti serve.
         </p>
 
-        <h2 id="faq" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="faq" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Domande frequenti
         </h2>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">Come ridimensionare una foto senza perdere qualità?</h3>
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">Come ridimensionare una foto senza perdere qualità?</h3>
         <p>
           Tieni le proporzioni bloccate così non si deforma, e non ingrandirla
           oltre la misura originale. Su SammaPix imposti larghezza e altezza in
@@ -321,20 +321,20 @@ export default function ComeRidimensionareUnaFotoPage() {
           upload.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">Che dimensioni deve avere una foto per Instagram?</h3>
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">Che dimensioni deve avere una foto per Instagram?</h3>
         <p>
           1080 per 1080 pixel per un post quadrato, 1080 per 1350 per un post
           verticale, 1080 per 1920 per le storie.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">Ridimensionare una foto la fa perdere qualità?</h3>
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">Ridimensionare una foto la fa perdere qualità?</h3>
         <p>
           Rimpicciolirla no, resta nitida. Il problema nasce solo se la ingrandisci
           oltre la misura originale, perché diventa sfocata. Parti sempre da una
           foto più grande di quella che ti serve.
         </p>
 
-        <h2 className="font-display text-lg font-semibold text-gray-900 mt-8 mb-3">Guide correlate</h2>
+        <h2 className="font-display text-lg font-semibold text-ink mt-8 mb-3">Guide correlate</h2>
         <ul className="list-disc pl-5 space-y-1">
           <li><Link href="/it/blog/come-togliere-lo-sfondo-da-una-foto" className="underline">Come togliere lo sfondo da una foto</Link></li>
           <li><Link href="/it/blog/come-ridurre-peso-di-una-foto" className="underline">Come ridurre il peso di una foto</Link></li>

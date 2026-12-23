@@ -278,17 +278,17 @@ export default function CropPdfMarginsNoUploadPage() {
         }
         ctaBlock={
           <div className="bg-paper border border-hair rounded-md p-6">
-            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
+            <h3 className="font-display text-base font-semibold text-ink mb-2">
               Remove white margins from your PDF, no upload needed
             </h3>
-            <p className="text-sm text-gray-600 mb-4">
+            <p className="text-sm text-grey mb-4">
               SammaPix PDF Crop runs entirely in your browser via pdf.js and pdf-lib. Per-side margin control,
               live preview as you type, text stays selectable. Ideal for scanned documents and e-reader optimization. Free, no signup.
             </p>
             <div className="flex flex-wrap gap-3 items-center">
               <Link
                 href="/tools/crop-pdf"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
               >
                 Open PDF Crop, Free
                 <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -312,19 +312,19 @@ export default function CropPdfMarginsNoUploadPage() {
 
         {/* ── Section 1: Why white margins matter ──────────────────────── */}
 
-        <h2 id="why-white-margins-matter" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="why-white-margins-matter" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Why white margins on PDFs are a bigger problem than they look
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           On a 24-inch monitor, a PDF with 15mm white margins on each side looks fine. The screen is large enough that the whitespace around the content does not feel intrusive. But the same PDF on a 6-inch Kindle screen or a 9-inch tablet tells a different story.
         </p>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           PDF viewers on e-readers and tablets display the entire page as defined, including all margins. On a Kindle Paperwhite (1236 x 1648 pixels, 227 ppi), a scanned A4 document with 20mm margins on each side loses roughly 30% of the screen area to whitespace. The remaining 70% renders the content, which means the text is displayed at 70% of what it could be if the margins were removed.
         </p>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The fix is simple: remove the white margins. I built{" "}
           <Link href="/tools/crop-pdf" className="text-ink hover:underline">SammaPix PDF Crop</Link>{" "}
           to do exactly this — entirely in your browser, without uploading your document to any server, using pdf-lib&apos;s setCropBox and a live pdf.js preview.
@@ -332,83 +332,83 @@ export default function CropPdfMarginsNoUploadPage() {
 
         {/* ── Section 2: Where white margins come from ──────────────────── */}
 
-        <h2 id="where-white-margins-come-from" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="where-white-margins-come-from" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Where white margins come from: scanners, apps, and exports
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           White margins in PDFs originate from three main sources, each with slightly different characteristics:
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Flatbed scanner borders
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Flatbed scanners capture a fixed area defined by the scan glass. When you place an A4 document on a scanner with a Letter-sized scan area, the scanner captures the full Letter area — including the empty zones around the A4 sheet. These appear as white or light-gray borders in the output PDF. The width of these borders depends on how precisely you positioned the document on the glass.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Phone scanning apps
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Apps like Adobe Scan, Microsoft Lens, Google Drive Scan, and Apple Continuity Camera use perspective correction and document detection to automatically crop the captured image to the document boundary. However, they typically add a small padding around the detected edge — a few millimetres — to avoid accidentally clipping content. This padding appears as thin white borders in the exported PDF.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Print-formatted document exports
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Academic papers, textbooks, and reports exported from Word, LaTeX, LibreOffice, or InDesign are formatted for print with standard page margins (typically 20 to 30mm on each side). These margins are intentional for the printed page — they improve readability and leave room for binding. On a screen, especially a small one, they serve no purpose and waste space. Cropping them produces a screen-optimized version of the document that the reader can load on their e-reader or tablet.
         </p>
 
         {/* ── Section 3: E-reader and tablet impact ─────────────────────── */}
 
-        <h2 id="ereader-tablet-impact" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="ereader-tablet-impact" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           The e-reader and tablet impact: why margin removal matters there most
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           PDF viewers on e-readers and tablets differ from desktop viewers in one critical way: they do not automatically reflow text. They display the PDF as-is, at the page dimensions defined in the file. This means white margins are always visible and cannot be hidden by zooming to a column.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Kindle and e-ink devices
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Kindles have a built-in margin trimmer for e-books, but for PDFs it does not work reliably — and on the basic Kindle models, it is not available at all. The correct approach is to remove the margins before transferring the PDF. A scanned A4 document with 25mm margins cropped to nearly content-only on a Kindle Paperwhite screen renders the text about 35% larger, making it genuinely readable without zooming or horizontal scrolling.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           iPad and Android tablets
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           On an iPad Pro (11 or 13 inch), the margin waste is less severe — the screen is large enough to absorb 20mm margins without destroying readability. But on a standard iPad or an Android tablet in the 8 to 10 inch range, margin removal still provides a meaningful improvement. More importantly, it eliminates the need to pinch-and-zoom to read content — a friction point that adds up over long reading sessions.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Two-column academic papers: the extreme case
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The most dramatic improvement from margin cropping applies to two-column academic papers in PDF format (IEEE, Elsevier, ACM, and similar journal styles). These papers have wide left and right outer margins — often 20 to 25mm — plus the gutter between the two columns. On a tablet, the text in each column is tiny. Cropping the outer margins aggressively (while leaving the center gutter) makes each column significantly more readable without horizontal scrolling.
         </p>
 
         {/* ── Tool CTA #1 ────────────────────────────────────────────────── */}
 
         <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
-          <p className="text-sm font-medium text-gray-900 mb-2">Remove white margins from your PDF, no upload</p>
-          <p className="text-sm text-gray-600 mb-3">
+          <p className="text-sm font-medium text-ink mb-2">Remove white margins from your PDF, no upload</p>
+          <p className="text-sm text-grey mb-3">
             Per-side margin control. Live preview updates as you type. Text stays selectable. Works on scanned
             documents, academic papers, and phone scan exports. Free, no signup.
           </p>
           <Link
             href="/tools/crop-pdf"
-            className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
           >
             Open PDF Crop, Free <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
           </Link>
@@ -416,53 +416,53 @@ export default function CropPdfMarginsNoUploadPage() {
 
         {/* ── Section 4: How CropBox works ──────────────────────────────── */}
 
-        <h2 id="how-cropbox-works" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="how-cropbox-works" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           How CropBox removes margins without deleting content
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The PDF specification defines a set of page boundary boxes. When SammaPix PDF Crop applies your margin values, it uses pdf-lib to set the{" "}
-          <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">CropBox</code>{" "}
+          <code className="text-xs bg-paper px-1 py-0.5 rounded font-mono">CropBox</code>{" "}
           on each page. Here is what that means:
         </p>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
-            <strong className="text-gray-800">MediaBox</strong> — the full physical page size. Unchanged by cropping. For a scanned A4 page, this is 595 x 842 points.
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
+            <strong className="text-ink">MediaBox</strong> — the full physical page size. Unchanged by cropping. For a scanned A4 page, this is 595 x 842 points.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
-            <strong className="text-gray-800">CropBox</strong> — the region of the page that PDF viewers display. When you crop 40 points from each side of an A4 page, the CropBox becomes{" "}
-            <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">[40, 40, 555, 802]</code>{" "}
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
+            <strong className="text-ink">CropBox</strong> — the region of the page that PDF viewers display. When you crop 40 points from each side of an A4 page, the CropBox becomes{" "}
+            <code className="text-xs bg-paper px-1 py-0.5 rounded font-mono">[40, 40, 555, 802]</code>{" "}
             — inset from each edge by 40 points. Viewers display only this rectangle.
           </li>
         </ul>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The white margin areas are hidden, not deleted. The original scanned image is still present in full behind the CropBox boundary. This has two practical implications:
         </p>
 
         <ol className="mb-4 space-y-2">
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">The operation is reversible.</strong> You can always set a new CropBox (or remove it entirely) to restore the original margins. The underlying scan is never changed.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">The operation is reversible.</strong> You can always set a new CropBox (or remove it entirely) to restore the original margins. The underlying scan is never changed.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">The file size does not decrease.</strong> The margin image data is still present. To reduce the file size of a scanned PDF, run it through{" "}
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">The file size does not decrease.</strong> The margin image data is still present. To reduce the file size of a scanned PDF, run it through{" "}
             <Link href="/tools/pdf-compress" className="text-ink hover:underline">PDF Compress</Link>{" "}
             after cropping.
           </li>
         </ol>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Because no content is re-encoded, the operation is instantaneous regardless of page count, and text (including OCR text layers from scanning apps) remains selectable in the output.
         </p>
 
         {/* ── Section 5: Measuring crop values ─────────────────────────── */}
 
-        <h2 id="measuring-crop-values" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="measuring-crop-values" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           How to measure the right crop values
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The live preview in SammaPix PDF Crop is your primary tool for finding the right values. But having a starting point helps. Here are reference values for the most common scenarios:
         </p>
 
@@ -470,133 +470,133 @@ export default function CropPdfMarginsNoUploadPage() {
           <table className="w-full text-sm border-collapse">
             <thead>
               <tr>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Source</th>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Typical margin width</th>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Starting crop value (points)</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Source</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Typical margin width</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Starting crop value (points)</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Flatbed scanner border</td>
-                <td className="p-3 border border-gray-200 text-gray-600">3 to 8mm</td>
-                <td className="p-3 border border-gray-200 text-gray-600">8 to 23 pt per affected side</td>
+                <td className="p-3 border border-hair text-grey font-medium">Flatbed scanner border</td>
+                <td className="p-3 border border-hair text-grey">3 to 8mm</td>
+                <td className="p-3 border border-hair text-grey">8 to 23 pt per affected side</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Phone scanning app padding</td>
-                <td className="p-3 border border-gray-200 text-gray-600">2 to 5mm</td>
-                <td className="p-3 border border-gray-200 text-gray-600">6 to 14 pt per side</td>
+                <td className="p-3 border border-hair text-grey font-medium">Phone scanning app padding</td>
+                <td className="p-3 border border-hair text-grey">2 to 5mm</td>
+                <td className="p-3 border border-hair text-grey">6 to 14 pt per side</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Academic paper (Word/LaTeX)</td>
-                <td className="p-3 border border-gray-200 text-gray-600">20 to 30mm</td>
-                <td className="p-3 border border-gray-200 text-gray-600">57 to 85 pt per side</td>
+                <td className="p-3 border border-hair text-grey font-medium">Academic paper (Word/LaTeX)</td>
+                <td className="p-3 border border-hair text-grey">20 to 30mm</td>
+                <td className="p-3 border border-hair text-grey">57 to 85 pt per side</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Book chapter (print layout)</td>
-                <td className="p-3 border border-gray-200 text-gray-600">15 to 25mm</td>
-                <td className="p-3 border border-gray-200 text-gray-600">43 to 71 pt per side</td>
+                <td className="p-3 border border-hair text-grey font-medium">Book chapter (print layout)</td>
+                <td className="p-3 border border-hair text-grey">15 to 25mm</td>
+                <td className="p-3 border border-hair text-grey">43 to 71 pt per side</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Presentation export (slide whitespace)</td>
-                <td className="p-3 border border-gray-200 text-gray-600">10 to 20mm</td>
-                <td className="p-3 border border-gray-200 text-gray-600">28 to 57 pt per side</td>
+                <td className="p-3 border border-hair text-grey font-medium">Presentation export (slide whitespace)</td>
+                <td className="p-3 border border-hair text-grey">10 to 20mm</td>
+                <td className="p-3 border border-hair text-grey">28 to 57 pt per side</td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           To convert millimetres to points: multiply by 2.835. A 20mm margin is 57 points. A 25mm margin is 71 points. Leave 5 to 10 points of whitespace on each side as a safety margin — this prevents edge content from being clipped if the document has any slight variation in margins across pages.
         </p>
 
         {/* ── Section 6: Step by step ───────────────────────────────────── */}
 
-        <h2 id="step-by-step" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="step-by-step" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           How to remove white margins from a PDF, step by step
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The full process takes under two minutes for most documents:
         </p>
 
         <ol className="mb-4 space-y-3">
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Go to sammapix.com/tools/crop-pdf</strong> in Chrome, Safari, Firefox, or Edge. No account required.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Go to sammapix.com/tools/crop-pdf</strong> in Chrome, Safari, Firefox, or Edge. No account required.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Drop your PDF onto the dropzone.</strong> pdf.js renders a live preview of the first page. You can immediately see the white margins and estimate their width relative to the content area.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Drop your PDF onto the dropzone.</strong> pdf.js renders a live preview of the first page. You can immediately see the white margins and estimate their width relative to the content area.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Enter starting crop values.</strong> Using the reference table above as a starting point, type values for top, right, bottom, and left. For a scanned document with uniform borders, try 30 to 50 on each side first and adjust from there.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Enter starting crop values.</strong> Using the reference table above as a starting point, type values for top, right, bottom, and left. For a scanned document with uniform borders, try 30 to 50 on each side first and adjust from there.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Watch the preview update.</strong> As you type, the live preview shows you exactly where the CropBox boundary falls. Adjust each side independently until the visible area starts close to the content with a few points of breathing room.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Watch the preview update.</strong> As you type, the live preview shows you exactly where the CropBox boundary falls. Adjust each side independently until the visible area starts close to the content with a few points of breathing room.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Confirm no content is cut off.</strong> Scroll through the preview to check different representative pages — the first page, a body page, and the last page — to make sure the margins are consistent and nothing is clipped.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Confirm no content is cut off.</strong> Scroll through the preview to check different representative pages — the first page, a body page, and the last page — to make sure the margins are consistent and nothing is clipped.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Click Crop PDF and download.</strong> pdf-lib applies the CropBox to all pages. The output is served from browser memory as a Blob. No network request occurs. Transfer the downloaded PDF to your Kindle, tablet, or e-reader app.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Click Crop PDF and download.</strong> pdf-lib applies the CropBox to all pages. The output is served from browser memory as a Blob. No network request occurs. Transfer the downloaded PDF to your Kindle, tablet, or e-reader app.
           </li>
         </ol>
 
         {/* ── Section 7: Academic papers ────────────────────────────────── */}
 
-        <h2 id="academic-papers" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="academic-papers" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Optimizing academic papers for tablet reading
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Academic papers are the use case where PDF margin removal has the most impact. Most papers follow a two-column layout (IEEE, ACM, Elsevier, Springer) with wide outer margins — designed for A4 or Letter print with generous whitespace. On a 10-inch tablet, these papers are borderline unreadable without zooming.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Recommended crop values for two-column papers
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           For standard IEEE or ACM two-column A4 papers (595 x 842 pt page), start with these values and adjust using the preview:
         </p>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
-            <strong className="text-gray-800">Top:</strong> 50 to 60 pt (removes the running header and most of the top margin)
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
+            <strong className="text-ink">Top:</strong> 50 to 60 pt (removes the running header and most of the top margin)
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
-            <strong className="text-gray-800">Bottom:</strong> 50 to 60 pt (removes the running footer with page number and bottom margin)
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
+            <strong className="text-ink">Bottom:</strong> 50 to 60 pt (removes the running footer with page number and bottom margin)
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
-            <strong className="text-gray-800">Left:</strong> 40 to 55 pt (trims the left outer margin)
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
+            <strong className="text-ink">Left:</strong> 40 to 55 pt (trims the left outer margin)
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
-            <strong className="text-gray-800">Right:</strong> 40 to 55 pt (trims the right outer margin)
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
+            <strong className="text-ink">Right:</strong> 40 to 55 pt (trims the right outer margin)
           </li>
         </ul>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Be careful not to crop the running headers or footers on the first page — title, authors, and abstract are often formatted differently and extend closer to the edges than the body pages. Check the first and last page in the preview before downloading.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           The result
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           With 50 pt cropped from each side of a standard A4 paper, the visible area increases from 595 x 842 to 495 x 742 points — the content fills about 22% more of each dimension. On a 10-inch tablet at 100% zoom, the text renders noticeably larger. On a 6-inch e-ink device, the improvement is even more pronounced. The paper is still displayed as a two-column layout (cropping does not reflow text), but the text size makes it genuinely comfortable to read without pinching.
         </p>
 
         {/* ── Tool CTA #2 ────────────────────────────────────────────────── */}
 
         <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
-          <p className="text-sm font-medium text-gray-900 mb-2">Your PDF stays on your device</p>
-          <p className="text-sm text-gray-600 mb-3">
+          <p className="text-sm font-medium text-ink mb-2">Your PDF stays on your device</p>
+          <p className="text-sm text-grey mb-3">
             Per-side margin control. Live preview. No upload, no account, no server. Text stays selectable.
             Ideal for scanned documents and academic papers optimized for e-readers. Free.
           </p>
           <div className="flex flex-wrap gap-3">
             <Link
               href="/tools/crop-pdf"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
             >
               Open PDF Crop, Free <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
@@ -611,11 +611,11 @@ export default function CropPdfMarginsNoUploadPage() {
 
         {/* ── Section 8: Comparison table ───────────────────────────────── */}
 
-        <h2 id="comparison-table" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="comparison-table" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Browser-based vs upload-based margin removal: honest comparison
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Here is an objective comparison across the dimensions that matter for this specific use case:
         </p>
 
@@ -623,41 +623,41 @@ export default function CropPdfMarginsNoUploadPage() {
           <table className="w-full text-sm border-collapse">
             <thead>
               <tr>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Dimension</th>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Upload-based (iLovePDF, Smallpdf, Adobe Online)</th>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Browser-based (SammaPix)</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Dimension</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Upload-based (iLovePDF, Smallpdf, Adobe Online)</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Browser-based (SammaPix)</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Privacy</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Full document uploaded to a remote server before cropping.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">File never leaves your device. Verifiable via Network inspector.</td>
+                <td className="p-3 border border-hair text-grey font-medium">Privacy</td>
+                <td className="p-3 border border-hair text-grey">Full document uploaded to a remote server before cropping.</td>
+                <td className="p-3 border border-hair text-grey">File never leaves your device. Verifiable via Network inspector.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Live preview</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Usually requires uploading first. Preview is server-rendered.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Instant local preview via pdf.js. Updates as you type values.</td>
+                <td className="p-3 border border-hair text-grey font-medium">Live preview</td>
+                <td className="p-3 border border-hair text-grey">Usually requires uploading first. Preview is server-rendered.</td>
+                <td className="p-3 border border-hair text-grey">Instant local preview via pdf.js. Updates as you type values.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Per-side control</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Many tools offer only symmetric margins. Some have per-side on paid plans.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Always per-side — top, right, bottom, left independently.</td>
+                <td className="p-3 border border-hair text-grey font-medium">Per-side control</td>
+                <td className="p-3 border border-hair text-grey">Many tools offer only symmetric margins. Some have per-side on paid plans.</td>
+                <td className="p-3 border border-hair text-grey">Always per-side — top, right, bottom, left independently.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">OCR text layer preservation</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Depends. Some tools rasterize during crop, destroying the OCR layer.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Always preserved. CropBox does not touch the content stream.</td>
+                <td className="p-3 border border-hair text-grey font-medium">OCR text layer preservation</td>
+                <td className="p-3 border border-hair text-grey">Depends. Some tools rasterize during crop, destroying the OCR layer.</td>
+                <td className="p-3 border border-hair text-grey">Always preserved. CropBox does not touch the content stream.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">File size limits</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Free plans cap at 5 to 25 MB. Larger files need a subscription.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Limited only by device memory. No artificial cap.</td>
+                <td className="p-3 border border-hair text-grey font-medium">File size limits</td>
+                <td className="p-3 border border-hair text-grey">Free plans cap at 5 to 25 MB. Larger files need a subscription.</td>
+                <td className="p-3 border border-hair text-grey">Limited only by device memory. No artificial cap.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Works offline after page load</td>
-                <td className="p-3 border border-gray-200 text-gray-600">No. Requires upload and server processing.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Yes. Cropping works without an internet connection once the page is loaded.</td>
+                <td className="p-3 border border-hair text-grey font-medium">Works offline after page load</td>
+                <td className="p-3 border border-hair text-grey">No. Requires upload and server processing.</td>
+                <td className="p-3 border border-hair text-grey">Yes. Cropping works without an internet connection once the page is loaded.</td>
               </tr>
             </tbody>
           </table>
@@ -665,41 +665,41 @@ export default function CropPdfMarginsNoUploadPage() {
 
         {/* ── Section 9: Related PDF tools ─────────────────────────────── */}
 
-        <h2 id="related-pdf-tools" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="related-pdf-tools" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Other PDF tools that run in your browser
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           SammaPix offers a full suite of browser-based PDF tools. All of them run locally with no upload and no server processing:
         </p>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800"><Link href="/tools/crop-pdf" className="text-ink hover:underline">PDF Crop</Link></strong>: set CropBox margins per side — top, right, bottom, left. Live preview. Text stays selectable. No upload. See also the full guide at{" "}
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink"><Link href="/tools/crop-pdf" className="text-ink hover:underline">PDF Crop</Link></strong>: set CropBox margins per side — top, right, bottom, left. Live preview. Text stays selectable. No upload. See also the full guide at{" "}
             <Link href="/blog/crop-pdf-online-free" className="text-ink hover:underline">Crop a PDF Online Free (Trim Margins)</Link>.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800"><Link href="/tools/pdf-compress" className="text-ink hover:underline">PDF Compress</Link></strong>: after cropping, reduce the file size of your scanned PDF by rasterizing and re-encoding page images at a lower quality. Read the full guide at{" "}
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink"><Link href="/tools/pdf-compress" className="text-ink hover:underline">PDF Compress</Link></strong>: after cropping, reduce the file size of your scanned PDF by rasterizing and re-encoding page images at a lower quality. Read the full guide at{" "}
             <Link href="/blog/compress-pdf-online-no-upload" className="text-ink hover:underline">Compress a PDF online without uploading it</Link>.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800"><Link href="/tools/pdf-rotate" className="text-ink hover:underline">PDF Rotate</Link></strong>: fix sideways pages before cropping. Rotation is written permanently into the page Rotate property. Read the full guide at{" "}
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink"><Link href="/tools/pdf-rotate" className="text-ink hover:underline">PDF Rotate</Link></strong>: fix sideways pages before cropping. Rotation is written permanently into the page Rotate property. Read the full guide at{" "}
             <Link href="/blog/rotate-pdf-online-no-upload" className="text-ink hover:underline">Rotate a PDF online without uploading it</Link>.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800"><Link href="/tools/remove-pdf-pages" className="text-ink hover:underline">Remove PDF Pages</Link></strong>: delete blank scanner pages or unwanted sections from your scanned document before sending. Thumbnail grid and range input. Read the full guide at{" "}
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink"><Link href="/tools/remove-pdf-pages" className="text-ink hover:underline">Remove PDF Pages</Link></strong>: delete blank scanner pages or unwanted sections from your scanned document before sending. Thumbnail grid and range input. Read the full guide at{" "}
             <Link href="/blog/delete-pages-from-pdf-online" className="text-ink hover:underline">Delete pages from a PDF online free</Link>.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800"><Link href="/tools/pdf-split" className="text-ink hover:underline">PDF Split</Link></strong>: extract specific pages or sections from a longer document before cropping. Useful for academic papers where you want to crop and transfer only a specific section.
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink"><Link href="/tools/pdf-split" className="text-ink hover:underline">PDF Split</Link></strong>: extract specific pages or sections from a longer document before cropping. Useful for academic papers where you want to crop and transfer only a specific section.
           </li>
         </ul>
 
         {/* ── Tool CTA #3 ────────────────────────────────────────────────── */}
 
-        <div data-tts-skip className="bg-gray-50 border border-gray-200 rounded-md p-5 mb-8">
-          <p className="text-sm font-medium text-gray-900 mb-2">All your PDF needs, all in-browser</p>
-          <p className="text-sm text-gray-600 mb-3">
+        <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
+          <p className="text-sm font-medium text-ink mb-2">All your PDF needs, all in-browser</p>
+          <p className="text-sm text-grey mb-3">
             Crop margins, compress, rotate, remove pages, and split PDFs without uploading them anywhere.
             All tools run locally in your browser via pdf.js and pdf-lib. No server. No signup. No watermark.
           </p>
@@ -740,13 +740,13 @@ export default function CropPdfMarginsNoUploadPage() {
         {/* ── FAQ ──────────────────────────────────────────────────────────── */}
 
         <section id="faq">
-          <h2 className="font-display text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+          <h2 className="font-display text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
             FAQ
           </h2>
           {faqSchema.mainEntity.map((item, i) => (
             <div key={i} className="mb-6">
-              <h3 className="font-display text-base font-medium text-gray-900 mb-2">{item.name}</h3>
-              <p className="text-sm text-gray-600 leading-relaxed">{item.acceptedAnswer.text}</p>
+              <h3 className="font-display text-base font-medium text-ink mb-2">{item.name}</h3>
+              <p className="text-sm text-grey leading-relaxed">{item.acceptedAnswer.text}</p>
             </div>
           ))}
         </section>

@@ -164,78 +164,78 @@ export default function HowToBatchPrepareImagesPage() {
         }
         ctaBlock={
           <div className="bg-paper border border-hair rounded-md p-6">
-            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
+            <h3 className="font-display text-base font-semibold text-ink mb-2">
               Resize, compress, WebP, and rename in one pass
             </h3>
-            <p className="text-sm text-gray-600 mb-4">
+            <p className="text-sm text-grey mb-4">
               WebLift runs the whole image pipeline on a batch at once, so a folder of camera originals comes
               out web-ready in a single step.
             </p>
             <Link
               href="/tools/weblift"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
             >
               Try WebLift, Free <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
           </div>
         }
       >
-        <h2 id="four-jobs" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="four-jobs" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           The four jobs of a web-ready image
         </h2>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           A camera original is not a web image. Turning one into the other is really four separate jobs, and skipping any of them leaves performance on the table:
         </p>
         <ul className="mb-4 space-y-2">
-          <li className="text-sm text-gray-600 ml-5 list-disc"><strong className="text-gray-800">Resize</strong> the dimensions down to what the page actually displays.</li>
-          <li className="text-sm text-gray-600 ml-5 list-disc"><strong className="text-gray-800">Compress</strong> to cut the file size without visible quality loss.</li>
-          <li className="text-sm text-gray-600 ml-5 list-disc"><strong className="text-gray-800">Convert to WebP</strong> for a smaller file at the same quality.</li>
-          <li className="text-sm text-gray-600 ml-5 list-disc"><strong className="text-gray-800">Rename</strong> to a descriptive, SEO-friendly filename.</li>
+          <li className="text-sm text-grey ml-5 list-disc"><strong className="text-ink">Resize</strong> the dimensions down to what the page actually displays.</li>
+          <li className="text-sm text-grey ml-5 list-disc"><strong className="text-ink">Compress</strong> to cut the file size without visible quality loss.</li>
+          <li className="text-sm text-grey ml-5 list-disc"><strong className="text-ink">Convert to WebP</strong> for a smaller file at the same quality.</li>
+          <li className="text-sm text-grey ml-5 list-disc"><strong className="text-ink">Rename</strong> to a descriptive, SEO-friendly filename.</li>
         </ul>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Each one has its own deep dive, from{" "}
           <Link href="/blog/compress-images-without-losing-quality" className="text-ink hover:underline">compressing without losing quality</Link>{" "}
           to picking the{" "}
           <Link href="/blog/best-image-format-for-web-2026" className="text-ink hover:underline">best format for the web</Link>. This guide is about doing them together, efficiently, on more than one image at a time.
         </p>
 
-        <h2 id="order" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="order" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           The order that matters
         </h2>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
-          Order changes the result. <strong className="text-gray-800">Resize first.</strong> Most of an image's weight comes from its pixel dimensions, so shrinking a 4000-pixel photo to 1600 removes the bulk before anything else runs. <strong className="text-gray-800">Compress second</strong>, on the already-smaller image. <strong className="text-gray-800">Convert to WebP third</strong>, so the format saving stacks on top of the compression. <strong className="text-gray-800">Rename last</strong>, once the file is final. Get the order wrong by hand and you do redundant work; a pipeline that bakes in the order removes the question entirely.
+        <p className="text-sm text-grey leading-relaxed mb-3">
+          Order changes the result. <strong className="text-ink">Resize first.</strong> Most of an image's weight comes from its pixel dimensions, so shrinking a 4000-pixel photo to 1600 removes the bulk before anything else runs. <strong className="text-ink">Compress second</strong>, on the already-smaller image. <strong className="text-ink">Convert to WebP third</strong>, so the format saving stacks on top of the compression. <strong className="text-ink">Rename last</strong>, once the file is final. Get the order wrong by hand and you do redundant work; a pipeline that bakes in the order removes the question entirely.
         </p>
 
-        <h2 id="one-pass" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="one-pass" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Running all four in one pass
         </h2>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Doing this manually means four tools and four exports per image, which is fine for one photo and miserable for fifty. The{" "}
           <Link href="/tools/weblift" className="text-ink hover:underline">SammaPix WebLift tool</Link>{" "}
           runs the whole pipeline at once: drop in a batch, and every image comes out resized, compressed, converted to WebP, and renamed, in a single download. A folder of fifty images becomes one job instead of two hundred steps.
         </p>
 
         <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
-          <p className="text-sm font-medium text-gray-900 mb-2">A whole folder, web-ready in one step</p>
-          <p className="text-sm text-gray-600 mb-3">WebLift resizes, compresses, converts to WebP, and renames a batch in one pass. Free, in your browser.</p>
-          <Link href="/tools/weblift" className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors">
+          <p className="text-sm font-medium text-ink mb-2">A whole folder, web-ready in one step</p>
+          <p className="text-sm text-grey mb-3">WebLift resizes, compresses, converts to WebP, and renames a batch in one pass. Free, in your browser.</p>
+          <Link href="/tools/weblift" className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors">
             Open WebLift, Free <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
           </Link>
         </div>
 
-        <h2 id="rename" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="rename" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Why renaming belongs in the pipeline
         </h2>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
-          Renaming is the step people drop, because it feels separate from performance. It is not. Search engines read filenames, so <strong className="text-gray-800">red-leather-armchair.webp</strong> tells Google something that <strong className="text-gray-800">IMG_4821.webp</strong> never will, and that feeds image search and on-page context. The trouble is that renaming files one by one is the most tedious job of the four, which is exactly why it gets skipped. Folding it into the same pass, ideally with AI-generated descriptive names, is the only way it reliably happens. For the SEO detail, see our guide on{" "}
+        <p className="text-sm text-grey leading-relaxed mb-3">
+          Renaming is the step people drop, because it feels separate from performance. It is not. Search engines read filenames, so <strong className="text-ink">red-leather-armchair.webp</strong> tells Google something that <strong className="text-ink">IMG_4821.webp</strong> never will, and that feeds image search and on-page context. The trouble is that renaming files one by one is the most tedious job of the four, which is exactly why it gets skipped. Folding it into the same pass, ideally with AI-generated descriptive names, is the only way it reliably happens. For the SEO detail, see our guide on{" "}
           <Link href="/blog/ai-image-renaming-seo-guide" className="text-ink hover:underline">AI image renaming for SEO</Link>.
         </p>
 
-        <h2 id="when" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="when" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           When a pipeline beats single tools
         </h2>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
-          A pipeline is for <strong className="text-gray-800">bulk preparation</strong>: a batch of product shots before a store upload, a folder of photos before a site migration, every image for a new page at once. When you only need one job on one image, a focused tool is quicker, so reach for the standalone{" "}
+        <p className="text-sm text-grey leading-relaxed mb-3">
+          A pipeline is for <strong className="text-ink">bulk preparation</strong>: a batch of product shots before a store upload, a folder of photos before a site migration, every image for a new page at once. When you only need one job on one image, a focused tool is quicker, so reach for the standalone{" "}
           <Link href="/tools/compress" className="text-ink hover:underline">compressor</Link>{" "}
           or{" "}
           <Link href="/tools/webp" className="text-ink hover:underline">WebP converter</Link>{" "}
@@ -244,11 +244,11 @@ export default function HowToBatchPrepareImagesPage() {
         </p>
 
         <section id="faq">
-          <h2 className="font-display text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">FAQ</h2>
+          <h2 className="font-display text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">FAQ</h2>
           {faqSchema.mainEntity.map((item, i) => (
             <div key={i} className="mb-6">
-              <h3 className="font-display text-base font-medium text-gray-900 mb-2">{item.name}</h3>
-              <p className="text-sm text-gray-600 leading-relaxed">{item.acceptedAnswer.text}</p>
+              <h3 className="font-display text-base font-medium text-ink mb-2">{item.name}</h3>
+              <p className="text-sm text-grey leading-relaxed">{item.acceptedAnswer.text}</p>
             </div>
           ))}
         </section>

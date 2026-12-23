@@ -38,6 +38,8 @@ interface DayPassExpressCheckoutProps {
   source: string;
   variant?: "standard" | "video";
   onSuccess: () => void;
+  /** Parola del divisore sotto i bottoni wallet (es. "or"); niente wallet, niente divisore. */
+  orLabel?: string;
 }
 
 // ── Internal state machine ────────────────────────────────────────────────────
@@ -56,6 +58,7 @@ export default function DayPassExpressCheckout({
   source,
   variant = "standard",
   onSuccess,
+  orLabel,
 }: DayPassExpressCheckoutProps) {
   const mountRef = useRef<HTMLDivElement>(null);
   const [status, setStatus] = useState<Status>("loading");
@@ -293,15 +296,24 @@ export default function DayPassExpressCheckout({
         // Minimum height prevents layout shift while the element loads.
         // Stripe's iframe sits inside so the outer div is 100% width.
         style={{ minHeight: status === "loading" ? "44px" : undefined }}
-        className={status === "loading" ? "animate-pulse rounded-md bg-[#F5F5F5] dark:bg-[#2A2A2A]" : ""}
+        className={status === "loading" ? "animate-pulse rounded-md bg-paper" : ""}
         aria-hidden={status === "loading"}
       />
 
       {/* Inline error — only visible if confirmPayment returned an error */}
       {confirmError && (
-        <p className="mt-1 text-center text-[11px] text-red-500 dark:text-red-400 leading-tight">
+        <p className="mt-1 text-center text-[11px] text-[#B42318] leading-tight">
           {confirmError}
         </p>
+      )}
+
+      {/* "or" solo quando sopra c'è davvero un bottone Apple/Google Pay */}
+      {orLabel && (status === "ready" || status === "confirming") && (
+        <div className="my-2 flex items-center gap-2">
+          <div className="h-px flex-1 bg-hair" />
+          <span className="font-mono text-[10px] uppercase tracking-wider text-grey">{orLabel}</span>
+          <div className="h-px flex-1 bg-hair" />
+        </div>
       )}
     </div>
   );

@@ -7,13 +7,13 @@ interface ProgressProps extends React.HTMLAttributes<HTMLDivElement> {
 }
 
 function Progress({ value = 0, variant = "default", className, ...props }: ProgressProps) {
-  const trackColor = "bg-gray-100";
+  const trackColor = "bg-paper";
   const fillColor =
     variant === "success"
       ? "bg-success"
       : variant === "error"
       ? "bg-error"
-      : "bg-gray-900";
+      : "bg-ink";
 
   return (
     <div
@@ -35,9 +35,9 @@ function Progress({ value = 0, variant = "default", className, ...props }: Progr
 // Animated indeterminate progress
 function ProgressIndeterminate({ className }: { className?: string }) {
   return (
-    <div className={cn("w-full h-1.5 rounded-full overflow-hidden bg-gray-100", className)}>
+    <div className={cn("w-full h-1.5 rounded-full overflow-hidden bg-paper", className)}>
       <div
-        className="h-full bg-gray-900 rounded-full animate-shimmer"
+        className="h-full bg-ink rounded-full animate-shimmer"
         style={{
           width: "40%",
           background: "linear-gradient(90deg, #E5E5E5 25%, #171717 50%, #E5E5E5 75%)",

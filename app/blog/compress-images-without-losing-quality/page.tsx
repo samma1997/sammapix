@@ -185,10 +185,10 @@ export default function CompressImagesWithoutLosingQualityPage() {
         }
         ctaBlock={
           <div className="bg-paper border border-hair rounded-md p-6">
-            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
+            <h3 className="font-display text-base font-semibold text-ink mb-2">
               Compress your images now- free, no upload
             </h3>
-            <p className="text-sm text-gray-600 mb-4">
+            <p className="text-sm text-grey mb-4">
               Drop your images into SammaPix Compress and reduce file sizes
               by up to 80% without visible quality loss. Runs entirely in your
               browser- your files never leave your device. Supports JPG, PNG,
@@ -196,7 +196,7 @@ export default function CompressImagesWithoutLosingQualityPage() {
             </p>
             <Link
               href="/tools/compress"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
             >
               Try SammaPix Compress, Free
               <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -206,11 +206,11 @@ export default function CompressImagesWithoutLosingQualityPage() {
       >
         {/* Article body content */}
 
-        <h2 id="why-image-compression-matters" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="why-image-compression-matters" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Why image compression matters more than ever in 2026
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Google uses page loading speed as a direct ranking signal through
           its Core Web Vitals framework. The Largest Contentful Paint (LCP)
           metric- which measures how quickly the main content of a page
@@ -219,14 +219,14 @@ export default function CompressImagesWithoutLosingQualityPage() {
             href="https://web.dev/articles/lcp"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
+            className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
           >
             web.dev
           </a>
           , the LCP element is an image in approximately 70% of all web
           pages.
         </p>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Google&apos;s{" "}
           <a
             href="https://web.dev/learn/performance"
@@ -239,7 +239,7 @@ export default function CompressImagesWithoutLosingQualityPage() {
           covers Core Web Vitals in detail and explains how optimizing
           images for web directly affects your LCP score.
         </p>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Beyond rankings, there are hard business reasons to compress
           images. Mobile data plans are expensive in many markets. Large
           images increase bounce rates on slow connections. Cloud storage
@@ -248,34 +248,34 @@ export default function CompressImagesWithoutLosingQualityPage() {
           downside when done correctly.
         </p>
 
-        <h2 id="lossy-vs-lossless" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="lossy-vs-lossless" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Lossy vs lossless compression: what is the actual difference
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Every image compression method falls into one of two categories.
           Understanding the difference is the foundation of everything else
           in this guide.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Lossless compression
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Lossless compression reduces file size by encoding data more
           efficiently- but preserves every single pixel from the original.
           When you decompress a losslessly compressed image, the result is
           bit-for-bit identical to the source. No information is discarded.
         </p>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The tradeoff is that lossless compression has a ceiling. You
           typically achieve 10–30% file size reduction on photographs. For
           images with large uniform color regions (logos, screenshots,
           diagrams), the reduction can be much higher- sometimes 60% or
           more.
         </p>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           PNG is the dominant lossless format on the web. It is ideal for
           graphics, logos, and any image where pixel accuracy is required.
           When you cannot afford to lose a single detail- medical imaging,
@@ -283,18 +283,18 @@ export default function CompressImagesWithoutLosingQualityPage() {
           the correct choice.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Lossy compression
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Lossy compression achieves dramatically smaller file sizes by
           permanently discarding image data that the human visual system is
           unlikely to notice. A JPEG at quality 80 looks virtually identical
           to the original to the human eye but is typically 60–80% smaller
           than a losslessly compressed equivalent.
         </p>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The key insight is that human vision is more sensitive to some
           types of visual information than others. We are highly sensitive to
           brightness changes (luminance) but much less sensitive to subtle
@@ -303,17 +303,17 @@ export default function CompressImagesWithoutLosingQualityPage() {
           At typical quality settings, the losses are genuinely imperceptible
           to the human eye.
         </p>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Lossy is the right choice for photographic content, hero images,
           blog post illustrations, product photos, and any image destined
           for screen display where pixel-perfect accuracy is not required.
         </p>
 
-        <h2 id="png-vs-jpeg-vs-webp" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="png-vs-jpeg-vs-webp" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           PNG vs JPEG vs WebP: which format should you use
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Format choice is as important as compression settings. Using the
           wrong format for a given image type can add hundreds of kilobytes
           unnecessarily. This is one of the most impactful decisions when
@@ -321,81 +321,81 @@ export default function CompressImagesWithoutLosingQualityPage() {
           decision read our{" "}
           <Link
             href="/blog/png-to-jpg-vs-webp-2026"
-            className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
+            className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
           >
             PNG to JPG vs WebP benchmark
           </Link>
           .
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           JPEG: best for photographs
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           JPEG (Joint Photographic Experts Group) has been the dominant web
           photo format since the mid-1990s for good reason. It applies
           lossy compression specifically tuned for photographic content with
           continuous tonal gradients.
         </p>
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
-            <strong className="text-gray-800">Best for:</strong> photographs, product images, hero banners, blog illustrations
+          <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
+            <strong className="text-ink">Best for:</strong> photographs, product images, hero banners, blog illustrations
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
-            <strong className="text-gray-800">Avoid for:</strong> logos, screenshots, text overlays, transparent images
+          <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
+            <strong className="text-ink">Avoid for:</strong> logos, screenshots, text overlays, transparent images
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
-            <strong className="text-gray-800">Quality setting sweet spot:</strong> 75–85 for web display
+          <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
+            <strong className="text-ink">Quality setting sweet spot:</strong> 75–85 for web display
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
-            <strong className="text-gray-800">Does not support:</strong> transparency (alpha channel)
+          <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
+            <strong className="text-ink">Does not support:</strong> transparency (alpha channel)
           </li>
         </ul>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           JPEG artifacts appear as blocky distortions around high-contrast
           edges (called ringing or mosquito noise). This is most visible in
           text embedded in images and sharp geometric edges. Avoid JPEG for
           any image containing text.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           PNG: best for graphics and transparency
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           PNG uses lossless compression with optional transparency support.
           It excels at images with flat colors, sharp edges, and text.
         </p>
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
-            <strong className="text-gray-800">Best for:</strong> logos, icons, UI elements, screenshots, images requiring transparency
+          <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
+            <strong className="text-ink">Best for:</strong> logos, icons, UI elements, screenshots, images requiring transparency
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
-            <strong className="text-gray-800">Avoid for:</strong> full-color photographs (file sizes become enormous)
+          <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
+            <strong className="text-ink">Avoid for:</strong> full-color photographs (file sizes become enormous)
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
-            <strong className="text-gray-800">Key advantage:</strong> lossless + transparency in one format
+          <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
+            <strong className="text-ink">Key advantage:</strong> lossless + transparency in one format
           </li>
         </ul>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           A common mistake is saving a photograph as PNG. A 3MB JPEG photo
           might balloon to 20MB or more as a PNG. Always use JPEG or WebP
           for photographic content.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           WebP: the modern standard
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           WebP was developed by Google and supports both lossy and lossless
           compression, plus transparency. According to{" "}
           <a
             href="https://developers.google.com/speed/webp/docs/webp_study"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
+            className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
           >
             Google&apos;s own studies
           </a>
@@ -404,17 +404,17 @@ export default function CompressImagesWithoutLosingQualityPage() {
           than PNG on average.
         </p>
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
-            <strong className="text-gray-800">Best for:</strong> all web images- photographs, graphics, icons, anything
+          <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
+            <strong className="text-ink">Best for:</strong> all web images- photographs, graphics, icons, anything
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
-            <strong className="text-gray-800">Browser support:</strong> 97%+ as of 2026- effectively universal
+          <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
+            <strong className="text-ink">Browser support:</strong> 97%+ as of 2026- effectively universal
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
-            <strong className="text-gray-800">Supports:</strong> transparency, animation, both lossy and lossless modes
+          <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
+            <strong className="text-ink">Supports:</strong> transparency, animation, both lossy and lossless modes
           </li>
         </ul>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           If you are optimizing images for a modern web audience, WebP
           should be your default output format for nearly all use cases.
           The{" "}
@@ -431,7 +431,7 @@ export default function CompressImagesWithoutLosingQualityPage() {
           the{" "}
           <Link
             href="/tools/webp"
-            className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
+            className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
           >
             SammaPix WebP converter
           </Link>
@@ -452,11 +452,11 @@ export default function CompressImagesWithoutLosingQualityPage() {
           </figcaption>
         </figure>
 
-        <h2 id="quality-settings" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="quality-settings" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Quality settings: what the numbers actually mean
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Most image compression tools use a quality scale from 0 to 100.
           The number does not represent a percentage of the original- it
           controls how aggressively the compression algorithm discards
@@ -464,40 +464,40 @@ export default function CompressImagesWithoutLosingQualityPage() {
           output is nonlinear.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           JPEG quality settings guide
         </h3>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
-            <strong className="text-gray-800">Quality 90–100:</strong> Maximum quality, near-lossless. For archival or print use. Unnecessary for web display- file sizes are disproportionately large.
+          <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
+            <strong className="text-ink">Quality 90–100:</strong> Maximum quality, near-lossless. For archival or print use. Unnecessary for web display- file sizes are disproportionately large.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
-            <strong className="text-gray-800">Quality 80–85:</strong> Excellent quality, imperceptible artifacts for most photos. The recommended range for high-quality web images such as hero images and product photography.
+          <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
+            <strong className="text-ink">Quality 80–85:</strong> Excellent quality, imperceptible artifacts for most photos. The recommended range for high-quality web images such as hero images and product photography.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
-            <strong className="text-gray-800">Quality 70–75:</strong> Good quality, very slight artifacts on close inspection at 1:1 zoom. Ideal for blog post images, thumbnails, and social sharing. Strong file size reduction.
+          <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
+            <strong className="text-ink">Quality 70–75:</strong> Good quality, very slight artifacts on close inspection at 1:1 zoom. Ideal for blog post images, thumbnails, and social sharing. Strong file size reduction.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
-            <strong className="text-gray-800">Quality 50–65:</strong> Noticeable quality loss. Acceptable for tiny thumbnails or previews where image quality is secondary. Not recommended for primary content.
+          <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
+            <strong className="text-ink">Quality 50–65:</strong> Noticeable quality loss. Acceptable for tiny thumbnails or previews where image quality is secondary. Not recommended for primary content.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
-            <strong className="text-gray-800">Quality below 50:</strong> Significant visible degradation. Rarely appropriate for any web use case.
+          <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
+            <strong className="text-ink">Quality below 50:</strong> Significant visible degradation. Rarely appropriate for any web use case.
           </li>
         </ul>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The practical sweet spot for most web images is quality 78–82.
           In real-world tests, the difference between quality 80 and quality
           95 is invisible on a standard display at normal viewing distance,
           yet quality 80 produces a file that is often 50% smaller.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           WebP quality settings
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           WebP&apos;s quality scale behaves differently from JPEG. Due to the
           more efficient compression algorithm, WebP at quality 75 often
           looks comparable to JPEG at quality 85, while being significantly
@@ -506,53 +506,53 @@ export default function CompressImagesWithoutLosingQualityPage() {
           visible degradation.
         </p>
 
-        <h2 id="practical-workflow" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="practical-workflow" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           How to compress images without visible quality loss: a practical workflow
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The following approach works for web developers, content creators,
           e-commerce managers, and anyone uploading images regularly. Use
           the best image compressor workflow that fits your use case.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Step 1 - Resize before compressing
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Compressing a 6000×4000 pixel photo down to 80% quality still
           leaves you with a massive file if the display size is 1200×800
           pixels. Always resize to the display dimensions first. A 1200px
           wide image at quality 80 will be far smaller than a 6000px image
           at quality 90- and look identical on screen.
         </p>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           As a practical rule: never upload an image wider than 2000px for
           standard web content. For retina displays (2x density), 1600px
           wide covers most display sizes with full sharpness.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Step 2 - Choose the right format for the image type
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Use the format decision table from earlier in this article.
           Photographs go to WebP (or JPEG). Graphics and logos with
           transparency stay as PNG, or convert to WebP. Screenshots and
           UI mockups with text use PNG or lossless WebP.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Step 3 - Compress in the browser, no uploads required
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The{" "}
           <Link
             href="/tools/compress"
-            className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
+            className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
           >
             SammaPix Compress tool
           </Link>{" "}
@@ -563,7 +563,7 @@ export default function CompressImagesWithoutLosingQualityPage() {
           adjust the quality slider in real time and see the file size
           change before downloading.
         </p>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Drag a batch of photos onto the drop zone and compress them all
           at once. The tool shows you the original file size, the compressed
           size, and the percentage reduction for each image. Download
@@ -571,7 +571,7 @@ export default function CompressImagesWithoutLosingQualityPage() {
           pair compression with{" "}
           <Link
             href="/tools/webp"
-            className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
+            className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
           >
             WebP conversion
           </Link>
@@ -579,11 +579,11 @@ export default function CompressImagesWithoutLosingQualityPage() {
           top of compression alone, with no perceptible quality difference.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Step 4 - Do a visual check before publishing
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Open the compressed file at 100% zoom and compare it to the
           original. Look specifically at fine details- hair, fabric
           texture, text, sky gradients. If you see obvious blocking or
@@ -604,33 +604,33 @@ export default function CompressImagesWithoutLosingQualityPage() {
           </figcaption>
         </figure>
 
-        <h2 id="common-mistakes" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="common-mistakes" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Common compression mistakes (and how to avoid them)
         </h2>
 
-        <p className="text-sm font-semibold text-gray-800 mt-4 mb-1">
+        <p className="text-sm font-semibold text-ink mt-4 mb-1">
           Re-compressing already compressed images.
         </p>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Every time you save a JPEG, you lose data. Compressing an
           already-compressed JPEG introduces additional generation loss.
           Always work from the original source file and compress once.
           Store originals separately from web-optimized versions.
         </p>
 
-        <p className="text-sm font-semibold text-gray-800 mt-4 mb-1">
+        <p className="text-sm font-semibold text-ink mt-4 mb-1">
           Saving photographs as PNG.
         </p>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           This is the single most common oversizing mistake. A JPEG photo
           at quality 80 might be 200KB. The same image saved as PNG will
           routinely exceed 3–5MB. Use JPEG or WebP for photos, always.
         </p>
 
-        <p className="text-sm font-semibold text-gray-800 mt-4 mb-1">
+        <p className="text-sm font-semibold text-ink mt-4 mb-1">
           Compressing without resizing first.
         </p>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           A photo from a modern smartphone is 4000+ pixels wide. If your
           blog column is 700px, you are serving 30x more pixels than
           needed. Resize to the display dimensions before compressing-
@@ -638,69 +638,69 @@ export default function CompressImagesWithoutLosingQualityPage() {
           adjustment.
         </p>
 
-        <p className="text-sm font-semibold text-gray-800 mt-4 mb-1">
+        <p className="text-sm font-semibold text-ink mt-4 mb-1">
           Using quality 100 &ldquo;to be safe.&rdquo;
         </p>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The difference between quality 100 and quality 82 is invisible
           on screen. The file size difference can be 3x or more. Quality
           100 is not &ldquo;better&rdquo; for web display- it is just larger.
           Save quality 95–100 for archival originals only.
         </p>
 
-        <h2 id="format-comparison" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="format-comparison" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Format comparison: which to choose and when
         </h2>
 
         <div className="overflow-x-auto mb-6">
-          <table className="w-full text-sm border border-gray-200 rounded-md overflow-hidden">
+          <table className="w-full text-sm border border-hair rounded-md overflow-hidden">
             <thead>
-              <tr className="bg-gray-50">
-                <th className="text-left px-4 py-2.5 text-xs font-semibold text-gray-700 border-b border-gray-200">Format</th>
-                <th className="text-left px-4 py-2.5 text-xs font-semibold text-gray-700 border-b border-gray-200">Type</th>
-                <th className="text-left px-4 py-2.5 text-xs font-semibold text-gray-700 border-b border-gray-200">Transparency</th>
-                <th className="text-left px-4 py-2.5 text-xs font-semibold text-gray-700 border-b border-gray-200">Best for</th>
+              <tr className="bg-paper">
+                <th className="text-left px-4 py-2.5 text-xs font-semibold text-grey border-b border-hair">Format</th>
+                <th className="text-left px-4 py-2.5 text-xs font-semibold text-grey border-b border-hair">Type</th>
+                <th className="text-left px-4 py-2.5 text-xs font-semibold text-grey border-b border-hair">Transparency</th>
+                <th className="text-left px-4 py-2.5 text-xs font-semibold text-grey border-b border-hair">Best for</th>
               </tr>
             </thead>
             <tbody>
-              <tr className="border-b border-gray-100">
-                <td className="px-4 py-2.5 text-gray-800 font-medium">JPEG</td>
-                <td className="px-4 py-2.5 text-gray-600">Lossy</td>
-                <td className="px-4 py-2.5 text-gray-600">No</td>
-                <td className="px-4 py-2.5 text-gray-600">Photographs</td>
+              <tr className="border-b border-hair">
+                <td className="px-4 py-2.5 text-ink font-medium">JPEG</td>
+                <td className="px-4 py-2.5 text-grey">Lossy</td>
+                <td className="px-4 py-2.5 text-grey">No</td>
+                <td className="px-4 py-2.5 text-grey">Photographs</td>
               </tr>
-              <tr className="border-b border-gray-100">
-                <td className="px-4 py-2.5 text-gray-800 font-medium">PNG</td>
-                <td className="px-4 py-2.5 text-gray-600">Lossless</td>
-                <td className="px-4 py-2.5 text-gray-600">Yes</td>
-                <td className="px-4 py-2.5 text-gray-600">Logos, UI, screenshots</td>
+              <tr className="border-b border-hair">
+                <td className="px-4 py-2.5 text-ink font-medium">PNG</td>
+                <td className="px-4 py-2.5 text-grey">Lossless</td>
+                <td className="px-4 py-2.5 text-grey">Yes</td>
+                <td className="px-4 py-2.5 text-grey">Logos, UI, screenshots</td>
               </tr>
-              <tr className="border-b border-gray-100">
-                <td className="px-4 py-2.5 text-gray-800 font-medium">WebP</td>
-                <td className="px-4 py-2.5 text-gray-600">Both</td>
-                <td className="px-4 py-2.5 text-gray-600">Yes</td>
-                <td className="px-4 py-2.5 text-gray-600">Everything- modern default</td>
+              <tr className="border-b border-hair">
+                <td className="px-4 py-2.5 text-ink font-medium">WebP</td>
+                <td className="px-4 py-2.5 text-grey">Both</td>
+                <td className="px-4 py-2.5 text-grey">Yes</td>
+                <td className="px-4 py-2.5 text-grey">Everything- modern default</td>
               </tr>
               <tr>
-                <td className="px-4 py-2.5 text-gray-800 font-medium">AVIF</td>
-                <td className="px-4 py-2.5 text-gray-600">Lossy</td>
-                <td className="px-4 py-2.5 text-gray-600">Yes</td>
-                <td className="px-4 py-2.5 text-gray-600">Photos, cutting-edge optimization</td>
+                <td className="px-4 py-2.5 text-ink font-medium">AVIF</td>
+                <td className="px-4 py-2.5 text-grey">Lossy</td>
+                <td className="px-4 py-2.5 text-grey">Yes</td>
+                <td className="px-4 py-2.5 text-grey">Photos, cutting-edge optimization</td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <hr className="my-8 border-gray-100" />
+        <hr className="my-8 border-hair" />
 
-        <h2 id="faq" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="faq" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           FAQ
         </h2>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           What is the best quality setting to compress images without losing quality?
         </h3>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           For JPEG and lossy WebP, quality 78–82 is the sweet spot for web
           display. The output is visually indistinguishable from the
           original at normal screen sizes, while delivering 50–70% file
@@ -708,10 +708,10 @@ export default function CompressImagesWithoutLosingQualityPage() {
           portfolio work), use quality 85.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Can I compress a PNG without quality loss?
         </h3>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Yes, using lossless compression. PNG uses DEFLATE compression
           internally, and different encoders apply it with varying
           efficiency. Tools like SammaPix can re-compress a PNG
@@ -720,10 +720,10 @@ export default function CompressImagesWithoutLosingQualityPage() {
           lossless WebP.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Does compressing images hurt SEO?
         </h3>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The opposite: compressing images improves SEO. Smaller files mean
           faster page loads, which directly improves Core Web Vitals scores.
           Google uses page speed as a ranking signal, and LCP (Largest
@@ -732,10 +732,10 @@ export default function CompressImagesWithoutLosingQualityPage() {
           SEO improvements available.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           What is the difference between image compression and resizing?
         </h3>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Resizing changes the pixel dimensions of the image (e.g., from
           4000×3000 to 1200×900). Compression reduces the data used to
           encode those pixels. Both reduce file size, and both should be
@@ -744,10 +744,10 @@ export default function CompressImagesWithoutLosingQualityPage() {
           achieves 90%+ file size reduction from a raw camera file.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Is it safe to compress images in the browser?
         </h3>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Yes. Browser-based compression like SammaPix processes images
           entirely on your device using JavaScript APIs. Your files never
           leave your computer. This is actually more private and often

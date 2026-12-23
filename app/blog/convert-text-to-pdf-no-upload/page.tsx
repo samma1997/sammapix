@@ -269,17 +269,17 @@ export default function ConvertTextToPdfNoUploadPage() {
         }
         ctaBlock={
           <div className="bg-paper border border-hair rounded-md p-6">
-            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
+            <h3 className="font-display text-base font-semibold text-ink mb-2">
               Convert text to PDF without uploading it
             </h3>
-            <p className="text-sm text-gray-600 mb-4">
+            <p className="text-sm text-grey mb-4">
               Paste text or drop a .txt file. Choose Courier for logs and code, Helvetica for prose. Word wrap on every
               line. Selectable text in the output. Your content never leaves your device. Free, no signup.
             </p>
             <div className="flex flex-wrap gap-3 items-center">
               <Link
                 href="/tools/txt-to-pdf"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
               >
                 Open TXT to PDF, Free
                 <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -303,114 +303,114 @@ export default function ConvertTextToPdfNoUploadPage() {
 
         {/* ── Section 1: Why no upload matters ────────────────────────────── */}
 
-        <h2 id="why-no-upload-matters" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="why-no-upload-matters" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Why converting without uploading matters
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Text files look innocuous. But the content they contain often is not. A server log has internal hostnames, error messages that reveal your stack, and possibly authentication tokens in query strings. A configuration file might include database credentials or API keys. A Notepad document with meeting notes might reference client names, budget figures, or internal project names.
         </p>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Upload-based TXT-to-PDF converters process these files on a remote server. Their privacy policies say the files are deleted quickly. But you have no way to verify deletion, no guarantee of encryption in transit, and no insight into what logging happens during processing. For casual public-domain text, this is not a serious concern. For logs, configs, and notes with real data, it is.
         </p>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           SammaPix{" "}
           <Link href="/tools/txt-to-pdf" className="text-ink hover:underline">TXT to PDF</Link>{" "}
           processes everything in your browser using{" "}
-          <a href="https://pdf-lib.js.org/" target="_blank" rel="noopener noreferrer" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">pdf-lib</a>
+          <a href="https://pdf-lib.js.org/" target="_blank" rel="noopener noreferrer" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">pdf-lib</a>
           , an open-source JavaScript library for generating PDF documents natively in the browser. After the page loads, the tool can convert files with no internet connection at all — the processing is entirely local. The claim is verifiable in the Network inspector in under two minutes.
         </p>
 
         {/* ── Section 2: Paste-and-convert mode ───────────────────────────── */}
 
-        <h2 id="paste-and-convert" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="paste-and-convert" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           The paste-and-convert mode: no file required
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Most people think of "converting a text file" as a two-step process: save the text as a file, then upload the file. SammaPix TXT to PDF removes the file step entirely with a paste-text editor. You can type or paste content directly into the browser editor and convert it to PDF without ever saving a .txt file.
         </p>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           This is useful in several specific situations:
         </p>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800">Terminal output you selected and copied.</strong> You ran a command that produced output you want to send as a PDF. You can paste the terminal output directly into the editor and convert it without a file.
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink">Terminal output you selected and copied.</strong> You ran a command that produced output you want to send as a PDF. You can paste the terminal output directly into the editor and convert it without a file.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800">A code snippet from an IDE or editor.</strong> You want to share a function or a configuration block as a clean printable document. Copy from the editor, paste into the tool, and download a PDF.
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink">A code snippet from an IDE or editor.</strong> You want to share a function or a configuration block as a clean printable document. Copy from the editor, paste into the tool, and download a PDF.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800">Text from a web page or email.</strong> You want to preserve a block of text as a PDF record. Select it, copy it, paste it into the tool, and convert.
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink">Text from a web page or email.</strong> You want to preserve a block of text as a PDF record. Select it, copy it, paste it into the tool, and convert.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800">An AI-generated output you want to save.</strong> You have a response from an AI tool and want to archive it as a PDF. Paste it in and convert.
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink">An AI-generated output you want to save.</strong> You have a response from an AI tool and want to archive it as a PDF. Paste it in and convert.
           </li>
         </ul>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The paste mode produces identical output to the file drop mode. The word-wrap engine, font selection, and page pagination work the same way regardless of whether the content came from a file or from the clipboard.
         </p>
 
         {/* ── Section 3: Monospace alignment ──────────────────────────────── */}
 
-        <h2 id="monospace-alignment" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="monospace-alignment" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Why monospace font preserves log and code alignment
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The single most important thing to understand about converting logs and code to PDF is the difference between monospace and proportional fonts. This difference determines whether the output is readable or not.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           What monospace means in practice
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           In a monospace font like Courier, every character — whether it is the letter &apos;i&apos;, the letter &apos;m&apos;, or a space — occupies exactly the same horizontal width. This is the typewriter model. It means that if two consecutive lines both have a timestamp starting at character position 10, those timestamps will line up vertically in the rendered output.
         </p>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           In a proportional font like Helvetica, character widths vary. The letter &apos;i&apos; is narrow, the letter &apos;m&apos; is wide. Spaces are narrower than letters. This means that even if two lines have their timestamps at the same character position, they will not align visually — the preceding characters pushed them to different horizontal positions.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           A concrete example: reading a log in Courier vs Helvetica
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Consider a log with entries like:
         </p>
 
-        <div className="bg-gray-100 rounded-md p-4 mb-4 overflow-x-auto">
-          <pre className="text-xs font-mono text-gray-700 whitespace-pre">{`INFO   2026-08-03T14:32:01  auth.log     User login successful
+        <div className="bg-paper rounded-md p-4 mb-4 overflow-x-auto">
+          <pre className="text-xs font-mono text-grey whitespace-pre">{`INFO   2026-08-03T14:32:01  auth.log     User login successful
 WARN   2026-08-03T14:32:08  db.log       Query took 2340ms
 ERROR  2026-08-03T14:32:15  server.log   Connection refused`}</pre>
         </div>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           In Courier, the severity column (INFO/WARN/ERROR), the timestamp column, the source column, and the message column all line up vertically. A person scanning the log for ERROR entries can spot them in a column. In Helvetica, the varying widths of INFO, WARN, and ERROR push everything that follows to different horizontal positions. The columns become visually misaligned. The log is harder to scan and looks broken compared to how it appears in a text editor.
         </p>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The SammaPix TXT to PDF tool defaults to Courier for this reason. Most people converting a .txt file are handling system-generated content, not prose. The Courier default is right for the majority of use cases.
         </p>
 
         {/* ── Tool CTA #1 ────────────────────────────────────────────────── */}
 
         <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
-          <p className="text-sm font-medium text-gray-900 mb-2">Paste a log or drop a .txt file — get a PDF</p>
-          <p className="text-sm text-gray-600 mb-3">
+          <p className="text-sm font-medium text-ink mb-2">Paste a log or drop a .txt file — get a PDF</p>
+          <p className="text-sm text-grey mb-3">
             Courier font preserves column alignment. Word wrap handles any line length. Selectable text in the output.
             No upload. No signup. Free.
           </p>
           <Link
             href="/tools/txt-to-pdf"
-            className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
           >
             Open TXT to PDF, Free <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
           </Link>
@@ -418,63 +418,63 @@ ERROR  2026-08-03T14:32:15  server.log   Connection refused`}</pre>
 
         {/* ── Section 4: Step by step ───────────────────────────────────── */}
 
-        <h2 id="step-by-step" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="step-by-step" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Step-by-step: convert text to PDF without uploading
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The full process takes under 30 seconds:
         </p>
 
         <ol className="mb-4 space-y-3">
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Go to sammapix.com/tools/txt-to-pdf</strong> in Chrome, Safari, Firefox, or Edge. No account required. The page loads the pdf-lib library from the static bundle — no external API call is needed.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Go to sammapix.com/tools/txt-to-pdf</strong> in Chrome, Safari, Firefox, or Edge. No account required. The page loads the pdf-lib library from the static bundle — no external API call is needed.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Choose your input method.</strong> Drop a .txt file onto the dropzone, click to browse for it from your file system, or paste text directly into the text area. All three methods work without any upload.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Choose your input method.</strong> Drop a .txt file onto the dropzone, click to browse for it from your file system, or paste text directly into the text area. All three methods work without any upload.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Set the font.</strong> Select Courier if the content is a log, terminal output, code, or any column-aligned text. Select Helvetica if the content is natural-language prose — emails, notes, descriptions.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Set the font.</strong> Select Courier if the content is a log, terminal output, code, or any column-aligned text. Select Helvetica if the content is natural-language prose — emails, notes, descriptions.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Set the page size and font size.</strong> A4 for international use (210 × 297 mm), Letter for US (8.5 × 11 inches). Font size 10pt is appropriate for logs with many columns; 12pt is better for prose that will be read on paper.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Set the page size and font size.</strong> A4 for international use (210 × 297 mm), Letter for US (8.5 × 11 inches). Font size 10pt is appropriate for logs with many columns; 12pt is better for prose that will be read on paper.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Click Convert to PDF.</strong> pdf-lib processes the text in your browser: applies word wrap, calculates page breaks, and builds the PDF document. This takes one to five seconds for typical text files.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Click Convert to PDF.</strong> pdf-lib processes the text in your browser: applies word wrap, calculates page breaks, and builds the PDF document. This takes one to five seconds for typical text files.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Download the PDF.</strong> Click Download. The PDF is served from browser memory as a{" "}
-            <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">blob:</code>{" "}
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Download the PDF.</strong> Click Download. The PDF is served from browser memory as a{" "}
+            <code className="text-xs bg-paper px-1 py-0.5 rounded font-mono">blob:</code>{" "}
             URL. No network request is made. Open it in any PDF viewer to verify the layout before sharing.
           </li>
         </ol>
 
         {/* ── Section 5: Log files ──────────────────────────────────────── */}
 
-        <h2 id="log-files" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="log-files" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Turning log files and terminal output into shareable PDFs
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Log files are the most common use case for this tool among developers and sysadmins. Here is why a PDF is often better than a raw .txt file for sharing diagnostic output:
         </p>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800">Recipients without technical tools can open it.</strong> A non-technical client, a manager, or a legal team does not need a text editor to open a PDF. Every operating system opens PDFs without additional software.
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink">Recipients without technical tools can open it.</strong> A non-technical client, a manager, or a legal team does not need a text editor to open a PDF. Every operating system opens PDFs without additional software.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800">Email clients do not mangle it.</strong> Some email clients display inline .txt attachments with fixed-width fonts. Others apply proportional fonts, wrapping, or encoding transformations that break the log structure. A PDF renders identically for every recipient.
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink">Email clients do not mangle it.</strong> Some email clients display inline .txt attachments with fixed-width fonts. Others apply proportional fonts, wrapping, or encoding transformations that break the log structure. A PDF renders identically for every recipient.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800">It can be annotated in Acrobat Reader.</strong> A client or colleague can use Acrobat&apos;s free annotation tools to highlight specific log entries, add comments, and return the annotated PDF. This is not possible with a raw .txt file.
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink">It can be annotated in Acrobat Reader.</strong> A client or colleague can use Acrobat&apos;s free annotation tools to highlight specific log entries, add comments, and return the annotated PDF. This is not possible with a raw .txt file.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800">It can be printed cleanly.</strong> Printing a .txt file from a text editor on Windows or macOS often produces inconsistent results: wrong font, cut-off lines, no page numbers. A PDF from SammaPix prints exactly as it appears on screen, with proper line wrapping and automatic page breaks.
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink">It can be printed cleanly.</strong> Printing a .txt file from a text editor on Windows or macOS often produces inconsistent results: wrong font, cut-off lines, no page numbers. A PDF from SammaPix prints exactly as it appears on screen, with proper line wrapping and automatic page breaks.
           </li>
         </ul>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Recommended settings for log files
         </h3>
 
@@ -482,26 +482,26 @@ ERROR  2026-08-03T14:32:15  server.log   Connection refused`}</pre>
           <table className="w-full text-sm border-collapse">
             <thead>
               <tr>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Setting</th>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Recommended value</th>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Reason</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Setting</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Recommended value</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Reason</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Font</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Courier</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Preserves column alignment of timestamps, severity levels, and source identifiers.</td>
+                <td className="p-3 border border-hair text-grey font-medium">Font</td>
+                <td className="p-3 border border-hair text-grey">Courier</td>
+                <td className="p-3 border border-hair text-grey">Preserves column alignment of timestamps, severity levels, and source identifiers.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Font size</td>
-                <td className="p-3 border border-gray-200 text-gray-600">9pt or 10pt</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Smaller size fits more columns per line, reducing the number of wrapped lines and pages. Still readable at normal screen zoom.</td>
+                <td className="p-3 border border-hair text-grey font-medium">Font size</td>
+                <td className="p-3 border border-hair text-grey">9pt or 10pt</td>
+                <td className="p-3 border border-hair text-grey">Smaller size fits more columns per line, reducing the number of wrapped lines and pages. Still readable at normal screen zoom.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Page size</td>
-                <td className="p-3 border border-gray-200 text-gray-600">A4 (international) or Letter (US)</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Landscape orientation is not currently supported, so the wider of the two page sizes gives slightly more characters per line.</td>
+                <td className="p-3 border border-hair text-grey font-medium">Page size</td>
+                <td className="p-3 border border-hair text-grey">A4 (international) or Letter (US)</td>
+                <td className="p-3 border border-hair text-grey">Landscape orientation is not currently supported, so the wider of the two page sizes gives slightly more characters per line.</td>
               </tr>
             </tbody>
           </table>
@@ -509,34 +509,34 @@ ERROR  2026-08-03T14:32:15  server.log   Connection refused`}</pre>
 
         {/* ── Section 6: Notepad to PDF ─────────────────────────────────── */}
 
-        <h2 id="notepad-to-pdf" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="notepad-to-pdf" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Notepad to PDF: the fastest path on Windows
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Windows Notepad is the most common source of .txt files for non-technical users. It saves plain text with no formatting, which makes it a good source for TXT-to-PDF conversion — there are no hidden style tags or metadata to strip.
         </p>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The standard Windows approach is to print the Notepad file and select &quot;Microsoft Print to PDF&quot; as the printer. This works, but it has no controls: the font is fixed (Courier New at 10pt), the margins are determined by the print settings dialog, and you cannot change the output PDF&apos;s page size without going through the printer properties. On Windows 11, the print dialog has been simplified and some of these options are harder to find.
         </p>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           With SammaPix TXT to PDF, you drag the .txt file from File Explorer directly onto the browser dropzone. The conversion takes about a second. You have explicit control over font, font size, and page size. The output PDF opens in any viewer. No print dialog, no printer configuration, no extra steps.
         </p>
 
         {/* ── Tool CTA #2 ────────────────────────────────────────────────── */}
 
         <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
-          <p className="text-sm font-medium text-gray-900 mb-2">Notepad to PDF in one drag-and-drop</p>
-          <p className="text-sm text-gray-600 mb-3">
+          <p className="text-sm font-medium text-ink mb-2">Notepad to PDF in one drag-and-drop</p>
+          <p className="text-sm text-grey mb-3">
             No print dialog, no printer configuration. Drag your .txt from File Explorer, pick a font, and download the PDF.
             No upload. Free.
           </p>
           <div className="flex flex-wrap gap-3">
             <Link
               href="/tools/txt-to-pdf"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
             >
               Open TXT to PDF, Free <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
@@ -551,104 +551,104 @@ ERROR  2026-08-03T14:32:15  server.log   Connection refused`}</pre>
 
         {/* ── Section 7: Word wrap deep dive ────────────────────────────── */}
 
-        <h2 id="word-wrap-deep-dive" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="word-wrap-deep-dive" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Word wrap deep dive: how long lines are handled
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The word-wrap engine is the most technically consequential part of this tool. Here is a precise description of how it works.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Step 1: measure the available width
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The available line width is the page width minus the left and right margins. For an A4 page with standard margins (40pt left, 40pt right on a 595pt-wide page), the available width is 515pt. For Letter it is slightly wider. This is the maximum horizontal space a line of text can occupy.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Step 2: measure each word
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           pdf-lib provides a{" "}
-          <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">widthOfTextAtSize(text, size)</code>{" "}
+          <code className="text-xs bg-paper px-1 py-0.5 rounded font-mono">widthOfTextAtSize(text, size)</code>{" "}
           method that returns the exact rendered width of a string in a given font at a given size. The tool uses this to measure each word (split at space characters) and to accumulate words onto the current line until the next word would push the line over the available width.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Step 3: commit the line and start a new one
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           When a word would overflow, the current accumulated line is committed to the page and the new word starts the next line. This is a greedy word-wrap algorithm — the same approach used by web browsers for CSS{" "}
-          <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">word-wrap: normal</code>
+          <code className="text-xs bg-paper px-1 py-0.5 rounded font-mono">word-wrap: normal</code>
           . The result is lines that are as long as possible without overflowing.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Step 4: character-level fallback for spaceless tokens
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           If a single token (a continuous string with no spaces) is wider than the available line width, the word-boundary algorithm cannot break it. The tool falls back to a character-level loop: it adds characters to the current line until the next character would overflow, then commits the line. This handles URLs, base64 strings, hex dumps, and any other content where a single "word" spans more than the page width. No character is ever lost.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Step 5: automatic page breaks
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           After each line is committed, the vertical cursor advances by the line height (font size × 1.4 for leading). When the cursor would fall below the bottom margin, pdf-lib adds a new page and resets the cursor to the top margin. This continues until all lines of text have been placed.
         </p>
 
         {/* ── Section 8: After conversion ───────────────────────────────── */}
 
-        <h2 id="after-conversion" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="after-conversion" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           What to do with the PDF after conversion
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Once you have converted your text file to PDF, here are some common next steps and the browser-based tools that handle them:
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Add page numbers for a multi-page log
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           If your text file produced a long PDF — a log with hundreds of pages — adding page numbers makes it easier to reference specific sections. The{" "}
           <Link href="/tools/pdf-page-numbers" className="text-ink hover:underline">SammaPix PDF Page Numbers</Link>{" "}
           tool adds page numbers (in six positions, with custom formatting) to any PDF, including one produced by TXT to PDF. Both tools run in your browser with no upload.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Combine multiple converted files into one PDF
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           If you have converted several text files and want to bundle them into a single document, use the{" "}
           <Link href="/tools/pdf-merge" className="text-ink hover:underline">SammaPix PDF Merge</Link>{" "}
           tool. Drop the individual PDFs in order, reorder them if needed, and download the combined document. Covered in detail in{" "}
           <Link href="/blog/merge-pdfs-privately-no-upload" className="text-ink hover:underline">Merge PDFs privately, no upload</Link>.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Reduce file size before emailing
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Text-only PDFs generated by pdf-lib are already very compact — a typical 1,000-line log file produces a PDF of a few hundred kilobytes. Compression via{" "}
           <Link href="/tools/pdf-compress" className="text-ink hover:underline">PDF Compress</Link>{" "}
           is not needed for text PDFs. It is most useful for PDF files that contain images or scans.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Add a watermark for confidential output
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           If the log or text file contains sensitive information and you are sharing it for review purposes, you can stamp it with CONFIDENTIAL or DRAFT using the{" "}
           <Link href="/tools/pdf-watermark" className="text-ink hover:underline">SammaPix PDF Watermark</Link>{" "}
           tool. It adds a diagonal text watermark across every page, with adjustable opacity, without uploading the file.
@@ -656,40 +656,40 @@ ERROR  2026-08-03T14:32:15  server.log   Connection refused`}</pre>
 
         {/* ── Section 9: Related PDF tools ─────────────────────────────── */}
 
-        <h2 id="related-pdf-tools" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="related-pdf-tools" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Related browser-based PDF tools
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           All SammaPix PDF tools run in your browser with no upload. Here is when to use each relative to TXT to PDF:
         </p>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800"><Link href="/tools/txt-to-pdf" className="text-ink hover:underline">TXT to PDF</Link></strong>: the tool this article is about. Convert .txt files or pasted text.
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink"><Link href="/tools/txt-to-pdf" className="text-ink hover:underline">TXT to PDF</Link></strong>: the tool this article is about. Convert .txt files or pasted text.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800"><Link href="/tools/jpg-to-pdf" className="text-ink hover:underline">JPG to PDF</Link></strong>: when your source is an image or scan, not plain text. Combine multiple images into one PDF. Covered in{" "}
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink"><Link href="/tools/jpg-to-pdf" className="text-ink hover:underline">JPG to PDF</Link></strong>: when your source is an image or scan, not plain text. Combine multiple images into one PDF. Covered in{" "}
             <Link href="/blog/how-to-combine-jpg-images-into-one-pdf" className="text-ink hover:underline">How to combine JPG images into one PDF</Link>.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800"><Link href="/tools/pdf-merge" className="text-ink hover:underline">PDF Merge</Link></strong>: combine multiple PDFs into one document.
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink"><Link href="/tools/pdf-merge" className="text-ink hover:underline">PDF Merge</Link></strong>: combine multiple PDFs into one document.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800"><Link href="/tools/pdf-page-numbers" className="text-ink hover:underline">PDF Page Numbers</Link></strong>: add page numbers to the converted PDF for easier navigation. Covered in{" "}
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink"><Link href="/tools/pdf-page-numbers" className="text-ink hover:underline">PDF Page Numbers</Link></strong>: add page numbers to the converted PDF for easier navigation. Covered in{" "}
             <Link href="/blog/add-page-numbers-to-pdf-online" className="text-ink hover:underline">How to add page numbers to a PDF online free</Link>.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800"><Link href="/tools/pdf-compress" className="text-ink hover:underline">PDF Compress</Link></strong>: reduce file size of image-heavy PDFs. Covered in{" "}
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink"><Link href="/tools/pdf-compress" className="text-ink hover:underline">PDF Compress</Link></strong>: reduce file size of image-heavy PDFs. Covered in{" "}
             <Link href="/blog/compress-pdf-online-no-upload" className="text-ink hover:underline">Compress a PDF online without uploading it</Link>.
           </li>
         </ul>
 
         {/* ── Tool CTA #3 ────────────────────────────────────────────────── */}
 
-        <div data-tts-skip className="bg-gray-50 border border-gray-200 rounded-md p-5 mb-8">
-          <p className="text-sm font-medium text-gray-900 mb-2">All your PDF tools, all in-browser</p>
-          <p className="text-sm text-gray-600 mb-3">
+        <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
+          <p className="text-sm font-medium text-ink mb-2">All your PDF tools, all in-browser</p>
+          <p className="text-sm text-grey mb-3">
             Convert TXT to PDF, combine images into PDF, merge documents, add page numbers and watermarks — all without uploading anything.
             No server. No signup. No watermark on the output.
           </p>
@@ -724,13 +724,13 @@ ERROR  2026-08-03T14:32:15  server.log   Connection refused`}</pre>
         {/* ── FAQ ──────────────────────────────────────────────────────────── */}
 
         <section id="faq">
-          <h2 className="font-display text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+          <h2 className="font-display text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
             FAQ
           </h2>
           {faqSchema.mainEntity.map((item, i) => (
             <div key={i} className="mb-6">
-              <h3 className="font-display text-base font-medium text-gray-900 mb-2">{item.name}</h3>
-              <p className="text-sm text-gray-600 leading-relaxed">{item.acceptedAnswer.text}</p>
+              <h3 className="font-display text-base font-medium text-ink mb-2">{item.name}</h3>
+              <p className="text-sm text-grey leading-relaxed">{item.acceptedAnswer.text}</p>
             </div>
           ))}
         </section>

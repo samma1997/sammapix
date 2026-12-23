@@ -280,7 +280,7 @@ export default function BestImageFormatForWeb2026Page() {
                   key={item}
                   className="flex items-start gap-2 text-sm text-grey leading-relaxed"
                 >
-                  <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-400 shrink-0" />
+                  <span className="mt-2 h-1.5 w-1.5 rounded-full bg-hair shrink-0" />
                   {item}
                 </li>
               ))}
@@ -301,7 +301,7 @@ export default function BestImageFormatForWeb2026Page() {
                   key={item}
                   className="flex items-start gap-2 text-sm text-grey leading-relaxed"
                 >
-                  <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-400 shrink-0" />
+                  <span className="mt-2 h-1.5 w-1.5 rounded-full bg-hair shrink-0" />
                   {item}
                 </li>
               ))}
@@ -367,7 +367,7 @@ export default function BestImageFormatForWeb2026Page() {
                     className="flex items-start gap-2 text-xs text-grey leading-relaxed"
                   >
                     <Check
-                      className="h-3 w-3 mt-0.5 text-green-600 shrink-0"
+                      className="h-3 w-3 mt-0.5 text-ink shrink-0"
                       strokeWidth={2}
                     />
                     {item}
@@ -402,7 +402,7 @@ export default function BestImageFormatForWeb2026Page() {
                 href="https://developers.google.com/speed/webp"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-ink underline underline-offset-2 decoration-gray-300 hover:decoration-gray-600 transition-colors"
+                className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
               >
                 Google&apos;s published WebP benchmarks
               </a>
@@ -434,7 +434,7 @@ export default function BestImageFormatForWeb2026Page() {
                 href="https://caniuse.com/webp"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-ink underline underline-offset-2 decoration-gray-300 hover:decoration-gray-600 transition-colors"
+                className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
               >
                 Can I Use
               </a>
@@ -470,11 +470,11 @@ export default function BestImageFormatForWeb2026Page() {
                   </div>
                   {status ? (
                     <Check
-                      className="h-3.5 w-3.5 text-green-600"
+                      className="h-3.5 w-3.5 text-ink"
                       strokeWidth={2}
                     />
                   ) : (
-                    <X className="h-3.5 w-3.5 text-red-500" strokeWidth={2} />
+                    <X className="h-3.5 w-3.5 text-[#B42318]" strokeWidth={2} />
                   )}
                 </div>
               ))}
@@ -485,7 +485,7 @@ export default function BestImageFormatForWeb2026Page() {
               using{" "}
               <Link
                 href="/tools/webp"
-                className="text-ink underline underline-offset-2 decoration-gray-300 hover:decoration-gray-600 transition-colors"
+                className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
               >
                 SammaPix&apos;s free WebP converter
               </Link>{" "}
@@ -493,7 +493,7 @@ export default function BestImageFormatForWeb2026Page() {
               also read the{" "}
               <Link
                 href="/blog/complete-guide-webp-format"
-                className="text-ink underline underline-offset-2 decoration-gray-300 hover:decoration-gray-600 transition-colors"
+                className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
               >
                 complete guide to WebP
               </Link>{" "}
@@ -501,7 +501,7 @@ export default function BestImageFormatForWeb2026Page() {
               the{" "}
               <Link
                 href="/blog/png-to-jpg-vs-webp-2026"
-                className="text-ink underline underline-offset-2 decoration-gray-300 hover:decoration-gray-600 transition-colors"
+                className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
               >
                 PNG to JPG vs WebP benchmark
               </Link>{" "}
@@ -545,7 +545,7 @@ export default function BestImageFormatForWeb2026Page() {
                 href="https://caniuse.com/avif"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-ink underline underline-offset-2 decoration-gray-300 hover:decoration-gray-600 transition-colors"
+                className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
               >
                 Can I Use: AVIF
               </a>
@@ -614,7 +614,7 @@ export default function BestImageFormatForWeb2026Page() {
               GIF on modern platforms see{" "}
               <Link
                 href="/blog/gif-to-mp4-stop-using-gifs-2026"
-                className="text-ink underline underline-offset-2 decoration-gray-300 hover:decoration-gray-600 transition-colors"
+                className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
               >
                 GIF to MP4: Stop Using Animated GIFs in 2026
               </Link>
@@ -648,14 +648,14 @@ export default function BestImageFormatForWeb2026Page() {
               to ship PNG anyway (app icons, favicons, email, print) see the{" "}
               <Link
                 href="/blog/svg-to-png-complete-guide-developers"
-                className="text-ink underline underline-offset-2 decoration-gray-300 hover:decoration-gray-600 transition-colors"
+                className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
               >
                 SVG to PNG developer guide
               </Link>
               {" "}and the{" "}
               <Link
                 href="/blog/favicon-best-practices-2026"
-                className="text-ink underline underline-offset-2 decoration-gray-300 hover:decoration-gray-600 transition-colors"
+                className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
               >
                 favicon best practices guide
               </Link>
@@ -770,11 +770,11 @@ export default function BestImageFormatForWeb2026Page() {
                       <td className="py-2.5 px-3 text-grey">
                         {row.transparency === "Yes" ? (
                           <Check
-                            className="h-3.5 w-3.5 text-green-600"
+                            className="h-3.5 w-3.5 text-ink"
                             strokeWidth={2}
                           />
                         ) : row.transparency === "No" ? (
-                          <X className="h-3.5 w-3.5 text-red-500" strokeWidth={2} />
+                          <X className="h-3.5 w-3.5 text-[#B42318]" strokeWidth={2} />
                         ) : (
                           <span>{row.transparency}</span>
                         )}
@@ -782,11 +782,11 @@ export default function BestImageFormatForWeb2026Page() {
                       <td className="py-2.5 px-3 text-grey">
                         {row.animation === "Yes" || row.animation === "Yes (CSS/JS)" ? (
                           <Check
-                            className="h-3.5 w-3.5 text-green-600"
+                            className="h-3.5 w-3.5 text-ink"
                             strokeWidth={2}
                           />
                         ) : (
-                          <X className="h-3.5 w-3.5 text-red-500" strokeWidth={2} />
+                          <X className="h-3.5 w-3.5 text-[#B42318]" strokeWidth={2} />
                         )}
                       </td>
                       <td className="py-2.5 px-3 text-grey">
@@ -917,10 +917,10 @@ export default function BestImageFormatForWeb2026Page() {
                     <p
                       className={`text-xs ${
                         savings.startsWith("-")
-                          ? "text-green-600"
+                          ? "text-ink"
                           : savings === "Baseline"
                           ? "text-grey/70"
-                          : "text-red-500"
+                          : "text-[#B42318]"
                       }`}
                     >
                       {savings}
@@ -942,7 +942,7 @@ export default function BestImageFormatForWeb2026Page() {
               across all formats, read{" "}
               <Link
                 href="/tools/compress"
-                className="text-ink underline underline-offset-2 decoration-gray-300 hover:decoration-gray-600 transition-colors"
+                className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
               >
                 SammaPix&apos;s image compression tool
               </Link>{" "}
@@ -950,7 +950,7 @@ export default function BestImageFormatForWeb2026Page() {
               For a detailed guide on preserving quality during compression, read our{" "}
               <Link
                 href="/blog/compress-images-without-losing-quality"
-                className="text-ink underline underline-offset-2 decoration-gray-300 hover:decoration-gray-600 transition-colors"
+                className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
               >
                 compress images without losing quality
               </Link>{" "}
@@ -959,7 +959,7 @@ export default function BestImageFormatForWeb2026Page() {
                 href="https://web.dev/learn/images"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-ink underline underline-offset-2 decoration-gray-300 hover:decoration-gray-600 transition-colors"
+                className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
               >
                 web.dev image optimization guide
               </a>{" "}
@@ -972,7 +972,7 @@ export default function BestImageFormatForWeb2026Page() {
             </h2>
             <p className="text-sm text-grey leading-relaxed mb-4">
               Converting images between formats does not require software
-              installation or cloud upload. <Link href="/" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">SammaPix</Link> handles all conversions
+              installation or cloud upload. <Link href="/" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">SammaPix</Link> handles all conversions
               directly in your browser using the Canvas API- your images never
               leave your device.
             </p>

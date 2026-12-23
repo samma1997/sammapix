@@ -144,16 +144,16 @@ export default function Page() {
         }
         ctaBlock={
           <div className="bg-paper border border-hair rounded-md p-6">
-            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
+            <h3 className="font-display text-base font-semibold text-ink mb-2">
               Get your photos Instagram-ready, free
             </h3>
-            <p className="text-sm text-gray-600 mb-4">
+            <p className="text-sm text-grey mb-4">
               The SammaPix Resize for Instagram combo crops to a square (or 4:5), resizes to 1080px and compresses —
               in one pass, in batch, in your browser. Drag the crop frame to pick exactly what to keep.
             </p>
             <Link
               href="/tools/instagram-ready"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
             >
               Resize for Instagram, Free
               <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -162,9 +162,9 @@ export default function Page() {
         }
       >
         {/* ── Quick Answer ──────────────────────────────────────────────── */}
-        <div className="mb-8 p-4 bg-gray-50 border-l-4 border-ink rounded-r-md">
+        <div className="mb-8 p-4 bg-paper border-l-4 border-ink rounded-r-md">
           <p className="text-xs font-semibold text-ink mb-1.5 uppercase tracking-wide">Quick Answer</p>
-          <p className="text-sm text-gray-700 leading-relaxed">
+          <p className="text-sm text-grey leading-relaxed">
             Instagram displays feed photos at <strong>1080px wide</strong>. Use <strong>1080×1080</strong> for a
             square post, <strong>1080×1350 (4:5)</strong> for a portrait post, and <strong>1080×1920 (9:16)</strong>{" "}
             for stories. The quickest free way is the{" "}
@@ -181,29 +181,29 @@ export default function Page() {
         <div className="overflow-x-auto my-5">
           <table className="w-full text-sm border-collapse">
             <thead>
-              <tr className="border-b border-gray-200 text-left">
+              <tr className="border-b border-hair text-left">
                 <th className="py-2 pr-4 font-semibold">Placement</th>
                 <th className="py-2 pr-4 font-semibold">Ratio</th>
                 <th className="py-2 font-semibold">Pixels</th>
               </tr>
             </thead>
             <tbody>
-              <tr className="border-b border-gray-100">
+              <tr className="border-b border-hair">
                 <td className="py-2 pr-4 font-medium">Square post</td>
                 <td className="py-2 pr-4">1:1</td>
                 <td className="py-2">1080 × 1080</td>
               </tr>
-              <tr className="border-b border-gray-100">
+              <tr className="border-b border-hair">
                 <td className="py-2 pr-4 font-medium">Portrait post</td>
                 <td className="py-2 pr-4">4:5</td>
                 <td className="py-2">1080 × 1350</td>
               </tr>
-              <tr className="border-b border-gray-100">
+              <tr className="border-b border-hair">
                 <td className="py-2 pr-4 font-medium">Stories / Reels</td>
                 <td className="py-2 pr-4">9:16</td>
                 <td className="py-2">1080 × 1920</td>
               </tr>
-              <tr className="border-b border-gray-100">
+              <tr className="border-b border-hair">
                 <td className="py-2 pr-4 font-medium">Landscape post</td>
                 <td className="py-2 pr-4">1.91:1</td>
                 <td className="py-2">1080 × 566</td>

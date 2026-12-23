@@ -7,12 +7,12 @@ const badgeVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-gray-100 text-gray-600 border-gray-200",
+        default: "bg-paper text-grey border-hair",
         brand: "bg-brand-light text-brand border-hair",
-        success: "bg-success-light text-success border-green-200",
-        error: "bg-error-light text-error border-red-200",
-        warning: "bg-warning-light text-warning border-amber-200",
-        black: "bg-gray-900 text-white border-gray-900",
+        success: "bg-success-light text-success border-ink",
+        error: "bg-error-light text-error border-[#B42318]",
+        warning: "bg-warning-light text-warning border-ink",
+        black: "bg-ink text-white border-ink",
       },
     },
     defaultVariants: {

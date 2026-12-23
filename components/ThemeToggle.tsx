@@ -30,7 +30,7 @@ export default function ThemeToggle() {
     return (
       <button
         aria-label="Toggle dark mode"
-        className="p-1.5 rounded text-gray-400"
+        className="p-1.5 rounded text-grey"
         style={{ width: 30, height: 30 }}
       />
     );
@@ -40,7 +40,7 @@ export default function ThemeToggle() {
     <button
       onClick={toggle}
       aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
-      className="p-1.5 rounded text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-100 hover:bg-gray-100 dark:hover:bg-[#2A2A2A] transition-colors duration-150"
+      className="p-1.5 rounded text-grey hover:text-ink   hover:bg-paper dark:hover:bg-[#2A2A2A] transition-colors duration-150"
     >
       {isDark ? (
         <Sun className="h-4 w-4" strokeWidth={1.5} />

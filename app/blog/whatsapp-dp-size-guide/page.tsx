@@ -98,19 +98,19 @@ export default function Page() {
         }
         ctaBlock={
           <div className="bg-paper border border-hair rounded-md p-6">
-            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">Make a crisp WhatsApp DP, free</h3>
-            <p className="text-sm text-gray-600 mb-4">
+            <h3 className="font-display text-base font-semibold text-ink mb-2">Make a crisp WhatsApp DP, free</h3>
+            <p className="text-sm text-grey mb-4">
               The SammaPix WhatsApp DP Maker crops your photo to a square (drag to center your face) and resizes it to 640×640 — in your browser, nothing uploaded.
             </p>
-            <Link href="/tools/whatsapp-dp" className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors">
+            <Link href="/tools/whatsapp-dp" className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors">
               Make a WhatsApp DP, Free <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
           </div>
         }
       >
-        <div className="mb-8 p-4 bg-gray-50 border-l-4 border-ink rounded-r-md">
+        <div className="mb-8 p-4 bg-paper border-l-4 border-ink rounded-r-md">
           <p className="text-xs font-semibold text-ink mb-1.5 uppercase tracking-wide">Quick Answer</p>
-          <p className="text-sm text-gray-700 leading-relaxed">
+          <p className="text-sm text-grey leading-relaxed">
             The best WhatsApp DP size is <strong>640×640 pixels</strong>, a square. WhatsApp shows it as a circle, so keep your face
             centered. The quickest free way is the{" "}
             <Link href="/tools/whatsapp-dp" className="text-ink hover:underline">SammaPix WhatsApp DP Maker</Link>, which crops and resizes in one pass — in your browser, nothing uploaded.

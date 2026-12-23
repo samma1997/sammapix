@@ -261,29 +261,29 @@ export default function WhatAreContentCredentialsC2paPage() {
         }
         ctaBlock={
           <div className="bg-paper border border-hair rounded-md p-6">
-            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
+            <h3 className="font-display text-base font-semibold text-ink mb-2">
               Add a visible AI disclosure label to your images and videos
             </h3>
-            <p className="text-sm text-gray-600 mb-4">
+            <p className="text-sm text-grey mb-4">
               While Content Credentials are machine-readable, the EU AI Act also requires human-visible disclosure. Use the SammaPix AI Label tools to add a clear &quot;Made with AI&quot; label to your images and videos. Free, no upload, runs in your browser.
             </p>
             <div className="flex flex-wrap gap-3">
               <Link
                 href="/tools/ai-label"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
               >
                 AI Label for Images
                 <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
               </Link>
               <Link
                 href="/tools/ai-label-video"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-white text-gray-700 text-sm font-medium rounded-md border border-gray-200 hover:bg-gray-50 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-white text-grey text-sm font-medium rounded-md border border-hair hover:bg-paper transition-colors"
               >
                 AI Label for Videos
               </Link>
               <Link
                 href="/tools/exif"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-white text-gray-700 text-sm font-medium rounded-md border border-gray-200 hover:bg-gray-50 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-white text-grey text-sm font-medium rounded-md border border-hair hover:bg-paper transition-colors"
               >
                 EXIF Viewer
               </Link>
@@ -292,17 +292,17 @@ export default function WhatAreContentCredentialsC2paPage() {
         }
       >
         {/* Quick Answer */}
-        <div className="mb-8 p-4 bg-gray-50 border-l-4 border-ink rounded-r-md">
+        <div className="mb-8 p-4 bg-paper border-l-4 border-ink rounded-r-md">
           <p className="text-xs font-semibold text-ink mb-1.5 uppercase tracking-wide">
             Quick Answer
           </p>
-          <p className="text-sm text-gray-700 leading-relaxed">
+          <p className="text-sm text-grey leading-relaxed">
             Content Credentials are a cryptographically signed provenance record embedded in a media file, based on the open{" "}
-            <a href="https://c2pa.org" target="_blank" rel="noopener noreferrer" className="text-gray-900 underline underline-offset-2">
+            <a href="https://c2pa.org" target="_blank" rel="noopener noreferrer" className="text-ink underline underline-offset-2">
               C2PA standard
             </a>
             . They record who created the file, what tools were used, and whether AI was involved. You can verify them today at{" "}
-            <a href="https://contentcredentials.org/verify" target="_blank" rel="noopener noreferrer" className="text-gray-900 underline underline-offset-2">
+            <a href="https://contentcredentials.org/verify" target="_blank" rel="noopener noreferrer" className="text-ink underline underline-offset-2">
               contentcredentials.org/verify
             </a>
             . They are different from EXIF metadata (no cryptographic signing) and SynthID (an invisible pixel watermark). A SammaPix Content Credentials checker is coming.
@@ -318,14 +318,14 @@ export default function WhatAreContentCredentialsC2paPage() {
         </p>
         <p className="text-sm text-grey leading-relaxed mb-4">
           They are built on the{" "}
-          <a href="https://c2pa.org" target="_blank" rel="noopener noreferrer" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
+          <a href="https://c2pa.org" target="_blank" rel="noopener noreferrer" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">
             C2PA standard
           </a>{" "}
           (Coalition for Content Provenance and Authenticity), an open technical specification developed by a coalition that includes Adobe, Microsoft, Google, Meta, OpenAI, Sony, BBC, and Amazon, among 6,000+ members. The C2PA specification is maintained as an open standard, which means any organisation can implement it without paying licensing fees.
         </p>
         <p className="text-sm text-grey leading-relaxed mb-4">
           The official brand name for consumer-facing implementations is &quot;Content Credentials,&quot; maintained by the{" "}
-          <a href="https://contentauthenticity.org" target="_blank" rel="noopener noreferrer" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
+          <a href="https://contentauthenticity.org" target="_blank" rel="noopener noreferrer" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">
             Content Authenticity Initiative (CAI)
           </a>
           , which was founded by Adobe. The technical standard underneath is C2PA. Both terms refer to the same underlying system.
@@ -368,7 +368,7 @@ export default function WhatAreContentCredentialsC2paPage() {
             "It recomputes the file&apos;s hash and compares it to the hash stored in the manifest. If the pixel data was altered after signing (for example, by editing in an application that does not preserve credentials), the hash will not match, indicating tampering.",
           ].map((item, i) => (
             <li key={i} className="flex items-start gap-2 text-sm text-grey leading-relaxed">
-              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-300 shrink-0" />
+              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-hair shrink-0" />
               <span dangerouslySetInnerHTML={{ __html: item }} />
             </li>
           ))}
@@ -407,20 +407,20 @@ export default function WhatAreContentCredentialsC2paPage() {
               </tr>
               <tr className="border-b border-hair bg-paper">
                 <td className="px-4 py-2.5 text-xs font-medium text-ink">Cryptographically signed?</td>
-                <td className="px-4 py-2.5 text-xs font-medium text-green-600">Yes</td>
+                <td className="px-4 py-2.5 text-xs font-medium text-ink">Yes</td>
                 <td className="px-4 py-2.5 text-xs">No (AI-detectable pattern)</td>
-                <td className="px-4 py-2.5 text-xs font-medium text-red-600">No</td>
+                <td className="px-4 py-2.5 text-xs font-medium text-[#B42318]">No</td>
               </tr>
               <tr className="border-b border-hair">
                 <td className="px-4 py-2.5 text-xs font-medium text-ink">Records AI involvement?</td>
-                <td className="px-4 py-2.5 text-xs font-medium text-green-600">Yes (explicit field in manifest)</td>
+                <td className="px-4 py-2.5 text-xs font-medium text-ink">Yes (explicit field in manifest)</td>
                 <td className="px-4 py-2.5 text-xs">Yes (it IS the AI signal)</td>
                 <td className="px-4 py-2.5 text-xs">Only if software writes it manually</td>
               </tr>
               <tr className="border-b border-hair bg-paper">
                 <td className="px-4 py-2.5 text-xs font-medium text-ink">Survives re-export?</td>
                 <td className="px-4 py-2.5 text-xs">Partially (depends on exporting tool)</td>
-                <td className="px-4 py-2.5 text-xs font-medium text-green-600">Yes (survives compression, some edits)</td>
+                <td className="px-4 py-2.5 text-xs font-medium text-ink">Yes (survives compression, some edits)</td>
                 <td className="px-4 py-2.5 text-xs">Depends on tool (often stripped)</td>
               </tr>
               <tr className="border-b border-hair">
@@ -431,15 +431,15 @@ export default function WhatAreContentCredentialsC2paPage() {
               </tr>
               <tr className="border-b border-hair bg-paper">
                 <td className="px-4 py-2.5 text-xs font-medium text-ink">Open standard?</td>
-                <td className="px-4 py-2.5 text-xs font-medium text-green-600">Yes (C2PA specification, free to implement)</td>
+                <td className="px-4 py-2.5 text-xs font-medium text-ink">Yes (C2PA specification, free to implement)</td>
                 <td className="px-4 py-2.5 text-xs">Partially (Google opened the spec in 2024)</td>
-                <td className="px-4 py-2.5 text-xs font-medium text-green-600">Yes (EXIF/XMP standards)</td>
+                <td className="px-4 py-2.5 text-xs font-medium text-ink">Yes (EXIF/XMP standards)</td>
               </tr>
               <tr className="border-b border-hair">
                 <td className="px-4 py-2.5 text-xs font-medium text-ink">Tamper-evident?</td>
-                <td className="px-4 py-2.5 text-xs font-medium text-green-600">Yes (hash comparison detects pixel edits)</td>
+                <td className="px-4 py-2.5 text-xs font-medium text-ink">Yes (hash comparison detects pixel edits)</td>
                 <td className="px-4 py-2.5 text-xs">Partially (degrades under heavy edits)</td>
-                <td className="px-4 py-2.5 text-xs font-medium text-red-600">No (trivially editable)</td>
+                <td className="px-4 py-2.5 text-xs font-medium text-[#B42318]">No (trivially editable)</td>
               </tr>
               <tr>
                 <td className="px-4 py-2.5 text-xs font-medium text-ink">Who issues it?</td>
@@ -511,7 +511,7 @@ export default function WhatAreContentCredentialsC2paPage() {
         <h3 className="font-display text-base font-semibold text-ink mt-8 mb-3">Method 1: contentcredentials.org/verify</h3>
         <p className="text-sm text-grey leading-relaxed mb-4">
           Go to{" "}
-          <a href="https://contentcredentials.org/verify" target="_blank" rel="noopener noreferrer" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
+          <a href="https://contentcredentials.org/verify" target="_blank" rel="noopener noreferrer" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">
             contentcredentials.org/verify
           </a>
           . Upload an image file or paste a direct image URL. The tool reads the C2PA manifest and displays the full provenance record: the issuer, creation date, AI involvement, tools used, and edit history. If no credentials are found, the image either has none or they were stripped during export or social media processing.
@@ -541,11 +541,11 @@ export default function WhatAreContentCredentialsC2paPage() {
           </p>
           <p className="text-sm text-grey leading-relaxed">
             A Content Credentials checker is coming to SammaPix, allowing you to verify the C2PA provenance of any image directly in the browser alongside our existing EXIF viewer. Until then, use the official{" "}
-            <a href="https://contentcredentials.org/verify" target="_blank" rel="noopener noreferrer" className="text-gray-900 underline underline-offset-2">
+            <a href="https://contentcredentials.org/verify" target="_blank" rel="noopener noreferrer" className="text-ink underline underline-offset-2">
               contentcredentials.org/verify
             </a>{" "}
             tool, and use{" "}
-            <Link href="/tools/exif" className="text-gray-900 underline underline-offset-2">
+            <Link href="/tools/exif" className="text-ink underline underline-offset-2">
               SammaPix EXIF Viewer
             </Link>{" "}
             to inspect and strip basic metadata.
@@ -604,11 +604,11 @@ export default function WhatAreContentCredentialsC2paPage() {
         </p>
         <p className="text-sm text-grey leading-relaxed mb-4">
           For a detailed breakdown of what Article 50 requires and how to implement visible AI disclosure labels, see our guide:{" "}
-          <Link href="/blog/eu-ai-act-label-ai-content" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
+          <Link href="/blog/eu-ai-act-label-ai-content" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">
             EU AI Act: How to Label AI-Generated Content
           </Link>
           . For the practical tool to add visible labels to your images and videos,{" "}
-          <Link href="/tools/ai-label" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
+          <Link href="/tools/ai-label" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">
             see SammaPix AI Label
           </Link>
           .
@@ -625,7 +625,7 @@ export default function WhatAreContentCredentialsC2paPage() {
         <h3 className="font-display text-base font-semibold text-ink mt-8 mb-3">Verify credentials on any image</h3>
         <p className="text-sm text-grey leading-relaxed mb-4">
           Use{" "}
-          <a href="https://contentcredentials.org/verify" target="_blank" rel="noopener noreferrer" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
+          <a href="https://contentcredentials.org/verify" target="_blank" rel="noopener noreferrer" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">
             contentcredentials.org/verify
           </a>{" "}
           to check whether an image carries C2PA credentials. This works on any image you have saved locally or can access via URL.
@@ -634,11 +634,11 @@ export default function WhatAreContentCredentialsC2paPage() {
         <h3 className="font-display text-base font-semibold text-ink mt-8 mb-3">Add a visible AI disclosure label (human-readable)</h3>
         <p className="text-sm text-grey leading-relaxed mb-4">
           The{" "}
-          <Link href="/tools/ai-label" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
+          <Link href="/tools/ai-label" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">
             SammaPix AI Label tool
           </Link>{" "}
           lets you add a visible &quot;Made with AI&quot; or custom disclosure label to any image. This runs entirely in your browser, with no upload. It is the human-readable disclosure layer that complements C2PA&apos;s machine-readable credentials. For videos, the{" "}
-          <Link href="/tools/ai-label-video" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
+          <Link href="/tools/ai-label-video" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">
             AI Label for Videos tool
           </Link>{" "}
           does the same for MP4 and WebM files.
@@ -647,7 +647,7 @@ export default function WhatAreContentCredentialsC2paPage() {
         <h3 className="font-display text-base font-semibold text-ink mt-8 mb-3">Inspect and manage basic EXIF metadata</h3>
         <p className="text-sm text-grey leading-relaxed mb-4">
           The{" "}
-          <Link href="/tools/exif" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
+          <Link href="/tools/exif" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">
             SammaPix EXIF Viewer
           </Link>{" "}
           shows all the basic metadata in your image files (camera model, GPS, timestamps, software) and lets you strip it with one click. This is a different layer from C2PA credentials, but it is directly relevant to understanding what information is embedded in your files. Free, no upload, browser-based.
@@ -700,7 +700,7 @@ export default function WhatAreContentCredentialsC2paPage() {
         </div>
 
         {/* FAQ Section */}
-        <div className="mt-10 pt-8 border-t border-gray-100">
+        <div className="mt-10 pt-8 border-t border-hair">
           <h2 id="faq" className="text-lg font-semibold text-ink mb-6">
             FAQ
           </h2>

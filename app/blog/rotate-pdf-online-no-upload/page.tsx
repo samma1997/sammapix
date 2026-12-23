@@ -278,10 +278,10 @@ export default function RotatePdfOnlineNoUploadPage() {
         }
         ctaBlock={
           <div className="bg-paper border border-hair rounded-md p-6">
-            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
+            <h3 className="font-display text-base font-semibold text-ink mb-2">
               Rotate your PDF right now, no upload needed
             </h3>
-            <p className="text-sm text-gray-600 mb-4">
+            <p className="text-sm text-grey mb-4">
               SammaPix PDF Rotate runs entirely in your browser via pdf.js and pdf-lib. Per-page thumbnails, 90/180/270
               degrees, bulk rotate all pages at once. The rotation is permanent and saved into the file. Text stays
               selectable. Free, no signup.
@@ -289,7 +289,7 @@ export default function RotatePdfOnlineNoUploadPage() {
             <div className="flex flex-wrap gap-3 items-center">
               <Link
                 href="/tools/pdf-rotate"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
               >
                 Open PDF Rotate, Free
                 <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -313,117 +313,117 @@ export default function RotatePdfOnlineNoUploadPage() {
 
         {/* ── Section 1: The upload problem ──────────────────────────────── */}
 
-        <h2 id="the-upload-problem" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="the-upload-problem" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           The problem: most PDF rotation tools upload your file
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           You receive a scanned contract and three pages are sideways. You search for "rotate PDF online" and land on iLovePDF, Smallpdf, or Adobe Acrobat Online. You drag the file in. A progress bar fills. The file uploads to their server, gets processed remotely, and you download the result.
         </p>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The rotation worked. But your contract spent time on a server you have no visibility into. Their privacy policy says files are deleted within an hour. You cannot verify that, and you cannot know whether the file transited other systems during processing.
         </p>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           For bank statements, tax returns, medical documents, signed contracts, and anything containing personal or financial data, this is a real risk — not a hypothetical one. I built{" "}
           <Link href="/tools/pdf-rotate" className="text-ink hover:underline">SammaPix PDF Rotate</Link>{" "}
           to solve this by keeping the entire rotation process inside your browser. No server is involved at any point.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           What "no upload" actually means
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           When you drop a PDF into SammaPix PDF Rotate, your browser reads the file using the{" "}
-          <a href="https://developer.mozilla.org/en-US/docs/Web/API/FileReader" target="_blank" rel="noopener noreferrer" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">FileReader API</a>{" "}
+          <a href="https://developer.mozilla.org/en-US/docs/Web/API/FileReader" target="_blank" rel="noopener noreferrer" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">FileReader API</a>{" "}
           — a standard browser API for reading local files without network access. The file stays in browser memory throughout. Processing uses{" "}
-          <a href="https://mozilla.github.io/pdf.js/" target="_blank" rel="noopener noreferrer" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">pdf.js</a>{" "}
+          <a href="https://mozilla.github.io/pdf.js/" target="_blank" rel="noopener noreferrer" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">pdf.js</a>{" "}
           (Mozilla&apos;s open-source PDF renderer, used to generate the page thumbnails) and{" "}
-          <a href="https://pdf-lib.js.org/" target="_blank" rel="noopener noreferrer" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">pdf-lib</a>{" "}
+          <a href="https://pdf-lib.js.org/" target="_blank" rel="noopener noreferrer" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">pdf-lib</a>{" "}
           (an open-source JavaScript library for reading and writing PDF files). The output is served as a{" "}
-          <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">blob:</code>{" "}
+          <code className="text-xs bg-paper px-1 py-0.5 rounded font-mono">blob:</code>{" "}
           URL and downloaded directly from memory. Zero network requests carry your file.
         </p>
 
         {/* ── Section 2: How browser rotation works ──────────────────────── */}
 
-        <h2 id="how-browser-rotation-works" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="how-browser-rotation-works" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           How browser-based PDF rotation actually works
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Understanding the mechanism explains why this approach is fundamentally better than rasterization-based rotation. Here is what happens under the hood when you rotate a PDF in the browser:
         </p>
 
         <ol className="mb-4 space-y-3">
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">pdf.js renders a thumbnail for each page.</strong> When you drop the PDF, pdf.js reads and renders every page into a small canvas element. These thumbnails let you identify which pages are sideways and which are correctly oriented before you commit to any rotation.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">pdf.js renders a thumbnail for each page.</strong> When you drop the PDF, pdf.js reads and renders every page into a small canvas element. These thumbnails let you identify which pages are sideways and which are correctly oriented before you commit to any rotation.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">You select pages and choose a rotation angle.</strong> Click the thumbnails of the pages you want to rotate (or Select All), then click Rotate 90°, Rotate 180°, or Rotate 270°. The thumbnails update to show the new orientation instantly.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">You select pages and choose a rotation angle.</strong> Click the thumbnails of the pages you want to rotate (or Select All), then click Rotate 90°, Rotate 180°, or Rotate 270°. The thumbnails update to show the new orientation instantly.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">pdf-lib sets the Rotate key on each selected page.</strong> This is the critical step. pdf-lib modifies the page dictionary inside the PDF structure — specifically, it sets or updates the <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">Rotate</code> entry to the chosen angle (90, 180, or 270). This is a standard property defined in the PDF specification (ISO 32000). No content is re-rendered, re-encoded, or touched.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">pdf-lib sets the Rotate key on each selected page.</strong> This is the critical step. pdf-lib modifies the page dictionary inside the PDF structure — specifically, it sets or updates the <code className="text-xs bg-paper px-1 py-0.5 rounded font-mono">Rotate</code> entry to the chosen angle (90, 180, or 270). This is a standard property defined in the PDF specification (ISO 32000). No content is re-rendered, re-encoded, or touched.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">The modified PDF is offered for download.</strong> The updated PDF bytes are stored as a Blob in browser memory and downloaded directly. Nothing leaves your device.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">The modified PDF is offered for download.</strong> The updated PDF bytes are stored as a Blob in browser memory and downloaded directly. Nothing leaves your device.
           </li>
         </ol>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The key insight is that the PDF format has a built-in, standardized way to specify page rotation. pdf-lib simply writes that value into the file. No pixels are touched. This is why text stays selectable, quality stays identical, and the file size barely changes — which we will explore in the next sections.
         </p>
 
         {/* ── Section 3: Permanent vs temporary rotation ─────────────────── */}
 
-        <h2 id="permanent-vs-temporary" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="permanent-vs-temporary" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Permanent rotation vs temporary viewer rotation: the key difference
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           There are two completely different ways to rotate a PDF, and the difference between them is the source of a lot of user frustration:
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Temporary viewer rotation (not saved into the file)
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           When you press Cmd+L (or Ctrl+Shift+R) in macOS Preview, or use the View menu in Adobe Reader to rotate a page, you are rotating the display — not the file. The viewer remembers your preference for this session, but the underlying PDF file is unchanged. When you close and reopen the PDF in a different viewer, or when a colleague opens the same file, the pages are back to their original (wrong) orientation. This is a display preference stored by the viewer application, not a property written into the PDF.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Permanent file rotation (saved into the PDF structure)
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
-          SammaPix PDF Rotate writes the rotation into the PDF file itself using the <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">Rotate</code> entry in the page dictionary. This is defined in ISO 32000 (the PDF specification) and every compliant viewer — Adobe Reader, macOS Preview, Chrome, Firefox, Edge, Foxit, PDF.js — reads and respects it. When the recipient opens the rotated PDF in any viewer, on any device, the pages display in the correct orientation automatically, without any manual adjustment.
+        <p className="text-sm text-grey leading-relaxed mb-3">
+          SammaPix PDF Rotate writes the rotation into the PDF file itself using the <code className="text-xs bg-paper px-1 py-0.5 rounded font-mono">Rotate</code> entry in the page dictionary. This is defined in ISO 32000 (the PDF specification) and every compliant viewer — Adobe Reader, macOS Preview, Chrome, Firefox, Edge, Foxit, PDF.js — reads and respects it. When the recipient opens the rotated PDF in any viewer, on any device, the pages display in the correct orientation automatically, without any manual adjustment.
         </p>
 
         <div className="overflow-x-auto mb-6">
           <table className="w-full text-sm border-collapse">
             <thead>
               <tr>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Rotation type</th>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Saved in file?</th>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Works for all recipients?</th>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Example</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Rotation type</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Saved in file?</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Works for all recipients?</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Example</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Viewer rotation (display only)</td>
-                <td className="p-3 border border-gray-200 text-gray-600">No</td>
-                <td className="p-3 border border-gray-200 text-gray-600">No — resets in other viewers</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Cmd+L in Preview, View menu in Adobe Reader</td>
+                <td className="p-3 border border-hair text-grey font-medium">Viewer rotation (display only)</td>
+                <td className="p-3 border border-hair text-grey">No</td>
+                <td className="p-3 border border-hair text-grey">No — resets in other viewers</td>
+                <td className="p-3 border border-hair text-grey">Cmd+L in Preview, View menu in Adobe Reader</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">File rotation (PDF Rotate key)</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Yes — written into the PDF</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Yes — every viewer respects it</td>
-                <td className="p-3 border border-gray-200 text-gray-600">SammaPix PDF Rotate, Adobe Acrobat Save with rotation</td>
+                <td className="p-3 border border-hair text-grey font-medium">File rotation (PDF Rotate key)</td>
+                <td className="p-3 border border-hair text-grey">Yes — written into the PDF</td>
+                <td className="p-3 border border-hair text-grey">Yes — every viewer respects it</td>
+                <td className="p-3 border border-hair text-grey">SammaPix PDF Rotate, Adobe Acrobat Save with rotation</td>
               </tr>
             </tbody>
           </table>
@@ -431,47 +431,47 @@ export default function RotatePdfOnlineNoUploadPage() {
 
         {/* ── Section 4: Text quality preserved ─────────────────────────── */}
 
-        <h2 id="text-quality-preserved" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="text-quality-preserved" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Text stays selectable — no rasterization
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Some PDF rotation tools — particularly free online services that rely on server-side image processing — rotate PDFs by rasterizing each page (converting it to a pixel image), rotating the image, and reassembling a new PDF from the rotated images. This approach has two significant downsides:
         </p>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
-            <strong className="text-gray-800">Text becomes an image.</strong> After rasterization, text in the PDF is no longer selectable, searchable, or copyable. Recipients cannot select a contract clause or search for a term. Screen readers cannot read the document.
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
+            <strong className="text-ink">Text becomes an image.</strong> After rasterization, text in the PDF is no longer selectable, searchable, or copyable. Recipients cannot select a contract clause or search for a term. Screen readers cannot read the document.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
-            <strong className="text-gray-800">Quality degrades.</strong> The page is re-encoded as JPEG, which introduces compression artifacts — especially visible on sharp text edges. The output file may also be significantly larger or smaller than the original, depending on the encoding settings.
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
+            <strong className="text-ink">Quality degrades.</strong> The page is re-encoded as JPEG, which introduces compression artifacts — especially visible on sharp text edges. The output file may also be significantly larger or smaller than the original, depending on the encoding settings.
           </li>
         </ul>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
-          SammaPix PDF Rotate does neither of these things. pdf-lib modifies only the <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">Rotate</code> property in the page dictionary. The page content stream — which contains the text, vector graphics, and embedded images in their original form — is completely untouched. After rotation:
+        <p className="text-sm text-grey leading-relaxed mb-3">
+          SammaPix PDF Rotate does neither of these things. pdf-lib modifies only the <code className="text-xs bg-paper px-1 py-0.5 rounded font-mono">Rotate</code> property in the page dictionary. The page content stream — which contains the text, vector graphics, and embedded images in their original form — is completely untouched. After rotation:
         </p>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">Text is still selectable and copyable</li>
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">The document is still searchable (Cmd+F / Ctrl+F)</li>
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">Images remain at their original resolution and quality</li>
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">Vector graphics stay crisp at any zoom level</li>
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">Hyperlinks remain active</li>
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">File size is essentially unchanged</li>
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">Text is still selectable and copyable</li>
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">The document is still searchable (Cmd+F / Ctrl+F)</li>
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">Images remain at their original resolution and quality</li>
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">Vector graphics stay crisp at any zoom level</li>
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">Hyperlinks remain active</li>
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">File size is essentially unchanged</li>
         </ul>
 
         {/* ── Tool CTA #1 ────────────────────────────────────────────────── */}
 
         <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
-          <p className="text-sm font-medium text-gray-900 mb-2">Rotate your PDF permanently, in your browser</p>
-          <p className="text-sm text-gray-600 mb-3">
+          <p className="text-sm font-medium text-ink mb-2">Rotate your PDF permanently, in your browser</p>
+          <p className="text-sm text-grey mb-3">
             No upload, no rasterization, no quality loss. Text stays selectable. The rotation is written into the PDF
             file and respected by every viewer. Free, no signup.
           </p>
           <Link
             href="/tools/pdf-rotate"
-            className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
           >
             Open PDF Rotate, Free <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
           </Link>
@@ -479,76 +479,76 @@ export default function RotatePdfOnlineNoUploadPage() {
 
         {/* ── Section 5: Step by step ───────────────────────────────────── */}
 
-        <h2 id="step-by-step" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="step-by-step" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           How to rotate a PDF without uploading it, step by step
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The full process takes under a minute for most documents:
         </p>
 
         <ol className="mb-4 space-y-3">
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Go to sammapix.com/tools/pdf-rotate</strong> in Chrome, Safari, Firefox, or Edge. No account required.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Go to sammapix.com/tools/pdf-rotate</strong> in Chrome, Safari, Firefox, or Edge. No account required.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Drop your PDF onto the dropzone</strong> or click to browse for it. pdf.js renders a thumbnail for each page. You will see the current orientation of every page at a glance before making any changes.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Drop your PDF onto the dropzone</strong> or click to browse for it. pdf.js renders a thumbnail for each page. You will see the current orientation of every page at a glance before making any changes.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Select the pages you want to rotate.</strong> Click a thumbnail to select that page. Click again to deselect. Use the Select All button to select every page at once.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Select the pages you want to rotate.</strong> Click a thumbnail to select that page. Click again to deselect. Use the Select All button to select every page at once.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Click Rotate 90°, Rotate 180°, or Rotate 270°.</strong> The thumbnails update instantly to show the new orientation. If the result is not what you expected, click the rotation button again to continue rotating, or select different pages.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Click Rotate 90°, Rotate 180°, or Rotate 270°.</strong> The thumbnails update instantly to show the new orientation. If the result is not what you expected, click the rotation button again to continue rotating, or select different pages.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Review the thumbnail grid.</strong> Confirm every page is in the orientation you want before downloading. Rotations are cumulative: applying 90° twice gives 180°.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Review the thumbnail grid.</strong> Confirm every page is in the orientation you want before downloading. Rotations are cumulative: applying 90° twice gives 180°.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Click Download.</strong> pdf-lib writes the <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">Rotate</code> property into each selected page and produces the output PDF. It is served as a Blob from browser memory. No network request occurs.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Click Download.</strong> pdf-lib writes the <code className="text-xs bg-paper px-1 py-0.5 rounded font-mono">Rotate</code> property into each selected page and produces the output PDF. It is served as a Blob from browser memory. No network request occurs.
           </li>
         </ol>
 
         {/* ── Section 6: Per-page rotation ──────────────────────────────── */}
 
-        <h2 id="per-page-rotation" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="per-page-rotation" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Rotating individual pages vs the whole document
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The most common use case is a mixed-orientation PDF: most pages are portrait but a few scanned pages are landscape and appear sideways. The tool handles this precisely:
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Rotating specific pages
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
-          Click the thumbnail of each page that needs rotating. Selected pages are highlighted. Then click the rotation button. Only the selected pages are rotated — all other pages remain at their current orientation. This is done per-page by pdf-lib, which sets the <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">Rotate</code> property independently on each page object.
+        <p className="text-sm text-grey leading-relaxed mb-3">
+          Click the thumbnail of each page that needs rotating. Selected pages are highlighted. Then click the rotation button. Only the selected pages are rotated — all other pages remain at their current orientation. This is done per-page by pdf-lib, which sets the <code className="text-xs bg-paper px-1 py-0.5 rounded font-mono">Rotate</code> property independently on each page object.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Rotating all pages at once
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Click Select All, then choose the rotation angle. All pages in the document are rotated by that amount. This is useful for a document that was scanned entirely in the wrong orientation — for example, a landscape contract that should be portrait, or an upside-down scan bundle.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Cumulative rotation and the 0/90/180/270 system
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The PDF specification stores rotation as a multiple of 90 degrees: 0, 90, 180, or 270. If a page already has a rotation of 90° written in the file (perhaps from a previous tool), and you rotate it 90° more, the new value is 180°. The tool reads the existing rotation before applying your change, so the result is always correct regardless of any pre-existing rotation in the file.
         </p>
 
         {/* ── Section 7: Comparison table ───────────────────────────────── */}
 
-        <h2 id="comparison-table" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="comparison-table" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Browser-based vs upload-based PDF rotation: honest comparison
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Here is an objective comparison of the two approaches across the dimensions that matter:
         </p>
 
@@ -556,46 +556,46 @@ export default function RotatePdfOnlineNoUploadPage() {
           <table className="w-full text-sm border-collapse">
             <thead>
               <tr>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Dimension</th>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Upload-based (iLovePDF, Smallpdf, Adobe Online)</th>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Browser-based (SammaPix)</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Dimension</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Upload-based (iLovePDF, Smallpdf, Adobe Online)</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Browser-based (SammaPix)</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Privacy</td>
-                <td className="p-3 border border-gray-200 text-gray-600">File uploaded to a remote server. You trust their security and deletion policies.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">File never leaves your device. Verifiable via browser Network inspector.</td>
+                <td className="p-3 border border-hair text-grey font-medium">Privacy</td>
+                <td className="p-3 border border-hair text-grey">File uploaded to a remote server. You trust their security and deletion policies.</td>
+                <td className="p-3 border border-hair text-grey">File never leaves your device. Verifiable via browser Network inspector.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Text selectability after rotation</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Depends on the tool. Some rasterize pages (text becomes image). Good tools preserve text.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Always preserved. pdf-lib only changes the Rotate key — no rasterization, ever.</td>
+                <td className="p-3 border border-hair text-grey font-medium">Text selectability after rotation</td>
+                <td className="p-3 border border-hair text-grey">Depends on the tool. Some rasterize pages (text becomes image). Good tools preserve text.</td>
+                <td className="p-3 border border-hair text-grey">Always preserved. pdf-lib only changes the Rotate key — no rasterization, ever.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Rotation is permanent (saved in file)</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Yes, on good tools. Some tools only produce a display rotation.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Yes. pdf-lib writes the Rotate key into the PDF page structure. Every viewer respects it.</td>
+                <td className="p-3 border border-hair text-grey font-medium">Rotation is permanent (saved in file)</td>
+                <td className="p-3 border border-hair text-grey">Yes, on good tools. Some tools only produce a display rotation.</td>
+                <td className="p-3 border border-hair text-grey">Yes. pdf-lib writes the Rotate key into the PDF page structure. Every viewer respects it.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">File size change after rotation</td>
-                <td className="p-3 border border-gray-200 text-gray-600">May increase or decrease if the tool rasterizes pages during rotation.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Essentially zero change. Only an integer value in the page dictionary is updated.</td>
+                <td className="p-3 border border-hair text-grey font-medium">File size change after rotation</td>
+                <td className="p-3 border border-hair text-grey">May increase or decrease if the tool rasterizes pages during rotation.</td>
+                <td className="p-3 border border-hair text-grey">Essentially zero change. Only an integer value in the page dictionary is updated.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Per-page selection</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Varies. Most tools support per-page rotation.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Yes. Thumbnail grid for visual selection. Per-page or Select All.</td>
+                <td className="p-3 border border-hair text-grey font-medium">Per-page selection</td>
+                <td className="p-3 border border-hair text-grey">Varies. Most tools support per-page rotation.</td>
+                <td className="p-3 border border-hair text-grey">Yes. Thumbnail grid for visual selection. Per-page or Select All.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">File size limits</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Free plans typically cap at 5 to 25 MB. Larger files need a subscription.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Limited by device memory. No artificial cap. No server involved.</td>
+                <td className="p-3 border border-hair text-grey font-medium">File size limits</td>
+                <td className="p-3 border border-hair text-grey">Free plans typically cap at 5 to 25 MB. Larger files need a subscription.</td>
+                <td className="p-3 border border-hair text-grey">Limited by device memory. No artificial cap. No server involved.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Signup required</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Often required beyond basic free use.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">No account required.</td>
+                <td className="p-3 border border-hair text-grey font-medium">Signup required</td>
+                <td className="p-3 border border-hair text-grey">Often required beyond basic free use.</td>
+                <td className="p-3 border border-hair text-grey">No account required.</td>
               </tr>
             </tbody>
           </table>
@@ -603,45 +603,45 @@ export default function RotatePdfOnlineNoUploadPage() {
 
         {/* ── Section 8: Verify no upload ───────────────────────────────── */}
 
-        <h2 id="verify-no-upload" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="verify-no-upload" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           How to verify no upload happens
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           You do not have to take my word for it. Here is how to confirm this yourself in under two minutes:
         </p>
 
         <ol className="mb-4 space-y-3">
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Open DevTools.</strong> Press F12 (Windows/Linux) or Command Option I (Mac) in your browser. On Safari, enable the Develop menu first in Settings → Advanced.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Open DevTools.</strong> Press F12 (Windows/Linux) or Command Option I (Mac) in your browser. On Safari, enable the Develop menu first in Settings → Advanced.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Go to the Network tab.</strong> Click Network in DevTools. Clear any existing entries.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Go to the Network tab.</strong> Click Network in DevTools. Clear any existing entries.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Drop your PDF and rotate a page.</strong> Watch the Network panel as pdf.js renders thumbnails and as you click Download.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Drop your PDF and rotate a page.</strong> Watch the Network panel as pdf.js renders thumbnails and as you click Download.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Observe: no outgoing requests carrying your file.</strong> The only network activity is the initial page load (JavaScript and CSS assets). During thumbnail rendering, rotation, and download, the Network panel shows zero outgoing requests. The PDF is processed and served entirely from browser memory.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Observe: no outgoing requests carrying your file.</strong> The only network activity is the initial page load (JavaScript and CSS assets). During thumbnail rendering, rotation, and download, the Network panel shows zero outgoing requests. The PDF is processed and served entirely from browser memory.
           </li>
         </ol>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           This is the standard method used by privacy researchers to audit browser-based tools. It is conclusive: if no network request carries your PDF bytes, the file stayed on your device.
         </p>
 
         {/* ── Tool CTA #2 ────────────────────────────────────────────────── */}
 
         <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
-          <p className="text-sm font-medium text-gray-900 mb-2">Your PDF stays on your device</p>
-          <p className="text-sm text-gray-600 mb-3">
+          <p className="text-sm font-medium text-ink mb-2">Your PDF stays on your device</p>
+          <p className="text-sm text-grey mb-3">
             No upload, no account, no server. Rotate individual pages or the full document. Text stays selectable.
             The rotation is permanent and saved into the file. Free.
           </p>
           <div className="flex flex-wrap gap-3">
             <Link
               href="/tools/pdf-rotate"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
             >
               Open PDF Rotate, Free <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
@@ -656,35 +656,35 @@ export default function RotatePdfOnlineNoUploadPage() {
 
         {/* ── Section 9: Related PDF tools ─────────────────────────────── */}
 
-        <h2 id="related-pdf-tools" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="related-pdf-tools" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Other PDF tools that run in your browser
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           SammaPix offers a full set of browser-based PDF tools. All of them run locally with no upload and no server processing:
         </p>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800"><Link href="/tools/pdf-rotate" className="text-ink hover:underline">PDF Rotate</Link></strong>: rotate individual pages or the whole document 90, 180, or 270 degrees. Text stays selectable. Rotation is saved permanently into the file.
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink"><Link href="/tools/pdf-rotate" className="text-ink hover:underline">PDF Rotate</Link></strong>: rotate individual pages or the whole document 90, 180, or 270 degrees. Text stays selectable. Rotation is saved permanently into the file.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800"><Link href="/tools/pdf-compress" className="text-ink hover:underline">PDF Compress</Link></strong>: reduce file size by rasterizing and re-encoding page images. Best for scanned documents and image-heavy PDFs. See the full guide at{" "}
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink"><Link href="/tools/pdf-compress" className="text-ink hover:underline">PDF Compress</Link></strong>: reduce file size by rasterizing and re-encoding page images. Best for scanned documents and image-heavy PDFs. See the full guide at{" "}
             <Link href="/blog/compress-pdf-online-no-upload" className="text-ink hover:underline">Compress a PDF online without uploading it</Link>.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800"><Link href="/tools/pdf-split" className="text-ink hover:underline">PDF Split</Link></strong>: extract specific pages, split into individual PDFs, or divide by page ranges. Useful for sending only the relevant pages of a larger document.
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink"><Link href="/tools/pdf-split" className="text-ink hover:underline">PDF Split</Link></strong>: extract specific pages, split into individual PDFs, or divide by page ranges. Useful for sending only the relevant pages of a larger document.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800"><Link href="/tools/pdf-merge" className="text-ink hover:underline">PDF Merge</Link></strong>: combine multiple PDFs into one. Useful when you need to assemble rotated extracts back into a single document.
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink"><Link href="/tools/pdf-merge" className="text-ink hover:underline">PDF Merge</Link></strong>: combine multiple PDFs into one. Useful when you need to assemble rotated extracts back into a single document.
           </li>
         </ul>
 
         {/* ── Tool CTA #3 ────────────────────────────────────────────────── */}
 
-        <div data-tts-skip className="bg-gray-50 border border-gray-200 rounded-md p-5 mb-8">
-          <p className="text-sm font-medium text-gray-900 mb-2">All your PDF needs, all in-browser</p>
-          <p className="text-sm text-gray-600 mb-3">
+        <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
+          <p className="text-sm font-medium text-ink mb-2">All your PDF needs, all in-browser</p>
+          <p className="text-sm text-grey mb-3">
             Rotate, compress, split, and merge PDFs without uploading them anywhere.
             All tools run locally in your browser via pdf.js and pdf-lib. No server. No signup. No watermark.
           </p>
@@ -719,13 +719,13 @@ export default function RotatePdfOnlineNoUploadPage() {
         {/* ── FAQ ──────────────────────────────────────────────────────────── */}
 
         <section id="faq">
-          <h2 className="font-display text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+          <h2 className="font-display text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
             FAQ
           </h2>
           {faqSchema.mainEntity.map((item, i) => (
             <div key={i} className="mb-6">
-              <h3 className="font-display text-base font-medium text-gray-900 mb-2">{item.name}</h3>
-              <p className="text-sm text-gray-600 leading-relaxed">{item.acceptedAnswer.text}</p>
+              <h3 className="font-display text-base font-medium text-ink mb-2">{item.name}</h3>
+              <p className="text-sm text-grey leading-relaxed">{item.acceptedAnswer.text}</p>
             </div>
           ))}
         </section>

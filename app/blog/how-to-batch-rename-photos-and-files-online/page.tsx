@@ -177,163 +177,163 @@ export default function HowToBatchRenamePage() {
         }
         ctaBlock={
           <div className="bg-paper border border-hair rounded-md p-6">
-            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
+            <h3 className="font-display text-base font-semibold text-ink mb-2">
               Batch rename your files right now, no install
             </h3>
-            <p className="text-sm text-gray-600 mb-4">
+            <p className="text-sm text-grey mb-4">
               The SammaPix Batch Rename tool renames hundreds of files at once with sequential numbers, EXIF
               dates, find-and-replace and fixed text, all in your browser. Nothing is uploaded.
             </p>
             <Link
               href="/tools/batchname"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
             >
               Batch Rename Files, Free <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
           </div>
         }
       >
-        <h2 id="why-batch" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="why-batch" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Why batch rename (and how to name well)
         </h2>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           A folder full of IMG_4821.jpg, DSC00342.jpg and screenshot copies is a mess to search, sort, or hand to a client. Batch renaming applies one consistent scheme to every file at once: a clear base name, a date, and a sequence number. Done well, the folder sorts itself and every file says what it is at a glance.
         </p>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
-          A good naming scheme usually has three parts: <strong className="text-gray-800">what</strong> (a base name like rossi-wedding), <strong className="text-gray-800">when</strong> (the date, ideally the photo's real capture date), and <strong className="text-gray-800">order</strong> (a zero-padded number like 001). For example: <code className="text-xs px-1.5 py-0.5 bg-gray-100 rounded text-gray-800">rossi-wedding-2026-05-29-001.jpg</code>. That name sorts correctly, never collides, and is instantly readable.
+        <p className="text-sm text-grey leading-relaxed mb-3">
+          A good naming scheme usually has three parts: <strong className="text-ink">what</strong> (a base name like rossi-wedding), <strong className="text-ink">when</strong> (the date, ideally the photo's real capture date), and <strong className="text-ink">order</strong> (a zero-padded number like 001). For example: <code className="text-xs px-1.5 py-0.5 bg-paper rounded text-ink">rossi-wedding-2026-05-29-001.jpg</code>. That name sorts correctly, never collides, and is instantly readable.
         </p>
 
-        <h2 id="method-comparison" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="method-comparison" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           3 ways to batch rename, compared
         </h2>
         <div className="overflow-x-auto mb-6">
           <table className="w-full text-sm border-collapse">
             <thead>
               <tr>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Method</th>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Install</th>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Rename by EXIF date</th>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Find &amp; replace</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Method</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Install</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Rename by EXIF date</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Find &amp; replace</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium"><Link href="/tools/batchname" className="text-ink hover:underline">SammaPix online</Link></td>
-                <td className="p-3 border border-gray-200 text-gray-600">None (browser)</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Yes</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Yes</td>
+                <td className="p-3 border border-hair text-grey font-medium"><Link href="/tools/batchname" className="text-ink hover:underline">SammaPix online</Link></td>
+                <td className="p-3 border border-hair text-grey">None (browser)</td>
+                <td className="p-3 border border-hair text-grey">Yes</td>
+                <td className="p-3 border border-hair text-grey">Yes</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Windows Explorer</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Built-in</td>
-                <td className="p-3 border border-gray-200 text-gray-600">No</td>
-                <td className="p-3 border border-gray-200 text-gray-600">No (PowerRename yes)</td>
+                <td className="p-3 border border-hair text-grey font-medium">Windows Explorer</td>
+                <td className="p-3 border border-hair text-grey">Built-in</td>
+                <td className="p-3 border border-hair text-grey">No</td>
+                <td className="p-3 border border-hair text-grey">No (PowerRename yes)</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Mac Finder</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Built-in</td>
-                <td className="p-3 border border-gray-200 text-gray-600">No</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Yes</td>
+                <td className="p-3 border border-hair text-grey font-medium">Mac Finder</td>
+                <td className="p-3 border border-hair text-grey">Built-in</td>
+                <td className="p-3 border border-hair text-grey">No</td>
+                <td className="p-3 border border-hair text-grey">Yes</td>
               </tr>
             </tbody>
           </table>
         </div>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The built-in tools are great for simple jobs. The thing neither Windows nor Mac can do natively is rename by the photo's EXIF capture date, which is the single most useful trick for photographers. For that, use the browser tool.
         </p>
 
-        <h2 id="method-online" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="method-online" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Method 1: Online, no upload (SammaPix Batch Rename)
         </h2>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The{" "}
           <Link href="/tools/batchname" className="text-ink hover:underline">SammaPix Batch Rename tool</Link>{" "}
           builds new filenames from a pattern and reads each file's metadata locally in your browser. Nothing is uploaded, so it is safe for client work, and it offers things the OS tools do not: EXIF date tokens, padded sequence numbers, find-and-replace, and case changes, with a live preview before you commit.
         </p>
         <ol className="mb-4 space-y-3">
-          <li className="text-sm text-gray-600 ml-5 list-decimal"><strong className="text-gray-800">Open sammapix.com/tools/batchname</strong> in any browser.</li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal"><strong className="text-gray-800">Add your files.</strong> Drag in the photos or files you want to rename.</li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal"><strong className="text-gray-800">Build the pattern.</strong> Combine fixed text, a date token, and a sequence number. Watch the live preview update.</li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal"><strong className="text-gray-800">Download.</strong> Grab the renamed files individually or as a ZIP.</li>
+          <li className="text-sm text-grey ml-5 list-decimal"><strong className="text-ink">Open sammapix.com/tools/batchname</strong> in any browser.</li>
+          <li className="text-sm text-grey ml-5 list-decimal"><strong className="text-ink">Add your files.</strong> Drag in the photos or files you want to rename.</li>
+          <li className="text-sm text-grey ml-5 list-decimal"><strong className="text-ink">Build the pattern.</strong> Combine fixed text, a date token, and a sequence number. Watch the live preview update.</li>
+          <li className="text-sm text-grey ml-5 list-decimal"><strong className="text-ink">Download.</strong> Grab the renamed files individually or as a ZIP.</li>
         </ol>
 
         <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
-          <p className="text-sm font-medium text-gray-900 mb-2">Rename a whole folder in one go</p>
-          <p className="text-sm text-gray-600 mb-3">Sequential numbers, EXIF dates, find-and-replace, live preview. 100% in your browser, nothing uploaded.</p>
-          <Link href="/tools/batchname" className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors">
+          <p className="text-sm font-medium text-ink mb-2">Rename a whole folder in one go</p>
+          <p className="text-sm text-grey mb-3">Sequential numbers, EXIF dates, find-and-replace, live preview. 100% in your browser, nothing uploaded.</p>
+          <Link href="/tools/batchname" className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors">
             Open the Batch Renamer, Free <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
           </Link>
         </div>
 
-        <h2 id="by-exif-date" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="by-exif-date" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Rename photos by EXIF date (the killer trick)
         </h2>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Every photo your camera or phone takes stores the exact capture date and time in its EXIF metadata. Renaming files to start with that date is the single best thing you can do to organise a photo library, because the files then sort in true chronological order in any file browser, regardless of which camera produced them.
         </p>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           For example, a folder mixing IMG_0042.jpg from a phone and DSC00871.jpg from a camera will not sort by time. Rename both to the EXIF date and they line up perfectly:
         </p>
-        <pre className="text-xs bg-gray-50 border border-gray-200 rounded p-4 mb-4 overflow-x-auto leading-relaxed text-gray-800">{`IMG_0042.jpg   ->   2026-05-29-091523.jpg
+        <pre className="text-xs bg-paper border border-hair rounded p-4 mb-4 overflow-x-auto leading-relaxed text-ink">{`IMG_0042.jpg   ->   2026-05-29-091523.jpg
 DSC00871.jpg   ->   2026-05-29-094710.jpg`}</pre>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Neither Windows Explorer nor Mac Finder can do this. The{" "}
           <Link href="/tools/batchname" className="text-ink hover:underline">SammaPix Batch Rename tool</Link>{" "}
           reads the EXIF date locally and inserts it for you. If you would rather describe the content of each photo, the{" "}
           <Link href="/tools/ai-rename" className="text-ink hover:underline">AI Rename tool</Link> names files by what is in them.
         </p>
 
-        <h2 id="patterns" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="patterns" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Numbering, find-and-replace and case
         </h2>
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc"><strong className="text-gray-800">Sequential numbers:</strong> add a counter with padding, like 001, 002. Set the start number to continue an existing series.</li>
-          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc"><strong className="text-gray-800">Find and replace:</strong> swap a string across every filename, for example turning DSC into a project name, or removing a prefix.</li>
-          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc"><strong className="text-gray-800">Case:</strong> force lowercase (best for the web, where servers are case-sensitive) or tidy up mixed-case names.</li>
-          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc"><strong className="text-gray-800">Fixed text:</strong> a base name that says what the batch is, like product or vacation.</li>
+          <li className="text-sm text-grey ml-5 mb-1.5 list-disc"><strong className="text-ink">Sequential numbers:</strong> add a counter with padding, like 001, 002. Set the start number to continue an existing series.</li>
+          <li className="text-sm text-grey ml-5 mb-1.5 list-disc"><strong className="text-ink">Find and replace:</strong> swap a string across every filename, for example turning DSC into a project name, or removing a prefix.</li>
+          <li className="text-sm text-grey ml-5 mb-1.5 list-disc"><strong className="text-ink">Case:</strong> force lowercase (best for the web, where servers are case-sensitive) or tidy up mixed-case names.</li>
+          <li className="text-sm text-grey ml-5 mb-1.5 list-disc"><strong className="text-ink">Fixed text:</strong> a base name that says what the batch is, like product or vacation.</li>
         </ul>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The power comes from combining them: fixed text, then date, then number, gives you a name that is descriptive, chronological, and collision-proof in one pass.
         </p>
 
-        <h2 id="windows" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="windows" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Method 2: Windows (Explorer and PowerRename)
         </h2>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
-          For the simplest case, open File Explorer, select all the files, press <code className="text-xs px-1.5 py-0.5 bg-gray-100 rounded text-gray-800">F2</code>, type a base name and press Enter. Windows turns them into name (1).jpg, name (2).jpg and so on. It is fast but offers no padding, no date, and no find-and-replace.
+        <p className="text-sm text-grey leading-relaxed mb-3">
+          For the simplest case, open File Explorer, select all the files, press <code className="text-xs px-1.5 py-0.5 bg-paper rounded text-ink">F2</code>, type a base name and press Enter. Windows turns them into name (1).jpg, name (2).jpg and so on. It is fast but offers no padding, no date, and no find-and-replace.
         </p>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
-          For anything more, install <a href="https://learn.microsoft.com/windows/powertoys/" target="_blank" rel="noopener noreferrer" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">Microsoft PowerToys</a> and use PowerRename. Right-click your files, choose PowerRename, and you get search-and-replace with regular expressions, a live preview, and numbering. It still cannot rename by EXIF date, but it covers most text-based renaming.
+        <p className="text-sm text-grey leading-relaxed mb-3">
+          For anything more, install <a href="https://learn.microsoft.com/windows/powertoys/" target="_blank" rel="noopener noreferrer" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">Microsoft PowerToys</a> and use PowerRename. Right-click your files, choose PowerRename, and you get search-and-replace with regular expressions, a live preview, and numbering. It still cannot rename by EXIF date, but it covers most text-based renaming.
         </p>
 
-        <h2 id="mac" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="mac" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Method 3: Mac (Finder rename)
         </h2>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
-          macOS has a genuinely good built-in batch renamer. Select the files in Finder, right-click, and choose <strong className="text-gray-800">Rename</strong>. The panel offers three modes: <strong className="text-gray-800">Replace Text</strong> (swap a string), <strong className="text-gray-800">Add Text</strong> (prefix or suffix), and <strong className="text-gray-800">Format</strong> (a base name plus an index or counter). It handles numbering and find-and-replace well. Its one gap is the same as Windows: it cannot read the EXIF capture date, so for date-based photo naming use the browser tool.
+        <p className="text-sm text-grey leading-relaxed mb-3">
+          macOS has a genuinely good built-in batch renamer. Select the files in Finder, right-click, and choose <strong className="text-ink">Rename</strong>. The panel offers three modes: <strong className="text-ink">Replace Text</strong> (swap a string), <strong className="text-ink">Add Text</strong> (prefix or suffix), and <strong className="text-ink">Format</strong> (a base name plus an index or counter). It handles numbering and find-and-replace well. Its one gap is the same as Windows: it cannot read the EXIF capture date, so for date-based photo naming use the browser tool.
         </p>
 
-        <h2 id="scenarios" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="scenarios" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Real scenarios: weddings, events, SEO
         </h2>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
-          <strong className="text-gray-800">Wedding or event photographer:</strong> rename the whole shoot to clientname-date-001 so the gallery is sorted, branded, and easy to deliver. Pair it with the{" "}
+        <p className="text-sm text-grey leading-relaxed mb-3">
+          <strong className="text-ink">Wedding or event photographer:</strong> rename the whole shoot to clientname-date-001 so the gallery is sorted, branded, and easy to deliver. Pair it with the{" "}
           <Link href="/tools/cull" className="text-ink hover:underline">culling tool</Link> to drop the rejects first.
         </p>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
-          <strong className="text-gray-800">Travel library:</strong> rename by EXIF date so years of photos from different cameras and phones merge into one clean timeline.
+        <p className="text-sm text-grey leading-relaxed mb-3">
+          <strong className="text-ink">Travel library:</strong> rename by EXIF date so years of photos from different cameras and phones merge into one clean timeline.
         </p>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
-          <strong className="text-gray-800">Publishing online:</strong> descriptive, lowercase, hyphenated filenames help image SEO. blue-summer-dress.jpg tells Google more than IMG_4821.jpg. Rename before you upload, then{" "}
+        <p className="text-sm text-grey leading-relaxed mb-3">
+          <strong className="text-ink">Publishing online:</strong> descriptive, lowercase, hyphenated filenames help image SEO. blue-summer-dress.jpg tells Google more than IMG_4821.jpg. Rename before you upload, then{" "}
           <Link href="/tools/compress" className="text-ink hover:underline">compress</Link> the images so the page loads fast.
         </p>
 
         <section id="faq">
-          <h2 className="font-display text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">FAQ</h2>
+          <h2 className="font-display text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">FAQ</h2>
           {faqSchema.mainEntity.map((item, i) => (
             <div key={i} className="mb-6">
-              <h3 className="font-display text-base font-medium text-gray-900 mb-2">{item.name}</h3>
-              <p className="text-sm text-gray-600 leading-relaxed">{item.acceptedAnswer.text}</p>
+              <h3 className="font-display text-base font-medium text-ink mb-2">{item.name}</h3>
+              <p className="text-sm text-grey leading-relaxed">{item.acceptedAnswer.text}</p>
             </div>
           ))}
         </section>

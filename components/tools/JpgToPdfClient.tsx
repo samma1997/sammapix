@@ -14,13 +14,14 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { useSession } from "next-auth/react";
+import { resolveFileLimit } from "@/lib/constants";
 import ProUpsellModal from "@/components/ui/ProUpsellModal";
 import { incrementDownloadCount, shouldShowSuccessUpsell, markSuccessUpsellShown } from "@/lib/success-upsell";
 
 // ── Constants ─────────────────────────────────────────────────────────────────
 
 const MAX_IMAGES_FREE = 20;
-const MAX_IMAGES_PRO = 200;
+const MAX_IMAGES_PRO = 500;
 
 type PageSize = "a4" | "letter" | "fit";
 type PageOrientation = "portrait" | "landscape" | "auto";
@@ -66,7 +67,7 @@ const ACCEPTED_TYPES = new Set([
 export default function JpgToPdfClient() {
   const { data: session } = useSession();
   const isPro = (session?.user as { plan?: string })?.plan === "pro";
-  const imageLimit = isPro ? MAX_IMAGES_PRO : MAX_IMAGES_FREE;
+  const imageLimit = resolveFileLimit({ isPro, isAuthenticated: !!session, freeCap: MAX_IMAGES_FREE, proCap: MAX_IMAGES_PRO });
 
   const [images, setImages] = useState<ImageItem[]>([]);
   const [isDragOver, setIsDragOver] = useState(false);
@@ -404,7 +405,7 @@ export default function JpgToPdfClient() {
               </p>
               {!isPro && (
                 <p className="text-[11px] text-grey">
-                  Free: up to {MAX_IMAGES_FREE} images &middot;{" "}
+                  Free: up to {imageLimit} images &middot;{" "}
                   <Link href="/dashboard/upgrade" className="underline hover:text-grey">
                     Pro: {MAX_IMAGES_PRO} images
                   </Link>
@@ -420,7 +421,7 @@ export default function JpgToPdfClient() {
                 <AlertCircle className="h-4 w-4 text-ink shrink-0 mt-0.5" strokeWidth={1.5} />
                 <div>
                   <p className="text-xs font-medium text-ink mb-0.5">
-                    Free plan limit reached &mdash; {MAX_IMAGES_FREE} images max
+                    Free plan limit reached &mdash; {imageLimit} images max
                   </p>
                   <p className="text-xs text-ink">
                     Upgrade to Pro for up to {MAX_IMAGES_PRO} images per PDF.{" "}

@@ -284,17 +284,17 @@ export default function AddBorderToImageOnlinePage() {
         }
         ctaBlock={
           <div className="bg-paper border border-hair rounded-md p-6">
-            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
+            <h3 className="font-display text-base font-semibold text-ink mb-2">
               Add a border to your images right now, no upload needed
             </h3>
-            <p className="text-sm text-gray-600 mb-4">
+            <p className="text-sm text-grey mb-4">
               SammaPix Add Border runs entirely in your browser via the Canvas API. Choose any color and thickness.
               Expand or inset mode. Batch 20 images at once. Download individually or as ZIP. Free, no signup.
             </p>
             <div className="flex flex-wrap gap-3 items-center">
               <Link
                 href="/tools/add-border"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
               >
                 Open Add Border, Free
                 <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -318,124 +318,124 @@ export default function AddBorderToImageOnlinePage() {
 
         {/* ── Section 1: The upload problem ──────────────────────────────── */}
 
-        <h2 id="the-upload-problem" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="the-upload-problem" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           The problem: most image border tools upload your photo
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           You want to add a white border to a landscape photo for your Instagram grid. Or add a thin black frame to a product shot. Or apply a consistent 30px border to a batch of 15 event photos before printing. You search for &ldquo;add border to image online&rdquo; and you land on one of the popular tools.
         </p>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           You drag the image in. A progress bar fills. The file uploads to their server, gets processed remotely, and you get the bordered version back. Drawing a solid-color rectangle around an image is one of the simplest Canvas operations that exist. There is no reason it needs a server.
         </p>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           For a photo of a product this is a minor inconvenience. But what if the image is a scanned document with sensitive content, a family photo you would rather not share with an ad-funded service, or a private image intended for a specific recipient? Every upload to an unknown service is a risk you are accepting unnecessarily.
         </p>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           I built{" "}
           <Link href="/tools/add-border" className="text-ink hover:underline">SammaPix Add Border</Link>{" "}
           to add borders to images entirely inside your browser. No server is involved at any point. The tool uses the HTML Canvas API — a built-in browser technology that has been available in every modern browser for over a decade. Drawing a border is a drawing operation, and modern browsers handle drawing operations locally and instantly.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           What &ldquo;no upload&rdquo; actually means
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           When you drop an image into SammaPix Add Border, your browser reads the file using the{" "}
-          <a href="https://developer.mozilla.org/en-US/docs/Web/API/FileReader" target="_blank" rel="noopener noreferrer" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">FileReader API</a>{" "}
+          <a href="https://developer.mozilla.org/en-US/docs/Web/API/FileReader" target="_blank" rel="noopener noreferrer" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">FileReader API</a>{" "}
           — a standard browser API for reading local files without network access. The image is decoded into pixel data, passed to an{" "}
-          <a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement" target="_blank" rel="noopener noreferrer" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">HTML Canvas element</a>,{" "}
+          <a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement" target="_blank" rel="noopener noreferrer" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">HTML Canvas element</a>,{" "}
           composited with the border, and exported as a{" "}
-          <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">blob:</code>{" "}
+          <code className="text-xs bg-paper px-1 py-0.5 rounded font-mono">blob:</code>{" "}
           URL downloaded directly from browser memory. Zero network requests carry your image to any remote server.
         </p>
 
         {/* ── Section 2: How browser border works ──────────────────────────── */}
 
-        <h2 id="how-browser-border-works" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="how-browser-border-works" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           How browser-based border addition actually works
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Understanding the mechanism helps you trust the result and know exactly what the output will look like. Here is what happens under the hood when you click Add Border:
         </p>
 
         <ol className="mb-4 space-y-3">
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">FileReader reads the image from your device.</strong> The file is loaded into browser memory as an ArrayBuffer. No network request is made. The read is entirely local — the same mechanism your device&apos;s photo app uses to open an image file.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">FileReader reads the image from your device.</strong> The file is loaded into browser memory as an ArrayBuffer. No network request is made. The read is entirely local — the same mechanism your device&apos;s photo app uses to open an image file.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">The browser decodes the image into a bitmap.</strong> The compressed image file (JPEG, PNG, WebP, etc.) is decoded into a raw pixel array — an ImageBitmap object in browser memory.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">The browser decodes the image into a bitmap.</strong> The compressed image file (JPEG, PNG, WebP, etc.) is decoded into a raw pixel array — an ImageBitmap object in browser memory.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">A Canvas element is created with the correct output dimensions.</strong> In expand mode, the canvas is wider and taller than the source image by twice the border thickness (once for each side). In inset mode, the canvas matches the original dimensions exactly.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">A Canvas element is created with the correct output dimensions.</strong> In expand mode, the canvas is wider and taller than the source image by twice the border thickness (once for each side). In inset mode, the canvas matches the original dimensions exactly.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">The border is filled first.</strong> The canvas 2D context fills the entire canvas with the chosen border color using{" "}
-            <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">fillRect</code>.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">The border is filled first.</strong> The canvas 2D context fills the entire canvas with the chosen border color using{" "}
+            <code className="text-xs bg-paper px-1 py-0.5 rounded font-mono">fillRect</code>.
             This sets the background color for every pixel, including the border region.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">The original image is drawn on top at the correct offset.</strong> In expand mode, the image is drawn at position (borderThickness, borderThickness) — offset by the border width from each edge. In inset mode, the image is drawn at (0, 0) and the border is drawn over the edges using four filled rectangles.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">The original image is drawn on top at the correct offset.</strong> In expand mode, the image is drawn at position (borderThickness, borderThickness) — offset by the border width from each edge. In inset mode, the image is drawn at (0, 0) and the border is drawn over the edges using four filled rectangles.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">The result is exported and offered for download.</strong> The canvas is converted to a Blob using the same format as the input where possible. The Blob is served via a temporary{" "}
-            <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">blob:</code> URL and downloaded directly. Nothing leaves your device.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">The result is exported and offered for download.</strong> The canvas is converted to a Blob using the same format as the input where possible. The Blob is served via a temporary{" "}
+            <code className="text-xs bg-paper px-1 py-0.5 rounded font-mono">blob:</code> URL and downloaded directly. Nothing leaves your device.
           </li>
         </ol>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The Canvas API has been a browser standard since HTML5 (2014) and is available in every modern browser including Chrome, Safari, Firefox, and Edge. It is the same technology used by browser-based image editors, games, and data visualizations. Drawing and compositing images is one of its core design purposes — no server needed.
         </p>
 
         {/* ── Section 3: Expand vs inset ────────────────────────────────────── */}
 
-        <h2 id="expand-vs-inset" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="expand-vs-inset" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Expand mode vs inset mode: which one do you need?
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The most important decision when adding a border is whether you want the canvas to grow (expand) or the border to be drawn inside the existing space (inset). Each has a clear use case, and choosing the wrong one produces an unexpected result.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Expand mode: the canvas grows, your image is untouched
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           In expand mode, the output dimensions are larger than the input. A 1200x900 image with a 30px border in expand mode produces a 1260x960 image. Your original image content is 100% preserved — not one pixel is cropped or overwritten. The border appears as solid-color padding around the full image.
         </p>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
-            <strong className="text-gray-800">Best for print and framing.</strong> When you need a passepartout effect or a frame border around a photo intended for printing, expand mode preserves every detail of the original shot while adding the white or colored frame.
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
+            <strong className="text-ink">Best for print and framing.</strong> When you need a passepartout effect or a frame border around a photo intended for printing, expand mode preserves every detail of the original shot while adding the white or colored frame.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
-            <strong className="text-gray-800">Best for Instagram white borders.</strong> When you want to show a landscape photo in its full aspect ratio on Instagram without cropping, adding a white border using expand mode lets the full image be visible. Instagram will still crop the display to square or 4:5, but the white padding fills the difference so no content is lost.
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
+            <strong className="text-ink">Best for Instagram white borders.</strong> When you want to show a landscape photo in its full aspect ratio on Instagram without cropping, adding a white border using expand mode lets the full image be visible. Instagram will still crop the display to square or 4:5, but the white padding fills the difference so no content is lost.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
-            <strong className="text-gray-800">Best for batch uniformity.</strong> If you have a mixed set of landscape and portrait photos and want them all to have the same white border thickness around each shot, expand mode ensures the original composition of each is preserved.
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
+            <strong className="text-ink">Best for batch uniformity.</strong> If you have a mixed set of landscape and portrait photos and want them all to have the same white border thickness around each shot, expand mode ensures the original composition of each is preserved.
           </li>
         </ul>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Inset mode: the border fits inside, dimensions stay fixed
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           In inset mode, the output has exactly the same dimensions as the input. The border is drawn over the outermost pixels of the image. A 1200x900 image with a 30px inset border stays at 1200x900, but the outermost 30px strip on each edge is replaced by the border color.
         </p>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
-            <strong className="text-gray-800">Best when output dimensions must stay fixed.</strong> If you are preparing images for a platform that requires an exact pixel size and you cannot change those dimensions, inset mode keeps your file at the required size.
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
+            <strong className="text-ink">Best when output dimensions must stay fixed.</strong> If you are preparing images for a platform that requires an exact pixel size and you cannot change those dimensions, inset mode keeps your file at the required size.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
-            <strong className="text-gray-800">Best for thin decorative borders.</strong> A 2 to 5px thin border drawn as inset is often imperceptible in terms of content loss but adds a clean visual boundary, especially useful for web product images.
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
+            <strong className="text-ink">Best for thin decorative borders.</strong> A 2 to 5px thin border drawn as inset is often imperceptible in terms of content loss but adds a clean visual boundary, especially useful for web product images.
           </li>
         </ul>
 
@@ -443,24 +443,24 @@ export default function AddBorderToImageOnlinePage() {
           <table className="w-full text-sm border-collapse">
             <thead>
               <tr>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Mode</th>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Output dimensions</th>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Image content</th>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Best for</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Mode</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Output dimensions</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Image content</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Best for</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Expand</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Larger than input (width + 2x border, height + 2x border)</td>
-                <td className="p-3 border border-gray-200 text-gray-600">100% preserved, not cropped</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Print, framing, Instagram white borders, batch uniformity</td>
+                <td className="p-3 border border-hair text-grey font-medium">Expand</td>
+                <td className="p-3 border border-hair text-grey">Larger than input (width + 2x border, height + 2x border)</td>
+                <td className="p-3 border border-hair text-grey">100% preserved, not cropped</td>
+                <td className="p-3 border border-hair text-grey">Print, framing, Instagram white borders, batch uniformity</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Inset</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Same as input (unchanged)</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Outermost edge covered by border color</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Fixed-size output requirements, thin decorative borders</td>
+                <td className="p-3 border border-hair text-grey font-medium">Inset</td>
+                <td className="p-3 border border-hair text-grey">Same as input (unchanged)</td>
+                <td className="p-3 border border-hair text-grey">Outermost edge covered by border color</td>
+                <td className="p-3 border border-hair text-grey">Fixed-size output requirements, thin decorative borders</td>
               </tr>
             </tbody>
           </table>
@@ -468,42 +468,42 @@ export default function AddBorderToImageOnlinePage() {
 
         {/* ── Section 4: Color and thickness ────────────────────────────────── */}
 
-        <h2 id="color-and-thickness" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="color-and-thickness" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Choosing border color and thickness
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The two parameters that define the look of a border are color and thickness. Here is how to choose them for common use cases:
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Border color
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The color picker accepts any color the browser can render. Common choices and their use cases:
         </p>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
-            <strong className="text-gray-800">White (#FFFFFF).</strong> The most popular choice for Instagram grids, Pinterest boards, and Polaroid-style photo presentations. White borders make any subject pop and give photos a clean editorial look.
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
+            <strong className="text-ink">White (#FFFFFF).</strong> The most popular choice for Instagram grids, Pinterest boards, and Polaroid-style photo presentations. White borders make any subject pop and give photos a clean editorial look.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
-            <strong className="text-gray-800">Black (#000000).</strong> Classic for dramatic framing. Black borders work especially well for high-contrast photography, film-emulation edits, and prints intended to be displayed against light walls without a physical frame.
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
+            <strong className="text-ink">Black (#000000).</strong> Classic for dramatic framing. Black borders work especially well for high-contrast photography, film-emulation edits, and prints intended to be displayed against light walls without a physical frame.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
-            <strong className="text-gray-800">Off-white or cream.</strong> For a warmer, more organic look — common in fine art print presentation. Try #FAF7F2 or #F5F0E8 for a soft cream passepartout.
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
+            <strong className="text-ink">Off-white or cream.</strong> For a warmer, more organic look — common in fine art print presentation. Try #FAF7F2 or #F5F0E8 for a soft cream passepartout.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
-            <strong className="text-gray-800">Brand color.</strong> If you are watermarking a product catalog or creating consistent social assets, use your brand&apos;s HEX color as the border. This creates a cohesive look across all images without any additional design work.
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
+            <strong className="text-ink">Brand color.</strong> If you are watermarking a product catalog or creating consistent social assets, use your brand&apos;s HEX color as the border. This creates a cohesive look across all images without any additional design work.
           </li>
         </ul>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Border thickness
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Thickness is specified in pixels. Here are reference values for common use cases:
         </p>
 
@@ -511,82 +511,82 @@ export default function AddBorderToImageOnlinePage() {
           <table className="w-full text-sm border-collapse">
             <thead>
               <tr>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Thickness</th>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Visual result</th>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Recommended for</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Thickness</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Visual result</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Recommended for</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">1 to 3px</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Very thin line. Barely visible at small sizes, more apparent at full resolution.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Web product images, subtle separators in gallery layouts.</td>
+                <td className="p-3 border border-hair text-grey font-medium">1 to 3px</td>
+                <td className="p-3 border border-hair text-grey">Very thin line. Barely visible at small sizes, more apparent at full resolution.</td>
+                <td className="p-3 border border-hair text-grey">Web product images, subtle separators in gallery layouts.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">10 to 20px</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Visible thin border. Clean and modern look on social posts.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Instagram grid white border, Pinterest images, consistent social media sets.</td>
+                <td className="p-3 border border-hair text-grey font-medium">10 to 20px</td>
+                <td className="p-3 border border-hair text-grey">Visible thin border. Clean and modern look on social posts.</td>
+                <td className="p-3 border border-hair text-grey">Instagram grid white border, Pinterest images, consistent social media sets.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">30 to 60px</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Substantial border. Resembles a classic photo print white border or Polaroid-style frame.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Polaroid effects, printed photo albums, presentation prints.</td>
+                <td className="p-3 border border-hair text-grey font-medium">30 to 60px</td>
+                <td className="p-3 border border-hair text-grey">Substantial border. Resembles a classic photo print white border or Polaroid-style frame.</td>
+                <td className="p-3 border border-hair text-grey">Polaroid effects, printed photo albums, presentation prints.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">80 to 150px</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Wide passepartout. Museum-style matting effect for fine art print presentation.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Fine art prints, gallery-wall compositions, framed prints for interior design.</td>
+                <td className="p-3 border border-hair text-grey font-medium">80 to 150px</td>
+                <td className="p-3 border border-hair text-grey">Wide passepartout. Museum-style matting effect for fine art print presentation.</td>
+                <td className="p-3 border border-hair text-grey">Fine art prints, gallery-wall compositions, framed prints for interior design.</td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           For reference: an A4 print at 300 DPI is 2480x3508 pixels. A 100px white border at that resolution represents approximately 8.5mm — a standard passepartout width for small-format fine art prints. At screen resolution (72 DPI), the same 100px represents about 35mm, which is much wider visually.
         </p>
 
         {/* ── Section 5: Batch processing ───────────────────────────────────── */}
 
-        <h2 id="batch-processing" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="batch-processing" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           How to add a border to multiple images at once
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Adding a border to one image is straightforward on any tool. The time savings become significant when you have 10, 15, or 20 images that all need the same treatment — a consistent white border on every photo in a product catalog, the same black frame on every image in an event gallery, or matching 40px cream borders on a batch of prints.
         </p>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           SammaPix Add Border supports batch processing natively. Drop up to 20 images at once onto the dropzone. All files are loaded into browser memory simultaneously. You choose your border settings — color, thickness, expand or inset — once, and those settings are applied identically to every image in the batch. The Canvas pipeline processes each file sequentially in milliseconds.
         </p>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           When all borders are applied, you can:
         </p>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
-            <strong className="text-gray-800">Download each file individually.</strong> Click the download button next to any image to save it on its own.
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
+            <strong className="text-ink">Download each file individually.</strong> Click the download button next to any image to save it on its own.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
-            <strong className="text-gray-800">Download all as a ZIP.</strong> Click Download All as ZIP to get every bordered image packaged into a single archive, ready to upload to your platform, send to a print lab, or deliver to a client. The ZIP is assembled in-browser using the JSZip library — no server involved.
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
+            <strong className="text-ink">Download all as a ZIP.</strong> Click Download All as ZIP to get every bordered image packaged into a single archive, ready to upload to your platform, send to a print lab, or deliver to a client. The ZIP is assembled in-browser using the JSZip library — no server involved.
           </li>
         </ul>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           For photographers who need to deliver a full product catalog with consistent white borders, or for event photographers providing a gallery with uniform black frames, this saves the kind of repetitive manual work that otherwise requires opening each image in a desktop editor and applying the same operation twenty times.
         </p>
 
         {/* ── Tool CTA #1 ────────────────────────────────────────────────── */}
 
         <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
-          <p className="text-sm font-medium text-gray-900 mb-2">Add borders to your images in your browser now</p>
-          <p className="text-sm text-gray-600 mb-3">
+          <p className="text-sm font-medium text-ink mb-2">Add borders to your images in your browser now</p>
+          <p className="text-sm text-grey mb-3">
             Batch-process up to 20 images. Any color, any thickness, expand or inset mode. Download all as ZIP.
             No upload. No signup. Free.
           </p>
           <Link
             href="/tools/add-border"
-            className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
           >
             Open Add Border, Free <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
           </Link>
@@ -594,95 +594,95 @@ export default function AddBorderToImageOnlinePage() {
 
         {/* ── Section 6: Step by step ───────────────────────────────────── */}
 
-        <h2 id="step-by-step" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="step-by-step" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           How to add a border to an image online, step by step
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The full process takes under a minute for a batch of 20 images:
         </p>
 
         <ol className="mb-4 space-y-3">
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Go to sammapix.com/tools/add-border</strong> in Chrome, Safari, Firefox, or Edge. No account required.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Go to sammapix.com/tools/add-border</strong> in Chrome, Safari, Firefox, or Edge. No account required.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Drop your images onto the dropzone</strong> or click to browse. You can select multiple files at once. Accepted formats include JPEG, PNG, WebP, GIF, and AVIF. Files are loaded into browser memory immediately.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Drop your images onto the dropzone</strong> or click to browse. You can select multiple files at once. Accepted formats include JPEG, PNG, WebP, GIF, and AVIF. Files are loaded into browser memory immediately.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Choose your border color.</strong> Click the color picker to select white, black, or any custom color. You can type a HEX code directly (for example, #F5F0E8 for cream).
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Choose your border color.</strong> Click the color picker to select white, black, or any custom color. You can type a HEX code directly (for example, #F5F0E8 for cream).
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Set the border thickness in pixels.</strong> Type a value or use the slider. For Instagram white borders, 20px is a good starting point. For print passepartout, try 80 to 120px.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Set the border thickness in pixels.</strong> Type a value or use the slider. For Instagram white borders, 20px is a good starting point. For print passepartout, try 80 to 120px.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Select expand or inset mode.</strong> Expand to keep the full image and grow the canvas. Inset to keep output dimensions fixed and draw the border over the edges.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Select expand or inset mode.</strong> Expand to keep the full image and grow the canvas. Inset to keep output dimensions fixed and draw the border over the edges.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Click Add Border.</strong> Each image is processed through the Canvas pipeline in sequence. A preview of each bordered image appears below. Processing is nearly instant on modern hardware.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Click Add Border.</strong> Each image is processed through the Canvas pipeline in sequence. A preview of each bordered image appears below. Processing is nearly instant on modern hardware.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Download individually or as ZIP.</strong> Click the download icon next to any image, or click Download All as ZIP to get everything in one archive. No network request occurs. Files are served from browser memory.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Download individually or as ZIP.</strong> Click the download icon next to any image, or click Download All as ZIP to get everything in one archive. No network request occurs. Files are served from browser memory.
           </li>
         </ol>
 
         {/* ── Section 7: White border Instagram ────────────────────────────── */}
 
-        <h2 id="white-border-instagram" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="white-border-instagram" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Adding a white border for Instagram: show the full photo without cropping
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           One of the most practical uses for this tool is adding a white border to photos before posting to Instagram. Here is the problem it solves and the most effective way to use it.
         </p>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Instagram displays feed posts in a square grid when viewing a profile. When you share a landscape photo (say, 16:9 from a camera), Instagram crops the preview to a square, cutting off the sides. When you share a portrait photo (9:16 from a phone vertical video), it crops the top and bottom. You lose significant parts of the composition you spent time getting right.
         </p>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The white border technique is widely used by photography accounts to solve this. By adding a white border using expand mode, you turn your landscape or portrait image into a square (or near-square) composition where the full original photo is visible. The white padding fills the difference. When Instagram displays the grid, the entire photo is visible without cropping.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           How much white border to add for Instagram
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The approach depends on your photo&apos;s aspect ratio and the target feed format:
         </p>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
-            <strong className="text-gray-800">Landscape to square (1:1):</strong> If your photo is 1200x900 (4:3), add 150px top and bottom in expand mode to get 1200x1200. The tool handles this naturally — set thickness to 150px and the canvas grows by 150px on each side. For a 1200x675 (16:9) photo, you need 262px top/bottom to reach 1200x1200.
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
+            <strong className="text-ink">Landscape to square (1:1):</strong> If your photo is 1200x900 (4:3), add 150px top and bottom in expand mode to get 1200x1200. The tool handles this naturally — set thickness to 150px and the canvas grows by 150px on each side. For a 1200x675 (16:9) photo, you need 262px top/bottom to reach 1200x1200.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
-            <strong className="text-gray-800">Portrait to 4:5 (Instagram standard):</strong> Instagram&apos;s native feed format is 4:5 (1080x1350). If you have a landscape photo, adding white borders to make it 4:5 maximizes your visible area in the feed. This requires more precise calculation, which you can do after adding a uniform border and then using{" "}
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
+            <strong className="text-ink">Portrait to 4:5 (Instagram standard):</strong> Instagram&apos;s native feed format is 4:5 (1080x1350). If you have a landscape photo, adding white borders to make it 4:5 maximizes your visible area in the feed. This requires more precise calculation, which you can do after adding a uniform border and then using{" "}
             <Link href="/tools/croproatio" className="text-ink hover:underline">SammaPix Crop to Ratio</Link>{" "}
             to finalize the 4:5 frame.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
-            <strong className="text-gray-800">Uniform thin border for aesthetics:</strong> Many photography accounts simply add a consistent 20px white border to every post — regardless of aspect ratio — for a clean, editorial grid look. The border creates a visual pause between photos in the grid, which many audiences find more pleasing than edge-to-edge images.
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
+            <strong className="text-ink">Uniform thin border for aesthetics:</strong> Many photography accounts simply add a consistent 20px white border to every post — regardless of aspect ratio — for a clean, editorial grid look. The border creates a visual pause between photos in the grid, which many audiences find more pleasing than edge-to-edge images.
           </li>
         </ul>
 
         {/* ── Section 8: Quality impact ──────────────────────────────────── */}
 
-        <h2 id="quality-impact" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="quality-impact" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Does adding a border affect image quality?
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Adding a border through the Canvas API introduces only one quality consideration: the JPEG re-encoding step at export. The border itself is perfect — it is new solid-color pixels drawn by the browser. The original image is composited onto the canvas using the browser&apos;s built-in image decoder, which preserves source pixel values faithfully.
         </p>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           For JPEG inputs, the output JPEG is re-encoded at approximately 92 percent quality (the browser default for{" "}
-          <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">canvas.toBlob(&apos;image/jpeg&apos;)</code>).
+          <code className="text-xs bg-paper px-1 py-0.5 rounded font-mono">canvas.toBlob(&apos;image/jpeg&apos;)</code>).
           This is one generation of re-compression. At 92 percent quality, JPEG artefacts are essentially invisible for typical photography at normal viewing sizes. You would need to zoom in to 200 to 300 percent and specifically look for compression blocks to notice any difference from the original.
         </p>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           For PNG inputs, there is zero quality loss. PNG is a lossless format, and the canvas exports PNG losslessly. The original pixel values in the image area are reproduced exactly, and the border pixels are new solid-color values. The result is a mathematically faithful representation of the bordered image.
         </p>
 
@@ -690,26 +690,26 @@ export default function AddBorderToImageOnlinePage() {
           <table className="w-full text-sm border-collapse">
             <thead>
               <tr>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Input format</th>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Quality impact</th>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Notes</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Input format</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Quality impact</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Notes</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">JPEG</td>
-                <td className="p-3 border border-gray-200 text-gray-600">One re-compression cycle at ~92% quality. Visually negligible.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Sufficient for web, social media, and standard print. Imperceptible at normal viewing sizes.</td>
+                <td className="p-3 border border-hair text-grey font-medium">JPEG</td>
+                <td className="p-3 border border-hair text-grey">One re-compression cycle at ~92% quality. Visually negligible.</td>
+                <td className="p-3 border border-hair text-grey">Sufficient for web, social media, and standard print. Imperceptible at normal viewing sizes.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">PNG</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Zero pixel-level quality loss. PNG is lossless.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Ideal for design assets, screenshots, graphics with text or transparency.</td>
+                <td className="p-3 border border-hair text-grey font-medium">PNG</td>
+                <td className="p-3 border border-hair text-grey">Zero pixel-level quality loss. PNG is lossless.</td>
+                <td className="p-3 border border-hair text-grey">Ideal for design assets, screenshots, graphics with text or transparency.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">WebP</td>
-                <td className="p-3 border border-gray-200 text-gray-600">One re-encoding cycle at high quality. Well supported in Chrome, Edge, Safari 14+.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Good for web-optimized bordered images that need small file size.</td>
+                <td className="p-3 border border-hair text-grey font-medium">WebP</td>
+                <td className="p-3 border border-hair text-grey">One re-encoding cycle at high quality. Well supported in Chrome, Edge, Safari 14+.</td>
+                <td className="p-3 border border-hair text-grey">Good for web-optimized bordered images that need small file size.</td>
               </tr>
             </tbody>
           </table>
@@ -718,15 +718,15 @@ export default function AddBorderToImageOnlinePage() {
         {/* ── Tool CTA #2 ────────────────────────────────────────────────── */}
 
         <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
-          <p className="text-sm font-medium text-gray-900 mb-2">Your images stay on your device</p>
-          <p className="text-sm text-gray-600 mb-3">
+          <p className="text-sm font-medium text-ink mb-2">Your images stay on your device</p>
+          <p className="text-sm text-grey mb-3">
             No upload, no account, no server. Supports JPEG, PNG, WebP, GIF, AVIF. Batch 20 files.
             Any color, expand or inset mode. ZIP download. Free.
           </p>
           <div className="flex flex-wrap gap-3">
             <Link
               href="/tools/add-border"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
             >
               Open Add Border, Free <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
@@ -741,11 +741,11 @@ export default function AddBorderToImageOnlinePage() {
 
         {/* ── Section 9: Comparison table ───────────────────────────────── */}
 
-        <h2 id="comparison-table" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="comparison-table" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Browser-based vs upload-based image border tools: honest comparison
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Here is an objective comparison across the dimensions that matter when choosing a tool for adding borders to images online:
         </p>
 
@@ -753,46 +753,46 @@ export default function AddBorderToImageOnlinePage() {
           <table className="w-full text-sm border-collapse">
             <thead>
               <tr>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Dimension</th>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Upload-based (Canva, Adobe Express, FotoJet)</th>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Browser-based (SammaPix)</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Dimension</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Upload-based (Canva, Adobe Express, FotoJet)</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Browser-based (SammaPix)</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Privacy</td>
-                <td className="p-3 border border-gray-200 text-gray-600">File uploaded to a remote server. You trust their security and deletion policies.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">File never leaves your device. Verifiable via browser Network inspector.</td>
+                <td className="p-3 border border-hair text-grey font-medium">Privacy</td>
+                <td className="p-3 border border-hair text-grey">File uploaded to a remote server. You trust their security and deletion policies.</td>
+                <td className="p-3 border border-hair text-grey">File never leaves your device. Verifiable via browser Network inspector.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Expand vs inset control</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Varies — many tools only offer one mode, often inset or a fixed canvas with cropping.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Both expand and inset modes available. Your choice, per batch.</td>
+                <td className="p-3 border border-hair text-grey font-medium">Expand vs inset control</td>
+                <td className="p-3 border border-hair text-grey">Varies — many tools only offer one mode, often inset or a fixed canvas with cropping.</td>
+                <td className="p-3 border border-hair text-grey">Both expand and inset modes available. Your choice, per batch.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Color flexibility</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Some tools limit presets (white, black, a few colors). Custom HEX often requires a paid plan.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Any CSS color — full 16 million color spectrum. White, black, or any custom HEX. Free.</td>
+                <td className="p-3 border border-hair text-grey font-medium">Color flexibility</td>
+                <td className="p-3 border border-hair text-grey">Some tools limit presets (white, black, a few colors). Custom HEX often requires a paid plan.</td>
+                <td className="p-3 border border-hair text-grey">Any CSS color — full 16 million color spectrum. White, black, or any custom HEX. Free.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Batch processing</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Most free plans process one image at a time. Batch requires a paid subscription.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Up to 20 images per session. Download all as ZIP. Free.</td>
+                <td className="p-3 border border-hair text-grey font-medium">Batch processing</td>
+                <td className="p-3 border border-hair text-grey">Most free plans process one image at a time. Batch requires a paid subscription.</td>
+                <td className="p-3 border border-hair text-grey">Up to 20 images per session. Download all as ZIP. Free.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Speed</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Depends on upload speed and server load. Slow on large images or poor connections.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Instant on modern hardware. No network latency. Processing runs on your device CPU/GPU.</td>
+                <td className="p-3 border border-hair text-grey font-medium">Speed</td>
+                <td className="p-3 border border-hair text-grey">Depends on upload speed and server load. Slow on large images or poor connections.</td>
+                <td className="p-3 border border-hair text-grey">Instant on modern hardware. No network latency. Processing runs on your device CPU/GPU.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Signup required</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Often required beyond basic free use. ZIP downloads frequently gated behind accounts.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">No account required. No signup. No watermark on output.</td>
+                <td className="p-3 border border-hair text-grey font-medium">Signup required</td>
+                <td className="p-3 border border-hair text-grey">Often required beyond basic free use. ZIP downloads frequently gated behind accounts.</td>
+                <td className="p-3 border border-hair text-grey">No account required. No signup. No watermark on output.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Works offline</td>
-                <td className="p-3 border border-gray-200 text-gray-600">No — requires internet to upload and process.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">After the page loads, border addition works without an internet connection.</td>
+                <td className="p-3 border border-hair text-grey font-medium">Works offline</td>
+                <td className="p-3 border border-hair text-grey">No — requires internet to upload and process.</td>
+                <td className="p-3 border border-hair text-grey">After the page loads, border addition works without an internet connection.</td>
               </tr>
             </tbody>
           </table>
@@ -800,74 +800,74 @@ export default function AddBorderToImageOnlinePage() {
 
         {/* ── Section 10: Verify no upload ──────────────────────────────── */}
 
-        <h2 id="verify-no-upload" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="verify-no-upload" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           How to verify no upload happens
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           You do not need to take my word for it. Here is how to verify this yourself in under two minutes:
         </p>
 
         <ol className="mb-4 space-y-3">
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Open DevTools.</strong> Press F12 (Windows/Linux) or Command Option I (Mac) in your browser. On Safari you may need to enable the Develop menu first in Settings → Advanced.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Open DevTools.</strong> Press F12 (Windows/Linux) or Command Option I (Mac) in your browser. On Safari you may need to enable the Develop menu first in Settings → Advanced.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Go to the Network tab.</strong> Click the Network panel in DevTools. If you see existing requests, clear them.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Go to the Network tab.</strong> Click the Network panel in DevTools. If you see existing requests, clear them.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Drop your images and click Add Border.</strong> Watch the Network panel as the tool processes each file.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Drop your images and click Add Border.</strong> Watch the Network panel as the tool processes each file.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Observe: no outgoing requests.</strong> You will see no network activity during processing or download. The only requests that appear are the initial page load assets (JavaScript, CSS). Nothing carries your image to any server.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Observe: no outgoing requests.</strong> You will see no network activity during processing or download. The only requests that appear are the initial page load assets (JavaScript, CSS). Nothing carries your image to any server.
           </li>
         </ol>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           If you want to be extra thorough, enable the &ldquo;Preserve log&rdquo; option in the Network tab before starting. You will still see zero outgoing requests carrying your image bytes. The image is read by FileReader, composited in canvas memory, and the bordered result is served via a{" "}
-          <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">blob:</code>{" "}
+          <code className="text-xs bg-paper px-1 py-0.5 rounded font-mono">blob:</code>{" "}
           URL — entirely local.
         </p>
 
         {/* ── Section 11: Related tools ─────────────────────────────────── */}
 
-        <h2 id="related-image-tools" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="related-image-tools" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Other image tools that run in your browser
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           SammaPix offers a full suite of browser-based image tools, all with no upload and no server processing. Here is when to use each in combination with Add Border:
         </p>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800"><Link href="/tools/add-border" className="text-ink hover:underline">Add Border</Link></strong>: add a white, black, or custom-color border to any image. Expand or inset mode, batch up to 20 files, download as ZIP. This is the tool this article is about.
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink"><Link href="/tools/add-border" className="text-ink hover:underline">Add Border</Link></strong>: add a white, black, or custom-color border to any image. Expand or inset mode, batch up to 20 files, download as ZIP. This is the tool this article is about.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800"><Link href="/tools/croproatio" className="text-ink hover:underline">Crop to Ratio</Link></strong>: crop images to exact aspect ratios — 1:1, 4:5, 16:9. Use this before or after adding a border to hit your target platform dimensions. See{" "}
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink"><Link href="/tools/croproatio" className="text-ink hover:underline">Crop to Ratio</Link></strong>: crop images to exact aspect ratios — 1:1, 4:5, 16:9. Use this before or after adding a border to hit your target platform dimensions. See{" "}
             <Link href="/blog/crop-photos-perfect-ratios" className="text-ink hover:underline">How to crop photos to perfect ratios</Link>.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800"><Link href="/tools/resizepack" className="text-ink hover:underline">Resize Images</Link></strong>: resize bordered images to exact pixel dimensions. Use after adding a border when you need the output at a specific pixel width for a platform like Shopify or a print lab.
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink"><Link href="/tools/resizepack" className="text-ink hover:underline">Resize Images</Link></strong>: resize bordered images to exact pixel dimensions. Use after adding a border when you need the output at a specific pixel width for a platform like Shopify or a print lab.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800"><Link href="/tools/rotate-image" className="text-ink hover:underline">Rotate Image</Link></strong>: rotate images 90/180/270 degrees or any custom angle. If your photo is sideways before adding a border, rotate it first. See the guide{" "}
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink"><Link href="/tools/rotate-image" className="text-ink hover:underline">Rotate Image</Link></strong>: rotate images 90/180/270 degrees or any custom angle. If your photo is sideways before adding a border, rotate it first. See the guide{" "}
             <Link href="/blog/rotate-image-online-no-upload" className="text-ink hover:underline">Rotate an Image Online Without Uploading It</Link>.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800"><Link href="/tools/compress" className="text-ink hover:underline">Compress Images</Link></strong>: reduce the file size of bordered images before uploading to a platform. Useful after adding a border in expand mode, which increases file size. See{" "}
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink"><Link href="/tools/compress" className="text-ink hover:underline">Compress Images</Link></strong>: reduce the file size of bordered images before uploading to a platform. Useful after adding a border in expand mode, which increases file size. See{" "}
             <Link href="/blog/compress-images-without-losing-quality" className="text-ink hover:underline">Compress images without losing quality</Link>.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800"><Link href="/tools/flip-image" className="text-ink hover:underline">Flip Image</Link></strong>: mirror images horizontally or vertically. Apply before adding a border when the content needs to face the opposite direction.
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink"><Link href="/tools/flip-image" className="text-ink hover:underline">Flip Image</Link></strong>: mirror images horizontally or vertically. Apply before adding a border when the content needs to face the opposite direction.
           </li>
         </ul>
 
         {/* ── Tool CTA #3 ────────────────────────────────────────────────── */}
 
-        <div data-tts-skip className="bg-gray-50 border border-gray-200 rounded-md p-5 mb-8">
-          <p className="text-sm font-medium text-gray-900 mb-2">All your image editing needs, all in-browser</p>
-          <p className="text-sm text-gray-600 mb-3">
+        <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
+          <p className="text-sm font-medium text-ink mb-2">All your image editing needs, all in-browser</p>
+          <p className="text-sm text-grey mb-3">
             Add borders, crop, resize, rotate, compress, and flip without uploading your images anywhere.
             All tools run locally in your browser via Canvas API. No server. No signup. No watermark.
           </p>
@@ -902,13 +902,13 @@ export default function AddBorderToImageOnlinePage() {
         {/* ── FAQ ──────────────────────────────────────────────────────────── */}
 
         <section id="faq">
-          <h2 className="font-display text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+          <h2 className="font-display text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
             FAQ
           </h2>
           {faqSchema.mainEntity.map((item, i) => (
             <div key={i} className="mb-6">
-              <h3 className="font-display text-base font-medium text-gray-900 mb-2">{item.name}</h3>
-              <p className="text-sm text-gray-600 leading-relaxed">{item.acceptedAnswer.text}</p>
+              <h3 className="font-display text-base font-medium text-ink mb-2">{item.name}</h3>
+              <p className="text-sm text-grey leading-relaxed">{item.acceptedAnswer.text}</p>
             </div>
           ))}
         </section>

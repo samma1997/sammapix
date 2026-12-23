@@ -304,7 +304,7 @@ export default function PdfPageNumbersClient() {
               className={[
                 "border-2 border-dashed rounded-lg p-8 sm:p-12 text-center cursor-pointer transition-colors",
                 isDragOver
-                  ? "border-[#B42318] bg-white"
+                  ? "border-ink bg-lime/40"
                   : "border-ink bg-paper hover:border-ink hover:bg-paper ",
               ].join(" ")}
               onClick={() => fileInputRef.current?.click()}
@@ -333,7 +333,7 @@ export default function PdfPageNumbersClient() {
                   <Hash
                     className={[
                       "h-6 w-6 transition-colors",
-                      isDragOver ? "text-[#B42318]" : "text-grey",
+                      isDragOver ? "text-ink" : "text-grey",
                     ].join(" ")}
                     strokeWidth={1.5}
                   />
@@ -375,8 +375,8 @@ export default function PdfPageNumbersClient() {
             <div className="space-y-4">
               {/* Source file card */}
               <div className="flex items-center gap-3 px-3 py-3 border border-hair rounded-md bg-white ">
-                <div className="w-9 h-10 rounded-sm bg-white border border-[#B42318] flex items-center justify-center flex-shrink-0">
-                  <FileText className="h-4 w-4 text-[#B42318]" strokeWidth={1.5} />
+                <div className="w-9 h-10 rounded-sm bg-lime border border-ink flex items-center justify-center flex-shrink-0">
+                  <FileText className="h-4 w-4 text-ink" strokeWidth={1.5} />
                 </div>
                 <div className="flex-1 min-w-0">
                   <p className="text-xs font-medium text-ink truncate">
@@ -408,7 +408,7 @@ export default function PdfPageNumbersClient() {
                         className={[
                           "px-2 py-1.5 text-[11px] font-medium rounded border transition-colors",
                           position === p.value
-                            ? "border-[#B42318] bg-white text-[#B42318] "
+                            ? "border-ink bg-ink text-white "
                             : "border-hair text-grey hover:border-ink",
                         ].join(" ")}
                       >
@@ -451,7 +451,7 @@ export default function PdfPageNumbersClient() {
                         max={999}
                         value={startNumber}
                         onChange={(e) => setStartNumber(Math.max(0, Math.min(999, parseInt(e.target.value) || 1)))}
-                        className="w-full px-2 py-1.5 text-xs border border-ink rounded bg-white text-ink focus:outline-none focus:border-[#B42318] tabular-nums"
+                        className="w-full px-2 py-1.5 text-xs border border-ink rounded bg-white text-ink focus:outline-none focus:border-ink tabular-nums"
                       />
                     </div>
                     <div>
@@ -462,7 +462,7 @@ export default function PdfPageNumbersClient() {
                         max={24}
                         value={fontSize}
                         onChange={(e) => setFontSize(Math.max(6, Math.min(24, parseInt(e.target.value) || 11)))}
-                        className="w-full px-2 py-1.5 text-xs border border-ink rounded bg-white text-ink focus:outline-none focus:border-[#B42318] tabular-nums"
+                        className="w-full px-2 py-1.5 text-xs border border-ink rounded bg-white text-ink focus:outline-none focus:border-ink tabular-nums"
                       />
                     </div>
                     <div>
@@ -473,7 +473,7 @@ export default function PdfPageNumbersClient() {
                         max={72}
                         value={margin}
                         onChange={(e) => setMargin(Math.max(4, Math.min(72, parseInt(e.target.value) || 28)))}
-                        className="w-full px-2 py-1.5 text-xs border border-ink rounded bg-white text-ink focus:outline-none focus:border-[#B42318] tabular-nums"
+                        className="w-full px-2 py-1.5 text-xs border border-ink rounded bg-white text-ink focus:outline-none focus:border-ink tabular-nums"
                       />
                     </div>
                   </div>
@@ -500,7 +500,7 @@ export default function PdfPageNumbersClient() {
           {uiState === "processing" && (
             <div className="mt-6 border border-hair rounded-lg p-8 bg-white ">
               <div className="flex flex-col items-center gap-3">
-                <Loader2 className="h-8 w-8 animate-spin text-[#B42318]" strokeWidth={1.5} />
+                <Loader2 className="h-8 w-8 animate-spin text-ink" strokeWidth={1.5} />
                 <p className="text-sm text-grey font-medium">
                   Adding page numbers&hellip;
                 </p>

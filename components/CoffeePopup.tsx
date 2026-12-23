@@ -12,6 +12,7 @@
  */
 
 import { useEffect, useState } from "react";
+import { TOOL_COUNT } from "@/lib/constants";
 import { useSession } from "next-auth/react";
 import { trackEvent } from "@/lib/analytics";
 
@@ -24,7 +25,7 @@ function track(event: "shown" | "coffee" | "instagram" | "close" | "dont_show") 
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ event }),
       keepalive: true,
-    });
+    }).catch(() => {});
   } catch {}
 }
 
@@ -124,16 +125,13 @@ export default function CoffeePopup() {
         @keyframes sx-coffee-out { to { opacity:0; transform: translateY(18px) scale(0.96) } }
       `}</style>
 
-      <div className="relative rounded-2xl border border-hair bg-white shadow-2xl shadow-black/10 overflow-hidden">
-        {/* Top accent bar */}
-        <div className="h-1 w-full bg-lime" />
-
+      <div className="relative overflow-hidden rounded-2xl bg-white shadow-[inset_0_0_0_1.5px_#0A0A0A,0_24px_60px_-20px_rgba(10,10,10,0.45)]">
         <div className="p-5">
           {/* Close (X) — soft snooze */}
           <button
             onClick={close}
             aria-label="Close"
-            className="absolute top-3 right-3 h-7 w-7 flex items-center justify-center rounded-lg text-grey/70 hover:text-grey hover:bg-paper transition-colors"
+            className="absolute top-3 right-3 h-9 w-9 flex items-center justify-center rounded-full text-ink shadow-[inset_0_0_0_1.5px_#0A0A0A] hover:bg-lime transition-colors"
           >
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
           </button>
@@ -145,28 +143,28 @@ export default function CoffeePopup() {
               alt="Luca Sammarco"
               width={48}
               height={48}
-              className="h-12 w-12 rounded-full object-cover shrink-0 ring-2 ring-[#EEF0FF]"
+              className="h-12 w-12 rounded-full object-cover shrink-0 ring-2 ring-ink"
             />
             <div>
-              <p className="text-[15px] font-semibold text-ink leading-tight">
-                Hey, I&apos;m Luca 👋
+              <p className="font-display text-[18px] font-bold text-ink leading-tight">
+                Hey, I&apos;m Luca
               </p>
-              <p className="text-[12px] text-grey/70 leading-tight mt-0.5">maker of SammaPix</p>
+              <p className="font-mono text-[11px] text-grey leading-tight mt-1">maker of SammaPix</p>
             </div>
           </div>
 
           <p className="text-[13.5px] leading-relaxed text-grey mb-4">
-            All 90+ tools are free and run in your browser, nothing uploaded. If SammaPix helps you, pick one, either one makes my day:
+            You can use all {TOOL_COUNT} tools for free, and most of them never upload your files. If SammaPix helps you, pick one, either one makes my day:
           </p>
 
           {/* Either / or CTAs with icons */}
           <div className="flex flex-col gap-2.5">
             <button
               onClick={onCoffee}
-              className="group flex items-center gap-3 w-full bg-ink hover:bg-[#5457E5] text-white text-sm font-semibold px-4 py-3 rounded-xl transition-colors"
+              className="group flex items-center gap-3 w-full bg-ink hover:bg-lime hover:text-ink text-white text-sm font-semibold px-4 py-3 transition-colors"
             >
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/15 text-lg shrink-0">☕</span>
-              <span className="flex-1 text-left leading-tight">Buy me a coffee<br/><span className="text-[11px] font-normal text-white/80">any amount, one time</span></span>
+              <span className="flex h-8 w-8 items-center justify-center bg-lime text-lg shrink-0">☕</span>
+              <span className="flex-1 text-left leading-tight">Buy me a coffee<br/><span className="text-[11px] font-normal opacity-80">any amount, one time</span></span>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="opacity-70 group-hover:translate-x-0.5 transition-transform"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
             </button>
 
@@ -175,12 +173,12 @@ export default function CoffeePopup() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => { track("instagram"); permanentDone(); }}
-              className="group flex items-center gap-3 w-full bg-gradient-to-r from-[#F58529] via-[#DD2A7B] to-[#8134AF] text-white text-sm font-semibold px-4 py-3 rounded-xl hover:opacity-95 transition-opacity"
+              className="group flex items-center gap-3 w-full bg-white text-ink shadow-[inset_0_0_0_1.5px_#0A0A0A] hover:bg-lime text-sm font-semibold px-4 py-3 transition-colors"
             >
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/15 shrink-0">
+              <span className="flex h-8 w-8 items-center justify-center bg-ink text-lime shrink-0">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.5" y2="6.5"/></svg>
               </span>
-              <span className="flex-1 text-left leading-tight">Follow my photography<br/><span className="text-[11px] font-normal text-white/85">@lucasammarco.web</span></span>
+              <span className="flex-1 text-left leading-tight">Follow my photography<br/><span className="text-[11px] font-normal text-grey">@lucasammarco.web</span></span>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="opacity-70 group-hover:translate-x-0.5 transition-transform"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
             </a>
           </div>
@@ -188,7 +186,7 @@ export default function CoffeePopup() {
           {/* Bottom dismiss — permanent, friendly */}
           <button
             onClick={dontShow}
-            className="mt-3.5 block w-full text-center text-[12px] text-grey/70 hover:text-grey transition-colors"
+            className="mt-3.5 block w-full text-center text-[12px] text-ink underline underline-offset-2 hover:no-underline"
           >
             Don&apos;t show again, take me to my files
           </button>

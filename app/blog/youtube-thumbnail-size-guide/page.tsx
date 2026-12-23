@@ -99,19 +99,19 @@ export default function Page() {
         }
         ctaBlock={
           <div className="bg-paper border border-hair rounded-md p-6">
-            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">Make a perfect thumbnail, free</h3>
-            <p className="text-sm text-gray-600 mb-4">
+            <h3 className="font-display text-base font-semibold text-ink mb-2">Make a perfect thumbnail, free</h3>
+            <p className="text-sm text-grey mb-4">
               The SammaPix YouTube Thumbnail Maker crops any image to 16:9, resizes it to 1280×720 and compresses it under 2MB — in your browser, nothing uploaded.
             </p>
-            <Link href="/tools/youtube-thumbnail" className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors">
+            <Link href="/tools/youtube-thumbnail" className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors">
               Make a Thumbnail, Free <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
           </div>
         }
       >
-        <div className="mb-8 p-4 bg-gray-50 border-l-4 border-ink rounded-r-md">
+        <div className="mb-8 p-4 bg-paper border-l-4 border-ink rounded-r-md">
           <p className="text-xs font-semibold text-ink mb-1.5 uppercase tracking-wide">Quick Answer</p>
-          <p className="text-sm text-gray-700 leading-relaxed">
+          <p className="text-sm text-grey leading-relaxed">
             A YouTube thumbnail should be <strong>1280×720 pixels</strong> (16:9 ratio), kept <strong>under 2MB</strong>. The quickest free way is the{" "}
             <Link href="/tools/youtube-thumbnail" className="text-ink hover:underline">SammaPix YouTube Thumbnail Maker</Link>, which crops, resizes and compresses in one pass — in your browser, nothing uploaded.
           </p>
@@ -121,17 +121,17 @@ export default function Page() {
         <div className="overflow-x-auto my-5">
           <table className="w-full text-sm border-collapse">
             <thead>
-              <tr className="border-b border-gray-200 text-left">
+              <tr className="border-b border-hair text-left">
                 <th className="py-2 pr-4 font-semibold">Spec</th>
                 <th className="py-2 font-semibold">Value</th>
               </tr>
             </thead>
             <tbody>
-              <tr className="border-b border-gray-100"><td className="py-2 pr-4 font-medium">Resolution</td><td className="py-2">1280 × 720 px</td></tr>
-              <tr className="border-b border-gray-100"><td className="py-2 pr-4 font-medium">Aspect ratio</td><td className="py-2">16:9</td></tr>
-              <tr className="border-b border-gray-100"><td className="py-2 pr-4 font-medium">Minimum width</td><td className="py-2">640 px</td></tr>
-              <tr className="border-b border-gray-100"><td className="py-2 pr-4 font-medium">Max file size</td><td className="py-2">2 MB</td></tr>
-              <tr className="border-b border-gray-100"><td className="py-2 pr-4 font-medium">Formats</td><td className="py-2">JPG, PNG, WebP (GIF)</td></tr>
+              <tr className="border-b border-hair"><td className="py-2 pr-4 font-medium">Resolution</td><td className="py-2">1280 × 720 px</td></tr>
+              <tr className="border-b border-hair"><td className="py-2 pr-4 font-medium">Aspect ratio</td><td className="py-2">16:9</td></tr>
+              <tr className="border-b border-hair"><td className="py-2 pr-4 font-medium">Minimum width</td><td className="py-2">640 px</td></tr>
+              <tr className="border-b border-hair"><td className="py-2 pr-4 font-medium">Max file size</td><td className="py-2">2 MB</td></tr>
+              <tr className="border-b border-hair"><td className="py-2 pr-4 font-medium">Formats</td><td className="py-2">JPG, PNG, WebP (GIF)</td></tr>
             </tbody>
           </table>
         </div>

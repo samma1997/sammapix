@@ -195,21 +195,21 @@ export default function BestFreeILovePDFAlternativePage() {
             />
             <figcaption className="text-xs text-grey/70 mt-2 text-center">
               Grand Palace (Wat Phra Kaeo), Bangkok, Thailand. One of my own travel photos, see more in the{" "}
-              <Link href="/portfolio" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">SammaPix portfolio</Link> , all edited with these same tools.
+              <Link href="/portfolio" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">SammaPix portfolio</Link> , all edited with these same tools.
             </figcaption>
           </figure>
         }
         ctaBlock={
           <div className="bg-paper border border-hair rounded-md p-6">
-            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
+            <h3 className="font-display text-base font-semibold text-ink mb-2">
               Compress a PDF free, no upload
             </h3>
-            <p className="text-sm text-gray-600 mb-4">
+            <p className="text-sm text-grey mb-4">
               SammaPix compresses your PDF entirely in your browser. Nothing is sent to any server. No account required, no daily limits, no file size restrictions from a remote quota.
             </p>
             <Link
               href="/tools/pdf-compress"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
             >
               Compress PDF free
               <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -219,15 +219,15 @@ export default function BestFreeILovePDFAlternativePage() {
       >
 
         {/* Quick answer block */}
-        <div className="bg-gray-50 border border-gray-200 rounded-md p-5 mb-8">
-          <p className="text-xs font-semibold uppercase tracking-wide text-gray-400 mb-2">
+        <div className="bg-paper border border-hair rounded-md p-5 mb-8">
+          <p className="text-xs font-semibold uppercase tracking-wide text-grey mb-2">
             Quick answer
           </p>
-          <p className="text-sm text-gray-700 leading-relaxed">
+          <p className="text-sm text-grey leading-relaxed">
             The best free iLovePDF alternative for most users is{" "}
             <Link
               href="/tools/pdf-compress"
-              className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
+              className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
             >
               SammaPix
             </Link>
@@ -243,24 +243,24 @@ export default function BestFreeILovePDFAlternativePage() {
 
         <h2
           id="why-look-for-ilovepdf-alternative"
-          className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight"
+          className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight"
         >
           Why people look for an iLovePDF alternative
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           iLovePDF has been a go-to PDF toolkit for years. It is fast to find
           via search, covers a wide range of operations, and the interface is
           straightforward. For occasional, low-stakes PDF work, it does the job.
         </p>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           But three specific friction points push users to look for alternatives.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           1. Daily task limits on the free plan
         </h3>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           iLovePDF's free plan caps how many PDF tasks you can perform per day.
           Once you hit that ceiling — which happens quickly if you are compressing
           a batch of documents, splitting a large report, or working through a
@@ -268,10 +268,10 @@ export default function BestFreeILovePDFAlternativePage() {
           you upgrade to a paid Premium subscription.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           2. Server-side processing means your PDFs leave your device
         </h3>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           iLovePDF processes files on remote servers. Every PDF you work with is
           transmitted to iLovePDF's infrastructure, processed there, and sent
           back. For generic documents this may be acceptable. For anything
@@ -280,10 +280,10 @@ export default function BestFreeILovePDFAlternativePage() {
           eliminates entirely.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           3. Batch operations and larger file sizes require Premium
         </h3>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Merging many PDFs at once, working with very large files, and certain
           conversion paths require a paid Premium subscription on iLovePDF. Users
           who discover this mid-task — after uploading their documents — often
@@ -292,12 +292,12 @@ export default function BestFreeILovePDFAlternativePage() {
 
         <h2
           id="sammapix-pdf-tools"
-          className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight"
+          className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight"
         >
           SammaPix's free PDF toolkit
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           SammaPix's PDF suite covers the operations that account for the vast
           majority of everyday PDF work. Each tool runs entirely within your
           browser using WebAssembly. Nothing is uploaded. Nothing is stored.
@@ -305,82 +305,82 @@ export default function BestFreeILovePDFAlternativePage() {
         </p>
 
         <ul className="mb-6">
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
             <Link
               href="/tools/pdf-compress"
-              className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors font-medium"
+              className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors font-medium"
             >
               PDF Compress
             </Link>{" "}
             — reduce PDF file size for email, web, or storage, with no upload and
             no file-size quota imposed by a remote server.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
             <Link
               href="/tools/pdf-merge"
-              className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors font-medium"
+              className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors font-medium"
             >
               PDF Merge
             </Link>{" "}
             — combine multiple PDF files into one document directly in your browser.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
             <Link
               href="/tools/pdf-split"
-              className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors font-medium"
+              className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors font-medium"
             >
               PDF Split
             </Link>{" "}
             — extract specific pages or break a PDF into individual pages, all
             locally.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
             <Link
               href="/tools/pdf-rotate"
-              className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors font-medium"
+              className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors font-medium"
             >
               PDF Rotate
             </Link>{" "}
             — fix the orientation of scanned documents or sideways pages.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
             <Link
               href="/tools/pdf-to-image"
-              className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors font-medium"
+              className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors font-medium"
             >
               PDF to Image
             </Link>{" "}
             — convert each page of a PDF into a high-resolution JPEG or PNG.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
             <Link
               href="/tools/pdf-unlock"
-              className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors font-medium"
+              className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors font-medium"
             >
               PDF Unlock
             </Link>{" "}
             — remove password protection from PDFs you own, without transmitting the file anywhere.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
             <Link
               href="/tools/word-to-pdf"
-              className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors font-medium"
+              className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors font-medium"
             >
               Word to PDF
             </Link>{" "}
             — convert .docx files to PDF locally. See our full guide on{" "}
             <Link
               href="/blog/how-to-convert-word-to-pdf-online-free"
-              className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
+              className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
             >
               how to convert Word to PDF online for free
             </Link>
             .
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
             <Link
               href="/tools/jpg-to-pdf"
-              className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors font-medium"
+              className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors font-medium"
             >
               JPG to PDF
             </Link>{" "}
@@ -388,7 +388,7 @@ export default function BestFreeILovePDFAlternativePage() {
           </li>
         </ul>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           All eight tools are free. No account is required to use any of them.
           Because processing is local, there are no daily quotas, no file-count
           restrictions tied to a server billing model, and no upload latency.
@@ -396,156 +396,156 @@ export default function BestFreeILovePDFAlternativePage() {
 
         <h2
           id="feature-comparison"
-          className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight"
+          className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight"
         >
           Feature and privacy comparison: SammaPix vs iLovePDF
         </h2>
 
         <div className="overflow-x-auto mb-6">
-          <table className="w-full text-sm border border-gray-200 rounded-md overflow-hidden">
+          <table className="w-full text-sm border border-hair rounded-md overflow-hidden">
             <thead>
-              <tr className="bg-gray-50">
-                <th className="text-left px-4 py-2.5 text-xs font-semibold text-gray-700 border-b border-gray-200">
+              <tr className="bg-paper">
+                <th className="text-left px-4 py-2.5 text-xs font-semibold text-grey border-b border-hair">
                   Feature
                 </th>
-                <th className="text-left px-4 py-2.5 text-xs font-semibold text-gray-700 border-b border-gray-200">
+                <th className="text-left px-4 py-2.5 text-xs font-semibold text-grey border-b border-hair">
                   iLovePDF
                 </th>
-                <th className="text-left px-4 py-2.5 text-xs font-semibold text-gray-700 border-b border-gray-200">
+                <th className="text-left px-4 py-2.5 text-xs font-semibold text-grey border-b border-hair">
                   SammaPix
                 </th>
               </tr>
             </thead>
             <tbody>
-              <tr className="border-b border-gray-100">
-                <td className="px-4 py-2.5 text-gray-800 font-medium text-xs">
+              <tr className="border-b border-hair">
+                <td className="px-4 py-2.5 text-ink font-medium text-xs">
                   File processing location
                 </td>
-                <td className="px-4 py-2.5 text-gray-600 text-xs">
+                <td className="px-4 py-2.5 text-grey text-xs">
                   Remote server (file upload required)
                 </td>
-                <td className="px-4 py-2.5 text-gray-700 text-xs font-medium">
+                <td className="px-4 py-2.5 text-grey text-xs font-medium">
                   100% in your browser (no upload)
                 </td>
               </tr>
-              <tr className="border-b border-gray-100">
-                <td className="px-4 py-2.5 text-gray-800 font-medium text-xs">
+              <tr className="border-b border-hair">
+                <td className="px-4 py-2.5 text-ink font-medium text-xs">
                   Free daily task limit
                 </td>
-                <td className="px-4 py-2.5 text-gray-600 text-xs">
+                <td className="px-4 py-2.5 text-grey text-xs">
                   Yes — limited tasks per day on free plan
                 </td>
-                <td className="px-4 py-2.5 text-gray-700 text-xs font-medium">
+                <td className="px-4 py-2.5 text-grey text-xs font-medium">
                   No limit
                 </td>
               </tr>
-              <tr className="border-b border-gray-100">
-                <td className="px-4 py-2.5 text-gray-800 font-medium text-xs">
+              <tr className="border-b border-hair">
+                <td className="px-4 py-2.5 text-ink font-medium text-xs">
                   PDF Compress
                 </td>
-                <td className="px-4 py-2.5 text-gray-600 text-xs">
+                <td className="px-4 py-2.5 text-grey text-xs">
                   Yes (free, limited tasks/day)
                 </td>
-                <td className="px-4 py-2.5 text-gray-700 text-xs font-medium">
+                <td className="px-4 py-2.5 text-grey text-xs font-medium">
                   Yes (free, no limits)
                 </td>
               </tr>
-              <tr className="border-b border-gray-100">
-                <td className="px-4 py-2.5 text-gray-800 font-medium text-xs">
+              <tr className="border-b border-hair">
+                <td className="px-4 py-2.5 text-ink font-medium text-xs">
                   PDF Merge
                 </td>
-                <td className="px-4 py-2.5 text-gray-600 text-xs">
+                <td className="px-4 py-2.5 text-grey text-xs">
                   Yes (free, limited tasks/day)
                 </td>
-                <td className="px-4 py-2.5 text-gray-700 text-xs font-medium">
+                <td className="px-4 py-2.5 text-grey text-xs font-medium">
                   Yes (free, no limits)
                 </td>
               </tr>
-              <tr className="border-b border-gray-100">
-                <td className="px-4 py-2.5 text-gray-800 font-medium text-xs">
+              <tr className="border-b border-hair">
+                <td className="px-4 py-2.5 text-ink font-medium text-xs">
                   PDF Split
                 </td>
-                <td className="px-4 py-2.5 text-gray-600 text-xs">
+                <td className="px-4 py-2.5 text-grey text-xs">
                   Yes (free, limited tasks/day)
                 </td>
-                <td className="px-4 py-2.5 text-gray-700 text-xs font-medium">
+                <td className="px-4 py-2.5 text-grey text-xs font-medium">
                   Yes (free, no limits)
                 </td>
               </tr>
-              <tr className="border-b border-gray-100">
-                <td className="px-4 py-2.5 text-gray-800 font-medium text-xs">
+              <tr className="border-b border-hair">
+                <td className="px-4 py-2.5 text-ink font-medium text-xs">
                   PDF Rotate
                 </td>
-                <td className="px-4 py-2.5 text-gray-600 text-xs">
+                <td className="px-4 py-2.5 text-grey text-xs">
                   Yes (free, limited tasks/day)
                 </td>
-                <td className="px-4 py-2.5 text-gray-700 text-xs font-medium">
+                <td className="px-4 py-2.5 text-grey text-xs font-medium">
                   Yes (free, no limits)
                 </td>
               </tr>
-              <tr className="border-b border-gray-100">
-                <td className="px-4 py-2.5 text-gray-800 font-medium text-xs">
+              <tr className="border-b border-hair">
+                <td className="px-4 py-2.5 text-ink font-medium text-xs">
                   PDF to Image
                 </td>
-                <td className="px-4 py-2.5 text-gray-600 text-xs">
+                <td className="px-4 py-2.5 text-grey text-xs">
                   Yes (free, limited tasks/day)
                 </td>
-                <td className="px-4 py-2.5 text-gray-700 text-xs font-medium">
+                <td className="px-4 py-2.5 text-grey text-xs font-medium">
                   Yes (free, no limits)
                 </td>
               </tr>
-              <tr className="border-b border-gray-100">
-                <td className="px-4 py-2.5 text-gray-800 font-medium text-xs">
+              <tr className="border-b border-hair">
+                <td className="px-4 py-2.5 text-ink font-medium text-xs">
                   Word to PDF
                 </td>
-                <td className="px-4 py-2.5 text-gray-600 text-xs">
+                <td className="px-4 py-2.5 text-grey text-xs">
                   Yes (free, limited tasks/day)
                 </td>
-                <td className="px-4 py-2.5 text-gray-700 text-xs font-medium">
+                <td className="px-4 py-2.5 text-grey text-xs font-medium">
                   Yes (free, no limits)
                 </td>
               </tr>
-              <tr className="border-b border-gray-100">
-                <td className="px-4 py-2.5 text-gray-800 font-medium text-xs">
+              <tr className="border-b border-hair">
+                <td className="px-4 py-2.5 text-ink font-medium text-xs">
                   OCR (text extraction from scans)
                 </td>
-                <td className="px-4 py-2.5 text-gray-700 text-xs font-medium">
+                <td className="px-4 py-2.5 text-grey text-xs font-medium">
                   Yes (Premium)
                 </td>
-                <td className="px-4 py-2.5 text-gray-600 text-xs">
+                <td className="px-4 py-2.5 text-grey text-xs">
                   Not available
                 </td>
               </tr>
-              <tr className="border-b border-gray-100">
-                <td className="px-4 py-2.5 text-gray-800 font-medium text-xs">
+              <tr className="border-b border-hair">
+                <td className="px-4 py-2.5 text-ink font-medium text-xs">
                   Electronic signature
                 </td>
-                <td className="px-4 py-2.5 text-gray-700 text-xs font-medium">
+                <td className="px-4 py-2.5 text-grey text-xs font-medium">
                   Yes (limited free / Premium)
                 </td>
-                <td className="px-4 py-2.5 text-gray-600 text-xs">
+                <td className="px-4 py-2.5 text-grey text-xs">
                   Not available
                 </td>
               </tr>
-              <tr className="border-b border-gray-100">
-                <td className="px-4 py-2.5 text-gray-800 font-medium text-xs">
+              <tr className="border-b border-hair">
+                <td className="px-4 py-2.5 text-ink font-medium text-xs">
                   Account required
                 </td>
-                <td className="px-4 py-2.5 text-gray-600 text-xs">
+                <td className="px-4 py-2.5 text-grey text-xs">
                   No (but limits apply without account)
                 </td>
-                <td className="px-4 py-2.5 text-gray-700 text-xs font-medium">
+                <td className="px-4 py-2.5 text-grey text-xs font-medium">
                   No
                 </td>
               </tr>
               <tr>
-                <td className="px-4 py-2.5 text-gray-800 font-medium text-xs">
+                <td className="px-4 py-2.5 text-ink font-medium text-xs">
                   Advanced batch + more features
                 </td>
-                <td className="px-4 py-2.5 text-gray-600 text-xs">
+                <td className="px-4 py-2.5 text-grey text-xs">
                   Paid Premium subscription required
                 </td>
-                <td className="px-4 py-2.5 text-gray-700 text-xs font-medium">
+                <td className="px-4 py-2.5 text-grey text-xs font-medium">
                   Free for all PDF tools
                 </td>
               </tr>
@@ -555,19 +555,19 @@ export default function BestFreeILovePDFAlternativePage() {
 
         <h2
           id="privacy-upload-concern"
-          className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight"
+          className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight"
         >
           The upload problem: why it matters for PDFs specifically
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           PDFs occupy a different category from ordinary web images. Whereas most
           people compress JPEG photos of food or landscapes, PDFs routinely
           contain payslips, tax returns, medical reports, contracts, bank
           statements, identification documents, and internal business
           communications.
         </p>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           When you use an upload-based tool like iLovePDF, every file you process
           travels over the internet to a third-party server. iLovePDF states that
           files are deleted after processing, and there is no known track record
@@ -576,37 +576,37 @@ export default function BestFreeILovePDFAlternativePage() {
         </p>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
-            <strong className="text-gray-800">Files transit the network.</strong>{" "}
+          <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
+            <strong className="text-ink">Files transit the network.</strong>{" "}
             TLS encryption protects the transmission, but the file exists in a
             decrypted state on the server during processing.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
-            <strong className="text-gray-800">You cannot verify deletion.</strong>{" "}
+          <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
+            <strong className="text-ink">You cannot verify deletion.</strong>{" "}
             Stated data retention policies depend on the provider following them
             correctly in all circumstances, including infrastructure incidents.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
-            <strong className="text-gray-800">GDPR and HIPAA compliance.</strong>{" "}
+          <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
+            <strong className="text-ink">GDPR and HIPAA compliance.</strong>{" "}
             Organizations in regulated industries may not be permitted to upload
             client or patient documents to third-party services without explicit
             data processing agreements.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
-            <strong className="text-gray-800">Corporate NDA scope.</strong>{" "}
+          <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
+            <strong className="text-ink">Corporate NDA scope.</strong>{" "}
             Many employment contracts prohibit transmitting confidential
             documents to external services. A browser-only PDF tool avoids
             this category entirely.
           </li>
         </ul>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           SammaPix processes PDFs using WebAssembly libraries running directly
           in your browser tab. You can verify this yourself: open your browser's
           network inspector, load a PDF into the{" "}
           <Link
             href="/tools/pdf-compress"
-            className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
+            className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
           >
             PDF compress tool
           </Link>
@@ -623,53 +623,53 @@ export default function BestFreeILovePDFAlternativePage() {
           />
           <figcaption className="text-xs text-grey/70 mt-2 text-center">
             Bali, Indonesia, from my own travel photography. See the full set in the{" "}
-            <Link href="/portfolio" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">SammaPix portfolio</Link> , every shot edited with these tools.
+            <Link href="/portfolio" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">SammaPix portfolio</Link> , every shot edited with these tools.
           </figcaption>
         </figure>
 
         <h2
           id="compress-pdf-free-no-upload"
-          className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight"
+          className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight"
         >
           How to compress a PDF for free with no upload
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Compressing a PDF is the most common PDF task people search for
           alternatives to iLovePDF to perform. The query "compress PDF free no
           upload" captures exactly this need: a tool that reduces file size
           without requiring a server-side upload.
         </p>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Here is how to do it with SammaPix:
         </p>
 
         <ol className="mb-4">
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-decimal">
+          <li className="text-sm text-grey ml-5 mb-2 list-decimal">
             Open the{" "}
             <Link
               href="/tools/pdf-compress"
-              className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
+              className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
             >
               SammaPix PDF Compress tool
             </Link>
             .
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-decimal">
+          <li className="text-sm text-grey ml-5 mb-2 list-decimal">
             Drop your PDF file onto the upload zone, or click to select it from
             your device.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-decimal">
+          <li className="text-sm text-grey ml-5 mb-2 list-decimal">
             The compression runs immediately in your browser. No progress
             spinner waiting for an upload or a server response.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-decimal">
+          <li className="text-sm text-grey ml-5 mb-2 list-decimal">
             Download the compressed file. The original is untouched on your
             device. Nothing was transmitted anywhere.
           </li>
         </ol>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Typical compression ratios depend on the content of the PDF. A
           document with many embedded images compresses significantly — often
           50–80% smaller. A mostly text-based PDF compresses less dramatically,
@@ -681,25 +681,25 @@ export default function BestFreeILovePDFAlternativePage() {
 
         <h2
           id="merge-split-pdf-free"
-          className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight"
+          className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight"
         >
           Merge and split PDFs free, entirely in your browser
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Merging and splitting PDFs are the second and third most common reasons
           people reach for iLovePDF — and the second and third reasons they look
           for an alternative when they hit the free plan's task limits.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Merging PDFs without uploading
         </h3>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The{" "}
           <Link
             href="/tools/pdf-merge"
-            className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
+            className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
           >
             SammaPix PDF Merge tool
           </Link>{" "}
@@ -709,20 +709,20 @@ export default function BestFreeILovePDFAlternativePage() {
           invoices into a single file for an accountant, or merging a cover
           letter with a CV before sending as a single attachment.
         </p>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Because merging runs locally, there is no file count restriction
           imposed by server costs. You can merge two PDFs or twenty without
           hitting a paywall.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Splitting PDFs without uploading
         </h3>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The{" "}
           <Link
             href="/tools/pdf-split"
-            className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
+            className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
           >
             SammaPix PDF Split tool
           </Link>{" "}
@@ -731,7 +731,7 @@ export default function BestFreeILovePDFAlternativePage() {
           a single invoice from a multi-page statement, or separating sections
           of a contract to send to different parties.
         </p>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Both operations are free and run locally. The sensitivity of financial
           or legal documents is handled by the fact that they never leave your
           browser tab.
@@ -739,21 +739,21 @@ export default function BestFreeILovePDFAlternativePage() {
 
         <h2
           id="what-ilovepdf-does-better"
-          className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight"
+          className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight"
         >
           What iLovePDF does better: an honest comparison
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           A credible comparison has to acknowledge where iLovePDF genuinely
           has the edge. There are real use cases where iLovePDF is a stronger
           choice.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           OCR — making scanned PDFs searchable
         </h3>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Optical Character Recognition (OCR) — the ability to take a scanned
           document and make its text selectable and searchable — requires heavy
           server-side computation. It cannot run efficiently in a browser for
@@ -761,32 +761,32 @@ export default function BestFreeILovePDFAlternativePage() {
           Premium subscription) is genuine and useful for this specific workflow.
           SammaPix does not offer OCR.
         </p>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           If OCR is your primary need, iLovePDF Premium or a dedicated OCR tool
           is the right choice. SammaPix does not cover this use case.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Electronic signatures
         </h3>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           iLovePDF includes an e-signature feature that allows you to sign PDFs
           and request signatures from others. SammaPix does not have this feature.
           For workflows requiring documented signatures with audit trails, a
           dedicated e-signature tool or iLovePDF Premium is more appropriate.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Wider conversion catalog
         </h3>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           iLovePDF supports converting between PDF and formats like Excel, PowerPoint,
           and HTML. SammaPix's conversion tools focus on Word to PDF and image
           conversions. If you regularly need to convert PDF to Excel or
           PowerPoint, iLovePDF's conversion suite is broader.
         </p>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The honest summary: iLovePDF does more. SammaPix does less, but the
           things it does cover the 80% of everyday PDF tasks — and it does them
           with full privacy, no upload, and no daily limits.
@@ -794,72 +794,72 @@ export default function BestFreeILovePDFAlternativePage() {
 
         <h2
           id="verdict"
-          className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight"
+          className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight"
         >
           Verdict: which PDF tool should you use in 2026?
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The decision comes down to two questions: what tasks do you need, and
           do your documents contain sensitive information?
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Use SammaPix if:
         </h3>
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
+          <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
             You need to compress, merge, split, rotate, convert, or unlock PDFs
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
+          <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
             Your PDFs contain financial, legal, medical, or personal information
             that should not leave your device
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
+          <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
             You are hitting iLovePDF's free daily task limits
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
+          <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
             You work in a regulated industry (healthcare, legal, finance) where
             third-party server uploads create compliance questions
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
+          <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
             You want no account, no registration, no email required
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
+          <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
             You want processing speed that does not depend on upload bandwidth
           </li>
         </ul>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Use iLovePDF (Premium) if:
         </h3>
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
+          <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
             You need OCR to make scanned documents searchable
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
+          <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
             You need electronic signatures with an audit trail
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
+          <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
             You need to convert PDF to Excel, PowerPoint, or HTML
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
+          <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
             Your documents are not sensitive and the upload is acceptable
           </li>
         </ul>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           For the majority of people who search for a free iLovePDF alternative,
           the core need is: compress a PDF, maybe merge or split one, without
           paying and without sending the file to an unknown server. SammaPix
           covers that need completely, with no trade-offs on the features that
           most people actually use.
         </p>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The{" "}
           <Link
             href="/tools/pdf-compress"
-            className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
+            className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
           >
             PDF compress tool
           </Link>{" "}
@@ -867,19 +867,19 @@ export default function BestFreeILovePDFAlternativePage() {
           account, and your document never touches a server.
         </p>
 
-        <hr className="my-8 border-gray-100" />
+        <hr className="my-8 border-hair" />
 
         <h2
           id="faq"
-          className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight"
+          className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight"
         >
           FAQ
         </h2>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           What is the best free alternative to iLovePDF?
         </h3>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           SammaPix is a strong free alternative to iLovePDF for the most common
           PDF tasks: compress, merge, split, rotate, convert to image, unlock,
           Word to PDF, and JPG to PDF. Everything runs 100% in your browser with
@@ -889,10 +889,10 @@ export default function BestFreeILovePDFAlternativePage() {
           privately.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Does iLovePDF upload my files to its servers?
         </h3>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Yes. iLovePDF processes PDFs on remote servers. Your file is
           transmitted over the internet for processing before being returned to
           you. iLovePDF states that files are deleted after processing, and their
@@ -902,14 +902,14 @@ export default function BestFreeILovePDFAlternativePage() {
           ever leaves your device.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Can I compress a PDF for free without uploading it?
         </h3>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Yes. SammaPix's{" "}
           <Link
             href="/tools/pdf-compress"
-            className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
+            className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
           >
             free PDF compress tool
           </Link>{" "}
@@ -919,60 +919,60 @@ export default function BestFreeILovePDFAlternativePage() {
           required.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Does SammaPix have a daily limit on PDF tasks?
         </h3>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           No. Because SammaPix runs entirely in your browser and uses no server
           resources for processing, there are no daily task limits on the free
           plan. You can compress, split, merge, rotate, or convert as many PDFs
           as you need without hitting a restriction.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           What PDF tools does SammaPix include?
         </h3>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           SammaPix includes eight PDF tools, all free and all running entirely in
           your browser:{" "}
-          <Link href="/tools/pdf-compress" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
+          <Link href="/tools/pdf-compress" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">
             PDF Compress
           </Link>
           ,{" "}
-          <Link href="/tools/pdf-merge" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
+          <Link href="/tools/pdf-merge" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">
             PDF Merge
           </Link>
           ,{" "}
-          <Link href="/tools/pdf-split" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
+          <Link href="/tools/pdf-split" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">
             PDF Split
           </Link>
           ,{" "}
-          <Link href="/tools/pdf-rotate" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
+          <Link href="/tools/pdf-rotate" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">
             PDF Rotate
           </Link>
           ,{" "}
-          <Link href="/tools/pdf-to-image" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
+          <Link href="/tools/pdf-to-image" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">
             PDF to Image
           </Link>
           ,{" "}
-          <Link href="/tools/pdf-unlock" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
+          <Link href="/tools/pdf-unlock" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">
             PDF Unlock
           </Link>
           ,{" "}
-          <Link href="/tools/word-to-pdf" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
+          <Link href="/tools/word-to-pdf" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">
             Word to PDF
           </Link>
           , and{" "}
-          <Link href="/tools/jpg-to-pdf" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
+          <Link href="/tools/jpg-to-pdf" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">
             JPG to PDF
           </Link>
           .
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Is SammaPix completely free to use?
         </h3>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Yes. All PDF tools on SammaPix are available on the free plan with no
           daily task limits and no account required. A Pro plan exists for users
           who want additional features across the broader SammaPix toolkit (image

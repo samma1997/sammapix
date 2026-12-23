@@ -89,14 +89,13 @@ export default function SmartTrialPrompt() {
     <Dialog.Root open={open} onOpenChange={(v) => { if (!v) dismiss(); }}>
       <Dialog.Portal>
         {/* Overlay */}
-        <Dialog.Overlay className="fixed inset-0 z-50 bg-black/40 backdrop-blur-[2px] data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0" />
+        <Dialog.Overlay className="fixed inset-0 z-50 bg-[rgba(10,10,10,0.5)] backdrop-blur-[4px] data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0" />
 
         {/* Content */}
         <Dialog.Content
           className={[
-            "fixed left-1/2 top-1/2 z-50 w-full max-w-sm -translate-x-1/2 -translate-y-1/2",
-            "rounded-lg border border-hair",
-            "bg-white p-6 shadow-lg",
+            "fixed left-1/2 top-1/2 z-50 w-[calc(100vw-2rem)] max-w-[400px] -translate-x-1/2 -translate-y-1/2",
+            "rounded-2xl bg-white p-6 shadow-[inset_0_0_0_1.5px_#0A0A0A,0_24px_60px_-20px_rgba(10,10,10,0.45)]",
             "data-[state=open]:animate-in data-[state=closed]:animate-out",
             "data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
             "data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95",
@@ -109,15 +108,15 @@ export default function SmartTrialPrompt() {
           {/* Close button */}
           <Dialog.Close asChild>
             <button
-              className="absolute right-4 top-4 rounded-sm opacity-60 ring-offset-white transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ink focus:ring-offset-2"
+              className="absolute right-3 top-3 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-white text-ink shadow-[inset_0_0_0_1.5px_#0A0A0A] transition-colors hover:bg-lime focus:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2"
               aria-label="Close"
             >
-              <X className="h-4 w-4 text-grey" strokeWidth={1.5} />
+              <X className="h-4 w-4" strokeWidth={2} />
             </button>
           </Dialog.Close>
 
           {/* Headline */}
-          <Dialog.Title className="text-base font-semibold text-ink mb-2 pr-6">
+          <Dialog.Title className="pr-8 font-display text-[22px] font-bold leading-[1.15] tracking-tight text-ink mb-2">
             You&apos;re hitting your limits
           </Dialog.Title>
 
@@ -127,26 +126,26 @@ export default function SmartTrialPrompt() {
             className="text-sm text-grey mb-6 leading-relaxed"
           >
             You&apos;ve used all your free AI renames {HITS_THRESHOLD} times this week. Pro gives
-            you 200/day plus the full AI Workflow pipeline.
+            you 200 AI credits a day.
           </p>
 
           {/* Primary CTA */}
           <Link href="/pricing" onClick={dismiss}>
-            <button className="w-full inline-flex items-center justify-center px-4 py-2.5 bg-ink text-white text-sm font-semibold rounded-md hover:bg-ink/85 transition-colors mb-3">
+            <span className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-lime hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 disabled:opacity-60 mb-3">
               Try Pro free
-            </button>
+            </span>
           </Link>
 
           {/* Fine print */}
-          <p className="text-center text-[11px] text-grey/70 mb-4">
+          <p className="text-center font-mono text-[11px] text-grey mb-2">
             7-day free trial &middot; Cancel anytime
           </p>
 
           {/* Secondary CTA */}
-          <div className="flex justify-end">
+          <div className="flex justify-center">
             <button
               onClick={dismiss}
-              className="text-sm text-grey hover:text-ink transition-colors"
+              className="min-h-[40px] px-4 text-sm text-ink underline underline-offset-2 hover:no-underline"
             >
               Maybe later
             </button>

@@ -180,7 +180,7 @@ function MarginRow({ label, value, unit, max, onChange }: MarginRowProps) {
           const v = parseFloat(e.target.value);
           if (!isNaN(v)) onChange(Math.max(0, Math.min(max, v)));
         }}
-        className="w-16 px-2 py-1 text-xs border border-ink rounded bg-white text-ink focus:outline-none focus:border-[#B42318] tabular-nums text-right"
+        className="w-16 px-2 py-1 text-xs border border-ink rounded bg-white text-ink focus:outline-none focus:border-ink tabular-nums text-right"
         aria-label={`${label} margin value`}
       />
       <span className="text-[11px] text-grey w-6 shrink-0">{unit}</span>
@@ -506,7 +506,7 @@ export default function CropPdfClient() {
             className={[
               "border-2 border-dashed rounded-lg p-8 sm:p-12 text-center cursor-pointer transition-colors",
               isDragOver
-                ? "border-[#B42318] bg-white"
+                ? "border-ink bg-lime/40"
                 : "border-ink bg-paper hover:border-ink hover:bg-paper ",
             ].join(" ")}
             onClick={() => fileInputRef.current?.click()}
@@ -535,7 +535,7 @@ export default function CropPdfClient() {
                 <Crop
                   className={[
                     "h-6 w-6 transition-colors",
-                    isDragOver ? "text-[#B42318]" : "text-grey",
+                    isDragOver ? "text-ink" : "text-grey",
                   ].join(" ")}
                   strokeWidth={1.5}
                 />
@@ -578,7 +578,7 @@ export default function CropPdfClient() {
       {uiState === "loading-preview" && (
         <div className="border border-hair rounded-lg p-8 bg-white ">
           <div className="flex flex-col items-center gap-3">
-            <Loader2 className="h-8 w-8 animate-spin text-[#B42318]" strokeWidth={1.5} />
+            <Loader2 className="h-8 w-8 animate-spin text-ink" strokeWidth={1.5} />
             <p className="text-sm text-grey font-medium">
               Rendering preview&hellip;
             </p>
@@ -594,8 +594,8 @@ export default function CropPdfClient() {
         <div className="space-y-4">
           {/* File info card */}
           <div className="flex items-center gap-3 px-3 py-3 border border-hair rounded-md bg-white ">
-            <div className="w-9 h-10 rounded-sm bg-white border border-[#B42318] flex items-center justify-center flex-shrink-0">
-              <FileText className="h-4 w-4 text-[#B42318]" strokeWidth={1.5} />
+            <div className="w-9 h-10 rounded-sm bg-lime border border-ink flex items-center justify-center flex-shrink-0">
+              <FileText className="h-4 w-4 text-ink" strokeWidth={1.5} />
             </div>
             <div className="flex-1 min-w-0">
               <p className="text-xs font-medium text-ink truncate">
@@ -648,7 +648,7 @@ export default function CropPdfClient() {
                     className={[
                       "px-2.5 py-1 text-[11px] font-medium rounded border transition-colors",
                       unit === u
-                        ? "border-[#B42318] bg-white text-[#B42318]"
+                        ? "border-ink bg-ink text-white"
                         : "border-hair text-grey hover:border-ink",
                     ].join(" ")}
                   >
@@ -688,7 +688,7 @@ export default function CropPdfClient() {
           {uiState === "cropping" && (
             <div className="border border-hair rounded-lg p-6 bg-white ">
               <div className="flex flex-col items-center gap-3">
-                <Loader2 className="h-6 w-6 animate-spin text-[#B42318]" strokeWidth={1.5} />
+                <Loader2 className="h-6 w-6 animate-spin text-ink" strokeWidth={1.5} />
                 <p className="text-sm text-grey font-medium">
                   Cropping {pageCount} page{pageCount !== 1 ? "s" : ""}&hellip;
                 </p>

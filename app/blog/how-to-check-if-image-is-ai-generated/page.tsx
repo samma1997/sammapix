@@ -235,23 +235,23 @@ export default function HowToCheckIfImageIsAiGeneratedPage() {
         }
         ctaBlock={
           <div className="bg-paper border border-hair rounded-md p-6">
-            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
+            <h3 className="font-display text-base font-semibold text-ink mb-2">
               Check your image metadata now, free in your browser
             </h3>
-            <p className="text-sm text-gray-600 mb-4">
+            <p className="text-sm text-grey mb-4">
               Use the SammaPix EXIF viewer to inspect the software field and other metadata clues in any image. Nothing is uploaded; everything runs locally.
             </p>
             <div className="flex flex-wrap gap-3">
               <Link
                 href="/tools/exif"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
               >
                 Open EXIF Tool
                 <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
               </Link>
               <Link
                 href="/tools/ai-label"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-white text-gray-700 text-sm font-medium rounded-md border border-gray-200 hover:bg-gray-50 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-white text-grey text-sm font-medium rounded-md border border-hair hover:bg-paper transition-colors"
               >
                 Add AI Label
               </Link>
@@ -260,19 +260,19 @@ export default function HowToCheckIfImageIsAiGeneratedPage() {
         }
       >
         {/* Quick answer box */}
-        <div className="mb-8 p-4 bg-gray-50 border-l-4 border-ink rounded-r-md">
+        <div className="mb-8 p-4 bg-paper border-l-4 border-ink rounded-r-md">
           <p className="text-xs font-semibold text-ink mb-1.5 uppercase tracking-wide">
             Quick Answer
           </p>
-          <p className="text-sm text-gray-700 leading-relaxed">
+          <p className="text-sm text-grey leading-relaxed">
             The most reliable method is checking for a{" "}
-            <strong className="text-gray-900">Content Credentials (C2PA) manifest</strong>{" "}
+            <strong className="text-ink">Content Credentials (C2PA) manifest</strong>{" "}
             at{" "}
             <a
               href="https://contentcredentials.org/verify"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-gray-900 underline underline-offset-2"
+              className="text-ink underline underline-offset-2"
             >
               contentcredentials.org/verify
             </a>
@@ -313,7 +313,7 @@ export default function HowToCheckIfImageIsAiGeneratedPage() {
             href="https://c2pa.org"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
+            className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
           >
             Coalition for Content Provenance and Authenticity (C2PA)
           </a>
@@ -332,7 +332,7 @@ export default function HowToCheckIfImageIsAiGeneratedPage() {
             "Optionally, the creator's identity if they chose to bind it",
           ].map((item) => (
             <li key={item} className="flex items-start gap-2 text-sm text-grey leading-relaxed">
-              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-300 shrink-0" />
+              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-hair shrink-0" />
               {item}
             </li>
           ))}
@@ -347,7 +347,7 @@ export default function HowToCheckIfImageIsAiGeneratedPage() {
             href="https://contentcredentials.org/verify"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
+            className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
           >
             contentcredentials.org/verify
           </a>
@@ -378,22 +378,22 @@ export default function HowToCheckIfImageIsAiGeneratedPage() {
             <tbody className="text-grey">
               <tr className="border-b border-hair">
                 <td className="px-4 py-2.5 text-xs font-medium text-ink">ChatGPT / OpenAI API (images)</td>
-                <td className="px-4 py-2.5 text-xs font-medium text-green-600">Yes</td>
+                <td className="px-4 py-2.5 text-xs font-medium text-ink">Yes</td>
                 <td className="px-4 py-2.5 text-xs">C2PA manifest plus SynthID watermark embedded on all generated images since May 2026</td>
               </tr>
               <tr className="border-b border-hair bg-paper">
                 <td className="px-4 py-2.5 text-xs font-medium text-ink">Adobe Firefly</td>
-                <td className="px-4 py-2.5 text-xs font-medium text-green-600">Yes</td>
+                <td className="px-4 py-2.5 text-xs font-medium text-ink">Yes</td>
                 <td className="px-4 py-2.5 text-xs">One of the earliest adopters; credentials survive Photoshop round-trips</td>
               </tr>
               <tr className="border-b border-hair">
                 <td className="px-4 py-2.5 text-xs font-medium text-ink">Microsoft Designer / Bing Image Creator</td>
-                <td className="px-4 py-2.5 text-xs font-medium text-green-600">Yes</td>
+                <td className="px-4 py-2.5 text-xs font-medium text-ink">Yes</td>
                 <td className="px-4 py-2.5 text-xs">C2PA manifest embedded by default</td>
               </tr>
               <tr className="border-b border-hair bg-paper">
                 <td className="px-4 py-2.5 text-xs font-medium text-ink">Google Imagen (via Gemini)</td>
-                <td className="px-4 py-2.5 text-xs font-medium text-green-600">Yes</td>
+                <td className="px-4 py-2.5 text-xs font-medium text-ink">Yes</td>
                 <td className="px-4 py-2.5 text-xs">SynthID watermark; C2PA credential announced for broader rollout</td>
               </tr>
               <tr className="border-b border-hair">
@@ -403,7 +403,7 @@ export default function HowToCheckIfImageIsAiGeneratedPage() {
               </tr>
               <tr className="last:border-b-0">
                 <td className="px-4 py-2.5 text-xs font-medium text-ink">Stable Diffusion (local/open source)</td>
-                <td className="px-4 py-2.5 text-xs font-medium text-red-600">No</td>
+                <td className="px-4 py-2.5 text-xs font-medium text-[#B42318]">No</td>
                 <td className="px-4 py-2.5 text-xs">No credential embedding in most local UIs; some third-party plugins add it optionally</td>
               </tr>
             </tbody>
@@ -443,7 +443,7 @@ export default function HowToCheckIfImageIsAiGeneratedPage() {
             "Screenshot captures at common screen resolutions",
           ].map((item) => (
             <li key={item} className="flex items-start gap-2 text-sm text-grey leading-relaxed">
-              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-green-400 shrink-0" />
+              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-lime shrink-0" />
               {item}
             </li>
           ))}
@@ -455,7 +455,7 @@ export default function HowToCheckIfImageIsAiGeneratedPage() {
             "Adversarial attacks specifically designed to remove the watermark",
           ].map((item) => (
             <li key={item} className="flex items-start gap-2 text-sm text-grey leading-relaxed">
-              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-red-400 shrink-0" />
+              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-[#B42318] shrink-0" />
               {item}
             </li>
           ))}
@@ -473,7 +473,7 @@ export default function HowToCheckIfImageIsAiGeneratedPage() {
             href="https://synthid.withgoogle.com"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
+            className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
           >
             SynthID Detector
           </a>{" "}
@@ -507,7 +507,7 @@ export default function HowToCheckIfImageIsAiGeneratedPage() {
           Use the free{" "}
           <Link
             href="/tools/exif"
-            className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
+            className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
           >
             SammaPix EXIF viewer
           </Link>
@@ -559,42 +559,42 @@ export default function HowToCheckIfImageIsAiGeneratedPage() {
         </h3>
         <ul className="space-y-3 mb-6 pl-4">
           <li className="flex items-start gap-2 text-sm text-grey leading-relaxed">
-            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-300 shrink-0" />
+            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-hair shrink-0" />
             <span>
               <strong className="text-ink">Hands and fingers:</strong>{" "}
               Extra digits, fused fingers, or anatomically impossible joint angles. This artifact has become less common in frontier models but persists in mid-tier and locally run models.
             </span>
           </li>
           <li className="flex items-start gap-2 text-sm text-grey leading-relaxed">
-            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-300 shrink-0" />
+            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-hair shrink-0" />
             <span>
               <strong className="text-ink">Text inside the image:</strong>{" "}
               Signs, labels, book spines, and shirt graphics often contain garbled or nonsensical characters that look plausible at a glance but dissolve into noise on close inspection.
             </span>
           </li>
           <li className="flex items-start gap-2 text-sm text-grey leading-relaxed">
-            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-300 shrink-0" />
+            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-hair shrink-0" />
             <span>
               <strong className="text-ink">Reflections:</strong>{" "}
               Eyes and glasses in portraits often reflect a scene that does not match the environment the subject appears to occupy. Mirrors and reflective surfaces in the background frequently show physically inconsistent content.
             </span>
           </li>
           <li className="flex items-start gap-2 text-sm text-grey leading-relaxed">
-            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-300 shrink-0" />
+            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-hair shrink-0" />
             <span>
               <strong className="text-ink">Skin and fabric texture:</strong>{" "}
               AI models sometimes produce unnaturally smooth or perfectly uniform textures, particularly on skin, fabric weaves, and hair. Real photographs have natural variation at the pixel level.
             </span>
           </li>
           <li className="flex items-start gap-2 text-sm text-grey leading-relaxed">
-            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-300 shrink-0" />
+            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-hair shrink-0" />
             <span>
               <strong className="text-ink">Background incoherence:</strong>{" "}
               Objects in the distance sometimes merge into each other or fade in ways that do not follow natural perspective or depth of field. Architectural elements like windows and tiles can be irregular when examined closely.
             </span>
           </li>
           <li className="flex items-start gap-2 text-sm text-grey leading-relaxed">
-            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-300 shrink-0" />
+            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-hair shrink-0" />
             <span>
               <strong className="text-ink">Lighting inconsistency:</strong>{" "}
               Shadows that fall in contradictory directions, or catch-lights in eyes that do not match the apparent light source, are common in AI portraits.
@@ -704,7 +704,7 @@ export default function HowToCheckIfImageIsAiGeneratedPage() {
               Use the{" "}
               <Link
                 href="/tools/ai-label"
-                className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
+                className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
               >
                 SammaPix AI Label tool
               </Link>{" "}
@@ -718,7 +718,7 @@ export default function HowToCheckIfImageIsAiGeneratedPage() {
               Use the{" "}
               <Link
                 href="/tools/ai-label-video"
-                className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
+                className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
               >
                 SammaPix AI Label for Video
               </Link>{" "}
@@ -783,7 +783,7 @@ export default function HowToCheckIfImageIsAiGeneratedPage() {
         </div>
 
         {/* FAQ Section */}
-        <div className="mt-10 pt-8 border-t border-gray-100">
+        <div className="mt-10 pt-8 border-t border-hair">
           <h2 id="faq" className="text-lg font-semibold text-ink mb-6">
             FAQ
           </h2>

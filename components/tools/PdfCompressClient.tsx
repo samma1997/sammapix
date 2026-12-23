@@ -351,7 +351,7 @@ export default function PdfCompressClient() {
               className={[
                 "border-2 border-dashed rounded-lg p-8 sm:p-12 text-center cursor-pointer transition-colors",
                 isDragOver
-                  ? "border-[#B42318] bg-white"
+                  ? "border-ink bg-lime/40"
                   : "border-ink bg-paper hover:border-ink hover:bg-paper ",
               ].join(" ")}
               onClick={() => fileInputRef.current?.click()}
@@ -380,7 +380,7 @@ export default function PdfCompressClient() {
                   <Minimize2
                     className={[
                       "h-6 w-6 transition-colors",
-                      isDragOver ? "text-[#B42318]" : "text-grey",
+                      isDragOver ? "text-ink" : "text-grey",
                     ].join(" ")}
                     strokeWidth={1.5}
                   />
@@ -422,8 +422,8 @@ export default function PdfCompressClient() {
             <div className="space-y-4">
               {/* Card file sorgente */}
               <div className="flex items-center gap-3 px-3 py-3 border border-hair rounded-md bg-white ">
-                <div className="w-9 h-10 rounded-sm bg-white border border-[#B42318] flex items-center justify-center flex-shrink-0">
-                  <FileText className="h-4 w-4 text-[#B42318]" strokeWidth={1.5} />
+                <div className="w-9 h-10 rounded-sm bg-lime border border-ink flex items-center justify-center flex-shrink-0">
+                  <FileText className="h-4 w-4 text-ink" strokeWidth={1.5} />
                 </div>
                 <div className="flex-1 min-w-0">
                   <p className="text-xs font-medium text-ink truncate">

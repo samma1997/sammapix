@@ -19,7 +19,7 @@ import { resolveFileLimit } from "@/lib/constants";
 
 // ── Constants ─────────────────────────────────────────────────────────────
 const MAX_FILES_FREE = 20;
-const MAX_FILES_PRO = 200;
+const MAX_FILES_PRO = 500;
 const ACCEPT = ".webp,image/webp";
 
 type FileStatus = "pending" | "processing" | "done" | "error";
@@ -503,7 +503,7 @@ export default function WebpToJpgClient() {
                 </p>
                 <a
                   href="/tools/webp-to-png"
-                  className="inline-flex items-center gap-1.5 text-xs font-medium text-ink bg-yellow-200 px-3 py-1.5 rounded-md hover:bg-yellow-300 transition-colors"
+                  className="inline-flex items-center gap-1.5 text-xs font-medium text-ink bg-lime/40 px-3 py-1.5 rounded-md hover:bg-lime transition-colors"
                 >
                   Use WebP to PNG instead →
                 </a>
@@ -527,7 +527,7 @@ export default function WebpToJpgClient() {
             open={zipUpsellOpen}
             onClose={() => setZipUpsellOpen(false)}
             trigger="zip"
-            freeLimit={5}
+            freeLimit={fileLimit}
           />
         )}
         {successUpsellOpen && (

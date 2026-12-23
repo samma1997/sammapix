@@ -293,7 +293,7 @@ export default function PdfToImagePage() {
                     name: "Is this PDF to image converter free?",
                     acceptedAnswer: {
                       "@type": "Answer",
-                      text: "Yes, completely free. No signup required. Free users can convert up to 20 PDF pages at once. Pro users can convert up to 200 pages.",
+                      text: "Yes, completely free. No signup required. Free users can convert up to 20 PDF pages at once. Pro users can convert up to 500 pages.",
                     },
                   },
                   {

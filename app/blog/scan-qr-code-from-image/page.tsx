@@ -280,17 +280,17 @@ export default function ScanQrCodeFromImagePage() {
         }
         ctaBlock={
           <div className="bg-paper border border-hair rounded-md p-6">
-            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
+            <h3 className="font-display text-base font-semibold text-ink mb-2">
               Scan a QR code from any image — no camera, no upload
             </h3>
-            <p className="text-sm text-gray-600 mb-4">
+            <p className="text-sm text-grey mb-4">
               Upload your screenshot, WhatsApp image, or photo. jsQR decodes the QR code locally in your browser.
               No signup, no server, no installation required.
             </p>
             <div className="flex flex-wrap gap-3 items-center">
               <Link
                 href="/tools/qr-code-reader"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
               >
                 Open QR Code Reader, Free
                 <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -314,83 +314,83 @@ export default function ScanQrCodeFromImagePage() {
 
         {/* ── Section 1: The core problem ───────────────────────────────────── */}
 
-        <h2 id="the-problem" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="the-problem" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           The core problem: a QR code on your own screen
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Your phone&apos;s camera is designed to see the world in front of it. It cannot see what is displayed on its own screen. This creates a specific frustration that millions of people encounter: you receive a QR code as an image — via WhatsApp, email, or any messaging app — and you need to act on it, but you cannot scan what is already on your phone.
         </p>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The workarounds people try and why they often fail:
         </p>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800">Scanning the phone screen with a second phone.</strong> Works if you have a second phone, but requires awkward positioning and often results in screen glare or reflection causing scan failures. Not always available.
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink">Scanning the phone screen with a second phone.</strong> Works if you have a second phone, but requires awkward positioning and often results in screen glare or reflection causing scan failures. Not always available.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800">Forwarding the image to another device.</strong> Send the QR code image via email or AirDrop to a computer, then scan your computer screen with your phone. Adds multiple steps and delays.
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink">Forwarding the image to another device.</strong> Send the QR code image via email or AirDrop to a computer, then scan your computer screen with your phone. Adds multiple steps and delays.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800">Screenshotting and using the built-in iOS/Android QR recognition.</strong> Works sometimes on iOS 16+ (Live Text in Photos), but only for photos taken with the camera — not always for screenshots or chat-received images. Inconsistent.
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink">Screenshotting and using the built-in iOS/Android QR recognition.</strong> Works sometimes on iOS 16+ (Live Text in Photos), but only for photos taken with the camera — not always for screenshots or chat-received images. Inconsistent.
           </li>
         </ul>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The direct solution — one that works consistently on any device, requires no second phone, and adds zero steps — is a browser-based QR code reader that accepts an image file as input. You open the reader on the same device that has the image, upload the file, and the QR code is decoded in your browser in under a second.
         </p>
 
         {/* ── Section 2: Use cases ───────────────────────────────────────────── */}
 
-        <h2 id="use-cases" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="use-cases" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Common situations: WhatsApp, email, PDF, second screen
         </h2>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           QR code received via WhatsApp or Telegram
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           This is the single most common scenario. A contact shares a QR code for an event, a login, a payment, or a Wi-Fi network. The QR code arrives in the chat as an image. You tap on it, it fills the screen, but you cannot scan your own screen with your own camera. Save the image to your gallery, open the browser-based reader, upload it, done.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           QR code in an email attachment or inline image
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Booking confirmations, event tickets, two-factor authentication setup emails, and loyalty program registrations frequently include QR codes. On desktop, you are reading the email on the same computer — you cannot point your phone at a second monitor with the QR code on it (or it is inconvenient). On mobile, the QR code is in the email on your phone. In both cases, saving the image and uploading it to the reader is faster than any other approach.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           QR code embedded in a PDF document
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Boarding passes, event tickets, invoices, contracts, and government documents often contain QR codes. On desktop, take a screenshot of the PDF page at a high zoom level. On mobile, use your screen recording / screenshot function while viewing the PDF at full zoom. Upload the screenshot to the reader to decode the QR code without printing anything.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           QR code displayed on another screen or monitor
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Authentication flows for desktop apps (WhatsApp Web, Telegram Desktop, two-factor authentication setup) often display a QR code on your computer screen that you are supposed to scan with your phone. But sometimes you want to inspect what the QR code contains — or you want to copy the URL it encodes. Take a screenshot of the QR code, upload it to the reader, and see the encoded data directly.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           QR code in a photo you took earlier
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           You photographed a poster, product packaging, or business card containing a QR code but did not scan it at the time. Later, you want to retrieve the URL or contact details. Upload the photo to the reader — as long as the QR code is in focus and reasonably large in the image, jsQR will decode it.
         </p>
 
         {/* ── Section 3: Methods comparison ───────────────────────────────────── */}
 
-        <h2 id="methods-comparison" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="methods-comparison" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           All methods compared: browser, iOS, Android, desktop app
         </h2>
 
@@ -398,48 +398,48 @@ export default function ScanQrCodeFromImagePage() {
           <table className="w-full text-sm border-collapse">
             <thead>
               <tr>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Method</th>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Works on</th>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Privacy</th>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Install required</th>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Notes</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Method</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Works on</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Privacy</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Install required</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Notes</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Browser-based reader (SammaPix)</td>
-                <td className="p-3 border border-gray-200 text-gray-600">iPhone, Android, Mac, Windows, Linux</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Complete. No upload. jsQR local only.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">No. Browser only.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Fastest cross-platform method. Works for any image format.</td>
+                <td className="p-3 border border-hair text-grey font-medium">Browser-based reader (SammaPix)</td>
+                <td className="p-3 border border-hair text-grey">iPhone, Android, Mac, Windows, Linux</td>
+                <td className="p-3 border border-hair text-grey">Complete. No upload. jsQR local only.</td>
+                <td className="p-3 border border-hair text-grey">No. Browser only.</td>
+                <td className="p-3 border border-hair text-grey">Fastest cross-platform method. Works for any image format.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">iOS Live Text (Photos app)</td>
-                <td className="p-3 border border-gray-200 text-gray-600">iPhone / iPad (iOS 16+)</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Apple processes detection on-device for photos; not all image types supported.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">No. Built into iOS.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Inconsistent for screenshots. Works well for camera roll photos.</td>
+                <td className="p-3 border border-hair text-grey font-medium">iOS Live Text (Photos app)</td>
+                <td className="p-3 border border-hair text-grey">iPhone / iPad (iOS 16+)</td>
+                <td className="p-3 border border-hair text-grey">Apple processes detection on-device for photos; not all image types supported.</td>
+                <td className="p-3 border border-hair text-grey">No. Built into iOS.</td>
+                <td className="p-3 border border-hair text-grey">Inconsistent for screenshots. Works well for camera roll photos.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Google Lens (Android / iOS)</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Android (built-in), iOS (Google app)</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Image sent to Google servers for analysis.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">No (Android). Google app on iOS.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Good detection. Privacy concern for sensitive QR codes (Wi-Fi, auth).</td>
+                <td className="p-3 border border-hair text-grey font-medium">Google Lens (Android / iOS)</td>
+                <td className="p-3 border border-hair text-grey">Android (built-in), iOS (Google app)</td>
+                <td className="p-3 border border-hair text-grey">Image sent to Google servers for analysis.</td>
+                <td className="p-3 border border-hair text-grey">No (Android). Google app on iOS.</td>
+                <td className="p-3 border border-hair text-grey">Good detection. Privacy concern for sensitive QR codes (Wi-Fi, auth).</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Server-based online decoder</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Any device with a browser</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Low. Image uploaded to third-party server. Decoded content may be logged.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">No. Browser only.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Works for non-sensitive QR codes. Avoid for Wi-Fi or authentication codes.</td>
+                <td className="p-3 border border-hair text-grey font-medium">Server-based online decoder</td>
+                <td className="p-3 border border-hair text-grey">Any device with a browser</td>
+                <td className="p-3 border border-hair text-grey">Low. Image uploaded to third-party server. Decoded content may be logged.</td>
+                <td className="p-3 border border-hair text-grey">No. Browser only.</td>
+                <td className="p-3 border border-hair text-grey">Works for non-sensitive QR codes. Avoid for Wi-Fi or authentication codes.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Second phone camera</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Any phone with a camera</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Complete. No data leaves the phones.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">No.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Inconvenient. Glare and reflection often cause failures. Not always available.</td>
+                <td className="p-3 border border-hair text-grey font-medium">Second phone camera</td>
+                <td className="p-3 border border-hair text-grey">Any phone with a camera</td>
+                <td className="p-3 border border-hair text-grey">Complete. No data leaves the phones.</td>
+                <td className="p-3 border border-hair text-grey">No.</td>
+                <td className="p-3 border border-hair text-grey">Inconvenient. Glare and reflection often cause failures. Not always available.</td>
               </tr>
             </tbody>
           </table>
@@ -447,80 +447,80 @@ export default function ScanQrCodeFromImagePage() {
 
         {/* ── Section 4: Browser method ─────────────────────────────────────── */}
 
-        <h2 id="browser-method" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="browser-method" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           The browser method: fastest, private, no install
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
-          The <Link href="/tools/qr-code-reader" className="text-ink hover:underline">SammaPix QR Code Reader</Link> uses <strong className="text-gray-800">jsQR</strong> — an open-source JavaScript library that implements the ISO/IEC 18004 QR code decoding specification. It runs entirely inside your browser tab, processing the image you provide without sending anything to a server.
+        <p className="text-sm text-grey leading-relaxed mb-3">
+          The <Link href="/tools/qr-code-reader" className="text-ink hover:underline">SammaPix QR Code Reader</Link> uses <strong className="text-ink">jsQR</strong> — an open-source JavaScript library that implements the ISO/IEC 18004 QR code decoding specification. It runs entirely inside your browser tab, processing the image you provide without sending anything to a server.
         </p>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Why this is the best default method for scanning a QR code from an image:
         </p>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800">Works on the same device.</strong> You do not need a second phone. You open the reader on the same device that has the QR code image. This is the key advantage over camera-based scanning.
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink">Works on the same device.</strong> You do not need a second phone. You open the reader on the same device that has the QR code image. This is the key advantage over camera-based scanning.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800">No app installation.</strong> Open the URL in any browser. On iPhone, on Android, on Mac, on Windows. No download from the App Store or Play Store.
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink">No app installation.</strong> Open the URL in any browser. On iPhone, on Android, on Mac, on Windows. No download from the App Store or Play Store.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800">Private by design.</strong> jsQR processes pixel data locally. Your image and its decoded content stay on your device. This matters especially for Wi-Fi passwords and authentication codes.
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink">Private by design.</strong> jsQR processes pixel data locally. Your image and its decoded content stay on your device. This matters especially for Wi-Fi passwords and authentication codes.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800">No signup, no account, no expiry.</strong> Open it and use it. No email address, no registration.
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink">No signup, no account, no expiry.</strong> Open it and use it. No email address, no registration.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800">Supports all common image formats.</strong> PNG, JPEG, WebP, GIF (first frame), AVIF — whatever format your screenshot or saved image is in.
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink">Supports all common image formats.</strong> PNG, JPEG, WebP, GIF (first frame), AVIF — whatever format your screenshot or saved image is in.
           </li>
         </ul>
 
         {/* ── Section 5: How no-upload works ───────────────────────────────── */}
 
-        <h2 id="how-no-upload-works" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="how-no-upload-works" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           How no-upload processing works
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
-          When you provide an image in a web browser, the browser can read the file directly using the <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">FileReader</code> API or an <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">&lt;input type=&quot;file&quot;&gt;</code> element. The file data is loaded into browser memory — it is never automatically transmitted over the network.
+        <p className="text-sm text-grey leading-relaxed mb-3">
+          When you provide an image in a web browser, the browser can read the file directly using the <code className="text-xs bg-paper px-1 py-0.5 rounded font-mono">FileReader</code> API or an <code className="text-xs bg-paper px-1 py-0.5 rounded font-mono">&lt;input type=&quot;file&quot;&gt;</code> element. The file data is loaded into browser memory — it is never automatically transmitted over the network.
         </p>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           jsQR then processes the image data in the same browser session:
         </p>
 
         <ol className="mb-4 space-y-2">
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
+          <li className="text-sm text-grey ml-5 list-decimal">
             The image is decoded into raw pixel data using the browser&apos;s Canvas API.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
+          <li className="text-sm text-grey ml-5 list-decimal">
             jsQR scans the pixel array to detect finder patterns and locate the QR code.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
+          <li className="text-sm text-grey ml-5 list-decimal">
             The module grid is sampled, error correction is applied, and the data payload is decoded.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
+          <li className="text-sm text-grey ml-5 list-decimal">
             The decoded text string is displayed in the browser UI.
           </li>
         </ol>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           To verify this yourself: open browser DevTools (F12 on desktop), go to the Network tab, clear the log, then upload your image and decode the QR code. The Network tab will show no request carrying your image data. The only network activity is the initial page load — JavaScript, CSS, and fonts. The image and decoded result do not appear in any outgoing request.
         </p>
 
         {/* ── Tool CTA #1 ────────────────────────────────────────────────── */}
 
         <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
-          <p className="text-sm font-medium text-gray-900 mb-2">Scan your QR code image right now — no upload, no camera</p>
-          <p className="text-sm text-gray-600 mb-3">
+          <p className="text-sm font-medium text-ink mb-2">Scan your QR code image right now — no upload, no camera</p>
+          <p className="text-sm text-grey mb-3">
             Upload a screenshot, WhatsApp image, or any photo. jsQR decodes the QR code locally. Copy or open the result.
             Free, no account.
           </p>
           <Link
             href="/tools/qr-code-reader"
-            className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
           >
             Open QR Code Reader, Free <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
           </Link>
@@ -528,106 +528,106 @@ export default function ScanQrCodeFromImagePage() {
 
         {/* ── Section 6: Step by step ────────────────────────────────────────── */}
 
-        <h2 id="step-by-step" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="step-by-step" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Step by step: scan a QR code from an image
         </h2>
 
         <ol className="mb-4 space-y-3">
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Get the image file.</strong> If the QR code is in a chat message (WhatsApp, Telegram, iMessage), long-press or tap and hold the image and choose Save or Download to save it to your gallery or downloads folder. If it is a screenshot you have already taken, it is already saved.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Get the image file.</strong> If the QR code is in a chat message (WhatsApp, Telegram, iMessage), long-press or tap and hold the image and choose Save or Download to save it to your gallery or downloads folder. If it is a screenshot you have already taken, it is already saved.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Open sammapix.com/tools/qr-code-reader.</strong> Open this URL in Chrome, Safari, Firefox, or Edge — on the same device that has the image. No account or signup required.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Open sammapix.com/tools/qr-code-reader.</strong> Open this URL in Chrome, Safari, Firefox, or Edge — on the same device that has the image. No account or signup required.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Upload the image.</strong> Tap or click the upload area. On mobile, your gallery opens — select the QR code image. On desktop, your file picker opens — navigate to and select the image file. The image is read by your browser locally.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Upload the image.</strong> Tap or click the upload area. On mobile, your gallery opens — select the QR code image. On desktop, your file picker opens — navigate to and select the image file. The image is read by your browser locally.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Read the decoded content.</strong> The QR code content appears immediately: a URL, plain text, Wi-Fi credentials, vCard data, or any other encoded information. Copy the text or open the URL using the provided buttons.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Read the decoded content.</strong> The QR code content appears immediately: a URL, plain text, Wi-Fi credentials, vCard data, or any other encoded information. Copy the text or open the URL using the provided buttons.
           </li>
         </ol>
 
         {/* ── Section 7: Platform guides ─────────────────────────────────────── */}
 
-        <h2 id="platform-guides" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="platform-guides" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Platform guides: iPhone, Android, Mac, Windows
         </h2>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           iPhone (iOS)
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           If the QR code arrived via iMessage or WhatsApp: long-press the image in the conversation, tap Save. Open Safari, go to sammapix.com/tools/qr-code-reader, tap the upload area, tap Photo Library, select the saved image. Done.
         </p>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           For a QR code on screen (email, PDF, website): take a screenshot with the side button and volume up button simultaneously. Open Safari, go to sammapix.com/tools/qr-code-reader, upload the screenshot from Photos.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Android
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           If the QR code arrived via WhatsApp or Telegram: tap and hold the image, tap Save. Open Chrome or Firefox, go to sammapix.com/tools/qr-code-reader, tap the upload area, select the saved image from Downloads or Gallery. Done.
         </p>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           For a QR code on screen: press power + volume down to take a screenshot. Open Chrome, go to sammapix.com/tools/qr-code-reader, upload the screenshot.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Mac
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           For a QR code on screen: press Cmd+Shift+4, drag to select the area around the QR code. A PNG screenshot saves to your Desktop. Open Chrome or Safari, go to sammapix.com/tools/qr-code-reader, drag the PNG into the upload area or click to select. Decoded in seconds.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Windows
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Press Windows+Shift+S to open the Snipping Tool. Drag to capture the area around the QR code. The image is copied to clipboard and saved to the Snipping Tool app (or you can paste into Paint and save as PNG). Open Edge or Chrome, go to sammapix.com/tools/qr-code-reader, upload the PNG.
         </p>
 
         {/* ── Section 8: Tips for better detection ──────────────────────────── */}
 
-        <h2 id="tips-for-better-detection" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="tips-for-better-detection" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Tips for better QR code detection from images
         </h2>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800">Crop tightly around the QR code.</strong> If the QR code is a small part of a large screenshot, crop the image to show mainly the QR code before uploading. This gives jsQR more pixels per module and improves detection reliability significantly.
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink">Crop tightly around the QR code.</strong> If the QR code is a small part of a large screenshot, crop the image to show mainly the QR code before uploading. This gives jsQR more pixels per module and improves detection reliability significantly.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800">Use PNG format when possible.</strong> PNG is lossless — no compression artifacts. JPEG compression can blur the module edges of a QR code, especially at low quality settings. Screenshots on iPhone and Mac save as PNG by default, which is ideal.
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink">Use PNG format when possible.</strong> PNG is lossless — no compression artifacts. JPEG compression can blur the module edges of a QR code, especially at low quality settings. Screenshots on iPhone and Mac save as PNG by default, which is ideal.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800">Make sure all three finder patterns are visible.</strong> The three large squares in the top-left, top-right, and bottom-left corners of the QR code must be fully visible and unobstructed. If any corner is cut off, jsQR cannot locate the code.
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink">Make sure all three finder patterns are visible.</strong> The three large squares in the top-left, top-right, and bottom-left corners of the QR code must be fully visible and unobstructed. If any corner is cut off, jsQR cannot locate the code.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800">Take the screenshot with higher zoom first.</strong> If the QR code is small on screen — embedded in a long document or webpage — zoom in on it before taking the screenshot. More pixels per module means more reliable detection.
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink">Take the screenshot with higher zoom first.</strong> If the QR code is small on screen — embedded in a long document or webpage — zoom in on it before taking the screenshot. More pixels per module means more reliable detection.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800">Straighten the image if it was photographed at an angle.</strong> jsQR handles moderate perspective distortion, but extreme angles cause failures. Use a photo editor to perspective-correct an angled photo before uploading.
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink">Straighten the image if it was photographed at an angle.</strong> jsQR handles moderate perspective distortion, but extreme angles cause failures. Use a photo editor to perspective-correct an angled photo before uploading.
           </li>
         </ul>
 
         {/* ── Tool CTA #2 ────────────────────────────────────────────────── */}
 
         <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
-          <p className="text-sm font-medium text-gray-900 mb-2">Works on iPhone, Android, Mac, and Windows</p>
-          <p className="text-sm text-gray-600 mb-3">
+          <p className="text-sm font-medium text-ink mb-2">Works on iPhone, Android, Mac, and Windows</p>
+          <p className="text-sm text-grey mb-3">
             Upload any screenshot or image. jsQR decodes the QR code in your browser with no upload, no account, no camera needed.
           </p>
           <div className="flex flex-wrap gap-3">
             <Link
               href="/tools/qr-code-reader"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
             >
               Open QR Code Reader, Free <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
@@ -642,34 +642,34 @@ export default function ScanQrCodeFromImagePage() {
 
         {/* ── Section 9: Related tools ──────────────────────────────────────── */}
 
-        <h2 id="related-tools" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="related-tools" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Related tools
         </h2>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800"><Link href="/tools/qr-code-reader" className="text-ink hover:underline">QR Code Reader</Link></strong>: the tool covered in this guide. Decodes QR codes from images or live camera. No upload, no camera needed, no account.
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink"><Link href="/tools/qr-code-reader" className="text-ink hover:underline">QR Code Reader</Link></strong>: the tool covered in this guide. Decodes QR codes from images or live camera. No upload, no camera needed, no account.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800"><Link href="/blog/qr-code-reader-online" className="text-ink hover:underline">QR Code Reader Online — full guide</Link></strong>: covers how jsQR works, every data type a QR code can contain, and the difference between a reader and a scanner app. Recommended reading if you want to understand the technical details.
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink"><Link href="/blog/qr-code-reader-online" className="text-ink hover:underline">QR Code Reader Online — full guide</Link></strong>: covers how jsQR works, every data type a QR code can contain, and the difference between a reader and a scanner app. Recommended reading if you want to understand the technical details.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800"><Link href="/tools/qr-code-generator" className="text-ink hover:underline">QR Code Generator</Link></strong>: generate a QR code for any URL, text, Wi-Fi network, email, or vCard in your browser. Download PNG or SVG. No upload, no account, no expiry. See{" "}
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink"><Link href="/tools/qr-code-generator" className="text-ink hover:underline">QR Code Generator</Link></strong>: generate a QR code for any URL, text, Wi-Fi network, email, or vCard in your browser. Download PNG or SVG. No upload, no account, no expiry. See{" "}
             <Link href="/blog/qr-code-generator-online" className="text-ink hover:underline">free QR code generator guide</Link>.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800"><Link href="/tools/image-to-base64" className="text-ink hover:underline">Image to Base64</Link></strong>: convert a QR code image to a Base64 Data URI for embedding directly in HTML or CSS — no external file reference. Useful when distributing QR codes in self-contained web pages or emails.
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink"><Link href="/tools/image-to-base64" className="text-ink hover:underline">Image to Base64</Link></strong>: convert a QR code image to a Base64 Data URI for embedding directly in HTML or CSS — no external file reference. Useful when distributing QR codes in self-contained web pages or emails.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800"><Link href="/tools/heic" className="text-ink hover:underline">HEIC Converter</Link></strong>: convert iPhone HEIC photos to JPEG or PNG before uploading to the QR code reader. Some older browser versions may not display HEIC images from the camera roll — convert to JPEG first for guaranteed compatibility.
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink"><Link href="/tools/heic" className="text-ink hover:underline">HEIC Converter</Link></strong>: convert iPhone HEIC photos to JPEG or PNG before uploading to the QR code reader. Some older browser versions may not display HEIC images from the camera roll — convert to JPEG first for guaranteed compatibility.
           </li>
         </ul>
 
         {/* ── Tool CTA #3 ────────────────────────────────────────────────── */}
 
-        <div data-tts-skip className="bg-gray-50 border border-gray-200 rounded-md p-5 mb-8">
-          <p className="text-sm font-medium text-gray-900 mb-2">All QR tools, all in your browser — no account for any</p>
-          <p className="text-sm text-gray-600 mb-3">
+        <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
+          <p className="text-sm font-medium text-ink mb-2">All QR tools, all in your browser — no account for any</p>
+          <p className="text-sm text-grey mb-3">
             Read QR codes from images, generate QR codes, convert HEIC to JPEG — without uploading anything anywhere.
             No server. No signup. No watermark.
           </p>
@@ -692,13 +692,13 @@ export default function ScanQrCodeFromImagePage() {
         {/* ── FAQ ──────────────────────────────────────────────────────────── */}
 
         <section id="faq">
-          <h2 className="font-display text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+          <h2 className="font-display text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
             FAQ
           </h2>
           {faqSchema.mainEntity.map((item, i) => (
             <div key={i} className="mb-6">
-              <h3 className="font-display text-base font-medium text-gray-900 mb-2">{item.name}</h3>
-              <p className="text-sm text-gray-600 leading-relaxed">{item.acceptedAnswer.text}</p>
+              <h3 className="font-display text-base font-medium text-ink mb-2">{item.name}</h3>
+              <p className="text-sm text-grey leading-relaxed">{item.acceptedAnswer.text}</p>
             </div>
           ))}
         </section>

@@ -247,23 +247,23 @@ export default function DvLotteryPhotoRequirementsPage() {
         }
         ctaBlock={
           <div className="bg-paper border border-hair rounded-md p-6">
-            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
+            <h3 className="font-display text-base font-semibold text-ink mb-2">
               Prepare your DV Lottery photo for free
             </h3>
-            <p className="text-sm text-gray-600 mb-4">
+            <p className="text-sm text-grey mb-4">
               Crop to 1:1, resize to 600x600 px, and compress below 240 KB entirely in your browser. No upload. No account. No AI retouching that would get your entry rejected.
             </p>
             <div className="flex flex-wrap gap-3">
               <Link
                 href="/tools/passport-photo"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
               >
                 Open Passport Photo Tool
                 <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
               </Link>
               <Link
                 href="/compress-to/200kb"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-white text-gray-700 text-sm font-medium rounded-md border border-gray-200 hover:bg-gray-50 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-white text-grey text-sm font-medium rounded-md border border-hair hover:bg-paper transition-colors"
               >
                 Compress to 200KB
               </Link>
@@ -272,13 +272,13 @@ export default function DvLotteryPhotoRequirementsPage() {
         }
       >
         {/* Quick Answer */}
-        <div className="mb-8 p-4 bg-gray-50 border-l-4 border-ink rounded-r-md">
+        <div className="mb-8 p-4 bg-paper border-l-4 border-ink rounded-r-md">
           <p className="text-xs font-semibold text-ink mb-1.5 uppercase tracking-wide">
             Quick Answer
           </p>
-          <p className="text-sm text-gray-700 leading-relaxed">
+          <p className="text-sm text-grey leading-relaxed">
             A DV Lottery photo must be a square JPEG between <strong>600x600 and 1200x1200 pixels</strong>, no larger than <strong>240 KB</strong>, showing your full face against a <strong>plain white or off-white background</strong>, taken within the last six months, with no glasses, no filters, and no AI retouching. Wrong dimensions or a reused photo means automatic disqualification. Use the{" "}
-            <Link href="/tools/passport-photo" className="text-gray-900 underline underline-offset-2">
+            <Link href="/tools/passport-photo" className="text-ink underline underline-offset-2">
               free SammaPix Passport Photo tool
             </Link>{" "}
             to hit the spec in minutes, entirely in your browser.
@@ -295,7 +295,7 @@ export default function DvLotteryPhotoRequirementsPage() {
             href="https://dvprogram.state.gov"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
+            className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
           >
             dvprogram.state.gov
           </a>{" "}
@@ -304,7 +304,7 @@ export default function DvLotteryPhotoRequirementsPage() {
             href="https://travel.state.gov"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
+            className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
           >
             travel.state.gov
           </a>
@@ -323,27 +323,27 @@ export default function DvLotteryPhotoRequirementsPage() {
             <tbody className="text-grey">
               <tr className="border-b border-hair">
                 <td className="px-4 py-2.5 text-xs font-medium text-ink">Pixel dimensions</td>
-                <td className="px-4 py-2.5 text-xs font-semibold text-green-700">600x600 to 1200x1200 px (square)</td>
+                <td className="px-4 py-2.5 text-xs font-semibold text-ink">600x600 to 1200x1200 px (square)</td>
                 <td className="px-4 py-2.5 text-xs">Must be perfectly square. 600x600 is the safe universal target.</td>
               </tr>
               <tr className="border-b border-hair bg-paper">
                 <td className="px-4 py-2.5 text-xs font-medium text-ink">File format</td>
-                <td className="px-4 py-2.5 text-xs font-semibold text-green-700">JPEG only (.jpg)</td>
+                <td className="px-4 py-2.5 text-xs font-semibold text-ink">JPEG only (.jpg)</td>
                 <td className="px-4 py-2.5 text-xs">PNG, HEIC, WEBP, PDF are not accepted.</td>
               </tr>
               <tr className="border-b border-hair">
                 <td className="px-4 py-2.5 text-xs font-medium text-ink">Maximum file size</td>
-                <td className="px-4 py-2.5 text-xs font-semibold text-green-700">240 KB</td>
+                <td className="px-4 py-2.5 text-xs font-semibold text-ink">240 KB</td>
                 <td className="px-4 py-2.5 text-xs">Target 200 KB or below to leave a buffer.</td>
               </tr>
               <tr className="border-b border-hair bg-paper">
                 <td className="px-4 py-2.5 text-xs font-medium text-ink">Background</td>
-                <td className="px-4 py-2.5 text-xs font-semibold text-green-700">Plain white or off-white</td>
+                <td className="px-4 py-2.5 text-xs font-semibold text-ink">Plain white or off-white</td>
                 <td className="px-4 py-2.5 text-xs">No patterns, shadows, or other people visible.</td>
               </tr>
               <tr className="border-b border-hair">
                 <td className="px-4 py-2.5 text-xs font-medium text-ink">Recency</td>
-                <td className="px-4 py-2.5 text-xs font-semibold text-green-700">Taken within the last 6 months</td>
+                <td className="px-4 py-2.5 text-xs font-semibold text-ink">Taken within the last 6 months</td>
                 <td className="px-4 py-2.5 text-xs">Reusing a photo from a prior entry is a disqualifying error.</td>
               </tr>
               <tr className="border-b border-hair bg-paper">
@@ -358,17 +358,17 @@ export default function DvLotteryPhotoRequirementsPage() {
               </tr>
               <tr className="border-b border-hair bg-paper">
                 <td className="px-4 py-2.5 text-xs font-medium text-ink">Glasses</td>
-                <td className="px-4 py-2.5 text-xs font-semibold text-red-600">Not permitted (since 2016)</td>
+                <td className="px-4 py-2.5 text-xs font-semibold text-[#B42318]">Not permitted (since 2016)</td>
                 <td className="px-4 py-2.5 text-xs">Glasses are banned regardless of prescription or tint.</td>
               </tr>
               <tr className="border-b border-hair">
                 <td className="px-4 py-2.5 text-xs font-medium text-ink">Head coverings</td>
-                <td className="px-4 py-2.5 text-xs font-semibold text-red-600">Not permitted except religious</td>
+                <td className="px-4 py-2.5 text-xs font-semibold text-[#B42318]">Not permitted except religious</td>
                 <td className="px-4 py-2.5 text-xs">A signed statement of religious practice must accompany religious exemption requests.</td>
               </tr>
               <tr className="border-b border-hair bg-paper">
                 <td className="px-4 py-2.5 text-xs font-medium text-ink">AI or filter edits</td>
-                <td className="px-4 py-2.5 text-xs font-semibold text-red-600">Rejected since January 2026</td>
+                <td className="px-4 py-2.5 text-xs font-semibold text-[#B42318]">Rejected since January 2026</td>
                 <td className="px-4 py-2.5 text-xs">Crop, resize, and compress only. No AI skin, face, or background alteration.</td>
               </tr>
               <tr>
@@ -395,11 +395,11 @@ export default function DvLotteryPhotoRequirementsPage() {
         </p>
         <p className="text-sm text-grey leading-relaxed mb-4">
           The only accepted file format is <strong>JPEG</strong> (the .jpg extension). If your phone saves photos as HEIC (the default on modern iPhones), you need to convert first. SammaPix converts HEIC to JPEG automatically when you use the{" "}
-          <Link href="/tools/passport-photo" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
+          <Link href="/tools/passport-photo" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">
             Passport Photo tool
           </Link>
           , or you can use the dedicated{" "}
-          <Link href="/convert/heic-to-jpg" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
+          <Link href="/convert/heic-to-jpg" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">
             HEIC to JPG converter
           </Link>
           .
@@ -418,22 +418,22 @@ export default function DvLotteryPhotoRequirementsPage() {
 
         <ul className="space-y-3 mb-6 pl-4">
           <li className="flex items-start gap-2 text-sm text-grey leading-relaxed">
-            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-green-400 shrink-0" />
+            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-lime shrink-0" />
             <span><strong className="text-ink">Under 200 KB</strong>: safe zone with a comfortable buffer. Recommended.</span>
           </li>
           <li className="flex items-start gap-2 text-sm text-grey leading-relaxed">
-            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-amber-400 shrink-0" />
+            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-lime shrink-0" />
             <span><strong className="text-ink">200 to 240 KB</strong>: technically valid but too close to the limit. One re-save can push you over.</span>
           </li>
           <li className="flex items-start gap-2 text-sm text-grey leading-relaxed">
-            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-red-400 shrink-0" />
+            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-[#B42318] shrink-0" />
             <span><strong className="text-ink">Over 240 KB</strong>: the system will block your submission entirely.</span>
           </li>
         </ul>
 
         <p className="text-sm text-grey leading-relaxed mb-4">
           Use the{" "}
-          <Link href="/compress-to/200kb" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
+          <Link href="/compress-to/200kb" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">
             SammaPix Compress to 200KB tool
           </Link>{" "}
           to bring any JPEG down to a target file size in seconds. The tool adjusts JPEG quality automatically to hit the target, runs entirely in your browser, and does not alter the pixel dimensions.
@@ -486,30 +486,30 @@ export default function DvLotteryPhotoRequirementsPage() {
 
         <ul className="space-y-3 mb-6 pl-4">
           <li className="flex items-start gap-2 text-sm text-grey leading-relaxed">
-            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-red-400 shrink-0" />
+            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-[#B42318] shrink-0" />
             <span><strong className="text-ink">Rejected:</strong> AI skin smoothing, blemish removal, face slimming, eye enlargement, AI-generated background replacement, portrait AI modes on smartphones (Samsung AI Remaster, Google Photo Unblur, iPhone Photogenic, etc.).</span>
           </li>
           <li className="flex items-start gap-2 text-sm text-grey leading-relaxed">
-            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-red-400 shrink-0" />
+            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-[#B42318] shrink-0" />
             <span><strong className="text-ink">Rejected:</strong> Any filter that alters skin tone, adds makeup, or changes the color rendering of the face compared to the original photograph.</span>
           </li>
           <li className="flex items-start gap-2 text-sm text-grey leading-relaxed">
-            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-green-400 shrink-0" />
+            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-lime shrink-0" />
             <span><strong className="text-ink">Permitted:</strong> Cropping to a 1:1 square, resizing to 600x600 pixels, JPEG compression to reduce file size, basic brightness/contrast adjustments that do not alter facial features.</span>
           </li>
           <li className="flex items-start gap-2 text-sm text-grey leading-relaxed">
-            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-green-400 shrink-0" />
+            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-lime shrink-0" />
             <span><strong className="text-ink">Permitted:</strong> Converting from HEIC to JPEG. Rotating the image upright. Standard color correction on a calibrated monitor.</span>
           </li>
         </ul>
 
         <p className="text-sm text-grey leading-relaxed mb-4">
           SammaPix tools are compliant with the 2026 rule because they only perform geometric and compression operations. The{" "}
-          <Link href="/tools/passport-photo" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
+          <Link href="/tools/passport-photo" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">
             Passport Photo tool
           </Link>{" "}
           crops and resizes. The{" "}
-          <Link href="/tools/compress" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
+          <Link href="/tools/compress" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">
             Compress tool
           </Link>{" "}
           reduces file size by adjusting JPEG quality. Neither tool touches facial data, skin rendering, or background appearance.
@@ -567,8 +567,8 @@ export default function DvLotteryPhotoRequirementsPage() {
               </tr>
               <tr className="border-b border-hair">
                 <td className="px-4 py-2.5 text-xs font-medium text-ink">Glasses</td>
-                <td className="px-4 py-2.5 text-xs font-medium text-red-600">Prohibited</td>
-                <td className="px-4 py-2.5 text-xs font-medium text-red-600">Prohibited</td>
+                <td className="px-4 py-2.5 text-xs font-medium text-[#B42318]">Prohibited</td>
+                <td className="px-4 py-2.5 text-xs font-medium text-[#B42318]">Prohibited</td>
               </tr>
               <tr className="border-b border-hair bg-paper">
                 <td className="px-4 py-2.5 text-xs font-medium text-ink">Expression</td>
@@ -586,11 +586,11 @@ export default function DvLotteryPhotoRequirementsPage() {
 
         <p className="text-sm text-grey leading-relaxed mb-4">
           The practical takeaway: if you have access to a digital copy of a recently taken US passport photo, you can use SammaPix to resize it from 1200x1200 to 600x600 and compress it below 200 KB to create a valid DV Lottery submission. Use the{" "}
-          <Link href="/tools/resizepack" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
+          <Link href="/tools/resizepack" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">
             Resize tool
           </Link>{" "}
           to adjust dimensions and the{" "}
-          <Link href="/compress-to/200kb" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
+          <Link href="/compress-to/200kb" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">
             Compress to 200KB tool
           </Link>{" "}
           to handle the file size requirement.
@@ -700,7 +700,7 @@ export default function DvLotteryPhotoRequirementsPage() {
             href="https://dvprogram.state.gov"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
+            className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
           >
             dvprogram.state.gov
           </a>
@@ -720,7 +720,7 @@ export default function DvLotteryPhotoRequirementsPage() {
             "Selection results are not sent by email or mail. You must check the status yourself using the confirmation number.",
           ].map((item) => (
             <li key={item} className="flex items-start gap-2 text-sm text-grey leading-relaxed">
-              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-300 shrink-0" />
+              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-hair shrink-0" />
               {item}
             </li>
           ))}
@@ -752,7 +752,7 @@ export default function DvLotteryPhotoRequirementsPage() {
         </div>
 
         {/* FAQ Section */}
-        <div className="mt-10 pt-8 border-t border-gray-100">
+        <div className="mt-10 pt-8 border-t border-hair">
           <h2 id="faq" className="text-lg font-semibold text-ink mb-6">
             FAQ
           </h2>

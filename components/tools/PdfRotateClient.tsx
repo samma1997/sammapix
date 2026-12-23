@@ -82,11 +82,11 @@ function PageThumbnail({ canvas, pageIndex, rotation, onRotate }: ThumbnailProps
           style={{ transform: `rotate(${displayRotation}deg)` }}
         />
         {/* Page number badge */}
-        <div className="absolute bottom-1 right-1 text-[9px] font-semibold text-white bg-black/50 rounded px-1 py-0.5 tabular-nums">
+        <div className="absolute bottom-1 right-1 text-[9px] font-semibold text-white bg-ink rounded px-1 py-0.5 tabular-nums">
           {pageIndex + 1}
         </div>
         {displayRotation !== 0 && (
-          <div className="absolute top-1 left-1 text-[9px] font-semibold text-white bg-lime/50 rounded px-1 py-0.5 tabular-nums">
+          <div className="absolute top-1 left-1 text-[9px] font-semibold text-ink bg-lime rounded px-1 py-0.5 tabular-nums">
             {displayRotation}°
           </div>
         )}

@@ -192,15 +192,15 @@ export default function BrowserBasedImageToolsPrivacyGuidePage() {
         }
         ctaBlock={
           <div className="bg-paper border border-hair rounded-md p-6">
-            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
+            <h3 className="font-display text-base font-semibold text-ink mb-2">
               Process images privately, 100% in your browser
             </h3>
-            <p className="text-sm text-gray-600 mb-4">
+            <p className="text-sm text-grey mb-4">
               SammaPix runs {TOOL_COUNT} image tools entirely in your browser. No uploads, no accounts required for basic use, no file size limits. Compress, convert, strip EXIF, resize, and rename , all locally.
             </p>
             <Link
               href="/tools/compress"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
             >
               Open SammaPix free
               <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -222,16 +222,16 @@ export default function BrowserBasedImageToolsPrivacyGuidePage() {
           </div>
         </div>
 
-        <h2 id="what-are-browser-based-tools" className="text-lg font-semibold text-gray-900 mt-10 mb-3">
+        <h2 id="what-are-browser-based-tools" className="text-lg font-semibold text-ink mt-10 mb-3">
           What are browser-based image tools?
         </h2>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Browser-based image tools are web applications that run image processing algorithms entirely inside your browser, using JavaScript and WebAssembly, without sending your files to any external server. The processing happens locally in your browser&apos;s memory (RAM), using your device&apos;s CPU, with results written back to a downloadable file on your machine.
         </p>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The distinction matters because most image editors that look like browser tools are actually cloud-based tools with a browser interface. You open them in a browser tab, but when you click &ldquo;compress&rdquo; or &ldquo;convert,&rdquo; your file is uploaded to the company&apos;s servers, processed remotely, and sent back. The browser is just the interface . The work happens elsewhere.
         </p>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           True browser-based tools use the browser as the execution environment itself. The WebAssembly runtime, the compression codec, the image manipulation algorithms , all of it runs in your browser tab, on your hardware, isolated from any network request related to your file.
         </p>
 
@@ -264,27 +264,27 @@ export default function BrowserBasedImageToolsPrivacyGuidePage() {
             >
               <Icon className="h-4 w-4 text-grey/70 shrink-0 mt-0.5" strokeWidth={1.5} />
               <div>
-                <p className="text-xs font-semibold text-gray-800 mb-0.5">{title}</p>
-                <p className="text-xs text-gray-500 leading-relaxed">{detail}</p>
+                <p className="text-xs font-semibold text-ink mb-0.5">{title}</p>
+                <p className="text-xs text-grey leading-relaxed">{detail}</p>
               </div>
             </div>
           ))}
         </div>
 
-        <h2 id="why-privacy-matters" className="text-lg font-semibold text-gray-900 mt-10 mb-3">
+        <h2 id="why-privacy-matters" className="text-lg font-semibold text-ink mt-10 mb-3">
           Why privacy image editing matters more in 2026
         </h2>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Privacy concerns around image uploads have grown significantly as people become more aware of what their photos contain. A 2024 survey by the International Association of Privacy Professionals found that 68% of users are concerned about uploading personal photos to third-party online services. The concern is not abstract . It is rooted in what digital images actually carry.
         </p>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Every JPEG or TIFF file contains EXIF metadata embedded directly in the file: GPS coordinates accurate to within a few meters, device serial numbers, timestamps, and camera settings. When you upload a photo to a cloud-based image tool, you are not just sharing the visual content. You are sharing all of this metadata with the service provider, their CDN partners, and potentially their analytics integrations.
         </p>
 
-        <h3 className="font-display text-sm font-semibold text-gray-800 mt-6 mb-2">
+        <h3 className="font-display text-sm font-semibold text-ink mt-6 mb-2">
           Who needs privacy image editing most
         </h3>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Several professional and personal use cases make private, no-upload image editing essential rather than merely preferable.
         </p>
         <ul className="space-y-2 mb-4 pl-4">
@@ -295,26 +295,26 @@ export default function BrowserBasedImageToolsPrivacyGuidePage() {
             "Healthcare workers. Patient photos for clinical documentation must not be processed by consumer cloud services under HIPAA guidelines.",
             "Anyone selling items online. Marketplace listing photos taken at home embed your home\u0027s GPS coordinates in the file.",
           ].map((item) => (
-            <li key={item} className="flex items-start gap-2 text-sm text-gray-600 leading-relaxed">
-              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-300 shrink-0" />
+            <li key={item} className="flex items-start gap-2 text-sm text-grey leading-relaxed">
+              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-hair shrink-0" />
               {item}
             </li>
           ))}
         </ul>
 
         <div className="border border-hair rounded-md px-4 py-4 mb-6 bg-paper">
-          <p className="text-xs font-semibold text-gray-700 uppercase tracking-wide mb-2">
+          <p className="text-xs font-semibold text-grey uppercase tracking-wide mb-2">
             Key Fact
           </p>
-          <p className="text-sm text-gray-700 leading-relaxed">
+          <p className="text-sm text-grey leading-relaxed">
             Browser-based image tools process files 100% locally . The image data exists only in your browser&apos;s memory during processing and is never transmitted over a network connection. This is verifiable by opening your browser&apos;s network inspector (F12 &rarr; Network) and confirming that no image upload request is made when you process a file.
           </p>
         </div>
 
-        <h2 id="browser-vs-cloud" className="text-lg font-semibold text-gray-900 mt-10 mb-4">
+        <h2 id="browser-vs-cloud" className="text-lg font-semibold text-ink mt-10 mb-4">
           Browser-based vs cloud-based image tools: full comparison
         </h2>
-        <p className="text-sm text-gray-600 leading-relaxed mb-5">
+        <p className="text-sm text-grey leading-relaxed mb-5">
           The best way to understand the privacy difference is to compare how each architecture handles your files across every dimension that matters.
         </p>
 
@@ -322,9 +322,9 @@ export default function BrowserBasedImageToolsPrivacyGuidePage() {
           <table className="w-full text-xs border-collapse min-w-[520px]">
             <thead>
               <tr className="border-b border-hair">
-                <th className="text-left py-2.5 px-3 font-semibold text-gray-700 bg-paper">Dimension</th>
-                <th className="text-center py-2.5 px-3 font-semibold text-gray-700 bg-paper">Browser-Based</th>
-                <th className="text-center py-2.5 px-3 font-semibold text-gray-700 bg-paper">Cloud-Based</th>
+                <th className="text-left py-2.5 px-3 font-semibold text-grey bg-paper">Dimension</th>
+                <th className="text-center py-2.5 px-3 font-semibold text-grey bg-paper">Browser-Based</th>
+                <th className="text-center py-2.5 px-3 font-semibold text-grey bg-paper">Cloud-Based</th>
               </tr>
             </thead>
             <tbody>
@@ -341,12 +341,12 @@ export default function BrowserBasedImageToolsPrivacyGuidePage() {
                 { dimension: "Data stored by provider", browser: false, cloud: null, browserText: null, cloudText: "Varies by policy" },
               ].map((row, i) => (
                 <tr key={row.dimension} className={`border-b border-hair ${i % 2 === 0 ? "" : "bg-paper"}`}>
-                  <td className="py-2.5 px-3 text-gray-700 font-medium">{row.dimension}</td>
+                  <td className="py-2.5 px-3 text-grey font-medium">{row.dimension}</td>
                   <td className="py-2.5 px-3 text-center">
-                    {row.browserText ? (<span className="text-gray-800 font-medium">{row.browserText}</span>) : row.browser === true ? (<Check className="h-3.5 w-3.5 text-green-600 mx-auto" strokeWidth={2} />) : (<X className="h-3.5 w-3.5 text-red-500 mx-auto" strokeWidth={2} />)}
+                    {row.browserText ? (<span className="text-ink font-medium">{row.browserText}</span>) : row.browser === true ? (<Check className="h-3.5 w-3.5 text-ink mx-auto" strokeWidth={2} />) : (<X className="h-3.5 w-3.5 text-[#B42318] mx-auto" strokeWidth={2} />)}
                   </td>
                   <td className="py-2.5 px-3 text-center">
-                    {row.cloudText ? (<span className="text-gray-500">{row.cloudText}</span>) : row.cloud === true ? (<Check className="h-3.5 w-3.5 text-green-600 mx-auto" strokeWidth={2} />) : (<X className="h-3.5 w-3.5 text-red-500 mx-auto" strokeWidth={2} />)}
+                    {row.cloudText ? (<span className="text-grey">{row.cloudText}</span>) : row.cloud === true ? (<Check className="h-3.5 w-3.5 text-ink mx-auto" strokeWidth={2} />) : (<X className="h-3.5 w-3.5 text-[#B42318] mx-auto" strokeWidth={2} />)}
                   </td>
                 </tr>
               ))}
@@ -354,25 +354,25 @@ export default function BrowserBasedImageToolsPrivacyGuidePage() {
           </table>
         </div>
 
-        <h2 id="best-tools-2026" className="text-lg font-semibold text-gray-900 mt-10 mb-3">
+        <h2 id="best-tools-2026" className="text-lg font-semibold text-ink mt-10 mb-3">
           The best browser-based image tools in 2026
         </h2>
-        <p className="text-sm text-gray-600 leading-relaxed mb-5">
+        <p className="text-sm text-grey leading-relaxed mb-5">
           The following tools are all verified to process images locally in the browser. Each has been evaluated for scope of features, privacy architecture, and practical usability.
         </p>
 
         <div className="border border-hair rounded-md p-4 mb-4">
           <div className="flex items-start justify-between gap-3 mb-2">
             <div>
-              <h3 className="font-display text-sm font-semibold text-gray-900">1. SammaPix</h3>
+              <h3 className="font-display text-sm font-semibold text-ink">1. SammaPix</h3>
               <p className="text-xs text-grey/70">sammapix.com — Free, no account required</p>
             </div>
             <span className="text-[10px] font-semibold bg-paper text-ink px-2 py-0.5 rounded border border-hair uppercase tracking-wide shrink-0">Best Overall</span>
           </div>
-          <p className="text-sm text-gray-600 leading-relaxed mb-3">
+          <p className="text-sm text-grey leading-relaxed mb-3">
             SammaPix is the most comprehensive browser-based image tool suite available in 2026. It offers {TOOL_COUNT} tools including compression, WebP conversion, EXIF removal, GPS stripping, batch processing, AI-powered renaming, format conversion, resizing, watermarking, film filters, duplicate detection, and travel photo mapping , all running entirely in your browser with zero uploads.
           </p>
-          <p className="text-sm text-gray-600 leading-relaxed mb-3">
+          <p className="text-sm text-grey leading-relaxed mb-3">
             The privacy architecture is verifiable: open the browser&apos;s network inspector during any operation and confirm that no image upload request is made. The entire processing pipeline, including the compression codec and format conversion engine, runs in the browser tab using JavaScript and the Canvas API.
           </p>
           <div className="flex flex-wrap gap-2 mt-3">
@@ -383,7 +383,7 @@ export default function BrowserBasedImageToolsPrivacyGuidePage() {
               { label: "AI Rename", href: "/tools/ai-rename" },
               { label: "Resize", href: "/tools/resizepack" },
             ].map(({ label, href }) => (
-              <Link key={label} href={href} className="text-[11px] font-medium bg-paper text-gray-700 px-2.5 py-1 rounded border border-hair hover:border-ink transition-colors">{label}</Link>
+              <Link key={label} href={href} className="text-[11px] font-medium bg-paper text-grey px-2.5 py-1 rounded border border-hair hover:border-ink transition-colors">{label}</Link>
             ))}
           </div>
         </div>
@@ -391,12 +391,12 @@ export default function BrowserBasedImageToolsPrivacyGuidePage() {
         <div className="border border-hair rounded-md p-4 mb-4">
           <div className="flex items-start justify-between gap-3 mb-2">
             <div>
-              <h3 className="font-display text-sm font-semibold text-gray-900">2. Squoosh</h3>
+              <h3 className="font-display text-sm font-semibold text-ink">2. Squoosh</h3>
               <p className="text-xs text-grey/70">squoosh.app — Free, by Google Chrome Labs</p>
             </div>
-            <span className="text-[10px] font-semibold bg-paper text-gray-600 px-2 py-0.5 rounded border border-hair uppercase tracking-wide shrink-0">Best for Compression</span>
+            <span className="text-[10px] font-semibold bg-paper text-grey px-2 py-0.5 rounded border border-hair uppercase tracking-wide shrink-0">Best for Compression</span>
           </div>
-          <p className="text-sm text-gray-600 leading-relaxed mb-3">
+          <p className="text-sm text-grey leading-relaxed mb-3">
             Squoosh is a single-file compression tool built by Google Chrome Labs that runs its codecs (MozJPEG, WebP, AVIF, OxiPNG, and more) entirely in the browser via WebAssembly. It is the gold standard for evaluating compression quality settings . The side-by-side view and live quality slider make it excellent for understanding the quality-size tradeoff. Limitation: one file at a time, no batch processing.
           </p>
         </div>
@@ -404,12 +404,12 @@ export default function BrowserBasedImageToolsPrivacyGuidePage() {
         <div className="border border-hair rounded-md p-4 mb-4">
           <div className="flex items-start justify-between gap-3 mb-2">
             <div>
-              <h3 className="font-display text-sm font-semibold text-gray-900">3. Photopea</h3>
+              <h3 className="font-display text-sm font-semibold text-ink">3. Photopea</h3>
               <p className="text-xs text-grey/70">photopea.com — Free (ad-supported)</p>
             </div>
-            <span className="text-[10px] font-semibold bg-paper text-gray-600 px-2 py-0.5 rounded border border-hair uppercase tracking-wide shrink-0">Best for Editing</span>
+            <span className="text-[10px] font-semibold bg-paper text-grey px-2 py-0.5 rounded border border-hair uppercase tracking-wide shrink-0">Best for Editing</span>
           </div>
-          <p className="text-sm text-gray-600 leading-relaxed mb-3">
+          <p className="text-sm text-grey leading-relaxed mb-3">
             Photopea is a full-featured image editor that runs entirely in the browser and is compatible with Photoshop PSD files, GIMP XCF, and all standard web formats. Files are processed locally. It is the most capable browser-based alternative to Photoshop for complex editing tasks: layers, masks, blending modes, and filters. Not optimized for batch operations or privacy workflows, but genuinely impressive for single-file editing.
           </p>
         </div>
@@ -417,49 +417,49 @@ export default function BrowserBasedImageToolsPrivacyGuidePage() {
         <div className="border border-hair rounded-md p-4 mb-6">
           <div className="flex items-start justify-between gap-3 mb-2">
             <div>
-              <h3 className="font-display text-sm font-semibold text-gray-900">4. SVGOMG</h3>
+              <h3 className="font-display text-sm font-semibold text-ink">4. SVGOMG</h3>
               <p className="text-xs text-grey/70">jakearchibald.github.io/svgomg — Free</p>
             </div>
-            <span className="text-[10px] font-semibold bg-paper text-gray-600 px-2 py-0.5 rounded border border-hair uppercase tracking-wide shrink-0">Best for SVG</span>
+            <span className="text-[10px] font-semibold bg-paper text-grey px-2 py-0.5 rounded border border-hair uppercase tracking-wide shrink-0">Best for SVG</span>
           </div>
-          <p className="text-sm text-gray-600 leading-relaxed">
+          <p className="text-sm text-grey leading-relaxed">
             SVGOMG is a browser-based interface for SVGO (SVG Optimizer) built by Jake Archibald. It strips unnecessary metadata, comments, and redundant attributes from SVG files, reducing file sizes by 30–70% with no visual change. All processing runs locally. The definitive browser-based SVG optimization tool.
           </p>
         </div>
 
-        <h2 id="how-it-works" className="text-lg font-semibold text-gray-900 mt-10 mb-3">
+        <h2 id="how-it-works" className="text-lg font-semibold text-ink mt-10 mb-3">
           How browser-based image processing works technically
         </h2>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Understanding the technical mechanism reinforces why the privacy guarantee is architectural rather than trust-based. Browser-based image processing uses three primary technologies.
         </p>
 
-        <h3 className="font-display text-sm font-semibold text-gray-800 mt-6 mb-2">1. JavaScript File API</h3>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
-          The browser&apos;s File API allows a web page to read files from your device&apos;s disk into browser memory. When you drag an image onto a browser-based tool, the file is read into a JavaScript <code className="text-xs bg-paper px-1.5 py-0.5 rounded text-gray-700">ArrayBuffer</code> , a raw binary representation in RAM. This read operation is local: no network request is made.
+        <h3 className="font-display text-sm font-semibold text-ink mt-6 mb-2">1. JavaScript File API</h3>
+        <p className="text-sm text-grey leading-relaxed mb-3">
+          The browser&apos;s File API allows a web page to read files from your device&apos;s disk into browser memory. When you drag an image onto a browser-based tool, the file is read into a JavaScript <code className="text-xs bg-paper px-1.5 py-0.5 rounded text-grey">ArrayBuffer</code> , a raw binary representation in RAM. This read operation is local: no network request is made.
         </p>
 
-        <h3 className="font-display text-sm font-semibold text-gray-800 mt-6 mb-2">2. Canvas API and WebAssembly</h3>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <h3 className="font-display text-sm font-semibold text-ink mt-6 mb-2">2. Canvas API and WebAssembly</h3>
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The raw image data is decoded and rendered to an in-memory HTML5 Canvas element. Pixel manipulation (compression, format conversion, resizing, color adjustments) is applied directly to this canvas using JavaScript or compiled WebAssembly modules. WebAssembly allows near-native performance for computationally intensive operations like codec encoding. The Squoosh tool, for example, runs the full MozJPEG and AVIF encoders as WebAssembly modules entirely in the browser.
         </p>
 
-        <h3 className="font-display text-sm font-semibold text-gray-800 mt-6 mb-2">3. Blob URL and download</h3>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
-          After processing, the output image data is serialized from canvas back into a binary Blob , a file-like object in memory. A temporary URL is created pointing to this Blob using <code className="text-xs bg-paper px-1.5 py-0.5 rounded text-gray-700">URL.createObjectURL()</code>. Clicking &ldquo;Download&rdquo; triggers a standard browser file download from this local URL . No server involved. The Blob is revoked from memory after download.
+        <h3 className="font-display text-sm font-semibold text-ink mt-6 mb-2">3. Blob URL and download</h3>
+        <p className="text-sm text-grey leading-relaxed mb-3">
+          After processing, the output image data is serialized from canvas back into a binary Blob , a file-like object in memory. A temporary URL is created pointing to this Blob using <code className="text-xs bg-paper px-1.5 py-0.5 rounded text-grey">URL.createObjectURL()</code>. Clicking &ldquo;Download&rdquo; triggers a standard browser file download from this local URL . No server involved. The Blob is revoked from memory after download.
         </p>
 
         <div className="border border-hair rounded-md px-4 py-4 mb-6 bg-paper">
-          <p className="text-xs font-semibold text-gray-700 uppercase tracking-wide mb-2">How to verify a tool is truly browser-based</p>
-          <p className="text-sm text-gray-700 leading-relaxed">
+          <p className="text-xs font-semibold text-grey uppercase tracking-wide mb-2">How to verify a tool is truly browser-based</p>
+          <p className="text-sm text-grey leading-relaxed">
             Open Developer Tools (F12), go to the Network tab, filter by &ldquo;Fetch/XHR&rdquo;, and process an image. If no outbound request containing your image data appears, the tool is genuinely browser-based. If you see a POST request to an external domain during processing, the tool is cloud-based despite its browser interface.
           </p>
         </div>
 
-        <h2 id="when-cloud-is-right" className="text-lg font-semibold text-gray-900 mt-10 mb-3">
+        <h2 id="when-cloud-is-right" className="text-lg font-semibold text-ink mt-10 mb-3">
           When cloud-based tools are still the right choice
         </h2>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Browser-based tools are the right default for privacy image editing, but cloud tools have genuine advantages for specific tasks. Understanding the tradeoff helps you make informed decisions rather than dogmatic ones.
         </p>
         <ul className="space-y-2 mb-4 pl-4">
@@ -469,27 +469,27 @@ export default function BrowserBasedImageToolsPrivacyGuidePage() {
             "Automated pipelines and CI/CD integration are better served by cloud APIs with programmatic access than by browser-based tools designed for human interaction.",
             "Team collaboration features (shared asset libraries, comment threads, approval workflows) require a server-side storage layer that browser-only tools cannot provide.",
           ].map((item) => (
-            <li key={item} className="flex items-start gap-2 text-sm text-gray-600 leading-relaxed">
-              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-300 shrink-0" />
+            <li key={item} className="flex items-start gap-2 text-sm text-grey leading-relaxed">
+              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-hair shrink-0" />
               {item}
             </li>
           ))}
         </ul>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The practical workflow for most photographers and web professionals is a combination: use browser-based tools for the compression, conversion, EXIF removal, and renaming steps where privacy matters, and use cloud tools selectively for AI-heavy tasks where the quality difference justifies the upload.
         </p>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Background removal in particular has improved enough on the browser side that paying remove.bg is no longer the obvious answer — see our{" "}
-          <Link href="/blog/best-free-remove-bg-alternatives-2026" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700">
+          <Link href="/blog/best-free-remove-bg-alternatives-2026" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey">
             comparison of 7 free remove.bg alternatives
           </Link>{" "}
           tested on real product shots and portraits.
         </p>
 
-        <h2 id="sammapix-workflow" className="text-lg font-semibold text-gray-900 mt-10 mb-3">
+        <h2 id="sammapix-workflow" className="text-lg font-semibold text-ink mt-10 mb-3">
           A complete no-upload image workflow with SammaPix
         </h2>
-        <p className="text-sm text-gray-600 leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           The best way to understand the practical value of browser-based tools is to walk through a complete image processing workflow : from raw camera files to web-ready, privacy-clean output, without a single upload.
         </p>
 
@@ -504,11 +504,11 @@ export default function BrowserBasedImageToolsPrivacyGuidePage() {
           ].map(({ step, title, body }) => (
             <div key={step} className="flex gap-4">
               <div className="flex-shrink-0 w-6 h-6 rounded-full bg-paper border border-hair flex items-center justify-center mt-0.5">
-                <span className="text-[11px] font-semibold text-gray-600">{step}</span>
+                <span className="text-[11px] font-semibold text-grey">{step}</span>
               </div>
               <div>
-                <p className="text-sm font-semibold text-gray-800 mb-1">{title}</p>
-                <p className="text-sm text-gray-500 leading-relaxed">{body}</p>
+                <p className="text-sm font-semibold text-ink mb-1">{title}</p>
+                <p className="text-sm text-grey leading-relaxed">{body}</p>
               </div>
             </div>
           ))}
@@ -530,33 +530,33 @@ export default function BrowserBasedImageToolsPrivacyGuidePage() {
           <figcaption className="text-xs text-grey/70 mt-2 text-center">Verifying browser-based processing is as simple as opening the Network inspector — Photo by Unsplash</figcaption>
         </figure>
 
-        <h2 id="regulatory-compliance" className="text-lg font-semibold text-gray-900 mt-10 mb-3">
+        <h2 id="regulatory-compliance" className="text-lg font-semibold text-ink mt-10 mb-3">
           Browser-based tools and regulatory compliance
         </h2>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Privacy regulations increasingly affect how image data can be processed. Browser-based tools simplify compliance significantly because the data controller question (who processes personal data and under what legal basis) collapses to a single answer: only the user&apos;s own device.
         </p>
 
-        <h3 className="font-display text-sm font-semibold text-gray-800 mt-6 mb-2">GDPR (Europe)</h3>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <h3 className="font-display text-sm font-semibold text-ink mt-6 mb-2">GDPR (Europe)</h3>
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Under GDPR, uploading a photo of a person to a cloud service for processing constitutes sharing personal data with a third-party data processor. This requires a Data Processing Agreement (DPA) with the service provider, a lawful basis for processing, and potentially documentation of international data transfers if the server is outside the EU. Browser-based tools eliminate this requirement entirely . No third party touches the data, so no DPA is needed.
         </p>
 
-        <h3 className="font-display text-sm font-semibold text-gray-800 mt-6 mb-2">HIPAA (United States healthcare)</h3>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <h3 className="font-display text-sm font-semibold text-ink mt-6 mb-2">HIPAA (United States healthcare)</h3>
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Healthcare organizations subject to HIPAA cannot use general-purpose cloud image tools to process patient photos without a Business Associate Agreement (BAA). Consumer tools like TinyPNG or Canva do not offer BAAs. Browser-based processing avoids this entirely . The Protected Health Information (PHI) in patient images never reaches a third-party system.
         </p>
 
-        <h3 className="font-display text-sm font-semibold text-gray-800 mt-6 mb-2">CCPA and state privacy laws (United States)</h3>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <h3 className="font-display text-sm font-semibold text-ink mt-6 mb-2">CCPA and state privacy laws (United States)</h3>
+        <p className="text-sm text-grey leading-relaxed mb-3">
           California&apos;s CCPA and similar state-level laws create disclosure and data deletion rights when personal data (including photos) is processed by third parties. Browser-based tools remove this complexity at the architectural level . No personal data is ever shared with a service provider to begin with.
         </p>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The same architectural logic applies to documents. For merging PDFs (invoices, contracts,
           medical records) that cannot be uploaded to third-party servers, see{" "}
           <Link
             href="/blog/merge-pdfs-privately-no-upload"
-            className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
+            className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
           >
             Merge PDFs privately: no upload, no Adobe
           </Link>
@@ -564,8 +564,8 @@ export default function BrowserBasedImageToolsPrivacyGuidePage() {
           enables client-side image editing.
         </p>
 
-        <div className="mt-10 pt-8 border-t border-gray-100">
-          <h2 id="faq" className="text-lg font-semibold text-gray-900 mb-6">
+        <div className="mt-10 pt-8 border-t border-hair">
+          <h2 id="faq" className="text-lg font-semibold text-ink mb-6">
             Frequently asked questions
           </h2>
           <div className="space-y-6">
@@ -578,8 +578,8 @@ export default function BrowserBasedImageToolsPrivacyGuidePage() {
               { q: "Which is the best browser-based image tool for privacy in 2026?", a: `SammaPix is the most comprehensive browser-based image tool suite for privacy in 2026. It offers ${TOOL_COUNT} tools: compression, WebP conversion, EXIF removal, batch processing, AI renaming, format conversion, resizing, watermarking, and more , all running entirely in your browser with zero uploads. For single-file compression with codec comparison, Squoosh by Google Chrome Labs is an excellent specialized tool.` },
             ].map(({ q, a }) => (
               <div key={q}>
-                <h3 className="font-display text-sm font-semibold text-gray-800 mb-1.5">{q}</h3>
-                <p className="text-sm text-gray-500 leading-relaxed">{a}</p>
+                <h3 className="font-display text-sm font-semibold text-ink mb-1.5">{q}</h3>
+                <p className="text-sm text-grey leading-relaxed">{a}</p>
               </div>
             ))}
           </div>

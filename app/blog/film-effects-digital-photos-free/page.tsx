@@ -152,23 +152,23 @@ export default function FilmEffectsDigitalPhotosFreePage() {
         }
         ctaBlock={
           <div className="bg-paper border border-hair rounded-md p-6">
-            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
+            <h3 className="font-display text-base font-semibold text-ink mb-2">
               Try FilmLab- free, in your browser
             </h3>
-            <p className="text-sm text-gray-600 mb-4">
+            <p className="text-sm text-grey mb-4">
               Apply Kodak Portra, Fuji Superia, Ilford HP5, and more to any digital photo. No Photoshop, no account, no upload. Everything runs locally on your device.
             </p>
             <div className="flex flex-wrap gap-3">
               <Link
                 href="/tools/filmlab"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
               >
                 Open FilmLab
                 <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
               </Link>
               <Link
                 href="/tools/compress"
-                className="inline-flex items-center gap-2 px-4 py-2 border border-gray-200 text-gray-700 text-sm font-medium rounded-md hover:bg-gray-50 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 border border-hair text-grey text-sm font-medium rounded-md hover:bg-paper transition-colors"
               >
                 Compress after editing
               </Link>
@@ -192,7 +192,7 @@ export default function FilmEffectsDigitalPhotosFreePage() {
             href="https://petapixel.com"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
+            className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
           >
             PetaPixel
           </a>
@@ -376,7 +376,7 @@ export default function FilmEffectsDigitalPhotosFreePage() {
             href="https://en.wikipedia.org/wiki/Kodak_Portra"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
+            className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
           >
             Kodak Portra
           </a>{" "}
@@ -456,7 +456,7 @@ export default function FilmEffectsDigitalPhotosFreePage() {
           SammaPix{" "}
           <Link
             href="/tools/filmlab"
-            className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
+            className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
           >
             FilmLab
           </Link>{" "}
@@ -500,7 +500,7 @@ export default function FilmEffectsDigitalPhotosFreePage() {
             Go to{" "}
             <Link
               href="/tools/filmlab"
-              className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
+              className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
             >
               sammapix.com/tools/filmlab
             </Link>
@@ -690,7 +690,7 @@ export default function FilmEffectsDigitalPhotosFreePage() {
             the result through{" "}
             <Link
               href="/tools/compress"
-              className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
+              className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
             >
               SammaPix Compress
             </Link>{" "}
@@ -718,7 +718,7 @@ export default function FilmEffectsDigitalPhotosFreePage() {
           The{" "}
           <Link
             href="/tools/exif"
-            className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
+            className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
           >
             SammaPix EXIF tool
           </Link>{" "}
@@ -729,7 +729,7 @@ export default function FilmEffectsDigitalPhotosFreePage() {
         </p>
 
         {/* Section 9 - FAQ */}
-        <hr className="my-8 border-gray-100" />
+        <hr className="my-8 border-hair" />
 
         <h2 className="font-display text-lg font-semibold text-ink mt-10 mb-4" id="faq">
           FAQ

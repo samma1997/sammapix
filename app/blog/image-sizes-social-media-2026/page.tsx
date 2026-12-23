@@ -158,23 +158,23 @@ export default function ImageSizesSocialMedia2026Page() {
         }
         ctaBlock={
           <div className="bg-paper border border-hair rounded-md p-6">
-            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
+            <h3 className="font-display text-base font-semibold text-ink mb-2">
               Resize images for any social platform- free, in your browser
             </h3>
-            <p className="text-sm text-gray-600 mb-4">
+            <p className="text-sm text-grey mb-4">
               Use SammaPix ResizePack to batch-resize photos to exact platform dimensions, or CropRatio to crop to any aspect ratio. All free, all in your browser.
             </p>
             <div className="flex flex-wrap gap-3">
               <Link
                 href="/tools/resizepack"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
               >
                 Open ResizePack
                 <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
               </Link>
               <Link
                 href="/tools/croproatio"
-                className="inline-flex items-center gap-2 px-4 py-2 border border-gray-200 text-gray-700 text-sm font-medium rounded-md hover:bg-gray-50 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 border border-hair text-grey text-sm font-medium rounded-md hover:bg-paper transition-colors"
               >
                 Open CropRatio
               </Link>
@@ -204,7 +204,7 @@ export default function ImageSizesSocialMedia2026Page() {
           This guide is structured as a platform-by-platform reference. Use the section for the platform you are working with, check the table, then resize your image before uploading. If you need to resize or crop images to exact social media dimensions in bulk,{" "}
           <Link
             href="/tools/resizepack"
-            className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-600 transition-colors"
+            className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
           >
             SammaPix ResizePack
           </Link>{" "}
@@ -224,7 +224,7 @@ export default function ImageSizesSocialMedia2026Page() {
             href="https://help.instagram.com/1631821640426723"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-600 transition-colors"
+            className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
           >
             Instagram Help Center
           </a>
@@ -287,7 +287,7 @@ export default function ImageSizesSocialMedia2026Page() {
             href="https://developers.facebook.com/docs/sharing/best-practices"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-600 transition-colors"
+            className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
           >
             Facebook for Developers
           </a>
@@ -495,7 +495,7 @@ export default function ImageSizesSocialMedia2026Page() {
             href="https://support.google.com/youtube/answer/2972003"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-600 transition-colors"
+            className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
           >
             YouTube Help Center
           </a>
@@ -601,7 +601,7 @@ export default function ImageSizesSocialMedia2026Page() {
         <p className="text-sm text-grey leading-relaxed mb-4">
           <Link
             href="/tools/resizepack"
-            className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-600 transition-colors"
+            className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
           >
             ResizePack
           </Link>{" "}
@@ -627,7 +627,7 @@ export default function ImageSizesSocialMedia2026Page() {
           When you need to crop an existing image to a specific social media ratio - 4:5 for Instagram portrait, 9:16 for Stories, 16:9 for YouTube thumbnails- {" "}
           <Link
             href="/tools/croproatio"
-            className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-600 transition-colors"
+            className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
           >
             CropRatio
           </Link>{" "}
@@ -683,7 +683,7 @@ export default function ImageSizesSocialMedia2026Page() {
           For most platforms - Instagram, Facebook, X, LinkedIn - JPEG is the format that gives platforms the cleanest source material to work from. Use{" "}
           <Link
             href="/tools/compress"
-            className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-600 transition-colors"
+            className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
           >
             SammaPix Compress
           </Link>{" "}
@@ -707,7 +707,7 @@ export default function ImageSizesSocialMedia2026Page() {
           WebP is the ideal format for images on your own website- blog posts, landing pages, and portfolio galleries. It delivers 25–35% smaller files than JPEG at equivalent quality and is supported by all modern browsers. Use{" "}
           <Link
             href="/tools/webp"
-            className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-600 transition-colors"
+            className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
           >
             SammaPix WebP Converter
           </Link>{" "}
@@ -781,7 +781,7 @@ export default function ImageSizesSocialMedia2026Page() {
           Platforms never leave letterbox bars around images- they crop to fill the container. If your image does not match the expected aspect ratio for the placement, the platform crops it, often removing the most important part of the frame. Use{" "}
           <Link
             href="/tools/croproatio"
-            className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-600 transition-colors"
+            className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
           >
             CropRatio
           </Link>{" "}
@@ -789,7 +789,7 @@ export default function ImageSizesSocialMedia2026Page() {
         </p>
 
         {/* FAQ */}
-        <div className="mt-10 pt-8 border-t border-gray-100">
+        <div className="mt-10 pt-8 border-t border-hair">
           <h2 className="font-display text-lg font-semibold text-ink mb-6" id="faq">
             FAQ
           </h2>

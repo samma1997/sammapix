@@ -182,23 +182,23 @@ export default function CheckRemoveExifDataPhotosPage() {
         }
         ctaBlock={
           <div className="bg-paper border border-hair rounded-md p-6">
-            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
+            <h3 className="font-display text-base font-semibold text-ink mb-2">
               Check and strip EXIF data - free, in your browser
             </h3>
-            <p className="text-sm text-gray-600 mb-4">
+            <p className="text-sm text-grey mb-4">
               Use SammaPix EXIF Viewer to see exactly what metadata your photos contain, then strip GPS data or all EXIF with one click. Nothing gets uploaded - everything runs locally.
             </p>
             <div className="flex flex-wrap gap-3">
               <Link
                 href="/tools/exif"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
               >
                 Open EXIF Tool
                 <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
               </Link>
               <Link
                 href="/tools/compress"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-white text-gray-700 text-sm font-medium rounded-md border border-gray-200 hover:bg-gray-50 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-white text-grey text-sm font-medium rounded-md border border-hair hover:bg-paper transition-colors"
               >
                 Try Compress
               </Link>
@@ -254,7 +254,7 @@ export default function CheckRemoveExifDataPhotosPage() {
         <h3 className="font-display text-base font-semibold text-ink mt-8 mb-3">Online (fastest method)</h3>
         <p className="text-sm text-grey leading-relaxed mb-4">
           Drop the photo into{" "}
-          <Link href="/tools/exif" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">SammaPix EXIF Viewer</Link>
+          <Link href="/tools/exif" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">SammaPix EXIF Viewer</Link>
           . It shows every metadata field at once - GPS coordinates, camera model, timestamp, software, everything. And since it runs entirely in your browser, the photo never leaves your device. No upload, no account needed.
         </p>
         <p className="text-sm text-grey leading-relaxed mb-4">
@@ -324,7 +324,7 @@ export default function CheckRemoveExifDataPhotosPage() {
             "If you are sharing photos for any professional or quality-conscious purpose (selling products, portfolio, prints), screenshots are not acceptable.",
           ].map((item) => (
             <li key={item} className="flex items-start gap-2 text-sm text-grey leading-relaxed">
-              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-300 shrink-0" />
+              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-hair shrink-0" />
               {item}
             </li>
           ))}
@@ -342,7 +342,7 @@ export default function CheckRemoveExifDataPhotosPage() {
           Method 1: Browser-based tool (recommended)
         </h3>
         <p className="text-sm text-grey leading-relaxed mb-4">
-          <Link href="/tools/exif" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">SammaPix EXIF Viewer</Link>{" "}
+          <Link href="/tools/exif" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">SammaPix EXIF Viewer</Link>{" "}
           lets you drop a photo, see every metadata field (GPS, camera model, timestamps, software - everything), then strip GPS only or remove all EXIF with one click. The cleaned file downloads at full original quality. Nothing gets uploaded to any server - the entire process runs in your browser using client-side JavaScript.
         </p>
         <p className="text-sm text-grey leading-relaxed mb-4">
@@ -361,7 +361,7 @@ export default function CheckRemoveExifDataPhotosPage() {
             "Android: Open Camera app \u2192 Settings (gear icon) \u2192 Location tag \u2192 Off",
           ].map((item) => (
             <li key={item} className="flex items-start gap-2 text-sm text-grey leading-relaxed">
-              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-300 shrink-0" />
+              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-hair shrink-0" />
               {item}
             </li>
           ))}
@@ -378,7 +378,7 @@ export default function CheckRemoveExifDataPhotosPage() {
         </p>
         <p className="text-sm text-grey leading-relaxed mb-4">
           <strong>Mac:</strong> Open the image in Preview &rarr; Tools &rarr; Show Inspector &rarr; GPS tab &rarr; you can view the coordinates but Preview doesn&apos;t offer a built-in removal tool. The macOS Photos app is better: select your images, go to File &rarr; Export &rarr; Export Photos, and uncheck &quot;Location Information.&quot; For batch processing, the command-line tool{" "}
-          <a href="https://exiftool.org" target="_blank" rel="noopener noreferrer" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">ExifTool</a>{" "}
+          <a href="https://exiftool.org" target="_blank" rel="noopener noreferrer" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">ExifTool</a>{" "}
           is the gold standard.
         </p>
 
@@ -391,7 +391,7 @@ export default function CheckRemoveExifDataPhotosPage() {
         </p>
         <p className="text-sm text-grey leading-relaxed mb-4">
           AI tools like{" "}
-          <a href="https://geospy.ai" target="_blank" rel="noopener noreferrer" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">GeoSpy</a>
+          <a href="https://geospy.ai" target="_blank" rel="noopener noreferrer" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">GeoSpy</a>
           , Google Gemini, and PimEyes can analyze the visual content of a photo - street signs, architecture style, vegetation type, sun angle, road markings, license plates, power line configurations - and estimate where it was taken. Some of these tools are disturbingly accurate even with no metadata at all.
         </p>
         <p className="text-sm text-grey leading-relaxed mb-4">
@@ -408,7 +408,7 @@ export default function CheckRemoveExifDataPhotosPage() {
             "For truly sensitive situations, consider blurring or cropping backgrounds before sharing.",
           ].map((item) => (
             <li key={item} className="flex items-start gap-2 text-sm text-grey leading-relaxed">
-              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-300 shrink-0" />
+              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-hair shrink-0" />
               {item}
             </li>
           ))}
@@ -427,7 +427,7 @@ export default function CheckRemoveExifDataPhotosPage() {
         </Link>
 
         {/* FAQ Section */}
-        <div className="mt-10 pt-8 border-t border-gray-100">
+        <div className="mt-10 pt-8 border-t border-hair">
           <h2 id="faq" className="text-lg font-semibold text-ink mb-6">
             FAQ
           </h2>

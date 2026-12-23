@@ -71,7 +71,7 @@ export default function CheckoutButton({
       >
         {children ?? "Get Pro- $9/mo"}
       </Button>
-      {error && <p className="text-sm text-red-600 mt-2">{error}</p>}
+      {error && <p className="text-sm text-[#B42318] mt-2">{error}</p>}
     </>
   );
 }

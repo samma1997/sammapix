@@ -8,7 +8,7 @@ import { Zap, Check, X, Loader2, Clock, UserPlus } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
 import { useFoundingStatus, applyFoundingDiscount } from "@/lib/hooks/useFoundingStatus";
 import { fireBeginCheckoutEvent } from "@/lib/checkout-tracking";
-import { TOOL_COUNT, SIGNUP_BONUS_CREDITS, MAX_FILES_REGISTERED } from "@/lib/constants";
+import { TOOL_COUNT, SIGNUP_BONUS_CREDITS, MAX_FILES_FREE, MAX_FILES_REGISTERED } from "@/lib/constants";
 import DayPassExpressCheckout from "@/components/ui/DayPassExpressCheckout";
 
 // ── Types ─────────────────────────────────────────────────────────────────────
@@ -81,26 +81,26 @@ function getSubtext(
 ): string {
   if (isIt) {
     switch (trigger) {
-      case "success": return "Ti è piaciuta la velocità? Il Day Pass ti dà 24h senza limiti, batch grandi, download ZIP e niente pubblicità. Una tantum, nessun abbonamento.";
+      case "success": return "Ti è piaciuta la velocità? Il Day Pass ti dà 24 ore di Pro: 500 file insieme, download ZIP e niente pubblicità. Una tantum, nessun abbonamento.";
       case "ai_rename": return "Piano gratis: 10 operazioni AI al giorno. Pro te ne dà 200, abbastanza per un intero servizio.";
       case "file_size": return "Il piano gratis supporta file fino a 20 MB. Pro arriva a 50 MB.";
       case "video_size": return "Il gratis comprime video fino a 500 MB. Con Pro sblocchi i video grandi (fino a diversi GB), oppure prendi un Day Pass video singolo. Tutto resta nel browser, niente upload.";
       case "batch": return "Hai raggiunto il limite del batch. Pro gestisce fino a 500 file insieme.";
-      case "steps": return "Il gratis permette 2 passaggi attivi per flusso. Pro li rende illimitati.";
+      case "steps": return "Il gratis permette 3 passaggi attivi per flusso. Pro li rende illimitati.";
       case "daily": return "Piano gratis: 50 immagini al giorno. Pro toglie il limite giornaliero.";
-      case "zip": return "Il download in ZIP è una funzione Pro. Un clic, tutti i file in un unico archivio.";
+      case "zip": return "Con un Day Pass o con Pro, un clic mette tutti i file in un unico archivio.";
       case "upscale_daily": return "Il gratis limita gli upscale giornalieri. Pro toglie il limite e aggiunge la scala 4x e 8x.";
-      case "power_user": return `Hai già provato ${toolsExplored ?? 3} strumenti, ce ne sono ${TOOL_COUNT} in totale. Pro sblocca uso illimitato, nessun limite giornaliero e batch da 500 file.`;
+      case "power_user": return `Hai già provato ${toolsExplored ?? 3} strumenti, ce ne sono ${TOOL_COUNT} in totale. Pro toglie il limite di immagini al giorno e gestisce fino a 500 file insieme.`;
       case "lut_export": return "Pro applica il tuo LUT fino a 500 foto insieme ed esporta file .cube illimitati. Il gratis include sempre l'export su singola foto.";
       default: {
         if (filesDropped && freeLimit) return `Hai caricato ${filesDropped} foto, il piano gratis ne elabora le prime ${freeLimit}. Pro ne gestisce 500 insieme.`;
-        return `Il piano gratis elabora fino a ${freeLimit ?? 100} file. Pro ne gestisce 500 insieme.`;
+        return `Il piano gratis elabora fino a ${freeLimit ?? MAX_FILES_FREE} file. Pro ne gestisce 500 insieme.`;
       }
     }
   }
   switch (trigger) {
     case "success":
-      return "Loved the speed? A Day Pass gives you 24h with no limits, big batches, ZIP downloads and no ads — one-time, no subscription.";
+      return "Loved the speed? A Day Pass gives you 24 hours of Pro: 500 files at once, ZIP downloads and no ads. One-time, no subscription.";
     case "ai_rename":
       return "Free plan: 10 AI ops per day. Pro gives you 200 — enough for an entire shoot. Or grab a one-shot credit pack if you only need extras occasionally.";
     case "file_size":
@@ -110,22 +110,22 @@ function getSubtext(
     case "batch":
       return "You've hit the batch limit. Pro handles up to 500 files at once.";
     case "steps":
-      return "Free allows 2 active steps per workflow. Pro unlocks unlimited steps.";
+      return "Free allows 3 active steps per workflow. Pro unlocks unlimited steps.";
     case "daily":
       return "Free plan: 50 images per day. Pro removes the daily cap.";
     case "zip":
-      return "ZIP batch download is a Pro feature. One click, all files in a single archive.";
+      return "With a Day Pass or Pro, one click puts all your files in a single archive.";
     case "upscale_daily":
       return "Free plan limits daily upscales. Pro removes the cap and adds 4x/8x scale.";
     case "power_user":
-      return `You've explored ${toolsExplored ?? 3}+ tools already — there are ${TOOL_COUNT} total. Pro unlocks unlimited usage, no daily caps, and 500-file batches.`;
+      return `You've explored ${toolsExplored ?? 3}+ of our ${TOOL_COUNT} tools already. Pro removes the daily image cap and takes up to 500 files at once.`;
     case "lut_export":
       return "Pro applies your LUT to up to 500 photos at once and exports unlimited .cube files. Free always includes single-photo exports — no change there.";
     default: {
       if (filesDropped && freeLimit) {
         return `You dropped ${filesDropped} photos — free plan processes the first ${freeLimit}. Pro handles 500 at once.`;
       }
-      return `Free plan processes up to ${freeLimit ?? 100} files. Pro handles 500 at once.`;
+      return `Free plan processes up to ${freeLimit ?? MAX_FILES_FREE} files. Pro handles 500 at once.`;
     }
   }
 }
@@ -133,7 +133,7 @@ function getSubtext(
 // ── Features list ─────────────────────────────────────────────────────────────
 
 const FEATURES = [
-  "Up to 500 files per batch (free: 20)",
+  `Up to 500 files at once on most tools (free: ${MAX_FILES_FREE}, ${MAX_FILES_REGISTERED} with an account)`,
   "200 AI ops per day (free: 10)",
   "50 MB max file size · No ads · ZIP download",
 ];
@@ -371,7 +371,7 @@ export default function ProUpsellModal({
   // Video uses a premium Day Pass ($4.99) and a video-focused feature list.
   const isVideoUpsell = trigger === "video_size";
   const FEATURES_IT = [
-    "Fino a 500 file per batch (gratis: 20)",
+    `Fino a 500 file insieme in quasi tutti i tool (gratis: ${MAX_FILES_FREE}, ${MAX_FILES_REGISTERED} con account)`,
     "200 operazioni AI al giorno (gratis: 10)",
     "50 MB per file · Niente pubblicità · Download ZIP",
   ];
@@ -382,37 +382,37 @@ export default function ProUpsellModal({
   ];
   const dayPassLabel = isIt
     ? (isVideoUpsell
-        ? "Day Pass video €4,99 — accesso completo 24h"
-        : "Day Pass €2,99 — accesso completo 24h")
+        ? "Day Pass video €4,99 · Pro per 24 ore"
+        : "Day Pass €2,99 · Pro per 24 ore")
     : (isVideoUpsell
-        ? "Video Day Pass $4.99 — 24h full access"
-        : "Day Pass $2.99 — 24h full access");
+        ? "Video Day Pass $4.99 · Pro for 24 hours"
+        : "Day Pass $2.99 · Pro for 24 hours");
   const featureList = isIt
     ? (isVideoUpsell ? VIDEO_FEATURES_IT : FEATURES_IT)
     : (isVideoUpsell ? VIDEO_FEATURES : FEATURES);
 
   // Shared button styles
   const btnPrimary =
-    "w-full inline-flex items-center justify-center gap-2 px-4 py-3 bg-ink text-white text-sm font-semibold rounded-md hover:bg-ink/85 transition-colors mb-1 focus:outline-none focus:ring-2 focus:ring-ink focus:ring-offset-2 disabled:opacity-60";
+    "inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-lime hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 disabled:opacity-60 mb-2";
   const btnDark =
-    "w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-ink text-white text-sm font-semibold rounded-md hover:bg-ink/85 transition-colors mb-2 disabled:opacity-60";
+    "inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-lime hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 disabled:opacity-60 mb-2";
   const btnSubtle =
-    "w-full inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs font-medium text-grey border border-hair rounded-md hover:border-ink hover:text-ink bg-white transition-colors mb-2 disabled:opacity-60";
+    "inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-white px-4 py-2.5 text-[13px] font-semibold text-ink shadow-[inset_0_0_0_1.5px_#0A0A0A] transition-colors hover:bg-lime disabled:opacity-60 mb-2";
   const btnLink =
-    "w-full inline-flex items-center justify-center gap-1 px-4 py-1.5 text-[11px] font-medium text-ink hover:text-ink transition-colors mb-2 disabled:opacity-60";
+    "inline-flex w-full items-center justify-center gap-1 px-4 py-2 text-[12px] font-medium text-ink underline underline-offset-2 hover:no-underline mb-1 disabled:opacity-60";
 
   // Reusable CTA snippets
   const proTrialLabel = loading
     ? (isIt ? "Ti porto al checkout..." : "Redirecting to checkout...")
     : isFounding
       ? (isIt ? `Blocca €${monthlyFinal}/mese per sempre, inizia la prova` : `Lock $${monthlyFinal}/mo forever — Start trial`)
-      : (isIt ? "Oppure Pro illimitato — prova gratis 7 giorni" : "Or go unlimited with Pro — 7-day free trial");
+      : (isIt ? "Prova Pro gratis per 7 giorni" : "Try Pro free for 7 days");
 
   const annualLabel = annualLoading
     ? (isIt ? "Ti porto al checkout..." : "Redirecting to checkout...")
     : (isIt
-        ? `Oppure paga annuale ${curr}${annualFinal}/anno · risparmi ~${annualSavePct}%`
-        : `Or pay yearly ${curr}${annualFinal}/yr · save ~${annualSavePct}%`);
+        ? `Oppure Pro annuale, ${curr}${annualFinal}/anno · risparmi ~${annualSavePct}%`
+        : `Or Pro yearly, ${curr}${annualFinal}/yr · save ~${annualSavePct}%`);
 
   const dayPassSecondaryLabel = dayPassLoading
     ? (isIt ? "Ti porto al checkout..." : "Redirecting to checkout...")
@@ -424,15 +424,14 @@ export default function ProUpsellModal({
     <Dialog.Root open={open} onOpenChange={(v) => { if (!v) onClose(); }}>
       <Dialog.Portal>
         {/* Overlay */}
-        <Dialog.Overlay className="fixed inset-0 z-50 bg-black/40 backdrop-blur-[2px] data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0" />
+        <Dialog.Overlay className="fixed inset-0 z-50 bg-[rgba(10,10,10,0.5)] backdrop-blur-[4px] data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0" />
 
         {/* Content */}
         <Dialog.Content
           className={[
-            "fixed left-1/2 top-1/2 z-50 w-full max-w-sm -translate-x-1/2 -translate-y-1/2",
+            "fixed left-1/2 top-1/2 z-50 w-[calc(100vw-2rem)] max-w-[420px] -translate-x-1/2 -translate-y-1/2",
             "max-h-[90vh] overflow-y-auto",
-            "rounded-lg border border-hair",
-            "bg-white p-6 shadow-lg",
+            "rounded-2xl bg-white p-6 shadow-[inset_0_0_0_1.5px_#0A0A0A,0_24px_60px_-20px_rgba(10,10,10,0.45)]",
             "data-[state=open]:animate-in data-[state=closed]:animate-out",
             "data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
             "data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95",
@@ -445,20 +444,20 @@ export default function ProUpsellModal({
           {/* Close button */}
           <Dialog.Close asChild>
             <button
-              className="absolute right-4 top-4 rounded-sm opacity-60 ring-offset-white transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ink focus:ring-offset-2"
+              className="absolute right-3 top-3 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-white text-ink shadow-[inset_0_0_0_1.5px_#0A0A0A] transition-colors hover:bg-lime focus:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2"
               aria-label="Close"
             >
-              <X className="h-4 w-4 text-grey" strokeWidth={1.5} />
+              <X className="h-4 w-4" strokeWidth={2} />
             </button>
           </Dialog.Close>
 
           {/* Icon */}
-          <div className="w-12 h-12 rounded-full bg-lime/50 flex items-center justify-center mx-auto mb-4">
-            <Zap className="h-6 w-6 text-ink" strokeWidth={1.5} />
+          <div className="flex h-12 w-12 items-center justify-center bg-lime text-ink shadow-[inset_0_0_0_1.5px_#0A0A0A] mb-4">
+            <Zap className="h-6 w-6" strokeWidth={2} />
           </div>
 
           {/* Headline — re-sell a caldo se il Day Pass è già stato usato ed è scaduto */}
-          <Dialog.Title className="text-center text-base font-semibold text-ink mb-2">
+          <Dialog.Title className="pr-8 font-display text-[22px] font-bold leading-[1.15] tracking-tight text-ink mb-2">
             {hadPass && trigger !== "success"
               ? (isIt ? "Le tue 24h di Pro sono finite" : "Your 24h of Pro has ended")
               : getHeadline(trigger, isIt)}
@@ -467,31 +466,31 @@ export default function ProUpsellModal({
           {/* Subtext */}
           <p
             id="upsell-description"
-            className="text-center text-sm text-grey mb-5 leading-relaxed"
+            className="text-sm text-grey mb-5 leading-relaxed"
           >
             {hadPass && trigger !== "success"
               ? (isIt
-                  ? "Ti è servito? Riprendi con un Day Pass, o passa a Pro illimitato."
-                  : "Loved it? Continue with a Day Pass, or go unlimited with Pro.")
+                  ? "Ti è servito? Riprendi con un Day Pass, o passa a Pro."
+                  : "Loved it? Continue with a Day Pass, or go Pro.")
               : getSubtext(trigger, filesDropped, freeLimit, toolsExplored, isIt)}
           </p>
 
           {/* Features */}
-          <ul className="space-y-2 mb-4">
+          <ul className="mb-5 divide-y divide-hair border-y-[1.5px] border-ink">
             {featureList.map((feature) => (
-              <li key={feature} className="flex items-center gap-2.5">
-                <span className="flex-shrink-0 h-4 w-4 rounded-full bg-lime/50 flex items-center justify-center">
-                  <Check className="h-2.5 w-2.5 text-ink" strokeWidth={2.5} />
+              <li key={feature} className="flex items-center gap-2.5 py-2.5">
+                <span className="flex h-5 w-5 shrink-0 items-center justify-center bg-lime shadow-[inset_0_0_0_1.5px_#0A0A0A]">
+                  <Check className="h-3 w-3 text-ink" strokeWidth={3} />
                 </span>
-                <span className="text-xs text-grey">{feature}</span>
+                <span className="text-[13px] font-medium text-ink">{feature}</span>
               </li>
             ))}
           </ul>
 
           {/* Founding urgency line — visible only while spots remain */}
           {isFounding && (
-            <div className="mb-3 px-2.5 py-1.5 rounded bg-[#FEF2F2] border border-red-200 text-center">
-              <p className="text-[11px] font-medium text-red-700">
+            <div className="mb-3 bg-lime px-3 py-2 text-center shadow-[inset_0_0_0_1.5px_#0A0A0A]">
+              <p className="text-[12px] font-medium text-ink">
                 <span className="font-bold">{founding!.spotsLeft}</span>{" "}
                 {isIt
                   ? `di ${founding!.totalSpots} posti fondatori rimasti`
@@ -522,6 +521,7 @@ export default function ProUpsellModal({
                       the only option — identical to today's experience. */}
                   <DayPassExpressCheckout
                     source={checkoutSource()}
+                        orLabel={isIt ? "oppure" : "or"}
                     variant={isVideoUpsell ? "video" : "standard"}
                     onSuccess={() => {
                       trackEvent("upsell_daypass_clicked", { trigger });
@@ -530,16 +530,6 @@ export default function ProUpsellModal({
                     }}
                   />
 
-                  {/* "or" divider — only rendered when the express component is
-                      present (it handles its own visibility, so the divider is
-                      always in the DOM but visually harmless when hidden above). */}
-                  <div className="flex items-center gap-2 my-1">
-                    <div className="flex-1 h-px bg-[#E5E5E5]" />
-                    <span className="text-[10px] font-medium text-grey/70 uppercase tracking-wider">
-                      {isIt ? "oppure" : "or"}
-                    </span>
-                    <div className="flex-1 h-px bg-[#E5E5E5]" />
-                  </div>
 
                   {/* Money moment (ZIP / file-limit): redirect Day Pass button.
                       This is the existing primary — kept exactly as-is as the
@@ -557,10 +547,10 @@ export default function ProUpsellModal({
                     )}
                     {dayPassLabel}
                   </button>
-                  <p className="text-center text-[11px] text-grey mb-4 leading-relaxed">
+                  <p className="text-center text-[12px] text-grey mb-4 leading-relaxed">
                     {isIt
-                      ? "Una tantum, nessun abbonamento · tutto resta nel browser"
-                      : "One-time, no subscription · everything stays in your browser"}
+                      ? "Una tantum, nessun abbonamento"
+                      : "One-time, no subscription"}
                   </p>
                   {/* Secondary: free account */}
                   <button onClick={handleRegister} className={btnSubtle}>
@@ -580,7 +570,7 @@ export default function ProUpsellModal({
                   </button>
 
                   {/* Benefit line directly under primary to reinforce the value */}
-                  <p className="text-center text-[11px] text-grey mb-4 leading-relaxed">
+                  <p className="text-center text-[12px] text-grey mb-4 leading-relaxed">
                     {isIt
                       ? `${SIGNUP_BONUS_CREDITS} crediti AI gratis + ${MAX_FILES_REGISTERED} file per batch, senza pubblicità`
                       : `${SIGNUP_BONUS_CREDITS} free AI credits + ${MAX_FILES_REGISTERED} files per batch, no ads`}
@@ -627,6 +617,7 @@ export default function ProUpsellModal({
                     <>
                       <DayPassExpressCheckout
                         source={checkoutSource()}
+                        orLabel={isIt ? "oppure" : "or"}
                         variant={isVideoUpsell ? "video" : "standard"}
                         onSuccess={() => {
                           trackEvent("upsell_daypass_clicked", { trigger });
@@ -634,13 +625,6 @@ export default function ProUpsellModal({
                           window.dispatchEvent(new Event("daypass:success"));
                         }}
                       />
-                      <div className="flex items-center gap-2 my-1">
-                        <div className="flex-1 h-px bg-[#E5E5E5]" />
-                        <span className="text-[10px] font-medium text-grey/70 uppercase tracking-wider">
-                          {isIt ? "oppure" : "or"}
-                        </span>
-                        <div className="flex-1 h-px bg-[#E5E5E5]" />
-                      </div>
                     </>
                   )}
                   {/* After a successful task: Day Pass primary (dark filled) */}
@@ -692,6 +676,7 @@ export default function ProUpsellModal({
                     <>
                       <DayPassExpressCheckout
                         source={checkoutSource()}
+                        orLabel={isIt ? "oppure" : "or"}
                         variant={isVideoUpsell ? "video" : "standard"}
                         onSuccess={() => {
                           trackEvent("upsell_daypass_clicked", { trigger });
@@ -699,13 +684,6 @@ export default function ProUpsellModal({
                           window.dispatchEvent(new Event("daypass:success"));
                         }}
                       />
-                      <div className="flex items-center gap-2 my-1">
-                        <div className="flex-1 h-px bg-[#E5E5E5]" />
-                        <span className="text-[10px] font-medium text-grey/70 uppercase tracking-wider">
-                          {isIt ? "oppure" : "or"}
-                        </span>
-                        <div className="flex-1 h-px bg-[#E5E5E5]" />
-                      </div>
                     </>
                   )}
                   {/* All other triggers: Day Pass primary (dark filled) */}
@@ -760,7 +738,7 @@ export default function ProUpsellModal({
                       ) : null}
                       {creditsLoading
                         ? (isIt ? "Ti porto al checkout..." : "Redirecting to checkout...")
-                        : (isIt ? "Oppure 100 crediti a €5,99 — una tantum, non scadono" : "Or buy 100 credits for $5.99 — one-time, never expire")}
+                        : (isIt ? "Oppure 1.000 crediti AI a €5, una tantum" : "Or buy 1,000 AI credits for $5, one time")}
                     </button>
                   )}
 
@@ -782,7 +760,7 @@ export default function ProUpsellModal({
           {isPro && null}
 
           {/* Trust line */}
-          <p className="text-center text-xs text-grey mt-3">
+          <p className="mt-3 text-center font-mono text-[11px] text-grey">
             {isIt ? "Rimborso entro 7 giorni · Disdici quando vuoi" : "7-day money-back · Cancel anytime"}
           </p>
         </Dialog.Content>

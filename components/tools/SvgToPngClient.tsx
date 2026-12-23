@@ -21,7 +21,7 @@ import { resolveFileLimit } from "@/lib/constants";
 // ── Constants ─────────────────────────────────────────────────────────────────
 
 const MAX_FILES_FREE = 20;
-const MAX_FILES_PRO = 200;
+const MAX_FILES_PRO = 500;
 const MAX_FILE_SIZE = 20 * 1024 * 1024;
 const MAX_OUTPUT_DIMENSION = 8192; // guard against runaway canvases
 

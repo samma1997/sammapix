@@ -190,23 +190,23 @@ export default function DoesSignalStripExifMetadataPage() {
         }
         ctaBlock={
           <div className="bg-paper border border-hair rounded-md p-6">
-            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
+            <h3 className="font-display text-base font-semibold text-ink mb-2">
               Strip EXIF before sending — even on Signal
             </h3>
-            <p className="text-sm text-gray-600 mb-4">
+            <p className="text-sm text-grey mb-4">
               The SammaPix EXIF Viewer shows every metadata tag in your photo and removes them with one click. Runs in your browser — nothing uploaded, nothing tracked.
             </p>
             <div className="flex flex-wrap gap-3">
               <Link
                 href="/tools/exif"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
               >
                 Open EXIF Tool
                 <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
               </Link>
               <Link
                 href="/tools/compress"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-white text-gray-700 text-sm font-medium rounded-md border border-gray-200 hover:bg-gray-50 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-white text-grey text-sm font-medium rounded-md border border-hair hover:bg-paper transition-colors"
               >
                 Compress photo
               </Link>
@@ -214,13 +214,13 @@ export default function DoesSignalStripExifMetadataPage() {
           </div>
         }
       >
-        <div className="mb-8 p-4 bg-gray-50 border-l-4 border-ink rounded-r-md">
+        <div className="mb-8 p-4 bg-paper border-l-4 border-ink rounded-r-md">
           <p className="text-xs font-semibold text-ink mb-1.5 uppercase tracking-wide">
             Quick Answer
           </p>
-          <p className="text-sm text-gray-700 leading-relaxed">
+          <p className="text-sm text-grey leading-relaxed">
             Yes — Signal automatically strips all EXIF metadata from photos before sending, and unlike Instagram or Discord it does not retain the original on its servers. The exception is the file attachment path: if you send a photo via the paperclip menu instead of the image picker, the full original file travels intact. A known Android bug (Signal-Android #12075) may also add new EXIF tags during processing. For guaranteed metadata removal, strip before sending with{" "}
-            <Link href="/tools/exif" className="text-gray-900 underline underline-offset-2">
+            <Link href="/tools/exif" className="text-ink underline underline-offset-2">
               SammaPix EXIF tool
             </Link>
             {" "}(free, browser, no upload) — it takes 30 seconds and removes the dependency on Signal&apos;s behavior.
@@ -315,33 +315,33 @@ export default function DoesSignalStripExifMetadataPage() {
             <tbody className="text-grey">
               <tr className="border-b border-hair">
                 <td className="px-4 py-2.5 text-xs font-medium text-ink">Strips EXIF by default (image mode)</td>
-                <td className="px-4 py-2.5 text-xs text-green-600">Yes</td>
-                <td className="px-4 py-2.5 text-xs text-green-600">Yes</td>
-                <td className="px-4 py-2.5 text-xs text-red-600">Only if compressed</td>
+                <td className="px-4 py-2.5 text-xs text-ink">Yes</td>
+                <td className="px-4 py-2.5 text-xs text-ink">Yes</td>
+                <td className="px-4 py-2.5 text-xs text-[#B42318]">Only if compressed</td>
               </tr>
               <tr className="border-b border-hair bg-paper">
                 <td className="px-4 py-2.5 text-xs font-medium text-ink">File-mode bypass exists</td>
-                <td className="px-4 py-2.5 text-xs text-red-600">Yes</td>
-                <td className="px-4 py-2.5 text-xs text-red-600">Yes (document mode)</td>
-                <td className="px-4 py-2.5 text-xs text-red-600">Yes</td>
+                <td className="px-4 py-2.5 text-xs text-[#B42318]">Yes</td>
+                <td className="px-4 py-2.5 text-xs text-[#B42318]">Yes (document mode)</td>
+                <td className="px-4 py-2.5 text-xs text-[#B42318]">Yes</td>
               </tr>
               <tr className="border-b border-hair">
                 <td className="px-4 py-2.5 text-xs font-medium text-ink">Retains metadata server-side</td>
-                <td className="px-4 py-2.5 text-xs text-green-600"><strong>No</strong></td>
-                <td className="px-4 py-2.5 text-xs text-red-600">Yes (via E2E backups)</td>
-                <td className="px-4 py-2.5 text-xs text-red-600">Yes (cloud chats)</td>
+                <td className="px-4 py-2.5 text-xs text-ink"><strong>No</strong></td>
+                <td className="px-4 py-2.5 text-xs text-[#B42318]">Yes (via E2E backups)</td>
+                <td className="px-4 py-2.5 text-xs text-[#B42318]">Yes (cloud chats)</td>
               </tr>
               <tr className="border-b border-hair bg-paper">
                 <td className="px-4 py-2.5 text-xs font-medium text-ink">End-to-end encrypted by default</td>
-                <td className="px-4 py-2.5 text-xs text-green-600">Yes</td>
-                <td className="px-4 py-2.5 text-xs text-green-600">Yes</td>
-                <td className="px-4 py-2.5 text-xs text-red-600">No (secret chats only)</td>
+                <td className="px-4 py-2.5 text-xs text-ink">Yes</td>
+                <td className="px-4 py-2.5 text-xs text-ink">Yes</td>
+                <td className="px-4 py-2.5 text-xs text-[#B42318]">No (secret chats only)</td>
               </tr>
               <tr>
                 <td className="px-4 py-2.5 text-xs font-medium text-ink">Open-source client (auditable)</td>
-                <td className="px-4 py-2.5 text-xs text-green-600">Yes (iOS + Android)</td>
-                <td className="px-4 py-2.5 text-xs text-red-600">No</td>
-                <td className="px-4 py-2.5 text-xs text-green-600">Partially (client only)</td>
+                <td className="px-4 py-2.5 text-xs text-ink">Yes (iOS + Android)</td>
+                <td className="px-4 py-2.5 text-xs text-[#B42318]">No</td>
+                <td className="px-4 py-2.5 text-xs text-ink">Partially (client only)</td>
               </tr>
             </tbody>
           </table>

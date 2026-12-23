@@ -221,7 +221,7 @@ export default function DropZone({ onFilesAdded, className, toolName = "compress
             <div
               className={cn(
                 "h-full rounded-full transition-all duration-300",
-                items.length >= 4 ? "bg-orange-400" : "bg-ink"
+                items.length >= 4 ? "bg-lime" : "bg-ink"
               )}
               style={{ width: `${(items.length / maxFiles) * 100}%` }}
             />

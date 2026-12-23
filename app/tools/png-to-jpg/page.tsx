@@ -278,7 +278,7 @@ export default function PngToJpgPage() {
                     name: "Is this PNG to JPG converter really free?",
                     acceptedAnswer: {
                       "@type": "Answer",
-                      text: "Yes, completely free. No signup required, no daily limits on free tier (up to 20 files per batch). Pro users can process up to 200 files per batch.",
+                      text: "Yes, completely free. No signup required, no daily limits on free tier (up to 20 files per batch). Pro users can process up to 500 files per batch.",
                     },
                   },
                   {

@@ -272,23 +272,23 @@ export default function CanadaPassportPhotoRequirements2026Page() {
         }
         ctaBlock={
           <div className="bg-paper border border-hair rounded-md p-6">
-            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
+            <h3 className="font-display text-base font-semibold text-ink mb-2">
               Make a compliant 50x70mm Canadian passport photo free
             </h3>
-            <p className="text-sm text-gray-600 mb-4">
+            <p className="text-sm text-grey mb-4">
               Use SammaPix Passport Photo to crop your photo to the exact 50x70mm Canadian format with the correct face position. No upload, no account, everything runs in your browser.
             </p>
             <div className="flex flex-wrap gap-3">
               <Link
                 href="/tools/passport-photo"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
               >
                 Open Passport Photo Tool
                 <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
               </Link>
               <Link
                 href="/tools/compress"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-white text-gray-700 text-sm font-medium rounded-md border border-gray-200 hover:bg-gray-50 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-white text-grey text-sm font-medium rounded-md border border-hair hover:bg-paper transition-colors"
               >
                 Compress for Upload
               </Link>
@@ -297,13 +297,13 @@ export default function CanadaPassportPhotoRequirements2026Page() {
         }
       >
         {/* Quick answer box */}
-        <div className="mb-8 p-4 bg-gray-50 border-l-4 border-ink rounded-r-md">
+        <div className="mb-8 p-4 bg-paper border-l-4 border-ink rounded-r-md">
           <p className="text-xs font-semibold text-ink mb-1.5 uppercase tracking-wide">
             Quick Answer
           </p>
-          <p className="text-sm text-gray-700 leading-relaxed">
+          <p className="text-sm text-grey leading-relaxed">
             A Canadian passport photo must be <strong>50mm wide by 70mm tall</strong>, printed on a plain white background with your face measuring 31 to 36mm from chin to crown. No glasses permitted. Photo must be taken within the last 6 months. Two identical prints are required for most applications, with one signed on the back by a guarantor. You can make a compliant photo free at{" "}
-            <Link href="/tools/passport-photo" className="text-gray-900 underline underline-offset-2">
+            <Link href="/tools/passport-photo" className="text-ink underline underline-offset-2">
               sammapix.com/tools/passport-photo
             </Link>{" "}
             with no upload required. Always confirm at canada.ca/passport or the official IRCC website before submitting your application.
@@ -345,7 +345,7 @@ export default function CanadaPassportPhotoRequirements2026Page() {
               </tr>
               <tr className="border-b border-hair">
                 <td className="px-4 py-2.5 text-xs font-medium text-ink">Glasses</td>
-                <td className="px-4 py-2.5 text-xs font-medium text-red-600">Not permitted (since February 2022)</td>
+                <td className="px-4 py-2.5 text-xs font-medium text-[#B42318]">Not permitted (since February 2022)</td>
               </tr>
               <tr className="border-b border-hair bg-paper">
                 <td className="px-4 py-2.5 text-xs font-medium text-ink">Head coverings</td>
@@ -424,7 +424,7 @@ export default function CanadaPassportPhotoRequirements2026Page() {
 
         <p className="text-sm text-grey leading-relaxed mb-4">
           The face size requirement is what trips up most DIY passport photos. People often get the background and dimensions correct but crop too loosely (face too small) or frame too tightly (face too large). The{" "}
-          <Link href="/tools/passport-photo" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
+          <Link href="/tools/passport-photo" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">
             SammaPix Passport Photo tool
           </Link>{" "}
           shows a guide overlay for the Canada preset so you can position the crop accurately before downloading.
@@ -503,7 +503,7 @@ export default function CanadaPassportPhotoRequirements2026Page() {
             "The name of the photographer who took the photo and the date it was taken (written on the other photo, if required)",
           ].map((item) => (
             <li key={item} className="flex items-start gap-2 text-sm text-grey leading-relaxed">
-              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-300 shrink-0" />
+              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-hair shrink-0" />
               {item}
             </li>
           ))}
@@ -523,7 +523,7 @@ export default function CanadaPassportPhotoRequirements2026Page() {
         </h2>
         <p className="text-sm text-grey leading-relaxed mb-4">
           Professional passport photo services at pharmacies and camera shops charge between $15 and $25 CAD for two prints. You can produce a technically identical result at home for the cost of a photo print if you crop the image correctly. Here is the step-by-step process using{" "}
-          <Link href="/tools/passport-photo" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
+          <Link href="/tools/passport-photo" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">
             SammaPix Passport Photo
           </Link>.
         </p>
@@ -583,14 +583,14 @@ export default function CanadaPassportPhotoRequirements2026Page() {
             "The same background, face size, expression, and glasses rules apply to digital photos as to printed ones",
           ].map((item) => (
             <li key={item} className="flex items-start gap-2 text-sm text-grey leading-relaxed">
-              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-300 shrink-0" />
+              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-hair shrink-0" />
               {item}
             </li>
           ))}
         </ul>
         <p className="text-sm text-grey leading-relaxed mb-4">
           Modern smartphone photos are typically 3 to 10MB as JPEG files. If your cropped photo is over 4MB, use{" "}
-          <Link href="/tools/compress" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
+          <Link href="/tools/compress" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">
             SammaPix Compress
           </Link>{" "}
           to bring it under the limit. The tool runs in your browser, reduces file size without noticeable quality loss at typical passport photo dimensions, and does not upload your photo to any server.
@@ -624,35 +624,35 @@ export default function CanadaPassportPhotoRequirements2026Page() {
                 <td className="px-4 py-2.5 text-xs font-semibold text-ink">50 x 70mm</td>
                 <td className="px-4 py-2.5 text-xs">Portrait (5:7)</td>
                 <td className="px-4 py-2.5 text-xs">31 to 36mm</td>
-                <td className="px-4 py-2.5 text-xs font-medium text-red-600">No</td>
+                <td className="px-4 py-2.5 text-xs font-medium text-[#B42318]">No</td>
               </tr>
               <tr className="border-b border-hair">
                 <td className="px-4 py-2.5 text-xs font-medium text-ink">United States</td>
                 <td className="px-4 py-2.5 text-xs">51 x 51mm (2 x 2 in)</td>
                 <td className="px-4 py-2.5 text-xs">Square (1:1)</td>
                 <td className="px-4 py-2.5 text-xs">25 to 35mm</td>
-                <td className="px-4 py-2.5 text-xs font-medium text-red-600">No</td>
+                <td className="px-4 py-2.5 text-xs font-medium text-[#B42318]">No</td>
               </tr>
               <tr className="border-b border-hair bg-paper">
                 <td className="px-4 py-2.5 text-xs font-medium text-ink">United Kingdom</td>
                 <td className="px-4 py-2.5 text-xs">35 x 45mm</td>
                 <td className="px-4 py-2.5 text-xs">Portrait (7:9)</td>
                 <td className="px-4 py-2.5 text-xs">29 to 34mm</td>
-                <td className="px-4 py-2.5 text-xs font-medium text-red-600">No</td>
+                <td className="px-4 py-2.5 text-xs font-medium text-[#B42318]">No</td>
               </tr>
               <tr className="border-b border-hair">
                 <td className="px-4 py-2.5 text-xs font-medium text-ink">European Union (Schengen)</td>
                 <td className="px-4 py-2.5 text-xs">35 x 45mm</td>
                 <td className="px-4 py-2.5 text-xs">Portrait (7:9)</td>
                 <td className="px-4 py-2.5 text-xs">32 to 36mm</td>
-                <td className="px-4 py-2.5 text-xs font-medium text-red-600">No</td>
+                <td className="px-4 py-2.5 text-xs font-medium text-[#B42318]">No</td>
               </tr>
               <tr className="last:border-b-0 bg-paper">
                 <td className="px-4 py-2.5 text-xs font-medium text-ink">Australia</td>
                 <td className="px-4 py-2.5 text-xs">35 x 45mm</td>
                 <td className="px-4 py-2.5 text-xs">Portrait (7:9)</td>
                 <td className="px-4 py-2.5 text-xs">32 to 36mm</td>
-                <td className="px-4 py-2.5 text-xs font-medium text-red-600">No</td>
+                <td className="px-4 py-2.5 text-xs font-medium text-[#B42318]">No</td>
               </tr>
             </tbody>
           </table>
@@ -662,7 +662,7 @@ export default function CanadaPassportPhotoRequirements2026Page() {
           The Canadian format is the largest of the five common formats by total area (50 x 70 = 3500 sq mm), larger than the US square (51 x 51 = 2601 sq mm) and significantly larger than the UK and EU standard (35 x 45 = 1575 sq mm). If you hold a Canadian and a British passport and need to renew both, you need two different photo crops from the same session. The Canadian photo cannot be used for the British application or vice versa.
         </p>
         <p className="text-sm text-grey leading-relaxed mb-4">
-          <Link href="/tools/passport-photo" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
+          <Link href="/tools/passport-photo" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">
             SammaPix Passport Photo
           </Link>{" "}
           includes presets for multiple countries. You can produce both a 50x70mm Canadian crop and a 35x45mm UK crop from the same source photo in a single session, downloading each at the correct dimensions for each application.
@@ -691,7 +691,7 @@ export default function CanadaPassportPhotoRequirements2026Page() {
         </div>
 
         {/* FAQ */}
-        <div className="mt-10 pt-8 border-t border-gray-100">
+        <div className="mt-10 pt-8 border-t border-hair">
           <h2 id="faq" className="text-lg font-semibold text-ink mb-6">
             FAQ
           </h2>

@@ -488,7 +488,7 @@ export default function AddTextToImageClient() {
             onClick={() => fileInputRef.current?.click()}
             className={`border-2 border-dashed rounded-md p-10 text-center cursor-pointer transition-colors ${
               isDragOver
-                ? "border-ink bg-[#0EA5E915] "
+                ? "border-ink bg-lime/50 "
                 : "border-hair bg-white hover:border-ink"
             }`}
           >
@@ -700,7 +700,7 @@ export default function AddTextToImageClient() {
                       onClick={() => setAlign(a)}
                       className={`px-3 py-1.5 text-xs rounded border transition-colors capitalize ${
                         align === a
-                          ? "border-ink bg-[#0EA5E910] text-ink font-medium"
+                          ? "border-ink bg-lime/50 text-ink font-medium"
                           : "border-hair text-grey hover:border-ink hover:text-ink"
                       }`}
                     >

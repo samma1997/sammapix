@@ -22,7 +22,7 @@ import { resolveFileLimit } from "@/lib/constants";
 // ── Constants ─────────────────────────────────────────────────────────────────
 
 const MAX_FILES_FREE = 20;
-const MAX_FILES_PRO = 200;
+const MAX_FILES_PRO = 500;
 
 type Direction = "to-jxl" | "from-jxl";
 type OutputFormat = "JPG" | "PNG" | "WebP";

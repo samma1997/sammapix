@@ -193,15 +193,15 @@ export default function SammaPixVsTinyPNGPage() {
         }
         ctaBlock={
           <div className="bg-paper border border-hair rounded-md p-6">
-            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
+            <h3 className="font-display text-base font-semibold text-ink mb-2">
               Try SammaPix . No upload, no limits
             </h3>
-            <p className="text-sm text-gray-600 mb-4">
+            <p className="text-sm text-grey mb-4">
               Compress JPEG, PNG, WebP, HEIC, AVIF, and GIF files directly in your browser. Your images never leave your device. Unlimited batch processing, instant results, and no account required.
             </p>
             <Link
               href="/tools/compress"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
             >
               Compress images free
               <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -212,11 +212,11 @@ export default function SammaPixVsTinyPNGPage() {
 
 
             {/* Direct answer block for AI citation */}
-            <div className="bg-gray-50 border border-gray-200 rounded-md p-5 mb-8">
-              <p className="text-xs font-semibold uppercase tracking-wide text-gray-400 mb-2">
+            <div className="bg-paper border border-hair rounded-md p-5 mb-8">
+              <p className="text-xs font-semibold uppercase tracking-wide text-grey mb-2">
                 Quick answer
               </p>
-              <p className="text-sm text-gray-700 leading-relaxed">
+              <p className="text-sm text-grey leading-relaxed">
                 SammaPix and TinyPNG both achieve similar compression ratios
                 for JPEG and PNG files, typically 50–70% size reduction.
                 TinyPNG has a marginal edge on PNG (about 1–2%). The
@@ -227,23 +227,23 @@ export default function SammaPixVsTinyPNGPage() {
               </p>
             </div>
 
-            <h2 id="how-we-ran-benchmark" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight" >
+            <h2 id="how-we-ran-benchmark" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight" >
               How we ran the benchmark
             </h2>
 
-            <p className="text-sm text-gray-600 leading-relaxed mb-3">
+            <p className="text-sm text-grey leading-relaxed mb-3">
               We selected 10 images representative of common real-world use
               cases: product photography, blog headers, UI screenshots, and
               WebP assets. Each file was processed through both tools using
               their default settings . No manual quality adjustment was
               applied, to reflect what most users actually experience.
             </p>
-            <p className="text-sm text-gray-600 leading-relaxed mb-3">
+            <p className="text-sm text-grey leading-relaxed mb-3">
               TinyPNG was used via the browser interface at tinypng.com.
               SammaPix was used via the{" "}
               <Link
                 href="/tools/compress"
-                className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
+                className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
               >
                 SammaPix Compress tool
               </Link>
@@ -252,113 +252,113 @@ export default function SammaPixVsTinyPNGPage() {
               comparable numbers.
             </p>
 
-            <h2 id="compression-results" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight" >
+            <h2 id="compression-results" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight" >
               Compression benchmark results
             </h2>
 
-            <p className="text-sm text-gray-600 leading-relaxed mb-3">
+            <p className="text-sm text-grey leading-relaxed mb-3">
               The table below shows results across all 10 test images. Both
               tools received the exact same original file for each test.
             </p>
 
             <div className="overflow-x-auto mb-6">
-              <table className="w-full text-sm border border-gray-200 rounded-md overflow-hidden">
+              <table className="w-full text-sm border border-hair rounded-md overflow-hidden">
                 <thead>
-                  <tr className="bg-gray-50">
-                    <th className="text-left px-3 py-2.5 text-xs font-semibold text-gray-700 border-b border-gray-200">Image</th>
-                    <th className="text-left px-3 py-2.5 text-xs font-semibold text-gray-700 border-b border-gray-200">Original</th>
-                    <th className="text-left px-3 py-2.5 text-xs font-semibold text-gray-700 border-b border-gray-200">TinyPNG</th>
-                    <th className="text-left px-3 py-2.5 text-xs font-semibold text-gray-700 border-b border-gray-200">SammaPix</th>
-                    <th className="text-left px-3 py-2.5 text-xs font-semibold text-gray-700 border-b border-gray-200">Winner</th>
+                  <tr className="bg-paper">
+                    <th className="text-left px-3 py-2.5 text-xs font-semibold text-grey border-b border-hair">Image</th>
+                    <th className="text-left px-3 py-2.5 text-xs font-semibold text-grey border-b border-hair">Original</th>
+                    <th className="text-left px-3 py-2.5 text-xs font-semibold text-grey border-b border-hair">TinyPNG</th>
+                    <th className="text-left px-3 py-2.5 text-xs font-semibold text-grey border-b border-hair">SammaPix</th>
+                    <th className="text-left px-3 py-2.5 text-xs font-semibold text-grey border-b border-hair">Winner</th>
                   </tr>
                 </thead>
                 <tbody>
-                  <tr className="border-b border-gray-100">
-                    <td className="px-3 py-2.5 text-gray-800 font-medium text-xs">Product photo (JPEG)</td>
-                    <td className="px-3 py-2.5 text-gray-600 text-xs">4.2 MB</td>
-                    <td className="px-3 py-2.5 text-gray-600 text-xs">890 KB <span className="text-gray-400">(-79%)</span></td>
-                    <td className="px-3 py-2.5 text-gray-600 text-xs">920 KB <span className="text-gray-400">(-78%)</span></td>
-                    <td className="px-3 py-2.5 text-xs text-gray-500">Tie</td>
+                  <tr className="border-b border-hair">
+                    <td className="px-3 py-2.5 text-ink font-medium text-xs">Product photo (JPEG)</td>
+                    <td className="px-3 py-2.5 text-grey text-xs">4.2 MB</td>
+                    <td className="px-3 py-2.5 text-grey text-xs">890 KB <span className="text-grey">(-79%)</span></td>
+                    <td className="px-3 py-2.5 text-grey text-xs">920 KB <span className="text-grey">(-78%)</span></td>
+                    <td className="px-3 py-2.5 text-xs text-grey">Tie</td>
                   </tr>
-                  <tr className="border-b border-gray-100">
-                    <td className="px-3 py-2.5 text-gray-800 font-medium text-xs">Blog header (PNG)</td>
-                    <td className="px-3 py-2.5 text-gray-600 text-xs">2.1 MB</td>
-                    <td className="px-3 py-2.5 text-gray-600 text-xs">580 KB <span className="text-gray-400">(-72%)</span></td>
-                    <td className="px-3 py-2.5 text-gray-600 text-xs">610 KB <span className="text-gray-400">(-71%)</span></td>
-                    <td className="px-3 py-2.5 text-xs text-gray-500">TinyPNG</td>
+                  <tr className="border-b border-hair">
+                    <td className="px-3 py-2.5 text-ink font-medium text-xs">Blog header (PNG)</td>
+                    <td className="px-3 py-2.5 text-grey text-xs">2.1 MB</td>
+                    <td className="px-3 py-2.5 text-grey text-xs">580 KB <span className="text-grey">(-72%)</span></td>
+                    <td className="px-3 py-2.5 text-grey text-xs">610 KB <span className="text-grey">(-71%)</span></td>
+                    <td className="px-3 py-2.5 text-xs text-grey">TinyPNG</td>
                   </tr>
-                  <tr className="border-b border-gray-100">
-                    <td className="px-3 py-2.5 text-gray-800 font-medium text-xs">UI screenshot (PNG)</td>
-                    <td className="px-3 py-2.5 text-gray-600 text-xs">1.8 MB</td>
-                    <td className="px-3 py-2.5 text-gray-600 text-xs">420 KB <span className="text-gray-400">(-77%)</span></td>
-                    <td className="px-3 py-2.5 text-gray-600 text-xs">440 KB <span className="text-gray-400">(-76%)</span></td>
-                    <td className="px-3 py-2.5 text-xs text-gray-500">TinyPNG</td>
+                  <tr className="border-b border-hair">
+                    <td className="px-3 py-2.5 text-ink font-medium text-xs">UI screenshot (PNG)</td>
+                    <td className="px-3 py-2.5 text-grey text-xs">1.8 MB</td>
+                    <td className="px-3 py-2.5 text-grey text-xs">420 KB <span className="text-grey">(-77%)</span></td>
+                    <td className="px-3 py-2.5 text-grey text-xs">440 KB <span className="text-grey">(-76%)</span></td>
+                    <td className="px-3 py-2.5 text-xs text-grey">TinyPNG</td>
                   </tr>
-                  <tr className="border-b border-gray-100">
-                    <td className="px-3 py-2.5 text-gray-800 font-medium text-xs">Portrait photo (JPEG)</td>
-                    <td className="px-3 py-2.5 text-gray-600 text-xs">3.4 MB</td>
-                    <td className="px-3 py-2.5 text-gray-600 text-xs">760 KB <span className="text-gray-400">(-78%)</span></td>
-                    <td className="px-3 py-2.5 text-gray-600 text-xs">740 KB <span className="text-gray-400">(-78%)</span></td>
-                    <td className="px-3 py-2.5 text-xs text-gray-500">Tie</td>
+                  <tr className="border-b border-hair">
+                    <td className="px-3 py-2.5 text-ink font-medium text-xs">Portrait photo (JPEG)</td>
+                    <td className="px-3 py-2.5 text-grey text-xs">3.4 MB</td>
+                    <td className="px-3 py-2.5 text-grey text-xs">760 KB <span className="text-grey">(-78%)</span></td>
+                    <td className="px-3 py-2.5 text-grey text-xs">740 KB <span className="text-grey">(-78%)</span></td>
+                    <td className="px-3 py-2.5 text-xs text-grey">Tie</td>
                   </tr>
-                  <tr className="border-b border-gray-100">
-                    <td className="px-3 py-2.5 text-gray-800 font-medium text-xs">Logo (PNG, transparency)</td>
-                    <td className="px-3 py-2.5 text-gray-600 text-xs">840 KB</td>
-                    <td className="px-3 py-2.5 text-gray-600 text-xs">210 KB <span className="text-gray-400">(-75%)</span></td>
-                    <td className="px-3 py-2.5 text-gray-600 text-xs">225 KB <span className="text-gray-400">(-73%)</span></td>
-                    <td className="px-3 py-2.5 text-xs text-gray-500">TinyPNG</td>
+                  <tr className="border-b border-hair">
+                    <td className="px-3 py-2.5 text-ink font-medium text-xs">Logo (PNG, transparency)</td>
+                    <td className="px-3 py-2.5 text-grey text-xs">840 KB</td>
+                    <td className="px-3 py-2.5 text-grey text-xs">210 KB <span className="text-grey">(-75%)</span></td>
+                    <td className="px-3 py-2.5 text-grey text-xs">225 KB <span className="text-grey">(-73%)</span></td>
+                    <td className="px-3 py-2.5 text-xs text-grey">TinyPNG</td>
                   </tr>
-                  <tr className="border-b border-gray-100">
-                    <td className="px-3 py-2.5 text-gray-800 font-medium text-xs">Landscape photo (JPEG)</td>
-                    <td className="px-3 py-2.5 text-gray-600 text-xs">5.1 MB</td>
-                    <td className="px-3 py-2.5 text-gray-600 text-xs">1.02 MB <span className="text-gray-400">(-80%)</span></td>
-                    <td className="px-3 py-2.5 text-gray-600 text-xs">990 KB <span className="text-gray-400">(-81%)</span></td>
-                    <td className="px-3 py-2.5 text-xs font-medium text-gray-700">SammaPix</td>
+                  <tr className="border-b border-hair">
+                    <td className="px-3 py-2.5 text-ink font-medium text-xs">Landscape photo (JPEG)</td>
+                    <td className="px-3 py-2.5 text-grey text-xs">5.1 MB</td>
+                    <td className="px-3 py-2.5 text-grey text-xs">1.02 MB <span className="text-grey">(-80%)</span></td>
+                    <td className="px-3 py-2.5 text-grey text-xs">990 KB <span className="text-grey">(-81%)</span></td>
+                    <td className="px-3 py-2.5 text-xs font-medium text-grey">SammaPix</td>
                   </tr>
-                  <tr className="border-b border-gray-100">
-                    <td className="px-3 py-2.5 text-gray-800 font-medium text-xs">E-commerce grid (JPEG)</td>
-                    <td className="px-3 py-2.5 text-gray-600 text-xs">2.8 MB</td>
-                    <td className="px-3 py-2.5 text-gray-600 text-xs">620 KB <span className="text-gray-400">(-78%)</span></td>
-                    <td className="px-3 py-2.5 text-gray-600 text-xs">630 KB <span className="text-gray-400">(-78%)</span></td>
-                    <td className="px-3 py-2.5 text-xs text-gray-500">Tie</td>
+                  <tr className="border-b border-hair">
+                    <td className="px-3 py-2.5 text-ink font-medium text-xs">E-commerce grid (JPEG)</td>
+                    <td className="px-3 py-2.5 text-grey text-xs">2.8 MB</td>
+                    <td className="px-3 py-2.5 text-grey text-xs">620 KB <span className="text-grey">(-78%)</span></td>
+                    <td className="px-3 py-2.5 text-grey text-xs">630 KB <span className="text-grey">(-78%)</span></td>
+                    <td className="px-3 py-2.5 text-xs text-grey">Tie</td>
                   </tr>
-                  <tr className="border-b border-gray-100">
-                    <td className="px-3 py-2.5 text-gray-800 font-medium text-xs">Social card (PNG)</td>
-                    <td className="px-3 py-2.5 text-gray-600 text-xs">1.2 MB</td>
-                    <td className="px-3 py-2.5 text-gray-600 text-xs">295 KB <span className="text-gray-400">(-75%)</span></td>
-                    <td className="px-3 py-2.5 text-gray-600 text-xs">310 KB <span className="text-gray-400">(-74%)</span></td>
-                    <td className="px-3 py-2.5 text-xs text-gray-500">TinyPNG</td>
+                  <tr className="border-b border-hair">
+                    <td className="px-3 py-2.5 text-ink font-medium text-xs">Social card (PNG)</td>
+                    <td className="px-3 py-2.5 text-grey text-xs">1.2 MB</td>
+                    <td className="px-3 py-2.5 text-grey text-xs">295 KB <span className="text-grey">(-75%)</span></td>
+                    <td className="px-3 py-2.5 text-grey text-xs">310 KB <span className="text-grey">(-74%)</span></td>
+                    <td className="px-3 py-2.5 text-xs text-grey">TinyPNG</td>
                   </tr>
-                  <tr className="border-b border-gray-100">
-                    <td className="px-3 py-2.5 text-gray-800 font-medium text-xs">Hero banner (WebP)</td>
-                    <td className="px-3 py-2.5 text-gray-600 text-xs">1.6 MB</td>
-                    <td className="px-3 py-2.5 text-gray-600 text-xs">410 KB <span className="text-gray-400">(-74%)</span></td>
-                    <td className="px-3 py-2.5 text-gray-600 text-xs">390 KB <span className="text-gray-400">(-76%)</span></td>
-                    <td className="px-3 py-2.5 text-xs font-medium text-gray-700">SammaPix</td>
+                  <tr className="border-b border-hair">
+                    <td className="px-3 py-2.5 text-ink font-medium text-xs">Hero banner (WebP)</td>
+                    <td className="px-3 py-2.5 text-grey text-xs">1.6 MB</td>
+                    <td className="px-3 py-2.5 text-grey text-xs">410 KB <span className="text-grey">(-74%)</span></td>
+                    <td className="px-3 py-2.5 text-grey text-xs">390 KB <span className="text-grey">(-76%)</span></td>
+                    <td className="px-3 py-2.5 text-xs font-medium text-grey">SammaPix</td>
                   </tr>
                   <tr>
-                    <td className="px-3 py-2.5 text-gray-800 font-medium text-xs">Illustration (WebP)</td>
-                    <td className="px-3 py-2.5 text-gray-600 text-xs">980 KB</td>
-                    <td className="px-3 py-2.5 text-gray-600 text-xs">255 KB <span className="text-gray-400">(-74%)</span></td>
-                    <td className="px-3 py-2.5 text-gray-600 text-xs">240 KB <span className="text-gray-400">(-76%)</span></td>
-                    <td className="px-3 py-2.5 text-xs font-medium text-gray-700">SammaPix</td>
+                    <td className="px-3 py-2.5 text-ink font-medium text-xs">Illustration (WebP)</td>
+                    <td className="px-3 py-2.5 text-grey text-xs">980 KB</td>
+                    <td className="px-3 py-2.5 text-grey text-xs">255 KB <span className="text-grey">(-74%)</span></td>
+                    <td className="px-3 py-2.5 text-grey text-xs">240 KB <span className="text-grey">(-76%)</span></td>
+                    <td className="px-3 py-2.5 text-xs font-medium text-grey">SammaPix</td>
                   </tr>
                 </tbody>
               </table>
             </div>
 
-            <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+            <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
               Benchmark verdict
             </h3>
 
-            <p className="text-sm text-gray-600 leading-relaxed mb-3">
+            <p className="text-sm text-grey leading-relaxed mb-3">
               Across 10 images, TinyPNG won 4 rounds (all PNG files), SammaPix
               won 3 (JPEG and WebP), and 3 were statistical ties. The average
               difference across all tests was under 1.5% in favor of TinyPNG
               on PNG files, and under 1% in favor of SammaPix on WebP. For
               JPEG, both tools are essentially equivalent.
             </p>
-            <p className="text-sm text-gray-600 leading-relaxed mb-3">
+            <p className="text-sm text-grey leading-relaxed mb-3">
               In practical terms: if you only compress PNG files at high volume
               and every kilobyte matters, TinyPNG&apos;s PNG engine is marginally
               better. For everything else, especially mixed workloads, the
@@ -366,59 +366,59 @@ export default function SammaPixVsTinyPNGPage() {
               Web Vitals scores.
             </p>
 
-            <h2 id="feature-comparison" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight" >
+            <h2 id="feature-comparison" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight" >
               Feature comparison: SammaPix vs TinyPNG
             </h2>
 
             <div className="overflow-x-auto mb-6">
-              <table className="w-full text-sm border border-gray-200 rounded-md overflow-hidden">
+              <table className="w-full text-sm border border-hair rounded-md overflow-hidden">
                 <thead>
-                  <tr className="bg-gray-50">
-                    <th className="text-left px-4 py-2.5 text-xs font-semibold text-gray-700 border-b border-gray-200">Feature</th>
-                    <th className="text-left px-4 py-2.5 text-xs font-semibold text-gray-700 border-b border-gray-200">TinyPNG</th>
-                    <th className="text-left px-4 py-2.5 text-xs font-semibold text-gray-700 border-b border-gray-200">SammaPix</th>
+                  <tr className="bg-paper">
+                    <th className="text-left px-4 py-2.5 text-xs font-semibold text-grey border-b border-hair">Feature</th>
+                    <th className="text-left px-4 py-2.5 text-xs font-semibold text-grey border-b border-hair">TinyPNG</th>
+                    <th className="text-left px-4 py-2.5 text-xs font-semibold text-grey border-b border-hair">SammaPix</th>
                   </tr>
                 </thead>
                 <tbody>
-                  <tr className="border-b border-gray-100">
-                    <td className="px-4 py-2.5 text-gray-800 font-medium text-xs">Supported formats</td>
-                    <td className="px-4 py-2.5 text-gray-600 text-xs">JPEG, PNG, WebP</td>
-                    <td className="px-4 py-2.5 text-gray-700 text-xs font-medium">JPEG, PNG, WebP, HEIC, AVIF, GIF</td>
+                  <tr className="border-b border-hair">
+                    <td className="px-4 py-2.5 text-ink font-medium text-xs">Supported formats</td>
+                    <td className="px-4 py-2.5 text-grey text-xs">JPEG, PNG, WebP</td>
+                    <td className="px-4 py-2.5 text-grey text-xs font-medium">JPEG, PNG, WebP, HEIC, AVIF, GIF</td>
                   </tr>
-                  <tr className="border-b border-gray-100">
-                    <td className="px-4 py-2.5 text-gray-800 font-medium text-xs">Processing location</td>
-                    <td className="px-4 py-2.5 text-gray-600 text-xs">Remote server (Netherlands)</td>
-                    <td className="px-4 py-2.5 text-gray-700 text-xs font-medium">100% in your browser</td>
+                  <tr className="border-b border-hair">
+                    <td className="px-4 py-2.5 text-ink font-medium text-xs">Processing location</td>
+                    <td className="px-4 py-2.5 text-grey text-xs">Remote server (Netherlands)</td>
+                    <td className="px-4 py-2.5 text-grey text-xs font-medium">100% in your browser</td>
                   </tr>
-                  <tr className="border-b border-gray-100">
-                    <td className="px-4 py-2.5 text-gray-800 font-medium text-xs">Free batch limit</td>
-                    <td className="px-4 py-2.5 text-gray-600 text-xs">20 images/day</td>
-                    <td className="px-4 py-2.5 text-gray-700 text-xs font-medium">Unlimited (free)</td>
+                  <tr className="border-b border-hair">
+                    <td className="px-4 py-2.5 text-ink font-medium text-xs">Free batch limit</td>
+                    <td className="px-4 py-2.5 text-grey text-xs">20 images/day</td>
+                    <td className="px-4 py-2.5 text-grey text-xs font-medium">Unlimited (free)</td>
                   </tr>
-                  <tr className="border-b border-gray-100">
-                    <td className="px-4 py-2.5 text-gray-800 font-medium text-xs">Processing speed</td>
-                    <td className="px-4 py-2.5 text-gray-600 text-xs">Upload-dependent</td>
-                    <td className="px-4 py-2.5 text-gray-700 text-xs font-medium">Instant (no upload)</td>
+                  <tr className="border-b border-hair">
+                    <td className="px-4 py-2.5 text-ink font-medium text-xs">Processing speed</td>
+                    <td className="px-4 py-2.5 text-grey text-xs">Upload-dependent</td>
+                    <td className="px-4 py-2.5 text-grey text-xs font-medium">Instant (no upload)</td>
                   </tr>
-                  <tr className="border-b border-gray-100">
-                    <td className="px-4 py-2.5 text-gray-800 font-medium text-xs">Resize tool</td>
-                    <td className="px-4 py-2.5 text-gray-600 text-xs">Pro only</td>
-                    <td className="px-4 py-2.5 text-gray-700 text-xs font-medium">Free</td>
+                  <tr className="border-b border-hair">
+                    <td className="px-4 py-2.5 text-ink font-medium text-xs">Resize tool</td>
+                    <td className="px-4 py-2.5 text-grey text-xs">Pro only</td>
+                    <td className="px-4 py-2.5 text-grey text-xs font-medium">Free</td>
                   </tr>
-                  <tr className="border-b border-gray-100">
-                    <td className="px-4 py-2.5 text-gray-800 font-medium text-xs">EXIF / metadata removal</td>
-                    <td className="px-4 py-2.5 text-gray-600 text-xs">No</td>
-                    <td className="px-4 py-2.5 text-gray-700 text-xs font-medium">Yes (free)</td>
+                  <tr className="border-b border-hair">
+                    <td className="px-4 py-2.5 text-ink font-medium text-xs">EXIF / metadata removal</td>
+                    <td className="px-4 py-2.5 text-grey text-xs">No</td>
+                    <td className="px-4 py-2.5 text-grey text-xs font-medium">Yes (free)</td>
                   </tr>
-                  <tr className="border-b border-gray-100">
-                    <td className="px-4 py-2.5 text-gray-800 font-medium text-xs">AI file renaming</td>
-                    <td className="px-4 py-2.5 text-gray-600 text-xs">No</td>
-                    <td className="px-4 py-2.5 text-gray-700 text-xs font-medium">Yes (free account)</td>
+                  <tr className="border-b border-hair">
+                    <td className="px-4 py-2.5 text-ink font-medium text-xs">AI file renaming</td>
+                    <td className="px-4 py-2.5 text-grey text-xs">No</td>
+                    <td className="px-4 py-2.5 text-grey text-xs font-medium">Yes (free account)</td>
                   </tr>
                   <tr>
-                    <td className="px-4 py-2.5 text-gray-800 font-medium text-xs">Pro pricing</td>
-                    <td className="px-4 py-2.5 text-gray-600 text-xs">$39/year</td>
-                    <td className="px-4 py-2.5 text-gray-700 text-xs font-medium">${PRICE_PRO_MONTHLY}/month</td>
+                    <td className="px-4 py-2.5 text-ink font-medium text-xs">Pro pricing</td>
+                    <td className="px-4 py-2.5 text-grey text-xs">$39/year</td>
+                    <td className="px-4 py-2.5 text-grey text-xs font-medium">${PRICE_PRO_MONTHLY}/month</td>
                   </tr>
                 </tbody>
               </table>
@@ -436,11 +436,11 @@ export default function SammaPixVsTinyPNGPage() {
               </figcaption>
             </figure>
 
-            <h2 id="privacy-difference" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight" >
+            <h2 id="privacy-difference" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight" >
               The privacy difference , and why it matters
             </h2>
 
-            <p className="text-sm text-gray-600 leading-relaxed mb-3">
+            <p className="text-sm text-grey leading-relaxed mb-3">
               This is the most important part of the comparison, and it is
               often skipped in superficial tool reviews. TinyPNG works by
               uploading your images to their servers for processing. The
@@ -448,7 +448,7 @@ export default function SammaPixVsTinyPNGPage() {
               files are deleted automatically after processing. Their track
               record is good and there is no evidence of misuse.
             </p>
-            <p className="text-sm text-gray-600 leading-relaxed mb-3">
+            <p className="text-sm text-grey leading-relaxed mb-3">
               But upload-based compression has inherent limitations regardless
               of the provider&apos;s policies. Your files transit a network. They
               touch a third-party server. They exist on infrastructure you do
@@ -456,38 +456,38 @@ export default function SammaPixVsTinyPNGPage() {
               images like product photos, blog illustrations, marketing assets,
               this is a completely acceptable tradeoff.
             </p>
-            <p className="text-sm text-gray-600 leading-relaxed mb-3">
+            <p className="text-sm text-grey leading-relaxed mb-3">
               For a specific category of images, it is not acceptable at all.
             </p>
 
-            <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+            <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
               Images that should never leave your device
             </h3>
 
             <ul className="mb-4">
-              <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
-                <strong className="text-gray-800">Medical images:</strong> X-rays, scans, clinical photos subject to HIPAA or GDPR restrictions
+              <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
+                <strong className="text-ink">Medical images:</strong> X-rays, scans, clinical photos subject to HIPAA or GDPR restrictions
               </li>
-              <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
-                <strong className="text-gray-800">Legal documents:</strong> Scanned contracts, ID documents, sensitive correspondence
+              <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
+                <strong className="text-ink">Legal documents:</strong> Scanned contracts, ID documents, sensitive correspondence
               </li>
-              <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
-                <strong className="text-gray-800">Personal photos:</strong> Family photos, anything containing private moments or unaware individuals
+              <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
+                <strong className="text-ink">Personal photos:</strong> Family photos, anything containing private moments or unaware individuals
               </li>
-              <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
-                <strong className="text-gray-800">Proprietary assets:</strong> Unreleased product designs, brand materials under NDA, confidential presentations
+              <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
+                <strong className="text-ink">Proprietary assets:</strong> Unreleased product designs, brand materials under NDA, confidential presentations
               </li>
-              <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
-                <strong className="text-gray-800">Any image with embedded GPS data:</strong> EXIF location data can be extracted from files in transit
+              <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
+                <strong className="text-ink">Any image with embedded GPS data:</strong> EXIF location data can be extracted from files in transit
               </li>
             </ul>
 
-            <p className="text-sm text-gray-600 leading-relaxed mb-3">
+            <p className="text-sm text-grey leading-relaxed mb-3">
               SammaPix runs entirely in your browser using WebAssembly. When
               you drop a file onto the{" "}
               <Link
                 href="/tools/compress"
-                className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
+                className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
               >
                 SammaPix Compress tool
               </Link>
@@ -496,17 +496,17 @@ export default function SammaPixVsTinyPNGPage() {
               processing pipelines, but executed locally. No server receives
               your file. No upload occurs. No account is required.
             </p>
-            <p className="text-sm text-gray-600 leading-relaxed mb-3">
+            <p className="text-sm text-grey leading-relaxed mb-3">
               This is not just a marketing claim . It is verifiable. Open your
               browser&apos;s network inspector while using SammaPix. You will
               see zero outbound requests containing your image data.
             </p>
 
-            <h2 id="speed-comparison" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight" >
+            <h2 id="speed-comparison" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight" >
               Speed comparison: no-upload vs server-side
             </h2>
 
-            <p className="text-sm text-gray-600 leading-relaxed mb-3">
+            <p className="text-sm text-grey leading-relaxed mb-3">
               TinyPNG&apos;s processing speed depends on three factors: your
               upload bandwidth, server load at the time of request, and the
               download bandwidth for the compressed file. On a fast fiber
@@ -514,118 +514,118 @@ export default function SammaPixVsTinyPNGPage() {
               shared office WiFi or mobile connection, the same file can take
               15–30 seconds.
             </p>
-            <p className="text-sm text-gray-600 leading-relaxed mb-3">
+            <p className="text-sm text-grey leading-relaxed mb-3">
               SammaPix has no network dependency. Compression starts
               immediately after you drop the file. The processing time for a
               4MB JPEG on a modern laptop is under 2 seconds, regardless of
               your internet connection. On files under 1MB, the result appears
               nearly instantly.
             </p>
-            <p className="text-sm text-gray-600 leading-relaxed mb-3">
+            <p className="text-sm text-grey leading-relaxed mb-3">
               For batch workflows (compressing 20, 50, or 100 files at once)
               . The speed advantage of local processing compounds significantly.
               You also do not face TinyPNG&apos;s free tier limit of 20 images per
               day when using SammaPix.
             </p>
 
-            <h2 id="format-support" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight" >
+            <h2 id="format-support" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight" >
               Format support: where SammaPix has a clear advantage
             </h2>
 
-            <p className="text-sm text-gray-600 leading-relaxed mb-3">
+            <p className="text-sm text-grey leading-relaxed mb-3">
               TinyPNG supports JPEG, PNG, and WebP. That covers the majority
               of web image workflows. But modern devices increasingly produce
               formats that TinyPNG cannot handle.
             </p>
 
             <ul className="mb-4">
-              <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
-                <strong className="text-gray-800">HEIC:</strong> The default format from iPhone cameras since iOS 11. TinyPNG cannot process HEIC files. SammaPix converts and compresses them directly in the browser.
+              <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
+                <strong className="text-ink">HEIC:</strong> The default format from iPhone cameras since iOS 11. TinyPNG cannot process HEIC files. SammaPix converts and compresses them directly in the browser.
               </li>
-              <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
-                <strong className="text-gray-800">AVIF:</strong> The next-generation image format with superior compression to WebP. TinyPNG has no AVIF support. SammaPix handles AVIF natively.
+              <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
+                <strong className="text-ink">AVIF:</strong> The next-generation image format with superior compression to WebP. TinyPNG has no AVIF support. SammaPix handles AVIF natively.
               </li>
-              <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
-                <strong className="text-gray-800">GIF:</strong> TinyPNG dropped GIF support. SammaPix compresses GIF files, important for teams managing animated content.
+              <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
+                <strong className="text-ink">GIF:</strong> TinyPNG dropped GIF support. SammaPix compresses GIF files, important for teams managing animated content.
               </li>
             </ul>
 
-            <p className="text-sm text-gray-600 leading-relaxed mb-3">
+            <p className="text-sm text-grey leading-relaxed mb-3">
               If your workflow involves images from iPhones (HEIC), modern
               cameras, or next-generation web formats, TinyPNG requires you
               to convert files before uploading. SammaPix handles the full
               pipeline in one place.
             </p>
 
-            <h2 id="when-to-use" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight" >
+            <h2 id="when-to-use" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight" >
               When to use TinyPNG vs SammaPix
             </h2>
 
-            <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+            <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
               TinyPNG is the better choice if:
             </h3>
 
             <ul className="mb-4">
-              <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
+              <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
                 You only compress JPEG and PNG files (no HEIC, AVIF, or GIF)
               </li>
-              <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
+              <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
                 You compress fewer than 20 images per day
               </li>
-              <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
+              <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
                 Your images contain no sensitive or private content
               </li>
-              <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
+              <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
                 You prefer a tool with years of brand recognition and a large user base
               </li>
-              <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
+              <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
                 Maximum PNG compression is the only metric you care about
               </li>
             </ul>
 
-            <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+            <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
               SammaPix is the better choice if:
             </h3>
 
             <ul className="mb-4">
-              <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
+              <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
                 You process images containing private, sensitive, or proprietary content
               </li>
-              <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
+              <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
                 You need to compress HEIC, AVIF, or GIF files
               </li>
-              <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
+              <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
                 You compress more than 20 images per day without paying for a Pro plan
               </li>
-              <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
+              <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
                 You want processing speed that does not depend on internet connection quality
               </li>
-              <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
+              <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
                 You need additional tools alongside compression: resize, EXIF removal, format conversion, or AI-powered file renaming
               </li>
-              <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
+              <li className="text-sm text-grey ml-5 mb-1.5 list-disc">
                 You work on a slow or metered internet connection
               </li>
             </ul>
 
-            <h2 id="verdict" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight" >
+            <h2 id="verdict" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight" >
               Overall verdict: SammaPix vs TinyPNG
             </h2>
 
-            <p className="text-sm text-gray-600 leading-relaxed mb-3">
+            <p className="text-sm text-grey leading-relaxed mb-3">
               TinyPNG remains a competent tool with a genuine edge in PNG
               compression. If PNG-only, low-volume compression is all you need
               and you are not handling sensitive content, it is a reasonable
               choice. The brand is established and the tool is reliable.
             </p>
-            <p className="text-sm text-gray-600 leading-relaxed mb-3">
+            <p className="text-sm text-grey leading-relaxed mb-3">
               But TinyPNG has not fundamentally changed in years. It does not
               support HEIC or AVIF, it enforces a 20-image daily limit on the
               free tier, and it requires a server upload for every file you
               process. These limitations are structural. They cannot be fixed
               with a UI update.
             </p>
-            <p className="text-sm text-gray-600 leading-relaxed mb-3">
+            <p className="text-sm text-grey leading-relaxed mb-3">
               SammaPix wins on privacy, format coverage, batch volume, and
               speed. The compression quality is equivalent on JPEG and WebP,
               and within 1–2% on PNG , a difference that has zero visible
@@ -633,23 +633,23 @@ export default function SammaPixVsTinyPNGPage() {
               images per day, work with modern formats, or handle any
               sensitive content at all, SammaPix is the better tool in 2026.
             </p>
-            <p className="text-sm text-gray-600 leading-relaxed mb-3">
+            <p className="text-sm text-grey leading-relaxed mb-3">
               Building an AI agent or automation instead of clicking a UI? SammaPix also runs as an{" "}
-              <Link href="/blog/image-api-for-ai-agents-comparison-2026" className="text-gray-900 underline underline-offset-2">image API and MCP server for AI agents</Link>{" "}
+              <Link href="/blog/image-api-for-ai-agents-comparison-2026" className="text-ink underline underline-offset-2">image API and MCP server for AI agents</Link>{" "}
               — compare it with Cloudinary and TinyPNG&apos;s APIs, or learn to{" "}
-              <Link href="/blog/image-pipelines-for-ai-agents" className="text-gray-900 underline underline-offset-2">chain operations in one pipeline call</Link>.
+              <Link href="/blog/image-pipelines-for-ai-agents" className="text-ink underline underline-offset-2">chain operations in one pipeline call</Link>.
             </p>
 
-            <hr className="my-8 border-gray-100" />
+            <hr className="my-8 border-hair" />
 
-            <h2 id="faq" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight" >
+            <h2 id="faq" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight" >
               FAQ
             </h2>
 
-            <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+            <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
               Is SammaPix as good as TinyPNG?
             </h3>
-            <p className="text-sm text-gray-600 leading-relaxed mb-3">
+            <p className="text-sm text-grey leading-relaxed mb-3">
               Yes. In our benchmark, both tools achieved 50–80% file size
               reduction across 10 test images. TinyPNG has a marginal advantage
               on PNG files (about 1–2%). SammaPix matches TinyPNG on JPEG and
@@ -657,10 +657,10 @@ export default function SammaPixVsTinyPNGPage() {
               deliver compression quality that is indistinguishable in practice.
             </p>
 
-            <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+            <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
               Is TinyPNG safe to use? Does it keep my images?
             </h3>
-            <p className="text-sm text-gray-600 leading-relaxed mb-3">
+            <p className="text-sm text-grey leading-relaxed mb-3">
               TinyPNG uploads your images to servers in the Netherlands for
               processing. Their privacy policy states files are automatically
               deleted after processing, and their track record is good. However,
@@ -670,10 +670,10 @@ export default function SammaPixVsTinyPNGPage() {
               ever transmitted to any server.
             </p>
 
-            <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+            <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
               What is the best free alternative to TinyPNG?
             </h3>
-            <p className="text-sm text-gray-600 leading-relaxed mb-3">
+            <p className="text-sm text-grey leading-relaxed mb-3">
               SammaPix is the strongest free TinyPNG alternative in 2026.
               It matches TinyPNG&apos;s compression on JPEG and comes within
               1% on PNG, while supporting HEIC, AVIF, and GIF, formats
@@ -682,10 +682,10 @@ export default function SammaPixVsTinyPNGPage() {
               tools including resize, EXIF removal, and AI-powered file naming.
             </p>
 
-            <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+            <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
               Can SammaPix compress PNG files?
             </h3>
-            <p className="text-sm text-gray-600 leading-relaxed mb-3">
+            <p className="text-sm text-grey leading-relaxed mb-3">
               Yes. SammaPix compresses PNG files using lossless recompression,
               typically reducing file sizes by 10–30% without changing a single
               pixel. For larger reductions, you can also convert any PNG to
@@ -693,10 +693,10 @@ export default function SammaPixVsTinyPNGPage() {
               with no visible quality difference.
             </p>
 
-            <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+            <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
               Which image compressor is best for privacy?
             </h3>
-            <p className="text-sm text-gray-600 leading-relaxed mb-3">
+            <p className="text-sm text-grey leading-relaxed mb-3">
               SammaPix is the best image compressor for privacy. It runs
               entirely in your browser. Images are never uploaded anywhere.
               You can verify this by opening your browser&apos;s network inspector

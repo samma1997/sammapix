@@ -207,10 +207,10 @@ export default function FindDeleteDuplicatePhotosFree() {
         }
         ctaBlock={
           <div className="bg-paper border border-hair rounded-md p-6">
-            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
+            <h3 className="font-display text-base font-semibold text-ink mb-2">
               Ready to clean up your photo library?
             </h3>
-            <p className="text-sm text-gray-600 mb-4">
+            <p className="text-sm text-grey mb-4">
               Drop your photos into TwinHunt and find every duplicate in
               minutes. Free, no signup, runs entirely in your browser. Then
               compress the keepers to save even more space.
@@ -218,14 +218,14 @@ export default function FindDeleteDuplicatePhotosFree() {
             <div className="flex flex-wrap gap-3">
               <Link
                 href="/tools/twinhunt"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
               >
                 Open TwinHunt
                 <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
               </Link>
               <Link
                 href="/tools/compress"
-                className="inline-flex items-center gap-2 px-4 py-2 border border-gray-300 text-gray-900 text-sm font-medium rounded-md hover:bg-gray-50 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 border border-hair text-ink text-sm font-medium rounded-md hover:bg-paper transition-colors"
               >
                 Compress Photos
                 <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -259,9 +259,9 @@ export default function FindDeleteDuplicatePhotosFree() {
 
         <ul className="mb-4 space-y-2">
           <li className="flex gap-2.5 text-sm text-grey">
-            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-300 shrink-0" />
+            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-hair shrink-0" />
             <span>
-              <strong className="text-gray-800">
+              <strong className="text-ink">
                 iPhone Live Photos.
               </strong>{" "}
               Every Live Photo stores a still frame plus a short video clip.
@@ -270,9 +270,9 @@ export default function FindDeleteDuplicatePhotosFree() {
             </span>
           </li>
           <li className="flex gap-2.5 text-sm text-grey">
-            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-300 shrink-0" />
+            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-hair shrink-0" />
             <span>
-              <strong className="text-gray-800">
+              <strong className="text-ink">
                 WhatsApp and Telegram auto-saves.
               </strong>{" "}
               Messaging apps automatically save every photo sent to you into
@@ -281,9 +281,9 @@ export default function FindDeleteDuplicatePhotosFree() {
             </span>
           </li>
           <li className="flex gap-2.5 text-sm text-grey">
-            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-300 shrink-0" />
+            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-hair shrink-0" />
             <span>
-              <strong className="text-gray-800">
+              <strong className="text-ink">
                 Burst mode.
               </strong>{" "}
               Hold the shutter button and your phone captures 10 frames per
@@ -293,9 +293,9 @@ export default function FindDeleteDuplicatePhotosFree() {
             </span>
           </li>
           <li className="flex gap-2.5 text-sm text-grey">
-            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-300 shrink-0" />
+            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-hair shrink-0" />
             <span>
-              <strong className="text-gray-800">
+              <strong className="text-ink">
                 Screenshots of photos.
               </strong>{" "}
               You screenshot a photo to share it on Instagram Stories, then
@@ -304,9 +304,9 @@ export default function FindDeleteDuplicatePhotosFree() {
             </span>
           </li>
           <li className="flex gap-2.5 text-sm text-grey">
-            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-300 shrink-0" />
+            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-hair shrink-0" />
             <span>
-              <strong className="text-gray-800">
+              <strong className="text-ink">
                 Cloud sync overlaps.
               </strong>{" "}
               iCloud, Google Photos, Dropbox, and OneDrive can all sync the
@@ -315,9 +315,9 @@ export default function FindDeleteDuplicatePhotosFree() {
             </span>
           </li>
           <li className="flex gap-2.5 text-sm text-grey">
-            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-300 shrink-0" />
+            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-hair shrink-0" />
             <span>
-              <strong className="text-gray-800">
+              <strong className="text-ink">
                 Editing without deleting originals.
               </strong>{" "}
               You crop a photo or apply a filter, your phone saves the edited
@@ -356,11 +356,11 @@ export default function FindDeleteDuplicatePhotosFree() {
           These are byte-for-byte identical files. The image data, metadata,
           and file structure are all the same. The only thing that might
           differ is the filename. A photo named{" "}
-          <code className="text-xs bg-gray-100 px-1.5 py-0.5 rounded">
+          <code className="text-xs bg-paper px-1.5 py-0.5 rounded">
             IMG_4523.jpg
           </code>{" "}
           and its copy named{" "}
-          <code className="text-xs bg-gray-100 px-1.5 py-0.5 rounded">
+          <code className="text-xs bg-paper px-1.5 py-0.5 rounded">
             photo-backup.jpg
           </code>{" "}
           are exact duplicates if their contents are identical. These are the
@@ -451,7 +451,7 @@ export default function FindDeleteDuplicatePhotosFree() {
           for most people.{" "}
           <Link
             href="/tools/twinhunt"
-            className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
+            className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
           >
             SammaPix TwinHunt
           </Link>{" "}
@@ -463,9 +463,9 @@ export default function FindDeleteDuplicatePhotosFree() {
           browser.
         </p>
 
-        <div className="my-6 p-4 bg-gray-50 border border-hair rounded-md">
+        <div className="my-6 p-4 bg-paper border border-hair rounded-md">
           <p className="text-sm text-grey">
-            <strong className="text-gray-800">
+            <strong className="text-ink">
               Why browser-based matters for privacy:
             </strong>{" "}
             Many &ldquo;free&rdquo; online duplicate finders ask you to upload your
@@ -474,7 +474,7 @@ export default function FindDeleteDuplicatePhotosFree() {
             policy and security practices. Browser-based tools like{" "}
             <Link
               href="/"
-              className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
+              className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
             >
               SammaPix
             </Link>{" "}
@@ -504,7 +504,7 @@ export default function FindDeleteDuplicatePhotosFree() {
           Open{" "}
           <Link
             href="/tools/twinhunt"
-            className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
+            className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
           >
             TwinHunt
           </Link>{" "}
@@ -565,7 +565,7 @@ export default function FindDeleteDuplicatePhotosFree() {
           reduce file sizes further? Run the keepers through{" "}
           <Link
             href="/tools/compress"
-            className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
+            className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
           >
             SammaPix Compress
           </Link>{" "}
@@ -576,7 +576,7 @@ export default function FindDeleteDuplicatePhotosFree() {
         <div className="my-8 flex">
           <Link
             href="/tools/twinhunt"
-            className="inline-flex items-center gap-2 px-5 py-2.5 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+            className="inline-flex items-center gap-2 px-5 py-2.5 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
           >
             Try TwinHunt free
             <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -601,7 +601,7 @@ export default function FindDeleteDuplicatePhotosFree() {
         <div className="my-6 overflow-x-auto">
           <table className="w-full border border-hair rounded-md overflow-hidden text-sm">
             <thead>
-              <tr className="bg-gray-50">
+              <tr className="bg-paper">
                 <th className="text-left px-4 py-2.5 font-semibold text-ink border-b border-hair">
                   Folder
                 </th>
@@ -644,7 +644,7 @@ export default function FindDeleteDuplicatePhotosFree() {
         </div>
 
         <p className="text-sm text-grey leading-relaxed mb-3">
-          <strong className="text-gray-800">
+          <strong className="text-ink">
             Total storage recovered: 1.2 GB
           </strong>{" "}
           across all three folders. The WhatsApp folder had the highest
@@ -683,7 +683,7 @@ export default function FindDeleteDuplicatePhotosFree() {
         <div className="my-6 overflow-x-auto">
           <table className="w-full border border-hair rounded-md overflow-hidden text-sm">
             <thead>
-              <tr className="bg-gray-50">
+              <tr className="bg-paper">
                 <th className="text-left px-4 py-2.5 font-semibold text-ink border-b border-hair">
                   Tool
                 </th>
@@ -784,7 +784,7 @@ export default function FindDeleteDuplicatePhotosFree() {
         <p className="text-sm text-grey leading-relaxed mb-3">
           <Link
             href="/tools/twinhunt"
-            className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
+            className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
           >
             TwinHunt
           </Link>{" "}
@@ -813,9 +813,9 @@ export default function FindDeleteDuplicatePhotosFree() {
 
         <ul className="mb-4 space-y-3">
           <li className="flex gap-2.5 text-sm text-grey">
-            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-300 shrink-0" />
+            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-hair shrink-0" />
             <span>
-              <strong className="text-gray-800">
+              <strong className="text-ink">
                 Disable auto-save in WhatsApp and Telegram.
               </strong>{" "}
               Open WhatsApp, go to Settings, then Chats, and turn off
@@ -827,9 +827,9 @@ export default function FindDeleteDuplicatePhotosFree() {
             </span>
           </li>
           <li className="flex gap-2.5 text-sm text-grey">
-            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-300 shrink-0" />
+            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-hair shrink-0" />
             <span>
-              <strong className="text-gray-800">
+              <strong className="text-ink">
                 Use HEIC instead of JPG on iPhone.
               </strong>{" "}
               HEIC files are roughly half the size of equivalent JPEGs with
@@ -841,9 +841,9 @@ export default function FindDeleteDuplicatePhotosFree() {
             </span>
           </li>
           <li className="flex gap-2.5 text-sm text-grey">
-            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-300 shrink-0" />
+            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-hair shrink-0" />
             <span>
-              <strong className="text-gray-800">
+              <strong className="text-ink">
                 Cull burst shots immediately.
               </strong>{" "}
               After taking a burst, open the burst group right away and
@@ -854,9 +854,9 @@ export default function FindDeleteDuplicatePhotosFree() {
             </span>
           </li>
           <li className="flex gap-2.5 text-sm text-grey">
-            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-300 shrink-0" />
+            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-hair shrink-0" />
             <span>
-              <strong className="text-gray-800">
+              <strong className="text-ink">
                 Organize first, then deduplicate.
               </strong>{" "}
               Before running a duplicate scan, sort your photos into logical
@@ -864,7 +864,7 @@ export default function FindDeleteDuplicatePhotosFree() {
               copy is the &ldquo;original&rdquo; and which is the stray. You can use{" "}
               <Link
                 href="/tools/ai-organize"
-                className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
+                className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
               >
                 AI Organize
               </Link>{" "}
@@ -873,9 +873,9 @@ export default function FindDeleteDuplicatePhotosFree() {
             </span>
           </li>
           <li className="flex gap-2.5 text-sm text-grey">
-            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-300 shrink-0" />
+            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-hair shrink-0" />
             <span>
-              <strong className="text-gray-800">
+              <strong className="text-ink">
                 Run a quarterly cleanup.
               </strong>{" "}
               Even with good habits, duplicates creep in. Set a calendar
@@ -899,7 +899,7 @@ export default function FindDeleteDuplicatePhotosFree() {
           </figcaption>
         </figure>
 
-        <hr className="my-8 border-gray-100" />
+        <hr className="my-8 border-hair" />
 
         {/* ───────────────── Section 8: FAQ ───────────────── */}
 
@@ -912,7 +912,7 @@ export default function FindDeleteDuplicatePhotosFree() {
 
         <div className="space-y-3">
           <details className="group border border-hair rounded-md overflow-hidden">
-            <summary className="cursor-pointer px-4 py-3 text-sm font-semibold text-ink bg-gray-50 hover:bg-gray-100 transition-colors">
+            <summary className="cursor-pointer px-4 py-3 text-sm font-semibold text-ink bg-paper hover:bg-paper transition-colors">
               How many duplicate photos does the average phone have?
             </summary>
             <div className="px-4 py-3">
@@ -928,7 +928,7 @@ export default function FindDeleteDuplicatePhotosFree() {
           </details>
 
           <details className="group border border-hair rounded-md overflow-hidden">
-            <summary className="cursor-pointer px-4 py-3 text-sm font-semibold text-ink bg-gray-50 hover:bg-gray-100 transition-colors">
+            <summary className="cursor-pointer px-4 py-3 text-sm font-semibold text-ink bg-paper hover:bg-paper transition-colors">
               Does finding duplicates require uploading my photos?
             </summary>
             <div className="px-4 py-3">
@@ -936,7 +936,7 @@ export default function FindDeleteDuplicatePhotosFree() {
                 Not with browser-based tools.{" "}
                 <Link
                   href="/tools/twinhunt"
-                  className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
+                  className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
                 >
                   TwinHunt
                 </Link>{" "}
@@ -948,7 +948,7 @@ export default function FindDeleteDuplicatePhotosFree() {
                 can use{" "}
                 <Link
                   href="/tools/exif"
-                  className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
+                  className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
                 >
                   EXIF Viewer
                 </Link>{" "}
@@ -959,7 +959,7 @@ export default function FindDeleteDuplicatePhotosFree() {
           </details>
 
           <details className="group border border-hair rounded-md overflow-hidden">
-            <summary className="cursor-pointer px-4 py-3 text-sm font-semibold text-ink bg-gray-50 hover:bg-gray-100 transition-colors">
+            <summary className="cursor-pointer px-4 py-3 text-sm font-semibold text-ink bg-paper hover:bg-paper transition-colors">
               Can TwinHunt find near-duplicates, not just exact copies?
             </summary>
             <div className="px-4 py-3">
@@ -976,7 +976,7 @@ export default function FindDeleteDuplicatePhotosFree() {
           </details>
 
           <details className="group border border-hair rounded-md overflow-hidden">
-            <summary className="cursor-pointer px-4 py-3 text-sm font-semibold text-ink bg-gray-50 hover:bg-gray-100 transition-colors">
+            <summary className="cursor-pointer px-4 py-3 text-sm font-semibold text-ink bg-paper hover:bg-paper transition-colors">
               Will deleting duplicates affect my iCloud or Google Photos?
             </summary>
             <div className="px-4 py-3">
@@ -995,7 +995,7 @@ export default function FindDeleteDuplicatePhotosFree() {
           </details>
 
           <details className="group border border-hair rounded-md overflow-hidden">
-            <summary className="cursor-pointer px-4 py-3 text-sm font-semibold text-ink bg-gray-50 hover:bg-gray-100 transition-colors">
+            <summary className="cursor-pointer px-4 py-3 text-sm font-semibold text-ink bg-paper hover:bg-paper transition-colors">
               How much storage can I recover?
             </summary>
             <div className="px-4 py-3">
@@ -1009,7 +1009,7 @@ export default function FindDeleteDuplicatePhotosFree() {
                 photos through{" "}
                 <Link
                   href="/tools/compress"
-                  className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
+                  className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
                 >
                   SammaPix Compress
                 </Link>{" "}
@@ -1019,7 +1019,7 @@ export default function FindDeleteDuplicatePhotosFree() {
           </details>
 
           <details className="group border border-hair rounded-md overflow-hidden">
-            <summary className="cursor-pointer px-4 py-3 text-sm font-semibold text-ink bg-gray-50 hover:bg-gray-100 transition-colors">
+            <summary className="cursor-pointer px-4 py-3 text-sm font-semibold text-ink bg-paper hover:bg-paper transition-colors">
               Does it work with RAW files?
             </summary>
             <div className="px-4 py-3">
@@ -1037,7 +1037,7 @@ export default function FindDeleteDuplicatePhotosFree() {
           </details>
         </div>
 
-        <hr className="my-8 border-gray-100" />
+        <hr className="my-8 border-hair" />
 
         {/* ───────────────── Section 9: Related guides ───────────────── */}
 
@@ -1055,11 +1055,11 @@ export default function FindDeleteDuplicatePhotosFree() {
 
         <ul className="space-y-3 mb-4">
           <li className="flex gap-2.5 text-sm text-grey">
-            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-300 shrink-0" />
+            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-hair shrink-0" />
             <span>
               <Link
                 href="/tools/compress"
-                className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
+                className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
               >
                 Compress Photos
               </Link>{" "}
@@ -1068,11 +1068,11 @@ export default function FindDeleteDuplicatePhotosFree() {
             </span>
           </li>
           <li className="flex gap-2.5 text-sm text-grey">
-            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-300 shrink-0" />
+            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-hair shrink-0" />
             <span>
               <Link
                 href="/tools/ai-organize"
-                className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
+                className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
               >
                 AI Organize
               </Link>{" "}
@@ -1082,11 +1082,11 @@ export default function FindDeleteDuplicatePhotosFree() {
             </span>
           </li>
           <li className="flex gap-2.5 text-sm text-grey">
-            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-300 shrink-0" />
+            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-hair shrink-0" />
             <span>
               <Link
                 href="/tools/exif"
-                className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
+                className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
               >
                 EXIF Viewer
               </Link>{" "}
@@ -1096,11 +1096,11 @@ export default function FindDeleteDuplicatePhotosFree() {
             </span>
           </li>
           <li className="flex gap-2.5 text-sm text-grey">
-            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-300 shrink-0" />
+            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-hair shrink-0" />
             <span>
               <Link
                 href="/blog/organize-travel-photos-by-country"
-                className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
+                className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
               >
                 How to Organize Travel Photos by Country
               </Link>{" "}

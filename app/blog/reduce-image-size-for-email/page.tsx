@@ -151,29 +151,29 @@ export default function ReduceImageSizeForEmailPage() {
         }
         ctaBlock={
           <div className="bg-paper border border-hair rounded-md p-6">
-            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
+            <h3 className="font-display text-base font-semibold text-ink mb-2">
               Reduce image size for email- free, no signup required
             </h3>
-            <p className="text-sm text-gray-600 mb-4">
+            <p className="text-sm text-grey mb-4">
               Drag your photos into SammaPix and compress them to under 1 MB in seconds. Batch processing, ZIP download, and everything runs in your browser- your files never leave your device.
             </p>
             <div className="flex flex-wrap gap-3">
               <Link
                 href="/tools/compress"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
               >
                 Compress photos
                 <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
               </Link>
               <Link
                 href="/tools/resizepack"
-                className="inline-flex items-center gap-2 px-4 py-2 border border-gray-200 text-gray-700 text-sm font-medium rounded-md hover:bg-gray-50 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 border border-hair text-grey text-sm font-medium rounded-md hover:bg-paper transition-colors"
               >
                 Resize photos
               </Link>
               <Link
                 href="/tools/webp"
-                className="inline-flex items-center gap-2 px-4 py-2 border border-gray-200 text-gray-700 text-sm font-medium rounded-md hover:bg-gray-50 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 border border-hair text-grey text-sm font-medium rounded-md hover:bg-paper transition-colors"
               >
                 Convert to WebP
               </Link>
@@ -200,13 +200,13 @@ export default function ReduceImageSizeForEmailPage() {
           <table className="w-full text-xs border-collapse min-w-[400px]">
             <thead>
               <tr className="border-b border-hair">
-                <th className="text-left py-2.5 px-4 font-semibold text-gray-700 bg-paper">
+                <th className="text-left py-2.5 px-4 font-semibold text-grey bg-paper">
                   Email Provider
                 </th>
-                <th className="text-left py-2.5 px-4 font-semibold text-gray-700 bg-paper">
+                <th className="text-left py-2.5 px-4 font-semibold text-grey bg-paper">
                   Max Attachment Size
                 </th>
-                <th className="text-left py-2.5 px-4 font-semibold text-gray-700 bg-paper">
+                <th className="text-left py-2.5 px-4 font-semibold text-grey bg-paper">
                   Note
                 </th>
               </tr>
@@ -243,13 +243,13 @@ export default function ReduceImageSizeForEmailPage() {
                   key={row.provider}
                   className={`border-b border-hair ${i % 2 === 0 ? "" : "bg-paper"}`}
                 >
-                  <td className="py-2.5 px-4 font-medium text-gray-800">
+                  <td className="py-2.5 px-4 font-medium text-ink">
                     {row.provider}
                   </td>
-                  <td className="py-2.5 px-4 font-semibold text-gray-700">
+                  <td className="py-2.5 px-4 font-semibold text-grey">
                     {row.limit}
                   </td>
-                  <td className="py-2.5 px-4 text-gray-500">
+                  <td className="py-2.5 px-4 text-grey">
                     {row.note}
                   </td>
                 </tr>
@@ -264,7 +264,7 @@ export default function ReduceImageSizeForEmailPage() {
             href="https://support.google.com/mail/answer/6584"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-600 transition-colors"
+            className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
           >
             Google&apos;s official Gmail attachment help page
           </a>
@@ -325,7 +325,7 @@ export default function ReduceImageSizeForEmailPage() {
           The{" "}
           <Link
             href="/tools/compress"
-            className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-600 transition-colors"
+            className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
           >
             SammaPix Compress tool
           </Link>{" "}
@@ -336,30 +336,30 @@ export default function ReduceImageSizeForEmailPage() {
         </p>
 
         <div className="border border-hair rounded-md p-5 mb-6 bg-paper">
-          <p className="text-xs font-semibold uppercase tracking-wide text-gray-400 mb-3">
+          <p className="text-xs font-semibold uppercase tracking-wide text-grey mb-3">
             Recommended compression settings for email
           </p>
           <ul className="space-y-2">
-            <li className="text-sm text-gray-600 leading-relaxed flex items-start gap-2">
-              <span className="text-gray-400 shrink-0 mt-0.5"> - </span>
+            <li className="text-sm text-grey leading-relaxed flex items-start gap-2">
+              <span className="text-grey shrink-0 mt-0.5"> - </span>
               <span>
-                <strong className="text-gray-800">Quality 75–80%</strong>- the sweet spot for email.
+                <strong className="text-ink">Quality 75–80%</strong>- the sweet spot for email.
                 Visually indistinguishable from the original at screen size,
                 but 50–70% smaller.
               </span>
             </li>
-            <li className="text-sm text-gray-600 leading-relaxed flex items-start gap-2">
-              <span className="text-gray-400 shrink-0 mt-0.5"> - </span>
+            <li className="text-sm text-grey leading-relaxed flex items-start gap-2">
+              <span className="text-grey shrink-0 mt-0.5"> - </span>
               <span>
-                <strong className="text-gray-800">Quality 60–70%</strong>- use this if you still need
+                <strong className="text-ink">Quality 60–70%</strong>- use this if you still need
                 to get smaller. Some loss is visible only at 1:1 zoom on a
                 large monitor.
               </span>
             </li>
-            <li className="text-sm text-gray-600 leading-relaxed flex items-start gap-2">
-              <span className="text-gray-400 shrink-0 mt-0.5"> - </span>
+            <li className="text-sm text-grey leading-relaxed flex items-start gap-2">
+              <span className="text-grey shrink-0 mt-0.5"> - </span>
               <span>
-                <strong className="text-gray-800">Avoid quality below 50%</strong>- artifacts become
+                <strong className="text-ink">Avoid quality below 50%</strong>- artifacts become
                 clearly visible at this level. The file size savings are not
                 worth the degradation for anything you are sending to another
                 person.
@@ -388,7 +388,7 @@ export default function ReduceImageSizeForEmailPage() {
           original file weight. The{" "}
           <Link
             href="/tools/resizepack"
-            className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-600 transition-colors"
+            className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
           >
             SammaPix Batch Resize tool
           </Link>{" "}
@@ -398,7 +398,7 @@ export default function ReduceImageSizeForEmailPage() {
         </p>
 
         <div className="border border-hair rounded-md p-5 mb-6 bg-paper">
-          <p className="text-xs font-semibold uppercase tracking-wide text-gray-400 mb-3">
+          <p className="text-xs font-semibold uppercase tracking-wide text-grey mb-3">
             Resize targets by use case
           </p>
           <ul className="space-y-2">
@@ -422,11 +422,11 @@ export default function ReduceImageSizeForEmailPage() {
             ].map(({ label, value }) => (
               <li
                 key={label}
-                className="text-sm text-gray-600 leading-relaxed flex items-start gap-2"
+                className="text-sm text-grey leading-relaxed flex items-start gap-2"
               >
-                <span className="text-gray-400 shrink-0 mt-0.5"> - </span>
+                <span className="text-grey shrink-0 mt-0.5"> - </span>
                 <span>
-                  <strong className="text-gray-800">{label}:</strong>{" "}
+                  <strong className="text-ink">{label}:</strong>{" "}
                   {value}
                 </span>
               </li>
@@ -458,7 +458,7 @@ export default function ReduceImageSizeForEmailPage() {
           To convert your photos to WebP, use the{" "}
           <Link
             href="/tools/webp"
-            className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-600 transition-colors"
+            className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
           >
             SammaPix WebP converter
           </Link>
@@ -519,11 +519,11 @@ export default function ReduceImageSizeForEmailPage() {
               key={step}
               className="flex items-start gap-4 border border-hair rounded-md px-4 py-3"
             >
-              <span className="text-xs font-semibold text-gray-400 bg-paper rounded px-2 py-0.5 shrink-0 mt-0.5">
+              <span className="text-xs font-semibold text-grey bg-paper rounded px-2 py-0.5 shrink-0 mt-0.5">
                 Step {step}
               </span>
-              <span className="text-sm text-gray-600 leading-relaxed">
-                <strong className="text-gray-800">
+              <span className="text-sm text-grey leading-relaxed">
+                <strong className="text-ink">
                   {title}
                 </strong>{" "}
                - {desc}
@@ -547,13 +547,13 @@ export default function ReduceImageSizeForEmailPage() {
           <table className="w-full text-xs border-collapse min-w-[480px]">
             <thead>
               <tr className="border-b border-hair">
-                <th className="text-left py-2.5 px-4 font-semibold text-gray-700 bg-paper">
+                <th className="text-left py-2.5 px-4 font-semibold text-grey bg-paper">
                   Method applied
                 </th>
-                <th className="text-right py-2.5 px-4 font-semibold text-gray-700 bg-paper">
+                <th className="text-right py-2.5 px-4 font-semibold text-grey bg-paper">
                   Approx. file size
                 </th>
-                <th className="text-right py-2.5 px-4 font-semibold text-gray-700 bg-paper">
+                <th className="text-right py-2.5 px-4 font-semibold text-grey bg-paper">
                   Reduction from original
                 </th>
               </tr>
@@ -611,7 +611,7 @@ export default function ReduceImageSizeForEmailPage() {
                     className={`py-2.5 px-4 ${
                       row.highlight
                         ? "font-semibold text-ink"
-                        : "text-gray-700"
+                        : "text-grey"
                     }`}
                   >
                     {row.method}
@@ -620,7 +620,7 @@ export default function ReduceImageSizeForEmailPage() {
                     className={`py-2.5 px-4 text-right font-semibold ${
                       row.highlight
                         ? "text-ink"
-                        : "text-gray-700"
+                        : "text-grey"
                     }`}
                   >
                     {row.size}
@@ -629,7 +629,7 @@ export default function ReduceImageSizeForEmailPage() {
                     className={`py-2.5 px-4 text-right ${
                       row.highlight
                         ? "font-semibold text-ink"
-                        : "text-gray-500"
+                        : "text-grey"
                     }`}
                   >
                     {row.reduction}
@@ -659,7 +659,7 @@ export default function ReduceImageSizeForEmailPage() {
           time is not practical. Here is how to handle batches efficiently.
         </p>
 
-        <p className="text-sm font-semibold text-gray-800 mt-5 mb-1">
+        <p className="text-sm font-semibold text-ink mt-5 mb-1">
           Use batch tools that produce a ZIP download.
         </p>
         <p className="text-sm text-grey leading-relaxed mb-4">
@@ -669,7 +669,7 @@ export default function ReduceImageSizeForEmailPage() {
           full batch is ready in under a minute for most photo sets.
         </p>
 
-        <p className="text-sm font-semibold text-gray-800 mt-5 mb-1">
+        <p className="text-sm font-semibold text-ink mt-5 mb-1">
           Split large batches across multiple emails.
         </p>
         <p className="text-sm text-grey leading-relaxed mb-4">
@@ -681,7 +681,7 @@ export default function ReduceImageSizeForEmailPage() {
           everything into one send.
         </p>
 
-        <p className="text-sm font-semibold text-gray-800 mt-5 mb-1">
+        <p className="text-sm font-semibold text-ink mt-5 mb-1">
           Consider a sharing link for very large sets.
         </p>
         <p className="text-sm text-grey leading-relaxed mb-4">
@@ -693,7 +693,7 @@ export default function ReduceImageSizeForEmailPage() {
           is the better tool.
         </p>
 
-        <p className="text-sm font-semibold text-gray-800 mt-5 mb-1">
+        <p className="text-sm font-semibold text-ink mt-5 mb-1">
           Set a consistent target size before you start.
         </p>
         <p className="text-sm text-grey leading-relaxed mb-4">
@@ -737,7 +737,7 @@ export default function ReduceImageSizeForEmailPage() {
           are no surprises.
         </p>
 
-        <hr className="my-8 border-gray-100" />
+        <hr className="my-8 border-hair" />
 
         {/* FAQ */}
         <h2 className="font-display text-lg font-semibold text-ink mt-10 mb-4" id="faq">
@@ -772,10 +772,10 @@ export default function ReduceImageSizeForEmailPage() {
             },
           ].map(({ q, a }) => (
             <div key={q}>
-              <h3 className="font-display text-sm font-semibold text-gray-800 mb-1.5">
+              <h3 className="font-display text-sm font-semibold text-ink mb-1.5">
                 {q}
               </h3>
-              <p className="text-sm text-gray-500 leading-relaxed">
+              <p className="text-sm text-grey leading-relaxed">
                 {a}
               </p>
             </div>

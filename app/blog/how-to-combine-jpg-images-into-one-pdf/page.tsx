@@ -174,16 +174,16 @@ export default function HowToCombineJpgIntoPdfPage() {
         }
         ctaBlock={
           <div className="bg-paper border border-hair rounded-md p-6">
-            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
+            <h3 className="font-display text-base font-semibold text-ink mb-2">
               Combine your JPGs into one PDF now
             </h3>
-            <p className="text-sm text-gray-600 mb-4">
+            <p className="text-sm text-grey mb-4">
               The SammaPix JPG to PDF tool runs in your browser. Drop your images, drag them into order,
               and download a single PDF. No upload, no watermark.
             </p>
             <Link
               href="/tools/jpg-to-pdf"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
             >
               Combine JPGs into a PDF, Free <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
@@ -192,77 +192,77 @@ export default function HowToCombineJpgIntoPdfPage() {
       >
 
         {/* ── Quick Answer ──────────────────────────────────────────────── */}
-        <div className="mb-8 p-4 bg-gray-50 border-l-4 border-ink rounded-r-md">
+        <div className="mb-8 p-4 bg-paper border-l-4 border-ink rounded-r-md">
           <p className="text-xs font-semibold text-ink mb-1.5 uppercase tracking-wide">
             Quick Answer
           </p>
-          <p className="text-sm text-gray-700 leading-relaxed">
+          <p className="text-sm text-grey leading-relaxed">
             To combine JPG images into one PDF without uploading them, use{" "}
-            <Link href="/tools/jpg-to-pdf" className="text-gray-900 underline underline-offset-2">
+            <Link href="/tools/jpg-to-pdf" className="text-ink underline underline-offset-2">
               SammaPix JPG to PDF
             </Link>
             : add your images, drag to reorder them, and download a single PDF — all processing runs locally in your browser. This is the fastest option for combining scanned documents, receipts, or photos into a single file for email or submission forms.
           </p>
         </div>
 
-        <h2 id="why-combine" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="why-combine" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Why combine JPGs into one PDF
         </h2>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
-          You photographed a document, a contract, or a stack of receipts, and now you have a dozen separate JPG files. Sending twelve attachments is messy, and most submission forms, whether for a visa, a job application, an insurance claim, or an expense report, want <strong className="text-gray-800">one PDF</strong>, in order, with one page per image. Combining the images into a single PDF makes the whole thing easy to email, print, and archive, and it keeps the pages in the sequence you intend.
+        <p className="text-sm text-grey leading-relaxed mb-3">
+          You photographed a document, a contract, or a stack of receipts, and now you have a dozen separate JPG files. Sending twelve attachments is messy, and most submission forms, whether for a visa, a job application, an insurance claim, or an expense report, want <strong className="text-ink">one PDF</strong>, in order, with one page per image. Combining the images into a single PDF makes the whole thing easy to email, print, and archive, and it keeps the pages in the sequence you intend.
         </p>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The catch with many online converters is that they upload your images to a server, which is exactly what you do not want when the pages are an ID, a bank statement, or a signed contract. The method below keeps everything on your device.
         </p>
 
-        <h2 id="method-online" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="method-online" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Method 1: Online, no upload (SammaPix)
         </h2>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The{" "}
           <Link href="/tools/jpg-to-pdf" className="text-ink hover:underline">SammaPix JPG to PDF tool</Link>{" "}
           builds the PDF in your browser. Your images are never uploaded, there is no watermark, and it works on any device.
         </p>
         <ol className="mb-4 space-y-3">
-          <li className="text-sm text-gray-600 ml-5 list-decimal"><strong className="text-gray-800">Open sammapix.com/tools/jpg-to-pdf</strong> in any browser.</li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal"><strong className="text-gray-800">Drop all your JPG or JPEG files</strong> onto the page.</li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal"><strong className="text-gray-800">Drag the thumbnails</strong> into the order you want for the pages.</li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal"><strong className="text-gray-800">Export and download</strong> a single PDF, one image per page.</li>
+          <li className="text-sm text-grey ml-5 list-decimal"><strong className="text-ink">Open sammapix.com/tools/jpg-to-pdf</strong> in any browser.</li>
+          <li className="text-sm text-grey ml-5 list-decimal"><strong className="text-ink">Drop all your JPG or JPEG files</strong> onto the page.</li>
+          <li className="text-sm text-grey ml-5 list-decimal"><strong className="text-ink">Drag the thumbnails</strong> into the order you want for the pages.</li>
+          <li className="text-sm text-grey ml-5 list-decimal"><strong className="text-ink">Export and download</strong> a single PDF, one image per page.</li>
         </ol>
 
         <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
-          <p className="text-sm font-medium text-gray-900 mb-2">Turn a pile of JPGs into one tidy PDF</p>
-          <p className="text-sm text-gray-600 mb-3">Drop your images, drag them into order, download one PDF. In bulk, 100% in your browser, nothing uploaded.</p>
-          <Link href="/tools/jpg-to-pdf" className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors">
+          <p className="text-sm font-medium text-ink mb-2">Turn a pile of JPGs into one tidy PDF</p>
+          <p className="text-sm text-grey mb-3">Drop your images, drag them into order, download one PDF. In bulk, 100% in your browser, nothing uploaded.</p>
+          <Link href="/tools/jpg-to-pdf" className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors">
             Open the JPG to PDF Tool, Free <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
           </Link>
         </div>
 
-        <h2 id="page-order" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="page-order" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Getting the page order right
         </h2>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           This is the one step people skip and then regret. The PDF pages come out in the exact order the images sit on screen, so check it before you export. Images are added in the order you drop them in, which is often not the order you want, especially when phone filenames are timestamps rather than page numbers. Drag the thumbnails so page one is first, page two is second, and so on. Thirty seconds of reordering beats re-doing the whole PDF because pages three and four are swapped.
         </p>
 
-        <h2 id="mac" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="mac" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Method 2: Mac (Preview)
         </h2>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
-          On a Mac you can do this without any extra tool. Select all the JPGs in Finder, open them together in <strong className="text-gray-800">Preview</strong>, then drag the thumbnails in the sidebar into the right order. Choose File, then Print, then click the PDF menu at the bottom left and pick Save as PDF. Preview prints every open image into one multi-page PDF. It works well, though reordering many pages by hand in the sidebar is slower than a dedicated tool.
+        <p className="text-sm text-grey leading-relaxed mb-3">
+          On a Mac you can do this without any extra tool. Select all the JPGs in Finder, open them together in <strong className="text-ink">Preview</strong>, then drag the thumbnails in the sidebar into the right order. Choose File, then Print, then click the PDF menu at the bottom left and pick Save as PDF. Preview prints every open image into one multi-page PDF. It works well, though reordering many pages by hand in the sidebar is slower than a dedicated tool.
         </p>
 
-        <h2 id="windows" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="windows" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Method 3: Windows (Print to PDF)
         </h2>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
-          On Windows, select the JPGs in File Explorer, right-click and choose Print, then in the print dialog pick <strong className="text-gray-800">Microsoft Print to PDF</strong> as the printer and Save. This puts one image per page into a single PDF. The order follows how the files are sorted in the folder, so rename them 01, 02, 03 first if the sequence matters, since the print dialog does not let you drag pages around.
+        <p className="text-sm text-grey leading-relaxed mb-3">
+          On Windows, select the JPGs in File Explorer, right-click and choose Print, then in the print dialog pick <strong className="text-ink">Microsoft Print to PDF</strong> as the printer and Save. This puts one image per page into a single PDF. The order follows how the files are sorted in the folder, so rename them 01, 02, 03 first if the sequence matters, since the print dialog does not let you drag pages around.
         </p>
 
-        <h2 id="size" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="size" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Keeping the PDF small enough to email
         </h2>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           A PDF made from full-resolution phone photos can easily be 20 to 40 MB, which bounces off many email limits. Because each page is just the JPG embedded, the fix is to shrink the images <em>before</em> combining. Run them through the{" "}
           <Link href="/tools/compress" className="text-ink hover:underline">Image Compressor</Link>{" "}
           first, or cut their dimensions with the{" "}
@@ -271,11 +271,11 @@ export default function HowToCombineJpgIntoPdfPage() {
         </p>
 
         <section id="faq">
-          <h2 className="font-display text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">FAQ</h2>
+          <h2 className="font-display text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">FAQ</h2>
           {faqSchema.mainEntity.map((item, i) => (
             <div key={i} className="mb-6">
-              <h3 className="font-display text-base font-medium text-gray-900 mb-2">{item.name}</h3>
-              <p className="text-sm text-gray-600 leading-relaxed">{item.acceptedAnswer.text}</p>
+              <h3 className="font-display text-base font-medium text-ink mb-2">{item.name}</h3>
+              <p className="text-sm text-grey leading-relaxed">{item.acceptedAnswer.text}</p>
             </div>
           ))}
         </section>

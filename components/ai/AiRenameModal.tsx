@@ -71,7 +71,7 @@ export default function AiRenameModal({ open, onClose }: AiRenameModalProps) {
           </Button>
         </div>
 
-        <p className="text-xs text-gray-400 text-center mt-3">
+        <p className="text-xs text-grey text-center mt-3">
           No credit card required. Cancel anytime.
         </p>
       </DialogContent>

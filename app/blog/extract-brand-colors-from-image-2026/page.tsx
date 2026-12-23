@@ -199,17 +199,17 @@ export default function ExtractBrandColorsFromImage2026Page() {
         }
         ctaBlock={
           <div className="bg-paper border border-hair rounded-md p-6">
-            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
+            <h3 className="font-display text-base font-semibold text-ink mb-2">
               Extract colors from any image — free, no upload
             </h3>
-            <p className="text-sm text-gray-600 mb-4">
+            <p className="text-sm text-grey mb-4">
               Drop an image into SammaPix Color Picker, hover to preview, click to pick HEX/RGB/HSL. The 6-color
               dominant palette is auto-generated. Everything runs locally via Canvas API.
             </p>
             <div className="flex flex-wrap items-center gap-3">
               <Link
                 href="/tools/color-picker"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
               >
                 Try Color Picker, Free
                 <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -225,92 +225,92 @@ export default function ExtractBrandColorsFromImage2026Page() {
         }
       >
         {/* ── When you need it ───────────────────────────────────────────── */}
-        <h2 id="when-you-need-it" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="when-you-need-it" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           When you actually need to extract colors
         </h2>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Five situations that come up constantly for designers and developers:
         </p>
-        <ul className="list-disc pl-6 space-y-1.5 text-sm text-gray-600 leading-relaxed mb-4">
-          <li><strong className="text-gray-900">Brand matching.</strong> Client sends a logo PNG and says &ldquo;use our colors&rdquo; without a brand guide. You need the exact HEX for CSS.</li>
-          <li><strong className="text-gray-900">Mood board translation.</strong> Designer pinned 20 reference images to a board. You need a palette that represents the aggregate aesthetic.</li>
-          <li><strong className="text-gray-900">Photo-driven landing page.</strong> Hero photograph dictates the color scheme — you need to extract the dominant tones for buttons, backgrounds, and accents.</li>
-          <li><strong className="text-gray-900">Competitor audit.</strong> Screenshot a competitor&apos;s site, pull their palette, analyze the choices.</li>
-          <li><strong className="text-gray-900">Re-theming an app.</strong> Existing UI uses hardcoded colors scattered across CSS — extract them from a rendered screenshot to rebuild the design tokens.</li>
+        <ul className="list-disc pl-6 space-y-1.5 text-sm text-grey leading-relaxed mb-4">
+          <li><strong className="text-ink">Brand matching.</strong> Client sends a logo PNG and says &ldquo;use our colors&rdquo; without a brand guide. You need the exact HEX for CSS.</li>
+          <li><strong className="text-ink">Mood board translation.</strong> Designer pinned 20 reference images to a board. You need a palette that represents the aggregate aesthetic.</li>
+          <li><strong className="text-ink">Photo-driven landing page.</strong> Hero photograph dictates the color scheme — you need to extract the dominant tones for buttons, backgrounds, and accents.</li>
+          <li><strong className="text-ink">Competitor audit.</strong> Screenshot a competitor&apos;s site, pull their palette, analyze the choices.</li>
+          <li><strong className="text-ink">Re-theming an app.</strong> Existing UI uses hardcoded colors scattered across CSS — extract them from a rendered screenshot to rebuild the design tokens.</li>
         </ul>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           In every case the workflow is the same: load an image, sample pixel(s), output HEX/RGB/HSL.
         </p>
 
         {/* ── HEX/RGB/HSL ────────────────────────────────────────────────── */}
-        <h2 id="hex-rgb-hsl" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="hex-rgb-hsl" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           HEX vs RGB vs HSL: when each wins
         </h2>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           All three notations describe the same color. The difference is ergonomics in the tool you will paste
           into.
         </p>
         <div className="overflow-x-auto my-6">
           <table className="min-w-full text-sm border-collapse">
             <thead>
-              <tr className="border-b-2 border-gray-200">
-                <th className="text-left py-2 pr-4 font-semibold text-gray-900">Format</th>
-                <th className="text-left py-2 px-4 font-semibold text-gray-900">Example</th>
-                <th className="text-left py-2 pl-4 font-semibold text-gray-900">Best for</th>
+              <tr className="border-b-2 border-hair">
+                <th className="text-left py-2 pr-4 font-semibold text-ink">Format</th>
+                <th className="text-left py-2 px-4 font-semibold text-ink">Example</th>
+                <th className="text-left py-2 pl-4 font-semibold text-ink">Best for</th>
               </tr>
             </thead>
-            <tbody className="text-gray-600">
-              <tr className="border-b border-gray-100"><td className="py-2 pr-4">HEX</td><td className="py-2 px-4"><code className="text-xs bg-gray-100 px-1 py-0.5 rounded">#A855F7</code></td><td className="py-2 pl-4">Web CSS, design files, universal pasting</td></tr>
-              <tr className="border-b border-gray-100"><td className="py-2 pr-4">RGB</td><td className="py-2 px-4"><code className="text-xs bg-gray-100 px-1 py-0.5 rounded">rgb(168, 85, 247)</code></td><td className="py-2 pl-4">Mixing with alpha, channel-level math</td></tr>
-              <tr><td className="py-2 pr-4">HSL</td><td className="py-2 px-4"><code className="text-xs bg-gray-100 px-1 py-0.5 rounded">hsl(270, 91%, 65%)</code></td><td className="py-2 pl-4">Tint ramps, perceptual adjustments, dark mode</td></tr>
+            <tbody className="text-grey">
+              <tr className="border-b border-hair"><td className="py-2 pr-4">HEX</td><td className="py-2 px-4"><code className="text-xs bg-paper px-1 py-0.5 rounded">#A855F7</code></td><td className="py-2 pl-4">Web CSS, design files, universal pasting</td></tr>
+              <tr className="border-b border-hair"><td className="py-2 pr-4">RGB</td><td className="py-2 px-4"><code className="text-xs bg-paper px-1 py-0.5 rounded">rgb(168, 85, 247)</code></td><td className="py-2 pl-4">Mixing with alpha, channel-level math</td></tr>
+              <tr><td className="py-2 pr-4">HSL</td><td className="py-2 px-4"><code className="text-xs bg-paper px-1 py-0.5 rounded">hsl(270, 91%, 65%)</code></td><td className="py-2 pl-4">Tint ramps, perceptual adjustments, dark mode</td></tr>
             </tbody>
           </table>
         </div>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           HSL shines when building design tokens: if your primary is{" "}
-          <code className="text-xs bg-gray-100 px-1 py-0.5 rounded">hsl(270, 91%, 65%)</code>,
-          you get the hover state by dropping lightness 10% (<code className="text-xs bg-gray-100 px-1 py-0.5 rounded">hsl(270, 91%, 55%)</code>),
+          <code className="text-xs bg-paper px-1 py-0.5 rounded">hsl(270, 91%, 65%)</code>,
+          you get the hover state by dropping lightness 10% (<code className="text-xs bg-paper px-1 py-0.5 rounded">hsl(270, 91%, 55%)</code>),
           a muted variant by dropping saturation, a dark-mode equivalent by shifting both. Same hue, different
           adjustments — RGB cannot do this cleanly.
         </p>
 
         {/* ── Single pixel ───────────────────────────────────────────────── */}
-        <h2 id="single-pixel" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="single-pixel" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Single-pixel eyedropping (precision)
         </h2>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           When you need exact match — a brand logo, a specific button color — eyedrop a single pixel. The tool
           reads the RGB bytes from the canvas at that x/y coordinate and converts to HEX.
         </p>
-        <pre className="text-[12px] leading-relaxed bg-gray-50 text-gray-900 p-4 rounded-md overflow-x-auto my-4">
+        <pre className="text-[12px] leading-relaxed bg-paper text-ink p-4 rounded-md overflow-x-auto my-4">
           <code>{`// The core idea (simplified)
 const pixel = ctx.getImageData(x, y, 1, 1).data;
 const hex = '#' + [pixel[0], pixel[1], pixel[2]]
   .map(v => v.toString(16).padStart(2, '0'))
   .join('').toUpperCase();`}</code>
         </pre>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Hover preview makes this usable — you see the color under the cursor live, then click to capture it.
           SammaPix{" "}
-          <Link href="/tools/color-picker" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700">
+          <Link href="/tools/color-picker" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey">
             Color Picker
           </Link>
           {" "}runs this pattern in the browser, outputs all three formats, and copies to clipboard on click.
         </p>
 
         {/* ── Palette extraction ─────────────────────────────────────────── */}
-        <h2 id="palette-extraction" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="palette-extraction" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Automatic palette extraction (k-means in plain English)
         </h2>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           When the image has thousands of distinct colors (photograph, illustration, UI mockup) you do not want
           to eyedrop individually — you want the 5-6 dominant tones. This is a clustering problem, solved by
-          <strong className="text-gray-900"> k-means</strong>.
+          <strong className="text-ink"> k-means</strong>.
         </p>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The algorithm in plain English:
         </p>
-        <ol className="list-decimal pl-6 space-y-1.5 text-sm text-gray-600 leading-relaxed mb-4">
+        <ol className="list-decimal pl-6 space-y-1.5 text-sm text-grey leading-relaxed mb-4">
           <li>Sample ~10000 pixels from the image (subsample to stay fast).</li>
           <li>Treat each RGB value as a point in 3D space (red, green, blue axes).</li>
           <li>Pick K=6 starting centroids spread across the sample.</li>
@@ -319,23 +319,23 @@ const hex = '#' + [pixel[0], pixel[1], pixel[2]]
           <li>Repeat steps 4-5 for 6 iterations — centroids stabilize.</li>
           <li>Return the 6 centroids sorted by cluster size: those are your dominant colors.</li>
         </ol>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           On a 2K×2K image the whole thing runs in under 100ms in modern JavaScript. SammaPix Color Picker uses
           this exact algorithm — you drop an image, the palette appears automatically under the eyedropper.
         </p>
 
         {/* ── Brand matching ─────────────────────────────────────────────── */}
-        <h2 id="brand-matching" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="brand-matching" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Matching a client brand from a logo
         </h2>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The most common use case. Client sends a logo PNG or JPG with no brand guide. You need the exact
           primary and secondary colors.
         </p>
-        <ol className="list-decimal pl-6 space-y-1.5 text-sm text-gray-600 leading-relaxed mb-4">
+        <ol className="list-decimal pl-6 space-y-1.5 text-sm text-grey leading-relaxed mb-4">
           <li>If the logo has a white or transparent background, open it directly in the color picker.</li>
           <li>If the logo has a colored background that interferes with palette extraction, remove the background first via{" "}
-            <Link href="/tools/remove-bg" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700">
+            <Link href="/tools/remove-bg" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey">
               Remove Background
             </Link>
             {" "}so only the logo marks get sampled.
@@ -345,23 +345,23 @@ const hex = '#' + [pixel[0], pixel[1], pixel[2]]
           <li>Optionally read the auto-extracted palette underneath for accent and tint candidates.</li>
           <li>Copy HEX codes into your CSS or design tokens.</li>
         </ol>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           For the actual conversion of transparent logos between formats read our{" "}
-          <Link href="/blog/png-to-jpg-vs-webp-2026" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700">
+          <Link href="/blog/png-to-jpg-vs-webp-2026" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey">
             PNG to JPG vs WebP analysis
           </Link>
           {" "}— relevant for delivering the logo after you have the colors.
         </p>
 
         {/* ── Mood board ─────────────────────────────────────────────────── */}
-        <h2 id="mood-board" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="mood-board" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Extracting a palette from a mood board
         </h2>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Mood boards are collages — 5 to 50 reference images. The job is to pull a single cohesive palette that
           represents the aggregate.
         </p>
-        <ol className="list-decimal pl-6 space-y-1.5 text-sm text-gray-600 leading-relaxed mb-4">
+        <ol className="list-decimal pl-6 space-y-1.5 text-sm text-grey leading-relaxed mb-4">
           <li>Composite the mood board into one flat image (a screenshot of your Pinterest board or Figma frame).</li>
           <li>Load into Color Picker — k-means returns the 6 dominant colors across the whole composite.</li>
           <li>Manually eyedrop 2-3 specific accent tones the algorithm might have missed (tiny but intentional details).</li>
@@ -369,71 +369,71 @@ const hex = '#' + [pixel[0], pixel[1], pixel[2]]
         </ol>
 
         {/* ── Photo to palette ───────────────────────────────────────────── */}
-        <h2 id="photo-to-palette" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="photo-to-palette" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Photo-to-palette for landing pages
         </h2>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Hero-photograph-driven landing pages work best when the UI colors harmonize with the photo. Extract
           the dominant tones and use them intentionally:
         </p>
-        <ul className="list-disc pl-6 space-y-1.5 text-sm text-gray-600 leading-relaxed mb-4">
-          <li><strong className="text-gray-900">Most dominant color</strong> → page background tint (very desaturated version).</li>
-          <li><strong className="text-gray-900">Second dominant color</strong> → primary button (saturated version).</li>
-          <li><strong className="text-gray-900">Least dominant warm/cool</strong> → accent (links, highlights).</li>
-          <li><strong className="text-gray-900">Darkest extracted color</strong> → heading text.</li>
+        <ul className="list-disc pl-6 space-y-1.5 text-sm text-grey leading-relaxed mb-4">
+          <li><strong className="text-ink">Most dominant color</strong> → page background tint (very desaturated version).</li>
+          <li><strong className="text-ink">Second dominant color</strong> → primary button (saturated version).</li>
+          <li><strong className="text-ink">Least dominant warm/cool</strong> → accent (links, highlights).</li>
+          <li><strong className="text-ink">Darkest extracted color</strong> → heading text.</li>
         </ul>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The palette extraction gives you the starting point; the designer judgment decides which slot each
           color fills.
         </p>
 
         {/* ── Accuracy limits ────────────────────────────────────────────── */}
-        <h2 id="accuracy-limits" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="accuracy-limits" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Accuracy limits: why your HEX might be off
         </h2>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The extracted HEX is exactly what the browser renders for that pixel. But that may not be what the
           original designer specified:
         </p>
-        <ul className="list-disc pl-6 space-y-1.5 text-sm text-gray-600 leading-relaxed mb-4">
-          <li><strong className="text-gray-900">Color profile mismatch.</strong> Logo saved in Adobe RGB displayed on an sRGB monitor renders slightly different HEX values.</li>
-          <li><strong className="text-gray-900">JPEG compression.</strong> Lossy compression shifts colors slightly. Sample from a PNG or SVG when possible.</li>
-          <li><strong className="text-gray-900">Anti-aliasing on logo edges.</strong> Pixels near shape edges blend with background — sample from the solid fill interior.</li>
-          <li><strong className="text-gray-900">Pantone/CMYK originals.</strong> Print brand guidelines often specify Pantone colors that convert approximately to sRGB/HEX, with the exact HEX varying by conversion algorithm.</li>
+        <ul className="list-disc pl-6 space-y-1.5 text-sm text-grey leading-relaxed mb-4">
+          <li><strong className="text-ink">Color profile mismatch.</strong> Logo saved in Adobe RGB displayed on an sRGB monitor renders slightly different HEX values.</li>
+          <li><strong className="text-ink">JPEG compression.</strong> Lossy compression shifts colors slightly. Sample from a PNG or SVG when possible.</li>
+          <li><strong className="text-ink">Anti-aliasing on logo edges.</strong> Pixels near shape edges blend with background — sample from the solid fill interior.</li>
+          <li><strong className="text-ink">Pantone/CMYK originals.</strong> Print brand guidelines often specify Pantone colors that convert approximately to sRGB/HEX, with the exact HEX varying by conversion algorithm.</li>
         </ul>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Rule of thumb: extract the HEX, then ask the client &ldquo;your brand guide has a specific color code?&rdquo;.
           If yes use theirs; if no use the extracted one.
         </p>
 
         {/* ── Privacy ────────────────────────────────────────────────────── */}
-        <h2 id="privacy" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="privacy" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Privacy: why uploading is unnecessary in 2026
         </h2>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Most online color pickers upload your image to their server to process. For screenshots of public
           websites that is fine. For unreleased client logos, confidential mockups, or internal brand assets,
           uploading is a compliance problem your client will care about.
         </p>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Browser Canvas API can do everything a server does — load image, read pixels, run k-means, convert
           color formats. Nothing needs to leave your device. For more on this architecture read our{" "}
-          <Link href="/blog/browser-based-image-tools-privacy-guide" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700">
+          <Link href="/blog/browser-based-image-tools-privacy-guide" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey">
             browser-based image tools privacy guide
           </Link>
           {" "}and the{" "}
-          <Link href="/blog/merge-pdfs-privately-no-upload" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700">
+          <Link href="/blog/merge-pdfs-privately-no-upload" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey">
             private PDF merge guide
           </Link>
           {" "}(same principles).
         </p>
 
         {/* ── Workflow ───────────────────────────────────────────────────── */}
-        <h2 id="workflow" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="workflow" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           The color extraction workflow
         </h2>
-        <ol className="list-decimal pl-6 space-y-2 text-sm text-gray-600 leading-relaxed mb-4">
-          <li>Open <Link href="/tools/color-picker" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700">SammaPix Color Picker</Link> in Chrome, Firefox, Safari, or Edge.</li>
+        <ol className="list-decimal pl-6 space-y-2 text-sm text-grey leading-relaxed mb-4">
+          <li>Open <Link href="/tools/color-picker" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey">SammaPix Color Picker</Link> in Chrome, Firefox, Safari, or Edge.</li>
           <li>Drop the image — max 20 MB, any common format (JPG, PNG, WebP, GIF).</li>
           <li>Hover over the image to preview the color under your cursor.</li>
           <li>Click to pick — the HEX, RGB, and HSL values appear in a card with copy buttons.</li>
@@ -443,67 +443,67 @@ const hex = '#' + [pixel[0], pixel[1], pixel[2]]
         </ol>
 
         {/* ── Tools ──────────────────────────────────────────────────────── */}
-        <h2 id="tools" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="tools" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Free browser-based color tools
         </h2>
         <div className="overflow-x-auto my-6">
           <table className="min-w-full text-sm border-collapse">
             <thead>
-              <tr className="border-b-2 border-gray-200">
-                <th className="text-left py-2 pr-4 font-semibold text-gray-900">Goal</th>
-                <th className="text-left py-2 px-4 font-semibold text-gray-900">Tool</th>
-                <th className="text-left py-2 pl-4 font-semibold text-gray-900">Notes</th>
+              <tr className="border-b-2 border-hair">
+                <th className="text-left py-2 pr-4 font-semibold text-ink">Goal</th>
+                <th className="text-left py-2 px-4 font-semibold text-ink">Tool</th>
+                <th className="text-left py-2 pl-4 font-semibold text-ink">Notes</th>
               </tr>
             </thead>
-            <tbody className="text-gray-600">
-              <tr className="border-b border-gray-100"><td className="py-2 pr-4">Eyedrop HEX/RGB/HSL + palette</td><td className="py-2 px-4"><Link href="/tools/color-picker" className="text-ink hover:underline">Color Picker</Link></td><td className="py-2 pl-4">k-means 6 colors, click-to-copy</td></tr>
-              <tr className="border-b border-gray-100"><td className="py-2 pr-4">Remove logo background</td><td className="py-2 px-4"><Link href="/tools/remove-bg" className="text-ink hover:underline">Remove Background</Link></td><td className="py-2 pl-4">Clean logo before sampling</td></tr>
-              <tr className="border-b border-gray-100"><td className="py-2 pr-4">Compress the source</td><td className="py-2 px-4"><Link href="/tools/compress" className="text-ink hover:underline">Compress Images</Link></td><td className="py-2 pl-4">Lighter file = faster sampling</td></tr>
+            <tbody className="text-grey">
+              <tr className="border-b border-hair"><td className="py-2 pr-4">Eyedrop HEX/RGB/HSL + palette</td><td className="py-2 px-4"><Link href="/tools/color-picker" className="text-ink hover:underline">Color Picker</Link></td><td className="py-2 pl-4">k-means 6 colors, click-to-copy</td></tr>
+              <tr className="border-b border-hair"><td className="py-2 pr-4">Remove logo background</td><td className="py-2 px-4"><Link href="/tools/remove-bg" className="text-ink hover:underline">Remove Background</Link></td><td className="py-2 pl-4">Clean logo before sampling</td></tr>
+              <tr className="border-b border-hair"><td className="py-2 pr-4">Compress the source</td><td className="py-2 px-4"><Link href="/tools/compress" className="text-ink hover:underline">Compress Images</Link></td><td className="py-2 pl-4">Lighter file = faster sampling</td></tr>
               <tr><td className="py-2 pr-4">Apply film-style grading</td><td className="py-2 px-4"><Link href="/tools/filmlab" className="text-ink hover:underline">Film Lab</Link></td><td className="py-2 pl-4">Build a cohesive look before extracting</td></tr>
             </tbody>
           </table>
         </div>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
-          Full 35-tool toolbox on the <Link href="/" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700">SammaPix homepage</Link>.
+        <p className="text-sm text-grey leading-relaxed mb-3">
+          Full 35-tool toolbox on the <Link href="/" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey">SammaPix homepage</Link>.
         </p>
 
         {/* ── FAQ ────────────────────────────────────────────────────────── */}
-        <h2 id="faq" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="faq" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           FAQ
         </h2>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">How do I get the exact HEX code from a color in a photo?</h3>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">How do I get the exact HEX code from a color in a photo?</h3>
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Load the image into a browser-based color picker and click the pixel you want. The tool reads the RGB
           values and converts them to HEX. SammaPix Color Picker does this with hover-preview, free, no upload.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">What is the difference between HEX, RGB, and HSL?</h3>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">What is the difference between HEX, RGB, and HSL?</h3>
+        <p className="text-sm text-grey leading-relaxed mb-3">
           All three represent the same color. HEX is compact and the web default. RGB exposes channels. HSL
           separates hue, saturation, and lightness — ideal for tint ramps and perceptual adjustments.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">How are dominant colors extracted from an image automatically?</h3>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">How are dominant colors extracted from an image automatically?</h3>
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Through k-means clustering. Subsample ~10000 pixels, treat RGB as 3D points, cluster into 6 groups,
           return centroids ordered by cluster size. Runs in milliseconds in modern JavaScript.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">Can I extract brand colors from a competitor website?</h3>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">Can I extract brand colors from a competitor website?</h3>
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Yes — screenshot the homepage and run it through the color picker. Note the extracted HEX may differ
           slightly from the original brand guidelines due to color profile conversions.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">Why does Chrome built-in eyedropper not work on images?</h3>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">Why does Chrome built-in eyedropper not work on images?</h3>
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The Chrome native EyeDropper API only samples live screen pixels, not arbitrary image files. For
           image-specific color picking you need a tool that loads the image into a canvas and uses getImageData.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">Is it safe to upload my brand logo to an online color picker?</h3>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">Is it safe to upload my brand logo to an online color picker?</h3>
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Depends on the tool. Most upload to a server.{" "}
           <Link href="/tools/color-picker" className="text-ink hover:underline">SammaPix Color Picker</Link>{" "}
           runs 100% in your browser using Canvas API — nothing is transmitted. Verify via DevTools Network tab.

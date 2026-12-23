@@ -187,16 +187,16 @@ export default function BestFreeTopazAlternatives2026() {
         }
         ctaBlock={
           <div className="bg-paper border border-hair rounded-md p-6">
-            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
+            <h3 className="font-display text-base font-semibold text-ink mb-2">
               Try browser-based upscaling — free, no signup
             </h3>
-            <p className="text-sm text-gray-600 mb-4">
+            <p className="text-sm text-grey mb-4">
               Upscale images 2x or 4x directly in your browser. No installation, no upload to any server. Your images never leave your device.
             </p>
             <div className="flex flex-wrap gap-3">
               <Link
                 href="/tools/upscale"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
               >
                 Open Enhance Resolution
                 <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -212,18 +212,18 @@ export default function BestFreeTopazAlternatives2026() {
           </p>
           <Link
             href="/tools/upscale"
-            className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors whitespace-nowrap shrink-0"
           >
             Upscale free now
             <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
           </Link>
         </div>
 
-        <div className="mb-8 p-4 bg-gray-50 border-l-4 border-ink rounded-r-md">
+        <div className="mb-8 p-4 bg-paper border-l-4 border-ink rounded-r-md">
           <p className="text-xs font-semibold text-ink mb-1.5 uppercase tracking-wide">
             TL;DR — best free Topaz Gigapixel alternative
           </p>
-          <p className="text-sm text-gray-700 leading-relaxed">
+          <p className="text-sm text-grey leading-relaxed">
             <strong>Upscayl</strong> (desktop) and <strong>SammaPix Enhance Resolution</strong> (browser, no install)
             are the two free alternatives that get closest to Topaz Gigapixel quality on real photos.
             Real-ESRGAN and Waifu2x come next for specific use cases. We tested all 7 on the same source images —
@@ -286,18 +286,18 @@ export default function BestFreeTopazAlternatives2026() {
             { label: "Privacy", detail: "100% local processing, nothing uploaded" },
           ].map(({ label, detail }) => (
             <li key={label} className="flex items-start gap-2 text-sm text-grey leading-relaxed">
-              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-300 shrink-0" />
+              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-hair shrink-0" />
               <span><strong className="text-ink">{label}</strong> &mdash; {detail}</span>
             </li>
           ))}
         </ul>
 
         <p className="text-sm text-grey leading-relaxed mb-4">
-          <a href="https://upscayl.org/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">Upscayl</a> is the closest thing to a free Topaz Gigapixel. It&rsquo;s a desktop app with a clean GUI that uses Real-ESRGAN models under the hood. You drag in your image, pick a scale factor, and it processes everything on your GPU.
+          <a href="https://upscayl.org/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">Upscayl</a> is the closest thing to a free Topaz Gigapixel. It&rsquo;s a desktop app with a clean GUI that uses Real-ESRGAN models under the hood. You drag in your image, pick a scale factor, and it processes everything on your GPU.
         </p>
 
         <p className="text-sm text-grey leading-relaxed mb-4">
-          With over 30,000 stars on <a href="https://github.com/upscayl/upscayl" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">GitHub</a> and active development, it&rsquo;s the most popular open-source upscaler available. The results at 2x are genuinely comparable to Topaz. At 4x, Topaz still has a slight edge on fine details like hair strands and small text, but the gap has narrowed significantly.
+          With over 30,000 stars on <a href="https://github.com/upscayl/upscayl" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">GitHub</a> and active development, it&rsquo;s the most popular open-source upscaler available. The results at 2x are genuinely comparable to Topaz. At 4x, Topaz still has a slight edge on fine details like hair strands and small text, but the gap has narrowed significantly.
         </p>
 
         <p className="text-sm text-grey leading-relaxed mb-6">
@@ -319,14 +319,14 @@ export default function BestFreeTopazAlternatives2026() {
             { label: "Privacy", detail: "Runs locally, no network calls" },
           ].map(({ label, detail }) => (
             <li key={label} className="flex items-start gap-2 text-sm text-grey leading-relaxed">
-              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-300 shrink-0" />
+              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-hair shrink-0" />
               <span><strong className="text-ink">{label}</strong> &mdash; {detail}</span>
             </li>
           ))}
         </ul>
 
         <p className="text-sm text-grey leading-relaxed mb-4">
-          <a href="https://github.com/xinntao/Real-ESRGAN" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">Real-ESRGAN</a> is the actual AI model that powers Upscayl and most other free upscalers. Developed by Tencent&rsquo;s ARC Lab, it&rsquo;s one of the most cited super-resolution papers in computer vision.
+          <a href="https://github.com/xinntao/Real-ESRGAN" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">Real-ESRGAN</a> is the actual AI model that powers Upscayl and most other free upscalers. Developed by Tencent&rsquo;s ARC Lab, it&rsquo;s one of the most cited super-resolution papers in computer vision.
         </p>
 
         <p className="text-sm text-grey leading-relaxed mb-4">
@@ -352,14 +352,14 @@ export default function BestFreeTopazAlternatives2026() {
             { label: "Privacy", detail: "Web version uploads images; desktop versions are local" },
           ].map(({ label, detail }) => (
             <li key={label} className="flex items-start gap-2 text-sm text-grey leading-relaxed">
-              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-300 shrink-0" />
+              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-hair shrink-0" />
               <span><strong className="text-ink">{label}</strong> &mdash; {detail}</span>
             </li>
           ))}
         </ul>
 
         <p className="text-sm text-grey leading-relaxed mb-4">
-          <a href="https://waifu2x.udp.jp/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">Waifu2x</a> was one of the first neural network upscalers to go mainstream. It&rsquo;s been around since 2015 and is still excellent at what it was designed for: upscaling anime art, illustrations, and graphics with clean lines.
+          <a href="https://waifu2x.udp.jp/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">Waifu2x</a> was one of the first neural network upscalers to go mainstream. It&rsquo;s been around since 2015 and is still excellent at what it was designed for: upscaling anime art, illustrations, and graphics with clean lines.
         </p>
 
         <p className="text-sm text-grey leading-relaxed mb-4">
@@ -385,7 +385,7 @@ export default function BestFreeTopazAlternatives2026() {
             { label: "Privacy", detail: "100% client-side, nothing ever uploaded" },
           ].map(({ label, detail }) => (
             <li key={label} className="flex items-start gap-2 text-sm text-grey leading-relaxed">
-              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-300 shrink-0" />
+              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-hair shrink-0" />
               <span><strong className="text-ink">{label}</strong> &mdash; {detail}</span>
             </li>
           ))}
@@ -400,7 +400,7 @@ export default function BestFreeTopazAlternatives2026() {
         </p>
 
         <p className="text-sm text-grey leading-relaxed mb-4">
-          The advantage: zero installation, zero signup, and your images never leave your device. Open the tool, drop your image, click upscale. Plus, if you need to <Link href="/tools/compress" className="underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">compress</Link>, <Link href="/tools/webp" className="underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">convert to WebP</Link>, or <Link href="/tools/remove-bg" className="underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">remove the background</Link> afterward, everything is in the same place. We also wrote a detailed <Link href="/blog/best-free-remove-bg-alternatives-2026" className="underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">comparison of the best free remove.bg alternatives</Link> if background removal is your main need.
+          The advantage: zero installation, zero signup, and your images never leave your device. Open the tool, drop your image, click upscale. Plus, if you need to <Link href="/tools/compress" className="underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">compress</Link>, <Link href="/tools/webp" className="underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">convert to WebP</Link>, or <Link href="/tools/remove-bg" className="underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">remove the background</Link> afterward, everything is in the same place. We also wrote a detailed <Link href="/blog/best-free-remove-bg-alternatives-2026" className="underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">comparison of the best free remove.bg alternatives</Link> if background removal is your main need.
         </p>
 
         <p className="text-sm text-grey leading-relaxed mb-6">
@@ -422,14 +422,14 @@ export default function BestFreeTopazAlternatives2026() {
             { label: "Privacy", detail: "Images uploaded to server for processing" },
           ].map(({ label, detail }) => (
             <li key={label} className="flex items-start gap-2 text-sm text-grey leading-relaxed">
-              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-300 shrink-0" />
+              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-hair shrink-0" />
               <span><strong className="text-ink">{label}</strong> &mdash; {detail}</span>
             </li>
           ))}
         </ul>
 
         <p className="text-sm text-grey leading-relaxed mb-4">
-          <a href="https://bigjpg.com/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">Bigjpg</a> is a straightforward online upscaler that uses a Waifu2x-based model. The free tier gives you 20 images per month at up to 4x. The interface is minimal &mdash; upload, choose scale, download.
+          <a href="https://bigjpg.com/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">Bigjpg</a> is a straightforward online upscaler that uses a Waifu2x-based model. The free tier gives you 20 images per month at up to 4x. The interface is minimal &mdash; upload, choose scale, download.
         </p>
 
         <p className="text-sm text-grey leading-relaxed mb-4">
@@ -455,14 +455,14 @@ export default function BestFreeTopazAlternatives2026() {
             { label: "Privacy", detail: "Images uploaded to server" },
           ].map(({ label, detail }) => (
             <li key={label} className="flex items-start gap-2 text-sm text-grey leading-relaxed">
-              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-300 shrink-0" />
+              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-hair shrink-0" />
               <span><strong className="text-ink">{label}</strong> &mdash; {detail}</span>
             </li>
           ))}
         </ul>
 
         <p className="text-sm text-grey leading-relaxed mb-4">
-          <a href="https://www.pixelcut.ai/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">Pixelcut</a> positions itself as an all-in-one tool for e-commerce sellers. The upscaler is part of a suite that includes background removal, product mockups, and batch editing. The AI upscaling quality is good, particularly for product photos on white backgrounds.
+          <a href="https://www.pixelcut.ai/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">Pixelcut</a> positions itself as an all-in-one tool for e-commerce sellers. The upscaler is part of a suite that includes background removal, product mockups, and batch editing. The AI upscaling quality is good, particularly for product photos on white backgrounds.
         </p>
 
         <p className="text-sm text-grey leading-relaxed mb-6">
@@ -484,14 +484,14 @@ export default function BestFreeTopazAlternatives2026() {
             { label: "Privacy", detail: "100% local processing" },
           ].map(({ label, detail }) => (
             <li key={label} className="flex items-start gap-2 text-sm text-grey leading-relaxed">
-              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-300 shrink-0" />
+              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-hair shrink-0" />
               <span><strong className="text-ink">{label}</strong> &mdash; {detail}</span>
             </li>
           ))}
         </ul>
 
         <p className="text-sm text-grey leading-relaxed mb-4">
-          <a href="https://github.com/chaiNNer-org/chaiNNer" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">chaiNNer</a> is a visual node-based editor for image processing. Think of it as a visual programming environment where you can chain together upscaling models, denoisers, sharpeners, and format converters into custom pipelines.
+          <a href="https://github.com/chaiNNer-org/chaiNNer" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">chaiNNer</a> is a visual node-based editor for image processing. Think of it as a visual programming environment where you can chain together upscaling models, denoisers, sharpeners, and format converters into custom pipelines.
         </p>
 
         <p className="text-sm text-grey leading-relaxed mb-4">
@@ -532,7 +532,7 @@ export default function BestFreeTopazAlternatives2026() {
                 { tool: "chaiNNer", type: "Desktop", ai: "Multi-model", privacy: "Local", cost: "Free" },
                 { tool: "Topaz Gigapixel", type: "Desktop", ai: "Proprietary", privacy: "Local", cost: "$199/yr" },
               ].map(({ tool, type, ai, privacy, cost }) => (
-                <tr key={tool} className={`border-b border-hair ${tool === "Topaz Gigapixel" ? "bg-red-50/50" : ""}`}>
+                <tr key={tool} className={`border-b border-hair ${tool === "Topaz Gigapixel" ? "bg-white" : ""}`}>
                   <td className="px-3 py-2 text-ink font-medium">{tool}</td>
                   <td className="px-3 py-2 text-grey">{type}</td>
                   <td className="px-3 py-2 text-grey">{ai}</td>
@@ -562,7 +562,7 @@ export default function BestFreeTopazAlternatives2026() {
             { label: "You\u2019re restoring old family photos", detail: "Upscayl at 4x with the Real-ESRGAN x4plus model. Then use SammaPix to compress the result for sharing." },
           ].map(({ label, detail }) => (
             <li key={label} className="flex items-start gap-2 text-sm text-grey leading-relaxed">
-              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-300 shrink-0" />
+              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-hair shrink-0" />
               <span><strong className="text-ink">{label}</strong> &mdash; {detail}</span>
             </li>
           ))}
@@ -592,7 +592,7 @@ export default function BestFreeTopazAlternatives2026() {
         </div>
 
         {/* FAQ */}
-        <div className="mt-10 pt-8 border-t border-gray-100">
+        <div className="mt-10 pt-8 border-t border-hair">
           <h2 id="faq" className="text-lg font-semibold text-ink mb-6">
             FAQ
           </h2>

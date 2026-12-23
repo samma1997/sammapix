@@ -262,16 +262,16 @@ export default function Page() {
         }
         ctaBlock={
           <div className="bg-paper border border-hair rounded-md p-6">
-            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
+            <h3 className="font-display text-base font-semibold text-ink mb-2">
               Añade la etiqueta de IA a tus fotos ahora
             </h3>
-            <p className="text-sm text-gray-600 mb-4">
+            <p className="text-sm text-grey mb-4">
               Arrastra las imágenes, elige el texto y descarga. Todo en el navegador, sin subidas,
               sin registro. Gratis para una sola imagen.
             </p>
             <Link
               href="/tools/ai-label"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
             >
               Abrir AI Label, gratis
               <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -284,7 +284,7 @@ export default function Page() {
         {/* ------------------------------------------------------------------ */}
         <h2
           id="respuesta-rapida"
-          className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight"
+          className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight"
         >
           La respuesta rápida
         </h2>
@@ -313,7 +313,7 @@ export default function Page() {
         {/* ------------------------------------------------------------------ */}
         <h2
           id="por-que-ahora"
-          className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight"
+          className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight"
         >
           Por qué lo necesitas ahora
         </h2>
@@ -344,60 +344,60 @@ export default function Page() {
         <div className="overflow-x-auto my-6">
           <table className="w-full text-sm border-collapse">
             <thead>
-              <tr className="bg-gray-50">
-                <th className="text-left px-4 py-2 border border-gray-200 font-semibold text-gray-700">
+              <tr className="bg-paper">
+                <th className="text-left px-4 py-2 border border-hair font-semibold text-grey">
                   Quién eres
                 </th>
-                <th className="text-left px-4 py-2 border border-gray-200 font-semibold text-gray-700">
+                <th className="text-left px-4 py-2 border border-hair font-semibold text-grey">
                   Caso de uso típico
                 </th>
-                <th className="text-left px-4 py-2 border border-gray-200 font-semibold text-gray-700">
+                <th className="text-left px-4 py-2 border border-hair font-semibold text-grey">
                   Etiqueta recomendada
                 </th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td className="px-4 py-2 border border-gray-200 text-gray-600">
+                <td className="px-4 py-2 border border-hair text-grey">
                   Creador en redes sociales
                 </td>
-                <td className="px-4 py-2 border border-gray-200 text-gray-600">
+                <td className="px-4 py-2 border border-hair text-grey">
                   Posts con fondos o personajes generados
                 </td>
-                <td className="px-4 py-2 border border-gray-200 text-gray-600">
+                <td className="px-4 py-2 border border-hair text-grey">
                   AI-generated (estilo subtle)
                 </td>
               </tr>
-              <tr className="bg-gray-50">
-                <td className="px-4 py-2 border border-gray-200 text-gray-600">
+              <tr className="bg-paper">
+                <td className="px-4 py-2 border border-hair text-grey">
                   Marketer o agencia
                 </td>
-                <td className="px-4 py-2 border border-gray-200 text-gray-600">
+                <td className="px-4 py-2 border border-hair text-grey">
                   Visuales para campañas de anuncios o email
                 </td>
-                <td className="px-4 py-2 border border-gray-200 text-gray-600">
+                <td className="px-4 py-2 border border-hair text-grey">
                   Made with AI (estilo outline o solid)
                 </td>
               </tr>
               <tr>
-                <td className="px-4 py-2 border border-gray-200 text-gray-600">
+                <td className="px-4 py-2 border border-hair text-grey">
                   Empresa de e-commerce
                 </td>
-                <td className="px-4 py-2 border border-gray-200 text-gray-600">
+                <td className="px-4 py-2 border border-hair text-grey">
                   Fotos de producto con fondos de IA
                 </td>
-                <td className="px-4 py-2 border border-gray-200 text-gray-600">
+                <td className="px-4 py-2 border border-hair text-grey">
                   AI-assisted (texto personalizado)
                 </td>
               </tr>
-              <tr className="bg-gray-50">
-                <td className="px-4 py-2 border border-gray-200 text-gray-600">
+              <tr className="bg-paper">
+                <td className="px-4 py-2 border border-hair text-grey">
                   Artista digital
                 </td>
-                <td className="px-4 py-2 border border-gray-200 text-gray-600">
+                <td className="px-4 py-2 border border-hair text-grey">
                   Obras de arte con componente de IA
                 </td>
-                <td className="px-4 py-2 border border-gray-200 text-gray-600">
+                <td className="px-4 py-2 border border-hair text-grey">
                   Texto personalizado (estilo subtle u outline)
                 </td>
               </tr>
@@ -410,7 +410,7 @@ export default function Page() {
         {/* ------------------------------------------------------------------ */}
         <h2
           id="paso-a-paso"
-          className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight"
+          className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight"
         >
           Paso a paso con AI Label
         </h2>
@@ -419,7 +419,7 @@ export default function Page() {
           detalle.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Paso 1: abre la herramienta
         </h3>
         <p>
@@ -431,7 +431,7 @@ export default function Page() {
           pago. La página carga y estás listo para empezar.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Paso 2: arrastra las imágenes
         </h3>
         <p>
@@ -446,7 +446,7 @@ export default function Page() {
           previa en tiempo real.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Paso 3: elige el texto
         </h3>
         <p>
@@ -472,7 +472,7 @@ export default function Page() {
           nombre de la herramienta usada. La elección es tuya.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Paso 4: configura la posición, el estilo y el tamaño
         </h3>
         <p>
@@ -503,7 +503,7 @@ export default function Page() {
           previa sin necesidad de recargar la página.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Paso 5: descarga
         </h3>
         <p>
@@ -523,12 +523,12 @@ export default function Page() {
         {/* ------------------------------------------------------------------ */}
         <h2
           id="buenas-practicas"
-          className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight"
+          className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight"
         >
           Buenas prácticas para el etiquetado de IA
         </h2>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Dónde colocar la etiqueta
         </h3>
         <p>
@@ -545,7 +545,7 @@ export default function Page() {
           color del fondo o reducida a un tamaño ilegible.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Etiqueta toda la campaña de una vez
         </h3>
         <p>
@@ -558,7 +558,7 @@ export default function Page() {
           puedes aplicar la misma configuración a todo el conjunto en pocos segundos.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Conserva siempre los originales
         </h3>
         <p>
@@ -568,7 +568,7 @@ export default function Page() {
           píxeles, eliminarla sin degradar la calidad no es posible.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Coherencia dentro de la marca
         </h3>
         <p>
@@ -584,7 +584,7 @@ export default function Page() {
         {/* ------------------------------------------------------------------ */}
         <h2
           id="alternativas"
-          className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight"
+          className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight"
         >
           Alternativas y por qué el navegador gana en privacidad
         </h2>
@@ -594,7 +594,7 @@ export default function Page() {
           la confidencialidad.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Editores gráficos (Photoshop, Canva, Affinity)
         </h3>
         <p>
@@ -605,7 +605,7 @@ export default function Page() {
           servidores.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Scripts locales (ImageMagick, ffmpeg)
         </h3>
         <p>
@@ -615,7 +615,7 @@ export default function Page() {
           vez que se cambia la fuente o la posición.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Herramientas online con subida al servidor
         </h3>
         <p>
@@ -626,7 +626,7 @@ export default function Page() {
           de una campaña o el contenido de un cliente, esta pérdida de control es significativa.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           La ventaja del navegador
         </h3>
         <p>
@@ -646,12 +646,12 @@ export default function Page() {
         {/* ------------------------------------------------------------------ */}
         <h2
           id="faq"
-          className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight"
+          className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight"
         >
           Preguntas frecuentes
         </h2>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           La herramienta AI Label de SammaPix es gratuita?
         </h3>
         <p>
@@ -660,7 +660,7 @@ export default function Page() {
           al mismo tiempo, está disponible para los usuarios Pro.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Mis imágenes se suben a un servidor?
         </h3>
         <p>
@@ -669,7 +669,7 @@ export default function Page() {
           individual como para el modo por lotes.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           La etiqueta visible es suficiente para la norma de la UE?
         </h3>
         <p>
@@ -683,7 +683,7 @@ export default function Page() {
           asesoramiento jurídico: para evaluaciones específicas, consulta a un profesional.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Puedo etiquetar varias fotos en modo por lotes?
         </h3>
         <p>
@@ -693,7 +693,7 @@ export default function Page() {
           de IA.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Qué formatos de imagen admite la herramienta?
         </h3>
         <p>
@@ -702,7 +702,7 @@ export default function Page() {
           extensiones ni aplicaciones.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Puedo personalizar el texto de la etiqueta?
         </h3>
         <p>
@@ -712,7 +712,7 @@ export default function Page() {
           todas las opciones de estilo y posición.
         </p>
 
-        <p className="text-xs text-gray-500 border-l-2 border-gray-200 pl-3 mt-6">
+        <p className="text-xs text-grey border-l-2 border-hair pl-3 mt-6">
           Nota: este artículo ofrece información de carácter general y no constituye asesoramiento
           jurídico. Para evaluaciones específicas sobre tu situación, consulta a un profesional
           cualificado.
@@ -721,7 +721,7 @@ export default function Page() {
         {/* ------------------------------------------------------------------ */}
         {/* GUÍAS RELACIONADAS                                                  */}
         {/* ------------------------------------------------------------------ */}
-        <h2 className="font-display text-lg font-semibold text-gray-900 mt-8 mb-3">
+        <h2 className="font-display text-lg font-semibold text-ink mt-8 mb-3">
           Guías relacionadas
         </h2>
         <ul className="list-disc pl-5 space-y-1">

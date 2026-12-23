@@ -285,17 +285,17 @@ export default function PhotoCollageMakerOnlinePage() {
         }
         ctaBlock={
           <div className="bg-paper border border-hair rounded-md p-6">
-            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
+            <h3 className="font-display text-base font-semibold text-ink mb-2">
               Make a photo collage right now, no upload needed
             </h3>
-            <p className="text-sm text-gray-600 mb-4">
+            <p className="text-sm text-grey mb-4">
               SammaPix Collage Maker runs entirely in your browser via the Canvas API. Choose 2, 3, 4, 6, or 9-photo layout.
               Custom gap, background color, cover or contain fit. No watermark. No signup. Free.
             </p>
             <div className="flex flex-wrap gap-3 items-center">
               <Link
                 href="/tools/collage-maker"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
               >
                 Open Collage Maker, Free
                 <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -319,87 +319,87 @@ export default function PhotoCollageMakerOnlinePage() {
 
         {/* ── Section 1: The upload problem ──────────────────────────────── */}
 
-        <h2 id="the-upload-problem" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="the-upload-problem" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           The problem: most collage makers upload your photos
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           You want to combine four vacation photos into a single image to share. You want to create a before-and-after side-by-side from two product shots. You want to put nine portraits together in a 3x3 grid for a team page. You search for &ldquo;photo collage maker online&rdquo; and you land on one of the popular tools.
         </p>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           You start dropping images in. A progress bar appears for each one. The files are uploading to their server, getting processed remotely, and you get the result back. Compositing images side by side on a canvas is one of the most basic operations the HTML Canvas API was designed for. There is no reason it needs a server — any modern browser can do it locally in milliseconds.
         </p>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The privacy concern is real. If the photos are of your children, of a client&apos;s products under NDA, of personal moments you would rather not share with an ad-supported service, or of faces that belong to people who did not consent to appearing on someone else&apos;s server — every upload is a risk you are accepting without needing to.
         </p>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           I built{" "}
           <Link href="/tools/collage-maker" className="text-ink hover:underline">SammaPix Collage Maker</Link>{" "}
           to combine photos into a collage entirely inside your browser. No server is involved at any point. The tool uses the HTML Canvas API — a built-in browser technology that has been available in every modern browser for over a decade. Placing images side by side on a canvas is one of its core design purposes.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           What &ldquo;no upload&rdquo; actually means for a collage tool
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           When you drop images into SammaPix Collage Maker, your browser reads each file using the{" "}
-          <a href="https://developer.mozilla.org/en-US/docs/Web/API/FileReader" target="_blank" rel="noopener noreferrer" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">FileReader API</a>{" "}
+          <a href="https://developer.mozilla.org/en-US/docs/Web/API/FileReader" target="_blank" rel="noopener noreferrer" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">FileReader API</a>{" "}
           — a standard browser API for reading local files without network access. Each image is decoded into pixel data, drawn onto an{" "}
-          <a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement" target="_blank" rel="noopener noreferrer" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">HTML Canvas element</a>{" "}
+          <a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement" target="_blank" rel="noopener noreferrer" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">HTML Canvas element</a>{" "}
           at the position and dimensions of its cell in the chosen layout, and the composited result is exported as a{" "}
-          <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">blob:</code>{" "}
+          <code className="text-xs bg-paper px-1 py-0.5 rounded font-mono">blob:</code>{" "}
           URL downloaded directly from browser memory. Zero network requests carry your photos to any remote server.
         </p>
 
         {/* ── Section 2: How browser collage works ──────────────────────────── */}
 
-        <h2 id="how-browser-collage-works" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="how-browser-collage-works" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           How browser-based collage creation actually works
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Understanding the mechanism helps you predict what the output will look like and which settings to choose. Here is what happens under the hood when you click Download:
         </p>
 
         <ol className="mb-4 space-y-3">
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">FileReader reads each image from your device.</strong> All files are loaded into browser memory as ArrayBuffers. No network request is made. The reads are entirely local.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">FileReader reads each image from your device.</strong> All files are loaded into browser memory as ArrayBuffers. No network request is made. The reads are entirely local.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">The browser decodes each image into a bitmap.</strong> Each compressed image file (JPEG, PNG, WebP, etc.) is decoded into a raw pixel array — an ImageBitmap object in browser memory. No quality loss happens at this step.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">The browser decodes each image into a bitmap.</strong> Each compressed image file (JPEG, PNG, WebP, etc.) is decoded into a raw pixel array — an ImageBitmap object in browser memory. No quality loss happens at this step.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">A single Canvas element is created at the output dimensions.</strong> The canvas is sized based on the chosen layout and an output resolution (typically 1200 to 2400px wide for the full collage, ensuring each cell gets enough pixels for a sharp result).
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">A single Canvas element is created at the output dimensions.</strong> The canvas is sized based on the chosen layout and an output resolution (typically 1200 to 2400px wide for the full collage, ensuring each cell gets enough pixels for a sharp result).
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">The background color fills the entire canvas first.</strong> The gap color and letterbox background are drawn as a base layer covering every pixel. This sets the color for gaps between cells and any contain-mode letterboxing.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">The background color fills the entire canvas first.</strong> The gap color and letterbox background are drawn as a base layer covering every pixel. This sets the color for gaps between cells and any contain-mode letterboxing.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Each image is drawn into its cell using drawImage with clipping.</strong> In cover mode, the image is scaled so it fills the cell completely in both dimensions, and the canvas 2D context clips to the cell boundary so overflowing pixels are invisible. In contain mode, the image is scaled to fit entirely within the cell with its original aspect ratio preserved.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Each image is drawn into its cell using drawImage with clipping.</strong> In cover mode, the image is scaled so it fills the cell completely in both dimensions, and the canvas 2D context clips to the cell boundary so overflowing pixels are invisible. In contain mode, the image is scaled to fit entirely within the cell with its original aspect ratio preserved.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">The result is exported and offered for download.</strong> The canvas is converted to a Blob (JPEG or PNG). The Blob is served via a temporary{" "}
-            <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">blob:</code> URL and downloaded directly. Nothing leaves your device.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">The result is exported and offered for download.</strong> The canvas is converted to a Blob (JPEG or PNG). The Blob is served via a temporary{" "}
+            <code className="text-xs bg-paper px-1 py-0.5 rounded font-mono">blob:</code> URL and downloaded directly. Nothing leaves your device.
           </li>
         </ol>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The Canvas API&apos;s{" "}
-          <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">drawImage</code>{" "}
+          <code className="text-xs bg-paper px-1 py-0.5 rounded font-mono">drawImage</code>{" "}
           function handles the scaling, positioning, and clipping of each image into its cell. It is the same API used by browser-based photo editors, game engines, and data visualization libraries — all of which run locally without any server round-trips.
         </p>
 
         {/* ── Section 3: Layout presets ─────────────────────────────────────── */}
 
-        <h2 id="layout-presets" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="layout-presets" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Layout presets: 2, 3, 4, 6, and 9 grids explained
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The tool offers five layout presets that cover the most common collage formats. Each preset determines how many cells are created, how they are arranged, and what proportion each cell occupies within the final canvas.
         </p>
 
@@ -407,111 +407,111 @@ export default function PhotoCollageMakerOnlinePage() {
           <table className="w-full text-sm border-collapse">
             <thead>
               <tr>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Preset</th>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Layout</th>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Best for</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Preset</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Layout</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Best for</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">2-grid</td>
-                <td className="p-3 border border-gray-200 text-gray-600">2 cells side by side (1 row, 2 columns)</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Before-and-after comparisons, product variants, two-person portraits, side-by-side travel shots.</td>
+                <td className="p-3 border border-hair text-grey font-medium">2-grid</td>
+                <td className="p-3 border border-hair text-grey">2 cells side by side (1 row, 2 columns)</td>
+                <td className="p-3 border border-hair text-grey">Before-and-after comparisons, product variants, two-person portraits, side-by-side travel shots.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">3-grid</td>
-                <td className="p-3 border border-gray-200 text-gray-600">3 cells in a row (1 row, 3 columns) or triptych</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Triptych prints, three-step how-to guides, three-person group shots, panoramic sequences.</td>
+                <td className="p-3 border border-hair text-grey font-medium">3-grid</td>
+                <td className="p-3 border border-hair text-grey">3 cells in a row (1 row, 3 columns) or triptych</td>
+                <td className="p-3 border border-hair text-grey">Triptych prints, three-step how-to guides, three-person group shots, panoramic sequences.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">4-grid</td>
-                <td className="p-3 border border-gray-200 text-gray-600">4 cells in a 2x2 square grid</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Instagram square posts, family four-photo montages, product 4-angle views, event highlights.</td>
+                <td className="p-3 border border-hair text-grey font-medium">4-grid</td>
+                <td className="p-3 border border-hair text-grey">4 cells in a 2x2 square grid</td>
+                <td className="p-3 border border-hair text-grey">Instagram square posts, family four-photo montages, product 4-angle views, event highlights.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">6-grid</td>
-                <td className="p-3 border border-gray-200 text-gray-600">6 cells in a 2x3 or 3x2 grid</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Wedding photo summaries, six-step tutorials, team member pages, menu item showcases.</td>
+                <td className="p-3 border border-hair text-grey font-medium">6-grid</td>
+                <td className="p-3 border border-hair text-grey">6 cells in a 2x3 or 3x2 grid</td>
+                <td className="p-3 border border-hair text-grey">Wedding photo summaries, six-step tutorials, team member pages, menu item showcases.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">9-grid</td>
-                <td className="p-3 border border-gray-200 text-gray-600">9 cells in a 3x3 square grid</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Instagram feed previews, photo contact sheets, lookbook layouts, nine-photo event recaps.</td>
+                <td className="p-3 border border-hair text-grey font-medium">9-grid</td>
+                <td className="p-3 border border-hair text-grey">9 cells in a 3x3 square grid</td>
+                <td className="p-3 border border-hair text-grey">Instagram feed previews, photo contact sheets, lookbook layouts, nine-photo event recaps.</td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           All presets produce a square output canvas by default — a practical choice because it works cleanly for Instagram posts, print squares, and general sharing. If you need a different aspect ratio, you can crop the result after downloading using{" "}
           <Link href="/tools/croproatio" className="text-ink hover:underline">SammaPix Crop to Ratio</Link>.
         </p>
 
         {/* ── Section 4: Cover vs contain ─────────────────────────────────────── */}
 
-        <h2 id="cover-vs-contain" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="cover-vs-contain" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Cover vs contain fit: which one do you need?
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           This is the most consequential choice in a collage tool because it determines whether your photos are cropped to fill their cells or shown in full with padding. Getting this right depends on what matters more to you — a clean uniform grid or complete preservation of each photo&apos;s composition.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Cover mode: fills the cell, crops the overflow
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           In cover mode, each image is scaled so that it fills its cell completely in both the horizontal and vertical directions. If the image aspect ratio does not match the cell aspect ratio — which it usually will not — the image is centered in the cell and the overflow is clipped by the cell boundary. No gap between image and cell edge is visible. The result is a clean, uniform grid where every cell appears completely filled with image content.
         </p>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
-            <strong className="text-gray-800">Best for mixed-orientation photos.</strong> When you combine landscape and portrait photos in the same collage, cover mode ensures every cell looks uniformly filled. Without it, a landscape photo in a square cell would produce wide letterboxed bands at the top and bottom.
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
+            <strong className="text-ink">Best for mixed-orientation photos.</strong> When you combine landscape and portrait photos in the same collage, cover mode ensures every cell looks uniformly filled. Without it, a landscape photo in a square cell would produce wide letterboxed bands at the top and bottom.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
-            <strong className="text-gray-800">Best for Instagram and social collages.</strong> A collage where every cell is filled edge-to-edge looks more polished and professional in a social feed than one with letterboxing in some cells.
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
+            <strong className="text-ink">Best for Instagram and social collages.</strong> A collage where every cell is filled edge-to-edge looks more polished and professional in a social feed than one with letterboxing in some cells.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
-            <strong className="text-gray-800">Tradeoff: crops your composition.</strong> The centering algorithm uses the center of the image for the crop. If your subject is not centered — a portrait where the face is in the upper third, or a landscape where the horizon is low — some important content may be cropped. For such photos, contain mode is safer.
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
+            <strong className="text-ink">Tradeoff: crops your composition.</strong> The centering algorithm uses the center of the image for the crop. If your subject is not centered — a portrait where the face is in the upper third, or a landscape where the horizon is low — some important content may be cropped. For such photos, contain mode is safer.
           </li>
         </ul>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Contain mode: shows the full image, adds letterboxing
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           In contain mode, each image is scaled to fit entirely within its cell without any cropping. The full composition of every photo is preserved. Where the image does not fill the cell — typically the sides of a portrait image in a square cell, or the top and bottom of a landscape image — the background color fills the remaining space (letterboxing). This is the mode to choose when the integrity of each photo&apos;s composition is more important than having a flush, borderless grid.
         </p>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
-            <strong className="text-gray-800">Best for art and documentary photography.</strong> When each photo in the collage is a carefully composed shot where nothing should be cropped — street photography, portraits, nature images with deliberate framing — contain mode respects the original composition.
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
+            <strong className="text-ink">Best for art and documentary photography.</strong> When each photo in the collage is a carefully composed shot where nothing should be cropped — street photography, portraits, nature images with deliberate framing — contain mode respects the original composition.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
-            <strong className="text-gray-800">Best for print layouts.</strong> When the collage is going to be printed and no cropping is acceptable, contain mode is the right choice. Use a white background color to create the classic look of a printed photo contact sheet.
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
+            <strong className="text-ink">Best for print layouts.</strong> When the collage is going to be printed and no cropping is acceptable, contain mode is the right choice. Use a white background color to create the classic look of a printed photo contact sheet.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
-            <strong className="text-gray-800">Tradeoff: letterboxing visible.</strong> The letterboxing is only invisible if all photos in the collage share the same aspect ratio as their cells. For mixed-orientation photos, contain mode will produce visible padded areas. A consistent background color — white or black — keeps this looking intentional rather than accidental.
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
+            <strong className="text-ink">Tradeoff: letterboxing visible.</strong> The letterboxing is only invisible if all photos in the collage share the same aspect ratio as their cells. For mixed-orientation photos, contain mode will produce visible padded areas. A consistent background color — white or black — keeps this looking intentional rather than accidental.
           </li>
         </ul>
 
         {/* ── Section 5: Gap and background ──────────────────────────────────── */}
 
-        <h2 id="gap-and-background" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="gap-and-background" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Gap size and background color: how to control the spacing
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Gap and background color are the two parameters that define the visual character of the space between your photos. They interact directly: the gap is the width of the space, and the background color is what fills it.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Gap size
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The gap is specified in pixels and applies uniformly between all cells and around the outer edges of the canvas. Here are reference values for common looks:
         </p>
 
@@ -519,70 +519,70 @@ export default function PhotoCollageMakerOnlinePage() {
           <table className="w-full text-sm border-collapse">
             <thead>
               <tr>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Gap size</th>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Visual result</th>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Best for</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Gap size</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Visual result</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Best for</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">0px</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Flush, borderless grid. Photos touch edge to edge with no separation.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Clean, modern social media collages. Maximum image area.</td>
+                <td className="p-3 border border-hair text-grey font-medium">0px</td>
+                <td className="p-3 border border-hair text-grey">Flush, borderless grid. Photos touch edge to edge with no separation.</td>
+                <td className="p-3 border border-hair text-grey">Clean, modern social media collages. Maximum image area.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">4 to 8px</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Thin gap. Subtle separation between photos without dominating the layout.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Instagram posts, digital galleries, website thumbnails.</td>
+                <td className="p-3 border border-hair text-grey font-medium">4 to 8px</td>
+                <td className="p-3 border border-hair text-grey">Thin gap. Subtle separation between photos without dominating the layout.</td>
+                <td className="p-3 border border-hair text-grey">Instagram posts, digital galleries, website thumbnails.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">12 to 20px</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Visible, clean gap. The background color is a design element, not just a technical divider.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Editorial layouts, portfolio presentations, Pinterest boards.</td>
+                <td className="p-3 border border-hair text-grey font-medium">12 to 20px</td>
+                <td className="p-3 border border-hair text-grey">Visible, clean gap. The background color is a design element, not just a technical divider.</td>
+                <td className="p-3 border border-hair text-grey">Editorial layouts, portfolio presentations, Pinterest boards.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">30 to 60px</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Wide gap. Resembles a print contact sheet or a matted gallery print.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Photo contact sheets, fine art print layouts, press kits.</td>
+                <td className="p-3 border border-hair text-grey font-medium">30 to 60px</td>
+                <td className="p-3 border border-hair text-grey">Wide gap. Resembles a print contact sheet or a matted gallery print.</td>
+                <td className="p-3 border border-hair text-grey">Photo contact sheets, fine art print layouts, press kits.</td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Background color
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The background color fills the gap areas and any letterboxing produced by contain mode. It also frames the outer edges of the collage. Common choices:
         </p>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
-            <strong className="text-gray-800">White (#FFFFFF).</strong> The most versatile choice. Creates a clean, editorial feel that works on any background. Looks like a traditional printed photo sheet. Works well for Instagram posts that will appear on a white app background.
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
+            <strong className="text-ink">White (#FFFFFF).</strong> The most versatile choice. Creates a clean, editorial feel that works on any background. Looks like a traditional printed photo sheet. Works well for Instagram posts that will appear on a white app background.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
-            <strong className="text-gray-800">Black (#000000).</strong> Dramatic and high-contrast. Particularly effective for black-and-white photography, nighttime shots, and high-contrast portraits where the dark gap creates a strong visual frame.
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
+            <strong className="text-ink">Black (#000000).</strong> Dramatic and high-contrast. Particularly effective for black-and-white photography, nighttime shots, and high-contrast portraits where the dark gap creates a strong visual frame.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
-            <strong className="text-gray-800">Brand color.</strong> If the collage is for marketing or commercial use, setting the gap to your brand&apos;s primary HEX color creates a cohesive branded asset. Common for product launches, event promotions, and team pages.
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
+            <strong className="text-ink">Brand color.</strong> If the collage is for marketing or commercial use, setting the gap to your brand&apos;s primary HEX color creates a cohesive branded asset. Common for product launches, event promotions, and team pages.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
-            <strong className="text-gray-800">Transparent (PNG output).</strong> If you export as PNG, a transparent background means the gap area is see-through when the image is placed on a colored background in a document or web page. Useful for design work where the collage needs to be layered.
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
+            <strong className="text-ink">Transparent (PNG output).</strong> If you export as PNG, a transparent background means the gap area is see-through when the image is placed on a colored background in a document or web page. Useful for design work where the collage needs to be layered.
           </li>
         </ul>
 
         {/* ── Tool CTA #1 ────────────────────────────────────────────────── */}
 
         <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
-          <p className="text-sm font-medium text-gray-900 mb-2">Combine your photos into a collage right now</p>
-          <p className="text-sm text-gray-600 mb-3">
+          <p className="text-sm font-medium text-ink mb-2">Combine your photos into a collage right now</p>
+          <p className="text-sm text-grey mb-3">
             2, 3, 4, 6, or 9-photo layout. Custom gap, background color, cover or contain fit.
             No upload. No signup. No watermark. Free.
           </p>
           <Link
             href="/tools/collage-maker"
-            className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
           >
             Open Collage Maker, Free <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
           </Link>
@@ -590,69 +590,69 @@ export default function PhotoCollageMakerOnlinePage() {
 
         {/* ── Section 6: Step by step ───────────────────────────────────── */}
 
-        <h2 id="step-by-step" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="step-by-step" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           How to make a photo collage online, step by step
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The full process — from choosing a layout to downloading the collage — takes under two minutes for a 9-photo grid:
         </p>
 
         <ol className="mb-4 space-y-3">
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Go to sammapix.com/tools/collage-maker</strong> in Chrome, Safari, Firefox, or Edge. No account required.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Go to sammapix.com/tools/collage-maker</strong> in Chrome, Safari, Firefox, or Edge. No account required.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Choose a layout preset.</strong> Click the 2, 3, 4, 6, or 9-grid option to set the number of photos and their arrangement. The cell slots appear immediately.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Choose a layout preset.</strong> Click the 2, 3, 4, 6, or 9-grid option to set the number of photos and their arrangement. The cell slots appear immediately.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Drop your photos into the cells.</strong> Drag an image file onto each cell, or click a cell to browse and select a file. Accepted formats include JPEG, PNG, WebP, GIF, and AVIF. Files are loaded into browser memory — no upload.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Drop your photos into the cells.</strong> Drag an image file onto each cell, or click a cell to browse and select a file. Accepted formats include JPEG, PNG, WebP, GIF, and AVIF. Files are loaded into browser memory — no upload.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Set the gap size.</strong> Type a pixel value or use the slider. Start with 8px for a clean spaced look, or 0 for a flush grid.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Set the gap size.</strong> Type a pixel value or use the slider. Start with 8px for a clean spaced look, or 0 for a flush grid.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Choose the background color.</strong> Click the color picker to select white, black, or any custom HEX value. This fills the gaps and any letterboxed areas.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Choose the background color.</strong> Click the color picker to select white, black, or any custom HEX value. This fills the gaps and any letterboxed areas.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Select cover or contain fit.</strong> Cover fills each cell completely and crops the overflow. Contain shows each photo in full with letterboxing where needed.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Select cover or contain fit.</strong> Cover fills each cell completely and crops the overflow. Contain shows each photo in full with letterboxing where needed.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Click Download.</strong> The Canvas composites all images into the final collage and exports it as a JPEG or PNG downloaded from browser memory. No network request occurs. The file is available immediately on your device.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Click Download.</strong> The Canvas composites all images into the final collage and exports it as a JPEG or PNG downloaded from browser memory. No network request occurs. The file is available immediately on your device.
           </li>
         </ol>
 
         {/* ── Section 7: Instagram collage ──────────────────────────────── */}
 
-        <h2 id="instagram-collage" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="instagram-collage" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Making a photo collage for Instagram: grid, square, and carousel
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Instagram is the most common destination for photo collages, and there are a few specifics worth knowing before you choose your settings.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Single post: square collage (4-grid or 9-grid)
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           For a single Instagram post where you want to show multiple photos in one image, the 4-grid (2x2) and 9-grid (3x3) layouts are the best choices because they produce a square output. Instagram natively displays square posts at 1:1 without cropping. A 4-grid with a thin white gap (4 to 8px) and cover mode gives you a clean four-photo collage that looks intentional and well-composed in the feed.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Side-by-side comparison: 2-grid
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The 2-grid side-by-side layout works well for before-and-after posts. Two equal cells with a thin white or black gap between them. Instagram will display the full wide image in the feed, showing both photos simultaneously. Cover mode keeps both cells looking full and clean. If your two photos have very different orientations, consider using contain mode with a white background to avoid unexpected center-crops.
         </p>
 
-        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Carousel from a split grid: use Instagram Grid Splitter
         </h3>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           If you want to post a panoramic image or a wide collage as an Instagram carousel — where each slide shows a portion of the full image and swiping reveals the continuation — the{" "}
           <Link href="/tools/instagram-grid-splitter" className="text-ink hover:underline">SammaPix Instagram Grid Splitter</Link>{" "}
           is designed exactly for that. Create your collage first, download it, then use the Grid Splitter to divide it into equal portrait slices ready for upload as a carousel. This keeps the full collage visible when someone swipes through your post.
@@ -660,38 +660,38 @@ export default function PhotoCollageMakerOnlinePage() {
 
         {/* ── Section 8: No watermark ────────────────────────────────────── */}
 
-        <h2 id="no-watermark" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="no-watermark" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Why no watermark matters for a free collage maker
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Most free online photo collage makers add their own logo or branding to the exported image. This is how they monetize the free tier: they give you the tool but brand the output so that when you share the collage, the service gets free advertising. Removing the watermark requires paying for a subscription or a one-time export.
         </p>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           For casual personal collages, this is an inconvenience. For commercial use — a brand&apos;s social media post, a client deliverable, a product page, a press kit image — publishing photos branded with a competitor&apos;s watermark is not acceptable.
         </p>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           SammaPix Collage Maker does not add any watermark to the exported collage. This is true on the free plan. The tool runs locally in your browser and exports a clean canvas image via the Canvas API. The only pixels in the output are the photos you provided, the gap color you chose, and the layout you selected. No logo, no URL, no branding element from the tool.
         </p>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           This is possible because the tool does not require a server to run — it has no infrastructure costs per collage to recoup. The Canvas API composites the images locally in your browser, so the marginal cost of each collage export to the tool is effectively zero.
         </p>
 
         {/* ── Tool CTA #2 ────────────────────────────────────────────────── */}
 
         <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
-          <p className="text-sm font-medium text-gray-900 mb-2">Your photos stay on your device. Zero watermark.</p>
-          <p className="text-sm text-gray-600 mb-3">
+          <p className="text-sm font-medium text-ink mb-2">Your photos stay on your device. Zero watermark.</p>
+          <p className="text-sm text-grey mb-3">
             No upload, no account, no server. Supports JPEG, PNG, WebP, GIF, AVIF. 2/3/4/6/9 layouts.
             Custom gap and background. Cover or contain fit. Free.
           </p>
           <div className="flex flex-wrap gap-3">
             <Link
               href="/tools/collage-maker"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors"
             >
               Open Collage Maker, Free <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
@@ -706,19 +706,19 @@ export default function PhotoCollageMakerOnlinePage() {
 
         {/* ── Section 9: Output quality ──────────────────────────────────── */}
 
-        <h2 id="quality-output" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="quality-output" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Output quality: what the Canvas export produces
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The output quality of a browser-based collage depends on the output canvas resolution and the re-encoding format. Here is what to expect:
         </p>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           The collage canvas is rendered at a fixed output resolution. A 4-grid collage at 2400px output means each of the four cells receives 1200px of width (minus half the gap). If your input images are at least 1200px wide, the cell rendering is sharp with no upscaling artifacts. If your input images are smaller than their allocated cell space, the Canvas API scales them up using the browser&apos;s built-in bilinear or bicubic interpolation — this is the same scaling used when you zoom in on an image in a browser, which produces a reasonably sharp result for moderate upscaling (up to 1.5x to 2x).
         </p>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           For the output format: if you export as JPEG, the browser re-encodes the canvas at approximately 92 percent quality — one generation of re-compression. For typical photos at normal viewing sizes, this is visually indistinguishable from the original. If you export as PNG, there is no quality loss. The gap and background pixels are new solid-color pixels with zero quality consideration.
         </p>
 
@@ -726,24 +726,24 @@ export default function PhotoCollageMakerOnlinePage() {
           <table className="w-full text-sm border-collapse">
             <thead>
               <tr>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Output format</th>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Quality</th>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">File size</th>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Best for</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Output format</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Quality</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">File size</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Best for</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">JPEG</td>
-                <td className="p-3 border border-gray-200 text-gray-600">~92% (browser default). One re-compression cycle. Visually negligible.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Smaller. Good for sharing on social media and email.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Social media posts, sharing, web use. Photos without transparency.</td>
+                <td className="p-3 border border-hair text-grey font-medium">JPEG</td>
+                <td className="p-3 border border-hair text-grey">~92% (browser default). One re-compression cycle. Visually negligible.</td>
+                <td className="p-3 border border-hair text-grey">Smaller. Good for sharing on social media and email.</td>
+                <td className="p-3 border border-hair text-grey">Social media posts, sharing, web use. Photos without transparency.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">PNG</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Lossless. Zero pixel-level quality loss on the image content.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Larger. May be 3 to 5x the size of the JPEG equivalent.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Print use, archiving, design assets, transparent backgrounds.</td>
+                <td className="p-3 border border-hair text-grey font-medium">PNG</td>
+                <td className="p-3 border border-hair text-grey">Lossless. Zero pixel-level quality loss on the image content.</td>
+                <td className="p-3 border border-hair text-grey">Larger. May be 3 to 5x the size of the JPEG equivalent.</td>
+                <td className="p-3 border border-hair text-grey">Print use, archiving, design assets, transparent backgrounds.</td>
               </tr>
             </tbody>
           </table>
@@ -751,11 +751,11 @@ export default function PhotoCollageMakerOnlinePage() {
 
         {/* ── Section 10: Comparison table ──────────────────────────────── */}
 
-        <h2 id="comparison-table" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="comparison-table" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Browser-based vs upload-based collage makers: honest comparison
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           Here is an objective comparison across the dimensions that matter when choosing a tool for combining photos into a collage online:
         </p>
 
@@ -763,41 +763,41 @@ export default function PhotoCollageMakerOnlinePage() {
           <table className="w-full text-sm border-collapse">
             <thead>
               <tr>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Dimension</th>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Upload-based (Canva, PicsArt, FotoJet)</th>
-                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Browser-based (SammaPix)</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Dimension</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Upload-based (Canva, PicsArt, FotoJet)</th>
+                <th className="text-left p-3 bg-paper border border-hair font-medium text-ink">Browser-based (SammaPix)</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Privacy</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Files uploaded to a remote server. You trust their security and data retention policies.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Files never leave your device. Verifiable via browser Network inspector.</td>
+                <td className="p-3 border border-hair text-grey font-medium">Privacy</td>
+                <td className="p-3 border border-hair text-grey">Files uploaded to a remote server. You trust their security and data retention policies.</td>
+                <td className="p-3 border border-hair text-grey">Files never leave your device. Verifiable via browser Network inspector.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Watermark on output</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Most free plans add the tool&apos;s own logo or URL to the exported collage.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">No watermark. Only your photos appear in the output. Free, no subscription needed.</td>
+                <td className="p-3 border border-hair text-grey font-medium">Watermark on output</td>
+                <td className="p-3 border border-hair text-grey">Most free plans add the tool&apos;s own logo or URL to the exported collage.</td>
+                <td className="p-3 border border-hair text-grey">No watermark. Only your photos appear in the output. Free, no subscription needed.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Signup required</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Often required to download, remove watermark, or access more than a few layouts.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">No account required. No signup. Download immediately.</td>
+                <td className="p-3 border border-hair text-grey font-medium">Signup required</td>
+                <td className="p-3 border border-hair text-grey">Often required to download, remove watermark, or access more than a few layouts.</td>
+                <td className="p-3 border border-hair text-grey">No account required. No signup. Download immediately.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Speed</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Depends on upload speed and server load. Slow on large images or poor connections.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Instant compositing via Canvas API on modern hardware. No network latency.</td>
+                <td className="p-3 border border-hair text-grey font-medium">Speed</td>
+                <td className="p-3 border border-hair text-grey">Depends on upload speed and server load. Slow on large images or poor connections.</td>
+                <td className="p-3 border border-hair text-grey">Instant compositing via Canvas API on modern hardware. No network latency.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Works offline</td>
-                <td className="p-3 border border-gray-200 text-gray-600">No — requires an internet connection to upload and process.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">After the page loads, collage compositing works without an internet connection.</td>
+                <td className="p-3 border border-hair text-grey font-medium">Works offline</td>
+                <td className="p-3 border border-hair text-grey">No — requires an internet connection to upload and process.</td>
+                <td className="p-3 border border-hair text-grey">After the page loads, collage compositing works without an internet connection.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Layout control</td>
-                <td className="p-3 border border-gray-200 text-gray-600">Usually more layout templates, drag-and-drop cell resizing, template marketplace.</td>
-                <td className="p-3 border border-gray-200 text-gray-600">5 fixed-proportion presets (2/3/4/6/9). Full gap, color, fit control. No template lock-in.</td>
+                <td className="p-3 border border-hair text-grey font-medium">Layout control</td>
+                <td className="p-3 border border-hair text-grey">Usually more layout templates, drag-and-drop cell resizing, template marketplace.</td>
+                <td className="p-3 border border-hair text-grey">5 fixed-proportion presets (2/3/4/6/9). Full gap, color, fit control. No template lock-in.</td>
               </tr>
             </tbody>
           </table>
@@ -805,63 +805,63 @@ export default function PhotoCollageMakerOnlinePage() {
 
         {/* ── Section 11: Verify no upload ──────────────────────────────── */}
 
-        <h2 id="verify-no-upload" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="verify-no-upload" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           How to verify no upload happens
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           You do not need to take my word for it. Here is how to verify this yourself in under two minutes:
         </p>
 
         <ol className="mb-4 space-y-3">
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Open DevTools.</strong> Press F12 (Windows/Linux) or Command Option I (Mac) in your browser.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Open DevTools.</strong> Press F12 (Windows/Linux) or Command Option I (Mac) in your browser.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Go to the Network tab.</strong> Click the Network panel. Clear any existing requests with the clear button.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Go to the Network tab.</strong> Click the Network panel. Clear any existing requests with the clear button.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Drop your photos and click Download.</strong> Watch the Network panel throughout — from the moment you drop the first image to after the download completes.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Drop your photos and click Download.</strong> Watch the Network panel throughout — from the moment you drop the first image to after the download completes.
           </li>
-          <li className="text-sm text-gray-600 ml-5 list-decimal">
-            <strong className="text-gray-800">Observe: no outgoing requests carry your images.</strong> You will see the initial page load requests (JavaScript, CSS). After the page loads, dropping images and downloading the collage produces zero outgoing network requests. Your photos are processed and the result is served entirely from browser memory.
+          <li className="text-sm text-grey ml-5 list-decimal">
+            <strong className="text-ink">Observe: no outgoing requests carry your images.</strong> You will see the initial page load requests (JavaScript, CSS). After the page loads, dropping images and downloading the collage produces zero outgoing network requests. Your photos are processed and the result is served entirely from browser memory.
           </li>
         </ol>
 
         {/* ── Section 12: Related tools ──────────────────────────────────── */}
 
-        <h2 id="related-image-tools" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 id="related-image-tools" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
           Other image tools that run in your browser
         </h2>
 
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+        <p className="text-sm text-grey leading-relaxed mb-3">
           SammaPix offers a full suite of browser-based image tools, all with no upload and no server processing. Here is when to use each in relation to the Collage Maker:
         </p>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800"><Link href="/tools/collage-maker" className="text-ink hover:underline">Collage Maker</Link></strong>: the tool this article covers. Combine 2 to 9 photos into a grid collage. Custom gap, color, cover or contain. No watermark. No upload.
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink"><Link href="/tools/collage-maker" className="text-ink hover:underline">Collage Maker</Link></strong>: the tool this article covers. Combine 2 to 9 photos into a grid collage. Custom gap, color, cover or contain. No watermark. No upload.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800"><Link href="/tools/instagram-grid-splitter" className="text-ink hover:underline">Instagram Grid Splitter</Link></strong>: take a wide image or collage and split it into equal slices for an Instagram carousel. Use after creating your collage for a multi-post grid effect.
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink"><Link href="/tools/instagram-grid-splitter" className="text-ink hover:underline">Instagram Grid Splitter</Link></strong>: take a wide image or collage and split it into equal slices for an Instagram carousel. Use after creating your collage for a multi-post grid effect.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800"><Link href="/tools/add-border" className="text-ink hover:underline">Add Border</Link></strong>: add a solid-color border around the finished collage. Useful for a consistent white frame look before sharing on Instagram. See the guide{" "}
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink"><Link href="/tools/add-border" className="text-ink hover:underline">Add Border</Link></strong>: add a solid-color border around the finished collage. Useful for a consistent white frame look before sharing on Instagram. See the guide{" "}
             <Link href="/blog/add-border-to-image-online" className="text-ink hover:underline">Add a border to an image online free</Link>.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800"><Link href="/tools/croproatio" className="text-ink hover:underline">Crop to Ratio</Link></strong>: crop the collage to a specific aspect ratio after export. Use when you need a 4:5 portrait collage for Instagram or a 16:9 banner for a website header.
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink"><Link href="/tools/croproatio" className="text-ink hover:underline">Crop to Ratio</Link></strong>: crop the collage to a specific aspect ratio after export. Use when you need a 4:5 portrait collage for Instagram or a 16:9 banner for a website header.
           </li>
-          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
-            <strong className="text-gray-800"><Link href="/tools/resizepack" className="text-ink hover:underline">Resize Images</Link></strong>: resize your individual photos before adding them to the collage. Useful for standardizing dimensions across mixed-size inputs so each cell is allocated the right amount of pixel data.
+          <li className="text-sm text-grey ml-5 mb-3 list-disc">
+            <strong className="text-ink"><Link href="/tools/resizepack" className="text-ink hover:underline">Resize Images</Link></strong>: resize your individual photos before adding them to the collage. Useful for standardizing dimensions across mixed-size inputs so each cell is allocated the right amount of pixel data.
           </li>
         </ul>
 
         {/* ── Tool CTA #3 ────────────────────────────────────────────────── */}
 
-        <div data-tts-skip className="bg-gray-50 border border-gray-200 rounded-md p-5 mb-8">
-          <p className="text-sm font-medium text-gray-900 mb-2">All your photo editing tools, all in-browser</p>
-          <p className="text-sm text-gray-600 mb-3">
+        <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
+          <p className="text-sm font-medium text-ink mb-2">All your photo editing tools, all in-browser</p>
+          <p className="text-sm text-grey mb-3">
             Collage, grid split, border, crop, and resize — without uploading your images anywhere.
             All tools run locally via the Canvas API. No server. No signup. No watermark.
           </p>
@@ -896,13 +896,13 @@ export default function PhotoCollageMakerOnlinePage() {
         {/* ── FAQ ──────────────────────────────────────────────────────────── */}
 
         <section id="faq">
-          <h2 className="font-display text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
+          <h2 className="font-display text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
             FAQ
           </h2>
           {faqSchema.mainEntity.map((item, i) => (
             <div key={i} className="mb-6">
-              <h3 className="font-display text-base font-medium text-gray-900 mb-2">{item.name}</h3>
-              <p className="text-sm text-gray-600 leading-relaxed">{item.acceptedAnswer.text}</p>
+              <h3 className="font-display text-base font-medium text-ink mb-2">{item.name}</h3>
+              <p className="text-sm text-grey leading-relaxed">{item.acceptedAnswer.text}</p>
             </div>
           ))}
         </section>

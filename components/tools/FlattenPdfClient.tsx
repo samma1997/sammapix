@@ -274,7 +274,7 @@ export default function FlattenPdfClient() {
               className={[
                 "border-2 border-dashed rounded-lg p-8 sm:p-12 text-center cursor-pointer transition-colors",
                 isDragOver
-                  ? "border-[#B42318] bg-white"
+                  ? "border-ink bg-lime/40"
                   : "border-ink bg-paper hover:border-ink hover:bg-paper ",
               ].join(" ")}
               onClick={() => fileInputRef.current?.click()}
@@ -303,7 +303,7 @@ export default function FlattenPdfClient() {
                   <Layers
                     className={[
                       "h-6 w-6 transition-colors",
-                      isDragOver ? "text-[#B42318]" : "text-grey",
+                      isDragOver ? "text-ink" : "text-grey",
                     ].join(" ")}
                     strokeWidth={1.5}
                   />
@@ -351,7 +351,7 @@ export default function FlattenPdfClient() {
             <div className="space-y-4">
               {/* Source file card */}
               <div className="flex items-center gap-3 px-3 py-3 border border-hair rounded-md bg-white ">
-                <div className="w-9 h-10 rounded-sm bg-white border border-[#B42318] flex items-center justify-center flex-shrink-0">
+                <div className="w-9 h-10 rounded-sm bg-lime border border-ink flex items-center justify-center flex-shrink-0">
                   <FileText
                     className="h-4 w-4 text-[#B42318]"
                     strokeWidth={1.5}
