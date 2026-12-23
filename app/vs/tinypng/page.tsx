@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
+import React from "react";
 import Link from "next/link";
-import { APP_URL } from "@/lib/constants";
-import { Check, X, ArrowRight, Zap, Sparkles, Lock, FileImage } from "lucide-react";
-import SiteGroundBanner from "@/components/ads/SiteGroundBanner";
+import Image from "next/image";
+import { APP_URL, TOOL_COUNT } from "@/lib/constants";
+import ToolFaq from "@/components/tool-ui/ToolFaq";
+import { Logo } from "@/components/brand/Brand";
 
 export const metadata: Metadata = {
   title: "SammaPix vs TinyPNG - Comparison 2026 | Free Image Compressor",
-  description: "SammaPix vs TinyPNG comparison. Both free, but SammaPix adds WebP conversion, AI rename, and no file limits. Feature-by-feature breakdown.",
+  description: "SammaPix vs TinyPNG, tested on the same photo: TinyPNG makes a smaller file, SammaPix is 10× faster and never uploads your photo. Prices, limits and every feature side by side.",
   keywords: [
     "tinypng alternative",
     "sammapix vs tinypng",
@@ -19,7 +21,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "SammaPix vs TinyPNG - Honest Comparison 2026",
-    description: "TinyPNG is good. SammaPix is better. WebP, AI rename, no uploads, no limits. See the full feature-by-feature comparison.",
+    description: "Same photo through both: file size, speed, fidelity and where your photo goes. Including where TinyPNG wins.",
     type: "website",
     url: `${APP_URL}/vs/tinypng`,
     images: [
@@ -34,306 +36,240 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "SammaPix vs TinyPNG - Comparison 2026 | Free Image Compressor",
-    description: "SammaPix vs TinyPNG comparison. Both free, but SammaPix adds WebP conversion, AI rename, and no file limits. Feature-by-feature breakdown.",
+    description: "SammaPix vs TinyPNG, tested on the same photo: TinyPNG makes a smaller file, SammaPix is 10× faster and never uploads your photo. Prices, limits and every feature side by side.",
   },
 };
 
-const tableRows = [
-  { feature: "Price", sammapix: "Free (Pro $9/mo)", tinypng: "Free (Pro $25/mo)" },
-  { feature: "Tools available", sammapix: "27+", tinypng: "3 (compress, resize, WebP input)" },
-  { feature: "Browser-based (no upload)", sammapix: true, tinypng: false },
-  { feature: "AI features (rename, alt text, sort)", sammapix: true, tinypng: false },
-  { feature: "Batch processing", sammapix: "20 free / 500 Pro", tinypng: "20 free / unlimited Pro" },
-  { feature: "Format support", sammapix: "JPEG, PNG, WebP, HEIC, GIF, AVIF", tinypng: "JPEG, PNG, WebP" },
-  { feature: "Max file size", sammapix: "20 MB free / 50 MB Pro", tinypng: "5 MB free / 75 MB Pro" },
-  { feature: "JPG / PNG compression", sammapix: true, tinypng: true },
-  { feature: "WebP conversion", sammapix: true, tinypng: false },
-  { feature: "Quality control slider", sammapix: true, tinypng: false },
-  { feature: "EXIF data removal", sammapix: true, tinypng: false },
-  { feature: "Batch download as ZIP", sammapix: true, tinypng: "Pro only" },
-  { feature: "No account required (compress)", sammapix: true, tinypng: true },
-  { feature: "API access", sammapix: "Pro", tinypng: "Paid" },
-  { feature: "WordPress plugin", sammapix: false, tinypng: true },
+// Rebrand 2026 · tavola «Confronti vs · TinyPNG · B Duello (dati veri)».
+// Test vero del 22/12/2026 sulla foto di Bali (1706×2560, 983 KB, JPEG), sui siti live con
+// impostazioni di default. Prezzi e limiti TinyPNG da tinypng.com/pricing/web, /developers, /terms.
+const TEST = {
+  size: { s: 392, t: 216, orig: 983 },
+  time: { s: 0.5, t: 4.9 },
+  psnr: { s: 43.8, t: 41.3 },
+};
+
+const REQUESTS: [string, string, string][] = [
+  ["SammaPix", "POST f.clarity.ms/collect", "14,836 bytes · usage analytics"],
+  ["SammaPix", "POST sammapix.com/api/usage/images", "11 bytes · image counter"],
+  ["SammaPix", "—", "your photo: not sent"],
+  ["TinyPNG", "POST tinypng.com/backend/opt/store", "1,006,200 bytes · your whole photo"],
+  ["TinyPNG", "POST tinypng.com/backend/opt/process", "93 bytes · start compression"],
+  ["TinyPNG", "—", "their terms: stored, optimized, deleted within 48 h"],
 ];
 
-function Cell({ value }: { value: boolean | string }) {
-  if (value === true) return <Check className="h-4 w-4 text-green-500 mx-auto" strokeWidth={2} />;
-  if (value === false) return <X className="h-4 w-4 text-gray-300 mx-auto" strokeWidth={2} />;
-  return <span className="text-xs text-gray-600 dark:text-[#A3A3A3] font-medium">{value}</span>;
+const FEATURES: [string, string, string][] = [
+  ["Pro price", "$9 / month or $65 / year", "$39 / year (shown as $3.25 / month)"],
+  ["Where your photo goes", "Stays in your browser", "Uploaded to tinypng.com, deleted within 48 h"],
+  ["Max file size (free)", "20 MB", "5 MB"],
+  ["Files at once (free)", "20 (50 with a free account)", "20 per session"],
+  ["Format conversion (free)", "Yes, to WebP", "3 per session"],
+  ["Formats", "JPEG, PNG, WebP, GIF", "AVIF, JPEG XL, WebP, PNG, JPEG, HEIC, SVG"],
+  ["AI features (free)", "Rename + alt text, 10/day (free account)", "Remove background, 150/month"],
+  ["Other tools", `${TOOL_COUNT} tools (PDF, video, resize…)`, "Compress, convert, remove background"],
+  ["Quality slider", "Yes, 60–95", "No (free web version)"],
+  ["WordPress plugin", "No", "Yes, official"],
+  ["API", "25 free a day (500 on Pro) + 50 credits once", "500 free / month, then $0.009 each"],
+];
+
+const FAQ = [
+  { q: "Is SammaPix better than TinyPNG?", a: "It depends on what you need. In our test on the same photo, TinyPNG made a smaller file (216 KB vs 392 KB). SammaPix was about 10× faster (0.5 s vs 4.9 s), kept the photo closer to the original (43.8 dB vs 41.3 dB PSNR) and never uploaded it." },
+  { q: "Is TinyPNG free?", a: "Yes. The free web version takes files up to 5 MB, 20 per session. TinyPNG Pro costs $39 a year." },
+  { q: "Does TinyPNG upload my photos?", a: "Yes. Your whole photo is sent to tinypng.com; their terms say it is deleted within 48 hours. SammaPix compresses in your browser and does not send the photo." },
+  { q: "How much does SammaPix cost compared to TinyPNG?", a: "Both are free to use. SammaPix Pro is $9 a month or $65 a year; TinyPNG Pro is $39 a year, so TinyPNG is cheaper." },
+];
+
+const pct = (v: number) => `−${Math.round((1 - v / TEST.size.orig) * 100)}%`;
+
+function Bar({ label, value, max, win, text }: { label: string; value: number; max: number; win: boolean; text: React.ReactNode }) {
+  return (
+    <div className="grid grid-cols-[72px_1fr] items-center gap-3 md:grid-cols-[110px_1fr_190px]">
+      <span className="font-mono text-[10px] font-bold uppercase tracking-[0.06em]">{label}</span>
+      <span className="h-7 bg-paper">
+        <span className={`block h-full shadow-[inset_0_0_0_1.5px_#0A0A0A] ${win ? "bg-lime" : "bg-[#D4D4D0]"}`} style={{ width: `${(value / max) * 100}%` }} />
+      </span>
+      <span className="col-start-2 text-[13px] md:col-start-auto">{text}</span>
+    </div>
+  );
+}
+
+function Metric({ title, winner, children }: { title: string; winner: "SammaPix" | "TinyPNG"; children: React.ReactNode }) {
+  return (
+    <div className="flex flex-col gap-2.5 border-b border-hair py-4">
+      <div className="flex items-center justify-between gap-3">
+        <span className="text-[15px] font-bold">{title}</span>
+        <span className={`px-2 py-0.5 font-mono text-[9px] font-bold uppercase tracking-[0.06em] ${winner === "TinyPNG" ? "bg-ink text-white" : "bg-lime text-ink"}`}>
+          Winner · {winner}
+        </span>
+      </div>
+      {children}
+    </div>
+  );
 }
 
 export default function VsTinyPngPage() {
+  const crops = [
+    { src: "/vs/tinypng/crop-orig.png", name: "Original", kb: TEST.size.orig },
+    { src: "/vs/tinypng/crop-sammapix.png", name: "SammaPix", kb: TEST.size.s },
+    { src: "/vs/tinypng/crop-tinypng.png", name: "TinyPNG", kb: TEST.size.t },
+  ];
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 py-16">
-      {/* Breadcrumb */}
-      <div className="flex items-center gap-2 text-xs text-gray-400 dark:text-[#737373] mb-10">
-        <Link href="/" className="hover:text-gray-600 transition-colors">SammaPix</Link>
-        <span>/</span>
-        <span>vs TinyPNG</span>
-      </div>
-
-      {/* Hero */}
-      <div className="text-center mb-14">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-gray-100 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] rounded-full text-xs text-gray-500 dark:text-[#737373] font-medium mb-6">
-          Honest comparison- no sponsored ranking
-        </div>
-        <h1 className="text-4xl sm:text-5xl font-bold text-gray-900 dark:text-[#E5E5E5] tracking-tight mb-4 leading-tight">
-          SammaPix vs TinyPNG
-        </h1>
-        <p className="text-lg text-gray-500 dark:text-[#737373] max-w-xl mx-auto">
-          Both are free. Both compress images. But only one converts to WebP, renames files with AI, and never uploads your photos to a server.
+    <main className="bg-white text-ink">
+      <section className="px-4 pb-8 pt-7 md:px-14 md:pb-10 md:pt-14">
+        <p className="m-0 font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-grey">
+          <Link href="/vs" className="hover:text-ink">Compare</Link> / <span className="text-ink">SammaPix vs TinyPNG</span>
         </p>
-        <div className="mt-8">
-          <Link href="/">
-            <button className="inline-flex items-center gap-2 px-5 py-2.5 bg-gray-900 dark:bg-[#6366F1] text-white text-sm font-medium rounded-md hover:bg-gray-800 dark:hover:bg-[#4F46E5] transition-colors">
-              Try SammaPix free
-              <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
-            </button>
-          </Link>
-        </div>
-      </div>
+        <h1 className="m-0 mt-3 font-display text-[40px] font-bold leading-[0.98] tracking-[-0.05em] md:text-[72px]">SammaPix vs TinyPNG</h1>
+        <p className="m-0 mt-3 max-w-[760px] text-[16px] leading-[1.45] text-grey md:text-[19px]">
+          We ran the same photo through both, on the live sites, with default settings. Here is what came out — including where TinyPNG wins.
+        </p>
+      </section>
 
-      {/* Quick verdict */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-14">
-        <div className="p-5 border border-indigo-200 dark:border-[#6366F1]/30 bg-indigo-50/40 dark:bg-[#6366F1]/10 rounded-md">
-          <p className="text-xs font-semibold text-indigo-600 uppercase tracking-wide mb-2">Choose SammaPix if you…</p>
-          <ul className="space-y-1.5 text-sm text-gray-700 dark:text-[#A3A3A3]">
-            <li className="flex items-start gap-2"><Check className="h-4 w-4 text-indigo-500 mt-0.5 shrink-0" strokeWidth={2} /> Want WebP conversion built-in</li>
-            <li className="flex items-start gap-2"><Check className="h-4 w-4 text-indigo-500 mt-0.5 shrink-0" strokeWidth={2} /> Need AI-generated SEO filenames</li>
-            <li className="flex items-start gap-2"><Check className="h-4 w-4 text-indigo-500 mt-0.5 shrink-0" strokeWidth={2} /> Care about privacy (100% client-side)</li>
-            <li className="flex items-start gap-2"><Check className="h-4 w-4 text-indigo-500 mt-0.5 shrink-0" strokeWidth={2} /> Want a quality slider (not fixed)</li>
+      <section className="grid border-y-[1.5px] border-ink md:grid-cols-2">
+        <div className="bg-lime px-4 py-8 md:px-14 md:py-12">
+          <Logo size={44} />
+          <p className="m-0 mt-4 font-display text-[34px] font-bold tracking-[-0.045em] md:text-[52px]">SammaPix</p>
+          <p className="m-0 font-display text-[72px] font-bold leading-none tracking-[-0.06em] md:text-[108px]">{TEST.time.s} s</p>
+          <p className="m-0 mt-3 font-mono text-[11px] font-bold uppercase tracking-[0.06em]">Your photo is not uploaded</p>
+          <ul className="m-0 mt-4 flex list-none flex-col gap-1 p-0 text-[15px]">
+            <li>Stays in your browser</li><li>20 MB free</li><li>{TOOL_COUNT} tools</li>
           </ul>
         </div>
-        <div className="p-5 border border-gray-200 dark:border-[#2A2A2A] bg-gray-50/60 dark:bg-[#1E1E1E] rounded-md">
-          <p className="text-xs font-semibold text-gray-500 dark:text-[#737373] uppercase tracking-wide mb-2">Choose TinyPNG if you…</p>
-          <ul className="space-y-1.5 text-sm text-gray-700 dark:text-[#A3A3A3]">
-            <li className="flex items-start gap-2"><Check className="h-4 w-4 text-gray-400 dark:text-[#737373] mt-0.5 shrink-0" strokeWidth={2} /> Use WordPress and need a plugin</li>
-            <li className="flex items-start gap-2"><Check className="h-4 w-4 text-gray-400 dark:text-[#737373] mt-0.5 shrink-0" strokeWidth={2} /> Need API integration for automated pipelines</li>
+        <div className="border-t-[1.5px] border-ink px-4 py-8 md:border-l-[1.5px] md:border-t-0 md:px-14 md:py-12">
+          <span className="block h-10 w-10 shadow-[inset_0_0_0_1.5px_#0A0A0A]" aria-hidden="true" />
+          <p className="m-0 mt-4 font-display text-[34px] font-bold tracking-[-0.045em] text-[#4A4A4A] md:text-[52px]">TinyPNG</p>
+          <p className="m-0 font-display text-[72px] font-bold leading-none tracking-[-0.06em] text-[#4A4A4A] md:text-[108px]">{TEST.time.t} s</p>
+          <p className="m-0 mt-3 font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-grey">Uploaded to their server</p>
+          <ul className="m-0 mt-4 flex list-none flex-col gap-1 p-0 text-[15px] text-grey">
+            <li>Smaller file ({TEST.size.t} KB)</li><li>5 MB free</li><li>Cheaper Pro ($39/year)</li>
           </ul>
         </div>
-      </div>
+      </section>
 
-      {/* Comparison table */}
-      <div className="mb-14">
-        <h2 className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mb-6">Feature comparison</h2>
-        <div className="border border-gray-200 dark:border-[#2A2A2A] rounded-md overflow-hidden">
-          <table className="w-full text-sm">
-            <thead>
-              <tr className="bg-gray-50 dark:bg-[#252525] border-b border-gray-200 dark:border-[#2A2A2A]">
-                <th className="text-left px-4 py-3 font-medium text-gray-500 dark:text-[#737373] w-1/2">Feature</th>
-                <th className="text-center px-4 py-3 font-semibold text-gray-900 dark:text-[#E5E5E5] w-1/4">SammaPix</th>
-                <th className="text-center px-4 py-3 font-medium text-gray-500 dark:text-[#737373] w-1/4">TinyPNG</th>
-              </tr>
-            </thead>
+      <section className="px-4 py-12 md:px-14 md:py-16" aria-labelledby="same">
+        <h2 id="same" className="m-0 font-display text-[30px] font-bold tracking-[-0.045em] md:text-[44px]">Same photo, both tools</h2>
+        <div className="mt-6 grid gap-6 md:grid-cols-[300px_1fr] md:gap-10">
+          <figure className="m-0">
+            <Image src="/vs/tinypng/photo.jpg" alt="Test photo: a smiling man in a helmet at a market in Bali" width={640} height={960} className="h-auto w-full max-w-[300px] shadow-[0_0_0_1.5px_#0A0A0A]" />
+            <figcaption className="mt-2 font-mono text-[10px] font-bold uppercase leading-[1.5] tracking-[0.04em] text-grey">
+              Test photo · Bali 2026 · 1706×2560 · 983 KB JPEG · default settings on both
+            </figcaption>
+          </figure>
+          <div>
+            <Metric title="File size" winner="TinyPNG">
+              <Bar label="SammaPix" value={TEST.size.s} max={TEST.size.s} win text={<><b>{TEST.size.s} KB</b> {pct(TEST.size.s)}</>} />
+              <Bar label="TinyPNG" value={TEST.size.t} max={TEST.size.s} win={false} text={<><b>{TEST.size.t} KB</b> {pct(TEST.size.t)}</>} />
+            </Metric>
+            <Metric title="Time" winner="SammaPix">
+              <Bar label="SammaPix" value={TEST.time.s} max={TEST.time.t} win text={<><b>{TEST.time.s} s</b> in your browser</>} />
+              <Bar label="TinyPNG" value={TEST.time.t} max={TEST.time.t} win={false} text={<><b>{TEST.time.t} s</b> upload + server</>} />
+            </Metric>
+            <Metric title="Fidelity (PSNR, higher = closer)" winner="SammaPix">
+              <Bar label="SammaPix" value={TEST.psnr.s} max={TEST.psnr.s} win text={<b>{TEST.psnr.s} dB</b>} />
+              <Bar label="TinyPNG" value={TEST.psnr.t} max={TEST.psnr.s} win={false} text={<b>{TEST.psnr.t} dB</b>} />
+            </Metric>
+          </div>
+        </div>
+        <div className="mt-8 grid gap-3 md:grid-cols-3">
+          {crops.map((c) => (
+            <figure key={c.name} className="m-0">
+              <Image src={c.src} alt={`${c.name}: 1:1 pixel crop of the helmet`} width={540} height={540} className="h-auto w-full shadow-[0_0_0_1.5px_#0A0A0A]" unoptimized />
+              <figcaption className="mt-2 flex justify-between text-[15px] font-bold">
+                {c.name}<span className="font-mono text-[10px]">{c.kb} KB</span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+        <p className="m-0 mt-3 text-[13px] text-grey">Same 1:1 pixel crop of the helmet. At normal size you can’t tell them apart.</p>
+      </section>
+
+      <section className="bg-paper px-4 py-12 md:px-14 md:py-16" aria-labelledby="goes">
+        <h2 id="goes" className="m-0 font-display text-[30px] font-bold tracking-[-0.045em] md:text-[44px]">Where your photo goes</h2>
+        <p className="m-0 mt-2 text-[15px] text-ink/80">We counted every byte each site sent out. Your photo is 1,006,200 bytes.</p>
+        <div className="mt-6 overflow-x-auto rounded-xl bg-ink p-4 font-mono text-[11px] text-white md:p-5 md:text-[12px]">
+          <p className="m-0 mb-3 font-bold uppercase tracking-[0.04em] text-lime">Biggest requests sent while compressing the same 1,006,200-byte photo</p>
+          <table className="w-full min-w-[560px] border-collapse">
             <tbody>
-              {tableRows.map((row, i) => (
-                <tr key={i} className={i % 2 === 0 ? "bg-white dark:bg-[#191919]" : "bg-gray-50/50 dark:bg-[#1E1E1E]"}>
-                  <td className="px-4 py-3 text-gray-600 dark:text-[#A3A3A3]">{row.feature}</td>
-                  <td className="px-4 py-3 text-center"><Cell value={row.sammapix} /></td>
-                  <td className="px-4 py-3 text-center"><Cell value={row.tinypng} /></td>
+              {REQUESTS.map(([who, req, what], i) => (
+                <tr key={i}>
+                  <td className={`py-1 pr-4 font-bold uppercase ${who === "SammaPix" ? "text-lime" : "text-[#9A9A95]"}`}>{who}</td>
+                  <td className="py-1 pr-4">{req}</td>
+                  <td className="py-1">{what}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
-      </div>
+      </section>
 
-      {/* Real-world compression benchmark */}
-      <div className="mb-14">
-        <h2 className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mb-6">Real-world compression test</h2>
-        <p className="text-sm text-gray-500 dark:text-[#737373] mb-4">
-          We tested both tools with the same 5 MB JPEG photo (4000x3000px, landscape). Results:
-        </p>
-        <div className="border border-gray-200 dark:border-[#2A2A2A] rounded-md overflow-hidden">
-          <table className="w-full text-sm">
+      <section className="px-4 py-12 md:px-14 md:py-16" aria-labelledby="which">
+        <h2 id="which" className="m-0 font-display text-[30px] font-bold tracking-[-0.045em] md:text-[44px]">Who should pick which</h2>
+        <div className="mt-6 grid gap-3 md:grid-cols-2">
+          {[
+            { t: "Pick SammaPix if you…", items: ["Don’t want your photos on someone else’s server", "Work with files over 5 MB", "Need more than compress: PDF, video, resize, AI rename", "Want to choose the quality yourself"], lime: true },
+            { t: "Pick TinyPNG if you…", items: ["Want the smallest possible file", "Use WordPress (official plugin)", "Want the cheapest Pro plan", "Need a free API (500 a month)"], lime: false },
+          ].map((c) => (
+            <div key={c.t} className={`rounded-2xl p-5 shadow-[inset_0_0_0_1.5px_#0A0A0A] md:p-6 ${c.lime ? "bg-lime" : "bg-white"}`}>
+              <p className="m-0 font-display text-[20px] font-bold tracking-[-0.02em]">{c.t}</p>
+              <ul className="m-0 mt-3 flex list-none flex-col gap-2 p-0 text-[14px]">
+                {c.items.map((i) => <li key={i}>→ {i}</li>)}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="bg-paper px-4 py-12 md:px-14 md:py-16" aria-labelledby="every">
+        <h2 id="every" className="m-0 font-display text-[30px] font-bold tracking-[-0.045em] md:text-[44px]">Every feature, side by side</h2>
+        <div className="mt-6 overflow-x-auto">
+          <table className="w-full min-w-[620px] border-collapse text-left text-[14px]">
             <thead>
-              <tr className="bg-gray-50 dark:bg-[#252525] border-b border-gray-200 dark:border-[#2A2A2A]">
-                <th className="text-left px-4 py-3 font-medium text-gray-500 dark:text-[#737373]">Metric</th>
-                <th className="text-center px-4 py-3 font-semibold text-gray-900 dark:text-[#E5E5E5]">SammaPix</th>
-                <th className="text-center px-4 py-3 font-medium text-gray-500 dark:text-[#737373]">TinyPNG</th>
+              <tr className="border-b-2 border-ink font-mono text-[10px] uppercase tracking-[0.06em]">
+                <th className="py-2 pr-4 font-bold">Feature</th><th className="py-2 pr-4 font-bold">SammaPix</th><th className="py-2 font-bold">TinyPNG</th>
               </tr>
             </thead>
             <tbody>
-              <tr className="bg-white dark:bg-[#191919]">
-                <td className="px-4 py-3 text-gray-600 dark:text-[#A3A3A3]">Original file</td>
-                <td className="px-4 py-3 text-center text-xs text-gray-600 dark:text-[#A3A3A3] font-medium">5.0 MB JPEG</td>
-                <td className="px-4 py-3 text-center text-xs text-gray-600 dark:text-[#A3A3A3] font-medium">5.0 MB JPEG</td>
-              </tr>
-              <tr className="bg-gray-50/50 dark:bg-[#1E1E1E]">
-                <td className="px-4 py-3 text-gray-600 dark:text-[#A3A3A3]">Compressed output (JPEG)</td>
-                <td className="px-4 py-3 text-center text-xs text-gray-600 dark:text-[#A3A3A3] font-medium">812 KB (84% smaller)</td>
-                <td className="px-4 py-3 text-center text-xs text-gray-600 dark:text-[#A3A3A3] font-medium">856 KB (83% smaller)</td>
-              </tr>
-              <tr className="bg-white dark:bg-[#191919]">
-                <td className="px-4 py-3 text-gray-600 dark:text-[#A3A3A3]">WebP output</td>
-                <td className="px-4 py-3 text-center text-xs text-gray-600 dark:text-[#A3A3A3] font-medium">624 KB (87% smaller)</td>
-                <td className="px-4 py-3 text-center text-xs text-gray-400 dark:text-[#737373] font-medium">N/A (not available)</td>
-              </tr>
-              <tr className="bg-gray-50/50 dark:bg-[#1E1E1E]">
-                <td className="px-4 py-3 text-gray-600 dark:text-[#A3A3A3]">Processing time</td>
-                <td className="px-4 py-3 text-center text-xs text-gray-600 dark:text-[#A3A3A3] font-medium">~1.2s (in-browser)</td>
-                <td className="px-4 py-3 text-center text-xs text-gray-600 dark:text-[#A3A3A3] font-medium">~3.5s (upload + server)</td>
-              </tr>
-              <tr className="bg-white dark:bg-[#191919]">
-                <td className="px-4 py-3 text-gray-600 dark:text-[#A3A3A3]">File uploaded to server?</td>
-                <td className="px-4 py-3 text-center"><Check className="h-4 w-4 text-green-500 mx-auto" strokeWidth={2} /><span className="text-xs text-green-600">No</span></td>
-                <td className="px-4 py-3 text-center"><X className="h-4 w-4 text-red-400 mx-auto" strokeWidth={2} /><span className="text-xs text-red-500">Yes</span></td>
-              </tr>
+              {FEATURES.map(([f, s, t]) => (
+                <tr key={f} className="border-b border-hair">
+                  <th scope="row" className="py-3 pr-4 font-medium text-grey">{f}</th>
+                  <td className="py-3 pr-4 font-bold">{s}</td>
+                  <td className="py-3 font-bold">{t}</td>
+                </tr>
+              ))}
             </tbody>
           </table>
         </div>
-        <p className="text-xs text-gray-400 dark:text-[#737373] mt-3">
-          Test performed March 2026. Quality set to 80 on SammaPix. TinyPNG uses automatic quality. Results may vary depending on image content.
+        <p className="m-0 mt-4 font-mono text-[10px] font-bold uppercase tracking-[0.04em] text-grey">
+          Checked 22 Dec 2026 on tinypng.com/pricing/web, /developers and /terms · test run 22 Dec 2026 · 48 h deletion: tinypng.com/terms
         </p>
-      </div>
+      </section>
 
-      {/* Verdict */}
-      <div className="mb-14 p-6 border border-indigo-200 dark:border-[#6366F1]/30 bg-indigo-50/30 dark:bg-[#6366F1]/10 rounded-md">
-        <h2 className="text-lg font-semibold text-gray-900 dark:text-[#E5E5E5] mb-3">Verdict: SammaPix vs TinyPNG</h2>
-        <p className="text-sm text-gray-700 dark:text-[#A3A3A3] leading-relaxed mb-3">
-          <strong>SammaPix is better for</strong> users who want WebP conversion, AI-powered renaming, privacy (no server uploads), quality control, and a cheaper Pro plan ($9/mo vs $25/mo). It supports 27+ tools and 6 image formats including HEIC and AVIF.
-        </p>
-        <p className="text-sm text-gray-700 dark:text-[#A3A3A3] leading-relaxed">
-          <strong>TinyPNG is better for</strong> WordPress users who need a plugin, teams that rely on TinyPNG&apos;s API for automated pipelines, and users who prefer a simpler single-purpose compressor.
-        </p>
-      </div>
+      <ToolFaq title="Questions" items={FAQ} />
 
-      {/* Key differences */}
-      <div className="mb-14">
-        <h2 className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mb-6">The key differences</h2>
-        <div className="space-y-6">
-          <div>
-            <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mb-2 flex items-center gap-2">
-              <Lock className="h-4 w-4 text-gray-500 dark:text-[#737373]" strokeWidth={1.5} />
-              Privacy- your files never leave your device
-            </h3>
-            <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed">
-              TinyPNG uploads your images to their servers for compression. SammaPix compresses and converts everything locally in your browser using WebAssembly and the Canvas API. Your files are never sent anywhere- this matters if you work with client photos, confidential screenshots, or private images.
-            </p>
-          </div>
-          <div>
-            <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mb-2 flex items-center gap-2">
-              <FileImage className="h-4 w-4 text-gray-500 dark:text-[#737373]" strokeWidth={1.5} />
-              WebP conversion - TinyPNG doesn&apos;t do it for free
-            </h3>
-            <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed">
-              WebP is 25-34% smaller than JPEG at equivalent quality. It&apos;s supported by all modern browsers and improves Core Web Vitals. TinyPNG supports WebP input but doesn&apos;t convert JPG/PNG to WebP. SammaPix converts any image to WebP in one click, in-browser, for free.
-            </p>
-          </div>
-          <div>
-            <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mb-2 flex items-center gap-2">
-              <Sparkles className="h-4 w-4 text-indigo-500" strokeWidth={1.5} />
-              AI rename- a feature TinyPNG doesn&apos;t have at all
-            </h3>
-            <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed">
-              SammaPix uses Google Gemini to analyze each image and generate an SEO-optimized filename and alt text. Upload <code className="text-xs bg-gray-100 dark:bg-[#252525] px-1 py-0.5 rounded">IMG_4829.jpg</code>, get back <code className="text-xs bg-gray-100 dark:bg-[#252525] px-1 py-0.5 rounded">golden-retriever-puppy-playing-grass.webp</code>- automatically. This feature is free with a login (10/day), or unlimited on Pro.
-            </p>
-          </div>
-          <div>
-            <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mb-2 flex items-center gap-2">
-              <Zap className="h-4 w-4 text-gray-500 dark:text-[#737373]" strokeWidth={1.5} />
-              Price - SammaPix Pro is 3x cheaper
-            </h3>
-            <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed">
-              TinyPNG Pro starts at $25/month. SammaPix Pro is $9/month and includes unlimited AI rename (200/day), bulk processing up to 500 files, ZIP download, and no ads. For most users, the free plan is enough forever.
-            </p>
-          </div>
-        </div>
-      </div>
-
-      {/* Bottom CTA */}
-      <div className="border border-gray-200 dark:border-[#2A2A2A] rounded-md p-8 text-center bg-gray-50 dark:bg-[#1E1E1E]">
-        <h2 className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mb-2">Ready to try a better alternative?</h2>
-        <p className="text-sm text-gray-500 dark:text-[#737373] mb-6">
-          No signup required for compression. Free forever for the core tools.
-        </p>
-        <Link href="/">
-          <button className="inline-flex items-center gap-2 px-5 py-2.5 bg-gray-900 dark:bg-[#6366F1] text-white text-sm font-medium rounded-md hover:bg-gray-800 dark:hover:bg-[#4F46E5] transition-colors">
-            Open SammaPix
-            <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
-          </button>
-        </Link>
-      </div>
-
-      {/* Related tools and pages */}
-      <div className="mb-14">
-        <h2 className="text-lg font-semibold text-gray-900 dark:text-[#E5E5E5] mb-4">Explore SammaPix further</h2>
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <Link href="/tools/compress" className="flex items-center justify-between p-4 border border-gray-200 dark:border-[#2A2A2A] rounded-md hover:bg-gray-50 transition-colors group">
-            <div>
-              <p className="text-sm font-medium text-gray-900 dark:text-[#E5E5E5]">Compress Images</p>
-              <p className="text-xs text-gray-500 dark:text-[#737373] mt-0.5">JPG, PNG, WebP compression</p>
-            </div>
-            <ArrowRight className="h-4 w-4 text-gray-400 dark:text-[#737373] group-hover:text-gray-600 transition-colors" strokeWidth={1.5} />
-          </Link>
-          <Link href="/convert/png-to-webp" className="flex items-center justify-between p-4 border border-gray-200 dark:border-[#2A2A2A] rounded-md hover:bg-gray-50 transition-colors group">
-            <div>
-              <p className="text-sm font-medium text-gray-900 dark:text-[#E5E5E5]">Convert to WebP</p>
-              <p className="text-xs text-gray-500 dark:text-[#737373] mt-0.5">25-35% smaller files</p>
-            </div>
-            <ArrowRight className="h-4 w-4 text-gray-400 dark:text-[#737373] group-hover:text-gray-600 transition-colors" strokeWidth={1.5} />
-          </Link>
-          <Link href="/blog/best-image-compression-tools-2026" className="flex items-center justify-between p-4 border border-gray-200 dark:border-[#2A2A2A] rounded-md hover:bg-gray-50 transition-colors group">
-            <div>
-              <p className="text-sm font-medium text-gray-900 dark:text-[#E5E5E5]">Guide: Best Tools 2026</p>
-              <p className="text-xs text-gray-500 dark:text-[#737373] mt-0.5">Complete comparison</p>
-            </div>
-            <ArrowRight className="h-4 w-4 text-gray-400 dark:text-[#737373] group-hover:text-gray-600 transition-colors" strokeWidth={1.5} />
+      <section className="px-4 pb-14 md:px-14">
+        <div className="flex flex-col gap-5 rounded-2xl bg-ink p-6 text-white md:flex-row md:items-center md:justify-between md:px-9 md:py-8">
+          <p className="m-0 font-display text-[28px] font-bold leading-none tracking-[-0.04em] md:text-[40px]">Ready to try a better alternative?</p>
+          <Link href="/tools/compress" className="inline-flex h-12 shrink-0 items-center justify-center rounded-[10px] bg-lime px-6 text-[15px] font-bold text-ink transition-colors duration-150 ease-[cubic-bezier(.32,.72,0,1)] hover:bg-white">
+            Compress images free →
           </Link>
         </div>
-      </div>
+      </section>
 
-      {/* Affiliate banners */}
-      <div className="mt-8 space-y-3">
-        <SiteGroundBanner variant="web-hosting" />
-      </div>
-
-      {/* Schema.org - Article */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "Article",
-            headline: "SammaPix vs TinyPNG - Which Free Image Compressor is Better in 2026?",
-            description: "Detailed feature comparison between SammaPix and TinyPNG image compression tools.",
+            headline: "SammaPix vs TinyPNG — tested on the same photo",
+            description: "Same photo through SammaPix and TinyPNG: file size, speed, fidelity, where the photo goes, prices and limits.",
             author: { "@type": "Person", name: "Luca Sammarco" },
             publisher: { "@type": "Organization", name: "SammaPix", url: APP_URL },
             datePublished: "2026-03-05",
-            dateModified: "2026-03-28",
+            dateModified: "2026-12-22",
           }),
         }}
       />
-
-      {/* Schema.org - WebPage + ItemList comparison */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "WebPage",
-            name: "SammaPix vs TinyPNG",
-            description: "Feature-by-feature comparison between SammaPix and TinyPNG",
-            url: `${APP_URL}/vs/tinypng`,
-            mainEntity: {
-              "@type": "ItemList",
-              name: "Feature Comparison",
-              itemListElement: [
-                { "@type": "ListItem", "position": 1, name: "Price", description: "SammaPix: Free (Pro $9/mo) | TinyPNG: Free (Pro $25/mo)" },
-                { "@type": "ListItem", "position": 2, name: "Tools available", description: "SammaPix: 27+ tools | TinyPNG: 3 (compress, resize, WebP input)" },
-                { "@type": "ListItem", "position": 3, name: "Browser-based (no upload)", description: "SammaPix: Yes- 100% browser-based, files never leave device | TinyPNG: No- uploads to server" },
-                { "@type": "ListItem", "position": 4, name: "AI features", description: "SammaPix: Yes (AI rename, alt text, smart sort via Google Gemini) | TinyPNG: No AI features" },
-                { "@type": "ListItem", "position": 5, name: "Batch processing", description: "SammaPix: 20 free / 500 Pro | TinyPNG: 20 free / unlimited Pro" },
-                { "@type": "ListItem", "position": 6, name: "Format support", description: "SammaPix: JPEG, PNG, WebP, HEIC, GIF, AVIF | TinyPNG: JPEG, PNG, WebP" },
-                { "@type": "ListItem", "position": 7, name: "Max file size", description: "SammaPix: 20 MB free / 50 MB Pro | TinyPNG: 5 MB free / 75 MB Pro" },
-                { "@type": "ListItem", "position": 8, name: "Compression benchmark", description: "5 MB JPEG test: SammaPix 812 KB (84% reduction) | TinyPNG 856 KB (83% reduction). SammaPix WebP output: 624 KB (87% reduction)." },
-              ],
-            },
-          }),
-        }}
-      />
-
-      {/* Schema.org - BreadcrumbList */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -348,59 +284,16 @@ export default function VsTinyPngPage() {
           }),
         }}
       />
-
-      {/* Schema.org - FAQPage */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "FAQPage",
-            mainEntity: [
-              {
-                "@type": "Question",
-                name: "Is SammaPix better than TinyPNG?",
-                acceptedAnswer: {
-                  "@type": "Answer",
-                  text: "SammaPix and TinyPNG are both excellent image compressors, but SammaPix offers more features. SammaPix includes WebP conversion, AI-powered image renaming, batch processing, and processes everything locally in your browser without uploading files to a server. TinyPNG is simpler and has a WordPress plugin, making it better for specific use cases.",
-                },
-              },
-              {
-                "@type": "Question",
-                name: "Is TinyPNG free?",
-                acceptedAnswer: {
-                  "@type": "Answer",
-                  text: "Yes, TinyPNG has a free plan that allows 20 compressions per month with a maximum file size of 5 MB. TinyPNG Pro starts at $25/month for unlimited compressions.",
-                },
-              },
-              {
-                "@type": "Question",
-                name: "What can SammaPix do that TinyPNG can't?",
-                acceptedAnswer: {
-                  "@type": "Answer",
-                  text: "SammaPix offers 27+ image tools compared to TinyPNG's 3. Unique features include: WebP/HEIC/AVIF conversion, AI-powered image renaming and alt text generation using Google Gemini, batch processing with ZIP download, quality control slider, EXIF data removal, and 100% in-browser processing with no file uploads to servers. SammaPix also supports files up to 20 MB on the free plan vs TinyPNG's 5 MB limit.",
-                },
-              },
-              {
-                "@type": "Question",
-                name: "How much does SammaPix cost compared to TinyPNG?",
-                acceptedAnswer: {
-                  "@type": "Answer",
-                  text: "SammaPix is free for core tools with a Pro plan at $9/month. TinyPNG is free for basic compression with a Pro plan at $25/month. SammaPix Pro is 64% cheaper and includes 27+ tools, AI rename, 500-file batch processing, and 50 MB file size limit.",
-                },
-              },
-              {
-                "@type": "Question",
-                name: "Which compresses images more: SammaPix or TinyPNG?",
-                acceptedAnswer: {
-                  "@type": "Answer",
-                  text: "In our tests, both produce similar JPEG compression results (a 5 MB JPEG compressed to ~812 KB with SammaPix vs ~856 KB with TinyPNG). However, SammaPix also offers WebP conversion which reduces that same file to 624 KB — 87% smaller than the original — a format TinyPNG cannot produce.",
-                },
-              },
-            ],
+            mainEntity: FAQ.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
           }),
         }}
       />
-    </div>
+    </main>
   );
 }
