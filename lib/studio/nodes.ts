@@ -74,7 +74,7 @@ export const NODE_SPECS: Record<NodeKind, NodeSpec> = {
     inputs: [],
     outputs: ["image"],
     defaultConfig: {},
-    accent: "#6366F1",
+    accent: "#0A0A0A",
   },
   resize: {
     kind: "resize",
@@ -83,7 +83,7 @@ export const NODE_SPECS: Record<NodeKind, NodeSpec> = {
     inputs: ["image"],
     outputs: ["image"],
     defaultConfig: { maxPx: 1080 },
-    accent: "#0EA5E9",
+    accent: "#0A0A0A",
   },
   compress: {
     kind: "compress",
@@ -92,7 +92,7 @@ export const NODE_SPECS: Record<NodeKind, NodeSpec> = {
     inputs: ["image"],
     outputs: ["image"],
     defaultConfig: { quality: 80 },
-    accent: "#F59E0B",
+    accent: "#0A0A0A",
   },
   webp: {
     kind: "webp",
@@ -101,7 +101,7 @@ export const NODE_SPECS: Record<NodeKind, NodeSpec> = {
     inputs: ["image"],
     outputs: ["image"],
     defaultConfig: { quality: 85 },
-    accent: "#10B981",
+    accent: "#0A0A0A",
   },
   rotate: {
     kind: "rotate",
@@ -110,7 +110,7 @@ export const NODE_SPECS: Record<NodeKind, NodeSpec> = {
     inputs: ["image"],
     outputs: ["image"],
     defaultConfig: { degrees: 90 },
-    accent: "#8B5CF6",
+    accent: "#0A0A0A",
   },
   flip: {
     kind: "flip",
@@ -119,7 +119,7 @@ export const NODE_SPECS: Record<NodeKind, NodeSpec> = {
     inputs: ["image"],
     outputs: ["image"],
     defaultConfig: { direction: "horizontal" },
-    accent: "#14B8A6",
+    accent: "#0A0A0A",
   },
   crop: {
     kind: "crop",
@@ -128,7 +128,7 @@ export const NODE_SPECS: Record<NodeKind, NodeSpec> = {
     inputs: ["image"],
     outputs: ["image"],
     defaultConfig: { ratio: "1:1", offsetX: 0.5, offsetY: 0.5, scale: 1 },
-    accent: "#EC4899",
+    accent: "#0A0A0A",
   },
   border: {
     kind: "border",
@@ -137,7 +137,7 @@ export const NODE_SPECS: Record<NodeKind, NodeSpec> = {
     inputs: ["image"],
     outputs: ["image"],
     defaultConfig: { color: "#FFFFFF", width: 20 },
-    accent: "#0EA5E9",
+    accent: "#0A0A0A",
   },
   round: {
     kind: "round",
@@ -146,7 +146,7 @@ export const NODE_SPECS: Record<NodeKind, NodeSpec> = {
     inputs: ["image"],
     outputs: ["image"],
     defaultConfig: { mode: "corners", radius: 40 },
-    accent: "#8B5CF6",
+    accent: "#0A0A0A",
   },
   filter: {
     kind: "filter",
@@ -155,7 +155,7 @@ export const NODE_SPECS: Record<NodeKind, NodeSpec> = {
     inputs: ["image"],
     outputs: ["image"],
     defaultConfig: { preset: "grayscale" },
-    accent: "#F59E0B",
+    accent: "#0A0A0A",
   },
   blur: {
     kind: "blur",
@@ -164,7 +164,7 @@ export const NODE_SPECS: Record<NodeKind, NodeSpec> = {
     inputs: ["image"],
     outputs: ["image"],
     defaultConfig: { amount: 8 },
-    accent: "#06B6D4",
+    accent: "#0A0A0A",
   },
   pixelate: {
     kind: "pixelate",
@@ -173,7 +173,7 @@ export const NODE_SPECS: Record<NodeKind, NodeSpec> = {
     inputs: ["image"],
     outputs: ["image"],
     defaultConfig: { size: 12 },
-    accent: "#EC4899",
+    accent: "#0A0A0A",
   },
   adjust: {
     kind: "adjust",
@@ -182,7 +182,7 @@ export const NODE_SPECS: Record<NodeKind, NodeSpec> = {
     inputs: ["image"],
     outputs: ["image"],
     defaultConfig: { brightness: 100, contrast: 100, saturation: 100 },
-    accent: "#EAB308",
+    accent: "#0A0A0A",
   },
   convert: {
     kind: "convert",
@@ -191,7 +191,7 @@ export const NODE_SPECS: Record<NodeKind, NodeSpec> = {
     inputs: ["image"],
     outputs: ["image"],
     defaultConfig: { format: "jpg" },
-    accent: "#0EA5E9",
+    accent: "#0A0A0A",
   },
   background: {
     kind: "background",
@@ -200,7 +200,7 @@ export const NODE_SPECS: Record<NodeKind, NodeSpec> = {
     inputs: ["image"],
     outputs: ["image"],
     defaultConfig: { color: "#FFFFFF" },
-    accent: "#64748B",
+    accent: "#0A0A0A",
   },
   watermark: {
     kind: "watermark",
@@ -209,7 +209,7 @@ export const NODE_SPECS: Record<NodeKind, NodeSpec> = {
     inputs: ["image"],
     outputs: ["image"],
     defaultConfig: { text: "SammaPix", position: "bottom-right", opacity: 60 },
-    accent: "#06B6D4",
+    accent: "#0A0A0A",
   },
   "exif-strip": {
     kind: "exif-strip",
@@ -218,7 +218,7 @@ export const NODE_SPECS: Record<NodeKind, NodeSpec> = {
     inputs: ["image"],
     outputs: ["image"],
     defaultConfig: {},
-    accent: "#EF4444",
+    accent: "#0A0A0A",
   },
   "ai-rename": {
     kind: "ai-rename",
@@ -227,7 +227,7 @@ export const NODE_SPECS: Record<NodeKind, NodeSpec> = {
     inputs: ["image"],
     outputs: ["image"],
     defaultConfig: { locale: "en" },
-    accent: "#8B5CF6",
+    accent: "#0A0A0A",
   },
   output: {
     kind: "output",
@@ -236,7 +236,7 @@ export const NODE_SPECS: Record<NodeKind, NodeSpec> = {
     inputs: ["image"],
     outputs: [],
     defaultConfig: {},
-    accent: "#6366F1",
+    accent: "#0A0A0A",
   },
 };
 

@@ -19,10 +19,10 @@ const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) 
 
 function ErrorCard({ title, detail }: { title: string; detail: string }) {
   return (
-    <main className="min-h-screen flex items-center justify-center bg-[#FAFAFA] dark:bg-[#191919] px-4">
-      <div className="max-w-md w-full rounded-xl border border-[#E5E5E5] dark:border-[#2A2A2A] bg-white dark:bg-[#1E1E1E] p-6 text-center">
-        <h1 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mb-2">{title}</h1>
-        <p className="text-sm text-[#737373]">{detail}</p>
+    <main className="min-h-screen flex items-center justify-center bg-paper px-4">
+      <div className="max-w-md w-full rounded-xl border border-hair bg-white p-6 text-center">
+        <h1 className="font-display text-lg font-semibold text-ink mb-2">{title}</h1>
+        <p className="text-sm text-grey">{detail}</p>
       </div>
     </main>
   );

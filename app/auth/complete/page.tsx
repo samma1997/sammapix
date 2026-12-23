@@ -76,17 +76,17 @@ function CompleteInner() {
 
   if (status === "error") {
     return (
-      <div className="min-h-screen bg-white dark:bg-[#191919] flex flex-col items-center justify-center px-4">
+      <div className="min-h-screen bg-white flex flex-col items-center justify-center px-4">
         <div className="w-full max-w-sm text-center">
           <div className="flex justify-center mb-6">
-            <div className="h-10 w-10 rounded-lg border border-gray-200 dark:border-[#2A2A2A] bg-gray-50 dark:bg-[#1E1E1E] flex items-center justify-center">
+            <div className="h-10 w-10 rounded-lg border border-hair bg-paper flex items-center justify-center">
               <Sparkles className="h-5 w-5 text-brand" strokeWidth={1.5} />
             </div>
           </div>
-          <h1 className="text-lg font-semibold text-gray-900 dark:text-[#E5E5E5] mb-2">
+          <h1 className="font-display text-lg font-semibold text-ink mb-2">
             Qualcosa non ha funzionato
           </h1>
-          <p className="text-sm text-gray-500 dark:text-[#737373] mb-6 leading-relaxed">
+          <p className="text-sm text-grey mb-6 leading-relaxed">
             {errorMsg}
           </p>
           <a
@@ -95,11 +95,11 @@ function CompleteInner() {
           >
             Accedi manualmente
           </a>
-          <p className="mt-4 text-xs text-gray-400 dark:text-[#525252]">
+          <p className="mt-4 text-xs text-grey/70">
             Se hai pagato e non riesci ad accedere,{" "}
             <a
               href="mailto:support@sammapix.com"
-              className="underline underline-offset-2 hover:text-gray-600 dark:hover:text-[#A3A3A3] transition-colors"
+              className="underline underline-offset-2 hover:text-grey transition-colors"
             >
               contattaci
             </a>
@@ -111,17 +111,17 @@ function CompleteInner() {
   }
 
   return (
-    <div className="min-h-screen bg-white dark:bg-[#191919] flex flex-col items-center justify-center px-4">
+    <div className="min-h-screen bg-white flex flex-col items-center justify-center px-4">
       <div className="w-full max-w-sm text-center">
         <div className="flex justify-center mb-6">
-          <div className="h-10 w-10 rounded-lg border border-gray-200 dark:border-[#2A2A2A] bg-gray-50 dark:bg-[#1E1E1E] flex items-center justify-center">
+          <div className="h-10 w-10 rounded-lg border border-hair bg-paper flex items-center justify-center">
             <Sparkles className="h-5 w-5 text-brand" strokeWidth={1.5} />
           </div>
         </div>
-        <h1 className="text-lg font-semibold text-gray-900 dark:text-[#E5E5E5] mb-2">
+        <h1 className="font-display text-lg font-semibold text-ink mb-2">
           Configurazione account in corso...
         </h1>
-        <p className="text-sm text-gray-500 dark:text-[#737373] mb-6">
+        <p className="text-sm text-grey mb-6">
           Non chiudere questa pagina.
         </p>
         {/* Spinner */}
@@ -137,7 +137,7 @@ export default function AuthCompletePage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-white dark:bg-[#191919] flex items-center justify-center">
+        <div className="min-h-screen bg-white flex items-center justify-center">
           <div className="h-6 w-6 rounded-full border-2 border-brand border-t-transparent animate-spin" />
         </div>
       }

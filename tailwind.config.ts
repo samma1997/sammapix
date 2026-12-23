@@ -37,10 +37,11 @@ const config: Config = {
           900: "#171717",
           950: "#0A0A0A",
         },
+        // Era indigo (#6366F1): ora inchiostro, come il resto del rebrand.
         brand: {
-          DEFAULT: "#6366F1",
-          hover: "#4F46E5",
-          light: "#EEF2FF",
+          DEFAULT: "#0A0A0A",
+          hover: "#262626",
+          light: "#F6F6F1",
         },
         success: {
           DEFAULT: "#16A34A",
