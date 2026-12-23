@@ -182,23 +182,23 @@ export default function HowToCreateZipOnlinePage() {
               className="w-full rounded-lg"
               loading="eager"
             />
-            <figcaption className="text-xs text-[#A3A3A3] mt-2 text-center">
+            <figcaption className="text-xs text-grey/70 mt-2 text-center">
               A ZIP bundles many files into one, easier to send and often smaller
             </figcaption>
           </figure>
         }
         ctaBlock={
-          <div className="bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 rounded-md p-6">
-            <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mb-2">
+          <div className="bg-paper border border-hair rounded-md p-6">
+            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
               Create a ZIP right now, nothing to install
             </h3>
-            <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-4">
+            <p className="text-sm text-gray-600 mb-4">
               SammaPix ZIP Creator runs entirely in your browser. Drag in your files or a whole folder,
               name the archive, and download a single .zip. Your files never leave your device.
             </p>
             <Link
               href="/tools/zip-creator"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 dark:bg-white text-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
             >
               Create a ZIP File, Free
               <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -208,13 +208,13 @@ export default function HowToCreateZipOnlinePage() {
       >
 
         {/* ── Quick Answer ──────────────────────────────────────────────── */}
-        <div className="mb-8 p-4 bg-gray-50 dark:bg-[#1E1E1E] border-l-4 border-[#6366F1] rounded-r-md">
-          <p className="text-xs font-semibold text-[#6366F1] mb-1.5 uppercase tracking-wide">
+        <div className="mb-8 p-4 bg-gray-50 border-l-4 border-ink rounded-r-md">
+          <p className="text-xs font-semibold text-ink mb-1.5 uppercase tracking-wide">
             Quick Answer
           </p>
-          <p className="text-sm text-gray-700 dark:text-[#A3A3A3] leading-relaxed">
+          <p className="text-sm text-gray-700 leading-relaxed">
             To create a ZIP file online without uploading your files to a server, use{" "}
-            <Link href="/tools/zip-creator" className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2">
+            <Link href="/tools/zip-creator" className="text-gray-900 underline underline-offset-2">
               SammaPix ZIP Creator
             </Link>
             : add multiple files in your browser, and the ZIP is assembled locally on your device — nothing leaves your machine. On macOS, right-clicking selected files in Finder and choosing &quot;Compress&quot; also creates a ZIP instantly with no software needed.
@@ -222,273 +222,273 @@ export default function HowToCreateZipOnlinePage() {
         </div>
 
         {/* ── Section 1 ─────────────────────────────────────────────────── */}
-        <h2 id="why-zip" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="why-zip" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Why create a ZIP file (and why in the browser)
         </h2>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
-          A ZIP file is a single container that holds many files and folders together. There are two reasons people make one: to <strong className="text-gray-800 dark:text-[#E5E5E5]">bundle</strong> several files into one easy-to-send package, and to <strong className="text-gray-800 dark:text-[#E5E5E5]">shrink</strong> the total size. Bundling is the bigger reason in everyday life: emailing twenty photos as one .zip is far simpler than attaching them one by one, and many upload forms only accept a single file.
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+          A ZIP file is a single container that holds many files and folders together. There are two reasons people make one: to <strong className="text-gray-800">bundle</strong> several files into one easy-to-send package, and to <strong className="text-gray-800">shrink</strong> the total size. Bundling is the bigger reason in everyday life: emailing twenty photos as one .zip is far simpler than attaching them one by one, and many upload forms only accept a single file.
         </p>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           ZIP is the right format for this because it is supported everywhere. Windows, macOS, Linux, iOS, and Android all open ZIP files natively, with no extra software. That universality is why ZIP, not 7z or RAR, is the safe choice when you do not know what device the recipient is using.
         </p>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
-          So why use a browser tool instead of your operating system? Two situations. First, you are on a Chromebook, a locked-down work computer, or a borrowed device where the right-click menu is missing or restricted. Second, and more importantly, many online zip tools <strong className="text-gray-800 dark:text-[#E5E5E5]">upload your files to their servers</strong> to build the archive. For private documents, client work, or personal photos that is an unnecessary risk. A browser tool that builds the ZIP locally keeps everything on your device.
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+          So why use a browser tool instead of your operating system? Two situations. First, you are on a Chromebook, a locked-down work computer, or a borrowed device where the right-click menu is missing or restricted. Second, and more importantly, many online zip tools <strong className="text-gray-800">upload your files to their servers</strong> to build the archive. For private documents, client work, or personal photos that is an unnecessary risk. A browser tool that builds the ZIP locally keeps everything on your device.
         </p>
 
         {/* ── Section 2: comparison ─────────────────────────────────────── */}
-        <h2 id="method-comparison" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="method-comparison" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           4 ways to create a ZIP, compared
         </h2>
         <div className="overflow-x-auto mb-6">
           <table className="w-full text-sm border-collapse">
             <thead>
               <tr>
-                <th className="text-left p-3 bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] font-medium text-gray-900 dark:text-[#E5E5E5]">Method</th>
-                <th className="text-left p-3 bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] font-medium text-gray-900 dark:text-[#E5E5E5]">Install</th>
-                <th className="text-left p-3 bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] font-medium text-gray-900 dark:text-[#E5E5E5]">Privacy / Upload</th>
-                <th className="text-left p-3 bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] font-medium text-gray-900 dark:text-[#E5E5E5]">Password</th>
-                <th className="text-left p-3 bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] font-medium text-gray-900 dark:text-[#E5E5E5]">Cost</th>
+                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Method</th>
+                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Install</th>
+                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Privacy / Upload</th>
+                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Password</th>
+                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Cost</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">
-                  <Link href="/tools/zip-creator" className="text-[#6366F1] hover:underline">SammaPix online</Link>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">
+                  <Link href="/tools/zip-creator" className="text-ink hover:underline">SammaPix online</Link>
                 </td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">None (browser)</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">No upload, runs in-browser</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">No</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Free</td>
+                <td className="p-3 border border-gray-200 text-gray-600">None (browser)</td>
+                <td className="p-3 border border-gray-200 text-gray-600">No upload, runs in-browser</td>
+                <td className="p-3 border border-gray-200 text-gray-600">No</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Free</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">Windows built-in</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Already installed</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Local only</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">No</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Free</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Windows built-in</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Already installed</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Local only</td>
+                <td className="p-3 border border-gray-200 text-gray-600">No</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Free</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">Mac built-in</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Already installed</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Local only</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">No</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Free</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Mac built-in</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Already installed</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Local only</td>
+                <td className="p-3 border border-gray-200 text-gray-600">No</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Free</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">7-Zip / Keka</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Desktop app</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Local only</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Yes (AES-256)</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Free</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">7-Zip / Keka</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Desktop app</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Local only</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Yes (AES-256)</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Free</td>
               </tr>
             </tbody>
           </table>
         </div>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           The short version: if you are on your own Windows or Mac, the built-in right-click option is the fastest. If you are on a Chromebook or restricted device, or you simply prefer not to leave files lying around, use the{" "}
-          <Link href="/tools/zip-creator" className="text-[#6366F1] hover:underline">browser tool</Link>. If you need a password, use 7-Zip or Keka.
+          <Link href="/tools/zip-creator" className="text-ink hover:underline">browser tool</Link>. If you need a password, use 7-Zip or Keka.
         </p>
 
         {/* ── Section 3: online ─────────────────────────────────────────── */}
-        <h2 id="method-1-online" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="method-1-online" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Method 1: Online, no upload (SammaPix ZIP Creator)
         </h2>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           The{" "}
-          <Link href="/tools/zip-creator" className="text-[#6366F1] hover:underline">SammaPix ZIP Creator</Link>{" "}
+          <Link href="/tools/zip-creator" className="text-ink hover:underline">SammaPix ZIP Creator</Link>{" "}
           builds the archive directly in your browser using JavaScript. Nothing is sent to a server, so it works on any device with a modern browser, including Chromebooks and locked-down work laptops, while keeping your files private.
         </p>
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">Step-by-step</h3>
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">Step-by-step</h3>
         <ol className="mb-4 space-y-3">
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Open sammapix.com/tools/zip-creator</strong> in any browser.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Open sammapix.com/tools/zip-creator</strong> in any browser.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Add your files.</strong> Drag files (or an entire folder) onto the page, or click to select them. You can keep adding more.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Add your files.</strong> Drag files (or an entire folder) onto the page, or click to select them. You can keep adding more.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Name the archive.</strong> Type a name, or leave the default.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Name the archive.</strong> Type a name, or leave the default.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Click Create &amp; download ZIP.</strong> The file is compressed locally and downloads instantly.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Click Create &amp; download ZIP.</strong> The file is compressed locally and downloads instantly.
           </li>
         </ol>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           Because everything runs locally, the practical limit is your device&apos;s memory rather than a server quota. It comfortably handles everyday bundles of documents and photos with no signup and no watermark.
         </p>
 
         {/* ── Tool CTA #1 ──────────────────────────────────────────────── */}
-        <div data-tts-skip className="bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 rounded-md p-5 mb-8">
-          <p className="text-sm font-medium text-gray-900 dark:text-[#E5E5E5] mb-2">Bundle your files into one .zip</p>
-          <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-3">
+        <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
+          <p className="text-sm font-medium text-gray-900 mb-2">Bundle your files into one .zip</p>
+          <p className="text-sm text-gray-600 mb-3">
             Drag in files or a folder, name it, and download. 100% in your browser, nothing uploaded.
           </p>
           <Link
             href="/tools/zip-creator"
-            className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 dark:bg-white text-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
           >
             Create a ZIP, Free <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
           </Link>
         </div>
 
         {/* ── Section 4: Windows ────────────────────────────────────────── */}
-        <h2 id="method-2-windows" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="method-2-windows" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Method 2: Windows built-in (no software needed)
         </h2>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           Windows has made ZIP files since Windows XP, and it is still the quickest way on a PC you own.
         </p>
         <ol className="mb-4 space-y-3">
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Select the files or folder.</strong> Hold Ctrl to click several files, or click a folder.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Select the files or folder.</strong> Hold Ctrl to click several files, or click a folder.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Right-click the selection.</strong> On Windows 11, choose <em>Compress to ZIP file</em>. On Windows 10, choose <em>Send to</em>, then <em>Compressed (zipped) folder</em>.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Right-click the selection.</strong> On Windows 11, choose <em>Compress to ZIP file</em>. On Windows 10, choose <em>Send to</em>, then <em>Compressed (zipped) folder</em>.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Name it.</strong> A new .zip appears in the same folder, ready to rename.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Name it.</strong> A new .zip appears in the same folder, ready to rename.
           </li>
         </ol>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           The Windows built-in zipper cannot add a password and does not let you choose a compression level. For either of those, see Method 4.
         </p>
 
         {/* ── Section 5: Mac ────────────────────────────────────────────── */}
-        <h2 id="method-3-mac" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="method-3-mac" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Method 3: Mac built-in (Compress)
         </h2>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           macOS creates ZIP files through Archive Utility, with no app to install.
         </p>
         <ol className="mb-4 space-y-3">
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Select your items</strong> in Finder. Shift-click or Command-click to pick several.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Select your items</strong> in Finder. Shift-click or Command-click to pick several.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Right-click and choose Compress.</strong> If you selected one folder it reads &quot;Compress [name]&quot;; for several items it reads &quot;Compress N items&quot;.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Right-click and choose Compress.</strong> If you selected one folder it reads &quot;Compress [name]&quot;; for several items it reads &quot;Compress N items&quot;.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Find Archive.zip</strong> in the same folder (or [name].zip for a single folder). Rename as needed.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Find Archive.zip</strong> in the same folder (or [name].zip for a single folder). Rename as needed.
           </li>
         </ol>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
-          One quirk: macOS adds a hidden <code className="text-xs px-1.5 py-0.5 bg-gray-100 dark:bg-[#2A2A2A] rounded text-gray-800 dark:text-[#E5E5E5]">__MACOSX</code> folder and <code className="text-xs px-1.5 py-0.5 bg-gray-100 dark:bg-[#2A2A2A] rounded text-gray-800 dark:text-[#E5E5E5]">.DS_Store</code> files inside ZIPs. Windows users will see these as clutter. A browser tool that only adds the files you choose avoids that.
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+          One quirk: macOS adds a hidden <code className="text-xs px-1.5 py-0.5 bg-gray-100 rounded text-gray-800">__MACOSX</code> folder and <code className="text-xs px-1.5 py-0.5 bg-gray-100 rounded text-gray-800">.DS_Store</code> files inside ZIPs. Windows users will see these as clutter. A browser tool that only adds the files you choose avoids that.
         </p>
 
         {/* ── Section 6: desktop ────────────────────────────────────────── */}
-        <h2 id="method-4-desktop" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="method-4-desktop" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Method 4: 7-Zip / Keka (passwords and maximum compression)
         </h2>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           When you need a password-protected ZIP or the smallest possible file, install a dedicated app.{" "}
-          <a href="https://www.7-zip.org/" target="_blank" rel="noopener noreferrer" className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors">7-Zip</a>{" "}
+          <a href="https://www.7-zip.org/" target="_blank" rel="noopener noreferrer" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">7-Zip</a>{" "}
           is the standard on Windows and{" "}
-          <a href="https://www.keka.io/" target="_blank" rel="noopener noreferrer" className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors">Keka</a>{" "}
+          <a href="https://www.keka.io/" target="_blank" rel="noopener noreferrer" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">Keka</a>{" "}
           is the favourite on Mac. Both are free.
         </p>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           In 7-Zip, right-click your files, choose <em>7-Zip</em>, then <em>Add to archive</em>. Set the archive format to ZIP, choose a compression level, and type a password under Encryption (select AES-256). In Keka, pick ZIP, drag your files in, and tick the password box. These apps also create 7z archives, which compress better than ZIP but are not supported natively everywhere, covered next.
         </p>
 
         {/* ── Section 7: zip a folder ──────────────────────────────────── */}
-        <h2 id="zip-a-folder" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="zip-a-folder" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           How to zip a folder (and keep the structure)
         </h2>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           Zipping a folder preserves its internal structure: subfolders, nesting, and file names all stay intact when the recipient unzips it. Every method above handles folders. On Windows and Mac, right-click the folder itself rather than its contents. With the{" "}
-          <Link href="/tools/zip-creator" className="text-[#6366F1] hover:underline">SammaPix ZIP Creator</Link>, drag the folder onto the page and the relative paths (for example <code className="text-xs px-1.5 py-0.5 bg-gray-100 dark:bg-[#2A2A2A] rounded text-gray-800 dark:text-[#E5E5E5]">photos/2026/cover.jpg</code>) are recreated inside the ZIP.
+          <Link href="/tools/zip-creator" className="text-ink hover:underline">SammaPix ZIP Creator</Link>, drag the folder onto the page and the relative paths (for example <code className="text-xs px-1.5 py-0.5 bg-gray-100 rounded text-gray-800">photos/2026/cover.jpg</code>) are recreated inside the ZIP.
         </p>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           A common mistake is selecting all the files inside a folder instead of the folder itself. That produces a ZIP with loose files at the top level and no parent folder, which can be messy when extracted. If you want the folder name preserved, zip the folder, not its contents.
         </p>
 
         {/* ── Section 8: password ──────────────────────────────────────── */}
-        <h2 id="password" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="password" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Can you password-protect a ZIP?
         </h2>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           Yes, but not with the built-in tools. Neither the Windows right-click zipper nor the Mac Compress option can add a password. For an encrypted ZIP you need 7-Zip or Keka (Method 4), which support AES-256 encryption. Browser-based creators, including SammaPix, currently produce standard unencrypted ZIPs.
         </p>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           If your goal is privacy while transferring, remember that the bigger risk is often the upload itself. A ZIP built locally in your browser never touches a server, so for many people that is enough protection without juggling passwords. If the contents are genuinely sensitive, combine a local ZIP with AES-256 encryption from a desktop app.
         </p>
 
         {/* ── Section 9: zip vs others ─────────────────────────────────── */}
-        <h2 id="zip-vs-others" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="zip-vs-others" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           ZIP vs 7z vs RAR: which to use
         </h2>
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-1.5 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">ZIP</strong> - choose it when the recipient could be on any device. It opens natively everywhere and is the default for email, chat, and upload forms.
+          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
+            <strong className="text-gray-800">ZIP</strong> - choose it when the recipient could be on any device. It opens natively everywhere and is the default for email, chat, and upload forms.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-1.5 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">7z</strong> - choose it for maximum compression (software, source code, large text). The catch: macOS and Windows cannot open it without extra software. If you receive one, our{" "}
-            <Link href="/tools/open-7z" className="text-[#6366F1] hover:underline">Open 7z tool</Link> handles it in the browser.
+          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
+            <strong className="text-gray-800">7z</strong> - choose it for maximum compression (software, source code, large text). The catch: macOS and Windows cannot open it without extra software. If you receive one, our{" "}
+            <Link href="/tools/open-7z" className="text-ink hover:underline">Open 7z tool</Link> handles it in the browser.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-1.5 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">RAR</strong> - common on Windows, with strong multi-volume support, but proprietary and not natively openable. Received one? Use our{" "}
-            <Link href="/tools/unrar" className="text-[#6366F1] hover:underline">Open RAR tool</Link>.
+          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
+            <strong className="text-gray-800">RAR</strong> - common on Windows, with strong multi-volume support, but proprietary and not natively openable. Received one? Use our{" "}
+            <Link href="/tools/unrar" className="text-ink hover:underline">Open RAR tool</Link>.
           </li>
         </ul>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           For sending files to other people, ZIP almost always wins on compatibility. Reserve 7z and RAR for cases where every recipient already has the right software.
         </p>
 
         {/* ── Section 10: troubleshooting ──────────────────────────────── */}
-        <h2 id="troubleshooting" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="troubleshooting" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Common problems and fixes
         </h2>
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">The ZIP is not smaller than the originals</h3>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">The ZIP is not smaller than the originals</h3>
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           That is expected for already-compressed files like JPEG, PNG, MP4, MP3, or PDF. ZIP uses lossless compression, and these formats are already compressed, so there is little left to squeeze. Zipping still bundles them into one file. To genuinely shrink photos, compress them before zipping (see the next section).
         </p>
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">The recipient sees a __MACOSX folder</h3>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">The recipient sees a __MACOSX folder</h3>
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           That hidden folder is added by the macOS Compress option. It is harmless but looks messy on Windows. Either tell the recipient to ignore it, or build the ZIP with a browser tool that only includes the files you add.
         </p>
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">The ZIP is too big to email</h3>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">The ZIP is too big to email</h3>
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           Most email providers cap attachments around 20 to 25 MB. If your ZIP is larger, compress the images inside first, or use a link-sharing service. Splitting a ZIP into smaller parts requires a desktop app like 7-Zip or Keka.
         </p>
 
         {/* ── Section 11: before you zip ───────────────────────────────── */}
-        <h2 id="before-you-zip" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="before-you-zip" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Before you zip: shrink the files first
         </h2>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           Since photos and PDFs barely shrink inside a ZIP, the real size savings come from optimising those files first, then zipping the smaller versions.
         </p>
-        <div data-tts-skip className="bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] rounded-md p-5 mb-8">
-          <p className="text-sm font-medium text-gray-900 dark:text-[#E5E5E5] mb-2">Make the files smaller, then bundle them</p>
-          <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-3">
+        <div data-tts-skip className="bg-gray-50 border border-gray-200 rounded-md p-5 mb-8">
+          <p className="text-sm font-medium text-gray-900 mb-2">Make the files smaller, then bundle them</p>
+          <p className="text-sm text-gray-600 mb-3">
             Compress photos, convert them to a lighter format, or strip EXIF data before creating your ZIP, all in your browser with no upload.
           </p>
           <div className="flex flex-wrap gap-3">
-            <Link href="/tools/compress" className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6366F1] hover:text-[#4F46E5]">
+            <Link href="/tools/compress" className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-ink">
               Compress Images <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
-            <Link href="/tools/webp" className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6366F1] hover:text-[#4F46E5]">
+            <Link href="/tools/webp" className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-ink">
               Convert to WebP <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
-            <Link href="/tools/exif" className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6366F1] hover:text-[#4F46E5]">
+            <Link href="/tools/exif" className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-ink">
               Remove EXIF / GPS <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
           </div>
         </div>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           Then bundle the optimised files with the{" "}
-          <Link href="/tools/zip-creator" className="text-[#6366F1] hover:underline">ZIP Creator</Link>. And if you ever receive a .rar or .7z instead of a .zip, the{" "}
-          <Link href="/tools/unrar" className="text-[#6366F1] hover:underline">RAR opener</Link> and{" "}
-          <Link href="/tools/open-7z" className="text-[#6366F1] hover:underline">7z opener</Link> handle those in the browser too.
+          <Link href="/tools/zip-creator" className="text-ink hover:underline">ZIP Creator</Link>. And if you ever receive a .rar or .7z instead of a .zip, the{" "}
+          <Link href="/tools/unrar" className="text-ink hover:underline">RAR opener</Link> and{" "}
+          <Link href="/tools/open-7z" className="text-ink hover:underline">7z opener</Link> handle those in the browser too.
         </p>
 
         {/* ── FAQ ──────────────────────────────────────────────────────── */}
         <section id="faq">
-          <h2 className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">FAQ</h2>
+          <h2 className="font-display text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">FAQ</h2>
           {faqSchema.mainEntity.map((item, i) => (
             <div key={i} className="mb-6">
-              <h3 className="text-base font-medium text-gray-900 dark:text-[#E5E5E5] mb-2">{item.name}</h3>
-              <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed">{item.acceptedAnswer.text}</p>
+              <h3 className="font-display text-base font-medium text-gray-900 mb-2">{item.name}</h3>
+              <p className="text-sm text-gray-600 leading-relaxed">{item.acceptedAnswer.text}</p>
             </div>
           ))}
         </section>

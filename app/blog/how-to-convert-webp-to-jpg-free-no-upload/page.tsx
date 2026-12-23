@@ -168,23 +168,23 @@ export default function HowToConvertWebpToJpgPage() {
               className="w-full rounded-lg"
               loading="eager"
             />
-            <figcaption className="text-xs text-[#A3A3A3] mt-2 text-center">
+            <figcaption className="text-xs text-grey/70 mt-2 text-center">
               WebP loads fast on the web, but you often need a plain JPG to actually use it
             </figcaption>
           </figure>
         }
         ctaBlock={
-          <div className="bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 rounded-md p-6">
-            <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mb-2">
+          <div className="bg-paper border border-hair rounded-md p-6">
+            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
               Convert WebP to JPG now, no install
             </h3>
-            <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-4">
+            <p className="text-sm text-gray-600 mb-4">
               The SammaPix WebP to JPG converter runs in your browser. Drop your .webp files and download
               usable JPGs, in bulk. Nothing is uploaded to a server.
             </p>
             <Link
               href="/tools/webp-to-jpg"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 dark:bg-white text-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
             >
               Convert WebP to JPG, Free <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
@@ -193,104 +193,104 @@ export default function HowToConvertWebpToJpgPage() {
       >
 
         {/* ── Quick Answer ──────────────────────────────────────────────── */}
-        <div className="mb-8 p-4 bg-gray-50 dark:bg-[#1E1E1E] border-l-4 border-[#6366F1] rounded-r-md">
-          <p className="text-xs font-semibold text-[#6366F1] mb-1.5 uppercase tracking-wide">
+        <div className="mb-8 p-4 bg-gray-50 border-l-4 border-ink rounded-r-md">
+          <p className="text-xs font-semibold text-ink mb-1.5 uppercase tracking-wide">
             Quick Answer
           </p>
-          <p className="text-sm text-gray-700 dark:text-[#A3A3A3] leading-relaxed">
+          <p className="text-sm text-gray-700 leading-relaxed">
             To convert WebP to JPG free without uploading, use{" "}
-            <Link href="/tools/webp-to-jpg" className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2">
+            <Link href="/tools/webp-to-jpg" className="text-gray-900 underline underline-offset-2">
               SammaPix WebP to JPG
             </Link>
             : drop the .webp file in your browser and download a JPG instantly — conversion runs locally, no file leaves your device. WebP is a modern format (25-35% smaller than JPG) used by Google and most CDNs, which is why downloaded images often end in .webp instead of .jpg and refuse to open in older software.
           </p>
         </div>
 
-        <h2 id="why-webp" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="why-webp" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Why your downloads are WebP now
         </h2>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
-          You right-clicked an image, hit Save, and expected a JPG. Instead you got a file ending in <strong className="text-gray-800 dark:text-[#E5E5E5]">.webp</strong> that your usual software refuses to open. You did nothing wrong. WebP is a modern image format Google created to be smaller than JPG and PNG, typically 25 to 35 percent smaller at the same quality. That makes web pages load faster, so most large sites, especially Google properties and anything served through a modern CDN, now hand your browser WebP instead of JPG.
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+          You right-clicked an image, hit Save, and expected a JPG. Instead you got a file ending in <strong className="text-gray-800">.webp</strong> that your usual software refuses to open. You did nothing wrong. WebP is a modern image format Google created to be smaller than JPG and PNG, typically 25 to 35 percent smaller at the same quality. That makes web pages load faster, so most large sites, especially Google properties and anything served through a modern CDN, now hand your browser WebP instead of JPG.
         </p>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           Great for page speed, annoying for you. You cannot drop a WebP into an old version of Photoshop, some print services reject it, certain CMS uploads choke on it, and a colleague on older software just sees a broken file. The fix is simple: convert it to JPG, the format every piece of software on earth understands.
         </p>
 
-        <h2 id="method-online" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="method-online" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Method 1: Online, no upload (SammaPix)
         </h2>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           The{" "}
-          <Link href="/tools/webp-to-jpg" className="text-[#6366F1] hover:underline">SammaPix WebP to JPG converter</Link>{" "}
+          <Link href="/tools/webp-to-jpg" className="text-ink hover:underline">SammaPix WebP to JPG converter</Link>{" "}
           does the whole job in your browser. The image never leaves your device, which matters when it is a private photo or client work, and it means the tool works the same on any machine, including a locked-down work laptop or a Chromebook.
         </p>
         <ol className="mb-4 space-y-3">
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal"><strong className="text-gray-800 dark:text-[#E5E5E5]">Open sammapix.com/tools/webp-to-jpg</strong> in any browser.</li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal"><strong className="text-gray-800 dark:text-[#E5E5E5]">Drop your .webp files</strong> onto the page, one or many.</li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal"><strong className="text-gray-800 dark:text-[#E5E5E5]">Convert</strong>, which happens instantly on your device.</li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal"><strong className="text-gray-800 dark:text-[#E5E5E5]">Download</strong> the JPGs individually or as a ZIP.</li>
+          <li className="text-sm text-gray-600 ml-5 list-decimal"><strong className="text-gray-800">Open sammapix.com/tools/webp-to-jpg</strong> in any browser.</li>
+          <li className="text-sm text-gray-600 ml-5 list-decimal"><strong className="text-gray-800">Drop your .webp files</strong> onto the page, one or many.</li>
+          <li className="text-sm text-gray-600 ml-5 list-decimal"><strong className="text-gray-800">Convert</strong>, which happens instantly on your device.</li>
+          <li className="text-sm text-gray-600 ml-5 list-decimal"><strong className="text-gray-800">Download</strong> the JPGs individually or as a ZIP.</li>
         </ol>
 
-        <div data-tts-skip className="bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 rounded-md p-5 mb-8">
-          <p className="text-sm font-medium text-gray-900 dark:text-[#E5E5E5] mb-2">Turn that .webp into a usable JPG</p>
-          <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-3">Drop your WebP files, download JPGs. In bulk, 100% in your browser, nothing uploaded.</p>
-          <Link href="/tools/webp-to-jpg" className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 dark:bg-white text-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors">
+        <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
+          <p className="text-sm font-medium text-gray-900 mb-2">Turn that .webp into a usable JPG</p>
+          <p className="text-sm text-gray-600 mb-3">Drop your WebP files, download JPGs. In bulk, 100% in your browser, nothing uploaded.</p>
+          <Link href="/tools/webp-to-jpg" className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors">
             Open the WebP to JPG Converter, Free <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
           </Link>
         </div>
 
-        <h2 id="transparency" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="transparency" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           The transparency catch
         </h2>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           WebP, like PNG, can have a transparent background. JPG cannot. So if your WebP is a logo or a cut-out with no background, converting to JPG fills the transparent area with a solid colour, almost always white, and you get a white box behind the graphic.
         </p>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           For ordinary photos this never matters, because they have no transparency. But if you need to preserve a transparent background, do not convert to JPG. Convert the WebP to{" "}
-          <Link href="/tools/webp-to-png" className="text-[#6366F1] hover:underline">PNG</Link>{" "}
+          <Link href="/tools/webp-to-png" className="text-ink hover:underline">PNG</Link>{" "}
           instead, which keeps transparency, and use JPG only when a solid background is fine.
         </p>
 
-        <h2 id="photoshop" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="photoshop" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Method 2: Photoshop
         </h2>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
-          A lot of people search for &quot;convert WebP to JPG Photoshop&quot; because Photoshop threw an error opening the file. Here is the situation: <strong className="text-gray-800 dark:text-[#E5E5E5]">Photoshop 23.2 (2022) and newer open WebP natively</strong>, so you can just open the WebP and choose File, then Save As or Export As, then JPEG. If your Photoshop is older, it needs the WebPShop plugin installed first, which is fiddly. When you only need the JPG and not a full edit, it is genuinely faster to convert the WebP to JPG in your browser and open the JPG normally.
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+          A lot of people search for &quot;convert WebP to JPG Photoshop&quot; because Photoshop threw an error opening the file. Here is the situation: <strong className="text-gray-800">Photoshop 23.2 (2022) and newer open WebP natively</strong>, so you can just open the WebP and choose File, then Save As or Export As, then JPEG. If your Photoshop is older, it needs the WebPShop plugin installed first, which is fiddly. When you only need the JPG and not a full edit, it is genuinely faster to convert the WebP to JPG in your browser and open the JPG normally.
         </p>
 
-        <h2 id="mac-windows" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="mac-windows" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Method 3: Mac and Windows
         </h2>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
-          On a <strong className="text-gray-800 dark:text-[#E5E5E5]">Mac</strong>, open the WebP in Preview, choose File, then Export, and pick JPEG from the Format menu. Preview can also handle several at once: select the files in Finder, open them together, select all in the sidebar, and Export.
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+          On a <strong className="text-gray-800">Mac</strong>, open the WebP in Preview, choose File, then Export, and pick JPEG from the Format menu. Preview can also handle several at once: select the files in Finder, open them together, select all in the sidebar, and Export.
         </p>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
-          On <strong className="text-gray-800 dark:text-[#E5E5E5]">Windows</strong>, recent versions of Paint and the Photos app can open a WebP and Save As or export to JPEG. Neither offers a clean way to batch a whole folder, which is where the browser tool wins, since it converts the entire set in one pass without uploading anything.
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+          On <strong className="text-gray-800">Windows</strong>, recent versions of Paint and the Photos app can open a WebP and Save As or export to JPEG. Neither offers a clean way to batch a whole folder, which is where the browser tool wins, since it converts the entire set in one pass without uploading anything.
         </p>
 
-        <h2 id="bulk" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="bulk" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Convert WebP to JPG in bulk
         </h2>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           Converting one file is easy anywhere. A folder of fifty WebP images is the real pain. Drop the whole batch into the browser tool, convert, and download a single ZIP. Because everything runs locally, there is no per-file upload wait and no daily limit. If the resulting JPGs are still larger than you want, run them through the{" "}
-          <Link href="/tools/compress" className="text-[#6366F1] hover:underline">Image Compressor</Link>{" "}
+          <Link href="/tools/compress" className="text-ink hover:underline">Image Compressor</Link>{" "}
           afterwards.
         </p>
 
-        <h2 id="keep-webp" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="keep-webp" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           When you should keep WebP
         </h2>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           Converting to JPG is about compatibility, not quality, so do not convert out of habit. If the image is destined for your own website, keep it as WebP, or even convert your JPGs and PNGs <em>to</em> WebP, because smaller files mean faster pages and better Core Web Vitals. Every modern browser displays WebP. You only need JPG when something downstream cannot read WebP: old software, a print service, a strict upload form, or a colleague on older tools. For everything else, see when each format wins in our guide to the{" "}
-          <Link href="/blog/best-image-format-for-web-2026" className="text-[#6366F1] hover:underline">best image format for the web</Link>.
+          <Link href="/blog/best-image-format-for-web-2026" className="text-ink hover:underline">best image format for the web</Link>.
         </p>
 
         <section id="faq">
-          <h2 className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">FAQ</h2>
+          <h2 className="font-display text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">FAQ</h2>
           {faqSchema.mainEntity.map((item, i) => (
             <div key={i} className="mb-6">
-              <h3 className="text-base font-medium text-gray-900 dark:text-[#E5E5E5] mb-2">{item.name}</h3>
-              <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed">{item.acceptedAnswer.text}</p>
+              <h3 className="font-display text-base font-medium text-gray-900 mb-2">{item.name}</h3>
+              <p className="text-sm text-gray-600 leading-relaxed">{item.acceptedAnswer.text}</p>
             </div>
           ))}
         </section>

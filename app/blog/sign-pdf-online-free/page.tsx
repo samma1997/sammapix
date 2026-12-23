@@ -272,37 +272,37 @@ export default function SignPdfOnlineFreePage() {
               className="w-full max-h-[460px] object-cover rounded-lg"
               loading="eager"
             />
-            <figcaption className="text-xs text-[#A3A3A3] mt-2 text-center">
+            <figcaption className="text-xs text-grey/70 mt-2 text-center">
               Signing a PDF with a contract or NDA should not require uploading it to a server you do not control.
             </figcaption>
           </figure>
         }
         ctaBlock={
-          <div className="bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 rounded-md p-6">
-            <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mb-2">
+          <div className="bg-paper border border-hair rounded-md p-6">
+            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
               Sign your PDF right now, no upload needed
             </h3>
-            <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-4">
+            <p className="text-sm text-gray-600 mb-4">
               Draw your signature on a canvas or upload a PNG signature image. Placed on your PDF via pdf-lib in the
               browser. File never leaves your device. Honest about visual vs certified signatures. Free, no signup.
             </p>
             <div className="flex flex-wrap gap-3 items-center">
               <Link
                 href="/tools/pdf-sign"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 dark:bg-white text-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
               >
                 Open PDF Sign, Free
                 <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
               </Link>
               <Link
                 href="/tools/pdf-protect"
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6366F1] hover:text-[#4F46E5]"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-ink"
               >
                 Password Protect PDF <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
               </Link>
               <Link
                 href="/tools/pdf-compress"
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6366F1] hover:text-[#4F46E5]"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-ink"
               >
                 Compress PDF <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
               </Link>
@@ -313,49 +313,49 @@ export default function SignPdfOnlineFreePage() {
 
         {/* ── Section 1: The upload problem ──────────────────────────────── */}
 
-        <h2 id="the-upload-problem" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="the-upload-problem" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           The problem: most PDF signing tools upload your document
         </h2>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           You receive a contract by email. You need to sign it and return it. You search for &ldquo;sign PDF online free&rdquo; and land on DocuSign, HelloSign, iLovePDF, or Adobe Sign. You upload the document, draw or type your signature, and download the signed version.
         </p>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           But here is what just happened: your unsigned contract — potentially containing your personal details, payment terms, or confidential business information — was uploaded to a third-party server. For services offering free-tier signing, your document may be stored there for days. Their privacy policy says the file is deleted after processing, but you cannot verify this.
         </p>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           The documents that most need signing are often the most sensitive: employment contracts, NDAs, freelance agreements, supplier contracts, and lease agreements. For these, uploading to an unknown server before you have even added your signature is a real privacy concern.
         </p>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           I built{" "}
-          <Link href="/tools/pdf-sign" className="text-[#6366F1] hover:underline">SammaPix PDF Sign</Link>{" "}
+          <Link href="/tools/pdf-sign" className="text-ink hover:underline">SammaPix PDF Sign</Link>{" "}
           to handle the entire signing process inside your browser. No server is involved at any point. The tool uses{" "}
-          <a href="https://pdf-lib.js.org/" target="_blank" rel="noopener noreferrer" className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors">pdf-lib</a>{" "}
+          <a href="https://pdf-lib.js.org/" target="_blank" rel="noopener noreferrer" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">pdf-lib</a>{" "}
           — an open-source JavaScript library for reading and writing PDF files locally — to embed your signature on the page. And it is honest about a distinction that matters.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           What &ldquo;no upload&rdquo; means in technical terms
         </h3>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           When you drop a PDF into SammaPix PDF Sign, your browser reads it using the{" "}
-          <a href="https://developer.mozilla.org/en-US/docs/Web/API/FileReader" target="_blank" rel="noopener noreferrer" className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors">FileReader API</a>{" "}
+          <a href="https://developer.mozilla.org/en-US/docs/Web/API/FileReader" target="_blank" rel="noopener noreferrer" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">FileReader API</a>{" "}
           — a standard browser API for reading local files without any network access. Your signature (drawn on a canvas or uploaded as an image) exists only in browser memory. pdf-lib embeds it as a PDF XObject on the selected page. The signed output is downloaded via a{" "}
-          <code className="text-xs bg-gray-100 dark:bg-[#2A2A2A] px-1 py-0.5 rounded font-mono">blob:</code>{" "}
+          <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">blob:</code>{" "}
           URL directly from memory. Zero network requests carry your document or your signature to any remote server.
         </p>
 
         {/* ── Section 2: Visual vs certified ─────────────────────────────── */}
 
-        <h2 id="visual-vs-certified" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="visual-vs-certified" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Visual signature vs certified digital signature: the honest distinction
         </h2>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           Most &ldquo;sign PDF online&rdquo; searches conflate two different things that the industry calls by similar names. Being clear on this distinction will help you choose the right tool for your situation.
         </p>
 
@@ -363,145 +363,145 @@ export default function SignPdfOnlineFreePage() {
           <table className="w-full text-sm border-collapse">
             <thead>
               <tr>
-                <th className="text-left p-3 bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] font-medium text-gray-900 dark:text-[#E5E5E5]">Type</th>
-                <th className="text-left p-3 bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] font-medium text-gray-900 dark:text-[#E5E5E5]">What it is</th>
-                <th className="text-left p-3 bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] font-medium text-gray-900 dark:text-[#E5E5E5]">Tamper evidence</th>
-                <th className="text-left p-3 bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] font-medium text-gray-900 dark:text-[#E5E5E5]">Created by SammaPix PDF Sign?</th>
+                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Type</th>
+                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">What it is</th>
+                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Tamper evidence</th>
+                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Created by SammaPix PDF Sign?</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">Visual signature</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">A signature image (handwriting drawn on a canvas, or a PNG of your signature) embedded as a graphic on a PDF page. Looks like a handwritten signature.</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">No cryptographic tamper evidence. A determined editor can modify the document without invalidating the signature.</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium text-green-700 dark:text-green-400">Yes — this is what the tool produces</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Visual signature</td>
+                <td className="p-3 border border-gray-200 text-gray-600">A signature image (handwriting drawn on a canvas, or a PNG of your signature) embedded as a graphic on a PDF page. Looks like a handwritten signature.</td>
+                <td className="p-3 border border-gray-200 text-gray-600">No cryptographic tamper evidence. A determined editor can modify the document without invalidating the signature.</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium text-green-700">Yes — this is what the tool produces</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">Certified digital signature</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">A cryptographic signature using a private key and a certificate from a trusted Certificate Authority (CA). Links the signer&apos;s verified identity to the document via asymmetric cryptography.</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Yes. Any modification to the document after signing invalidates the cryptographic signature, which is detectable by any PDF reader.</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium text-gray-500 dark:text-gray-400">No — use DocuSign Advanced, Adobe Sign Advanced, or a qualified e-signature provider for this</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Certified digital signature</td>
+                <td className="p-3 border border-gray-200 text-gray-600">A cryptographic signature using a private key and a certificate from a trusted Certificate Authority (CA). Links the signer&apos;s verified identity to the document via asymmetric cryptography.</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Yes. Any modification to the document after signing invalidates the cryptographic signature, which is detectable by any PDF reader.</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium text-gray-500">No — use DocuSign Advanced, Adobe Sign Advanced, or a qualified e-signature provider for this</td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           SammaPix PDF Sign produces a visual signature. This is clear and honest. The distinction matters because the right choice depends entirely on what you are signing and who you are signing it with.
         </p>
 
         {/* ── Section 3: When visual is enough ───────────────────────────── */}
 
-        <h2 id="when-visual-is-enough" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="when-visual-is-enough" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           When a visual signature is sufficient
         </h2>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           For a large share of everyday document signing, a visual signature is legally sufficient and practically appropriate. Here is the framework:
         </p>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Freelance and consulting contracts.</strong> Both parties are exchanging PDFs over email — which already creates a traceable paper trail. A visual signature on the PDF combined with the email exchange constitutes clear evidence of intent to sign. Used by millions of freelancers daily.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800">Freelance and consulting contracts.</strong> Both parties are exchanging PDFs over email — which already creates a traceable paper trail. A visual signature on the PDF combined with the email exchange constitutes clear evidence of intent to sign. Used by millions of freelancers daily.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Non-disclosure agreements (NDAs).</strong> Standard mutual or one-way NDAs between businesses and individuals. A visual signature with a dated email chain showing both parties received and signed the document is a well-established and legally recognized practice in most jurisdictions.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800">Non-disclosure agreements (NDAs).</strong> Standard mutual or one-way NDAs between businesses and individuals. A visual signature with a dated email chain showing both parties received and signed the document is a well-established and legally recognized practice in most jurisdictions.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Internal company approvals and sign-offs.</strong> Internal documents where the signer and recipient are within the same organization — expense approvals, internal policy acknowledgments, project sign-offs. The organizational context provides identity verification.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800">Internal company approvals and sign-offs.</strong> Internal documents where the signer and recipient are within the same organization — expense approvals, internal policy acknowledgments, project sign-offs. The organizational context provides identity verification.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Vendor and supplier agreements for routine transactions.</strong> Standard vendor onboarding forms, terms and conditions acknowledgments, and routine service agreements between established parties.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800">Vendor and supplier agreements for routine transactions.</strong> Standard vendor onboarding forms, terms and conditions acknowledgments, and routine service agreements between established parties.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Employment offer letter acceptances.</strong> Accepting a job offer by signing and returning the offer letter PDF. Common practice in most industries, recognized as a binding acceptance of employment terms.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800">Employment offer letter acceptances.</strong> Accepting a job offer by signing and returning the offer letter PDF. Common practice in most industries, recognized as a binding acceptance of employment terms.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Personal forms where wet ink is impractical.</strong> Medical intake forms shared via PDF, school permission slips sent by email, rental application forms, and similar personal documents where the administrative process accepts digital returns.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800">Personal forms where wet ink is impractical.</strong> Medical intake forms shared via PDF, school permission slips sent by email, rental application forms, and similar personal documents where the administrative process accepts digital returns.
           </li>
         </ul>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           In the United States, the ESIGN Act (Electronic Signatures in Global and National Commerce Act, 2000) and the Uniform Electronic Transactions Act (UETA) establish that electronic signatures — including visual signatures — are legally valid for most contracts and agreements. In the European Union, eIDAS (EU Regulation 910/2014) recognizes Simple Electronic Signatures (SES) for everyday commercial transactions.
         </p>
 
         {/* ── Section 4: When you need certified ───────────────────────────── */}
 
-        <h2 id="when-you-need-certified" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="when-you-need-certified" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           When you need a certified digital signature
         </h2>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           A visual signature is not appropriate for every document. Here are the situations where you need a certified digital signature with cryptographic backing:
         </p>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Government filings and regulatory submissions.</strong> Tax authority submissions, regulatory filings, and government forms in many countries explicitly require certified digital signatures from government-recognized providers. A visual signature will be rejected.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800">Government filings and regulatory submissions.</strong> Tax authority submissions, regulatory filings, and government forms in many countries explicitly require certified digital signatures from government-recognized providers. A visual signature will be rejected.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Notarized and witnessed documents.</strong> Documents that require notarization — property transfers, power of attorney, wills, sworn affidavits — typically require wet-ink signatures or a qualified e-signature with identity verification. A visual signature is not a substitute for notarization.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800">Notarized and witnessed documents.</strong> Documents that require notarization — property transfers, power of attorney, wills, sworn affidavits — typically require wet-ink signatures or a qualified e-signature with identity verification. A visual signature is not a substitute for notarization.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">High-value financial contracts with dispute risk.</strong> When the contract value is significant and the parties may dispute document authenticity in court, a certified digital signature provides cryptographic proof that the document was not altered after signing. A visual signature does not provide this guarantee.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800">High-value financial contracts with dispute risk.</strong> When the contract value is significant and the parties may dispute document authenticity in court, a certified digital signature provides cryptographic proof that the document was not altered after signing. A visual signature does not provide this guarantee.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Contracts explicitly requiring a qualified e-signature under eIDAS.</strong> Some EU contracts — particularly in regulated industries like finance, healthcare, and insurance — require a Qualified Electronic Signature (QES), which requires a qualified certificate from a QTSP (Qualified Trust Service Provider) and identity verification. DocuSign Qualified, Adobe Sign EU Qualified, or a QTSP like Swisscom are appropriate for this.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800">Contracts explicitly requiring a qualified e-signature under eIDAS.</strong> Some EU contracts — particularly in regulated industries like finance, healthcare, and insurance — require a Qualified Electronic Signature (QES), which requires a qualified certificate from a QTSP (Qualified Trust Service Provider) and identity verification. DocuSign Qualified, Adobe Sign EU Qualified, or a QTSP like Swisscom are appropriate for this.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Documents where the counterparty explicitly requires certified signing.</strong> If the other party in a transaction explicitly requires DocuSign, Adobe Sign, or a specific certified e-signature platform, use their platform.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800">Documents where the counterparty explicitly requires certified signing.</strong> If the other party in a transaction explicitly requires DocuSign, Adobe Sign, or a specific certified e-signature platform, use their platform.
           </li>
         </ul>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           When in doubt, ask a lawyer familiar with contract law in your jurisdiction. The distinction between Simple, Advanced, and Qualified Electronic Signatures under eIDAS is well-documented and jurisdiction-specific rules vary.
         </p>
 
         {/* ── Section 5: How browser signing works ───────────────────────── */}
 
-        <h2 id="how-browser-signing-works" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="how-browser-signing-works" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           How browser-based PDF signing works
         </h2>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           Understanding the mechanism helps you trust the output and know exactly what the resulting file contains. Here is what happens when you sign a PDF with this tool:
         </p>
 
         <ol className="mb-4 space-y-3">
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Your browser reads the PDF.</strong> The FileReader API loads the file into browser memory as an ArrayBuffer. No network request is made. The document stays on your device from this point through download.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Your browser reads the PDF.</strong> The FileReader API loads the file into browser memory as an ArrayBuffer. No network request is made. The document stays on your device from this point through download.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Your signature is captured.</strong> If you draw your signature on the canvas, the browser&apos;s Canvas API captures your stroke paths as a raster image. If you upload a PNG, the image is read into browser memory. In both cases, the signature exists only in your browser — it is never sent anywhere.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Your signature is captured.</strong> If you draw your signature on the canvas, the browser&apos;s Canvas API captures your stroke paths as a raster image. If you upload a PNG, the image is read into browser memory. In both cases, the signature exists only in your browser — it is never sent anywhere.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">pdf-lib parses the PDF structure.</strong> The library reads the document&apos;s internal page tree, resources, and content streams. Existing content is preserved intact.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">pdf-lib parses the PDF structure.</strong> The library reads the document&apos;s internal page tree, resources, and content streams. Existing content is preserved intact.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">The signature is embedded as a PDF XObject.</strong> pdf-lib encodes the signature image as a PDF image resource (XObject) and appends a drawing instruction to the target page&apos;s content stream at the coordinates you specified. The signature appears at the position, size, and rotation you chose.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">The signature is embedded as a PDF XObject.</strong> pdf-lib encodes the signature image as a PDF image resource (XObject) and appends a drawing instruction to the target page&apos;s content stream at the coordinates you specified. The signature appears at the position, size, and rotation you chose.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">The signed PDF is offered for download.</strong> pdf-lib serializes the updated document to an ArrayBuffer, which is wrapped in a Blob and downloaded via a{" "}
-            <code className="text-xs bg-gray-100 dark:bg-[#2A2A2A] px-1 py-0.5 rounded font-mono">blob:</code>{" "}
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">The signed PDF is offered for download.</strong> pdf-lib serializes the updated document to an ArrayBuffer, which is wrapped in a Blob and downloaded via a{" "}
+            <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">blob:</code>{" "}
             URL. No network request. Nothing leaves your device.
           </li>
         </ol>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           The resulting file is a standard PDF with your signature image embedded as a permanent graphic element on the page. It opens correctly in Adobe Reader, Chrome, Firefox, Preview on macOS, and any other PDF viewer. The signature is rendered at native resolution and is not removable without editing the PDF content stream.
         </p>
 
         {/* ── Tool CTA #1 ────────────────────────────────────────────────── */}
 
-        <div data-tts-skip className="bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 rounded-md p-5 mb-8">
-          <p className="text-sm font-medium text-gray-900 dark:text-[#E5E5E5] mb-2">Sign your PDF in your browser, no upload needed</p>
-          <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-3">
+        <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
+          <p className="text-sm font-medium text-gray-900 mb-2">Sign your PDF in your browser, no upload needed</p>
+          <p className="text-sm text-gray-600 mb-3">
             Draw your signature or upload a PNG. Placed on your PDF via pdf-lib. File never leaves your device.
             Honest about visual vs certified signatures. Free, no signup.
           </p>
           <Link
             href="/tools/pdf-sign"
-            className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 dark:bg-white text-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
           >
             Open PDF Sign, Free <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
           </Link>
@@ -509,51 +509,51 @@ export default function SignPdfOnlineFreePage() {
 
         {/* ── Section 6: Draw vs upload ──────────────────────────────────── */}
 
-        <h2 id="draw-vs-upload" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="draw-vs-upload" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Draw vs upload: which signature method to use
         </h2>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           SammaPix PDF Sign gives you two ways to create your signature. Each produces a different result and suits different situations.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Draw: sign by hand on the canvas
         </h3>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           Drawing your signature on the canvas produces a handwritten-looking signature captured in real time from your mouse, trackpad, or touchscreen. This is the closest equivalent to signing with a pen and is the most natural method for most people. On a trackpad or touchscreen, the result closely resembles your actual handwriting. Using a mouse generally produces a slightly less natural look — most people find a touchscreen or stylus produces the best result.
         </p>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-2 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Best for:</strong> quick signing on a device you are working on. No need to prepare any image file in advance.
+          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
+            <strong className="text-gray-800">Best for:</strong> quick signing on a device you are working on. No need to prepare any image file in advance.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-2 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Drawback:</strong> the result varies depending on your input device. A mouse signature looks less fluid than a touchscreen or stylus signature.
+          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
+            <strong className="text-gray-800">Drawback:</strong> the result varies depending on your input device. A mouse signature looks less fluid than a touchscreen or stylus signature.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-2 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">The signature is captured on a white canvas.</strong> The tool exports it as a PNG with a transparent background, so only the ink strokes appear when placed on the PDF page.
+          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
+            <strong className="text-gray-800">The signature is captured on a white canvas.</strong> The tool exports it as a PNG with a transparent background, so only the ink strokes appear when placed on the PDF page.
           </li>
         </ul>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Upload: use a prepared signature image
         </h3>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           Uploading a pre-prepared signature image lets you use a high-quality, consistent version of your actual handwritten signature every time. The recommended workflow is to sign your name on paper with a black pen, photograph or scan it at high resolution, then remove the white background to get a clean transparent PNG.
         </p>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-2 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Best for:</strong> professional signing where you want your actual handwritten signature to appear on the document, consistently, every time.
+          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
+            <strong className="text-gray-800">Best for:</strong> professional signing where you want your actual handwritten signature to appear on the document, consistently, every time.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-2 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">File format:</strong> PNG with a transparent background is strongly recommended. A JPG with a white background will show a white rectangle behind the signature on the PDF page.
+          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
+            <strong className="text-gray-800">File format:</strong> PNG with a transparent background is strongly recommended. A JPG with a white background will show a white rectangle behind the signature on the PDF page.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-2 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">The signature image file:</strong> it is read into browser memory and never uploaded to any server. You can store the PNG locally and reuse it each time you need to sign a PDF.
+          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
+            <strong className="text-gray-800">The signature image file:</strong> it is read into browser memory and never uploaded to any server. You can store the PNG locally and reuse it each time you need to sign a PDF.
           </li>
         </ul>
 
@@ -561,24 +561,24 @@ export default function SignPdfOnlineFreePage() {
           <table className="w-full text-sm border-collapse">
             <thead>
               <tr>
-                <th className="text-left p-3 bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] font-medium text-gray-900 dark:text-[#E5E5E5]">Method</th>
-                <th className="text-left p-3 bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] font-medium text-gray-900 dark:text-[#E5E5E5]">Quality</th>
-                <th className="text-left p-3 bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] font-medium text-gray-900 dark:text-[#E5E5E5]">Preparation needed</th>
-                <th className="text-left p-3 bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] font-medium text-gray-900 dark:text-[#E5E5E5]">Best for</th>
+                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Method</th>
+                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Quality</th>
+                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Preparation needed</th>
+                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Best for</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">Draw on canvas</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Depends on input device — best with stylus or touchscreen</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">None — sign directly in the browser</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Quick signing, routine documents</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Draw on canvas</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Depends on input device — best with stylus or touchscreen</td>
+                <td className="p-3 border border-gray-200 text-gray-600">None — sign directly in the browser</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Quick signing, routine documents</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">Upload PNG</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">High — use your actual handwritten signature at full resolution</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Scan / photograph signature, remove background to transparent PNG</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Professional signing, high-stakes documents, consistent look</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Upload PNG</td>
+                <td className="p-3 border border-gray-200 text-gray-600">High — use your actual handwritten signature at full resolution</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Scan / photograph signature, remove background to transparent PNG</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Professional signing, high-stakes documents, consistent look</td>
               </tr>
             </tbody>
           </table>
@@ -586,109 +586,109 @@ export default function SignPdfOnlineFreePage() {
 
         {/* ── Section 7: Step by step ───────────────────────────────────── */}
 
-        <h2 id="step-by-step" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="step-by-step" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           How to sign a PDF online free, step by step
         </h2>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           The full process takes about two minutes for most documents:
         </p>
 
         <ol className="mb-4 space-y-3">
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Go to sammapix.com/tools/pdf-sign</strong> in Chrome, Safari, Firefox, or Edge. No account required.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Go to sammapix.com/tools/pdf-sign</strong> in Chrome, Safari, Firefox, or Edge. No account required.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Drop your PDF onto the dropzone</strong> or click to browse. The file loads into browser memory. Nothing is sent to any server.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Drop your PDF onto the dropzone</strong> or click to browse. The file loads into browser memory. Nothing is sent to any server.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Create your signature.</strong> Click Draw and sign your name on the canvas using your mouse, trackpad, finger, or stylus. Or click Upload and load a PNG signature image from your device. Review the signature — if drawing, click Clear to try again.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Create your signature.</strong> Click Draw and sign your name on the canvas using your mouse, trackpad, finger, or stylus. Or click Upload and load a PNG signature image from your device. Review the signature — if drawing, click Clear to try again.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Select the target page.</strong> If your PDF has multiple pages, choose the page where the signature should appear (typically the last page, or wherever the signature line is).
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Select the target page.</strong> If your PDF has multiple pages, choose the page where the signature should appear (typically the last page, or wherever the signature line is).
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Position and size the signature.</strong> A preview of the page is shown. Click or drag to place the signature at the correct location. Resize as needed using the scale controls. Position it precisely over the signature line on the document.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Position and size the signature.</strong> A preview of the page is shown. Click or drag to place the signature at the correct location. Resize as needed using the scale controls. Position it precisely over the signature line on the document.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Click Apply Signature.</strong> pdf-lib embeds the signature image on the selected page at the coordinates you specified.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Click Apply Signature.</strong> pdf-lib embeds the signature image on the selected page at the coordinates you specified.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Download the signed PDF.</strong> Click Download. The signed document is served from browser memory. No network request. Open the downloaded file to verify the signature appears correctly on the page before sending it.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Download the signed PDF.</strong> Click Download. The signed document is served from browser memory. No network request. Open the downloaded file to verify the signature appears correctly on the page before sending it.
           </li>
         </ol>
 
         {/* ── Section 8: Signature image tips ──────────────────────────── */}
 
-        <h2 id="signature-image-tips" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="signature-image-tips" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           How to prepare a clean signature image
         </h2>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           If you want to use your actual handwritten signature as a PNG, here are two practical ways to prepare it:
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Option 1: phone photograph
         </h3>
 
         <ol className="mb-4 space-y-2">
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
             Sign your name on plain white paper with a dark-colored pen (black or dark blue). Use a consistent, deliberate stroke — not a hasty version. This will be your signature on documents going forward.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
             Photograph the paper in good lighting, flat on a table, with no shadows across the signature.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
             Open the photo in{" "}
-            <Link href="/tools/remove-bg" className="text-[#6366F1] hover:underline">SammaPix Remove Background</Link>{" "}
+            <Link href="/tools/remove-bg" className="text-ink hover:underline">SammaPix Remove Background</Link>{" "}
             to strip the white paper background, leaving only the signature strokes on a transparent background.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
             Download the result as a PNG. Store it locally. This is your reusable signature image.
           </li>
         </ol>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Option 2: document scanner app
         </h3>
 
         <ol className="mb-4 space-y-2">
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
             Sign on paper. Use a document scanner app (Microsoft Office Lens, Adobe Scan, or your phone&apos;s built-in document scan feature) to scan the signature at high resolution.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
             The scanner app typically applies contrast enhancement automatically, making the signature strokes crisp.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
             Export as PNG and remove the white background using{" "}
-            <Link href="/tools/remove-bg" className="text-[#6366F1] hover:underline">SammaPix Remove Background</Link>{" "}
+            <Link href="/tools/remove-bg" className="text-ink hover:underline">SammaPix Remove Background</Link>{" "}
             if the app does not produce a transparent PNG.
           </li>
         </ol>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           A PNG at least 600 pixels wide ensures your signature is sharp when scaled to typical sizes on a PDF page. Smaller source images may appear pixelated when enlarged.
         </p>
 
         {/* ── Tool CTA #2 ────────────────────────────────────────────────── */}
 
-        <div data-tts-skip className="bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 rounded-md p-5 mb-8">
-          <p className="text-sm font-medium text-gray-900 dark:text-[#E5E5E5] mb-2">Your document never leaves your device</p>
-          <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-3">
+        <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
+          <p className="text-sm font-medium text-gray-900 mb-2">Your document never leaves your device</p>
+          <p className="text-sm text-gray-600 mb-3">
             Draw your signature or upload a transparent PNG. Positioned precisely on your PDF via pdf-lib.
             No upload, no account. Verifiable via DevTools. Free.
           </p>
           <div className="flex flex-wrap gap-3">
             <Link
               href="/tools/pdf-sign"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 dark:bg-white text-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
             >
               Open PDF Sign, Free <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
             <Link
               href="/blog/add-signature-to-pdf-no-upload"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6366F1] hover:text-[#4F46E5]"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-ink"
             >
               Sign without uploading — full guide <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
@@ -697,40 +697,40 @@ export default function SignPdfOnlineFreePage() {
 
         {/* ── Section 9: Verify no upload ───────────────────────────────── */}
 
-        <h2 id="verify-no-upload" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="verify-no-upload" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           How to verify no upload happens
         </h2>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           You do not need to take my word for this. Here is how to verify it yourself in under two minutes:
         </p>
 
         <ol className="mb-4 space-y-3">
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Open DevTools.</strong> Press F12 (Windows/Linux) or Command Option I (Mac). In Safari, enable Developer Tools first in Settings, Advanced, Show Develop menu.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Open DevTools.</strong> Press F12 (Windows/Linux) or Command Option I (Mac). In Safari, enable Developer Tools first in Settings, Advanced, Show Develop menu.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Go to the Network tab.</strong> Click Network in DevTools. Clear any existing requests with the clear button.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Go to the Network tab.</strong> Click Network in DevTools. Clear any existing requests with the clear button.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Load your PDF, create your signature, position it, and click Apply Signature.</strong> Watch the Network panel throughout the entire process from file selection through download.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Load your PDF, create your signature, position it, and click Apply Signature.</strong> Watch the Network panel throughout the entire process from file selection through download.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Observe: zero outgoing requests carrying your file.</strong> You will see requests for static page assets (JavaScript, CSS, fonts) when the tool first loads. During the signing process and download, you will see no network activity carrying your document or your signature image. Everything happens in browser memory.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Observe: zero outgoing requests carrying your file.</strong> You will see requests for static page assets (JavaScript, CSS, fonts) when the tool first loads. During the signing process and download, you will see no network activity carrying your document or your signature image. Everything happens in browser memory.
           </li>
         </ol>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           Try the same test on DocuSign or iLovePDF — you will see a large outgoing POST request carrying your PDF bytes to their server immediately when you upload the file.
         </p>
 
         {/* ── Section 10: Comparison table ──────────────────────────────── */}
 
-        <h2 id="comparison-table" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="comparison-table" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Browser-based vs upload-based PDF signing: comparison
         </h2>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           Here is an objective comparison across the dimensions that matter when choosing how to sign a PDF online:
         </p>
 
@@ -738,46 +738,46 @@ export default function SignPdfOnlineFreePage() {
           <table className="w-full text-sm border-collapse">
             <thead>
               <tr>
-                <th className="text-left p-3 bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] font-medium text-gray-900 dark:text-[#E5E5E5]">Dimension</th>
-                <th className="text-left p-3 bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] font-medium text-gray-900 dark:text-[#E5E5E5]">Upload-based (DocuSign free, HelloSign, iLovePDF)</th>
-                <th className="text-left p-3 bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] font-medium text-gray-900 dark:text-[#E5E5E5]">Browser-based (SammaPix PDF Sign)</th>
+                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Dimension</th>
+                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Upload-based (DocuSign free, HelloSign, iLovePDF)</th>
+                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Browser-based (SammaPix PDF Sign)</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">Privacy</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Document uploaded to a remote server before signing. Server stores the file during processing.</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">File never leaves your device. Verifiable via browser DevTools Network tab.</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Privacy</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Document uploaded to a remote server before signing. Server stores the file during processing.</td>
+                <td className="p-3 border border-gray-200 text-gray-600">File never leaves your device. Verifiable via browser DevTools Network tab.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">Signature type</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Visual signature on free tiers. Certified digital signature on paid advanced/qualified tiers.</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Visual signature only — honest about this. Not a certified digital signature.</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Signature type</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Visual signature on free tiers. Certified digital signature on paid advanced/qualified tiers.</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Visual signature only — honest about this. Not a certified digital signature.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">Account required</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Usually required even on free plans.</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">No account required.</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Account required</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Usually required even on free plans.</td>
+                <td className="p-3 border border-gray-200 text-gray-600">No account required.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">Free signing limit</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">DocuSign free: 3 documents per month. HelloSign free: 3 documents per month.</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">No artificial signing limit imposed.</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Free signing limit</td>
+                <td className="p-3 border border-gray-200 text-gray-600">DocuSign free: 3 documents per month. HelloSign free: 3 documents per month.</td>
+                <td className="p-3 border border-gray-200 text-gray-600">No artificial signing limit imposed.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">Audit trail</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Full audit trail with timestamps and IP addresses on paid plans. Provides signing evidence for disputes.</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">No server-side audit trail — the document is processed locally. Use email exchange as your paper trail.</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Audit trail</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Full audit trail with timestamps and IP addresses on paid plans. Provides signing evidence for disputes.</td>
+                <td className="p-3 border border-gray-200 text-gray-600">No server-side audit trail — the document is processed locally. Use email exchange as your paper trail.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">Speed</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Upload and download add time. Account creation required first time.</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Instant. No upload, no account. Load the tool, sign, download.</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Speed</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Upload and download add time. Account creation required first time.</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Instant. No upload, no account. Load the tool, sign, download.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">Best for</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">High-stakes contracts requiring certified digital signatures, audit trails, and identity verification. Multi-party signing workflows.</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Everyday signing where a visual signature is sufficient and privacy is a priority. No account, no upload, no limit.</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Best for</td>
+                <td className="p-3 border border-gray-200 text-gray-600">High-stakes contracts requiring certified digital signatures, audit trails, and identity verification. Multi-party signing workflows.</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Everyday signing where a visual signature is sufficient and privacy is a priority. No account, no upload, no limit.</td>
               </tr>
             </tbody>
           </table>
@@ -785,67 +785,67 @@ export default function SignPdfOnlineFreePage() {
 
         {/* ── Section 11: Related PDF tools ────────────────────────────── */}
 
-        <h2 id="related-pdf-tools" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="related-pdf-tools" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Other PDF tools that run in your browser
         </h2>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           SammaPix offers a full suite of browser-based PDF tools, all with no upload and no server processing. Here is when to use each alongside PDF signing:
         </p>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]"><Link href="/tools/pdf-protect" className="text-[#6366F1] hover:underline">PDF Protect</Link></strong>: add a password to your signed PDF before sending it. Only the recipient who has the password can open the document. See{" "}
-            <Link href="/blog/password-protect-pdf-online-no-upload" className="text-[#6366F1] hover:underline">Password Protect a PDF Online Without Uploading It</Link>.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800"><Link href="/tools/pdf-protect" className="text-ink hover:underline">PDF Protect</Link></strong>: add a password to your signed PDF before sending it. Only the recipient who has the password can open the document. See{" "}
+            <Link href="/blog/password-protect-pdf-online-no-upload" className="text-ink hover:underline">Password Protect a PDF Online Without Uploading It</Link>.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]"><Link href="/tools/pdf-watermark" className="text-[#6366F1] hover:underline">PDF Watermark</Link></strong>: stamp DRAFT or CONFIDENTIAL diagonally across a PDF before sending it for review and signature. Watermarked documents make clear the version is not final. See{" "}
-            <Link href="/blog/add-watermark-to-pdf-online" className="text-[#6366F1] hover:underline">Add a Watermark to a PDF Online Free</Link>.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800"><Link href="/tools/pdf-watermark" className="text-ink hover:underline">PDF Watermark</Link></strong>: stamp DRAFT or CONFIDENTIAL diagonally across a PDF before sending it for review and signature. Watermarked documents make clear the version is not final. See{" "}
+            <Link href="/blog/add-watermark-to-pdf-online" className="text-ink hover:underline">Add a Watermark to a PDF Online Free</Link>.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]"><Link href="/tools/redact-pdf" className="text-[#6366F1] hover:underline">PDF Redact</Link></strong>: remove sensitive information from a PDF before distributing it. Useful for contracts that need certain clauses redacted before sharing with a specific party.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800"><Link href="/tools/redact-pdf" className="text-ink hover:underline">PDF Redact</Link></strong>: remove sensitive information from a PDF before distributing it. Useful for contracts that need certain clauses redacted before sharing with a specific party.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]"><Link href="/tools/pdf-compress" className="text-[#6366F1] hover:underline">PDF Compress</Link></strong>: reduce the file size of a signed PDF before emailing it. Useful when the signed document exceeds email attachment limits.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800"><Link href="/tools/pdf-compress" className="text-ink hover:underline">PDF Compress</Link></strong>: reduce the file size of a signed PDF before emailing it. Useful when the signed document exceeds email attachment limits.
           </li>
         </ul>
 
         {/* ── Tool CTA #3 ────────────────────────────────────────────────── */}
 
-        <div data-tts-skip className="bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] rounded-md p-5 mb-8">
-          <p className="text-sm font-medium text-gray-900 dark:text-[#E5E5E5] mb-2">All your PDF needs, all in-browser</p>
-          <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-3">
+        <div data-tts-skip className="bg-gray-50 border border-gray-200 rounded-md p-5 mb-8">
+          <p className="text-sm font-medium text-gray-900 mb-2">All your PDF needs, all in-browser</p>
+          <p className="text-sm text-gray-600 mb-3">
             Sign, protect, watermark, redact, and compress PDFs without uploading them anywhere.
             All tools run locally in your browser via pdf-lib. No server. No signup.
           </p>
           <div className="flex flex-wrap gap-3">
             <Link
               href="/tools/pdf-sign"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6366F1] hover:text-[#4F46E5]"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-ink"
             >
               Sign PDF <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
             <Link
               href="/tools/pdf-protect"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6366F1] hover:text-[#4F46E5]"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-ink"
             >
               Protect PDF <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
             <Link
               href="/tools/pdf-watermark"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6366F1] hover:text-[#4F46E5]"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-ink"
             >
               Watermark PDF <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
             <Link
               href="/tools/redact-pdf"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6366F1] hover:text-[#4F46E5]"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-ink"
             >
               Redact PDF <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
             <Link
               href="/tools/pdf-compress"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6366F1] hover:text-[#4F46E5]"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-ink"
             >
               Compress PDF <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
@@ -855,13 +855,13 @@ export default function SignPdfOnlineFreePage() {
         {/* ── FAQ ──────────────────────────────────────────────────────────── */}
 
         <section id="faq">
-          <h2 className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+          <h2 className="font-display text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
             FAQ
           </h2>
           {faqSchema.mainEntity.map((item, i) => (
             <div key={i} className="mb-6">
-              <h3 className="text-base font-medium text-gray-900 dark:text-[#E5E5E5] mb-2">{item.name}</h3>
-              <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed">{item.acceptedAnswer.text}</p>
+              <h3 className="font-display text-base font-medium text-gray-900 mb-2">{item.name}</h3>
+              <p className="text-sm text-gray-600 leading-relaxed">{item.acceptedAnswer.text}</p>
             </div>
           ))}
         </section>

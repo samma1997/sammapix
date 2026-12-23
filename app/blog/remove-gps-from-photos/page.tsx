@@ -63,22 +63,22 @@ export default function RemoveGpsFromPhotosPage() {
               className="w-full rounded-lg"
               loading="eager"
             />
-            <figcaption className="text-xs text-[#A3A3A3] mt-2 text-center">
+            <figcaption className="text-xs text-grey/70 mt-2 text-center">
               Your photos carry more data than you think - Photo by Scott Webb on Unsplash
             </figcaption>
           </figure>
         }
         ctaBlock={
-          <div className="bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 rounded-md p-6">
-            <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mb-2">
+          <div className="bg-paper border border-hair rounded-md p-6">
+            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
               Try SammaPix free
             </h3>
-            <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-4">
+            <p className="text-sm text-gray-600 mb-4">
               Compress, convert to WebP, strip GPS and EXIF metadata- no signup needed. 100% client-side, your images never leave your browser.
             </p>
             <Link
               href="/"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 dark:bg-white text-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
             >
               Start optimizing
               <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -87,39 +87,39 @@ export default function RemoveGpsFromPhotosPage() {
         }
       >
         {/* Privacy risk callout */}
-        <div className="flex items-start gap-3 bg-amber-50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900/50 rounded-md px-4 py-4 mb-8">
-          <AlertTriangle className="h-4 w-4 text-amber-600 dark:text-amber-500 mt-0.5 shrink-0" strokeWidth={1.5} />
-          <p className="text-sm text-amber-800 dark:text-amber-300 leading-relaxed">
+        <div className="flex items-start gap-3 bg-paper border border-hair rounded-md px-4 py-4 mb-8">
+          <AlertTriangle className="h-4 w-4 text-ink mt-0.5 shrink-0" strokeWidth={1.5} />
+          <p className="text-sm text-ink leading-relaxed">
             A photo taken at your home contains GPS coordinates accurate to within a few meters. Anyone who downloads that photo can extract the exact address where you live.
           </p>
         </div>
 
         {/* Section 1 */}
-        <h2 id="what-is-gps-metadata" className="text-lg font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3">
+        <h2 id="what-is-gps-metadata" className="text-lg font-semibold text-gray-900 mt-10 mb-3">
           What is GPS metadata and where does it come from?
         </h2>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
-          Every digital photo contains a hidden block of data called <a href="https://en.wikipedia.org/wiki/Exif" target="_blank" rel="noopener noreferrer" className="text-[#6366F1] hover:underline">EXIF (Exchangeable Image File Format)</a>. This metadata is written by your camera or smartphone at the moment you take the shot, and it travels with the file everywhere you copy or upload it.
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+          Every digital photo contains a hidden block of data called <a href="https://en.wikipedia.org/wiki/Exif" target="_blank" rel="noopener noreferrer" className="text-ink hover:underline">EXIF (Exchangeable Image File Format)</a>. This metadata is written by your camera or smartphone at the moment you take the shot, and it travels with the file everywhere you copy or upload it.
         </p>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           EXIF data includes useful information like camera model, lens settings, shutter speed, and ISO. But when location services are enabled on your phone- which they are by default on most devices- it also records GPS coordinates: latitude, longitude, and often altitude, accurate to within a few meters.
         </p>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           This data is invisible when you look at the photo normally. You cannot see it in the image itself. But it is embedded in the file, and any tool that reads EXIF metadata- including free online tools, desktop software, and command-line utilities- can extract it instantly.
         </p>
 
         {/* Metadata fields list */}
-        <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md divide-y divide-[#E5E5E5] dark:divide-[#2A2A2A] mb-6 mt-4">
+        <div className="border border-hair rounded-md divide-y divide-hair mb-6 mt-4">
           {[
             { icon: MapPin, label: "GPS Coordinates", detail: "Latitude and longitude, accurate to ~3 meters" },
             { icon: Camera, label: "Device & Lens", detail: "Exact phone model, camera app, lens focal length" },
             { icon: Shield, label: "Timestamp", detail: "Date and time the photo was taken, down to the second" },
           ].map(({ icon: Icon, label, detail }) => (
             <div key={label} className="flex items-center gap-3 px-4 py-3">
-              <Icon className="h-4 w-4 text-[#A3A3A3] shrink-0" strokeWidth={1.5} />
+              <Icon className="h-4 w-4 text-grey/70 shrink-0" strokeWidth={1.5} />
               <div>
-                <span className="text-xs font-medium text-gray-700 dark:text-[#E5E5E5]">{label}</span>
-                <span className="text-xs text-gray-400 dark:text-[#737373] ml-2">{detail}</span>
+                <span className="text-xs font-medium text-gray-700">{label}</span>
+                <span className="text-xs text-gray-400 ml-2">{detail}</span>
               </div>
             </div>
           ))}
@@ -132,52 +132,52 @@ export default function RemoveGpsFromPhotosPage() {
             className="w-full rounded-lg"
             loading="lazy"
           />
-          <figcaption className="text-xs text-[#A3A3A3] mt-2 text-center">
+          <figcaption className="text-xs text-grey/70 mt-2 text-center">
             Every smartphone photo embeds GPS coordinates by default - Photo by Rodion Kutsaiev on Unsplash
           </figcaption>
         </figure>
 
         {/* Section 2 */}
-        <h2 id="real-world-privacy-risks" className="text-lg font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3">
+        <h2 id="real-world-privacy-risks" className="text-lg font-semibold text-gray-900 mt-10 mb-3">
           Real-world privacy risks from GPS photo metadata
         </h2>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           The risks are not theoretical. There are documented cases where GPS metadata in photos led to serious privacy breaches.
         </p>
 
-        <h3 className="text-sm font-semibold text-gray-800 dark:text-[#D4D4D4] mt-6 mb-2">
+        <h3 className="font-display text-sm font-semibold text-gray-800 mt-6 mb-2">
           Home address exposure
         </h3>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           When you photograph something in your home- a product you are selling on Craigslist or Facebook Marketplace, a pet, a room- and upload it without removing metadata, the GPS coordinates in that file reveal your home address to anyone who downloads it. Stalking cases have been traced back to exactly this scenario.
         </p>
 
-        <h3 className="text-sm font-semibold text-gray-800 dark:text-[#D4D4D4] mt-6 mb-2">
+        <h3 className="font-display text-sm font-semibold text-gray-800 mt-6 mb-2">
           Celebrity and journalist location tracking
         </h3>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           In 2012, Vice Media published photos of John McAfee while he was in hiding in Central America. The iPhone photos embedded GPS coordinates in the EXIF data, revealing his exact location to authorities. More recently, journalists reporting in conflict zones have been exposed because their published photos contained GPS data showing where they were operating.
         </p>
 
-        <h3 className="text-sm font-semibold text-gray-800 dark:text-[#D4D4D4] mt-6 mb-2">
+        <h3 className="font-display text-sm font-semibold text-gray-800 mt-6 mb-2">
           Workplace and routine mapping
         </h3>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           A series of photos posted over time can map your entire daily routine. GPS timestamps in photo series reveal where you work, where your children go to school, and the routes you travel regularly. This is the kind of data that stalkers, abusive ex-partners, and bad actors actively look for.
         </p>
 
-        <h3 className="text-sm font-semibold text-gray-800 dark:text-[#D4D4D4] mt-6 mb-2">
+        <h3 className="font-display text-sm font-semibold text-gray-800 mt-6 mb-2">
           Military and operational security
         </h3>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           In 2007, US Army soldiers photographed newly delivered Apache helicopters in Iraq and posted the photos online. The GPS metadata revealed the exact coordinates of the military base. The Army had to update its digital photography policy after the incident.
         </p>
 
         {/* Section 3 */}
-        <h2 id="social-media-strip" className="text-lg font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3">
+        <h2 id="social-media-strip" className="text-lg font-semibold text-gray-900 mt-10 mb-3">
           Do social media platforms remove GPS metadata automatically?
         </h2>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           Some platforms do strip EXIF data when you upload - Instagram, Facebook, and Twitter/X all remove most metadata from uploaded photos on their servers. However, this is not a privacy guarantee for several reasons:
         </p>
         <ul className="space-y-2 mb-4 pl-4">
@@ -187,27 +187,27 @@ export default function RemoveGpsFromPhotosPage() {
             "The photo exists in its original form on your device and in your cloud backup, from where it can be shared directly.",
             "You may share photos via email, messaging apps, or file transfer- bypassing any platform-level stripping entirely.",
           ].map((item) => (
-            <li key={item} className="flex items-start gap-2 text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed">
-              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-300 dark:bg-[#525252] shrink-0" />
+            <li key={item} className="flex items-start gap-2 text-sm text-gray-600 leading-relaxed">
+              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-300 shrink-0" />
               {item}
             </li>
           ))}
         </ul>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           The safe approach is to remove GPS metadata from the source file before sharing it anywhere. That way it does not matter which platform you use or how they handle uploads.
         </p>
 
         {/* Section 4 - Step by step */}
-        <h2 id="how-to-remove-gps" className="text-lg font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3">
+        <h2 id="how-to-remove-gps" className="text-lg font-semibold text-gray-900 mt-10 mb-3">
           How to remove GPS data from photos using SammaPix EXIF Viewer
         </h2>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
-          <Link href="/tools/exif" className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#525252] hover:decoration-gray-600 dark:hover:decoration-[#A3A3A3] transition-colors">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+          <Link href="/tools/exif" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-600 transition-colors">
             SammaPix EXIF Viewer
           </Link>{" "}
           is a free, browser-based tool that reads and strips EXIF metadata from your photos entirely on your device. Your files never leave your browser- no upload to any server, no cloud processing, no account required.
         </p>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-4">
+        <p className="text-sm text-gray-600 leading-relaxed mb-4">
           Here is the complete process, step by step.
         </p>
 
@@ -241,12 +241,12 @@ export default function RemoveGpsFromPhotosPage() {
             },
           ].map(({ step, title, body }) => (
             <div key={step} className="flex gap-4">
-              <div className="flex-shrink-0 w-6 h-6 rounded-full bg-[#F5F5F5] dark:bg-[#252525] border border-[#E5E5E5] dark:border-[#333] flex items-center justify-center mt-0.5">
-                <span className="text-[11px] font-semibold text-gray-600 dark:text-[#A3A3A3]">{step}</span>
+              <div className="flex-shrink-0 w-6 h-6 rounded-full bg-paper border border-hair flex items-center justify-center mt-0.5">
+                <span className="text-[11px] font-semibold text-gray-600">{step}</span>
               </div>
               <div>
-                <p className="text-sm font-semibold text-gray-800 dark:text-[#E5E5E5] mb-1">{title}</p>
-                <p className="text-sm text-gray-500 dark:text-[#737373] leading-relaxed">{body}</p>
+                <p className="text-sm font-semibold text-gray-800 mb-1">{title}</p>
+                <p className="text-sm text-gray-500 leading-relaxed">{body}</p>
               </div>
             </div>
           ))}
@@ -255,10 +255,10 @@ export default function RemoveGpsFromPhotosPage() {
         {/* CTA inline */}
         <Link
           href="/tools/exif"
-          className="flex items-center justify-between gap-4 bg-[#171717] text-white rounded-md px-6 py-5 hover:bg-[#262626] transition-colors group mt-6 mb-8"
+          className="flex items-center justify-between gap-4 bg-ink text-white rounded-md px-6 py-5 hover:bg-ink/85 transition-colors group mt-6 mb-8"
         >
           <div>
-            <p className="text-xs font-medium text-[#A3A3A3] uppercase tracking-wide mb-1">
+            <p className="text-xs font-medium text-grey/70 uppercase tracking-wide mb-1">
               Free tool- no signup
             </p>
             <p className="text-sm font-semibold text-white leading-snug">
@@ -266,45 +266,45 @@ export default function RemoveGpsFromPhotosPage() {
             </p>
           </div>
           <ArrowRight
-            className="h-4 w-4 text-[#737373] group-hover:text-white group-hover:translate-x-0.5 transition-all shrink-0"
+            className="h-4 w-4 text-grey group-hover:text-white group-hover:translate-x-0.5 transition-all shrink-0"
             strokeWidth={1.5}
           />
         </Link>
 
         {/* Section 5 */}
-        <h2 id="other-methods" className="text-lg font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3">
+        <h2 id="other-methods" className="text-lg font-semibold text-gray-900 mt-10 mb-3">
           Other methods to remove GPS from photos
         </h2>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           If you prefer to work with your files locally or need to process large batches, there are alternatives.
         </p>
 
-        <h3 className="text-sm font-semibold text-gray-800 dark:text-[#D4D4D4] mt-6 mb-2">
+        <h3 className="font-display text-sm font-semibold text-gray-800 mt-6 mb-2">
           Windows: File Properties
         </h3>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           Right-click the image, select Properties, go to the Details tab, and click "Remove Properties and Personal Information" at the bottom. You can choose to remove all metadata or specific fields. This method works for single files and is built into Windows 10 and 11- no software to install.
         </p>
 
-        <h3 className="text-sm font-semibold text-gray-800 dark:text-[#D4D4D4] mt-6 mb-2">
+        <h3 className="font-display text-sm font-semibold text-gray-800 mt-6 mb-2">
           macOS: Preview
         </h3>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           macOS Preview does not strip EXIF data when you export a photo. For reliable GPS removal on Mac, use a dedicated tool. Image Capture in macOS does not remove metadata either. The most reliable free option on Mac is to export via Photos app with the "Location" option disabled, or use a browser-based tool like SammaPix EXIF Viewer.
         </p>
 
-        <h3 className="text-sm font-semibold text-gray-800 dark:text-[#D4D4D4] mt-6 mb-2">
+        <h3 className="font-display text-sm font-semibold text-gray-800 mt-6 mb-2">
           iPhone: Settings
         </h3>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
-          You can prevent GPS data from being written in the first place. Go to Settings &rarr; Privacy &amp; Security &rarr; <a href="https://support.apple.com/guide/iphone/control-the-location-information-you-share-iph3dd5f9be/ios" target="_blank" rel="noopener noreferrer" className="text-[#6366F1] hover:underline">Location Services</a> &rarr; Camera, and set it to "Never." This stops your camera app from embedding GPS coordinates in new photos. To strip GPS from existing photos before sharing, use the Share sheet and enable "Strip location data" in iOS 17+.
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+          You can prevent GPS data from being written in the first place. Go to Settings &rarr; Privacy &amp; Security &rarr; <a href="https://support.apple.com/guide/iphone/control-the-location-information-you-share-iph3dd5f9be/ios" target="_blank" rel="noopener noreferrer" className="text-ink hover:underline">Location Services</a> &rarr; Camera, and set it to "Never." This stops your camera app from embedding GPS coordinates in new photos. To strip GPS from existing photos before sharing, use the Share sheet and enable "Strip location data" in iOS 17+.
         </p>
 
-        <h3 className="text-sm font-semibold text-gray-800 dark:text-[#D4D4D4] mt-6 mb-2">
+        <h3 className="font-display text-sm font-semibold text-gray-800 mt-6 mb-2">
           Command line: ExifTool
         </h3>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
-          For technical users and batch processing, ExifTool is the standard: <code className="text-xs bg-[#F5F5F5] dark:bg-[#252525] px-1.5 py-0.5 rounded text-gray-700 dark:text-[#D4D4D4]">exiftool -gps:all= -overwrite_original photo.jpg</code> removes all GPS tags from a file. Use <code className="text-xs bg-[#F5F5F5] dark:bg-[#252525] px-1.5 py-0.5 rounded text-gray-700 dark:text-[#D4D4D4]">-r</code> flag for recursive directory processing. Powerful but requires installation and command-line comfort.
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+          For technical users and batch processing, ExifTool is the standard: <code className="text-xs bg-paper px-1.5 py-0.5 rounded text-gray-700">exiftool -gps:all= -overwrite_original photo.jpg</code> removes all GPS tags from a file. Use <code className="text-xs bg-paper px-1.5 py-0.5 rounded text-gray-700">-r</code> flag for recursive directory processing. Powerful but requires installation and command-line comfort.
         </p>
 
         <figure className="my-8">
@@ -314,36 +314,36 @@ export default function RemoveGpsFromPhotosPage() {
             className="w-full rounded-lg"
             loading="lazy"
           />
-          <figcaption className="text-xs text-[#A3A3A3] mt-2 text-center">
+          <figcaption className="text-xs text-grey/70 mt-2 text-center">
             GPS coordinates in your photos can pinpoint your exact location - Photo by Capturing the human heart on Unsplash
           </figcaption>
         </figure>
 
         {/* Section 6 */}
-        <h2 id="compress-and-clean" className="text-lg font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3">
+        <h2 id="compress-and-clean" className="text-lg font-semibold text-gray-900 mt-10 mb-3">
           Compress and clean in one step
         </h2>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           If you are preparing photos for a website or social post, you likely want to both strip GPS metadata and reduce file size before uploading. Doing both separately doubles the work.
         </p>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           SammaPix handles both in a single workflow.{" "}
-          <Link href="/tools/compress" className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#525252] hover:decoration-gray-600 dark:hover:decoration-[#A3A3A3] transition-colors">
+          <Link href="/tools/compress" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-600 transition-colors">
             The compress tool
           </Link>{" "}
           strips EXIF metadata as part of the compression process- when you compress a photo, the output file contains no GPS data and no other metadata that could identify you or your location. You get a lighter file and a cleaner file in one download, entirely processed in your browser.
         </p>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           Use{" "}
-          <Link href="/tools/exif" className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#525252] hover:decoration-gray-600 dark:hover:decoration-[#A3A3A3] transition-colors">
+          <Link href="/tools/exif" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-600 transition-colors">
             EXIF Viewer
           </Link>{" "}
           when you need to inspect metadata first, remove it without re-compressing, or verify that a file is clean before sharing. Use the compress tool when you want the full optimization pipeline- metadata removal, compression, and optional WebP conversion- in one pass.
         </p>
 
         {/* FAQ */}
-        <div className="mt-10 pt-8 border-t border-gray-100 dark:border-[#2A2A2A]">
-          <h2 id="faq" className="text-lg font-semibold text-gray-900 dark:text-[#E5E5E5] mb-6">
+        <div className="mt-10 pt-8 border-t border-gray-100">
+          <h2 id="faq" className="text-lg font-semibold text-gray-900 mb-6">
             FAQ
           </h2>
           <div className="space-y-6">
@@ -366,8 +366,8 @@ export default function RemoveGpsFromPhotosPage() {
               },
             ].map(({ q, a }) => (
               <div key={q}>
-                <h3 className="text-sm font-semibold text-gray-800 dark:text-[#E5E5E5] mb-1.5">{q}</h3>
-                <p className="text-sm text-gray-500 dark:text-[#737373] leading-relaxed">{a}</p>
+                <h3 className="font-display text-sm font-semibold text-gray-800 mb-1.5">{q}</h3>
+                <p className="text-sm text-gray-500 leading-relaxed">{a}</p>
               </div>
             ))}
           </div>

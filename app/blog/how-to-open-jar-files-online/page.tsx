@@ -174,24 +174,24 @@ export default function HowToOpenJarFilesPage() {
               className="w-full rounded-lg"
               loading="eager"
             />
-            <figcaption className="text-xs text-[#A3A3A3] mt-2 text-center">
+            <figcaption className="text-xs text-grey/70 mt-2 text-center">
               JAR files package compiled Java code and resources into a single archive
             </figcaption>
           </figure>
         }
         ctaBlock={
-          <div className="bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 rounded-md p-6">
-            <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mb-2">
+          <div className="bg-paper border border-hair rounded-md p-6">
+            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
               Open your JAR or WAR right now, nothing to install
             </h3>
-            <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-4">
+            <p className="text-sm text-gray-600 mb-4">
               SammaPix JAR File Extractor runs in your browser. Drop your .jar or .war, browse the
               contents, and download individual files or the whole archive as ZIP. Your code never
               leaves your device.
             </p>
             <Link
               href="/tools/extract-jar"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 dark:bg-white text-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
             >
               Open JAR File, Free <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
@@ -200,119 +200,119 @@ export default function HowToOpenJarFilesPage() {
       >
 
         {/* Quick Answer */}
-        <div className="mb-8 p-4 bg-gray-50 dark:bg-[#1E1E1E] border-l-4 border-[#6366F1] rounded-r-md">
-          <p className="text-xs font-semibold text-[#6366F1] mb-1.5 uppercase tracking-wide">
+        <div className="mb-8 p-4 bg-gray-50 border-l-4 border-ink rounded-r-md">
+          <p className="text-xs font-semibold text-ink mb-1.5 uppercase tracking-wide">
             Quick Answer
           </p>
-          <p className="text-sm text-gray-700 dark:text-[#A3A3A3] leading-relaxed">
+          <p className="text-sm text-gray-700 leading-relaxed">
             A JAR is just a ZIP with a different extension. The quickest way to open one without installing anything is the{" "}
-            <Link href="/tools/extract-jar" className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2">
+            <Link href="/tools/extract-jar" className="text-gray-900 underline underline-offset-2">
               SammaPix JAR File Extractor
             </Link>
             : drop your .jar or .war in the browser, browse the contents instantly, and download whatever you need. No Java, no IDE, nothing uploaded to a server.
           </p>
         </div>
 
-        <h2 id="what-is-jar" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="what-is-jar" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           What a JAR file actually is
         </h2>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
-          JAR stands for <strong className="text-gray-800 dark:text-[#E5E5E5]">Java Archive</strong>. Under the hood it is a standard ZIP file: the Java team simply added a .jar extension and a mandatory <code className="text-xs px-1.5 py-0.5 bg-gray-100 dark:bg-[#2A2A2A] rounded text-gray-800 dark:text-[#E5E5E5]">META-INF/MANIFEST.MF</code> file that describes what the archive contains. Because it is ZIP, every ZIP-capable tool can open it.
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+          JAR stands for <strong className="text-gray-800">Java Archive</strong>. Under the hood it is a standard ZIP file: the Java team simply added a .jar extension and a mandatory <code className="text-xs px-1.5 py-0.5 bg-gray-100 rounded text-gray-800">META-INF/MANIFEST.MF</code> file that describes what the archive contains. Because it is ZIP, every ZIP-capable tool can open it.
         </p>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
-          You encounter JAR files in many contexts: Java library dependencies (every Maven and Gradle project downloads hundreds of them), Android SDK tools, Minecraft mods, Jenkins plugins, and application servers like Tomcat and Wildfly. Developers also distribute self-contained programs as fat-JARs or uber-JARs, where all dependencies are bundled into a single .jar that you run with <code className="text-xs px-1.5 py-0.5 bg-gray-100 dark:bg-[#2A2A2A] rounded text-gray-800 dark:text-[#E5E5E5]">java -jar</code>.
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+          You encounter JAR files in many contexts: Java library dependencies (every Maven and Gradle project downloads hundreds of them), Android SDK tools, Minecraft mods, Jenkins plugins, and application servers like Tomcat and Wildfly. Developers also distribute self-contained programs as fat-JARs or uber-JARs, where all dependencies are bundled into a single .jar that you run with <code className="text-xs px-1.5 py-0.5 bg-gray-100 rounded text-gray-800">java -jar</code>.
         </p>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
-          Inside a JAR you typically find compiled <code className="text-xs px-1.5 py-0.5 bg-gray-100 dark:bg-[#2A2A2A] rounded text-gray-800 dark:text-[#E5E5E5]">.class</code> files (Java bytecode), resource files (XML, images, properties), and the MANIFEST.MF. Kotlin projects produce JARs with <code className="text-xs px-1.5 py-0.5 bg-gray-100 dark:bg-[#2A2A2A] rounded text-gray-800 dark:text-[#E5E5E5]">.class</code> files too. A WAR (Web Application Archive) follows the same format but adds a <code className="text-xs px-1.5 py-0.5 bg-gray-100 dark:bg-[#2A2A2A] rounded text-gray-800 dark:text-[#E5E5E5]">WEB-INF/web.xml</code> deployment descriptor.
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+          Inside a JAR you typically find compiled <code className="text-xs px-1.5 py-0.5 bg-gray-100 rounded text-gray-800">.class</code> files (Java bytecode), resource files (XML, images, properties), and the MANIFEST.MF. Kotlin projects produce JARs with <code className="text-xs px-1.5 py-0.5 bg-gray-100 rounded text-gray-800">.class</code> files too. A WAR (Web Application Archive) follows the same format but adds a <code className="text-xs px-1.5 py-0.5 bg-gray-100 rounded text-gray-800">WEB-INF/web.xml</code> deployment descriptor.
         </p>
 
-        <h2 id="method-comparison" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="method-comparison" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           4 ways to open a JAR, compared
         </h2>
         <div className="overflow-x-auto mb-6">
           <table className="w-full text-sm border-collapse">
             <thead>
               <tr>
-                <th className="text-left p-3 bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] font-medium text-gray-900 dark:text-[#E5E5E5]">Method</th>
-                <th className="text-left p-3 bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] font-medium text-gray-900 dark:text-[#E5E5E5]">Install needed</th>
-                <th className="text-left p-3 bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] font-medium text-gray-900 dark:text-[#E5E5E5]">Decompile .class?</th>
-                <th className="text-left p-3 bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] font-medium text-gray-900 dark:text-[#E5E5E5]">Upload risk</th>
+                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Method</th>
+                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Install needed</th>
+                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Decompile .class?</th>
+                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Upload risk</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">
-                  <Link href="/tools/extract-jar" className="text-[#6366F1] hover:underline">SammaPix online</Link>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">
+                  <Link href="/tools/extract-jar" className="text-ink hover:underline">SammaPix online</Link>
                 </td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">None (browser)</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">No (lists files)</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">None</td>
+                <td className="p-3 border border-gray-200 text-gray-600">None (browser)</td>
+                <td className="p-3 border border-gray-200 text-gray-600">No (lists files)</td>
+                <td className="p-3 border border-gray-200 text-gray-600">None</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">jar command (JDK)</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">JDK required</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">No</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">None</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">jar command (JDK)</td>
+                <td className="p-3 border border-gray-200 text-gray-600">JDK required</td>
+                <td className="p-3 border border-gray-200 text-gray-600">No</td>
+                <td className="p-3 border border-gray-200 text-gray-600">None</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">Rename to .zip</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">None (OS built-in)</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">No</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">None</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Rename to .zip</td>
+                <td className="p-3 border border-gray-200 text-gray-600">None (OS built-in)</td>
+                <td className="p-3 border border-gray-200 text-gray-600">No</td>
+                <td className="p-3 border border-gray-200 text-gray-600">None</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">IntelliJ / Eclipse</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">IDE required</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Yes (with plugin)</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">None</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">IntelliJ / Eclipse</td>
+                <td className="p-3 border border-gray-200 text-gray-600">IDE required</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Yes (with plugin)</td>
+                <td className="p-3 border border-gray-200 text-gray-600">None</td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <h2 id="method-1-online" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="method-1-online" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Method 1: Online, no upload (SammaPix JAR File Extractor)
         </h2>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           The{" "}
-          <Link href="/tools/extract-jar" className="text-[#6366F1] hover:underline">SammaPix JAR File Extractor</Link>{" "}
+          <Link href="/tools/extract-jar" className="text-ink hover:underline">SammaPix JAR File Extractor</Link>{" "}
           uses libarchive compiled to WebAssembly. It reads your .jar or .war entirely in the browser tab, lists every entry in the archive, and lets you download individual files or the whole collection as ZIP. Nothing is sent to a server, which is important when the JAR contains proprietary business logic or sensitive configuration.
         </p>
         <ol className="mb-4 space-y-3">
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Open sammapix.com/tools/extract-jar</strong> in any modern browser.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Open sammapix.com/tools/extract-jar</strong> in any modern browser.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Drop your file.</strong> Drag a .jar or .war onto the drop zone.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Drop your file.</strong> Drag a .jar or .war onto the drop zone.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Browse the file list.</strong> Click any entry to download it individually.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Browse the file list.</strong> Click any entry to download it individually.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Download all as ZIP</strong> to get the full extraction in one click (Pro/Day Pass).
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Download all as ZIP</strong> to get the full extraction in one click (Pro/Day Pass).
           </li>
         </ol>
 
-        <div data-tts-skip className="bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 rounded-md p-5 mb-8">
-          <p className="text-sm font-medium text-gray-900 dark:text-[#E5E5E5] mb-2">Open a JAR with zero install</p>
-          <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-3">
+        <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
+          <p className="text-sm font-medium text-gray-900 mb-2">Open a JAR with zero install</p>
+          <p className="text-sm text-gray-600 mb-3">
             Drop the file, browse the contents, download what you need. 100% in your browser, nothing uploaded.
           </p>
           <Link
             href="/tools/extract-jar"
-            className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 dark:bg-white text-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
           >
             Open JAR File, Free <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
           </Link>
         </div>
 
-        <h2 id="method-2-jar-command" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="method-2-jar-command" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Method 2: The jar command (JDK)
         </h2>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
-          If you have the JDK installed, the <code className="text-xs px-1.5 py-0.5 bg-gray-100 dark:bg-[#2A2A2A] rounded text-gray-800 dark:text-[#E5E5E5]">jar</code> command is the authoritative way to work with JARs. Open a terminal in the folder containing your file:
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+          If you have the JDK installed, the <code className="text-xs px-1.5 py-0.5 bg-gray-100 rounded text-gray-800">jar</code> command is the authoritative way to work with JARs. Open a terminal in the folder containing your file:
         </p>
-        <pre className="text-xs bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] rounded p-4 mb-4 overflow-x-auto leading-relaxed text-gray-800 dark:text-[#D4D4D4]">{`# List all entries without extracting
+        <pre className="text-xs bg-gray-50 border border-gray-200 rounded p-4 mb-4 overflow-x-auto leading-relaxed text-gray-800">{`# List all entries without extracting
 jar tf myapp.jar
 
 # Extract everything into the current folder
@@ -323,151 +323,151 @@ jar xf myapp.jar META-INF/MANIFEST.MF
 
 # Verbose listing with sizes
 jar tvf myapp.jar`}</pre>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
-          Because JAR is ZIP, you can also use the <code className="text-xs px-1.5 py-0.5 bg-gray-100 dark:bg-[#2A2A2A] rounded text-gray-800 dark:text-[#E5E5E5]">unzip</code> command on Linux and macOS:
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+          Because JAR is ZIP, you can also use the <code className="text-xs px-1.5 py-0.5 bg-gray-100 rounded text-gray-800">unzip</code> command on Linux and macOS:
         </p>
-        <pre className="text-xs bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] rounded p-4 mb-4 overflow-x-auto leading-relaxed text-gray-800 dark:text-[#D4D4D4]">{`# List contents
+        <pre className="text-xs bg-gray-50 border border-gray-200 rounded p-4 mb-4 overflow-x-auto leading-relaxed text-gray-800">{`# List contents
 unzip -l myapp.jar
 
 # Extract to a folder
 unzip myapp.jar -d extracted/`}</pre>
 
-        <h2 id="method-3-rename-zip" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="method-3-rename-zip" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Method 3: Rename to .zip
         </h2>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           This is the simplest desktop trick. Rename your .jar to .zip (Windows: right-click, Rename; macOS: rename in Finder) and then double-click. Your OS unzips it like any other ZIP archive. The contents are identical. This works for WAR files too.
         </p>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           Limitation: you get the raw .class bytecode files, not human-readable Java source. To read the logic inside, you need a decompiler.
         </p>
 
-        <h2 id="method-4-ide" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="method-4-ide" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Method 4: IntelliJ IDEA or Eclipse
         </h2>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           If you need to read the actual Java source (not just the file tree), IDEs with decompilers are the right tool:
         </p>
         <ul className="mb-4 space-y-2">
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">IntelliJ IDEA</strong> has a built-in decompiler. Open File, then Project Structure, then Libraries, and add the JAR. Or simply drag it into the project panel and click any .class file to see the decompiled source.
+          <li className="text-sm text-gray-600 ml-5 list-disc">
+            <strong className="text-gray-800">IntelliJ IDEA</strong> has a built-in decompiler. Open File, then Project Structure, then Libraries, and add the JAR. Or simply drag it into the project panel and click any .class file to see the decompiled source.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Eclipse</strong> with the Enhanced Class Decompiler plugin shows Java source on .class double-click.
+          <li className="text-sm text-gray-600 ml-5 list-disc">
+            <strong className="text-gray-800">Eclipse</strong> with the Enhanced Class Decompiler plugin shows Java source on .class double-click.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">jd-gui</strong> is a standalone JAR decompiler with a simple file browser.
+          <li className="text-sm text-gray-600 ml-5 list-disc">
+            <strong className="text-gray-800">jd-gui</strong> is a standalone JAR decompiler with a simple file browser.
           </li>
         </ul>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           For just browsing the file list or extracting resources, the browser tool or rename-to-zip trick is faster than spinning up an IDE.
         </p>
 
-        <h2 id="jar-vs-war-vs-ear" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="jar-vs-war-vs-ear" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           JAR vs WAR vs EAR
         </h2>
         <ul className="mb-4 space-y-2">
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">.jar</strong> - Java Archive. General-purpose. Libraries, standalone apps, and tools.
+          <li className="text-sm text-gray-600 ml-5 list-disc">
+            <strong className="text-gray-800">.jar</strong> - Java Archive. General-purpose. Libraries, standalone apps, and tools.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">.war</strong> - Web Application Archive. Structured for servlet containers (Tomcat, Jetty). Contains WEB-INF/web.xml, classes/, lib/, and HTML/JSP.
+          <li className="text-sm text-gray-600 ml-5 list-disc">
+            <strong className="text-gray-800">.war</strong> - Web Application Archive. Structured for servlet containers (Tomcat, Jetty). Contains WEB-INF/web.xml, classes/, lib/, and HTML/JSP.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">.ear</strong> - Enterprise Archive. A container for multiple WARs and JARs, used in Java EE / Jakarta EE servers like WildFly.
+          <li className="text-sm text-gray-600 ml-5 list-disc">
+            <strong className="text-gray-800">.ear</strong> - Enterprise Archive. A container for multiple WARs and JARs, used in Java EE / Jakarta EE servers like WildFly.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">.aar</strong> - Android Archive. Used in the Android Gradle ecosystem. Also ZIP-based.
+          <li className="text-sm text-gray-600 ml-5 list-disc">
+            <strong className="text-gray-800">.aar</strong> - Android Archive. Used in the Android Gradle ecosystem. Also ZIP-based.
           </li>
         </ul>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           All of them are ZIP files at heart, so the same extraction method applies. The{" "}
-          <Link href="/tools/extract-jar" className="text-[#6366F1] hover:underline">JAR extractor</Link> handles both .jar and .war. If you need to open an APK (which is also ZIP-based), check the{" "}
-          <Link href="/tools/apk-extractor" className="text-[#6366F1] hover:underline">APK Extractor</Link>.
+          <Link href="/tools/extract-jar" className="text-ink hover:underline">JAR extractor</Link> handles both .jar and .war. If you need to open an APK (which is also ZIP-based), check the{" "}
+          <Link href="/tools/apk-extractor" className="text-ink hover:underline">APK Extractor</Link>.
         </p>
 
-        <h2 id="common-use-cases" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="common-use-cases" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Common use cases
         </h2>
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">Reading the MANIFEST.MF</h3>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
-          The manifest is always at <code className="text-xs px-1.5 py-0.5 bg-gray-100 dark:bg-[#2A2A2A] rounded text-gray-800 dark:text-[#E5E5E5]">META-INF/MANIFEST.MF</code>. It tells you the main class, implementation version, and any classpath entries. Useful when you inherit an old JAR and need to know what entry point it uses.
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">Reading the MANIFEST.MF</h3>
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+          The manifest is always at <code className="text-xs px-1.5 py-0.5 bg-gray-100 rounded text-gray-800">META-INF/MANIFEST.MF</code>. It tells you the main class, implementation version, and any classpath entries. Useful when you inherit an old JAR and need to know what entry point it uses.
         </p>
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">Extracting config files</h3>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
-          Spring Boot fat-JARs bundle <code className="text-xs px-1.5 py-0.5 bg-gray-100 dark:bg-[#2A2A2A] rounded text-gray-800 dark:text-[#E5E5E5]">application.properties</code> or <code className="text-xs px-1.5 py-0.5 bg-gray-100 dark:bg-[#2A2A2A] rounded text-gray-800 dark:text-[#E5E5E5]">application.yml</code> inside the archive. Opening the JAR and pulling out the config file is faster than building the project just to see what defaults were baked in.
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">Extracting config files</h3>
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+          Spring Boot fat-JARs bundle <code className="text-xs px-1.5 py-0.5 bg-gray-100 rounded text-gray-800">application.properties</code> or <code className="text-xs px-1.5 py-0.5 bg-gray-100 rounded text-gray-800">application.yml</code> inside the archive. Opening the JAR and pulling out the config file is faster than building the project just to see what defaults were baked in.
         </p>
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">Checking a Minecraft or Jenkins plugin</h3>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">Checking a Minecraft or Jenkins plugin</h3>
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           Minecraft plugins and Jenkins plugins are distributed as JARs. Opening them lets you verify the plugin.yml or jelly config before installing. A quick inspection also shows if the plugin bundles any unexpected files.
         </p>
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">Patching a nested dependency</h3>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">Patching a nested dependency</h3>
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           In a fat-JAR, the lib/ folder contains nested JARs for each dependency. You can extract a specific nested JAR, inspect it, or swap it out if you need to hotfix a dependency without rebuilding from source.
         </p>
 
-        <div data-tts-skip className="bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 rounded-md p-5 mb-8">
-          <p className="text-sm font-medium text-gray-900 dark:text-[#E5E5E5] mb-2">Need to open an APK, IPA, or 7z archive too?</p>
-          <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-3">
+        <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
+          <p className="text-sm font-medium text-gray-900 mb-2">Need to open an APK, IPA, or 7z archive too?</p>
+          <p className="text-sm text-gray-600 mb-3">
             SammaPix has dedicated extractors for each format. All run in your browser with no upload.
           </p>
           <div className="flex flex-wrap gap-3">
             <Link
               href="/tools/apk-extractor"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-gray-200 dark:border-[#2A2A2A] rounded text-xs font-medium text-gray-700 dark:text-[#D4D4D4] hover:border-gray-400 dark:hover:border-[#555] transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-gray-200 rounded text-xs font-medium text-gray-700 hover:border-gray-400 transition-colors"
             >
               APK Extractor
             </Link>
             <Link
               href="/tools/open-7z"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-gray-200 dark:border-[#2A2A2A] rounded text-xs font-medium text-gray-700 dark:text-[#D4D4D4] hover:border-gray-400 dark:hover:border-[#555] transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-gray-200 rounded text-xs font-medium text-gray-700 hover:border-gray-400 transition-colors"
             >
               Open 7z Online
             </Link>
             <Link
               href="/tools/unrar"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-gray-200 dark:border-[#2A2A2A] rounded text-xs font-medium text-gray-700 dark:text-[#D4D4D4] hover:border-gray-400 dark:hover:border-[#555] transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-gray-200 rounded text-xs font-medium text-gray-700 hover:border-gray-400 transition-colors"
             >
               Open RAR Online
             </Link>
           </div>
         </div>
 
-        <h2 id="errors" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="errors" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Common errors and fixes
         </h2>
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">&quot;Not a valid JAR file&quot; or &quot;Invalid ZIP&quot;</h3>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">&quot;Not a valid JAR file&quot; or &quot;Invalid ZIP&quot;</h3>
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           The download was incomplete or the file was corrupted in transit. Check the file size against what the source reports, and download again. Some JARs are also signed with a digital signature; the signature itself is valid ZIP, so this error usually means corruption.
         </p>
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">&quot;No main manifest attribute&quot; when running</h3>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
-          This error appears when you run <code className="text-xs px-1.5 py-0.5 bg-gray-100 dark:bg-[#2A2A2A] rounded text-gray-800 dark:text-[#E5E5E5]">java -jar</code> on a library JAR rather than an executable JAR. Open the JAR, read <code className="text-xs px-1.5 py-0.5 bg-gray-100 dark:bg-[#2A2A2A] rounded text-gray-800 dark:text-[#E5E5E5]">META-INF/MANIFEST.MF</code>, and check whether a <code className="text-xs px-1.5 py-0.5 bg-gray-100 dark:bg-[#2A2A2A] rounded text-gray-800 dark:text-[#E5E5E5]">Main-Class</code> attribute is present.
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">&quot;No main manifest attribute&quot; when running</h3>
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+          This error appears when you run <code className="text-xs px-1.5 py-0.5 bg-gray-100 rounded text-gray-800">java -jar</code> on a library JAR rather than an executable JAR. Open the JAR, read <code className="text-xs px-1.5 py-0.5 bg-gray-100 rounded text-gray-800">META-INF/MANIFEST.MF</code>, and check whether a <code className="text-xs px-1.5 py-0.5 bg-gray-100 rounded text-gray-800">Main-Class</code> attribute is present.
         </p>
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">Windows says &quot;The application was unable to start&quot;</h3>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">Windows says &quot;The application was unable to start&quot;</h3>
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           Windows associates .jar with Java only if the JDK or JRE is installed and the file association was set up. If Java is not installed, double-clicking does nothing useful. Use the browser extractor to inspect the contents without needing Java at all.
         </p>
 
         <section id="faq">
-          <h2 className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">FAQ</h2>
+          <h2 className="font-display text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">FAQ</h2>
           {faqSchema.mainEntity.map((item, i) => (
             <div key={i} className="mb-6">
-              <h3 className="text-base font-medium text-gray-900 dark:text-[#E5E5E5] mb-2">{item.name}</h3>
-              <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed">{item.acceptedAnswer.text}</p>
+              <h3 className="font-display text-base font-medium text-gray-900 mb-2">{item.name}</h3>
+              <p className="text-sm text-gray-600 leading-relaxed">{item.acceptedAnswer.text}</p>
             </div>
           ))}
         </section>
 
-        <div className="mt-10 pt-6 border-t border-gray-100 dark:border-[#2A2A2A]">
-          <p className="text-xs text-[#A3A3A3] mb-3">Related archive tools on SammaPix:</p>
+        <div className="mt-10 pt-6 border-t border-gray-100">
+          <p className="text-xs text-grey/70 mb-3">Related archive tools on SammaPix:</p>
           <div className="flex flex-wrap gap-3">
-            <Link href="/tools/apk-extractor" className="text-xs text-[#6366F1] hover:underline">APK Extractor</Link>
-            <Link href="/tools/ipa-extractor" className="text-xs text-[#6366F1] hover:underline">IPA Extractor</Link>
-            <Link href="/tools/open-7z" className="text-xs text-[#6366F1] hover:underline">Open 7z Online</Link>
-            <Link href="/tools/unrar" className="text-xs text-[#6366F1] hover:underline">Open RAR Online</Link>
-            <Link href="/tools/tar-gz" className="text-xs text-[#6366F1] hover:underline">Open tar.gz Online</Link>
-            <Link href="/tools/zip-creator" className="text-xs text-[#6366F1] hover:underline">ZIP Creator</Link>
+            <Link href="/tools/apk-extractor" className="text-xs text-ink hover:underline">APK Extractor</Link>
+            <Link href="/tools/ipa-extractor" className="text-xs text-ink hover:underline">IPA Extractor</Link>
+            <Link href="/tools/open-7z" className="text-xs text-ink hover:underline">Open 7z Online</Link>
+            <Link href="/tools/unrar" className="text-xs text-ink hover:underline">Open RAR Online</Link>
+            <Link href="/tools/tar-gz" className="text-xs text-ink hover:underline">Open tar.gz Online</Link>
+            <Link href="/tools/zip-creator" className="text-xs text-ink hover:underline">ZIP Creator</Link>
           </div>
         </div>
       </BlogArticleLayout>

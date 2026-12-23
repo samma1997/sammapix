@@ -9,7 +9,7 @@ export default function ItRelatedArticles({ currentSlug }: { currentSlug: string
 
   return (
     <div>
-      <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] tracking-tight mb-4">
+      <h2 className="font-display text-lg font-semibold text-ink tracking-tight mb-4">
         Leggi anche
       </h2>
       <div className="space-y-3">
@@ -17,15 +17,15 @@ export default function ItRelatedArticles({ currentSlug }: { currentSlug: string
           <Link
             key={p.slug}
             href={`/it/blog/${p.slug}`}
-            className="block rounded-xl border border-gray-200 dark:border-[#2A2A2A] p-4 hover:border-gray-300 dark:hover:border-[#3A3A3A] transition-colors"
+            className="block rounded-xl border border-gray-200 p-4 hover:border-gray-300 transition-colors"
           >
-            <h3 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] tracking-tight">
+            <h3 className="font-display text-sm font-semibold text-ink tracking-tight">
               {p.title}
             </h3>
-            <p className="mt-1 text-[13px] text-[#737373] dark:text-[#A3A3A3] leading-relaxed line-clamp-2">
+            <p className="mt-1 text-[13px] text-grey leading-relaxed line-clamp-2">
               {p.description}
             </p>
-            <span className="mt-2 inline-flex items-center gap-1.5 text-[13px] font-medium text-indigo-600 dark:text-indigo-400">
+            <span className="mt-2 inline-flex items-center gap-1.5 text-[13px] font-medium text-ink">
               Leggi la guida
               <ArrowRight className="h-3 w-3" strokeWidth={1.5} />
             </span>

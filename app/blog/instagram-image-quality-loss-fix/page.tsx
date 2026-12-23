@@ -172,30 +172,30 @@ export default function InstagramImageQualityLossFixPage() {
               className="w-full rounded-lg"
               loading="eager"
             />
-            <figcaption className="text-xs text-[#A3A3A3] mt-2 text-center">
+            <figcaption className="text-xs text-grey/70 mt-2 text-center">
               That blurry feeling after posting isn&rsquo;t your imagination \u2014 Photo by Alexander Shatov on Unsplash
             </figcaption>
           </figure>
         }
         ctaBlock={
-          <div className="bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 rounded-md p-6">
-            <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mb-2">
+          <div className="bg-paper border border-hair rounded-md p-6">
+            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
               Prepare your photos for Instagram &mdash; free, 30 seconds
             </h3>
-            <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-4">
+            <p className="text-sm text-gray-600 mb-4">
               Resize to 1080px, compress to the sweet spot, convert to JPEG. Everything runs in your browser &mdash; no upload, no signup.
             </p>
             <div className="flex flex-wrap gap-3">
               <Link
                 href="/resize/instagram"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 dark:bg-white text-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
               >
                 Resize for Instagram
                 <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
               </Link>
               <Link
                 href="/tools/compress"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-white dark:bg-[#1A1A1A] text-gray-700 dark:text-[#A3A3A3] text-sm font-medium rounded-md border border-gray-200 dark:border-[#333] hover:bg-gray-50 dark:hover:bg-[#222] transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-white text-gray-700 text-sm font-medium rounded-md border border-gray-200 hover:bg-gray-50 transition-colors"
               >
                 Compress Images
               </Link>
@@ -207,19 +207,19 @@ export default function InstagramImageQualityLossFixPage() {
         {/* WHAT INSTAGRAM DOES */}
         {/* ════════════════════════════════════════════════════════════ */}
 
-        <h2 id="what-instagram-does" className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4">
+        <h2 id="what-instagram-does" className="text-lg font-semibold text-ink mt-10 mb-4">
           What Instagram actually does to your photos
         </h2>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           Every photo you upload to Instagram gets re-compressed. There are no exceptions. Instagram takes your file, resizes it if needed, re-encodes it as JPEG, and stores a much smaller version. The original is gone.
         </p>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
-          How aggressive is this compression? Tests show that a 1.6MB photo can be reduced to around 125KB &mdash; that&rsquo;s roughly a <strong className="text-[#171717] dark:text-[#E5E5E5]">13x reduction</strong> in file size. Instagram&rsquo;s compression is estimated to produce output equivalent to JPEG quality 70&ndash;75%, which is noticeably lower than what most cameras and editors export by default (usually 90&ndash;100%).
+        <p className="text-sm text-grey leading-relaxed mb-4">
+          How aggressive is this compression? Tests show that a 1.6MB photo can be reduced to around 125KB &mdash; that&rsquo;s roughly a <strong className="text-ink">13x reduction</strong> in file size. Instagram&rsquo;s compression is estimated to produce output equivalent to JPEG quality 70&ndash;75%, which is noticeably lower than what most cameras and editors export by default (usually 90&ndash;100%).
         </p>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-6">
+        <p className="text-sm text-grey leading-relaxed mb-6">
           This is a known issue across the photography community. On Reddit, threads about Instagram quality loss appear almost weekly &mdash; it&rsquo;s been called &ldquo;a running gag&rdquo; among photographers. The frustration is real: you spend time editing a photo, it looks perfect on your screen, and then Instagram turns it into mush.
         </p>
 
@@ -227,11 +227,11 @@ export default function InstagramImageQualityLossFixPage() {
         {/* WHY SOME LOOK WORSE */}
         {/* ════════════════════════════════════════════════════════════ */}
 
-        <h2 id="why-it-looks-worse" className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4">
+        <h2 id="why-it-looks-worse" className="text-lg font-semibold text-ink mt-10 mb-4">
           Why some photos look worse than others
         </h2>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           Not all photos suffer equally. The compression algorithm is more destructive on certain types of content:
         </p>
 
@@ -242,14 +242,14 @@ export default function InstagramImageQualityLossFixPage() {
             { label: "Text and sharp edges", detail: "Any overlay text, logos, or graphics with hard lines get JPEG artifacts (the blocky halo effect)." },
             { label: "Dark or low-light photos", detail: "Noise in dark areas gets amplified by re-compression, creating ugly blotchy patches." },
           ].map(({ label, detail }) => (
-            <li key={label} className="flex items-start gap-2 text-sm text-[#737373] leading-relaxed">
-              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-300 dark:bg-[#525252] shrink-0" />
-              <span><strong className="text-[#171717] dark:text-[#E5E5E5]">{label}</strong> &mdash; {detail}</span>
+            <li key={label} className="flex items-start gap-2 text-sm text-grey leading-relaxed">
+              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-300 shrink-0" />
+              <span><strong className="text-ink">{label}</strong> &mdash; {detail}</span>
             </li>
           ))}
         </ul>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-6">
+        <p className="text-sm text-grey leading-relaxed mb-6">
           Photos with large areas of solid color (product shots on white backgrounds, flat graphic designs) tend to survive compression better. But anything with subtle detail &mdash; the kind of thing photographers actually care about &mdash; gets degraded.
         </p>
 
@@ -257,28 +257,28 @@ export default function InstagramImageQualityLossFixPage() {
         {/* THE FIX */}
         {/* ════════════════════════════════════════════════════════════ */}
 
-        <h2 id="the-fix" className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4">
+        <h2 id="the-fix" className="text-lg font-semibold text-ink mt-10 mb-4">
           The fix: prepare your image before uploading
         </h2>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           You cannot prevent Instagram from re-compressing. But you can minimize the damage by giving Instagram a file that&rsquo;s already optimized &mdash; so it has less reason to compress aggressively.
         </p>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
-          The key insight: Instagram&rsquo;s compression is <strong className="text-[#171717] dark:text-[#E5E5E5]">worst when it has to resize AND re-compress</strong>. If you upload a 4000px wide photo, Instagram first downscales it to 1080px (destroying detail in the process), then compresses the result. Two rounds of quality loss.
+        <p className="text-sm text-grey leading-relaxed mb-4">
+          The key insight: Instagram&rsquo;s compression is <strong className="text-ink">worst when it has to resize AND re-compress</strong>. If you upload a 4000px wide photo, Instagram first downscales it to 1080px (destroying detail in the process), then compresses the result. Two rounds of quality loss.
         </p>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-6">
+        <p className="text-sm text-grey leading-relaxed mb-6">
           If you upload at exactly the dimensions Instagram expects, in the format it expects, at a quality level close to what it outputs &mdash; the re-compression has minimal impact. Here are the exact settings.
         </p>
 
         <div className="overflow-x-auto mb-6">
-          <table className="w-full text-sm border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg overflow-hidden">
+          <table className="w-full text-sm border border-hair rounded-lg overflow-hidden">
             <thead>
-              <tr className="bg-[#F5F5F5] dark:bg-[#1E1E1E]">
-                <th className="text-left px-3 py-2 text-[#171717] dark:text-[#E5E5E5] font-semibold border-b border-[#E5E5E5] dark:border-[#2A2A2A]">Setting</th>
-                <th className="text-left px-3 py-2 text-[#171717] dark:text-[#E5E5E5] font-semibold border-b border-[#E5E5E5] dark:border-[#2A2A2A]">Value</th>
+              <tr className="bg-paper">
+                <th className="text-left px-3 py-2 text-ink font-semibold border-b border-hair">Setting</th>
+                <th className="text-left px-3 py-2 text-ink font-semibold border-b border-hair">Value</th>
               </tr>
             </thead>
             <tbody>
@@ -292,16 +292,16 @@ export default function InstagramImageQualityLossFixPage() {
                 { setting: "Stories / Reels", value: "1080 \u00D7 1920 px" },
                 { setting: "File size", value: "Under 1MB (ideally 300\u2013600KB)" },
               ].map(({ setting, value }) => (
-                <tr key={setting} className="border-b border-[#E5E5E5] dark:border-[#2A2A2A]">
-                  <td className="px-3 py-2 text-[#171717] dark:text-[#E5E5E5] font-medium">{setting}</td>
-                  <td className="px-3 py-2 text-[#737373]">{value}</td>
+                <tr key={setting} className="border-b border-hair">
+                  <td className="px-3 py-2 text-ink font-medium">{setting}</td>
+                  <td className="px-3 py-2 text-grey">{value}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-6">
+        <p className="text-sm text-grey leading-relaxed mb-6">
           Why JPEG and not PNG? Instagram converts everything to JPEG internally. If you upload PNG, Instagram performs a more aggressive conversion &mdash; from a lossless format to a lossy one. Starting with a well-optimized JPEG means Instagram&rsquo;s re-compression has less work to do, and the quality delta is smaller.
         </p>
 
@@ -309,40 +309,40 @@ export default function InstagramImageQualityLossFixPage() {
         {/* STEP BY STEP */}
         {/* ════════════════════════════════════════════════════════════ */}
 
-        <h2 id="step-by-step" className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4">
+        <h2 id="step-by-step" className="text-lg font-semibold text-ink mt-10 mb-4">
           Step-by-step: optimize for Instagram in 30 seconds
         </h2>
 
         <ol className="space-y-3 mb-6 pl-4 list-decimal list-inside">
-          <li className="text-sm text-[#737373] leading-relaxed">
-            <strong className="text-[#171717] dark:text-[#E5E5E5]">Resize to Instagram dimensions</strong> &mdash; open the{" "}
-            <Link href="/resize/instagram" className="underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors">
+          <li className="text-sm text-grey leading-relaxed">
+            <strong className="text-ink">Resize to Instagram dimensions</strong> &mdash; open the{" "}
+            <Link href="/resize/instagram" className="underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
               Instagram resizer
             </Link>
             , drop your photo, select the format you need (square, portrait, or landscape). It crops and resizes to the exact pixel dimensions. For portrait posts specifically, you can also{" "}
-            <Link href="/crop/4-5" className="underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors">
+            <Link href="/crop/4-5" className="underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
               crop to 4:5 ratio
             </Link>{" "}
             first so your composition is right before resizing.
           </li>
-          <li className="text-sm text-[#737373] leading-relaxed">
-            <strong className="text-[#171717] dark:text-[#E5E5E5]">Compress to 90&ndash;95% JPEG</strong> &mdash; open the{" "}
-            <Link href="/tools/compress" className="underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors">
+          <li className="text-sm text-grey leading-relaxed">
+            <strong className="text-ink">Compress to 90&ndash;95% JPEG</strong> &mdash; open the{" "}
+            <Link href="/tools/compress" className="underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
               compress tool
             </Link>
             , set quality to 90%. This brings the file size to 300&ndash;600KB without visible quality loss. Instagram will re-compress less aggressively when the file is already optimized.
           </li>
-          <li className="text-sm text-[#737373] leading-relaxed">
-            <strong className="text-[#171717] dark:text-[#E5E5E5]">Check the color profile</strong> &mdash; make sure your export uses sRGB. If you edit in Adobe RGB or ProPhoto RGB, Instagram will do a color space conversion that can shift your colors. Most phone photos are already sRGB.
+          <li className="text-sm text-grey leading-relaxed">
+            <strong className="text-ink">Check the color profile</strong> &mdash; make sure your export uses sRGB. If you edit in Adobe RGB or ProPhoto RGB, Instagram will do a color space conversion that can shift your colors. Most phone photos are already sRGB.
           </li>
-          <li className="text-sm text-[#737373] leading-relaxed">
-            <strong className="text-[#171717] dark:text-[#E5E5E5]">Upload from your phone</strong> &mdash; transfer the optimized file to your phone and upload through the Instagram app. The desktop uploader sometimes applies additional compression.
+          <li className="text-sm text-grey leading-relaxed">
+            <strong className="text-ink">Upload from your phone</strong> &mdash; transfer the optimized file to your phone and upload through the Instagram app. The desktop uploader sometimes applies additional compression.
           </li>
         </ol>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-6">
+        <p className="text-sm text-grey leading-relaxed mb-6">
           Everything in steps 1 and 2 runs in your browser &mdash; your photos are never uploaded to any server. The processing happens on your device using{" "}
-          <Link href="/blog/browser-based-image-tools-privacy-guide" className="underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors">
+          <Link href="/blog/browser-based-image-tools-privacy-guide" className="underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
             client-side Canvas API
           </Link>
           , so there&rsquo;s no privacy concern.
@@ -352,27 +352,27 @@ export default function InstagramImageQualityLossFixPage() {
         {/* HIDDEN SETTING */}
         {/* ════════════════════════════════════════════════════════════ */}
 
-        <h2 id="hidden-setting" className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4">
+        <h2 id="hidden-setting" className="text-lg font-semibold text-ink mt-10 mb-4">
           The hidden setting most people miss
         </h2>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
-          Instagram has a setting called <strong className="text-[#171717] dark:text-[#E5E5E5]">&ldquo;Upload at highest quality&rdquo;</strong> that&rsquo;s buried in the app settings. It&rsquo;s off by default.
+        <p className="text-sm text-grey leading-relaxed mb-4">
+          Instagram has a setting called <strong className="text-ink">&ldquo;Upload at highest quality&rdquo;</strong> that&rsquo;s buried in the app settings. It&rsquo;s off by default.
         </p>
 
         <ol className="space-y-3 mb-6 pl-4 list-decimal list-inside">
-          <li className="text-sm text-[#737373] leading-relaxed">
+          <li className="text-sm text-grey leading-relaxed">
             Open Instagram &rarr; tap your profile &rarr; tap the menu (&equiv;)
           </li>
-          <li className="text-sm text-[#737373] leading-relaxed">
-            Go to <strong className="text-[#171717] dark:text-[#E5E5E5]">Settings and privacy</strong> &rarr; <strong className="text-[#171717] dark:text-[#E5E5E5]">Media quality</strong>
+          <li className="text-sm text-grey leading-relaxed">
+            Go to <strong className="text-ink">Settings and privacy</strong> &rarr; <strong className="text-ink">Media quality</strong>
           </li>
-          <li className="text-sm text-[#737373] leading-relaxed">
-            Toggle <strong className="text-[#171717] dark:text-[#E5E5E5]">&ldquo;Upload at highest quality&rdquo;</strong> to on
+          <li className="text-sm text-grey leading-relaxed">
+            Toggle <strong className="text-ink">&ldquo;Upload at highest quality&rdquo;</strong> to on
           </li>
         </ol>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-6">
+        <p className="text-sm text-grey leading-relaxed mb-6">
           This doesn&rsquo;t prevent compression entirely &mdash; Instagram still re-encodes your photo. But it reduces the aggressiveness of the compression algorithm. Combined with the correct dimensions and format, this setting makes a noticeable difference.
         </p>
 
@@ -380,7 +380,7 @@ export default function InstagramImageQualityLossFixPage() {
         {/* WHAT NOT TO DO */}
         {/* ════════════════════════════════════════════════════════════ */}
 
-        <h2 id="what-not-to-do" className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4">
+        <h2 id="what-not-to-do" className="text-lg font-semibold text-ink mt-10 mb-4">
           What not to do
         </h2>
 
@@ -392,38 +392,38 @@ export default function InstagramImageQualityLossFixPage() {
             { label: "Don\u2019t over-sharpen", detail: "Sharpening amplifies the artifacts that JPEG compression creates. If you sharpen, do it subtly. Instagram\u2019s compression will make over-sharpened halos look terrible." },
             { label: "Don\u2019t add text overlays before compressing", detail: "Text with hard edges is where JPEG compression is most visible. If you must add text, do it as the very last step after resizing." },
           ].map(({ label, detail }) => (
-            <li key={label} className="flex items-start gap-2 text-sm text-[#737373] leading-relaxed">
-              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-300 dark:bg-[#525252] shrink-0" />
-              <span><strong className="text-[#171717] dark:text-[#E5E5E5]">{label}</strong> &mdash; {detail}</span>
+            <li key={label} className="flex items-start gap-2 text-sm text-grey leading-relaxed">
+              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-300 shrink-0" />
+              <span><strong className="text-ink">{label}</strong> &mdash; {detail}</span>
             </li>
           ))}
         </ul>
 
         {/* RELATED GUIDES & TOOLS */}
         <div className="mt-8 mb-4">
-          <p className="text-xs font-medium uppercase tracking-wider text-[#A3A3A3] mb-3">Related guides &amp; tools</p>
+          <p className="text-xs font-medium uppercase tracking-wider text-grey/70 mb-3">Related guides &amp; tools</p>
           <div className="flex flex-wrap gap-2">
-            <Link href="/resize/instagram" className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md text-[#525252] hover:border-[#A3A3A3] hover:text-[#171717] dark:text-[#E5E5E5] bg-white dark:bg-[#1E1E1E] transition-colors">
+            <Link href="/resize/instagram" className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-hair rounded-md text-grey hover:border-ink hover:text-ink bg-white transition-colors">
               Resize for Instagram
             </Link>
-            <Link href="/tools/compress" className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md text-[#525252] hover:border-[#A3A3A3] hover:text-[#171717] dark:text-[#E5E5E5] bg-white dark:bg-[#1E1E1E] transition-colors">
+            <Link href="/tools/compress" className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-hair rounded-md text-grey hover:border-ink hover:text-ink bg-white transition-colors">
               Compress Images
             </Link>
-            <Link href="/tools/croproatio" className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md text-[#525252] hover:border-[#A3A3A3] hover:text-[#171717] dark:text-[#E5E5E5] bg-white dark:bg-[#1E1E1E] transition-colors">
+            <Link href="/tools/croproatio" className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-hair rounded-md text-grey hover:border-ink hover:text-ink bg-white transition-colors">
               Crop to Ratio
             </Link>
-            <Link href="/blog/image-sizes-social-media-2026" className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md text-[#525252] hover:border-[#A3A3A3] hover:text-[#171717] dark:text-[#E5E5E5] bg-white dark:bg-[#1E1E1E] transition-colors">
+            <Link href="/blog/image-sizes-social-media-2026" className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-hair rounded-md text-grey hover:border-ink hover:text-ink bg-white transition-colors">
               Social Media Image Sizes 2026
             </Link>
-            <Link href="/blog/crop-photos-perfect-ratios" className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md text-[#525252] hover:border-[#A3A3A3] hover:text-[#171717] dark:text-[#E5E5E5] bg-white dark:bg-[#1E1E1E] transition-colors">
+            <Link href="/blog/crop-photos-perfect-ratios" className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-hair rounded-md text-grey hover:border-ink hover:text-ink bg-white transition-colors">
               Crop Photos to Perfect Ratios
             </Link>
           </div>
         </div>
 
         {/* FAQ */}
-        <div className="mt-10 pt-8 border-t border-gray-100 dark:border-[#2A2A2A]">
-          <h2 id="faq" className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mb-6">
+        <div className="mt-10 pt-8 border-t border-gray-100">
+          <h2 id="faq" className="text-lg font-semibold text-ink mb-6">
             FAQ
           </h2>
           <div className="space-y-6">
@@ -450,8 +450,8 @@ export default function InstagramImageQualityLossFixPage() {
               },
             ].map(({ q, a }) => (
               <div key={q}>
-                <h3 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-1.5">{q}</h3>
-                <p className="text-sm text-[#737373] leading-relaxed">{a}</p>
+                <h3 className="font-display text-sm font-semibold text-ink mb-1.5">{q}</h3>
+                <p className="text-sm text-grey leading-relaxed">{a}</p>
               </div>
             ))}
           </div>

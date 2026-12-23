@@ -247,30 +247,30 @@ export default function HowToViewConvertSTLPage() {
               className="w-full max-h-[460px] object-cover rounded-lg"
               loading="eager"
             />
-            <figcaption className="text-xs text-[#A3A3A3] mt-2 text-center">
+            <figcaption className="text-xs text-grey/70 mt-2 text-center">
               STL is the bridge between CAD software and 3D printers. Every slicer in the world reads it. This guide shows you how to inspect and convert STL files without installing any software.
             </figcaption>
           </figure>
         }
         ctaBlock={
-          <div className="bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 rounded-md p-6">
-            <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mb-2">
+          <div className="bg-paper border border-hair rounded-md p-6">
+            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
               View and convert STL files free, no upload required
             </h3>
-            <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-4">
+            <p className="text-sm text-gray-600 mb-4">
               Drop an STL, OBJ, GLB, GLTF or PLY file. Inspect the mesh with orbit controls. Check bounding box, triangle count, approximate volume. Export to STL, OBJ, GLB, or PLY. Runs entirely in your browser via Three.js.
             </p>
             <div className="flex flex-wrap gap-3 items-center">
               <Link
                 href="/tools/3d-viewer"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 dark:bg-white text-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
               >
                 Open 3D Viewer, Free
                 <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
               </Link>
               <Link
                 href="/tools/svg-to-png"
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6366F1] hover:text-[#4F46E5]"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-ink"
               >
                 SVG to PNG <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
               </Link>
@@ -281,41 +281,41 @@ export default function HowToViewConvertSTLPage() {
 
         {/* ── Section 1: What is STL ────────────────────────────────────────── */}
 
-        <h2 id="what-is-stl" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="what-is-stl" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           What is an STL file and who uses it
         </h2>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           STL stands for Standard Tessellation Language, sometimes called Standard Triangle Language. It was created by 3D Systems in 1987 as an output format for stereolithography printers, and it has been the lingua franca of 3D printing ever since. Every slicer program (PrusaSlicer, Cura, Bambu Studio, ChiTuBox) and almost every CAD application (Fusion 360, SolidWorks, FreeCAD, Blender, OpenSCAD) can export STL.
         </p>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           The format represents a 3D surface as a collection of triangles. Each triangle stores a normal vector (pointing outward from the surface) and three vertex coordinates. That is all. STL knows nothing about:
         </p>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-2 list-disc">Color or texture maps</li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-2 list-disc">Material properties (roughness, metalness, emission)</li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-2 list-disc">Scene hierarchy or multiple objects</li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-2 list-disc">Animations or rigging</li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-2 list-disc">Units (it stores raw numbers; millimeters is assumed by convention)</li>
+          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">Color or texture maps</li>
+          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">Material properties (roughness, metalness, emission)</li>
+          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">Scene hierarchy or multiple objects</li>
+          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">Animations or rigging</li>
+          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">Units (it stores raw numbers; millimeters is assumed by convention)</li>
         </ul>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
-          STL files exist in two variants. Binary STL is the compact form: a fixed-size header, a triangle count, and a packed binary record for each triangle. It is smaller and faster to parse. ASCII STL is human-readable text that starts with the keyword <code className="text-xs bg-gray-100 dark:bg-[#2A2A2A] px-1 py-0.5 rounded font-mono">solid</code> and spells out every normal and vertex as floating-point numbers. For anything beyond a few hundred triangles, ASCII STL becomes impractically large and slow to load. Most exporters default to binary.
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+          STL files exist in two variants. Binary STL is the compact form: a fixed-size header, a triangle count, and a packed binary record for each triangle. It is smaller and faster to parse. ASCII STL is human-readable text that starts with the keyword <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">solid</code> and spells out every normal and vertex as floating-point numbers. For anything beyond a few hundred triangles, ASCII STL becomes impractically large and slow to load. Most exporters default to binary.
         </p>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           The dominant use cases for STL are 3D printing (slicers consume STL), CNC machining exports from CAD tools, and legacy file exchange between engineers. Outside of those contexts, STL has largely been superseded by richer formats for visualization, game development, and web use.
         </p>
 
         {/* ── Section 2: Formats compared ───────────────────────────────────── */}
 
-        <h2 id="formats-compared" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="formats-compared" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           STL vs OBJ vs GLB vs PLY: what each format is for
         </h2>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           The four formats supported by the SammaPix 3D Viewer serve different needs. Choosing the wrong format for a pipeline wastes conversion steps and sometimes loses data.
         </p>
 
@@ -323,72 +323,72 @@ export default function HowToViewConvertSTLPage() {
           <table className="w-full text-sm border-collapse">
             <thead>
               <tr>
-                <th className="text-left p-3 bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] font-medium text-gray-900 dark:text-[#E5E5E5]">Format</th>
-                <th className="text-left p-3 bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] font-medium text-gray-900 dark:text-[#E5E5E5]">Geometry</th>
-                <th className="text-left p-3 bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] font-medium text-gray-900 dark:text-[#E5E5E5]">Materials/Color</th>
-                <th className="text-left p-3 bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] font-medium text-gray-900 dark:text-[#E5E5E5]">Animation</th>
-                <th className="text-left p-3 bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] font-medium text-gray-900 dark:text-[#E5E5E5]">Best for</th>
+                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Format</th>
+                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Geometry</th>
+                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Materials/Color</th>
+                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Animation</th>
+                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Best for</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] font-mono text-xs text-gray-600 dark:text-[#D4D4D4]">STL</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Triangles only</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-red-600 dark:text-red-400">None</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-red-600 dark:text-red-400">No</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">3D printing, slicers, CAD exchange</td>
+                <td className="p-3 border border-gray-200 font-mono text-xs text-gray-600">STL</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Triangles only</td>
+                <td className="p-3 border border-gray-200 text-red-600">None</td>
+                <td className="p-3 border border-gray-200 text-red-600">No</td>
+                <td className="p-3 border border-gray-200 text-gray-600">3D printing, slicers, CAD exchange</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] font-mono text-xs text-gray-600 dark:text-[#D4D4D4]">OBJ</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Polygons (n-gons)</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-green-700 dark:text-green-400">Basic (MTL file)</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-red-600 dark:text-red-400">No</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">DCC apps, Blender, Maya, wide compatibility</td>
+                <td className="p-3 border border-gray-200 font-mono text-xs text-gray-600">OBJ</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Polygons (n-gons)</td>
+                <td className="p-3 border border-gray-200 text-green-700">Basic (MTL file)</td>
+                <td className="p-3 border border-gray-200 text-red-600">No</td>
+                <td className="p-3 border border-gray-200 text-gray-600">DCC apps, Blender, Maya, wide compatibility</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] font-mono text-xs text-gray-600 dark:text-[#D4D4D4]">GLB/glTF</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Triangles + scene</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-green-700 dark:text-green-400">Full PBR + textures</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-green-700 dark:text-green-400">Yes</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Web 3D, game engines, AR/VR, Three.js</td>
+                <td className="p-3 border border-gray-200 font-mono text-xs text-gray-600">GLB/glTF</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Triangles + scene</td>
+                <td className="p-3 border border-gray-200 text-green-700">Full PBR + textures</td>
+                <td className="p-3 border border-gray-200 text-green-700">Yes</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Web 3D, game engines, AR/VR, Three.js</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] font-mono text-xs text-gray-600 dark:text-[#D4D4D4]">PLY</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Polygons + point clouds</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-green-700 dark:text-green-400">Per-vertex color</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-red-600 dark:text-red-400">No</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Photogrammetry, 3D scanning, research</td>
+                <td className="p-3 border border-gray-200 font-mono text-xs text-gray-600">PLY</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Polygons + point clouds</td>
+                <td className="p-3 border border-gray-200 text-green-700">Per-vertex color</td>
+                <td className="p-3 border border-gray-200 text-red-600">No</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Photogrammetry, 3D scanning, research</td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
-          <strong className="text-gray-800 dark:text-[#E5E5E5]">STL.</strong> Use STL when your destination is a 3D printer or a slicer. It is the most universally supported format in that pipeline. Do not use STL when you need color, materials, or animations.
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+          <strong className="text-gray-800">STL.</strong> Use STL when your destination is a 3D printer or a slicer. It is the most universally supported format in that pipeline. Do not use STL when you need color, materials, or animations.
         </p>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
-          <strong className="text-gray-800 dark:text-[#E5E5E5]">OBJ.</strong> OBJ is the safest choice for moving geometry between applications that do not share a native format. Almost every 3D application (Blender, Maya, 3ds Max, Cinema 4D, Houdini, Rhino) can import and export OBJ. The geometry is stored as plain text, which makes it easy to inspect and debug. A companion <code className="text-xs bg-gray-100 dark:bg-[#2A2A2A] px-1 py-0.5 rounded font-mono">.mtl</code> file can carry diffuse color and basic texture references, though support varies across importers.
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+          <strong className="text-gray-800">OBJ.</strong> OBJ is the safest choice for moving geometry between applications that do not share a native format. Almost every 3D application (Blender, Maya, 3ds Max, Cinema 4D, Houdini, Rhino) can import and export OBJ. The geometry is stored as plain text, which makes it easy to inspect and debug. A companion <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">.mtl</code> file can carry diffuse color and basic texture references, though support varies across importers.
         </p>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
-          <strong className="text-gray-800 dark:text-[#E5E5E5]">GLB / glTF.</strong> glTF was designed specifically for real-time rendering. The binary container (GLB) packs everything into a single file: geometry buffers, PBR material parameters, textures, skeleton bones, and animation clips. Three.js, Babylon.js, React Three Fiber, Unity, Unreal, and WebXR all support GLB natively. If your target is the web or a game engine, GLB is the modern standard. It loads significantly faster than OBJ because it is already in a GPU-friendly binary layout.
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+          <strong className="text-gray-800">GLB / glTF.</strong> glTF was designed specifically for real-time rendering. The binary container (GLB) packs everything into a single file: geometry buffers, PBR material parameters, textures, skeleton bones, and animation clips. Three.js, Babylon.js, React Three Fiber, Unity, Unreal, and WebXR all support GLB natively. If your target is the web or a game engine, GLB is the modern standard. It loads significantly faster than OBJ because it is already in a GPU-friendly binary layout.
         </p>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
-          <strong className="text-gray-800 dark:text-[#E5E5E5]">PLY.</strong> PLY originated in the Stanford Computer Graphics Laboratory as a flexible format for 3D scan data. It supports per-vertex custom properties (color, confidence, intensity), which makes it the standard output format for photogrammetry tools (Meshroom, RealityCapture, COLMAP) and structured-light scanners. It is less common in production pipelines than the other three formats.
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+          <strong className="text-gray-800">PLY.</strong> PLY originated in the Stanford Computer Graphics Laboratory as a flexible format for 3D scan data. It supports per-vertex custom properties (color, confidence, intensity), which makes it the standard output format for photogrammetry tools (Meshroom, RealityCapture, COLMAP) and structured-light scanners. It is less common in production pipelines than the other three formats.
         </p>
 
         {/* ── Tool CTA #1 ────────────────────────────────────────────── */}
 
-        <div data-tts-skip className="bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 rounded-md p-5 mb-8">
-          <p className="text-sm font-medium text-gray-900 dark:text-[#E5E5E5] mb-2">Open any 3D file in your browser, no upload</p>
-          <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-3">
+        <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
+          <p className="text-sm font-medium text-gray-900 mb-2">Open any 3D file in your browser, no upload</p>
+          <p className="text-sm text-gray-600 mb-3">
             Drop an STL, OBJ, GLB, GLTF or PLY file. Orbit controls, mesh stats, export to any format. Runs entirely via Three.js locally.
           </p>
           <Link
             href="/tools/3d-viewer"
-            className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 dark:bg-white text-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
           >
             Open 3D Viewer, Free <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
           </Link>
@@ -396,93 +396,93 @@ export default function HowToViewConvertSTLPage() {
 
         {/* ── Section 3: Viewing STL in browser ─────────────────────────────── */}
 
-        <h2 id="viewing-stl-browser" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="viewing-stl-browser" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           How to view an STL file in a browser (step by step)
         </h2>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           Viewing a 3D file in a browser requires a WebGL-capable renderer. Three.js is the most widely used JavaScript 3D library and handles all the heavy lifting: parsing the file, building a vertex buffer, uploading it to the GPU, and running a render loop with orbit controls.
         </p>
 
         <ol className="mb-4 space-y-3">
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Open the 3D Viewer.</strong> Go to{" "}
-            <Link href="/tools/3d-viewer" className="text-[#6366F1] hover:underline">
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Open the 3D Viewer.</strong> Go to{" "}
+            <Link href="/tools/3d-viewer" className="text-ink hover:underline">
               sammapix.com/tools/3d-viewer
             </Link>{" "}
             in any modern browser (Chrome, Firefox, Safari, Edge). No sign-up, no extension needed.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Drop your file.</strong> Drag an STL, OBJ, GLB, GLTF, or PLY file onto the drop zone. Alternatively, click the zone to open a file picker. The file is read by the browser File API and handed directly to the Three.js loader. No bytes leave your device.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Drop your file.</strong> Drag an STL, OBJ, GLB, GLTF, or PLY file onto the drop zone. Alternatively, click the zone to open a file picker. The file is read by the browser File API and handed directly to the Three.js loader. No bytes leave your device.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Navigate the model.</strong> Drag with the left mouse button to rotate around the model (orbit). Scroll to zoom. Drag with the right mouse button or two fingers to pan. The camera uses damping so rotation feels smooth.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Navigate the model.</strong> Drag with the left mouse button to rotate around the model (orbit). Scroll to zoom. Drag with the right mouse button or two fingers to pan. The camera uses damping so rotation feels smooth.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Check the stats panel.</strong> The right panel shows triangle count, vertex count, bounding box dimensions in mm or inch, approximate volume (for closed meshes), and surface area. Toggle between mm and inch with the button in the panel header.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Check the stats panel.</strong> The right panel shows triangle count, vertex count, bounding box dimensions in mm or inch, approximate volume (for closed meshes), and surface area. Toggle between mm and inch with the button in the panel header.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Take a screenshot.</strong> Click the Screenshot button in the toolbar above the canvas. The tool captures the current WebGL canvas as a PNG via <code className="text-xs bg-gray-100 dark:bg-[#2A2A2A] px-1 py-0.5 rounded font-mono">canvas.toBlob()</code> and downloads it. Rotate to the angle you want before clicking.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Take a screenshot.</strong> Click the Screenshot button in the toolbar above the canvas. The tool captures the current WebGL canvas as a PNG via <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">canvas.toBlob()</code> and downloads it. Rotate to the angle you want before clicking.
           </li>
         </ol>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
-          The viewer uses Three.js loaders matched to the file extension: <code className="text-xs bg-gray-100 dark:bg-[#2A2A2A] px-1 py-0.5 rounded font-mono">STLLoader</code> for STL, <code className="text-xs bg-gray-100 dark:bg-[#2A2A2A] px-1 py-0.5 rounded font-mono">OBJLoader</code> for OBJ, <code className="text-xs bg-gray-100 dark:bg-[#2A2A2A] px-1 py-0.5 rounded font-mono">GLTFLoader</code> for GLB and GLTF, and <code className="text-xs bg-gray-100 dark:bg-[#2A2A2A] px-1 py-0.5 rounded font-mono">PLYLoader</code> for PLY. Each loader is dynamically imported only when needed, so the initial page load stays lightweight.
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+          The viewer uses Three.js loaders matched to the file extension: <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">STLLoader</code> for STL, <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">OBJLoader</code> for OBJ, <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">GLTFLoader</code> for GLB and GLTF, and <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">PLYLoader</code> for PLY. Each loader is dynamically imported only when needed, so the initial page load stays lightweight.
         </p>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           For large files, loading may take a few seconds on mobile devices since the parser runs on the main thread. The renderer targets 60 fps and includes studio lighting (ambient, key, fill, and rim lights) plus a grid ground plane for orientation reference.
         </p>
 
         {/* ── Section 4: Converting STL ──────────────────────────────────────── */}
 
-        <h2 id="converting-stl" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="converting-stl" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Converting STL to OBJ or GLB for Blender and the web
         </h2>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           Once your file is loaded in the 3D Viewer, the Export row appears below the canvas. Click any format button (STL, OBJ, GLB, PLY) to download a converted version immediately. The conversion happens locally using Three.js exporters.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">STL to OBJ: when to choose this</h3>
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">STL to OBJ: when to choose this</h3>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
-          Convert STL to OBJ when your target application is Blender, Maya, Cinema 4D, or another DCC tool that handles OBJ well. The conversion is a straight format rewrite: the triangle list is serialized as <code className="text-xs bg-gray-100 dark:bg-[#2A2A2A] px-1 py-0.5 rounded font-mono">v</code> (vertex), <code className="text-xs bg-gray-100 dark:bg-[#2A2A2A] px-1 py-0.5 rounded font-mono">vn</code> (vertex normal), and <code className="text-xs bg-gray-100 dark:bg-[#2A2A2A] px-1 py-0.5 rounded font-mono">f</code> (face) statements in the OBJ text format. No geometric information is lost. Because STL has no color or material data, the resulting OBJ also has no material file. You will need to assign materials manually in Blender after import.
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+          Convert STL to OBJ when your target application is Blender, Maya, Cinema 4D, or another DCC tool that handles OBJ well. The conversion is a straight format rewrite: the triangle list is serialized as <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">v</code> (vertex), <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">vn</code> (vertex normal), and <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">f</code> (face) statements in the OBJ text format. No geometric information is lost. Because STL has no color or material data, the resulting OBJ also has no material file. You will need to assign materials manually in Blender after import.
         </p>
 
-        <pre className="bg-gray-100 dark:bg-[#1E1E1E] text-xs font-mono p-4 rounded-md overflow-x-auto mb-4 text-gray-800 dark:text-[#D4D4D4] leading-relaxed">
+        <pre className="bg-gray-100 text-xs font-mono p-4 rounded-md overflow-x-auto mb-4 text-gray-800 leading-relaxed">
 {`# Blender import path for converted OBJ
 File > Import > Wavefront (.obj)
 Then: Materials tab > New > set Principled BSDF`}
         </pre>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">STL to GLB: when to choose this</h3>
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">STL to GLB: when to choose this</h3>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
-          Convert STL to GLB when your target is a web-based renderer, a game engine, or an AR/VR platform. GLB is the format Three.js, Babylon.js, React Three Fiber, Unity (via the glTF importer), Unreal (via the Interchange plugin), and model-viewer all expect as their native input. The resulting GLB will contain the geometry with a default Principled BSDF-equivalent material using the standard gray color applied by the viewer. You can edit the material in Blender after import by opening <code className="text-xs bg-gray-100 dark:bg-[#2A2A2A] px-1 py-0.5 rounded font-mono">File {">"} Import {">"} glTF 2.0 (.glb/.gltf)</code>.
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+          Convert STL to GLB when your target is a web-based renderer, a game engine, or an AR/VR platform. GLB is the format Three.js, Babylon.js, React Three Fiber, Unity (via the glTF importer), Unreal (via the Interchange plugin), and model-viewer all expect as their native input. The resulting GLB will contain the geometry with a default Principled BSDF-equivalent material using the standard gray color applied by the viewer. You can edit the material in Blender after import by opening <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">File {">"} Import {">"} glTF 2.0 (.glb/.gltf)</code>.
         </p>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-4">
+        <p className="text-sm text-gray-600 leading-relaxed mb-4">
           GLB is significantly more efficient than OBJ for web delivery. Vertex data is stored as binary typed arrays (Float32Array) rather than ASCII text, so a GLB is typically 30 to 60% smaller than an equivalent OBJ for the same mesh. The GPU uploads the buffer directly without a parsing step.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">A note on triangle count after conversion</h3>
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">A note on triangle count after conversion</h3>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           When converting STL to OBJ or GLB via Three.js, the triangle count is preserved exactly. There is no decimation or remeshing. If your STL has 200,000 triangles, your OBJ or GLB will also have 200,000 triangles. For 3D printing, this is correct behavior. For real-time rendering, you may want to decimate the mesh in Blender (Modifier {">"} Decimate) to reduce the polygon count before using it in a game engine or on the web.
         </p>
 
         {/* ── Tool CTA #2 ────────────────────────────────────────────── */}
 
-        <div data-tts-skip className="bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 rounded-md p-5 mb-8">
-          <p className="text-sm font-medium text-gray-900 dark:text-[#E5E5E5] mb-2">Convert STL to OBJ or GLB, no upload</p>
-          <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-3">
+        <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
+          <p className="text-sm font-medium text-gray-900 mb-2">Convert STL to OBJ or GLB, no upload</p>
+          <p className="text-sm text-gray-600 mb-3">
             Drop your STL. Click the export format. Download the converted file. Runs locally via Three.js exporters. No server, no account.
           </p>
           <div className="flex flex-wrap gap-3">
             <Link
               href="/tools/3d-viewer"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 dark:bg-white text-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
             >
               Open 3D Viewer, Free <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
@@ -491,121 +491,121 @@ Then: Materials tab > New > set Principled BSDF`}
 
         {/* ── Section 5: No-upload matters ──────────────────────────────────── */}
 
-        <h2 id="no-upload-why" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="no-upload-why" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Why no-upload matters for proprietary CAD files
         </h2>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           Most online 3D viewers work by uploading your file to a remote server for parsing and rendering. The server returns either a rendered image or a streaming WebGL session. This is technically convenient but has serious implications when the file contains proprietary geometry.
         </p>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           Consider what an STL file from a CAD tool actually contains: the exact three-dimensional shape of a part. That shape may represent:
         </p>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-2 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Aerospace components.</strong> The geometry of a structural bracket, fitting, or housing can reveal manufacturing methods and tolerances that are covered by export control regulations (ITAR in the US, EAR, or equivalent).
+          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
+            <strong className="text-gray-800">Aerospace components.</strong> The geometry of a structural bracket, fitting, or housing can reveal manufacturing methods and tolerances that are covered by export control regulations (ITAR in the US, EAR, or equivalent).
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-2 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Medical device designs.</strong> The geometry of an implant or instrument may be a patented design that should not be transmitted to third-party servers.
+          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
+            <strong className="text-gray-800">Medical device designs.</strong> The geometry of an implant or instrument may be a patented design that should not be transmitted to third-party servers.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-2 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Consumer product internals.</strong> The enclosure shape, mounting boss positions, and connector cutouts of an unreleased product are competitive intelligence.
+          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
+            <strong className="text-gray-800">Consumer product internals.</strong> The enclosure shape, mounting boss positions, and connector cutouts of an unreleased product are competitive intelligence.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-2 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Client deliverables under NDA.</strong> If you are a contract engineer working under NDA, uploading your client's geometry to any third-party service may breach the agreement.
+          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
+            <strong className="text-gray-800">Client deliverables under NDA.</strong> If you are a contract engineer working under NDA, uploading your client's geometry to any third-party service may breach the agreement.
           </li>
         </ul>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           The SammaPix 3D Viewer processes everything using the browser's File API and Three.js running locally. The file is read into an ArrayBuffer in memory. It is parsed in the browser JavaScript context. The resulting geometry is uploaded to the GPU via WebGL. No network request carries your geometry data to any server at any point. You can verify this in Chrome DevTools: open the Network tab, load a 3D file, and filter for requests. You will see the Three.js library modules loading (which are static assets), but no outgoing request containing your file content.
         </p>
 
         {/* ── Section 6: 3MF note ───────────────────────────────────────────── */}
 
-        <h2 id="3mf-note" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="3mf-note" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           What about 3MF?
         </h2>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           3MF (3D Manufacturing Format) was developed by the 3MF Consortium (Microsoft, Autodesk, HP, Stratasys, and others) as a modern replacement for STL in the 3D printing pipeline. Unlike STL, 3MF can store:
         </p>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-2 list-disc">Color and material per triangle or per vertex</li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-2 list-disc">Print settings (layer height, infill, supports) embedded in the file</li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-2 list-disc">Multiple objects in a single file with positions and orientations</li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-2 list-disc">Metadata (author, creation date, description)</li>
+          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">Color and material per triangle or per vertex</li>
+          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">Print settings (layer height, infill, supports) embedded in the file</li>
+          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">Multiple objects in a single file with positions and orientations</li>
+          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">Metadata (author, creation date, description)</li>
         </ul>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           The 3MF Consortium has published the format specification openly, but production-quality browser support is limited because the Three.js ecosystem does not include a maintained 3MF loader. The format is an XML-based ZIP archive, which makes it straightforward to parse in principle, but edge cases (multi-material meshes, print settings extensions) add complexity.
         </p>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           If you need to view or convert a 3MF file in a browser today, the practical approach is: open the 3MF in PrusaSlicer, Bambu Studio, or Windows 3D Viewer, export it as STL, and then open the STL in a browser viewer. PrusaSlicer supports all the major 3MF extensions and exports clean, valid STL files.
         </p>
 
         {/* ── Section 7: Mesh stats ─────────────────────────────────────────── */}
 
-        <h2 id="mesh-stats" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="mesh-stats" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Reading mesh statistics: triangles, bounding box, volume
         </h2>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           The stats panel on the right side of the viewer shows seven values computed directly from the vertex buffer without any server-side processing.
         </p>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
-          <strong className="text-gray-800 dark:text-[#E5E5E5]">Triangle count.</strong> The number of triangles in the mesh. This is the primary complexity metric. For 3D printing, triangle count affects slicer parse time but does not directly affect print quality. For real-time rendering, triangle count directly affects GPU draw call cost. A typical game asset is 1,000 to 50,000 triangles. A high-detail 3D scan or CAD export can be millions.
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+          <strong className="text-gray-800">Triangle count.</strong> The number of triangles in the mesh. This is the primary complexity metric. For 3D printing, triangle count affects slicer parse time but does not directly affect print quality. For real-time rendering, triangle count directly affects GPU draw call cost. A typical game asset is 1,000 to 50,000 triangles. A high-detail 3D scan or CAD export can be millions.
         </p>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
-          <strong className="text-gray-800 dark:text-[#E5E5E5]">Bounding box (X, Y, Z).</strong> The axis-aligned bounding box dimensions in mm or inch. These are the raw values from the vertex coordinates. As noted above, STL files do not store units. The viewer assumes millimeters. If your file was designed in inches, multiply each dimension by 25.4 to get the correct mm value.
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+          <strong className="text-gray-800">Bounding box (X, Y, Z).</strong> The axis-aligned bounding box dimensions in mm or inch. These are the raw values from the vertex coordinates. As noted above, STL files do not store units. The viewer assumes millimeters. If your file was designed in inches, multiply each dimension by 25.4 to get the correct mm value.
         </p>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
-          <strong className="text-gray-800 dark:text-[#E5E5E5]">Volume (approx.).</strong> Volume is computed using the divergence theorem applied to each triangle (signed volume summation). This gives an exact result for closed watertight meshes. For open meshes (meshes with holes or boundary edges), the result is an approximation and may not correspond to the enclosed physical volume. The value is in mm cube or in cube depending on the selected unit.
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+          <strong className="text-gray-800">Volume (approx.).</strong> Volume is computed using the divergence theorem applied to each triangle (signed volume summation). This gives an exact result for closed watertight meshes. For open meshes (meshes with holes or boundary edges), the result is an approximation and may not correspond to the enclosed physical volume. The value is in mm cube or in cube depending on the selected unit.
         </p>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
-          <strong className="text-gray-800 dark:text-[#E5E5E5]">Surface area.</strong> The sum of all triangle areas in the mesh, in mm squared or in squared. Useful for material cost estimation (how much resin, how much powder) and for comparing two meshes with similar visual appearance.
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+          <strong className="text-gray-800">Surface area.</strong> The sum of all triangle areas in the mesh, in mm squared or in squared. Useful for material cost estimation (how much resin, how much powder) and for comparing two meshes with similar visual appearance.
         </p>
 
         {/* ── Section 8: Batch convert ──────────────────────────────────────── */}
 
-        <h2 id="batch-convert" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="batch-convert" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Batch converting multiple 3D files at once
         </h2>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           The viewer includes a Batch Convert mode (accessible via the tab at the top of the tool) that lets you convert multiple STL, OBJ, GLB, GLTF, or PLY files to a single target format and download them as a ZIP archive. Single-file view and conversion is free. The batch ZIP mode requires a Day Pass ($2.99, valid for 24 hours on all SammaPix tools) or a Pro plan.
         </p>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           The batch workflow is fully client-side. Each file is loaded, parsed, and converted by Three.js locally. The resulting blobs are packed into a ZIP using JSZip, also running locally. Nothing is uploaded at any point in the batch flow.
         </p>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           Practical use case: a designer receives a set of 12 STL parts from a manufacturer and needs to import them all into Unity. Rather than converting each file individually, they drop all 12 into the batch panel, select GLB as the target format, and download a ZIP with 12 GLB files ready to drag into the Unity project folder.
         </p>
 
         {/* ── Tool CTA #3 ────────────────────────────────────────────── */}
 
-        <div data-tts-skip className="bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] rounded-md p-5 mb-8">
-          <p className="text-sm font-medium text-gray-900 dark:text-[#E5E5E5] mb-2">3D file tools for designers and engineers</p>
-          <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-3">
+        <div data-tts-skip className="bg-gray-50 border border-gray-200 rounded-md p-5 mb-8">
+          <p className="text-sm font-medium text-gray-900 mb-2">3D file tools for designers and engineers</p>
+          <p className="text-sm text-gray-600 mb-3">
             View STL files in WebGL, convert to OBJ or GLB, batch convert multiple files to ZIP. All browser-based. No upload. No software install.
           </p>
           <div className="flex flex-wrap gap-3">
-            <Link href="/tools/3d-viewer" className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6366F1] hover:text-[#4F46E5]">
+            <Link href="/tools/3d-viewer" className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-ink">
               3D Viewer <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
-            <Link href="/tools/svg-to-png" className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6366F1] hover:text-[#4F46E5]">
+            <Link href="/tools/svg-to-png" className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-ink">
               SVG to PNG <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
-            <Link href="/tools/image-to-base64" className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6366F1] hover:text-[#4F46E5]">
+            <Link href="/tools/image-to-base64" className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-ink">
               Image to Base64 <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
           </div>
@@ -613,25 +613,25 @@ Then: Materials tab > New > set Principled BSDF`}
 
         {/* ── Section 9: Related tools ──────────────────────────────────────── */}
 
-        <h2 id="related-tools" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="related-tools" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Related tools
         </h2>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">
-              <Link href="/tools/3d-viewer" className="text-[#6366F1] hover:underline">3D Model Viewer</Link>
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800">
+              <Link href="/tools/3d-viewer" className="text-ink hover:underline">3D Model Viewer</Link>
             </strong>: view and convert STL, OBJ, GLB, GLTF, PLY in your browser. Orbit controls, mesh stats, export to any format. No upload.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">
-              <Link href="/tools/svg-to-png" className="text-[#6366F1] hover:underline">SVG to PNG</Link>
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800">
+              <Link href="/tools/svg-to-png" className="text-ink hover:underline">SVG to PNG</Link>
             </strong>: rasterize SVG vector files to PNG at any resolution. Useful for exporting 2D design elements from the same pipeline as 3D assets. See the{" "}
-            <Link href="/blog/svg-to-png-complete-guide-developers" className="text-[#6366F1] hover:underline">SVG to PNG developer guide</Link>.
+            <Link href="/blog/svg-to-png-complete-guide-developers" className="text-ink hover:underline">SVG to PNG developer guide</Link>.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">
-              <Link href="/tools/image-to-base64" className="text-[#6366F1] hover:underline">Image to Base64</Link>
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800">
+              <Link href="/tools/image-to-base64" className="text-ink hover:underline">Image to Base64</Link>
             </strong>: encode texture images as Base64 Data URIs for embedding in glTF JSON files or HTML without a separate file request.
           </li>
         </ul>
@@ -639,15 +639,15 @@ Then: Materials tab > New > set Principled BSDF`}
         {/* ── FAQ ──────────────────────────────────────────────────────────── */}
 
         <section id="faq">
-          <h2 className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+          <h2 className="font-display text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
             FAQ
           </h2>
           {faqSchema.mainEntity.map((item, i) => (
             <div key={i} className="mb-6">
-              <h3 className="text-base font-medium text-gray-900 dark:text-[#E5E5E5] mb-2">
+              <h3 className="font-display text-base font-medium text-gray-900 mb-2">
                 {item.name}
               </h3>
-              <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed">
+              <p className="text-sm text-gray-600 leading-relaxed">
                 {item.acceptedAnswer.text}
               </p>
             </div>

@@ -157,102 +157,102 @@ export default function HowToOrganizePhotosWithAiPage() {
               className="w-full rounded-lg"
               loading="eager"
             />
-            <figcaption className="text-xs text-[#A3A3A3] mt-2 text-center">
+            <figcaption className="text-xs text-grey/70 mt-2 text-center">
               A messy photo pile, sorted by what each image actually shows
             </figcaption>
           </figure>
         }
         ctaBlock={
-          <div className="bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 rounded-md p-6">
-            <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mb-2">
+          <div className="bg-paper border border-hair rounded-md p-6">
+            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
               Sort your photos by category, free
             </h3>
-            <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-4">
+            <p className="text-sm text-gray-600 mb-4">
               SammaPix Smart Sort uses AI to group your photos into categories and hands you a tidy,
               folder-structured ZIP. No install, no signup to try.
             </p>
             <Link
               href="/tools/smartsort"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 dark:bg-white text-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
             >
               Try Smart Sort, Free <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
           </div>
         }
       >
-        <h2 id="why" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="why" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Why category beats date and filename
         </h2>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
-          Every photo app sorts by date, and that is fine for a timeline, but useless when you are hunting. Date tells you <em>when</em> a photo was taken, not <em>what</em> it shows. Filenames are worse, because a beach sunset and a screenshot of a receipt are both called something like <strong className="text-gray-800 dark:text-[#E5E5E5]">IMG_4821.jpg</strong>. So when you want to grab every food photo for a recipe blog, or pull every screenshot out of your camera roll, you end up scrolling through thousands of thumbnails by hand.
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+          Every photo app sorts by date, and that is fine for a timeline, but useless when you are hunting. Date tells you <em>when</em> a photo was taken, not <em>what</em> it shows. Filenames are worse, because a beach sunset and a screenshot of a receipt are both called something like <strong className="text-gray-800">IMG_4821.jpg</strong>. So when you want to grab every food photo for a recipe blog, or pull every screenshot out of your camera roll, you end up scrolling through thousands of thumbnails by hand.
         </p>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
-          Sorting by <strong className="text-gray-800 dark:text-[#E5E5E5]">category</strong> fixes this. AI looks at the actual content of each image and groups them by subject, so you get a screenshots folder, a portraits folder, a landscapes folder, and so on. Finding what you need goes from minutes of scrolling to one click.
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+          Sorting by <strong className="text-gray-800">category</strong> fixes this. AI looks at the actual content of each image and groups them by subject, so you get a screenshots folder, a portraits folder, a landscapes folder, and so on. Finding what you need goes from minutes of scrolling to one click.
         </p>
 
-        <h2 id="how" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="how" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           How to sort photos by category with AI
         </h2>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           The{" "}
-          <Link href="/tools/smartsort" className="text-[#6366F1] hover:underline">SammaPix Smart Sort tool</Link>{" "}
+          <Link href="/tools/smartsort" className="text-ink hover:underline">SammaPix Smart Sort tool</Link>{" "}
           does it in three steps, with no app to install.
         </p>
         <ol className="mb-4 space-y-3">
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal"><strong className="text-gray-800 dark:text-[#E5E5E5]">Add your photos</strong> at sammapix.com/tools/smartsort, as many as you like.</li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal"><strong className="text-gray-800 dark:text-[#E5E5E5]">Let the AI categorize</strong> them by reading what each image contains.</li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal"><strong className="text-gray-800 dark:text-[#E5E5E5]">Download the ZIP</strong>, already split into one folder per category.</li>
+          <li className="text-sm text-gray-600 ml-5 list-decimal"><strong className="text-gray-800">Add your photos</strong> at sammapix.com/tools/smartsort, as many as you like.</li>
+          <li className="text-sm text-gray-600 ml-5 list-decimal"><strong className="text-gray-800">Let the AI categorize</strong> them by reading what each image contains.</li>
+          <li className="text-sm text-gray-600 ml-5 list-decimal"><strong className="text-gray-800">Download the ZIP</strong>, already split into one folder per category.</li>
         </ol>
 
-        <div data-tts-skip className="bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 rounded-md p-5 mb-8">
-          <p className="text-sm font-medium text-gray-900 dark:text-[#E5E5E5] mb-2">Turn 2,000 random photos into tidy folders</p>
-          <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-3">AI groups them by subject and hands you a folder-structured ZIP. Free, no signup to try.</p>
-          <Link href="/tools/smartsort" className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 dark:bg-white text-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors">
+        <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
+          <p className="text-sm font-medium text-gray-900 mb-2">Turn 2,000 random photos into tidy folders</p>
+          <p className="text-sm text-gray-600 mb-3">AI groups them by subject and hands you a folder-structured ZIP. Free, no signup to try.</p>
+          <Link href="/tools/smartsort" className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors">
             Open Smart Sort, Free <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
           </Link>
         </div>
 
-        <h2 id="categories" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="categories" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           What the AI sorts into
         </h2>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           The categories cover the things most people actually photograph and screenshot:
         </p>
         <ul className="mb-4 space-y-2">
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-disc"><strong className="text-gray-800 dark:text-[#E5E5E5]">Landscapes and scenery</strong>, including travel and nature shots.</li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-disc"><strong className="text-gray-800 dark:text-[#E5E5E5]">Portraits and people</strong>, the photos with faces.</li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-disc"><strong className="text-gray-800 dark:text-[#E5E5E5]">Food</strong>, restaurant and home cooking shots.</li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-disc"><strong className="text-gray-800 dark:text-[#E5E5E5]">Screenshots and documents</strong>, the clutter you want separated from real photos.</li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-disc"><strong className="text-gray-800 dark:text-[#E5E5E5]">Animals, events, and more</strong>, depending on what is in the set.</li>
+          <li className="text-sm text-gray-600 ml-5 list-disc"><strong className="text-gray-800">Landscapes and scenery</strong>, including travel and nature shots.</li>
+          <li className="text-sm text-gray-600 ml-5 list-disc"><strong className="text-gray-800">Portraits and people</strong>, the photos with faces.</li>
+          <li className="text-sm text-gray-600 ml-5 list-disc"><strong className="text-gray-800">Food</strong>, restaurant and home cooking shots.</li>
+          <li className="text-sm text-gray-600 ml-5 list-disc"><strong className="text-gray-800">Screenshots and documents</strong>, the clutter you want separated from real photos.</li>
+          <li className="text-sm text-gray-600 ml-5 list-disc"><strong className="text-gray-800">Animals, events, and more</strong>, depending on what is in the set.</li>
         </ul>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
-          Because it judges the image and not the name, a screenshot saved as <strong className="text-gray-800 dark:text-[#E5E5E5]">photo_2026.jpg</strong> still lands in screenshots.
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+          Because it judges the image and not the name, a screenshot saved as <strong className="text-gray-800">photo_2026.jpg</strong> still lands in screenshots.
         </p>
 
-        <h2 id="use-cases" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="use-cases" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           When this saves the most time
         </h2>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           The payoff is biggest on big, mixed piles: a camera roll export, a shared trip album, a downloads folder full of saved images, or a work folder where screenshots, receipts, and real photos are all jumbled together. Pulling the screenshots out alone can save half an hour of scrolling. Photographers also use it as a first pass before a proper cull, to split a shoot into rough buckets before the detailed edit.
         </p>
 
-        <h2 id="after" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="after" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           What to do after sorting
         </h2>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           Once the photos are in tidy folders, the next steps are usually quick. To remove near-identical shots, run the keepers through the{" "}
-          <Link href="/tools/twinhunt" className="text-[#6366F1] hover:underline">duplicate finder</Link>. To pick the best frames from a burst, use the{" "}
-          <Link href="/tools/cull" className="text-[#6366F1] hover:underline">photo culling tool</Link>. And to give the survivors clear, searchable names instead of IMG_4821, try the{" "}
-          <Link href="/tools/batchname" className="text-[#6366F1] hover:underline">batch rename tool</Link>. For the full routine, see our guide on{" "}
-          <Link href="/blog/organize-travel-photos-by-country" className="text-[#6366F1] hover:underline">organizing travel photos</Link>.
+          <Link href="/tools/twinhunt" className="text-ink hover:underline">duplicate finder</Link>. To pick the best frames from a burst, use the{" "}
+          <Link href="/tools/cull" className="text-ink hover:underline">photo culling tool</Link>. And to give the survivors clear, searchable names instead of IMG_4821, try the{" "}
+          <Link href="/tools/batchname" className="text-ink hover:underline">batch rename tool</Link>. For the full routine, see our guide on{" "}
+          <Link href="/blog/organize-travel-photos-by-country" className="text-ink hover:underline">organizing travel photos</Link>.
         </p>
 
         <section id="faq">
-          <h2 className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">FAQ</h2>
+          <h2 className="font-display text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">FAQ</h2>
           {faqSchema.mainEntity.map((item, i) => (
             <div key={i} className="mb-6">
-              <h3 className="text-base font-medium text-gray-900 dark:text-[#E5E5E5] mb-2">{item.name}</h3>
-              <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed">{item.acceptedAnswer.text}</p>
+              <h3 className="font-display text-base font-medium text-gray-900 mb-2">{item.name}</h3>
+              <p className="text-sm text-gray-600 leading-relaxed">{item.acceptedAnswer.text}</p>
             </div>
           ))}
         </section>

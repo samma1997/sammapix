@@ -270,37 +270,37 @@ export default function CreateBarcodeFree() {
               className="w-full max-h-[460px] object-cover rounded-lg"
               loading="eager"
             />
-            <figcaption className="text-xs text-[#A3A3A3] mt-2 text-center">
+            <figcaption className="text-xs text-grey/70 mt-2 text-center">
               A barcode generated in your browser and printed on a label can be scanned by any standard handheld scanner — no account or server required.
             </figcaption>
           </figure>
         }
         ctaBlock={
-          <div className="bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 rounded-md p-6">
-            <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mb-2">
+          <div className="bg-paper border border-hair rounded-md p-6">
+            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
               Create a barcode now — no account, no upload
             </h3>
-            <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-4">
+            <p className="text-sm text-gray-600 mb-4">
               CODE128, EAN-13, EAN-8, UPC-A, CODE39, ITF-14. Download PNG or SVG. Runs in your browser. Free for
               commercial use.
             </p>
             <div className="flex flex-wrap gap-3 items-center">
               <Link
                 href="/tools/barcode-generator"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 dark:bg-white text-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
               >
                 Create Barcode, Free
                 <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
               </Link>
               <Link
                 href="/blog/barcode-generator-online"
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6366F1] hover:text-[#4F46E5]"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-ink"
               >
                 Barcode formats explained <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
               </Link>
               <Link
                 href="/tools/qr-code-generator"
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6366F1] hover:text-[#4F46E5]"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-ink"
               >
                 Need a QR code? <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
               </Link>
@@ -311,64 +311,64 @@ export default function CreateBarcodeFree() {
 
         {/* ── Section 1: Why no signup ──────────────────────────────────────── */}
 
-        <h2 id="why-no-signup" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="why-no-signup" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Why barcode generators should not require signup
         </h2>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           Generating a barcode is a client-side computation. The tool takes your input value, applies the barcode encoding algorithm (CODE128, EAN-13, or another standard), and draws a series of bars on a canvas or as an SVG. No server is involved. No file needs to be uploaded. The entire process happens in browser memory.
         </p>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           When a barcode generator asks you to create an account or enter an email address, it is not doing so because the tool technically requires it. The account requirement exists to build a user database, enable marketing follow-ups, or lock features behind a paid plan. For a task that takes one second of CPU time in your browser, none of that is necessary.
         </p>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           This matters more for barcodes than for many other tools. Barcode values often include proprietary information: internal SKUs, inventory numbers, supplier codes, or unreleased product GTINs that you would prefer not to transmit to a third-party server. With a client-side generator, nothing is transmitted. You can verify this yourself with browser DevTools — open the Network tab, type a value, and download. No outgoing request carries your data.
         </p>
 
         {/* ── Section 2: Choose format ──────────────────────────────────────── */}
 
-        <h2 id="choose-format" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="choose-format" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Step 1 — Choose the right format for your use case
         </h2>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           The most common mistake when creating a barcode is selecting the wrong format. Each format has specific constraints on what characters it can encode and where it is accepted. Here is a decision framework:
         </p>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Internal inventory, warehouse, or asset tags.</strong> Use <strong className="text-gray-800 dark:text-[#E5E5E5]">CODE128</strong>. It handles alphanumeric values of any length and is the most compact 1D format. No external registration needed.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800">Internal inventory, warehouse, or asset tags.</strong> Use <strong className="text-gray-800">CODE128</strong>. It handles alphanumeric values of any length and is the most compact 1D format. No external registration needed.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Retail products sold in Europe or internationally.</strong> Use <strong className="text-gray-800 dark:text-[#E5E5E5]">EAN-13</strong> with a GS1-registered number. The number must be purchased — see the GS1 note later in this article.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800">Retail products sold in Europe or internationally.</strong> Use <strong className="text-gray-800">EAN-13</strong> with a GS1-registered number. The number must be purchased — see the GS1 note later in this article.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Retail products sold in the United States or Canada.</strong> Use <strong className="text-gray-800 dark:text-[#E5E5E5]">UPC-A</strong> with a GS1-registered prefix. EAN-13 scanners also read UPC-A (UPC-A is a zero-prefixed EAN-13).
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800">Retail products sold in the United States or Canada.</strong> Use <strong className="text-gray-800">UPC-A</strong> with a GS1-registered prefix. EAN-13 scanners also read UPC-A (UPC-A is a zero-prefixed EAN-13).
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Small packaging where EAN-13 does not fit.</strong> Use <strong className="text-gray-800 dark:text-[#E5E5E5]">EAN-8</strong>. This format requires a GS1-assigned 8-digit number — GS1 allocates EAN-8 numbers specifically for products with insufficient label space.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800">Small packaging where EAN-13 does not fit.</strong> Use <strong className="text-gray-800">EAN-8</strong>. This format requires a GS1-assigned 8-digit number — GS1 allocates EAN-8 numbers specifically for products with insufficient label space.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Industrial, military, or healthcare asset labels.</strong> Use <strong className="text-gray-800 dark:text-[#E5E5E5]">CODE39</strong>. Older industrial scanners may not support CODE128. CODE39 is self-checking, does not require a mandatory check digit, and is specified in many legacy industry standards.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800">Industrial, military, or healthcare asset labels.</strong> Use <strong className="text-gray-800">CODE39</strong>. Older industrial scanners may not support CODE128. CODE39 is self-checking, does not require a mandatory check digit, and is specified in many legacy industry standards.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Outer shipping cartons and pallets.</strong> Use <strong className="text-gray-800 dark:text-[#E5E5E5]">ITF-14</strong>. The thick bars print clearly on corrugated cardboard. Encodes 14 digits: a packaging indicator + the 13-digit EAN of the retail product.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800">Outer shipping cartons and pallets.</strong> Use <strong className="text-gray-800">ITF-14</strong>. The thick bars print clearly on corrugated cardboard. Encodes 14 digits: a packaging indicator + the 13-digit EAN of the retail product.
           </li>
         </ul>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           When in doubt, start with CODE128. It is the right answer for a large majority of non-retail barcode needs and is accepted by virtually all modern scanners.
         </p>
 
         {/* ── Section 3: Enter and validate value ───────────────────────────── */}
 
-        <h2 id="enter-validate-value" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="enter-validate-value" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Step 2 — Enter and validate your barcode value
         </h2>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           Each barcode format has specific rules about what characters and values are valid. Entering an invalid value will produce a barcode that either does not display or fails to scan correctly.
         </p>
 
@@ -376,89 +376,89 @@ export default function CreateBarcodeFree() {
           <table className="w-full text-sm border-collapse">
             <thead>
               <tr>
-                <th className="text-left p-3 bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] font-medium text-gray-900 dark:text-[#E5E5E5]">Format</th>
-                <th className="text-left p-3 bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] font-medium text-gray-900 dark:text-[#E5E5E5]">Valid characters</th>
-                <th className="text-left p-3 bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] font-medium text-gray-900 dark:text-[#E5E5E5]">Length rule</th>
-                <th className="text-left p-3 bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] font-medium text-gray-900 dark:text-[#E5E5E5]">Check digit</th>
+                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Format</th>
+                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Valid characters</th>
+                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Length rule</th>
+                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Check digit</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">CODE128</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">All ASCII (0-127)</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Any length (practical limit: 80 chars for readable label)</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Auto-calculated and embedded (not shown in human-readable text)</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">CODE128</td>
+                <td className="p-3 border border-gray-200 text-gray-600">All ASCII (0-127)</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Any length (practical limit: 80 chars for readable label)</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Auto-calculated and embedded (not shown in human-readable text)</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">EAN-13</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Digits 0-9 only</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Exactly 12 data digits (13th is check digit)</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Auto-calculated from 12 digits. Must match if 13 provided.</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">EAN-13</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Digits 0-9 only</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Exactly 12 data digits (13th is check digit)</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Auto-calculated from 12 digits. Must match if 13 provided.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">EAN-8</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Digits 0-9 only</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Exactly 7 data digits (8th is check digit)</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Auto-calculated from 7 digits.</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">EAN-8</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Digits 0-9 only</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Exactly 7 data digits (8th is check digit)</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Auto-calculated from 7 digits.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">UPC-A</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Digits 0-9 only</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Exactly 11 data digits (12th is check digit)</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Auto-calculated from 11 digits.</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">UPC-A</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Digits 0-9 only</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Exactly 11 data digits (12th is check digit)</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Auto-calculated from 11 digits.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">CODE39</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">A-Z, 0-9, space, - . $ / + %</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Any length (practical limit: 15-20 chars for compact labels)</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Optional mod-43 check digit. Self-checking format.</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">CODE39</td>
+                <td className="p-3 border border-gray-200 text-gray-600">A-Z, 0-9, space, - . $ / + %</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Any length (practical limit: 15-20 chars for compact labels)</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Optional mod-43 check digit. Self-checking format.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">ITF-14</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Digits 0-9 only</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Exactly 14 digits</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Auto-calculated (same algorithm as EAN).</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">ITF-14</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Digits 0-9 only</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Exactly 14 digits</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Auto-calculated (same algorithm as EAN).</td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           The barcode preview in the generator updates in real time. If the value is invalid for the selected format, the preview will show an error or will not render — a clear signal to check the input before downloading.
         </p>
 
         {/* ── Section 4: PNG vs SVG ──────────────────────────────────────────── */}
 
-        <h2 id="png-vs-svg" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="png-vs-svg" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Step 3 — Choose PNG or SVG
         </h2>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           The output format is a critical decision for barcodes. A blurry barcode will fail to scan. Here is the simple rule:
         </p>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">SVG for any printed output.</strong> Labels, stickers, product packaging, shipping boxes, ID badges, asset tags, books — anything that will be printed. SVG is a vector format. It describes the barcode as mathematical shapes, not pixels. Scale it to any physical size — from a 2cm sticker to a 50cm carton label — and the bar edges remain perfectly sharp. Label printers, print shops, and design software all handle SVG natively.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800">SVG for any printed output.</strong> Labels, stickers, product packaging, shipping boxes, ID badges, asset tags, books — anything that will be printed. SVG is a vector format. It describes the barcode as mathematical shapes, not pixels. Scale it to any physical size — from a 2cm sticker to a 50cm carton label — and the bar edges remain perfectly sharp. Label printers, print shops, and design software all handle SVG natively.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">PNG for digital-only use.</strong> If the barcode will appear in an email, a web page, a digital inventory dashboard, or a PDF opened only on screens, PNG is acceptable. Download it at a size that matches your display resolution — 512px wide is appropriate for most web uses.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800">PNG for digital-only use.</strong> If the barcode will appear in an email, a web page, a digital inventory dashboard, or a PDF opened only on screens, PNG is acceptable. Download it at a size that matches your display resolution — 512px wide is appropriate for most web uses.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Never enlarge a PNG barcode.</strong> Enlarging a raster image blurs the bar edges through anti-aliasing. The scanner reads the relative widths of light and dark bands — blurry edges make those widths ambiguous and the barcode will fail. If you need a larger version, download a new SVG.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800">Never enlarge a PNG barcode.</strong> Enlarging a raster image blurs the bar edges through anti-aliasing. The scanner reads the relative widths of light and dark bands — blurry edges make those widths ambiguous and the barcode will fail. If you need a larger version, download a new SVG.
           </li>
         </ul>
 
         {/* ── Tool CTA #1 ────────────────────────────────────────────────────── */}
 
-        <div data-tts-skip className="bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 rounded-md p-5 mb-8">
-          <p className="text-sm font-medium text-gray-900 dark:text-[#E5E5E5] mb-2">Create your barcode now — no account, no upload</p>
-          <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-3">
+        <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
+          <p className="text-sm font-medium text-gray-900 mb-2">Create your barcode now — no account, no upload</p>
+          <p className="text-sm text-gray-600 mb-3">
             Choose your format, enter your value, download SVG for print or PNG for digital. Free for commercial use.
           </p>
           <Link
             href="/tools/barcode-generator"
-            className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 dark:bg-white text-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
           >
             Open Barcode Generator, Free <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
           </Link>
@@ -466,64 +466,64 @@ export default function CreateBarcodeFree() {
 
         {/* ── Section 5: Print on labels ────────────────────────────────────── */}
 
-        <h2 id="print-labels" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="print-labels" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Step 4 — Print on labels: sizes, DPI, and quiet zones
         </h2>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           Once you have your SVG file, there are a few physical printing requirements that determine whether the barcode scans reliably:
         </p>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Minimum size.</strong> For CODE128, print at a minimum width of 30mm and height of 15mm for standard handheld scanners. For EAN-13, the GS1 nominal size is 37.29mm x 26.26mm. Smaller sizes scan less reliably, particularly at longer scanning distances.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800">Minimum size.</strong> For CODE128, print at a minimum width of 30mm and height of 15mm for standard handheld scanners. For EAN-13, the GS1 nominal size is 37.29mm x 26.26mm. Smaller sizes scan less reliably, particularly at longer scanning distances.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Print resolution.</strong> Label printers typically print at 203 dpi or 300 dpi. Desktop laser printers print at 600 or 1200 dpi. All of these are sufficient for clean bar edges when printing from SVG. Inkjet printers can be used but ensure the barcode is not too small — ink spread can blur narrow bars.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800">Print resolution.</strong> Label printers typically print at 203 dpi or 300 dpi. Desktop laser printers print at 600 or 1200 dpi. All of these are sufficient for clean bar edges when printing from SVG. Inkjet printers can be used but ensure the barcode is not too small — ink spread can blur narrow bars.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Quiet zones.</strong> Every barcode requires a blank white margin — called a quiet zone — on the left and right sides. Scanners use these margins to locate the beginning and end of the barcode. If text or graphics intrude into the quiet zone, the barcode will fail to scan. The SammaPix generator includes appropriate quiet zones in the output. When placing the barcode in a label design, maintain the margins — do not stretch the barcode edge to edge.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800">Quiet zones.</strong> Every barcode requires a blank white margin — called a quiet zone — on the left and right sides. Scanners use these margins to locate the beginning and end of the barcode. If text or graphics intrude into the quiet zone, the barcode will fail to scan. The SammaPix generator includes appropriate quiet zones in the output. When placing the barcode in a label design, maintain the margins — do not stretch the barcode edge to edge.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Contrast.</strong> Barcodes must be printed in dark ink on a light background. Black bars on white is the standard. Color barcodes can work if the scanner&apos;s light source penetrates the bar color — but for any critical application (retail, logistics), use black and white.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800">Contrast.</strong> Barcodes must be printed in dark ink on a light background. Black bars on white is the standard. Color barcodes can work if the scanner&apos;s light source penetrates the bar color — but for any critical application (retail, logistics), use black and white.
           </li>
         </ul>
 
         {/* ── Section 6: Test before printing ──────────────────────────────── */}
 
-        <h2 id="test-before-printing" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="test-before-printing" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Step 5 — Test before printing at scale
         </h2>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           Before printing 500 product labels or sticking a barcode on 200 boxes, print one copy and scan it with the actual scanner that will be used in your workflow. This takes ten seconds and prevents an expensive reprinting job.
         </p>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           Use a barcode scanner app on your phone (most smartphone camera apps decode barcodes natively) or a dedicated handheld scanner. Verify that the decoded value matches exactly what you intended to encode — every digit, every character. For EAN-13, confirm the check digit is correct. For CODE128, confirm that uppercase and lowercase letters are preserved as expected.
         </p>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           If the scan fails, check: the print size (too small?), the quiet zones (obscured?), and the value validation (correct format selected?). If you can scan the on-screen preview in the browser but not the printed label, the issue is print quality — switch to SVG output and print at a larger size.
         </p>
 
         {/* ── Tool CTA #2 ────────────────────────────────────────────────────── */}
 
-        <div data-tts-skip className="bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 rounded-md p-5 mb-8">
-          <p className="text-sm font-medium text-gray-900 dark:text-[#E5E5E5] mb-2">Generate and scan — no signup required</p>
-          <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-3">
+        <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
+          <p className="text-sm font-medium text-gray-900 mb-2">Generate and scan — no signup required</p>
+          <p className="text-sm text-gray-600 mb-3">
             Real-time preview, SVG or PNG download, no upload to any server. Test in browser before printing. Free.
           </p>
           <div className="flex flex-wrap gap-3">
             <Link
               href="/tools/barcode-generator"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 dark:bg-white text-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
             >
               Open Barcode Generator, Free <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
             <Link
               href="/blog/barcode-generator-online"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6366F1] hover:text-[#4F46E5]"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-ink"
             >
               Full guide to barcode formats <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
@@ -532,102 +532,102 @@ export default function CreateBarcodeFree() {
 
         {/* ── Section 7: GS1 retail note ────────────────────────────────────── */}
 
-        <h2 id="gs1-retail-note" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="gs1-retail-note" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Retail use: the GS1 note you need to read
         </h2>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           You can create the barcode image for free. The number inside it is a different matter.
         </p>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           For EAN-13 and UPC-A barcodes used on retail products, the number (called a GTIN — Global Trade Item Number) must be globally unique. GS1 is the international organization that manages this uniqueness by assigning company prefixes. The first 7 to 12 digits of an EAN-13 or UPC-A identify the company that registered the prefix with GS1. The remaining digits identify the specific product and packaging configuration.
         </p>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
-          <strong className="text-gray-800 dark:text-[#E5E5E5]">If you sell through physical retailers</strong> — supermarkets, pharmacies, specialty stores — or through platforms like Amazon that require valid GTINs: purchase a company prefix or individual GTINs directly at gs1.org. The cost varies by country and how many product numbers you need.
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+          <strong className="text-gray-800">If you sell through physical retailers</strong> — supermarkets, pharmacies, specialty stores — or through platforms like Amazon that require valid GTINs: purchase a company prefix or individual GTINs directly at gs1.org. The cost varies by country and how many product numbers you need.
         </p>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
-          <strong className="text-gray-800 dark:text-[#E5E5E5]">If you are testing label designs</strong>, creating prototype packaging for internal review, building a label printer setup, or running an internal inventory system you control end to end: you can use any number with the SammaPix generator without GS1 registration. The barcode image will scan correctly in your own systems.
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+          <strong className="text-gray-800">If you are testing label designs</strong>, creating prototype packaging for internal review, building a label printer setup, or running an internal inventory system you control end to end: you can use any number with the SammaPix generator without GS1 registration. The barcode image will scan correctly in your own systems.
         </p>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           The SammaPix Barcode Generator generates the image. What number you encode in that image, and whether it needs to be registered with GS1, is a business decision entirely in your hands.
         </p>
 
         {/* ── Section 8: Use cases ──────────────────────────────────────────── */}
 
-        <h2 id="use-cases" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="use-cases" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Real use cases: inventory, asset tags, libraries, shipping
         </h2>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           Here is how people actually use the barcode generator, with the format and value format used in each case:
         </p>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Ecommerce seller labeling inventory for a fulfillment center.</strong> Uses CODE128 with internal SKU format (e.g., <code className="text-xs bg-gray-100 dark:bg-[#2A2A2A] px-1 py-0.5 rounded font-mono">SKU-TSHIRT-BLK-M</code>). Downloads SVG, imports into Canva or Avery label template, prints on a laser printer at 300 dpi. Labels go on storage bins.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800">Ecommerce seller labeling inventory for a fulfillment center.</strong> Uses CODE128 with internal SKU format (e.g., <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">SKU-TSHIRT-BLK-M</code>). Downloads SVG, imports into Canva or Avery label template, prints on a laser printer at 300 dpi. Labels go on storage bins.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Small manufacturer creating EAN-13 labels for a batch of 50 test products.</strong> Has already purchased a GS1 company prefix. Uses EAN-13 with the assigned GTIN. Enters 12 digits, check digit auto-calculated. Downloads SVG, sends to print shop for label production on 4-color label stock.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800">Small manufacturer creating EAN-13 labels for a batch of 50 test products.</strong> Has already purchased a GS1 company prefix. Uses EAN-13 with the assigned GTIN. Enters 12 digits, check digit auto-calculated. Downloads SVG, sends to print shop for label production on 4-color label stock.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">School library setting up a barcode checkout system.</strong> Uses CODE128 with a sequential number format (e.g., <code className="text-xs bg-gray-100 dark:bg-[#2A2A2A] px-1 py-0.5 rounded font-mono">LIB-00001</code> through <code className="text-xs bg-gray-100 dark:bg-[#2A2A2A] px-1 py-0.5 rounded font-mono">LIB-02500</code>). Generates each barcode, arranges in a Word document, prints one barcode per book on Avery label sheets.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800">School library setting up a barcode checkout system.</strong> Uses CODE128 with a sequential number format (e.g., <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">LIB-00001</code> through <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">LIB-02500</code>). Generates each barcode, arranges in a Word document, prints one barcode per book on Avery label sheets.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">IT manager tagging office equipment for an asset audit.</strong> Uses CODE128 with asset IDs (e.g., <code className="text-xs bg-gray-100 dark:bg-[#2A2A2A] px-1 py-0.5 rounded font-mono">ASSET-DELL-MON-042</code>). Downloads PNG for the internal asset management system and SVG for durable polyester asset tags.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800">IT manager tagging office equipment for an asset audit.</strong> Uses CODE128 with asset IDs (e.g., <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">ASSET-DELL-MON-042</code>). Downloads PNG for the internal asset management system and SVG for durable polyester asset tags.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Logistics company marking shipping cartons for a wholesale client.</strong> Uses ITF-14 with the 14-digit GTIN provided by the manufacturer. Downloads SVG, imports into label design software, prints on corrugated cardboard-compatible label media at minimum 35mm height.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800">Logistics company marking shipping cartons for a wholesale client.</strong> Uses ITF-14 with the 14-digit GTIN provided by the manufacturer. Downloads SVG, imports into label design software, prints on corrugated cardboard-compatible label media at minimum 35mm height.
           </li>
         </ul>
 
         {/* ── Section 9: Related tools ──────────────────────────────────────── */}
 
-        <h2 id="related-tools" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="related-tools" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Related tools
         </h2>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]"><Link href="/tools/barcode-generator" className="text-[#6366F1] hover:underline">Barcode Generator</Link></strong>: the tool this article is about. CODE128, EAN-13, EAN-8, UPC-A, CODE39, ITF-14. No signup, no upload. PNG and SVG. Free. See also{" "}
-            <Link href="/blog/barcode-generator-online" className="text-[#6366F1] hover:underline">the full format guide</Link>.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800"><Link href="/tools/barcode-generator" className="text-ink hover:underline">Barcode Generator</Link></strong>: the tool this article is about. CODE128, EAN-13, EAN-8, UPC-A, CODE39, ITF-14. No signup, no upload. PNG and SVG. Free. See also{" "}
+            <Link href="/blog/barcode-generator-online" className="text-ink hover:underline">the full format guide</Link>.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]"><Link href="/tools/qr-code-generator" className="text-[#6366F1] hover:underline">QR Code Generator</Link></strong>: for URLs, Wi-Fi, email, and contact cards — use QR codes. Static, no expiry, PNG and SVG. See{" "}
-            <Link href="/blog/qr-code-generator-online" className="text-[#6366F1] hover:underline">QR code guide</Link>.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800"><Link href="/tools/qr-code-generator" className="text-ink hover:underline">QR Code Generator</Link></strong>: for URLs, Wi-Fi, email, and contact cards — use QR codes. Static, no expiry, PNG and SVG. See{" "}
+            <Link href="/blog/qr-code-generator-online" className="text-ink hover:underline">QR code guide</Link>.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]"><Link href="/tools/barcode-reader" className="text-[#6366F1] hover:underline">Barcode Reader</Link></strong>: decode any barcode from an image or screenshot — no camera, no upload. Verify a barcode value before printing.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800"><Link href="/tools/barcode-reader" className="text-ink hover:underline">Barcode Reader</Link></strong>: decode any barcode from an image or screenshot — no camera, no upload. Verify a barcode value before printing.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]"><Link href="/tools/svg-to-png" className="text-[#6366F1] hover:underline">SVG to PNG</Link></strong>: convert a downloaded SVG barcode to a PNG at a specific pixel size for digital systems that do not accept SVG.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800"><Link href="/tools/svg-to-png" className="text-ink hover:underline">SVG to PNG</Link></strong>: convert a downloaded SVG barcode to a PNG at a specific pixel size for digital systems that do not accept SVG.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]"><Link href="/tools/batchname" className="text-[#6366F1] hover:underline">Batch File Renamer</Link></strong>: if you are managing inventory images, use the batch renamer to align filenames with your SKU system before labeling.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800"><Link href="/tools/batchname" className="text-ink hover:underline">Batch File Renamer</Link></strong>: if you are managing inventory images, use the batch renamer to align filenames with your SKU system before labeling.
           </li>
         </ul>
 
         {/* ── Tool CTA #3 ────────────────────────────────────────────────────── */}
 
-        <div data-tts-skip className="bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] rounded-md p-5 mb-8">
-          <p className="text-sm font-medium text-gray-900 dark:text-[#E5E5E5] mb-2">All your barcode and label tools, no account needed</p>
-          <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-3">
+        <div data-tts-skip className="bg-gray-50 border border-gray-200 rounded-md p-5 mb-8">
+          <p className="text-sm font-medium text-gray-900 mb-2">All your barcode and label tools, no account needed</p>
+          <p className="text-sm text-gray-600 mb-3">
             Barcodes, QR codes, barcode reading, SVG conversion — all in your browser, no upload, no signup.
           </p>
           <div className="flex flex-wrap gap-3">
-            <Link href="/tools/barcode-generator" className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6366F1] hover:text-[#4F46E5]">
+            <Link href="/tools/barcode-generator" className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-ink">
               Barcode Generator <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
-            <Link href="/tools/qr-code-generator" className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6366F1] hover:text-[#4F46E5]">
+            <Link href="/tools/qr-code-generator" className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-ink">
               QR Code Generator <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
-            <Link href="/tools/svg-to-png" className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6366F1] hover:text-[#4F46E5]">
+            <Link href="/tools/svg-to-png" className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-ink">
               SVG to PNG <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
-            <Link href="/tools/batchname" className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6366F1] hover:text-[#4F46E5]">
+            <Link href="/tools/batchname" className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-ink">
               Batch File Renamer <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
           </div>
@@ -636,13 +636,13 @@ export default function CreateBarcodeFree() {
         {/* ── FAQ ──────────────────────────────────────────────────────────────── */}
 
         <section id="faq">
-          <h2 className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+          <h2 className="font-display text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
             FAQ
           </h2>
           {faqSchema.mainEntity.map((item, i) => (
             <div key={i} className="mb-6">
-              <h3 className="text-base font-medium text-gray-900 dark:text-[#E5E5E5] mb-2">{item.name}</h3>
-              <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed">{item.acceptedAnswer.text}</p>
+              <h3 className="font-display text-base font-medium text-gray-900 mb-2">{item.name}</h3>
+              <p className="text-sm text-gray-600 leading-relaxed">{item.acceptedAnswer.text}</p>
             </div>
           ))}
         </section>

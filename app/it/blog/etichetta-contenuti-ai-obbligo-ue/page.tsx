@@ -194,13 +194,13 @@ export default function Page() {
           <figure>
             <Link href="/it/portfolio">
               <img
-                src="https://www.sammapix.com/luca-sammarco.jpg"
+                src="/luca-sammarco.jpg"
                 alt="Foto di Luca Sammarco, fondatore di SammaPix, che lavora su contenuti visivi"
                 className="w-full rounded-lg"
                 loading="eager"
               />
             </Link>
-            <figcaption className="text-xs text-[#A3A3A3] mt-2 text-center">
+            <figcaption className="text-xs text-grey/70 mt-2 text-center">
               Creare contenuti con l&apos;IA è rapido. Saperli etichettare correttamente è la parte
               che molti trascurano. Foto dal{" "}
               <Link href="/it/portfolio" className="underline">
@@ -211,18 +211,18 @@ export default function Page() {
           </figure>
         }
         ctaBlock={
-          <div className="bg-violet-50 dark:bg-violet-950/30 border border-violet-200 dark:border-violet-900 rounded-md p-6">
-            <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mb-2">
+          <div className="bg-paper border border-hair rounded-md p-6">
+            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
               Aggiungi l&apos;etichetta &ldquo;Made with AI&rdquo; in pochi secondi
             </h3>
-            <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-4">
+            <p className="text-sm text-gray-600 mb-4">
               Carica l&apos;immagine nel tool AI Label di SammaPix, scegli posizione e stile
               dell&apos;etichetta e scarica il file etichettato. Tutto nel browser, senza upload su
               server esterni e senza registrazione. Gratis.
             </p>
             <Link
               href="/tools/ai-label"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 dark:bg-white text-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
             >
               Etichetta l&apos;immagine, gratis
               <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -235,7 +235,7 @@ export default function Page() {
         {/* ------------------------------------------------------------------ */}
         <h2
           id="risposta-rapida"
-          className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight"
+          className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight"
         >
           La risposta rapida
         </h2>
@@ -256,7 +256,7 @@ export default function Page() {
           senza caricare nulla su nessun server. Torna a leggere questa guida per capire esattamente
           perché è necessario e quando si applicano le eccezioni.
         </p>
-        <p className="text-xs text-gray-500 dark:text-[#A3A3A3] border-l-2 border-gray-200 dark:border-gray-700 pl-3 mt-4">
+        <p className="text-xs text-gray-500 border-l-2 border-gray-200 pl-3 mt-4">
           Nota: questo articolo fornisce informazioni di carattere generale e non costituisce
           consulenza legale. Per valutazioni specifiche sulla tua situazione, rivolgiti a un
           professionista qualificato.
@@ -267,7 +267,7 @@ export default function Page() {
         {/* ------------------------------------------------------------------ */}
         <h2
           id="cosa-dice-art-50"
-          className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight"
+          className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight"
         >
           Cosa dice l&apos;Art. 50 dell&apos;AI Act
         </h2>
@@ -277,7 +277,7 @@ export default function Page() {
           livelli distinti, con obblighi diversi a seconda del ruolo che hai nella catena di
           produzione e distribuzione del contenuto.
         </p>
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Il livello del provider: la marcatura invisibile
         </h3>
         <p>
@@ -290,7 +290,7 @@ export default function Page() {
           Questo obbligo ricade sui fornitori di strumenti come Midjourney, DALL·E, Stable Diffusion
           e simili.
         </p>
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Il livello del deployer: la disclosure percepibile
         </h3>
         <p>
@@ -323,7 +323,7 @@ export default function Page() {
         {/* ------------------------------------------------------------------ */}
         <h2
           id="chi-riguarda"
-          className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight"
+          className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight"
         >
           Chi riguarda in pratica
         </h2>
@@ -332,7 +332,7 @@ export default function Page() {
           pubblichi e in che contesto. Di seguito le categorie più comuni con esempi concreti.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Marketer e agenzie
         </h3>
         <p>
@@ -343,7 +343,7 @@ export default function Page() {
           upload.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Creator e influencer
         </h3>
         <p>
@@ -354,7 +354,7 @@ export default function Page() {
           servizi, anche attraverso collaborazioni con brand, è soggetto all&apos;obbligo.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           E-commerce con immagini prodotto AI
         </h3>
         <p>
@@ -365,7 +365,7 @@ export default function Page() {
           generata da un sistema di IA.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Editori e blog con illustrazioni AI
         </h3>
         <p>
@@ -375,7 +375,7 @@ export default function Page() {
           artificiale&rdquo; o un&apos;etichetta sull&apos;immagine stessa soddisfa il requisito.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Aziende con chatbot e assistenti vocali
         </h3>
         <p>
@@ -390,7 +390,7 @@ export default function Page() {
         {/* ------------------------------------------------------------------ */}
         <h2
           id="eccezioni"
-          className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight"
+          className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight"
         >
           Le eccezioni previste dalla legge
         </h2>
@@ -399,7 +399,7 @@ export default function Page() {
           attenuano o non si applicano nella loro forma piena.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Contenuti con revisione umana e responsabilità editoriale
         </h3>
         <p>
@@ -412,7 +412,7 @@ export default function Page() {
           rende questo territorio ancora da chiarire con linee guida applicative.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Forze dell&apos;ordine e sicurezza nazionale
         </h3>
         <p>
@@ -420,7 +420,7 @@ export default function Page() {
           di deroghe specifiche che esulano dal contesto commerciale e creativo di questa guida.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Opere artistiche, creative, satiriche e di finzione
         </h3>
         <p>
@@ -433,7 +433,7 @@ export default function Page() {
           sufficiente. L&apos;obbligo non sparisce: si adatta.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Uso personale non distribuito
         </h3>
         <p>
@@ -448,7 +448,7 @@ export default function Page() {
         {/* ------------------------------------------------------------------ */}
         <h2
           id="tempistiche"
-          className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight"
+          className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight"
         >
           Tempistiche e date da ricordare
         </h2>
@@ -501,7 +501,7 @@ export default function Page() {
         {/* ------------------------------------------------------------------ */}
         <h2
           id="sanzioni"
-          className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight"
+          className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight"
         >
           Sanzioni in caso di non conformità
         </h2>
@@ -529,7 +529,7 @@ export default function Page() {
         {/* ------------------------------------------------------------------ */}
         <h2
           id="come-conformarsi"
-          className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight"
+          className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight"
         >
           Come conformarsi con le immagini: aggiungere l&apos;etichetta visibile
         </h2>
@@ -541,7 +541,7 @@ export default function Page() {
           watermark, oppure nella didascalia dell&apos;immagine su social e blog.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Usare il tool AI Label di SammaPix
         </h3>
         <p>
@@ -575,7 +575,7 @@ export default function Page() {
           , che aggiunge timbri e watermark personalizzati alle immagini, sempre nel browser.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Per i social: usare le funzioni native delle piattaforme
         </h3>
         <p>
@@ -586,7 +586,7 @@ export default function Page() {
           soluzione più robusta e indipendente dalla piattaforma.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Per il blog e i siti editoriali
         </h3>
         <p>
@@ -608,88 +608,88 @@ export default function Page() {
         {/* ------------------------------------------------------------------ */}
         {/* QUADRO SINTETICO                                                    */}
         {/* ------------------------------------------------------------------ */}
-        <h2 className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 className="font-display text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Quadro sintetico degli obblighi
         </h2>
         <div className="overflow-x-auto mt-4">
           <table className="w-full text-sm border-collapse">
             <thead>
-              <tr className="bg-gray-50 dark:bg-gray-800/50">
-                <th className="text-left font-semibold p-3 border border-gray-200 dark:border-gray-700">
+              <tr className="bg-gray-50">
+                <th className="text-left font-semibold p-3 border border-gray-200">
                   Tipo di contenuto
                 </th>
-                <th className="text-left font-semibold p-3 border border-gray-200 dark:border-gray-700">
+                <th className="text-left font-semibold p-3 border border-gray-200">
                   Obbligo disclosure
                 </th>
-                <th className="text-left font-semibold p-3 border border-gray-200 dark:border-gray-700">
+                <th className="text-left font-semibold p-3 border border-gray-200">
                   Forma richiesta
                 </th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-gray-700">
+                <td className="p-3 border border-gray-200">
                   Immagine AI in campagna pubblicitaria
                 </td>
-                <td className="p-3 border border-gray-200 dark:border-gray-700">
+                <td className="p-3 border border-gray-200">
                   Sì, pieno
                 </td>
-                <td className="p-3 border border-gray-200 dark:border-gray-700">
+                <td className="p-3 border border-gray-200">
                   Etichetta visibile percepibile
                 </td>
               </tr>
-              <tr className="bg-gray-50/50 dark:bg-gray-800/20">
-                <td className="p-3 border border-gray-200 dark:border-gray-700">
+              <tr className="bg-gray-50/50">
+                <td className="p-3 border border-gray-200">
                   Video AI su canale social (brand o creator)
                 </td>
-                <td className="p-3 border border-gray-200 dark:border-gray-700">
+                <td className="p-3 border border-gray-200">
                   Sì, pieno
                 </td>
-                <td className="p-3 border border-gray-200 dark:border-gray-700">
+                <td className="p-3 border border-gray-200">
                   Label visibile o dichiarazione in descrizione
                 </td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-gray-700">
+                <td className="p-3 border border-gray-200">
                   Illustrazione AI su blog o articolo editoriale
                 </td>
-                <td className="p-3 border border-gray-200 dark:border-gray-700">
+                <td className="p-3 border border-gray-200">
                   Sì
                 </td>
-                <td className="p-3 border border-gray-200 dark:border-gray-700">
+                <td className="p-3 border border-gray-200">
                   Label sull&apos;immagine o didascalia esplicita
                 </td>
               </tr>
-              <tr className="bg-gray-50/50 dark:bg-gray-800/20">
-                <td className="p-3 border border-gray-200 dark:border-gray-700">
+              <tr className="bg-gray-50/50">
+                <td className="p-3 border border-gray-200">
                   Opera artistica o satirica con IA
                 </td>
-                <td className="p-3 border border-gray-200 dark:border-gray-700">
+                <td className="p-3 border border-gray-200">
                   Sì, attenuato
                 </td>
-                <td className="p-3 border border-gray-200 dark:border-gray-700">
+                <td className="p-3 border border-gray-200">
                   Label discreta o nota nei crediti
                 </td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-gray-700">
+                <td className="p-3 border border-gray-200">
                   Contenuto revisionato editorialmente da un umano
                 </td>
-                <td className="p-3 border border-gray-200 dark:border-gray-700">
+                <td className="p-3 border border-gray-200">
                   Incerto (dipende dal grado di revisione)
                 </td>
-                <td className="p-3 border border-gray-200 dark:border-gray-700">
+                <td className="p-3 border border-gray-200">
                   Da valutare caso per caso
                 </td>
               </tr>
-              <tr className="bg-gray-50/50 dark:bg-gray-800/20">
-                <td className="p-3 border border-gray-200 dark:border-gray-700">
+              <tr className="bg-gray-50/50">
+                <td className="p-3 border border-gray-200">
                   Uso personale non distribuito
                 </td>
-                <td className="p-3 border border-gray-200 dark:border-gray-700">
+                <td className="p-3 border border-gray-200">
                   No
                 </td>
-                <td className="p-3 border border-gray-200 dark:border-gray-700">
+                <td className="p-3 border border-gray-200">
                   Nessun requisito
                 </td>
               </tr>
@@ -702,12 +702,12 @@ export default function Page() {
         {/* ------------------------------------------------------------------ */}
         <h2
           id="faq"
-          className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight"
+          className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight"
         >
           Domande frequenti
         </h2>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Devo etichettare le immagini generate dall&apos;IA?
         </h3>
         <p>
@@ -718,7 +718,7 @@ export default function Page() {
           creativi o satirici, per i quali la disclosure può essere più leggera.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Basta il watermark invisibile o serve anche un&apos;etichetta visibile?
         </h3>
         <p>
@@ -729,7 +729,7 @@ export default function Page() {
           non soddisfa l&apos;obbligo di disclosure umana.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           E se il contenuto è artistico o satirico?
         </h3>
         <p>
@@ -739,7 +739,7 @@ export default function Page() {
           sufficienti. Non è necessario interrompere il contenuto con un avviso invasivo.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           L&apos;obbligo vale anche se non sono un&apos;azienda ma un creator o un influencer?
         </h3>
         <p>
@@ -748,7 +748,7 @@ export default function Page() {
           commerciale. Creator, influencer e agenzie rientrano in questa categoria.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Vale anche se sono fuori dall&apos;UE ma pubblico in Europa?
         </h3>
         <p>
@@ -758,7 +758,7 @@ export default function Page() {
           deployer.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Come aggiungo un&apos;etichetta &ldquo;Made with AI&rdquo; gratis e in pochi secondi?
         </h3>
         <p>
@@ -779,7 +779,7 @@ export default function Page() {
         {/* ------------------------------------------------------------------ */}
         {/* GUIDE CORRELATE                                                     */}
         {/* ------------------------------------------------------------------ */}
-        <h2 className="text-lg font-semibold text-gray-900 dark:text-[#E5E5E5] mt-8 mb-3">
+        <h2 className="font-display text-lg font-semibold text-gray-900 mt-8 mb-3">
           Guide correlate
         </h2>
         <ul className="list-disc pl-5 space-y-1">

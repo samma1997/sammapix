@@ -117,8 +117,8 @@ const faqSchema = {
   ],
 };
 
-const H2 = "text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight";
-const P = "text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3";
+const H2 = "text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight";
+const P = "text-sm text-gray-600 leading-relaxed mb-3";
 const PRE = "bg-[#0A0A0A] text-[#E5E5E5] text-xs rounded-md p-4 overflow-x-auto mb-3";
 
 export default function GiveAgentImageToolsPage() {
@@ -156,20 +156,20 @@ export default function GiveAgentImageToolsPage() {
               className="w-full rounded-lg"
               loading="eager"
             />
-            <figcaption className="text-xs text-[#A3A3A3] mt-2 text-center">
+            <figcaption className="text-xs text-grey/70 mt-2 text-center">
               One connection turns your agent into an image and PDF processor. Photo on Unsplash
             </figcaption>
           </figure>
         }
         ctaBlock={
-          <div className="bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 rounded-md p-6">
-            <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mb-2">Connect in seconds</h3>
-            <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-4">
+          <div className="bg-paper border border-hair rounded-md p-6">
+            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">Connect in seconds</h3>
+            <p className="text-sm text-gray-600 mb-4">
               Add the SammaPix MCP server to your agent: 20+ image and PDF tools plus AI vision, OAuth, zero-retention, free daily tier.
             </p>
             <Link
               href="/for-ai-agents"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 dark:bg-white text-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
             >
               See the agent toolbox
               <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -177,9 +177,9 @@ export default function GiveAgentImageToolsPage() {
           </div>
         }
       >
-        <div className="bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] rounded-md p-5 mb-8">
-          <p className="text-xs font-semibold uppercase tracking-wide text-gray-400 dark:text-[#737373] mb-2">Quick answer</p>
-          <p id="quick-answer" className="text-sm text-gray-700 dark:text-[#E5E5E5] leading-relaxed">
+        <div className="bg-gray-50 border border-gray-200 rounded-md p-5 mb-8">
+          <p className="text-xs font-semibold uppercase tracking-wide text-gray-400 mb-2">Quick answer</p>
+          <p id="quick-answer" className="text-sm text-gray-700 leading-relaxed">
             To give an AI agent image tools, connect a remote MCP server. In an MCP client like Claude or
             Cursor, add the server URL <code>{APP_URL}/api/mcp</code>, approve the OAuth sign-in (no API key to
             paste), and the agent discovers 20+ image and PDF tools plus AI vision automatically. For clients
@@ -218,8 +218,8 @@ export default function GiveAgentImageToolsPage() {
 
         <h2 id="claude-web" className={H2}>Claude on the web (connector)</h2>
         <p className={P}>
-          In Claude&apos;s settings, open <strong className="text-gray-900 dark:text-[#E5E5E5]">Connectors</strong>{" "}
-          → <strong className="text-gray-900 dark:text-[#E5E5E5]">Add custom connector</strong>. Give it a name
+          In Claude&apos;s settings, open <strong className="text-gray-900">Connectors</strong>{" "}
+          → <strong className="text-gray-900">Add custom connector</strong>. Give it a name
           (SammaPix) and paste the MCP server URL <code>{APP_URL}/api/mcp</code>. Continue, sign in with Google
           when prompted, and the tools appear. Nothing else to configure.
         </p>
@@ -228,7 +228,7 @@ export default function GiveAgentImageToolsPage() {
         <p className={P}>
           If your framework does not support remote MCP yet, call the same tools over plain HTTP. Generate a
           key on the{" "}
-          <Link href="/dashboard/api" className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2">API dashboard</Link>{" "}
+          <Link href="/dashboard/api" className="text-gray-900 underline underline-offset-2">API dashboard</Link>{" "}
           and hit an endpoint:
         </p>
         <pre className={PRE}><code>{`curl -X POST ${APP_URL}/api/v1/convert \\
@@ -237,7 +237,7 @@ export default function GiveAgentImageToolsPage() {
   -o out.webp`}</code></pre>
 
         <h2 id="try" className={H2}>First prompts to try</h2>
-        <ul className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3 list-disc pl-5 space-y-2">
+        <ul className="text-sm text-gray-600 leading-relaxed mb-3 list-disc pl-5 space-y-2">
           <li>&quot;Compress this image and convert it to WebP.&quot;</li>
           <li>&quot;Describe this image and generate alt text and an SEO filename.&quot;</li>
           <li>&quot;Extract the text from this screenshot.&quot; (OCR)</li>
@@ -246,7 +246,7 @@ export default function GiveAgentImageToolsPage() {
         </ul>
         <p className={P}>
           For chaining several edits in one call, see{" "}
-          <Link href="/blog/image-pipelines-for-ai-agents" className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2">how to build image pipelines</Link>.
+          <Link href="/blog/image-pipelines-for-ai-agents" className="text-gray-900 underline underline-offset-2">how to build image pipelines</Link>.
         </p>
 
         <h2 id="billing" className={H2}>How billing works</h2>
@@ -255,7 +255,7 @@ export default function GiveAgentImageToolsPage() {
           operations cost 1 credit, AI vision ops (describe, alt text, OCR, tags, filename) cost 2, and a
           pipeline is 1 per step. A failed operation is refunded automatically, and credits are shared across
           the website and the API/MCP. To compare the economics with other services, see our{" "}
-          <Link href="/blog/image-api-for-ai-agents-comparison-2026" className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2">image API comparison for agents</Link>.
+          <Link href="/blog/image-api-for-ai-agents-comparison-2026" className="text-gray-900 underline underline-offset-2">image API comparison for agents</Link>.
         </p>
 
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />

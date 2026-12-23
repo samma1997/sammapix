@@ -30,7 +30,7 @@ export default function ItBlogIndexPage() {
       <div className="mx-auto max-w-[1100px] px-4 pb-16 pt-10 md:px-14 md:pt-14">
         <header className="mb-10">
           <p className="m-0 font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-grey">Blog</p>
-          <h1 className="m-0 mt-3 font-display text-[44px] font-bold leading-none tracking-[-0.05em] md:text-[72px]">
+          <h1 className="font-display m-0 mt-3 font-display text-[44px] font-bold leading-none tracking-[-0.05em] md:text-[72px]">
             Guide.
           </h1>
           <p className="m-0 mt-4 max-w-[640px] text-[16px] leading-[1.5] text-grey md:text-lg">
@@ -49,7 +49,7 @@ export default function ItBlogIndexPage() {
                 <span className="bg-lime px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-[0.06em]">{a.tag}</span>
                 <time className="font-mono text-[10px] font-bold uppercase tracking-[0.06em] text-grey">{a.date}</time>
               </div>
-              <h2 className="m-0 mt-4 font-display text-[20px] font-bold leading-snug tracking-[-0.02em]">{a.title}</h2>
+              <h2 className="font-display m-0 mt-4 font-display text-[20px] font-bold leading-snug tracking-[-0.02em]">{a.title}</h2>
               <p className="m-0 mt-2 flex-1 text-[14px] leading-relaxed text-grey">{a.description}</p>
               <span className="mt-4 inline-flex items-center gap-1.5 text-[14px] font-bold">
                 Leggi la guida

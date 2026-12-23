@@ -176,7 +176,7 @@ export default function AiImageRenamingSeoGuidePage() {
         ]}
         heroImage={
           <figure>
-            <div className="rounded-md overflow-hidden border border-gray-100 dark:border-[#2A2A2A]">
+            <div className="rounded-md overflow-hidden border border-gray-100">
               <img
                 src="https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?w=800&q=80"
                 alt="Search engine optimization concept with magnifying glass on laptop"
@@ -189,11 +189,11 @@ export default function AiImageRenamingSeoGuidePage() {
           </figure>
         }
         ctaBlock={
-          <div className="bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 rounded-md p-6">
-            <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mb-2">
+          <div className="bg-paper border border-hair rounded-md p-6">
+            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
               Rename your images for SEO in seconds
             </h3>
-            <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-4">
+            <p className="text-sm text-gray-600 mb-4">
               Drop your images into SammaPix AI Rename and get keyword-rich,
               SEO-optimized filenames generated automatically by Gemini Flash.
               Free account required- sign in with Google or GitHub in one
@@ -201,7 +201,7 @@ export default function AiImageRenamingSeoGuidePage() {
             </p>
             <Link
               href="/tools/ai-rename"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 dark:bg-white text-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
             >
               Open AI Rename Tool
               <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -211,15 +211,15 @@ export default function AiImageRenamingSeoGuidePage() {
       >
         {/* Article body content */}
 
-        <div className="mb-8 p-4 bg-amber-50 dark:bg-amber-950/30 border-l-4 border-amber-400 dark:border-amber-600 rounded-r-md">
-          <p className="text-xs font-semibold text-amber-900 dark:text-amber-200 mb-1.5 uppercase tracking-wide">
+        <div className="mb-8 p-4 bg-paper border-l-4 border-ink rounded-r-md">
+          <p className="text-xs font-semibold text-ink mb-1.5 uppercase tracking-wide">
             Update — April 2026
           </p>
-          <p className="text-sm text-gray-700 dark:text-[#A3A3A3] leading-relaxed">
+          <p className="text-sm text-gray-700 leading-relaxed">
             Power users now have a way to bias the AI toward a specific
             naming style (brand-first, ecommerce, Pinterest, niche keyword)
             via custom directives. See our deep-dive on{" "}
-            <Link href="/blog/ai-photo-renamer-custom-directive" className="text-[#171717] dark:text-[#E5E5E5] underline underline-offset-2">
+            <Link href="/blog/ai-photo-renamer-custom-directive" className="text-ink underline underline-offset-2">
               AI photo renamer with custom directives
             </Link>{" "}
             for the five recipes that consistently outperform the vanilla
@@ -227,18 +227,18 @@ export default function AiImageRenamingSeoGuidePage() {
           </p>
         </div>
 
-        <h2 id="why-filenames-matter" className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4">
+        <h2 id="why-filenames-matter" className="text-lg font-semibold text-ink mt-10 mb-4">
           Why image filenames matter for SEO
         </h2>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           Google uses image filenames as one of several signals to understand
           what an image depicts. This is documented directly in{" "}
           <a
             href="https://developers.google.com/search/docs/appearance/google-images"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors"
+            className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
           >
             Google&apos;s official image guidelines
           </a>
@@ -247,7 +247,7 @@ export default function AiImageRenamingSeoGuidePage() {
           IMG00023.JPG.&rdquo; That is a direct quote from the documentation.
         </p>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           Google Image Search drives a significant volume of traffic for
           content publishers, e-commerce sites, travel bloggers, food
           websites, and product marketers. According to research aggregated
@@ -256,7 +256,7 @@ export default function AiImageRenamingSeoGuidePage() {
             href="https://moz.com/learn/seo/images"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors"
+            className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
           >
             Moz
           </a>
@@ -266,10 +266,10 @@ export default function AiImageRenamingSeoGuidePage() {
           organic visibility.
         </p>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           The filename is processed before the page is fully crawled. When
           Googlebot discovers an image URL such as{" "}
-          <code className="bg-[#F5F5F5] dark:bg-[#252525] px-1.5 py-0.5 rounded text-xs font-mono">
+          <code className="bg-paper px-1.5 py-0.5 rounded text-xs font-mono">
             /images/golden-gate-bridge-sunset.jpg
           </code>
           , it extracts the filename tokens immediately. This gives
@@ -277,11 +277,11 @@ export default function AiImageRenamingSeoGuidePage() {
           captions, or surrounding content are even evaluated.
         </p>
 
-        <h2 id="camera-filenames-problem" className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4">
+        <h2 id="camera-filenames-problem" className="text-lg font-semibold text-ink mt-10 mb-4">
           The problem: camera-generated filenames tell Google nothing
         </h2>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           Every camera, smartphone, and screenshot tool generates filenames
           automatically. They are designed for the camera&apos;s internal file
           management- not for search engines or human readers. The result is
@@ -289,27 +289,27 @@ export default function AiImageRenamingSeoGuidePage() {
         </p>
 
         <ul className="mb-4">
-          <li className="text-sm text-[#737373] ml-5 mb-2 list-disc">
-            <code className="bg-[#F5F5F5] dark:bg-[#252525] px-1.5 py-0.5 rounded text-xs font-mono">IMG_0001.jpg</code>,{" "}
-            <code className="bg-[#F5F5F5] dark:bg-[#252525] px-1.5 py-0.5 rounded text-xs font-mono">IMG_0002.jpg</code>- iPhone sequential numbering
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
+            <code className="bg-paper px-1.5 py-0.5 rounded text-xs font-mono">IMG_0001.jpg</code>,{" "}
+            <code className="bg-paper px-1.5 py-0.5 rounded text-xs font-mono">IMG_0002.jpg</code>- iPhone sequential numbering
           </li>
-          <li className="text-sm text-[#737373] ml-5 mb-2 list-disc">
-            <code className="bg-[#F5F5F5] dark:bg-[#252525] px-1.5 py-0.5 rounded text-xs font-mono">DSC_1234.CR2</code>,{" "}
-            <code className="bg-[#F5F5F5] dark:bg-[#252525] px-1.5 py-0.5 rounded text-xs font-mono">_MG_5678.NEF</code>- DSLR raw files
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
+            <code className="bg-paper px-1.5 py-0.5 rounded text-xs font-mono">DSC_1234.CR2</code>,{" "}
+            <code className="bg-paper px-1.5 py-0.5 rounded text-xs font-mono">_MG_5678.NEF</code>- DSLR raw files
           </li>
-          <li className="text-sm text-[#737373] ml-5 mb-2 list-disc">
-            <code className="bg-[#F5F5F5] dark:bg-[#252525] px-1.5 py-0.5 rounded text-xs font-mono">Screenshot 2026-02-14 at 09.32.11.png</code>- macOS screenshots
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
+            <code className="bg-paper px-1.5 py-0.5 rounded text-xs font-mono">Screenshot 2026-02-14 at 09.32.11.png</code>- macOS screenshots
           </li>
-          <li className="text-sm text-[#737373] ml-5 mb-2 list-disc">
-            <code className="bg-[#F5F5F5] dark:bg-[#252525] px-1.5 py-0.5 rounded text-xs font-mono">20260214_093211.jpg</code>- Android timestamp filenames
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
+            <code className="bg-paper px-1.5 py-0.5 rounded text-xs font-mono">20260214_093211.jpg</code>- Android timestamp filenames
           </li>
-          <li className="text-sm text-[#737373] ml-5 mb-2 list-disc">
-            <code className="bg-[#F5F5F5] dark:bg-[#252525] px-1.5 py-0.5 rounded text-xs font-mono">image (1).png</code>,{" "}
-            <code className="bg-[#F5F5F5] dark:bg-[#252525] px-1.5 py-0.5 rounded text-xs font-mono">image (2).png</code>- browser download defaults
+          <li className="text-sm text-grey ml-5 mb-2 list-disc">
+            <code className="bg-paper px-1.5 py-0.5 rounded text-xs font-mono">image (1).png</code>,{" "}
+            <code className="bg-paper px-1.5 py-0.5 rounded text-xs font-mono">image (2).png</code>- browser download defaults
           </li>
         </ul>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           When Google encounters these filenames, it receives no useful
           signal. The image is essentially anonymous to the search engine
           until it cross-references alt text, surrounding text, and its
@@ -317,7 +317,7 @@ export default function AiImageRenamingSeoGuidePage() {
           on the table with every unnamed image.
         </p>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           The traditional solution is to rename each image manually before
           uploading. For a photographer or blogger with a library of hundreds
           or thousands of images, that is an enormous time investment.
@@ -326,11 +326,11 @@ export default function AiImageRenamingSeoGuidePage() {
           AI image rename tools are built to solve.
         </p>
 
-        <h2 id="how-ai-understands" className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4">
+        <h2 id="how-ai-understands" className="text-lg font-semibold text-ink mt-10 mb-4">
           How AI understands image content and generates descriptive filenames
         </h2>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           Modern AI vision models can analyze an image and identify its
           content with remarkable accuracy- subjects, scenes, objects,
           colors, spatial relationships, and contextual details. This is the
@@ -338,7 +338,7 @@ export default function AiImageRenamingSeoGuidePage() {
           Visual Look Up, and Pinterest&apos;s visual search.
         </p>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           When you drop an image into an AI rename tool, the process works
           as follows. First, a thumbnail of the image is generated
           client-side to reduce the data payload. This thumbnail is then
@@ -350,7 +350,7 @@ export default function AiImageRenamingSeoGuidePage() {
           color modifiers second, no stop words or filler.
         </p>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           The result is a filename that would take a human several seconds
           to write per image, generated in under two seconds per image at
           scale. For a batch of 50 product photos, an AI rename tool
@@ -358,84 +358,84 @@ export default function AiImageRenamingSeoGuidePage() {
           minutes of manual effort.
         </p>
 
-        <h2 id="before-and-after" className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4">
+        <h2 id="before-and-after" className="text-lg font-semibold text-ink mt-10 mb-4">
           Before and after: what AI image renaming actually produces
         </h2>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           The transformation is straightforward to illustrate. Here are
           real-world examples across different image categories:
         </p>
 
         <div className="overflow-x-auto mb-6">
-          <table className="w-full text-sm border border-gray-200 dark:border-[#2A2A2A] rounded-md overflow-hidden">
+          <table className="w-full text-sm border border-gray-200 rounded-md overflow-hidden">
             <thead>
-              <tr className="bg-gray-50 dark:bg-[#252525]">
-                <th className="text-left px-4 py-2.5 text-xs font-semibold text-gray-700 dark:text-[#E5E5E5] border-b border-gray-200 dark:border-[#2A2A2A]">
+              <tr className="bg-gray-50">
+                <th className="text-left px-4 py-2.5 text-xs font-semibold text-gray-700 border-b border-gray-200">
                   Before (camera default)
                 </th>
-                <th className="text-left px-4 py-2.5 text-xs font-semibold text-gray-700 dark:text-[#E5E5E5] border-b border-gray-200 dark:border-[#2A2A2A]">
+                <th className="text-left px-4 py-2.5 text-xs font-semibold text-gray-700 border-b border-gray-200">
                   After (AI rename)
                 </th>
               </tr>
             </thead>
             <tbody>
-              <tr className="border-b border-gray-100 dark:border-[#2A2A2A]">
+              <tr className="border-b border-gray-100">
                 <td className="px-4 py-3">
-                  <code className="bg-[#F5F5F5] dark:bg-[#252525] px-1.5 py-0.5 rounded text-xs font-mono text-gray-600 dark:text-[#A3A3A3]">
+                  <code className="bg-paper px-1.5 py-0.5 rounded text-xs font-mono text-gray-600">
                     IMG_0023.jpg
                   </code>
                 </td>
                 <td className="px-4 py-3">
-                  <code className="bg-[#F5F5F5] dark:bg-[#252525] px-1.5 py-0.5 rounded text-xs font-mono text-gray-800 dark:text-[#E5E5E5]">
+                  <code className="bg-paper px-1.5 py-0.5 rounded text-xs font-mono text-gray-800">
                     golden-gate-bridge-sunset-san-francisco.jpg
                   </code>
                 </td>
               </tr>
-              <tr className="border-b border-gray-100 dark:border-[#2A2A2A]">
+              <tr className="border-b border-gray-100">
                 <td className="px-4 py-3">
-                  <code className="bg-[#F5F5F5] dark:bg-[#252525] px-1.5 py-0.5 rounded text-xs font-mono text-gray-600 dark:text-[#A3A3A3]">
+                  <code className="bg-paper px-1.5 py-0.5 rounded text-xs font-mono text-gray-600">
                     DSC_4891.jpg
                   </code>
                 </td>
                 <td className="px-4 py-3">
-                  <code className="bg-[#F5F5F5] dark:bg-[#252525] px-1.5 py-0.5 rounded text-xs font-mono text-gray-800 dark:text-[#E5E5E5]">
+                  <code className="bg-paper px-1.5 py-0.5 rounded text-xs font-mono text-gray-800">
                     espresso-coffee-latte-art-white-ceramic-cup.jpg
                   </code>
                 </td>
               </tr>
-              <tr className="border-b border-gray-100 dark:border-[#2A2A2A]">
+              <tr className="border-b border-gray-100">
                 <td className="px-4 py-3">
-                  <code className="bg-[#F5F5F5] dark:bg-[#252525] px-1.5 py-0.5 rounded text-xs font-mono text-gray-600 dark:text-[#A3A3A3]">
+                  <code className="bg-paper px-1.5 py-0.5 rounded text-xs font-mono text-gray-600">
                     image (14).png
                   </code>
                 </td>
                 <td className="px-4 py-3">
-                  <code className="bg-[#F5F5F5] dark:bg-[#252525] px-1.5 py-0.5 rounded text-xs font-mono text-gray-800 dark:text-[#E5E5E5]">
+                  <code className="bg-paper px-1.5 py-0.5 rounded text-xs font-mono text-gray-800">
                     minimal-dark-mode-dashboard-ui-analytics.png
                   </code>
                 </td>
               </tr>
-              <tr className="border-b border-gray-100 dark:border-[#2A2A2A]">
+              <tr className="border-b border-gray-100">
                 <td className="px-4 py-3">
-                  <code className="bg-[#F5F5F5] dark:bg-[#252525] px-1.5 py-0.5 rounded text-xs font-mono text-gray-600 dark:text-[#A3A3A3]">
+                  <code className="bg-paper px-1.5 py-0.5 rounded text-xs font-mono text-gray-600">
                     20260201_174302.jpg
                   </code>
                 </td>
                 <td className="px-4 py-3">
-                  <code className="bg-[#F5F5F5] dark:bg-[#252525] px-1.5 py-0.5 rounded text-xs font-mono text-gray-800 dark:text-[#E5E5E5]">
+                  <code className="bg-paper px-1.5 py-0.5 rounded text-xs font-mono text-gray-800">
                     woman-hiking-mountain-trail-snow-winter-alps.jpg
                   </code>
                 </td>
               </tr>
               <tr>
                 <td className="px-4 py-3">
-                  <code className="bg-[#F5F5F5] dark:bg-[#252525] px-1.5 py-0.5 rounded text-xs font-mono text-gray-600 dark:text-[#A3A3A3]">
+                  <code className="bg-paper px-1.5 py-0.5 rounded text-xs font-mono text-gray-600">
                     _MG_0112.CR2 (converted)
                   </code>
                 </td>
                 <td className="px-4 py-3">
-                  <code className="bg-[#F5F5F5] dark:bg-[#252525] px-1.5 py-0.5 rounded text-xs font-mono text-gray-800 dark:text-[#E5E5E5]">
+                  <code className="bg-paper px-1.5 py-0.5 rounded text-xs font-mono text-gray-800">
                     red-maple-leaf-autumn-forest-ground-macro.jpg
                   </code>
                 </td>
@@ -444,7 +444,7 @@ export default function AiImageRenamingSeoGuidePage() {
           </table>
         </div>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           Notice the pattern in the AI-generated filenames. The primary
           subject appears first (golden-gate-bridge, espresso-coffee,
           woman-hiking). Descriptive modifiers follow (sunset, latte-art,
@@ -452,11 +452,11 @@ export default function AiImageRenamingSeoGuidePage() {
           (san-francisco, alps). Every word is a potential keyword match.
         </p>
 
-        <h2 id="how-sammapix-works" className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4">
+        <h2 id="how-sammapix-works" className="text-lg font-semibold text-ink mt-10 mb-4">
           How SammaPix AI Rename works
         </h2>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           SammaPix AI Rename is built on Google Gemini Flash, a
           multimodal vision model optimized for speed without sacrificing
           accuracy on visual understanding tasks. The workflow is entirely
@@ -464,7 +464,7 @@ export default function AiImageRenamingSeoGuidePage() {
           Only a compressed thumbnail is sent to the API for analysis.
         </p>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           The technical pipeline works in three steps. First, the tool
           generates a thumbnail of your image locally using the browser
           Canvas API- typically at 512 pixels on the longest side, which
@@ -478,7 +478,7 @@ export default function AiImageRenamingSeoGuidePage() {
           capped at a reasonable length) before being presented to you.
         </p>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           You can rename a single image or drop an entire batch of files.
           The tool processes them in parallel and presents a preview of
           each suggested filename before you download. You can edit any
@@ -488,7 +488,7 @@ export default function AiImageRenamingSeoGuidePage() {
           archive.
         </p>
 
-        <div className="my-8 rounded-md overflow-hidden border border-gray-100 dark:border-[#2A2A2A]">
+        <div className="my-8 rounded-md overflow-hidden border border-gray-100">
           <img
             src="https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?w=800&q=80"
             alt="Website performance optimization chart on laptop screen"
@@ -499,51 +499,51 @@ export default function AiImageRenamingSeoGuidePage() {
           />
         </div>
 
-        <h2 id="seo-best-practices" className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4">
+        <h2 id="seo-best-practices" className="text-lg font-semibold text-ink mt-10 mb-4">
           SEO best practices for image filenames
         </h2>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           Whether you rename manually or use an AI tool, the rules for
           SEO-optimized image filenames are consistent and well-established.
           Following them ensures your images have the best possible chance
           of appearing in Google Image Search results.
         </p>
 
-        <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mt-8 mb-3">
+        <h3 className="font-display text-base font-semibold text-ink mt-8 mb-3">
           Use hyphens, not underscores or spaces
         </h3>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           Google treats hyphens as word separators. A filename of{" "}
-          <code className="bg-[#F5F5F5] dark:bg-[#252525] px-1.5 py-0.5 rounded text-xs font-mono">
+          <code className="bg-paper px-1.5 py-0.5 rounded text-xs font-mono">
             red-ceramic-coffee-mug.jpg
           </code>{" "}
           is parsed as four separate words: red, ceramic, coffee, mug.
           Underscores are treated as connectors - Google reads{" "}
-          <code className="bg-[#F5F5F5] dark:bg-[#252525] px-1.5 py-0.5 rounded text-xs font-mono">
+          <code className="bg-paper px-1.5 py-0.5 rounded text-xs font-mono">
             red_ceramic_coffee_mug.jpg
           </code>{" "}
           as a single compound token. Spaces in filenames are encoded as{" "}
-          <code className="bg-[#F5F5F5] dark:bg-[#252525] px-1.5 py-0.5 rounded text-xs font-mono">
+          <code className="bg-paper px-1.5 py-0.5 rounded text-xs font-mono">
             %20
           </code>{" "}
           in URLs, which creates messy links and can cause crawl issues.
           Always use hyphens.
         </p>
 
-        <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mt-8 mb-3">
+        <h3 className="font-display text-base font-semibold text-ink mt-8 mb-3">
           Keep filenames lowercase
         </h3>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           URLs are case-sensitive on most server configurations. A file
           named{" "}
-          <code className="bg-[#F5F5F5] dark:bg-[#252525] px-1.5 py-0.5 rounded text-xs font-mono">
+          <code className="bg-paper px-1.5 py-0.5 rounded text-xs font-mono">
             Golden-Gate-Bridge.jpg
           </code>{" "}
           and{" "}
-          <code className="bg-[#F5F5F5] dark:bg-[#252525] px-1.5 py-0.5 rounded text-xs font-mono">
+          <code className="bg-paper px-1.5 py-0.5 rounded text-xs font-mono">
             golden-gate-bridge.jpg
           </code>{" "}
           can be treated as two different resources by the server, creating
@@ -552,17 +552,17 @@ export default function AiImageRenamingSeoGuidePage() {
           platforms.
         </p>
 
-        <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mt-8 mb-3">
+        <h3 className="font-display text-base font-semibold text-ink mt-8 mb-3">
           Be descriptive and specific
         </h3>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           Generic filenames like{" "}
-          <code className="bg-[#F5F5F5] dark:bg-[#252525] px-1.5 py-0.5 rounded text-xs font-mono">
+          <code className="bg-paper px-1.5 py-0.5 rounded text-xs font-mono">
             photo.jpg
           </code>{" "}
           or{" "}
-          <code className="bg-[#F5F5F5] dark:bg-[#252525] px-1.5 py-0.5 rounded text-xs font-mono">
+          <code className="bg-paper px-1.5 py-0.5 rounded text-xs font-mono">
             image1.jpg
           </code>{" "}
           provide no ranking benefit. Aim for 3 to 5 descriptive keywords
@@ -570,36 +570,36 @@ export default function AiImageRenamingSeoGuidePage() {
           subject, any relevant modifiers (color, material, style), and
           location or context where meaningful. Avoid keyword stuffing-
           a filename like{" "}
-          <code className="bg-[#F5F5F5] dark:bg-[#252525] px-1.5 py-0.5 rounded text-xs font-mono">
+          <code className="bg-paper px-1.5 py-0.5 rounded text-xs font-mono">
             buy-cheap-coffee-mug-online-store-sale.jpg
           </code>{" "}
           reads as spam and provides no additional ranking benefit over a
           clean, accurate descriptive name.
         </p>
 
-        <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mt-8 mb-3">
+        <h3 className="font-display text-base font-semibold text-ink mt-8 mb-3">
           Drop stop words and filler
         </h3>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           Words like &ldquo;a&rdquo;, &ldquo;the&rdquo;, &ldquo;of&rdquo;, &ldquo;and&rdquo;, &ldquo;with&rdquo; add length
           to the filename without contributing to keyword relevance. Keep
           filenames tight. Prefer{" "}
-          <code className="bg-[#F5F5F5] dark:bg-[#252525] px-1.5 py-0.5 rounded text-xs font-mono">
+          <code className="bg-paper px-1.5 py-0.5 rounded text-xs font-mono">
             wooden-dining-table-modern-interior.jpg
           </code>{" "}
           over{" "}
-          <code className="bg-[#F5F5F5] dark:bg-[#252525] px-1.5 py-0.5 rounded text-xs font-mono">
+          <code className="bg-paper px-1.5 py-0.5 rounded text-xs font-mono">
             a-photo-of-a-wooden-dining-table-in-a-modern-interior.jpg
           </code>
           .
         </p>
 
-        <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mt-8 mb-3">
+        <h3 className="font-display text-base font-semibold text-ink mt-8 mb-3">
           Match the filename to the page topic
         </h3>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           A travel blog post about Tokyo should feature images with
           filenames that include relevant location keywords. An e-commerce
           product page for running shoes should have filenames reflecting
@@ -609,21 +609,21 @@ export default function AiImageRenamingSeoGuidePage() {
           Google.
         </p>
 
-        <h2 id="alt-text-vs-filename" className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4">
+        <h2 id="alt-text-vs-filename" className="text-lg font-semibold text-ink mt-10 mb-4">
           Alt text vs filename vs title attribute: understanding the difference
         </h2>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           These three image attributes serve different purposes and carry
           different weight as SEO signals. Confusing them leads to missed
           optimization opportunities. Here is how each one functions:
         </p>
 
-        <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mt-8 mb-3">
+        <h3 className="font-display text-base font-semibold text-ink mt-8 mb-3">
           Image filename (the URL path)
         </h3>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           The filename is part of the image&apos;s URL. It is processed by
           Google before the page HTML is fully parsed. It signals topical
           relevance early in the crawl cycle. It cannot be changed without
@@ -632,18 +632,18 @@ export default function AiImageRenamingSeoGuidePage() {
           changing them after indexing requires redirects.
         </p>
 
-        <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mt-8 mb-3">
+        <h3 className="font-display text-base font-semibold text-ink mt-8 mb-3">
           Alt text (the{" "}
-          <code className="bg-[#F5F5F5] dark:bg-[#252525] px-1.5 py-0.5 rounded text-xs font-mono">
+          <code className="bg-paper px-1.5 py-0.5 rounded text-xs font-mono">
             alt
           </code>{" "}
           attribute)
         </h3>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           Alt text is the most important on-page image SEO signal. It lives
           in the HTML as{" "}
-          <code className="bg-[#F5F5F5] dark:bg-[#252525] px-1.5 py-0.5 rounded text-xs font-mono">
+          <code className="bg-paper px-1.5 py-0.5 rounded text-xs font-mono">
             {'<img alt="golden gate bridge at sunset" />'}
           </code>
           . It serves two critical functions: it describes the image to
@@ -653,13 +653,13 @@ export default function AiImageRenamingSeoGuidePage() {
           description and not as a keyword dump.
         </p>
 
-        <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mt-8 mb-3">
+        <h3 className="font-display text-base font-semibold text-ink mt-8 mb-3">
           Title attribute
         </h3>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           The{" "}
-          <code className="bg-[#F5F5F5] dark:bg-[#252525] px-1.5 py-0.5 rounded text-xs font-mono">
+          <code className="bg-paper px-1.5 py-0.5 rounded text-xs font-mono">
             title
           </code>{" "}
           attribute on an image appears as a tooltip when a user hovers
@@ -672,7 +672,7 @@ export default function AiImageRenamingSeoGuidePage() {
             href="https://web.dev/learn/performance"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors"
+            className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
           >
             web.dev&apos;s performance guidelines
           </a>
@@ -681,47 +681,47 @@ export default function AiImageRenamingSeoGuidePage() {
         </p>
 
         <div className="overflow-x-auto mb-6">
-          <table className="w-full text-sm border border-gray-200 dark:border-[#2A2A2A] rounded-md overflow-hidden">
+          <table className="w-full text-sm border border-gray-200 rounded-md overflow-hidden">
             <thead>
-              <tr className="bg-gray-50 dark:bg-[#252525]">
-                <th className="text-left px-4 py-2.5 text-xs font-semibold text-gray-700 dark:text-[#E5E5E5] border-b border-gray-200 dark:border-[#2A2A2A]">Signal</th>
-                <th className="text-left px-4 py-2.5 text-xs font-semibold text-gray-700 dark:text-[#E5E5E5] border-b border-gray-200 dark:border-[#2A2A2A]">SEO weight</th>
-                <th className="text-left px-4 py-2.5 text-xs font-semibold text-gray-700 dark:text-[#E5E5E5] border-b border-gray-200 dark:border-[#2A2A2A]">Purpose</th>
-                <th className="text-left px-4 py-2.5 text-xs font-semibold text-gray-700 dark:text-[#E5E5E5] border-b border-gray-200 dark:border-[#2A2A2A]">Required?</th>
+              <tr className="bg-gray-50">
+                <th className="text-left px-4 py-2.5 text-xs font-semibold text-gray-700 border-b border-gray-200">Signal</th>
+                <th className="text-left px-4 py-2.5 text-xs font-semibold text-gray-700 border-b border-gray-200">SEO weight</th>
+                <th className="text-left px-4 py-2.5 text-xs font-semibold text-gray-700 border-b border-gray-200">Purpose</th>
+                <th className="text-left px-4 py-2.5 text-xs font-semibold text-gray-700 border-b border-gray-200">Required?</th>
               </tr>
             </thead>
             <tbody>
-              <tr className="border-b border-gray-100 dark:border-[#2A2A2A]">
-                <td className="px-4 py-2.5 text-gray-800 dark:text-[#E5E5E5] font-medium">Filename</td>
-                <td className="px-4 py-2.5 text-gray-600 dark:text-[#A3A3A3]">High</td>
-                <td className="px-4 py-2.5 text-gray-600 dark:text-[#A3A3A3]">Early relevance signal at crawl time</td>
-                <td className="px-4 py-2.5 text-gray-600 dark:text-[#A3A3A3]">Yes (always present)</td>
+              <tr className="border-b border-gray-100">
+                <td className="px-4 py-2.5 text-gray-800 font-medium">Filename</td>
+                <td className="px-4 py-2.5 text-gray-600">High</td>
+                <td className="px-4 py-2.5 text-gray-600">Early relevance signal at crawl time</td>
+                <td className="px-4 py-2.5 text-gray-600">Yes (always present)</td>
               </tr>
-              <tr className="border-b border-gray-100 dark:border-[#2A2A2A]">
-                <td className="px-4 py-2.5 text-gray-800 dark:text-[#E5E5E5] font-medium">Alt text</td>
-                <td className="px-4 py-2.5 text-gray-600 dark:text-[#A3A3A3]">Very high</td>
-                <td className="px-4 py-2.5 text-gray-600 dark:text-[#A3A3A3]">Contextual relevance + accessibility</td>
-                <td className="px-4 py-2.5 text-gray-600 dark:text-[#A3A3A3]">Yes (required for accessibility)</td>
+              <tr className="border-b border-gray-100">
+                <td className="px-4 py-2.5 text-gray-800 font-medium">Alt text</td>
+                <td className="px-4 py-2.5 text-gray-600">Very high</td>
+                <td className="px-4 py-2.5 text-gray-600">Contextual relevance + accessibility</td>
+                <td className="px-4 py-2.5 text-gray-600">Yes (required for accessibility)</td>
               </tr>
               <tr>
-                <td className="px-4 py-2.5 text-gray-800 dark:text-[#E5E5E5] font-medium">Title attribute</td>
-                <td className="px-4 py-2.5 text-gray-600 dark:text-[#A3A3A3]">Low</td>
-                <td className="px-4 py-2.5 text-gray-600 dark:text-[#A3A3A3]">Tooltip on hover, minimal SEO value</td>
-                <td className="px-4 py-2.5 text-gray-600 dark:text-[#A3A3A3]">Optional</td>
+                <td className="px-4 py-2.5 text-gray-800 font-medium">Title attribute</td>
+                <td className="px-4 py-2.5 text-gray-600">Low</td>
+                <td className="px-4 py-2.5 text-gray-600">Tooltip on hover, minimal SEO value</td>
+                <td className="px-4 py-2.5 text-gray-600">Optional</td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <h2 id="step-by-step" className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4">
+        <h2 id="step-by-step" className="text-lg font-semibold text-ink mt-10 mb-4">
           Step-by-step: rename images for SEO with SammaPix AI Rename
         </h2>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           Using the{" "}
           <Link
             href="/tools/ai-rename"
-            className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors"
+            className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
           >
             SammaPix AI Rename tool
           </Link>{" "}
@@ -729,33 +729,33 @@ export default function AiImageRenamingSeoGuidePage() {
           Here is the complete workflow:
         </p>
 
-        <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mt-8 mb-3">
+        <h3 className="font-display text-base font-semibold text-ink mt-8 mb-3">
           Step 1 - Sign in (free account required)
         </h3>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           AI Rename requires a free account to prevent API abuse. Click
           &ldquo;Sign in with Google&rdquo; or &ldquo;Sign in with GitHub&rdquo;- no forms,
           no passwords, no email verification. The entire sign-in flow takes
           under 15 seconds.
         </p>
 
-        <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mt-8 mb-3">
+        <h3 className="font-display text-base font-semibold text-ink mt-8 mb-3">
           Step 2 - Drop your images into the tool
         </h3>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           Drag and drop a batch of images onto the drop zone, or click to
           open a file picker. You can mix JPEG, PNG, WebP, and HEIC files
           in the same batch. The tool accepts up to 5 images per session
           on the free plan and up to 200 on Pro.
         </p>
 
-        <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mt-8 mb-3">
+        <h3 className="font-display text-base font-semibold text-ink mt-8 mb-3">
           Step 3 - Review AI-generated suggestions
         </h3>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           For each image, the tool displays the original filename alongside
           the AI-generated suggestion. Review each suggestion- in our
           testing, Gemini Flash is accurate on about 95% of images without
@@ -764,11 +764,11 @@ export default function AiImageRenamingSeoGuidePage() {
           filename field and edit it directly.
         </p>
 
-        <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mt-8 mb-3">
+        <h3 className="font-display text-base font-semibold text-ink mt-8 mb-3">
           Step 4 - Download your renamed images
         </h3>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           Download individual images by clicking the download button on
           each card, or click &ldquo;Download All as ZIP&rdquo; to get the entire
           batch in a single archive. The original files are unchanged-
@@ -777,40 +777,40 @@ export default function AiImageRenamingSeoGuidePage() {
           for analysis.
         </p>
 
-        <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mt-8 mb-3">
+        <h3 className="font-display text-base font-semibold text-ink mt-8 mb-3">
           Step 5 - Upload and update alt text
         </h3>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           Upload the renamed images to your CMS, e-commerce platform, or
           image hosting service. Take the opportunity to update the alt
           text for each image to match the new descriptive filename- use
           the filename as a starting point, then rephrase it as a natural
           sentence. For example,{" "}
-          <code className="bg-[#F5F5F5] dark:bg-[#252525] px-1.5 py-0.5 rounded text-xs font-mono">
+          <code className="bg-paper px-1.5 py-0.5 rounded text-xs font-mono">
             golden-gate-bridge-sunset-san-francisco.jpg
           </code>{" "}
           becomes{" "}
-          <code className="bg-[#F5F5F5] dark:bg-[#252525] px-1.5 py-0.5 rounded text-xs font-mono">
+          <code className="bg-paper px-1.5 py-0.5 rounded text-xs font-mono">
             alt=&quot;Golden Gate Bridge at sunset viewed from San Francisco&quot;
           </code>
           .
         </p>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           If you also need to reduce file sizes before uploading- which is
           almost always a good idea for web performance- run your images
           through the{" "}
           <Link
             href="/tools/compress"
-            className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors"
+            className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
           >
             SammaPix Compress tool
           </Link>{" "}
           or{" "}
           <Link
             href="/tools/webp"
-            className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors"
+            className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
           >
             Convert to WebP
           </Link>{" "}
@@ -820,23 +820,23 @@ export default function AiImageRenamingSeoGuidePage() {
           guide on{" "}
           <Link
             href="/blog/compress-images-without-losing-quality"
-            className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors"
+            className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
           >
             compressing images without losing quality
           </Link>
           .
         </p>
 
-        <hr className="my-8 border-gray-100 dark:border-[#2A2A2A]" />
+        <hr className="my-8 border-gray-100" />
 
-        <h2 id="faq" className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4">
+        <h2 id="faq" className="text-lg font-semibold text-ink mt-10 mb-4">
           Frequently asked questions
         </h2>
 
-        <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mt-8 mb-3">
+        <h3 className="font-display text-base font-semibold text-ink mt-8 mb-3">
           Does image filename actually affect SEO rankings?
         </h3>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           Yes. Google&apos;s own documentation confirms that image filenames
           are a relevance signal for Google Images. While filename alone
           is not a ranking factor for your main page results, it directly
@@ -847,27 +847,27 @@ export default function AiImageRenamingSeoGuidePage() {
           highest-return technical SEO tasks available.
         </p>
 
-        <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mt-8 mb-3">
+        <h3 className="font-display text-base font-semibold text-ink mt-8 mb-3">
           Should I use hyphens or underscores in image filenames for SEO?
         </h3>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           Always use hyphens. Google treats hyphens as word separators-{" "}
-          <code className="bg-[#F5F5F5] dark:bg-[#252525] px-1.5 py-0.5 rounded text-xs font-mono">
+          <code className="bg-paper px-1.5 py-0.5 rounded text-xs font-mono">
             golden-gate-bridge
           </code>{" "}
           is parsed as three separate keywords. Underscores are treated as
           connectors-{" "}
-          <code className="bg-[#F5F5F5] dark:bg-[#252525] px-1.5 py-0.5 rounded text-xs font-mono">
+          <code className="bg-paper px-1.5 py-0.5 rounded text-xs font-mono">
             golden_gate_bridge
           </code>{" "}
           is treated as one compound token. Hyphens give you better keyword
           matching across all three words.
         </p>
 
-        <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mt-8 mb-3">
+        <h3 className="font-display text-base font-semibold text-ink mt-8 mb-3">
           What is the difference between alt text and image filename for SEO?
         </h3>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           The filename is part of the image URL and gives Google an initial
           relevance signal before the full page is crawled. The alt text
           lives in the HTML and provides contextual relevance within the
@@ -877,10 +877,10 @@ export default function AiImageRenamingSeoGuidePage() {
           together to reinforce topical relevance.
         </p>
 
-        <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mt-8 mb-3">
+        <h3 className="font-display text-base font-semibold text-ink mt-8 mb-3">
           Is it worth renaming old images already indexed by Google?
         </h3>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           Yes, but you must set up proper 301 redirects from the old image
           URL to the new one. If you rename and upload without redirects,
           any existing backlinks or indexed image URLs will return 404
@@ -889,10 +889,10 @@ export default function AiImageRenamingSeoGuidePage() {
           rename and re-upload without redirects.
         </p>
 
-        <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mt-8 mb-3">
+        <h3 className="font-display text-base font-semibold text-ink mt-8 mb-3">
           How many keywords should I include in an image filename?
         </h3>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           Aim for three to five descriptive keywords. Fewer than three often
           leaves relevant context out. More than five starts to look like
           keyword stuffing to Google&apos;s algorithms and produces unwieldy

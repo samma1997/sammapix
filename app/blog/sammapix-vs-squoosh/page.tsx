@@ -186,23 +186,23 @@ export default function SammaPixVsSquooshPage() {
               className="w-full rounded-lg"
               loading="eager"
             />
-            <figcaption className="text-xs text-[#A3A3A3] mt-2 text-center">
+            <figcaption className="text-xs text-grey/70 mt-2 text-center">
               Bali, Indonesia. One of my own travel photos, see more in the{" "}
-              <Link href="/portfolio" className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors">SammaPix portfolio</Link> , all edited with these same tools.
+              <Link href="/portfolio" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">SammaPix portfolio</Link> , all edited with these same tools.
             </figcaption>
           </figure>
         }
         ctaBlock={
-          <div className="bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 rounded-md p-6">
-            <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mb-2">
+          <div className="bg-paper border border-hair rounded-md p-6">
+            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
               Try SammaPix free. Batch-ready, no upload
             </h3>
-            <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-4">
+            <p className="text-sm text-gray-600 mb-4">
               Compress, resize, convert, and edit multiple images at once. Everything runs in your browser. No account required for basic tools.
             </p>
             <Link
               href="/tools/compress"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 dark:bg-white text-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
             >
               Compress images free
               <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -212,11 +212,11 @@ export default function SammaPixVsSquooshPage() {
       >
 
         {/* Direct answer block for AI citation */}
-        <div className="bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] rounded-md p-5 mb-8">
-          <p className="text-xs font-semibold uppercase tracking-wide text-gray-400 dark:text-[#737373] mb-2">
+        <div className="bg-gray-50 border border-gray-200 rounded-md p-5 mb-8">
+          <p className="text-xs font-semibold uppercase tracking-wide text-gray-400 mb-2">
             Quick answer
           </p>
-          <p className="text-sm text-gray-700 dark:text-[#E5E5E5] leading-relaxed">
+          <p className="text-sm text-gray-700 leading-relaxed">
             Both SammaPix and Squoosh are free, privacy-first image compressors
             that work entirely in your browser. Neither tool uploads your files.
             Squoosh is the better choice for single-image codec tuning with
@@ -227,18 +227,18 @@ export default function SammaPixVsSquooshPage() {
           </p>
         </div>
 
-        <h2 id="what-squoosh-is" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="what-squoosh-is" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           What Squoosh is (and what it is great at)
         </h2>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           Squoosh was built by Google Chrome Labs and released in 2018. The
           core idea was to demonstrate what WebAssembly could do in a browser:
           run native C++ codec libraries like MozJPEG, OxiPNG, and libwebp
           directly on the user&apos;s device, with zero server involvement. It
           succeeded brilliantly at that goal.
         </p>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           The Squoosh interface gives you a draggable split-screen comparing
           your original image with the compressed output in real time. You can
           adjust quality sliders, switch between codec options (MozJPEG, WebP,
@@ -247,28 +247,28 @@ export default function SammaPixVsSquooshPage() {
           wants to squeeze every byte out of a single hero image, Squoosh is
           a genuinely excellent tool.
         </p>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           That precision is Squoosh&apos;s strength. It is also its intended scope.
           Squoosh was designed as a showcase and a developer utility, not as a
           production batch tool or an all-in-one image editing platform. That
           distinction matters when you are evaluating it against SammaPix.
         </p>
 
-        <h2 id="privacy-both-tools" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="privacy-both-tools" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Privacy: both tools keep files on your device
         </h2>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           This is important to state clearly, because some comparison articles
           get it wrong. Squoosh does not upload your images to Google or any
           server. It uses WebAssembly to run codec libraries locally in your
           browser tab. Your image data never leaves your machine.
         </p>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           SammaPix works the same way. When you use the{" "}
           <Link
             href="/tools/compress"
-            className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors"
+            className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
           >
             SammaPix Compress tool
           </Link>
@@ -277,7 +277,7 @@ export default function SammaPixVsSquooshPage() {
           your browser&apos;s network inspector while compressing: no outbound
           requests containing image data will appear.
         </p>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           On privacy, Squoosh and SammaPix are equivalent. Both are safe for
           sensitive content: medical images, legal documents, unreleased
           product photos, private family photos. This contrasts with
@@ -286,7 +286,7 @@ export default function SammaPixVsSquooshPage() {
           understand that difference in detail, see our comparison of{" "}
           <Link
             href="/blog/sammapix-vs-tinypng-benchmark-2026"
-            className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors"
+            className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
           >
             SammaPix vs TinyPNG
           </Link>
@@ -300,21 +300,21 @@ export default function SammaPixVsSquooshPage() {
             className="w-full rounded-lg"
             loading="lazy"
           />
-          <figcaption className="text-xs text-[#A3A3A3] mt-2 text-center">
+          <figcaption className="text-xs text-grey/70 mt-2 text-center">
             Wat Rong Khun, Chiang Rai, Thailand, from my own travel photography. See the full set in the{" "}
-            <Link href="/portfolio" className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors">SammaPix portfolio</Link> , every shot edited with these tools.
+            <Link href="/portfolio" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">SammaPix portfolio</Link> , every shot edited with these tools.
           </figcaption>
         </figure>
 
-        <h2 id="batch-processing" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="batch-processing" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           The batch processing gap
         </h2>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           This is where Squoosh and SammaPix diverge most clearly, and where
           the choice between them becomes straightforward for most users.
         </p>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           Squoosh handles one image at a time. You open a file, adjust settings,
           download the result, and then start over with the next image. There
           is no batch mode, no multi-file drop, and no way to process a folder
@@ -323,7 +323,7 @@ export default function SammaPixVsSquooshPage() {
           adequate. For someone compressing 40 product photos before uploading
           them to an e-commerce platform, it is a serious bottleneck.
         </p>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           SammaPix supports batch compression natively. Drop multiple files,
           and they are processed simultaneously using parallel WebAssembly
           workers. When they are ready, download them all in a ZIP. The free
@@ -332,98 +332,98 @@ export default function SammaPixVsSquooshPage() {
         </p>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-1.5 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Squoosh:</strong> one image per session, manual codec adjustment each time, then download
+          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
+            <strong className="text-gray-800">Squoosh:</strong> one image per session, manual codec adjustment each time, then download
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-1.5 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">SammaPix:</strong> drop multiple files, process in parallel, download ZIP of all results
+          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
+            <strong className="text-gray-800">SammaPix:</strong> drop multiple files, process in parallel, download ZIP of all results
           </li>
         </ul>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           For anyone whose compression workflow involves more than a handful of
           images per session, this difference alone makes SammaPix the more
           practical tool in daily use.
         </p>
 
-        <h2 id="feature-comparison" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="feature-comparison" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Feature comparison: SammaPix vs Squoosh
         </h2>
 
         <div className="overflow-x-auto mb-6">
-          <table className="w-full text-sm border border-gray-200 dark:border-[#2A2A2A] rounded-md overflow-hidden">
+          <table className="w-full text-sm border border-gray-200 rounded-md overflow-hidden">
             <thead>
-              <tr className="bg-gray-50 dark:bg-[#252525]">
-                <th className="text-left px-4 py-2.5 text-xs font-semibold text-gray-700 dark:text-[#E5E5E5] border-b border-gray-200 dark:border-[#2A2A2A]">Feature</th>
-                <th className="text-left px-4 py-2.5 text-xs font-semibold text-gray-700 dark:text-[#E5E5E5] border-b border-gray-200 dark:border-[#2A2A2A]">Squoosh</th>
-                <th className="text-left px-4 py-2.5 text-xs font-semibold text-gray-700 dark:text-[#E5E5E5] border-b border-gray-200 dark:border-[#2A2A2A]">SammaPix</th>
+              <tr className="bg-gray-50">
+                <th className="text-left px-4 py-2.5 text-xs font-semibold text-gray-700 border-b border-gray-200">Feature</th>
+                <th className="text-left px-4 py-2.5 text-xs font-semibold text-gray-700 border-b border-gray-200">Squoosh</th>
+                <th className="text-left px-4 py-2.5 text-xs font-semibold text-gray-700 border-b border-gray-200">SammaPix</th>
               </tr>
             </thead>
             <tbody>
-              <tr className="border-b border-gray-100 dark:border-[#2A2A2A]">
-                <td className="px-4 py-2.5 text-gray-800 dark:text-[#E5E5E5] font-medium text-xs">Processing location</td>
-                <td className="px-4 py-2.5 text-gray-600 dark:text-[#A3A3A3] text-xs">100% in your browser</td>
-                <td className="px-4 py-2.5 text-gray-700 dark:text-[#E5E5E5] text-xs font-medium">100% in your browser</td>
+              <tr className="border-b border-gray-100">
+                <td className="px-4 py-2.5 text-gray-800 font-medium text-xs">Processing location</td>
+                <td className="px-4 py-2.5 text-gray-600 text-xs">100% in your browser</td>
+                <td className="px-4 py-2.5 text-gray-700 text-xs font-medium">100% in your browser</td>
               </tr>
-              <tr className="border-b border-gray-100 dark:border-[#2A2A2A]">
-                <td className="px-4 py-2.5 text-gray-800 dark:text-[#E5E5E5] font-medium text-xs">Batch compression</td>
-                <td className="px-4 py-2.5 text-gray-600 dark:text-[#A3A3A3] text-xs">No (one image at a time)</td>
-                <td className="px-4 py-2.5 text-gray-700 dark:text-[#E5E5E5] text-xs font-medium">Yes (multi-file + ZIP download)</td>
+              <tr className="border-b border-gray-100">
+                <td className="px-4 py-2.5 text-gray-800 font-medium text-xs">Batch compression</td>
+                <td className="px-4 py-2.5 text-gray-600 text-xs">No (one image at a time)</td>
+                <td className="px-4 py-2.5 text-gray-700 text-xs font-medium">Yes (multi-file + ZIP download)</td>
               </tr>
-              <tr className="border-b border-gray-100 dark:border-[#2A2A2A]">
-                <td className="px-4 py-2.5 text-gray-800 dark:text-[#E5E5E5] font-medium text-xs">Live codec preview</td>
-                <td className="px-4 py-2.5 text-gray-600 dark:text-[#A3A3A3] text-xs font-medium">Yes (split-screen before/after)</td>
-                <td className="px-4 py-2.5 text-gray-600 dark:text-[#A3A3A3] text-xs">No (auto quality setting)</td>
+              <tr className="border-b border-gray-100">
+                <td className="px-4 py-2.5 text-gray-800 font-medium text-xs">Live codec preview</td>
+                <td className="px-4 py-2.5 text-gray-600 text-xs font-medium">Yes (split-screen before/after)</td>
+                <td className="px-4 py-2.5 text-gray-600 text-xs">No (auto quality setting)</td>
               </tr>
-              <tr className="border-b border-gray-100 dark:border-[#2A2A2A]">
-                <td className="px-4 py-2.5 text-gray-800 dark:text-[#E5E5E5] font-medium text-xs">Resize tool</td>
-                <td className="px-4 py-2.5 text-gray-600 dark:text-[#A3A3A3] text-xs">Basic (within compress UI)</td>
-                <td className="px-4 py-2.5 text-gray-700 dark:text-[#E5E5E5] text-xs font-medium">Dedicated tool, batch-ready</td>
+              <tr className="border-b border-gray-100">
+                <td className="px-4 py-2.5 text-gray-800 font-medium text-xs">Resize tool</td>
+                <td className="px-4 py-2.5 text-gray-600 text-xs">Basic (within compress UI)</td>
+                <td className="px-4 py-2.5 text-gray-700 text-xs font-medium">Dedicated tool, batch-ready</td>
               </tr>
-              <tr className="border-b border-gray-100 dark:border-[#2A2A2A]">
-                <td className="px-4 py-2.5 text-gray-800 dark:text-[#E5E5E5] font-medium text-xs">Format conversion</td>
-                <td className="px-4 py-2.5 text-gray-600 dark:text-[#A3A3A3] text-xs">Via codec output selection</td>
-                <td className="px-4 py-2.5 text-gray-700 dark:text-[#E5E5E5] text-xs font-medium">Dedicated convert tool, batch</td>
+              <tr className="border-b border-gray-100">
+                <td className="px-4 py-2.5 text-gray-800 font-medium text-xs">Format conversion</td>
+                <td className="px-4 py-2.5 text-gray-600 text-xs">Via codec output selection</td>
+                <td className="px-4 py-2.5 text-gray-700 text-xs font-medium">Dedicated convert tool, batch</td>
               </tr>
-              <tr className="border-b border-gray-100 dark:border-[#2A2A2A]">
-                <td className="px-4 py-2.5 text-gray-800 dark:text-[#E5E5E5] font-medium text-xs">HEIC input support</td>
-                <td className="px-4 py-2.5 text-gray-600 dark:text-[#A3A3A3] text-xs">No</td>
-                <td className="px-4 py-2.5 text-gray-700 dark:text-[#E5E5E5] text-xs font-medium">Yes</td>
+              <tr className="border-b border-gray-100">
+                <td className="px-4 py-2.5 text-gray-800 font-medium text-xs">HEIC input support</td>
+                <td className="px-4 py-2.5 text-gray-600 text-xs">No</td>
+                <td className="px-4 py-2.5 text-gray-700 text-xs font-medium">Yes</td>
               </tr>
-              <tr className="border-b border-gray-100 dark:border-[#2A2A2A]">
-                <td className="px-4 py-2.5 text-gray-800 dark:text-[#E5E5E5] font-medium text-xs">PDF tools</td>
-                <td className="px-4 py-2.5 text-gray-600 dark:text-[#A3A3A3] text-xs">No</td>
-                <td className="px-4 py-2.5 text-gray-700 dark:text-[#E5E5E5] text-xs font-medium">Yes (compress, split, rotate, merge)</td>
+              <tr className="border-b border-gray-100">
+                <td className="px-4 py-2.5 text-gray-800 font-medium text-xs">PDF tools</td>
+                <td className="px-4 py-2.5 text-gray-600 text-xs">No</td>
+                <td className="px-4 py-2.5 text-gray-700 text-xs font-medium">Yes (compress, split, rotate, merge)</td>
               </tr>
-              <tr className="border-b border-gray-100 dark:border-[#2A2A2A]">
-                <td className="px-4 py-2.5 text-gray-800 dark:text-[#E5E5E5] font-medium text-xs">EXIF / metadata removal</td>
-                <td className="px-4 py-2.5 text-gray-600 dark:text-[#A3A3A3] text-xs">Strips on output (implicit)</td>
-                <td className="px-4 py-2.5 text-gray-700 dark:text-[#E5E5E5] text-xs font-medium">Dedicated EXIF removal tool</td>
+              <tr className="border-b border-gray-100">
+                <td className="px-4 py-2.5 text-gray-800 font-medium text-xs">EXIF / metadata removal</td>
+                <td className="px-4 py-2.5 text-gray-600 text-xs">Strips on output (implicit)</td>
+                <td className="px-4 py-2.5 text-gray-700 text-xs font-medium">Dedicated EXIF removal tool</td>
               </tr>
-              <tr className="border-b border-gray-100 dark:border-[#2A2A2A]">
-                <td className="px-4 py-2.5 text-gray-800 dark:text-[#E5E5E5] font-medium text-xs">Background removal</td>
-                <td className="px-4 py-2.5 text-gray-600 dark:text-[#A3A3A3] text-xs">No</td>
-                <td className="px-4 py-2.5 text-gray-700 dark:text-[#E5E5E5] text-xs font-medium">Yes (AI-powered)</td>
+              <tr className="border-b border-gray-100">
+                <td className="px-4 py-2.5 text-gray-800 font-medium text-xs">Background removal</td>
+                <td className="px-4 py-2.5 text-gray-600 text-xs">No</td>
+                <td className="px-4 py-2.5 text-gray-700 text-xs font-medium">Yes (AI-powered)</td>
               </tr>
               <tr>
-                <td className="px-4 py-2.5 text-gray-800 dark:text-[#E5E5E5] font-medium text-xs">Free to use</td>
-                <td className="px-4 py-2.5 text-gray-600 dark:text-[#A3A3A3] text-xs">Yes, fully free</td>
-                <td className="px-4 py-2.5 text-gray-700 dark:text-[#E5E5E5] text-xs font-medium">Yes (core tools free)</td>
+                <td className="px-4 py-2.5 text-gray-800 font-medium text-xs">Free to use</td>
+                <td className="px-4 py-2.5 text-gray-600 text-xs">Yes, fully free</td>
+                <td className="px-4 py-2.5 text-gray-700 text-xs font-medium">Yes (core tools free)</td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <h2 id="format-support" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="format-support" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Format support: HEIC and the iPhone gap
         </h2>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           Squoosh supports a solid range of output codecs: MozJPEG, OxiPNG,
           WebP, AVIF, JXL (experimental), and others through its WebAssembly
           module system. For output, it covers most modern web formats well.
         </p>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           The gap is on the input side. Squoosh does not support HEIC files.
           HEIC is the default camera format on every iPhone running iOS 11 or
           later, which means a large portion of consumer photos taken since
@@ -431,18 +431,18 @@ export default function SammaPixVsSquooshPage() {
           convert the file to JPEG or PNG first using another tool, then bring
           it into Squoosh for compression.
         </p>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           SammaPix handles HEIC directly. You can drop an iPhone photo into the{" "}
           <Link
             href="/tools/compress"
-            className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors"
+            className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
           >
             compress tool
           </Link>{" "}
           or the{" "}
           <Link
             href="/tools/webp"
-            className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors"
+            className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
           >
             convert tool
           </Link>
@@ -452,19 +452,19 @@ export default function SammaPixVsSquooshPage() {
         </p>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-1.5 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Squoosh input:</strong> JPEG, PNG, WebP, AVIF, BMP, ICO (no HEIC, no GIF animation)
+          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
+            <strong className="text-gray-800">Squoosh input:</strong> JPEG, PNG, WebP, AVIF, BMP, ICO (no HEIC, no GIF animation)
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-1.5 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">SammaPix input:</strong> JPEG, PNG, WebP, AVIF, HEIC, GIF, and more
+          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
+            <strong className="text-gray-800">SammaPix input:</strong> JPEG, PNG, WebP, AVIF, HEIC, GIF, and more
           </li>
         </ul>
 
-        <h2 id="codec-control" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="codec-control" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Codec control: Squoosh goes deeper, SammaPix goes wider
         </h2>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           Squoosh&apos;s strongest feature is its compression control panel. For
           each codec, you get access to the underlying parameters: quality,
           effort, chroma subsampling, color space, and more. The live
@@ -472,14 +472,14 @@ export default function SammaPixVsSquooshPage() {
           original at pixel level, helping you find the exact quality setting
           where file size drops but visual quality holds.
         </p>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           This level of control is genuinely valuable for specific use cases.
           A frontend developer optimizing a single large image for a landing
           page, or a designer preparing an app icon for submission, benefits
           from being able to dial in the precise quality threshold. Squoosh
           is the right tool for that job.
         </p>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           SammaPix takes the opposite approach: instead of exposing codec
           internals, it applies a sensible default quality setting that works
           well across a wide range of image types. The tradeoff is that you
@@ -489,13 +489,13 @@ export default function SammaPixVsSquooshPage() {
           the default setting produces results that are competitive with
           manually-tuned Squoosh output.
         </p>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           Where SammaPix goes wider is in the breadth of tools it offers
           alongside compression. After compressing a batch, you can immediately
           resize them using the{" "}
           <Link
             href="/tools/resize"
-            className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors"
+            className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
           >
             resize tool
           </Link>
@@ -503,11 +503,11 @@ export default function SammaPixVsSquooshPage() {
           data. Squoosh does none of those things.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           A note on compression quality
         </h3>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           Because Squoosh allows manual quality adjustment, it is possible to
           compress a file more aggressively in Squoosh than SammaPix&apos;s default
           setting would. This is not a flaw in SammaPix. The default setting is
@@ -517,62 +517,62 @@ export default function SammaPixVsSquooshPage() {
           prioritizes a sensible balance for general use.
         </p>
 
-        <h2 id="when-to-use" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="when-to-use" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           When to use Squoosh vs SammaPix
         </h2>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Squoosh is the better choice if:
         </h3>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-1.5 list-disc">
+          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
             You are compressing one image at a time and want granular control over codec settings
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-1.5 list-disc">
+          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
             You need a live side-by-side visual comparison before committing to a quality level
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-1.5 list-disc">
+          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
             You are a developer exploring codec options like AVIF vs WebP vs MozJPEG for a specific use case
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-1.5 list-disc">
+          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
             You want to push beyond default quality settings and accept visible compression artifacts deliberately
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-1.5 list-disc">
+          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
             You prefer a minimal, focused tool with no account and no additional features
           </li>
         </ul>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           SammaPix is the better choice if:
         </h3>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-1.5 list-disc">
+          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
             You need to compress multiple images at once, whether 5 files or 50
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-1.5 list-disc">
+          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
             You regularly work with HEIC files from an iPhone or recent Apple device
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-1.5 list-disc">
+          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
             You want a single tool that handles compression, resizing, format conversion, and PDF operations
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-1.5 list-disc">
+          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
             You do not want to configure codec settings manually for every image
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-1.5 list-disc">
+          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
             You are handling GIF files alongside standard image formats
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-1.5 list-disc">
+          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
             You want AI-powered features like background removal or file renaming as part of the same workflow
           </li>
         </ul>
 
-        <h2 id="verdict" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="verdict" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Overall verdict: SammaPix vs Squoosh
         </h2>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           Squoosh is a genuinely excellent tool and deserves its reputation.
           Google Chrome Labs built it well, it runs entirely in the browser,
           and its codec control panel is the best freely available single-image
@@ -580,12 +580,12 @@ export default function SammaPixVsSquooshPage() {
           want precise control over the output, Squoosh is a strong choice that
           we recommend without reservation.
         </p>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           The limitation is scope. Squoosh was not designed for batch workflows,
           does not handle HEIC, and stops at compression. For the majority of
           everyday image workflows, those limitations matter.
         </p>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           SammaPix is a broader tool. Compression is one part of a 20-tool
           toolkit that includes format conversion, resizing, cropping, PDF
           operations, background removal, EXIF management, and more. Everything
@@ -593,44 +593,44 @@ export default function SammaPixVsSquooshPage() {
           Squoosh. Batch processing is built in by default. And HEIC files from
           iPhones work without a pre-conversion step.
         </p>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           The honest summary: use Squoosh when you need to tune one image with
           full codec control. Use SammaPix when you need to process multiple
           images efficiently, handle modern formats, or do more than just
           compress. The two tools are not really in competition; they solve
           different sides of the same problem.
         </p>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           Curious how upload-based compressors like TinyPNG compare on the
           privacy and compression quality fronts? Read our{" "}
           <Link
             href="/blog/sammapix-vs-tinypng-benchmark-2026"
-            className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors"
+            className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
           >
             SammaPix vs TinyPNG benchmark
           </Link>{" "}
           for a detailed side-by-side with real compression numbers.
         </p>
 
-        <hr className="my-8 border-gray-100 dark:border-[#2A2A2A]" />
+        <hr className="my-8 border-gray-100" />
 
-        <h2 id="faq" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="faq" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           FAQ
         </h2>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Does Squoosh upload my images to a server?
         </h3>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           No. Squoosh processes images entirely in your browser using
           WebAssembly. Your files are never sent to Google or any other server.
           SammaPix works the same way. Both tools are safe for sensitive content.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Can Squoosh compress multiple images at once?
         </h3>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           No. Squoosh is designed for one image at a time. You open a file,
           adjust settings, download the result, and then start the process over
           for the next image. SammaPix supports batch compression: drop multiple
@@ -638,10 +638,10 @@ export default function SammaPixVsSquooshPage() {
           results in a single ZIP.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Is SammaPix a good Squoosh alternative?
         </h3>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           Yes, particularly for batch work and users who need tools beyond
           compression. Both run 100% in the browser. SammaPix adds batch
           processing, HEIC support, resize, convert, PDF tools, and more.
@@ -650,20 +650,20 @@ export default function SammaPixVsSquooshPage() {
           per image, Squoosh is still worth using.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           What formats does Squoosh support?
         </h3>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           Squoosh accepts JPEG, PNG, WebP, AVIF, and BMP as input. Output
           codecs include MozJPEG, OxiPNG, WebP, AVIF, and others. It does not
           support HEIC as input. SammaPix adds HEIC and GIF to its supported
           input formats on top of the formats Squoosh handles.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Is Squoosh still maintained in 2026?
         </h3>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           Squoosh is an open-source project from Google Chrome Labs. The core
           tool remains functional and stable. Active development has slowed
           compared to its peak, and the tool has not expanded to address batch

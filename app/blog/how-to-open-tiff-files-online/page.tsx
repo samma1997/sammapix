@@ -117,23 +117,23 @@ export default function Page() {
               className="w-full rounded-lg"
               loading="eager"
             />
-            <figcaption className="text-xs text-[#A3A3A3] mt-2 text-center">
+            <figcaption className="text-xs text-grey/70 mt-2 text-center">
               TIFF is everywhere in scanning, print and photography — but your browser won&apos;t show it.
             </figcaption>
           </figure>
         }
         ctaBlock={
-          <div className="bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 rounded-md p-6">
-            <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mb-2">
+          <div className="bg-paper border border-hair rounded-md p-6">
+            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
               Open your TIFF right now, no install needed
             </h3>
-            <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-4">
+            <p className="text-sm text-gray-600 mb-4">
               SammaPix Open TIFF runs entirely in your browser. Drop your .tif / .tiff file, see it full
               size, and download it as PNG or JPG. Your file never leaves your device.
             </p>
             <Link
               href="/tools/open-tiff"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 dark:bg-white text-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
             >
               Open TIFF Online, Free
               <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -141,11 +141,11 @@ export default function Page() {
           </div>
         }
       >
-        <div className="mb-8 p-4 bg-gray-50 dark:bg-[#1E1E1E] border-l-4 border-[#6366F1] rounded-r-md">
-          <p className="text-xs font-semibold text-[#6366F1] mb-1.5 uppercase tracking-wide">Quick Answer</p>
-          <p className="text-sm text-gray-700 dark:text-[#A3A3A3] leading-relaxed">
+        <div className="mb-8 p-4 bg-gray-50 border-l-4 border-ink rounded-r-md">
+          <p className="text-xs font-semibold text-ink mb-1.5 uppercase tracking-wide">Quick Answer</p>
+          <p className="text-sm text-gray-700 leading-relaxed">
             Web browsers can&apos;t display TIFF files, so dropping a .tif into Chrome just downloads it.
-            To actually see one, use a tool that decodes TIFF: <Link href="/tools/open-tiff" className="text-[#6366F1] hover:underline">SammaPix Open TIFF</Link>{" "}
+            To actually see one, use a tool that decodes TIFF: <Link href="/tools/open-tiff" className="text-ink hover:underline">SammaPix Open TIFF</Link>{" "}
             renders it in your browser with no install and nothing uploaded, then exports PNG or JPG. On a
             Mac, Preview also opens TIFF natively.
           </p>
@@ -165,34 +165,34 @@ export default function Page() {
         <div className="overflow-x-auto my-5">
           <table className="w-full text-sm border-collapse">
             <thead>
-              <tr className="border-b border-gray-200 dark:border-[#2A2A2A] text-left">
+              <tr className="border-b border-gray-200 text-left">
                 <th className="py-2 pr-4 font-semibold">Method</th>
                 <th className="py-2 pr-4 font-semibold">Best for</th>
                 <th className="py-2 pr-4 font-semibold">Install?</th>
                 <th className="py-2 font-semibold">Uploads?</th>
               </tr>
             </thead>
-            <tbody className="text-gray-600 dark:text-[#A3A3A3]">
-              <tr className="border-b border-gray-100 dark:border-[#1E1E1E]">
-                <td className="py-2 pr-4"><strong className="text-gray-900 dark:text-[#E5E5E5]">SammaPix Open TIFF</strong></td>
+            <tbody className="text-gray-600">
+              <tr className="border-b border-gray-100">
+                <td className="py-2 pr-4"><strong className="text-gray-900">SammaPix Open TIFF</strong></td>
                 <td className="py-2 pr-4">Viewing &amp; converting anywhere</td>
                 <td className="py-2 pr-4">No</td>
                 <td className="py-2">No (in-browser)</td>
               </tr>
-              <tr className="border-b border-gray-100 dark:border-[#1E1E1E]">
-                <td className="py-2 pr-4"><strong className="text-gray-900 dark:text-[#E5E5E5]">Preview (Mac)</strong></td>
+              <tr className="border-b border-gray-100">
+                <td className="py-2 pr-4"><strong className="text-gray-900">Preview (Mac)</strong></td>
                 <td className="py-2 pr-4">Quick view on macOS</td>
                 <td className="py-2 pr-4">Built-in</td>
                 <td className="py-2">No</td>
               </tr>
-              <tr className="border-b border-gray-100 dark:border-[#1E1E1E]">
-                <td className="py-2 pr-4"><strong className="text-gray-900 dark:text-[#E5E5E5]">IrfanView</strong></td>
+              <tr className="border-b border-gray-100">
+                <td className="py-2 pr-4"><strong className="text-gray-900">IrfanView</strong></td>
                 <td className="py-2 pr-4">Windows, multi-page TIFF</td>
                 <td className="py-2 pr-4">Yes</td>
                 <td className="py-2">No (local app)</td>
               </tr>
               <tr>
-                <td className="py-2 pr-4"><strong className="text-gray-900 dark:text-[#E5E5E5]">GIMP</strong></td>
+                <td className="py-2 pr-4"><strong className="text-gray-900">GIMP</strong></td>
                 <td className="py-2 pr-4">Editing a TIFF free</td>
                 <td className="py-2 pr-4">Yes</td>
                 <td className="py-2">No (local app)</td>
@@ -204,7 +204,7 @@ export default function Page() {
         <h2 id="method-sammapix">Method 1: SammaPix online (no install, private)</h2>
         <p>
           The fastest way to just see a TIFF — on any device, including a phone —
-          is <Link href="/tools/open-tiff" className="text-[#6366F1] hover:underline">SammaPix Open TIFF</Link>.
+          is <Link href="/tools/open-tiff" className="text-ink hover:underline">SammaPix Open TIFF</Link>.
           Drop the .tif / .tiff, it decodes and renders the image, shows the page count for multi-page
           scans, and gives you <strong>PNG</strong> or <strong>JPG</strong> download buttons. No install,
           and the file is processed <em>entirely in your browser</em> — nothing is uploaded, which
@@ -222,7 +222,7 @@ export default function Page() {
 
         <h2 id="method-irfanview">Method 3: IrfanView (Windows, multi-page)</h2>
         <p>
-          <a href="https://www.irfanview.com" target="_blank" rel="noopener noreferrer" className="text-[#6366F1] hover:underline">IrfanView</a>{" "}
+          <a href="https://www.irfanview.com" target="_blank" rel="noopener noreferrer" className="text-ink hover:underline">IrfanView</a>{" "}
           is a free, lightweight Windows image viewer that handles TIFF well, including stepping through
           every page of a multi-page scanned document and batch-converting to JPG/PNG. It&apos;s a small
           install and a good permanent tool if you deal with scans regularly on Windows.
@@ -231,7 +231,7 @@ export default function Page() {
         <h2 id="method-gimp">Method 4: GIMP (edit TIFF free)</h2>
         <p>
           If you need to actually <strong>edit</strong> the TIFF — crop, retouch, adjust levels —{" "}
-          <a href="https://www.gimp.org" target="_blank" rel="noopener noreferrer" className="text-[#6366F1] hover:underline">GIMP</a>{" "}
+          <a href="https://www.gimp.org" target="_blank" rel="noopener noreferrer" className="text-ink hover:underline">GIMP</a>{" "}
           is a free, open-source desktop editor (Windows/Mac/Linux) that imports TIFF with full quality.
           It&apos;s overkill for a quick look, but it&apos;s the free choice for real editing.
         </p>
@@ -256,22 +256,22 @@ export default function Page() {
         <h2 id="faq">FAQ</h2>
         <div className="space-y-5 mt-4">
           <div>
-            <p className="font-semibold text-gray-900 dark:text-[#E5E5E5]">What&apos;s the difference between .tif and .tiff?</p>
+            <p className="font-semibold text-gray-900">What&apos;s the difference between .tif and .tiff?</p>
             <p>Nothing — they&apos;re the same format, just two spellings of the extension. Any TIFF tool opens both.</p>
           </div>
           <div>
-            <p className="font-semibold text-gray-900 dark:text-[#E5E5E5]">Will converting TIFF to JPG lose quality?</p>
+            <p className="font-semibold text-gray-900">Will converting TIFF to JPG lose quality?</p>
             <p>JPG is lossy, so there&apos;s some compression loss, but for most scans and photos it&apos;s invisible at high quality and the file shrinks dramatically. Use PNG if you need lossless output.</p>
           </div>
           <div>
-            <p className="font-semibold text-gray-900 dark:text-[#E5E5E5]">Can I open a TIFF on my phone?</p>
+            <p className="font-semibold text-gray-900">Can I open a TIFF on my phone?</p>
             <p>Yes — SammaPix Open TIFF runs in the mobile browser, so you can view and convert a TIFF on a phone or tablet without any app.</p>
           </div>
         </div>
 
         <p className="mt-8">
           <strong>Bottom line:</strong> browsers can&apos;t show TIFF, but you don&apos;t need special
-          software. To view or convert one in seconds, <Link href="/tools/open-tiff" className="text-[#6366F1] hover:underline">open it in your browser with SammaPix</Link>.
+          software. To view or convert one in seconds, <Link href="/tools/open-tiff" className="text-ink hover:underline">open it in your browser with SammaPix</Link>.
           On a Mac, Preview works too; on Windows, IrfanView is the reliable free pick for multi-page scans.
         </p>
       </BlogArticleLayout>

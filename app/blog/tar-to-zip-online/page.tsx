@@ -266,37 +266,37 @@ export default function TarToZipOnlinePage() {
               className="w-full max-h-[460px] object-cover rounded-lg"
               loading="eager"
             />
-            <figcaption className="text-xs text-[#A3A3A3] mt-2 text-center">
+            <figcaption className="text-xs text-grey/70 mt-2 text-center">
               TAR is the default archive format on Linux and macOS. Converting to ZIP makes the contents accessible on Windows — natively, no software needed.
             </figcaption>
           </figure>
         }
         ctaBlock={
-          <div className="bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 rounded-md p-6">
-            <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mb-2">
+          <div className="bg-paper border border-hair rounded-md p-6">
+            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
               Convert your TAR archive to ZIP right now, no upload needed
             </h3>
-            <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-4">
+            <p className="text-sm text-gray-600 mb-4">
               SammaPix TAR to ZIP supports .tar, .tar.gz, .tgz, .tar.bz2, and .tar.xz — all converted in your browser via
               libarchive.wasm and JSZip. No terminal, no 7-Zip, no signup. Your file never leaves your device.
             </p>
             <div className="flex flex-wrap gap-3 items-center">
               <Link
                 href="/tools/tar-to-zip"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 dark:bg-white text-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
               >
                 Open TAR to ZIP, Free
                 <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
               </Link>
               <Link
                 href="/blog/convert-tar-to-zip-no-upload"
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6366F1] hover:text-[#4F46E5]"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-ink"
               >
                 How to convert without software <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
               </Link>
               <Link
                 href="/tools/7z-to-zip"
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6366F1] hover:text-[#4F46E5]"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-ink"
               >
                 7Z to ZIP <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
               </Link>
@@ -307,33 +307,33 @@ export default function TarToZipOnlinePage() {
 
         {/* ── Section 1: What is a TAR file ────────────────────────────────── */}
 
-        <h2 id="what-is-a-tar-file" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="what-is-a-tar-file" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           What is a TAR file? The Unix archive format explained
         </h2>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           You receive a .tar.gz file from a developer, a Linux system, or an open-source project. On Windows, you try to open it. File Explorer does not recognize it. Your antivirus flags it as unknown. Even Windows 11, which added native ZIP and RAR support, cannot open a TAR file out of the box.
         </p>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           TAR stands for Tape ARchive. The format was created in 1979 for the Unix operating system as a way to bundle multiple files together for sequential writing to magnetic tape. The design reflects its origins: TAR is a pure archive format that concatenates files into a single stream with a header for each entry. It does not perform compression on its own — compression is handled by a separate utility layered on top.
         </p>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
-          Despite its age, TAR is the dominant archive format in the Unix/Linux/macOS ecosystem. Every major Linux package manager, virtually every open-source project, and most CI/CD pipelines use TAR archives. npm, one of the world&apos;s largest package registries, stores and distributes packages as .tgz (tar.gz) files. When you run <code className="text-xs bg-gray-100 dark:bg-[#2A2A2A] px-1 py-0.5 rounded font-mono">npm install</code>, you are downloading TAR archives.
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+          Despite its age, TAR is the dominant archive format in the Unix/Linux/macOS ecosystem. Every major Linux package manager, virtually every open-source project, and most CI/CD pipelines use TAR archives. npm, one of the world&apos;s largest package registries, stores and distributes packages as .tgz (tar.gz) files. When you run <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">npm install</code>, you are downloading TAR archives.
         </p>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
-          The problem is platform compatibility. TAR is a Unix-native format. Windows has historically had no built-in support for it, and while Windows 10 (build 17063) added a <code className="text-xs bg-gray-100 dark:bg-[#2A2A2A] px-1 py-0.5 rounded font-mono">tar.exe</code> command to the command line, there is still no GUI support in File Explorer. For Windows users who receive a TAR from a developer, converting it to ZIP is often the simplest solution.
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+          The problem is platform compatibility. TAR is a Unix-native format. Windows has historically had no built-in support for it, and while Windows 10 (build 17063) added a <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">tar.exe</code> command to the command line, there is still no GUI support in File Explorer. For Windows users who receive a TAR from a developer, converting it to ZIP is often the simplest solution.
         </p>
 
         {/* ── Section 2: TAR variants ──────────────────────────────────────── */}
 
-        <h2 id="tar-variants" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="tar-variants" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           TAR variants: .tar, .tar.gz, .tgz, .tar.bz2, .tar.xz
         </h2>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           The TAR format itself does no compression. For distribution and storage, TAR archives are typically compressed with a separate utility. Here are the variants you will encounter:
         </p>
 
@@ -341,52 +341,52 @@ export default function TarToZipOnlinePage() {
           <table className="w-full text-sm border-collapse">
             <thead>
               <tr>
-                <th className="text-left p-3 bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] font-medium text-gray-900 dark:text-[#E5E5E5]">Extension</th>
-                <th className="text-left p-3 bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] font-medium text-gray-900 dark:text-[#E5E5E5]">Compression</th>
-                <th className="text-left p-3 bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] font-medium text-gray-900 dark:text-[#E5E5E5]">Common use</th>
-                <th className="text-left p-3 bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] font-medium text-gray-900 dark:text-[#E5E5E5]">Compression ratio</th>
+                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Extension</th>
+                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Compression</th>
+                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Common use</th>
+                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Compression ratio</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-mono text-xs">.tar</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">None. Pure archive, no compression.</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Docker layers, system backups where compression happens separately.</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">1:1 (no reduction).</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-mono text-xs">.tar</td>
+                <td className="p-3 border border-gray-200 text-gray-600">None. Pure archive, no compression.</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Docker layers, system backups where compression happens separately.</td>
+                <td className="p-3 border border-gray-200 text-gray-600">1:1 (no reduction).</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-mono text-xs">.tar.gz / .tgz</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">gzip. Fast compression, widely supported. DEFLATE algorithm.</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">npm packages, open-source source releases, Python packages (PyPI).</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Good. Typically 60-70% of original size for source code.</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-mono text-xs">.tar.gz / .tgz</td>
+                <td className="p-3 border border-gray-200 text-gray-600">gzip. Fast compression, widely supported. DEFLATE algorithm.</td>
+                <td className="p-3 border border-gray-200 text-gray-600">npm packages, open-source source releases, Python packages (PyPI).</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Good. Typically 60-70% of original size for source code.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-mono text-xs">.tar.bz2</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">bzip2. Better compression than gzip, slower. Burrows-Wheeler transform.</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Linux kernel releases (historically), Debian package distribution.</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Better than gzip. Typically 50-65% of original size.</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-mono text-xs">.tar.bz2</td>
+                <td className="p-3 border border-gray-200 text-gray-600">bzip2. Better compression than gzip, slower. Burrows-Wheeler transform.</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Linux kernel releases (historically), Debian package distribution.</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Better than gzip. Typically 50-65% of original size.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-mono text-xs">.tar.xz</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">xz (LZMA2). Best compression, slowest. Same algorithm as 7Z.</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Modern Linux kernel releases, Arch Linux packages, Fedora RPMs.</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Best. Often 40-60% of original size for compressible content.</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-mono text-xs">.tar.xz</td>
+                <td className="p-3 border border-gray-200 text-gray-600">xz (LZMA2). Best compression, slowest. Same algorithm as 7Z.</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Modern Linux kernel releases, Arch Linux packages, Fedora RPMs.</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Best. Often 40-60% of original size for compressible content.</td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           The SammaPix TAR to ZIP tool handles all four variants automatically. Drop any of these file types and libarchive.wasm handles the decompression and extraction before JSZip repackages the contents as ZIP.
         </p>
 
         {/* ── Section 3: Why convert to ZIP ──────────────────────────────── */}
 
-        <h2 id="why-convert-to-zip" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="why-convert-to-zip" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Why convert TAR to ZIP: the compatibility case
         </h2>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           ZIP has been an open standard since 1989. Because the format is open, well-documented, and has been around for decades, every major operating system has built ZIP support directly into its file manager. Here is the native TAR vs ZIP support picture across platforms in 2026:
         </p>
 
@@ -394,48 +394,48 @@ export default function TarToZipOnlinePage() {
           <table className="w-full text-sm border-collapse">
             <thead>
               <tr>
-                <th className="text-left p-3 bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] font-medium text-gray-900 dark:text-[#E5E5E5]">Platform</th>
-                <th className="text-left p-3 bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] font-medium text-gray-900 dark:text-[#E5E5E5]">ZIP</th>
-                <th className="text-left p-3 bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] font-medium text-gray-900 dark:text-[#E5E5E5]">TAR / TAR.GZ</th>
+                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Platform</th>
+                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">ZIP</th>
+                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">TAR / TAR.GZ</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">Windows 10/11 (File Explorer)</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Native. Double-click or right-click Extract All.</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Not supported in GUI. Terminal only (tar.exe since build 17063). Requires 7-Zip for GUI.</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Windows 10/11 (File Explorer)</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Native. Double-click or right-click Extract All.</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Not supported in GUI. Terminal only (tar.exe since build 17063). Requires 7-Zip for GUI.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">macOS (Finder)</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Native. Archive Utility, double-click to extract.</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Native (Archive Utility handles .tar.gz). Terminal has full tar support.</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">macOS (Finder)</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Native. Archive Utility, double-click to extract.</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Native (Archive Utility handles .tar.gz). Terminal has full tar support.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">Linux (GNOME/KDE)</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Native in all desktop environments.</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Native — TAR is a first-class format on Linux. GUI archive managers handle all variants.</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Linux (GNOME/KDE)</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Native in all desktop environments.</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Native — TAR is a first-class format on Linux. GUI archive managers handle all variants.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">iOS / iPadOS (Files app)</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Native since iOS 13. Tap to extract.</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Not supported natively. Requires a third-party app.</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">iOS / iPadOS (Files app)</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Native since iOS 13. Tap to extract.</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Not supported natively. Requires a third-party app.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">Android</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Native in Files by Google and most OEM file managers.</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Not supported natively. Requires ZArchiver or similar.</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Android</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Native in Files by Google and most OEM file managers.</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Not supported natively. Requires ZArchiver or similar.</td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           The compatibility gap is clear: TAR works natively on macOS and Linux but not Windows or mobile. ZIP works everywhere. If you need to share a TAR archive with someone on Windows or iOS, converting to ZIP removes the friction entirely.
         </p>
 
         {/* ── Section 4: TAR vs ZIP technical ─────────────────────────────── */}
 
-        <h2 id="tar-vs-zip-comparison" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="tar-vs-zip-comparison" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           TAR vs ZIP: a technical comparison
         </h2>
 
@@ -443,41 +443,41 @@ export default function TarToZipOnlinePage() {
           <table className="w-full text-sm border-collapse">
             <thead>
               <tr>
-                <th className="text-left p-3 bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] font-medium text-gray-900 dark:text-[#E5E5E5]">Property</th>
-                <th className="text-left p-3 bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] font-medium text-gray-900 dark:text-[#E5E5E5]">TAR (.tar.gz)</th>
-                <th className="text-left p-3 bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] font-medium text-gray-900 dark:text-[#E5E5E5]">ZIP</th>
+                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Property</th>
+                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">TAR (.tar.gz)</th>
+                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">ZIP</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">Compression strategy</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Solid compression: entire archive compressed as one stream. Better ratio for collections of similar files.</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Per-file compression: each file independently compressed with DEFLATE.</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Compression strategy</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Solid compression: entire archive compressed as one stream. Better ratio for collections of similar files.</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Per-file compression: each file independently compressed with DEFLATE.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">Random access</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Sequential read only. Must decompress from the start to access a file at the end.</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Random access via central directory. Can extract a single file without reading the whole archive.</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Random access</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Sequential read only. Must decompress from the start to access a file at the end.</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Random access via central directory. Can extract a single file without reading the whole archive.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">Unix permissions</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Stored and preserved. TAR tracks owner, group, permissions, and timestamps.</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">No native Unix permission support. Some ZIP extensions add them, not universally read.</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Unix permissions</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Stored and preserved. TAR tracks owner, group, permissions, and timestamps.</td>
+                <td className="p-3 border border-gray-200 text-gray-600">No native Unix permission support. Some ZIP extensions add them, not universally read.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">Symlinks</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Supported natively.</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Not natively supported. Some tools add them as extensions.</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Symlinks</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Supported natively.</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Not natively supported. Some tools add them as extensions.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">Cross-platform native support</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Linux and macOS only (natively in GUI).</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Windows, macOS, Linux, iOS, Android — all natively.</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Cross-platform native support</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Linux and macOS only (natively in GUI).</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Windows, macOS, Linux, iOS, Android — all natively.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">Password protection</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Not supported natively (sometimes done with openssl wrapper).</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Supported (ZipCrypto and AES-256).</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Password protection</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Not supported natively (sometimes done with openssl wrapper).</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Supported (ZipCrypto and AES-256).</td>
               </tr>
             </tbody>
           </table>
@@ -485,42 +485,42 @@ export default function TarToZipOnlinePage() {
 
         {/* ── Section 5: How browser conversion works ──────────────────────── */}
 
-        <h2 id="how-browser-conversion-works" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="how-browser-conversion-works" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           How browser-based TAR to ZIP conversion works
         </h2>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           The conversion runs entirely in your browser using two open-source libraries compiled to WebAssembly:
         </p>
 
         <ol className="mb-4 space-y-3">
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Your browser reads the TAR file locally.</strong> The File API passes the raw bytes of the archive to a Web Worker. No data leaves your device at any point.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Your browser reads the TAR file locally.</strong> The File API passes the raw bytes of the archive to a Web Worker. No data leaves your device at any point.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">libarchive.wasm decompresses and extracts the archive.</strong>{" "}
-            <a href="https://github.com/libarchive/libarchive" target="_blank" rel="noopener noreferrer" className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors">libarchive</a>{" "}
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">libarchive.wasm decompresses and extracts the archive.</strong>{" "}
+            <a href="https://github.com/libarchive/libarchive" target="_blank" rel="noopener noreferrer" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">libarchive</a>{" "}
             is a C library that handles dozens of archive and compression formats including TAR, gzip, bzip2, and xz. Compiled to WebAssembly, it runs in your browser at near-native speed. It automatically detects the compression type, decompresses the outer wrapper, reads each TAR entry (filename, path, raw bytes), and exposes them to JavaScript.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">JSZip assembles a new ZIP archive.</strong> Each extracted entry is added to a JSZip instance with its original path. JSZip compresses each file with DEFLATE and writes the final .zip as a Uint8Array in browser memory, preserving the full folder hierarchy.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">JSZip assembles a new ZIP archive.</strong> Each extracted entry is added to a JSZip instance with its original path. JSZip compresses each file with DEFLATE and writes the final .zip as a Uint8Array in browser memory, preserving the full folder hierarchy.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">The ZIP is offered for download.</strong> The Uint8Array is wrapped in a Blob, a temporary object URL is created, and the browser initiates a file download from memory. No network request carries your file data.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">The ZIP is offered for download.</strong> The Uint8Array is wrapped in a Blob, a temporary object URL is created, and the browser initiates a file download from memory. No network request carries your file data.
           </li>
         </ol>
 
         {/* ── Tool CTA #1 ────────────────────────────────────────────────── */}
 
-        <div data-tts-skip className="bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 rounded-md p-5 mb-8">
-          <p className="text-sm font-medium text-gray-900 dark:text-[#E5E5E5] mb-2">Convert your TAR archive to ZIP in your browser now</p>
-          <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-3">
+        <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
+          <p className="text-sm font-medium text-gray-900 mb-2">Convert your TAR archive to ZIP in your browser now</p>
+          <p className="text-sm text-gray-600 mb-3">
             libarchive.wasm handles TAR, TAR.GZ, TGZ, TAR.BZ2, and TAR.XZ locally. JSZip repackages as ZIP.
             No upload, no terminal, no signup. Free.
           </p>
           <Link
             href="/tools/tar-to-zip"
-            className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 dark:bg-white text-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
           >
             Open TAR to ZIP, Free <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
           </Link>
@@ -528,66 +528,66 @@ export default function TarToZipOnlinePage() {
 
         {/* ── Section 6: Step by step ───────────────────────────────────── */}
 
-        <h2 id="step-by-step" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="step-by-step" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           How to convert TAR to ZIP online, step by step
         </h2>
 
         <ol className="mb-4 space-y-3">
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Go to sammapix.com/tools/tar-to-zip</strong> in Chrome, Safari, Firefox, or Edge. No account required.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Go to sammapix.com/tools/tar-to-zip</strong> in Chrome, Safari, Firefox, or Edge. No account required.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Drop your TAR file onto the dropzone</strong> or click to browse for it. The tool accepts .tar, .tar.gz, .tgz, .tar.bz2, and .tar.xz files. The file is read in browser memory — nothing uploads.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Drop your TAR file onto the dropzone</strong> or click to browse for it. The tool accepts .tar, .tar.gz, .tgz, .tar.bz2, and .tar.xz files. The file is read in browser memory — nothing uploads.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Wait for extraction and repackaging.</strong> libarchive.wasm decompresses the outer compression layer (gzip, bzip2, or xz), reads each TAR entry, and passes the files to JSZip. A progress indicator shows the current state. For most archives under 100 MB, this completes in a few seconds.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Wait for extraction and repackaging.</strong> libarchive.wasm decompresses the outer compression layer (gzip, bzip2, or xz), reads each TAR entry, and passes the files to JSZip. A progress indicator shows the current state. For most archives under 100 MB, this completes in a few seconds.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Download the ZIP file.</strong> Click Download ZIP. The file saves to your Downloads folder with the same base name as the original TAR, but with a .zip extension. The ZIP preserves the same folder structure and all file contents.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Download the ZIP file.</strong> Click Download ZIP. The file saves to your Downloads folder with the same base name as the original TAR, but with a .zip extension. The ZIP preserves the same folder structure and all file contents.
           </li>
         </ol>
 
         {/* ── Section 7: What is preserved ─────────────────────────────────── */}
 
-        <h2 id="what-is-preserved" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="what-is-preserved" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           What is preserved and what is not
         </h2>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           What is preserved
         </h3>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-2 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Full folder hierarchy.</strong> All nested directories from the TAR are recreated exactly inside the ZIP.
+          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
+            <strong className="text-gray-800">Full folder hierarchy.</strong> All nested directories from the TAR are recreated exactly inside the ZIP.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-2 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">All filenames and extensions.</strong> File names are read from TAR entry metadata and written into ZIP entry metadata. No renaming.
+          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
+            <strong className="text-gray-800">All filenames and extensions.</strong> File names are read from TAR entry metadata and written into ZIP entry metadata. No renaming.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-2 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">File contents (bytes).</strong> The raw bytes of each file are extracted and written by JSZip without modification.
+          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
+            <strong className="text-gray-800">File contents (bytes).</strong> The raw bytes of each file are extracted and written by JSZip without modification.
           </li>
         </ul>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           What is not preserved
         </h3>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-2 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Unix file permissions and ownership.</strong> TAR stores Unix file permissions (rwxr-xr-x etc.), owner UID/GID, and group. ZIP has no native equivalent for these fields — they are not transferred to the ZIP output.
+          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
+            <strong className="text-gray-800">Unix file permissions and ownership.</strong> TAR stores Unix file permissions (rwxr-xr-x etc.), owner UID/GID, and group. ZIP has no native equivalent for these fields — they are not transferred to the ZIP output.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-2 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Symbolic links.</strong> ZIP does not have native symlink support. Symlinks from the TAR may be resolved to their target files or skipped, depending on the archive.
+          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
+            <strong className="text-gray-800">Symbolic links.</strong> ZIP does not have native symlink support. Symlinks from the TAR may be resolved to their target files or skipped, depending on the archive.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-2 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Compression efficiency.</strong> The resulting ZIP will be larger than the original compressed TAR because solid TAR compression is more efficient than per-file DEFLATE. File contents are identical.
+          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
+            <strong className="text-gray-800">Compression efficiency.</strong> The resulting ZIP will be larger than the original compressed TAR because solid TAR compression is more efficient than per-file DEFLATE. File contents are identical.
           </li>
         </ul>
 
         {/* ── Section 8: Comparison table ───────────────────────────────── */}
 
-        <h2 id="comparison-table" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="comparison-table" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Browser-based vs desktop apps: honest comparison
         </h2>
 
@@ -595,36 +595,36 @@ export default function TarToZipOnlinePage() {
           <table className="w-full text-sm border-collapse">
             <thead>
               <tr>
-                <th className="text-left p-3 bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] font-medium text-gray-900 dark:text-[#E5E5E5]">Dimension</th>
-                <th className="text-left p-3 bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] font-medium text-gray-900 dark:text-[#E5E5E5]">Desktop app (7-Zip, tar CLI)</th>
-                <th className="text-left p-3 bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] font-medium text-gray-900 dark:text-[#E5E5E5]">Browser-based (SammaPix)</th>
+                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Dimension</th>
+                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Desktop app (7-Zip, tar CLI)</th>
+                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Browser-based (SammaPix)</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">Installation required</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Yes. Download installer, complete setup.</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">No. Open in any modern browser and start immediately.</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Installation required</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Yes. Download installer, complete setup.</td>
+                <td className="p-3 border border-gray-200 text-gray-600">No. Open in any modern browser and start immediately.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">Privacy</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">File stays on device.</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">File stays on device. No upload. Verifiable via DevTools.</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Privacy</td>
+                <td className="p-3 border border-gray-200 text-gray-600">File stays on device.</td>
+                <td className="p-3 border border-gray-200 text-gray-600">File stays on device. No upload. Verifiable via DevTools.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">Unix permissions preserved</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Some tools preserve them via ZIP extensions.</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Not preserved. ZIP has no native Unix permission support.</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Unix permissions preserved</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Some tools preserve them via ZIP extensions.</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Not preserved. ZIP has no native Unix permission support.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">Speed on large archives</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Faster for very large archives — native code, disk I/O.</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Near-native WASM speed. Limited by available RAM, not disk.</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Speed on large archives</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Faster for very large archives — native code, disk I/O.</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Near-native WASM speed. Limited by available RAM, not disk.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">Works on restricted computers</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Only if you have install permissions.</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Yes. Any browser, any computer, no install.</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Works on restricted computers</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Only if you have install permissions.</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Yes. Any browser, any computer, no install.</td>
               </tr>
             </tbody>
           </table>
@@ -632,22 +632,22 @@ export default function TarToZipOnlinePage() {
 
         {/* ── Tool CTA #2 ────────────────────────────────────────────────── */}
 
-        <div data-tts-skip className="bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 rounded-md p-5 mb-8">
-          <p className="text-sm font-medium text-gray-900 dark:text-[#E5E5E5] mb-2">Your TAR file stays on your device</p>
-          <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-3">
+        <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
+          <p className="text-sm font-medium text-gray-900 mb-2">Your TAR file stays on your device</p>
+          <p className="text-sm text-gray-600 mb-3">
             No upload, no account, no server. libarchive.wasm extracts locally, JSZip repackages as ZIP.
             Verify with DevTools. Free.
           </p>
           <div className="flex flex-wrap gap-3">
             <Link
               href="/tools/tar-to-zip"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 dark:bg-white text-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
             >
               Open TAR to ZIP, Free <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
             <Link
               href="/blog/convert-tar-to-zip-no-upload"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6366F1] hover:text-[#4F46E5]"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-ink"
             >
               Convert without software — full guide <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
@@ -656,54 +656,54 @@ export default function TarToZipOnlinePage() {
 
         {/* ── Section 9: Related tools ──────────────────────────────────── */}
 
-        <h2 id="related-tools" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="related-tools" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Other archive tools that run in your browser
         </h2>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]"><Link href="/tools/tar-to-zip" className="text-[#6366F1] hover:underline">TAR to ZIP</Link></strong>: the tool covered in this article. Converts TAR, TAR.GZ, TGZ, TAR.BZ2, and TAR.XZ to ZIP in your browser.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800"><Link href="/tools/tar-to-zip" className="text-ink hover:underline">TAR to ZIP</Link></strong>: the tool covered in this article. Converts TAR, TAR.GZ, TGZ, TAR.BZ2, and TAR.XZ to ZIP in your browser.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]"><Link href="/tools/tar-gz" className="text-[#6366F1] hover:underline">Extract TAR.GZ</Link></strong>: extract the contents of a .tar.gz archive directly — browse files and download individually or as ZIP.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800"><Link href="/tools/tar-gz" className="text-ink hover:underline">Extract TAR.GZ</Link></strong>: extract the contents of a .tar.gz archive directly — browse files and download individually or as ZIP.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]"><Link href="/tools/7z-to-zip" className="text-[#6366F1] hover:underline">7Z to ZIP</Link></strong>: convert a 7Z archive to a universally compatible ZIP, entirely in your browser. See{" "}
-            <Link href="/blog/7z-to-zip-online" className="text-[#6366F1] hover:underline">Convert 7Z to ZIP Online Free</Link>.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800"><Link href="/tools/7z-to-zip" className="text-ink hover:underline">7Z to ZIP</Link></strong>: convert a 7Z archive to a universally compatible ZIP, entirely in your browser. See{" "}
+            <Link href="/blog/7z-to-zip-online" className="text-ink hover:underline">Convert 7Z to ZIP Online Free</Link>.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]"><Link href="/tools/rar-to-zip" className="text-[#6366F1] hover:underline">RAR to ZIP</Link></strong>: convert a RAR archive to ZIP. Supports RAR4 and RAR5. Same no-upload approach.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800"><Link href="/tools/rar-to-zip" className="text-ink hover:underline">RAR to ZIP</Link></strong>: convert a RAR archive to ZIP. Supports RAR4 and RAR5. Same no-upload approach.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]"><Link href="/tools/unrar" className="text-[#6366F1] hover:underline">Unrar</Link></strong>: extract RAR archive contents directly in your browser. Browse files, download individually or as ZIP.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800"><Link href="/tools/unrar" className="text-ink hover:underline">Unrar</Link></strong>: extract RAR archive contents directly in your browser. Browse files, download individually or as ZIP.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]"><Link href="/tools/zip-creator" className="text-[#6366F1] hover:underline">ZIP Creator</Link></strong>: create a ZIP archive from multiple files entirely in your browser. No upload.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800"><Link href="/tools/zip-creator" className="text-ink hover:underline">ZIP Creator</Link></strong>: create a ZIP archive from multiple files entirely in your browser. No upload.
           </li>
         </ul>
 
         {/* ── Tool CTA #3 ────────────────────────────────────────────────── */}
 
-        <div data-tts-skip className="bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] rounded-md p-5 mb-8">
-          <p className="text-sm font-medium text-gray-900 dark:text-[#E5E5E5] mb-2">All your archive needs, all in-browser</p>
-          <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-3">
+        <div data-tts-skip className="bg-gray-50 border border-gray-200 rounded-md p-5 mb-8">
+          <p className="text-sm font-medium text-gray-900 mb-2">All your archive needs, all in-browser</p>
+          <p className="text-sm text-gray-600 mb-3">
             Convert TAR to ZIP, extract TAR.GZ, convert 7Z to ZIP, convert RAR to ZIP, create ZIPs — without uploading files anywhere.
             All tools run locally in your browser. No server. No signup. No watermark.
           </p>
           <div className="flex flex-wrap gap-3">
-            <Link href="/tools/tar-to-zip" className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6366F1] hover:text-[#4F46E5]">
+            <Link href="/tools/tar-to-zip" className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-ink">
               TAR to ZIP <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
-            <Link href="/tools/tar-gz" className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6366F1] hover:text-[#4F46E5]">
+            <Link href="/tools/tar-gz" className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-ink">
               Extract TAR.GZ <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
-            <Link href="/tools/7z-to-zip" className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6366F1] hover:text-[#4F46E5]">
+            <Link href="/tools/7z-to-zip" className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-ink">
               7Z to ZIP <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
-            <Link href="/tools/rar-to-zip" className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6366F1] hover:text-[#4F46E5]">
+            <Link href="/tools/rar-to-zip" className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-ink">
               RAR to ZIP <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
-            <Link href="/tools/zip-creator" className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6366F1] hover:text-[#4F46E5]">
+            <Link href="/tools/zip-creator" className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-ink">
               Create ZIP <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
           </div>
@@ -712,13 +712,13 @@ export default function TarToZipOnlinePage() {
         {/* ── FAQ ──────────────────────────────────────────────────────────── */}
 
         <section id="faq">
-          <h2 className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+          <h2 className="font-display text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
             FAQ
           </h2>
           {faqSchema.mainEntity.map((item, i) => (
             <div key={i} className="mb-6">
-              <h3 className="text-base font-medium text-gray-900 dark:text-[#E5E5E5] mb-2">{item.name}</h3>
-              <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed">{item.acceptedAnswer.text}</p>
+              <h3 className="font-display text-base font-medium text-gray-900 mb-2">{item.name}</h3>
+              <p className="text-sm text-gray-600 leading-relaxed">{item.acceptedAnswer.text}</p>
             </div>
           ))}
         </section>

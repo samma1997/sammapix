@@ -179,31 +179,31 @@ export default function VideoToGifArticle() {
               className="w-full max-h-[520px] object-cover rounded-lg"
               loading="eager"
             />
-            <figcaption className="text-xs text-[#A3A3A3] mt-2 text-center">
+            <figcaption className="text-xs text-grey/70 mt-2 text-center">
               Turning a clip into a GIF is a 30-second job when it runs right in your browser.
             </figcaption>
           </figure>
         }
         ctaBlock={
-          <div className="bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 rounded-md p-6">
-            <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mb-2">
+          <div className="bg-paper border border-hair rounded-md p-6">
+            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
               Make a GIF from your video right now
             </h3>
-            <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-4">
+            <p className="text-sm text-gray-600 mb-4">
               SammaPix Video to GIF runs entirely in your browser. Drop an MP4, MOV or WebM, pick the width and
               frame rate, and download a clean GIF. No upload, no signup, and never a watermark.
             </p>
             <div className="flex flex-wrap gap-3 items-center">
               <Link
                 href="/tools/video-to-gif"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 dark:bg-white text-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
               >
                 Open Video to GIF, Free
                 <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
               </Link>
               <Link
                 href="/tools/gif-to-mp4"
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6366F1] hover:text-[#4F46E5]"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-ink"
               >
                 GIF to MP4 <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
               </Link>
@@ -213,209 +213,209 @@ export default function VideoToGifArticle() {
       >
 
         {/* ── Quick Answer ──────────────────────────────────────────────── */}
-        <div className="mb-8 p-4 bg-gray-50 dark:bg-[#1E1E1E] border-l-4 border-[#6366F1] rounded-r-md">
-          <p className="text-xs font-semibold text-[#6366F1] mb-1.5 uppercase tracking-wide">
+        <div className="mb-8 p-4 bg-gray-50 border-l-4 border-ink rounded-r-md">
+          <p className="text-xs font-semibold text-ink mb-1.5 uppercase tracking-wide">
             Quick Answer
           </p>
-          <p className="text-sm text-gray-700 dark:text-[#A3A3A3] leading-relaxed">
+          <p className="text-sm text-gray-700 leading-relaxed">
             To convert a video clip to GIF without uploading, use{" "}
-            <Link href="/tools/video-to-gif" className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2">
+            <Link href="/tools/video-to-gif" className="text-gray-900 underline underline-offset-2">
               SammaPix Video to GIF
             </Link>
             : drop an MP4 or MOV, select the clip range and frame rate, and the GIF is generated locally in your browser. GIFs work best for short loops under 5 seconds at 15fps or less — beyond that, file size grows fast and MP4 is a better choice for most platforms.
           </p>
         </div>
 
-        <h2 id="the-loop-you-want" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="the-loop-you-want" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           The three-second loop you want to share
         </h2>
-        <p className="text-[15px] leading-7 text-gray-700 dark:text-[#B5B5B5] mb-4">
+        <p className="text-[15px] leading-7 text-gray-700 mb-4">
           You have a video and you only want a tiny piece of it: a reaction, a product detail clicking into
           place, a funny three-second moment. You do not want to send a 40 megabyte file or make someone tap
           play. You want a GIF that just loops, inline, the instant the message loads. The problem is that the
           first results for &ldquo;video to GIF&rdquo; either slap a watermark across your clip or ask you to upload it to
           a server first.
         </p>
-        <p className="text-[15px] leading-7 text-gray-700 dark:text-[#B5B5B5] mb-4">
+        <p className="text-[15px] leading-7 text-gray-700 mb-4">
           None of that is necessary anymore. A modern browser can decode your video and build the GIF on your
           own machine, in a few seconds, with nothing uploaded and no watermark. This guide explains how it
           works, and just as importantly, how to stop your GIF from turning into a 20 megabyte monster.
         </p>
 
-        <h2 id="why-gif-still" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="why-gif-still" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Why GIF is still everywhere
         </h2>
-        <p className="text-[15px] leading-7 text-gray-700 dark:text-[#B5B5B5] mb-4">
+        <p className="text-[15px] leading-7 text-gray-700 mb-4">
           GIF is a format from 1987, and by every technical measure it has been beaten. So why is it still
           here? Because it has one superpower: a GIF plays itself. There is no video player, no play button,
           no controls, no autoplay policy to fight. Drop a GIF into a chat, a GitHub README, a documentation
           page, a Slack thread, or an email, and it simply animates and loops. That universality is why GIF
           refuses to die for short clips.
         </p>
-        <p className="text-[15px] leading-7 text-gray-700 dark:text-[#B5B5B5] mb-4">
+        <p className="text-[15px] leading-7 text-gray-700 mb-4">
           So the right mental model is: a GIF is not a video, it is an animated image. Treat it like one. Keep
           it short, keep it small, and use it where a real video player would be overkill.
         </p>
 
-        <h2 id="the-catch" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="the-catch" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           The catch: GIFs are heavy
         </h2>
-        <p className="text-[15px] leading-7 text-gray-700 dark:text-[#B5B5B5] mb-4">
+        <p className="text-[15px] leading-7 text-gray-700 mb-4">
           Here is the trade-off nobody mentions. A GIF stores every single frame as its own indexed-color
           bitmap, with at most 256 colors, and almost no compression between frames. A modern video codec like
           H.264 looks at what changed between frames and stores only the difference. GIF does not. That means a
           few seconds of colorful motion can produce a file many times larger than the original video clip.
         </p>
-        <p className="text-[15px] leading-7 text-gray-700 dark:text-[#B5B5B5] mb-4">
+        <p className="text-[15px] leading-7 text-gray-700 mb-4">
           This is why a good video-to-GIF tool is really about control. The job is not just &ldquo;make a GIF,&rdquo; it is
           &ldquo;make a GIF that looks good and is not enormous.&rdquo; That comes down to three dials, which we will get to.
         </p>
 
         {/* CTA 1 */}
-        <div data-tts-skip className="bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 rounded-md p-5 mb-8">
-          <p className="text-sm text-gray-700 dark:text-[#B5B5B5] mb-3">
+        <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
+          <p className="text-sm text-gray-700 mb-3">
             Want to just make one? Drop your clip and tune the width and frame rate live.
           </p>
-          <Link href="/tools/video-to-gif" className="inline-flex items-center gap-2 text-sm font-medium text-[#6366F1] hover:text-[#4F46E5]">
+          <Link href="/tools/video-to-gif" className="inline-flex items-center gap-2 text-sm font-medium text-ink hover:text-ink">
             Open the Video to GIF tool <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
           </Link>
         </div>
 
-        <h2 id="how-to-convert" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="how-to-convert" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           How to convert a video to GIF in your browser
         </h2>
-        <p className="text-[15px] leading-7 text-gray-700 dark:text-[#B5B5B5] mb-4">
+        <p className="text-[15px] leading-7 text-gray-700 mb-4">
           The flow takes under a minute for a short clip. Here is exactly what happens behind the scenes.
         </p>
-        <ol className="list-decimal pl-5 space-y-3 text-[15px] leading-7 text-gray-700 dark:text-[#B5B5B5] mb-4">
+        <ol className="list-decimal pl-5 space-y-3 text-[15px] leading-7 text-gray-700 mb-4">
           <li>
-            <strong className="text-gray-900 dark:text-[#E5E5E5]">Drop your video.</strong> Open{" "}
-            <Link href="/tools/video-to-gif" className="text-[#6366F1] hover:underline">the Video to GIF tool</Link>{" "}
+            <strong className="text-gray-900">Drop your video.</strong> Open{" "}
+            <Link href="/tools/video-to-gif" className="text-ink hover:underline">the Video to GIF tool</Link>{" "}
             and drag an MP4, MOV, WebM or MKV onto the page. It is read locally, never uploaded.
           </li>
           <li>
-            <strong className="text-gray-900 dark:text-[#E5E5E5]">Pick width and frame rate.</strong> Choose 320,
+            <strong className="text-gray-900">Pick width and frame rate.</strong> Choose 320,
             480 or 640px and 10, 12 or 15 fps. The tool decodes the video frame by frame with WebCodecs at the
             rate you chose.
           </li>
           <li>
-            <strong className="text-gray-900 dark:text-[#E5E5E5]">Each frame is quantized.</strong> Every frame is
+            <strong className="text-gray-900">Each frame is quantized.</strong> Every frame is
             reduced to a smart 256-color palette so the GIF looks clean rather than washed out.
           </li>
           <li>
-            <strong className="text-gray-900 dark:text-[#E5E5E5]">Preview and download.</strong> The frames are
+            <strong className="text-gray-900">Preview and download.</strong> The frames are
             stitched into one animated GIF, shown as a preview, and you download it. No watermark.
           </li>
         </ol>
 
-        <h2 id="the-three-dials" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="the-three-dials" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           The three dials: width, frame rate, length
         </h2>
-        <p className="text-[15px] leading-7 text-gray-700 dark:text-[#B5B5B5] mb-4">
+        <p className="text-[15px] leading-7 text-gray-700 mb-4">
           Everything about a GIF&apos;s size and look comes down to these three.
         </p>
         <div className="overflow-x-auto mb-6">
           <table className="w-full text-sm border-collapse">
             <thead>
-              <tr className="border-b border-gray-200 dark:border-[#2A2A2A]">
-                <th className="text-left py-2 pr-4 font-semibold text-gray-900 dark:text-[#E5E5E5]">Dial</th>
-                <th className="text-left py-2 pr-4 font-semibold text-gray-900 dark:text-[#E5E5E5]">Lighter</th>
-                <th className="text-left py-2 font-semibold text-gray-900 dark:text-[#E5E5E5]">Smoother / sharper</th>
+              <tr className="border-b border-gray-200">
+                <th className="text-left py-2 pr-4 font-semibold text-gray-900">Dial</th>
+                <th className="text-left py-2 pr-4 font-semibold text-gray-900">Lighter</th>
+                <th className="text-left py-2 font-semibold text-gray-900">Smoother / sharper</th>
               </tr>
             </thead>
-            <tbody className="text-gray-700 dark:text-[#B5B5B5]">
-              <tr className="border-b border-gray-100 dark:border-[#222]"><td className="py-2 pr-4">Width</td><td className="py-2 pr-4">320px</td><td className="py-2">640px</td></tr>
-              <tr className="border-b border-gray-100 dark:border-[#222]"><td className="py-2 pr-4">Frame rate</td><td className="py-2 pr-4">10 fps</td><td className="py-2">15 fps</td></tr>
+            <tbody className="text-gray-700">
+              <tr className="border-b border-gray-100"><td className="py-2 pr-4">Width</td><td className="py-2 pr-4">320px</td><td className="py-2">640px</td></tr>
+              <tr className="border-b border-gray-100"><td className="py-2 pr-4">Frame rate</td><td className="py-2 pr-4">10 fps</td><td className="py-2">15 fps</td></tr>
               <tr><td className="py-2 pr-4">Length</td><td className="py-2 pr-4">2-3 seconds</td><td className="py-2">up to ~10 seconds</td></tr>
             </tbody>
           </table>
         </div>
-        <p className="text-[15px] leading-7 text-gray-700 dark:text-[#B5B5B5] mb-4">
+        <p className="text-[15px] leading-7 text-gray-700 mb-4">
           These multiply together. A 640px, 15 fps, 10-second GIF is dramatically heavier than a 320px, 10 fps,
           3-second one, even though both came from the same source. Start light and only bump a dial if the
           result genuinely needs it.
         </p>
 
-        <h2 id="keep-it-small" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="keep-it-small" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           How to keep the GIF small and crisp
         </h2>
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">Cut before you convert</h3>
-        <p className="text-[15px] leading-7 text-gray-700 dark:text-[#B5B5B5] mb-4">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">Cut before you convert</h3>
+        <p className="text-[15px] leading-7 text-gray-700 mb-4">
           The single biggest lever is length. Trim the video down to the exact moment you want first, then
           convert. A three-second GIF is a fraction of a ten-second one. You can{" "}
-          <Link href="/tools/trim-video" className="text-[#6366F1] hover:underline">trim the clip</Link>{" "}
+          <Link href="/tools/trim-video" className="text-ink hover:underline">trim the clip</Link>{" "}
           in the browser before making the GIF.
         </p>
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">Drop the width</h3>
-        <p className="text-[15px] leading-7 text-gray-700 dark:text-[#B5B5B5] mb-4">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">Drop the width</h3>
+        <p className="text-[15px] leading-7 text-gray-700 mb-4">
           For a GIF that loops in a chat or a README, 320 to 480px is plenty. People view GIFs small; the extra
           pixels of a 640px GIF mostly add weight, not clarity.
         </p>
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">Use 10-12 fps</h3>
-        <p className="text-[15px] leading-7 text-gray-700 dark:text-[#B5B5B5] mb-4">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">Use 10-12 fps</h3>
+        <p className="text-[15px] leading-7 text-gray-700 mb-4">
           Unless the motion is fast, 10 to 12 fps looks great and roughly halves the frame count compared to a
           higher rate. Reserve 15 fps for fast action where smoothness really shows.
         </p>
 
         {/* CTA 2 */}
-        <div data-tts-skip className="bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 rounded-md p-5 mb-8">
-          <p className="text-sm text-gray-700 dark:text-[#B5B5B5] mb-3">
+        <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
+          <p className="text-sm text-gray-700 mb-3">
             Trim first, then convert: a shorter clip makes a far lighter GIF.
           </p>
-          <Link href="/tools/trim-video" className="inline-flex items-center gap-2 text-sm font-medium text-[#6366F1] hover:text-[#4F46E5]">
+          <Link href="/tools/trim-video" className="inline-flex items-center gap-2 text-sm font-medium text-ink hover:text-ink">
             Trim your video <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
           </Link>
         </div>
 
-        <h2 id="gif-vs-mp4" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="gif-vs-mp4" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           GIF vs MP4: when to use which
         </h2>
-        <p className="text-[15px] leading-7 text-gray-700 dark:text-[#B5B5B5] mb-4">
+        <p className="text-[15px] leading-7 text-gray-700 mb-4">
           This is the question that saves you the most grief. Use a GIF when you need it to play inline with no
           player, the clip is short, and there is no sound that matters: documentation, a README demo, a quick
           reaction in chat. Use an MP4 for everything else. On Twitter, Discord, Slack, Reddit and most modern
           apps, an uploaded MP4 auto-plays and loops exactly like a GIF, but it is around 90 percent smaller and
           can be far longer.
         </p>
-        <p className="text-[15px] leading-7 text-gray-700 dark:text-[#B5B5B5] mb-4">
+        <p className="text-[15px] leading-7 text-gray-700 mb-4">
           If you already have a heavy GIF, the smart move is to flip it the other way and{" "}
-          <Link href="/tools/gif-to-mp4" className="text-[#6366F1] hover:underline">convert the GIF to MP4</Link>.
+          <Link href="/tools/gif-to-mp4" className="text-ink hover:underline">convert the GIF to MP4</Link>.
           And if you just need the GIF lighter, keep it short and small with the three dials above.
         </p>
 
-        <h2 id="privacy-no-watermark" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="privacy-no-watermark" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           No upload, no watermark
         </h2>
-        <p className="text-[15px] leading-7 text-gray-700 dark:text-[#B5B5B5] mb-4">
+        <p className="text-[15px] leading-7 text-gray-700 mb-4">
           Most free GIF makers monetize in two ways you do not want: they upload your clip to their servers,
           and they stamp a watermark on the output so people see their brand. SammaPix does neither. The video
           is decoded and the GIF is assembled entirely in your browser with WebCodecs, so the file never leaves
           your device, and the result is clean. That matters for anything personal, anything from work, or
           anything you simply would rather not hand to a stranger&apos;s server.
         </p>
-        <p className="text-[15px] leading-7 text-gray-700 dark:text-[#B5B5B5] mb-4">
+        <p className="text-[15px] leading-7 text-gray-700 mb-4">
           It is the same principle behind every SammaPix tool: the work happens where your files already are.
           You can read more in the{" "}
-          <Link href="/blog/browser-based-image-tools-privacy-guide" className="text-[#6366F1] hover:underline">
+          <Link href="/blog/browser-based-image-tools-privacy-guide" className="text-ink hover:underline">
             guide to browser-based privacy tools
           </Link>
           .
         </p>
 
         {/* CTA 3 (gray) */}
-        <div data-tts-skip className="bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] rounded-md p-5 mb-8">
-          <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mb-2">Convert your video to a clean GIF</h3>
-          <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-3">MP4, MOV or WebM to GIF, no watermark, no upload. Width and frame-rate control, all in your browser.</p>
-          <Link href="/tools/video-to-gif" className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 dark:bg-white text-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors">
+        <div data-tts-skip className="bg-gray-50 border border-gray-200 rounded-md p-5 mb-8">
+          <h3 className="font-display text-base font-semibold text-gray-900 mb-2">Convert your video to a clean GIF</h3>
+          <p className="text-sm text-gray-600 mb-3">MP4, MOV or WebM to GIF, no watermark, no upload. Width and frame-rate control, all in your browser.</p>
+          <Link href="/tools/video-to-gif" className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors">
             Open Video to GIF <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
           </Link>
         </div>
 
-        <h2 id="faq" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">FAQ</h2>
+        <h2 id="faq" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">FAQ</h2>
         {faqSchema.mainEntity.map((item) => (
           <div key={item.name} className="mb-5">
-            <h3 className="text-base font-medium text-gray-900 dark:text-[#E5E5E5] mb-2">{item.name}</h3>
-            <p className="text-[15px] leading-7 text-gray-700 dark:text-[#B5B5B5]">{item.acceptedAnswer.text}</p>
+            <h3 className="font-display text-base font-medium text-gray-900 mb-2">{item.name}</h3>
+            <p className="text-[15px] leading-7 text-gray-700">{item.acceptedAnswer.text}</p>
           </div>
         ))}
       </BlogArticleLayout>

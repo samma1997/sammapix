@@ -191,7 +191,7 @@ export default function TextToSpeech({ slug, articleRef, locale = "en" }: TextTo
 
         {(state === "playing" || state === "paused") && (
           <div className="flex items-center gap-2">
-            <span className="text-[11px] text-[#A3A3A3] tabular-nums w-8">
+            <span className="text-[11px] text-grey/70 tabular-nums w-8">
               {formatTime(currentTime)}
             </span>
             <div
@@ -203,12 +203,12 @@ export default function TextToSpeech({ slug, articleRef, locale = "en" }: TextTo
                 style={{ width: `${progress}%` }}
               />
             </div>
-            <span className="text-[11px] text-[#A3A3A3] tabular-nums w-8">
+            <span className="text-[11px] text-grey/70 tabular-nums w-8">
               {formatTime(duration)}
             </span>
             <button
               onClick={handleStop}
-              className="text-[11px] text-[#A3A3A3] hover:text-[#525252] transition-colors ml-1"
+              className="text-[11px] text-grey/70 hover:text-grey transition-colors ml-1"
             >
               {L.stop}
             </button>
@@ -216,7 +216,7 @@ export default function TextToSpeech({ slug, articleRef, locale = "en" }: TextTo
         )}
 
         {state === "error" && (
-          <span className="text-[13px] text-[#A3A3A3]">{L.unavailable}</span>
+          <span className="text-[13px] text-grey/70">{L.unavailable}</span>
         )}
       </div>
     </div>

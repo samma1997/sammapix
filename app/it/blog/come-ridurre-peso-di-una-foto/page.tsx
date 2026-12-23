@@ -191,24 +191,24 @@ export default function ComeRidurrePesoFotoPage() {
           <figure>
             <Link href="/it/portfolio">
               <img
-                src="https://www.sammapix.com/luca-sammarco.jpg"
+                src="/luca-sammarco.jpg"
                 alt="Foto scattata da Luca Sammarco, fotografo e fondatore di SammaPix"
                 className="w-full rounded-lg"
                 loading="eager"
               />
             </Link>
-            <figcaption className="text-xs text-[#A3A3A3] mt-2 text-center">
+            <figcaption className="text-xs text-grey/70 mt-2 text-center">
               Le foto ad alta risoluzione pesano tanto. Con qualche accorgimento restano bellissime e leggerissime. Foto dal{" "}
               <Link href="/it/portfolio" className="underline">portfolio</Link>.
             </figcaption>
           </figure>
         }
         ctaBlock={
-          <div className="bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 rounded-md p-6">
-            <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mb-2">
+          <div className="bg-paper border border-hair rounded-md p-6">
+            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
               Comprimi le tue foto, gratis e senza caricare nulla
             </h3>
-            <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-4">
+            <p className="text-sm text-gray-600 mb-4">
               Trascina le immagini in SammaPix, scegli la dimensione che ti
               serve e ottieni foto leggere in pochi secondi. Tutto avviene nel
               tuo browser, le foto non lasciano il dispositivo. Nessuna
@@ -216,7 +216,7 @@ export default function ComeRidurrePesoFotoPage() {
             </p>
             <Link
               href="/it/tools/comprimere-immagini"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 dark:bg-white text-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
             >
               Prova a comprimere le foto, gratis
               <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -225,7 +225,7 @@ export default function ComeRidurrePesoFotoPage() {
         }
       >
         {/* ── Sezione 1 ────────────────────────────────────── */}
-        <h2 id="perche-le-foto-pesano-tanto" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="perche-le-foto-pesano-tanto" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Perché le foto pesano così tanto
         </h2>
         <p>
@@ -247,7 +247,7 @@ export default function ComeRidurrePesoFotoPage() {
         </p>
 
         {/* ── Sezione 2 ────────────────────────────────────── */}
-        <h2 id="quanto-deve-pesare" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="quanto-deve-pesare" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Quanto deve pesare una foto
         </h2>
         <p>
@@ -268,7 +268,7 @@ export default function ComeRidurrePesoFotoPage() {
         </p>
 
         {/* ── Sezione 3 ────────────────────────────────────── */}
-        <h2 id="come-ridurre-nel-browser" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="come-ridurre-nel-browser" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Come ridurre il peso di una foto nel browser
         </h2>
         <p>
@@ -293,7 +293,7 @@ export default function ComeRidurrePesoFotoPage() {
         </p>
 
         {/* ── Sezione 4 ────────────────────────────────────── */}
-        <h2 id="comprimere-a-dimensione" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="comprimere-a-dimensione" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Comprimere a una dimensione precisa
         </h2>
         <p>
@@ -319,7 +319,7 @@ export default function ComeRidurrePesoFotoPage() {
         </p>
 
         {/* ── Sezione 5 ────────────────────────────────────── */}
-        <h2 id="senza-perdere-qualita" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="senza-perdere-qualita" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Ridurre il peso senza perdere qualità
         </h2>
         <p>
@@ -353,7 +353,7 @@ export default function ComeRidurrePesoFotoPage() {
         </p>
 
         {/* ── Sezione 6 ────────────────────────────────────── */}
-        <h2 id="per-dispositivo" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="per-dispositivo" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Da iPhone, Android o Mac
         </h2>
         <p>
@@ -379,7 +379,7 @@ export default function ComeRidurrePesoFotoPage() {
         </p>
 
         {/* ── Sezione 7 ────────────────────────────────────── */}
-        <h2 id="per-ogni-uso" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="per-ogni-uso" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Per email, WhatsApp, Instagram e siti web
         </h2>
         <p>
@@ -407,7 +407,7 @@ export default function ComeRidurrePesoFotoPage() {
         </p>
 
         {/* ── Sezione 8 ────────────────────────────────────── */}
-        <h2 id="errori-comuni" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="errori-comuni" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Gli errori più comuni
         </h2>
         <ul className="list-disc pl-5 space-y-1 my-4">
@@ -418,11 +418,11 @@ export default function ComeRidurrePesoFotoPage() {
         </ul>
 
         {/* ── FAQ ────────────────────────────────────── */}
-        <h2 id="faq" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="faq" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Domande frequenti
         </h2>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">Come ridurre il peso di una foto senza perdere qualità?</h3>
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">Come ridurre il peso di una foto senza perdere qualità?</h3>
         <p>
           Riduci le dimensioni in pixel a quello che serve davvero, ad esempio
           1920 pixel sul lato lungo, e salva in JPEG a qualità 80. Il file
@@ -430,14 +430,14 @@ export default function ComeRidurrePesoFotoPage() {
           fai tutto nel browser, gratis e senza upload.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">Quanto deve pesare una foto?</h3>
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">Quanto deve pesare una foto?</h3>
         <p>
           Per una email punta a 500 KB o meno, per WhatsApp e i social 200 o 300
           KB, per un sito web 100 o 200 KB a foto. Se un modulo chiede un limite
           preciso, comprimi direttamente a quella dimensione.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">Come comprimere una foto a 1 MB?</h3>
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">Come comprimere una foto a 1 MB?</h3>
         <p>
           Usa la pagina{" "}
           <Link href="/it/comprimi-a/1mb" className="underline">comprimere a 1 MB</Link>,
@@ -445,21 +445,21 @@ export default function ComeRidurrePesoFotoPage() {
           registrazione e senza caricare nulla.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">Comprimere una foto la fa vedere peggio?</h3>
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">Comprimere una foto la fa vedere peggio?</h3>
         <p>
           Nella maggior parte dei casi no. Gran parte del peso di una foto è
           invisibile all’occhio. Riducendo i pixel a quello che serve e usando
           una qualità intorno a 80, la foto resta uguale sullo schermo.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">Le mie foto vengono caricate su un server?</h3>
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">Le mie foto vengono caricate su un server?</h3>
         <p>
           No. SammaPix elabora le immagini nel tuo browser, quindi le foto non
           lasciano mai il dispositivo. Puoi comprimere anche documenti e foto
           personali in tutta privacy.
         </p>
 
-        <h2 className="text-lg font-semibold text-gray-900 dark:text-[#E5E5E5] mt-8 mb-3">Guide correlate</h2>
+        <h2 className="font-display text-lg font-semibold text-gray-900 mt-8 mb-3">Guide correlate</h2>
         <ul className="list-disc pl-5 space-y-1">
           <li><Link href="/it/blog/come-togliere-lo-sfondo-da-una-foto" className="underline">Come togliere lo sfondo da una foto</Link></li>
           <li><Link href="/it/blog/come-convertire-heic-in-jpg" className="underline">Come convertire HEIC in JPG</Link></li>

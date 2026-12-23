@@ -171,23 +171,23 @@ export default function MovToMp4Article() {
               className="w-full max-h-[520px] object-cover rounded-lg"
               loading="eager"
             />
-            <figcaption className="text-xs text-[#A3A3A3] mt-2 text-center">
+            <figcaption className="text-xs text-grey/70 mt-2 text-center">
               Apple devices save video as MOV. MP4 is the wrapper that plays everywhere else.
             </figcaption>
           </figure>
         }
         ctaBlock={
-          <div className="bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 rounded-md p-6">
-            <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mb-2">Convert your MOV to MP4 right now</h3>
-            <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-4">
+          <div className="bg-paper border border-hair rounded-md p-6">
+            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">Convert your MOV to MP4 right now</h3>
+            <p className="text-sm text-gray-600 mb-4">
               SammaPix Convert Video runs entirely in your browser. Drop a MOV, get a universal MP4, usually
               instantly and with no quality loss. No upload, no signup.
             </p>
             <div className="flex flex-wrap gap-3 items-center">
-              <Link href="/tools/convert-video" className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 dark:bg-white text-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors">
+              <Link href="/tools/convert-video" className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors">
                 Open Convert Video, Free <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
               </Link>
-              <Link href="/tools/compress-video" className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6366F1] hover:text-[#4F46E5]">
+              <Link href="/tools/compress-video" className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-ink">
                 Compress video <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
               </Link>
             </div>
@@ -196,69 +196,69 @@ export default function MovToMp4Article() {
       >
 
         {/* ── Quick Answer ──────────────────────────────────────────────── */}
-        <div className="mb-8 p-4 bg-gray-50 dark:bg-[#1E1E1E] border-l-4 border-[#6366F1] rounded-r-md">
-          <p className="text-xs font-semibold text-[#6366F1] mb-1.5 uppercase tracking-wide">
+        <div className="mb-8 p-4 bg-gray-50 border-l-4 border-ink rounded-r-md">
+          <p className="text-xs font-semibold text-ink mb-1.5 uppercase tracking-wide">
             Quick Answer
           </p>
-          <p className="text-sm text-gray-700 dark:text-[#A3A3A3] leading-relaxed">
+          <p className="text-sm text-gray-700 leading-relaxed">
             To convert MOV to MP4 without uploading your video, use{" "}
-            <Link href="/tools/convert-video" className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2">
+            <Link href="/tools/convert-video" className="text-gray-900 underline underline-offset-2">
               SammaPix Video Converter
             </Link>
             : drop the .mov file in your browser and it converts locally using WebCodecs — the file never leaves your device. MOV is Apple&apos;s container format and plays perfectly on Mac but often fails on Windows, Android, and most upload forms that require MP4. The conversion takes seconds for short clips.
           </p>
         </div>
 
-        <h2 id="the-mov-that-wont-play" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">The MOV that would not play</h2>
-        <p className="text-[15px] leading-7 text-gray-700 dark:text-[#B5B5B5] mb-4">
+        <h2 id="the-mov-that-wont-play" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">The MOV that would not play</h2>
+        <p className="text-[15px] leading-7 text-gray-700 mb-4">
           You film something on your iPhone, AirDrop or send it to someone, and they reply: &ldquo;it will not open.&rdquo;
-          Or you go to upload it to a site and the form only accepts MP4. The file ends in <code className="text-xs bg-[#F5F5F5] dark:bg-[#252525] px-1 py-0.5 rounded">.mov</code>,
+          Or you go to upload it to a site and the form only accepts MP4. The file ends in <code className="text-xs bg-paper px-1 py-0.5 rounded">.mov</code>,
           and suddenly your perfectly good video is stuck. It is one of the most common, most annoying little
           friction points in sharing video.
         </p>
-        <p className="text-[15px] leading-7 text-gray-700 dark:text-[#B5B5B5] mb-4">
+        <p className="text-[15px] leading-7 text-gray-700 mb-4">
           The good news: converting MOV to MP4 is usually trivial, and you do not need to upload your video to
           anyone. A browser can do it on your own device, and in the most common case it is near-instant with
           no loss of quality at all. Here is why, and how.
         </p>
 
-        <h2 id="what-is-mov" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">What MOV actually is</h2>
-        <p className="text-[15px] leading-7 text-gray-700 dark:text-[#B5B5B5] mb-4">
+        <h2 id="what-is-mov" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">What MOV actually is</h2>
+        <p className="text-[15px] leading-7 text-gray-700 mb-4">
           MOV is Apple&apos;s QuickTime file format. When you record video on an iPhone, iPad or Mac, it is often
           saved as a MOV. It is a perfectly good, high-quality format, and it plays flawlessly across the Apple
           ecosystem. The problem is simply reach: Windows&apos; built-in players, many Android phones, and a lot of
           websites and apps expect MP4 and may stumble on MOV.
         </p>
 
-        <h2 id="container-vs-codec" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">Container vs codec: the key idea</h2>
-        <p className="text-[15px] leading-7 text-gray-700 dark:text-[#B5B5B5] mb-4">
-          Here is the insight that explains everything. A video file has two separate parts: the <strong className="text-gray-900 dark:text-[#E5E5E5]">codec</strong>,
-          which is how the actual picture is compressed, and the <strong className="text-gray-900 dark:text-[#E5E5E5]">container</strong>, which is the wrapper that
+        <h2 id="container-vs-codec" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">Container vs codec: the key idea</h2>
+        <p className="text-[15px] leading-7 text-gray-700 mb-4">
+          Here is the insight that explains everything. A video file has two separate parts: the <strong className="text-gray-900">codec</strong>,
+          which is how the actual picture is compressed, and the <strong className="text-gray-900">container</strong>, which is the wrapper that
           holds the video, the audio, and the metadata together. MOV and MP4 are both containers. The codec
           inside an iPhone MOV is very often H.264, which is exactly the codec MP4 uses too.
         </p>
-        <p className="text-[15px] leading-7 text-gray-700 dark:text-[#B5B5B5] mb-4">
+        <p className="text-[15px] leading-7 text-gray-700 mb-4">
           So in the common case, converting MOV to MP4 does not mean re-compressing the video at all. It means
           taking the same H.264 video and audio and putting them into an MP4 wrapper instead of a MOV wrapper.
           That is called remuxing, and it is the reason the conversion can be instant and lossless.
         </p>
 
         {/* CTA 1 */}
-        <div data-tts-skip className="bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 rounded-md p-5 mb-8">
-          <p className="text-sm text-gray-700 dark:text-[#B5B5B5] mb-3">Got a MOV right now? Drop it in and watch it rewrap to MP4 in a blink.</p>
-          <Link href="/tools/convert-video" className="inline-flex items-center gap-2 text-sm font-medium text-[#6366F1] hover:text-[#4F46E5]">Open the Convert Video tool <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} /></Link>
+        <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
+          <p className="text-sm text-gray-700 mb-3">Got a MOV right now? Drop it in and watch it rewrap to MP4 in a blink.</p>
+          <Link href="/tools/convert-video" className="inline-flex items-center gap-2 text-sm font-medium text-ink hover:text-ink">Open the Convert Video tool <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} /></Link>
         </div>
 
-        <h2 id="how-to-convert" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">How to convert MOV to MP4 in your browser</h2>
-        <ol className="list-decimal pl-5 space-y-3 text-[15px] leading-7 text-gray-700 dark:text-[#B5B5B5] mb-4">
-          <li><strong className="text-gray-900 dark:text-[#E5E5E5]">Drop your MOV.</strong> Open <Link href="/tools/convert-video" className="text-[#6366F1] hover:underline">the Convert Video tool</Link> and drag your .mov file onto the page. It is read locally, never uploaded.</li>
-          <li><strong className="text-gray-900 dark:text-[#E5E5E5]">Choose MP4.</strong> MP4 is selected by default for a MOV source. It is the universal, plays-everywhere choice.</li>
-          <li><strong className="text-gray-900 dark:text-[#E5E5E5]">Convert.</strong> If the MOV is H.264, the stream is rewrapped into MP4 in a blink. If not, it is re-encoded to H.264 with WebCodecs.</li>
-          <li><strong className="text-gray-900 dark:text-[#E5E5E5]">Download.</strong> Save your MP4. It will open on Windows, Android, the web, and everywhere else.</li>
+        <h2 id="how-to-convert" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">How to convert MOV to MP4 in your browser</h2>
+        <ol className="list-decimal pl-5 space-y-3 text-[15px] leading-7 text-gray-700 mb-4">
+          <li><strong className="text-gray-900">Drop your MOV.</strong> Open <Link href="/tools/convert-video" className="text-ink hover:underline">the Convert Video tool</Link> and drag your .mov file onto the page. It is read locally, never uploaded.</li>
+          <li><strong className="text-gray-900">Choose MP4.</strong> MP4 is selected by default for a MOV source. It is the universal, plays-everywhere choice.</li>
+          <li><strong className="text-gray-900">Convert.</strong> If the MOV is H.264, the stream is rewrapped into MP4 in a blink. If not, it is re-encoded to H.264 with WebCodecs.</li>
+          <li><strong className="text-gray-900">Download.</strong> Save your MP4. It will open on Windows, Android, the web, and everywhere else.</li>
         </ol>
 
-        <h2 id="why-instant" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">Why it is usually instant</h2>
-        <p className="text-[15px] leading-7 text-gray-700 dark:text-[#B5B5B5] mb-4">
+        <h2 id="why-instant" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">Why it is usually instant</h2>
+        <p className="text-[15px] leading-7 text-gray-700 mb-4">
           Because most MOV files from iPhones already carry H.264 video, there is nothing to re-encode. SammaPix
           copies the existing video and audio packets straight into a fresh MP4 container. No frames are decoded
           and re-compressed, so there is no quality loss and the whole thing finishes almost instantly, even for
@@ -266,8 +266,8 @@ export default function MovToMp4Article() {
           it, transcodes it on a server, and makes you download it back.
         </p>
 
-        <h2 id="hevc-note" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">A note on HEVC iPhone videos</h2>
-        <p className="text-[15px] leading-7 text-gray-700 dark:text-[#B5B5B5] mb-4">
+        <h2 id="hevc-note" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">A note on HEVC iPhone videos</h2>
+        <p className="text-[15px] leading-7 text-gray-700 mb-4">
           Newer iPhones can record in HEVC, also called H.265, to save space. HEVC is more efficient, but its
           playback support outside Apple devices is patchier. If your MOV is HEVC and you want it to play truly
           everywhere, the safest path is to re-encode it to H.264 MP4. That is a real transcode, so it takes a
@@ -275,8 +275,8 @@ export default function MovToMp4Article() {
           uploaded.
         </p>
 
-        <h2 id="other-formats" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">AVI, MKV and WebM to MP4 too</h2>
-        <p className="text-[15px] leading-7 text-gray-700 dark:text-[#B5B5B5] mb-4">
+        <h2 id="other-formats" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">AVI, MKV and WebM to MP4 too</h2>
+        <p className="text-[15px] leading-7 text-gray-700 mb-4">
           MOV is the most common case, but the same tool handles the others. MKV files with H.264 rewrap to MP4
           just as instantly. Older AVI files and WebM (VP8/VP9) use codecs MP4 does not accept, so they are
           transcoded to H.264 on the way. And if you need to go the other direction, the tool also converts MP4
@@ -284,44 +284,44 @@ export default function MovToMp4Article() {
         </p>
         <div className="overflow-x-auto mb-6">
           <table className="w-full text-sm border-collapse">
-            <thead><tr className="border-b border-gray-200 dark:border-[#2A2A2A]"><th className="text-left py-2 pr-4 font-semibold text-gray-900 dark:text-[#E5E5E5]">Source</th><th className="text-left py-2 font-semibold text-gray-900 dark:text-[#E5E5E5]">To MP4</th></tr></thead>
-            <tbody className="text-gray-700 dark:text-[#B5B5B5]">
-              <tr className="border-b border-gray-100 dark:border-[#222]"><td className="py-2 pr-4">MOV (H.264)</td><td className="py-2">Instant rewrap, no quality loss</td></tr>
-              <tr className="border-b border-gray-100 dark:border-[#222]"><td className="py-2 pr-4">MKV (H.264)</td><td className="py-2">Instant rewrap, no quality loss</td></tr>
-              <tr className="border-b border-gray-100 dark:border-[#222]"><td className="py-2 pr-4">MOV (HEVC)</td><td className="py-2">Transcode to H.264</td></tr>
+            <thead><tr className="border-b border-gray-200"><th className="text-left py-2 pr-4 font-semibold text-gray-900">Source</th><th className="text-left py-2 font-semibold text-gray-900">To MP4</th></tr></thead>
+            <tbody className="text-gray-700">
+              <tr className="border-b border-gray-100"><td className="py-2 pr-4">MOV (H.264)</td><td className="py-2">Instant rewrap, no quality loss</td></tr>
+              <tr className="border-b border-gray-100"><td className="py-2 pr-4">MKV (H.264)</td><td className="py-2">Instant rewrap, no quality loss</td></tr>
+              <tr className="border-b border-gray-100"><td className="py-2 pr-4">MOV (HEVC)</td><td className="py-2">Transcode to H.264</td></tr>
               <tr><td className="py-2 pr-4">AVI / WebM</td><td className="py-2">Transcode to H.264</td></tr>
             </tbody>
           </table>
         </div>
 
         {/* CTA 2 */}
-        <div data-tts-skip className="bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 rounded-md p-5 mb-8">
-          <p className="text-sm text-gray-700 dark:text-[#B5B5B5] mb-3">MOV, MKV, AVI or WebM, all to MP4 in your browser, nothing uploaded.</p>
-          <Link href="/tools/convert-video" className="inline-flex items-center gap-2 text-sm font-medium text-[#6366F1] hover:text-[#4F46E5]">Convert a video now <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} /></Link>
+        <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
+          <p className="text-sm text-gray-700 mb-3">MOV, MKV, AVI or WebM, all to MP4 in your browser, nothing uploaded.</p>
+          <Link href="/tools/convert-video" className="inline-flex items-center gap-2 text-sm font-medium text-ink hover:text-ink">Convert a video now <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} /></Link>
         </div>
 
-        <h2 id="privacy-no-upload" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">Why no upload matters</h2>
-        <p className="text-[15px] leading-7 text-gray-700 dark:text-[#B5B5B5] mb-4">
+        <h2 id="privacy-no-upload" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">Why no upload matters</h2>
+        <p className="text-[15px] leading-7 text-gray-700 mb-4">
           Personal videos are personal. They show your home, your family, your work. The moment you upload one to
           a free converter, you are trusting that company with the footage and trusting that they delete it.
           Browser-side conversion removes that question entirely: with SammaPix the file is read by code running
           on your own device, never transmitted, never stored. It is the same principle behind every SammaPix
           tool, explained more in the{" "}
-          <Link href="/blog/browser-based-image-tools-privacy-guide" className="text-[#6366F1] hover:underline">guide to browser-based privacy tools</Link>.
+          <Link href="/blog/browser-based-image-tools-privacy-guide" className="text-ink hover:underline">guide to browser-based privacy tools</Link>.
         </p>
 
         {/* CTA 3 */}
-        <div data-tts-skip className="bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] rounded-md p-5 mb-8">
-          <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mb-2">Convert MOV to MP4, no upload</h3>
-          <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-3">Instant for H.264, lossless rewrap, all in your browser.</p>
-          <Link href="/tools/convert-video" className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 dark:bg-white text-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors">Open Convert Video <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} /></Link>
+        <div data-tts-skip className="bg-gray-50 border border-gray-200 rounded-md p-5 mb-8">
+          <h3 className="font-display text-base font-semibold text-gray-900 mb-2">Convert MOV to MP4, no upload</h3>
+          <p className="text-sm text-gray-600 mb-3">Instant for H.264, lossless rewrap, all in your browser.</p>
+          <Link href="/tools/convert-video" className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors">Open Convert Video <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} /></Link>
         </div>
 
-        <h2 id="faq" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">FAQ</h2>
+        <h2 id="faq" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">FAQ</h2>
         {faqSchema.mainEntity.map((item) => (
           <div key={item.name} className="mb-5">
-            <h3 className="text-base font-medium text-gray-900 dark:text-[#E5E5E5] mb-2">{item.name}</h3>
-            <p className="text-[15px] leading-7 text-gray-700 dark:text-[#B5B5B5]">{item.acceptedAnswer.text}</p>
+            <h3 className="font-display text-base font-medium text-gray-900 mb-2">{item.name}</h3>
+            <p className="text-[15px] leading-7 text-gray-700">{item.acceptedAnswer.text}</p>
           </div>
         ))}
       </BlogArticleLayout>

@@ -171,23 +171,23 @@ export default function AspectRatioInPixelsGuidePage() {
               className="w-full rounded-lg"
               loading="eager"
             />
-            <figcaption className="text-xs text-[#A3A3A3] mt-2 text-center">
+            <figcaption className="text-xs text-grey/70 mt-2 text-center">
               9:16 is the dominant vertical format for Reels, TikTok, and YouTube Shorts. 1080x1920 px is the standard export size.
             </figcaption>
           </figure>
         }
         ctaBlock={
-          <div className="bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 rounded-md p-6">
-            <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mb-2">
+          <div className="bg-paper border border-hair rounded-md p-6">
+            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
               Calculate any aspect ratio to pixels instantly
             </h3>
-            <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-4">
+            <p className="text-sm text-gray-600 mb-4">
               The SammaPix Aspect Ratio Calculator converts any ratio to pixel dimensions and back.
               Pick 9:16, enter width 1080, get 1080x1920 in one click. No signup, no upload.
             </p>
             <Link
               href="/tools/aspect-ratio"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 dark:bg-white text-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
             >
               Open Aspect Ratio Calculator <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
@@ -196,16 +196,16 @@ export default function AspectRatioInPixelsGuidePage() {
       >
 
         {/* Quick Answer */}
-        <div className="mb-8 p-4 bg-gray-50 dark:bg-[#1E1E1E] border-l-4 border-[#6366F1] rounded-r-md">
-          <p className="text-xs font-semibold text-[#6366F1] mb-1.5 uppercase tracking-wide">
+        <div className="mb-8 p-4 bg-gray-50 border-l-4 border-ink rounded-r-md">
+          <p className="text-xs font-semibold text-ink mb-1.5 uppercase tracking-wide">
             Quick Reference
           </p>
-          <ul className="text-sm text-gray-700 dark:text-[#A3A3A3] leading-relaxed space-y-1">
-            <li><strong className="text-gray-900 dark:text-[#E5E5E5]">9:16 in pixels:</strong> 1080 x 1920 (standard), 720 x 1280 (HD), 1440 x 2560 (2K)</li>
-            <li><strong className="text-gray-900 dark:text-[#E5E5E5]">16:9 in pixels:</strong> 1920 x 1080 (1080p), 1280 x 720 (720p), 3840 x 2160 (4K)</li>
-            <li><strong className="text-gray-900 dark:text-[#E5E5E5]">4:3 in pixels:</strong> 1024 x 768 (XGA), 1920 x 1440, 2048 x 1536 (iPad retina)</li>
-            <li><strong className="text-gray-900 dark:text-[#E5E5E5]">1:1 in pixels:</strong> 1080 x 1080 (Instagram square), 720 x 720, 3000 x 3000</li>
-            <li><strong className="text-gray-900 dark:text-[#E5E5E5]">4:5 in pixels:</strong> 1080 x 1350 (Instagram portrait feed)</li>
+          <ul className="text-sm text-gray-700 leading-relaxed space-y-1">
+            <li><strong className="text-gray-900">9:16 in pixels:</strong> 1080 x 1920 (standard), 720 x 1280 (HD), 1440 x 2560 (2K)</li>
+            <li><strong className="text-gray-900">16:9 in pixels:</strong> 1920 x 1080 (1080p), 1280 x 720 (720p), 3840 x 2160 (4K)</li>
+            <li><strong className="text-gray-900">4:3 in pixels:</strong> 1024 x 768 (XGA), 1920 x 1440, 2048 x 1536 (iPad retina)</li>
+            <li><strong className="text-gray-900">1:1 in pixels:</strong> 1080 x 1080 (Instagram square), 720 x 720, 3000 x 3000</li>
+            <li><strong className="text-gray-900">4:5 in pixels:</strong> 1080 x 1350 (Instagram portrait feed)</li>
           </ul>
         </div>
 
@@ -524,8 +524,8 @@ export default function AspectRatioInPixelsGuidePage() {
 
         {faqSchema.mainEntity.map((q) => (
           <div key={q.name} className="mb-6">
-            <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mb-2">{q.name}</h3>
-            <p className="text-sm text-[#737373] dark:text-[#A3A3A3] leading-relaxed">{q.acceptedAnswer.text}</p>
+            <h3 className="font-display text-base font-semibold text-ink mb-2">{q.name}</h3>
+            <p className="text-sm text-grey leading-relaxed">{q.acceptedAnswer.text}</p>
           </div>
         ))}
 

@@ -279,37 +279,37 @@ export default function MirrorPhotoOnlineFreePage() {
               className="w-full max-h-[460px] object-cover rounded-lg"
               loading="eager"
             />
-            <figcaption className="text-xs text-[#A3A3A3] mt-2 text-center">
+            <figcaption className="text-xs text-grey/70 mt-2 text-center">
               A water reflection effect is created by vertically mirroring a photo and placing it below the original.
             </figcaption>
           </figure>
         }
         ctaBlock={
-          <div className="bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 rounded-md p-6">
-            <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mb-2">
+          <div className="bg-paper border border-hair rounded-md p-6">
+            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
               Mirror your photos right now — no upload, no signup
             </h3>
-            <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-4">
+            <p className="text-sm text-gray-600 mb-4">
               SammaPix Flip Image runs entirely in your browser via the Canvas API. Horizontal mirror, vertical mirror,
               or both. Batch mirror 20 photos at once. Download individually or as ZIP. Free.
             </p>
             <div className="flex flex-wrap gap-3 items-center">
               <Link
                 href="/tools/flip-image"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 dark:bg-white text-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
               >
                 Open Flip Image, Free
                 <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
               </Link>
               <Link
                 href="/tools/rotate-image"
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6366F1] hover:text-[#4F46E5]"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-ink"
               >
                 Rotate Images <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
               </Link>
               <Link
                 href="/tools/croproatio"
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6366F1] hover:text-[#4F46E5]"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-ink"
               >
                 Crop to Ratio <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
               </Link>
@@ -320,46 +320,46 @@ export default function MirrorPhotoOnlineFreePage() {
 
         {/* ── Section 1: When you need to mirror ────────────────────────── */}
 
-        <h2 id="when-you-need-to-mirror" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="when-you-need-to-mirror" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           When you actually need to mirror a photo
         </h2>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           &ldquo;Mirror a photo&rdquo; and &ldquo;flip an image&rdquo; describe the same operation — reflecting the image across an axis so that it appears as its mirror reflection. The need comes up more often than most people expect:
         </p>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Mirrored selfies.</strong> You took a selfie and the saved photo appears reversed — text on your shirt is backwards, your parting is on the wrong side. This happens because some camera apps save selfies in mirror orientation instead of flipping them to the non-mirrored version.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800">Mirrored selfies.</strong> You took a selfie and the saved photo appears reversed — text on your shirt is backwards, your parting is on the wrong side. This happens because some camera apps save selfies in mirror orientation instead of flipping them to the non-mirrored version.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Reversed scans.</strong> You scanned a document or a photo print and the result is mirrored — the page was placed face-down on the scanner with the text facing away from the glass instead of toward it.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800">Reversed scans.</strong> You scanned a document or a photo print and the result is mirrored — the page was placed face-down on the scanner with the text facing away from the glass instead of toward it.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Creative reflection effects.</strong> You want to create a water reflection effect by mirroring a landscape photo along the horizon line, or build a symmetrical design by mirroring an image of a subject along a vertical center line.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800">Creative reflection effects.</strong> You want to create a water reflection effect by mirroring a landscape photo along the horizon line, or build a symmetrical design by mirroring an image of a subject along a vertical center line.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Layout and product photography.</strong> You need a product shot or portrait that faces the other direction — for a layout where the subject should look toward text rather than away from it, or to create a symmetric set of images.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800">Layout and product photography.</strong> You need a product shot or portrait that faces the other direction — for a layout where the subject should look toward text rather than away from it, or to create a symmetric set of images.
           </li>
         </ul>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           All of these are solved by{" "}
-          <Link href="/tools/flip-image" className="text-[#6366F1] hover:underline">SammaPix Flip Image</Link>,{" "}
+          <Link href="/tools/flip-image" className="text-ink hover:underline">SammaPix Flip Image</Link>,{" "}
           a free browser-based tool that applies the mirror transform using the HTML Canvas API — no upload to any server, no signup, and no app to install. The tool works on desktop and mobile browsers.
         </p>
 
         {/* ── Section 2: Fix mirrored selfie ────────────────────────────── */}
 
-        <h2 id="fix-mirrored-selfie" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="fix-mirrored-selfie" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Fixing a mirrored selfie: the most common use case
         </h2>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           If you have taken a selfie and the saved photo looks like a mirror image of what you expected — your dominant hand is on the wrong side, lettering is reversed, or familiar features appear flipped — the cause is camera app behavior, not a camera defect.
         </p>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           Front-facing cameras show a live mirror preview so it feels natural while framing. When the shutter is pressed, different apps handle the final saved image differently:
         </p>
 
@@ -367,157 +367,157 @@ export default function MirrorPhotoOnlineFreePage() {
           <table className="w-full text-sm border-collapse">
             <thead>
               <tr>
-                <th className="text-left p-3 bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] font-medium text-gray-900 dark:text-[#E5E5E5]">App / System</th>
-                <th className="text-left p-3 bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] font-medium text-gray-900 dark:text-[#E5E5E5]">Default behavior</th>
-                <th className="text-left p-3 bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] font-medium text-gray-900 dark:text-[#E5E5E5]">Fix needed?</th>
+                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">App / System</th>
+                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Default behavior</th>
+                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Fix needed?</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">iPhone Camera (default)</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Flips the saved photo to non-mirror orientation (others see you correctly).</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">No. Only if &ldquo;Mirror Front Camera&rdquo; is enabled in Settings → Camera.</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">iPhone Camera (default)</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Flips the saved photo to non-mirror orientation (others see you correctly).</td>
+                <td className="p-3 border border-gray-200 text-gray-600">No. Only if &ldquo;Mirror Front Camera&rdquo; is enabled in Settings → Camera.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">Instagram Camera</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Saves in mirror orientation (the preview you saw). Subject looks mirrored in saved photo.</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Yes — horizontal flip to correct.</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Instagram Camera</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Saves in mirror orientation (the preview you saw). Subject looks mirrored in saved photo.</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Yes — horizontal flip to correct.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">Snapchat</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Saves in mirror orientation by default. Has a setting to change this.</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Yes — horizontal flip to correct.</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Snapchat</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Saves in mirror orientation by default. Has a setting to change this.</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Yes — horizontal flip to correct.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">Samsung Camera (recent models)</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Has changed over model generations. Newer Galaxy phones flip automatically; older ones may save in mirror orientation.</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Depends on model — check saved photo for text reversal.</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Samsung Camera (recent models)</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Has changed over model generations. Newer Galaxy phones flip automatically; older ones may save in mirror orientation.</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Depends on model — check saved photo for text reversal.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">Video call screenshots (Zoom, Teams, FaceTime)</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Vary by app. Screenshots of your own preview tile are often in mirror orientation.</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Often yes — horizontal flip to correct your tile.</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Video call screenshots (Zoom, Teams, FaceTime)</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Vary by app. Screenshots of your own preview tile are often in mirror orientation.</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Often yes — horizontal flip to correct your tile.</td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           The fastest way to check if your selfie is mirrored: look for any text in the image (a logo on clothing, a sign in the background, a tattoo with text). If the text appears reversed, the photo is in mirror orientation and needs a horizontal flip.
         </p>
 
         {/* ── Section 3: Horizontal mirror ──────────────────────────────── */}
 
-        <h2 id="horizontal-mirror" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="horizontal-mirror" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Horizontal mirror: what it is and when to use it
         </h2>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           A horizontal mirror (also called a horizontal flip or left-right mirror) reflects the image across the vertical center axis. The left side becomes the right side. The right side becomes the left side. The image looks exactly like its reflection in a vertical mirror — which is why this is often called simply &ldquo;mirroring&rdquo; a photo.
         </p>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           Technically, every pixel at position (x, y) is remapped to position (width - 1 - x, y). The Y coordinate does not change. The image dimensions stay the same. It is a clean, one-to-one mapping with no information loss.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           When to use horizontal mirror
         </h3>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-2 list-disc">
+          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
             Correcting a selfie saved in mirror orientation (left-right is reversed)
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-2 list-disc">
+          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
             Fixing a scanned document where the page was placed reversed on the scanner bed
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-2 list-disc">
+          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
             Creating a mirror pair of a product or portrait for a symmetric layout (subject facing both directions)
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-2 list-disc">
+          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
             Generating a symmetric butterfly or mandala effect from an asymmetric photo
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-2 list-disc">
+          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
             Correcting text or logos that appear reversed in screenshots from video calls or screen recordings
           </li>
         </ul>
 
         {/* ── Section 4: Vertical mirror ────────────────────────────────── */}
 
-        <h2 id="vertical-mirror" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="vertical-mirror" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Vertical mirror: reflection effects and upside-down corrections
         </h2>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           A vertical mirror (vertical flip or top-bottom mirror) reflects the image across the horizontal center axis. The top becomes the bottom. The bottom becomes the top. The image appears upside down — but not mirrored left to right.
         </p>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           Every pixel at position (x, y) is remapped to position (x, height - 1 - y). The X coordinate does not change. The image dimensions stay the same.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           When to use vertical mirror
         </h3>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-2 list-disc">
+          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
             Creating a water or floor reflection effect (the core step is a vertical flip of the base image)
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-2 list-disc">
+          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
             Correcting an image captured by a camera mounted upside down (aerial photography, certain document scanner configurations)
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-2 list-disc">
+          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
             Certain typographic and print layouts where text or imagery is intended to be read from the opposite direction
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-2 list-disc">
+          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
             Building symmetric compositions where a subject is mirrored above and below a center line
           </li>
         </ul>
 
         {/* ── Section 5: Water reflection effect ───────────────────────── */}
 
-        <h2 id="water-reflection-effect" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="water-reflection-effect" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           How to create a water reflection effect from any photo
         </h2>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           A water reflection (or mirror reflection) effect is one of the most popular creative uses for a vertical flip. Here is how to create it:
         </p>
 
         <ol className="mb-4 space-y-3">
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Choose a suitable photo.</strong> Landscape photos, architecture, portraits against clean backgrounds, and images with strong vertical lines (trees, buildings, people standing) all work well. The horizon line or subject baseline becomes the reflection axis.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Choose a suitable photo.</strong> Landscape photos, architecture, portraits against clean backgrounds, and images with strong vertical lines (trees, buildings, people standing) all work well. The horizon line or subject baseline becomes the reflection axis.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Open sammapix.com/tools/flip-image, drop your photo, select Flip Vertical, and download.</strong> This gives you the vertically flipped version — the &ldquo;reflection&rdquo; component.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Open sammapix.com/tools/flip-image, drop your photo, select Flip Vertical, and download.</strong> This gives you the vertically flipped version — the &ldquo;reflection&rdquo; component.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Open any image editing tool</strong> (Canva, Photoshop, GIMP, or even a free tool like Pixlr) and create a new canvas that is twice the height of the original photo.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Open any image editing tool</strong> (Canva, Photoshop, GIMP, or even a free tool like Pixlr) and create a new canvas that is twice the height of the original photo.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Place the original photo in the top half</strong> and the vertically flipped version in the bottom half, aligning them at the center line. They should meet exactly at the horizon line or subject baseline.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Place the original photo in the top half</strong> and the vertically flipped version in the bottom half, aligning them at the center line. They should meet exactly at the horizon line or subject baseline.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Optional: refine the reflection.</strong> Reduce the opacity of the flipped layer to 60 to 80 percent to simulate light absorption by water. Add a slight Gaussian blur (2 to 5 pixels) to simulate surface texture. Add a ripple or wave distortion filter if your editor supports it.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Optional: refine the reflection.</strong> Reduce the opacity of the flipped layer to 60 to 80 percent to simulate light absorption by water. Add a slight Gaussian blur (2 to 5 pixels) to simulate surface texture. Add a ripple or wave distortion filter if your editor supports it.
           </li>
         </ol>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           The result is a composite image that looks like the subject or landscape is reflected in a still body of water. This technique is widely used in landscape photography, real estate imagery, and graphic design.
         </p>
 
         {/* ── Tool CTA #1 ────────────────────────────────────────────────── */}
 
-        <div data-tts-skip className="bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 rounded-md p-5 mb-8">
-          <p className="text-sm font-medium text-gray-900 dark:text-[#E5E5E5] mb-2">Mirror your photos in your browser now</p>
-          <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-3">
+        <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
+          <p className="text-sm font-medium text-gray-900 mb-2">Mirror your photos in your browser now</p>
+          <p className="text-sm text-gray-600 mb-3">
             Horizontal mirror, vertical mirror, or both. Batch up to 20 photos. Download all as ZIP.
             No upload. No signup. Free.
           </p>
           <Link
             href="/tools/flip-image"
-            className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 dark:bg-white text-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
           >
             Open Flip Image, Free <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
           </Link>
@@ -525,120 +525,120 @@ export default function MirrorPhotoOnlineFreePage() {
 
         {/* ── Section 6: Fix reversed scan ──────────────────────────────── */}
 
-        <h2 id="fix-reversed-scan" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="fix-reversed-scan" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Fixing a reversed or mirrored scan
         </h2>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           Flatbed scanners are a surprisingly common source of mirrored images. When a document or photograph is placed on the scanner glass face-down with the text facing up (away from the glass), the scanner captures the image through the back of the page. The result is a mirror image of the original — text appears reversed, images appear flipped.
         </p>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           This also happens with overhead document camera scanners when the camera is positioned to one side instead of directly above, and with certain mobile scanning apps that handle camera perspective without automatically correcting the orientation.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           How to identify a mirrored scan vs an upside-down scan
         </h3>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-2 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Mirrored scan (horizontal flip needed):</strong> Text is readable upright but reversed, as if reading in a mirror. Letters are backwards. The page orientation (portrait or landscape) is correct, but the content is mirrored left to right.
+          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
+            <strong className="text-gray-800">Mirrored scan (horizontal flip needed):</strong> Text is readable upright but reversed, as if reading in a mirror. Letters are backwards. The page orientation (portrait or landscape) is correct, but the content is mirrored left to right.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-2 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Upside-down scan (rotate 180 degrees or vertical flip needed):</strong> Text appears upside down but not mirrored. The letters are not reversed — they are simply inverted. Use{" "}
-            <Link href="/tools/rotate-image" className="text-[#6366F1] hover:underline">rotate 180 degrees</Link>{" "}
+          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
+            <strong className="text-gray-800">Upside-down scan (rotate 180 degrees or vertical flip needed):</strong> Text appears upside down but not mirrored. The letters are not reversed — they are simply inverted. Use{" "}
+            <Link href="/tools/rotate-image" className="text-ink hover:underline">rotate 180 degrees</Link>{" "}
             to correct this, not a mirror.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-2 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Both (rotate 90 and flip):</strong> Text is sideways AND mirrored. Correct the rotation first with{" "}
-            <Link href="/tools/rotate-image" className="text-[#6366F1] hover:underline">Rotate Image</Link>,{" "}
+          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
+            <strong className="text-gray-800">Both (rotate 90 and flip):</strong> Text is sideways AND mirrored. Correct the rotation first with{" "}
+            <Link href="/tools/rotate-image" className="text-ink hover:underline">Rotate Image</Link>,{" "}
             then apply the horizontal flip.
           </li>
         </ul>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           For a mirrored scan: go to sammapix.com/tools/flip-image, drop the scanned image, select Flip Horizontal, and download. The text will read correctly. For a batch of scanned pages that all came out reversed, drop all of them at once and batch flip them in one pass.
         </p>
 
         {/* ── Section 7: Batch mirror ───────────────────────────────────── */}
 
-        <h2 id="batch-mirror" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="batch-mirror" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           How to batch mirror a set of photos
         </h2>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           The need to mirror multiple photos at once is common in several workflows:
         </p>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-2 list-disc">
+          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
             A set of product shots that all need to face the opposite direction for a new layout
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-2 list-disc">
+          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
             A batch of selfies from a social app that all saved in mirror orientation
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-2 list-disc">
+          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
             A set of scanned pages from a document that was placed reversed on the scanner
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-2 list-disc">
+          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
             A collection of portraits for a symmetric design where all subjects need to face the same direction
           </li>
         </ul>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           SammaPix Flip Image supports batch processing of up to 20 images per session. Drop all files at once, select the mirror direction, click Flip. All images are processed in your browser simultaneously through the Canvas pipeline. When complete, click Download All as ZIP — the entire batch arrives in a single archive ready to use. Zero upload, zero server involvement, zero signup.
         </p>
 
         {/* ── Section 8: Step by step ───────────────────────────────────── */}
 
-        <h2 id="step-by-step" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="step-by-step" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           How to mirror a photo free, step by step
         </h2>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           Here is the complete process for mirroring one or more photos using SammaPix Flip Image:
         </p>
 
         <ol className="mb-4 space-y-3">
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Go to sammapix.com/tools/flip-image</strong> in Chrome, Safari, Firefox, or Edge — on desktop or mobile. No account required.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Go to sammapix.com/tools/flip-image</strong> in Chrome, Safari, Firefox, or Edge — on desktop or mobile. No account required.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Drop your photos onto the dropzone</strong> or click to browse and select files. You can select multiple files at once. Accepted formats include JPEG, PNG, WebP, GIF, and AVIF. Files load into browser memory — no upload occurs.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Drop your photos onto the dropzone</strong> or click to browse and select files. You can select multiple files at once. Accepted formats include JPEG, PNG, WebP, GIF, and AVIF. Files load into browser memory — no upload occurs.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Select the mirror direction.</strong> Click Flip Horizontal to create a left-right mirror (most common for selfies and reversed scans). Click Flip Vertical to create a top-bottom mirror (for reflection effects). Both can be applied at once.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Select the mirror direction.</strong> Click Flip Horizontal to create a left-right mirror (most common for selfies and reversed scans). Click Flip Vertical to create a top-bottom mirror (for reflection effects). Both can be applied at once.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Click Flip.</strong> The Canvas API applies the transform to each photo in milliseconds. Previews of the mirrored photos appear below the dropzone.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Click Flip.</strong> The Canvas API applies the transform to each photo in milliseconds. Previews of the mirrored photos appear below the dropzone.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Review the results.</strong> Check that the mirror direction is correct. Text should now read forward (for a corrected selfie or scan). The subject should face the intended direction.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Review the results.</strong> Check that the mirror direction is correct. Text should now read forward (for a corrected selfie or scan). The subject should face the intended direction.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Download individually or as ZIP.</strong> Click the download button next to any single photo, or click Download All as ZIP for the full batch. Files come from browser memory — no network request occurs.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Download individually or as ZIP.</strong> Click the download button next to any single photo, or click Download All as ZIP for the full batch. Files come from browser memory — no network request occurs.
           </li>
         </ol>
 
         {/* ── Tool CTA #2 ────────────────────────────────────────────────── */}
 
-        <div data-tts-skip className="bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 rounded-md p-5 mb-8">
-          <p className="text-sm font-medium text-gray-900 dark:text-[#E5E5E5] mb-2">Your photos stay on your device</p>
-          <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-3">
+        <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
+          <p className="text-sm font-medium text-gray-900 mb-2">Your photos stay on your device</p>
+          <p className="text-sm text-gray-600 mb-3">
             No upload, no account, no server. Supports JPEG, PNG, WebP, GIF, AVIF. Batch 20 photos. Horizontal and vertical mirror.
             ZIP download. Free.
           </p>
           <div className="flex flex-wrap gap-3">
             <Link
               href="/tools/flip-image"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 dark:bg-white text-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
             >
               Open Flip Image, Free <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
             <Link
               href="/blog/flip-image-online-no-upload"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6366F1] hover:text-[#4F46E5]"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-ink"
             >
               Full flip guide (technical, batch, DevTools verification) <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
@@ -647,132 +647,132 @@ export default function MirrorPhotoOnlineFreePage() {
 
         {/* ── Section 9: Quality and privacy ───────────────────────────── */}
 
-        <h2 id="quality-no-upload" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="quality-no-upload" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Quality and privacy: what the browser actually does
         </h2>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           Two concerns come up every time someone considers using a browser-based image tool: does it actually stay on my device, and does the mirror operation reduce quality?
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Privacy: verifiable client-side processing
         </h3>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           When you drop a photo into SammaPix Flip Image, the browser reads it using the FileReader API — a standard browser API that reads local files without any network access. The image is decoded into a bitmap, mirrored via a Canvas transform, and the result is exported as a{" "}
-          <code className="text-xs bg-gray-100 dark:bg-[#2A2A2A] px-1 py-0.5 rounded font-mono">blob:</code> URL served from browser memory. No network request carries your image anywhere.
+          <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">blob:</code> URL served from browser memory. No network request carries your image anywhere.
         </p>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           You can verify this yourself: open browser DevTools (F12 on Windows/Linux, Command Option I on Mac), go to the Network tab, drop your photo, and click Flip. You will see the initial page load requests (JavaScript, CSS) but zero outgoing requests during the mirror operation or download. This is not a claim — it is observable behavior you can check in thirty seconds.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Quality: pixel-exact with a single JPEG re-encode
         </h3>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           A mirror transform maps every source pixel to exactly one destination pixel with no interpolation. This is unlike arbitrary-angle rotation (which requires bilinear interpolation and introduces slight softness on diagonal edges). A flip is exact.
         </p>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           The only quality consideration: if your input is a JPEG, the output is a JPEG re-encoded by the browser canvas at approximately 92 percent quality. One generation of JPEG re-compression introduces very slight quality reduction — the same trade-off you get in any editor (Photoshop, Lightroom, GIMP) that saves a JPEG after editing. For web, social media, and most practical uses this is imperceptible. If your input is a PNG, the output PNG is lossless — mathematically identical to the input with reflected pixel coordinates.
         </p>
 
         {/* ── Section 10: Mirror vs rotate ──────────────────────────────── */}
 
-        <h2 id="mirror-vs-rotate" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="mirror-vs-rotate" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Mirror vs rotate: picking the right tool for the job
         </h2>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           The most common mistake when correcting photo orientation is applying a mirror when rotation is needed, or rotation when a mirror is needed. Here is a quick decision framework:
         </p>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Photo is sideways (rotated 90 degrees):</strong> Use{" "}
-            <Link href="/tools/rotate-image" className="text-[#6366F1] hover:underline">Rotate Image</Link>{" "}
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800">Photo is sideways (rotated 90 degrees):</strong> Use{" "}
+            <Link href="/tools/rotate-image" className="text-ink hover:underline">Rotate Image</Link>{" "}
             with 90 or 270 degrees. See the guide{" "}
-            <Link href="/blog/rotate-image-online-no-upload" className="text-[#6366F1] hover:underline">Rotate an Image Online Without Uploading It</Link>.
+            <Link href="/blog/rotate-image-online-no-upload" className="text-ink hover:underline">Rotate an Image Online Without Uploading It</Link>.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Photo is upside down, not mirrored:</strong> Use Rotate Image with 180 degrees — or vertical flip (same visual result for most images).
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800">Photo is upside down, not mirrored:</strong> Use Rotate Image with 180 degrees — or vertical flip (same visual result for most images).
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Photo is mirrored (text reversed, content reflected left-right):</strong> Use{" "}
-            <Link href="/tools/flip-image" className="text-[#6366F1] hover:underline">Flip Image</Link>{" "}
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800">Photo is mirrored (text reversed, content reflected left-right):</strong> Use{" "}
+            <Link href="/tools/flip-image" className="text-ink hover:underline">Flip Image</Link>{" "}
             with horizontal flip.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Photo is both sideways and mirrored:</strong> Rotate first to correct the angle, then apply a horizontal flip. Use both tools in sequence.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800">Photo is both sideways and mirrored:</strong> Rotate first to correct the angle, then apply a horizontal flip. Use both tools in sequence.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">You want to create a mirror symmetry creative effect:</strong> Apply horizontal flip to get the mirrored version, then combine original and flipped in a design tool.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800">You want to create a mirror symmetry creative effect:</strong> Apply horizontal flip to get the mirrored version, then combine original and flipped in a design tool.
           </li>
         </ul>
 
         {/* ── Section 11: Related tools ─────────────────────────────────── */}
 
-        <h2 id="related-tools" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="related-tools" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Related image tools that run in your browser
         </h2>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           SammaPix offers a full suite of browser-based image tools — all with no upload and no server processing:
         </p>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]"><Link href="/tools/flip-image" className="text-[#6366F1] hover:underline">Flip Image</Link></strong>: mirror any photo horizontally or vertically. Batch up to 20 files, download as ZIP. This is the tool this article covers.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800"><Link href="/tools/flip-image" className="text-ink hover:underline">Flip Image</Link></strong>: mirror any photo horizontally or vertically. Batch up to 20 files, download as ZIP. This is the tool this article covers.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]"><Link href="/tools/rotate-image" className="text-[#6366F1] hover:underline">Rotate Image</Link></strong>: rotate any image 90/180/270 degrees or any custom angle. The complement to flipping — use for sideways photos instead of mirrored ones. Full guide:{" "}
-            <Link href="/blog/rotate-image-online-no-upload" className="text-[#6366F1] hover:underline">Rotate an Image Online Without Uploading It</Link>.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800"><Link href="/tools/rotate-image" className="text-ink hover:underline">Rotate Image</Link></strong>: rotate any image 90/180/270 degrees or any custom angle. The complement to flipping — use for sideways photos instead of mirrored ones. Full guide:{" "}
+            <Link href="/blog/rotate-image-online-no-upload" className="text-ink hover:underline">Rotate an Image Online Without Uploading It</Link>.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]"><Link href="/tools/compress" className="text-[#6366F1] hover:underline">Compress Images</Link></strong>: reduce file size by re-encoding at a lower quality level. Useful after creating a composite reflection image that is larger than you need. See{" "}
-            <Link href="/blog/compress-images-without-losing-quality" className="text-[#6366F1] hover:underline">Compress images without losing quality</Link>.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800"><Link href="/tools/compress" className="text-ink hover:underline">Compress Images</Link></strong>: reduce file size by re-encoding at a lower quality level. Useful after creating a composite reflection image that is larger than you need. See{" "}
+            <Link href="/blog/compress-images-without-losing-quality" className="text-ink hover:underline">Compress images without losing quality</Link>.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]"><Link href="/tools/croproatio" className="text-[#6366F1] hover:underline">Crop to Ratio</Link></strong>: crop images to exact aspect ratios — 1:1, 4:3, 16:9, 4:5 for Instagram. Useful after mirroring if the reflected composite needs to be cropped to a specific platform dimension.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800"><Link href="/tools/croproatio" className="text-ink hover:underline">Crop to Ratio</Link></strong>: crop images to exact aspect ratios — 1:1, 4:3, 16:9, 4:5 for Instagram. Useful after mirroring if the reflected composite needs to be cropped to a specific platform dimension.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]"><Link href="/tools/resizepack" className="text-[#6366F1] hover:underline">Resize Images</Link></strong>: resize mirrored images to exact pixel dimensions or a percentage. Useful when the output needs to fit a specific size requirement.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800"><Link href="/tools/resizepack" className="text-ink hover:underline">Resize Images</Link></strong>: resize mirrored images to exact pixel dimensions or a percentage. Useful when the output needs to fit a specific size requirement.
           </li>
         </ul>
 
         {/* ── Tool CTA #3 ────────────────────────────────────────────────── */}
 
-        <div data-tts-skip className="bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] rounded-md p-5 mb-8">
-          <p className="text-sm font-medium text-gray-900 dark:text-[#E5E5E5] mb-2">All your image editing needs, all in-browser</p>
-          <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-3">
+        <div data-tts-skip className="bg-gray-50 border border-gray-200 rounded-md p-5 mb-8">
+          <p className="text-sm font-medium text-gray-900 mb-2">All your image editing needs, all in-browser</p>
+          <p className="text-sm text-gray-600 mb-3">
             Mirror, rotate, compress, crop, and resize without uploading your images anywhere.
             All tools run locally in your browser via Canvas API. No server. No signup. No watermark.
           </p>
           <div className="flex flex-wrap gap-3">
             <Link
               href="/tools/flip-image"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6366F1] hover:text-[#4F46E5]"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-ink"
             >
               Mirror Images <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
             <Link
               href="/tools/rotate-image"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6366F1] hover:text-[#4F46E5]"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-ink"
             >
               Rotate Images <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
             <Link
               href="/tools/compress"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6366F1] hover:text-[#4F46E5]"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-ink"
             >
               Compress Images <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
             <Link
               href="/tools/croproatio"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6366F1] hover:text-[#4F46E5]"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-ink"
             >
               Crop to Ratio <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
@@ -782,13 +782,13 @@ export default function MirrorPhotoOnlineFreePage() {
         {/* ── FAQ ──────────────────────────────────────────────────────────── */}
 
         <section id="faq">
-          <h2 className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+          <h2 className="font-display text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
             FAQ
           </h2>
           {faqSchema.mainEntity.map((item, i) => (
             <div key={i} className="mb-6">
-              <h3 className="text-base font-medium text-gray-900 dark:text-[#E5E5E5] mb-2">{item.name}</h3>
-              <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed">{item.acceptedAnswer.text}</p>
+              <h3 className="font-display text-base font-medium text-gray-900 mb-2">{item.name}</h3>
+              <p className="text-sm text-gray-600 leading-relaxed">{item.acceptedAnswer.text}</p>
             </div>
           ))}
         </section>

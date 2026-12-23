@@ -144,36 +144,36 @@ export default function ReduceImageSizeForEmailPage() {
               className="w-full rounded-lg"
               loading="eager"
             />
-            <figcaption className="text-xs text-[#A3A3A3] mt-2 text-center">
+            <figcaption className="text-xs text-grey/70 mt-2 text-center">
               Sending photos by email is something almost everyone does- and oversized attachments block it every time - Photo by Solen Feyissa on Unsplash
             </figcaption>
           </figure>
         }
         ctaBlock={
-          <div className="bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 rounded-md p-6">
-            <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mb-2">
+          <div className="bg-paper border border-hair rounded-md p-6">
+            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
               Reduce image size for email- free, no signup required
             </h3>
-            <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-4">
+            <p className="text-sm text-gray-600 mb-4">
               Drag your photos into SammaPix and compress them to under 1 MB in seconds. Batch processing, ZIP download, and everything runs in your browser- your files never leave your device.
             </p>
             <div className="flex flex-wrap gap-3">
               <Link
                 href="/tools/compress"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 dark:bg-white text-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
               >
                 Compress photos
                 <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
               </Link>
               <Link
                 href="/tools/resizepack"
-                className="inline-flex items-center gap-2 px-4 py-2 border border-gray-200 dark:border-[#333] text-gray-700 dark:text-[#A3A3A3] text-sm font-medium rounded-md hover:bg-gray-50 dark:hover:bg-[#252525] transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 border border-gray-200 text-gray-700 text-sm font-medium rounded-md hover:bg-gray-50 transition-colors"
               >
                 Resize photos
               </Link>
               <Link
                 href="/tools/webp"
-                className="inline-flex items-center gap-2 px-4 py-2 border border-gray-200 dark:border-[#333] text-gray-700 dark:text-[#A3A3A3] text-sm font-medium rounded-md hover:bg-gray-50 dark:hover:bg-[#252525] transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 border border-gray-200 text-gray-700 text-sm font-medium rounded-md hover:bg-gray-50 transition-colors"
               >
                 Convert to WebP
               </Link>
@@ -185,11 +185,11 @@ export default function ReduceImageSizeForEmailPage() {
 
 
 
-        <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4" id="email-size-limits">
+        <h2 className="font-display text-lg font-semibold text-ink mt-10 mb-4" id="email-size-limits">
           Email attachment size limits you need to know
         </h2>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           Every email provider enforces a maximum attachment size. These
           limits apply to the total size of all attachments combined in a
           single email- not per file. Sending multiple photos at once makes
@@ -199,14 +199,14 @@ export default function ReduceImageSizeForEmailPage() {
         <div className="overflow-x-auto -mx-4 sm:mx-0 mb-6">
           <table className="w-full text-xs border-collapse min-w-[400px]">
             <thead>
-              <tr className="border-b border-[#E5E5E5] dark:border-[#2A2A2A]">
-                <th className="text-left py-2.5 px-4 font-semibold text-gray-700 dark:text-[#E5E5E5] bg-[#FAFAFA] dark:bg-[#1E1E1E]">
+              <tr className="border-b border-hair">
+                <th className="text-left py-2.5 px-4 font-semibold text-gray-700 bg-paper">
                   Email Provider
                 </th>
-                <th className="text-left py-2.5 px-4 font-semibold text-gray-700 dark:text-[#E5E5E5] bg-[#FAFAFA] dark:bg-[#1E1E1E]">
+                <th className="text-left py-2.5 px-4 font-semibold text-gray-700 bg-paper">
                   Max Attachment Size
                 </th>
-                <th className="text-left py-2.5 px-4 font-semibold text-gray-700 dark:text-[#E5E5E5] bg-[#FAFAFA] dark:bg-[#1E1E1E]">
+                <th className="text-left py-2.5 px-4 font-semibold text-gray-700 bg-paper">
                   Note
                 </th>
               </tr>
@@ -241,15 +241,15 @@ export default function ReduceImageSizeForEmailPage() {
               ].map((row, i) => (
                 <tr
                   key={row.provider}
-                  className={`border-b border-[#E5E5E5] dark:border-[#2A2A2A] ${i % 2 === 0 ? "" : "bg-[#FAFAFA] dark:bg-[#1A1A1A]"}`}
+                  className={`border-b border-hair ${i % 2 === 0 ? "" : "bg-paper"}`}
                 >
-                  <td className="py-2.5 px-4 font-medium text-gray-800 dark:text-[#E5E5E5]">
+                  <td className="py-2.5 px-4 font-medium text-gray-800">
                     {row.provider}
                   </td>
-                  <td className="py-2.5 px-4 font-semibold text-gray-700 dark:text-[#D4D4D4]">
+                  <td className="py-2.5 px-4 font-semibold text-gray-700">
                     {row.limit}
                   </td>
-                  <td className="py-2.5 px-4 text-gray-500 dark:text-[#737373]">
+                  <td className="py-2.5 px-4 text-gray-500">
                     {row.note}
                   </td>
                 </tr>
@@ -258,13 +258,13 @@ export default function ReduceImageSizeForEmailPage() {
           </table>
         </div>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           For the complete, official breakdown of Gmail attachment rules, see{" "}
           <a
             href="https://support.google.com/mail/answer/6584"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-600 dark:hover:decoration-[#A3A3A3] transition-colors"
+            className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-600 transition-colors"
           >
             Google&apos;s official Gmail attachment help page
           </a>
@@ -272,11 +272,11 @@ export default function ReduceImageSizeForEmailPage() {
           smartphone photos closes that gap very quickly.
         </p>
 
-        <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4" id="why-photos-too-big">
+        <h2 className="font-display text-lg font-semibold text-ink mt-10 mb-4" id="why-photos-too-big">
           Why photos from your phone are always too big
         </h2>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           The camera on a modern iPhone shoots at 12 megapixels or higher.
           Each raw photo from that sensor is a 4032 x 3024 pixel image- 
           that is over 12 million individual pixels. At typical JPEG quality
@@ -284,13 +284,13 @@ export default function ReduceImageSizeForEmailPage() {
           Shoot in Portrait mode, HDR, or high-efficiency format and the
           sizes climb further.
         </p>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           Android flagships and modern DSLRs are even larger. A 24 MP Sony
           or Canon produces JPEGs between 8 MB and 15 MB per shot. Attach
           three of those to an email and you are already at 30–45 MB- 
           well over every provider&apos;s limit.
         </p>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           The good news: you do not need all those pixels for email. At
           normal screen sizes, a 1920 x 1080 image is indistinguishable from
           a 4032 x 3024 image. Reducing the dimensions alone can cut file
@@ -304,16 +304,16 @@ export default function ReduceImageSizeForEmailPage() {
             className="w-full rounded-lg"
             loading="lazy"
           />
-          <figcaption className="text-xs text-[#A3A3A3] mt-2 text-center">
+          <figcaption className="text-xs text-grey/70 mt-2 text-center">
             A single iPhone photo at full resolution can be 5 MB or more- far too large for most email attachments - Photo by Paul Hanaoka on Unsplash
           </figcaption>
         </figure>
 
-        <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4" id="method-1-compress">
+        <h2 className="font-display text-lg font-semibold text-ink mt-10 mb-4" id="method-1-compress">
           Method 1: Compress the image (fastest, best for single photos)
         </h2>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           Compression reduces the amount of data used to encode your image
           without changing its pixel dimensions. A 5 MB iPhone photo at full
           4032 x 3024 resolution can typically be brought down to 500 KB–1
@@ -321,11 +321,11 @@ export default function ReduceImageSizeForEmailPage() {
           normal screen sizes.
         </p>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           The{" "}
           <Link
             href="/tools/compress"
-            className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-600 dark:hover:decoration-[#A3A3A3] transition-colors"
+            className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-600 transition-colors"
           >
             SammaPix Compress tool
           </Link>{" "}
@@ -335,31 +335,31 @@ export default function ReduceImageSizeForEmailPage() {
           process takes under ten seconds per photo.
         </p>
 
-        <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md p-5 mb-6 bg-[#FAFAFA] dark:bg-[#1E1E1E]">
-          <p className="text-xs font-semibold uppercase tracking-wide text-gray-400 dark:text-[#737373] mb-3">
+        <div className="border border-hair rounded-md p-5 mb-6 bg-paper">
+          <p className="text-xs font-semibold uppercase tracking-wide text-gray-400 mb-3">
             Recommended compression settings for email
           </p>
           <ul className="space-y-2">
-            <li className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed flex items-start gap-2">
-              <span className="text-gray-400 dark:text-[#525252] shrink-0 mt-0.5"> - </span>
+            <li className="text-sm text-gray-600 leading-relaxed flex items-start gap-2">
+              <span className="text-gray-400 shrink-0 mt-0.5"> - </span>
               <span>
-                <strong className="text-gray-800 dark:text-[#E5E5E5]">Quality 75–80%</strong>- the sweet spot for email.
+                <strong className="text-gray-800">Quality 75–80%</strong>- the sweet spot for email.
                 Visually indistinguishable from the original at screen size,
                 but 50–70% smaller.
               </span>
             </li>
-            <li className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed flex items-start gap-2">
-              <span className="text-gray-400 dark:text-[#525252] shrink-0 mt-0.5"> - </span>
+            <li className="text-sm text-gray-600 leading-relaxed flex items-start gap-2">
+              <span className="text-gray-400 shrink-0 mt-0.5"> - </span>
               <span>
-                <strong className="text-gray-800 dark:text-[#E5E5E5]">Quality 60–70%</strong>- use this if you still need
+                <strong className="text-gray-800">Quality 60–70%</strong>- use this if you still need
                 to get smaller. Some loss is visible only at 1:1 zoom on a
                 large monitor.
               </span>
             </li>
-            <li className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed flex items-start gap-2">
-              <span className="text-gray-400 dark:text-[#525252] shrink-0 mt-0.5"> - </span>
+            <li className="text-sm text-gray-600 leading-relaxed flex items-start gap-2">
+              <span className="text-gray-400 shrink-0 mt-0.5"> - </span>
               <span>
-                <strong className="text-gray-800 dark:text-[#E5E5E5]">Avoid quality below 50%</strong>- artifacts become
+                <strong className="text-gray-800">Avoid quality below 50%</strong>- artifacts become
                 clearly visible at this level. The file size savings are not
                 worth the degradation for anything you are sending to another
                 person.
@@ -368,11 +368,11 @@ export default function ReduceImageSizeForEmailPage() {
           </ul>
         </div>
 
-        <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4" id="method-2-resize">
+        <h2 className="font-display text-lg font-semibold text-ink mt-10 mb-4" id="method-2-resize">
           Method 2: Resize the image dimensions
         </h2>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           Resizing reduces the number of pixels in your image- from a wide
           original like 4032 x 3024 down to something like 1920 x 1080 or
           1280 x 960. This is one of the most effective ways to reduce image
@@ -381,14 +381,14 @@ export default function ReduceImageSizeForEmailPage() {
           pixel count- and thus the file size- by approximately 75%.
         </p>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           A practical target for email photos is the long edge at 1920
           pixels. That is full 1080p resolution- large enough to look crisp
           on any screen the recipient views it on, but a fraction of the
           original file weight. The{" "}
           <Link
             href="/tools/resizepack"
-            className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-600 dark:hover:decoration-[#A3A3A3] transition-colors"
+            className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-600 transition-colors"
           >
             SammaPix Batch Resize tool
           </Link>{" "}
@@ -397,8 +397,8 @@ export default function ReduceImageSizeForEmailPage() {
           email in one go.
         </p>
 
-        <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md p-5 mb-6 bg-[#FAFAFA] dark:bg-[#1E1E1E]">
-          <p className="text-xs font-semibold uppercase tracking-wide text-gray-400 dark:text-[#737373] mb-3">
+        <div className="border border-hair rounded-md p-5 mb-6 bg-paper">
+          <p className="text-xs font-semibold uppercase tracking-wide text-gray-400 mb-3">
             Resize targets by use case
           </p>
           <ul className="space-y-2">
@@ -422,11 +422,11 @@ export default function ReduceImageSizeForEmailPage() {
             ].map(({ label, value }) => (
               <li
                 key={label}
-                className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed flex items-start gap-2"
+                className="text-sm text-gray-600 leading-relaxed flex items-start gap-2"
               >
-                <span className="text-gray-400 dark:text-[#525252] shrink-0 mt-0.5"> - </span>
+                <span className="text-gray-400 shrink-0 mt-0.5"> - </span>
                 <span>
-                  <strong className="text-gray-800 dark:text-[#E5E5E5]">{label}:</strong>{" "}
+                  <strong className="text-gray-800">{label}:</strong>{" "}
                   {value}
                 </span>
               </li>
@@ -434,18 +434,18 @@ export default function ReduceImageSizeForEmailPage() {
           </ul>
         </div>
 
-        <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4" id="method-3-webp">
+        <h2 className="font-display text-lg font-semibold text-ink mt-10 mb-4" id="method-3-webp">
           Method 3: Convert to WebP (30% smaller than JPEG)
         </h2>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           WebP is a modern image format developed by Google. At equivalent
           visual quality, WebP files are typically 25–35% smaller than JPEG
           files. That means a 3 MB JPEG photo can become a 2 MB WebP- just
           by changing the format, without changing the dimensions or lowering
           the quality setting.
         </p>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           The one consideration with WebP for email is compatibility. Modern
           email clients on web (Gmail, Outlook.com, Yahoo Mail) and iOS/
           Android handle WebP without issues. Older desktop email clients
@@ -454,11 +454,11 @@ export default function ReduceImageSizeForEmailPage() {
           downloading the attachment. If you are unsure, stick to JPEG or
           use Method 4 below which combines everything.
         </p>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           To convert your photos to WebP, use the{" "}
           <Link
             href="/tools/webp"
-            className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-600 dark:hover:decoration-[#A3A3A3] transition-colors"
+            className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-600 transition-colors"
           >
             SammaPix WebP converter
           </Link>
@@ -474,16 +474,16 @@ export default function ReduceImageSizeForEmailPage() {
             className="w-full rounded-lg"
             loading="lazy"
           />
-          <figcaption className="text-xs text-[#A3A3A3] mt-2 text-center">
+          <figcaption className="text-xs text-grey/70 mt-2 text-center">
             Choosing the right format can shave megabytes off your attachments before you touch any quality settings - Photo by Jess Bailey on Unsplash
           </figcaption>
         </figure>
 
-        <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4" id="method-4-combine">
+        <h2 className="font-display text-lg font-semibold text-ink mt-10 mb-4" id="method-4-combine">
           Method 4: Combine all three for maximum reduction
         </h2>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           For the smallest possible file that still looks good in an email,
           stack all three techniques in order. Resize first- dimensions are
           the biggest single contributor to file weight. Then compress.
@@ -491,7 +491,7 @@ export default function ReduceImageSizeForEmailPage() {
           step stacks on the previous one and the results are dramatic.
         </p>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           The workflow takes under two minutes for a batch of photos using
           browser-based tools. No software to install, no account to create,
           no files sent to any server.
@@ -517,13 +517,13 @@ export default function ReduceImageSizeForEmailPage() {
           ].map(({ step, title, desc }) => (
             <li
               key={step}
-              className="flex items-start gap-4 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md px-4 py-3"
+              className="flex items-start gap-4 border border-hair rounded-md px-4 py-3"
             >
-              <span className="text-xs font-semibold text-gray-400 dark:text-[#737373] bg-[#F5F5F5] dark:bg-[#252525] rounded px-2 py-0.5 shrink-0 mt-0.5">
+              <span className="text-xs font-semibold text-gray-400 bg-paper rounded px-2 py-0.5 shrink-0 mt-0.5">
                 Step {step}
               </span>
-              <span className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed">
-                <strong className="text-gray-800 dark:text-[#E5E5E5]">
+              <span className="text-sm text-gray-600 leading-relaxed">
+                <strong className="text-gray-800">
                   {title}
                 </strong>{" "}
                - {desc}
@@ -532,11 +532,11 @@ export default function ReduceImageSizeForEmailPage() {
           ))}
         </ol>
 
-        <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4" id="quick-reference">
+        <h2 className="font-display text-lg font-semibold text-ink mt-10 mb-4" id="quick-reference">
           Quick reference: how much each method reduces your photo
         </h2>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           The table below uses a representative starting point: a 5 MB JPEG
           photo from a 12 MP iPhone at 4032 x 3024 pixels. Your results will
           vary by photo content- busy outdoor scenes compress less than
@@ -546,14 +546,14 @@ export default function ReduceImageSizeForEmailPage() {
         <div className="overflow-x-auto -mx-4 sm:mx-0 mb-6">
           <table className="w-full text-xs border-collapse min-w-[480px]">
             <thead>
-              <tr className="border-b border-[#E5E5E5] dark:border-[#2A2A2A]">
-                <th className="text-left py-2.5 px-4 font-semibold text-gray-700 dark:text-[#E5E5E5] bg-[#FAFAFA] dark:bg-[#1E1E1E]">
+              <tr className="border-b border-hair">
+                <th className="text-left py-2.5 px-4 font-semibold text-gray-700 bg-paper">
                   Method applied
                 </th>
-                <th className="text-right py-2.5 px-4 font-semibold text-gray-700 dark:text-[#E5E5E5] bg-[#FAFAFA] dark:bg-[#1E1E1E]">
+                <th className="text-right py-2.5 px-4 font-semibold text-gray-700 bg-paper">
                   Approx. file size
                 </th>
-                <th className="text-right py-2.5 px-4 font-semibold text-gray-700 dark:text-[#E5E5E5] bg-[#FAFAFA] dark:bg-[#1E1E1E]">
+                <th className="text-right py-2.5 px-4 font-semibold text-gray-700 bg-paper">
                   Reduction from original
                 </th>
               </tr>
@@ -599,19 +599,19 @@ export default function ReduceImageSizeForEmailPage() {
               ].map((row, i) => (
                 <tr
                   key={row.method}
-                  className={`border-b border-[#E5E5E5] dark:border-[#2A2A2A] ${
+                  className={`border-b border-hair ${
                     row.highlight
-                      ? "bg-indigo-50 dark:bg-indigo-950/20"
+                      ? "bg-paper"
                       : i % 2 === 0
                       ? ""
-                      : "bg-[#FAFAFA] dark:bg-[#1A1A1A]"
+                      : "bg-paper"
                   }`}
                 >
                   <td
                     className={`py-2.5 px-4 ${
                       row.highlight
-                        ? "font-semibold text-indigo-800 dark:text-indigo-300"
-                        : "text-gray-700 dark:text-[#D4D4D4]"
+                        ? "font-semibold text-ink"
+                        : "text-gray-700"
                     }`}
                   >
                     {row.method}
@@ -619,8 +619,8 @@ export default function ReduceImageSizeForEmailPage() {
                   <td
                     className={`py-2.5 px-4 text-right font-semibold ${
                       row.highlight
-                        ? "text-indigo-800 dark:text-indigo-300"
-                        : "text-gray-700 dark:text-[#D4D4D4]"
+                        ? "text-ink"
+                        : "text-gray-700"
                     }`}
                   >
                     {row.size}
@@ -628,8 +628,8 @@ export default function ReduceImageSizeForEmailPage() {
                   <td
                     className={`py-2.5 px-4 text-right ${
                       row.highlight
-                        ? "font-semibold text-indigo-700 dark:text-indigo-400"
-                        : "text-gray-500 dark:text-[#737373]"
+                        ? "font-semibold text-ink"
+                        : "text-gray-500"
                     }`}
                   >
                     {row.reduction}
@@ -640,7 +640,7 @@ export default function ReduceImageSizeForEmailPage() {
           </table>
         </div>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           A 5 MB photo that has been resized, compressed, and converted to
           WebP is around 300 KB on average. You can comfortably attach ten
           of them to a single email and stay well under any provider&apos;s
@@ -649,30 +649,30 @@ export default function ReduceImageSizeForEmailPage() {
         </p>
 
 
-        <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4" id="batch-compress">
+        <h2 className="font-display text-lg font-semibold text-ink mt-10 mb-4" id="batch-compress">
           Tips for batch compressing multiple photos for email
         </h2>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           When you need to email an entire album- a wedding set, a real
           estate shoot, a holiday collection- compressing one photo at a
           time is not practical. Here is how to handle batches efficiently.
         </p>
 
-        <p className="text-sm font-semibold text-gray-800 dark:text-[#E5E5E5] mt-5 mb-1">
+        <p className="text-sm font-semibold text-gray-800 mt-5 mb-1">
           Use batch tools that produce a ZIP download.
         </p>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           SammaPix processes up to dozens of photos at once and lets you
           download them all as a single ZIP archive. Drag your entire photo
           set onto the drop zone, set the quality, and click download. The
           full batch is ready in under a minute for most photo sets.
         </p>
 
-        <p className="text-sm font-semibold text-gray-800 dark:text-[#E5E5E5] mt-5 mb-1">
+        <p className="text-sm font-semibold text-gray-800 mt-5 mb-1">
           Split large batches across multiple emails.
         </p>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           Even after compression, if you are sending 40 photos at 300 KB
           each, that is 12 MB- right at the edge of many limits. Split
           large sets into two or three emails of 10–15 photos each. Label
@@ -681,10 +681,10 @@ export default function ReduceImageSizeForEmailPage() {
           everything into one send.
         </p>
 
-        <p className="text-sm font-semibold text-gray-800 dark:text-[#E5E5E5] mt-5 mb-1">
+        <p className="text-sm font-semibold text-gray-800 mt-5 mb-1">
           Consider a sharing link for very large sets.
         </p>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           If you are sending more than 20–30 photos, a cloud share link is
           genuinely more practical than email attachments. Google Photos,
           iCloud shared albums, and Dropbox all let you create a link the
@@ -693,10 +693,10 @@ export default function ReduceImageSizeForEmailPage() {
           is the better tool.
         </p>
 
-        <p className="text-sm font-semibold text-gray-800 dark:text-[#E5E5E5] mt-5 mb-1">
+        <p className="text-sm font-semibold text-gray-800 mt-5 mb-1">
           Set a consistent target size before you start.
         </p>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           Before batch-processing, decide on your target. For most personal
           email use, aim for 300–500 KB per photo with a resize to 1920px
           and quality at 78%. For professional client delivery where
@@ -712,16 +712,16 @@ export default function ReduceImageSizeForEmailPage() {
             className="w-full rounded-lg"
             loading="lazy"
           />
-          <figcaption className="text-xs text-[#A3A3A3] mt-2 text-center">
+          <figcaption className="text-xs text-grey/70 mt-2 text-center">
             Batch compressing a full event album takes under a minute with the right tool - Photo by imgix on Unsplash
           </figcaption>
         </figure>
 
-        <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4" id="phone-compress">
+        <h2 className="font-display text-lg font-semibold text-ink mt-10 mb-4" id="phone-compress">
           What about using your phone to compress photos for email?
         </h2>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           Both iOS and Android offer built-in options to reduce image size
           when sharing. On iPhone, when you tap &ldquo;Share&rdquo; and
           choose Mail, iOS may prompt you to pick a size: Small, Medium,
@@ -729,7 +729,7 @@ export default function ReduceImageSizeForEmailPage() {
           around 300 KB and &ldquo;Large&rdquo; around 750 KB. These are
           decent options for casual sends.
         </p>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           The limitation is control. The built-in share sheet does not tell
           you the exact output size before you send. For important emails
           where you need to stay under a specific limit, browser-based tools
@@ -737,10 +737,10 @@ export default function ReduceImageSizeForEmailPage() {
           are no surprises.
         </p>
 
-        <hr className="my-8 border-gray-100 dark:border-[#2A2A2A]" />
+        <hr className="my-8 border-gray-100" />
 
         {/* FAQ */}
-        <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4" id="faq">
+        <h2 className="font-display text-lg font-semibold text-ink mt-10 mb-4" id="faq">
           Frequently asked questions
         </h2>
 
@@ -772,10 +772,10 @@ export default function ReduceImageSizeForEmailPage() {
             },
           ].map(({ q, a }) => (
             <div key={q}>
-              <h3 className="text-sm font-semibold text-gray-800 dark:text-[#E5E5E5] mb-1.5">
+              <h3 className="font-display text-sm font-semibold text-gray-800 mb-1.5">
                 {q}
               </h3>
-              <p className="text-sm text-gray-500 dark:text-[#737373] leading-relaxed">
+              <p className="text-sm text-gray-500 leading-relaxed">
                 {a}
               </p>
             </div>

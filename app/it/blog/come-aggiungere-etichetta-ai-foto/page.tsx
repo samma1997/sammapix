@@ -244,13 +244,13 @@ export default function Page() {
           <figure>
             <Link href="/it/portfolio">
               <img
-                src="https://www.sammapix.com/luca-sammarco.jpg"
+                src="/luca-sammarco.jpg"
                 alt="Foto scattata da Luca Sammarco, fotografo e fondatore di SammaPix"
                 className="w-full rounded-lg"
                 loading="eager"
               />
             </Link>
-            <figcaption className="text-xs text-[#A3A3A3] mt-2 text-center">
+            <figcaption className="text-xs text-grey/70 mt-2 text-center">
               Dichiarare i contenuti AI è una scelta di trasparenza prima ancora che un obbligo normativo. Foto dal{" "}
               <Link href="/it/portfolio" className="underline">
                 portfolio
@@ -260,17 +260,17 @@ export default function Page() {
           </figure>
         }
         ctaBlock={
-          <div className="bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 rounded-md p-6">
-            <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mb-2">
+          <div className="bg-paper border border-hair rounded-md p-6">
+            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
               Aggiungi l&apos;etichetta AI alle tue foto adesso
             </h3>
-            <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-4">
+            <p className="text-sm text-gray-600 mb-4">
               Trascina le immagini, scegli il testo e scarica. Tutto nel browser, nessun upload,
               nessuna registrazione. Gratis per la singola immagine.
             </p>
             <Link
               href="/tools/ai-label"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 dark:bg-white text-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
             >
               Apri AI Label, gratis
               <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -283,7 +283,7 @@ export default function Page() {
         {/* ------------------------------------------------------------------ */}
         <h2
           id="risposta-rapida"
-          className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight"
+          className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight"
         >
           La risposta rapida
         </h2>
@@ -315,7 +315,7 @@ export default function Page() {
         {/* ------------------------------------------------------------------ */}
         <h2
           id="perche-serve"
-          className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight"
+          className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight"
         >
           Perché ti serve adesso
         </h2>
@@ -347,60 +347,60 @@ export default function Page() {
         <div className="overflow-x-auto my-6">
           <table className="w-full text-sm border-collapse">
             <thead>
-              <tr className="bg-gray-50 dark:bg-[#1F1F1F]">
-                <th className="text-left px-4 py-2 border border-gray-200 dark:border-[#2A2A2A] font-semibold text-gray-700 dark:text-[#E5E5E5]">
+              <tr className="bg-gray-50">
+                <th className="text-left px-4 py-2 border border-gray-200 font-semibold text-gray-700">
                   Chi sei
                 </th>
-                <th className="text-left px-4 py-2 border border-gray-200 dark:border-[#2A2A2A] font-semibold text-gray-700 dark:text-[#E5E5E5]">
+                <th className="text-left px-4 py-2 border border-gray-200 font-semibold text-gray-700">
                   Caso d&apos;uso tipico
                 </th>
-                <th className="text-left px-4 py-2 border border-gray-200 dark:border-[#2A2A2A] font-semibold text-gray-700 dark:text-[#E5E5E5]">
+                <th className="text-left px-4 py-2 border border-gray-200 font-semibold text-gray-700">
                   Etichetta consigliata
                 </th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td className="px-4 py-2 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#A3A3A3]">
+                <td className="px-4 py-2 border border-gray-200 text-gray-600">
                   Creator social
                 </td>
-                <td className="px-4 py-2 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#A3A3A3]">
+                <td className="px-4 py-2 border border-gray-200 text-gray-600">
                   Post con sfondi o personaggi generati
                 </td>
-                <td className="px-4 py-2 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#A3A3A3]">
+                <td className="px-4 py-2 border border-gray-200 text-gray-600">
                   AI-generated (stile subtle)
                 </td>
               </tr>
-              <tr className="bg-gray-50 dark:bg-[#1A1A1A]">
-                <td className="px-4 py-2 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#A3A3A3]">
+              <tr className="bg-gray-50">
+                <td className="px-4 py-2 border border-gray-200 text-gray-600">
                   Marketer / agenzia
                 </td>
-                <td className="px-4 py-2 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#A3A3A3]">
+                <td className="px-4 py-2 border border-gray-200 text-gray-600">
                   Visual per campagne ads o email
                 </td>
-                <td className="px-4 py-2 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#A3A3A3]">
+                <td className="px-4 py-2 border border-gray-200 text-gray-600">
                   Made with AI (stile outline o solid)
                 </td>
               </tr>
               <tr>
-                <td className="px-4 py-2 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#A3A3A3]">
+                <td className="px-4 py-2 border border-gray-200 text-gray-600">
                   Azienda e-commerce
                 </td>
-                <td className="px-4 py-2 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#A3A3A3]">
+                <td className="px-4 py-2 border border-gray-200 text-gray-600">
                   Foto prodotto con sfondi AI
                 </td>
-                <td className="px-4 py-2 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#A3A3A3]">
+                <td className="px-4 py-2 border border-gray-200 text-gray-600">
                   AI-assisted (testo personalizzato)
                 </td>
               </tr>
-              <tr className="bg-gray-50 dark:bg-[#1A1A1A]">
-                <td className="px-4 py-2 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#A3A3A3]">
+              <tr className="bg-gray-50">
+                <td className="px-4 py-2 border border-gray-200 text-gray-600">
                   Artista digitale
                 </td>
-                <td className="px-4 py-2 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#A3A3A3]">
+                <td className="px-4 py-2 border border-gray-200 text-gray-600">
                   Opere d&apos;arte con componente AI
                 </td>
-                <td className="px-4 py-2 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#A3A3A3]">
+                <td className="px-4 py-2 border border-gray-200 text-gray-600">
                   Testo custom (stile subtle o outline)
                 </td>
               </tr>
@@ -413,7 +413,7 @@ export default function Page() {
         {/* ------------------------------------------------------------------ */}
         <h2
           id="passo-passo"
-          className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight"
+          className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight"
         >
           Passo passo con AI Label
         </h2>
@@ -421,7 +421,7 @@ export default function Page() {
           Il processo è pensato per essere rapido. Ecco i cinque passaggi, spiegati nel dettaglio.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Passo 1: apri il tool
         </h3>
         <p>
@@ -433,7 +433,7 @@ export default function Page() {
           credito. La pagina si carica e sei pronto a partire.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Passo 2: trascina le immagini
         </h3>
         <p>
@@ -448,7 +448,7 @@ export default function Page() {
           sull&apos;anteprima in tempo reale.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Passo 3: scegli il testo
         </h3>
         <p>
@@ -474,7 +474,7 @@ export default function Page() {
           il nome dello strumento usato. La scelta è tua.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Passo 4: imposta posizione, stile e dimensione
         </h3>
         <p>
@@ -503,7 +503,7 @@ export default function Page() {
           l&apos;anteprima senza dover ricaricare la pagina.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Passo 5: scarica
         </h3>
         <p>
@@ -523,12 +523,12 @@ export default function Page() {
         {/* ------------------------------------------------------------------ */}
         <h2
           id="buone-pratiche"
-          className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight"
+          className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight"
         >
           Buone pratiche per l&apos;etichettatura AI
         </h2>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Dove posizionare l&apos;etichetta
         </h3>
         <p>
@@ -545,7 +545,7 @@ export default function Page() {
           con un testo del colore dello sfondo o ridotta a dimensioni illeggibili.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Etichetta tutta la campagna insieme
         </h3>
         <p>
@@ -558,7 +558,7 @@ export default function Page() {
           puoi applicare la stessa configurazione a tutto il set in pochi secondi.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Conserva sempre gli originali
         </h3>
         <p>
@@ -568,7 +568,7 @@ export default function Page() {
           rimuoverla senza degradare la qualità non è possibile.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Coerenza all&apos;interno del brand
         </h3>
         <p>
@@ -584,7 +584,7 @@ export default function Page() {
         {/* ------------------------------------------------------------------ */}
         <h2
           id="alternative"
-          className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight"
+          className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight"
         >
           Alternative e perché il browser vince sulla privacy
         </h2>
@@ -594,7 +594,7 @@ export default function Page() {
           alla riservatezza.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Editor grafici (Photoshop, Canva, Affinity)
         </h3>
         <p>
@@ -604,7 +604,7 @@ export default function Page() {
           di coerenza. Canva richiede anche l&apos;upload del file sui propri server.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Script locali (ImageMagick, ffmpeg)
         </h3>
         <p>
@@ -614,7 +614,7 @@ export default function Page() {
           configurazione ogni volta che si cambia font o posizione.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Tool online con upload sul server
         </h3>
         <p>
@@ -625,7 +625,7 @@ export default function Page() {
           perdita di controllo è significativa.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Il vantaggio del browser
         </h3>
         <p>
@@ -645,12 +645,12 @@ export default function Page() {
         {/* ------------------------------------------------------------------ */}
         <h2
           id="faq"
-          className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight"
+          className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight"
         >
           Domande frequenti
         </h2>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Il tool AI Label di SammaPix è gratuito?
         </h3>
         <p>
@@ -659,7 +659,7 @@ export default function Page() {
           più immagini contemporaneamente, è disponibile per gli utenti Pro.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Le mie immagini vengono caricate su un server?
         </h3>
         <p>
@@ -668,7 +668,7 @@ export default function Page() {
           per la modalità batch.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           L&apos;etichetta visibile basta per la norma UE?
         </h3>
         <p>
@@ -682,7 +682,7 @@ export default function Page() {
           legale: per valutazioni specifiche rivolgiti a un professionista.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Posso etichettare più foto in batch?
         </h3>
         <p>
@@ -691,7 +691,7 @@ export default function Page() {
           gestire campagne pubblicitarie, lanci di prodotto o archivi di contenuti AI.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Quali formati di immagine supporta il tool?
         </h3>
         <p>
@@ -699,7 +699,7 @@ export default function Page() {
           Safari, Edge) sia su desktop sia su mobile, senza installare estensioni o applicazioni.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Posso personalizzare il testo dell&apos;etichetta?
         </h3>
         <p>
@@ -710,7 +710,7 @@ export default function Page() {
         </p>
 
         {/* Guide correlate */}
-        <h2 className="text-lg font-semibold text-gray-900 dark:text-[#E5E5E5] mt-8 mb-3">
+        <h2 className="font-display text-lg font-semibold text-gray-900 mt-8 mb-3">
           Guide correlate
         </h2>
         <ul className="list-disc pl-5 space-y-1">

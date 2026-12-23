@@ -4,8 +4,8 @@ import { Globe, Github, Linkedin } from "lucide-react";
 
 export default function AuthorBox() {
   return (
-    <div className="mt-12 border-t border-[#E5E5E5] dark:border-[#2A2A2A] pt-8">
-      <p className="text-[10px] font-semibold uppercase tracking-widest text-[#A3A3A3] dark:text-[#525252] mb-4">
+    <div className="mt-12 border-t border-hair pt-8">
+      <p className="text-[10px] font-semibold uppercase tracking-widest text-grey/70 mb-4">
         Written by
       </p>
 
@@ -24,17 +24,17 @@ export default function AuthorBox() {
           <div className="flex items-center gap-2 flex-wrap">
             <Link
               href="/about"
-              className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] hover:underline underline-offset-2"
+              className="text-sm font-semibold text-ink hover:underline underline-offset-2"
             >
               Luca Sammarco
             </Link>
-            <span className="text-[#D4D4D4] dark:text-[#404040]">/</span>
+            <span className="text-[#D4D4D4]">/</span>
             <div className="flex items-center gap-1.5">
               <a
                 href="https://lucasammarco.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[#A3A3A3] hover:text-[#525252] dark:hover:text-[#E5E5E5] transition-colors"
+                className="text-grey/70 hover:text-grey transition-colors"
                 aria-label="lucasammarco.com"
               >
                 <Globe className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -43,7 +43,7 @@ export default function AuthorBox() {
                 href="https://github.com/samma1997"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[#A3A3A3] hover:text-[#525252] dark:hover:text-[#E5E5E5] transition-colors"
+                className="text-grey/70 hover:text-grey transition-colors"
                 aria-label="GitHub"
               >
                 <Github className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -52,7 +52,7 @@ export default function AuthorBox() {
                 href="https://www.linkedin.com/in/luca-sammarco-a88b8a148/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[#A3A3A3] hover:text-[#525252] dark:hover:text-[#E5E5E5] transition-colors"
+                className="text-grey/70 hover:text-grey transition-colors"
                 aria-label="LinkedIn"
               >
                 <Linkedin className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -61,7 +61,7 @@ export default function AuthorBox() {
           </div>
 
           {/* Title — subtle, one line */}
-          <p className="text-xs text-[#737373] dark:text-[#A3A3A3] mt-0.5">
+          <p className="text-xs text-grey mt-0.5">
             Founder of SammaPix &middot; Digital Product Builder
           </p>
         </div>

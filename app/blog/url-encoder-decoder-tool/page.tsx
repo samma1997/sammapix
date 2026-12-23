@@ -266,36 +266,36 @@ export default function UrlEncoderDecoderToolPage() {
               className="w-full max-h-[460px] object-cover rounded-lg"
               loading="eager"
             />
-            <figcaption className="text-xs text-[#A3A3A3] mt-2 text-center">
+            <figcaption className="text-xs text-grey/70 mt-2 text-center">
               Encoding URL parameters correctly is one of those small things that prevents hours of debugging broken API requests.
             </figcaption>
           </figure>
         }
         ctaBlock={
-          <div className="bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 rounded-md p-6">
-            <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mb-2">
+          <div className="bg-paper border border-hair rounded-md p-6">
+            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
               Encode or decode any URL — no install, no upload
             </h3>
-            <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-4">
+            <p className="text-sm text-gray-600 mb-4">
               Native encodeURIComponent / decodeURIComponent. Handles spaces, &, =, /, Unicode. Runs 100% in your browser. Free, no signup.
             </p>
             <div className="flex flex-wrap gap-3 items-center">
               <Link
                 href="/tools/url-encode-decode"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 dark:bg-white text-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
               >
                 Open URL Encoder / Decoder, Free
                 <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
               </Link>
               <Link
                 href="/blog/url-encode-decode-online"
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6366F1] hover:text-[#4F46E5]"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-ink"
               >
                 Percent-encoding explained <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
               </Link>
               <Link
                 href="/tools/hash-generator"
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6366F1] hover:text-[#4F46E5]"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-ink"
               >
                 Hash Generator <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
               </Link>
@@ -306,97 +306,97 @@ export default function UrlEncoderDecoderToolPage() {
 
         {/* ── Section 1: Why encode or decode ──────────────────────────────── */}
 
-        <h2 id="why-encode-decode" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="why-encode-decode" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Why you need to encode or decode a URL
         </h2>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
-          URLs can only safely carry a limited character set. Characters like spaces, ampersands (<code className="text-xs bg-gray-100 dark:bg-[#2A2A2A] px-1 py-0.5 rounded font-mono">&amp;</code>), equal signs (<code className="text-xs bg-gray-100 dark:bg-[#2A2A2A] px-1 py-0.5 rounded font-mono">=</code>), slashes (<code className="text-xs bg-gray-100 dark:bg-[#2A2A2A] px-1 py-0.5 rounded font-mono">/</code>), question marks (<code className="text-xs bg-gray-100 dark:bg-[#2A2A2A] px-1 py-0.5 rounded font-mono">?</code>), and hash signs (<code className="text-xs bg-gray-100 dark:bg-[#2A2A2A] px-1 py-0.5 rounded font-mono">#</code>) have specific structural meanings. When they appear inside a parameter value, they break the URL parser&apos;s ability to understand where one part ends and the next begins.
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+          URLs can only safely carry a limited character set. Characters like spaces, ampersands (<code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">&amp;</code>), equal signs (<code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">=</code>), slashes (<code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">/</code>), question marks (<code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">?</code>), and hash signs (<code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">#</code>) have specific structural meanings. When they appear inside a parameter value, they break the URL parser&apos;s ability to understand where one part ends and the next begins.
         </p>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
-          Encoding is needed when you are <strong className="text-gray-800 dark:text-[#E5E5E5]">building</strong> a URL: constructing a search query with user input, passing a redirect URL as a parameter, building an API request where parameter values contain special characters, or forming a link where the displayed text becomes a URL component.
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+          Encoding is needed when you are <strong className="text-gray-800">building</strong> a URL: constructing a search query with user input, passing a redirect URL as a parameter, building an API request where parameter values contain special characters, or forming a link where the displayed text becomes a URL component.
         </p>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
-          Decoding is needed when you are <strong className="text-gray-800 dark:text-[#E5E5E5]">reading</strong> a URL: making sense of a percent-encoded link someone sent you, debugging a 400 Bad Request to understand what the server actually received, extracting the value of a URL parameter that contains encoded characters, or reading log files that contain raw URL-encoded request paths.
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+          Decoding is needed when you are <strong className="text-gray-800">reading</strong> a URL: making sense of a percent-encoded link someone sent you, debugging a 400 Bad Request to understand what the server actually received, extracting the value of a URL parameter that contains encoded characters, or reading log files that contain raw URL-encoded request paths.
         </p>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
-          Both operations require no software installation. Every modern browser includes JavaScript&apos;s native <code className="text-xs bg-gray-100 dark:bg-[#2A2A2A] px-1 py-0.5 rounded font-mono">encodeURIComponent</code> and <code className="text-xs bg-gray-100 dark:bg-[#2A2A2A] px-1 py-0.5 rounded font-mono">decodeURIComponent</code> functions, and the SammaPix URL Encode / Decode tool exposes those functions through a simple interface — paste, click, copy.
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+          Both operations require no software installation. Every modern browser includes JavaScript&apos;s native <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">encodeURIComponent</code> and <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">decodeURIComponent</code> functions, and the SammaPix URL Encode / Decode tool exposes those functions through a simple interface — paste, click, copy.
         </p>
 
         {/* ── Section 2: Encode step by step ───────────────────────────────── */}
 
-        <h2 id="encode-step-by-step" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="encode-step-by-step" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           How to encode a URL parameter: step by step
         </h2>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           The most common encoding task: you have a piece of data (a search term, a user name, a file path, a redirect URL) and you need to embed it safely inside a URL as a query parameter value. Here is the exact process.
         </p>
 
         <ol className="mb-4 space-y-3">
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Open <Link href="/tools/url-encode-decode" className="text-[#6366F1] hover:underline">sammapix.com/tools/url-encode-decode</Link>.</strong> No install, no account. Works in any browser.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Open <Link href="/tools/url-encode-decode" className="text-ink hover:underline">sammapix.com/tools/url-encode-decode</Link>.</strong> No install, no account. Works in any browser.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Paste your raw value.</strong> Paste only the parameter value — not the full URL, not the key name, just the value. For example, if you want to pass the search term &quot;coffee &amp; donuts&quot;, paste that string. If you want to pass a redirect URL like <code className="text-xs bg-gray-100 dark:bg-[#2A2A2A] px-1 py-0.5 rounded font-mono">https://app.com/profile?id=42&amp;tab=settings</code>, paste the full redirect URL.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Paste your raw value.</strong> Paste only the parameter value — not the full URL, not the key name, just the value. For example, if you want to pass the search term &quot;coffee &amp; donuts&quot;, paste that string. If you want to pass a redirect URL like <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">https://app.com/profile?id=42&amp;tab=settings</code>, paste the full redirect URL.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Click Encode.</strong> The tool applies <code className="text-xs bg-gray-100 dark:bg-[#2A2A2A] px-1 py-0.5 rounded font-mono">encodeURIComponent</code>. Every character except letters, digits, hyphen, underscore, period, and tilde is converted to its <code className="text-xs bg-gray-100 dark:bg-[#2A2A2A] px-1 py-0.5 rounded font-mono">%XX</code> form.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Click Encode.</strong> The tool applies <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">encodeURIComponent</code>. Every character except letters, digits, hyphen, underscore, period, and tilde is converted to its <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">%XX</code> form.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Copy the encoded result.</strong> The output is <code className="text-xs bg-gray-100 dark:bg-[#2A2A2A] px-1 py-0.5 rounded font-mono">coffee%20%26%20donuts</code> for the search term, or <code className="text-xs bg-gray-100 dark:bg-[#2A2A2A] px-1 py-0.5 rounded font-mono">https%3A%2F%2Fapp.com%2Fprofile%3Fid%3D42%26tab%3Dsettings</code> for the redirect URL.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Copy the encoded result.</strong> The output is <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">coffee%20%26%20donuts</code> for the search term, or <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">https%3A%2F%2Fapp.com%2Fprofile%3Fid%3D42%26tab%3Dsettings</code> for the redirect URL.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Append it to your URL.</strong> Use it as the value in your query string: <code className="text-xs bg-gray-100 dark:bg-[#2A2A2A] px-1 py-0.5 rounded font-mono">https://api.example.com/search?q=coffee%20%26%20donuts</code>, or for the redirect: <code className="text-xs bg-gray-100 dark:bg-[#2A2A2A] px-1 py-0.5 rounded font-mono">https://auth.example.com/login?next=https%3A%2F%2Fapp.com%2Fprofile%3Fid%3D42%26tab%3Dsettings</code>.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Append it to your URL.</strong> Use it as the value in your query string: <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">https://api.example.com/search?q=coffee%20%26%20donuts</code>, or for the redirect: <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">https://auth.example.com/login?next=https%3A%2F%2Fapp.com%2Fprofile%3Fid%3D42%26tab%3Dsettings</code>.
           </li>
         </ol>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
-          Critical rule: <strong className="text-gray-800 dark:text-[#E5E5E5]">encode the value only, not the entire URL</strong>. Encoding the full URL with encodeURIComponent would encode the <code className="text-xs bg-gray-100 dark:bg-[#2A2A2A] px-1 py-0.5 rounded font-mono">://</code> and the <code className="text-xs bg-gray-100 dark:bg-[#2A2A2A] px-1 py-0.5 rounded font-mono">?</code> that separate scheme from host and path from query — destroying the URL&apos;s structure. Only encode the pieces of data you are embedding as values.
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+          Critical rule: <strong className="text-gray-800">encode the value only, not the entire URL</strong>. Encoding the full URL with encodeURIComponent would encode the <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">://</code> and the <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">?</code> that separate scheme from host and path from query — destroying the URL&apos;s structure. Only encode the pieces of data you are embedding as values.
         </p>
 
         {/* ── Section 3: Decode step by step ───────────────────────────────── */}
 
-        <h2 id="decode-step-by-step" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="decode-step-by-step" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           How to decode a percent-encoded URL: step by step
         </h2>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
-          You received a URL like <code className="text-xs bg-gray-100 dark:bg-[#2A2A2A] px-1 py-0.5 rounded font-mono">https://example.com/search?q=caf%C3%A9%20au%20lait%20%26%20croissant&amp;lang=fr</code> and want to read it in plain text. Or you are reading server logs and trying to understand what values arrived in a request. The decode process is the reverse of encoding.
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+          You received a URL like <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">https://example.com/search?q=caf%C3%A9%20au%20lait%20%26%20croissant&amp;lang=fr</code> and want to read it in plain text. Or you are reading server logs and trying to understand what values arrived in a request. The decode process is the reverse of encoding.
         </p>
 
         <ol className="mb-4 space-y-3">
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Open <Link href="/tools/url-encode-decode" className="text-[#6366F1] hover:underline">sammapix.com/tools/url-encode-decode</Link>.</strong>
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Open <Link href="/tools/url-encode-decode" className="text-ink hover:underline">sammapix.com/tools/url-encode-decode</Link>.</strong>
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Paste the percent-encoded string.</strong> You can paste the full URL or just the encoded parameter value. For a full URL, decode to see the query string in readable form. For a specific value, paste just the value portion.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Paste the percent-encoded string.</strong> You can paste the full URL or just the encoded parameter value. For a full URL, decode to see the query string in readable form. For a specific value, paste just the value portion.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Click Decode.</strong> The tool applies <code className="text-xs bg-gray-100 dark:bg-[#2A2A2A] px-1 py-0.5 rounded font-mono">decodeURIComponent</code>. Every <code className="text-xs bg-gray-100 dark:bg-[#2A2A2A] px-1 py-0.5 rounded font-mono">%XX</code> sequence is replaced with the corresponding UTF-8 character. <code className="text-xs bg-gray-100 dark:bg-[#2A2A2A] px-1 py-0.5 rounded font-mono">%20</code> → space, <code className="text-xs bg-gray-100 dark:bg-[#2A2A2A] px-1 py-0.5 rounded font-mono">%26</code> → &amp;, <code className="text-xs bg-gray-100 dark:bg-[#2A2A2A] px-1 py-0.5 rounded font-mono">%C3%A9</code> → é.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Click Decode.</strong> The tool applies <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">decodeURIComponent</code>. Every <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">%XX</code> sequence is replaced with the corresponding UTF-8 character. <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">%20</code> → space, <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">%26</code> → &amp;, <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">%C3%A9</code> → é.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Read or copy the result.</strong> The decoded output for the example above: <code className="text-xs bg-gray-100 dark:bg-[#2A2A2A] px-1 py-0.5 rounded font-mono">https://example.com/search?q=café au lait &amp; croissant&lang=fr</code>. Now you can read what the original search query was.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Read or copy the result.</strong> The decoded output for the example above: <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">https://example.com/search?q=café au lait &amp; croissant&lang=fr</code>. Now you can read what the original search query was.
           </li>
         </ol>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
-          If the input contains a malformed sequence (an incomplete or invalid <code className="text-xs bg-gray-100 dark:bg-[#2A2A2A] px-1 py-0.5 rounded font-mono">%XX</code> code), the tool displays an error message rather than crashing silently. This helps you identify the exact problematic character in a poorly formed URL.
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+          If the input contains a malformed sequence (an incomplete or invalid <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">%XX</code> code), the tool displays an error message rather than crashing silently. This helps you identify the exact problematic character in a poorly formed URL.
         </p>
 
         {/* ── Tool CTA #1 ────────────────────────────────────────────────── */}
 
-        <div data-tts-skip className="bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 rounded-md p-5 mb-8">
-          <p className="text-sm font-medium text-gray-900 dark:text-[#E5E5E5] mb-2">Encode or decode any URL — runs instantly in your browser</p>
-          <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-3">
+        <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
+          <p className="text-sm font-medium text-gray-900 mb-2">Encode or decode any URL — runs instantly in your browser</p>
+          <p className="text-sm text-gray-600 mb-3">
             Native encodeURIComponent / decodeURIComponent. No install, no server, no upload. Free.
           </p>
           <Link
             href="/tools/url-encode-decode"
-            className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 dark:bg-white text-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
           >
             Open URL Encoder / Decoder, Free <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
           </Link>
@@ -404,11 +404,11 @@ export default function UrlEncoderDecoderToolPage() {
 
         {/* ── Section 4: Component vs full URL ─────────────────────────────── */}
 
-        <h2 id="component-vs-full-url" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="component-vs-full-url" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Encoding a component vs encoding a full URL
         </h2>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           The most important conceptual distinction in URL encoding is whether you are encoding a piece of data (a component) or the URL itself. This determines which encoding function applies.
         </p>
 
@@ -416,52 +416,52 @@ export default function UrlEncoderDecoderToolPage() {
           <table className="w-full text-sm border-collapse">
             <thead>
               <tr>
-                <th className="text-left p-3 bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] font-medium text-gray-900 dark:text-[#E5E5E5]">What you are encoding</th>
-                <th className="text-left p-3 bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] font-medium text-gray-900 dark:text-[#E5E5E5]">Correct function</th>
-                <th className="text-left p-3 bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] font-medium text-gray-900 dark:text-[#E5E5E5]">Example</th>
-                <th className="text-left p-3 bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] font-medium text-gray-900 dark:text-[#E5E5E5]">Why</th>
+                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">What you are encoding</th>
+                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Correct function</th>
+                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Example</th>
+                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Why</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">A query parameter value</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-mono text-xs">encodeURIComponent</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-mono text-xs">coffee &amp; donuts → coffee%20%26%20donuts</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Must encode & and = so they are not mistaken for URL structure</td>
+                <td className="p-3 border border-gray-200 text-gray-600">A query parameter value</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-mono text-xs">encodeURIComponent</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-mono text-xs">coffee &amp; donuts → coffee%20%26%20donuts</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Must encode & and = so they are not mistaken for URL structure</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">A path segment with special chars</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-mono text-xs">encodeURIComponent</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-mono text-xs">my folder/file → my%20folder%2Ffile</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">The / must not create spurious path segments</td>
+                <td className="p-3 border border-gray-200 text-gray-600">A path segment with special chars</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-mono text-xs">encodeURIComponent</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-mono text-xs">my folder/file → my%20folder%2Ffile</td>
+                <td className="p-3 border border-gray-200 text-gray-600">The / must not create spurious path segments</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">A redirect URL as a parameter</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-mono text-xs">encodeURIComponent</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-mono text-xs">https://x.com/?a=1 → https%3A%2F%2Fx.com%2F%3Fa%3D1</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">The entire URL is a data value — all structural chars must be encoded</td>
+                <td className="p-3 border border-gray-200 text-gray-600">A redirect URL as a parameter</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-mono text-xs">encodeURIComponent</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-mono text-xs">https://x.com/?a=1 → https%3A%2F%2Fx.com%2F%3Fa%3D1</td>
+                <td className="p-3 border border-gray-200 text-gray-600">The entire URL is a data value — all structural chars must be encoded</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">A full URL with non-ASCII chars</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-mono text-xs">encodeURI</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-mono text-xs">https://x.com/café → https://x.com/caf%C3%A9</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Encodes non-ASCII but preserves : // / ? & = so the URL stays valid</td>
+                <td className="p-3 border border-gray-200 text-gray-600">A full URL with non-ASCII chars</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-mono text-xs">encodeURI</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-mono text-xs">https://x.com/café → https://x.com/caf%C3%A9</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Encodes non-ASCII but preserves : // / ? & = so the URL stays valid</td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
-          The SammaPix URL Encode / Decode tool uses <code className="text-xs bg-gray-100 dark:bg-[#2A2A2A] px-1 py-0.5 rounded font-mono">encodeURIComponent</code> for encoding, making it the correct tool for encoding data values. For encoding a full URL to make it safe to paste in a browser, the browser itself will handle it — type or paste a URL with spaces directly and the browser encodes it automatically. You rarely need encodeURI in practice.
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+          The SammaPix URL Encode / Decode tool uses <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">encodeURIComponent</code> for encoding, making it the correct tool for encoding data values. For encoding a full URL to make it safe to paste in a browser, the browser itself will handle it — type or paste a URL with spaces directly and the browser encodes it automatically. You rarely need encodeURI in practice.
         </p>
 
         {/* ── Section 5: Common errors ──────────────────────────────────────── */}
 
-        <h2 id="common-errors" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="common-errors" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Common errors and how to fix them
         </h2>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           URL encoding errors are often silent — they do not always throw an error. Instead, a request succeeds but returns wrong data, or a link redirects to the wrong page. Here are the patterns that cause the most debugging time.
         </p>
 
@@ -469,41 +469,41 @@ export default function UrlEncoderDecoderToolPage() {
           <table className="w-full text-sm border-collapse">
             <thead>
               <tr>
-                <th className="text-left p-3 bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] font-medium text-gray-900 dark:text-[#E5E5E5]">Error</th>
-                <th className="text-left p-3 bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] font-medium text-gray-900 dark:text-[#E5E5E5]">Symptom</th>
-                <th className="text-left p-3 bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] font-medium text-gray-900 dark:text-[#E5E5E5]">Fix</th>
+                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Error</th>
+                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Symptom</th>
+                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Fix</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">Double encoding</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">%20 becomes %2520 in the final URL. Server receives wrong value.</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Encode each raw value exactly once. Decode first if input may already be encoded.</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Double encoding</td>
+                <td className="p-3 border border-gray-200 text-gray-600">%20 becomes %2520 in the final URL. Server receives wrong value.</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Encode each raw value exactly once. Decode first if input may already be encoded.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">Using encodeURI on parameter values</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">&amp; and = are not encoded. Query string splits incorrectly at the unencoded &amp;.</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Always use encodeURIComponent for parameter values.</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Using encodeURI on parameter values</td>
+                <td className="p-3 border border-gray-200 text-gray-600">&amp; and = are not encoded. Query string splits incorrectly at the unencoded &amp;.</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Always use encodeURIComponent for parameter values.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">Unencoded # in a value</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Everything after the # is treated as a fragment, not sent to the server.</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Encode # as %23 in any parameter value containing a hash sign.</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Unencoded # in a value</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Everything after the # is treated as a fragment, not sent to the server.</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Encode # as %23 in any parameter value containing a hash sign.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">Malformed percent sequence</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">decodeURIComponent throws URIError. Request fails or returns 400.</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Check for truncated copy-paste. Paste into the decode tool to see the error position.</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Malformed percent sequence</td>
+                <td className="p-3 border border-gray-200 text-gray-600">decodeURIComponent throws URIError. Request fails or returns 400.</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Check for truncated copy-paste. Paste into the decode tool to see the error position.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">+ decoded as a literal plus sign</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Search query shows "hello+world" instead of "hello world".</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Replace + with %20 before decoding, or use a form-specific decoder if input is form-encoded.</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">+ decoded as a literal plus sign</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Search query shows "hello+world" instead of "hello world".</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Replace + with %20 before decoding, or use a form-specific decoder if input is form-encoded.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">Encoding the full URL instead of the value</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">The URL becomes one giant encoded string — browser cannot parse it.</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Only encode the data values you embed in the URL, not the URL structure itself.</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Encoding the full URL instead of the value</td>
+                <td className="p-3 border border-gray-200 text-gray-600">The URL becomes one giant encoded string — browser cannot parse it.</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Only encode the data values you embed in the URL, not the URL structure itself.</td>
               </tr>
             </tbody>
           </table>
@@ -511,21 +511,21 @@ export default function UrlEncoderDecoderToolPage() {
 
         {/* ── Tool CTA #2 ────────────────────────────────────────────────── */}
 
-        <div data-tts-skip className="bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 rounded-md p-5 mb-8">
-          <p className="text-sm font-medium text-gray-900 dark:text-[#E5E5E5] mb-2">Debug a broken URL — decode and check what arrived</p>
-          <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-3">
+        <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
+          <p className="text-sm font-medium text-gray-900 mb-2">Debug a broken URL — decode and check what arrived</p>
+          <p className="text-sm text-gray-600 mb-3">
             Paste the raw or encoded URL and decode it to see what the server actually received. Catches double encoding, malformed sequences, and misused + signs.
           </p>
           <div className="flex flex-wrap gap-3">
             <Link
               href="/tools/url-encode-decode"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 dark:bg-white text-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
             >
               Open URL Encoder / Decoder, Free <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
             <Link
               href="/blog/url-encode-decode-online"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6366F1] hover:text-[#4F46E5]"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-ink"
             >
               Percent-encoding reference guide <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
@@ -534,108 +534,108 @@ export default function UrlEncoderDecoderToolPage() {
 
         {/* ── Section 6: Practical examples ────────────────────────────────── */}
 
-        <h2 id="practical-examples" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="practical-examples" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Practical examples: API params, redirects, spaces and &amp; characters
         </h2>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           Here are the scenarios that come up most often in real development, with before and after examples showing exactly what encoding produces.
         </p>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
-          <strong className="text-gray-800 dark:text-[#E5E5E5]">Example 1 — Search query with space and ampersand.</strong> A user types &quot;coffee &amp; donuts&quot; into a search box. You need to pass it as the <code className="text-xs bg-gray-100 dark:bg-[#2A2A2A] px-1 py-0.5 rounded font-mono">q</code> parameter:
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+          <strong className="text-gray-800">Example 1 — Search query with space and ampersand.</strong> A user types &quot;coffee &amp; donuts&quot; into a search box. You need to pass it as the <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">q</code> parameter:
         </p>
 
-        <pre className="bg-gray-50 dark:bg-[#1E1E1E] border border-gray-200 dark:border-[#2A2A2A] rounded-md p-4 text-xs font-mono text-gray-700 dark:text-[#D4D4D4] overflow-x-auto mb-4">
+        <pre className="bg-gray-50 border border-gray-200 rounded-md p-4 text-xs font-mono text-gray-700 overflow-x-auto mb-4">
 {`Input:   coffee & donuts
 Encoded: coffee%20%26%20donuts
 Full URL: https://api.example.com/search?q=coffee%20%26%20donuts`}
         </pre>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
-          Without encoding, the raw &amp; would be interpreted as a query parameter separator, and the server would receive <code className="text-xs bg-gray-100 dark:bg-[#2A2A2A] px-1 py-0.5 rounded font-mono">q=coffee</code> and a second unnamed parameter <code className="text-xs bg-gray-100 dark:bg-[#2A2A2A] px-1 py-0.5 rounded font-mono">donuts</code> — a silently wrong result.
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+          Without encoding, the raw &amp; would be interpreted as a query parameter separator, and the server would receive <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">q=coffee</code> and a second unnamed parameter <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">donuts</code> — a silently wrong result.
         </p>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
-          <strong className="text-gray-800 dark:text-[#E5E5E5]">Example 2 — Redirect URL as a parameter.</strong> After login, redirect the user to their original destination. The destination URL is passed as a parameter:
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+          <strong className="text-gray-800">Example 2 — Redirect URL as a parameter.</strong> After login, redirect the user to their original destination. The destination URL is passed as a parameter:
         </p>
 
-        <pre className="bg-gray-50 dark:bg-[#1E1E1E] border border-gray-200 dark:border-[#2A2A2A] rounded-md p-4 text-xs font-mono text-gray-700 dark:text-[#D4D4D4] overflow-x-auto mb-4">
+        <pre className="bg-gray-50 border border-gray-200 rounded-md p-4 text-xs font-mono text-gray-700 overflow-x-auto mb-4">
 {`Input:   https://app.com/dashboard?tab=settings&plan=pro
 Encoded: https%3A%2F%2Fapp.com%2Fdashboard%3Ftab%3Dsettings%26plan%3Dpro
 Full URL: https://auth.example.com/login?next=https%3A%2F%2Fapp.com%2Fdashboard%3Ftab%3Dsettings%26plan%3Dpro`}
         </pre>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
-          <strong className="text-gray-800 dark:text-[#E5E5E5]">Example 3 — Decoding a URL received from a third-party system.</strong> You receive a webhook URL from a payment provider:
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+          <strong className="text-gray-800">Example 3 — Decoding a URL received from a third-party system.</strong> You receive a webhook URL from a payment provider:
         </p>
 
-        <pre className="bg-gray-50 dark:bg-[#1E1E1E] border border-gray-200 dark:border-[#2A2A2A] rounded-md p-4 text-xs font-mono text-gray-700 dark:text-[#D4D4D4] overflow-x-auto mb-4">
+        <pre className="bg-gray-50 border border-gray-200 rounded-md p-4 text-xs font-mono text-gray-700 overflow-x-auto mb-4">
 {`Received: https://myapp.com/webhook?event=payment.success&amount=29.99%20EUR&customer=Marie%20Curie
 Decoded:  https://myapp.com/webhook?event=payment.success&amount=29.99 EUR&customer=Marie Curie`}
         </pre>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
-          <strong className="text-gray-800 dark:text-[#E5E5E5]">Example 4 — Non-ASCII characters (Unicode).</strong> A French product name containing accented characters:
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+          <strong className="text-gray-800">Example 4 — Non-ASCII characters (Unicode).</strong> A French product name containing accented characters:
         </p>
 
-        <pre className="bg-gray-50 dark:bg-[#1E1E1E] border border-gray-200 dark:border-[#2A2A2A] rounded-md p-4 text-xs font-mono text-gray-700 dark:text-[#D4D4D4] overflow-x-auto mb-4">
+        <pre className="bg-gray-50 border border-gray-200 rounded-md p-4 text-xs font-mono text-gray-700 overflow-x-auto mb-4">
 {`Input:   café au lait
 Encoded: caf%C3%A9%20au%20lait
 Full URL: https://shop.example.com/search?name=caf%C3%A9%20au%20lait`}
         </pre>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
-          The é character encodes as <code className="text-xs bg-gray-100 dark:bg-[#2A2A2A] px-1 py-0.5 rounded font-mono">%C3%A9</code> — its UTF-8 byte sequence (0xC3 0xA9) expressed as two percent-encoded bytes. Any Unicode character, including Chinese, Arabic, emoji, and diacritics, encodes the same way.
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+          The é character encodes as <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">%C3%A9</code> — its UTF-8 byte sequence (0xC3 0xA9) expressed as two percent-encoded bytes. Any Unicode character, including Chinese, Arabic, emoji, and diacritics, encodes the same way.
         </p>
 
         {/* ── Section 7: Privacy ───────────────────────────────────────────── */}
 
-        <h2 id="privacy-no-upload" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="privacy-no-upload" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Why no-upload matters for URL encoding
         </h2>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           URL encoding might seem like a trivial operation — it is, after all, just character substitution. But the strings you encode or decode frequently contain sensitive data. Consider what commonly appears in URLs:
         </p>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Authentication tokens.</strong> OAuth tokens, JWT tokens, and session IDs often appear as query parameters in callback URLs. Pasting these into an online tool that sends them to a server exposes them.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800">Authentication tokens.</strong> OAuth tokens, JWT tokens, and session IDs often appear as query parameters in callback URLs. Pasting these into an online tool that sends them to a server exposes them.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">API keys.</strong> Developers sometimes embed API keys directly in URLs for quick testing. An encode/decode tool that logs inputs would capture these keys.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800">API keys.</strong> Developers sometimes embed API keys directly in URLs for quick testing. An encode/decode tool that logs inputs would capture these keys.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Internal endpoint paths.</strong> URLs pointing to internal services, admin panels, or staging environments reveal infrastructure when logged by a third-party tool.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800">Internal endpoint paths.</strong> URLs pointing to internal services, admin panels, or staging environments reveal infrastructure when logged by a third-party tool.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">User-submitted data.</strong> If you decode a URL containing user email addresses, names, or personal identifiers, exposing those to a server violates the data minimization principle of GDPR and similar regulations.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800">User-submitted data.</strong> If you decode a URL containing user email addresses, names, or personal identifiers, exposing those to a server violates the data minimization principle of GDPR and similar regulations.
           </li>
         </ul>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           The SammaPix URL Encode / Decode tool makes no network requests during encoding or decoding. The computation happens entirely in your browser tab using native JavaScript functions. Open browser DevTools (F12), go to the Network tab, filter by XHR or All, and paste or type any string — you will see no outgoing requests carrying your input. The only requests the page makes are for its own assets (CSS, fonts, the JS bundle) on page load.
         </p>
 
         {/* ── Tool CTA #3 ────────────────────────────────────────────────── */}
 
-        <div data-tts-skip className="bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] rounded-md p-5 mb-8">
-          <p className="text-sm font-medium text-gray-900 dark:text-[#E5E5E5] mb-2">Developer tools that run in your browser — no upload, no server</p>
-          <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-3">
+        <div data-tts-skip className="bg-gray-50 border border-gray-200 rounded-md p-5 mb-8">
+          <p className="text-sm font-medium text-gray-900 mb-2">Developer tools that run in your browser — no upload, no server</p>
+          <p className="text-sm text-gray-600 mb-3">
             URL encoding, hash generation, QR codes, Base64 encoding — all client-side.
           </p>
           <div className="flex flex-wrap gap-3">
-            <Link href="/tools/url-encode-decode" className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6366F1] hover:text-[#4F46E5]">
+            <Link href="/tools/url-encode-decode" className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-ink">
               URL Encode / Decode <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
-            <Link href="/tools/hash-generator" className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6366F1] hover:text-[#4F46E5]">
+            <Link href="/tools/hash-generator" className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-ink">
               Hash Generator <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
-            <Link href="/tools/qr-code-generator" className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6366F1] hover:text-[#4F46E5]">
+            <Link href="/tools/qr-code-generator" className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-ink">
               QR Code Generator <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
-            <Link href="/tools/image-to-base64" className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6366F1] hover:text-[#4F46E5]">
+            <Link href="/tools/image-to-base64" className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-ink">
               Image to Base64 <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
           </div>
@@ -643,35 +643,35 @@ Full URL: https://shop.example.com/search?name=caf%C3%A9%20au%20lait`}
 
         {/* ── Section 8: Related tools ──────────────────────────────────────── */}
 
-        <h2 id="related-tools" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="related-tools" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Related tools
         </h2>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]"><Link href="/tools/url-encode-decode" className="text-[#6366F1] hover:underline">URL Encode / Decode</Link></strong>: the tool covered in this article. Native encodeURIComponent / decodeURIComponent. No upload, no server. See also: <Link href="/blog/url-encode-decode-online" className="text-[#6366F1] hover:underline">percent-encoding reference guide</Link>.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800"><Link href="/tools/url-encode-decode" className="text-ink hover:underline">URL Encode / Decode</Link></strong>: the tool covered in this article. Native encodeURIComponent / decodeURIComponent. No upload, no server. See also: <Link href="/blog/url-encode-decode-online" className="text-ink hover:underline">percent-encoding reference guide</Link>.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]"><Link href="/tools/hash-generator" className="text-[#6366F1] hover:underline">Hash Generator</Link></strong>: generate MD5, SHA-1, SHA-256, SHA-384, or SHA-512 hashes from text or files. Useful for checksums, file integrity, and verifying downloads. See <Link href="/blog/hash-generator-online" className="text-[#6366F1] hover:underline">hash generator guide</Link>.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800"><Link href="/tools/hash-generator" className="text-ink hover:underline">Hash Generator</Link></strong>: generate MD5, SHA-1, SHA-256, SHA-384, or SHA-512 hashes from text or files. Useful for checksums, file integrity, and verifying downloads. See <Link href="/blog/hash-generator-online" className="text-ink hover:underline">hash generator guide</Link>.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]"><Link href="/tools/qr-code-generator" className="text-[#6366F1] hover:underline">QR Code Generator</Link></strong>: generate QR codes from any URL, text, Wi-Fi, email, or vCard. No signup, no expiry, download PNG or SVG. See <Link href="/blog/qr-code-generator-online" className="text-[#6366F1] hover:underline">QR code generator guide</Link>.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800"><Link href="/tools/qr-code-generator" className="text-ink hover:underline">QR Code Generator</Link></strong>: generate QR codes from any URL, text, Wi-Fi, email, or vCard. No signup, no expiry, download PNG or SVG. See <Link href="/blog/qr-code-generator-online" className="text-ink hover:underline">QR code generator guide</Link>.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]"><Link href="/tools/image-to-base64" className="text-[#6366F1] hover:underline">Image to Base64</Link></strong>: encode any image to a Base64 data URI for embedding in HTML, CSS, or API payloads. No upload, no server. See <Link href="/blog/image-to-base64-online" className="text-[#6366F1] hover:underline">Image to Base64 guide</Link>.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800"><Link href="/tools/image-to-base64" className="text-ink hover:underline">Image to Base64</Link></strong>: encode any image to a Base64 data URI for embedding in HTML, CSS, or API payloads. No upload, no server. See <Link href="/blog/image-to-base64-online" className="text-ink hover:underline">Image to Base64 guide</Link>.
           </li>
         </ul>
 
         {/* ── FAQ ──────────────────────────────────────────────────────────── */}
 
         <section id="faq">
-          <h2 className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+          <h2 className="font-display text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
             FAQ
           </h2>
           {faqSchema.mainEntity.map((item, i) => (
             <div key={i} className="mb-6">
-              <h3 className="text-base font-medium text-gray-900 dark:text-[#E5E5E5] mb-2">{item.name}</h3>
-              <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed">{item.acceptedAnswer.text}</p>
+              <h3 className="font-display text-base font-medium text-gray-900 mb-2">{item.name}</h3>
+              <p className="text-sm text-gray-600 leading-relaxed">{item.acceptedAnswer.text}</p>
             </div>
           ))}
         </section>

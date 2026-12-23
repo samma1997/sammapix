@@ -170,129 +170,129 @@ export default function ResizeVideoArticle() {
               className="w-full max-h-[520px] object-cover rounded-lg"
               loading="eager"
             />
-            <figcaption className="text-xs text-[#A3A3A3] mt-2 text-center">
+            <figcaption className="text-xs text-grey/70 mt-2 text-center">
               The right resolution depends on the screen. A chat window does not need 4K.
             </figcaption>
           </figure>
         }
         ctaBlock={
-          <div className="bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 rounded-md p-6">
-            <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mb-2">Resize your video right now</h3>
-            <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-4">
+          <div className="bg-paper border border-hair rounded-md p-6">
+            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">Resize your video right now</h3>
+            <p className="text-sm text-gray-600 mb-4">
               SammaPix Resize Video runs entirely in your browser. Drop a video, pick 1080p, 720p, 480p or 360p,
               and download a smaller file with the aspect ratio kept. No upload, no signup.
             </p>
             <div className="flex flex-wrap gap-3 items-center">
-              <Link href="/tools/resize-video" className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 dark:bg-white text-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors">
+              <Link href="/tools/resize-video" className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors">
                 Open Resize Video, Free <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
               </Link>
-              <Link href="/tools/compress-video" className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6366F1] hover:text-[#4F46E5]">
+              <Link href="/tools/compress-video" className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-ink">
                 Compress video <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
               </Link>
             </div>
           </div>
         }
       >
-        <h2 id="too-many-pixels" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">When a video has too many pixels</h2>
-        <p className="text-[15px] leading-7 text-gray-700 dark:text-[#B5B5B5] mb-4">
+        <h2 id="too-many-pixels" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">When a video has too many pixels</h2>
+        <p className="text-[15px] leading-7 text-gray-700 mb-4">
           Phones shoot in 4K by default now. That is wonderful for a big TV and a problem for almost everything
           else. A 4K clip is a giant file, slow to send, often rejected by upload forms, and completely wasted
           on a phone screen or a chat window where nobody can see the extra detail anyway. The fix is usually
           not fancy compression; it is just resizing the resolution down to something sensible.
         </p>
 
-        <h2 id="what-is-resolution" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">What resolution actually means</h2>
-        <p className="text-[15px] leading-7 text-gray-700 dark:text-[#B5B5B5] mb-4">
+        <h2 id="what-is-resolution" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">What resolution actually means</h2>
+        <p className="text-[15px] leading-7 text-gray-700 mb-4">
           Resolution is simply how many pixels are in each frame. The common steps:
         </p>
         <div className="overflow-x-auto mb-6">
           <table className="w-full text-sm border-collapse">
-            <thead><tr className="border-b border-gray-200 dark:border-[#2A2A2A]"><th className="text-left py-2 pr-4 font-semibold text-gray-900 dark:text-[#E5E5E5]">Name</th><th className="text-left py-2 pr-4 font-semibold text-gray-900 dark:text-[#E5E5E5]">Pixels</th><th className="text-left py-2 font-semibold text-gray-900 dark:text-[#E5E5E5]">Relative size</th></tr></thead>
-            <tbody className="text-gray-700 dark:text-[#B5B5B5]">
-              <tr className="border-b border-gray-100 dark:border-[#222]"><td className="py-2 pr-4">4K</td><td className="py-2 pr-4">3840 x 2160</td><td className="py-2">~8.3 million px</td></tr>
-              <tr className="border-b border-gray-100 dark:border-[#222]"><td className="py-2 pr-4">1080p</td><td className="py-2 pr-4">1920 x 1080</td><td className="py-2">~2.1 million px</td></tr>
-              <tr className="border-b border-gray-100 dark:border-[#222]"><td className="py-2 pr-4">720p</td><td className="py-2 pr-4">1280 x 720</td><td className="py-2">~0.9 million px</td></tr>
+            <thead><tr className="border-b border-gray-200"><th className="text-left py-2 pr-4 font-semibold text-gray-900">Name</th><th className="text-left py-2 pr-4 font-semibold text-gray-900">Pixels</th><th className="text-left py-2 font-semibold text-gray-900">Relative size</th></tr></thead>
+            <tbody className="text-gray-700">
+              <tr className="border-b border-gray-100"><td className="py-2 pr-4">4K</td><td className="py-2 pr-4">3840 x 2160</td><td className="py-2">~8.3 million px</td></tr>
+              <tr className="border-b border-gray-100"><td className="py-2 pr-4">1080p</td><td className="py-2 pr-4">1920 x 1080</td><td className="py-2">~2.1 million px</td></tr>
+              <tr className="border-b border-gray-100"><td className="py-2 pr-4">720p</td><td className="py-2 pr-4">1280 x 720</td><td className="py-2">~0.9 million px</td></tr>
               <tr><td className="py-2 pr-4">480p</td><td className="py-2 pr-4">854 x 480</td><td className="py-2">~0.4 million px</td></tr>
             </tbody>
           </table>
         </div>
-        <p className="text-[15px] leading-7 text-gray-700 dark:text-[#B5B5B5] mb-4">
+        <p className="text-[15px] leading-7 text-gray-700 mb-4">
           Notice how fast the pixel count drops. 4K has four times the pixels of 1080p, and 1080p has more than
           double 720p. Because file size tracks pixel count closely, stepping down one level is the most
           effective single change you can make.
         </p>
 
-        <h2 id="why-resize" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">Why resize a video</h2>
-        <ul className="list-disc pl-5 space-y-2 text-[15px] leading-7 text-gray-700 dark:text-[#B5B5B5] mb-4">
-          <li><strong className="text-gray-900 dark:text-[#E5E5E5]">Smaller files.</strong> The fastest way to shrink a video without fiddling with bitrate.</li>
-          <li><strong className="text-gray-900 dark:text-[#E5E5E5]">Fit a requirement.</strong> Some platforms or apps want a specific maximum resolution.</li>
-          <li><strong className="text-gray-900 dark:text-[#E5E5E5]">Faster everything.</strong> Smaller videos upload, send and load faster, and play smoothly on weak connections.</li>
-          <li><strong className="text-gray-900 dark:text-[#E5E5E5]">No visible downside.</strong> On the screens people actually watch on, well-chosen 720p or 1080p is indistinguishable from 4K.</li>
+        <h2 id="why-resize" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">Why resize a video</h2>
+        <ul className="list-disc pl-5 space-y-2 text-[15px] leading-7 text-gray-700 mb-4">
+          <li><strong className="text-gray-900">Smaller files.</strong> The fastest way to shrink a video without fiddling with bitrate.</li>
+          <li><strong className="text-gray-900">Fit a requirement.</strong> Some platforms or apps want a specific maximum resolution.</li>
+          <li><strong className="text-gray-900">Faster everything.</strong> Smaller videos upload, send and load faster, and play smoothly on weak connections.</li>
+          <li><strong className="text-gray-900">No visible downside.</strong> On the screens people actually watch on, well-chosen 720p or 1080p is indistinguishable from 4K.</li>
         </ul>
 
         {/* CTA 1 */}
-        <div data-tts-skip className="bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 rounded-md p-5 mb-8">
-          <p className="text-sm text-gray-700 dark:text-[#B5B5B5] mb-3">Want to just shrink it? Drop your clip and pick a resolution.</p>
-          <Link href="/tools/resize-video" className="inline-flex items-center gap-2 text-sm font-medium text-[#6366F1] hover:text-[#4F46E5]">Open the Resize Video tool <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} /></Link>
+        <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
+          <p className="text-sm text-gray-700 mb-3">Want to just shrink it? Drop your clip and pick a resolution.</p>
+          <Link href="/tools/resize-video" className="inline-flex items-center gap-2 text-sm font-medium text-ink hover:text-ink">Open the Resize Video tool <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} /></Link>
         </div>
 
-        <h2 id="how-to-resize" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">How to resize a video in your browser</h2>
-        <ol className="list-decimal pl-5 space-y-3 text-[15px] leading-7 text-gray-700 dark:text-[#B5B5B5] mb-4">
-          <li><strong className="text-gray-900 dark:text-[#E5E5E5]">Drop your video.</strong> Open <Link href="/tools/resize-video" className="text-[#6366F1] hover:underline">the Resize Video tool</Link> and drag an MP4, MOV, WebM or MKV onto the page. It is read locally, never uploaded.</li>
-          <li><strong className="text-gray-900 dark:text-[#E5E5E5]">Pick a resolution.</strong> Choose 1080p, 720p, 480p or 360p. The matching width is computed for you so the aspect ratio stays exact.</li>
-          <li><strong className="text-gray-900 dark:text-[#E5E5E5]">Resize and download.</strong> The video is re-encoded at the new resolution with WebCodecs, then download your MP4.</li>
+        <h2 id="how-to-resize" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">How to resize a video in your browser</h2>
+        <ol className="list-decimal pl-5 space-y-3 text-[15px] leading-7 text-gray-700 mb-4">
+          <li><strong className="text-gray-900">Drop your video.</strong> Open <Link href="/tools/resize-video" className="text-ink hover:underline">the Resize Video tool</Link> and drag an MP4, MOV, WebM or MKV onto the page. It is read locally, never uploaded.</li>
+          <li><strong className="text-gray-900">Pick a resolution.</strong> Choose 1080p, 720p, 480p or 360p. The matching width is computed for you so the aspect ratio stays exact.</li>
+          <li><strong className="text-gray-900">Resize and download.</strong> The video is re-encoded at the new resolution with WebCodecs, then download your MP4.</li>
         </ol>
 
-        <h2 id="which-resolution" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">Which resolution should you pick?</h2>
+        <h2 id="which-resolution" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">Which resolution should you pick?</h2>
         <div className="overflow-x-auto mb-6">
           <table className="w-full text-sm border-collapse">
-            <thead><tr className="border-b border-gray-200 dark:border-[#2A2A2A]"><th className="text-left py-2 pr-4 font-semibold text-gray-900 dark:text-[#E5E5E5]">Use</th><th className="text-left py-2 font-semibold text-gray-900 dark:text-[#E5E5E5]">Resolution</th></tr></thead>
-            <tbody className="text-gray-700 dark:text-[#B5B5B5]">
-              <tr className="border-b border-gray-100 dark:border-[#222]"><td className="py-2 pr-4">Large screens, detail matters</td><td className="py-2">1080p</td></tr>
-              <tr className="border-b border-gray-100 dark:border-[#222]"><td className="py-2 pr-4">Chat, social, email (the sweet spot)</td><td className="py-2">720p</td></tr>
-              <tr className="border-b border-gray-100 dark:border-[#222]"><td className="py-2 pr-4">Tight size limits, previews</td><td className="py-2">480p</td></tr>
+            <thead><tr className="border-b border-gray-200"><th className="text-left py-2 pr-4 font-semibold text-gray-900">Use</th><th className="text-left py-2 font-semibold text-gray-900">Resolution</th></tr></thead>
+            <tbody className="text-gray-700">
+              <tr className="border-b border-gray-100"><td className="py-2 pr-4">Large screens, detail matters</td><td className="py-2">1080p</td></tr>
+              <tr className="border-b border-gray-100"><td className="py-2 pr-4">Chat, social, email (the sweet spot)</td><td className="py-2">720p</td></tr>
+              <tr className="border-b border-gray-100"><td className="py-2 pr-4">Tight size limits, previews</td><td className="py-2">480p</td></tr>
               <tr><td className="py-2 pr-4">Smallest possible, quality secondary</td><td className="py-2">360p</td></tr>
             </tbody>
           </table>
         </div>
 
-        <h2 id="resize-vs-compress" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">Resize vs compress: not the same thing</h2>
-        <p className="text-[15px] leading-7 text-gray-700 dark:text-[#B5B5B5] mb-4">
-          These two get confused constantly. <strong className="text-gray-900 dark:text-[#E5E5E5]">Resizing</strong> changes the dimensions, the number of
-          pixels. <strong className="text-gray-900 dark:text-[#E5E5E5]">Compressing</strong> keeps the dimensions but spends fewer bits per second on the
+        <h2 id="resize-vs-compress" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">Resize vs compress: not the same thing</h2>
+        <p className="text-[15px] leading-7 text-gray-700 mb-4">
+          These two get confused constantly. <strong className="text-gray-900">Resizing</strong> changes the dimensions, the number of
+          pixels. <strong className="text-gray-900">Compressing</strong> keeps the dimensions but spends fewer bits per second on the
           same picture. They stack: resize to 1080p or 720p first, then compress, and you get the smallest file
           that still looks good. If you want a target file size directly, the{" "}
-          <Link href="/tools/compress-video" className="text-[#6366F1] hover:underline">Compress Video tool</Link>{" "}
+          <Link href="/tools/compress-video" className="text-ink hover:underline">Compress Video tool</Link>{" "}
           even has a built-in downscale option, so for many people that one tool covers both jobs.
         </p>
 
         {/* CTA 2 */}
-        <div data-tts-skip className="bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 rounded-md p-5 mb-8">
-          <p className="text-sm text-gray-700 dark:text-[#B5B5B5] mb-3">Need a specific file size? Compress with a target instead.</p>
-          <Link href="/tools/compress-video" className="inline-flex items-center gap-2 text-sm font-medium text-[#6366F1] hover:text-[#4F46E5]">Compress to a target size <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} /></Link>
+        <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
+          <p className="text-sm text-gray-700 mb-3">Need a specific file size? Compress with a target instead.</p>
+          <Link href="/tools/compress-video" className="inline-flex items-center gap-2 text-sm font-medium text-ink hover:text-ink">Compress to a target size <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} /></Link>
         </div>
 
-        <h2 id="privacy-no-upload" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">Why no upload matters</h2>
-        <p className="text-[15px] leading-7 text-gray-700 dark:text-[#B5B5B5] mb-4">
+        <h2 id="privacy-no-upload" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">Why no upload matters</h2>
+        <p className="text-[15px] leading-7 text-gray-700 mb-4">
           Resizing on a typical online tool means uploading your whole video, waiting for a server, and
           downloading it back, with your footage sitting on someone else&apos;s machine in between. SammaPix does it
           in your browser with WebCodecs, so the file never leaves your device. It is faster and private, the
           same principle behind every SammaPix tool, explained more in the{" "}
-          <Link href="/blog/browser-based-image-tools-privacy-guide" className="text-[#6366F1] hover:underline">guide to browser-based privacy tools</Link>.
+          <Link href="/blog/browser-based-image-tools-privacy-guide" className="text-ink hover:underline">guide to browser-based privacy tools</Link>.
         </p>
 
         {/* CTA 3 */}
-        <div data-tts-skip className="bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] rounded-md p-5 mb-8">
-          <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mb-2">Change a video's resolution, no upload</h3>
-          <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-3">1080p, 720p, 480p or 360p with the aspect ratio kept, all in your browser.</p>
-          <Link href="/tools/resize-video" className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 dark:bg-white text-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors">Open Resize Video <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} /></Link>
+        <div data-tts-skip className="bg-gray-50 border border-gray-200 rounded-md p-5 mb-8">
+          <h3 className="font-display text-base font-semibold text-gray-900 mb-2">Change a video's resolution, no upload</h3>
+          <p className="text-sm text-gray-600 mb-3">1080p, 720p, 480p or 360p with the aspect ratio kept, all in your browser.</p>
+          <Link href="/tools/resize-video" className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors">Open Resize Video <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} /></Link>
         </div>
 
-        <h2 id="faq" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">FAQ</h2>
+        <h2 id="faq" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">FAQ</h2>
         {faqSchema.mainEntity.map((item) => (
           <div key={item.name} className="mb-5">
-            <h3 className="text-base font-medium text-gray-900 dark:text-[#E5E5E5] mb-2">{item.name}</h3>
-            <p className="text-[15px] leading-7 text-gray-700 dark:text-[#B5B5B5]">{item.acceptedAnswer.text}</p>
+            <h3 className="font-display text-base font-medium text-gray-900 mb-2">{item.name}</h3>
+            <p className="text-[15px] leading-7 text-gray-700">{item.acceptedAnswer.text}</p>
           </div>
         ))}
       </BlogArticleLayout>

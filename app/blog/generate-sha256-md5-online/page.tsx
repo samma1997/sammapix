@@ -273,30 +273,30 @@ export default function GenerateSha256Md5OnlinePage() {
               className="w-full max-h-[460px] object-cover rounded-lg"
               loading="eager"
             />
-            <figcaption className="text-xs text-[#A3A3A3] mt-2 text-center">
+            <figcaption className="text-xs text-grey/70 mt-2 text-center">
               A SHA-256 checksum is the most reliable way to verify a downloaded file is authentic and has not been tampered with.
             </figcaption>
           </figure>
         }
         ctaBlock={
-          <div className="bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 rounded-md p-6">
-            <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mb-2">
+          <div className="bg-paper border border-hair rounded-md p-6">
+            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
               Generate a SHA-256 or MD5 checksum — no upload, no account
             </h3>
-            <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-4">
+            <p className="text-sm text-gray-600 mb-4">
               Drop a file or type text. MD5, SHA-1, SHA-256, SHA-384, SHA-512. Computed entirely in your browser via the Web Crypto API. Free.
             </p>
             <div className="flex flex-wrap gap-3 items-center">
               <Link
                 href="/tools/hash-generator"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 dark:bg-white text-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
               >
                 Open Hash Generator, Free
                 <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
               </Link>
               <Link
                 href="/blog/hash-generator-online"
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6366F1] hover:text-[#4F46E5]"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-ink"
               >
                 Hash generator overview guide <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
               </Link>
@@ -307,106 +307,106 @@ export default function GenerateSha256Md5OnlinePage() {
 
         {/* ── Section 1: Why checksums matter ──────────────────────────────── */}
 
-        <h2 id="why-checksums-matter" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="why-checksums-matter" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Why checksums matter for downloads
         </h2>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           When you download a file, several things can go wrong between the source server and your device. A network error can corrupt bytes during transmission. A CDN mirror might serve a cached version of an old or modified file. In rare but documented cases, a compromised mirror server has served malicious software to users who had no way to know the difference.
         </p>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           A checksum solves this problem. The developer computes a hash of the original, correct file before publishing it. They post that hash on the download page. After you download the file, you compute the same hash locally. If your hash matches the published hash exactly, you have a mathematical guarantee that the file you downloaded is byte-for-byte identical to the one the developer hashed. Any corruption or modification — even a single flipped bit — produces a completely different hash.
         </p>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           This matters most for high-stakes downloads: operating system installers (Ubuntu, Fedora, Windows ISOs), programming language runtimes (Python, Node.js, Go), database software, security tools, and any software that runs with elevated privileges. Verifying checksums takes less than two minutes and provides meaningful protection against both accidental corruption and deliberate tampering.
         </p>
 
         {/* ── Section 2: MD5 vs SHA-256 ─────────────────────────────────────── */}
 
-        <h2 id="md5-vs-sha256" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="md5-vs-sha256" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           MD5 vs SHA-256: the security difference explained
         </h2>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           Both MD5 and SHA-256 produce a hash — a fixed-length hexadecimal string that uniquely identifies a file&apos;s content. The practical difference lies in two properties: output length and collision resistance.
         </p>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
-          <strong className="text-gray-800 dark:text-[#E5E5E5]">MD5</strong> was designed in 1991. It outputs 128 bits represented as 32 hexadecimal characters. In 1996, weaknesses were found in its design. By 2004, full collision attacks were demonstrated: two different inputs could be crafted to produce the same MD5 hash. By 2008, attackers had used MD5 collisions to forge SSL certificates in a real-world attack. Today, generating an MD5 collision takes seconds on modern hardware.
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+          <strong className="text-gray-800">MD5</strong> was designed in 1991. It outputs 128 bits represented as 32 hexadecimal characters. In 1996, weaknesses were found in its design. By 2004, full collision attacks were demonstrated: two different inputs could be crafted to produce the same MD5 hash. By 2008, attackers had used MD5 collisions to forge SSL certificates in a real-world attack. Today, generating an MD5 collision takes seconds on modern hardware.
         </p>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
-          <strong className="text-gray-800 dark:text-[#E5E5E5]">SHA-256</strong> was designed by the NSA and published by NIST as part of the SHA-2 standard in 2001. It outputs 256 bits as 64 hexadecimal characters. No practical collision attacks on SHA-256 exist as of 2026. The key insight is that a 256-bit hash space makes brute-force collision finding computationally infeasible — the number of possible inputs to check before finding a collision exceeds the number of atoms in the observable universe.
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+          <strong className="text-gray-800">SHA-256</strong> was designed by the NSA and published by NIST as part of the SHA-2 standard in 2001. It outputs 256 bits as 64 hexadecimal characters. No practical collision attacks on SHA-256 exist as of 2026. The key insight is that a 256-bit hash space makes brute-force collision finding computationally infeasible — the number of possible inputs to check before finding a collision exceeds the number of atoms in the observable universe.
         </p>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           The practical implication: if someone wanted to replace a legitimate installer with malicious software while keeping the MD5 hash the same, they could do it. The same attack against SHA-256 is not computationally feasible. This is why reputable projects have migrated from MD5 to SHA-256 for their published checksums. If you see both listed, use SHA-256. If only MD5 is available, verify it — it is still useful for detecting accidental corruption, just not for protection against deliberate tampering.
         </p>
 
         {/* ── Section 3: Step-by-step — file ───────────────────────────────── */}
 
-        <h2 id="step-by-step-file" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="step-by-step-file" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Step-by-step: generate a checksum from a file
         </h2>
 
         <ol className="mb-4 space-y-3">
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Open the Hash Generator.</strong> Go to <Link href="/tools/hash-generator" className="text-[#6366F1] hover:underline">sammapix.com/tools/hash-generator</Link>. No account or signup required.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Open the Hash Generator.</strong> Go to <Link href="/tools/hash-generator" className="text-ink hover:underline">sammapix.com/tools/hash-generator</Link>. No account or signup required.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Select the File tab.</strong> Click the File tab to switch from text input to file input.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Select the File tab.</strong> Click the File tab to switch from text input to file input.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Drop or select your file.</strong> Drag the file from your desktop or file manager into the drop zone, or click to open a file picker. Any file type is supported: ISO, exe, dmg, zip, rar, tar.gz, pdf, or any other format. The file is read by the browser&apos;s FileReader API and never uploaded.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Drop or select your file.</strong> Drag the file from your desktop or file manager into the drop zone, or click to open a file picker. Any file type is supported: ISO, exe, dmg, zip, rar, tar.gz, pdf, or any other format. The file is read by the browser&apos;s FileReader API and never uploaded.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Select the algorithm.</strong> Choose SHA-256 to match the most common publisher standard, or the algorithm specified on the download page (SHA-1, MD5, SHA-384, SHA-512).
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Select the algorithm.</strong> Choose SHA-256 to match the most common publisher standard, or the algorithm specified on the download page (SHA-1, MD5, SHA-384, SHA-512).
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Wait for computation.</strong> For small files (under 10 MB), the hash appears nearly instantly. For large files (100 MB+), it may take a few seconds. The browser tab must remain open. No upload is occurring — the progress is local computation.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Wait for computation.</strong> For small files (under 10 MB), the hash appears nearly instantly. For large files (100 MB+), it may take a few seconds. The browser tab must remain open. No upload is occurring — the progress is local computation.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Copy the hash.</strong> Click the copy button. The hash is now in your clipboard as a lowercase hexadecimal string.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Copy the hash.</strong> Click the copy button. The hash is now in your clipboard as a lowercase hexadecimal string.
           </li>
         </ol>
 
         {/* ── Section 4: Step-by-step — text ───────────────────────────────── */}
 
-        <h2 id="step-by-step-text" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="step-by-step-text" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Step-by-step: generate a checksum from text
         </h2>
 
         <ol className="mb-4 space-y-3">
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Select the Text tab.</strong> The text input mode is active by default.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Select the Text tab.</strong> The text input mode is active by default.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Type or paste your string.</strong> Enter the text you want to hash. Watch for trailing spaces or newlines at the end — they are included in the hash computation and will produce a different result than the same string without them.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Type or paste your string.</strong> Enter the text you want to hash. Watch for trailing spaces or newlines at the end — they are included in the hash computation and will produce a different result than the same string without them.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Select the algorithm.</strong> SHA-256 for most use cases.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Select the algorithm.</strong> SHA-256 for most use cases.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Read the hash.</strong> The hash updates in real time as you type. Copy it with the copy button.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Read the hash.</strong> The hash updates in real time as you type. Copy it with the copy button.
           </li>
         </ol>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           Text hashing uses UTF-8 encoding. Every character is represented by its UTF-8 byte sequence before the hash algorithm processes it. This means the same visual characters in different encodings (UTF-8 vs UTF-16) will produce different hashes. For cross-tool consistency, UTF-8 is the standard and what all browser-based tools use.
         </p>
 
         {/* ── Tool CTA #1 ────────────────────────────────────────────────── */}
 
-        <div data-tts-skip className="bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 rounded-md p-5 mb-8">
-          <p className="text-sm font-medium text-gray-900 dark:text-[#E5E5E5] mb-2">Generate a SHA-256 or MD5 checksum — no upload, computed locally</p>
-          <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-3">
+        <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
+          <p className="text-sm font-medium text-gray-900 mb-2">Generate a SHA-256 or MD5 checksum — no upload, computed locally</p>
+          <p className="text-sm text-gray-600 mb-3">
             File or text. SHA-256, MD5, and SHA-512. Web Crypto API. No server, no account. Verifiable via DevTools.
           </p>
           <Link
             href="/tools/hash-generator"
-            className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 dark:bg-white text-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
           >
             Open Hash Generator, Free <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
           </Link>
@@ -414,39 +414,39 @@ export default function GenerateSha256Md5OnlinePage() {
 
         {/* ── Section 5: Verify a download ─────────────────────────────────── */}
 
-        <h2 id="verify-a-download" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="verify-a-download" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           How to verify a download checksum, in detail
         </h2>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           Finding the published checksum is sometimes the harder step. Here is where to look for different types of software:
         </p>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Linux distributions (Ubuntu, Fedora, Debian).</strong> The hash is listed on the official download page alongside the ISO link. Ubuntu publishes a <code className="text-xs bg-gray-100 dark:bg-[#2A2A2A] px-1 py-0.5 rounded font-mono">SHA256SUMS</code> file with SHA-256 hashes for every release, signed with their GPG key.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800">Linux distributions (Ubuntu, Fedora, Debian).</strong> The hash is listed on the official download page alongside the ISO link. Ubuntu publishes a <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">SHA256SUMS</code> file with SHA-256 hashes for every release, signed with their GPG key.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Programming language runtimes (Python, Node.js, Go).</strong> The official download page (python.org, nodejs.org, go.dev) lists SHA-256 hashes for each platform binary. Some link to a separate checksums file.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800">Programming language runtimes (Python, Node.js, Go).</strong> The official download page (python.org, nodejs.org, go.dev) lists SHA-256 hashes for each platform binary. Some link to a separate checksums file.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Open-source projects on GitHub.</strong> Check the Releases page. Many maintainers attach a <code className="text-xs bg-gray-100 dark:bg-[#2A2A2A] px-1 py-0.5 rounded font-mono">checksums.txt</code> or <code className="text-xs bg-gray-100 dark:bg-[#2A2A2A] px-1 py-0.5 rounded font-mono">SHA256SUMS</code> file to the release assets.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800">Open-source projects on GitHub.</strong> Check the Releases page. Many maintainers attach a <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">checksums.txt</code> or <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">SHA256SUMS</code> file to the release assets.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Desktop software (Wireshark, VLC, KeePassXC).</strong> The download page or a linked verification page lists the SHA-256 hash. KeePassXC also signs releases with GPG for additional verification.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800">Desktop software (Wireshark, VLC, KeePassXC).</strong> The download page or a linked verification page lists the SHA-256 hash. KeePassXC also signs releases with GPG for additional verification.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">No hash published.</strong> If a download page offers no checksum at all, that is a signal. For software you are installing with elevated privileges, consider whether you trust the source. Use checksums when they are available — they cost nothing to check.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800">No hash published.</strong> If a download page offers no checksum at all, that is a signal. For software you are installing with elevated privileges, consider whether you trust the source. Use checksums when they are available — they cost nothing to check.
           </li>
         </ul>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           When comparing hashes, use your browser&apos;s text search (Ctrl+F or Cmd+F) to find the published hash on the download page and copy it cleanly. Paste both hashes into a plain text document side by side for easy visual comparison, or use the comparison feature if the tool provides one. Both strings must be identical — same length, same characters, same case (most tools output lowercase hex, but some older systems use uppercase).
         </p>
 
         {/* ── Section 6: Collision table ────────────────────────────────────── */}
 
-        <h2 id="collision-table" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="collision-table" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           MD5 vs SHA-256 collision resistance comparison
         </h2>
 
@@ -454,51 +454,51 @@ export default function GenerateSha256Md5OnlinePage() {
           <table className="w-full text-sm border-collapse">
             <thead>
               <tr>
-                <th className="text-left p-3 bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] font-medium text-gray-900 dark:text-[#E5E5E5]">Property</th>
-                <th className="text-left p-3 bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] font-medium text-gray-900 dark:text-[#E5E5E5]">MD5</th>
-                <th className="text-left p-3 bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] font-medium text-gray-900 dark:text-[#E5E5E5]">SHA-256</th>
+                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Property</th>
+                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">MD5</th>
+                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">SHA-256</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">Output length</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">128-bit / 32 hex characters</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">256-bit / 64 hex characters</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Output length</td>
+                <td className="p-3 border border-gray-200 text-gray-600">128-bit / 32 hex characters</td>
+                <td className="p-3 border border-gray-200 text-gray-600">256-bit / 64 hex characters</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">Collision attacks</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-red-600 dark:text-red-400 font-medium">Practical — seconds on modern hardware</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-green-600 dark:text-green-400 font-medium">None known, computationally infeasible</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Collision attacks</td>
+                <td className="p-3 border border-gray-200 text-red-600 font-medium">Practical — seconds on modern hardware</td>
+                <td className="p-3 border border-gray-200 text-green-600 font-medium">None known, computationally infeasible</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">Preimage attacks</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Theoretical but not practical</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-green-600 dark:text-green-400 font-medium">Not feasible</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Preimage attacks</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Theoretical but not practical</td>
+                <td className="p-3 border border-gray-200 text-green-600 font-medium">Not feasible</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">Still safe for deduplication?</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-green-600 dark:text-green-400 font-medium">Yes — accidental collisions are still astronomically rare</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-green-600 dark:text-green-400 font-medium">Yes</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Still safe for deduplication?</td>
+                <td className="p-3 border border-gray-200 text-green-600 font-medium">Yes — accidental collisions are still astronomically rare</td>
+                <td className="p-3 border border-gray-200 text-green-600 font-medium">Yes</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">Safe for integrity verification against an attacker?</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-red-600 dark:text-red-400 font-medium">No — attacker can craft a collision</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-green-600 dark:text-green-400 font-medium">Yes</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Safe for integrity verification against an attacker?</td>
+                <td className="p-3 border border-gray-200 text-red-600 font-medium">No — attacker can craft a collision</td>
+                <td className="p-3 border border-gray-200 text-green-600 font-medium">Yes</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">Recommended for password storage?</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-red-600 dark:text-red-400 font-medium">No — use bcrypt or Argon2</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-red-600 dark:text-red-400 font-medium">No — use bcrypt or Argon2</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Recommended for password storage?</td>
+                <td className="p-3 border border-gray-200 text-red-600 font-medium">No — use bcrypt or Argon2</td>
+                <td className="p-3 border border-gray-200 text-red-600 font-medium">No — use bcrypt or Argon2</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">Used by Bitcoin</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">No</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-green-600 dark:text-green-400 font-medium">Yes (double SHA-256)</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Used by Bitcoin</td>
+                <td className="p-3 border border-gray-200 text-gray-600">No</td>
+                <td className="p-3 border border-gray-200 text-green-600 font-medium">Yes (double SHA-256)</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">Used in TLS certificates</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Deprecated and prohibited since 2017</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-green-600 dark:text-green-400 font-medium">Yes — standard for code signing and TLS</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Used in TLS certificates</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Deprecated and prohibited since 2017</td>
+                <td className="p-3 border border-gray-200 text-green-600 font-medium">Yes — standard for code signing and TLS</td>
               </tr>
             </tbody>
           </table>
@@ -506,39 +506,39 @@ export default function GenerateSha256Md5OnlinePage() {
 
         {/* ── Section 7: No-upload why ──────────────────────────────────────── */}
 
-        <h2 id="no-upload-why" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="no-upload-why" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Why no-upload matters for sensitive files
         </h2>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           The irony of some hash verification services is that they ask you to upload the file you want to verify for security reasons. The moment you upload the file to a third-party server, you have created exactly the kind of trust dependency that checksums are meant to eliminate. Now you need to trust that the hash service receives your file intact, processes it correctly, and does not store or log it.
         </p>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           The Web Crypto API is built into every modern browser as a secure, native implementation of SHA-256, SHA-384, and SHA-512. It is designed for exactly this kind of local cryptographic computation. There is no reason to send your file to a server to compute a hash. The browser can do it locally, faster, and with complete privacy.
         </p>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
-          The SammaPix Hash Generator uses <code className="text-xs bg-gray-100 dark:bg-[#2A2A2A] px-1 py-0.5 rounded font-mono">window.crypto.subtle.digest()</code> for SHA algorithms — a browser API call with zero network involvement. For MD5, it uses spark-md5, a pure JavaScript library that runs in your browser tab. You can open browser DevTools (F12), go to the Network tab, and observe that no network requests are made when you drop a file and copy the hash. This is verifiable without trusting any claim about privacy — you can see for yourself.
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+          The SammaPix Hash Generator uses <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">window.crypto.subtle.digest()</code> for SHA algorithms — a browser API call with zero network involvement. For MD5, it uses spark-md5, a pure JavaScript library that runs in your browser tab. You can open browser DevTools (F12), go to the Network tab, and observe that no network requests are made when you drop a file and copy the hash. This is verifiable without trusting any claim about privacy — you can see for yourself.
         </p>
 
         {/* ── Tool CTA #2 ────────────────────────────────────────────────── */}
 
-        <div data-tts-skip className="bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 rounded-md p-5 mb-8">
-          <p className="text-sm font-medium text-gray-900 dark:text-[#E5E5E5] mb-2">Verify with DevTools: no byte of your file leaves the browser</p>
-          <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-3">
+        <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
+          <p className="text-sm font-medium text-gray-900 mb-2">Verify with DevTools: no byte of your file leaves the browser</p>
+          <p className="text-sm text-gray-600 mb-3">
             SHA-256 via window.crypto.subtle.digest(). MD5 via spark-md5. Both 100% local. No server, no account.
           </p>
           <div className="flex flex-wrap gap-3">
             <Link
               href="/tools/hash-generator"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 dark:bg-white text-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
             >
               Open Hash Generator, Free <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
             <Link
               href="/blog/hash-generator-online"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6366F1] hover:text-[#4F46E5]"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-ink"
             >
               Hash generator full guide <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
@@ -547,64 +547,64 @@ export default function GenerateSha256Md5OnlinePage() {
 
         {/* ── Section 8: Real-world examples ───────────────────────────────── */}
 
-        <h2 id="practical-examples" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="practical-examples" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Real-world examples: Ubuntu ISO, Python installer
         </h2>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
-          <strong className="text-gray-800 dark:text-[#E5E5E5]">Ubuntu ISO verification.</strong> On ubuntu.com/download, the download page links to a <code className="text-xs bg-gray-100 dark:bg-[#2A2A2A] px-1 py-0.5 rounded font-mono">SHA256SUMS</code> file. Open it — you will find a list of SHA-256 hashes for every Ubuntu variant. Find the filename matching your downloaded ISO and note its hash. Drop the ISO into the Hash Generator, select SHA-256, and compare. A 1200+ character mismatch means something went wrong. A perfect match confirms your ISO is the official release.
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+          <strong className="text-gray-800">Ubuntu ISO verification.</strong> On ubuntu.com/download, the download page links to a <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">SHA256SUMS</code> file. Open it — you will find a list of SHA-256 hashes for every Ubuntu variant. Find the filename matching your downloaded ISO and note its hash. Drop the ISO into the Hash Generator, select SHA-256, and compare. A 1200+ character mismatch means something went wrong. A perfect match confirms your ISO is the official release.
         </p>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
-          <strong className="text-gray-800 dark:text-[#E5E5E5]">Python installer.</strong> On python.org/downloads, each release lists the file size and MD5 hash next to the download link. For newer releases, SHA-256 is also provided. After downloading the Windows installer or macOS pkg, drop it into the Hash Generator and compare. Python also provides GPG signatures for stronger verification — the hash check is the quick first step.
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+          <strong className="text-gray-800">Python installer.</strong> On python.org/downloads, each release lists the file size and MD5 hash next to the download link. For newer releases, SHA-256 is also provided. After downloading the Windows installer or macOS pkg, drop it into the Hash Generator and compare. Python also provides GPG signatures for stronger verification — the hash check is the quick first step.
         </p>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
-          <strong className="text-gray-800 dark:text-[#E5E5E5]">Sharing a file with a colleague.</strong> You need to send a large archive and want your colleague to be able to verify it arrived intact. Generate the SHA-256 hash of the file before sending. Send the hash separately (email, Slack, separate message). Your colleague hashes the received file and compares to your hash. If they match, the file transferred without corruption or modification.
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+          <strong className="text-gray-800">Sharing a file with a colleague.</strong> You need to send a large archive and want your colleague to be able to verify it arrived intact. Generate the SHA-256 hash of the file before sending. Send the hash separately (email, Slack, separate message). Your colleague hashes the received file and compares to your hash. If they match, the file transferred without corruption or modification.
         </p>
 
         {/* ── Section 9: Related tools ──────────────────────────────────────── */}
 
-        <h2 id="related-tools" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="related-tools" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Related tools
         </h2>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]"><Link href="/tools/hash-generator" className="text-[#6366F1] hover:underline">Hash Generator</Link></strong>: the tool covered in this article. MD5, SHA-1, SHA-256, SHA-384, SHA-512 from text or file. No upload. See the full overview: <Link href="/blog/hash-generator-online" className="text-[#6366F1] hover:underline">Hash generator guide</Link>.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800"><Link href="/tools/hash-generator" className="text-ink hover:underline">Hash Generator</Link></strong>: the tool covered in this article. MD5, SHA-1, SHA-256, SHA-384, SHA-512 from text or file. No upload. See the full overview: <Link href="/blog/hash-generator-online" className="text-ink hover:underline">Hash generator guide</Link>.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]"><Link href="/tools/url-encode-decode" className="text-[#6366F1] hover:underline">URL Encode / Decode</Link></strong>: encode or decode percent-encoded URLs in your browser. Useful alongside hash verification when working with API endpoints or download URLs that contain special characters.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800"><Link href="/tools/url-encode-decode" className="text-ink hover:underline">URL Encode / Decode</Link></strong>: encode or decode percent-encoded URLs in your browser. Useful alongside hash verification when working with API endpoints or download URLs that contain special characters.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]"><Link href="/tools/exif" className="text-[#6366F1] hover:underline">EXIF Viewer</Link></strong>: inspect metadata embedded in photo files — camera model, GPS location, timestamps. Useful for checking what information is attached to image files before sharing or submitting them.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800"><Link href="/tools/exif" className="text-ink hover:underline">EXIF Viewer</Link></strong>: inspect metadata embedded in photo files — camera model, GPS location, timestamps. Useful for checking what information is attached to image files before sharing or submitting them.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]"><Link href="/tools/qr-code-generator" className="text-[#6366F1] hover:underline">QR Code Generator</Link></strong>: encode text, URLs, Wi-Fi credentials, or contact cards into a QR code — entirely in your browser. See <Link href="/blog/qr-code-generator-online" className="text-[#6366F1] hover:underline">QR code generator guide</Link>.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800"><Link href="/tools/qr-code-generator" className="text-ink hover:underline">QR Code Generator</Link></strong>: encode text, URLs, Wi-Fi credentials, or contact cards into a QR code — entirely in your browser. See <Link href="/blog/qr-code-generator-online" className="text-ink hover:underline">QR code generator guide</Link>.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]"><Link href="/tools/image-to-base64" className="text-[#6366F1] hover:underline">Image to Base64</Link></strong>: encode images to Base64 Data URIs for embedding in HTML or CSS without separate file requests. See <Link href="/blog/image-to-base64-online" className="text-[#6366F1] hover:underline">Image to Base64 guide</Link>.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800"><Link href="/tools/image-to-base64" className="text-ink hover:underline">Image to Base64</Link></strong>: encode images to Base64 Data URIs for embedding in HTML or CSS without separate file requests. See <Link href="/blog/image-to-base64-online" className="text-ink hover:underline">Image to Base64 guide</Link>.
           </li>
         </ul>
 
         {/* ── Tool CTA #3 ────────────────────────────────────────────────── */}
 
-        <div data-tts-skip className="bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] rounded-md p-5 mb-8">
-          <p className="text-sm font-medium text-gray-900 dark:text-[#E5E5E5] mb-2">Browser tools for developers and privacy-conscious users</p>
-          <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-3">
+        <div data-tts-skip className="bg-gray-50 border border-gray-200 rounded-md p-5 mb-8">
+          <p className="text-sm font-medium text-gray-900 mb-2">Browser tools for developers and privacy-conscious users</p>
+          <p className="text-sm text-gray-600 mb-3">
             Hash files, encode URLs, inspect metadata — no upload, no server, no account.
           </p>
           <div className="flex flex-wrap gap-3">
-            <Link href="/tools/hash-generator" className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6366F1] hover:text-[#4F46E5]">
+            <Link href="/tools/hash-generator" className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-ink">
               Hash Generator <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
-            <Link href="/tools/url-encode-decode" className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6366F1] hover:text-[#4F46E5]">
+            <Link href="/tools/url-encode-decode" className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-ink">
               URL Encode / Decode <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
-            <Link href="/tools/exif" className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6366F1] hover:text-[#4F46E5]">
+            <Link href="/tools/exif" className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-ink">
               EXIF Viewer <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
-            <Link href="/tools/qr-code-generator" className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6366F1] hover:text-[#4F46E5]">
+            <Link href="/tools/qr-code-generator" className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-ink">
               QR Code Generator <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
           </div>
@@ -613,13 +613,13 @@ export default function GenerateSha256Md5OnlinePage() {
         {/* ── FAQ ──────────────────────────────────────────────────────────── */}
 
         <section id="faq">
-          <h2 className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+          <h2 className="font-display text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
             FAQ
           </h2>
           {faqSchema.mainEntity.map((item, i) => (
             <div key={i} className="mb-6">
-              <h3 className="text-base font-medium text-gray-900 dark:text-[#E5E5E5] mb-2">{item.name}</h3>
-              <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed">{item.acceptedAnswer.text}</p>
+              <h3 className="font-display text-base font-medium text-gray-900 mb-2">{item.name}</h3>
+              <p className="text-sm text-gray-600 leading-relaxed">{item.acceptedAnswer.text}</p>
             </div>
           ))}
         </section>

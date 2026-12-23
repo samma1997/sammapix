@@ -255,30 +255,30 @@ export default function HowToAddMadeWithAiLabelPage() {
               className="w-full rounded-lg"
               loading="eager"
             />
-            <figcaption className="text-xs text-[#A3A3A3] mt-2 text-center">
+            <figcaption className="text-xs text-grey/70 mt-2 text-center">
               Every AI-generated image you publish may now require a visible disclosure label. Here is the fastest way to add one, free, without leaving your browser. Photo by Maximalfocus on Unsplash
             </figcaption>
           </figure>
         }
         ctaBlock={
-          <div className="bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 rounded-md p-6">
-            <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mb-2">
+          <div className="bg-paper border border-hair rounded-md p-6">
+            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
               Add a Made with AI label now, free, no upload
             </h3>
-            <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-4">
+            <p className="text-sm text-gray-600 mb-4">
               Drop your AI-generated images into the SammaPix AI Label tool. Pick your text, position and style, then download. Everything runs in your browser: no files are ever uploaded.
             </p>
             <div className="flex flex-wrap gap-3">
               <Link
                 href="/tools/ai-label"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 dark:bg-white text-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
               >
                 Open AI Label Tool
                 <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
               </Link>
               <Link
                 href="/blog/eu-ai-act-label-ai-content"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-white dark:bg-[#1A1A1A] text-gray-700 dark:text-[#A3A3A3] text-sm font-medium rounded-md border border-gray-200 dark:border-[#333] hover:bg-gray-50 dark:hover:bg-[#222] transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-white text-gray-700 text-sm font-medium rounded-md border border-gray-200 hover:bg-gray-50 transition-colors"
               >
                 Read the EU AI Act guide
               </Link>
@@ -287,17 +287,17 @@ export default function HowToAddMadeWithAiLabelPage() {
         }
       >
         {/* Quick answer block */}
-        <div className="mb-8 p-4 bg-gray-50 dark:bg-[#1E1E1E] border-l-4 border-[#6366F1] rounded-r-md">
-          <p className="text-xs font-semibold text-[#6366F1] mb-1.5 uppercase tracking-wide">
+        <div className="mb-8 p-4 bg-gray-50 border-l-4 border-ink rounded-r-md">
+          <p className="text-xs font-semibold text-ink mb-1.5 uppercase tracking-wide">
             Quick Answer
           </p>
-          <p className="text-sm text-gray-700 dark:text-[#A3A3A3] leading-relaxed">
+          <p className="text-sm text-gray-700 leading-relaxed">
             Open{" "}
-            <Link href="/tools/ai-label" className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2">
+            <Link href="/tools/ai-label" className="text-gray-900 underline underline-offset-2">
               sammapix.com/tools/ai-label
             </Link>
             , drop your image, choose a label text and position, click download. No upload, no signup, free. For the legal background on why you may need this, read{" "}
-            <Link href="/blog/eu-ai-act-label-ai-content" className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2">
+            <Link href="/blog/eu-ai-act-label-ai-content" className="text-gray-900 underline underline-offset-2">
               the EU AI Act disclosure guide
             </Link>
             .
@@ -305,93 +305,93 @@ export default function HowToAddMadeWithAiLabelPage() {
         </div>
 
         {/* Section 1 */}
-        <h2 id="quick-answer" className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4">
+        <h2 id="quick-answer" className="text-lg font-semibold text-ink mt-10 mb-4">
           Quick answer and why you may need this
         </h2>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           Since 2 August 2026, EU AI Act Article 50 has required anyone who deploys an AI system to output images, audio, or video intended for a public audience to add a visible human-readable disclosure. That covers a wide range of real-world scenarios: a social media manager posting AI-generated campaign visuals, a designer using Midjourney for client deliverables, a blogger illustrating articles with Stable Diffusion outputs, or a marketer building product ads with generative tools.
         </p>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           The regulation does not prescribe exactly how the label must look or where it must appear on the image. It does require that a person viewing the content can reasonably recognize it as AI-generated. That leaves room for a small, tasteful badge rather than a large intrusive overlay, especially for artistic and creative works where the regulation explicitly allows a lighter approach.
         </p>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           For a thorough legal breakdown of who must comply, what the exemptions are, and what machine-readable marking means,{" "}
-          <Link href="/blog/eu-ai-act-label-ai-content" className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors">
+          <Link href="/blog/eu-ai-act-label-ai-content" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
             read the full EU AI Act guide
           </Link>
           . This article focuses on the practical how-to: getting the label onto your images quickly, correctly, and without handing your files to a third-party server.
         </p>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           <em>General informational guidance only. This article is not legal advice. Consult qualified legal counsel for compliance decisions specific to your situation.</em>
         </p>
 
         {/* Section 2 */}
-        <h2 id="step-by-step" className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4">
+        <h2 id="step-by-step" className="text-lg font-semibold text-ink mt-10 mb-4">
           Step by step: using the free AI Label tool
         </h2>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           The{" "}
-          <Link href="/tools/ai-label" className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors">
+          <Link href="/tools/ai-label" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
             SammaPix AI Label tool
           </Link>{" "}
           runs entirely in your browser using the Canvas API. Every operation happens in local memory. No file is transmitted to any server at any point in the workflow. The result is a labeled copy of your image ready to publish or hand off to a client.
         </p>
 
-        <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mt-8 mb-3">
+        <h3 className="font-display text-base font-semibold text-ink mt-8 mb-3">
           Step 1. Open the tool
         </h3>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           Navigate to{" "}
-          <Link href="/tools/ai-label" className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors">
+          <Link href="/tools/ai-label" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
             sammapix.com/tools/ai-label
           </Link>{" "}
           in any modern browser. Chrome, Firefox, Safari, and Edge all work. No extension, no plugin, and no account are required. The tool loads in a few seconds from a Vercel edge network, so the interface appears almost instantly regardless of your location.
         </p>
 
-        <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mt-8 mb-3">
+        <h3 className="font-display text-base font-semibold text-ink mt-8 mb-3">
           Step 2. Drop your images
         </h3>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           Drag one image or an entire folder of images onto the drop zone, or click the zone to open a file picker. Supported input formats are JPEG, PNG, WebP, and AVIF. You can drop as many files as you need in a single batch. The tool reads each file from your local storage using the browser File API and loads it into memory. Nothing leaves your device.
         </p>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           For large campaigns with dozens of images, dropping them all at once is the fastest approach. All images will receive the same label configuration you set in the next steps.
         </p>
 
-        <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mt-8 mb-3">
+        <h3 className="font-display text-base font-semibold text-ink mt-8 mb-3">
           Step 3. Pick your label text
         </h3>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           The tool offers three preset label texts:
         </p>
         <ul className="space-y-3 mb-6 pl-4">
-          <li className="flex items-start gap-2 text-sm text-[#737373] leading-relaxed">
-            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-[#6366F1] shrink-0" />
+          <li className="flex items-start gap-2 text-sm text-grey leading-relaxed">
+            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-ink shrink-0" />
             <span>
-              <strong className="text-[#171717] dark:text-[#E5E5E5]">Made with AI</strong> is the broadest and most widely understood phrase. Use it when an image was generated entirely by an AI model from a text prompt or a reference image.
+              <strong className="text-ink">Made with AI</strong> is the broadest and most widely understood phrase. Use it when an image was generated entirely by an AI model from a text prompt or a reference image.
             </span>
           </li>
-          <li className="flex items-start gap-2 text-sm text-[#737373] leading-relaxed">
-            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-[#6366F1] shrink-0" />
+          <li className="flex items-start gap-2 text-sm text-grey leading-relaxed">
+            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-ink shrink-0" />
             <span>
-              <strong className="text-[#171717] dark:text-[#E5E5E5]">AI-generated</strong> is slightly more precise and is the phrasing used most often in regulatory contexts. A good choice for professional or compliance-focused use cases.
+              <strong className="text-ink">AI-generated</strong> is slightly more precise and is the phrasing used most often in regulatory contexts. A good choice for professional or compliance-focused use cases.
             </span>
           </li>
-          <li className="flex items-start gap-2 text-sm text-[#737373] leading-relaxed">
-            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-[#6366F1] shrink-0" />
+          <li className="flex items-start gap-2 text-sm text-grey leading-relaxed">
+            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-ink shrink-0" />
             <span>
-              <strong className="text-[#171717] dark:text-[#E5E5E5]">AI-assisted</strong> fits situations where a human created the base image and AI tools enhanced specific elements, such as background replacement, upscaling, or object removal.
+              <strong className="text-ink">AI-assisted</strong> fits situations where a human created the base image and AI tools enhanced specific elements, such as background replacement, upscaling, or object removal.
             </span>
           </li>
         </ul>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           You can also type a fully custom label. Some brands prefer a proprietary phrase like "Created with generative AI" or add an icon glyph before the text. The custom field accepts any short text string.
         </p>
 
-        <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mt-8 mb-3">
+        <h3 className="font-display text-base font-semibold text-ink mt-8 mb-3">
           Step 4. Choose position, style, and size
         </h3>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           Position determines where on the image the badge appears. Five options are available:
         </p>
         <ul className="space-y-2 mb-4 pl-4">
@@ -402,56 +402,56 @@ export default function HowToAddMadeWithAiLabelPage() {
             "Top left",
             "Center (rarely used for disclosure labels but available for specific design needs)",
           ].map((item) => (
-            <li key={item} className="flex items-start gap-2 text-sm text-[#737373] leading-relaxed">
-              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-300 dark:bg-[#525252] shrink-0" />
+            <li key={item} className="flex items-start gap-2 text-sm text-grey leading-relaxed">
+              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-300 shrink-0" />
               {item}
             </li>
           ))}
         </ul>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           Style controls the visual treatment of the badge. Three options exist:
         </p>
         <ul className="space-y-3 mb-6 pl-4">
-          <li className="flex items-start gap-2 text-sm text-[#737373] leading-relaxed">
-            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-800 dark:bg-gray-200 shrink-0" />
+          <li className="flex items-start gap-2 text-sm text-grey leading-relaxed">
+            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-800 shrink-0" />
             <span>
-              <strong className="text-[#171717] dark:text-[#E5E5E5]">Solid</strong> renders a fully opaque background behind the label text. Maximum legibility on any image. Appropriate when you want the disclosure to be unmissably visible.
+              <strong className="text-ink">Solid</strong> renders a fully opaque background behind the label text. Maximum legibility on any image. Appropriate when you want the disclosure to be unmissably visible.
             </span>
           </li>
-          <li className="flex items-start gap-2 text-sm text-[#737373] leading-relaxed">
-            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-400 dark:bg-gray-500 shrink-0" />
+          <li className="flex items-start gap-2 text-sm text-grey leading-relaxed">
+            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-400 shrink-0" />
             <span>
-              <strong className="text-[#171717] dark:text-[#E5E5E5]">Subtle</strong> uses a semi-transparent background so the underlying image shows through. A good choice for artistic and creative works where the regulation permits a lighter disclosure approach.
+              <strong className="text-ink">Subtle</strong> uses a semi-transparent background so the underlying image shows through. A good choice for artistic and creative works where the regulation permits a lighter disclosure approach.
             </span>
           </li>
-          <li className="flex items-start gap-2 text-sm text-[#737373] leading-relaxed">
-            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-200 dark:bg-gray-600 shrink-0" />
+          <li className="flex items-start gap-2 text-sm text-grey leading-relaxed">
+            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-200 shrink-0" />
             <span>
-              <strong className="text-[#171717] dark:text-[#E5E5E5]">Outline</strong> draws the label text with a thin border and no filled background. The most minimal and unobtrusive option, suited to images with clean, predictable background areas.
+              <strong className="text-ink">Outline</strong> draws the label text with a thin border and no filled background. The most minimal and unobtrusive option, suited to images with clean, predictable background areas.
             </span>
           </li>
         </ul>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           The size slider adjusts font size relative to the image dimensions. A live preview refreshes instantly with every change you make to text, position, style, or size, so you see exactly what the final output will look like before downloading.
         </p>
 
-        <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mt-8 mb-3">
+        <h3 className="font-display text-base font-semibold text-ink mt-8 mb-3">
           Step 5. Preview and download
         </h3>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           Once you are satisfied with the preview, click Download. For a single image, the labeled file downloads immediately. For a batch of images, click the batch download button to receive a ZIP archive containing all labeled images in one click. The ZIP is assembled in browser memory using the JSZip library. No server is involved at any stage.
         </p>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           Keep your original unlabeled files in a separate folder. The tool only writes to the downloaded copies. If you later need to adjust the label for a different platform or format, you can re-run the originals through the tool with new settings.
         </p>
 
         {/* Inline CTA */}
         <Link
           href="/tools/ai-label"
-          className="flex items-center justify-between gap-4 bg-[#171717] text-white rounded-md px-6 py-5 hover:bg-[#262626] transition-colors group mt-2 mb-8"
+          className="flex items-center justify-between gap-4 bg-ink text-white rounded-md px-6 py-5 hover:bg-ink/85 transition-colors group mt-2 mb-8"
         >
           <div>
-            <p className="text-xs font-medium text-[#A3A3A3] uppercase tracking-wide mb-1">
+            <p className="text-xs font-medium text-grey/70 uppercase tracking-wide mb-1">
               Free tool, no upload, no signup
             </p>
             <p className="text-sm font-semibold text-white leading-snug">
@@ -459,76 +459,76 @@ export default function HowToAddMadeWithAiLabelPage() {
             </p>
           </div>
           <ArrowRight
-            className="h-4 w-4 text-[#737373] group-hover:text-white group-hover:translate-x-0.5 transition-all shrink-0"
+            className="h-4 w-4 text-grey group-hover:text-white group-hover:translate-x-0.5 transition-all shrink-0"
             strokeWidth={1.5}
           />
         </Link>
 
         {/* Section 3: step table */}
-        <h2 id="step-table" className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4">
+        <h2 id="step-table" className="text-lg font-semibold text-ink mt-10 mb-4">
           The full workflow at a glance
         </h2>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           For teams and agencies that need to document their compliance process, this table summarizes the complete workflow from AI generation to published, labeled image.
         </p>
 
         <div className="overflow-x-auto mb-6">
-          <table className="w-full text-sm border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md overflow-hidden">
+          <table className="w-full text-sm border border-hair rounded-md overflow-hidden">
             <thead>
-              <tr className="bg-[#FAFAFA] dark:bg-[#1A1A1A]">
-                <th className="text-left px-4 py-2.5 text-xs font-semibold text-[#525252] dark:text-[#A3A3A3] border-b border-[#E5E5E5] dark:border-[#2A2A2A]">
+              <tr className="bg-paper">
+                <th className="text-left px-4 py-2.5 text-xs font-semibold text-grey border-b border-hair">
                   Step
                 </th>
-                <th className="text-left px-4 py-2.5 text-xs font-semibold text-[#525252] dark:text-[#A3A3A3] border-b border-[#E5E5E5] dark:border-[#2A2A2A]">
+                <th className="text-left px-4 py-2.5 text-xs font-semibold text-grey border-b border-hair">
                   Action
                 </th>
-                <th className="text-left px-4 py-2.5 text-xs font-semibold text-[#525252] dark:text-[#A3A3A3] border-b border-[#E5E5E5] dark:border-[#2A2A2A]">
+                <th className="text-left px-4 py-2.5 text-xs font-semibold text-grey border-b border-hair">
                   Tool
                 </th>
-                <th className="text-left px-4 py-2.5 text-xs font-semibold text-[#525252] dark:text-[#A3A3A3] border-b border-[#E5E5E5] dark:border-[#2A2A2A]">
+                <th className="text-left px-4 py-2.5 text-xs font-semibold text-grey border-b border-hair">
                   Notes
                 </th>
               </tr>
             </thead>
-            <tbody className="text-[#737373] dark:text-[#737373]">
-              <tr className="border-b border-[#E5E5E5] dark:border-[#2A2A2A]">
-                <td className="px-4 py-2.5 text-xs font-medium text-[#171717] dark:text-[#E5E5E5]">1</td>
+            <tbody className="text-grey">
+              <tr className="border-b border-hair">
+                <td className="px-4 py-2.5 text-xs font-medium text-ink">1</td>
                 <td className="px-4 py-2.5 text-xs">Generate image with AI tool</td>
                 <td className="px-4 py-2.5 text-xs">Midjourney, DALL-E, Firefly, Stable Diffusion, etc.</td>
                 <td className="px-4 py-2.5 text-xs">Save originals to a dedicated folder before labeling.</td>
               </tr>
-              <tr className="border-b border-[#E5E5E5] dark:border-[#2A2A2A] bg-[#FAFAFA] dark:bg-[#1A1A1A]/50">
-                <td className="px-4 py-2.5 text-xs font-medium text-[#171717] dark:text-[#E5E5E5]">2</td>
+              <tr className="border-b border-hair bg-paper">
+                <td className="px-4 py-2.5 text-xs font-medium text-ink">2</td>
                 <td className="px-4 py-2.5 text-xs">Open AI Label tool</td>
                 <td className="px-4 py-2.5 text-xs">sammapix.com/tools/ai-label</td>
                 <td className="px-4 py-2.5 text-xs">No signup. Works in Chrome, Firefox, Safari, Edge.</td>
               </tr>
-              <tr className="border-b border-[#E5E5E5] dark:border-[#2A2A2A]">
-                <td className="px-4 py-2.5 text-xs font-medium text-[#171717] dark:text-[#E5E5E5]">3</td>
+              <tr className="border-b border-hair">
+                <td className="px-4 py-2.5 text-xs font-medium text-ink">3</td>
                 <td className="px-4 py-2.5 text-xs">Drop images</td>
                 <td className="px-4 py-2.5 text-xs">AI Label drop zone</td>
                 <td className="px-4 py-2.5 text-xs">Single or batch. JPEG, PNG, WebP, AVIF supported. No upload.</td>
               </tr>
-              <tr className="border-b border-[#E5E5E5] dark:border-[#2A2A2A] bg-[#FAFAFA] dark:bg-[#1A1A1A]/50">
-                <td className="px-4 py-2.5 text-xs font-medium text-[#171717] dark:text-[#E5E5E5]">4</td>
+              <tr className="border-b border-hair bg-paper">
+                <td className="px-4 py-2.5 text-xs font-medium text-ink">4</td>
                 <td className="px-4 py-2.5 text-xs">Choose label text</td>
                 <td className="px-4 py-2.5 text-xs">Preset or custom</td>
                 <td className="px-4 py-2.5 text-xs">"Made with AI", "AI-generated", "AI-assisted", or custom.</td>
               </tr>
-              <tr className="border-b border-[#E5E5E5] dark:border-[#2A2A2A]">
-                <td className="px-4 py-2.5 text-xs font-medium text-[#171717] dark:text-[#E5E5E5]">5</td>
+              <tr className="border-b border-hair">
+                <td className="px-4 py-2.5 text-xs font-medium text-ink">5</td>
                 <td className="px-4 py-2.5 text-xs">Set position, style, size</td>
                 <td className="px-4 py-2.5 text-xs">AI Label controls</td>
                 <td className="px-4 py-2.5 text-xs">5 positions, 3 styles (solid/subtle/outline), size slider. Live preview.</td>
               </tr>
-              <tr className="border-b border-[#E5E5E5] dark:border-[#2A2A2A] bg-[#FAFAFA] dark:bg-[#1A1A1A]/50">
-                <td className="px-4 py-2.5 text-xs font-medium text-[#171717] dark:text-[#E5E5E5]">6</td>
+              <tr className="border-b border-hair bg-paper">
+                <td className="px-4 py-2.5 text-xs font-medium text-ink">6</td>
                 <td className="px-4 py-2.5 text-xs">Download or batch export</td>
                 <td className="px-4 py-2.5 text-xs">AI Label download button</td>
                 <td className="px-4 py-2.5 text-xs">Single free. Batch ZIP requires free account or Day Pass.</td>
               </tr>
               <tr className="last:border-b-0">
-                <td className="px-4 py-2.5 text-xs font-medium text-[#171717] dark:text-[#E5E5E5]">7</td>
+                <td className="px-4 py-2.5 text-xs font-medium text-ink">7</td>
                 <td className="px-4 py-2.5 text-xs">Publish labeled images</td>
                 <td className="px-4 py-2.5 text-xs">Your CMS, social scheduler, or ad platform</td>
                 <td className="px-4 py-2.5 text-xs">Always publish the downloaded labeled version, not the original.</td>
@@ -538,87 +538,87 @@ export default function HowToAddMadeWithAiLabelPage() {
         </div>
 
         {/* Section 4: best practices */}
-        <h2 id="best-practices" className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4">
+        <h2 id="best-practices" className="text-lg font-semibold text-ink mt-10 mb-4">
           Best practices for AI image disclosure
         </h2>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           Getting a label onto your image is the minimum. Doing it thoughtfully produces better outcomes for both compliance and audience trust. These are the practices worth building into your workflow from the start.
         </p>
 
-        <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mt-8 mb-3">
+        <h3 className="font-display text-base font-semibold text-ink mt-8 mb-3">
           Place the label where it is readable without dominating the image
         </h3>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           Bottom right is the standard convention because it mirrors where copyright notices and watermarks traditionally sit. Audiences have learned to look there. On images where the bottom right corner contains important subject matter, shift to bottom left or top right. Avoid center placement for disclosure labels: it interrupts the composition and suggests the creator is unsure whether to show or hide the label.
         </p>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           Size matters more than people expect. A label that is too small becomes illegible at thumbnail scale, which defeats the purpose of disclosure. A size where the text reads clearly at roughly 10 to 15 percent of the image height is a practical starting point. Adjust from there based on how the image will be displayed.
         </p>
 
-        <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mt-8 mb-3">
+        <h3 className="font-display text-base font-semibold text-ink mt-8 mb-3">
           Match the style to the context
         </h3>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           The EU AI Act explicitly distinguishes artistic and creative works from commercial communications and news content. For an art print, a concept illustration, or a creative campaign image, a subtle or outline style label is appropriate and keeps the aesthetic integrity of the work intact. For a press release image, an e-commerce product shot, or a political advertisement, a solid, clearly readable label is the right choice.
         </p>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           The core question to ask: would a person seeing this image at normal viewing size and distance notice the label? If the answer is no, the label is not doing its job. Increase the size or switch to a higher-contrast style.
         </p>
 
-        <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mt-8 mb-3">
+        <h3 className="font-display text-base font-semibold text-ink mt-8 mb-3">
           Batch your entire campaign before publishing
         </h3>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           Retroactively labeling images already published is harder than labeling them before the first post. Build the labeling step into your publishing checklist, right before the final review. For agencies, this means the asset handoff from the AI generation stage always includes a "label" substep before the file goes to the client or scheduler.
         </p>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           With the SammaPix AI Label tool, batching costs no extra time beyond the initial drop. Drop the whole campaign folder, configure once, download one ZIP. The per-image overhead after the first setup is essentially zero.
         </p>
 
-        <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mt-8 mb-3">
+        <h3 className="font-display text-base font-semibold text-ink mt-8 mb-3">
           Keep the originals separately
         </h3>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           The tool writes only the downloaded copies. Your source files remain unchanged on your device. Maintaining a clean folder of originals lets you re-run the labeling step with different settings if a platform has different display requirements (for example, square crops for Instagram versus landscape for LinkedIn) without going back to the AI generator.
         </p>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
-          A simple naming convention makes this sustainable: originals in a folder called <code className="text-xs bg-gray-100 dark:bg-[#2A2A2A] px-1.5 py-0.5 rounded">raw</code>, labeled outputs in a folder called <code className="text-xs bg-gray-100 dark:bg-[#2A2A2A] px-1.5 py-0.5 rounded">labeled</code>, published versions in a folder called <code className="text-xs bg-gray-100 dark:bg-[#2A2A2A] px-1.5 py-0.5 rounded">live</code>. Three folders, zero confusion.
+        <p className="text-sm text-grey leading-relaxed mb-4">
+          A simple naming convention makes this sustainable: originals in a folder called <code className="text-xs bg-gray-100 px-1.5 py-0.5 rounded">raw</code>, labeled outputs in a folder called <code className="text-xs bg-gray-100 px-1.5 py-0.5 rounded">labeled</code>, published versions in a folder called <code className="text-xs bg-gray-100 px-1.5 py-0.5 rounded">live</code>. Three folders, zero confusion.
         </p>
 
         {/* Section 5: alternatives */}
-        <h2 id="alternatives" className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4">
+        <h2 id="alternatives" className="text-lg font-semibold text-ink mt-10 mb-4">
           Alternatives and why browser-based wins on privacy
         </h2>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           Several other approaches exist for adding a visible AI label to images. Each has real limitations that matter in a professional context.
         </p>
 
-        <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mt-8 mb-3">
+        <h3 className="font-display text-base font-semibold text-ink mt-8 mb-3">
           Desktop software (Photoshop, GIMP, Affinity Photo)
         </h3>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           Desktop editors give you total control over typography and placement. The limitation is time: opening each file, adding a text layer, flattening, exporting, and closing takes 2 to 3 minutes per image even for an experienced user. A 30-image campaign becomes an hour of repetitive work. There is no batch equivalent of what the SammaPix AI Label tool does in one drop.
         </p>
 
-        <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mt-8 mb-3">
+        <h3 className="font-display text-base font-semibold text-ink mt-8 mb-3">
           Upload-based online watermark tools
         </h3>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           Tools that process images on a remote server introduce a meaningful privacy problem. Your AI-generated campaign images often contain commercially sensitive creative direction, unreleased product visuals, or proprietary brand assets. Uploading those files to a third-party server means they leave your control. Server logs, storage retention policies, and breach exposure all become concerns. For client work, sending files to an unknown server may also violate your NDA or data processing agreement.
         </p>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           Browser-based processing sidesteps this entirely. When the Canvas API draws the label onto your image, the operation happens in isolated browser memory. The file bytes travel from your local storage to RAM and back to local storage. No network request carries image data. This is not a claim about trust or intent: it is a structural property of client-side processing that holds regardless of what any server-side service's privacy policy says.
         </p>
 
-        <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mt-8 mb-3">
+        <h3 className="font-display text-base font-semibold text-ink mt-8 mb-3">
           Platform-native labels (Adobe, Meta Content Credentials)
         </h3>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           Some AI platforms now embed Content Credentials or C2PA metadata directly into generated images. This satisfies the machine-readable requirement that Article 50 places on providers of AI systems. It does not replace the human-readable visible label requirement for deployers who publish the content. Machine-readable metadata is invisible to the viewer and is often stripped by platforms during upload or resave. A visible label remains necessary alongside any embedded metadata.
         </p>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           The practical conclusion: use a browser-based tool like{" "}
-          <Link href="/tools/ai-label" className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors">
+          <Link href="/tools/ai-label" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
             SammaPix AI Label
           </Link>{" "}
           for the visible human-readable disclosure. Rely on C2PA metadata from the generation platform (where available) for the machine-readable layer. Both together give you the most complete coverage of the Article 50 requirements.
@@ -626,35 +626,35 @@ export default function HowToAddMadeWithAiLabelPage() {
 
         {/* Related links */}
         <div className="mt-8 mb-4">
-          <p className="text-xs font-medium uppercase tracking-wider text-[#A3A3A3] mb-3">Related guides and tools</p>
+          <p className="text-xs font-medium uppercase tracking-wider text-grey/70 mb-3">Related guides and tools</p>
           <div className="flex flex-wrap gap-2">
             <Link
               href="/blog/eu-ai-act-label-ai-content"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md text-[#525252] hover:border-[#A3A3A3] hover:text-[#171717] dark:text-[#E5E5E5] bg-white dark:bg-[#1E1E1E] transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-hair rounded-md text-grey hover:border-ink hover:text-ink bg-white transition-colors"
             >
               EU AI Act Label Guide
             </Link>
             <Link
               href="/tools/ai-label"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md text-[#525252] hover:border-[#A3A3A3] hover:text-[#171717] dark:text-[#E5E5E5] bg-white dark:bg-[#1E1E1E] transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-hair rounded-md text-grey hover:border-ink hover:text-ink bg-white transition-colors"
             >
               AI Label Tool
             </Link>
             <Link
               href="/tools/watermark"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md text-[#525252] hover:border-[#A3A3A3] hover:text-[#171717] dark:text-[#E5E5E5] bg-white dark:bg-[#1E1E1E] transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-hair rounded-md text-grey hover:border-ink hover:text-ink bg-white transition-colors"
             >
               Watermark Images
             </Link>
             <Link
               href="/tools/compress"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md text-[#525252] hover:border-[#A3A3A3] hover:text-[#171717] dark:text-[#E5E5E5] bg-white dark:bg-[#1E1E1E] transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-hair rounded-md text-grey hover:border-ink hover:text-ink bg-white transition-colors"
             >
               Compress Images
             </Link>
             <Link
               href="/blog/batch-watermark-photos-free"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md text-[#525252] hover:border-[#A3A3A3] hover:text-[#171717] dark:text-[#E5E5E5] bg-white dark:bg-[#1E1E1E] transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-hair rounded-md text-grey hover:border-ink hover:text-ink bg-white transition-colors"
             >
               How to Batch Watermark Photos
             </Link>
@@ -662,8 +662,8 @@ export default function HowToAddMadeWithAiLabelPage() {
         </div>
 
         {/* FAQ Section */}
-        <div className="mt-10 pt-8 border-t border-gray-100 dark:border-[#2A2A2A]">
-          <h2 id="faq" className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mb-6">
+        <div className="mt-10 pt-8 border-t border-gray-100">
+          <h2 id="faq" className="text-lg font-semibold text-ink mb-6">
             FAQ
           </h2>
           <div className="space-y-6">
@@ -694,8 +694,8 @@ export default function HowToAddMadeWithAiLabelPage() {
               },
             ].map(({ q, a }) => (
               <div key={q}>
-                <h3 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-1.5">{q}</h3>
-                <p className="text-sm text-[#737373] leading-relaxed">{a}</p>
+                <h3 className="font-display text-sm font-semibold text-ink mb-1.5">{q}</h3>
+                <p className="text-sm text-grey leading-relaxed">{a}</p>
               </div>
             ))}
           </div>

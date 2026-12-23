@@ -155,22 +155,22 @@ export default function ImagePipelinesForAgentsPage() {
               className="w-full rounded-lg"
               loading="eager"
             />
-            <figcaption className="text-xs text-[#A3A3A3] mt-2 text-center">
+            <figcaption className="text-xs text-grey/70 mt-2 text-center">
               One request describes the whole chain; the agent gets back only the final file. Photo on Unsplash
             </figcaption>
           </figure>
         }
         ctaBlock={
-          <div className="bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 rounded-md p-6">
-            <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mb-2">
+          <div className="bg-paper border border-hair rounded-md p-6">
+            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
               Give your agent the pipeline
             </h3>
-            <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-4">
+            <p className="text-sm text-gray-600 mb-4">
               Add the SammaPix MCP server and your agent can chain 15+ image operations in a single call. OAuth, zero-retention, free daily tier.
             </p>
             <Link
               href="/for-ai-agents"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 dark:bg-white text-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
             >
               See the agent toolbox
               <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -178,9 +178,9 @@ export default function ImagePipelinesForAgentsPage() {
           </div>
         }
       >
-        <div className="bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] rounded-md p-5 mb-8">
-          <p className="text-xs font-semibold uppercase tracking-wide text-gray-400 dark:text-[#737373] mb-2">Quick answer</p>
-          <p id="quick-answer" className="text-sm text-gray-700 dark:text-[#E5E5E5] leading-relaxed">
+        <div className="bg-gray-50 border border-gray-200 rounded-md p-5 mb-8">
+          <p className="text-xs font-semibold uppercase tracking-wide text-gray-400 mb-2">Quick answer</p>
+          <p id="quick-answer" className="text-sm text-gray-700 leading-relaxed">
             An image pipeline chains several operations — such as crop, resize, convert and compress — into a
             single call. The output of each step feeds the next, and the agent gets back only the final image.
             On SammaPix, the pipeline tool accepts an ordered <code>steps</code> array and runs the whole chain
@@ -189,10 +189,10 @@ export default function ImagePipelinesForAgentsPage() {
           </p>
         </div>
 
-        <h2 id="why" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="why" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Why pipelines matter for agents
         </h2>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           For a human, calling four endpoints in a row is a minor inconvenience. For an AI agent it is the main
           cost. Every separate tool call is a round-trip: the agent spends tokens to describe the operation, waits
           for a response, then spends more tokens to describe the next step and pass the intermediate file along.
@@ -201,10 +201,10 @@ export default function ImagePipelinesForAgentsPage() {
           crop&nbsp;→&nbsp;resize&nbsp;→&nbsp;WebP&nbsp;→&nbsp;compress and came out at 8.7&nbsp;KB (−97%) — in a single call.
         </p>
 
-        <h2 id="anatomy" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="anatomy" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Anatomy of a pipeline call
         </h2>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           The pipeline tool takes a source image (as base64 or a URL) and an ordered <code>steps</code> array.
           Each step is an object with an <code>op</code> and its <code>params</code>. Chainable ops include
           compress, resize, crop, convert, rotate, flip, grayscale, blur, adjust, tint, negate, flatten, border,
@@ -219,32 +219,32 @@ export default function ImagePipelinesForAgentsPage() {
     { "op": "compress", "params": { "quality": 75 } }
   ]
 }`}</code></pre>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           The server runs the steps in order and returns only the final image. You are billed 1 credit per step,
           and a failed step refunds the whole call.
         </p>
 
-        <h2 id="flows" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="flows" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Ready-made flows to copy
         </h2>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
-          <strong className="text-gray-900 dark:text-[#E5E5E5]">Web-optimize</strong> (or just call the{" "}
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+          <strong className="text-gray-900">Web-optimize</strong> (or just call the{" "}
           <code>optimize_for_web</code> tool, which does this in one step):
         </p>
         <pre className="bg-[#0A0A0A] text-[#E5E5E5] text-xs rounded-md p-4 overflow-x-auto mb-3"><code>{`[
   { "op": "resize",  "params": { "width": 1920, "height": 1920, "fit": "inside" } },
   { "op": "convert", "params": { "format": "webp", "quality": 80 } }
 ]`}</code></pre>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
-          <strong className="text-gray-900 dark:text-[#E5E5E5]">Thumbnail</strong> (square crop, small, compressed):
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+          <strong className="text-gray-900">Thumbnail</strong> (square crop, small, compressed):
         </p>
         <pre className="bg-[#0A0A0A] text-[#E5E5E5] text-xs rounded-md p-4 overflow-x-auto mb-3"><code>{`[
   { "op": "crop",     "params": { "ratio": "1:1" } },
   { "op": "resize",   "params": { "width": 400 } },
   { "op": "convert",  "params": { "format": "webp", "quality": 70 } }
 ]`}</code></pre>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
-          <strong className="text-gray-900 dark:text-[#E5E5E5]">Social square with a watermark</strong>:
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+          <strong className="text-gray-900">Social square with a watermark</strong>:
         </p>
         <pre className="bg-[#0A0A0A] text-[#E5E5E5] text-xs rounded-md p-4 overflow-x-auto mb-3"><code>{`[
   { "op": "crop",      "params": { "ratio": "1:1" } },
@@ -253,23 +253,23 @@ export default function ImagePipelinesForAgentsPage() {
   { "op": "convert",   "params": { "format": "jpeg", "quality": 85 } }
 ]`}</code></pre>
 
-        <h2 id="ai-flows" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="ai-flows" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Flows that mix editing and AI
         </h2>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           The pipeline chains deterministic image ops. AI vision tools (describe, alt text, OCR, tags, filename)
           return text, so an agent composes them itself around a pipeline. Common agent patterns:
         </p>
-        <ul className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3 list-disc pl-5 space-y-2">
-          <li><strong className="text-gray-900 dark:text-[#E5E5E5]">Publish-ready</strong>: run <code>optimize_for_web</code>, then <code>alt_text</code> and <code>suggest_filename</code> on the same image — a web-ready file plus its accessibility text and SEO filename.</li>
-          <li><strong className="text-gray-900 dark:text-[#E5E5E5]">Read then shrink</strong>: <code>extract_text</code> (OCR) to capture what a screenshot says, then a compress pipeline to store it small.</li>
-          <li><strong className="text-gray-900 dark:text-[#E5E5E5]">Catalogue</strong>: <code>describe</code> + <code>tags</code> to index a photo library, with a thumbnail pipeline for previews.</li>
+        <ul className="text-sm text-gray-600 leading-relaxed mb-3 list-disc pl-5 space-y-2">
+          <li><strong className="text-gray-900">Publish-ready</strong>: run <code>optimize_for_web</code>, then <code>alt_text</code> and <code>suggest_filename</code> on the same image — a web-ready file plus its accessibility text and SEO filename.</li>
+          <li><strong className="text-gray-900">Read then shrink</strong>: <code>extract_text</code> (OCR) to capture what a screenshot says, then a compress pipeline to store it small.</li>
+          <li><strong className="text-gray-900">Catalogue</strong>: <code>describe</code> + <code>tags</code> to index a photo library, with a thumbnail pipeline for previews.</li>
         </ul>
 
-        <h2 id="rest" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="rest" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Calling it over REST
         </h2>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           Not using MCP? The same pipeline is a plain HTTP endpoint:
         </p>
         <pre className="bg-[#0A0A0A] text-[#E5E5E5] text-xs rounded-md p-4 overflow-x-auto mb-3"><code>{`curl -X POST ${APP_URL}/api/v1/pipeline \\
@@ -278,16 +278,16 @@ export default function ImagePipelinesForAgentsPage() {
   -F 'steps=[{"op":"resize","params":{"width":1200}},{"op":"convert","params":{"format":"webp","quality":80}}]' \\
   -o out.webp`}</code></pre>
 
-        <h2 id="studio" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="studio" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Building flows visually (Node Studio)
         </h2>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           Prefer to design a flow by hand before handing it to an agent? SammaPix has a visual node editor where you
           drop the first tool, connect the next, and watch the image transform step by step — the same chain your
           agent runs, built with your mouse. It is the fastest way to work out the right sequence and parameters,
           then copy them into a pipeline call. Explore the tools on the{" "}
-          <Link href="/for-ai-agents" className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2">for-AI-agents page</Link>, or see how SammaPix stacks up against other services in our{" "}
-          <Link href="/blog/image-api-for-ai-agents-comparison-2026" className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2">image API comparison for agents</Link>.
+          <Link href="/for-ai-agents" className="text-gray-900 underline underline-offset-2">for-AI-agents page</Link>, or see how SammaPix stacks up against other services in our{" "}
+          <Link href="/blog/image-api-for-ai-agents-comparison-2026" className="text-gray-900 underline underline-offset-2">image API comparison for agents</Link>.
         </p>
 
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />

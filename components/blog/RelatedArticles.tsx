@@ -16,7 +16,7 @@ export default function RelatedArticles({ currentSlug, tags }: RelatedArticlesPr
 
   return (
     <section className="mt-16">
-      <h2 className="text-lg font-semibold text-[#171717] dark:text-white mb-6">
+      <h2 className="font-display text-lg font-semibold text-ink mb-6">
         Continue reading
       </h2>
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -26,17 +26,17 @@ export default function RelatedArticles({ currentSlug, tags }: RelatedArticlesPr
             <Link
               key={post.slug}
               href={`/blog/${post.slug}`}
-              className="group border border-[#E5E5E5] dark:border-[#404040] rounded-[6px] overflow-hidden hover:border-[#A3A3A3] dark:hover:border-[#737373] transition-colors"
+              className="group border border-hair rounded-[6px] overflow-hidden hover:border-ink transition-colors"
             >
               <div className={`h-12 bg-gradient-to-r ${gradient}`} />
               <div className="p-4">
-                <h3 className="text-sm font-medium text-[#171717] dark:text-white line-clamp-2 group-hover:text-[#6366F1] transition-colors">
+                <h3 className="font-display text-sm font-medium text-ink line-clamp-2 group-hover:text-ink transition-colors">
                   {post.title}
                 </h3>
-                <p className="text-xs text-[#A3A3A3] line-clamp-2 mt-1">
+                <p className="text-xs text-grey/70 line-clamp-2 mt-1">
                   {post.description}
                 </p>
-                <p className="text-[11px] text-[#A3A3A3] mt-2">
+                <p className="text-[11px] text-grey/70 mt-2">
                   {formatDate(post.date)}
                 </p>
               </div>

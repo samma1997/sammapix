@@ -231,30 +231,30 @@ export default function ResizePhotoTo20KBPage() {
               className="w-full rounded-lg"
               loading="eager"
             />
-            <figcaption className="text-xs text-[#A3A3A3] mt-2 text-center">
+            <figcaption className="text-xs text-grey/70 mt-2 text-center">
               Millions of people face the same problem every year: a phone photo that is too large for a government upload portal. The fix is a two-step process that takes under two minutes. Photo by Unsplash
             </figcaption>
           </figure>
         }
         ctaBlock={
-          <div className="bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 rounded-md p-6">
-            <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mb-2">
+          <div className="bg-paper border border-hair rounded-md p-6">
+            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
               Compress your photo to an exact KB target, free
             </h3>
-            <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-4">
+            <p className="text-sm text-gray-600 mb-4">
               Drop your photo and the tool compresses it to exactly 10KB, 20KB, 50KB, 100KB, or 200KB. Everything runs in your browser. No upload, no signup, no data sent anywhere.
             </p>
             <div className="flex flex-wrap gap-3">
               <Link
                 href="/compress-to/20kb"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 dark:bg-white text-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
               >
                 Compress to 20KB
                 <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
               </Link>
               <Link
                 href="/tools/compress"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-white dark:bg-[#1A1A1A] text-gray-700 dark:text-[#A3A3A3] text-sm font-medium rounded-md border border-gray-200 dark:border-[#333] hover:bg-gray-50 dark:hover:bg-[#222] transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-white text-gray-700 text-sm font-medium rounded-md border border-gray-200 hover:bg-gray-50 transition-colors"
               >
                 General Compress Tool
               </Link>
@@ -262,33 +262,33 @@ export default function ResizePhotoTo20KBPage() {
           </div>
         }
       >
-        <div className="mb-8 p-4 bg-gray-50 dark:bg-[#1E1E1E] border-l-4 border-[#6366F1] rounded-r-md">
-          <p className="text-xs font-semibold text-[#6366F1] mb-1.5 uppercase tracking-wide">
+        <div className="mb-8 p-4 bg-gray-50 border-l-4 border-ink rounded-r-md">
+          <p className="text-xs font-semibold text-ink mb-1.5 uppercase tracking-wide">
             Quick Answer
           </p>
-          <p className="text-sm text-gray-700 dark:text-[#A3A3A3] leading-relaxed">
+          <p className="text-sm text-gray-700 leading-relaxed">
             Go to{" "}
-            <Link href="/compress-to/20kb" className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2">
+            <Link href="/compress-to/20kb" className="text-gray-900 underline underline-offset-2">
               sammapix.com/compress-to/20kb
             </Link>
             , drop your photo, and download the compressed version. For other targets, use{" "}
-            <Link href="/compress-to/10kb" className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2">
+            <Link href="/compress-to/10kb" className="text-gray-900 underline underline-offset-2">
               /compress-to/10kb
             </Link>
             ,{" "}
-            <Link href="/compress-to/50kb" className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2">
+            <Link href="/compress-to/50kb" className="text-gray-900 underline underline-offset-2">
               /compress-to/50kb
             </Link>
             ,{" "}
-            <Link href="/compress-to/100kb" className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2">
+            <Link href="/compress-to/100kb" className="text-gray-900 underline underline-offset-2">
               /compress-to/100kb
             </Link>
             , or{" "}
-            <Link href="/compress-to/200kb" className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2">
+            <Link href="/compress-to/200kb" className="text-gray-900 underline underline-offset-2">
               /compress-to/200kb
             </Link>
             . If your target is 20KB or smaller, first reduce pixel dimensions using the{" "}
-            <Link href="/tools/resizepack" className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2">
+            <Link href="/tools/resizepack" className="text-gray-900 underline underline-offset-2">
               resize tool
             </Link>
             , then compress. Everything runs in your browser. Nothing is uploaded.
@@ -296,107 +296,107 @@ export default function ResizePhotoTo20KBPage() {
         </div>
 
         {/* Section: Resizing pixels vs compressing file size */}
-        <h2 id="resize-vs-compress" className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4">
+        <h2 id="resize-vs-compress" className="text-lg font-semibold text-ink mt-10 mb-4">
           Resizing pixels vs. compressing file size
         </h2>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           These two operations are frequently confused because they both make a photo file smaller. Understanding the difference is the key to hitting an exact KB target without destroying visual quality more than necessary.
         </p>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
-          <strong className="text-[#171717] dark:text-[#E5E5E5]">Resizing</strong> changes the pixel dimensions of an image. A photo at 4000 by 3000 pixels resized to 400 by 300 pixels contains one hundred times fewer pixels. Because each pixel takes up space in the file, fewer pixels means a smaller file. The visual quality is determined by how many pixels you have to display the image, so resizing always involves some loss of fine detail.
+        <p className="text-sm text-grey leading-relaxed mb-4">
+          <strong className="text-ink">Resizing</strong> changes the pixel dimensions of an image. A photo at 4000 by 3000 pixels resized to 400 by 300 pixels contains one hundred times fewer pixels. Because each pixel takes up space in the file, fewer pixels means a smaller file. The visual quality is determined by how many pixels you have to display the image, so resizing always involves some loss of fine detail.
         </p>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
-          <strong className="text-[#171717] dark:text-[#E5E5E5]">Compressing</strong> keeps the same pixel dimensions but encodes the image data more efficiently. JPEG compression works by grouping nearby pixels of similar color and approximating them together, discarding fine detail that is less perceptible to the human eye. The higher the compression level, the more detail is discarded and the smaller the file. A JPEG photo can typically be reduced to 10 to 20 percent of its original size with only minor visible quality loss.
+        <p className="text-sm text-grey leading-relaxed mb-4">
+          <strong className="text-ink">Compressing</strong> keeps the same pixel dimensions but encodes the image data more efficiently. JPEG compression works by grouping nearby pixels of similar color and approximating them together, discarding fine detail that is less perceptible to the human eye. The higher the compression level, the more detail is discarded and the smaller the file. A JPEG photo can typically be reduced to 10 to 20 percent of its original size with only minor visible quality loss.
         </p>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           To hit a very small KB target like 10KB or 20KB, you almost always need to do both. Here is why: a 4000 by 3000 pixel photo contains 12 million pixels. Even at the lowest JPEG quality setting, 12 million pixels cannot be encoded in 20KB with anything approaching acceptable visual quality. But a 400 by 500 pixel passport-sized photo at moderate JPEG quality sits comfortably below 20KB while still looking sharp enough for any government form.
         </p>
 
-        <div className="bg-amber-50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900/50 rounded-md p-4 mb-6">
-          <p className="text-xs font-semibold text-amber-700 dark:text-amber-400 mb-1.5 uppercase tracking-wide">
+        <div className="bg-paper border border-hair rounded-md p-4 mb-6">
+          <p className="text-xs font-semibold text-ink mb-1.5 uppercase tracking-wide">
             Rule of thumb
           </p>
-          <p className="text-sm text-amber-800 dark:text-amber-300 leading-relaxed">
+          <p className="text-sm text-ink leading-relaxed">
             If your target is 50KB or above: compression alone is usually enough. If your target is under 30KB (for example, 10KB or 20KB): resize the pixels down to passport photo dimensions first (approximately 413 by 531 pixels), then compress. This produces far better quality than compression alone.
           </p>
         </div>
 
         {/* Section: Why portals ask for tiny sizes */}
-        <h2 id="why-portals-want-small" className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4">
+        <h2 id="why-portals-want-small" className="text-lg font-semibold text-ink mt-10 mb-4">
           Why government portals ask for tiny file sizes
         </h2>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           The file size limits on government and exam portals feel absurdly small by modern standards. A 20KB limit was designed at a time when phone cameras did not exist, internet connections were measured in kilobits per second, and server storage cost significantly more than it does today.
         </p>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           Most of these portals were built between 2005 and 2015. The upload infrastructure, database column sizes, and validation rules were all written around the assumption that a photo meant a scanned document at low resolution, not a 50-megapixel smartphone image. The limits have never been updated because updating them would require retesting the entire application system, a process that large government agencies rarely prioritize.
         </p>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           There is also a practical reason that still holds up: a passport photo displayed at 2 centimeters wide on a form review screen requires only about 60 by 80 pixels at screen resolution. Even at 200 DPI print quality, the standard 3.5 by 4.5 centimeter passport format needs only 413 by 531 pixels. Storing millions of files much larger than this wastes database space for no benefit to the review process.
         </p>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           The mismatch between what your phone produces (typically 4 to 8 megabytes) and what portals accept (10 to 200 kilobytes) is a difference of 20 to 800 times. Bridging that gap requires a proper compression tool, not just saving at a lower quality in an image editor.
         </p>
 
         {/* Section: Common targets table */}
-        <h2 id="common-targets-table" className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4">
+        <h2 id="common-targets-table" className="text-lg font-semibold text-ink mt-10 mb-4">
           Common KB targets and where they appear
         </h2>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           Different portals and use cases have different requirements. Here is a reference table for the most common file size targets:
         </p>
 
         <div className="overflow-x-auto mb-6">
-          <table className="w-full text-sm border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md overflow-hidden">
+          <table className="w-full text-sm border border-hair rounded-md overflow-hidden">
             <thead>
-              <tr className="bg-[#FAFAFA] dark:bg-[#1A1A1A]">
-                <th className="text-left px-4 py-2.5 text-xs font-semibold text-[#525252] dark:text-[#A3A3A3] border-b border-[#E5E5E5] dark:border-[#2A2A2A]">Target Size</th>
-                <th className="text-left px-4 py-2.5 text-xs font-semibold text-[#525252] dark:text-[#A3A3A3] border-b border-[#E5E5E5] dark:border-[#2A2A2A]">Typical Use Cases</th>
-                <th className="text-left px-4 py-2.5 text-xs font-semibold text-[#525252] dark:text-[#A3A3A3] border-b border-[#E5E5E5] dark:border-[#2A2A2A]">Direct Link</th>
+              <tr className="bg-paper">
+                <th className="text-left px-4 py-2.5 text-xs font-semibold text-grey border-b border-hair">Target Size</th>
+                <th className="text-left px-4 py-2.5 text-xs font-semibold text-grey border-b border-hair">Typical Use Cases</th>
+                <th className="text-left px-4 py-2.5 text-xs font-semibold text-grey border-b border-hair">Direct Link</th>
               </tr>
             </thead>
-            <tbody className="text-[#737373] dark:text-[#737373]">
-              <tr className="border-b border-[#E5E5E5] dark:border-[#2A2A2A]">
-                <td className="px-4 py-2.5 text-xs font-medium text-[#171717] dark:text-[#E5E5E5]">10 KB</td>
+            <tbody className="text-grey">
+              <tr className="border-b border-hair">
+                <td className="px-4 py-2.5 text-xs font-medium text-ink">10 KB</td>
                 <td className="px-4 py-2.5 text-xs">Signature uploads for Indian exam forms (SSC, UPSC, NTA). Very small thumbnail images for legacy HR systems.</td>
                 <td className="px-4 py-2.5 text-xs">
-                  <Link href="/compress-to/10kb" className="text-[#6366F1] underline underline-offset-2 hover:text-[#4F46E5]">
+                  <Link href="/compress-to/10kb" className="text-ink underline underline-offset-2 hover:text-ink">
                     /compress-to/10kb
                   </Link>
                 </td>
               </tr>
-              <tr className="border-b border-[#E5E5E5] dark:border-[#2A2A2A] bg-[#FAFAFA] dark:bg-[#1A1A1A]/50">
-                <td className="px-4 py-2.5 text-xs font-medium text-[#171717] dark:text-[#E5E5E5]">20 KB</td>
+              <tr className="border-b border-hair bg-paper">
+                <td className="px-4 py-2.5 text-xs font-medium text-ink">20 KB</td>
                 <td className="px-4 py-2.5 text-xs">State government job portals in India (PSC forms). Passport-sized photo for older municipal portals. Some Bangladesh and Pakistan exam boards.</td>
                 <td className="px-4 py-2.5 text-xs">
-                  <Link href="/compress-to/20kb" className="text-[#6366F1] underline underline-offset-2 hover:text-[#4F46E5]">
+                  <Link href="/compress-to/20kb" className="text-ink underline underline-offset-2 hover:text-ink">
                     /compress-to/20kb
                   </Link>
                 </td>
               </tr>
-              <tr className="border-b border-[#E5E5E5] dark:border-[#2A2A2A]">
-                <td className="px-4 py-2.5 text-xs font-medium text-[#171717] dark:text-[#E5E5E5]">50 KB</td>
+              <tr className="border-b border-hair">
+                <td className="px-4 py-2.5 text-xs font-medium text-ink">50 KB</td>
                 <td className="px-4 py-2.5 text-xs">NTA exams (JEE Advanced, CUET). Railway Recruitment Board (RRB). Many state-level recruitment portals.</td>
                 <td className="px-4 py-2.5 text-xs">
-                  <Link href="/compress-to/50kb" className="text-[#6366F1] underline underline-offset-2 hover:text-[#4F46E5]">
+                  <Link href="/compress-to/50kb" className="text-ink underline underline-offset-2 hover:text-ink">
                     /compress-to/50kb
                   </Link>
                 </td>
               </tr>
-              <tr className="border-b border-[#E5E5E5] dark:border-[#2A2A2A] bg-[#FAFAFA] dark:bg-[#1A1A1A]/50">
-                <td className="px-4 py-2.5 text-xs font-medium text-[#171717] dark:text-[#E5E5E5]">100 KB</td>
+              <tr className="border-b border-hair bg-paper">
+                <td className="px-4 py-2.5 text-xs font-medium text-ink">100 KB</td>
                 <td className="px-4 py-2.5 text-xs">JEE Main, NEET-UG, GATE, UPSC Civil Services, SSC CGL. Most Indian central government application portals.</td>
                 <td className="px-4 py-2.5 text-xs">
-                  <Link href="/compress-to/100kb" className="text-[#6366F1] underline underline-offset-2 hover:text-[#4F46E5]">
+                  <Link href="/compress-to/100kb" className="text-ink underline underline-offset-2 hover:text-ink">
                     /compress-to/100kb
                   </Link>
                 </td>
               </tr>
               <tr>
-                <td className="px-4 py-2.5 text-xs font-medium text-[#171717] dark:text-[#E5E5E5]">200 KB</td>
+                <td className="px-4 py-2.5 text-xs font-medium text-ink">200 KB</td>
                 <td className="px-4 py-2.5 text-xs">IBPS bank exams, job application portals (Naukri, job boards). Some international embassy visa forms. Scholarship applications.</td>
                 <td className="px-4 py-2.5 text-xs">
-                  <Link href="/compress-to/200kb" className="text-[#6366F1] underline underline-offset-2 hover:text-[#4F46E5]">
+                  <Link href="/compress-to/200kb" className="text-ink underline underline-offset-2 hover:text-ink">
                     /compress-to/200kb
                   </Link>
                 </td>
@@ -405,19 +405,19 @@ export default function ResizePhotoTo20KBPage() {
           </table>
         </div>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           The most searched target globally is 20KB, driven primarily by state-level PSC portals across India and older municipal systems. If you are unsure which tool to use, start with the{" "}
-          <Link href="/compress-to/20kb" className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors">
+          <Link href="/compress-to/20kb" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
             compress to 20KB tool
           </Link>
           , which works for all targets at or above 20KB as well by simply downloading a file that is well within the budget.
         </p>
 
         {/* Section: Step by step */}
-        <h2 id="step-by-step" className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4">
+        <h2 id="step-by-step" className="text-lg font-semibold text-ink mt-10 mb-4">
           Step-by-step guide to hit an exact KB target
         </h2>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           Follow this process regardless of whether your target is 10KB, 20KB, 50KB, 100KB, or 200KB. The two-step approach (resize then compress) is not always necessary, but the guide below tells you exactly when to use it.
         </p>
 
@@ -454,15 +454,15 @@ export default function ResizePhotoTo20KBPage() {
               detail: "Upload the compressed file to the government or exam portal. If the upload still fails, double-check that the file format is JPG (not PNG or HEIC), that the file is within the size range, and that you are using the correct field (photo field vs. signature field).",
             },
           ].map(({ step, title, detail }) => (
-            <div key={step} className="flex gap-4 p-4 rounded-md border border-[#E5E5E5] dark:border-[#2A2A2A] bg-[#FAFAFA] dark:bg-[#1A1A1A]">
-              <div className="shrink-0 w-7 h-7 rounded-full bg-[#6366F1] text-white text-xs font-bold flex items-center justify-center">
+            <div key={step} className="flex gap-4 p-4 rounded-md border border-hair bg-paper">
+              <div className="shrink-0 w-7 h-7 rounded-full bg-ink text-white text-xs font-bold flex items-center justify-center">
                 {step}
               </div>
               <div>
-                <p className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-1">
+                <p className="text-sm font-semibold text-ink mb-1">
                   {title}
                 </p>
-                <p className="text-sm text-[#737373] leading-relaxed">{detail}</p>
+                <p className="text-sm text-grey leading-relaxed">{detail}</p>
               </div>
             </div>
           ))}
@@ -471,10 +471,10 @@ export default function ResizePhotoTo20KBPage() {
         {/* Inline CTA */}
         <Link
           href="/compress-to/20kb"
-          className="flex items-center justify-between gap-4 bg-[#171717] text-white rounded-md px-6 py-5 hover:bg-[#262626] transition-colors group mt-2 mb-8"
+          className="flex items-center justify-between gap-4 bg-ink text-white rounded-md px-6 py-5 hover:bg-ink/85 transition-colors group mt-2 mb-8"
         >
           <div>
-            <p className="text-xs font-medium text-[#A3A3A3] uppercase tracking-wide mb-1">
+            <p className="text-xs font-medium text-grey/70 uppercase tracking-wide mb-1">
               Free, no upload, no signup
             </p>
             <p className="text-sm font-semibold text-white leading-snug">
@@ -482,16 +482,16 @@ export default function ResizePhotoTo20KBPage() {
             </p>
           </div>
           <ArrowRight
-            className="h-4 w-4 text-[#737373] group-hover:text-white group-hover:translate-x-0.5 transition-all shrink-0"
+            className="h-4 w-4 text-grey group-hover:text-white group-hover:translate-x-0.5 transition-all shrink-0"
             strokeWidth={1.5}
           />
         </Link>
 
         {/* Section: Quality tips */}
-        <h2 id="quality-tips" className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4">
+        <h2 id="quality-tips" className="text-lg font-semibold text-ink mt-10 mb-4">
           Tips to keep quality as high as possible
         </h2>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           When the target file size is this small, every decision you make upstream affects how the final photo looks. These five practices will give you the best possible quality at any KB target.
         </p>
 
@@ -518,10 +518,10 @@ export default function ResizePhotoTo20KBPage() {
               detail: "Photos with complex backgrounds (trees, walls, patterned fabric) require more file-size budget to encode. A photo taken against a plain white wall or with a white background removed compresses much more efficiently and looks sharper at 10KB or 20KB than the same face in front of a complex scene.",
             },
           ].map(({ label, detail }) => (
-            <li key={label} className="flex items-start gap-2 text-sm text-[#737373] leading-relaxed">
-              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-[#6366F1] shrink-0" />
+            <li key={label} className="flex items-start gap-2 text-sm text-grey leading-relaxed">
+              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-ink shrink-0" />
               <span>
-                <strong className="text-[#171717] dark:text-[#E5E5E5]">{label}:</strong>{" "}
+                <strong className="text-ink">{label}:</strong>{" "}
                 {detail}
               </span>
             </li>
@@ -529,45 +529,45 @@ export default function ResizePhotoTo20KBPage() {
         </ul>
 
         {/* Section: JPG vs PNG */}
-        <h2 id="jpg-vs-png" className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4">
+        <h2 id="jpg-vs-png" className="text-lg font-semibold text-ink mt-10 mb-4">
           JPG vs PNG for small file sizes
         </h2>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           The format you choose before compressing has a dramatic effect on the final file size. For photographs at small KB targets, the choice is almost always JPG. Here is why the difference matters so much.
         </p>
 
         <div className="overflow-x-auto mb-6">
-          <table className="w-full text-sm border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md overflow-hidden">
+          <table className="w-full text-sm border border-hair rounded-md overflow-hidden">
             <thead>
-              <tr className="bg-[#FAFAFA] dark:bg-[#1A1A1A]">
-                <th className="text-left px-4 py-2.5 text-xs font-semibold text-[#525252] dark:text-[#A3A3A3] border-b border-[#E5E5E5] dark:border-[#2A2A2A]">Property</th>
-                <th className="text-left px-4 py-2.5 text-xs font-semibold text-[#525252] dark:text-[#A3A3A3] border-b border-[#E5E5E5] dark:border-[#2A2A2A]">JPG</th>
-                <th className="text-left px-4 py-2.5 text-xs font-semibold text-[#525252] dark:text-[#A3A3A3] border-b border-[#E5E5E5] dark:border-[#2A2A2A]">PNG</th>
+              <tr className="bg-paper">
+                <th className="text-left px-4 py-2.5 text-xs font-semibold text-grey border-b border-hair">Property</th>
+                <th className="text-left px-4 py-2.5 text-xs font-semibold text-grey border-b border-hair">JPG</th>
+                <th className="text-left px-4 py-2.5 text-xs font-semibold text-grey border-b border-hair">PNG</th>
               </tr>
             </thead>
-            <tbody className="text-[#737373] dark:text-[#737373]">
-              <tr className="border-b border-[#E5E5E5] dark:border-[#2A2A2A]">
-                <td className="px-4 py-2.5 text-xs font-medium text-[#171717] dark:text-[#E5E5E5]">Compression type</td>
+            <tbody className="text-grey">
+              <tr className="border-b border-hair">
+                <td className="px-4 py-2.5 text-xs font-medium text-ink">Compression type</td>
                 <td className="px-4 py-2.5 text-xs">Lossy (discards some detail)</td>
                 <td className="px-4 py-2.5 text-xs">Lossless (keeps all detail)</td>
               </tr>
-              <tr className="border-b border-[#E5E5E5] dark:border-[#2A2A2A] bg-[#FAFAFA] dark:bg-[#1A1A1A]/50">
-                <td className="px-4 py-2.5 text-xs font-medium text-[#171717] dark:text-[#E5E5E5]">Typical size for a 400x500 portrait</td>
-                <td className="px-4 py-2.5 text-xs font-medium text-green-600 dark:text-green-400">8 to 25 KB</td>
-                <td className="px-4 py-2.5 text-xs font-medium text-red-600 dark:text-red-400">80 to 200 KB</td>
+              <tr className="border-b border-hair bg-paper">
+                <td className="px-4 py-2.5 text-xs font-medium text-ink">Typical size for a 400x500 portrait</td>
+                <td className="px-4 py-2.5 text-xs font-medium text-green-600">8 to 25 KB</td>
+                <td className="px-4 py-2.5 text-xs font-medium text-red-600">80 to 200 KB</td>
               </tr>
-              <tr className="border-b border-[#E5E5E5] dark:border-[#2A2A2A]">
-                <td className="px-4 py-2.5 text-xs font-medium text-[#171717] dark:text-[#E5E5E5]">Can hit a 20KB target cleanly?</td>
-                <td className="px-4 py-2.5 text-xs font-medium text-green-600 dark:text-green-400">Yes, easily</td>
-                <td className="px-4 py-2.5 text-xs font-medium text-red-600 dark:text-red-400">Only with significant pixel reduction</td>
+              <tr className="border-b border-hair">
+                <td className="px-4 py-2.5 text-xs font-medium text-ink">Can hit a 20KB target cleanly?</td>
+                <td className="px-4 py-2.5 text-xs font-medium text-green-600">Yes, easily</td>
+                <td className="px-4 py-2.5 text-xs font-medium text-red-600">Only with significant pixel reduction</td>
               </tr>
-              <tr className="border-b border-[#E5E5E5] dark:border-[#2A2A2A] bg-[#FAFAFA] dark:bg-[#1A1A1A]/50">
-                <td className="px-4 py-2.5 text-xs font-medium text-[#171717] dark:text-[#E5E5E5]">Accepted by government forms?</td>
-                <td className="px-4 py-2.5 text-xs font-medium text-green-600 dark:text-green-400">Yes, universally</td>
-                <td className="px-4 py-2.5 text-xs font-medium text-amber-600 dark:text-amber-400">Sometimes (check requirements)</td>
+              <tr className="border-b border-hair bg-paper">
+                <td className="px-4 py-2.5 text-xs font-medium text-ink">Accepted by government forms?</td>
+                <td className="px-4 py-2.5 text-xs font-medium text-green-600">Yes, universally</td>
+                <td className="px-4 py-2.5 text-xs font-medium text-ink">Sometimes (check requirements)</td>
               </tr>
               <tr>
-                <td className="px-4 py-2.5 text-xs font-medium text-[#171717] dark:text-[#E5E5E5]">Best for</td>
+                <td className="px-4 py-2.5 text-xs font-medium text-ink">Best for</td>
                 <td className="px-4 py-2.5 text-xs">Photographs, portraits, anything with gradients</td>
                 <td className="px-4 py-2.5 text-xs">Logos, screenshots, graphics with text</td>
               </tr>
@@ -575,19 +575,19 @@ export default function ResizePhotoTo20KBPage() {
           </table>
         </div>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           PNG uses lossless compression, which means it cannot reduce the file below a floor determined by the actual complexity of the image data. For a photograph with millions of subtly different colors, that floor is very high. A passport photo in PNG format will almost always be between 80KB and 300KB even at maximum compression, making it nearly impossible to hit a 20KB target without extreme pixel reduction.
         </p>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           JPG uses lossy compression. It can trade a small amount of visual detail for a large reduction in file size. A passport photo compressed to JPEG quality 60 (on a scale of 0 to 100) is typically indistinguishable from one at quality 95 when viewed at the size a form reviewer would see it, yet the file is 5 to 10 times smaller.
         </p>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           If your photo is a PNG, open the{" "}
-          <Link href="/tools/compress" className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors">
+          <Link href="/tools/compress" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
             SammaPix compress tool
           </Link>
           , which automatically converts to JPG and compresses in one step. Alternatively, use the{" "}
-          <Link href="/compress-to/20kb" className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors">
+          <Link href="/compress-to/20kb" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
             compress-to/20kb tool
           </Link>
           , which handles PNG input and outputs a JPG under your target size.
@@ -595,55 +595,55 @@ export default function ResizePhotoTo20KBPage() {
 
         {/* Related tools block */}
         <div className="mt-8 mb-4">
-          <p className="text-xs font-medium uppercase tracking-wider text-[#A3A3A3] mb-3">
+          <p className="text-xs font-medium uppercase tracking-wider text-grey/70 mb-3">
             Related tools and guides
           </p>
           <div className="flex flex-wrap gap-2">
             <Link
               href="/compress-to/10kb"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md text-[#525252] hover:border-[#A3A3A3] hover:text-[#171717] dark:text-[#E5E5E5] bg-white dark:bg-[#1E1E1E] transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-hair rounded-md text-grey hover:border-ink hover:text-ink bg-white transition-colors"
             >
               Compress to 10KB
             </Link>
             <Link
               href="/compress-to/50kb"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md text-[#525252] hover:border-[#A3A3A3] hover:text-[#171717] dark:text-[#E5E5E5] bg-white dark:bg-[#1E1E1E] transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-hair rounded-md text-grey hover:border-ink hover:text-ink bg-white transition-colors"
             >
               Compress to 50KB
             </Link>
             <Link
               href="/compress-to/100kb"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md text-[#525252] hover:border-[#A3A3A3] hover:text-[#171717] dark:text-[#E5E5E5] bg-white dark:bg-[#1E1E1E] transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-hair rounded-md text-grey hover:border-ink hover:text-ink bg-white transition-colors"
             >
               Compress to 100KB
             </Link>
             <Link
               href="/compress-to/200kb"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md text-[#525252] hover:border-[#A3A3A3] hover:text-[#171717] dark:text-[#E5E5E5] bg-white dark:bg-[#1E1E1E] transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-hair rounded-md text-grey hover:border-ink hover:text-ink bg-white transition-colors"
             >
               Compress to 200KB
             </Link>
             <Link
               href="/tools/resizepack"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md text-[#525252] hover:border-[#A3A3A3] hover:text-[#171717] dark:text-[#E5E5E5] bg-white dark:bg-[#1E1E1E] transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-hair rounded-md text-grey hover:border-ink hover:text-ink bg-white transition-colors"
             >
               Resize Tool
             </Link>
             <Link
               href="/tools/compress"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md text-[#525252] hover:border-[#A3A3A3] hover:text-[#171717] dark:text-[#E5E5E5] bg-white dark:bg-[#1E1E1E] transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-hair rounded-md text-grey hover:border-ink hover:text-ink bg-white transition-colors"
             >
               General Compress
             </Link>
             <Link
               href="/blog/compress-photos-indian-exam-applications"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md text-[#525252] hover:border-[#A3A3A3] hover:text-[#171717] dark:text-[#E5E5E5] bg-white dark:bg-[#1E1E1E] transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-hair rounded-md text-grey hover:border-ink hover:text-ink bg-white transition-colors"
             >
               Exam Application Photos
             </Link>
             <Link
               href="/blog/compress-images-without-losing-quality"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md text-[#525252] hover:border-[#A3A3A3] hover:text-[#171717] dark:text-[#E5E5E5] bg-white dark:bg-[#1E1E1E] transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-hair rounded-md text-grey hover:border-ink hover:text-ink bg-white transition-colors"
             >
               Compress Without Quality Loss
             </Link>
@@ -651,21 +651,21 @@ export default function ResizePhotoTo20KBPage() {
         </div>
 
         {/* Privacy callout */}
-        <div className="mt-10 p-5 rounded-md border border-[#E5E5E5] dark:border-[#2A2A2A] bg-[#FAFAFA] dark:bg-[#1A1A1A]">
-          <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mb-2">
+        <div className="mt-10 p-5 rounded-md border border-hair bg-paper">
+          <h3 className="font-display text-base font-semibold text-ink mb-2">
             100% client-side: your photo never leaves your device
           </h3>
-          <p className="text-sm text-[#737373] leading-relaxed mb-4">
+          <p className="text-sm text-grey leading-relaxed mb-4">
             All SammaPix compress-to tools run entirely inside your browser using the Canvas API and JPEG encoding built into every modern browser. Your photo is not sent to any server. It is not stored anywhere. The compression happens on your own device, in your own memory, with results available in seconds. This matters especially when the photo contains your face, passport photo, or personal identification information.
           </p>
-          <p className="text-sm text-[#737373] leading-relaxed">
+          <p className="text-sm text-grey leading-relaxed">
             This also means the tools work offline once the page has loaded, work on any device including phones, and impose no limits on the number of photos you can process. For government documents and personal photos, this is the safest possible approach.
           </p>
         </div>
 
         {/* FAQ Section */}
-        <div className="mt-10 pt-8 border-t border-gray-100 dark:border-[#2A2A2A]">
-          <h2 id="faq" className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mb-6">
+        <div className="mt-10 pt-8 border-t border-gray-100">
+          <h2 id="faq" className="text-lg font-semibold text-ink mb-6">
             FAQ
           </h2>
           <div className="space-y-6">
@@ -700,10 +700,10 @@ export default function ResizePhotoTo20KBPage() {
               },
             ].map(({ q, a }) => (
               <div key={q}>
-                <h3 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-1.5">
+                <h3 className="font-display text-sm font-semibold text-ink mb-1.5">
                   {q}
                 </h3>
-                <p className="text-sm text-[#737373] leading-relaxed">{a}</p>
+                <p className="text-sm text-grey leading-relaxed">{a}</p>
               </div>
             ))}
           </div>

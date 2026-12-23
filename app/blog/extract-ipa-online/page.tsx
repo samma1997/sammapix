@@ -266,37 +266,37 @@ export default function ExtractIpaOnlinePage() {
               className="w-full max-h-[460px] object-cover rounded-lg"
               loading="eager"
             />
-            <figcaption className="text-xs text-[#A3A3A3] mt-2 text-center">
+            <figcaption className="text-xs text-grey/70 mt-2 text-center">
               An IPA is just a ZIP with a different extension. You can inspect every file inside it — no Xcode, no Mac, no upload.
             </figcaption>
           </figure>
         }
         ctaBlock={
-          <div className="bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 rounded-md p-6">
-            <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mb-2">
+          <div className="bg-paper border border-hair rounded-md p-6">
+            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
               Extract your IPA file right now, no upload needed
             </h3>
-            <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-4">
+            <p className="text-sm text-gray-600 mb-4">
               SammaPix IPA Extractor reads your .ipa archive entirely in the browser using JSZip. Browse Info.plist,
               assets, and frameworks. Download individual files or everything as a ZIP. No upload, no Mac, no signup.
             </p>
             <div className="flex flex-wrap gap-3 items-center">
               <Link
                 href="/tools/ipa-extractor"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 dark:bg-white text-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
               >
                 Open IPA Extractor, Free
                 <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
               </Link>
               <Link
                 href="/blog/open-ipa-file-online"
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6366F1] hover:text-[#4F46E5]"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-ink"
               >
                 How to open an IPA file <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
               </Link>
               <Link
                 href="/tools/apk-extractor"
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6366F1] hover:text-[#4F46E5]"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-ink"
               >
                 Extract APK <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
               </Link>
@@ -307,43 +307,43 @@ export default function ExtractIpaOnlinePage() {
 
         {/* ── Section 1: What is an IPA file ──────────────────────────────── */}
 
-        <h2 id="what-is-an-ipa-file" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="what-is-an-ipa-file" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           What is an IPA file? The ZIP archive iOS never told you about
         </h2>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           If you have ever downloaded an iOS app from a developer, received one through TestFlight, or archived an app for distribution, you have encountered a .ipa file. IPA stands for iOS App Archive (historically iPhone Application). It is the distribution format for apps on iOS, iPadOS, tvOS, and watchOS.
         </p>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           Here is the part most people do not know: an IPA file is just a ZIP archive with a .ipa extension. Apple chose the ZIP container format because it is well-established, handles compression efficiently, and is supported by virtually every operating system. The .ipa extension signals to iOS and macOS that this archive is an app package — but structurally it is identical to a .zip file.
         </p>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           What does that mean practically? Any tool that can read ZIP files can open an IPA. You do not need Xcode. You do not need a Mac. You do not need any Apple developer tools. You can rename a .ipa to .zip and open it with your operating system&apos;s built-in ZIP extractor, or you can use a browser-based tool like the{" "}
-          <Link href="/tools/ipa-extractor" className="text-[#6366F1] hover:underline">SammaPix IPA Extractor</Link>{" "}
+          <Link href="/tools/ipa-extractor" className="text-ink hover:underline">SammaPix IPA Extractor</Link>{" "}
           that reads the archive locally using JSZip without uploading the file anywhere.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           A brief history of the IPA format
         </h3>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           Apple introduced the IPA format alongside the App Store in 2008 with iPhone OS 2.0. At that time, apps were distributed through iTunes, and IPA files were the standard package that iTunes managed on behalf of developers and users. With the deprecation of iOS app syncing in iTunes in 2018, the IPA file moved more squarely into the developer and enterprise distribution workflow — used by Xcode for archiving, TestFlight for beta distribution, and MDM (Mobile Device Management) systems for enterprise app deployment.
         </p>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           Today, developers routinely receive IPA files from CI/CD systems (Fastlane, Bitrise, Xcode Cloud), testers receive them through distribution platforms, and QA engineers inspect them to verify what shipped in a given build. The ability to quickly read what is inside an IPA — without setting up a full Xcode environment — is genuinely useful.
         </p>
 
         {/* ── Section 2: What is inside an IPA ────────────────────────────── */}
 
-        <h2 id="what-is-inside-an-ipa" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="what-is-inside-an-ipa" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           What you will find inside an IPA: a full breakdown
         </h2>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           When you extract an IPA, you will find a consistent folder structure that Apple defines for app bundles. Here is what each part contains:
         </p>
 
@@ -351,153 +351,153 @@ export default function ExtractIpaOnlinePage() {
           <table className="w-full text-sm border-collapse">
             <thead>
               <tr>
-                <th className="text-left p-3 bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] font-medium text-gray-900 dark:text-[#E5E5E5]">Path inside IPA</th>
-                <th className="text-left p-3 bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] font-medium text-gray-900 dark:text-[#E5E5E5]">What it contains</th>
-                <th className="text-left p-3 bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] font-medium text-gray-900 dark:text-[#E5E5E5]">Useful for</th>
+                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Path inside IPA</th>
+                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">What it contains</th>
+                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Useful for</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-mono text-xs">Payload/</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Top-level folder. Contains one .app bundle.</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Entry point for any inspection.</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-mono text-xs">Payload/</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Top-level folder. Contains one .app bundle.</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Entry point for any inspection.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-mono text-xs">Payload/AppName.app/Info.plist</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">App metadata: bundle ID, version, build number, minimum iOS version, required capabilities, permissions.</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Verifying bundle ID, reading version/build without installing.</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-mono text-xs">Payload/AppName.app/Info.plist</td>
+                <td className="p-3 border border-gray-200 text-gray-600">App metadata: bundle ID, version, build number, minimum iOS version, required capabilities, permissions.</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Verifying bundle ID, reading version/build without installing.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-mono text-xs">Payload/AppName.app/AppName</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Compiled Mach-O binary (fat binary: ARM64 + ARM64e). FairPlay-encrypted on App Store builds.</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Security research, binary analysis (on non-DRM builds).</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-mono text-xs">Payload/AppName.app/AppName</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Compiled Mach-O binary (fat binary: ARM64 + ARM64e). FairPlay-encrypted on App Store builds.</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Security research, binary analysis (on non-DRM builds).</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-mono text-xs">Payload/AppName.app/Assets.car</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Compiled asset catalog: app icons, images, colors, data. Binary format (not directly readable).</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Verifying assets were compiled correctly.</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-mono text-xs">Payload/AppName.app/Assets.car</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Compiled asset catalog: app icons, images, colors, data. Binary format (not directly readable).</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Verifying assets were compiled correctly.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-mono text-xs">Payload/AppName.app/Frameworks/</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Dynamic frameworks bundled with the app (e.g., Firebase, Crashlytics, third-party SDKs).</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Auditing which third-party SDKs are included.</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-mono text-xs">Payload/AppName.app/Frameworks/</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Dynamic frameworks bundled with the app (e.g., Firebase, Crashlytics, third-party SDKs).</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Auditing which third-party SDKs are included.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-mono text-xs">Payload/AppName.app/PlugIns/</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">App extensions: Share Extension, Today Widget, Notification Content Extension, etc.</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Verifying extensions shipped in the build.</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-mono text-xs">Payload/AppName.app/PlugIns/</td>
+                <td className="p-3 border border-gray-200 text-gray-600">App extensions: Share Extension, Today Widget, Notification Content Extension, etc.</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Verifying extensions shipped in the build.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-mono text-xs">Payload/AppName.app/_CodeSignature/</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Code signature files (CodeResources). Contains hashes of all bundled files.</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Security and integrity verification.</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-mono text-xs">Payload/AppName.app/_CodeSignature/</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Code signature files (CodeResources). Contains hashes of all bundled files.</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Security and integrity verification.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-mono text-xs">SwiftSupport/</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Swift standard library dylibs (present on older builds for OS versions without Swift ABI stability).</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Checking Swift runtime bundling strategy.</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-mono text-xs">SwiftSupport/</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Swift standard library dylibs (present on older builds for OS versions without Swift ABI stability).</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Checking Swift runtime bundling strategy.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-mono text-xs">Symbols/</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Optional dSYM-adjacent symbol data for crash reporting (not always present).</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Crash symbolication research.</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-mono text-xs">Symbols/</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Optional dSYM-adjacent symbol data for crash reporting (not always present).</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Crash symbolication research.</td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
-          The most immediately useful file for most people is <code className="text-xs bg-gray-100 dark:bg-[#2A2A2A] px-1 py-0.5 rounded font-mono">Info.plist</code>. It is a property list file (XML format) that contains the app&apos;s complete metadata. You can read it as plain text once extracted — no special tool needed.
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+          The most immediately useful file for most people is <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">Info.plist</code>. It is a property list file (XML format) that contains the app&apos;s complete metadata. You can read it as plain text once extracted — no special tool needed.
         </p>
 
         {/* ── Section 3: Why extract an IPA ───────────────────────────────── */}
 
-        <h2 id="why-extract-an-ipa" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="why-extract-an-ipa" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Why extract an IPA? Real use cases for developers and QA
         </h2>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           Inspecting an IPA file is a common task with several legitimate, practical applications. Here are the most frequent reasons:
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Verifying a build before distribution
         </h3>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
-          Before submitting to the App Store or distributing via TestFlight, QA engineers often extract the IPA to verify the correct version and build number are set in Info.plist. This is faster than installing the app on a device just to read the version number. A quick glance at <code className="text-xs bg-gray-100 dark:bg-[#2A2A2A] px-1 py-0.5 rounded font-mono">CFBundleShortVersionString</code> and <code className="text-xs bg-gray-100 dark:bg-[#2A2A2A] px-1 py-0.5 rounded font-mono">CFBundleVersion</code> confirms you have the right build.
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+          Before submitting to the App Store or distributing via TestFlight, QA engineers often extract the IPA to verify the correct version and build number are set in Info.plist. This is faster than installing the app on a device just to read the version number. A quick glance at <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">CFBundleShortVersionString</code> and <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">CFBundleVersion</code> confirms you have the right build.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Reading the bundle identifier
         </h3>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           The bundle identifier (CFBundleIdentifier) in Info.plist uniquely identifies the app. Checking it ensures you are working with the correct app package — particularly useful when you receive an IPA from a CI/CD system and need to confirm it matches the expected bundle ID for your distribution profile or provisioning environment.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Auditing included frameworks and SDKs
         </h3>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           The Frameworks/ folder inside the app bundle lists every dynamic library shipped with the app. Security teams audit this to verify which third-party SDKs are included (analytics, crash reporting, advertising), and product teams sometimes check this to ensure a particular framework was removed from a build as requested.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Extracting localized strings or assets for review
         </h3>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
-          Localization files (<code className="text-xs bg-gray-100 dark:bg-[#2A2A2A] px-1 py-0.5 rounded font-mono">.lproj</code> folders, <code className="text-xs bg-gray-100 dark:bg-[#2A2A2A] px-1 py-0.5 rounded font-mono">Localizable.strings</code>) are often part of the app bundle in plain text form. Translation reviewers can extract these without needing Xcode to verify that the correct localized strings shipped in a build.
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+          Localization files (<code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">.lproj</code> folders, <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">Localizable.strings</code>) are often part of the app bundle in plain text form. Translation reviewers can extract these without needing Xcode to verify that the correct localized strings shipped in a build.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Verifying required device capabilities and permissions
         </h3>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
-          Info.plist contains <code className="text-xs bg-gray-100 dark:bg-[#2A2A2A] px-1 py-0.5 rounded font-mono">UIRequiredDeviceCapabilities</code> (hardware requirements) and privacy usage description strings (NSCameraUsageDescription, NSLocationWhenInUseUsageDescription, etc.). Checking these confirms that the app correctly declares the permissions it will request at runtime.
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+          Info.plist contains <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">UIRequiredDeviceCapabilities</code> (hardware requirements) and privacy usage description strings (NSCameraUsageDescription, NSLocationWhenInUseUsageDescription, etc.). Checking these confirms that the app correctly declares the permissions it will request at runtime.
         </p>
 
         {/* ── Section 4: How browser extraction works ──────────────────────── */}
 
-        <h2 id="how-browser-extraction-works" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="how-browser-extraction-works" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           How browser-based IPA extraction works
         </h2>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           Because an IPA is a ZIP archive, reading it in the browser is straightforward. Here is what happens when you drop an IPA file into the tool:
         </p>
 
         <ol className="mb-4 space-y-3">
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Your browser reads the IPA file locally.</strong> The File API passes the raw bytes of the .ipa file to a JavaScript function. No data leaves your device at any point.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Your browser reads the IPA file locally.</strong> The File API passes the raw bytes of the .ipa file to a JavaScript function. No data leaves your device at any point.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">JSZip parses the ZIP structure.</strong>{" "}
-            <a href="https://stuk.github.io/jszip/" target="_blank" rel="noopener noreferrer" className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors">JSZip</a>{" "}
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">JSZip parses the ZIP structure.</strong>{" "}
+            <a href="https://stuk.github.io/jszip/" target="_blank" rel="noopener noreferrer" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">JSZip</a>{" "}
             is an open-source JavaScript library for reading, creating, and editing ZIP archives in the browser. It reads the IPA&apos;s ZIP central directory, which lists every file entry, path, size, and compression method. JSZip has over 10 million weekly npm downloads and is one of the most battle-tested ZIP libraries available for JavaScript.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">The file tree is displayed.</strong> The tool renders the full path hierarchy from the IPA — Payload/, Info.plist, Frameworks/, PlugIns/, and every other entry — in an interactive file browser. You can expand folders and click individual files.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">The file tree is displayed.</strong> The tool renders the full path hierarchy from the IPA — Payload/, Info.plist, Frameworks/, PlugIns/, and every other entry — in an interactive file browser. You can expand folders and click individual files.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Download individual files or all at once.</strong> Clicking a file extracts that specific entry from the archive in browser memory and triggers a download via a blob URL. Downloading all creates a ZIP of all extracted contents, also assembled in browser memory. No network request carries your data.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Download individual files or all at once.</strong> Clicking a file extracts that specific entry from the archive in browser memory and triggers a download via a blob URL. Downloading all creates a ZIP of all extracted contents, also assembled in browser memory. No network request carries your data.
           </li>
         </ol>
 
         {/* ── Tool CTA #1 ────────────────────────────────────────────────── */}
 
-        <div data-tts-skip className="bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 rounded-md p-5 mb-8">
-          <p className="text-sm font-medium text-gray-900 dark:text-[#E5E5E5] mb-2">Extract your IPA file in your browser now</p>
-          <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-3">
+        <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
+          <p className="text-sm font-medium text-gray-900 mb-2">Extract your IPA file in your browser now</p>
+          <p className="text-sm text-gray-600 mb-3">
             JSZip reads your IPA locally. Browse Info.plist, Frameworks/, assets, and all bundled files.
             No upload, no Xcode, no signup. Free.
           </p>
           <Link
             href="/tools/ipa-extractor"
-            className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 dark:bg-white text-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
           >
             Open IPA Extractor, Free <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
           </Link>
@@ -505,80 +505,80 @@ export default function ExtractIpaOnlinePage() {
 
         {/* ── Section 5: Step by step ───────────────────────────────────── */}
 
-        <h2 id="step-by-step" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="step-by-step" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           How to extract an IPA file online, step by step
         </h2>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           The full extraction takes under a minute for most IPA files:
         </p>
 
         <ol className="mb-4 space-y-3">
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Go to sammapix.com/tools/ipa-extractor</strong> in Chrome, Safari, Firefox, or Edge. No account required.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Go to sammapix.com/tools/ipa-extractor</strong> in Chrome, Safari, Firefox, or Edge. No account required.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Drop your IPA file onto the dropzone</strong> or click to browse for it. The tool accepts .ipa files. The file is read in browser memory — nothing uploads.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Drop your IPA file onto the dropzone</strong> or click to browse for it. The tool accepts .ipa files. The file is read in browser memory — nothing uploads.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Browse the extracted file tree.</strong> The tool displays every file and folder inside the IPA: Payload/, the app bundle, Info.plist, Assets.car, Frameworks/, PlugIns/, and any other bundled resources. Expand folders to explore nested contents.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Browse the extracted file tree.</strong> The tool displays every file and folder inside the IPA: Payload/, the app bundle, Info.plist, Assets.car, Frameworks/, PlugIns/, and any other bundled resources. Expand folders to explore nested contents.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Download files as needed.</strong> Click any file to download it individually — useful for pulling out Info.plist for review. Or click Download All to get all extracted contents packaged into a ZIP, directly from browser memory.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Download files as needed.</strong> Click any file to download it individually — useful for pulling out Info.plist for review. Or click Download All to get all extracted contents packaged into a ZIP, directly from browser memory.
           </li>
         </ol>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           If you want to understand more about the IPA format and its contents before extracting, see the companion guide{" "}
-          <Link href="/blog/open-ipa-file-online" className="text-[#6366F1] hover:underline">How to Open an IPA File Online</Link>{" "}
+          <Link href="/blog/open-ipa-file-online" className="text-ink hover:underline">How to Open an IPA File Online</Link>{" "}
           for a deeper walkthrough of why an IPA is just a ZIP and how to navigate its contents.
         </p>
 
         {/* ── Section 6: What this tool does not do ─────────────────────── */}
 
-        <h2 id="what-this-tool-does-not-do" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="what-this-tool-does-not-do" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           What this tool does not do: honest limitations
         </h2>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           It is important to be clear about what extracting an IPA can and cannot give you:
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           It does not install the app
         </h3>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           Extracting an IPA gives you the files inside the archive. It does not install the app on any device. Installing an iOS app requires a physical iPhone or iPad, a properly signed IPA (with a valid provisioning profile), and a sideloading tool (Sideloadly, Apple Configurator 2) or an enterprise distribution mechanism. This tool is for inspection, not installation.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           It does not decompile the app binary
         </h3>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           The compiled Mach-O binary inside the IPA is machine code for the ARM architecture. Extracting it gives you the raw binary file. You cannot run it in the browser or decompile it back to source code using this tool. Binary analysis requires specialized tools like Ghidra, Hopper, or IDA Pro, and is subject to applicable laws and terms of service.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           It does not decrypt FairPlay-encrypted binaries
         </h3>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           Apps distributed through the App Store have their binaries encrypted with Apple&apos;s FairPlay DRM. The IPA archive itself extracts normally — you can browse all the files including the binary. But the binary content is encrypted, so it cannot be meaningfully analyzed without prior decryption on a jailbroken device. Developer-signed IPAs from Xcode or enterprise distribution do not have this encryption.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Assets.car is not directly readable
         </h3>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
-          The compiled asset catalog (Assets.car) is a binary format. You can extract it as a file, but its contents — images, colors, and data assets — are not directly readable without a tool that understands the CAR format. On macOS, the <code className="text-xs bg-gray-100 dark:bg-[#2A2A2A] px-1 py-0.5 rounded font-mono">assetutil</code> command-line tool can parse it. Third-party tools like Asset Catalog Tinkerer provide a GUI for this.
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+          The compiled asset catalog (Assets.car) is a binary format. You can extract it as a file, but its contents — images, colors, and data assets — are not directly readable without a tool that understands the CAR format. On macOS, the <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">assetutil</code> command-line tool can parse it. Third-party tools like Asset Catalog Tinkerer provide a GUI for this.
         </p>
 
         {/* ── Section 7: Comparison table ───────────────────────────────── */}
 
-        <h2 id="comparison-table" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="comparison-table" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Browser-based vs desktop methods: honest comparison
         </h2>
 
@@ -586,42 +586,42 @@ export default function ExtractIpaOnlinePage() {
           <table className="w-full text-sm border-collapse">
             <thead>
               <tr>
-                <th className="text-left p-3 bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] font-medium text-gray-900 dark:text-[#E5E5E5]">Method</th>
-                <th className="text-left p-3 bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] font-medium text-gray-900 dark:text-[#E5E5E5]">Requires</th>
-                <th className="text-left p-3 bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] font-medium text-gray-900 dark:text-[#E5E5E5]">Privacy</th>
-                <th className="text-left p-3 bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] font-medium text-gray-900 dark:text-[#E5E5E5]">Notes</th>
+                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Method</th>
+                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Requires</th>
+                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Privacy</th>
+                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Notes</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">SammaPix IPA Extractor (browser)</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Any modern browser. No install.</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">File stays on device. No upload. Verify with DevTools.</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Works on Windows, macOS, Linux, Android, iOS.</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">SammaPix IPA Extractor (browser)</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Any modern browser. No install.</td>
+                <td className="p-3 border border-gray-200 text-gray-600">File stays on device. No upload. Verify with DevTools.</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Works on Windows, macOS, Linux, Android, iOS.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">Rename to .zip, extract natively</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Any OS with built-in ZIP support. No install.</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">File stays on device. No upload.</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Works fine. Requires renaming the file manually.</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Rename to .zip, extract natively</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Any OS with built-in ZIP support. No install.</td>
+                <td className="p-3 border border-gray-200 text-gray-600">File stays on device. No upload.</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Works fine. Requires renaming the file manually.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">7-Zip / The Unarchiver / Keka</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Install the app. Admin rights may be needed.</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">File stays on device. No upload.</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Good for large IPAs. Platform-specific.</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">7-Zip / The Unarchiver / Keka</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Install the app. Admin rights may be needed.</td>
+                <td className="p-3 border border-gray-200 text-gray-600">File stays on device. No upload.</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Good for large IPAs. Platform-specific.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">Xcode / ipatool CLI</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">macOS only. Xcode or developer tools installed.</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">File stays on device. No upload.</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Most powerful for deep inspection. macOS only.</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Xcode / ipatool CLI</td>
+                <td className="p-3 border border-gray-200 text-gray-600">macOS only. Xcode or developer tools installed.</td>
+                <td className="p-3 border border-gray-200 text-gray-600">File stays on device. No upload.</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Most powerful for deep inspection. macOS only.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">Online converters (server-based)</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Any browser. No install.</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">File uploaded to remote server. Cannot verify deletion.</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Avoid for IPAs containing proprietary assets or unreleased builds.</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Online converters (server-based)</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Any browser. No install.</td>
+                <td className="p-3 border border-gray-200 text-gray-600">File uploaded to remote server. Cannot verify deletion.</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Avoid for IPAs containing proprietary assets or unreleased builds.</td>
               </tr>
             </tbody>
           </table>
@@ -629,47 +629,47 @@ export default function ExtractIpaOnlinePage() {
 
         {/* ── Section 8: Verify no upload ───────────────────────────────── */}
 
-        <h2 id="verify-no-upload" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="verify-no-upload" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           How to verify no upload happens
         </h2>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           You do not need to take my word for it. Here is how to verify this in under two minutes:
         </p>
 
         <ol className="mb-4 space-y-3">
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Open DevTools.</strong> Press F12 on Windows/Linux or Command Option I on Mac. On Safari, enable the Develop menu first via Settings → Advanced.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Open DevTools.</strong> Press F12 on Windows/Linux or Command Option I on Mac. On Safari, enable the Develop menu first via Settings → Advanced.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Click the Network tab.</strong> Clear existing requests. Enable "Preserve log" to ensure no requests are hidden.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Click the Network tab.</strong> Clear existing requests. Enable "Preserve log" to ensure no requests are hidden.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Drop your IPA file.</strong> Watch the Network panel during the entire extraction process.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Drop your IPA file.</strong> Watch the Network panel during the entire extraction process.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Observe: zero outgoing file requests.</strong> You will see no POST or PUT requests carrying your file data. The only network activity is the initial page load — JavaScript, CSS, no file transfer.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Observe: zero outgoing file requests.</strong> You will see no POST or PUT requests carrying your file data. The only network activity is the initial page load — JavaScript, CSS, no file transfer.
           </li>
         </ol>
 
         {/* ── Tool CTA #2 ────────────────────────────────────────────────── */}
 
-        <div data-tts-skip className="bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 rounded-md p-5 mb-8">
-          <p className="text-sm font-medium text-gray-900 dark:text-[#E5E5E5] mb-2">Your IPA file stays on your device</p>
-          <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-3">
+        <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
+          <p className="text-sm font-medium text-gray-900 mb-2">Your IPA file stays on your device</p>
+          <p className="text-sm text-gray-600 mb-3">
             No upload, no account, no server. JSZip reads the archive locally and extracts every file in browser memory.
             Verify with DevTools. Free.
           </p>
           <div className="flex flex-wrap gap-3">
             <Link
               href="/tools/ipa-extractor"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 dark:bg-white text-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
             >
               Open IPA Extractor, Free <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
             <Link
               href="/blog/open-ipa-file-online"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6366F1] hover:text-[#4F46E5]"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-ink"
             >
               How to open an IPA file <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
@@ -678,68 +678,68 @@ export default function ExtractIpaOnlinePage() {
 
         {/* ── Section 9: Related tools ──────────────────────────────────── */}
 
-        <h2 id="related-tools" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="related-tools" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Other extractor tools that run in your browser
         </h2>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           SammaPix offers a full suite of browser-based archive and package extraction tools, all with no upload and no server processing:
         </p>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]"><Link href="/tools/ipa-extractor" className="text-[#6366F1] hover:underline">IPA Extractor</Link></strong>: extract iOS app packages (.ipa) in your browser. Browse Payload/, Info.plist, Frameworks/, and download any file individually or all at once.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800"><Link href="/tools/ipa-extractor" className="text-ink hover:underline">IPA Extractor</Link></strong>: extract iOS app packages (.ipa) in your browser. Browse Payload/, Info.plist, Frameworks/, and download any file individually or all at once.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]"><Link href="/tools/apk-extractor" className="text-[#6366F1] hover:underline">APK Extractor</Link></strong>: extract Android app packages (.apk, .xapk) in your browser. Browse AndroidManifest.xml, classes.dex, res/, and assets. Same no-upload approach for Android.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800"><Link href="/tools/apk-extractor" className="text-ink hover:underline">APK Extractor</Link></strong>: extract Android app packages (.apk, .xapk) in your browser. Browse AndroidManifest.xml, classes.dex, res/, and assets. Same no-upload approach for Android.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]"><Link href="/tools/open-7z" className="text-[#6366F1] hover:underline">Open 7Z</Link></strong>: extract 7-Zip archives in your browser using libarchive.wasm. Preview file list, download individual files, or grab all as ZIP.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800"><Link href="/tools/open-7z" className="text-ink hover:underline">Open 7Z</Link></strong>: extract 7-Zip archives in your browser using libarchive.wasm. Preview file list, download individual files, or grab all as ZIP.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]"><Link href="/tools/unrar" className="text-[#6366F1] hover:underline">Unrar</Link></strong>: extract RAR archives in your browser. Supports RAR4 and RAR5. Preview files, download individually or as ZIP. Powered by libarchive.wasm.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800"><Link href="/tools/unrar" className="text-ink hover:underline">Unrar</Link></strong>: extract RAR archives in your browser. Supports RAR4 and RAR5. Preview files, download individually or as ZIP. Powered by libarchive.wasm.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]"><Link href="/tools/tar-gz" className="text-[#6366F1] hover:underline">Extract TAR.GZ</Link></strong>: open .tar.gz and .tgz archives in your browser. No terminal required.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800"><Link href="/tools/tar-gz" className="text-ink hover:underline">Extract TAR.GZ</Link></strong>: open .tar.gz and .tgz archives in your browser. No terminal required.
           </li>
         </ul>
 
         {/* ── Tool CTA #3 ────────────────────────────────────────────────── */}
 
-        <div data-tts-skip className="bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] rounded-md p-5 mb-8">
-          <p className="text-sm font-medium text-gray-900 dark:text-[#E5E5E5] mb-2">All your extraction needs, all in-browser</p>
-          <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-3">
+        <div data-tts-skip className="bg-gray-50 border border-gray-200 rounded-md p-5 mb-8">
+          <p className="text-sm font-medium text-gray-900 mb-2">All your extraction needs, all in-browser</p>
+          <p className="text-sm text-gray-600 mb-3">
             Extract IPA, APK, 7Z, RAR, TAR.GZ — without uploading files anywhere.
             All tools run locally in your browser. No server. No signup. No watermark.
           </p>
           <div className="flex flex-wrap gap-3">
             <Link
               href="/tools/ipa-extractor"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6366F1] hover:text-[#4F46E5]"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-ink"
             >
               IPA Extractor <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
             <Link
               href="/tools/apk-extractor"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6366F1] hover:text-[#4F46E5]"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-ink"
             >
               APK Extractor <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
             <Link
               href="/tools/open-7z"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6366F1] hover:text-[#4F46E5]"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-ink"
             >
               Open 7Z <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
             <Link
               href="/tools/unrar"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6366F1] hover:text-[#4F46E5]"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-ink"
             >
               Unrar <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
             <Link
               href="/tools/tar-gz"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6366F1] hover:text-[#4F46E5]"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-ink"
             >
               Extract TAR.GZ <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
@@ -749,13 +749,13 @@ export default function ExtractIpaOnlinePage() {
         {/* ── FAQ ──────────────────────────────────────────────────────────── */}
 
         <section id="faq">
-          <h2 className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+          <h2 className="font-display text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
             FAQ
           </h2>
           {faqSchema.mainEntity.map((item, i) => (
             <div key={i} className="mb-6">
-              <h3 className="text-base font-medium text-gray-900 dark:text-[#E5E5E5] mb-2">{item.name}</h3>
-              <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed">{item.acceptedAnswer.text}</p>
+              <h3 className="font-display text-base font-medium text-gray-900 mb-2">{item.name}</h3>
+              <p className="text-sm text-gray-600 leading-relaxed">{item.acceptedAnswer.text}</p>
             </div>
           ))}
         </section>

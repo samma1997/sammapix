@@ -139,23 +139,23 @@ export default function Page() {
               className="w-full rounded-lg"
               loading="eager"
             />
-            <figcaption className="text-xs text-[#A3A3A3] mt-2 text-center">
+            <figcaption className="text-xs text-grey/70 mt-2 text-center">
               You received a .psd — but you don&apos;t have Photoshop. Here&apos;s how to open it for free.
             </figcaption>
           </figure>
         }
         ctaBlock={
-          <div className="bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 rounded-md p-6">
-            <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mb-2">
+          <div className="bg-paper border border-hair rounded-md p-6">
+            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
               Open your PSD right now, no install needed
             </h3>
-            <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-4">
+            <p className="text-sm text-gray-600 mb-4">
               SammaPix Open PSD runs entirely in your browser. Drop your .psd file, see the image and
               layer count, and download it as PNG or JPG. Your file never leaves your device.
             </p>
             <Link
               href="/tools/open-psd"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 dark:bg-white text-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
             >
               Open PSD Online, Free
               <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -164,11 +164,11 @@ export default function Page() {
         }
       >
         {/* ── Quick Answer ──────────────────────────────────────────────── */}
-        <div className="mb-8 p-4 bg-gray-50 dark:bg-[#1E1E1E] border-l-4 border-[#6366F1] rounded-r-md">
-          <p className="text-xs font-semibold text-[#6366F1] mb-1.5 uppercase tracking-wide">Quick Answer</p>
-          <p className="text-sm text-gray-700 dark:text-[#A3A3A3] leading-relaxed">
+        <div className="mb-8 p-4 bg-gray-50 border-l-4 border-ink rounded-r-md">
+          <p className="text-xs font-semibold text-ink mb-1.5 uppercase tracking-wide">Quick Answer</p>
+          <p className="text-sm text-gray-700 leading-relaxed">
             To open a PSD without Photoshop, use a tool that reads the Photoshop format directly. If you
-            only need to <strong>view or convert</strong> it, <Link href="/tools/open-psd" className="text-[#6366F1] hover:underline">SammaPix Open PSD</Link>{" "}
+            only need to <strong>view or convert</strong> it, <Link href="/tools/open-psd" className="text-ink hover:underline">SammaPix Open PSD</Link>{" "}
             renders it in your browser with no install and nothing uploaded, then exports PNG or JPG. If
             you need to <strong>edit layers</strong>, use the free browser editor Photopea or the free
             desktop app GIMP.
@@ -196,34 +196,34 @@ export default function Page() {
         <div className="overflow-x-auto my-5">
           <table className="w-full text-sm border-collapse">
             <thead>
-              <tr className="border-b border-gray-200 dark:border-[#2A2A2A] text-left">
+              <tr className="border-b border-gray-200 text-left">
                 <th className="py-2 pr-4 font-semibold">Method</th>
                 <th className="py-2 pr-4 font-semibold">Best for</th>
                 <th className="py-2 pr-4 font-semibold">Install?</th>
                 <th className="py-2 font-semibold">Uploads file?</th>
               </tr>
             </thead>
-            <tbody className="text-gray-600 dark:text-[#A3A3A3]">
-              <tr className="border-b border-gray-100 dark:border-[#1E1E1E]">
-                <td className="py-2 pr-4"><strong className="text-gray-900 dark:text-[#E5E5E5]">SammaPix Open PSD</strong></td>
+            <tbody className="text-gray-600">
+              <tr className="border-b border-gray-100">
+                <td className="py-2 pr-4"><strong className="text-gray-900">SammaPix Open PSD</strong></td>
                 <td className="py-2 pr-4">Viewing &amp; converting, one-time files</td>
                 <td className="py-2 pr-4">No</td>
                 <td className="py-2">No (in-browser)</td>
               </tr>
-              <tr className="border-b border-gray-100 dark:border-[#1E1E1E]">
-                <td className="py-2 pr-4"><strong className="text-gray-900 dark:text-[#E5E5E5]">Photopea</strong></td>
+              <tr className="border-b border-gray-100">
+                <td className="py-2 pr-4"><strong className="text-gray-900">Photopea</strong></td>
                 <td className="py-2 pr-4">Editing layers, Photoshop-like</td>
                 <td className="py-2 pr-4">No</td>
                 <td className="py-2">No (in-browser)</td>
               </tr>
-              <tr className="border-b border-gray-100 dark:border-[#1E1E1E]">
-                <td className="py-2 pr-4"><strong className="text-gray-900 dark:text-[#E5E5E5]">GIMP</strong></td>
+              <tr className="border-b border-gray-100">
+                <td className="py-2 pr-4"><strong className="text-gray-900">GIMP</strong></td>
                 <td className="py-2 pr-4">Full free desktop editing</td>
                 <td className="py-2 pr-4">Yes</td>
                 <td className="py-2">No (local app)</td>
               </tr>
               <tr>
-                <td className="py-2 pr-4"><strong className="text-gray-900 dark:text-[#E5E5E5]">Online converters</strong></td>
+                <td className="py-2 pr-4"><strong className="text-gray-900">Online converters</strong></td>
                 <td className="py-2 pr-4">Quick PSD→JPG</td>
                 <td className="py-2 pr-4">No</td>
                 <td className="py-2">Usually yes ⚠️</td>
@@ -235,7 +235,7 @@ export default function Page() {
         <h2 id="method-sammapix">Method 1: SammaPix online (no install, private)</h2>
         <p>
           If you were sent a .psd and simply need to see it or turn it into a normal image, this is the
-          fastest route. <Link href="/tools/open-psd" className="text-[#6366F1] hover:underline">SammaPix Open PSD</Link>{" "}
+          fastest route. <Link href="/tools/open-psd" className="text-ink hover:underline">SammaPix Open PSD</Link>{" "}
           opens the file in your browser: drop the .psd, it renders the composited image, shows how many
           layers it has, and gives you <strong>PNG</strong> (keeps transparency) or <strong>JPG</strong>{" "}
           download buttons. Nothing installs, and crucially the file is read <em>entirely on your device</em> —
@@ -263,7 +263,7 @@ export default function Page() {
 
         <h2 id="method-gimp">Method 3: GIMP (free desktop editor)</h2>
         <p>
-          <a href="https://www.gimp.org" target="_blank" rel="noopener noreferrer" className="text-[#6366F1] hover:underline">GIMP</a>{" "}
+          <a href="https://www.gimp.org" target="_blank" rel="noopener noreferrer" className="text-ink hover:underline">GIMP</a>{" "}
           is a free, open-source desktop image editor for Windows, macOS and Linux. It imports PSD files
           and keeps most layers, so you can do serious editing offline without paying for anything. The
           catch is that it&apos;s a full install and its interface is quite different from Photoshop, so
@@ -331,32 +331,32 @@ export default function Page() {
           If that matters to you, choose a tool that states clearly it processes files <strong>in your
           browser</strong>. SammaPix Open PSD does exactly this — you can even open your browser&apos;s
           Network tab and confirm the file is never sent anywhere. It&apos;s also{" "}
-          <a href="https://github.com/samma1997/sammapix" target="_blank" rel="noopener noreferrer" className="text-[#6366F1] hover:underline">open source</a>, so the behaviour is verifiable.
+          <a href="https://github.com/samma1997/sammapix" target="_blank" rel="noopener noreferrer" className="text-ink hover:underline">open source</a>, so the behaviour is verifiable.
         </p>
 
         <h2 id="faq">FAQ</h2>
         <div className="space-y-5 mt-4">
           <div>
-            <p className="font-semibold text-gray-900 dark:text-[#E5E5E5]">Can I open a PSD on my phone?</p>
+            <p className="font-semibold text-gray-900">Can I open a PSD on my phone?</p>
             <p>Yes — because SammaPix Open PSD runs in the browser, it works on a phone or tablet too. Drop the .psd and view or download the image, no app needed.</p>
           </div>
           <div>
-            <p className="font-semibold text-gray-900 dark:text-[#E5E5E5]">Will I lose quality converting PSD to JPG?</p>
+            <p className="font-semibold text-gray-900">Will I lose quality converting PSD to JPG?</p>
             <p>JPG is lossy and flattens transparency onto a white background, so it&apos;s best for photos and solid backgrounds. If the design has transparency or crisp edges (logos, UI), export PNG instead to keep full quality.</p>
           </div>
           <div>
-            <p className="font-semibold text-gray-900 dark:text-[#E5E5E5]">Is Photopea the same as Photoshop?</p>
+            <p className="font-semibold text-gray-900">Is Photopea the same as Photoshop?</p>
             <p>Not identical, but very close for everyday editing — it opens PSDs with layers and mirrors Photoshop&apos;s interface. For heavy professional work, some advanced features differ, but for most tasks it&apos;s more than enough.</p>
           </div>
           <div>
-            <p className="font-semibold text-gray-900 dark:text-[#E5E5E5]">What about .psb files?</p>
+            <p className="font-semibold text-gray-900">What about .psb files?</p>
             <p>.psb is Photoshop&apos;s &quot;large document&quot; format for very big canvases. It behaves like a PSD; Photopea and GIMP can open it. For simple viewing, convert or export it to PNG/JPG from one of those editors.</p>
           </div>
         </div>
 
         <p className="mt-8">
           <strong>Bottom line:</strong> you don&apos;t need Photoshop to open a .psd. To view or convert
-          one, <Link href="/tools/open-psd" className="text-[#6366F1] hover:underline">open it in your browser with SammaPix</Link>{" "}
+          one, <Link href="/tools/open-psd" className="text-ink hover:underline">open it in your browser with SammaPix</Link>{" "}
           in a couple of seconds. To edit the layers, reach for Photopea or GIMP. Keep Photoshop itself
           for when you genuinely need its pro features.
         </p>

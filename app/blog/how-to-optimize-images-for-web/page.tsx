@@ -139,23 +139,23 @@ export default function Page() {
               className="w-full rounded-lg"
               loading="eager"
             />
-            <figcaption className="text-xs text-[#A3A3A3] mt-2 text-center">
+            <figcaption className="text-xs text-grey/70 mt-2 text-center">
               A straight-from-camera photo can be 5-10&nbsp;MB. On the web it should be a fraction of that.
             </figcaption>
           </figure>
         }
         ctaBlock={
-          <div className="bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 rounded-md p-6">
-            <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mb-2">
+          <div className="bg-paper border border-hair rounded-md p-6">
+            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
               Optimize your images right now, free
             </h3>
-            <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-4">
+            <p className="text-sm text-gray-600 mb-4">
               The SammaPix Optimize Images combo resizes, compresses and converts to WebP in one pass — in batch,
               in your browser, nothing uploaded. Drop your photos, download the web-ready versions.
             </p>
             <Link
               href="/tools/optimize-images"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 dark:bg-white text-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
             >
               Optimize Images Online, Free
               <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -164,13 +164,13 @@ export default function Page() {
         }
       >
         {/* ── Quick Answer ──────────────────────────────────────────────── */}
-        <div className="mb-8 p-4 bg-gray-50 dark:bg-[#1E1E1E] border-l-4 border-[#6366F1] rounded-r-md">
-          <p className="text-xs font-semibold text-[#6366F1] mb-1.5 uppercase tracking-wide">Quick Answer</p>
-          <p className="text-sm text-gray-700 dark:text-[#A3A3A3] leading-relaxed">
+        <div className="mb-8 p-4 bg-gray-50 border-l-4 border-ink rounded-r-md">
+          <p className="text-xs font-semibold text-ink mb-1.5 uppercase tracking-wide">Quick Answer</p>
+          <p className="text-sm text-gray-700 leading-relaxed">
             To optimize images for the web, apply three things in order: <strong>resize</strong> to the real
             display size (cap the longest side at ~1920px), <strong>compress</strong> to about 80% quality, and{" "}
             <strong>convert to WebP</strong>. The quickest free way is the{" "}
-            <Link href="/tools/optimize-images" className="text-[#6366F1] hover:underline">SammaPix Optimize Images</Link>{" "}
+            <Link href="/tools/optimize-images" className="text-ink hover:underline">SammaPix Optimize Images</Link>{" "}
             combo, which runs all three in one pass, in batch, in your browser — nothing uploaded.
           </p>
         </div>
@@ -195,24 +195,24 @@ export default function Page() {
         <div className="overflow-x-auto my-5">
           <table className="w-full text-sm border-collapse">
             <thead>
-              <tr className="border-b border-gray-200 dark:border-[#2A2A2A] text-left">
+              <tr className="border-b border-gray-200 text-left">
                 <th className="py-2 pr-4 font-semibold">Lever</th>
                 <th className="py-2 pr-4 font-semibold">What it does</th>
                 <th className="py-2 font-semibold">Typical saving</th>
               </tr>
             </thead>
             <tbody>
-              <tr className="border-b border-gray-100 dark:border-[#242424]">
+              <tr className="border-b border-gray-100">
                 <td className="py-2 pr-4 font-medium">Resize</td>
                 <td className="py-2 pr-4">Cuts the pixel dimensions to the real display size</td>
                 <td className="py-2">Huge (often 50-80%)</td>
               </tr>
-              <tr className="border-b border-gray-100 dark:border-[#242424]">
+              <tr className="border-b border-gray-100">
                 <td className="py-2 pr-4 font-medium">Compress</td>
                 <td className="py-2 pr-4">Lowers quality to the point the eye can&apos;t tell</td>
                 <td className="py-2">30-60%</td>
               </tr>
-              <tr className="border-b border-gray-100 dark:border-[#242424]">
+              <tr className="border-b border-gray-100">
                 <td className="py-2 pr-4 font-medium">WebP</td>
                 <td className="py-2 pr-4">Switches to a more efficient format</td>
                 <td className="py-2">A further 25-35%</td>
@@ -252,21 +252,21 @@ export default function Page() {
         <p>
           You could do resize, compress and convert as three separate steps in three different tools. Or you can run
           them as a single <strong>combo pipeline</strong>. The{" "}
-          <Link href="/tools/optimize-images" className="text-[#6366F1] hover:underline">SammaPix Optimize Images</Link>{" "}
+          <Link href="/tools/optimize-images" className="text-ink hover:underline">SammaPix Optimize Images</Link>{" "}
           tool chains all three — Resize → Compress → WebP — and runs them in one pass, on a whole batch of images at
           once. It&apos;s free, needs no signup, and runs <strong>entirely in your browser</strong>, so your photos are
           never uploaded anywhere.
         </p>
         <p>
           Want a different recipe? You can also grab just two of the levers:{" "}
-          <Link href="/tools/resize-compress" className="text-[#6366F1] hover:underline">Resize and Compress</Link>,{" "}
-          <Link href="/tools/resize-webp" className="text-[#6366F1] hover:underline">Resize and WebP</Link>, or{" "}
-          <Link href="/tools/compress-webp" className="text-[#6366F1] hover:underline">Compress and WebP</Link>.
+          <Link href="/tools/resize-compress" className="text-ink hover:underline">Resize and Compress</Link>,{" "}
+          <Link href="/tools/resize-webp" className="text-ink hover:underline">Resize and WebP</Link>, or{" "}
+          <Link href="/tools/compress-webp" className="text-ink hover:underline">Compress and WebP</Link>.
         </p>
 
         <h2 id="steps">Step by step</h2>
         <ol>
-          <li>Open <Link href="/tools/optimize-images" className="text-[#6366F1] hover:underline">Optimize Images</Link>.</li>
+          <li>Open <Link href="/tools/optimize-images" className="text-ink hover:underline">Optimize Images</Link>.</li>
           <li>Drop your photos onto the Input node (one or a whole folder).</li>
           <li>The pipeline runs automatically: each image is resized to 1920px, compressed to 80%, then converted to WebP.</li>
           <li>Download each result, or the whole batch as a single ZIP.</li>

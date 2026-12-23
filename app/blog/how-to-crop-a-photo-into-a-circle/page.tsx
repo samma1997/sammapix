@@ -106,27 +106,27 @@ export default function Page() {
           <figure>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/demo/smartsort-animal-dog.webp" alt="A photo being cropped into a round profile picture" className="w-full rounded-lg" loading="eager" />
-            <figcaption className="text-xs text-[#A3A3A3] mt-2 text-center">Square crop, then a circle mask with a transparent background.</figcaption>
+            <figcaption className="text-xs text-grey/70 mt-2 text-center">Square crop, then a circle mask with a transparent background.</figcaption>
           </figure>
         }
         ctaBlock={
-          <div className="bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 rounded-md p-6">
-            <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mb-2">Make a round profile picture, free</h3>
-            <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-4">
+          <div className="bg-paper border border-hair rounded-md p-6">
+            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">Make a round profile picture, free</h3>
+            <p className="text-sm text-gray-600 mb-4">
               The SammaPix Round Profile Picture combo crops to a square (drag to frame the face) and masks it to a circle — a transparent round PNG, in your browser.
             </p>
-            <Link href="/tools/profile-picture" className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 dark:bg-white text-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors">
+            <Link href="/tools/profile-picture" className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors">
               Circle Crop, Free <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
           </div>
         }
       >
-        <div className="mb-8 p-4 bg-gray-50 dark:bg-[#1E1E1E] border-l-4 border-[#6366F1] rounded-r-md">
-          <p className="text-xs font-semibold text-[#6366F1] mb-1.5 uppercase tracking-wide">Quick Answer</p>
-          <p className="text-sm text-gray-700 dark:text-[#A3A3A3] leading-relaxed">
+        <div className="mb-8 p-4 bg-gray-50 border-l-4 border-ink rounded-r-md">
+          <p className="text-xs font-semibold text-ink mb-1.5 uppercase tracking-wide">Quick Answer</p>
+          <p className="text-sm text-gray-700 leading-relaxed">
             To crop a photo into a circle, crop it to a square and apply a circle mask so the corners become transparent. The
             quickest free way is{" "}
-            <Link href="/tools/profile-picture" className="text-[#6366F1] hover:underline">SammaPix Round Profile Picture</Link>:
+            <Link href="/tools/profile-picture" className="text-ink hover:underline">SammaPix Round Profile Picture</Link>:
             drag the frame to center the face, and it outputs a round PNG with a transparent background — in batch, in your browser, nothing uploaded.
           </p>
         </div>
@@ -141,14 +141,14 @@ export default function Page() {
         <h2 id="fastest">The fastest free way</h2>
         <p>
           The{" "}
-          <Link href="/tools/profile-picture" className="text-[#6366F1] hover:underline">Round Profile Picture</Link>{" "}
+          <Link href="/tools/profile-picture" className="text-ink hover:underline">Round Profile Picture</Link>{" "}
           combo chains Crop → Circle and runs them in one pass. You can <strong>drag the crop frame</strong> right on your
           photo to center a face before the mask is applied, and process a whole batch of avatars at once.
         </p>
 
         <h2 id="steps">Step by step</h2>
         <ol>
-          <li>Open <Link href="/tools/profile-picture" className="text-[#6366F1] hover:underline">Round Profile Picture</Link>.</li>
+          <li>Open <Link href="/tools/profile-picture" className="text-ink hover:underline">Round Profile Picture</Link>.</li>
           <li>Drop your photo (or many).</li>
           <li>Drag the crop frame to center the face, keep the 1:1 ratio.</li>
           <li>The circle mask is applied automatically — download the round PNG or the batch as a ZIP.</li>

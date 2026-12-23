@@ -155,31 +155,31 @@ export default function ComeFareUnaFotoTesseraPage() {
           <figure>
             <Link href="/it/portfolio">
               <img
-                src="https://www.sammapix.com/luca-sammarco.jpg"
+                src="/luca-sammarco.jpg"
                 alt="Foto scattata da Luca Sammarco, fondatore di SammaPix"
                 className="w-full rounded-lg"
                 loading="eager"
               />
             </Link>
-            <figcaption className="text-xs text-[#A3A3A3] mt-2 text-center">
+            <figcaption className="text-xs text-grey/70 mt-2 text-center">
               Una fototessera a norma la fai a casa in pochi minuti. Foto dal{" "}
               <Link href="/it/portfolio" className="underline">portfolio</Link>.
             </figcaption>
           </figure>
         }
         ctaBlock={
-          <div className="bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 rounded-md p-6">
-            <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mb-2">
+          <div className="bg-paper border border-hair rounded-md p-6">
+            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
               Crea la tua foto tessera, gratis e senza caricare nulla
             </h3>
-            <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-4">
+            <p className="text-sm text-gray-600 mb-4">
               Carica la foto in SammaPix e ottieni una fototessera nelle
               dimensioni giuste per i documenti. Tutto nel browser, la foto non
               lascia il dispositivo. Senza registrazione.
             </p>
             <Link
               href="/it/foto-tessera"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 dark:bg-white text-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
             >
               Crea una foto tessera, gratis
               <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -187,7 +187,7 @@ export default function ComeFareUnaFotoTesseraPage() {
           </div>
         }
       >
-        <h2 id="dimensioni" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="dimensioni" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Le dimensioni giuste per i documenti italiani
         </h2>
         <p>
@@ -203,7 +203,7 @@ export default function ComeFareUnaFotoTesseraPage() {
           Non troppo lontano, non troppo vicino.
         </p>
 
-        <h2 id="regole" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="regole" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Posa, espressione e sfondo: le regole
         </h2>
         <ul className="list-disc pl-5 space-y-1 my-4">
@@ -214,7 +214,7 @@ export default function ComeFareUnaFotoTesseraPage() {
           <li><strong>Luce:</strong> uniforme sul viso, senza ombre forti da un lato.</li>
         </ul>
 
-        <h2 id="come-scattare" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="come-scattare" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Come scattare la foto col telefono
         </h2>
         <p>
@@ -227,7 +227,7 @@ export default function ComeFareUnaFotoTesseraPage() {
           migliore.
         </p>
 
-        <h2 id="ritagliare" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="ritagliare" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Ritagliare la foto nelle proporzioni giuste
         </h2>
         <p>
@@ -243,7 +243,7 @@ export default function ComeFareUnaFotoTesseraPage() {
           <Link href="/it/ridimensionare-immagini" className="underline">ridimensionarla</Link>.
         </p>
 
-        <h2 id="stampare" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="stampare" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Stampare o usare la fototessera in digitale
         </h2>
         <p>
@@ -254,25 +254,25 @@ export default function ComeFareUnaFotoTesseraPage() {
           aver rispettato dimensioni, posa e sfondo.
         </p>
 
-        <h2 id="faq" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="faq" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Domande frequenti
         </h2>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">Che dimensioni deve avere una foto tessera?</h3>
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">Che dimensioni deve avere una foto tessera?</h3>
         <p>
           In Italia 35 per 45 millimetri, valida per carta d’identità,
           passaporto e patente. Il viso deve occupare circa il 70 o 80 per cento
           dell’altezza.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">La foto tessera deve avere lo sfondo bianco?</h3>
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">La foto tessera deve avere lo sfondo bianco?</h3>
         <p>
           Sì, sfondo chiaro e uniforme, bianco o grigio molto chiaro, senza ombre
           né oggetti dietro. La cosa più semplice è una parete bianca ben
           illuminata.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">Posso fare la fototessera con l’iPhone?</h3>
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">Posso fare la fototessera con l’iPhone?</h3>
         <p>
           Sì. Scatti la foto col telefono davanti a una parete bianca, poi la
           carichi su SammaPix dal browser e la ritagli nelle dimensioni giuste,

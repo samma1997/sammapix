@@ -236,36 +236,36 @@ export default function ResizePhotoSignatureIndianExamsPage() {
               className="w-full rounded-lg"
               loading="eager"
             />
-            <figcaption className="text-xs text-[#A3A3A3] mt-2 text-center">
+            <figcaption className="text-xs text-grey/70 mt-2 text-center">
               Getting the photo and signature dimensions right is one of the most common friction points in Indian exam applications. Photo by Green Chameleon on Unsplash
             </figcaption>
           </figure>
         }
         ctaBlock={
-          <div className="bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 rounded-md p-6">
-            <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mb-2">
+          <div className="bg-paper border border-hair rounded-md p-6">
+            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
               Resize your exam photo and signature for free
             </h3>
-            <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-4">
+            <p className="text-sm text-gray-600 mb-4">
               All tools run entirely in your browser. No file is uploaded, no account needed. Prepare your photo and signature in under two minutes.
             </p>
             <div className="flex flex-wrap gap-3">
               <Link
                 href="/tools/resizepack"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 dark:bg-white text-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
               >
                 Resize to Exact Pixels
                 <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
               </Link>
               <Link
                 href="/compress-to/20kb"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-white dark:bg-[#1A1A1A] text-gray-700 dark:text-[#A3A3A3] text-sm font-medium rounded-md border border-gray-200 dark:border-[#333] hover:bg-gray-50 dark:hover:bg-[#222] transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-white text-gray-700 text-sm font-medium rounded-md border border-gray-200 hover:bg-gray-50 transition-colors"
               >
                 Compress to 20 KB
               </Link>
               <Link
                 href="/tools/passport-photo"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-white dark:bg-[#1A1A1A] text-gray-700 dark:text-[#A3A3A3] text-sm font-medium rounded-md border border-gray-200 dark:border-[#333] hover:bg-gray-50 dark:hover:bg-[#222] transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-white text-gray-700 text-sm font-medium rounded-md border border-gray-200 hover:bg-gray-50 transition-colors"
               >
                 White Background Photo
               </Link>
@@ -274,24 +274,24 @@ export default function ResizePhotoSignatureIndianExamsPage() {
         }
       >
         {/* Quick answer box */}
-        <div className="mb-8 p-4 bg-gray-50 dark:bg-[#1E1E1E] border-l-4 border-[#6366F1] rounded-r-md">
-          <p className="text-xs font-semibold text-[#6366F1] mb-1.5 uppercase tracking-wide">
+        <div className="mb-8 p-4 bg-gray-50 border-l-4 border-ink rounded-r-md">
+          <p className="text-xs font-semibold text-ink mb-1.5 uppercase tracking-wide">
             Quick Answer
           </p>
-          <p className="text-sm text-gray-700 dark:text-[#A3A3A3] leading-relaxed">
+          <p className="text-sm text-gray-700 leading-relaxed">
             For UPSC: photo at 200x230 px, 20 to 300 KB, JPEG, white background. Signature: 350 to 500 px wide, 20 to 100 KB.
             For SSC: photo roughly 3.5x4.5 cm, up to 100 KB, JPEG. Signature: 10 to 30 KB, black ink on white.
             For IBPS, RRB, and state PSCs: requirements vary, so always check the current notification.
             Use{" "}
-            <Link href="/tools/resizepack" className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2">
+            <Link href="/tools/resizepack" className="text-gray-900 underline underline-offset-2">
               Resizepack
             </Link>{" "}
             for pixel dimensions,{" "}
-            <Link href="/compress-to/20kb" className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2">
+            <Link href="/compress-to/20kb" className="text-gray-900 underline underline-offset-2">
               compress-to
             </Link>{" "}
             for KB targets, and{" "}
-            <Link href="/tools/passport-photo" className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2">
+            <Link href="/tools/passport-photo" className="text-gray-900 underline underline-offset-2">
               Passport Photo
             </Link>{" "}
             for a clean white background. All free, all client-side (no upload).
@@ -299,60 +299,60 @@ export default function ResizePhotoSignatureIndianExamsPage() {
         </div>
 
         {/* Section: Quick reference table */}
-        <h2 id="quick-reference-table" className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4">
+        <h2 id="quick-reference-table" className="text-lg font-semibold text-ink mt-10 mb-4">
           Quick reference: photo and signature specs by exam
         </h2>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           The table below lists the most commonly required specifications for major Indian exam portals. These are the standard values based on official notifications. Requirements can change each recruitment cycle, so treat this as a reliable starting point and always confirm the exact specification in the notification PDF for your specific exam and year.
         </p>
 
         <div className="overflow-x-auto mb-6">
-          <table className="w-full text-sm border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md overflow-hidden">
+          <table className="w-full text-sm border border-hair rounded-md overflow-hidden">
             <thead>
-              <tr className="bg-[#FAFAFA] dark:bg-[#1A1A1A]">
-                <th className="text-left px-4 py-2.5 text-xs font-semibold text-[#525252] dark:text-[#A3A3A3] border-b border-[#E5E5E5] dark:border-[#2A2A2A]">Exam / Portal</th>
-                <th className="text-left px-4 py-2.5 text-xs font-semibold text-[#525252] dark:text-[#A3A3A3] border-b border-[#E5E5E5] dark:border-[#2A2A2A]">Photo dimensions</th>
-                <th className="text-left px-4 py-2.5 text-xs font-semibold text-[#525252] dark:text-[#A3A3A3] border-b border-[#E5E5E5] dark:border-[#2A2A2A]">Photo file size</th>
-                <th className="text-left px-4 py-2.5 text-xs font-semibold text-[#525252] dark:text-[#A3A3A3] border-b border-[#E5E5E5] dark:border-[#2A2A2A]">Signature size</th>
-                <th className="text-left px-4 py-2.5 text-xs font-semibold text-[#525252] dark:text-[#A3A3A3] border-b border-[#E5E5E5] dark:border-[#2A2A2A]">Format</th>
-                <th className="text-left px-4 py-2.5 text-xs font-semibold text-[#525252] dark:text-[#A3A3A3] border-b border-[#E5E5E5] dark:border-[#2A2A2A]">Background</th>
+              <tr className="bg-paper">
+                <th className="text-left px-4 py-2.5 text-xs font-semibold text-grey border-b border-hair">Exam / Portal</th>
+                <th className="text-left px-4 py-2.5 text-xs font-semibold text-grey border-b border-hair">Photo dimensions</th>
+                <th className="text-left px-4 py-2.5 text-xs font-semibold text-grey border-b border-hair">Photo file size</th>
+                <th className="text-left px-4 py-2.5 text-xs font-semibold text-grey border-b border-hair">Signature size</th>
+                <th className="text-left px-4 py-2.5 text-xs font-semibold text-grey border-b border-hair">Format</th>
+                <th className="text-left px-4 py-2.5 text-xs font-semibold text-grey border-b border-hair">Background</th>
               </tr>
             </thead>
-            <tbody className="text-[#737373] dark:text-[#737373]">
-              <tr className="border-b border-[#E5E5E5] dark:border-[#2A2A2A]">
-                <td className="px-4 py-2.5 text-xs font-medium text-[#171717] dark:text-[#E5E5E5]">UPSC (CSE, CDS, NDA)</td>
+            <tbody className="text-grey">
+              <tr className="border-b border-hair">
+                <td className="px-4 py-2.5 text-xs font-medium text-ink">UPSC (CSE, CDS, NDA)</td>
                 <td className="px-4 py-2.5 text-xs">200 x 230 px</td>
                 <td className="px-4 py-2.5 text-xs">20 KB to 300 KB</td>
                 <td className="px-4 py-2.5 text-xs">350 to 500 px wide, 20 to 100 KB</td>
                 <td className="px-4 py-2.5 text-xs">JPEG only</td>
                 <td className="px-4 py-2.5 text-xs">Plain white or off-white</td>
               </tr>
-              <tr className="border-b border-[#E5E5E5] dark:border-[#2A2A2A] bg-[#FAFAFA] dark:bg-[#1A1A1A]/50">
-                <td className="px-4 py-2.5 text-xs font-medium text-[#171717] dark:text-[#E5E5E5]">SSC (CGL, CHSL, MTS, CPO)</td>
+              <tr className="border-b border-hair bg-paper">
+                <td className="px-4 py-2.5 text-xs font-medium text-ink">SSC (CGL, CHSL, MTS, CPO)</td>
                 <td className="px-4 py-2.5 text-xs">3.5 x 4.5 cm (approx. 413 x 531 px at 300 DPI)</td>
                 <td className="px-4 py-2.5 text-xs">Up to 100 KB</td>
                 <td className="px-4 py-2.5 text-xs">10 KB to 30 KB</td>
                 <td className="px-4 py-2.5 text-xs">JPEG only</td>
                 <td className="px-4 py-2.5 text-xs">Plain white</td>
               </tr>
-              <tr className="border-b border-[#E5E5E5] dark:border-[#2A2A2A]">
-                <td className="px-4 py-2.5 text-xs font-medium text-[#171717] dark:text-[#E5E5E5]">IBPS (PO, Clerk, SO, RRB)</td>
+              <tr className="border-b border-hair">
+                <td className="px-4 py-2.5 text-xs font-medium text-ink">IBPS (PO, Clerk, SO, RRB)</td>
                 <td className="px-4 py-2.5 text-xs">Varies by notification (commonly 200x230 or similar)</td>
                 <td className="px-4 py-2.5 text-xs">20 KB to 50 KB (photo), 10 to 20 KB (signature)</td>
                 <td className="px-4 py-2.5 text-xs">10 KB to 20 KB</td>
                 <td className="px-4 py-2.5 text-xs">JPEG only</td>
                 <td className="px-4 py-2.5 text-xs">White, face visible</td>
               </tr>
-              <tr className="border-b border-[#E5E5E5] dark:border-[#2A2A2A] bg-[#FAFAFA] dark:bg-[#1A1A1A]/50">
-                <td className="px-4 py-2.5 text-xs font-medium text-[#171717] dark:text-[#E5E5E5]">RRB (NTPC, Group D, JE)</td>
+              <tr className="border-b border-hair bg-paper">
+                <td className="px-4 py-2.5 text-xs font-medium text-ink">RRB (NTPC, Group D, JE)</td>
                 <td className="px-4 py-2.5 text-xs">Varies (check notification)</td>
                 <td className="px-4 py-2.5 text-xs">20 KB to 50 KB (typical)</td>
                 <td className="px-4 py-2.5 text-xs">10 KB to 20 KB (typical)</td>
                 <td className="px-4 py-2.5 text-xs">JPEG only</td>
                 <td className="px-4 py-2.5 text-xs">Plain white</td>
               </tr>
-              <tr className="border-b border-[#E5E5E5] dark:border-[#2A2A2A]">
-                <td className="px-4 py-2.5 text-xs font-medium text-[#171717] dark:text-[#E5E5E5]">NEET (UG)</td>
+              <tr className="border-b border-hair">
+                <td className="px-4 py-2.5 text-xs font-medium text-ink">NEET (UG)</td>
                 <td className="px-4 py-2.5 text-xs">3.5 x 4.5 cm, minimum 10 KB</td>
                 <td className="px-4 py-2.5 text-xs">10 KB to 200 KB</td>
                 <td className="px-4 py-2.5 text-xs">10 KB to 30 KB</td>
@@ -360,7 +360,7 @@ export default function ResizePhotoSignatureIndianExamsPage() {
                 <td className="px-4 py-2.5 text-xs">White, no cap, no sunglasses</td>
               </tr>
               <tr className="last:border-b-0">
-                <td className="px-4 py-2.5 text-xs font-medium text-[#171717] dark:text-[#E5E5E5]">State PSC (MPSC, UPPSC, BPSC, etc.)</td>
+                <td className="px-4 py-2.5 text-xs font-medium text-ink">State PSC (MPSC, UPPSC, BPSC, etc.)</td>
                 <td className="px-4 py-2.5 text-xs">Varies widely by state and year</td>
                 <td className="px-4 py-2.5 text-xs">Check the notification</td>
                 <td className="px-4 py-2.5 text-xs">Check the notification</td>
@@ -371,149 +371,149 @@ export default function ResizePhotoSignatureIndianExamsPage() {
           </table>
         </div>
 
-        <div className="p-4 bg-amber-50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900/50 rounded-md mb-6">
-          <p className="text-xs font-semibold text-amber-700 dark:text-amber-400 mb-1 uppercase tracking-wide">Important note</p>
-          <p className="text-sm text-amber-800 dark:text-amber-300 leading-relaxed">
+        <div className="p-4 bg-paper border border-hair rounded-md mb-6">
+          <p className="text-xs font-semibold text-ink mb-1 uppercase tracking-wide">Important note</p>
+          <p className="text-sm text-ink leading-relaxed">
             IBPS, RRB, and state PSC portals update their specifications with each recruitment cycle. The values in this table are representative of common past requirements. Always download the current official notification and read the photo upload instructions before preparing your files.
           </p>
         </div>
 
         {/* Section: Photo rules */}
-        <h2 id="photo-rules" className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4">
+        <h2 id="photo-rules" className="text-lg font-semibold text-ink mt-10 mb-4">
           Photo rules that apply to almost every portal
         </h2>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           Even though different portals have different pixel dimensions and KB limits, the underlying photo quality rules are remarkably consistent across all Indian government exam applications. Getting these right prevents the most common rejection scenarios.
         </p>
 
-        <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mt-8 mb-3">Background: plain white or off-white only</h3>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <h3 className="font-display text-base font-semibold text-ink mt-8 mb-3">Background: plain white or off-white only</h3>
+        <p className="text-sm text-grey leading-relaxed mb-4">
           This is the single most common reason applications are rejected at the document verification stage. The background must be plain white or very light off-white. Cream, light grey, light blue, or any other colour is not acceptable, even if it appears nearly white to the eye. Outdoor backgrounds, studio gradient backgrounds, and walls with patterns or colours are rejected without exception.
         </p>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           If your original photo does not have a white background, the easiest fix is to use{" "}
-          <Link href="/tools/passport-photo" className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors">
+          <Link href="/tools/passport-photo" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
             the SammaPix Passport Photo tool
           </Link>. Upload your photo, and the tool automatically removes the background and replaces it with a clean white one. No app installation needed, no upload to any server.
         </p>
 
-        <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mt-8 mb-3">Face positioning and framing</h3>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <h3 className="font-display text-base font-semibold text-ink mt-8 mb-3">Face positioning and framing</h3>
+        <p className="text-sm text-grey leading-relaxed mb-4">
           Your face must occupy the majority of the frame and be centered in the image. Portals typically expect 70 to 80 percent of the photo area to show the face and upper shoulders. The top of the head should be close to the top of the frame, with minimal empty space above. The chin should sit near the lower third of the image.
         </p>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           Common framing mistakes include too much space above the head (leaving a large white area at the top), the face being too small in the frame, and the face being off-center. After applying a white background, use{" "}
-          <Link href="/tools/croproatio" className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors">
+          <Link href="/tools/croproatio" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
             the SammaPix CropRatio tool
           </Link>{" "}
           to crop the image to the correct aspect ratio before resizing.
         </p>
 
-        <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mt-8 mb-3">Lighting: no shadows on face or background</h3>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <h3 className="font-display text-base font-semibold text-ink mt-8 mb-3">Lighting: no shadows on face or background</h3>
+        <p className="text-sm text-grey leading-relaxed mb-4">
           The photo must be evenly lit. Shadows falling across the face, shadows on the background behind the head, and harsh overhead lighting that creates dark areas under the eyes or nose are all grounds for rejection. The ideal photo is taken in soft, even, natural or diffused artificial light facing the light source. Avoid taking photos against a window (which creates backlight shadows) or under a ceiling light (which creates harsh top-down shadows).
         </p>
 
-        <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mt-8 mb-3">Recency, expression, and accessories</h3>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <h3 className="font-display text-base font-semibold text-ink mt-8 mb-3">Recency, expression, and accessories</h3>
+        <p className="text-sm text-grey leading-relaxed mb-4">
           The photo must be recent, typically taken within the past six months. Most portals prohibit caps, hats, and sunglasses. Spectacles (regular prescription glasses) are generally allowed if they do not obscure the eyes or create glare. The expression should be natural and neutral, eyes open and visible, mouth closed. Smiling is usually fine as long as the face is clearly visible.
         </p>
 
         {/* Section: Signature rules */}
-        <h2 id="signature-rules" className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4">
+        <h2 id="signature-rules" className="text-lg font-semibold text-ink mt-10 mb-4">
           Signature rules and common mistakes
         </h2>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           The signature requirement trips up almost as many applicants as the photo requirement, but for different reasons. Most rejections happen because the signature file is too large, the crop is too loose (leaving too much white space around the signature), or the ink colour is wrong.
         </p>
 
-        <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mt-8 mb-3">How to create the signature image correctly</h3>
+        <h3 className="font-display text-base font-semibold text-ink mt-8 mb-3">How to create the signature image correctly</h3>
         <ul className="space-y-3 mb-6 pl-4">
-          <li className="flex items-start gap-2 text-sm text-[#737373] leading-relaxed">
-            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-[#6366F1] shrink-0" />
-            <span><strong className="text-[#171717] dark:text-[#E5E5E5]">Use black ink on white paper.</strong> No blue ink. No pencil. No digital signatures created on a phone screen. The signature must be handwritten on plain white paper with a black pen. Blue ink is sometimes accepted for physical documents but is almost always rejected for exam portal uploads.</span>
+          <li className="flex items-start gap-2 text-sm text-grey leading-relaxed">
+            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-ink shrink-0" />
+            <span><strong className="text-ink">Use black ink on white paper.</strong> No blue ink. No pencil. No digital signatures created on a phone screen. The signature must be handwritten on plain white paper with a black pen. Blue ink is sometimes accepted for physical documents but is almost always rejected for exam portal uploads.</span>
           </li>
-          <li className="flex items-start gap-2 text-sm text-[#737373] leading-relaxed">
-            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-[#6366F1] shrink-0" />
-            <span><strong className="text-[#171717] dark:text-[#E5E5E5]">Scan or photograph in good light.</strong> A flatbed scanner at 200 to 300 DPI produces the cleanest result. If scanning is not available, place the paper on a flat surface in bright, even light and photograph straight down with your phone camera. Avoid shadows and angle distortion.</span>
+          <li className="flex items-start gap-2 text-sm text-grey leading-relaxed">
+            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-ink shrink-0" />
+            <span><strong className="text-ink">Scan or photograph in good light.</strong> A flatbed scanner at 200 to 300 DPI produces the cleanest result. If scanning is not available, place the paper on a flat surface in bright, even light and photograph straight down with your phone camera. Avoid shadows and angle distortion.</span>
           </li>
-          <li className="flex items-start gap-2 text-sm text-[#737373] leading-relaxed">
-            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-[#6366F1] shrink-0" />
-            <span><strong className="text-[#171717] dark:text-[#E5E5E5]">Crop tightly around the signature.</strong> Leave only a few pixels of white margin on each side. Large amounts of white space around a small signature increase the file size unnecessarily and sometimes cause portals to reject the image as not matching the expected format. Use{" "}
-              <Link href="/tools/croproatio" className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#444]">
+          <li className="flex items-start gap-2 text-sm text-grey leading-relaxed">
+            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-ink shrink-0" />
+            <span><strong className="text-ink">Crop tightly around the signature.</strong> Leave only a few pixels of white margin on each side. Large amounts of white space around a small signature increase the file size unnecessarily and sometimes cause portals to reject the image as not matching the expected format. Use{" "}
+              <Link href="/tools/croproatio" className="text-gray-900 underline underline-offset-2 decoration-gray-300">
                 CropRatio
               </Link>{" "} or any crop tool to cut close to the signature edges.</span>
           </li>
-          <li className="flex items-start gap-2 text-sm text-[#737373] leading-relaxed">
-            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-[#6366F1] shrink-0" />
-            <span><strong className="text-[#171717] dark:text-[#E5E5E5]">Compress to the KB limit.</strong> A tightly cropped signature image on white paper is easy to compress significantly without any visible quality loss. Use{" "}
-              <Link href="/compress-to/20kb" className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#444]">
+          <li className="flex items-start gap-2 text-sm text-grey leading-relaxed">
+            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-ink shrink-0" />
+            <span><strong className="text-ink">Compress to the KB limit.</strong> A tightly cropped signature image on white paper is easy to compress significantly without any visible quality loss. Use{" "}
+              <Link href="/compress-to/20kb" className="text-gray-900 underline underline-offset-2 decoration-gray-300">
                 sammapix.com/compress-to/20kb
               </Link>{" "}
               for a 20 KB target, or{" "}
-              <Link href="/tools/compress" className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#444]">
+              <Link href="/tools/compress" className="text-gray-900 underline underline-offset-2 decoration-gray-300">
                 the compress tool
               </Link>{" "}
               to manually dial in any target size.</span>
           </li>
         </ul>
 
-        <div className="p-4 bg-red-50 dark:bg-red-950/20 border border-red-200 dark:border-red-900/50 rounded-md mb-6">
-          <p className="text-xs font-semibold text-red-700 dark:text-red-400 mb-1 uppercase tracking-wide">Common signature mistake</p>
-          <p className="text-sm text-red-800 dark:text-red-300 leading-relaxed">
+        <div className="p-4 bg-red-50 border border-red-200 rounded-md mb-6">
+          <p className="text-xs font-semibold text-red-700 mb-1 uppercase tracking-wide">Common signature mistake</p>
+          <p className="text-sm text-red-800 leading-relaxed">
             Do not create your signature by typing your name in a cursive font and screenshotting it. Several portals explicitly state that the signature must be handwritten. Typed or digitally styled name images are rejected during document verification, sometimes weeks after the initial application was accepted by the portal.
           </p>
         </div>
 
         {/* Section: Step by step */}
-        <h2 id="step-by-step" className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4">
+        <h2 id="step-by-step" className="text-lg font-semibold text-ink mt-10 mb-4">
           Step-by-step: resize and compress with free tools
         </h2>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           The following workflow applies to both the photo and the signature. For the photo, start from step 1. For the signature, start from step 2 after you have scanned or photographed your signature on white paper.
         </p>
 
-        <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mt-8 mb-3">Step 1: get a clean white-background photo</h3>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <h3 className="font-display text-base font-semibold text-ink mt-8 mb-3">Step 1: get a clean white-background photo</h3>
+        <p className="text-sm text-grey leading-relaxed mb-4">
           Open{" "}
-          <Link href="/tools/passport-photo" className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors">
+          <Link href="/tools/passport-photo" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
             sammapix.com/tools/passport-photo
           </Link>{" "}
           and upload your photo. The tool removes the existing background and replaces it with a solid white background that meets exam requirements. Download the result as a JPEG before moving to the next step. Skip this step if your original photo already has a proper white background.
         </p>
 
-        <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mt-8 mb-3">Step 2: crop to the correct aspect ratio</h3>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <h3 className="font-display text-base font-semibold text-ink mt-8 mb-3">Step 2: crop to the correct aspect ratio</h3>
+        <p className="text-sm text-grey leading-relaxed mb-4">
           Open{" "}
-          <Link href="/tools/croproatio" className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors">
+          <Link href="/tools/croproatio" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
             sammapix.com/tools/croproatio
           </Link>{" "}
           and upload the white-background photo. Set the crop area to match the aspect ratio specified in the notification. For UPSC (200x230), that is a portrait ratio of approximately 0.87:1. Adjust the crop box so the face is centered and well-framed, then download the cropped image. For signatures, crop tightly around the handwriting.
         </p>
 
-        <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mt-8 mb-3">Step 3: resize to the exact pixel dimensions</h3>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <h3 className="font-display text-base font-semibold text-ink mt-8 mb-3">Step 3: resize to the exact pixel dimensions</h3>
+        <p className="text-sm text-grey leading-relaxed mb-4">
           Open{" "}
-          <Link href="/tools/resizepack" className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors">
+          <Link href="/tools/resizepack" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
             sammapix.com/tools/resizepack
           </Link>{" "}
           and upload your cropped image. Enter the exact pixel width and height from the exam notification (for example, 200 for width and 230 for height for UPSC). Select JPEG as the output format. Download the resized image. This is the step that sets the pixel dimensions to exactly what the portal expects.
         </p>
 
-        <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mt-8 mb-3">Step 4: compress to the required KB limit</h3>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <h3 className="font-display text-base font-semibold text-ink mt-8 mb-3">Step 4: compress to the required KB limit</h3>
+        <p className="text-sm text-grey leading-relaxed mb-4">
           This is where most guides fall short. Resizing the pixels does not automatically control the file size in kilobytes. A 200x230 pixel photo can still be anywhere from 5 KB to 500 KB depending on JPEG quality. You need to compress it to land within the allowed range.
         </p>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           The fastest method: use{" "}
-          <Link href="/compress-to/20kb" className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors">
+          <Link href="/compress-to/20kb" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
             sammapix.com/compress-to/20kb
           </Link>{" "}
           for a 20 KB signature target, or replace the number in the URL for any other target: compress-to/50kb, compress-to/100kb, compress-to/300kb. The tool automatically finds the right JPEG quality level to hit exactly that file size. For signatures going into portals that require 20 KB or less, this is the most reliable approach available.
         </p>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           Alternatively, use{" "}
-          <Link href="/tools/compress" className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors">
+          <Link href="/tools/compress" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
             sammapix.com/tools/compress
           </Link>{" "}
           to manually adjust the JPEG quality slider and watch the resulting file size update in real time. This gives you finer control if the portal has both a minimum and maximum KB requirement and you want to land precisely in the middle.
@@ -522,28 +522,28 @@ export default function ResizePhotoSignatureIndianExamsPage() {
         {/* Inline CTA */}
         <Link
           href="/compress-to/20kb"
-          className="flex items-center justify-between gap-4 bg-[#171717] text-white rounded-md px-6 py-5 hover:bg-[#262626] transition-colors group mt-2 mb-8"
+          className="flex items-center justify-between gap-4 bg-ink text-white rounded-md px-6 py-5 hover:bg-ink/85 transition-colors group mt-2 mb-8"
         >
           <div>
-            <p className="text-xs font-medium text-[#A3A3A3] uppercase tracking-wide mb-1">Free tool, runs in your browser</p>
+            <p className="text-xs font-medium text-grey/70 uppercase tracking-wide mb-1">Free tool, runs in your browser</p>
             <p className="text-sm font-semibold text-white leading-snug">Compress your signature to exactly 20 KB now</p>
           </div>
-          <ArrowRight className="h-4 w-4 text-[#737373] group-hover:text-white group-hover:translate-x-0.5 transition-all shrink-0" strokeWidth={1.5} />
+          <ArrowRight className="h-4 w-4 text-grey group-hover:text-white group-hover:translate-x-0.5 transition-all shrink-0" strokeWidth={1.5} />
         </Link>
 
-        <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mt-8 mb-3">Step 5: verify file size before uploading</h3>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <h3 className="font-display text-base font-semibold text-ink mt-8 mb-3">Step 5: verify file size before uploading</h3>
+        <p className="text-sm text-grey leading-relaxed mb-4">
           After downloading the compressed file, right-click it on your computer and check the file properties to confirm the actual size in KB. Portal upload forms sometimes display an error only after attempting the upload, which can waste time during peak application periods when servers are slow. Verifying locally takes ten seconds and eliminates a common frustration.
         </p>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           The whole workflow, from white background to final compressed file ready for upload, takes under two minutes per document once you have done it once. Both the photo and the signature follow the same sequence.
         </p>
 
         {/* Section: Common rejection reasons */}
-        <h2 id="common-rejection-reasons" className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4">
+        <h2 id="common-rejection-reasons" className="text-lg font-semibold text-ink mt-10 mb-4">
           Common rejection reasons and how to avoid them
         </h2>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           Exam portals reject photos and signatures at two points: at upload time (the portal shows an immediate error) and at document verification (a human reviewer rejects the application days or weeks later). The second type is more damaging because it can disqualify you after the registration window has closed. Here are the most common causes of both.
         </p>
 
@@ -578,13 +578,13 @@ export default function ResizePhotoSignatureIndianExamsPage() {
               detail: "Some portals, including UPSC, have a minimum KB requirement (20 KB) as well as a maximum. A very small file suggests low resolution or heavy over-compression. The compress-to tools target the right range automatically.",
             },
           ].map(({ title, detail }) => (
-            <div key={title} className="flex items-start gap-3 p-4 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md bg-white dark:bg-[#1A1A1A]">
-              <span className="mt-0.5 h-5 w-5 rounded-full bg-[#6366F1]/10 flex items-center justify-center shrink-0">
-                <span className="h-2 w-2 rounded-full bg-[#6366F1]" />
+            <div key={title} className="flex items-start gap-3 p-4 border border-hair rounded-md bg-white">
+              <span className="mt-0.5 h-5 w-5 rounded-full bg-lime/50 flex items-center justify-center shrink-0">
+                <span className="h-2 w-2 rounded-full bg-ink" />
               </span>
               <div>
-                <p className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-1">{title}</p>
-                <p className="text-sm text-[#737373] leading-relaxed">{detail}</p>
+                <p className="text-sm font-semibold text-ink mb-1">{title}</p>
+                <p className="text-sm text-grey leading-relaxed">{detail}</p>
               </div>
             </div>
           ))}
@@ -592,47 +592,47 @@ export default function ResizePhotoSignatureIndianExamsPage() {
 
         {/* Related tools block */}
         <div className="mt-8 mb-4">
-          <p className="text-xs font-medium uppercase tracking-wider text-[#A3A3A3] mb-3">Free tools for exam photo preparation</p>
+          <p className="text-xs font-medium uppercase tracking-wider text-grey/70 mb-3">Free tools for exam photo preparation</p>
           <div className="flex flex-wrap gap-2">
             <Link
               href="/tools/resizepack"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md text-[#525252] hover:border-[#A3A3A3] hover:text-[#171717] dark:text-[#E5E5E5] bg-white dark:bg-[#1E1E1E] transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-hair rounded-md text-grey hover:border-ink hover:text-ink bg-white transition-colors"
             >
               Resize to Exact Pixels
             </Link>
             <Link
               href="/tools/passport-photo"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md text-[#525252] hover:border-[#A3A3A3] hover:text-[#171717] dark:text-[#E5E5E5] bg-white dark:bg-[#1E1E1E] transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-hair rounded-md text-grey hover:border-ink hover:text-ink bg-white transition-colors"
             >
               White Background Photo
             </Link>
             <Link
               href="/compress-to/20kb"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md text-[#525252] hover:border-[#A3A3A3] hover:text-[#171717] dark:text-[#E5E5E5] bg-white dark:bg-[#1E1E1E] transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-hair rounded-md text-grey hover:border-ink hover:text-ink bg-white transition-colors"
             >
               Compress to 20 KB
             </Link>
             <Link
               href="/compress-to/50kb"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md text-[#525252] hover:border-[#A3A3A3] hover:text-[#171717] dark:text-[#E5E5E5] bg-white dark:bg-[#1E1E1E] transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-hair rounded-md text-grey hover:border-ink hover:text-ink bg-white transition-colors"
             >
               Compress to 50 KB
             </Link>
             <Link
               href="/compress-to/100kb"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md text-[#525252] hover:border-[#A3A3A3] hover:text-[#171717] dark:text-[#E5E5E5] bg-white dark:bg-[#1E1E1E] transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-hair rounded-md text-grey hover:border-ink hover:text-ink bg-white transition-colors"
             >
               Compress to 100 KB
             </Link>
             <Link
               href="/tools/croproatio"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md text-[#525252] hover:border-[#A3A3A3] hover:text-[#171717] dark:text-[#E5E5E5] bg-white dark:bg-[#1E1E1E] transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-hair rounded-md text-grey hover:border-ink hover:text-ink bg-white transition-colors"
             >
               Crop to Ratio
             </Link>
             <Link
               href="/tools/compress"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md text-[#525252] hover:border-[#A3A3A3] hover:text-[#171717] dark:text-[#E5E5E5] bg-white dark:bg-[#1E1E1E] transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-hair rounded-md text-grey hover:border-ink hover:text-ink bg-white transition-colors"
             >
               Compress Images
             </Link>
@@ -640,51 +640,51 @@ export default function ResizePhotoSignatureIndianExamsPage() {
         </div>
 
         {/* Privacy callout */}
-        <div className="mt-6 p-5 rounded-md border border-green-200 dark:border-green-900/50 bg-green-50 dark:bg-green-950/20">
-          <h3 className="text-sm font-semibold text-green-800 dark:text-green-300 mb-2">
+        <div className="mt-6 p-5 rounded-md border border-green-200 bg-green-50">
+          <h3 className="font-display text-sm font-semibold text-green-800 mb-2">
             Your files never leave your device
           </h3>
-          <p className="text-sm text-green-700 dark:text-green-400 leading-relaxed">
+          <p className="text-sm text-green-700 leading-relaxed">
             All SammaPix tools use client-side processing. Your photo and signature are processed entirely within your browser. No file is sent to any server. This matters specifically for exam documents, which are identity-linked images that you should not upload to unknown third-party services. Confirm your privacy by checking your browser&apos;s network tab: you will see no outgoing file transfer when using any SammaPix image tool.
           </p>
         </div>
 
         {/* Cross-link to related blog post */}
-        <div className="mt-10 p-5 rounded-md border border-[#E5E5E5] dark:border-[#2A2A2A] bg-[#FAFAFA] dark:bg-[#1A1A1A]">
-          <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mb-2">
+        <div className="mt-10 p-5 rounded-md border border-hair bg-paper">
+          <h3 className="font-display text-base font-semibold text-ink mb-2">
             Related guides
           </h3>
-          <p className="text-sm text-[#737373] mb-4">
+          <p className="text-sm text-grey mb-4">
             If you also need to compress a PDF for exam document uploads, or understand the photo requirements for JEE and NEET specifically, these guides cover those topics in detail.
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
             <Link
               href="/blog/compress-photos-indian-exam-applications"
-              className="text-sm text-[#171717] dark:text-[#E5E5E5] underline underline-offset-2 hover:text-[#6366F1]"
+              className="text-sm text-ink underline underline-offset-2 hover:text-ink"
             >
               Compress photos for JEE, NEET, UPSC, SSC
             </Link>
             <Link
               href="/blog/compress-pdf-online-no-upload"
-              className="text-sm text-[#171717] dark:text-[#E5E5E5] underline underline-offset-2 hover:text-[#6366F1]"
+              className="text-sm text-ink underline underline-offset-2 hover:text-ink"
             >
               Compress PDF without uploading
             </Link>
             <Link
               href="/compress-to/100kb"
-              className="text-sm text-[#171717] dark:text-[#E5E5E5] underline underline-offset-2 hover:text-[#6366F1]"
+              className="text-sm text-ink underline underline-offset-2 hover:text-ink"
             >
               Compress any image to 100 KB
             </Link>
             <Link
               href="/compress-to/50kb"
-              className="text-sm text-[#171717] dark:text-[#E5E5E5] underline underline-offset-2 hover:text-[#6366F1]"
+              className="text-sm text-ink underline underline-offset-2 hover:text-ink"
             >
               Compress any image to 50 KB
             </Link>
             <Link
               href="/tools/passport-photo"
-              className="text-sm text-[#171717] dark:text-[#E5E5E5] underline underline-offset-2 hover:text-[#6366F1]"
+              className="text-sm text-ink underline underline-offset-2 hover:text-ink"
             >
               Passport Photo with white background
             </Link>
@@ -692,8 +692,8 @@ export default function ResizePhotoSignatureIndianExamsPage() {
         </div>
 
         {/* FAQ Section */}
-        <div className="mt-10 pt-8 border-t border-gray-100 dark:border-[#2A2A2A]">
-          <h2 id="faq" className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mb-6">
+        <div className="mt-10 pt-8 border-t border-gray-100">
+          <h2 id="faq" className="text-lg font-semibold text-ink mb-6">
             FAQ
           </h2>
           <div className="space-y-6">
@@ -728,8 +728,8 @@ export default function ResizePhotoSignatureIndianExamsPage() {
               },
             ].map(({ q, a }) => (
               <div key={q}>
-                <h3 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-1.5">{q}</h3>
-                <p className="text-sm text-[#737373] leading-relaxed">{a}</p>
+                <h3 className="font-display text-sm font-semibold text-ink mb-1.5">{q}</h3>
+                <p className="text-sm text-grey leading-relaxed">{a}</p>
               </div>
             ))}
           </div>

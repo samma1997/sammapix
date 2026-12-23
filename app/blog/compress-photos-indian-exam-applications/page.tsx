@@ -176,30 +176,30 @@ export default function CompressPhotosIndianExamApplicationsPage() {
               className="w-full rounded-lg"
               loading="eager"
             />
-            <figcaption className="text-xs text-[#A3A3A3] mt-2 text-center">
+            <figcaption className="text-xs text-grey/70 mt-2 text-center">
               Millions of Indian students face photo upload rejections every exam season &mdash; the fix takes 2 minutes - Photo by Unsplash
             </figcaption>
           </figure>
         }
         ctaBlock={
-          <div className="bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 rounded-md p-6">
-            <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mb-2">
+          <div className="bg-paper border border-hair rounded-md p-6">
+            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
               Compress your exam photo now &mdash; free, instant
             </h3>
-            <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-4">
+            <p className="text-sm text-gray-600 mb-4">
               Drop your photo, set the target size (50KB, 100KB, 200KB), download. Works on phone and computer. No signup, no app, no upload to servers.
             </p>
             <div className="flex flex-wrap gap-3">
               <Link
                 href="/tools/compress"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 dark:bg-white text-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
               >
                 Open Compress Tool
                 <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
               </Link>
               <Link
                 href="/compress-to/100kb"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-white dark:bg-[#1A1A1A] text-gray-700 dark:text-[#A3A3A3] text-sm font-medium rounded-md border border-gray-200 dark:border-[#333] hover:bg-gray-50 dark:hover:bg-[#222] transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-white text-gray-700 text-sm font-medium rounded-md border border-gray-200 hover:bg-gray-50 transition-colors"
               >
                 Compress to 100KB
               </Link>
@@ -208,10 +208,10 @@ export default function CompressPhotosIndianExamApplicationsPage() {
         }
       >
         {/* Section: Why exam forms keep rejecting your photo */}
-        <h2 id="why-exam-forms-reject-photo" className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4">
+        <h2 id="why-exam-forms-reject-photo" className="text-lg font-semibold text-ink mt-10 mb-4">
           Why exam forms keep rejecting your photo
         </h2>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           You take a photo with your phone, try to upload it to the JEE or NEET application form, and it fails. No clear error message &mdash; sometimes just &ldquo;file too large&rdquo; or the upload silently does nothing. Here is why it keeps happening:
         </p>
         <ul className="space-y-3 mb-6 pl-4">
@@ -223,79 +223,79 @@ export default function CompressPhotosIndianExamApplicationsPage() {
             { label: "Signature is different", detail: "The signature upload has completely different requirements \u2014 usually 10\u201330KB, different dimensions, and must be on white paper with blue or black ink." },
             { label: "Vague error messages", detail: "NTA and other portals often show generic errors like \"invalid file\" or just fail silently. You have no idea which requirement you are violating." },
           ].map(({ label, detail }) => (
-            <li key={label} className="flex items-start gap-2 text-sm text-[#737373] leading-relaxed">
-              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-300 dark:bg-[#525252] shrink-0" />
-              <span><strong className="text-[#171717] dark:text-[#E5E5E5]">{label}</strong> &mdash; {detail}</span>
+            <li key={label} className="flex items-start gap-2 text-sm text-grey leading-relaxed">
+              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-300 shrink-0" />
+              <span><strong className="text-ink">{label}</strong> &mdash; {detail}</span>
             </li>
           ))}
         </ul>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           The good news: every single one of these problems is fixable in under 2 minutes with the right tool. You do not need to install an app or visit a photo studio.
         </p>
 
         {/* Section: Exact requirements by exam */}
-        <h2 id="exact-requirements-by-exam" className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4">
+        <h2 id="exact-requirements-by-exam" className="text-lg font-semibold text-ink mt-10 mb-4">
           Exact requirements by exam
         </h2>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           Here are the photo and signature upload requirements for the major Indian competitive exams, verified from official sources:
         </p>
 
         <div className="overflow-x-auto mb-6">
-          <table className="w-full text-sm border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md overflow-hidden">
+          <table className="w-full text-sm border border-hair rounded-md overflow-hidden">
             <thead>
-              <tr className="bg-[#FAFAFA] dark:bg-[#1A1A1A]">
-                <th className="text-left px-4 py-2.5 text-xs font-semibold text-[#525252] dark:text-[#A3A3A3] border-b border-[#E5E5E5] dark:border-[#2A2A2A]">Exam</th>
-                <th className="text-left px-4 py-2.5 text-xs font-semibold text-[#525252] dark:text-[#A3A3A3] border-b border-[#E5E5E5] dark:border-[#2A2A2A]">Photo Size</th>
-                <th className="text-left px-4 py-2.5 text-xs font-semibold text-[#525252] dark:text-[#A3A3A3] border-b border-[#E5E5E5] dark:border-[#2A2A2A]">Signature Size</th>
-                <th className="text-left px-4 py-2.5 text-xs font-semibold text-[#525252] dark:text-[#A3A3A3] border-b border-[#E5E5E5] dark:border-[#2A2A2A]">Dimensions</th>
-                <th className="text-left px-4 py-2.5 text-xs font-semibold text-[#525252] dark:text-[#A3A3A3] border-b border-[#E5E5E5] dark:border-[#2A2A2A]">Format</th>
-                <th className="text-left px-4 py-2.5 text-xs font-semibold text-[#525252] dark:text-[#A3A3A3] border-b border-[#E5E5E5] dark:border-[#2A2A2A]">Background</th>
+              <tr className="bg-paper">
+                <th className="text-left px-4 py-2.5 text-xs font-semibold text-grey border-b border-hair">Exam</th>
+                <th className="text-left px-4 py-2.5 text-xs font-semibold text-grey border-b border-hair">Photo Size</th>
+                <th className="text-left px-4 py-2.5 text-xs font-semibold text-grey border-b border-hair">Signature Size</th>
+                <th className="text-left px-4 py-2.5 text-xs font-semibold text-grey border-b border-hair">Dimensions</th>
+                <th className="text-left px-4 py-2.5 text-xs font-semibold text-grey border-b border-hair">Format</th>
+                <th className="text-left px-4 py-2.5 text-xs font-semibold text-grey border-b border-hair">Background</th>
               </tr>
             </thead>
-            <tbody className="text-[#737373] dark:text-[#737373]">
-              <tr className="border-b border-[#E5E5E5] dark:border-[#2A2A2A]">
-                <td className="px-4 py-2.5 text-xs font-medium text-[#171717] dark:text-[#E5E5E5]">JEE Main (NTA)</td>
+            <tbody className="text-grey">
+              <tr className="border-b border-hair">
+                <td className="px-4 py-2.5 text-xs font-medium text-ink">JEE Main (NTA)</td>
                 <td className="px-4 py-2.5 text-xs">10&ndash;200KB</td>
                 <td className="px-4 py-2.5 text-xs">10&ndash;100KB</td>
                 <td className="px-4 py-2.5 text-xs">3.5&times;4.5cm</td>
                 <td className="px-4 py-2.5 text-xs">JPG</td>
                 <td className="px-4 py-2.5 text-xs">White</td>
               </tr>
-              <tr className="border-b border-[#E5E5E5] dark:border-[#2A2A2A] bg-[#FAFAFA] dark:bg-[#1A1A1A]/50">
-                <td className="px-4 py-2.5 text-xs font-medium text-[#171717] dark:text-[#E5E5E5]">NEET UG</td>
+              <tr className="border-b border-hair bg-paper">
+                <td className="px-4 py-2.5 text-xs font-medium text-ink">NEET UG</td>
                 <td className="px-4 py-2.5 text-xs">10&ndash;200KB</td>
                 <td className="px-4 py-2.5 text-xs">4&ndash;30KB</td>
                 <td className="px-4 py-2.5 text-xs">3.5&times;4.5cm</td>
                 <td className="px-4 py-2.5 text-xs">JPG</td>
                 <td className="px-4 py-2.5 text-xs">White</td>
               </tr>
-              <tr className="border-b border-[#E5E5E5] dark:border-[#2A2A2A]">
-                <td className="px-4 py-2.5 text-xs font-medium text-[#171717] dark:text-[#E5E5E5]">GATE</td>
+              <tr className="border-b border-hair">
+                <td className="px-4 py-2.5 text-xs font-medium text-ink">GATE</td>
                 <td className="px-4 py-2.5 text-xs">10&ndash;200KB</td>
                 <td className="px-4 py-2.5 text-xs">&mdash;</td>
                 <td className="px-4 py-2.5 text-xs">3.5&times;4.5cm</td>
                 <td className="px-4 py-2.5 text-xs">JPG</td>
                 <td className="px-4 py-2.5 text-xs">White</td>
               </tr>
-              <tr className="border-b border-[#E5E5E5] dark:border-[#2A2A2A] bg-[#FAFAFA] dark:bg-[#1A1A1A]/50">
-                <td className="px-4 py-2.5 text-xs font-medium text-[#171717] dark:text-[#E5E5E5]">SSC GD</td>
+              <tr className="border-b border-hair bg-paper">
+                <td className="px-4 py-2.5 text-xs font-medium text-ink">SSC GD</td>
                 <td className="px-4 py-2.5 text-xs">20&ndash;50KB</td>
                 <td className="px-4 py-2.5 text-xs">&mdash;</td>
                 <td className="px-4 py-2.5 text-xs">3.5&times;4.5cm</td>
                 <td className="px-4 py-2.5 text-xs">JPG</td>
                 <td className="px-4 py-2.5 text-xs">White</td>
               </tr>
-              <tr className="border-b border-[#E5E5E5] dark:border-[#2A2A2A]">
-                <td className="px-4 py-2.5 text-xs font-medium text-[#171717] dark:text-[#E5E5E5]">UPSC CSE</td>
+              <tr className="border-b border-hair">
+                <td className="px-4 py-2.5 text-xs font-medium text-ink">UPSC CSE</td>
                 <td className="px-4 py-2.5 text-xs">20&ndash;300KB</td>
                 <td className="px-4 py-2.5 text-xs">varies</td>
                 <td className="px-4 py-2.5 text-xs">varies by notification</td>
                 <td className="px-4 py-2.5 text-xs">JPG</td>
                 <td className="px-4 py-2.5 text-xs">White</td>
               </tr>
-              <tr className="last:border-b-0 bg-[#FAFAFA] dark:bg-[#1A1A1A]/50">
-                <td className="px-4 py-2.5 text-xs font-medium text-[#171717] dark:text-[#E5E5E5]">CAT</td>
+              <tr className="last:border-b-0 bg-paper">
+                <td className="px-4 py-2.5 text-xs font-medium text-ink">CAT</td>
                 <td className="px-4 py-2.5 text-xs">max 80KB</td>
                 <td className="px-4 py-2.5 text-xs">&mdash;</td>
                 <td className="px-4 py-2.5 text-xs">&mdash;</td>
@@ -306,124 +306,124 @@ export default function CompressPhotosIndianExamApplicationsPage() {
           </table>
         </div>
 
-        <p className="text-sm text-[#525252] dark:text-[#A3A3A3] leading-relaxed mb-4 text-xs italic">
+        <p className="text-sm text-grey leading-relaxed mb-4 text-xs italic">
           UPSC requirements vary by notification. Always check the official bulletin for your specific exam session. The ranges above are typical but not guaranteed.
         </p>
-        <p className="text-sm text-[#525252] dark:text-[#A3A3A3] leading-relaxed mb-4 text-xs italic">
+        <p className="text-sm text-grey leading-relaxed mb-4 text-xs italic">
           JEE Main has conflicting sources (200KB vs 300KB max). We recommend targeting under 200KB to be safe &mdash; if the form accepts up to 300KB, your 200KB photo will still work.
         </p>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           The safe strategy: compress your photo to under 100KB. This fits within every exam&apos;s requirements. Use{" "}
-          <Link href="/compress-to/100kb" className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors">
+          <Link href="/compress-to/100kb" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
             SammaPix Compress to 100KB
           </Link>
           {" "}to hit that target automatically.
         </p>
 
         {/* Section: Step-by-step */}
-        <h2 id="step-by-step-compress" className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4">
+        <h2 id="step-by-step-compress" className="text-lg font-semibold text-ink mt-10 mb-4">
           Step-by-step &mdash; compress your photo in 2 minutes
         </h2>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           Follow these seven steps exactly. You will go from a 5MB phone photo to an exam-ready compressed JPG in under 2 minutes:
         </p>
         <ol className="space-y-3 mb-6 pl-4 list-decimal list-inside">
-          <li className="text-sm text-[#737373] leading-relaxed">
-            <strong className="text-[#171717] dark:text-[#E5E5E5]">Take the photo correctly</strong> &mdash; stand against a plain white wall, face the camera straight, both ears visible, no glasses, neutral expression. Use a friend or a phone timer on a shelf &mdash; not a selfie. The front camera distorts your face.
+          <li className="text-sm text-grey leading-relaxed">
+            <strong className="text-ink">Take the photo correctly</strong> &mdash; stand against a plain white wall, face the camera straight, both ears visible, no glasses, neutral expression. Use a friend or a phone timer on a shelf &mdash; not a selfie. The front camera distorts your face.
           </li>
-          <li className="text-sm text-[#737373] leading-relaxed">
-            <strong className="text-[#171717] dark:text-[#E5E5E5]">Open{" "}
-            <Link href="/tools/compress" className="underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors">
+          <li className="text-sm text-grey leading-relaxed">
+            <strong className="text-ink">Open{" "}
+            <Link href="/tools/compress" className="underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
               SammaPix Compress
             </Link></strong> &mdash; go to sammapix.com/tools/compress in any browser on your phone or computer. No app install, no signup.
           </li>
-          <li className="text-sm text-[#737373] leading-relaxed">
-            <strong className="text-[#171717] dark:text-[#E5E5E5]">Drop your photo</strong> &mdash; drag the image file from your phone gallery or computer. On mobile, tap to select from your photo library.
+          <li className="text-sm text-grey leading-relaxed">
+            <strong className="text-ink">Drop your photo</strong> &mdash; drag the image file from your phone gallery or computer. On mobile, tap to select from your photo library.
           </li>
-          <li className="text-sm text-[#737373] leading-relaxed">
-            <strong className="text-[#171717] dark:text-[#E5E5E5]">Set quality to 70%</strong> &mdash; start at 70%. Check the output size shown below your image. If still above your exam&apos;s limit, reduce to 60%. For most exams, 70% gets you well under 200KB.
+          <li className="text-sm text-grey leading-relaxed">
+            <strong className="text-ink">Set quality to 70%</strong> &mdash; start at 70%. Check the output size shown below your image. If still above your exam&apos;s limit, reduce to 60%. For most exams, 70% gets you well under 200KB.
           </li>
-          <li className="text-sm text-[#737373] leading-relaxed">
-            <strong className="text-[#171717] dark:text-[#E5E5E5]">Check the size</strong> &mdash; SammaPix shows the compressed file size instantly. Need exactly under 100KB? Use the dedicated{" "}
-            <Link href="/compress-to/100kb" className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors">
+          <li className="text-sm text-grey leading-relaxed">
+            <strong className="text-ink">Check the size</strong> &mdash; SammaPix shows the compressed file size instantly. Need exactly under 100KB? Use the dedicated{" "}
+            <Link href="/compress-to/100kb" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
               Compress to 100KB
             </Link>
             {" "}tool instead &mdash; it automatically finds the right quality level for your exact target.
           </li>
-          <li className="text-sm text-[#737373] leading-relaxed">
-            <strong className="text-[#171717] dark:text-[#E5E5E5]">Download</strong> &mdash; the compressed JPG downloads at the size you need. The filename stays the same so you know which file it is.
+          <li className="text-sm text-grey leading-relaxed">
+            <strong className="text-ink">Download</strong> &mdash; the compressed JPG downloads at the size you need. The filename stays the same so you know which file it is.
           </li>
-          <li className="text-sm text-[#737373] leading-relaxed">
-            <strong className="text-[#171717] dark:text-[#E5E5E5]">Upload to the exam form</strong> &mdash; done. The form accepts your photo on the first try. No more rejection, no more guessing.
+          <li className="text-sm text-grey leading-relaxed">
+            <strong className="text-ink">Upload to the exam form</strong> &mdash; done. The form accepts your photo on the first try. No more rejection, no more guessing.
           </li>
         </ol>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           Everything happens in your browser. Your photo is never uploaded to any server &mdash; the compression runs locally on your device. This means it works even on slow connections.
         </p>
 
         {/* Inline CTA */}
-        <Link href="/tools/compress" className="flex items-center justify-between gap-4 bg-[#171717] text-white rounded-md px-6 py-5 hover:bg-[#262626] transition-colors group mt-2 mb-8">
+        <Link href="/tools/compress" className="flex items-center justify-between gap-4 bg-ink text-white rounded-md px-6 py-5 hover:bg-ink/85 transition-colors group mt-2 mb-8">
           <div>
-            <p className="text-xs font-medium text-[#A3A3A3] uppercase tracking-wide mb-1">Free tool &mdash; no signup required</p>
+            <p className="text-xs font-medium text-grey/70 uppercase tracking-wide mb-1">Free tool &mdash; no signup required</p>
             <p className="text-sm font-semibold text-white leading-snug">Compress your exam photo now &mdash; works on phone and computer</p>
           </div>
-          <ArrowRight className="h-4 w-4 text-[#737373] group-hover:text-white group-hover:translate-x-0.5 transition-all shrink-0" strokeWidth={1.5} />
+          <ArrowRight className="h-4 w-4 text-grey group-hover:text-white group-hover:translate-x-0.5 transition-all shrink-0" strokeWidth={1.5} />
         </Link>
 
         {/* Section: Compress to EXACT sizes */}
-        <h2 id="compress-exact-sizes" className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4">
+        <h2 id="compress-exact-sizes" className="text-lg font-semibold text-ink mt-10 mb-4">
           Compress to EXACT sizes (50KB, 100KB, 200KB)
         </h2>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           Guessing quality percentages is frustrating. SammaPix has dedicated pages that compress your photo to an exact target file size. You drop your photo, and the tool keeps reducing quality until it hits your target &mdash; automatically. No trial and error.
         </p>
         <ul className="space-y-3 mb-6 pl-4">
-          <li className="flex items-start gap-2 text-sm text-[#737373] leading-relaxed">
-            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-300 dark:bg-[#525252] shrink-0" />
+          <li className="flex items-start gap-2 text-sm text-grey leading-relaxed">
+            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-300 shrink-0" />
             <span>
-              <Link href="/compress-to/50kb" className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors font-medium">
+              <Link href="/compress-to/50kb" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors font-medium">
                 Compress to 50KB
               </Link>
               {" "}&mdash; for SSC GD and other strict forms that cap at 50KB
             </span>
           </li>
-          <li className="flex items-start gap-2 text-sm text-[#737373] leading-relaxed">
-            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-300 dark:bg-[#525252] shrink-0" />
+          <li className="flex items-start gap-2 text-sm text-grey leading-relaxed">
+            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-300 shrink-0" />
             <span>
-              <Link href="/compress-to/100kb" className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors font-medium">
+              <Link href="/compress-to/100kb" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors font-medium">
                 Compress to 100KB
               </Link>
               {" "}&mdash; the safe target for JEE, NEET, and GATE. Fits within every exam&apos;s range.
             </span>
           </li>
-          <li className="flex items-start gap-2 text-sm text-[#737373] leading-relaxed">
-            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-300 dark:bg-[#525252] shrink-0" />
+          <li className="flex items-start gap-2 text-sm text-grey leading-relaxed">
+            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-300 shrink-0" />
             <span>
-              <Link href="/compress-to/200kb" className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors font-medium">
+              <Link href="/compress-to/200kb" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors font-medium">
                 Compress to 200KB
               </Link>
               {" "}&mdash; for UPSC and more lenient forms that allow up to 200&ndash;300KB
             </span>
           </li>
-          <li className="flex items-start gap-2 text-sm text-[#737373] leading-relaxed">
-            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-300 dark:bg-[#525252] shrink-0" />
+          <li className="flex items-start gap-2 text-sm text-grey leading-relaxed">
+            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-300 shrink-0" />
             <span>
-              <Link href="/compress-to/20kb" className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors font-medium">
+              <Link href="/compress-to/20kb" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors font-medium">
                 Compress to 20KB
               </Link>
               {" "}&mdash; for signature files that need to be under 30KB
             </span>
           </li>
         </ul>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           These tools keep reducing quality until the exact target is hit. You do not have to guess. Drop your photo, get a file at exactly the size you need.
         </p>
 
         {/* Section: Signature compression */}
-        <h2 id="signature-compression" className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4">
+        <h2 id="signature-compression" className="text-lg font-semibold text-ink mt-10 mb-4">
           Signature compression &mdash; the often-forgotten part
         </h2>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           Most students focus on the photo and forget about the signature upload. Signature requirements are stricter than photo requirements &mdash; NEET asks for 4&ndash;30KB, JEE Main for 10&ndash;100KB. A phone photo of your signature will be 2&ndash;5MB. You need to compress it down to under 30KB.
         </p>
         <ul className="space-y-3 mb-6 pl-4">
@@ -433,45 +433,45 @@ export default function CompressPhotosIndianExamApplicationsPage() {
             "The background must be pure white. If your photo has a grayish background, the file size will be larger and it may be rejected",
             "Crop tightly around the signature before compressing \u2014 remove all extra whitespace around the edges",
           ].map((item) => (
-            <li key={item} className="flex items-start gap-2 text-sm text-[#737373] leading-relaxed">
-              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-300 dark:bg-[#525252] shrink-0" />
+            <li key={item} className="flex items-start gap-2 text-sm text-grey leading-relaxed">
+              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-300 shrink-0" />
               {item}
             </li>
           ))}
         </ul>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           Use{" "}
-          <Link href="/compress-to/20kb" className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors">
+          <Link href="/compress-to/20kb" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
             Compress to 20KB
           </Link>
           {" "}for NEET signatures or{" "}
-          <Link href="/compress-to/30kb" className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors">
+          <Link href="/compress-to/30kb" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
             Compress to 30KB
           </Link>
           {" "}if your exam allows a slightly larger file. The tool automatically finds the right quality to hit the target without making the signature unreadable.
         </p>
 
         {/* Section: What about passport photo for the exam? */}
-        <h2 id="passport-photo-for-exam" className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4">
+        <h2 id="passport-photo-for-exam" className="text-lg font-semibold text-ink mt-10 mb-4">
           What about passport photo for the exam?
         </h2>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           Many Indian exams require a passport-size photo &mdash; 3.5&times;4.5cm (35&times;45mm). This is the Indian passport photo standard, not the US 2&times;2 inch format. Your phone photo needs to be cropped to these exact dimensions before compression.
         </p>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           SammaPix has a dedicated{" "}
-          <Link href="/passport-photo/india" className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors">
+          <Link href="/passport-photo/india" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
             India Passport Photo
           </Link>
           {" "}tool that crops your photo to the exact 3.5&times;4.5cm dimensions and removes the background with AI, replacing it with pure white. You can also use the{" "}
-          <Link href="/tools/passport-photo" className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors">
+          <Link href="/tools/passport-photo" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
             Passport Photo tool
           </Link>
           {" "}to select India as your country and get the right dimensions automatically.
         </p>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
-          <strong className="text-[#171717] dark:text-[#E5E5E5]">Important:</strong> the passport photo tool handles dimensions and background. You still need to compress the output file separately to meet the exam&apos;s file size requirement. Crop first with the passport tool, then compress with{" "}
-          <Link href="/compress-to/100kb" className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors">
+        <p className="text-sm text-grey leading-relaxed mb-4">
+          <strong className="text-ink">Important:</strong> the passport photo tool handles dimensions and background. You still need to compress the output file separately to meet the exam&apos;s file size requirement. Crop first with the passport tool, then compress with{" "}
+          <Link href="/compress-to/100kb" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
             Compress to 100KB
           </Link>
           .
@@ -479,35 +479,35 @@ export default function CompressPhotosIndianExamApplicationsPage() {
 
         {/* Related guides & tools */}
         <div className="mt-8 mb-4">
-          <p className="text-xs font-medium uppercase tracking-wider text-[#A3A3A3] mb-3">Related guides &amp; tools</p>
+          <p className="text-xs font-medium uppercase tracking-wider text-grey/70 mb-3">Related guides &amp; tools</p>
           <div className="flex flex-wrap gap-2">
-            <Link href="/compress-to/50kb" className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md text-[#525252] hover:border-[#A3A3A3] hover:text-[#171717] dark:text-[#E5E5E5] bg-white dark:bg-[#1E1E1E] transition-colors">
+            <Link href="/compress-to/50kb" className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-hair rounded-md text-grey hover:border-ink hover:text-ink bg-white transition-colors">
               Compress to 50KB
             </Link>
-            <Link href="/compress-to/100kb" className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md text-[#525252] hover:border-[#A3A3A3] hover:text-[#171717] dark:text-[#E5E5E5] bg-white dark:bg-[#1E1E1E] transition-colors">
+            <Link href="/compress-to/100kb" className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-hair rounded-md text-grey hover:border-ink hover:text-ink bg-white transition-colors">
               Compress to 100KB
             </Link>
-            <Link href="/compress-to/200kb" className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md text-[#525252] hover:border-[#A3A3A3] hover:text-[#171717] dark:text-[#E5E5E5] bg-white dark:bg-[#1E1E1E] transition-colors">
+            <Link href="/compress-to/200kb" className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-hair rounded-md text-grey hover:border-ink hover:text-ink bg-white transition-colors">
               Compress to 200KB
             </Link>
-            <Link href="/compress-to/20kb" className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md text-[#525252] hover:border-[#A3A3A3] hover:text-[#171717] dark:text-[#E5E5E5] bg-white dark:bg-[#1E1E1E] transition-colors">
+            <Link href="/compress-to/20kb" className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-hair rounded-md text-grey hover:border-ink hover:text-ink bg-white transition-colors">
               Compress to 20KB
             </Link>
-            <Link href="/passport-photo/india" className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md text-[#525252] hover:border-[#A3A3A3] hover:text-[#171717] dark:text-[#E5E5E5] bg-white dark:bg-[#1E1E1E] transition-colors">
+            <Link href="/passport-photo/india" className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-hair rounded-md text-grey hover:border-ink hover:text-ink bg-white transition-colors">
               India Passport Photo
             </Link>
-            <Link href="/resize/passport" className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md text-[#525252] hover:border-[#A3A3A3] hover:text-[#171717] dark:text-[#E5E5E5] bg-white dark:bg-[#1E1E1E] transition-colors">
+            <Link href="/resize/passport" className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-hair rounded-md text-grey hover:border-ink hover:text-ink bg-white transition-colors">
               Resize for Passport
             </Link>
-            <Link href="/blog/passport-photo-at-home-free" className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md text-[#525252] hover:border-[#A3A3A3] hover:text-[#171717] dark:text-[#E5E5E5] bg-white dark:bg-[#1E1E1E] transition-colors">
+            <Link href="/blog/passport-photo-at-home-free" className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-hair rounded-md text-grey hover:border-ink hover:text-ink bg-white transition-colors">
               Guide: Passport Photo at Home
             </Link>
           </div>
         </div>
 
         {/* FAQ Section */}
-        <div className="mt-10 pt-8 border-t border-gray-100 dark:border-[#2A2A2A]">
-          <h2 id="faq" className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mb-6">
+        <div className="mt-10 pt-8 border-t border-gray-100">
+          <h2 id="faq" className="text-lg font-semibold text-ink mb-6">
             FAQ
           </h2>
           <div className="space-y-6">
@@ -534,8 +534,8 @@ export default function CompressPhotosIndianExamApplicationsPage() {
               },
             ].map(({ q, a }) => (
               <div key={q}>
-                <h3 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-1.5">{q}</h3>
-                <p className="text-sm text-[#737373] leading-relaxed">{a}</p>
+                <h3 className="font-display text-sm font-semibold text-ink mb-1.5">{q}</h3>
+                <p className="text-sm text-grey leading-relaxed">{a}</p>
               </div>
             ))}
           </div>

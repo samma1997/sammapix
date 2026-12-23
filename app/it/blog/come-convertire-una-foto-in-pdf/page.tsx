@@ -170,30 +170,30 @@ export default function Page() {
           <figure>
             <Link href="/it/portfolio">
               <img
-                src="https://www.sammapix.com/luca-sammarco.jpg"
+                src="/luca-sammarco.jpg"
                 alt="Foto scattata da Luca Sammarco, fotografo e fondatore di SammaPix"
                 className="w-full rounded-lg"
                 loading="eager"
               />
             </Link>
-            <figcaption className="text-xs text-[#A3A3A3] mt-2 text-center">
+            <figcaption className="text-xs text-grey/70 mt-2 text-center">
               Un unico PDF è più comodo di tanti allegati separati. Foto dal{" "}
               <Link href="/it/portfolio" className="underline">portfolio</Link>.
             </figcaption>
           </figure>
         }
         ctaBlock={
-          <div className="bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 rounded-md p-6">
-            <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mb-2">
+          <div className="bg-paper border border-hair rounded-md p-6">
+            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
               Unisci le tue foto in un PDF, senza caricarle online
             </h3>
-            <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-4">
+            <p className="text-sm text-gray-600 mb-4">
               Carica le immagini, riordinale e scarica un unico PDF. Tutto nel browser, i file non
               lasciano il dispositivo. Ideale per documenti personali. Gratis, senza registrazione.
             </p>
             <Link
               href="/tools/jpg-to-pdf"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 dark:bg-white text-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
             >
               Converti le foto in PDF, gratis
               <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -201,7 +201,7 @@ export default function Page() {
           </div>
         }
       >
-        <h2 id="risposta-rapida" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="risposta-rapida" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           La risposta rapida
         </h2>
         <p>
@@ -212,7 +212,7 @@ export default function Page() {
           dispositivo.
         </p>
 
-        <h2 id="perche-pdf" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="perche-pdf" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Perché convertire una foto in PDF
         </h2>
         <p>
@@ -225,23 +225,23 @@ export default function Page() {
           in modo identico su qualsiasi dispositivo e programma, a differenza di un JPEG.
         </p>
 
-        <h2 id="come-fare" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="come-fare" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Come farlo con SammaPix
         </h2>
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">Passo 1: carica le foto</h3>
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">Passo 1: carica le foto</h3>
         <p>
           Apri <Link href="/tools/jpg-to-pdf" className="underline">il tool JPG in PDF</Link> e
           trascina le immagini, oppure clicca per selezionarle dalla galleria. Puoi caricarne una
           sola o molte insieme, in JPG, PNG o WebP, fino a 200 pagine.
         </p>
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">Passo 2: ordina le pagine</h3>
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">Passo 2: ordina le pagine</h3>
         <p>
           Dopo il caricamento vedi l&apos;anteprima di ogni immagine. Trascina le anteprime per
           cambiare la sequenza prima di creare il PDF, utile quando hai più foto dello stesso
           documento e vuoi l&apos;ordine giusto. Puoi anche scegliere il formato pagina, A4 o
           Letter.
         </p>
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">Passo 3: scarica il PDF</h3>
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">Passo 3: scarica il PDF</h3>
         <p>
           Clicca per generare il file: il PDF viene creato nel browser e scaricato direttamente
           sul dispositivo, senza passare per nessun server. Se prima vuoi{" "}
@@ -249,7 +249,7 @@ export default function Page() {
           foto, bastano pochi secondi.
         </p>
 
-        <h2 id="privacy" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="privacy" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Perché la privacy conta con i documenti
         </h2>
         <p>
@@ -262,7 +262,7 @@ export default function Page() {
           venga caricato&raquo;, i tuoi dati stanno uscendo dal dispositivo.
         </p>
 
-        <h2 id="alternative" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="alternative" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Alternative: iLovePDF e la stampa del telefono
         </h2>
         <p>
@@ -276,29 +276,29 @@ export default function Page() {
           più immagini in un unico documento.
         </p>
 
-        <h2 id="faq" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="faq" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Domande frequenti
         </h2>
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">Il tool è gratuito?</h3>
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">Il tool è gratuito?</h3>
         <p>Sì, gratuito e senza limiti nascosti. Non serve registrarsi né inserire un pagamento.</p>
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">Posso unire più foto in un unico PDF?</h3>
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">Posso unire più foto in un unico PDF?</h3>
         <p>
           Sì. Carichi più immagini in una sessione (fino a 200 pagine) e il tool le combina in un
           PDF multipagina, con la possibilità di riordinarle.
         </p>
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">Le foto vengono caricate su internet?</h3>
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">Le foto vengono caricate su internet?</h3>
         <p>
           No. Tutto avviene nel browser, sul tuo dispositivo. Per questo è indicato per documenti
           sensibili come carte d&apos;identità, referti o bollette.
         </p>
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">Funziona da iPhone o Android?</h3>
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">Funziona da iPhone o Android?</h3>
         <p>Sì, da qualsiasi browser su smartphone, iOS o Android, usando le foto della galleria.</p>
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">Posso riordinare le pagine?</h3>
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">Posso riordinare le pagine?</h3>
         <p>Sì, trascinando le anteprime prima di creare il PDF.</p>
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">Che qualità ha il PDF?</h3>
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">Che qualità ha il PDF?</h3>
         <p>Mantiene la qualità delle immagini caricate, senza compressione aggiuntiva.</p>
 
-        <h2 className="text-lg font-semibold text-gray-900 dark:text-[#E5E5E5] mt-8 mb-3">Guide correlate</h2>
+        <h2 className="font-display text-lg font-semibold text-gray-900 mt-8 mb-3">Guide correlate</h2>
         <ul className="list-disc pl-5 space-y-1">
           <li><Link href="/it/blog/come-ridurre-peso-di-una-foto" className="underline">Come ridurre il peso di una foto</Link></li>
           <li><Link href="/it/blog/come-cancellare-i-metadati-di-una-foto" className="underline">Come cancellare i metadati di una foto</Link></li>

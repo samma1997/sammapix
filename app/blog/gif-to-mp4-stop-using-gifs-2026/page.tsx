@@ -191,31 +191,31 @@ export default function GifToMp4StopUsingGifs2026Page() {
               className="w-full rounded-lg"
               loading="eager"
             />
-            <figcaption className="text-xs text-[#A3A3A3] mt-2 text-center">
+            <figcaption className="text-xs text-grey/70 mt-2 text-center">
               Motion content on the web has moved on from GIF — the byte savings of modern video codecs are too large to ignore. Photo by Jakub Novacek on Pexels
             </figcaption>
           </figure>
         }
         ctaBlock={
-          <div className="bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 rounded-md p-6">
-            <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mb-2">
+          <div className="bg-paper border border-hair rounded-md p-6">
+            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
               Convert GIF to MP4 — free, in your browser
             </h3>
-            <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-4">
+            <p className="text-sm text-gray-600 mb-4">
               Drop animated GIFs into SammaPix GIF to MP4 and download MP4 (or WebM on Firefox) at 80-90% smaller
               file size. No upload, no signup — everything runs locally via ImageDecoder + MediaRecorder.
             </p>
             <div className="flex flex-wrap items-center gap-3">
               <Link
                 href="/tools/gif-to-mp4"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 dark:bg-white text-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
               >
                 Try GIF to MP4, Free
                 <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
               </Link>
               <Link
                 href="/tools/compress"
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6366F1] hover:text-[#4F46E5]"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-ink"
               >
                 Compress Images <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
               </Link>
@@ -223,15 +223,15 @@ export default function GifToMp4StopUsingGifs2026Page() {
           </div>
         }
       >
-        <div className="mb-8 p-4 bg-gray-50 dark:bg-[#1E1E1E] border-l-4 border-[#6366F1] rounded-r-md">
-          <p className="text-xs font-semibold text-[#6366F1] mb-1.5 uppercase tracking-wide">
+        <div className="mb-8 p-4 bg-gray-50 border-l-4 border-ink rounded-r-md">
+          <p className="text-xs font-semibold text-ink mb-1.5 uppercase tracking-wide">
             TL;DR — convert GIF to MP4 in your browser
           </p>
-          <p className="text-sm text-gray-700 dark:text-[#A3A3A3] leading-relaxed">
+          <p className="text-sm text-gray-700 leading-relaxed">
             MP4 is <strong>10-20× smaller</strong> than GIF at the same quality. Twitter, Slack, Discord
             and Reddit auto-convert GIFs to MP4 anyway — start with MP4 and skip the quality
             loss. Use the{" "}
-            <Link href="/tools/gif-to-mp4" className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#444]">
+            <Link href="/tools/gif-to-mp4" className="text-gray-900 underline underline-offset-2 decoration-gray-300">
               SammaPix GIF to MP4 converter
             </Link>{" "}
             (free, browser-based, no upload). Real benchmark on 10 GIFs below.
@@ -239,22 +239,22 @@ export default function GifToMp4StopUsingGifs2026Page() {
         </div>
 
         {/* ── Uncomfortable truth ────────────────────────────────────────── */}
-        <h2 id="the-uncomfortable-truth" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="the-uncomfortable-truth" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           The uncomfortable truth about GIFs
         </h2>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
-          The Graphics Interchange Format was finalized by CompuServe in <strong className="text-gray-900 dark:text-[#E5E5E5]">1987</strong>.
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+          The Graphics Interchange Format was finalized by CompuServe in <strong className="text-gray-900">1987</strong>.
           Its animation extension came in 1989. At the time a 256-color palette was luxurious, inter-frame
           compression was a research topic, and &ldquo;video on the web&rdquo; meant postal mailing a VHS tape.
           Every design choice in GIF89a makes sense in its historical context. Zero of them make sense in 2026.
         </p>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           And yet animated GIF remains absolutely everywhere: support articles, product demos, tutorials,
           reaction images, Discord reactions, Twitter embeds, Slack previews, LinkedIn posts. The UX won — upload
           one file, it auto-plays and loops — and nobody cared to notice that a 10 MB GIF loads 100× slower than
           the 500 KB MP4 equivalent. The win is exactly the problem.
         </p>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           Google, Twitter, Discord, Reddit, Facebook all figured this out years ago. They accept your GIF upload
           and silently re-encode it to MP4 or WebM server-side before serving it to viewers. You have been
           watching MP4s dressed as GIFs since at least 2015. The only place the original GIF actually survives is
@@ -262,51 +262,51 @@ export default function GifToMp4StopUsingGifs2026Page() {
         </p>
 
         {/* ── Why MP4 wins ───────────────────────────────────────────────── */}
-        <h2 id="why-mp4-wins" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="why-mp4-wins" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Why MP4 destroys GIF on file size
         </h2>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           Three structural differences explain the 10-20× file size gap.
         </p>
-        <h3 className="text-lg font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">1. Color palette</h3>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <h3 className="font-display text-lg font-semibold text-gray-900 mt-6 mb-2">1. Color palette</h3>
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           GIF uses indexed color — up to 256 colors per frame, chosen from a local or global palette. For a
           photographic scene (sunset, face, skin tones, textured fabric) 256 colors are wildly insufficient. The
           encoder dithers — scatters pixels to approximate smoother gradients — which adds visual noise AND hurts
           compression because the noise breaks up the repeating patterns that LZW depends on.
         </p>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           MP4/H.264 and WebM/VP9 use full 24-bit color (16.7 million colors) with chroma subsampling. No dithering
           artifacts, smoother gradients, no palette mismatch between frames.
         </p>
-        <h3 className="text-lg font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">2. Frame compression</h3>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <h3 className="font-display text-lg font-semibold text-gray-900 mt-6 mb-2">2. Frame compression</h3>
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           GIF stores every frame independently using LZW on the indexed palette. A 30-frame GIF is 30 separate
           compressed images concatenated, each ~equal in size to the first. No frame ever benefits from the
           similarity to its neighbors.
         </p>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
-          MP4/H.264 uses three frame types: <strong className="text-gray-900 dark:text-[#E5E5E5]">I-frames</strong>{" "}
-          (keyframes, full images every 1-2 seconds), <strong className="text-gray-900 dark:text-[#E5E5E5]">P-frames</strong>{" "}
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+          MP4/H.264 uses three frame types: <strong className="text-gray-900">I-frames</strong>{" "}
+          (keyframes, full images every 1-2 seconds), <strong className="text-gray-900">P-frames</strong>{" "}
           (predictive, store only what changed since the last frame), and{" "}
-          <strong className="text-gray-900 dark:text-[#E5E5E5]">B-frames</strong> (bidirectional, interpolated
+          <strong className="text-gray-900">B-frames</strong> (bidirectional, interpolated
           from both past and future keyframes). For static or slowly-moving content, P and B frames encode almost
           nothing — this is where the 10-20× savings come from.
         </p>
-        <h3 className="text-lg font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">3. Entropy coding</h3>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <h3 className="font-display text-lg font-semibold text-gray-900 mt-6 mb-2">3. Entropy coding</h3>
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           H.264 uses CABAC (context-adaptive binary arithmetic coding), a modern entropy coder that compresses
           closer to the theoretical information-theoretic minimum than GIF&apos;s LZW. VP9 uses a similar
           arithmetic coder. The gap is not dramatic on its own but compounds with frame-level savings.
         </p>
 
         {/* ── Benchmark ──────────────────────────────────────────────────── */}
-        <h2 id="benchmark" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="benchmark" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Benchmark: 10 GIFs converted to MP4
         </h2>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           We ran 10 representative animated GIFs through SammaPix{" "}
-          <Link href="/tools/gif-to-mp4" className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3]">
+          <Link href="/tools/gif-to-mp4" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700">
             GIF to MP4
           </Link>
           {" "}at the Balanced quality preset (3.5 Mbps). Content mix: tutorial screen recordings, reaction GIFs,
@@ -315,138 +315,138 @@ export default function GifToMp4StopUsingGifs2026Page() {
         <div className="overflow-x-auto my-6">
           <table className="min-w-full text-sm border-collapse">
             <thead>
-              <tr className="border-b-2 border-gray-200 dark:border-[#2A2A2A]">
-                <th className="text-left py-2 pr-4 font-semibold text-gray-900 dark:text-[#E5E5E5]">Content type</th>
-                <th className="text-right py-2 px-4 font-semibold text-gray-900 dark:text-[#E5E5E5]">Original GIF</th>
-                <th className="text-right py-2 px-4 font-semibold text-gray-900 dark:text-[#E5E5E5]">MP4 output</th>
-                <th className="text-right py-2 pl-4 font-semibold text-gray-900 dark:text-[#E5E5E5]">Reduction</th>
+              <tr className="border-b-2 border-gray-200">
+                <th className="text-left py-2 pr-4 font-semibold text-gray-900">Content type</th>
+                <th className="text-right py-2 px-4 font-semibold text-gray-900">Original GIF</th>
+                <th className="text-right py-2 px-4 font-semibold text-gray-900">MP4 output</th>
+                <th className="text-right py-2 pl-4 font-semibold text-gray-900">Reduction</th>
               </tr>
             </thead>
-            <tbody className="text-gray-600 dark:text-[#A3A3A3]">
-              <tr className="border-b border-gray-100 dark:border-[#1F1F1F]"><td className="py-2 pr-4">Screen recording (tutorial)</td><td className="text-right py-2 px-4 tabular-nums">8.4 MB</td><td className="text-right py-2 px-4 tabular-nums">410 KB</td><td className="text-right py-2 pl-4 tabular-nums text-emerald-600 dark:text-emerald-400">−95%</td></tr>
-              <tr className="border-b border-gray-100 dark:border-[#1F1F1F]"><td className="py-2 pr-4">Reaction GIF (face)</td><td className="text-right py-2 px-4 tabular-nums">3.2 MB</td><td className="text-right py-2 px-4 tabular-nums">380 KB</td><td className="text-right py-2 pl-4 tabular-nums text-emerald-600 dark:text-emerald-400">−88%</td></tr>
-              <tr className="border-b border-gray-100 dark:border-[#1F1F1F]"><td className="py-2 pr-4">Product demo</td><td className="text-right py-2 px-4 tabular-nums">12.1 MB</td><td className="text-right py-2 px-4 tabular-nums">720 KB</td><td className="text-right py-2 pl-4 tabular-nums text-emerald-600 dark:text-emerald-400">−94%</td></tr>
-              <tr className="border-b border-gray-100 dark:border-[#1F1F1F]"><td className="py-2 pr-4">Motion graphic (logo)</td><td className="text-right py-2 px-4 tabular-nums">1.8 MB</td><td className="text-right py-2 px-4 tabular-nums">120 KB</td><td className="text-right py-2 pl-4 tabular-nums text-emerald-600 dark:text-emerald-400">−93%</td></tr>
-              <tr><td className="py-2 pr-4">Average (10 GIFs)</td><td className="text-right py-2 px-4 tabular-nums">6.1 MB</td><td className="text-right py-2 px-4 tabular-nums">420 KB</td><td className="text-right py-2 pl-4 tabular-nums text-emerald-600 dark:text-emerald-400">−93%</td></tr>
+            <tbody className="text-gray-600">
+              <tr className="border-b border-gray-100"><td className="py-2 pr-4">Screen recording (tutorial)</td><td className="text-right py-2 px-4 tabular-nums">8.4 MB</td><td className="text-right py-2 px-4 tabular-nums">410 KB</td><td className="text-right py-2 pl-4 tabular-nums text-emerald-600">−95%</td></tr>
+              <tr className="border-b border-gray-100"><td className="py-2 pr-4">Reaction GIF (face)</td><td className="text-right py-2 px-4 tabular-nums">3.2 MB</td><td className="text-right py-2 px-4 tabular-nums">380 KB</td><td className="text-right py-2 pl-4 tabular-nums text-emerald-600">−88%</td></tr>
+              <tr className="border-b border-gray-100"><td className="py-2 pr-4">Product demo</td><td className="text-right py-2 px-4 tabular-nums">12.1 MB</td><td className="text-right py-2 px-4 tabular-nums">720 KB</td><td className="text-right py-2 pl-4 tabular-nums text-emerald-600">−94%</td></tr>
+              <tr className="border-b border-gray-100"><td className="py-2 pr-4">Motion graphic (logo)</td><td className="text-right py-2 px-4 tabular-nums">1.8 MB</td><td className="text-right py-2 px-4 tabular-nums">120 KB</td><td className="text-right py-2 pl-4 tabular-nums text-emerald-600">−93%</td></tr>
+              <tr><td className="py-2 pr-4">Average (10 GIFs)</td><td className="text-right py-2 px-4 tabular-nums">6.1 MB</td><td className="text-right py-2 px-4 tabular-nums">420 KB</td><td className="text-right py-2 pl-4 tabular-nums text-emerald-600">−93%</td></tr>
             </tbody>
           </table>
         </div>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           A 93% reduction at identical visual quality. On a page with five animated GIFs (tutorial site, product
           landing page, support KB) this means going from 30 MB of motion content to 2 MB. Core Web Vitals
           thank you.
         </p>
 
         {/* ── Platforms already convert ──────────────────────────────────── */}
-        <h2 id="platforms-already-convert" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="platforms-already-convert" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Every major platform already converts your GIF to MP4
         </h2>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           What actually happens when you upload an animated GIF to most websites in 2026:
         </p>
         <div className="overflow-x-auto my-6">
           <table className="min-w-full text-sm border-collapse">
             <thead>
-              <tr className="border-b-2 border-gray-200 dark:border-[#2A2A2A]">
-                <th className="text-left py-2 pr-4 font-semibold text-gray-900 dark:text-[#E5E5E5]">Platform</th>
-                <th className="text-left py-2 px-4 font-semibold text-gray-900 dark:text-[#E5E5E5]">What gets served</th>
+              <tr className="border-b-2 border-gray-200">
+                <th className="text-left py-2 pr-4 font-semibold text-gray-900">Platform</th>
+                <th className="text-left py-2 px-4 font-semibold text-gray-900">What gets served</th>
               </tr>
             </thead>
-            <tbody className="text-gray-600 dark:text-[#A3A3A3]">
-              <tr className="border-b border-gray-100 dark:border-[#1F1F1F]"><td className="py-2 pr-4">Twitter / X</td><td className="py-2 px-4">MP4, auto-play loop muted</td></tr>
-              <tr className="border-b border-gray-100 dark:border-[#1F1F1F]"><td className="py-2 pr-4">Reddit</td><td className="py-2 px-4">MP4 (v.redd.it), auto-play loop muted</td></tr>
-              <tr className="border-b border-gray-100 dark:border-[#1F1F1F]"><td className="py-2 pr-4">Discord</td><td className="py-2 px-4">MP4, auto-play loop muted</td></tr>
-              <tr className="border-b border-gray-100 dark:border-[#1F1F1F]"><td className="py-2 pr-4">Facebook / Instagram</td><td className="py-2 px-4">MP4, auto-play loop muted</td></tr>
-              <tr className="border-b border-gray-100 dark:border-[#1F1F1F]"><td className="py-2 pr-4">Slack</td><td className="py-2 px-4">MP4 for large GIFs (auto), loop muted</td></tr>
-              <tr className="border-b border-gray-100 dark:border-[#1F1F1F]"><td className="py-2 pr-4">LinkedIn</td><td className="py-2 px-4">MP4, click-to-play</td></tr>
+            <tbody className="text-gray-600">
+              <tr className="border-b border-gray-100"><td className="py-2 pr-4">Twitter / X</td><td className="py-2 px-4">MP4, auto-play loop muted</td></tr>
+              <tr className="border-b border-gray-100"><td className="py-2 pr-4">Reddit</td><td className="py-2 px-4">MP4 (v.redd.it), auto-play loop muted</td></tr>
+              <tr className="border-b border-gray-100"><td className="py-2 pr-4">Discord</td><td className="py-2 px-4">MP4, auto-play loop muted</td></tr>
+              <tr className="border-b border-gray-100"><td className="py-2 pr-4">Facebook / Instagram</td><td className="py-2 px-4">MP4, auto-play loop muted</td></tr>
+              <tr className="border-b border-gray-100"><td className="py-2 pr-4">Slack</td><td className="py-2 px-4">MP4 for large GIFs (auto), loop muted</td></tr>
+              <tr className="border-b border-gray-100"><td className="py-2 pr-4">LinkedIn</td><td className="py-2 px-4">MP4, click-to-play</td></tr>
               <tr><td className="py-2 pr-4">Email (most clients)</td><td className="py-2 px-4">GIF (unchanged) — still supported but not preferred</td></tr>
             </tbody>
           </table>
         </div>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           Uploading the MP4 directly lets you control quality and bitrate. Uploading a GIF and letting the
           platform re-encode means you get whatever compression profile the platform picked — often fine, but
           you relinquish control.
         </p>
 
         {/* ── MP4 vs WebM ────────────────────────────────────────────────── */}
-        <h2 id="mp4-vs-webm" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="mp4-vs-webm" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           MP4 vs WebM: which target format?
         </h2>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           Both are modern video containers with modern codecs. The practical difference in 2026:
         </p>
-        <ul className="list-disc pl-6 space-y-1.5 text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-4">
-          <li><strong className="text-gray-900 dark:text-[#E5E5E5]">MP4 (H.264)</strong>: universal support, iOS Safari plays it natively, every social platform accepts it. Safer default.</li>
-          <li><strong className="text-gray-900 dark:text-[#E5E5E5]">WebM (VP9)</strong>: ~10-20% smaller than H.264 at equivalent quality, but iOS Safari support came later and some older Android in-app browsers still stumble. Better for Chrome/Edge/Firefox desktop use.</li>
+        <ul className="list-disc pl-6 space-y-1.5 text-sm text-gray-600 leading-relaxed mb-4">
+          <li><strong className="text-gray-900">MP4 (H.264)</strong>: universal support, iOS Safari plays it natively, every social platform accepts it. Safer default.</li>
+          <li><strong className="text-gray-900">WebM (VP9)</strong>: ~10-20% smaller than H.264 at equivalent quality, but iOS Safari support came later and some older Android in-app browsers still stumble. Better for Chrome/Edge/Firefox desktop use.</li>
         </ul>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           SammaPix picks MP4 when the browser can encode H.264 natively (Chrome, Edge, Safari 17+) and falls back
           to WebM when it cannot (Firefox, older Safari). Both play in any modern browser, so the output is
           universal either way.
         </p>
 
         {/* ── Quality presets ────────────────────────────────────────────── */}
-        <h2 id="quality-presets" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="quality-presets" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Picking the right quality preset
         </h2>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           Three presets in the SammaPix converter, covering the practical bitrate range:
         </p>
         <div className="overflow-x-auto my-6">
           <table className="min-w-full text-sm border-collapse">
             <thead>
-              <tr className="border-b-2 border-gray-200 dark:border-[#2A2A2A]">
-                <th className="text-left py-2 pr-4 font-semibold text-gray-900 dark:text-[#E5E5E5]">Preset</th>
-                <th className="text-right py-2 px-4 font-semibold text-gray-900 dark:text-[#E5E5E5]">Bitrate</th>
-                <th className="text-left py-2 pl-4 font-semibold text-gray-900 dark:text-[#E5E5E5]">Use when</th>
+              <tr className="border-b-2 border-gray-200">
+                <th className="text-left py-2 pr-4 font-semibold text-gray-900">Preset</th>
+                <th className="text-right py-2 px-4 font-semibold text-gray-900">Bitrate</th>
+                <th className="text-left py-2 pl-4 font-semibold text-gray-900">Use when</th>
               </tr>
             </thead>
-            <tbody className="text-gray-600 dark:text-[#A3A3A3]">
-              <tr className="border-b border-gray-100 dark:border-[#1F1F1F]"><td className="py-2 pr-4">High</td><td className="text-right py-2 px-4 tabular-nums">8 Mbps</td><td className="py-2 pl-4">Screen recordings with text, tutorials, source quality preservation</td></tr>
-              <tr className="border-b border-gray-100 dark:border-[#1F1F1F]"><td className="py-2 pr-4">Balanced</td><td className="text-right py-2 px-4 tabular-nums">3.5 Mbps</td><td className="py-2 pl-4">Default — reactions, product demos, most content</td></tr>
+            <tbody className="text-gray-600">
+              <tr className="border-b border-gray-100"><td className="py-2 pr-4">High</td><td className="text-right py-2 px-4 tabular-nums">8 Mbps</td><td className="py-2 pl-4">Screen recordings with text, tutorials, source quality preservation</td></tr>
+              <tr className="border-b border-gray-100"><td className="py-2 pr-4">Balanced</td><td className="text-right py-2 px-4 tabular-nums">3.5 Mbps</td><td className="py-2 pl-4">Default — reactions, product demos, most content</td></tr>
               <tr><td className="py-2 pr-4">Small</td><td className="text-right py-2 px-4 tabular-nums">1.5 Mbps</td><td className="py-2 pl-4">Maximum savings, simple motion, low-bandwidth users</td></tr>
             </tbody>
           </table>
         </div>
 
         {/* ── Autoplay loop ──────────────────────────────────────────────── */}
-        <h2 id="autoplay-loop" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="autoplay-loop" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Keeping the auto-play loop behavior
         </h2>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           GIFs auto-play and loop by default — no user interaction needed. MP4 auto-play is blocked by browsers{" "}
           <em>unless</em> the video is muted. The fix is three HTML attributes:
         </p>
-        <pre className="text-[12px] leading-relaxed bg-gray-50 dark:bg-[#0F0F0F] text-gray-900 dark:text-[#E5E5E5] p-4 rounded-md overflow-x-auto my-4">
+        <pre className="text-[12px] leading-relaxed bg-gray-50 text-gray-900 p-4 rounded-md overflow-x-auto my-4">
           <code>{`<video src="/demo.mp4" autoplay loop muted playsinline></video>`}</code>
         </pre>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
-          <code className="text-xs bg-gray-100 dark:bg-[#1E1E1E] px-1 py-0.5 rounded">muted</code> is the critical one —
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+          <code className="text-xs bg-gray-100 px-1 py-0.5 rounded">muted</code> is the critical one —
           without it every browser blocks autoplay to prevent ad spam.{" "}
-          <code className="text-xs bg-gray-100 dark:bg-[#1E1E1E] px-1 py-0.5 rounded">playsinline</code> is specifically
+          <code className="text-xs bg-gray-100 px-1 py-0.5 rounded">playsinline</code> is specifically
           for iOS Safari — without it the video goes fullscreen instead of playing inline. With all three
           attributes your MP4 behaves exactly like a GIF from the viewer perspective.
         </p>
 
         {/* ── When GIF wins ──────────────────────────────────────────────── */}
-        <h2 id="when-gif-still-wins" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="when-gif-still-wins" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           When GIF is still the right choice
         </h2>
-        <ul className="list-disc pl-6 space-y-1.5 text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-4">
-          <li><strong className="text-gray-900 dark:text-[#E5E5E5]">Platforms that reject video uploads.</strong> Certain older forum software, email newsletters rendered by legacy clients, and corporate intranet CMS installations strip video tags. GIF still gets through.</li>
-          <li><strong className="text-gray-900 dark:text-[#E5E5E5]">Tiny short loops.</strong> For a 1-second, 100×100 pixel reaction the MP4 container overhead (moov atom, timescale metadata) can exceed the compression savings. Rare but real.</li>
-          <li><strong className="text-gray-900 dark:text-[#E5E5E5]">Custom sticker packs.</strong> Some chat platforms accept GIF stickers only, not MP4.</li>
-          <li><strong className="text-gray-900 dark:text-[#E5E5E5]">Archival storage.</strong> GIF is simple, zero dependency, plays in absolutely everything built since 1995. MP4 can technically stop working if codec licensing changes — low probability but non-zero.</li>
+        <ul className="list-disc pl-6 space-y-1.5 text-sm text-gray-600 leading-relaxed mb-4">
+          <li><strong className="text-gray-900">Platforms that reject video uploads.</strong> Certain older forum software, email newsletters rendered by legacy clients, and corporate intranet CMS installations strip video tags. GIF still gets through.</li>
+          <li><strong className="text-gray-900">Tiny short loops.</strong> For a 1-second, 100×100 pixel reaction the MP4 container overhead (moov atom, timescale metadata) can exceed the compression savings. Rare but real.</li>
+          <li><strong className="text-gray-900">Custom sticker packs.</strong> Some chat platforms accept GIF stickers only, not MP4.</li>
+          <li><strong className="text-gray-900">Archival storage.</strong> GIF is simple, zero dependency, plays in absolutely everything built since 1995. MP4 can technically stop working if codec licensing changes — low probability but non-zero.</li>
         </ul>
 
         {/* ── Workflow ───────────────────────────────────────────────────── */}
-        <h2 id="workflow" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="workflow" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           The conversion workflow
         </h2>
-        <ol className="list-decimal pl-6 space-y-2 text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-4">
+        <ol className="list-decimal pl-6 space-y-2 text-sm text-gray-600 leading-relaxed mb-4">
           <li>Open{" "}
-            <Link href="/tools/gif-to-mp4" className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3]">
+            <Link href="/tools/gif-to-mp4" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700">
               SammaPix GIF to MP4
             </Link>
             {" "}in Chrome, Edge, or Safari 17+.
@@ -454,90 +454,90 @@ export default function GifToMp4StopUsingGifs2026Page() {
           <li>Drop up to 10 GIFs (100 on Pro). Max 50 MB per file.</li>
           <li>Pick quality preset: Balanced for most content, High for tutorials with text, Small for max savings.</li>
           <li>Convert — ImageDecoder parses frames, MediaRecorder encodes the video stream in real time.</li>
-          <li>Download individually or as a ZIP. Paste into your CMS with <code className="text-xs bg-gray-100 dark:bg-[#1E1E1E] px-1 py-0.5 rounded">&lt;video autoplay loop muted playsinline&gt;</code>.</li>
+          <li>Download individually or as a ZIP. Paste into your CMS with <code className="text-xs bg-gray-100 px-1 py-0.5 rounded">&lt;video autoplay loop muted playsinline&gt;</code>.</li>
         </ol>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           For broader site performance work read our guides on{" "}
-          <Link href="/blog/compress-images-without-losing-quality" className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3]">
+          <Link href="/blog/compress-images-without-losing-quality" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700">
             compressing images without losing quality
           </Link>
           {" "}and the{" "}
-          <Link href="/blog/best-image-format-for-web-2026" className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3]">
+          <Link href="/blog/best-image-format-for-web-2026" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700">
             best image format for web in 2026
           </Link>
           .
         </p>
 
         {/* ── Tools ──────────────────────────────────────────────────────── */}
-        <h2 id="tools" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="tools" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Free browser-based converter
         </h2>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           SammaPix ships motion and image tools that all run 100% in your browser — no server upload, no signup.
           For motion content specifically:
         </p>
         <div className="overflow-x-auto my-6">
           <table className="min-w-full text-sm border-collapse">
             <thead>
-              <tr className="border-b-2 border-gray-200 dark:border-[#2A2A2A]">
-                <th className="text-left py-2 pr-4 font-semibold text-gray-900 dark:text-[#E5E5E5]">Goal</th>
-                <th className="text-left py-2 px-4 font-semibold text-gray-900 dark:text-[#E5E5E5]">Tool</th>
-                <th className="text-left py-2 pl-4 font-semibold text-gray-900 dark:text-[#E5E5E5]">Notes</th>
+              <tr className="border-b-2 border-gray-200">
+                <th className="text-left py-2 pr-4 font-semibold text-gray-900">Goal</th>
+                <th className="text-left py-2 px-4 font-semibold text-gray-900">Tool</th>
+                <th className="text-left py-2 pl-4 font-semibold text-gray-900">Notes</th>
               </tr>
             </thead>
-            <tbody className="text-gray-600 dark:text-[#A3A3A3]">
-              <tr className="border-b border-gray-100 dark:border-[#1F1F1F]"><td className="py-2 pr-4">GIF → MP4/WebM</td><td className="py-2 px-4"><Link href="/tools/gif-to-mp4" className="text-[#6366F1] hover:underline">GIF to MP4</Link></td><td className="py-2 pl-4">Up to 10 files (100 on Pro), 3 presets</td></tr>
-              <tr className="border-b border-gray-100 dark:border-[#1F1F1F]"><td className="py-2 pr-4">Shrink static images</td><td className="py-2 px-4"><Link href="/tools/compress" className="text-[#6366F1] hover:underline">Compress Images</Link></td><td className="py-2 pl-4">50-90% reduction, batch up to 20 (200 on Pro)</td></tr>
-              <tr><td className="py-2 pr-4">Modern format</td><td className="py-2 px-4"><Link href="/tools/webp" className="text-[#6366F1] hover:underline">WebP Converter</Link></td><td className="py-2 pl-4">Photos and graphics — 25-35% smaller than JPG</td></tr>
+            <tbody className="text-gray-600">
+              <tr className="border-b border-gray-100"><td className="py-2 pr-4">GIF → MP4/WebM</td><td className="py-2 px-4"><Link href="/tools/gif-to-mp4" className="text-ink hover:underline">GIF to MP4</Link></td><td className="py-2 pl-4">Up to 10 files (100 on Pro), 3 presets</td></tr>
+              <tr className="border-b border-gray-100"><td className="py-2 pr-4">Shrink static images</td><td className="py-2 px-4"><Link href="/tools/compress" className="text-ink hover:underline">Compress Images</Link></td><td className="py-2 pl-4">50-90% reduction, batch up to 20 (200 on Pro)</td></tr>
+              <tr><td className="py-2 pr-4">Modern format</td><td className="py-2 px-4"><Link href="/tools/webp" className="text-ink hover:underline">WebP Converter</Link></td><td className="py-2 pl-4">Photos and graphics — 25-35% smaller than JPG</td></tr>
             </tbody>
           </table>
         </div>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
-          Full toolbox on the <Link href="/" className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3]">SammaPix homepage</Link> — {TOOL_COUNT} free tools, all browser-based.
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+          Full toolbox on the <Link href="/" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700">SammaPix homepage</Link> — {TOOL_COUNT} free tools, all browser-based.
         </p>
 
         {/* ── FAQ ────────────────────────────────────────────────────────── */}
-        <h2 id="faq" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="faq" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           FAQ
         </h2>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">Why is MP4 so much smaller than GIF for the same animation?</h3>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">Why is MP4 so much smaller than GIF for the same animation?</h3>
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           GIF uses a 256-color palette per frame and no inter-frame compression — every frame is stored in full.
           MP4 with H.264 uses motion estimation, predictive frames, and entropy coding. Only keyframes store
           complete images; the rest encode differences. For a typical 3-second clip MP4 is 10 to 20 times smaller
           than the equivalent GIF.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">Does Twitter auto-play MP4 like it does for GIF?</h3>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">Does Twitter auto-play MP4 like it does for GIF?</h3>
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           Yes. Twitter/X, Discord, Slack, Reddit, Facebook all convert uploaded GIFs to MP4 silently, then
           display them with auto-play, loop, and muted defaults — identical to the original GIF UX.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">When should I still use GIF in 2026?</h3>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">When should I still use GIF in 2026?</h3>
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           Three cases: the destination strictly rejects video (some legacy forums/CMS), extremely short tiny
           loops where video container overhead exceeds frame savings, and chat platforms that only accept GIF
           stickers.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">MP4 or WebM — which should I convert my GIF to?</h3>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">MP4 or WebM — which should I convert my GIF to?</h3>
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           MP4 (H.264) is the safer default. SammaPix picks MP4 where the browser supports H.264 encoding, falls
           back to WebM where it does not — both play in any modern browser or app.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">Can I convert GIF to MP4 without uploading my files?</h3>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">Can I convert GIF to MP4 without uploading my files?</h3>
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           Yes.{" "}
-          <Link href="/tools/gif-to-mp4" className="text-[#6366F1] hover:underline">SammaPix GIF to MP4</Link>{" "}
+          <Link href="/tools/gif-to-mp4" className="text-ink hover:underline">SammaPix GIF to MP4</Link>{" "}
           runs 100% in your browser using ImageDecoder and MediaRecorder. Files never leave your device. Works
           on Chrome, Edge, and Safari 17+.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">Does the animation quality suffer when converting GIF to MP4?</h3>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">Does the animation quality suffer when converting GIF to MP4?</h3>
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           At reasonable quality settings, no — MP4 supports 24-bit color while GIF is limited to 256. Balanced
           preset (3.5 Mbps) produces clean output; use High for text-heavy screen recordings.
         </p>

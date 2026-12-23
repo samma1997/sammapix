@@ -234,13 +234,13 @@ export default function Page() {
           <figure>
             <Link href="/portfolio">
               <img
-                src="https://www.sammapix.com/luca-sammarco.jpg"
+                src="/luca-sammarco.jpg"
                 alt="Photo de Luca Sammarco, fondateur de SammaPix, expert en traitement d'images dans le navigateur"
                 className="w-full rounded-lg"
                 loading="eager"
               />
             </Link>
-            <figcaption className="text-xs text-[#A3A3A3] mt-2 text-center">
+            <figcaption className="text-xs text-grey/70 mt-2 text-center">
               Une photo d&apos;identité conforme commence par les bons réglages avant même de
               déclencher. Photo du{" "}
               <Link href="/portfolio" className="underline">
@@ -251,11 +251,11 @@ export default function Page() {
           </figure>
         }
         ctaBlock={
-          <div className="bg-violet-50 dark:bg-violet-950/30 border border-violet-200 dark:border-violet-900 rounded-md p-6">
-            <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mb-2">
+          <div className="bg-paper border border-hair rounded-md p-6">
+            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
               Faites votre photo d&apos;identité conforme, gratuitement
             </h3>
-            <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-4">
+            <p className="text-sm text-gray-600 mb-4">
               Chargez votre photo dans Passport Photo de SammaPix, choisissez le préréglage
               France ou Schengen et téléchargez le fichier aux bonnes dimensions. Tout se passe
               dans le navigateur: votre photo ne quitte jamais votre appareil. Aucune inscription
@@ -263,7 +263,7 @@ export default function Page() {
             </p>
             <Link
               href="/tools/passport-photo"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 dark:bg-white text-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
             >
               Créer ma photo d&apos;identité, gratuit
               <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -276,7 +276,7 @@ export default function Page() {
         {/* ------------------------------------------------------------------ */}
         <h2
           id="reponse-rapide"
-          className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight"
+          className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight"
         >
           La réponse rapide
         </h2>
@@ -299,7 +299,7 @@ export default function Page() {
           aucun serveur. Continuez la lecture pour comprendre chaque règle en détail et éviter
           les erreurs qui provoquent un rejet.
         </p>
-        <p className="text-xs text-gray-500 dark:text-[#A3A3A3] border-l-2 border-gray-200 dark:border-gray-700 pl-3 mt-4">
+        <p className="text-xs text-gray-500 border-l-2 border-gray-200 pl-3 mt-4">
           Note: cet article fournit des informations générales basées sur les normes françaises
           en vigueur. Les exigences peuvent évoluer ou varier selon le type de document.
           Vérifiez toujours les spécifications officielles sur{" "}
@@ -319,7 +319,7 @@ export default function Page() {
         {/* ------------------------------------------------------------------ */}
         <h2
           id="dimensions-exactes"
-          className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight"
+          className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight"
         >
           Dimensions exactes de la photo d&apos;identité
         </h2>
@@ -332,7 +332,7 @@ export default function Page() {
           votre logiciel pour ne pas laisser de marge blanche autour de l&apos;image.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           La zone visage: la mesure la plus contrôlée
         </h3>
         <p>
@@ -349,7 +349,7 @@ export default function Page() {
           automatique dans les systèmes de lecture biométrique.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Résolution numérique pour les dépôts en ligne
         </h3>
         <p>
@@ -369,39 +369,39 @@ export default function Page() {
         <div className="overflow-x-auto mt-4">
           <table className="w-full text-sm border-collapse">
             <thead>
-              <tr className="bg-gray-50 dark:bg-gray-800/50">
-                <th className="text-left font-semibold p-3 border border-gray-200 dark:border-gray-700">
+              <tr className="bg-gray-50">
+                <th className="text-left font-semibold p-3 border border-gray-200">
                   Paramètre
                 </th>
-                <th className="text-left font-semibold p-3 border border-gray-200 dark:border-gray-700">
+                <th className="text-left font-semibold p-3 border border-gray-200">
                   Valeur réglementaire
                 </th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-gray-700">Largeur totale</td>
-                <td className="p-3 border border-gray-200 dark:border-gray-700 font-medium">35 mm</td>
+                <td className="p-3 border border-gray-200">Largeur totale</td>
+                <td className="p-3 border border-gray-200 font-medium">35 mm</td>
               </tr>
-              <tr className="bg-gray-50/50 dark:bg-gray-800/20">
-                <td className="p-3 border border-gray-200 dark:border-gray-700">Hauteur totale</td>
-                <td className="p-3 border border-gray-200 dark:border-gray-700 font-medium">45 mm</td>
-              </tr>
-              <tr>
-                <td className="p-3 border border-gray-200 dark:border-gray-700">Hauteur du visage (menton au crâne)</td>
-                <td className="p-3 border border-gray-200 dark:border-gray-700 font-medium">32 à 36 mm</td>
-              </tr>
-              <tr className="bg-gray-50/50 dark:bg-gray-800/20">
-                <td className="p-3 border border-gray-200 dark:border-gray-700">Résolution recommandée (numérique)</td>
-                <td className="p-3 border border-gray-200 dark:border-gray-700 font-medium">600 dpi (827 x 1063 px)</td>
+              <tr className="bg-gray-50/50">
+                <td className="p-3 border border-gray-200">Hauteur totale</td>
+                <td className="p-3 border border-gray-200 font-medium">45 mm</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-gray-700">Fond</td>
-                <td className="p-3 border border-gray-200 dark:border-gray-700 font-medium">Uni, clair (gris clair ou bleu clair pâle)</td>
+                <td className="p-3 border border-gray-200">Hauteur du visage (menton au crâne)</td>
+                <td className="p-3 border border-gray-200 font-medium">32 à 36 mm</td>
               </tr>
-              <tr className="bg-gray-50/50 dark:bg-gray-800/20">
-                <td className="p-3 border border-gray-200 dark:border-gray-700">Ancienneté maximale</td>
-                <td className="p-3 border border-gray-200 dark:border-gray-700 font-medium">6 mois</td>
+              <tr className="bg-gray-50/50">
+                <td className="p-3 border border-gray-200">Résolution recommandée (numérique)</td>
+                <td className="p-3 border border-gray-200 font-medium">600 dpi (827 x 1063 px)</td>
+              </tr>
+              <tr>
+                <td className="p-3 border border-gray-200">Fond</td>
+                <td className="p-3 border border-gray-200 font-medium">Uni, clair (gris clair ou bleu clair pâle)</td>
+              </tr>
+              <tr className="bg-gray-50/50">
+                <td className="p-3 border border-gray-200">Ancienneté maximale</td>
+                <td className="p-3 border border-gray-200 font-medium">6 mois</td>
               </tr>
             </tbody>
           </table>
@@ -412,7 +412,7 @@ export default function Page() {
         {/* ------------------------------------------------------------------ */}
         <h2
           id="regles-fond"
-          className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight"
+          className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight"
         >
           Règles de fond et d&apos;éclairage
         </h2>
@@ -423,7 +423,7 @@ export default function Page() {
           identifier correctement les contours du visage.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Quelles couleurs de fond sont acceptées en France?
         </h3>
         <p>
@@ -446,7 +446,7 @@ export default function Page() {
           teinte claire, quel que soit l&apos;arrière-plan de départ de votre photo.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Éclairage: uniforme et sans ombres
         </h3>
         <p>
@@ -470,7 +470,7 @@ export default function Page() {
         {/* ------------------------------------------------------------------ */}
         <h2
           id="expression-posture"
-          className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight"
+          className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight"
         >
           Expression, posture et accessoires
         </h2>
@@ -481,7 +481,7 @@ export default function Page() {
           comparaison biométrique automatique aux frontières.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Expression neutre et naturelle
         </h3>
         <p>
@@ -492,7 +492,7 @@ export default function Page() {
           peuvent poser des problèmes lors de la lecture biométrique.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Lunettes: quelles règles?
         </h3>
         <p>
@@ -504,7 +504,7 @@ export default function Page() {
           plus sûr de les retirer pour la photo.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Couvre-chefs et voiles
         </h3>
         <p>
@@ -515,7 +515,7 @@ export default function Page() {
           ou à une pathologie) sont également acceptés sur présentation d&apos;un justificatif.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Nourrissons et jeunes enfants
         </h3>
         <p>
@@ -532,7 +532,7 @@ export default function Page() {
         {/* ------------------------------------------------------------------ */}
         <h2
           id="erreurs-rejet"
-          className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight"
+          className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight"
         >
           Erreurs de rejet fréquentes
         </h2>
@@ -543,7 +543,7 @@ export default function Page() {
           pratique.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Visage trop petit dans le cadre
         </h3>
         <p>
@@ -558,7 +558,7 @@ export default function Page() {
           qui indique visuellement si la zone visage est dans la fourchette réglementaire.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Fond sombre, coloré ou non uniforme
         </h3>
         <p>
@@ -573,7 +573,7 @@ export default function Page() {
           .
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Photo floue ou pixelisée
         </h3>
         <p>
@@ -583,7 +583,7 @@ export default function Page() {
           visage, et non l&apos;arrière-plan, doit être la zone nette de l&apos;image.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Ombres sur le visage ou sur le fond
         </h3>
         <p>
@@ -594,7 +594,7 @@ export default function Page() {
           part et d&apos;autre du visage, ou positionnez-vous face à une fenêtre.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Photo trop ancienne
         </h3>
         <p>
@@ -604,7 +604,7 @@ export default function Page() {
           écoulé, la photo doit correspondre à l&apos;apparence actuelle du demandeur.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Yeux rouges ou partiellement fermés
         </h3>
         <p>
@@ -621,7 +621,7 @@ export default function Page() {
         {/* ------------------------------------------------------------------ */}
         <h2
           id="pas-a-pas"
-          className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight"
+          className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight"
         >
           Pas à pas: faire sa photo d&apos;identité conforme gratuitement
         </h2>
@@ -631,7 +631,7 @@ export default function Page() {
           externe. Tous les outils mentionnés fonctionnent dans le navigateur.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Étape 1: prendre la photo de départ
         </h3>
         <p>
@@ -644,7 +644,7 @@ export default function Page() {
           pour avoir le choix.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Étape 2: ouvrir Passport Photo et sélectionner le préréglage France
         </h3>
         <p>
@@ -660,7 +660,7 @@ export default function Page() {
           important pour un document d&apos;identité.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Étape 3: vérifier le cadrage et la zone visage
         </h3>
         <p>
@@ -671,7 +671,7 @@ export default function Page() {
           rotation.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Étape 4: ajuster les pixels avec ResizePack ou CropRatio (si nécessaire)
         </h3>
         <p>
@@ -688,7 +688,7 @@ export default function Page() {
           fonctionnent aussi dans le navigateur.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Étape 5: réduire le poids du fichier avec Compress (si le portail l&apos;exige)
         </h3>
         <p>
@@ -703,7 +703,7 @@ export default function Page() {
           télécharger.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Étape 6: vérification finale avant le dépôt
         </h3>
         <p>
@@ -742,7 +742,7 @@ export default function Page() {
         {/* ------------------------------------------------------------------ */}
         <h2
           id="numerique-portails"
-          className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight"
+          className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight"
         >
           Démarches numériques et portails en ligne
         </h2>
@@ -753,7 +753,7 @@ export default function Page() {
           les mêmes.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Demande de passeport et de carte nationale d&apos;identité
         </h3>
         <p>
@@ -765,7 +765,7 @@ export default function Page() {
           qu&apos;elles respectent le standard Schengen et soient en format JPEG.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Portail Ants (Agence nationale des titres sécurisés)
         </h3>
         <p>
@@ -786,7 +786,7 @@ export default function Page() {
           ces contraintes.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Visa Schengen pour les ressortissants étrangers
         </h3>
         <p>
@@ -811,12 +811,12 @@ export default function Page() {
         {/* ------------------------------------------------------------------ */}
         <h2
           id="faq"
-          className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight"
+          className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight"
         >
           Questions fréquentes
         </h2>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Quelle est la taille réglementaire d&apos;une photo d&apos;identité en France?
         </h3>
         <p>
@@ -834,7 +834,7 @@ export default function Page() {
           avant de soumettre votre demande.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Quel fond est accepté pour une photo d&apos;identité en France?
         </h3>
         <p>
@@ -845,7 +845,7 @@ export default function Page() {
           des ombres visibles sont systématiquement rejetés.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Puis-je faire ma photo d&apos;identité chez moi?
         </h3>
         <p>
@@ -858,7 +858,7 @@ export default function Page() {
           pour appliquer automatiquement les bons paramètres et vérifier le cadrage du visage.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Faire sa photo d&apos;identité en ligne est-il gratuit?
         </h3>
         <p>
@@ -868,7 +868,7 @@ export default function Page() {
           d&apos;identité.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Mes fichiers sont-ils envoyés sur un serveur lors du traitement?
         </h3>
         <p>
@@ -877,7 +877,7 @@ export default function Page() {
           jamais votre appareil et n&apos;est jamais transmise à un serveur externe.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Quelles sont les erreurs les plus fréquentes qui font rejeter une photo d&apos;identité?
         </h3>
         <p>
@@ -895,7 +895,7 @@ export default function Page() {
         {/* ------------------------------------------------------------------ */}
         {/* GUIDES ASSOCIÉS                                                     */}
         {/* ------------------------------------------------------------------ */}
-        <h2 className="text-lg font-semibold text-gray-900 dark:text-[#E5E5E5] mt-8 mb-3">
+        <h2 className="font-display text-lg font-semibold text-gray-900 mt-8 mb-3">
           Guides associés
         </h2>
         <ul className="list-disc pl-5 space-y-1">

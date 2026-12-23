@@ -239,13 +239,13 @@ export default function Page() {
           <figure>
             <Link href="/de/portfolio">
               <img
-                src="https://www.sammapix.com/luca-sammarco.jpg"
+                src="/luca-sammarco.jpg"
                 alt="Foto von Luca Sammarco, Gründer von SammaPix, bei der Arbeit mit digitalen Bildwerkzeugen"
                 className="w-full rounded-lg"
                 loading="eager"
               />
             </Link>
-            <figcaption className="text-xs text-[#A3A3A3] mt-2 text-center">
+            <figcaption className="text-xs text-grey/70 mt-2 text-center">
               Ein einfaches Label macht den Unterschied zwischen Compliance und Verstoß. Foto aus dem{" "}
               <Link href="/de/portfolio" className="underline">
                 Portfolio
@@ -255,17 +255,17 @@ export default function Page() {
           </figure>
         }
         ctaBlock={
-          <div className="bg-violet-50 dark:bg-violet-950/30 border border-violet-200 dark:border-violet-900 rounded-md p-6">
-            <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mb-2">
+          <div className="bg-paper border border-hair rounded-md p-6">
+            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
               KI-Label jetzt kostenlos hinzufügen
             </h3>
-            <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-4">
+            <p className="text-sm text-gray-600 mb-4">
               Bild hochladen, Label konfigurieren, herunterladen. Alles im Browser, ohne Upload auf
               externe Server, ohne Registrierung. Das AI-Label-Tool von SammaPix ist kostenlos.
             </p>
             <Link
               href="/tools/ai-label"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 dark:bg-white text-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
             >
               AI-Label-Tool öffnen, gratis
               <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -278,7 +278,7 @@ export default function Page() {
         {/* ------------------------------------------------------------------ */}
         <h2
           id="warum-kennzeichnen"
-          className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight"
+          className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight"
         >
           Warum müssen KI-Bilder gekennzeichnet werden?
         </h2>
@@ -304,7 +304,7 @@ export default function Page() {
           </Link>
           .
         </p>
-        <p className="text-xs text-gray-500 dark:text-[#A3A3A3] border-l-2 border-gray-200 dark:border-gray-700 pl-3 mt-4">
+        <p className="text-xs text-gray-500 border-l-2 border-gray-200 pl-3 mt-4">
           Hinweis: Dieser Artikel dient der allgemeinen Information und stellt keine Rechtsberatung
           dar. Für eine Bewertung deiner konkreten Situation wende dich an eine qualifizierte
           Fachkraft.
@@ -315,7 +315,7 @@ export default function Page() {
         {/* ------------------------------------------------------------------ */}
         <h2
           id="schritt-fuer-schritt"
-          className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight"
+          className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight"
         >
           Schritt für Schritt: Made-with-AI-Label hinzufügen
         </h2>
@@ -329,7 +329,7 @@ export default function Page() {
           externe Server hoch. Hier ist der vollständige Ablauf.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Schritt 1: Tool öffnen
         </h3>
         <p>
@@ -342,7 +342,7 @@ export default function Page() {
           durch, nichts verlässt dein Gerät.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Schritt 2: Bild laden
         </h3>
         <p>
@@ -355,7 +355,7 @@ export default function Page() {
           nicht passiert. Die Verarbeitung ist deshalb sofort und ohne Wartezeit.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Schritt 3: Label konfigurieren
         </h3>
         <p>
@@ -389,7 +389,7 @@ export default function Page() {
           Bild aussehen wird, bevor du es herunterlädst.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Schritt 4: Beschriftetes Bild herunterladen
         </h3>
         <p>
@@ -407,7 +407,7 @@ export default function Page() {
         {/* ------------------------------------------------------------------ */}
         <h2
           id="label-text-position"
-          className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight"
+          className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight"
         >
           Text, Position und Stil: Was funktioniert wirklich?
         </h2>
@@ -418,7 +418,7 @@ export default function Page() {
           Ansätze.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Empfohlene Textvarianten
         </h3>
         <ul className="list-disc pl-5 space-y-2 mt-2">
@@ -440,7 +440,7 @@ export default function Page() {
           </li>
         </ul>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Position nach Plattform und Verwendungszweck
         </h3>
         <ul className="list-disc pl-5 space-y-2 mt-2">
@@ -463,7 +463,7 @@ export default function Page() {
           </li>
         </ul>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Wann ist ein Label nicht ausreichend?
         </h3>
         <p>
@@ -480,7 +480,7 @@ export default function Page() {
         {/* ------------------------------------------------------------------ */}
         <h2
           id="stapelverarbeitung"
-          className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight"
+          className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight"
         >
           Mehrere Bilder auf einmal beschriften
         </h2>
@@ -510,7 +510,7 @@ export default function Page() {
         {/* ------------------------------------------------------------------ */}
         <h2
           id="alternativen"
-          className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight"
+          className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight"
         >
           Alternativen und ergänzende Werkzeuge
         </h2>
@@ -519,7 +519,7 @@ export default function Page() {
           spezifische Bedürfnisse gibt es ergänzende Ansätze.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Wasserzeichen und Markenaufdrucke kombinieren
         </h3>
         <p>
@@ -532,7 +532,7 @@ export default function Page() {
           hinzu, ebenfalls vollständig im Browser und ohne Upload.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Native Plattformfunktionen nutzen
         </h3>
         <p>
@@ -544,7 +544,7 @@ export default function Page() {
           auf dem Bild bleibt hingegen in jedem Kontext erhalten.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Bildunterschriften als textliche Offenlegung
         </h3>
         <p>
@@ -554,7 +554,7 @@ export default function Page() {
           Kontexts, ist aber für viele statische Webseiten eine praktische Lösung.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Metadaten prüfen vor der Veröffentlichung
         </h3>
         <p>
@@ -573,7 +573,7 @@ export default function Page() {
         {/* ------------------------------------------------------------------ */}
         <h2
           id="best-practices"
-          className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight"
+          className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight"
         >
           Best Practices für die KI-Kennzeichnung
         </h2>
@@ -622,53 +622,53 @@ export default function Page() {
         {/* ------------------------------------------------------------------ */}
         {/* TABELLE: ÜBERBLICK TOOL                                             */}
         {/* ------------------------------------------------------------------ */}
-        <h2 className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 className="font-display text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Überblick: AI-Label-Tool von SammaPix
         </h2>
         <div className="overflow-x-auto mt-4">
           <table className="w-full text-sm border-collapse">
             <thead>
-              <tr className="bg-gray-50 dark:bg-gray-800/50">
-                <th className="text-left font-semibold p-3 border border-gray-200 dark:border-gray-700">
+              <tr className="bg-gray-50">
+                <th className="text-left font-semibold p-3 border border-gray-200">
                   Eigenschaft
                 </th>
-                <th className="text-left font-semibold p-3 border border-gray-200 dark:border-gray-700">
+                <th className="text-left font-semibold p-3 border border-gray-200">
                   Detail
                 </th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-gray-700">Kosten (Einzelbild)</td>
-                <td className="p-3 border border-gray-200 dark:border-gray-700">Kostenlos, kein Konto nötig</td>
+                <td className="p-3 border border-gray-200">Kosten (Einzelbild)</td>
+                <td className="p-3 border border-gray-200">Kostenlos, kein Konto nötig</td>
               </tr>
-              <tr className="bg-gray-50/50 dark:bg-gray-800/20">
-                <td className="p-3 border border-gray-200 dark:border-gray-700">Kosten (Stapel)</td>
-                <td className="p-3 border border-gray-200 dark:border-gray-700">Kostenloses Konto ausreichend</td>
-              </tr>
-              <tr>
-                <td className="p-3 border border-gray-200 dark:border-gray-700">Bildupload auf Server</td>
-                <td className="p-3 border border-gray-200 dark:border-gray-700">Nein, alles lokal im Browser</td>
-              </tr>
-              <tr className="bg-gray-50/50 dark:bg-gray-800/20">
-                <td className="p-3 border border-gray-200 dark:border-gray-700">Unterstützte Formate</td>
-                <td className="p-3 border border-gray-200 dark:border-gray-700">JPG, PNG, WebP und weitere</td>
+              <tr className="bg-gray-50/50">
+                <td className="p-3 border border-gray-200">Kosten (Stapel)</td>
+                <td className="p-3 border border-gray-200">Kostenloses Konto ausreichend</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-gray-700">Labeltext anpassbar</td>
-                <td className="p-3 border border-gray-200 dark:border-gray-700">Ja, frei wählbar</td>
+                <td className="p-3 border border-gray-200">Bildupload auf Server</td>
+                <td className="p-3 border border-gray-200">Nein, alles lokal im Browser</td>
               </tr>
-              <tr className="bg-gray-50/50 dark:bg-gray-800/20">
-                <td className="p-3 border border-gray-200 dark:border-gray-700">Positionsauswahl</td>
-                <td className="p-3 border border-gray-200 dark:border-gray-700">Ecken und Mitte frei wählbar</td>
+              <tr className="bg-gray-50/50">
+                <td className="p-3 border border-gray-200">Unterstützte Formate</td>
+                <td className="p-3 border border-gray-200">JPG, PNG, WebP und weitere</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-gray-700">Echtzeit-Vorschau</td>
-                <td className="p-3 border border-gray-200 dark:border-gray-700">Ja</td>
+                <td className="p-3 border border-gray-200">Labeltext anpassbar</td>
+                <td className="p-3 border border-gray-200">Ja, frei wählbar</td>
               </tr>
-              <tr className="bg-gray-50/50 dark:bg-gray-800/20">
-                <td className="p-3 border border-gray-200 dark:border-gray-700">Installation erforderlich</td>
-                <td className="p-3 border border-gray-200 dark:border-gray-700">Nein, funktioniert im Browser</td>
+              <tr className="bg-gray-50/50">
+                <td className="p-3 border border-gray-200">Positionsauswahl</td>
+                <td className="p-3 border border-gray-200">Ecken und Mitte frei wählbar</td>
+              </tr>
+              <tr>
+                <td className="p-3 border border-gray-200">Echtzeit-Vorschau</td>
+                <td className="p-3 border border-gray-200">Ja</td>
+              </tr>
+              <tr className="bg-gray-50/50">
+                <td className="p-3 border border-gray-200">Installation erforderlich</td>
+                <td className="p-3 border border-gray-200">Nein, funktioniert im Browser</td>
               </tr>
             </tbody>
           </table>
@@ -679,12 +679,12 @@ export default function Page() {
         {/* ------------------------------------------------------------------ */}
         <h2
           id="faq"
-          className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight"
+          className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight"
         >
           Häufige Fragen
         </h2>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Wird mein Bild beim AI-Label-Tool hochgeladen?
         </h3>
         <p>
@@ -697,7 +697,7 @@ export default function Page() {
           als auch schnell, da keine Netzwerkübertragung stattfindet.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Welchen Text soll das Label tragen?
         </h3>
         <p>
@@ -708,7 +708,7 @@ export default function Page() {
           anpassen kannst.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Wo sollte das Label auf dem Bild platziert werden?
         </h3>
         <p>
@@ -717,7 +717,7 @@ export default function Page() {
           gewählt werden. Wichtig ist, dass es sichtbar ist und nicht vom Hauptmotiv verdeckt wird.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Kann ich mehrere Bilder auf einmal beschriften?
         </h3>
         <p>
@@ -725,7 +725,7 @@ export default function Page() {
           Einzelbildfunktion ist komplett kostenlos und ohne Registrierung nutzbar.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Reicht das Label auf dem Bild oder muss ich noch etwas anderes tun?
         </h3>
         <p>
@@ -735,7 +735,7 @@ export default function Page() {
           nutzen, was als gute Praxis gilt, aber über die gesetzliche Mindestanforderung hinausgeht.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Muss ich für jedes KI-generierte Bild ein Label hinzufügen?
         </h3>
         <p>
@@ -753,7 +753,7 @@ export default function Page() {
         {/* ------------------------------------------------------------------ */}
         {/* VERWANDTE ARTIKEL                                                    */}
         {/* ------------------------------------------------------------------ */}
-        <h2 className="text-lg font-semibold text-gray-900 dark:text-[#E5E5E5] mt-8 mb-3">
+        <h2 className="font-display text-lg font-semibold text-gray-900 mt-8 mb-3">
           Verwandte Artikel und Tools
         </h2>
         <ul className="list-disc pl-5 space-y-1">

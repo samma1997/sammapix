@@ -171,31 +171,31 @@ export default function ComeConvertireHeicInJpgPage() {
           <figure>
             <Link href="/it/portfolio">
               <img
-                src="https://www.sammapix.com/luca-sammarco.jpg"
+                src="/luca-sammarco.jpg"
                 alt="Foto scattata con iPhone da Luca Sammarco, fondatore di SammaPix"
                 className="w-full rounded-lg"
                 loading="eager"
               />
             </Link>
-            <figcaption className="text-xs text-[#A3A3A3] mt-2 text-center">
+            <figcaption className="text-xs text-grey/70 mt-2 text-center">
               Le foto iPhone nascono in HEIC. Convertirle in JPG le rende leggibili ovunque. Foto dal{" "}
               <Link href="/it/portfolio" className="underline">portfolio</Link>.
             </figcaption>
           </figure>
         }
         ctaBlock={
-          <div className="bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 rounded-md p-6">
-            <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mb-2">
+          <div className="bg-paper border border-hair rounded-md p-6">
+            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
               Converti i tuoi HEIC in JPG, gratis e senza caricare nulla
             </h3>
-            <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-4">
+            <p className="text-sm text-gray-600 mb-4">
               Trascina i file HEIC in SammaPix e scarica i JPG in pochi secondi.
               Tutto avviene nel browser, le foto non lasciano il dispositivo.
               Funziona su Windows, Mac, iPhone e Android, senza registrazione.
             </p>
             <Link
               href="/it/convertire-immagini"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 dark:bg-white text-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
             >
               Converti HEIC in JPG, gratis
               <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -203,7 +203,7 @@ export default function ComeConvertireHeicInJpgPage() {
           </div>
         }
       >
-        <h2 id="cos-e-heic" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="cos-e-heic" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Cos’è il formato HEIC e perché esiste
         </h2>
         <p>
@@ -221,7 +221,7 @@ export default function ComeConvertireHeicInJpgPage() {
           che apre tutto.
         </p>
 
-        <h2 id="perche-non-si-apre" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="perche-non-si-apre" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Perché le foto HEIC non si aprono su Windows
         </h2>
         <p>
@@ -234,7 +234,7 @@ export default function ComeConvertireHeicInJpgPage() {
           di Windows a Word.
         </p>
 
-        <h2 id="convertire-nel-browser" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="convertire-nel-browser" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Come convertire HEIC in JPG nel browser
         </h2>
         <p>
@@ -257,7 +257,7 @@ export default function ComeConvertireHeicInJpgPage() {
           dal tuo computer o telefono.
         </p>
 
-        <h2 id="su-windows" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="su-windows" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Convertire HEIC in JPG su Windows 10 e 11
         </h2>
         <p>
@@ -274,7 +274,7 @@ export default function ComeConvertireHeicInJpgPage() {
           e ridurne il peso.
         </p>
 
-        <h2 id="su-iphone-mac-android" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="su-iphone-mac-android" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Da iPhone, Mac o Android
         </h2>
         <p>
@@ -294,7 +294,7 @@ export default function ComeConvertireHeicInJpgPage() {
           seleziona il file e ottieni il JPG.
         </p>
 
-        <h2 id="altri-formati" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="altri-formati" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Convertire HEIC in PDF o PNG
         </h2>
         <p>
@@ -306,7 +306,7 @@ export default function ComeConvertireHeicInJpgPage() {
           JPG.
         </p>
 
-        <h2 id="scattare-in-jpg" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="scattare-in-jpg" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Fare in modo che l’iPhone scatti già in JPG
         </h2>
         <p>
@@ -318,18 +318,18 @@ export default function ComeConvertireHeicInJpgPage() {
           quando ti servono.
         </p>
 
-        <h2 id="faq" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="faq" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Domande frequenti
         </h2>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">Cos’è il formato HEIC?</h3>
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">Cos’è il formato HEIC?</h3>
         <p>
           È il formato con cui l’iPhone salva le foto dal 2017. Occupa circa la
           metà di un JPG a parità di qualità, ma molti programmi, soprattutto su
           Windows, non lo aprono. Per questo spesso conviene convertirlo in JPG.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">Come convertire HEIC in JPG su Windows 10 e 11?</h3>
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">Come convertire HEIC in JPG su Windows 10 e 11?</h3>
         <p>
           Non serve installare nessun programma. Apri il browser, vai su
           SammaPix, trascina i file HEIC e scarica i JPG. La conversione avviene
@@ -337,21 +337,21 @@ export default function ComeConvertireHeicInJpgPage() {
           senza caricare le foto.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">Convertire HEIC in JPG fa perdere qualità?</h3>
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">Convertire HEIC in JPG fa perdere qualità?</h3>
         <p>
           La differenza è impercettibile. Convertendo a qualità alta la foto
           resta identica da vedere, e guadagni la compatibilità con tutti i
           dispositivi.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">Perché le foto dell’iPhone sono in HEIC?</h3>
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">Perché le foto dell’iPhone sono in HEIC?</h3>
         <p>
           Perché HEIC occupa meno spazio del JPG, così sul telefono ci stanno più
           foto. Se preferisci puoi impostare l’iPhone perché scatti direttamente
           in JPG, dalle impostazioni della Fotocamera.
         </p>
 
-        <h2 className="text-lg font-semibold text-gray-900 dark:text-[#E5E5E5] mt-8 mb-3">Guide correlate</h2>
+        <h2 className="font-display text-lg font-semibold text-gray-900 mt-8 mb-3">Guide correlate</h2>
         <ul className="list-disc pl-5 space-y-1">
           <li><Link href="/it/blog/come-togliere-lo-sfondo-da-una-foto" className="underline">Come togliere lo sfondo da una foto</Link></li>
           <li><Link href="/it/blog/come-ridurre-peso-di-una-foto" className="underline">Come ridurre il peso di una foto</Link></li>

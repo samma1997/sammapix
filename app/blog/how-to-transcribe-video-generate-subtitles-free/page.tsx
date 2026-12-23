@@ -157,23 +157,23 @@ export default function HowToTranscribeVideoPage() {
               className="w-full rounded-lg"
               loading="eager"
             />
-            <figcaption className="text-xs text-[#A3A3A3] mt-2 text-center">
+            <figcaption className="text-xs text-grey/70 mt-2 text-center">
               One upload, and you get both a transcript and ready-to-use subtitles
             </figcaption>
           </figure>
         }
         ctaBlock={
-          <div className="bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 rounded-md p-6">
-            <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mb-2">
+          <div className="bg-paper border border-hair rounded-md p-6">
+            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
               Transcribe your video, free
             </h3>
-            <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-4">
+            <p className="text-sm text-gray-600 mb-4">
               SammaPix Transcribe turns any video or audio into a text transcript and an SRT subtitle file
               with AI. Free to try, no signup.
             </p>
             <Link
               href="/tools/transcribe"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 dark:bg-white text-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
             >
               Try Transcribe, Free <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
@@ -182,83 +182,83 @@ export default function HowToTranscribeVideoPage() {
       >
 
         {/* ── Quick Answer ──────────────────────────────────────────────── */}
-        <div className="mb-8 p-4 bg-gray-50 dark:bg-[#1E1E1E] border-l-4 border-[#6366F1] rounded-r-md">
-          <p className="text-xs font-semibold text-[#6366F1] mb-1.5 uppercase tracking-wide">
+        <div className="mb-8 p-4 bg-gray-50 border-l-4 border-ink rounded-r-md">
+          <p className="text-xs font-semibold text-ink mb-1.5 uppercase tracking-wide">
             Quick Answer
           </p>
-          <p className="text-sm text-gray-700 dark:text-[#A3A3A3] leading-relaxed">
+          <p className="text-sm text-gray-700 leading-relaxed">
             To transcribe a video and generate subtitles for free, use{" "}
-            <Link href="/tools/transcribe" className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2">
+            <Link href="/tools/transcribe" className="text-gray-900 underline underline-offset-2">
               SammaPix Transcribe
             </Link>
             : upload a video or audio file and get a full transcript plus SRT subtitle file in minutes, powered by Whisper AI. Most social video is watched on mute, so subtitles directly improve reach — transcribing manually takes 4-6 minutes of typing per minute of audio, making an automated tool essential for any video longer than 30 seconds.
           </p>
         </div>
 
-        <h2 id="why" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="why" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Why you need a transcript and subtitles
         </h2>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
-          Two facts drive almost every transcription job. First, <strong className="text-gray-800 dark:text-[#E5E5E5]">most social video is watched on mute</strong>, so without captions your message simply does not reach scrolling viewers. Second, transcribing by hand is painfully slow, roughly four to six minutes of typing for every minute of audio, and most caption services want a monthly subscription before they hand anything back.
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+          Two facts drive almost every transcription job. First, <strong className="text-gray-800">most social video is watched on mute</strong>, so without captions your message simply does not reach scrolling viewers. Second, transcribing by hand is painfully slow, roughly four to six minutes of typing for every minute of audio, and most caption services want a monthly subscription before they hand anything back.
         </p>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
-          AI collapses that. You give it the file once and get back two things at the same time: a clean <strong className="text-gray-800 dark:text-[#E5E5E5]">text transcript</strong> you can paste anywhere, and a timed <strong className="text-gray-800 dark:text-[#E5E5E5]">SRT subtitle file</strong> you can drop onto the video.
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+          AI collapses that. You give it the file once and get back two things at the same time: a clean <strong className="text-gray-800">text transcript</strong> you can paste anywhere, and a timed <strong className="text-gray-800">SRT subtitle file</strong> you can drop onto the video.
         </p>
 
-        <h2 id="how" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="how" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           How to transcribe a video with AI
         </h2>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           The{" "}
-          <Link href="/tools/transcribe" className="text-[#6366F1] hover:underline">SammaPix Transcribe tool</Link>{" "}
+          <Link href="/tools/transcribe" className="text-ink hover:underline">SammaPix Transcribe tool</Link>{" "}
           is powered by Google Gemini and free to try with no signup.
         </p>
         <ol className="mb-4 space-y-3">
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal"><strong className="text-gray-800 dark:text-[#E5E5E5]">Open sammapix.com/tools/transcribe</strong> in your browser.</li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal"><strong className="text-gray-800 dark:text-[#E5E5E5]">Add your video or audio file</strong>, a clip, podcast, interview, or lecture.</li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal"><strong className="text-gray-800 dark:text-[#E5E5E5]">Let the AI transcribe</strong> it into text with timecodes.</li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal"><strong className="text-gray-800 dark:text-[#E5E5E5]">Download</strong> the full transcript and the SRT subtitle file.</li>
+          <li className="text-sm text-gray-600 ml-5 list-decimal"><strong className="text-gray-800">Open sammapix.com/tools/transcribe</strong> in your browser.</li>
+          <li className="text-sm text-gray-600 ml-5 list-decimal"><strong className="text-gray-800">Add your video or audio file</strong>, a clip, podcast, interview, or lecture.</li>
+          <li className="text-sm text-gray-600 ml-5 list-decimal"><strong className="text-gray-800">Let the AI transcribe</strong> it into text with timecodes.</li>
+          <li className="text-sm text-gray-600 ml-5 list-decimal"><strong className="text-gray-800">Download</strong> the full transcript and the SRT subtitle file.</li>
         </ol>
 
-        <div data-tts-skip className="bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 rounded-md p-5 mb-8">
-          <p className="text-sm font-medium text-gray-900 dark:text-[#E5E5E5] mb-2">Get a transcript and SRT in one go</p>
-          <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-3">Add a video or audio file, get back text and ready-to-use subtitles. Free, no signup to try.</p>
-          <Link href="/tools/transcribe" className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 dark:bg-white text-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors">
+        <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
+          <p className="text-sm font-medium text-gray-900 mb-2">Get a transcript and SRT in one go</p>
+          <p className="text-sm text-gray-600 mb-3">Add a video or audio file, get back text and ready-to-use subtitles. Free, no signup to try.</p>
+          <Link href="/tools/transcribe" className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors">
             Open the Transcribe Tool, Free <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
           </Link>
         </div>
 
-        <h2 id="srt" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="srt" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           What an SRT file is
         </h2>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
-          SRT stands for SubRip Subtitle, and it is the most universally supported caption format there is. It is just a small text file: each entry has a number, a start and end timecode, and the line of text to show in that window. Because it is plain and standardised, <strong className="text-gray-800 dark:text-[#E5E5E5]">almost everything reads it</strong>, from the free VLC player to YouTube, Instagram, Premiere, DaVinci Resolve, and CapCut. That universality is why getting an SRT, rather than captions locked inside one app, is so useful.
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+          SRT stands for SubRip Subtitle, and it is the most universally supported caption format there is. It is just a small text file: each entry has a number, a start and end timecode, and the line of text to show in that window. Because it is plain and standardised, <strong className="text-gray-800">almost everything reads it</strong>, from the free VLC player to YouTube, Instagram, Premiere, DaVinci Resolve, and CapCut. That universality is why getting an SRT, rather than captions locked inside one app, is so useful.
         </p>
 
-        <h2 id="add" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="add" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           How to add the subtitles to your video
         </h2>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
-          There are two routes. For <strong className="text-gray-800 dark:text-[#E5E5E5]">platforms</strong>, you upload the SRT next to the video: on YouTube, open the subtitles section and import the SRT, and viewers can toggle captions on. For a <strong className="text-gray-800 dark:text-[#E5E5E5]">permanent burn-in</strong>, where the captions are baked into the picture and always visible, load the SRT into a video editor such as Premiere, DaVinci Resolve, or CapCut, which place the timed text onto the footage so it survives re-uploads and works everywhere.
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+          There are two routes. For <strong className="text-gray-800">platforms</strong>, you upload the SRT next to the video: on YouTube, open the subtitles section and import the SRT, and viewers can toggle captions on. For a <strong className="text-gray-800">permanent burn-in</strong>, where the captions are baked into the picture and always visible, load the SRT into a video editor such as Premiere, DaVinci Resolve, or CapCut, which place the timed text onto the footage so it survives re-uploads and works everywhere.
         </p>
 
-        <h2 id="uses" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="uses" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Transcripts beyond captions
         </h2>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           The text transcript is worth as much as the subtitles. A podcast episode becomes show notes and a blog post. A recorded meeting becomes searchable minutes. An interview becomes quotable copy without rewinding. And because search engines index text, not speech, publishing the transcript of a video gives that content a way to be found at all. If your source is a video you first need to shrink or convert, the{" "}
-          <Link href="/tools/compress-video" className="text-[#6366F1] hover:underline">video compressor</Link>{" "}
+          <Link href="/tools/compress-video" className="text-ink hover:underline">video compressor</Link>{" "}
           and{" "}
-          <Link href="/tools/convert-video" className="text-[#6366F1] hover:underline">video converter</Link>{" "}
+          <Link href="/tools/convert-video" className="text-ink hover:underline">video converter</Link>{" "}
           handle that in the browser first.
         </p>
 
         <section id="faq">
-          <h2 className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">FAQ</h2>
+          <h2 className="font-display text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">FAQ</h2>
           {faqSchema.mainEntity.map((item, i) => (
             <div key={i} className="mb-6">
-              <h3 className="text-base font-medium text-gray-900 dark:text-[#E5E5E5] mb-2">{item.name}</h3>
-              <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed">{item.acceptedAnswer.text}</p>
+              <h3 className="font-display text-base font-medium text-gray-900 mb-2">{item.name}</h3>
+              <p className="text-sm text-gray-600 leading-relaxed">{item.acceptedAnswer.text}</p>
             </div>
           ))}
         </section>

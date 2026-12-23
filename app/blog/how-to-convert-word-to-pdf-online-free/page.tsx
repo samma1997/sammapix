@@ -172,37 +172,37 @@ export default function HowToConvertWordToPdfPage() {
               className="w-full max-h-[460px] object-cover rounded-lg"
               loading="eager"
             />
-            <figcaption className="text-xs text-[#A3A3A3] mt-2 text-center">
+            <figcaption className="text-xs text-grey/70 mt-2 text-center">
               A PDF travels cleanly across every device and printer. A .docx depends on the recipient having Word installed and configured identically.
             </figcaption>
           </figure>
         }
         ctaBlock={
-          <div className="bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 rounded-md p-6">
-            <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mb-2">
+          <div className="bg-paper border border-hair rounded-md p-6">
+            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
               Convert Word to PDF right now, no upload needed
             </h3>
-            <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-4">
+            <p className="text-sm text-gray-600 mb-4">
               Drop your .docx file. It converts in your browser using docx-preview and jsPDF.
               Nothing is uploaded. Free for single files.
             </p>
             <div className="flex flex-wrap gap-3 items-center">
               <Link
                 href="/tools/word-to-pdf"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 dark:bg-white text-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
               >
                 Open Word to PDF, Free
                 <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
               </Link>
               <Link
                 href="/tools/pdf-merge"
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6366F1] hover:text-[#4F46E5]"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-ink"
               >
                 Merge PDFs <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
               </Link>
               <Link
                 href="/tools/pdf-compress"
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6366F1] hover:text-[#4F46E5]"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-ink"
               >
                 Compress PDF <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
               </Link>
@@ -250,7 +250,7 @@ export default function HowToConvertWordToPdfPage() {
         {/* ── How browser-based conversion works ──────────────────────────── */}
         <h2 id="how-browser-conversion-works">How browser-based Word-to-PDF conversion works</h2>
         <p>
-          The <Link href="/tools/word-to-pdf" className="text-[#6366F1] hover:underline">Word to PDF tool on SammaPix</Link>{" "}
+          The <Link href="/tools/word-to-pdf" className="text-ink hover:underline">Word to PDF tool on SammaPix</Link>{" "}
           uses two JavaScript libraries loaded directly in your browser tab:
         </p>
         <ul>
@@ -311,7 +311,7 @@ export default function HowToConvertWordToPdfPage() {
         <ol>
           <li>
             <strong>Open the tool.</strong> Go to{" "}
-            <Link href="/tools/word-to-pdf" className="text-[#6366F1] hover:underline">
+            <Link href="/tools/word-to-pdf" className="text-ink hover:underline">
               sammapix.com/tools/word-to-pdf
             </Link>
             . No account needed.
@@ -361,34 +361,34 @@ export default function HowToConvertWordToPdfPage() {
         <div className="overflow-x-auto my-4">
           <table className="w-full text-sm border-collapse">
             <thead>
-              <tr className="bg-[#F5F5F5] dark:bg-[#252525]">
-                <th className="text-left px-3 py-2 border border-[#E5E5E5] dark:border-[#2A2A2A] font-semibold">Tool</th>
-                <th className="text-left px-3 py-2 border border-[#E5E5E5] dark:border-[#2A2A2A] font-semibold">File uploaded?</th>
-                <th className="text-left px-3 py-2 border border-[#E5E5E5] dark:border-[#2A2A2A] font-semibold">Retention</th>
+              <tr className="bg-paper">
+                <th className="text-left px-3 py-2 border border-hair font-semibold">Tool</th>
+                <th className="text-left px-3 py-2 border border-hair font-semibold">File uploaded?</th>
+                <th className="text-left px-3 py-2 border border-hair font-semibold">Retention</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td className="px-3 py-2 border border-[#E5E5E5] dark:border-[#2A2A2A]">Adobe Acrobat Online</td>
-                <td className="px-3 py-2 border border-[#E5E5E5] dark:border-[#2A2A2A] text-red-600 dark:text-red-400">Yes</td>
-                <td className="px-3 py-2 border border-[#E5E5E5] dark:border-[#2A2A2A]">Stored temporarily on Adobe servers</td>
+                <td className="px-3 py-2 border border-hair">Adobe Acrobat Online</td>
+                <td className="px-3 py-2 border border-hair text-red-600">Yes</td>
+                <td className="px-3 py-2 border border-hair">Stored temporarily on Adobe servers</td>
               </tr>
-              <tr className="bg-[#FAFAFA] dark:bg-[#1A1A1A]">
-                <td className="px-3 py-2 border border-[#E5E5E5] dark:border-[#2A2A2A]">Smallpdf</td>
-                <td className="px-3 py-2 border border-[#E5E5E5] dark:border-[#2A2A2A] text-red-600 dark:text-red-400">Yes</td>
-                <td className="px-3 py-2 border border-[#E5E5E5] dark:border-[#2A2A2A]">Stored for 1 hour by default</td>
+              <tr className="bg-paper">
+                <td className="px-3 py-2 border border-hair">Smallpdf</td>
+                <td className="px-3 py-2 border border-hair text-red-600">Yes</td>
+                <td className="px-3 py-2 border border-hair">Stored for 1 hour by default</td>
               </tr>
               <tr>
-                <td className="px-3 py-2 border border-[#E5E5E5] dark:border-[#2A2A2A]">ILovePDF</td>
-                <td className="px-3 py-2 border border-[#E5E5E5] dark:border-[#2A2A2A] text-red-600 dark:text-red-400">Yes</td>
-                <td className="px-3 py-2 border border-[#E5E5E5] dark:border-[#2A2A2A]">2 hours on free plan</td>
+                <td className="px-3 py-2 border border-hair">ILovePDF</td>
+                <td className="px-3 py-2 border border-hair text-red-600">Yes</td>
+                <td className="px-3 py-2 border border-hair">2 hours on free plan</td>
               </tr>
-              <tr className="bg-[#FAFAFA] dark:bg-[#1A1A1A]">
-                <td className="px-3 py-2 border border-[#E5E5E5] dark:border-[#2A2A2A]">
-                  <Link href="/tools/word-to-pdf" className="text-[#6366F1] hover:underline font-medium">SammaPix Word to PDF</Link>
+              <tr className="bg-paper">
+                <td className="px-3 py-2 border border-hair">
+                  <Link href="/tools/word-to-pdf" className="text-ink hover:underline font-medium">SammaPix Word to PDF</Link>
                 </td>
-                <td className="px-3 py-2 border border-[#E5E5E5] dark:border-[#2A2A2A] text-green-600 dark:text-green-400 font-medium">No</td>
-                <td className="px-3 py-2 border border-[#E5E5E5] dark:border-[#2A2A2A]">File never leaves your browser</td>
+                <td className="px-3 py-2 border border-hair text-green-600 font-medium">No</td>
+                <td className="px-3 py-2 border border-hair">File never leaves your browser</td>
               </tr>
             </tbody>
           </table>
@@ -434,7 +434,7 @@ export default function HowToConvertWordToPdfPage() {
             href="https://www.libreoffice.org/"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-[#6366F1] hover:underline"
+            className="text-ink hover:underline"
           >
             LibreOffice
           </a>{" "}
@@ -449,31 +449,31 @@ export default function HowToConvertWordToPdfPage() {
         </p>
         <ul>
           <li>
-            <Link href="/tools/pdf-compress" className="text-[#6366F1] hover:underline">Compress PDF</Link>:
+            <Link href="/tools/pdf-compress" className="text-ink hover:underline">Compress PDF</Link>:
             reduce file size for email attachments or web upload
           </li>
           <li>
-            <Link href="/tools/pdf-merge" className="text-[#6366F1] hover:underline">Merge PDF</Link>:
+            <Link href="/tools/pdf-merge" className="text-ink hover:underline">Merge PDF</Link>:
             combine multiple PDFs into one document
           </li>
           <li>
-            <Link href="/tools/pdf-sign" className="text-[#6366F1] hover:underline">Sign PDF</Link>:
+            <Link href="/tools/pdf-sign" className="text-ink hover:underline">Sign PDF</Link>:
             add a visual signature to the PDF
           </li>
           <li>
-            <Link href="/tools/pdf-protect" className="text-[#6366F1] hover:underline">Password Protect PDF</Link>:
+            <Link href="/tools/pdf-protect" className="text-ink hover:underline">Password Protect PDF</Link>:
             add an open-password so only the recipient can view it
           </li>
           <li>
-            <Link href="/tools/pdf-watermark" className="text-[#6366F1] hover:underline">Watermark PDF</Link>:
+            <Link href="/tools/pdf-watermark" className="text-ink hover:underline">Watermark PDF</Link>:
             stamp CONFIDENTIAL, DRAFT, or your company name on every page
           </li>
           <li>
-            <Link href="/tools/txt-to-pdf" className="text-[#6366F1] hover:underline">TXT to PDF</Link>:
+            <Link href="/tools/txt-to-pdf" className="text-ink hover:underline">TXT to PDF</Link>:
             convert plain text files or logs to PDF with monospace formatting
           </li>
           <li>
-            <Link href="/tools/jpg-to-pdf" className="text-[#6366F1] hover:underline">JPG to PDF</Link>:
+            <Link href="/tools/jpg-to-pdf" className="text-ink hover:underline">JPG to PDF</Link>:
             merge images into a single PDF document
           </li>
         </ul>

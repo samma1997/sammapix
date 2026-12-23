@@ -264,17 +264,17 @@ export default function FlattenPdfOnlineFreePage() {
               className="w-full max-h-[460px] object-cover rounded-lg"
               loading="eager"
             />
-            <figcaption className="text-xs text-[#A3A3A3] mt-2 text-center">
+            <figcaption className="text-xs text-grey/70 mt-2 text-center">
               A filled PDF form should be flattened before sending — so the recipient sees exactly what you submitted, with no way to alter any field.
             </figcaption>
           </figure>
         }
         ctaBlock={
-          <div className="bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 rounded-md p-6">
-            <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mb-2">
+          <div className="bg-paper border border-hair rounded-md p-6">
+            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
               Flatten your PDF right now, no upload needed
             </h3>
-            <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-4">
+            <p className="text-sm text-gray-600 mb-4">
               SammaPix Flatten PDF runs pdf-lib form.flatten() in your browser. Form fields become permanent
               printed content — non-editable on any PDF reader. Vector quality preserved. File never leaves your
               device. Free, no signup.
@@ -282,20 +282,20 @@ export default function FlattenPdfOnlineFreePage() {
             <div className="flex flex-wrap gap-3 items-center">
               <Link
                 href="/tools/flatten-pdf"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 dark:bg-white text-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
               >
                 Open Flatten PDF, Free
                 <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
               </Link>
               <Link
                 href="/tools/pdf-protect"
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6366F1] hover:text-[#4F46E5]"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-ink"
               >
                 Password Protect PDF <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
               </Link>
               <Link
                 href="/tools/pdf-compress"
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6366F1] hover:text-[#4F46E5]"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-ink"
               >
                 Compress PDF <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
               </Link>
@@ -306,40 +306,40 @@ export default function FlattenPdfOnlineFreePage() {
 
         {/* ── Section 1: What is flattening ─────────────────────────────── */}
 
-        <h2 id="what-is-flattening" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="what-is-flattening" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           What does it mean to flatten a PDF?
         </h2>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           A fillable PDF contains two layers: the visual content of the document (text, images, layout) and an interactive form layer made up of field widgets. When you type into a text field, check a box, or select a dropdown option, you are filling in the form layer. That layer sits on top of the page content and is separate from it — which is why the same PDF can look slightly different when opened in different PDF readers, and why someone can always clear your answers or change them after the fact.
         </p>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           Flattening collapses the form layer into the page content. Using{" "}
-          <a href="https://pdf-lib.js.org/" target="_blank" rel="noopener noreferrer" className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors">pdf-lib</a>&apos;s{" "}
-          <code className="text-xs bg-gray-100 dark:bg-[#2A2A2A] px-1 py-0.5 rounded font-mono">form.flatten()</code>{" "}
+          <a href="https://pdf-lib.js.org/" target="_blank" rel="noopener noreferrer" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">pdf-lib</a>&apos;s{" "}
+          <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">form.flatten()</code>{" "}
           method, each field&apos;s current visual appearance is rendered into the page content stream and the field widget is removed. The result is a PDF that looks exactly like the filled form, but contains no form infrastructure — no field definitions, no annotation widgets, no interactive element of any kind.
         </p>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           To the recipient, the document looks identical to what you submitted. But when they open it in Adobe Acrobat, Chrome, Preview, or any other PDF reader, there are no clickable fields, no editable boxes, no way to modify the content. The values you entered are as permanent as any other text in the document.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Why &quot;making a PDF non-editable&quot; requires flattening
         </h3>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           People often search for &quot;make PDF non-editable&quot; and land on solutions involving password-protecting the file or locking the form. Password protection (an owner password) sets permission flags that tell PDF readers to block editing — but the form fields themselves still exist in the file, and any software that ignores permission flags (or any user with a PDF editor) can still access and modify them. Flattening is the only way to structurally remove the form layer and make the document genuinely non-editable at the content level, without requiring cryptographic access control.
         </p>
 
         {/* ── Section 2: Flatten vs print to PDF ───────────────────────── */}
 
-        <h2 id="flatten-vs-print-to-pdf" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="flatten-vs-print-to-pdf" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Flatten vs print to PDF: why the difference matters
         </h2>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           This is the distinction that most guides miss, and it is critical if you are submitting forms to government agencies, employers, banks, or any institution that processes PDFs programmatically.
         </p>
 
@@ -347,140 +347,140 @@ export default function FlattenPdfOnlineFreePage() {
           <table className="w-full text-sm border-collapse">
             <thead>
               <tr>
-                <th className="text-left p-3 bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] font-medium text-gray-900 dark:text-[#E5E5E5]">Property</th>
-                <th className="text-left p-3 bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] font-medium text-gray-900 dark:text-[#E5E5E5]">Flatten via pdf-lib</th>
-                <th className="text-left p-3 bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] font-medium text-gray-900 dark:text-[#E5E5E5]">Print to PDF (OS dialog)</th>
+                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Property</th>
+                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Flatten via pdf-lib</th>
+                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Print to PDF (OS dialog)</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">Text quality</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Vector — sharp at any zoom or print size. Text is selectable and copy-paste friendly.</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Rasterized — each page becomes an image. Text is not selectable and degrades under zoom.</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Text quality</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Vector — sharp at any zoom or print size. Text is selectable and copy-paste friendly.</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Rasterized — each page becomes an image. Text is not selectable and degrades under zoom.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">Searchability</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Full text search works — Ctrl+F finds content in the flattened PDF.</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">No text search — content is embedded as images. OCR is required to recover text.</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Searchability</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Full text search works — Ctrl+F finds content in the flattened PDF.</td>
+                <td className="p-3 border border-gray-200 text-gray-600">No text search — content is embedded as images. OCR is required to recover text.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">File size</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Close to the original — form metadata removed, page content slightly extended.</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Often significantly larger — page images at 150 to 300 DPI add substantial file size.</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">File size</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Close to the original — form metadata removed, page content slightly extended.</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Often significantly larger — page images at 150 to 300 DPI add substantial file size.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">Font fidelity</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Original fonts preserved — the flattened text uses the same fonts as the document.</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Fonts rasterized at print resolution — typeface detail lost at high zoom levels.</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Font fidelity</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Original fonts preserved — the flattened text uses the same fonts as the document.</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Fonts rasterized at print resolution — typeface detail lost at high zoom levels.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">Accessibility</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Screen readers can access the text content of the flattened document.</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">No accessibility — screen readers see images with no text content to read.</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Accessibility</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Screen readers can access the text content of the flattened document.</td>
+                <td className="p-3 border border-gray-200 text-gray-600">No accessibility — screen readers see images with no text content to read.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">Form fields remain?</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">No — form layer structurally removed.</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">No — but only because everything becomes an image.</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Form fields remain?</td>
+                <td className="p-3 border border-gray-200 text-gray-600">No — form layer structurally removed.</td>
+                <td className="p-3 border border-gray-200 text-gray-600">No — but only because everything becomes an image.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">Recommended for submission?</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium text-green-700 dark:text-green-400">Yes — the correct approach</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium text-yellow-700 dark:text-yellow-400">Last resort only</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Recommended for submission?</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium text-green-700">Yes — the correct approach</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium text-ink">Last resort only</td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           Government portals, HR systems, and legal processing platforms often need to extract text from PDFs programmatically. A printed-to-PDF form breaks their workflow because the text is embedded in page images. A flattened PDF works seamlessly because the text is still real, selectable, machine-readable content — it just can no longer be changed.
         </p>
 
         {/* ── Section 3: When to flatten ────────────────────────────────── */}
 
-        <h2 id="when-to-flatten" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="when-to-flatten" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           When you need to flatten a PDF form
         </h2>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           Flattening is the right step in a specific set of workflows. Here are the most common situations where it matters:
         </p>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Submitting a completed application form by email.</strong> When you email a filled PDF application (job application, rental application, insurance form), the recipient can still clear your answers and fill in different values. Flattening guarantees the submitted answers are permanent.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800">Submitting a completed application form by email.</strong> When you email a filled PDF application (job application, rental application, insurance form), the recipient can still clear your answers and fill in different values. Flattening guarantees the submitted answers are permanent.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Archiving completed forms for your own records.</strong> If you keep copies of filled-in tax forms, government applications, or insurance claims, a flattened copy is safer for archival — it ensures the record of what you submitted is permanent and cannot be accidentally modified.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800">Archiving completed forms for your own records.</strong> If you keep copies of filled-in tax forms, government applications, or insurance claims, a flattened copy is safer for archival — it ensures the record of what you submitted is permanent and cannot be accidentally modified.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Uploading to a portal that requires a non-interactive PDF.</strong> Some government and HR portals reject PDFs that still contain form fields, because their systems try to process the form layer and encounter unexpected data. A flattened PDF passes these checks cleanly.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800">Uploading to a portal that requires a non-interactive PDF.</strong> Some government and HR portals reject PDFs that still contain form fields, because their systems try to process the form layer and encounter unexpected data. A flattened PDF passes these checks cleanly.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Ensuring consistent rendering before printing.</strong> Fillable form field values can render differently on different printers and in different print drivers. Flattening converts the form values into page content, guaranteeing the printed output matches what you see on screen exactly.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800">Ensuring consistent rendering before printing.</strong> Fillable form field values can render differently on different printers and in different print drivers. Flattening converts the form values into page content, guaranteeing the printed output matches what you see on screen exactly.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Combining a filled form with other PDFs via merge.</strong> When you merge multiple PDFs together, conflicting form field names from different documents can cause errors or data loss. Flattening the filled form first removes the form structure entirely, making the merge clean and predictable. See{" "}
-            <Link href="/blog/merge-pdfs-privately-no-upload" className="text-[#6366F1] hover:underline">Merge PDFs Privately: No Upload, No Adobe</Link>.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800">Combining a filled form with other PDFs via merge.</strong> When you merge multiple PDFs together, conflicting form field names from different documents can cause errors or data loss. Flattening the filled form first removes the form structure entirely, making the merge clean and predictable. See{" "}
+            <Link href="/blog/merge-pdfs-privately-no-upload" className="text-ink hover:underline">Merge PDFs Privately: No Upload, No Adobe</Link>.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Finalizing a PDF before adding a watermark or signature.</strong> Adding a watermark or a visual signature to a PDF that still has interactive form fields can produce unexpected layer ordering in some PDF viewers. Flattening the form first produces a clean base document, then you can apply a watermark or sign it. See{" "}
-            <Link href="/tools/pdf-watermark" className="text-[#6366F1] hover:underline">PDF Watermark</Link>{" "}
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800">Finalizing a PDF before adding a watermark or signature.</strong> Adding a watermark or a visual signature to a PDF that still has interactive form fields can produce unexpected layer ordering in some PDF viewers. Flattening the form first produces a clean base document, then you can apply a watermark or sign it. See{" "}
+            <Link href="/tools/pdf-watermark" className="text-ink hover:underline">PDF Watermark</Link>{" "}
             and{" "}
-            <Link href="/tools/pdf-sign" className="text-[#6366F1] hover:underline">PDF Sign</Link>.
+            <Link href="/tools/pdf-sign" className="text-ink hover:underline">PDF Sign</Link>.
           </li>
         </ul>
 
         {/* ── Section 4: How browser flattening works ───────────────────── */}
 
-        <h2 id="how-browser-flatten-works" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="how-browser-flatten-works" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           How browser-based PDF flattening works
         </h2>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           SammaPix Flatten PDF uses{" "}
-          <a href="https://pdf-lib.js.org/" target="_blank" rel="noopener noreferrer" className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors">pdf-lib</a>&apos;s{" "}
-          <code className="text-xs bg-gray-100 dark:bg-[#2A2A2A] px-1 py-0.5 rounded font-mono">PDFForm.flatten()</code>{" "}
+          <a href="https://pdf-lib.js.org/" target="_blank" rel="noopener noreferrer" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">pdf-lib</a>&apos;s{" "}
+          <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">PDFForm.flatten()</code>{" "}
           method, which implements the PDF specification&apos;s flattening procedure entirely in JavaScript. Here is what happens under the hood when you click Flatten PDF:
         </p>
 
         <ol className="mb-4 space-y-3">
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Your browser reads the PDF.</strong> The{" "}
-            <a href="https://developer.mozilla.org/en-US/docs/Web/API/FileReader" target="_blank" rel="noopener noreferrer" className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors">FileReader API</a>{" "}
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Your browser reads the PDF.</strong> The{" "}
+            <a href="https://developer.mozilla.org/en-US/docs/Web/API/FileReader" target="_blank" rel="noopener noreferrer" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">FileReader API</a>{" "}
             loads the file into browser memory as an ArrayBuffer. No network request is made. Nothing leaves your device.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">pdf-lib parses the document structure.</strong> The library reads the PDF&apos;s internal cross-reference table, page tree, AcroForm dictionary, and all field widget annotations. It builds an in-memory model of the document including all form fields and their current values.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">pdf-lib parses the document structure.</strong> The library reads the PDF&apos;s internal cross-reference table, page tree, AcroForm dictionary, and all field widget annotations. It builds an in-memory model of the document including all form fields and their current values.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Each field&apos;s appearance stream is rendered into page content.</strong> For each field widget, pdf-lib takes the field&apos;s appearance stream (the visual rendering of its current value) and appends it to the underlying page content stream. Text field values, checkbox states, and radio button selections all become regular PDF drawing instructions embedded in the page.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Each field&apos;s appearance stream is rendered into page content.</strong> For each field widget, pdf-lib takes the field&apos;s appearance stream (the visual rendering of its current value) and appends it to the underlying page content stream. Text field values, checkbox states, and radio button selections all become regular PDF drawing instructions embedded in the page.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">The field annotation objects are removed.</strong> After each field&apos;s content is embedded into the page, the widget annotation object for that field is deleted from the PDF structure. The AcroForm dictionary (the container for all form fields) is cleared. The interactive form layer ceases to exist.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">The field annotation objects are removed.</strong> After each field&apos;s content is embedded into the page, the widget annotation object for that field is deleted from the PDF structure. The AcroForm dictionary (the container for all form fields) is cleared. The interactive form layer ceases to exist.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">The flattened PDF is serialized and offered for download.</strong> pdf-lib writes the updated document to an ArrayBuffer, which is wrapped in a Blob and downloaded via a{" "}
-            <code className="text-xs bg-gray-100 dark:bg-[#2A2A2A] px-1 py-0.5 rounded font-mono">blob:</code>{" "}
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">The flattened PDF is serialized and offered for download.</strong> pdf-lib writes the updated document to an ArrayBuffer, which is wrapped in a Blob and downloaded via a{" "}
+            <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">blob:</code>{" "}
             URL. No network request. The file never leaves your browser.
           </li>
         </ol>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           The entire process completes in under a second for most typical fillable forms. Processing time scales with the number of pages and form fields — a 50-page form with 200 fields may take 2 to 3 seconds on an average device, which is still far faster than any upload-process-download cycle.
         </p>
 
         {/* ── Tool CTA #1 ────────────────────────────────────────────────── */}
 
-        <div data-tts-skip className="bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 rounded-md p-5 mb-8">
-          <p className="text-sm font-medium text-gray-900 dark:text-[#E5E5E5] mb-2">Flatten your filled PDF in your browser</p>
-          <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-3">
+        <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
+          <p className="text-sm font-medium text-gray-900 mb-2">Flatten your filled PDF in your browser</p>
+          <p className="text-sm text-gray-600 mb-3">
             pdf-lib form.flatten() runs locally. No upload, no server. Vector quality preserved. Form fields become
             permanent printed content — non-editable on any PDF reader. Free.
           </p>
           <Link
             href="/tools/flatten-pdf"
-            className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 dark:bg-white text-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
           >
             Open Flatten PDF, Free <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
           </Link>
@@ -488,11 +488,11 @@ export default function FlattenPdfOnlineFreePage() {
 
         {/* ── Section 5: Form field types ────────────────────────────────── */}
 
-        <h2 id="form-fields-explained" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="form-fields-explained" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           What form field types are flattened
         </h2>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           The PDF specification (ISO 32000) defines several field types in the AcroForm interactive form model. Here is what happens to each when you flatten a PDF with pdf-lib:
         </p>
 
@@ -500,122 +500,122 @@ export default function FlattenPdfOnlineFreePage() {
           <table className="w-full text-sm border-collapse">
             <thead>
               <tr>
-                <th className="text-left p-3 bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] font-medium text-gray-900 dark:text-[#E5E5E5]">Field type</th>
-                <th className="text-left p-3 bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] font-medium text-gray-900 dark:text-[#E5E5E5]">What it contains</th>
-                <th className="text-left p-3 bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] font-medium text-gray-900 dark:text-[#E5E5E5]">After flattening</th>
+                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Field type</th>
+                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">What it contains</th>
+                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">After flattening</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">Text field</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Single-line or multi-line typed text</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Text becomes permanent page content — selectable, searchable, non-editable</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Text field</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Single-line or multi-line typed text</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Text becomes permanent page content — selectable, searchable, non-editable</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">Checkbox</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Checked or unchecked state</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Check mark (or empty box) embedded as static page content</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Checkbox</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Checked or unchecked state</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Check mark (or empty box) embedded as static page content</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">Radio button</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Selected option in a group</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Selected and unselected states embedded as static page content</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Radio button</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Selected option in a group</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Selected and unselected states embedded as static page content</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">Dropdown / listbox</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Currently selected option text</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Selected value text embedded as static content — no dropdown widget</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Dropdown / listbox</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Currently selected option text</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Selected value text embedded as static content — no dropdown widget</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">Signature field</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Empty placeholder or applied visual signature</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Visual appearance (image or drawn signature) embedded as static content</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Signature field</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Empty placeholder or applied visual signature</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Visual appearance (image or drawn signature) embedded as static content</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">Button (push button)</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Submit, reset, or custom action trigger</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Button visual removed; action is eliminated entirely</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Button (push button)</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Submit, reset, or custom action trigger</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Button visual removed; action is eliminated entirely</td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           One important note about cryptographic digital signatures: a PDF with a cryptographic signature (one that creates a mathematically verifiable audit trail) is different from a visual signature field. Flattening such a document may invalidate the cryptographic signature, because the page content is being modified. If your PDF contains a certified digital signature (as opposed to a visual &ldquo;draw your signature&rdquo; field), do not flatten it — the certificate verification will break. The distinction is covered in detail in the{" "}
-          <Link href="/blog/sign-pdf-online-free" className="text-[#6366F1] hover:underline">sign PDF online guide</Link>.
+          <Link href="/blog/sign-pdf-online-free" className="text-ink hover:underline">sign PDF online guide</Link>.
         </p>
 
         {/* ── Section 6: Step by step ───────────────────────────────────── */}
 
-        <h2 id="step-by-step" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="step-by-step" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           How to flatten a PDF online, step by step
         </h2>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           The entire process takes under a minute for most fillable PDF forms:
         </p>
 
         <ol className="mb-4 space-y-3">
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Go to sammapix.com/tools/flatten-pdf</strong> in Chrome, Safari, Firefox, or Edge. No account required.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Go to sammapix.com/tools/flatten-pdf</strong> in Chrome, Safari, Firefox, or Edge. No account required.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Make sure your PDF is filled in first.</strong> Flattening embeds the current state of each form field. If the fields are still empty, the flattened PDF will have empty content where the fields were — which is rarely what you want. Fill the form first, then flatten.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Make sure your PDF is filled in first.</strong> Flattening embeds the current state of each form field. If the fields are still empty, the flattened PDF will have empty content where the fields were — which is rarely what you want. Fill the form first, then flatten.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Drop your filled PDF onto the dropzone</strong> or click to browse. The file is loaded into browser memory. Nothing is sent to any server.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Drop your filled PDF onto the dropzone</strong> or click to browse. The file is loaded into browser memory. Nothing is sent to any server.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Click Flatten PDF.</strong> pdf-lib processes every page and every field. The tool confirms how many form fields were found and flattened.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Click Flatten PDF.</strong> pdf-lib processes every page and every field. The tool confirms how many form fields were found and flattened.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Download the flattened PDF.</strong> Click Download. The file is served from browser memory as a Blob. No network request occurs. Your original PDF is unchanged.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Download the flattened PDF.</strong> Click Download. The file is served from browser memory as a Blob. No network request occurs. Your original PDF is unchanged.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Verify the result.</strong> Open the downloaded PDF in a different PDF reader than the one you used to fill the form (for example, open it in Chrome if you filled it in Adobe Acrobat). Click where form fields used to be — you should not be able to type or interact with any element. The document is fully static.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Verify the result.</strong> Open the downloaded PDF in a different PDF reader than the one you used to fill the form (for example, open it in Chrome if you filled it in Adobe Acrobat). Click where form fields used to be — you should not be able to type or interact with any element. The document is fully static.
           </li>
         </ol>
 
         {/* ── Section 7: No form fields case ───────────────────────────── */}
 
-        <h2 id="no-form-fields-case" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="no-form-fields-case" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           What happens if the PDF has no form fields
         </h2>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           Not every PDF is a fillable form. You may drop in a regular document, a scanned PDF, or a PDF that was already flattened by its creator. The tool handles this case honestly:
         </p>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-2 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Zero fields found, zero fields flattened.</strong> The tool reports this result clearly. The output PDF is still valid and can be downloaded, but it is structurally identical to the input. No content is added or removed.
+          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
+            <strong className="text-gray-800">Zero fields found, zero fields flattened.</strong> The tool reports this result clearly. The output PDF is still valid and can be downloaded, but it is structurally identical to the input. No content is added or removed.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-2 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">No silent rasterization.</strong> The tool does not fall back to printing the PDF to images just to produce a different-looking output. If there is nothing to flatten, the output is honest about that.
+          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
+            <strong className="text-gray-800">No silent rasterization.</strong> The tool does not fall back to printing the PDF to images just to produce a different-looking output. If there is nothing to flatten, the output is honest about that.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-2 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Why you might see zero fields on a form PDF.</strong> The PDF may already have been flattened by its creator before distribution. Some &ldquo;fillable PDFs&rdquo; are actually scanned images with no AcroForm layer — they look editable but are already just static images. Some PDFs use XFA forms (a different, non-standard form architecture) instead of AcroForm fields; pdf-lib does not support XFA, and XFA-based fields will not be detected or flattened.
+          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
+            <strong className="text-gray-800">Why you might see zero fields on a form PDF.</strong> The PDF may already have been flattened by its creator before distribution. Some &ldquo;fillable PDFs&rdquo; are actually scanned images with no AcroForm layer — they look editable but are already just static images. Some PDFs use XFA forms (a different, non-standard form architecture) instead of AcroForm fields; pdf-lib does not support XFA, and XFA-based fields will not be detected or flattened.
           </li>
         </ul>
 
         {/* ── Tool CTA #2 ────────────────────────────────────────────────── */}
 
-        <div data-tts-skip className="bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 rounded-md p-5 mb-8">
-          <p className="text-sm font-medium text-gray-900 dark:text-[#E5E5E5] mb-2">Your filled form stays on your device</p>
-          <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-3">
+        <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
+          <p className="text-sm font-medium text-gray-900 mb-2">Your filled form stays on your device</p>
+          <p className="text-sm text-gray-600 mb-3">
             No upload, no account, no server. pdf-lib form.flatten() in the browser. Vector quality preserved.
             Honest about no-form-fields case. Free.
           </p>
           <div className="flex flex-wrap gap-3">
             <Link
               href="/tools/flatten-pdf"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 dark:bg-white text-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
             >
               Open Flatten PDF, Free <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
             <Link
               href="/blog/flatten-pdf-form-no-upload"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6366F1] hover:text-[#4F46E5]"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-ink"
             >
               Flatten a PDF form (no upload) <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
@@ -624,40 +624,40 @@ export default function FlattenPdfOnlineFreePage() {
 
         {/* ── Section 8: Verify no upload ───────────────────────────────── */}
 
-        <h2 id="verify-no-upload" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="verify-no-upload" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           How to verify no upload happens
         </h2>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           You do not need to take my word for this. Here is how to verify it in under two minutes with your browser&apos;s built-in developer tools:
         </p>
 
         <ol className="mb-4 space-y-3">
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Open DevTools.</strong> Press F12 (Windows/Linux) or Command Option I (Mac). On Safari, enable Developer Tools first in Settings, then Advanced, then Show Develop menu.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Open DevTools.</strong> Press F12 (Windows/Linux) or Command Option I (Mac). On Safari, enable Developer Tools first in Settings, then Advanced, then Show Develop menu.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Go to the Network tab.</strong> Click the Network panel. Clear any existing entries using the clear button.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Go to the Network tab.</strong> Click the Network panel. Clear any existing entries using the clear button.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Drop your PDF and click Flatten PDF.</strong> Watch the Network panel during the entire process — from file drop to clicking Download.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Drop your PDF and click Flatten PDF.</strong> Watch the Network panel during the entire process — from file drop to clicking Download.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Observe: zero outgoing requests carrying your file.</strong> You will see requests for static page assets (JavaScript, CSS, fonts) when the tool loads. During flattening and download, the Network panel shows no outgoing requests. Nothing carries your PDF bytes anywhere.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Observe: zero outgoing requests carrying your file.</strong> You will see requests for static page assets (JavaScript, CSS, fonts) when the tool loads. During flattening and download, the Network panel shows no outgoing requests. Nothing carries your PDF bytes anywhere.
           </li>
         </ol>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           Try the same test with any upload-based PDF tool — you will see a large POST request carrying your file as form-data or a multipart upload. The difference is visible, measurable, and verifiable by anyone with a browser.
         </p>
 
         {/* ── Section 9: Comparison table ───────────────────────────────── */}
 
-        <h2 id="comparison-table" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="comparison-table" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Browser-based vs upload-based PDF flatten tools: comparison
         </h2>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           Here is an objective comparison across the dimensions that matter when choosing a tool to flatten a PDF:
         </p>
 
@@ -665,41 +665,41 @@ export default function FlattenPdfOnlineFreePage() {
           <table className="w-full text-sm border-collapse">
             <thead>
               <tr>
-                <th className="text-left p-3 bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] font-medium text-gray-900 dark:text-[#E5E5E5]">Dimension</th>
-                <th className="text-left p-3 bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] font-medium text-gray-900 dark:text-[#E5E5E5]">Upload-based (iLovePDF, Smallpdf, ILovePDF, Adobe Online)</th>
-                <th className="text-left p-3 bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] font-medium text-gray-900 dark:text-[#E5E5E5]">Browser-based (SammaPix)</th>
+                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Dimension</th>
+                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Upload-based (iLovePDF, Smallpdf, ILovePDF, Adobe Online)</th>
+                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Browser-based (SammaPix)</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">Privacy</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Your filled form — potentially containing personal data — is uploaded to a remote server. Their privacy policy covers what they do with it.</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Flattening runs locally. No server ever sees your file or its contents.</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Privacy</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Your filled form — potentially containing personal data — is uploaded to a remote server. Their privacy policy covers what they do with it.</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Flattening runs locally. No server ever sees your file or its contents.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">Output quality</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Varies by service. Some rasterize as part of flattening, producing image-based output.</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Vector quality preserved. pdf-lib flattens to page content streams, not images. Text stays selectable.</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Output quality</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Varies by service. Some rasterize as part of flattening, producing image-based output.</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Vector quality preserved. pdf-lib flattens to page content streams, not images. Text stays selectable.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">File size limits</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Free tiers often cap at 5 to 25 MB per file.</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Limited by device memory — no artificial cap.</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">File size limits</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Free tiers often cap at 5 to 25 MB per file.</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Limited by device memory — no artificial cap.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">Signup required</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Often required for full features or higher limits.</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">No account required.</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Signup required</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Often required for full features or higher limits.</td>
+                <td className="p-3 border border-gray-200 text-gray-600">No account required.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">Honest about no-form-fields case</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Most tools process silently regardless — you may get a rasterized output even when the input had no form fields.</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Reports zero fields found — no hidden rasterization fallback.</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Honest about no-form-fields case</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Most tools process silently regardless — you may get a rasterized output even when the input had no form fields.</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Reports zero fields found — no hidden rasterization fallback.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">Verifiable behavior</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Requires trusting the service. No independent verification possible.</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Verifiable via DevTools Network tab. pdf-lib is open-source.</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Verifiable behavior</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Requires trusting the service. No independent verification possible.</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Verifiable via DevTools Network tab. pdf-lib is open-source.</td>
               </tr>
             </tbody>
           </table>
@@ -707,72 +707,72 @@ export default function FlattenPdfOnlineFreePage() {
 
         {/* ── Section 10: Related PDF tools ────────────────────────────── */}
 
-        <h2 id="related-pdf-tools" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="related-pdf-tools" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Other PDF tools that run in your browser
         </h2>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           SammaPix offers a full suite of browser-based PDF tools — all with no upload and no server processing. Here is when to use each alongside Flatten PDF:
         </p>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]"><Link href="/tools/flatten-pdf" className="text-[#6366F1] hover:underline">Flatten PDF</Link></strong>: convert fillable form fields into permanent, printed content. The right step before submitting, archiving, or merging a filled form.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800"><Link href="/tools/flatten-pdf" className="text-ink hover:underline">Flatten PDF</Link></strong>: convert fillable form fields into permanent, printed content. The right step before submitting, archiving, or merging a filled form.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]"><Link href="/tools/pdf-sign" className="text-[#6366F1] hover:underline">PDF Sign</Link></strong>: add a visual signature (drawn by hand or uploaded as an image) to any PDF page. See the guide at{" "}
-            <Link href="/blog/sign-pdf-online-free" className="text-[#6366F1] hover:underline">Sign a PDF Online Free (No Upload)</Link>.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800"><Link href="/tools/pdf-sign" className="text-ink hover:underline">PDF Sign</Link></strong>: add a visual signature (drawn by hand or uploaded as an image) to any PDF page. See the guide at{" "}
+            <Link href="/blog/sign-pdf-online-free" className="text-ink hover:underline">Sign a PDF Online Free (No Upload)</Link>.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]"><Link href="/tools/pdf-watermark" className="text-[#6366F1] hover:underline">PDF Watermark</Link></strong>: stamp CONFIDENTIAL, DRAFT, or a logo image across every page. Often combined with flattening — flatten the form first, then watermark. See{" "}
-            <Link href="/blog/add-watermark-to-pdf-online" className="text-[#6366F1] hover:underline">Add a Watermark to a PDF Online Free</Link>.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800"><Link href="/tools/pdf-watermark" className="text-ink hover:underline">PDF Watermark</Link></strong>: stamp CONFIDENTIAL, DRAFT, or a logo image across every page. Often combined with flattening — flatten the form first, then watermark. See{" "}
+            <Link href="/blog/add-watermark-to-pdf-online" className="text-ink hover:underline">Add a Watermark to a PDF Online Free</Link>.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]"><Link href="/tools/pdf-protect" className="text-[#6366F1] hover:underline">PDF Protect</Link></strong>: add an AES-256 open password to a flattened PDF if you also need to control who can open it. Flattening + password protection covers both content permanence and access control. See{" "}
-            <Link href="/blog/password-protect-pdf-online-no-upload" className="text-[#6366F1] hover:underline">Password Protect a PDF Online Without Uploading It</Link>.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800"><Link href="/tools/pdf-protect" className="text-ink hover:underline">PDF Protect</Link></strong>: add an AES-256 open password to a flattened PDF if you also need to control who can open it. Flattening + password protection covers both content permanence and access control. See{" "}
+            <Link href="/blog/password-protect-pdf-online-no-upload" className="text-ink hover:underline">Password Protect a PDF Online Without Uploading It</Link>.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]"><Link href="/tools/pdf-compress" className="text-[#6366F1] hover:underline">PDF Compress</Link></strong>: reduce file size after flattening, before emailing or uploading. See{" "}
-            <Link href="/blog/compress-pdf-online-no-upload" className="text-[#6366F1] hover:underline">Compress a PDF Online Without Uploading It</Link>.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800"><Link href="/tools/pdf-compress" className="text-ink hover:underline">PDF Compress</Link></strong>: reduce file size after flattening, before emailing or uploading. See{" "}
+            <Link href="/blog/compress-pdf-online-no-upload" className="text-ink hover:underline">Compress a PDF Online Without Uploading It</Link>.
           </li>
         </ul>
 
         {/* ── Tool CTA #3 ────────────────────────────────────────────────── */}
 
-        <div data-tts-skip className="bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] rounded-md p-5 mb-8">
-          <p className="text-sm font-medium text-gray-900 dark:text-[#E5E5E5] mb-2">All your PDF needs, all in-browser</p>
-          <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-3">
+        <div data-tts-skip className="bg-gray-50 border border-gray-200 rounded-md p-5 mb-8">
+          <p className="text-sm font-medium text-gray-900 mb-2">All your PDF needs, all in-browser</p>
+          <p className="text-sm text-gray-600 mb-3">
             Flatten, sign, watermark, protect, and compress PDFs without uploading them anywhere.
             All tools run locally in your browser via pdf-lib. No server. No signup. No watermark on output.
           </p>
           <div className="flex flex-wrap gap-3">
             <Link
               href="/tools/flatten-pdf"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6366F1] hover:text-[#4F46E5]"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-ink"
             >
               Flatten PDF <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
             <Link
               href="/tools/pdf-sign"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6366F1] hover:text-[#4F46E5]"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-ink"
             >
               Sign PDF <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
             <Link
               href="/tools/pdf-watermark"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6366F1] hover:text-[#4F46E5]"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-ink"
             >
               Watermark PDF <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
             <Link
               href="/tools/pdf-protect"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6366F1] hover:text-[#4F46E5]"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-ink"
             >
               Protect PDF <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
             <Link
               href="/tools/pdf-compress"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6366F1] hover:text-[#4F46E5]"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-ink"
             >
               Compress PDF <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
@@ -782,13 +782,13 @@ export default function FlattenPdfOnlineFreePage() {
         {/* ── FAQ ──────────────────────────────────────────────────────────── */}
 
         <section id="faq">
-          <h2 className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+          <h2 className="font-display text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
             FAQ
           </h2>
           {faqSchema.mainEntity.map((item, i) => (
             <div key={i} className="mb-6">
-              <h3 className="text-base font-medium text-gray-900 dark:text-[#E5E5E5] mb-2">{item.name}</h3>
-              <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed">{item.acceptedAnswer.text}</p>
+              <h3 className="font-display text-base font-medium text-gray-900 mb-2">{item.name}</h3>
+              <p className="text-sm text-gray-600 leading-relaxed">{item.acceptedAnswer.text}</p>
             </div>
           ))}
         </section>

@@ -214,17 +214,17 @@ export default function ApplyLUTBatchPage() {
               className="w-full rounded-lg"
               loading="eager"
             />
-            <figcaption className="text-xs text-[#A3A3A3] mt-2 text-center">
+            <figcaption className="text-xs text-grey/70 mt-2 text-center">
               When every frame in a series should share this look — that&rsquo;s where batch LUT application earns its keep. Photo via Pexels.
             </figcaption>
           </figure>
         }
         ctaBlock={
-          <div className="bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900 rounded-md p-6">
-            <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mb-2">
+          <div className="bg-paper border border-hair rounded-md p-6">
+            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
               Apply your .cube to 50 photos — free, in 30 seconds
             </h3>
-            <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-4">
+            <p className="text-sm text-gray-600 mb-4">
               Drop your <code className="text-[#F59E0B] font-mono">.cube</code> file plus up to 50 photos.
               SammaPix applies the LUT to all of them and downloads a ZIP.
               Works with Mastin, VSCO, IWLTBAP and any Adobe-spec LUT.
@@ -232,7 +232,7 @@ export default function ApplyLUTBatchPage() {
             <div className="flex flex-wrap gap-3">
               <Link
                 href="/tools/color-match"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 dark:bg-white text-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
               >
                 Open the batch LUT applier
                 <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -241,13 +241,13 @@ export default function ApplyLUTBatchPage() {
           </div>
         }
       >
-        <div className="mb-8 p-4 bg-gray-50 dark:bg-[#1E1E1E] border-l-4 border-[#F59E0B] rounded-r-md">
+        <div className="mb-8 p-4 bg-gray-50 border-l-4 border-[#F59E0B] rounded-r-md">
           <p className="text-xs font-semibold text-[#F59E0B] mb-1.5 uppercase tracking-wide">
             TL;DR — the fastest free path
           </p>
-          <p className="text-sm text-gray-700 dark:text-[#A3A3A3] leading-relaxed">
+          <p className="text-sm text-gray-700 leading-relaxed">
             Open the{" "}
-            <Link href="/tools/color-match" className="text-[#171717] dark:text-[#E5E5E5] underline">
+            <Link href="/tools/color-match" className="text-ink underline">
               SammaPix LUT applier
             </Link>
             , switch to <strong>From .cube</strong>, drop your LUT file, drop 50 photos, click <strong>Match</strong>, download the ZIP.
@@ -255,27 +255,27 @@ export default function ApplyLUTBatchPage() {
           </p>
         </div>
 
-        <p className="text-xs text-[#737373] dark:text-[#A3A3A3] mb-6 italic">
-          Written by <a href="/about" className="text-[#525252] dark:text-[#E5E5E5] underline underline-offset-2 hover:text-[#171717] dark:hover:text-white">Luca Sammarco</a>, builder of SammaPix &mdash; comparing 4 batch LUT workflows on the same 50-photo test set, May 2026.
+        <p className="text-xs text-grey mb-6 italic">
+          Written by <a href="/about" className="text-grey underline underline-offset-2 hover:text-ink">Luca Sammarco</a>, builder of SammaPix &mdash; comparing 4 batch LUT workflows on the same 50-photo test set, May 2026.
         </p>
 
         {/* ════════════════════════════════════════════════════════════ */}
         {/* THE BATCH PROBLEM */}
         {/* ════════════════════════════════════════════════════════════ */}
 
-        <h2 id="the-batch-problem" className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4">
+        <h2 id="the-batch-problem" className="text-lg font-semibold text-ink mt-10 mb-4">
           The batch problem with LUTs
         </h2>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           If you bought a Mastin Labs film pack ($69) or a VSCO subscription ($30/year), you have <code className="font-mono">.cube</code> files sitting in a folder. Most of them are designed to be applied to <em>one image at a time</em> &mdash; you import the pack into Lightroom or Premiere, click the preset, and the LUT applies to the active selection.
         </p>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           The trouble starts when you need that look across 50, 200 or 500 photos. Wedding photographers know this pain intimately. Content creators who post 30 reels a month know it. YouTubers stitching b-roll know it. Lightroom&rsquo;s batch sync solves part of it, but only if you&rsquo;re already inside Lightroom and willing to pay the subscription tax.
         </p>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-6">
+        <p className="text-sm text-grey leading-relaxed mb-6">
           The honest answer is that there are four ways to apply a .cube to a batch &mdash; and the right method depends entirely on whether you&rsquo;re processing stills or video, whether you already have a NLE open, and whether you want to pay anything at all. This article walks through all four.
         </p>
 
@@ -283,18 +283,18 @@ export default function ApplyLUTBatchPage() {
         {/* QUICK ANSWER */}
         {/* ════════════════════════════════════════════════════════════ */}
 
-        <h2 id="the-quick-answer" className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4">
+        <h2 id="the-quick-answer" className="text-lg font-semibold text-ink mt-10 mb-4">
           The quick answer (30 seconds)
         </h2>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           For pure stills, no subscription, no install:
         </p>
 
-        <ol className="text-sm text-[#737373] leading-relaxed mb-6 list-decimal pl-6 space-y-2">
+        <ol className="text-sm text-grey leading-relaxed mb-6 list-decimal pl-6 space-y-2">
           <li>
             Go to{" "}
-            <Link href="/tools/color-match" className="text-[#171717] dark:text-[#E5E5E5] underline underline-offset-2">
+            <Link href="/tools/color-match" className="text-ink underline underline-offset-2">
               sammapix.com/tools/color-match
             </Link>
             .
@@ -310,7 +310,7 @@ export default function ApplyLUTBatchPage() {
           </li>
         </ol>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-6">
+        <p className="text-sm text-grey leading-relaxed mb-6">
           The whole process is browser-native: no upload, no temp server, the photos and the LUT never leave your machine. The ZIP is generated locally and downloaded directly. For video batches or RAW workflows, keep reading.
         </p>
 
@@ -318,39 +318,39 @@ export default function ApplyLUTBatchPage() {
         {/* METHOD 1: SAMMAPIX */}
         {/* ════════════════════════════════════════════════════════════ */}
 
-        <h2 id="sammapix-batch" className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4">
+        <h2 id="sammapix-batch" className="text-lg font-semibold text-ink mt-10 mb-4">
           Method 1: SammaPix browser batch (free)
         </h2>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           The most common case. You have one .cube file, you have a folder of stills (wedding selects, content batch, product shots), you want the LUT applied to all of them. Sign in not required, but if you sign up you unlock 300-photo batches instead of 50.
         </p>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
-          <strong className="text-[#171717] dark:text-[#E5E5E5]">What happens behind the scenes</strong>: the .cube parser reads the Adobe headers (TITLE, LUT_3D_SIZE, DOMAIN_MIN, DOMAIN_MAX), validates the grid dimensions (supports 2 to 65), and normalizes the data to the [0,1] range if your file uses a non-standard domain. Then for each photo, every pixel is mapped through trilinear interpolation against the 3D LUT cube &mdash; the same math that Lightroom and Premiere use internally.
+        <p className="text-sm text-grey leading-relaxed mb-4">
+          <strong className="text-ink">What happens behind the scenes</strong>: the .cube parser reads the Adobe headers (TITLE, LUT_3D_SIZE, DOMAIN_MIN, DOMAIN_MAX), validates the grid dimensions (supports 2 to 65), and normalizes the data to the [0,1] range if your file uses a non-standard domain. Then for each photo, every pixel is mapped through trilinear interpolation against the 3D LUT cube &mdash; the same math that Lightroom and Premiere use internally.
         </p>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
-          <strong className="text-[#171717] dark:text-[#E5E5E5]">Output format</strong>: JPEG for JPG/WebP inputs (quality 92), PNG for PNG inputs. Full resolution preserved. The intensity slider in the &ldquo;Advanced&rdquo; collapsible lets you dial the LUT back to 60-80% if 100% feels too strong &mdash; a habit most colorists adopt.
+        <p className="text-sm text-grey leading-relaxed mb-4">
+          <strong className="text-ink">Output format</strong>: JPEG for JPG/WebP inputs (quality 92), PNG for PNG inputs. Full resolution preserved. The intensity slider in the &ldquo;Advanced&rdquo; collapsible lets you dial the LUT back to 60-80% if 100% feels too strong &mdash; a habit most colorists adopt.
         </p>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-6">
-          <strong className="text-[#171717] dark:text-[#E5E5E5]">Speed</strong>: trilinear interpolation in JavaScript is fast. On a modern laptop, expect ~30-80 milliseconds per 4K photo. A 50-photo batch finishes in 2-4 seconds total. The bottleneck for very large batches is JPEG encoding for the output, not the LUT math.
+        <p className="text-sm text-grey leading-relaxed mb-6">
+          <strong className="text-ink">Speed</strong>: trilinear interpolation in JavaScript is fast. On a modern laptop, expect ~30-80 milliseconds per 4K photo. A 50-photo batch finishes in 2-4 seconds total. The bottleneck for very large batches is JPEG encoding for the output, not the LUT math.
         </p>
 
         {/* ════════════════════════════════════════════════════════════ */}
         {/* METHOD 2: LIGHTROOM */}
         {/* ════════════════════════════════════════════════════════════ */}
 
-        <h2 id="lightroom-batch" className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4">
+        <h2 id="lightroom-batch" className="text-lg font-semibold text-ink mt-10 mb-4">
           Method 2: Lightroom Classic batch sync
         </h2>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           The official Adobe workflow. Powerful, integrated with your existing catalog, but slower if you don&rsquo;t already work in Lightroom.
         </p>
 
-        <ol className="text-sm text-[#737373] leading-relaxed mb-4 list-decimal pl-6 space-y-1.5">
+        <ol className="text-sm text-grey leading-relaxed mb-4 list-decimal pl-6 space-y-1.5">
           <li>
             In Lightroom Classic, switch to the <strong>Develop</strong> module.
           </li>
@@ -369,59 +369,59 @@ export default function ApplyLUTBatchPage() {
           </li>
         </ol>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-6">
-          <strong className="text-[#171717] dark:text-[#E5E5E5]">Where this shines</strong>: you can pair the LUT with per-photo exposure, white balance and noise reduction adjustments inside the same step. SammaPix is purely a color remap &mdash; Lightroom is a full RAW developer. If your batch has wildly varying exposure, Lightroom&rsquo;s batch sync (with auto-tone enabled) handles it better.
+        <p className="text-sm text-grey leading-relaxed mb-6">
+          <strong className="text-ink">Where this shines</strong>: you can pair the LUT with per-photo exposure, white balance and noise reduction adjustments inside the same step. SammaPix is purely a color remap &mdash; Lightroom is a full RAW developer. If your batch has wildly varying exposure, Lightroom&rsquo;s batch sync (with auto-tone enabled) handles it better.
         </p>
 
         {/* ════════════════════════════════════════════════════════════ */}
         {/* METHOD 3: PREMIERE / DAVINCI */}
         {/* ════════════════════════════════════════════════════════════ */}
 
-        <h2 id="premiere-davinci-batch" className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4">
+        <h2 id="premiere-davinci-batch" className="text-lg font-semibold text-ink mt-10 mb-4">
           Method 3: Premiere or DaVinci batch (video clips)
         </h2>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           For video, the workflow is different. Both Premiere and DaVinci treat a LUT as a clip-level effect that gets duplicated across the timeline rather than file-level batch processing.
         </p>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
-          <strong className="text-[#171717] dark:text-[#E5E5E5]">Premiere</strong>: import all clips into a single sequence, select them all on the timeline, drag the LUT from the Lumetri panel onto the selection (or apply the same Lumetri preset across the selection). Adjust intensity globally with the Creative panel&rsquo;s slider. Render the sequence to output.
+        <p className="text-sm text-grey leading-relaxed mb-4">
+          <strong className="text-ink">Premiere</strong>: import all clips into a single sequence, select them all on the timeline, drag the LUT from the Lumetri panel onto the selection (or apply the same Lumetri preset across the selection). Adjust intensity globally with the Creative panel&rsquo;s slider. Render the sequence to output.
         </p>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-6">
-          <strong className="text-[#171717] dark:text-[#E5E5E5]">DaVinci Resolve</strong>: in the Color page, select all clips in the timeline thumbnails, then in the node graph add a 3D LUT node and assign your .cube. The free version of Resolve supports 3D LUTs natively. To batch-export, set up a render queue with each clip as a separate render job and submit them all.
+        <p className="text-sm text-grey leading-relaxed mb-6">
+          <strong className="text-ink">DaVinci Resolve</strong>: in the Color page, select all clips in the timeline thumbnails, then in the node graph add a 3D LUT node and assign your .cube. The free version of Resolve supports 3D LUTs natively. To batch-export, set up a render queue with each clip as a separate render job and submit them all.
         </p>
 
         {/* ════════════════════════════════════════════════════════════ */}
         {/* METHOD 4: FFMPEG */}
         {/* ════════════════════════════════════════════════════════════ */}
 
-        <h2 id="ffmpeg-batch" className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4">
+        <h2 id="ffmpeg-batch" className="text-lg font-semibold text-ink mt-10 mb-4">
           Method 4: FFmpeg command-line batch (free, scriptable)
         </h2>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           For developers and creators comfortable with the terminal, FFmpeg&rsquo;s <code className="font-mono">lut3d</code> filter is unbeatable for video. It&rsquo;s free, deterministic, and scriptable across hundreds of files.
         </p>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           Single file:
         </p>
 
-        <pre className="bg-gray-100 dark:bg-[#1E1E1E] text-xs font-mono text-[#171717] dark:text-[#E5E5E5] p-3 rounded mb-4 overflow-x-auto">
+        <pre className="bg-gray-100 text-xs font-mono text-ink p-3 rounded mb-4 overflow-x-auto">
           ffmpeg -i input.mp4 -vf lut3d=your.cube -c:a copy output.mp4
         </pre>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           Batch loop (bash, applies the same LUT to every .mp4 in a folder):
         </p>
 
-        <pre className="bg-gray-100 dark:bg-[#1E1E1E] text-xs font-mono text-[#171717] dark:text-[#E5E5E5] p-3 rounded mb-6 overflow-x-auto">{`for f in *.mp4; do
+        <pre className="bg-gray-100 text-xs font-mono text-ink p-3 rounded mb-6 overflow-x-auto">{`for f in *.mp4; do
   ffmpeg -i "$f" -vf lut3d=your.cube -c:a copy "graded_$f"
 done`}</pre>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-6">
+        <p className="text-sm text-grey leading-relaxed mb-6">
           FFmpeg uses tetrahedral interpolation by default (higher quality than trilinear) and respects the .cube domain ranges. The downside: no GUI, no intensity slider, you have to render every file fully. For a one-shot color grade across hundreds of short clips it&rsquo;s the most efficient option available.
         </p>
 
@@ -429,46 +429,46 @@ done`}</pre>
         {/* COMPARISON TABLE */}
         {/* ════════════════════════════════════════════════════════════ */}
 
-        <h2 id="comparison-table" className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4">
+        <h2 id="comparison-table" className="text-lg font-semibold text-ink mt-10 mb-4">
           Comparison: which method when
         </h2>
 
         <div className="overflow-x-auto mb-6">
           <table className="w-full text-sm">
             <thead>
-              <tr className="border-b border-gray-200 dark:border-[#2A2A2A]">
-                <th className="text-left py-2 px-3 text-xs font-medium text-gray-500 dark:text-[#A3A3A3] uppercase">Method</th>
-                <th className="text-left py-2 px-3 text-xs font-medium text-gray-500 dark:text-[#A3A3A3] uppercase">Cost</th>
-                <th className="text-left py-2 px-3 text-xs font-medium text-gray-500 dark:text-[#A3A3A3] uppercase">Stills?</th>
-                <th className="text-left py-2 px-3 text-xs font-medium text-gray-500 dark:text-[#A3A3A3] uppercase">Video?</th>
-                <th className="text-left py-2 px-3 text-xs font-medium text-gray-500 dark:text-[#A3A3A3] uppercase">Setup time</th>
+              <tr className="border-b border-gray-200">
+                <th className="text-left py-2 px-3 text-xs font-medium text-gray-500 uppercase">Method</th>
+                <th className="text-left py-2 px-3 text-xs font-medium text-gray-500 uppercase">Cost</th>
+                <th className="text-left py-2 px-3 text-xs font-medium text-gray-500 uppercase">Stills?</th>
+                <th className="text-left py-2 px-3 text-xs font-medium text-gray-500 uppercase">Video?</th>
+                <th className="text-left py-2 px-3 text-xs font-medium text-gray-500 uppercase">Setup time</th>
               </tr>
             </thead>
-            <tbody className="text-[#737373] dark:text-[#A3A3A3]">
-              <tr className="border-b border-gray-100 dark:border-[#252525]">
+            <tbody className="text-grey">
+              <tr className="border-b border-gray-100">
                 <td className="py-2 px-3">
-                  <strong className="text-[#171717] dark:text-[#E5E5E5]">SammaPix browser batch</strong>
+                  <strong className="text-ink">SammaPix browser batch</strong>
                 </td>
                 <td className="py-2 px-3">Free</td>
                 <td className="py-2 px-3">Yes (50 free, 300 Pro)</td>
                 <td className="py-2 px-3">No</td>
                 <td className="py-2 px-3">~10 sec</td>
               </tr>
-              <tr className="border-b border-gray-100 dark:border-[#252525]">
+              <tr className="border-b border-gray-100">
                 <td className="py-2 px-3">Lightroom Classic batch sync</td>
                 <td className="py-2 px-3">$10&ndash;20/mo</td>
                 <td className="py-2 px-3">Yes (unlimited)</td>
                 <td className="py-2 px-3">No</td>
                 <td className="py-2 px-3">~3 min</td>
               </tr>
-              <tr className="border-b border-gray-100 dark:border-[#252525]">
+              <tr className="border-b border-gray-100">
                 <td className="py-2 px-3">Premiere multi-clip selection</td>
                 <td className="py-2 px-3">$20/mo</td>
                 <td className="py-2 px-3">No</td>
                 <td className="py-2 px-3">Yes</td>
                 <td className="py-2 px-3">~2 min</td>
               </tr>
-              <tr className="border-b border-gray-100 dark:border-[#252525]">
+              <tr className="border-b border-gray-100">
                 <td className="py-2 px-3">DaVinci Resolve free</td>
                 <td className="py-2 px-3">Free</td>
                 <td className="py-2 px-3">Yes (clumsy)</td>
@@ -486,76 +486,76 @@ done`}</pre>
           </table>
         </div>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-6">
-          <strong className="text-[#171717] dark:text-[#E5E5E5]">My take after testing all four</strong>: SammaPix wins for everything stills-only because it&rsquo;s the only method with no setup time and no cost. Lightroom wins if your photos are already cataloged there or if exposure needs per-photo adjustment. DaVinci free is the best free video LUT batcher with a GUI. FFmpeg is the answer for everything else.
+        <p className="text-sm text-grey leading-relaxed mb-6">
+          <strong className="text-ink">My take after testing all four</strong>: SammaPix wins for everything stills-only because it&rsquo;s the only method with no setup time and no cost. Lightroom wins if your photos are already cataloged there or if exposure needs per-photo adjustment. DaVinci free is the best free video LUT batcher with a GUI. FFmpeg is the answer for everything else.
         </p>
 
         {/* ════════════════════════════════════════════════════════════ */}
         {/* COMMON PITFALLS */}
         {/* ════════════════════════════════════════════════════════════ */}
 
-        <h2 id="common-pitfalls" className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4">
+        <h2 id="common-pitfalls" className="text-lg font-semibold text-ink mt-10 mb-4">
           Common pitfalls
         </h2>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
-          <strong className="text-[#171717] dark:text-[#E5E5E5]">Pitfall #1: applying before fixing exposure.</strong> A LUT remaps colors, not luminance ranges. If half your batch is two stops underexposed and half is properly exposed, the LUT will produce wildly inconsistent results. Fix exposure first (Lightroom auto-tone, Photoshop Levels), then apply the LUT.
+        <p className="text-sm text-grey leading-relaxed mb-4">
+          <strong className="text-ink">Pitfall #1: applying before fixing exposure.</strong> A LUT remaps colors, not luminance ranges. If half your batch is two stops underexposed and half is properly exposed, the LUT will produce wildly inconsistent results. Fix exposure first (Lightroom auto-tone, Photoshop Levels), then apply the LUT.
         </p>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
-          <strong className="text-[#171717] dark:text-[#E5E5E5]">Pitfall #2: cross-genre application.</strong> A LUT designed for moody indoor portraits will not flatter a sunny outdoor product shot. Match the LUT genre to the target genre.
+        <p className="text-sm text-grey leading-relaxed mb-4">
+          <strong className="text-ink">Pitfall #2: cross-genre application.</strong> A LUT designed for moody indoor portraits will not flatter a sunny outdoor product shot. Match the LUT genre to the target genre.
         </p>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
-          <strong className="text-[#171717] dark:text-[#E5E5E5]">Pitfall #3: 100% intensity by default.</strong> Most commercial LUTs are designed to be dialed back to 50&ndash;80%. The full effect can look cartoonish. Use the intensity slider.
+        <p className="text-sm text-grey leading-relaxed mb-4">
+          <strong className="text-ink">Pitfall #3: 100% intensity by default.</strong> Most commercial LUTs are designed to be dialed back to 50&ndash;80%. The full effect can look cartoonish. Use the intensity slider.
         </p>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-6">
-          <strong className="text-[#171717] dark:text-[#E5E5E5]">Pitfall #4: forgetting white balance.</strong> If your shots have inconsistent white balance, the LUT amplifies that inconsistency. Sync WB across the batch first, then apply the LUT.
+        <p className="text-sm text-grey leading-relaxed mb-6">
+          <strong className="text-ink">Pitfall #4: forgetting white balance.</strong> If your shots have inconsistent white balance, the LUT amplifies that inconsistency. Sync WB across the batch first, then apply the LUT.
         </p>
 
         {/* ════════════════════════════════════════════════════════════ */}
         {/* INTENSITY */}
         {/* ════════════════════════════════════════════════════════════ */}
 
-        <h2 id="intensity-and-blending" className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4">
+        <h2 id="intensity-and-blending" className="text-lg font-semibold text-ink mt-10 mb-4">
           Intensity, blending and per-photo overrides
         </h2>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           All four methods support intensity control, but with different mechanics:
         </p>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
-          <strong className="text-[#171717] dark:text-[#E5E5E5]">SammaPix</strong>: an &ldquo;Advanced&rdquo; collapsible reveals a 0-100% intensity slider that linearly blends between the original photo and the LUT-applied result. Set once per batch &mdash; affects every photo equally.
+        <p className="text-sm text-grey leading-relaxed mb-4">
+          <strong className="text-ink">SammaPix</strong>: an &ldquo;Advanced&rdquo; collapsible reveals a 0-100% intensity slider that linearly blends between the original photo and the LUT-applied result. Set once per batch &mdash; affects every photo equally.
         </p>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
-          <strong className="text-[#171717] dark:text-[#E5E5E5]">Lightroom</strong>: the Profile <em>Amount</em> slider goes 0-200, where 100 is the LUT&rsquo;s natural intensity and 200 doubles it. You can set this differently per photo if you Sync Settings selectively.
+        <p className="text-sm text-grey leading-relaxed mb-4">
+          <strong className="text-ink">Lightroom</strong>: the Profile <em>Amount</em> slider goes 0-200, where 100 is the LUT&rsquo;s natural intensity and 200 doubles it. You can set this differently per photo if you Sync Settings selectively.
         </p>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
-          <strong className="text-[#171717] dark:text-[#E5E5E5]">Premiere</strong>: Creative tab has an Intensity slider 0-100, applied per clip. To bulk-change, select all clips and use Match Color or Master Clip Effects.
+        <p className="text-sm text-grey leading-relaxed mb-4">
+          <strong className="text-ink">Premiere</strong>: Creative tab has an Intensity slider 0-100, applied per clip. To bulk-change, select all clips and use Match Color or Master Clip Effects.
         </p>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-6">
-          <strong className="text-[#171717] dark:text-[#E5E5E5]">FFmpeg</strong>: no built-in intensity. Workaround: apply the LUT to a copy of the clip, then blend with the original using a filter graph (<code className="font-mono">blend=all_mode=normal:all_opacity=0.7</code>). Doable but verbose.
+        <p className="text-sm text-grey leading-relaxed mb-6">
+          <strong className="text-ink">FFmpeg</strong>: no built-in intensity. Workaround: apply the LUT to a copy of the clip, then blend with the original using a filter graph (<code className="font-mono">blend=all_mode=normal:all_opacity=0.7</code>). Doable but verbose.
         </p>
 
         {/* ════════════════════════════════════════════════════════════ */}
         {/* SECONDARY CTA */}
         {/* ════════════════════════════════════════════════════════════ */}
 
-        <div className="my-10 bg-gray-50 dark:bg-[#1E1E1E] border border-gray-200 dark:border-[#2A2A2A] rounded-md p-6">
-          <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mb-2">
+        <div className="my-10 bg-gray-50 border border-gray-200 rounded-md p-6">
+          <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
             Try the batch applier on your own .cube file &mdash; free
           </h3>
-          <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-4">
+          <p className="text-sm text-gray-600 mb-4">
             Drop your .cube + 50 photos. Browser processes everything locally. No subscription. No upload. No watermark.
           </p>
           <Link
             href="/tools/color-match"
-            className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 dark:bg-white text-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
           >
             Open LUT batch applier
             <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -566,49 +566,49 @@ done`}</pre>
         {/* FAQ */}
         {/* ════════════════════════════════════════════════════════════ */}
 
-        <h2 id="faq" className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4">
+        <h2 id="faq" className="text-lg font-semibold text-ink mt-10 mb-4">
           FAQ
         </h2>
 
-        <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Can I apply a .cube LUT to multiple photos at once for free?
         </h3>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           Yes. SammaPix lets you drop one .cube file plus up to 50 photos in your browser and applies the LUT to all of them via trilinear interpolation in seconds. No upload, no signup, no subscription. The output downloads as a ZIP. Other free options include FFmpeg (command line) and the LUT preview features in Photoshop and DaVinci&rsquo;s free tier, but those are per-file or per-clip workflows, not native batch processors.
         </p>
 
-        <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Will my Mastin Labs or VSCO LUTs work in this batch workflow?
         </h3>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           Yes. Mastin Labs, VSCO, RNI, and any other commercial LUT pack ship .cube files that follow the Adobe specification. SammaPix&rsquo;s parser accepts the standard format (LUT_3D_SIZE up to 65, with DOMAIN_MIN/MAX and TITLE headers). Drop the .cube file in the &ldquo;From .cube&rdquo; tab and apply to your batch.
         </p>
 
-        <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Why not just use Lightroom&rsquo;s batch sync?
         </h3>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           Lightroom&rsquo;s batch sync works but requires a Lightroom subscription, importing the .cube as a profile first, applying to one photo, then syncing settings across the batch. SammaPix skips all four steps for free in a browser. If you already pay for Lightroom and have your photos cataloged there, the Lightroom workflow is fine. For everything else, the free batch processor is faster.
         </p>
 
-        <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           What if my .cube file is 33x33x33 or 65x65x65?
         </h3>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           All standard sizes work. SammaPix parses LUT_3D_SIZE from the header and applies trilinear interpolation at that resolution. 17 is the SammaPix default for extracted LUTs (4,913 grid points), 33 is common for commercial packs (35,937 points, smoother gradients), and 65 is high-fidelity (274,625 points, used in film color science). Quality differences are subtle in most photo applications.
         </p>
 
-        <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Does the batch processor work on RAW files?
         </h3>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           Not directly. SammaPix accepts JPG, PNG, and WebP. RAW workflow is owned by Lightroom, Capture One, or DxO. To apply a LUT to RAW files, develop them to JPEG/PNG first, then run the SammaPix batch processor.
         </p>
 
-        <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
           Is there a limit on how many photos I can batch?
         </h3>
-        <p className="text-sm text-[#737373] leading-relaxed mb-6">
+        <p className="text-sm text-grey leading-relaxed mb-6">
           Free users can batch up to 50 photos per session in SammaPix. Pro users get 300 per session. No monthly cap on free &mdash; only soft daily limits at very high volumes.
         </p>
 
@@ -616,38 +616,38 @@ done`}</pre>
         {/* RELATED */}
         {/* ════════════════════════════════════════════════════════════ */}
 
-        <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4">
+        <h2 className="font-display text-lg font-semibold text-ink mt-10 mb-4">
           Related reads
         </h2>
 
-        <ul className="text-sm text-[#737373] leading-relaxed mb-6 list-disc pl-6 space-y-1.5">
+        <ul className="text-sm text-grey leading-relaxed mb-6 list-disc pl-6 space-y-1.5">
           <li>
-            <Link href="/blog/extract-lut-from-photo-free-2026" className="text-[#171717] dark:text-[#E5E5E5] underline">
+            <Link href="/blog/extract-lut-from-photo-free-2026" className="text-ink underline">
               How to extract a LUT from a photo free
             </Link>{" "}
             &mdash; the companion guide if you also want to <em>create</em> a LUT instead of just applying one.
           </li>
           <li>
-            <Link href="/blog/best-free-topaz-gigapixel-alternatives-2026" className="text-[#171717] dark:text-[#E5E5E5] underline">
+            <Link href="/blog/best-free-topaz-gigapixel-alternatives-2026" className="text-ink underline">
               Topaz Gigapixel pricing 2026 + 7 free alternatives
             </Link>{" "}
             &mdash; if you also need upscaling alongside batch color grading.
           </li>
           <li>
-            <Link href="/tools/filmlab" className="text-[#171717] dark:text-[#E5E5E5] underline">
+            <Link href="/tools/filmlab" className="text-ink underline">
               Film Lab
             </Link>{" "}
             &mdash; 14 ready-to-use film presets in the browser if you want a pre-baked look.
           </li>
           <li>
-            <Link href="/tools/compress" className="text-[#171717] dark:text-[#E5E5E5] underline">
+            <Link href="/tools/compress" className="text-ink underline">
               Image compressor
             </Link>{" "}
             &mdash; shrink the matched batch up to 90% smaller before publishing.
           </li>
         </ul>
 
-        <p className="text-sm text-[#737373] dark:text-[#A3A3A3] leading-relaxed mb-4 italic">
+        <p className="text-sm text-grey leading-relaxed mb-4 italic">
           Published {POST_DATE_FORMATTED}. Tested on Lightroom Classic 13, Premiere Pro 25, DaVinci Resolve 19 (free + Studio) and FFmpeg 7.
         </p>
       </BlogArticleLayout>

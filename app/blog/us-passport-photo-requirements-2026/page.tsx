@@ -226,30 +226,30 @@ export default function UsPassportPhotoRequirements2026Page() {
               className="w-full rounded-lg"
               loading="eager"
             />
-            <figcaption className="text-xs text-[#A3A3A3] mt-2 text-center">
+            <figcaption className="text-xs text-grey/70 mt-2 text-center">
               Getting your passport photo right the first time saves you weeks of delays. Photo by Nicole Geri on Unsplash
             </figcaption>
           </figure>
         }
         ctaBlock={
-          <div className="bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 rounded-md p-6">
-            <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mb-2">
+          <div className="bg-paper border border-hair rounded-md p-6">
+            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
               Make your passport photo free in your browser
             </h3>
-            <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-4">
+            <p className="text-sm text-gray-600 mb-4">
               Use the SammaPix passport photo tool to crop and resize your photo to the exact 2x2 inch US spec. No upload, no account, no AI alterations. Runs 100% in your browser so your face and ID never leave your device.
             </p>
             <div className="flex flex-wrap gap-3">
               <Link
                 href="/tools/passport-photo"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 dark:bg-white text-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
               >
                 Open Passport Photo Tool
                 <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
               </Link>
               <Link
                 href="/tools/compress"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-white dark:bg-[#1A1A1A] text-gray-700 dark:text-[#A3A3A3] text-sm font-medium rounded-md border border-gray-200 dark:border-[#333] hover:bg-gray-50 dark:hover:bg-[#222] transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-white text-gray-700 text-sm font-medium rounded-md border border-gray-200 hover:bg-gray-50 transition-colors"
               >
                 Compress to KB Limit
               </Link>
@@ -258,13 +258,13 @@ export default function UsPassportPhotoRequirements2026Page() {
         }
       >
         {/* Quick answer callout */}
-        <div className="mb-8 p-4 bg-gray-50 dark:bg-[#1E1E1E] border-l-4 border-[#6366F1] rounded-r-md">
-          <p className="text-xs font-semibold text-[#6366F1] mb-1.5 uppercase tracking-wide">
+        <div className="mb-8 p-4 bg-gray-50 border-l-4 border-ink rounded-r-md">
+          <p className="text-xs font-semibold text-ink mb-1.5 uppercase tracking-wide">
             Quick Answer
           </p>
-          <p className="text-sm text-gray-700 dark:text-[#A3A3A3] leading-relaxed">
+          <p className="text-sm text-gray-700 leading-relaxed">
             A US passport photo must be exactly 2 x 2 inches (51 x 51 mm) printed. For digital applications, the image must be 600x600 to 1200x1200 pixels, JPEG, with a plain white or off-white background. Since January 2026, AI-edited and beauty-filtered photos are rejected. Use{" "}
-            <Link href="/tools/passport-photo" className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2">
+            <Link href="/tools/passport-photo" className="text-gray-900 underline underline-offset-2">
               the SammaPix passport photo tool
             </Link>{" "}
             to crop and resize to spec for free, with no upload required.
@@ -272,16 +272,16 @@ export default function UsPassportPhotoRequirements2026Page() {
         </div>
 
         {/* Section: Quick specs table */}
-        <h2 id="quick-specs" className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4">
+        <h2 id="quick-specs" className="text-lg font-semibold text-ink mt-10 mb-4">
           Quick specs at a glance
         </h2>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           Every spec in the table below is sourced from official US Department of State guidance. Always verify at{" "}
           <a
             href="https://travel.state.gov/content/travel/en/passports/photos.html"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors"
+            className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
           >
             travel.state.gov
           </a>{" "}
@@ -289,109 +289,109 @@ export default function UsPassportPhotoRequirements2026Page() {
         </p>
 
         <div className="overflow-x-auto mb-6">
-          <table className="w-full text-sm border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md overflow-hidden">
+          <table className="w-full text-sm border border-hair rounded-md overflow-hidden">
             <thead>
-              <tr className="bg-[#FAFAFA] dark:bg-[#1A1A1A]">
-                <th className="text-left px-4 py-2.5 text-xs font-semibold text-[#525252] dark:text-[#A3A3A3] border-b border-[#E5E5E5] dark:border-[#2A2A2A]">Requirement</th>
-                <th className="text-left px-4 py-2.5 text-xs font-semibold text-[#525252] dark:text-[#A3A3A3] border-b border-[#E5E5E5] dark:border-[#2A2A2A]">Exact value</th>
-                <th className="text-left px-4 py-2.5 text-xs font-semibold text-[#525252] dark:text-[#A3A3A3] border-b border-[#E5E5E5] dark:border-[#2A2A2A]">Notes</th>
+              <tr className="bg-paper">
+                <th className="text-left px-4 py-2.5 text-xs font-semibold text-grey border-b border-hair">Requirement</th>
+                <th className="text-left px-4 py-2.5 text-xs font-semibold text-grey border-b border-hair">Exact value</th>
+                <th className="text-left px-4 py-2.5 text-xs font-semibold text-grey border-b border-hair">Notes</th>
               </tr>
             </thead>
-            <tbody className="text-[#737373] dark:text-[#737373]">
-              <tr className="border-b border-[#E5E5E5] dark:border-[#2A2A2A]">
-                <td className="px-4 py-2.5 text-xs font-medium text-[#171717] dark:text-[#E5E5E5]">Print size</td>
-                <td className="px-4 py-2.5 text-xs font-semibold text-[#171717] dark:text-[#E5E5E5]">2 x 2 inches (51 x 51 mm)</td>
+            <tbody className="text-grey">
+              <tr className="border-b border-hair">
+                <td className="px-4 py-2.5 text-xs font-medium text-ink">Print size</td>
+                <td className="px-4 py-2.5 text-xs font-semibold text-ink">2 x 2 inches (51 x 51 mm)</td>
                 <td className="px-4 py-2.5 text-xs">Square format only. No other size is accepted.</td>
               </tr>
-              <tr className="border-b border-[#E5E5E5] dark:border-[#2A2A2A] bg-[#FAFAFA] dark:bg-[#1A1A1A]/50">
-                <td className="px-4 py-2.5 text-xs font-medium text-[#171717] dark:text-[#E5E5E5]">Face size (chin to crown)</td>
-                <td className="px-4 py-2.5 text-xs font-semibold text-[#171717] dark:text-[#E5E5E5]">1 to 1 3/8 inches (25 to 35 mm)</td>
+              <tr className="border-b border-hair bg-paper">
+                <td className="px-4 py-2.5 text-xs font-medium text-ink">Face size (chin to crown)</td>
+                <td className="px-4 py-2.5 text-xs font-semibold text-ink">1 to 1 3/8 inches (25 to 35 mm)</td>
                 <td className="px-4 py-2.5 text-xs">Face must fill between 50% and 69% of the photo height.</td>
               </tr>
-              <tr className="border-b border-[#E5E5E5] dark:border-[#2A2A2A]">
-                <td className="px-4 py-2.5 text-xs font-medium text-[#171717] dark:text-[#E5E5E5]">Digital pixel size</td>
-                <td className="px-4 py-2.5 text-xs font-semibold text-[#171717] dark:text-[#E5E5E5]">600 x 600 to 1200 x 1200 px</td>
+              <tr className="border-b border-hair">
+                <td className="px-4 py-2.5 text-xs font-medium text-ink">Digital pixel size</td>
+                <td className="px-4 py-2.5 text-xs font-semibold text-ink">600 x 600 to 1200 x 1200 px</td>
                 <td className="px-4 py-2.5 text-xs">For online renewal. JPEG format only.</td>
               </tr>
-              <tr className="border-b border-[#E5E5E5] dark:border-[#2A2A2A] bg-[#FAFAFA] dark:bg-[#1A1A1A]/50">
-                <td className="px-4 py-2.5 text-xs font-medium text-[#171717] dark:text-[#E5E5E5]">File size (online renewal)</td>
-                <td className="px-4 py-2.5 text-xs font-semibold text-[#171717] dark:text-[#E5E5E5]">54 KB to 10 MB</td>
+              <tr className="border-b border-hair bg-paper">
+                <td className="px-4 py-2.5 text-xs font-medium text-ink">File size (online renewal)</td>
+                <td className="px-4 py-2.5 text-xs font-semibold text-ink">54 KB to 10 MB</td>
                 <td className="px-4 py-2.5 text-xs">JPEG only. Both minimum and maximum are enforced.</td>
               </tr>
-              <tr className="border-b border-[#E5E5E5] dark:border-[#2A2A2A]">
-                <td className="px-4 py-2.5 text-xs font-medium text-[#171717] dark:text-[#E5E5E5]">File size (visa / DV Lottery)</td>
-                <td className="px-4 py-2.5 text-xs font-semibold text-[#171717] dark:text-[#E5E5E5]">Max 240 KB</td>
+              <tr className="border-b border-hair">
+                <td className="px-4 py-2.5 text-xs font-medium text-ink">File size (visa / DV Lottery)</td>
+                <td className="px-4 py-2.5 text-xs font-semibold text-ink">Max 240 KB</td>
                 <td className="px-4 py-2.5 text-xs">Stricter limit than online renewal. Compress before uploading.</td>
               </tr>
-              <tr className="border-b border-[#E5E5E5] dark:border-[#2A2A2A] bg-[#FAFAFA] dark:bg-[#1A1A1A]/50">
-                <td className="px-4 py-2.5 text-xs font-medium text-[#171717] dark:text-[#E5E5E5]">Background</td>
-                <td className="px-4 py-2.5 text-xs font-semibold text-[#171717] dark:text-[#E5E5E5]">Plain white or off-white</td>
+              <tr className="border-b border-hair bg-paper">
+                <td className="px-4 py-2.5 text-xs font-medium text-ink">Background</td>
+                <td className="px-4 py-2.5 text-xs font-semibold text-ink">Plain white or off-white</td>
                 <td className="px-4 py-2.5 text-xs">No patterns, shadows, gradients, or AI-replaced backgrounds.</td>
               </tr>
-              <tr className="border-b border-[#E5E5E5] dark:border-[#2A2A2A]">
-                <td className="px-4 py-2.5 text-xs font-medium text-[#171717] dark:text-[#E5E5E5]">Photo recency</td>
-                <td className="px-4 py-2.5 text-xs font-semibold text-[#171717] dark:text-[#E5E5E5]">Within last 6 months</td>
+              <tr className="border-b border-hair">
+                <td className="px-4 py-2.5 text-xs font-medium text-ink">Photo recency</td>
+                <td className="px-4 py-2.5 text-xs font-semibold text-ink">Within last 6 months</td>
                 <td className="px-4 py-2.5 text-xs">Must reflect your current appearance.</td>
               </tr>
-              <tr className="border-b border-[#E5E5E5] dark:border-[#2A2A2A] bg-[#FAFAFA] dark:bg-[#1A1A1A]/50">
-                <td className="px-4 py-2.5 text-xs font-medium text-[#171717] dark:text-[#E5E5E5]">Expression</td>
-                <td className="px-4 py-2.5 text-xs font-semibold text-[#171717] dark:text-[#E5E5E5]">Neutral, mouth closed</td>
+              <tr className="border-b border-hair bg-paper">
+                <td className="px-4 py-2.5 text-xs font-medium text-ink">Expression</td>
+                <td className="px-4 py-2.5 text-xs font-semibold text-ink">Neutral, mouth closed</td>
                 <td className="px-4 py-2.5 text-xs">No smiling, no squinting, eyes fully open.</td>
               </tr>
-              <tr className="border-b border-[#E5E5E5] dark:border-[#2A2A2A]">
-                <td className="px-4 py-2.5 text-xs font-medium text-[#171717] dark:text-[#E5E5E5]">Glasses</td>
-                <td className="px-4 py-2.5 text-xs font-bold text-red-600 dark:text-red-400">Not allowed (since 2016)</td>
+              <tr className="border-b border-hair">
+                <td className="px-4 py-2.5 text-xs font-medium text-ink">Glasses</td>
+                <td className="px-4 py-2.5 text-xs font-bold text-red-600">Not allowed (since 2016)</td>
                 <td className="px-4 py-2.5 text-xs">No exceptions. Remove all eyewear before the photo.</td>
               </tr>
-              <tr className="border-b border-[#E5E5E5] dark:border-[#2A2A2A] bg-red-50 dark:bg-red-950/20">
-                <td className="px-4 py-2.5 text-xs font-medium text-[#171717] dark:text-[#E5E5E5]">AI edits / beauty filters</td>
-                <td className="px-4 py-2.5 text-xs font-bold text-red-600 dark:text-red-400">Rejected since Jan 2026</td>
-                <td className="px-4 py-2.5 text-xs font-medium text-red-600 dark:text-red-400">Portrait blur, skin smoothing, AI background swap: all cause rejection.</td>
+              <tr className="border-b border-hair bg-red-50">
+                <td className="px-4 py-2.5 text-xs font-medium text-ink">AI edits / beauty filters</td>
+                <td className="px-4 py-2.5 text-xs font-bold text-red-600">Rejected since Jan 2026</td>
+                <td className="px-4 py-2.5 text-xs font-medium text-red-600">Portrait blur, skin smoothing, AI background swap: all cause rejection.</td>
               </tr>
             </tbody>
           </table>
         </div>
 
         {/* Section: Print size and face dimensions */}
-        <h2 id="print-size" className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4">
+        <h2 id="print-size" className="text-lg font-semibold text-ink mt-10 mb-4">
           Print size and face dimensions
         </h2>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           The 2 x 2 inch (51 x 51 mm) requirement is the most well-known US passport photo spec, and it is non-negotiable. The photo must be square. Many people crop correctly but then get rejected because their face is the wrong size within that square frame.
         </p>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           Your face, measured from the bottom of your chin to the top of your crown (the highest point of your head, not your hair), must measure between 1 inch and 1 3/8 inches (25 mm to 35 mm). In a printed 2x2 photo, that means your face should occupy roughly half to two-thirds of the total photo height.
         </p>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           In pixel terms for a 600x600 output: your face from chin to crown should span between 300 and 414 pixels. For a 1200x1200 output, that range becomes 600 to 828 pixels.
         </p>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           The{" "}
-          <Link href="/tools/passport-photo" className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors">
+          <Link href="/tools/passport-photo" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
             SammaPix passport photo tool
           </Link>{" "}
           includes a US 2x2 preset that shows you the correct face placement zone with an overlay guide. You can drag and resize the crop until your face lands within the approved range, then export at exactly 600x600 pixels.
         </p>
 
         {/* Section: Digital pixel size */}
-        <h2 id="digital-pixel-size" className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4">
+        <h2 id="digital-pixel-size" className="text-lg font-semibold text-ink mt-10 mb-4">
           Digital and pixel size requirements
         </h2>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           For the US online passport renewal program (the digital submission pathway), the Department of State requires photos in JPEG format with pixel dimensions between 600 x 600 and 1200 x 1200. The image must be square: a 600x800 crop will be rejected even if both dimensions are within the allowed range individually.
         </p>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           A common mistake is submitting a photo that is too small. Smartphone cameras today produce images that are far larger than needed, but when people crop to the face, they sometimes resize down too aggressively and end up with a 400x400 file. That falls below the 600px minimum and will be rejected by the upload portal.
         </p>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           Recommended workflow: crop the full-resolution image to a square centered on your face first, then resize the resulting square to 600x600 or 800x800 pixels. Never crop a low-resolution version and then scale it up, as that introduces compression artifacts and a blurry result.
         </p>
 
-        <div className="my-6 p-4 bg-amber-50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900 rounded-md">
-          <p className="text-xs font-semibold text-amber-700 dark:text-amber-400 mb-1.5 uppercase tracking-wide">
+        <div className="my-6 p-4 bg-paper border border-hair rounded-md">
+          <p className="text-xs font-semibold text-ink mb-1.5 uppercase tracking-wide">
             600x600 passport photo: the safe default
           </p>
-          <p className="text-sm text-amber-800 dark:text-amber-300 leading-relaxed">
+          <p className="text-sm text-ink leading-relaxed">
             When in doubt, export at exactly 600 x 600 pixels. This is the minimum accepted by the online renewal portal, is well within the 54 KB to 10 MB file size window for a standard JPEG, and meets the square format requirement. Use the{" "}
             <Link href="/tools/passport-photo" className="underline underline-offset-2">
               SammaPix passport photo tool
@@ -401,16 +401,16 @@ export default function UsPassportPhotoRequirements2026Page() {
         </div>
 
         {/* Section: Background, lighting, expression */}
-        <h2 id="background-rules" className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4">
+        <h2 id="background-rules" className="text-lg font-semibold text-ink mt-10 mb-4">
           Background, lighting, and expression rules
         </h2>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           The background must be plain white or off-white, with no patterns, textures, or distracting elements. Shadows on the background are a frequent cause of rejection, especially when people take selfies at home with a wall directly behind them. A gap of at least 2 to 3 feet between you and the background reduces shadow significantly.
         </p>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           Lighting should be even and front-facing. Avoid side lighting that creates shadows on one side of the face. Natural window light from a large window facing you is often the best option at home. Avoid overhead lighting alone, as it casts deep shadow under the nose and chin.
         </p>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           Expression rules are strict. Your mouth must be closed. You should not be smiling, even slightly. Your eyes must be fully open and looking directly into the camera. Head coverings are not permitted unless worn for religious reasons, and in that case the face from chin to hairline must be fully visible.
         </p>
 
@@ -425,52 +425,52 @@ export default function UsPassportPhotoRequirements2026Page() {
             "Head centered and upright. No tilting.",
             "Photo taken in the last 6 months.",
           ].map((item) => (
-            <li key={item} className="flex items-start gap-2 text-sm text-[#737373] leading-relaxed">
-              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-300 dark:bg-[#525252] shrink-0" />
+            <li key={item} className="flex items-start gap-2 text-sm text-grey leading-relaxed">
+              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-300 shrink-0" />
               {item}
             </li>
           ))}
         </ul>
 
         {/* Section: 2026 AI ban */}
-        <h2 id="2026-ai-ban" className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4">
+        <h2 id="2026-ai-ban" className="text-lg font-semibold text-ink mt-10 mb-4">
           January 2026: AI edits and filters are now rejected
         </h2>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           This is the most significant change to US passport photo requirements in recent years, and it catches many applicants off guard. Since January 2026, the US Department of State explicitly rejects passport photos that have been altered using AI tools or beauty filters of any kind.
         </p>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           The following types of edits are now grounds for automatic rejection:
         </p>
 
         <ul className="space-y-3 mb-6 pl-4">
-          <li className="flex items-start gap-2 text-sm text-[#737373] leading-relaxed">
+          <li className="flex items-start gap-2 text-sm text-grey leading-relaxed">
             <span className="mt-2 h-1.5 w-1.5 rounded-full bg-red-400 shrink-0" />
-            <span><strong className="text-[#171717] dark:text-[#E5E5E5]">AI background removal and replacement:</strong> even if the resulting background appears white, the Department of State can detect that the background was digitally generated or swapped. You must photograph against a real white or off-white surface.</span>
+            <span><strong className="text-ink">AI background removal and replacement:</strong> even if the resulting background appears white, the Department of State can detect that the background was digitally generated or swapped. You must photograph against a real white or off-white surface.</span>
           </li>
-          <li className="flex items-start gap-2 text-sm text-[#737373] leading-relaxed">
+          <li className="flex items-start gap-2 text-sm text-grey leading-relaxed">
             <span className="mt-2 h-1.5 w-1.5 rounded-full bg-red-400 shrink-0" />
-            <span><strong className="text-[#171717] dark:text-[#E5E5E5]">Portrait mode blur / bokeh:</strong> the background must have natural depth, not artificial blur applied by computational photography modes. Disable portrait mode before taking the photo.</span>
+            <span><strong className="text-ink">Portrait mode blur / bokeh:</strong> the background must have natural depth, not artificial blur applied by computational photography modes. Disable portrait mode before taking the photo.</span>
           </li>
-          <li className="flex items-start gap-2 text-sm text-[#737373] leading-relaxed">
+          <li className="flex items-start gap-2 text-sm text-grey leading-relaxed">
             <span className="mt-2 h-1.5 w-1.5 rounded-full bg-red-400 shrink-0" />
-            <span><strong className="text-[#171717] dark:text-[#E5E5E5]">Skin smoothing and beauty filters:</strong> filters that smooth skin texture, remove blemishes, change skin tone, or otherwise alter facial appearance are rejected. The photo must represent your actual appearance.</span>
+            <span><strong className="text-ink">Skin smoothing and beauty filters:</strong> filters that smooth skin texture, remove blemishes, change skin tone, or otherwise alter facial appearance are rejected. The photo must represent your actual appearance.</span>
           </li>
-          <li className="flex items-start gap-2 text-sm text-[#737373] leading-relaxed">
+          <li className="flex items-start gap-2 text-sm text-grey leading-relaxed">
             <span className="mt-2 h-1.5 w-1.5 rounded-full bg-red-400 shrink-0" />
-            <span><strong className="text-[#171717] dark:text-[#E5E5E5]">AI-generated photos:</strong> any photo that was generated or substantially altered by AI (including photo restoration tools that reconstruct facial features) is rejected.</span>
+            <span><strong className="text-ink">AI-generated photos:</strong> any photo that was generated or substantially altered by AI (including photo restoration tools that reconstruct facial features) is rejected.</span>
           </li>
         </ul>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           This rule change directly affects many of the online &quot;passport photo generator&quot; tools that use AI to extract your face from any selfie, artificially brighten or smooth it, and composite it onto a white background. Those photos are now non-compliant.
         </p>
 
-        <div className="my-6 p-4 bg-green-50 dark:bg-green-950/20 border border-green-200 dark:border-green-900 rounded-md">
-          <p className="text-xs font-semibold text-green-700 dark:text-green-400 mb-1.5 uppercase tracking-wide">
+        <div className="my-6 p-4 bg-green-50 border border-green-200 rounded-md">
+          <p className="text-xs font-semibold text-green-700 mb-1.5 uppercase tracking-wide">
             Why SammaPix stays compliant
           </p>
-          <p className="text-sm text-green-800 dark:text-green-300 leading-relaxed">
+          <p className="text-sm text-green-800 leading-relaxed">
             The{" "}
             <Link href="/tools/passport-photo" className="underline underline-offset-2">
               SammaPix passport photo tool
@@ -479,45 +479,45 @@ export default function UsPassportPhotoRequirements2026Page() {
           </p>
         </div>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           The practical implication: take a plain photo against a real white wall, transfer it to your computer, and use a compliant cropping tool. Do not run it through your phone&apos;s AI photo enhancement, do not use an app that &quot;auto-corrects&quot; your face for documents, and do not take the photo in portrait mode.
         </p>
 
         {/* Section: File size limits */}
-        <h2 id="file-size-limits" className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4">
+        <h2 id="file-size-limits" className="text-lg font-semibold text-ink mt-10 mb-4">
           File size limits by application type
         </h2>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           The file size requirement varies by how you are submitting your application, and confusing these is a common cause of upload failures.
         </p>
 
         <div className="overflow-x-auto mb-6">
-          <table className="w-full text-sm border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md overflow-hidden">
+          <table className="w-full text-sm border border-hair rounded-md overflow-hidden">
             <thead>
-              <tr className="bg-[#FAFAFA] dark:bg-[#1A1A1A]">
-                <th className="text-left px-4 py-2.5 text-xs font-semibold text-[#525252] dark:text-[#A3A3A3] border-b border-[#E5E5E5] dark:border-[#2A2A2A]">Application type</th>
-                <th className="text-left px-4 py-2.5 text-xs font-semibold text-[#525252] dark:text-[#A3A3A3] border-b border-[#E5E5E5] dark:border-[#2A2A2A]">File size</th>
-                <th className="text-left px-4 py-2.5 text-xs font-semibold text-[#525252] dark:text-[#A3A3A3] border-b border-[#E5E5E5] dark:border-[#2A2A2A]">Format</th>
+              <tr className="bg-paper">
+                <th className="text-left px-4 py-2.5 text-xs font-semibold text-grey border-b border-hair">Application type</th>
+                <th className="text-left px-4 py-2.5 text-xs font-semibold text-grey border-b border-hair">File size</th>
+                <th className="text-left px-4 py-2.5 text-xs font-semibold text-grey border-b border-hair">Format</th>
               </tr>
             </thead>
-            <tbody className="text-[#737373] dark:text-[#737373]">
-              <tr className="border-b border-[#E5E5E5] dark:border-[#2A2A2A]">
-                <td className="px-4 py-2.5 text-xs font-medium text-[#171717] dark:text-[#E5E5E5]">Online passport renewal</td>
+            <tbody className="text-grey">
+              <tr className="border-b border-hair">
+                <td className="px-4 py-2.5 text-xs font-medium text-ink">Online passport renewal</td>
                 <td className="px-4 py-2.5 text-xs">54 KB to 10 MB</td>
                 <td className="px-4 py-2.5 text-xs">JPEG only</td>
               </tr>
-              <tr className="border-b border-[#E5E5E5] dark:border-[#2A2A2A] bg-[#FAFAFA] dark:bg-[#1A1A1A]/50">
-                <td className="px-4 py-2.5 text-xs font-medium text-[#171717] dark:text-[#E5E5E5]">Visa application (DS-160)</td>
+              <tr className="border-b border-hair bg-paper">
+                <td className="px-4 py-2.5 text-xs font-medium text-ink">Visa application (DS-160)</td>
                 <td className="px-4 py-2.5 text-xs">Max 240 KB</td>
                 <td className="px-4 py-2.5 text-xs">JPEG only</td>
               </tr>
-              <tr className="border-b border-[#E5E5E5] dark:border-[#2A2A2A]">
-                <td className="px-4 py-2.5 text-xs font-medium text-[#171717] dark:text-[#E5E5E5]">DV Lottery (diversity visa)</td>
+              <tr className="border-b border-hair">
+                <td className="px-4 py-2.5 text-xs font-medium text-ink">DV Lottery (diversity visa)</td>
                 <td className="px-4 py-2.5 text-xs">Max 240 KB</td>
                 <td className="px-4 py-2.5 text-xs">JPEG only</td>
               </tr>
-              <tr className="border-b border-[#E5E5E5] dark:border-[#2A2A2A] bg-[#FAFAFA] dark:bg-[#1A1A1A]/50">
-                <td className="px-4 py-2.5 text-xs font-medium text-[#171717] dark:text-[#E5E5E5]">In-person passport application</td>
+              <tr className="border-b border-hair bg-paper">
+                <td className="px-4 py-2.5 text-xs font-medium text-ink">In-person passport application</td>
                 <td className="px-4 py-2.5 text-xs">Printed 2x2 inch photo</td>
                 <td className="px-4 py-2.5 text-xs">Physical print, matte or glossy</td>
               </tr>
@@ -525,56 +525,56 @@ export default function UsPassportPhotoRequirements2026Page() {
           </table>
         </div>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           If your photo exceeds the 240 KB limit for visa or DV Lottery applications, use the{" "}
-          <Link href="/tools/compress" className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors">
+          <Link href="/tools/compress" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
             SammaPix compress tool
           </Link>{" "}
           to reduce the file size. You can target an exact KB ceiling and the tool will find the right JPEG quality to match. It runs entirely in your browser so the photo stays on your device.
         </p>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           For online renewal specifically, the minimum file size of 54 KB catches people who have compressed their photo too aggressively. A 600x600 JPEG at around 85% quality typically lands between 80 and 150 KB, well within the window. If you have compressed down to 40 KB trying to save space, the portal will reject your upload.
         </p>
 
         {/* Inline CTA */}
-        <Link href="/tools/passport-photo" className="flex items-center justify-between gap-4 bg-[#171717] text-white rounded-md px-6 py-5 hover:bg-[#262626] transition-colors group mt-2 mb-8">
+        <Link href="/tools/passport-photo" className="flex items-center justify-between gap-4 bg-ink text-white rounded-md px-6 py-5 hover:bg-ink/85 transition-colors group mt-2 mb-8">
           <div>
-            <p className="text-xs font-medium text-[#A3A3A3] uppercase tracking-wide mb-1">Free tool: no upload, no signup, no AI edits</p>
+            <p className="text-xs font-medium text-grey/70 uppercase tracking-wide mb-1">Free tool: no upload, no signup, no AI edits</p>
             <p className="text-sm font-semibold text-white leading-snug">Crop and resize your passport photo to 2x2 spec now</p>
           </div>
-          <ArrowRight className="h-4 w-4 text-[#737373] group-hover:text-white group-hover:translate-x-0.5 transition-all shrink-0" strokeWidth={1.5} />
+          <ArrowRight className="h-4 w-4 text-grey group-hover:text-white group-hover:translate-x-0.5 transition-all shrink-0" strokeWidth={1.5} />
         </Link>
 
         {/* Section: Step by step */}
-        <h2 id="step-by-step" className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4">
+        <h2 id="step-by-step" className="text-lg font-semibold text-ink mt-10 mb-4">
           Step by step: make your passport photo free online
         </h2>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           Here is the exact process to go from a smartphone photo to a compliant US passport photo, for free, without uploading your image to any server.
         </p>
 
         <div className="space-y-5 mb-6">
           <div className="flex items-start gap-4">
-            <div className="flex-shrink-0 w-7 h-7 rounded-full bg-[#171717] dark:bg-[#E5E5E5] text-white dark:text-[#171717] flex items-center justify-center text-xs font-bold">
+            <div className="flex-shrink-0 w-7 h-7 rounded-full bg-ink text-white flex items-center justify-center text-xs font-bold">
               1
             </div>
             <div>
-              <p className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-1">Take the photo correctly</p>
-              <p className="text-sm text-[#737373] leading-relaxed">
+              <p className="text-sm font-semibold text-ink mb-1">Take the photo correctly</p>
+              <p className="text-sm text-grey leading-relaxed">
                 Stand 2 to 3 feet in front of a white or off-white wall. Use natural window light or even, front-facing room lighting. Turn off portrait mode on your phone. Remove glasses. Look directly at the camera with a neutral expression, mouth closed. Have someone else take the photo so you can stand straight with your full face and top of shoulders visible.
               </p>
             </div>
           </div>
 
           <div className="flex items-start gap-4">
-            <div className="flex-shrink-0 w-7 h-7 rounded-full bg-[#171717] dark:bg-[#E5E5E5] text-white dark:text-[#171717] flex items-center justify-center text-xs font-bold">
+            <div className="flex-shrink-0 w-7 h-7 rounded-full bg-ink text-white flex items-center justify-center text-xs font-bold">
               2
             </div>
             <div>
-              <p className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-1">Open the passport photo tool</p>
-              <p className="text-sm text-[#737373] leading-relaxed">
+              <p className="text-sm font-semibold text-ink mb-1">Open the passport photo tool</p>
+              <p className="text-sm text-grey leading-relaxed">
                 Go to{" "}
-                <Link href="/tools/passport-photo" className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2">
+                <Link href="/tools/passport-photo" className="text-gray-900 underline underline-offset-2">
                   sammapix.com/tools/passport-photo
                 </Link>{" "}
                 and select the US 2x2 preset. Drop in your photo from your device. The tool loads it locally in your browser: nothing is transmitted to any server.
@@ -583,38 +583,38 @@ export default function UsPassportPhotoRequirements2026Page() {
           </div>
 
           <div className="flex items-start gap-4">
-            <div className="flex-shrink-0 w-7 h-7 rounded-full bg-[#171717] dark:bg-[#E5E5E5] text-white dark:text-[#171717] flex items-center justify-center text-xs font-bold">
+            <div className="flex-shrink-0 w-7 h-7 rounded-full bg-ink text-white flex items-center justify-center text-xs font-bold">
               3
             </div>
             <div>
-              <p className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-1">Crop with the face guide overlay</p>
-              <p className="text-sm text-[#737373] leading-relaxed">
+              <p className="text-sm font-semibold text-ink mb-1">Crop with the face guide overlay</p>
+              <p className="text-sm text-grey leading-relaxed">
                 Position the crop frame so your chin sits just below the bottom guide line and your crown sits just below the top guide line. Your face should occupy between 50% and 69% of the total frame height. Adjust the crop until the placement looks centered and natural.
               </p>
             </div>
           </div>
 
           <div className="flex items-start gap-4">
-            <div className="flex-shrink-0 w-7 h-7 rounded-full bg-[#171717] dark:bg-[#E5E5E5] text-white dark:text-[#171717] flex items-center justify-center text-xs font-bold">
+            <div className="flex-shrink-0 w-7 h-7 rounded-full bg-ink text-white flex items-center justify-center text-xs font-bold">
               4
             </div>
             <div>
-              <p className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-1">Export at 600x600 pixels</p>
-              <p className="text-sm text-[#737373] leading-relaxed">
+              <p className="text-sm font-semibold text-ink mb-1">Export at 600x600 pixels</p>
+              <p className="text-sm text-grey leading-relaxed">
                 Download the cropped photo at 600x600 pixels. Check the file size. A typical JPEG at this size lands between 80 and 200 KB, which fits comfortably within the online renewal window of 54 KB to 10 MB.
               </p>
             </div>
           </div>
 
           <div className="flex items-start gap-4">
-            <div className="flex-shrink-0 w-7 h-7 rounded-full bg-[#171717] dark:bg-[#E5E5E5] text-white dark:text-[#171717] flex items-center justify-center text-xs font-bold">
+            <div className="flex-shrink-0 w-7 h-7 rounded-full bg-ink text-white flex items-center justify-center text-xs font-bold">
               5
             </div>
             <div>
-              <p className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-1">Compress if needed for visa or DV Lottery</p>
-              <p className="text-sm text-[#737373] leading-relaxed">
+              <p className="text-sm font-semibold text-ink mb-1">Compress if needed for visa or DV Lottery</p>
+              <p className="text-sm text-grey leading-relaxed">
                 If your application type requires a maximum of 240 KB (visa or DV Lottery), open the{" "}
-                <Link href="/tools/compress" className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2">
+                <Link href="/tools/compress" className="text-gray-900 underline underline-offset-2">
                   SammaPix compress tool
                 </Link>{" "}
                 and target 200 KB to leave a safe margin. Again, everything runs in your browser.
@@ -623,18 +623,18 @@ export default function UsPassportPhotoRequirements2026Page() {
           </div>
 
           <div className="flex items-start gap-4">
-            <div className="flex-shrink-0 w-7 h-7 rounded-full bg-[#171717] dark:bg-[#E5E5E5] text-white dark:text-[#171717] flex items-center justify-center text-xs font-bold">
+            <div className="flex-shrink-0 w-7 h-7 rounded-full bg-ink text-white flex items-center justify-center text-xs font-bold">
               6
             </div>
             <div>
-              <p className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-1">Verify at travel.state.gov before submitting</p>
-              <p className="text-sm text-[#737373] leading-relaxed">
+              <p className="text-sm font-semibold text-ink mb-1">Verify at travel.state.gov before submitting</p>
+              <p className="text-sm text-grey leading-relaxed">
                 Use the official photo tool at{" "}
                 <a
                   href="https://travel.state.gov/content/travel/en/passports/photos.html"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2"
+                  className="text-gray-900 underline underline-offset-2"
                 >
                   travel.state.gov
                 </a>{" "}
@@ -645,10 +645,10 @@ export default function UsPassportPhotoRequirements2026Page() {
         </div>
 
         {/* Section: Common rejection reasons */}
-        <h2 id="common-rejection-reasons" className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4">
+        <h2 id="common-rejection-reasons" className="text-lg font-semibold text-ink mt-10 mb-4">
           Most common reasons passport photos are rejected
         </h2>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           Even applicants who follow most of the rules still get rejected because of specific, avoidable mistakes. Here are the most frequent rejection reasons, based on guidance from the US Department of State:
         </p>
 
@@ -683,13 +683,13 @@ export default function UsPassportPhotoRequirements2026Page() {
               detail: "The photo must reflect your current appearance and be taken within the last 6 months. Using an old photo that looks good but is 2 years old is grounds for rejection.",
             },
           ].map(({ label, detail }) => (
-            <div key={label} className="flex items-start gap-3 p-3 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md bg-[#FAFAFA] dark:bg-[#1A1A1A]">
-              <span className="mt-0.5 h-4 w-4 rounded-full bg-red-100 dark:bg-red-950 flex items-center justify-center shrink-0">
+            <div key={label} className="flex items-start gap-3 p-3 border border-hair rounded-md bg-paper">
+              <span className="mt-0.5 h-4 w-4 rounded-full bg-red-100 flex items-center justify-center shrink-0">
                 <span className="h-1.5 w-1.5 rounded-full bg-red-400" />
               </span>
               <div>
-                <p className="text-xs font-semibold text-[#171717] dark:text-[#E5E5E5] mb-0.5">{label}</p>
-                <p className="text-xs text-[#737373] leading-relaxed">{detail}</p>
+                <p className="text-xs font-semibold text-ink mb-0.5">{label}</p>
+                <p className="text-xs text-grey leading-relaxed">{detail}</p>
               </div>
             </div>
           ))}
@@ -697,29 +697,29 @@ export default function UsPassportPhotoRequirements2026Page() {
 
         {/* Internal links */}
         <div className="mt-8 mb-4">
-          <p className="text-xs font-medium uppercase tracking-wider text-[#A3A3A3] mb-3">Related tools and guides</p>
+          <p className="text-xs font-medium uppercase tracking-wider text-grey/70 mb-3">Related tools and guides</p>
           <div className="flex flex-wrap gap-2">
-            <Link href="/tools/passport-photo" className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md text-[#525252] hover:border-[#A3A3A3] hover:text-[#171717] dark:text-[#E5E5E5] bg-white dark:bg-[#1E1E1E] transition-colors">
+            <Link href="/tools/passport-photo" className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-hair rounded-md text-grey hover:border-ink hover:text-ink bg-white transition-colors">
               Passport Photo Tool
             </Link>
-            <Link href="/tools/compress" className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md text-[#525252] hover:border-[#A3A3A3] hover:text-[#171717] dark:text-[#E5E5E5] bg-white dark:bg-[#1E1E1E] transition-colors">
+            <Link href="/tools/compress" className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-hair rounded-md text-grey hover:border-ink hover:text-ink bg-white transition-colors">
               Compress Images
             </Link>
-            <Link href="/compress-to/200kb" className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md text-[#525252] hover:border-[#A3A3A3] hover:text-[#171717] dark:text-[#E5E5E5] bg-white dark:bg-[#1E1E1E] transition-colors">
+            <Link href="/compress-to/200kb" className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-hair rounded-md text-grey hover:border-ink hover:text-ink bg-white transition-colors">
               Compress to 240KB
             </Link>
-            <Link href="/tools/croproatio" className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md text-[#525252] hover:border-[#A3A3A3] hover:text-[#171717] dark:text-[#E5E5E5] bg-white dark:bg-[#1E1E1E] transition-colors">
+            <Link href="/tools/croproatio" className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-hair rounded-md text-grey hover:border-ink hover:text-ink bg-white transition-colors">
               Crop to Ratio
             </Link>
-            <Link href="/blog/check-remove-exif-data-photos" className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md text-[#525252] hover:border-[#A3A3A3] hover:text-[#171717] dark:text-[#E5E5E5] bg-white dark:bg-[#1E1E1E] transition-colors">
+            <Link href="/blog/check-remove-exif-data-photos" className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-hair rounded-md text-grey hover:border-ink hover:text-ink bg-white transition-colors">
               Remove EXIF Before Submitting
             </Link>
           </div>
         </div>
 
         {/* FAQ Section */}
-        <div className="mt-10 pt-8 border-t border-gray-100 dark:border-[#2A2A2A]">
-          <h2 id="faq" className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mb-6">
+        <div className="mt-10 pt-8 border-t border-gray-100">
+          <h2 id="faq" className="text-lg font-semibold text-ink mb-6">
             FAQ
           </h2>
           <div className="space-y-6">
@@ -750,17 +750,17 @@ export default function UsPassportPhotoRequirements2026Page() {
               },
             ].map(({ q, a }) => (
               <div key={q}>
-                <h3 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-1.5">{q}</h3>
-                <p className="text-sm text-[#737373] leading-relaxed">{a}</p>
+                <h3 className="font-display text-sm font-semibold text-ink mb-1.5">{q}</h3>
+                <p className="text-sm text-grey leading-relaxed">{a}</p>
               </div>
             ))}
           </div>
         </div>
 
         {/* Disclaimer */}
-        <div className="mt-10 p-4 bg-[#FAFAFA] dark:bg-[#1A1A1A] border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md">
-          <p className="text-xs text-[#A3A3A3] leading-relaxed">
-            <strong className="text-[#737373]">Important:</strong> passport photo requirements are set by government agencies and can change without notice. Always verify the current official requirements at{" "}
+        <div className="mt-10 p-4 bg-paper border border-hair rounded-md">
+          <p className="text-xs text-grey/70 leading-relaxed">
+            <strong className="text-grey">Important:</strong> passport photo requirements are set by government agencies and can change without notice. Always verify the current official requirements at{" "}
             <a
               href="https://travel.state.gov/content/travel/en/passports/photos.html"
               target="_blank"

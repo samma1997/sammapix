@@ -277,37 +277,37 @@ export default function AddFrameToPhotoFreePage() {
               className="w-full max-h-[460px] object-cover rounded-lg"
               loading="eager"
             />
-            <figcaption className="text-xs text-[#A3A3A3] mt-2 text-center">
+            <figcaption className="text-xs text-grey/70 mt-2 text-center">
               A white border gives photos an editorial, intentional look — whether for Instagram or a printed album.
             </figcaption>
           </figure>
         }
         ctaBlock={
-          <div className="bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 rounded-md p-6">
-            <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mb-2">
+          <div className="bg-paper border border-hair rounded-md p-6">
+            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
               Add a frame to your photos right now, no upload needed
             </h3>
-            <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-4">
+            <p className="text-sm text-gray-600 mb-4">
               SammaPix Add Border runs entirely in your browser via the Canvas API. White, black, or any custom color.
               Expand or inset mode. Batch 20 photos at once. Download individually or as ZIP. Free, no signup.
             </p>
             <div className="flex flex-wrap gap-3 items-center">
               <Link
                 href="/tools/add-border"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 dark:bg-white text-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
               >
                 Open Add Border, Free
                 <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
               </Link>
               <Link
                 href="/tools/croproatio"
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6366F1] hover:text-[#4F46E5]"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-ink"
               >
                 Crop to Ratio <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
               </Link>
               <Link
                 href="/tools/resizepack"
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6366F1] hover:text-[#4F46E5]"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-ink"
               >
                 Resize Images <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
               </Link>
@@ -318,67 +318,67 @@ export default function AddFrameToPhotoFreePage() {
 
         {/* ── Section 1: Why add a frame ────────────────────────────────── */}
 
-        <h2 id="why-add-a-frame" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="why-add-a-frame" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Why photographers add frames and borders to photos
         </h2>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           Borders and frames serve specific, practical purposes in photography — not just aesthetic ones. Here are the most common reasons you might need to add a frame to a photo:
         </p>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-2 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Instagram white border:</strong> prevent Instagram from cropping your landscape or portrait photo in the grid view by adding white padding that absorbs the crop.
+          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
+            <strong className="text-gray-800">Instagram white border:</strong> prevent Instagram from cropping your landscape or portrait photo in the grid view by adding white padding that absorbs the crop.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-2 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Polaroid effect:</strong> add a classic thick white border to create the look of an instant photo print — a format that has seen a strong revival in social media photography aesthetics.
+          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
+            <strong className="text-gray-800">Polaroid effect:</strong> add a classic thick white border to create the look of an instant photo print — a format that has seen a strong revival in social media photography aesthetics.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-2 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Print passepartout:</strong> create a digital mat border around a photo before sending it to a print lab, replicating the museum-style framing that makes prints look more substantial on a wall.
+          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
+            <strong className="text-gray-800">Print passepartout:</strong> create a digital mat border around a photo before sending it to a print lab, replicating the museum-style framing that makes prints look more substantial on a wall.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-2 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Consistent grid aesthetic:</strong> apply a uniform border to every photo in a social media set, product catalog, or portfolio to create a cohesive visual identity.
+          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
+            <strong className="text-gray-800">Consistent grid aesthetic:</strong> apply a uniform border to every photo in a social media set, product catalog, or portfolio to create a cohesive visual identity.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-2 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Brand border:</strong> add a border in a specific brand color to a batch of product images — useful for catalogs, presentations, and e-commerce listings.
+          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
+            <strong className="text-gray-800">Brand border:</strong> add a border in a specific brand color to a batch of product images — useful for catalogs, presentations, and e-commerce listings.
           </li>
         </ul>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           Each of these use cases has different requirements for color, thickness, and mode. This guide covers each one with specific settings and explains how to achieve the result using{" "}
-          <Link href="/tools/add-border" className="text-[#6366F1] hover:underline">SammaPix Add Border</Link>{" "}
+          <Link href="/tools/add-border" className="text-ink hover:underline">SammaPix Add Border</Link>{" "}
           — a tool that processes everything in your browser with no upload required.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           What &ldquo;no upload&rdquo; actually means
         </h3>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           When you drop a photo into SammaPix Add Border, your browser reads the file using the{" "}
-          <a href="https://developer.mozilla.org/en-US/docs/Web/API/FileReader" target="_blank" rel="noopener noreferrer" className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors">FileReader API</a>{" "}
+          <a href="https://developer.mozilla.org/en-US/docs/Web/API/FileReader" target="_blank" rel="noopener noreferrer" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">FileReader API</a>{" "}
           — a standard browser API for reading local files without network access. The photo is decoded into pixel data, composited with the frame on an{" "}
-          <a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement" target="_blank" rel="noopener noreferrer" className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors">HTML Canvas element</a>,{" "}
+          <a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement" target="_blank" rel="noopener noreferrer" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">HTML Canvas element</a>,{" "}
           and exported as a{" "}
-          <code className="text-xs bg-gray-100 dark:bg-[#2A2A2A] px-1 py-0.5 rounded font-mono">blob:</code>{" "}
+          <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">blob:</code>{" "}
           URL downloaded directly from browser memory. Zero network requests carry your photo to any remote server.
         </p>
 
         {/* ── Section 2: Instagram white border ───────────────────────────── */}
 
-        <h2 id="instagram-white-border" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="instagram-white-border" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Instagram white border: show the full photo without cropping
         </h2>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           Instagram&apos;s profile grid displays every post cropped to a square thumbnail. When you post a landscape photo — shot at 16:9 from a camera, or 4:3 from most smartphones — the grid shows only the center square portion. The left and right edges of your image, where you often have important subject matter or deliberate negative space, are invisible in the grid.
         </p>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           The white border technique is the standard solution. By adding white padding to the top and bottom of a landscape photo (or left and right of a portrait), you expand the canvas until it becomes square. Instagram then crops the square, and since the padding is white, no image content is lost — the full original photo is visible inside the white frame.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Exact settings for Instagram white borders
         </h3>
 
@@ -386,101 +386,101 @@ export default function AddFrameToPhotoFreePage() {
           <table className="w-full text-sm border-collapse">
             <thead>
               <tr>
-                <th className="text-left p-3 bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] font-medium text-gray-900 dark:text-[#E5E5E5]">Photo aspect ratio</th>
-                <th className="text-left p-3 bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] font-medium text-gray-900 dark:text-[#E5E5E5]">Color</th>
-                <th className="text-left p-3 bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] font-medium text-gray-900 dark:text-[#E5E5E5]">Thickness</th>
-                <th className="text-left p-3 bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] font-medium text-gray-900 dark:text-[#E5E5E5]">Mode</th>
-                <th className="text-left p-3 bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] font-medium text-gray-900 dark:text-[#E5E5E5]">Result</th>
+                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Photo aspect ratio</th>
+                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Color</th>
+                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Thickness</th>
+                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Mode</th>
+                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Result</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">4:3 (standard phone)</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">White</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">20 to 30px + adjust to square</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Expand</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Full image visible in grid with clean white padding</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">4:3 (standard phone)</td>
+                <td className="p-3 border border-gray-200 text-gray-600">White</td>
+                <td className="p-3 border border-gray-200 text-gray-600">20 to 30px + adjust to square</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Expand</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Full image visible in grid with clean white padding</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">16:9 (camera/drone)</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">White</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">20px + adjust to square</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Expand</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Wide shot fully visible with significant white above and below</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">16:9 (camera/drone)</td>
+                <td className="p-3 border border-gray-200 text-gray-600">White</td>
+                <td className="p-3 border border-gray-200 text-gray-600">20px + adjust to square</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Expand</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Wide shot fully visible with significant white above and below</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">Any (aesthetic grid)</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">White</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">20px uniform</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Expand</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Consistent editorial border across all grid posts</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Any (aesthetic grid)</td>
+                <td className="p-3 border border-gray-200 text-gray-600">White</td>
+                <td className="p-3 border border-gray-200 text-gray-600">20px uniform</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Expand</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Consistent editorial border across all grid posts</td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           Many photographers simply add 20px of white border to every single post, regardless of the aspect ratio. This creates a consistent visual signature in the grid — every photo has the same white strip around it, making the feed look intentional and polished. The 20px border is small enough that it does not dominate the image but large enough to be clearly visible as a deliberate design choice.
         </p>
 
         {/* ── Section 3: Polaroid border ───────────────────────────────────── */}
 
-        <h2 id="polaroid-border" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="polaroid-border" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Polaroid-style border: the classic instant photo look
         </h2>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           The Polaroid format — a wide white border with an especially thick bottom strip — has become one of the most recognizable photo aesthetics in social media. It evokes instant film photography, nostalgia, and a casual but curated aesthetic that works especially well for travel, lifestyle, and food photography.
         </p>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           The classic Polaroid OneStep camera produced a 3.1 x 3 inch image area within a 3.5 x 4.2 inch frame — meaning the bottom border is approximately 60% wider than the top and sides. This asymmetry is the signature of the format.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Creating a Polaroid-style look with a uniform border
         </h3>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           SammaPix Add Border applies a uniform border — equal thickness on all four sides. For a symmetric Polaroid-inspired look (cleaner than the asymmetric original), use these settings:
         </p>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-2 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Color:</strong> white (#FFFFFF)
+          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
+            <strong className="text-gray-800">Color:</strong> white (#FFFFFF)
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-2 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Thickness:</strong> 30 to 50px for a photo at around 1200px wide. Scale up proportionally for larger images — try 60 to 80px for a 2400px photo.
+          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
+            <strong className="text-gray-800">Thickness:</strong> 30 to 50px for a photo at around 1200px wide. Scale up proportionally for larger images — try 60 to 80px for a 2400px photo.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-2 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Mode:</strong> expand — so the full square image is preserved inside the border.
+          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
+            <strong className="text-gray-800">Mode:</strong> expand — so the full square image is preserved inside the border.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-2 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Starting photo:</strong> crop to 1:1 (square) first using{" "}
-            <Link href="/tools/croproatio" className="text-[#6366F1] hover:underline">SammaPix Crop to Ratio</Link>{" "}
+          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
+            <strong className="text-gray-800">Starting photo:</strong> crop to 1:1 (square) first using{" "}
+            <Link href="/tools/croproatio" className="text-ink hover:underline">SammaPix Crop to Ratio</Link>{" "}
             before adding the Polaroid border. A square photo with a uniform white border looks most like the Polaroid format.
           </li>
         </ul>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           The result is a photo that appears to float in a white print border, with clear visual separation between the image and its surroundings — the hallmark of the Polaroid aesthetic.
         </p>
 
         {/* ── Section 4: Print passepartout ─────────────────────────────────── */}
 
-        <h2 id="print-passepartout" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="print-passepartout" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Print passepartout: museum-style framing for wall art
         </h2>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           A passepartout (or mat board, or window mat) is the thick white or off-white border placed between a printed photo and its frame in museum and gallery display. Its practical purpose is to prevent the print from touching the glass, which causes condensation damage. Its visual purpose is to give the eye space to settle on the image before it hits the frame — creating what photographers call &ldquo;visual breathing room.&rdquo;
         </p>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           You can create a digital passepartout by adding a wide white border to your photo before sending it to a print lab. The lab prints the entire image including the border, and you frame it with a simple frame — no separate mat board required.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Passepartout thickness reference by print size
         </h3>
 
@@ -488,50 +488,50 @@ export default function AddFrameToPhotoFreePage() {
           <table className="w-full text-sm border-collapse">
             <thead>
               <tr>
-                <th className="text-left p-3 bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] font-medium text-gray-900 dark:text-[#E5E5E5]">Print size</th>
-                <th className="text-left p-3 bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] font-medium text-gray-900 dark:text-[#E5E5E5]">Resolution</th>
-                <th className="text-left p-3 bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] font-medium text-gray-900 dark:text-[#E5E5E5]">Border thickness (10mm passepartout)</th>
-                <th className="text-left p-3 bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] font-medium text-gray-900 dark:text-[#E5E5E5]">Border thickness (20mm passepartout)</th>
+                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Print size</th>
+                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Resolution</th>
+                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Border thickness (10mm passepartout)</th>
+                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Border thickness (20mm passepartout)</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">A4 (21 x 29.7 cm)</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">300 DPI: 2480x3508 px</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">118px</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">236px</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">A4 (21 x 29.7 cm)</td>
+                <td className="p-3 border border-gray-200 text-gray-600">300 DPI: 2480x3508 px</td>
+                <td className="p-3 border border-gray-200 text-gray-600">118px</td>
+                <td className="p-3 border border-gray-200 text-gray-600">236px</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">A3 (29.7 x 42 cm)</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">300 DPI: 3508x4961 px</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">118px</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">236px</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">A3 (29.7 x 42 cm)</td>
+                <td className="p-3 border border-gray-200 text-gray-600">300 DPI: 3508x4961 px</td>
+                <td className="p-3 border border-gray-200 text-gray-600">118px</td>
+                <td className="p-3 border border-gray-200 text-gray-600">236px</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">8x10 in (20 x 25 cm)</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">300 DPI: 2400x3000 px</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">118px</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">236px</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">8x10 in (20 x 25 cm)</td>
+                <td className="p-3 border border-gray-200 text-gray-600">300 DPI: 2400x3000 px</td>
+                <td className="p-3 border border-gray-200 text-gray-600">118px</td>
+                <td className="p-3 border border-gray-200 text-gray-600">236px</td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           For fine art prints, off-white or cream (#FAF7F2 or #F5F0E8) rather than pure white (#FFFFFF) tends to look more sophisticated and avoids the harsh brightness that pure white can produce under gallery lighting.
         </p>
 
         {/* ── Tool CTA #1 ────────────────────────────────────────────────── */}
 
-        <div data-tts-skip className="bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 rounded-md p-5 mb-8">
-          <p className="text-sm font-medium text-gray-900 dark:text-[#E5E5E5] mb-2">Add a frame to your photos right now</p>
-          <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-3">
+        <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
+          <p className="text-sm font-medium text-gray-900 mb-2">Add a frame to your photos right now</p>
+          <p className="text-sm text-gray-600 mb-3">
             Instagram white border, Polaroid look, or print passepartout. Batch 20 photos. Any color. Download as ZIP.
             No upload. No signup. Free.
           </p>
           <Link
             href="/tools/add-border"
-            className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 dark:bg-white text-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
           >
             Open Add Border, Free <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
           </Link>
@@ -539,78 +539,78 @@ export default function AddFrameToPhotoFreePage() {
 
         {/* ── Section 5: Batch uniform frames ──────────────────────────────── */}
 
-        <h2 id="batch-uniform-frames" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="batch-uniform-frames" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Batch-uniform frames: consistent look across a full gallery
         </h2>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           The most powerful use of a border tool is not adding a frame to one photo — it is adding the same frame to an entire set of photos in one batch. This is the workflow that saves hours for photographers who deliver cohesive sets: event galleries, product catalogs, wedding albums, real estate photo sets, or social media content batches.
         </p>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           SammaPix Add Border supports up to 20 photos per batch. Drop them all at once, set your color and thickness once, choose expand or inset once, and click Add Border. Every photo in the batch receives identically configured borders. Download all as a ZIP and deliver directly.
         </p>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           Common batch workflows:
         </p>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-2 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Product catalog:</strong> 15 to 20 product shots, all needing the same thin black border for a consistent e-commerce listing look. One batch, one download.
+          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
+            <strong className="text-gray-800">Product catalog:</strong> 15 to 20 product shots, all needing the same thin black border for a consistent e-commerce listing look. One batch, one download.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-2 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Instagram month batch:</strong> 20 posts prepared in advance, all with 20px white borders applied uniformly before scheduling.
+          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
+            <strong className="text-gray-800">Instagram month batch:</strong> 20 posts prepared in advance, all with 20px white borders applied uniformly before scheduling.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-2 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Event gallery delivery:</strong> 20 selected hero shots from a wedding or event, all framed identically for a client album with consistent white passepartout borders.
+          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
+            <strong className="text-gray-800">Event gallery delivery:</strong> 20 selected hero shots from a wedding or event, all framed identically for a client album with consistent white passepartout borders.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-2 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Portfolio print set:</strong> 15 prints for a gallery submission, all requiring the same cream passepartout border at the exact same thickness.
+          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
+            <strong className="text-gray-800">Portfolio print set:</strong> 15 prints for a gallery submission, all requiring the same cream passepartout border at the exact same thickness.
           </li>
         </ul>
 
         {/* ── Section 6: Step by step ───────────────────────────────────── */}
 
-        <h2 id="step-by-step" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="step-by-step" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           How to add a frame to a photo free, step by step
         </h2>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           The full process for a single photo or a batch of 20 takes under a minute:
         </p>
 
         <ol className="mb-4 space-y-3">
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Go to sammapix.com/tools/add-border</strong> in Chrome, Safari, Firefox, or Edge. No account required.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Go to sammapix.com/tools/add-border</strong> in Chrome, Safari, Firefox, or Edge. No account required.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Drop your photos onto the dropzone</strong> or click to browse. Select multiple files at once for batch processing. Accepted formats include JPEG, PNG, WebP, GIF, and AVIF.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Drop your photos onto the dropzone</strong> or click to browse. Select multiple files at once for batch processing. Accepted formats include JPEG, PNG, WebP, GIF, and AVIF.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Choose your frame color.</strong> White (#FFFFFF) for Instagram or Polaroid. Black (#000000) for a dramatic frame. Off-white (#FAF7F2) for fine art passepartout. Or enter any HEX code.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Choose your frame color.</strong> White (#FFFFFF) for Instagram or Polaroid. Black (#000000) for a dramatic frame. Off-white (#FAF7F2) for fine art passepartout. Or enter any HEX code.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Set the frame thickness.</strong> 20px for Instagram borders. 30 to 50px for Polaroid. 120 to 200px for print passepartout at 300 DPI.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Set the frame thickness.</strong> 20px for Instagram borders. 30 to 50px for Polaroid. 120 to 200px for print passepartout at 300 DPI.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Select expand mode</strong> in almost all framing use cases. This grows the canvas so the full photo is preserved. Use inset only when the output must match the input dimensions exactly.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Select expand mode</strong> in almost all framing use cases. This grows the canvas so the full photo is preserved. Use inset only when the output must match the input dimensions exactly.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Click Add Border.</strong> Each photo is processed through the Canvas pipeline in sequence. Previews appear below. Processing is nearly instant on modern hardware.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Click Add Border.</strong> Each photo is processed through the Canvas pipeline in sequence. Previews appear below. Processing is nearly instant on modern hardware.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Download individually or as ZIP.</strong> Click the download icon next to any image, or click Download All as ZIP. Files are served from browser memory — no network request occurs.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Download individually or as ZIP.</strong> Click the download icon next to any image, or click Download All as ZIP. Files are served from browser memory — no network request occurs.
           </li>
         </ol>
 
         {/* ── Section 7: Color guide ─────────────────────────────────────── */}
 
-        <h2 id="color-guide" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="color-guide" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Which frame color to use for each purpose
         </h2>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           The color of a border changes the feel of a photo significantly. Here is a reference guide:
         </p>
 
@@ -618,42 +618,42 @@ export default function AddFrameToPhotoFreePage() {
           <table className="w-full text-sm border-collapse">
             <thead>
               <tr>
-                <th className="text-left p-3 bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] font-medium text-gray-900 dark:text-[#E5E5E5]">Color</th>
-                <th className="text-left p-3 bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] font-medium text-gray-900 dark:text-[#E5E5E5]">HEX</th>
-                <th className="text-left p-3 bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] font-medium text-gray-900 dark:text-[#E5E5E5]">Feel</th>
-                <th className="text-left p-3 bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] font-medium text-gray-900 dark:text-[#E5E5E5]">Best for</th>
+                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Color</th>
+                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">HEX</th>
+                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Feel</th>
+                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Best for</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">White</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-mono text-xs">#FFFFFF</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Clean, editorial, modern, airy</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Instagram grids, Pinterest, Polaroid, lifestyle photography</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">White</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-mono text-xs">#FFFFFF</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Clean, editorial, modern, airy</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Instagram grids, Pinterest, Polaroid, lifestyle photography</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">Black</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-mono text-xs">#000000</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Dramatic, bold, cinematic, film-like</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Dark-tone photography, concert images, street photography, moodier aesthetics</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Black</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-mono text-xs">#000000</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Dramatic, bold, cinematic, film-like</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Dark-tone photography, concert images, street photography, moodier aesthetics</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">Off-white / cream</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-mono text-xs">#FAF7F2</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Warm, organic, museum-quality, sophisticated</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Fine art print passepartout, wedding photos, warm-tone portraits</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Off-white / cream</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-mono text-xs">#FAF7F2</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Warm, organic, museum-quality, sophisticated</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Fine art print passepartout, wedding photos, warm-tone portraits</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">Gray</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-mono text-xs">#9E9E9E</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Neutral, minimal, understated</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Portfolio presentation, professional document images, product shoots with neutral backgrounds</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Gray</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-mono text-xs">#9E9E9E</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Neutral, minimal, understated</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Portfolio presentation, professional document images, product shoots with neutral backgrounds</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">Brand color</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-mono text-xs">Any HEX</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Branded, cohesive, recognizable</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Product catalogs, e-commerce, branded social posts, press materials</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Brand color</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-mono text-xs">Any HEX</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Branded, cohesive, recognizable</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Product catalogs, e-commerce, branded social posts, press materials</td>
               </tr>
             </tbody>
           </table>
@@ -661,56 +661,56 @@ export default function AddFrameToPhotoFreePage() {
 
         {/* ── Section 8: Quality and file size ──────────────────────────────── */}
 
-        <h2 id="quality-and-file-size" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="quality-and-file-size" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           How framing affects quality and file size
         </h2>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           Adding a frame using SammaPix Add Border involves two considerations: image quality and file size.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Image quality
         </h3>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           The original image is composited onto the canvas using the browser&apos;s built-in image decoder, which preserves source pixel values exactly. The border pixels are new solid-color values drawn precisely by the Canvas API. The only quality consideration is the JPEG re-encoding step at export — approximately 92% quality, which is visually indistinguishable from the original at any normal viewing size. PNG inputs are exported losslessly.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           File size
         </h3>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           In expand mode, the output has more pixels than the input (the canvas grows), so the file size increases. However, solid-color border areas compress extremely efficiently in both JPEG and PNG — flat regions of uniform color take very few bits to encode. A 30px white border on a 1200px photo increases pixel count by about 10%, but the actual file size increase is often only 2 to 5% because the border compresses to almost nothing. Thick passepartout borders (150px+) may add more file size but still compress far more efficiently than photographic content.
         </p>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           If file size is a concern after framing, use{" "}
-          <Link href="/tools/compress" className="text-[#6366F1] hover:underline">SammaPix Compress</Link>{" "}
+          <Link href="/tools/compress" className="text-ink hover:underline">SammaPix Compress</Link>{" "}
           to reduce the bordered file before uploading. See{" "}
-          <Link href="/blog/compress-images-without-losing-quality" className="text-[#6366F1] hover:underline">Compress images without losing quality</Link>{" "}
+          <Link href="/blog/compress-images-without-losing-quality" className="text-ink hover:underline">Compress images without losing quality</Link>{" "}
           for the full approach.
         </p>
 
         {/* ── Tool CTA #2 ────────────────────────────────────────────────── */}
 
-        <div data-tts-skip className="bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 rounded-md p-5 mb-8">
-          <p className="text-sm font-medium text-gray-900 dark:text-[#E5E5E5] mb-2">Your photos stay on your device</p>
-          <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-3">
+        <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
+          <p className="text-sm font-medium text-gray-900 mb-2">Your photos stay on your device</p>
+          <p className="text-sm text-gray-600 mb-3">
             No upload, no account, no server. JPEG, PNG, WebP, GIF, AVIF. Batch 20 photos. White, black, or any HEX.
             Expand or inset. ZIP download. Free.
           </p>
           <div className="flex flex-wrap gap-3">
             <Link
               href="/tools/add-border"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 dark:bg-white text-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
             >
               Open Add Border, Free <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
             <Link
               href="/blog/add-border-to-image-online"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6366F1] hover:text-[#4F46E5]"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-ink"
             >
               Full technical guide (expand vs inset, Canvas API) <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
@@ -719,11 +719,11 @@ export default function AddFrameToPhotoFreePage() {
 
         {/* ── Section 9: Comparison table ───────────────────────────────── */}
 
-        <h2 id="comparison-table" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="comparison-table" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Honest comparison: SammaPix vs paid border tools
         </h2>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           Here is how SammaPix Add Border compares to tools typically used for adding frames and borders to photos:
         </p>
 
@@ -731,41 +731,41 @@ export default function AddFrameToPhotoFreePage() {
           <table className="w-full text-sm border-collapse">
             <thead>
               <tr>
-                <th className="text-left p-3 bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] font-medium text-gray-900 dark:text-[#E5E5E5]">Dimension</th>
-                <th className="text-left p-3 bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] font-medium text-gray-900 dark:text-[#E5E5E5]">Canva / Adobe Express (upload-based)</th>
-                <th className="text-left p-3 bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] font-medium text-gray-900 dark:text-[#E5E5E5]">SammaPix Add Border (browser-based)</th>
+                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Dimension</th>
+                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Canva / Adobe Express (upload-based)</th>
+                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">SammaPix Add Border (browser-based)</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">Privacy</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Photo uploaded to their server. Stored in your account.</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Photo never leaves your device. Verifiable via DevTools.</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Privacy</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Photo uploaded to their server. Stored in your account.</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Photo never leaves your device. Verifiable via DevTools.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">Batch processing</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Free plans process one at a time. Batch requires subscription.</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Up to 20 photos per session. ZIP download. Free.</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Batch processing</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Free plans process one at a time. Batch requires subscription.</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Up to 20 photos per session. ZIP download. Free.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">Custom color</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Available in paid plans. Free often limited to presets.</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Any HEX color, full spectrum. Free.</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Custom color</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Available in paid plans. Free often limited to presets.</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Any HEX color, full spectrum. Free.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">Speed</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Upload time + server queue. Slow on mobile or slow connections.</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Instant. No network latency. Runs on your device CPU.</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Speed</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Upload time + server queue. Slow on mobile or slow connections.</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Instant. No network latency. Runs on your device CPU.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">No watermark</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Free plans often add watermarks to output.</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">No watermark. Never. Free.</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">No watermark</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Free plans often add watermarks to output.</td>
+                <td className="p-3 border border-gray-200 text-gray-600">No watermark. Never. Free.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">Signup</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Required. Account creation mandatory.</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">No account required. Open the tool and start.</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Signup</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Required. Account creation mandatory.</td>
+                <td className="p-3 border border-gray-200 text-gray-600">No account required. Open the tool and start.</td>
               </tr>
             </tbody>
           </table>
@@ -773,93 +773,93 @@ export default function AddFrameToPhotoFreePage() {
 
         {/* ── Section 10: Verify no upload ──────────────────────────────── */}
 
-        <h2 id="verify-no-upload" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="verify-no-upload" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           How to verify no upload happens
         </h2>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           You do not need to take my word for it. Here is how to verify this yourself in under two minutes:
         </p>
 
         <ol className="mb-4 space-y-3">
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Open DevTools.</strong> Press F12 (Windows/Linux) or Command Option I (Mac) in your browser. On Safari, enable the Develop menu first in Settings → Advanced.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Open DevTools.</strong> Press F12 (Windows/Linux) or Command Option I (Mac) in your browser. On Safari, enable the Develop menu first in Settings → Advanced.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Go to the Network tab.</strong> Click the Network panel. Clear any existing requests.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Go to the Network tab.</strong> Click the Network panel. Clear any existing requests.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Drop your photos and click Add Border.</strong> Watch the Network panel as the tool processes each file.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Drop your photos and click Add Border.</strong> Watch the Network panel as the tool processes each file.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Observe: no outgoing requests.</strong> No network activity occurs during processing or download. Only the initial page load (JavaScript, CSS) generates requests. Your photo bytes never leave your device.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Observe: no outgoing requests.</strong> No network activity occurs during processing or download. Only the initial page load (JavaScript, CSS) generates requests. Your photo bytes never leave your device.
           </li>
         </ol>
 
         {/* ── Section 11: Related tools ─────────────────────────────────── */}
 
-        <h2 id="related-image-tools" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="related-image-tools" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Other image tools that run in your browser
         </h2>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           SammaPix offers a full suite of browser-based image tools, all with no upload and no server processing. Here are the ones that pair most naturally with Add Border:
         </p>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]"><Link href="/tools/add-border" className="text-[#6366F1] hover:underline">Add Border</Link></strong>: add a white, black, or custom-color frame to any photo. Expand or inset mode, batch up to 20 files, download as ZIP. This is the tool this article is about.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800"><Link href="/tools/add-border" className="text-ink hover:underline">Add Border</Link></strong>: add a white, black, or custom-color frame to any photo. Expand or inset mode, batch up to 20 files, download as ZIP. This is the tool this article is about.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]"><Link href="/tools/croproatio" className="text-[#6366F1] hover:underline">Crop to Ratio</Link></strong>: crop to 1:1 before adding a Polaroid border, or to 4:5 before adding an Instagram white border. See{" "}
-            <Link href="/blog/crop-photos-perfect-ratios" className="text-[#6366F1] hover:underline">How to crop photos to perfect ratios</Link>.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800"><Link href="/tools/croproatio" className="text-ink hover:underline">Crop to Ratio</Link></strong>: crop to 1:1 before adding a Polaroid border, or to 4:5 before adding an Instagram white border. See{" "}
+            <Link href="/blog/crop-photos-perfect-ratios" className="text-ink hover:underline">How to crop photos to perfect ratios</Link>.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]"><Link href="/tools/compress" className="text-[#6366F1] hover:underline">Compress Images</Link></strong>: reduce the file size of framed photos before uploading to Instagram, a print lab, or a client delivery system. See{" "}
-            <Link href="/blog/compress-images-without-losing-quality" className="text-[#6366F1] hover:underline">Compress images without losing quality</Link>.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800"><Link href="/tools/compress" className="text-ink hover:underline">Compress Images</Link></strong>: reduce the file size of framed photos before uploading to Instagram, a print lab, or a client delivery system. See{" "}
+            <Link href="/blog/compress-images-without-losing-quality" className="text-ink hover:underline">Compress images without losing quality</Link>.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]"><Link href="/tools/rotate-image" className="text-[#6366F1] hover:underline">Rotate Image</Link></strong>: correct orientation before framing. If a photo is sideways, rotate it first, then add the border. See{" "}
-            <Link href="/blog/rotate-image-online-no-upload" className="text-[#6366F1] hover:underline">Rotate an Image Online Without Uploading It</Link>.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800"><Link href="/tools/rotate-image" className="text-ink hover:underline">Rotate Image</Link></strong>: correct orientation before framing. If a photo is sideways, rotate it first, then add the border. See{" "}
+            <Link href="/blog/rotate-image-online-no-upload" className="text-ink hover:underline">Rotate an Image Online Without Uploading It</Link>.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]"><Link href="/tools/resizepack" className="text-[#6366F1] hover:underline">Resize Images</Link></strong>: resize the framed photo to a specific output size required by a print lab or platform. Use after Add Border.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800"><Link href="/tools/resizepack" className="text-ink hover:underline">Resize Images</Link></strong>: resize the framed photo to a specific output size required by a print lab or platform. Use after Add Border.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]"><Link href="/tools/flip-image" className="text-[#6366F1] hover:underline">Flip Image</Link></strong>: mirror a photo horizontally or vertically before framing, if the composition needs the subject facing a different direction.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800"><Link href="/tools/flip-image" className="text-ink hover:underline">Flip Image</Link></strong>: mirror a photo horizontally or vertically before framing, if the composition needs the subject facing a different direction.
           </li>
         </ul>
 
         {/* ── Tool CTA #3 ────────────────────────────────────────────────── */}
 
-        <div data-tts-skip className="bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] rounded-md p-5 mb-8">
-          <p className="text-sm font-medium text-gray-900 dark:text-[#E5E5E5] mb-2">All your image editing needs, all in-browser</p>
-          <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-3">
+        <div data-tts-skip className="bg-gray-50 border border-gray-200 rounded-md p-5 mb-8">
+          <p className="text-sm font-medium text-gray-900 mb-2">All your image editing needs, all in-browser</p>
+          <p className="text-sm text-gray-600 mb-3">
             Frame, crop, resize, rotate, compress, and flip without uploading your photos anywhere.
             All tools run locally in your browser via Canvas API. No server. No signup. No watermark.
           </p>
           <div className="flex flex-wrap gap-3">
             <Link
               href="/tools/add-border"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6366F1] hover:text-[#4F46E5]"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-ink"
             >
               Add Border / Frame <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
             <Link
               href="/tools/croproatio"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6366F1] hover:text-[#4F46E5]"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-ink"
             >
               Crop to Ratio <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
             <Link
               href="/tools/compress"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6366F1] hover:text-[#4F46E5]"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-ink"
             >
               Compress Images <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
             <Link
               href="/tools/resizepack"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6366F1] hover:text-[#4F46E5]"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-ink"
             >
               Resize Images <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
@@ -869,13 +869,13 @@ export default function AddFrameToPhotoFreePage() {
         {/* ── FAQ ──────────────────────────────────────────────────────────── */}
 
         <section id="faq">
-          <h2 className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+          <h2 className="font-display text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
             FAQ
           </h2>
           {faqSchema.mainEntity.map((item, i) => (
             <div key={i} className="mb-6">
-              <h3 className="text-base font-medium text-gray-900 dark:text-[#E5E5E5] mb-2">{item.name}</h3>
-              <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed">{item.acceptedAnswer.text}</p>
+              <h3 className="font-display text-base font-medium text-gray-900 mb-2">{item.name}</h3>
+              <p className="text-sm text-gray-600 leading-relaxed">{item.acceptedAnswer.text}</p>
             </div>
           ))}
         </section>

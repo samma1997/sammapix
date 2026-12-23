@@ -171,31 +171,31 @@ export default function Page() {
           <figure>
             <Link href="/it/portfolio">
               <img
-                src="https://www.sammapix.com/luca-sammarco.jpg"
+                src="/luca-sammarco.jpg"
                 alt="Foto scattata da Luca Sammarco, fotografo e fondatore di SammaPix"
                 className="w-full rounded-lg"
                 loading="eager"
               />
             </Link>
-            <figcaption className="text-xs text-[#A3A3A3] mt-2 text-center">
+            <figcaption className="text-xs text-grey/70 mt-2 text-center">
               Isolare un soggetto dallo sfondo è il primo passo di ogni composizione. Foto dal{" "}
               <Link href="/it/portfolio" className="underline">portfolio</Link>.
             </figcaption>
           </figure>
         }
         ctaBlock={
-          <div className="bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 rounded-md p-6">
-            <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mb-2">
+          <div className="bg-paper border border-hair rounded-md p-6">
+            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
               Togli lo sfondo, gratis e senza caricare nulla
             </h3>
-            <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-4">
+            <p className="text-sm text-gray-600 mb-4">
               Trascina la foto in SammaPix, l&apos;AI rimuove lo sfondo e scarichi un PNG
               trasparente in pochi secondi. Tutto nel tuo browser, le foto non lasciano il
               dispositivo. Nessuna registrazione.
             </p>
             <Link
               href="/tools/remove-bg"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 dark:bg-white text-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
             >
               Rimuovi lo sfondo, gratis
               <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -203,7 +203,7 @@ export default function Page() {
           </div>
         }
       >
-        <h2 id="risposta-rapida" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="risposta-rapida" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           La risposta rapida
         </h2>
         <p>
@@ -216,7 +216,7 @@ export default function Page() {
           ZIP c&apos;è il piano Pro.
         </p>
 
-        <h2 id="perche-togliere-sfondo" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="perche-togliere-sfondo" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Perché togliere lo sfondo
         </h2>
         <p>
@@ -231,10 +231,10 @@ export default function Page() {
           soggetto è il primo passo di ogni composizione creativa.
         </p>
 
-        <h2 id="come-con-sammapix" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="come-con-sammapix" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Come togliere lo sfondo con SammaPix
         </h2>
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">Passo 1: carica la tua foto</h3>
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">Passo 1: carica la tua foto</h3>
         <p>
           Apri <Link href="/tools/remove-bg" className="underline">il tool Rimuovi Sfondo</Link>{" "}
           dal browser, sia da computer che da smartphone o tablet. Trascina l&apos;immagine
@@ -242,7 +242,7 @@ export default function Page() {
           e WebP. Se hai più immagini, puoi caricarle tutte insieme: il piano gratuito gestisce
           fino a 20 file per sessione.
         </p>
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">Passo 2: l&apos;AI rimuove lo sfondo</h3>
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">Passo 2: l&apos;AI rimuove lo sfondo</h3>
         <p>
           Non devi fare nulla. Appena l&apos;immagine è caricata, il motore AI analizza il
           soggetto principale e separa lo sfondo in modo automatico. L&apos;elaborazione avviene
@@ -251,7 +251,7 @@ export default function Page() {
           su capelli mossi o bordi molto fini può lasciare qualche imperfezione, ma per l&apos;uso
           quotidiano è più che sufficiente.
         </p>
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">Passo 3: scarica il PNG trasparente</h3>
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">Passo 3: scarica il PNG trasparente</h3>
         <p>
           Controlla l&apos;anteprima e scarica il file: ottieni un PNG con canale alfa, cioè con
           lo sfondo davvero trasparente. Puoi incollarlo su qualsiasi sfondo senza bordi bianchi.
@@ -261,7 +261,7 @@ export default function Page() {
           risultato? Bastano pochi secondi in più.
         </p>
 
-        <h2 id="alternative" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="alternative" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Alternative: remove.bg e Canva
         </h2>
         <p>
@@ -275,13 +275,13 @@ export default function Page() {
           singolo al volo senza registrarsi.
         </p>
 
-        <h2 id="confronto" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="confronto" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Confronto rapido
         </h2>
         <div className="overflow-x-auto">
           <table className="w-full text-sm border-collapse">
             <thead>
-              <tr className="border-b border-[#E5E5E5] dark:border-[#2A2A2A] text-left">
+              <tr className="border-b border-hair text-left">
                 <th className="py-2 pr-4">Caratteristica</th>
                 <th className="py-2 pr-4">SammaPix</th>
                 <th className="py-2 pr-4">remove.bg</th>
@@ -289,16 +289,16 @@ export default function Page() {
               </tr>
             </thead>
             <tbody>
-              <tr className="border-b border-[#F0F0F0] dark:border-[#222]"><td className="py-2 pr-4">Gratis</td><td className="py-2 pr-4">Sì, fino a 20 foto</td><td className="py-2 pr-4">Solo bassa risoluzione</td><td className="py-2">Solo piano Pro</td></tr>
-              <tr className="border-b border-[#F0F0F0] dark:border-[#222]"><td className="py-2 pr-4">Account richiesto</td><td className="py-2 pr-4">No</td><td className="py-2 pr-4">No (ma limitato)</td><td className="py-2">Sì</td></tr>
-              <tr className="border-b border-[#F0F0F0] dark:border-[#222]"><td className="py-2 pr-4">Upload ai server</td><td className="py-2 pr-4">No, nel browser</td><td className="py-2 pr-4">Sì</td><td className="py-2">Sì</td></tr>
-              <tr className="border-b border-[#F0F0F0] dark:border-[#222]"><td className="py-2 pr-4">Download ZIP in batch</td><td className="py-2 pr-4">Con il piano Pro</td><td className="py-2 pr-4">A pagamento</td><td className="py-2">No</td></tr>
+              <tr className="border-b border-[#F0F0F0]"><td className="py-2 pr-4">Gratis</td><td className="py-2 pr-4">Sì, fino a 20 foto</td><td className="py-2 pr-4">Solo bassa risoluzione</td><td className="py-2">Solo piano Pro</td></tr>
+              <tr className="border-b border-[#F0F0F0]"><td className="py-2 pr-4">Account richiesto</td><td className="py-2 pr-4">No</td><td className="py-2 pr-4">No (ma limitato)</td><td className="py-2">Sì</td></tr>
+              <tr className="border-b border-[#F0F0F0]"><td className="py-2 pr-4">Upload ai server</td><td className="py-2 pr-4">No, nel browser</td><td className="py-2 pr-4">Sì</td><td className="py-2">Sì</td></tr>
+              <tr className="border-b border-[#F0F0F0]"><td className="py-2 pr-4">Download ZIP in batch</td><td className="py-2 pr-4">Con il piano Pro</td><td className="py-2 pr-4">A pagamento</td><td className="py-2">No</td></tr>
               <tr><td className="py-2 pr-4">Capelli e bordi complessi</td><td className="py-2 pr-4">Buono</td><td className="py-2 pr-4">Eccellente</td><td className="py-2">Buono</td></tr>
             </tbody>
           </table>
         </div>
 
-        <h2 id="consigli" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="consigli" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Consigli per un risultato pulito
         </h2>
         <p>
@@ -312,41 +312,41 @@ export default function Page() {
           piccolo ritocco manuale dopo il download.
         </p>
 
-        <h2 id="faq" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="faq" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Domande frequenti
         </h2>
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">Il tool è davvero gratuito?</h3>
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">Il tool è davvero gratuito?</h3>
         <p>
           Sì. Puoi rimuovere lo sfondo da fino a 20 foto gratuitamente, senza carta di credito e
           senza account. Il piano Pro sblocca il batch fino a 500 foto e il download in ZIP.
         </p>
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">Le mie foto vengono caricate su un server?</h3>
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">Le mie foto vengono caricate su un server?</h3>
         <p>
           No. L&apos;elaborazione avviene interamente nel tuo browser, sul tuo dispositivo. Le
           immagini non lasciano mai il tuo computer o telefono.
         </p>
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">Funziona su iPhone e Android?</h3>
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">Funziona su iPhone e Android?</h3>
         <p>
           Sì, da qualsiasi browser mobile, senza installare app. Apri il tool dal telefono, carica
           la foto e scarica il risultato direttamente sul dispositivo.
         </p>
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">Posso mettere un nuovo sfondo dopo?</h3>
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">Posso mettere un nuovo sfondo dopo?</h3>
         <p>
           Sì. Ottieni un PNG trasparente, il file di partenza giusto per aggiungere un nuovo sfondo
           con qualsiasi editor, anche gratuito.
         </p>
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">Che formato ottengo?</h3>
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">Che formato ottengo?</h3>
         <p>
           Sempre PNG con canale alfa (sfondo trasparente). Il JPG non supporta la trasparenza,
           quindi il PNG è l&apos;unico formato corretto per questo uso.
         </p>
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">Quante foto insieme?</h3>
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">Quante foto insieme?</h3>
         <p>
           Fino a 20 per sessione con il piano gratuito, fino a 500 con il Pro e download in un
           unico ZIP.
         </p>
 
-        <h2 className="text-lg font-semibold text-gray-900 dark:text-[#E5E5E5] mt-8 mb-3">Guide correlate</h2>
+        <h2 className="font-display text-lg font-semibold text-gray-900 mt-8 mb-3">Guide correlate</h2>
         <ul className="list-disc pl-5 space-y-1">
           <li><Link href="/it/blog/come-ridurre-peso-di-una-foto" className="underline">Come ridurre il peso di una foto</Link></li>
           <li><Link href="/it/blog/come-convertire-heic-in-jpg" className="underline">Come convertire HEIC in JPG</Link></li>

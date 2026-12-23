@@ -136,18 +136,18 @@ export default function BatchWatermarkPhotosFreePage() {
           "Batch processing lets you watermark hundreds of photos in seconds with consistent placement, size, and opacity across every image.",
         ]}
         ctaBlock={
-          <div className="bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 rounded-md p-6">
-                        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mb-2">
+          <div className="bg-paper border border-hair rounded-md p-6">
+                        <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
                           Protect your photos with a watermark- free, no signup
                         </h3>
-                        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-4">
+                        <p className="text-sm text-gray-600 mb-4">
                           Add text, logo, or QR code watermarks to your entire photo
                           batch in seconds with SammaPix Watermark. Runs entirely in your
                           browser- your images never leave your device.
                         </p>
                         <Link
                           href="/tools/stampit"
-                          className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 dark:bg-white text-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors"
+                          className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
                         >
                           Open StampIt
                           <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -156,11 +156,11 @@ export default function BatchWatermarkPhotosFreePage() {
         }
       >
         {/* Article body content */}
-            <h2 id="why-watermark" className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4">
+            <h2 id="why-watermark" className="text-lg font-semibold text-ink mt-10 mb-4">
               Why watermark your photos
             </h2>
 
-            <p className="text-sm text-[#737373] leading-relaxed mb-4">
+            <p className="text-sm text-grey leading-relaxed mb-4">
               Image theft is not a niche concern. Millions of photos are used
               without permission every day- on blogs, social media, product
               listings, and commercial campaigns. Without a watermark, there is
@@ -170,13 +170,13 @@ export default function BatchWatermarkPhotosFreePage() {
               significantly harder to pass off as original.
             </p>
 
-            <p className="text-sm text-[#737373] leading-relaxed mb-4">
+            <p className="text-sm text-grey leading-relaxed mb-4">
               Under{" "}
               <a
                 href="https://www.copyright.gov/help/faq/faq-general.html"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors"
+                className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
               >
                 U.S. copyright law
               </a>
@@ -188,7 +188,7 @@ export default function BatchWatermarkPhotosFreePage() {
               intentional removal a separate legal violation under the DMCA.
             </p>
 
-            <p className="text-sm text-[#737373] leading-relaxed mb-4">
+            <p className="text-sm text-grey leading-relaxed mb-4">
               Beyond legal protection, watermarks are a branding tool. Every
               image you share is a potential touchpoint. A clean, well-placed
               watermark with your name, website, or logo turns each photo into
@@ -197,59 +197,59 @@ export default function BatchWatermarkPhotosFreePage() {
               points viewers back to you.
             </p>
 
-            <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mt-8 mb-3">
+            <h3 className="font-display text-base font-semibold text-ink mt-8 mb-3">
               Who needs watermarks most
             </h3>
 
-            <ul className="text-sm text-[#737373] leading-relaxed mb-4 list-disc pl-5 space-y-2">
+            <ul className="text-sm text-grey leading-relaxed mb-4 list-disc pl-5 space-y-2">
               <li>
-                <strong className="text-gray-800 dark:text-[#E5E5E5]">
+                <strong className="text-gray-800">
                   Professional photographers
                 </strong>{" "}
                 sharing portfolio images online before client delivery
               </li>
               <li>
-                <strong className="text-gray-800 dark:text-[#E5E5E5]">
+                <strong className="text-gray-800">
                   Stock photographers
                 </strong>{" "}
                 who need to display preview versions of images for sale
               </li>
               <li>
-                <strong className="text-gray-800 dark:text-[#E5E5E5]">
+                <strong className="text-gray-800">
                   Content creators and bloggers
                 </strong>{" "}
                 who publish original photography with their work
               </li>
               <li>
-                <strong className="text-gray-800 dark:text-[#E5E5E5]">
+                <strong className="text-gray-800">
                   Businesses and agencies
                 </strong>{" "}
                 protecting proprietary product images or marketing materials
               </li>
               <li>
-                <strong className="text-gray-800 dark:text-[#E5E5E5]">
+                <strong className="text-gray-800">
                   Social media creators
                 </strong>{" "}
                 building a visual brand across platforms
               </li>
             </ul>
 
-            <h2 id="types-of-watermarks" className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4">
+            <h2 id="types-of-watermarks" className="text-lg font-semibold text-ink mt-10 mb-4">
               Types of watermarks: text, logo, and QR code
             </h2>
 
-            <p className="text-sm text-[#737373] leading-relaxed mb-4">
+            <p className="text-sm text-grey leading-relaxed mb-4">
               Not all watermarks serve the same purpose. Choosing the right
               type depends on your goals- whether you are primarily focused on
               deterrence, branding, or driving traffic to a specific
               destination.
             </p>
 
-            <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mt-8 mb-3">
+            <h3 className="font-display text-base font-semibold text-ink mt-8 mb-3">
               Text watermarks
             </h3>
 
-            <p className="text-sm text-[#737373] leading-relaxed mb-4">
+            <p className="text-sm text-grey leading-relaxed mb-4">
               A text watermark is the simplest and most common form. It
               typically includes your name, business name, website URL, or a
               copyright notice (e.g., &ldquo;&copy; 2026 Jane Doe Photography&rdquo;).
@@ -258,13 +258,13 @@ export default function BatchWatermarkPhotosFreePage() {
               your brand with opacity and color adjustments.
             </p>
 
-            <p className="text-sm text-[#737373] leading-relaxed mb-4">
+            <p className="text-sm text-grey leading-relaxed mb-4">
               According to{" "}
               <a
                 href="https://photographylife.com/how-to-watermark-photos"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors"
+                className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
               >
                 Photography Life
               </a>
@@ -275,11 +275,11 @@ export default function BatchWatermarkPhotosFreePage() {
               backgrounds than solid black or color text.
             </p>
 
-            <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mt-8 mb-3">
+            <h3 className="font-display text-base font-semibold text-ink mt-8 mb-3">
               Logo watermarks
             </h3>
 
-            <p className="text-sm text-[#737373] leading-relaxed mb-4">
+            <p className="text-sm text-grey leading-relaxed mb-4">
               A logo watermark uses your visual identity- a symbol, monogram,
               or full logo- instead of or in addition to text. Logo watermarks
               are more distinctive and harder to crop out when placed centrally.
@@ -288,18 +288,18 @@ export default function BatchWatermarkPhotosFreePage() {
               pause to read text.
             </p>
 
-            <p className="text-sm text-[#737373] leading-relaxed mb-4">
+            <p className="text-sm text-grey leading-relaxed mb-4">
               For logo watermarks to work well, the logo needs to be a PNG with
               a transparent background. A solid-background logo placed over a
               photo creates an unsightly box that detracts from the image. PNG
               transparency lets the logo blend smoothly at any opacity level.
             </p>
 
-            <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mt-8 mb-3">
+            <h3 className="font-display text-base font-semibold text-ink mt-8 mb-3">
               QR code watermarks
             </h3>
 
-            <p className="text-sm text-[#737373] leading-relaxed mb-4">
+            <p className="text-sm text-grey leading-relaxed mb-4">
               QR code watermarks are a newer approach that turns every shared
               image into a direct link. Embed a QR code pointing to your
               portfolio, website, or licensing page and anyone who scans it- 
@@ -311,7 +311,7 @@ export default function BatchWatermarkPhotosFreePage() {
             </p>
 
             {/* Second Unsplash image */}
-            <div className="my-8 rounded-md overflow-hidden border border-gray-100 dark:border-[#2A2A2A]">
+            <div className="my-8 rounded-md overflow-hidden border border-gray-100">
               <img
                 src="https://images.unsplash.com/photo-1452587925148-ce544e77e70d?w=800&q=80"
                 alt="Camera equipment laid out for a photography session"
@@ -320,7 +320,7 @@ export default function BatchWatermarkPhotosFreePage() {
                 height={533}
                 loading="lazy"
               />
-              <p className="text-xs text-gray-400 dark:text-[#737373] px-3 py-2 bg-gray-50 dark:bg-[#212121]">
+              <p className="text-xs text-gray-400 px-3 py-2 bg-gray-50">
                 Photo by{" "}
                 <a
                   href="https://unsplash.com/photos/photo-1452587925148-ce544e77e70d"
@@ -333,11 +333,11 @@ export default function BatchWatermarkPhotosFreePage() {
               </p>
             </div>
 
-            <h2 id="batch-workflow" className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4">
+            <h2 id="batch-workflow" className="text-lg font-semibold text-ink mt-10 mb-4">
               The batch watermarking workflow
             </h2>
 
-            <p className="text-sm text-[#737373] leading-relaxed mb-4">
+            <p className="text-sm text-grey leading-relaxed mb-4">
               Watermarking individual photos in a photo editor is fine for a
               handful of images. For any volume beyond that- a client delivery,
               a social media batch, or a stock photo export- you need a
@@ -345,18 +345,18 @@ export default function BatchWatermarkPhotosFreePage() {
               intervention on each one.
             </p>
 
-            <p className="text-sm text-[#737373] leading-relaxed mb-4">
+            <p className="text-sm text-grey leading-relaxed mb-4">
               The standard batch watermarking workflow has four steps: prepare
               your watermark asset, configure the placement and styling rules,
               run the batch, and verify a sample of the outputs. The first two
               steps are one-time setup; the last two are repeatable in seconds.
             </p>
 
-            <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mt-8 mb-3">
+            <h3 className="font-display text-base font-semibold text-ink mt-8 mb-3">
               What makes a good watermark asset
             </h3>
 
-            <ul className="text-sm text-[#737373] leading-relaxed mb-4 list-disc pl-5 space-y-2">
+            <ul className="text-sm text-grey leading-relaxed mb-4 list-disc pl-5 space-y-2">
               <li>
                 For logos: a PNG file with transparent background, at least
                 400px wide for high-resolution output
@@ -379,14 +379,14 @@ export default function BatchWatermarkPhotosFreePage() {
               </li>
             </ul>
 
-            <h2 id="step-by-step" className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4">
+            <h2 id="step-by-step" className="text-lg font-semibold text-ink mt-10 mb-4">
               Step-by-step: batch watermark photos with SammaPix StampIt
             </h2>
 
-            <p className="text-sm text-[#737373] leading-relaxed mb-4">
+            <p className="text-sm text-grey leading-relaxed mb-4">
               <Link
                 href="/tools/stampit"
-                className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors"
+                className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
               >
                 SammaPix StampIt
               </Link>{" "}
@@ -396,15 +396,15 @@ export default function BatchWatermarkPhotosFreePage() {
               it from start to finish.
             </p>
 
-            <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mt-8 mb-3">
+            <h3 className="font-display text-base font-semibold text-ink mt-8 mb-3">
               Step 1 - Open StampIt
             </h3>
 
-            <p className="text-sm text-[#737373] leading-relaxed mb-4">
+            <p className="text-sm text-grey leading-relaxed mb-4">
               Go to{" "}
               <Link
                 href="/tools/stampit"
-                className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors"
+                className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
               >
                 sammapix.com/tools/stampit
               </Link>
@@ -414,11 +414,11 @@ export default function BatchWatermarkPhotosFreePage() {
               applications.
             </p>
 
-            <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mt-8 mb-3">
+            <h3 className="font-display text-base font-semibold text-ink mt-8 mb-3">
               Step 2 - Drop your photos into the upload zone
             </h3>
 
-            <p className="text-sm text-[#737373] leading-relaxed mb-4">
+            <p className="text-sm text-grey leading-relaxed mb-4">
               Drag and drop your photos directly onto the upload zone, or click
               to select files. Watermark accepts JPEG, PNG, and WebP files. You
               can add as many images as needed in one batch- there is no
@@ -426,11 +426,11 @@ export default function BatchWatermarkPhotosFreePage() {
               in groups of 200–300 to keep the browser session stable.
             </p>
 
-            <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mt-8 mb-3">
+            <h3 className="font-display text-base font-semibold text-ink mt-8 mb-3">
               Step 3 - Choose your watermark type
             </h3>
 
-            <p className="text-sm text-[#737373] leading-relaxed mb-4">
+            <p className="text-sm text-grey leading-relaxed mb-4">
               Select from three watermark modes: Text, Logo (image), or QR
               Code. For text watermarks, type your desired text and choose your
               font, size, and color. For logo watermarks, upload your PNG file
@@ -438,11 +438,11 @@ export default function BatchWatermarkPhotosFreePage() {
               Watermark generates the code automatically.
             </p>
 
-            <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mt-8 mb-3">
+            <h3 className="font-display text-base font-semibold text-ink mt-8 mb-3">
               Step 4 - Configure placement and opacity
             </h3>
 
-            <p className="text-sm text-[#737373] leading-relaxed mb-4">
+            <p className="text-sm text-grey leading-relaxed mb-4">
               Use the position grid to choose where the watermark appears on
               each photo: nine standard positions (corners, edges, center) plus
               a custom coordinate option for precise placement. Set the opacity
@@ -452,11 +452,11 @@ export default function BatchWatermarkPhotosFreePage() {
               scales consistently across photos of different dimensions.
             </p>
 
-            <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mt-8 mb-3">
+            <h3 className="font-display text-base font-semibold text-ink mt-8 mb-3">
               Step 5 - Preview before processing
             </h3>
 
-            <p className="text-sm text-[#737373] leading-relaxed mb-4">
+            <p className="text-sm text-grey leading-relaxed mb-4">
               Watermark shows a live preview of the watermark applied to the
               first image in your batch. Adjust placement, size, and opacity
               until the result looks exactly right. Changes update in real time.
@@ -464,11 +464,11 @@ export default function BatchWatermarkPhotosFreePage() {
               than to re-process an entire batch after spotting an issue.
             </p>
 
-            <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mt-8 mb-3">
+            <h3 className="font-display text-base font-semibold text-ink mt-8 mb-3">
               Step 6 - Apply to all and download
             </h3>
 
-            <p className="text-sm text-[#737373] leading-relaxed mb-4">
+            <p className="text-sm text-grey leading-relaxed mb-4">
               Click &ldquo;Watermark All&rdquo; to apply your settings to every image in
               the batch simultaneously. Processing happens locally in your
               browser- all images are processed in parallel using Web Workers,
@@ -477,12 +477,12 @@ export default function BatchWatermarkPhotosFreePage() {
               archive. Original files are never modified.
             </p>
 
-            <p className="text-sm text-[#737373] leading-relaxed mb-4">
+            <p className="text-sm text-grey leading-relaxed mb-4">
               If you need to reduce file sizes before delivery, run your
               watermarked images through the{" "}
               <Link
                 href="/tools/compress"
-                className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors"
+                className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
               >
                 SammaPix Compress tool
               </Link>{" "}
@@ -490,29 +490,29 @@ export default function BatchWatermarkPhotosFreePage() {
             </p>
 
             {/* CTA box */}
-            <div className="my-8 bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 rounded-md p-6">
-              <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mb-2">
+            <div className="my-8 bg-paper border border-hair rounded-md p-6">
+              <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
                 Batch watermark your photos now- free, no signup
               </h3>
-              <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-4">
+              <p className="text-sm text-gray-600 mb-4">
                 Drop your images into Watermark and apply text, logo, or QR code
                 watermarks to your entire photo batch in seconds. Runs entirely
                 in your browser- your files never leave your device.
               </p>
               <Link
                 href="/tools/stampit"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 dark:bg-white text-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
               >
                 Open StampIt
                 <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
               </Link>
             </div>
 
-            <h2 id="best-practices" className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4">
+            <h2 id="best-practices" className="text-lg font-semibold text-ink mt-10 mb-4">
               Best practices for watermark placement, opacity, and size
             </h2>
 
-            <p className="text-sm text-[#737373] leading-relaxed mb-4">
+            <p className="text-sm text-grey leading-relaxed mb-4">
               A poorly designed watermark is almost as bad as no watermark.
               Too aggressive and it ruins the image; too subtle and it fails to
               protect it. These principles come from working with professional
@@ -520,20 +520,20 @@ export default function BatchWatermarkPhotosFreePage() {
               use while maintaining image quality.
             </p>
 
-            <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mt-8 mb-3">
+            <h3 className="font-display text-base font-semibold text-ink mt-8 mb-3">
               Placement
             </h3>
 
-            <ul className="text-sm text-[#737373] leading-relaxed mb-4 list-disc pl-5 space-y-2">
+            <ul className="text-sm text-grey leading-relaxed mb-4 list-disc pl-5 space-y-2">
               <li>
-                <strong className="text-gray-800 dark:text-[#E5E5E5]">
+                <strong className="text-gray-800">
                   Bottom-right corner
                 </strong>{" "}
                 is the industry standard for non-intrusive watermarks. It is
                 visible but does not interfere with the main subject.
               </li>
               <li>
-                <strong className="text-gray-800 dark:text-[#E5E5E5]">
+                <strong className="text-gray-800">
                   Center placement at 30–40% opacity
                 </strong>{" "}
                 is harder to crop out and more effective as a deterrent, but
@@ -541,7 +541,7 @@ export default function BatchWatermarkPhotosFreePage() {
                 theft is a serious concern.
               </li>
               <li>
-                <strong className="text-gray-800 dark:text-[#E5E5E5]">
+                <strong className="text-gray-800">
                   Avoid pure white space
                 </strong>{" "}
                 in corners- a watermark placed over a white sky or blank
@@ -549,7 +549,7 @@ export default function BatchWatermarkPhotosFreePage() {
                 fill tool. Place it over areas with varied texture and tone.
               </li>
               <li>
-                <strong className="text-gray-800 dark:text-[#E5E5E5]">
+                <strong className="text-gray-800">
                   Tiled watermarks
                 </strong>{" "}
                 (the watermark repeated across the entire image as a diagonal
@@ -558,11 +558,11 @@ export default function BatchWatermarkPhotosFreePage() {
               </li>
             </ul>
 
-            <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mt-8 mb-3">
+            <h3 className="font-display text-base font-semibold text-ink mt-8 mb-3">
               Opacity
             </h3>
 
-            <p className="text-sm text-[#737373] leading-relaxed mb-4">
+            <p className="text-sm text-grey leading-relaxed mb-4">
               The right opacity depends on the purpose of the watermark. For
               portfolio images that you want to look professional, 25–45%
               opacity is the sweet spot- visible but not intrusive. For
@@ -573,11 +573,11 @@ export default function BatchWatermarkPhotosFreePage() {
               invisible and serves little protective purpose.
             </p>
 
-            <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mt-8 mb-3">
+            <h3 className="font-display text-base font-semibold text-ink mt-8 mb-3">
               Size
             </h3>
 
-            <p className="text-sm text-[#737373] leading-relaxed mb-4">
+            <p className="text-sm text-grey leading-relaxed mb-4">
               Size your watermark as a percentage of the image width rather
               than in absolute pixels. A watermark that is 12% of the image
               width will look consistent on a 600px thumbnail and a 4000px
@@ -588,18 +588,18 @@ export default function BatchWatermarkPhotosFreePage() {
               the{" "}
               <Link
                 href="/tools/resizepack"
-                className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors"
+                className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
               >
                 SammaPix ResizePack
               </Link>{" "}
               to standardize dimensions before watermarking.
             </p>
 
-            <h2 id="watermark-debate" className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4">
+            <h2 id="watermark-debate" className="text-lg font-semibold text-ink mt-10 mb-4">
               The watermark vs no watermark debate
             </h2>
 
-            <p className="text-sm text-[#737373] leading-relaxed mb-4">
+            <p className="text-sm text-grey leading-relaxed mb-4">
               Not everyone agrees that watermarks are worth it. A vocal
               segment of the photography community argues that watermarks are
               ugly, outdated, and ineffective- that anyone determined to steal
@@ -608,11 +608,11 @@ export default function BatchWatermarkPhotosFreePage() {
               deserves a fair examination.
             </p>
 
-            <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mt-8 mb-3">
+            <h3 className="font-display text-base font-semibold text-ink mt-8 mb-3">
               The case against watermarks
             </h3>
 
-            <ul className="text-sm text-[#737373] leading-relaxed mb-4 list-disc pl-5 space-y-2">
+            <ul className="text-sm text-grey leading-relaxed mb-4 list-disc pl-5 space-y-2">
               <li>
                 AI-powered inpainting tools (Photoshop Generative Fill, Adobe
                 Firefly) can remove many watermarks in seconds. A motivated
@@ -634,11 +634,11 @@ export default function BatchWatermarkPhotosFreePage() {
               </li>
             </ul>
 
-            <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mt-8 mb-3">
+            <h3 className="font-display text-base font-semibold text-ink mt-8 mb-3">
               The case for watermarks
             </h3>
 
-            <ul className="text-sm text-[#737373] leading-relaxed mb-4 list-disc pl-5 space-y-2">
+            <ul className="text-sm text-grey leading-relaxed mb-4 list-disc pl-5 space-y-2">
               <li>
                 The majority of image theft is opportunistic, not deliberate.
                 A visible watermark stops the vast majority of casual copying- 
@@ -667,7 +667,7 @@ export default function BatchWatermarkPhotosFreePage() {
               </li>
             </ul>
 
-            <p className="text-sm text-[#737373] leading-relaxed mb-4">
+            <p className="text-sm text-grey leading-relaxed mb-4">
               The practical recommendation is nuanced. For high-traffic public
               sharing, a subtle corner watermark is worth the small aesthetic
               cost. For curated portfolio presentations to clients or galleries,
@@ -677,16 +677,16 @@ export default function BatchWatermarkPhotosFreePage() {
               is appropriate.
             </p>
 
-            <hr className="my-8 border-gray-100 dark:border-[#2A2A2A]" />
+            <hr className="my-8 border-gray-100" />
 
-            <h2 id="faq" className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4">
+            <h2 id="faq" className="text-lg font-semibold text-ink mt-10 mb-4">
               FAQ
             </h2>
 
-            <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mt-8 mb-3">
+            <h3 className="font-display text-base font-semibold text-ink mt-8 mb-3">
               Can I batch watermark photos for free without Photoshop?
             </h3>
-            <p className="text-sm text-[#737373] leading-relaxed mb-4">
+            <p className="text-sm text-grey leading-relaxed mb-4">
               Yes. Browser-based tools like SammaPix Watermark process your
               entire photo batch locally in your browser without any software
               installation, subscription, or Photoshop license. The Canvas API
@@ -694,10 +694,10 @@ export default function BatchWatermarkPhotosFreePage() {
               professional-quality watermarks to any number of images.
             </p>
 
-            <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mt-8 mb-3">
+            <h3 className="font-display text-base font-semibold text-ink mt-8 mb-3">
               Does watermarking reduce image quality?
             </h3>
-            <p className="text-sm text-[#737373] leading-relaxed mb-4">
+            <p className="text-sm text-grey leading-relaxed mb-4">
               The watermark is composited onto the image as a new layer before
               export. The underlying photo data is not modified. Quality loss
               during export depends on your output format and compression
@@ -705,10 +705,10 @@ export default function BatchWatermarkPhotosFreePage() {
               85 or PNG for lossless output to maintain full image quality.
             </p>
 
-            <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mt-8 mb-3">
+            <h3 className="font-display text-base font-semibold text-ink mt-8 mb-3">
               How do I make a watermark that cannot be easily removed?
             </h3>
-            <p className="text-sm text-[#737373] leading-relaxed mb-4">
+            <p className="text-sm text-grey leading-relaxed mb-4">
               No watermark is completely removal-proof, but tiled or diagonal
               repeat watermarks across the entire image are significantly harder
               to remove than corner watermarks. Placing the watermark over
@@ -718,10 +718,10 @@ export default function BatchWatermarkPhotosFreePage() {
               pattern at 30–50% opacity.
             </p>
 
-            <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mt-8 mb-3">
+            <h3 className="font-display text-base font-semibold text-ink mt-8 mb-3">
               What is the best watermark position for photography portfolios?
             </h3>
-            <p className="text-sm text-[#737373] leading-relaxed mb-4">
+            <p className="text-sm text-grey leading-relaxed mb-4">
               Bottom-right corner is the industry standard for portfolio work.
               It is visible, professional, and does not interfere with the main
               subject of the photo. For a consistent look across a portfolio,
@@ -730,10 +730,10 @@ export default function BatchWatermarkPhotosFreePage() {
               manual adjustment per image.
             </p>
 
-            <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mt-8 mb-3">
+            <h3 className="font-display text-base font-semibold text-ink mt-8 mb-3">
               Are my photos uploaded to a server when I use StampIt?
             </h3>
-            <p className="text-sm text-[#737373] leading-relaxed mb-4">
+            <p className="text-sm text-grey leading-relaxed mb-4">
               No. Watermark processes all images entirely in your browser. Your
               photos never leave your device- no upload, no server processing,
               no cloud storage. This is possible because modern browsers
@@ -742,10 +742,10 @@ export default function BatchWatermarkPhotosFreePage() {
               running entirely on your local hardware.
             </p>
 
-            <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mt-8 mb-3">
+            <h3 className="font-display text-base font-semibold text-ink mt-8 mb-3">
               Can I add a watermark to RAW files?
             </h3>
-            <p className="text-sm text-[#737373] leading-relaxed mb-4">
+            <p className="text-sm text-grey leading-relaxed mb-4">
               Browser-based tools including Watermark work with standard web
               image formats: JPEG, PNG, and WebP. RAW files (CR2, NEF, ARW,
               etc.) must be converted to JPEG or PNG before watermarking. Export

@@ -231,13 +231,13 @@ export default function Page() {
           <figure>
             <Link href="/portfolio">
               <img
-                src="https://www.sammapix.com/luca-sammarco.jpg"
+                src="/luca-sammarco.jpg"
                 alt="Photo de Luca Sammarco, fondateur de SammaPix, créant des contenus visuels"
                 className="w-full rounded-lg"
                 loading="eager"
               />
             </Link>
-            <figcaption className="text-xs text-[#A3A3A3] mt-2 text-center">
+            <figcaption className="text-xs text-grey/70 mt-2 text-center">
               Ajouter un label &ldquo;Made with AI&rdquo; prend moins de dix secondes par image.
               Photo du{" "}
               <Link href="/portfolio" className="underline">
@@ -248,18 +248,18 @@ export default function Page() {
           </figure>
         }
         ctaBlock={
-          <div className="bg-violet-50 dark:bg-violet-950/30 border border-violet-200 dark:border-violet-900 rounded-md p-6">
-            <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mb-2">
+          <div className="bg-paper border border-hair rounded-md p-6">
+            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
               Ajoutez le label &ldquo;Made with AI&rdquo; maintenant, gratuitement
             </h3>
-            <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-4">
+            <p className="text-sm text-gray-600 mb-4">
               L&apos;outil AI Label de SammaPix fonctionne entièrement dans le navigateur. Aucune
               installation, aucun téléversement de fichier sur un serveur, aucune inscription pour
               l&apos;usage de base. Chargez votre image, configurez le label et téléchargez.
             </p>
             <Link
               href="/tools/ai-label"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 dark:bg-white text-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
             >
               Essayer AI Label gratuitement
               <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -272,7 +272,7 @@ export default function Page() {
         {/* ------------------------------------------------------------------ */}
         <h2
           id="pourquoi-etiqueter"
-          className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight"
+          className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight"
         >
           Pourquoi étiqueter vos images générées par l&apos;IA
         </h2>
@@ -301,7 +301,7 @@ export default function Page() {
           clairement l&apos;usage de l&apos;IA est perçu positivement comme un signe de transparence
           et de confiance, à condition que le label soit sobre et bien intégré visuellement.
         </p>
-        <p className="text-xs text-gray-500 dark:text-[#A3A3A3] border-l-2 border-gray-200 dark:border-gray-700 pl-3 mt-4">
+        <p className="text-xs text-gray-500 border-l-2 border-gray-200 pl-3 mt-4">
           Note: cet article fournit des informations de caractère général et ne constitue pas un
           conseil juridique. Pour une évaluation de votre situation spécifique, consultez un
           professionnel qualifié.
@@ -312,7 +312,7 @@ export default function Page() {
         {/* ------------------------------------------------------------------ */}
         <h2
           id="guide-etape-par-etape"
-          className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight"
+          className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight"
         >
           Guide étape par étape avec l&apos;outil AI Label de SammaPix
         </h2>
@@ -326,7 +326,7 @@ export default function Page() {
           pour l&apos;usage de base. Voici comment procéder.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Étape 1: ouvrir l&apos;outil AI Label
         </h3>
         <p>
@@ -339,7 +339,7 @@ export default function Page() {
           Safari, Edge). Aucune extension ni aucun logiciel supplémentaire n&apos;est nécessaire.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Étape 2: charger votre image
         </h3>
         <p>
@@ -355,7 +355,7 @@ export default function Page() {
           même s&apos;il s&apos;agit d&apos;images commerciales sensibles avant publication.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Étape 3: configurer le label
         </h3>
         <p>
@@ -385,7 +385,7 @@ export default function Page() {
           </li>
         </ul>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Étape 4: télécharger l&apos;image étiquetée
         </h3>
         <p>
@@ -401,7 +401,7 @@ export default function Page() {
         {/* ------------------------------------------------------------------ */}
         <h2
           id="configurer-label"
-          className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight"
+          className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight"
         >
           Configurer le label: position, style et taille
         </h2>
@@ -410,7 +410,7 @@ export default function Page() {
           qualité visuelle. Voici les principes à retenir pour chaque paramètre.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Choisir la bonne position
         </h3>
         <p>
@@ -427,7 +427,7 @@ export default function Page() {
           générale.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Trouver la bonne taille
         </h3>
         <p>
@@ -443,7 +443,7 @@ export default function Page() {
           surface trop réduite où il deviendrait illisible.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Style pour les contenus artistiques et satiriques
         </h3>
         <p>
@@ -460,7 +460,7 @@ export default function Page() {
         {/* ------------------------------------------------------------------ */}
         <h2
           id="traitement-par-lot"
-          className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight"
+          className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight"
         >
           Traitement par lot pour les agences et créateurs prolifiques
         </h2>
@@ -501,7 +501,7 @@ export default function Page() {
         {/* ------------------------------------------------------------------ */}
         <h2
           id="bonnes-pratiques"
-          className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight"
+          className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight"
         >
           Bonnes pratiques d&apos;étiquetage des images IA
         </h2>
@@ -510,7 +510,7 @@ export default function Page() {
           conformité, qualité visuelle et confiance du public.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Étiqueter avant de publier, pas après
         </h3>
         <p>
@@ -522,7 +522,7 @@ export default function Page() {
           ordre.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Combiner label sur l&apos;image et déclaration dans la légende
         </h3>
         <p>
@@ -533,7 +533,7 @@ export default function Page() {
           lecteurs les plus attentifs. Les deux ensemble constituent la pratique optimale.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Utiliser les déclarations natives des plateformes sociales
         </h3>
         <p>
@@ -544,7 +544,7 @@ export default function Page() {
           label sur l&apos;image elle-même.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Supprimer les métadonnées sensibles avant publication
         </h3>
         <p>
@@ -558,7 +558,7 @@ export default function Page() {
           , qui fonctionne également entièrement dans le navigateur et sans téléversement.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Documenter vos pratiques d&apos;étiquetage
         </h3>
         <p>
@@ -573,7 +573,7 @@ export default function Page() {
         {/* ------------------------------------------------------------------ */}
         <h2
           id="alternatives"
-          className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight"
+          className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight"
         >
           Alternatives à l&apos;outil AI Label
         </h2>
@@ -585,60 +585,60 @@ export default function Page() {
         <div className="overflow-x-auto mt-4">
           <table className="w-full text-sm border-collapse">
             <thead>
-              <tr className="bg-gray-50 dark:bg-gray-800/50">
-                <th className="text-left font-semibold p-3 border border-gray-200 dark:border-gray-700">
+              <tr className="bg-gray-50">
+                <th className="text-left font-semibold p-3 border border-gray-200">
                   Méthode
                 </th>
-                <th className="text-left font-semibold p-3 border border-gray-200 dark:border-gray-700">
+                <th className="text-left font-semibold p-3 border border-gray-200">
                   Avantages
                 </th>
-                <th className="text-left font-semibold p-3 border border-gray-200 dark:border-gray-700">
+                <th className="text-left font-semibold p-3 border border-gray-200">
                   Limites
                 </th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-gray-700">
+                <td className="p-3 border border-gray-200">
                   AI Label SammaPix
                 </td>
-                <td className="p-3 border border-gray-200 dark:border-gray-700">
+                <td className="p-3 border border-gray-200">
                   Gratuit, navigateur, aucun téléversement, personnalisable, lot Pro
                 </td>
-                <td className="p-3 border border-gray-200 dark:border-gray-700">
+                <td className="p-3 border border-gray-200">
                   Lot réservé aux abonnés Pro
                 </td>
               </tr>
-              <tr className="bg-gray-50/50 dark:bg-gray-800/20">
-                <td className="p-3 border border-gray-200 dark:border-gray-700">
+              <tr className="bg-gray-50/50">
+                <td className="p-3 border border-gray-200">
                   Déclarations natives (Instagram, LinkedIn, YouTube)
                 </td>
-                <td className="p-3 border border-gray-200 dark:border-gray-700">
+                <td className="p-3 border border-gray-200">
                   Intégrées à la plateforme, sans effort supplémentaire
                 </td>
-                <td className="p-3 border border-gray-200 dark:border-gray-700">
+                <td className="p-3 border border-gray-200">
                   Ne suivent pas l&apos;image hors plateforme, visibles uniquement aux connectés
                 </td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-gray-700">
+                <td className="p-3 border border-gray-200">
                   Logiciel de retouche (Photoshop, GIMP)
                 </td>
-                <td className="p-3 border border-gray-200 dark:border-gray-700">
+                <td className="p-3 border border-gray-200">
                   Contrôle total sur le rendu visuel
                 </td>
-                <td className="p-3 border border-gray-200 dark:border-gray-700">
+                <td className="p-3 border border-gray-200">
                   Requiert un logiciel installé, plus long pour chaque image
                 </td>
               </tr>
-              <tr className="bg-gray-50/50 dark:bg-gray-800/20">
-                <td className="p-3 border border-gray-200 dark:border-gray-700">
+              <tr className="bg-gray-50/50">
+                <td className="p-3 border border-gray-200">
                   Légende textuelle uniquement
                 </td>
-                <td className="p-3 border border-gray-200 dark:border-gray-700">
+                <td className="p-3 border border-gray-200">
                   Simple et rapide à rédiger
                 </td>
-                <td className="p-3 border border-gray-200 dark:border-gray-700">
+                <td className="p-3 border border-gray-200">
                   Ne suit pas l&apos;image si elle est partagée sans contexte
                 </td>
               </tr>
@@ -658,7 +658,7 @@ export default function Page() {
         {/* ------------------------------------------------------------------ */}
         {/* AJOUTER UN TAMPON EN PLUS DU LABEL                                  */}
         {/* ------------------------------------------------------------------ */}
-        <h2 className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 className="font-display text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Ajouter un tampon de marque en complément du label IA
         </h2>
         <p>
@@ -683,12 +683,12 @@ export default function Page() {
         {/* ------------------------------------------------------------------ */}
         <h2
           id="faq"
-          className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight"
+          className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight"
         >
           Questions fréquentes
         </h2>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           L&apos;outil AI Label de SammaPix est-il vraiment gratuit?
         </h3>
         <p>
@@ -698,7 +698,7 @@ export default function Page() {
           particulièrement utile pour les agences et les créateurs produisant du contenu en volume.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Mon image est-elle téléversée vers un serveur?
         </h3>
         <p>
@@ -708,7 +708,7 @@ export default function Page() {
           s&apos;agit d&apos;images commerciales sensibles avant publication.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Puis-je personnaliser le texte du label?
         </h3>
         <p>
@@ -718,7 +718,7 @@ export default function Page() {
           le style sont également personnalisables, avec une prévisualisation en temps réel.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Un label visible sur l&apos;image suffit-il pour se conformer à l&apos;AI Act?
         </h3>
         <p>
@@ -730,7 +730,7 @@ export default function Page() {
           qualifié.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Comment traiter plusieurs images à la fois?
         </h3>
         <p>
@@ -743,7 +743,7 @@ export default function Page() {
         {/* ------------------------------------------------------------------ */}
         {/* GUIDES ASSOCIÉS                                                     */}
         {/* ------------------------------------------------------------------ */}
-        <h2 className="text-lg font-semibold text-gray-900 dark:text-[#E5E5E5] mt-8 mb-3">
+        <h2 className="font-display text-lg font-semibold text-gray-900 mt-8 mb-3">
           Guides associés
         </h2>
         <ul className="list-disc pl-5 space-y-1">

@@ -185,22 +185,22 @@ export default function FreeImageOptimizationToolsOnlinePage() {
                 className="w-full rounded-lg"
                 loading="eager"
               />
-              <figcaption className="text-xs text-[#A3A3A3] mt-2 text-center">
+              <figcaption className="text-xs text-grey/70 mt-2 text-center">
                 Choosing the right image optimization tool can save hours of manual work. Photo by Luke Chesser on Unsplash
               </figcaption>
             </figure>
         }
         ctaBlock={
-          <div className="bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 rounded-md p-6">
-            <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mb-2">
+          <div className="bg-paper border border-hair rounded-md p-6">
+            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
               Optimize your images now , free, no upload required
             </h3>
-            <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-4">
+            <p className="text-sm text-gray-600 mb-4">
               Drop your images into SammaPix and reduce file sizes by up to 80% without visible quality loss. Runs entirely in your browser . Your files never leave your device. Supports JPEG, PNG, WebP, HEIC, and AVIF with bulk processing and no daily limits.
             </p>
             <Link
               href="/tools/compress"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 dark:bg-white text-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
             >
               Try SammaPix, Free
               <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -210,18 +210,18 @@ export default function FreeImageOptimizationToolsOnlinePage() {
       >
 
 
-            <h2 id="why-optimization-matters" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight" >
+            <h2 id="why-optimization-matters" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight" >
               Why image optimization matters in 2026
             </h2>
 
-            <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+            <p className="text-sm text-gray-600 leading-relaxed mb-3">
               Images account for roughly 50% of the total bytes transferred on
               the average web page, according to the{" "}
               <a
                 href="https://httparchive.org/reports/page-weight"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors"
+                className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
               >
                 HTTP Archive
               </a>
@@ -231,7 +231,7 @@ export default function FreeImageOptimizationToolsOnlinePage() {
               Akamai&apos;s research , and images are almost always the largest
               single contributor to that delay.
             </p>
-            <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+            <p className="text-sm text-gray-600 leading-relaxed mb-3">
               The good news is that the best free image optimization tools
               online can reduce image file sizes by 60–80% with no visible
               quality loss. The question is which tool fits your specific
@@ -239,35 +239,35 @@ export default function FreeImageOptimizationToolsOnlinePage() {
               not, browser-based or server-based processing.
             </p>
 
-            <h2 id="how-we-evaluated" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight" >
+            <h2 id="how-we-evaluated" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight" >
               How we evaluated these tools
             </h2>
 
-            <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+            <p className="text-sm text-gray-600 leading-relaxed mb-3">
               Each tool was tested with the same set of source images: a 4.2MB
               JPEG landscape photo, a 1.8MB PNG logo with transparency, and a
               3.1MB HEIC file from an iPhone. We measured output file size at
               default settings and at quality 80 where applicable, and noted
               any limits on free usage, format support, and batch capabilities.
             </p>
-            <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+            <p className="text-sm text-gray-600 leading-relaxed mb-3">
               Tools are ranked by overall value for free users, accounting for
               compression quality, privacy, format support, and usability. We
               have no commercial relationship with any of the tools in this
               list other than SammaPix, which we built.
             </p>
 
-            <hr className="my-8 border-gray-100 dark:border-[#2A2A2A]" />
+            <hr className="my-8 border-gray-100" />
 
             {/* Tool 1 - SammaPix */}
-            <h2 id="sammapix" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-1 tracking-tight" >
+            <h2 id="sammapix" className="text-xl font-semibold text-gray-900 mt-10 mb-1 tracking-tight" >
               1. SammaPix: Best overall free image optimizer
             </h2>
             <p className="text-xs font-medium uppercase tracking-wide text-green-700 mb-4">
               Editor&apos;s Pick
             </p>
 
-            <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+            <p className="text-sm text-gray-600 leading-relaxed mb-3">
               SammaPix is a browser-based image optimization tool that runs
               entirely on your device. No files are ever uploaded to a server
               , all compression, conversion, and renaming happens locally using
@@ -276,10 +276,10 @@ export default function FreeImageOptimizationToolsOnlinePage() {
               plan.
             </p>
 
-            <p className="text-sm font-semibold text-gray-800 dark:text-[#E5E5E5] mt-4 mb-1">
+            <p className="text-sm font-semibold text-gray-800 mt-4 mb-1">
               Benchmark result
             </p>
-            <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+            <p className="text-sm text-gray-600 leading-relaxed mb-3">
               A 4.2MB JPEG compressed to quality 80 came out at 890KB , a 79%
               reduction with no visible quality difference at normal screen
               sizes. The 1.8MB PNG was losslessly recompressed to 1.3MB (28%
@@ -289,37 +289,37 @@ export default function FreeImageOptimizationToolsOnlinePage() {
             </p>
 
             <ul className="mb-4">
-              <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-1.5 list-disc">
-                <strong className="text-gray-800 dark:text-[#E5E5E5]">100% browser-based:</strong> files never leave your device — strongest privacy guarantee in this comparison
+              <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
+                <strong className="text-gray-800">100% browser-based:</strong> files never leave your device — strongest privacy guarantee in this comparison
               </li>
-              <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-1.5 list-disc">
-                <strong className="text-gray-800 dark:text-[#E5E5E5]">Widest format support:</strong> JPEG, PNG, WebP, HEIC, AVIF . The only free tool handling HEIC without server upload
+              <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
+                <strong className="text-gray-800">Widest format support:</strong> JPEG, PNG, WebP, HEIC, AVIF . The only free tool handling HEIC without server upload
               </li>
-              <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-1.5 list-disc">
-                <strong className="text-gray-800 dark:text-[#E5E5E5]">Bulk processing with no daily cap:</strong> process 20+ images at once on the free plan, unlimited on Pro
+              <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
+                <strong className="text-gray-800">Bulk processing with no daily cap:</strong> process 20+ images at once on the free plan, unlimited on Pro
               </li>
-              <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-1.5 list-disc">
-                <strong className="text-gray-800 dark:text-[#E5E5E5]">AI rename included:</strong> automatically generates SEO-friendly filenames from image content (10 free uses/day)
+              <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
+                <strong className="text-gray-800">AI rename included:</strong> automatically generates SEO-friendly filenames from image content (10 free uses/day)
               </li>
             </ul>
 
-            <p className="text-sm font-semibold text-gray-800 dark:text-[#E5E5E5] mt-4 mb-1">
+            <p className="text-sm font-semibold text-gray-800 mt-4 mb-1">
               Cons
             </p>
             <ul className="mb-4">
-              <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-1.5 list-disc">
+              <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
                 Free plan ZIP download not available, individual file downloads only
               </li>
-              <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-1.5 list-disc">
+              <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
                 AI rename requires a free account (to prevent API abuse)
               </li>
-              <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-1.5 list-disc">
+              <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
                 No WordPress plugin, best suited to direct browser use
               </li>
             </ul>
 
-            <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
-              <strong className="text-gray-800 dark:text-[#E5E5E5]">Best for:</strong> anyone who values privacy, needs HEIC or AVIF support, or wants bulk
+            <p className="text-sm text-gray-600 leading-relaxed mb-3">
+              <strong className="text-gray-800">Best for:</strong> anyone who values privacy, needs HEIC or AVIF support, or wants bulk
               optimization in the browser. Pro plan unlocks ZIP downloads
               and {AI_OPS_PRO_PER_DAY} AI renames a day for ${PRICE_PRO_MONTHLY}/month.
             </p>
@@ -327,21 +327,21 @@ export default function FreeImageOptimizationToolsOnlinePage() {
             <div className="my-5">
               <Link
                 href="/tools/compress"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 dark:bg-white text-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
               >
                 Try SammaPix, Free, No Upload
                 <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
               </Link>
             </div>
 
-            <hr className="my-8 border-gray-100 dark:border-[#2A2A2A]" />
+            <hr className="my-8 border-gray-100" />
 
             {/* Tool 2 - TinyPNG */}
-            <h2 id="tinypng" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight" >
+            <h2 id="tinypng" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight" >
               2. TinyPNG: Best for PNG and JPEG compression quality
             </h2>
 
-            <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+            <p className="text-sm text-gray-600 leading-relaxed mb-3">
               TinyPNG uses a proprietary lossy compression technique that
               selectively decreases the number of colors in PNG files while
               applying smart JPEG compression with its own algorithm. The
@@ -349,10 +349,10 @@ export default function FreeImageOptimizationToolsOnlinePage() {
               simple: drag, drop, download.
             </p>
 
-            <p className="text-sm font-semibold text-gray-800 dark:text-[#E5E5E5] mt-4 mb-1">
+            <p className="text-sm font-semibold text-gray-800 mt-4 mb-1">
               Benchmark result
             </p>
-            <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+            <p className="text-sm text-gray-600 leading-relaxed mb-3">
               The 4.2MB JPEG compressed to 1.1MB at TinyPNG&apos;s default settings
               (approximately 73% reduction). The 1.8MB PNG compressed to 890KB
               (51% reduction), competitive with SammaPix on PNG specifically.
@@ -360,46 +360,46 @@ export default function FreeImageOptimizationToolsOnlinePage() {
             </p>
 
             <ul className="mb-4">
-              <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-1.5 list-disc">
-                <strong className="text-gray-800 dark:text-[#E5E5E5]">Excellent PNG compression:</strong> proprietary algorithm often beats generic tools on PNG file sizes
+              <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
+                <strong className="text-gray-800">Excellent PNG compression:</strong> proprietary algorithm often beats generic tools on PNG file sizes
               </li>
-              <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-1.5 list-disc">
-                <strong className="text-gray-800 dark:text-[#E5E5E5]">Dead-simple interface:</strong> zero learning curve, works instantly
+              <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
+                <strong className="text-gray-800">Dead-simple interface:</strong> zero learning curve, works instantly
               </li>
-              <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-1.5 list-disc">
-                <strong className="text-gray-800 dark:text-[#E5E5E5]">WordPress plugin available:</strong> integrates directly with the WordPress media library
+              <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
+                <strong className="text-gray-800">WordPress plugin available:</strong> integrates directly with the WordPress media library
               </li>
             </ul>
 
-            <p className="text-sm font-semibold text-gray-800 dark:text-[#E5E5E5] mt-4 mb-1">
+            <p className="text-sm font-semibold text-gray-800 mt-4 mb-1">
               Cons
             </p>
             <ul className="mb-4">
-              <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-1.5 list-disc">
+              <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
                 Free tier limited to 20 images per day and 5MB per file
               </li>
-              <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-1.5 list-disc">
+              <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
                 Files are uploaded to TinyPNG&apos;s servers, privacy concern for sensitive images
               </li>
-              <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-1.5 list-disc">
+              <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
                 No quality slider . You accept their compression level or nothing
               </li>
             </ul>
 
-            <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
-              <strong className="text-gray-800 dark:text-[#E5E5E5]">Best for:</strong> WordPress site owners who need occasional PNG or JPEG optimization
+            <p className="text-sm text-gray-600 leading-relaxed mb-3">
+              <strong className="text-gray-800">Best for:</strong> WordPress site owners who need occasional PNG or JPEG optimization
               and want a plugin integration. Not suitable for bulk work or
               privacy-sensitive files.
             </p>
 
-            <hr className="my-8 border-gray-100 dark:border-[#2A2A2A]" />
+            <hr className="my-8 border-gray-100" />
 
             {/* Tool 3 - Squoosh */}
-            <h2 id="squoosh" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight" >
+            <h2 id="squoosh" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight" >
               3. Squoosh: Best for single-image quality control
             </h2>
 
-            <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+            <p className="text-sm text-gray-600 leading-relaxed mb-3">
               Squoosh is Google&apos;s open-source browser-based image compression
               tool. It runs entirely in the browser (like SammaPix), offers a
               real-time side-by-side quality preview, and supports an impressive
@@ -408,10 +408,10 @@ export default function FreeImageOptimizationToolsOnlinePage() {
               fine-tuning.
             </p>
 
-            <p className="text-sm font-semibold text-gray-800 dark:text-[#E5E5E5] mt-4 mb-1">
+            <p className="text-sm font-semibold text-gray-800 mt-4 mb-1">
               Benchmark result
             </p>
-            <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+            <p className="text-sm text-gray-600 leading-relaxed mb-3">
               The 4.2MB JPEG compressed to 810KB at quality 80 (81% reduction)
               . The best JPEG compression result in this comparison. Squoosh&apos;s
               MozJPEG encoder is genuinely superior at quality/size tradeoffs.
@@ -419,46 +419,46 @@ export default function FreeImageOptimizationToolsOnlinePage() {
             </p>
 
             <ul className="mb-4">
-              <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-1.5 list-disc">
-                <strong className="text-gray-800 dark:text-[#E5E5E5]">Best compression quality:</strong> MozJPEG and AVIF encoders produce the smallest files at equivalent visual quality
+              <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
+                <strong className="text-gray-800">Best compression quality:</strong> MozJPEG and AVIF encoders produce the smallest files at equivalent visual quality
               </li>
-              <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-1.5 list-disc">
-                <strong className="text-gray-800 dark:text-[#E5E5E5]">Real-time before/after preview:</strong> split-screen view with zoom lets you see exactly what changes
+              <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
+                <strong className="text-gray-800">Real-time before/after preview:</strong> split-screen view with zoom lets you see exactly what changes
               </li>
-              <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-1.5 list-disc">
-                <strong className="text-gray-800 dark:text-[#E5E5E5]">100% browser-based:</strong> fully private, no server upload, open source
+              <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
+                <strong className="text-gray-800">100% browser-based:</strong> fully private, no server upload, open source
               </li>
             </ul>
 
-            <p className="text-sm font-semibold text-gray-800 dark:text-[#E5E5E5] mt-4 mb-1">
+            <p className="text-sm font-semibold text-gray-800 mt-4 mb-1">
               Cons
             </p>
             <ul className="mb-4">
-              <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-1.5 list-disc">
+              <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
                 Single image only . No batch processing whatsoever
               </li>
-              <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-1.5 list-disc">
+              <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
                 No HEIC input support. iPhone photos must be converted first
               </li>
-              <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-1.5 list-disc">
+              <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
                 Interface is complex, more tools than most users need for simple compression
               </li>
             </ul>
 
-            <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
-              <strong className="text-gray-800 dark:text-[#E5E5E5]">Best for:</strong> developers and designers who need precise control over a single critical
+            <p className="text-sm text-gray-600 leading-relaxed mb-3">
+              <strong className="text-gray-800">Best for:</strong> developers and designers who need precise control over a single critical
               image , a hero shot, a product photo, or a high-stakes asset
               where squeezing out every extra KB matters.
             </p>
 
-            <hr className="my-8 border-gray-100 dark:border-[#2A2A2A]" />
+            <hr className="my-8 border-gray-100" />
 
             {/* Tool 4 - iLoveIMG */}
-            <h2 id="iloveimg" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight" >
+            <h2 id="iloveimg" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight" >
               4. iLoveIMG: Best for multiple image tasks in one place
             </h2>
 
-            <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+            <p className="text-sm text-gray-600 leading-relaxed mb-3">
               iLoveIMG is a multi-tool platform offering compression, resizing,
               cropping, format conversion, and watermarking in one interface.
               It supports batch processing and handles most common formats.
@@ -466,10 +466,10 @@ export default function FreeImageOptimizationToolsOnlinePage() {
               though it relies entirely on server-side processing.
             </p>
 
-            <p className="text-sm font-semibold text-gray-800 dark:text-[#E5E5E5] mt-4 mb-1">
+            <p className="text-sm font-semibold text-gray-800 mt-4 mb-1">
               Benchmark result
             </p>
-            <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+            <p className="text-sm text-gray-600 leading-relaxed mb-3">
               The 4.2MB JPEG compressed to 1.4MB at default settings (67%
               reduction), acceptable but not exceptional. Processing time
               included upload latency, which added 8–15 seconds per batch
@@ -477,45 +477,45 @@ export default function FreeImageOptimizationToolsOnlinePage() {
             </p>
 
             <ul className="mb-4">
-              <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-1.5 list-disc">
-                <strong className="text-gray-800 dark:text-[#E5E5E5]">Multi-tool suite:</strong> compress, resize, crop, convert, and watermark from one platform
+              <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
+                <strong className="text-gray-800">Multi-tool suite:</strong> compress, resize, crop, convert, and watermark from one platform
               </li>
-              <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-1.5 list-disc">
-                <strong className="text-gray-800 dark:text-[#E5E5E5]">Batch processing:</strong> handles multiple files in one go on the free plan
+              <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
+                <strong className="text-gray-800">Batch processing:</strong> handles multiple files in one go on the free plan
               </li>
-              <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-1.5 list-disc">
-                <strong className="text-gray-800 dark:text-[#E5E5E5]">No account required:</strong> most tools work without signing in
+              <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
+                <strong className="text-gray-800">No account required:</strong> most tools work without signing in
               </li>
             </ul>
 
-            <p className="text-sm font-semibold text-gray-800 dark:text-[#E5E5E5] mt-4 mb-1">
+            <p className="text-sm font-semibold text-gray-800 mt-4 mb-1">
               Cons
             </p>
             <ul className="mb-4">
-              <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-1.5 list-disc">
+              <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
                 Heavy advertising. Multiple full-page ads interrupt the workflow
               </li>
-              <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-1.5 list-disc">
+              <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
                 Server-based . Your images are uploaded to iLoveIMG&apos;s servers for processing
               </li>
-              <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-1.5 list-disc">
+              <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
                 Slower than browser-based tools due to upload/download round trip
               </li>
             </ul>
 
-            <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
-              <strong className="text-gray-800 dark:text-[#E5E5E5]">Best for:</strong> occasional users who need a mix of image tasks (not just compression)
+            <p className="text-sm text-gray-600 leading-relaxed mb-3">
+              <strong className="text-gray-800">Best for:</strong> occasional users who need a mix of image tasks (not just compression)
               and are comfortable with server-side processing and ad interruptions.
             </p>
 
-            <hr className="my-8 border-gray-100 dark:border-[#2A2A2A]" />
+            <hr className="my-8 border-gray-100" />
 
             {/* Tool 5 - ShortPixel */}
-            <h2 id="shortpixel" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight" >
+            <h2 id="shortpixel" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight" >
               5. ShortPixel: Best for WordPress integration
             </h2>
 
-            <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+            <p className="text-sm text-gray-600 leading-relaxed mb-3">
               ShortPixel is primarily a WordPress plugin that automatically
               optimizes images as they are uploaded to your media library. It
               also offers a web-based optimizer tool. The free tier provides
@@ -523,10 +523,10 @@ export default function FreeImageOptimizationToolsOnlinePage() {
               supports JPEG, PNG, GIF, PDF, and WebP.
             </p>
 
-            <p className="text-sm font-semibold text-gray-800 dark:text-[#E5E5E5] mt-4 mb-1">
+            <p className="text-sm font-semibold text-gray-800 mt-4 mb-1">
               Benchmark result
             </p>
-            <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+            <p className="text-sm text-gray-600 leading-relaxed mb-3">
               The 4.2MB JPEG compressed to 960KB using ShortPixel&apos;s
               &ldquo;Lossy&rdquo; mode (77% reduction), solid result, comparable to
               SammaPix. The service also offers Glossy (slightly less
@@ -535,46 +535,46 @@ export default function FreeImageOptimizationToolsOnlinePage() {
             </p>
 
             <ul className="mb-4">
-              <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-1.5 list-disc">
-                <strong className="text-gray-800 dark:text-[#E5E5E5]">Best WordPress integration:</strong> automatic optimization on upload, bulk optimization of existing media library
+              <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
+                <strong className="text-gray-800">Best WordPress integration:</strong> automatic optimization on upload, bulk optimization of existing media library
               </li>
-              <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-1.5 list-disc">
-                <strong className="text-gray-800 dark:text-[#E5E5E5]">Three compression modes:</strong> Lossy, Glossy, and Lossless to match your quality requirements
+              <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
+                <strong className="text-gray-800">Three compression modes:</strong> Lossy, Glossy, and Lossless to match your quality requirements
               </li>
-              <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-1.5 list-disc">
-                <strong className="text-gray-800 dark:text-[#E5E5E5]">Strong compression quality:</strong> competitive output sizes with good visual fidelity
+              <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
+                <strong className="text-gray-800">Strong compression quality:</strong> competitive output sizes with good visual fidelity
               </li>
             </ul>
 
-            <p className="text-sm font-semibold text-gray-800 dark:text-[#E5E5E5] mt-4 mb-1">
+            <p className="text-sm font-semibold text-gray-800 mt-4 mb-1">
               Cons
             </p>
             <ul className="mb-4">
-              <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-1.5 list-disc">
+              <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
                 Free tier capped at 100 images per month, insufficient for active websites
               </li>
-              <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-1.5 list-disc">
+              <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
                 Server-based. Images are sent to ShortPixel&apos;s servers for processing
               </li>
-              <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-1.5 list-disc">
+              <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
                 Not useful for non-WordPress workflows. Web tool is a secondary feature
               </li>
             </ul>
 
-            <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
-              <strong className="text-gray-800 dark:text-[#E5E5E5]">Best for:</strong> WordPress site owners who want automatic, hands-off image optimization
+            <p className="text-sm text-gray-600 leading-relaxed mb-3">
+              <strong className="text-gray-800">Best for:</strong> WordPress site owners who want automatic, hands-off image optimization
               without thinking about it. The 100 free credits per month cover
               low-traffic blogs reasonably well.
             </p>
 
-            <hr className="my-8 border-gray-100 dark:border-[#2A2A2A]" />
+            <hr className="my-8 border-gray-100" />
 
             {/* Tool 6 - Compressor.io */}
-            <h2 id="compressor-io" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight" >
+            <h2 id="compressor-io" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight" >
               6. Compressor.io: Best for clean single-image UX
             </h2>
 
-            <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+            <p className="text-sm text-gray-600 leading-relaxed mb-3">
               Compressor.io is a well-designed, minimalist tool for compressing
               a single image at a time. It supports JPEG, PNG, GIF, and SVG
               . The inclusion of SVG is unusual and useful for developers.
@@ -582,10 +582,10 @@ export default function FreeImageOptimizationToolsOnlinePage() {
               comparisons.
             </p>
 
-            <p className="text-sm font-semibold text-gray-800 dark:text-[#E5E5E5] mt-4 mb-1">
+            <p className="text-sm font-semibold text-gray-800 mt-4 mb-1">
               Benchmark result
             </p>
-            <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+            <p className="text-sm text-gray-600 leading-relaxed mb-3">
               The 4.2MB JPEG compressed to 1.2MB at default lossy settings
               (71% reduction), reasonable but behind Squoosh and SammaPix.
               The free tier limits uploads to 10MB per file, which covers most
@@ -593,45 +593,45 @@ export default function FreeImageOptimizationToolsOnlinePage() {
             </p>
 
             <ul className="mb-4">
-              <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-1.5 list-disc">
-                <strong className="text-gray-800 dark:text-[#E5E5E5]">SVG support:</strong> the only tool in this list that optimizes SVG files
+              <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
+                <strong className="text-gray-800">SVG support:</strong> the only tool in this list that optimizes SVG files
               </li>
-              <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-1.5 list-disc">
-                <strong className="text-gray-800 dark:text-[#E5E5E5]">Clean interface:</strong> minimal, distraction-free UI with clear output metrics
+              <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
+                <strong className="text-gray-800">Clean interface:</strong> minimal, distraction-free UI with clear output metrics
               </li>
-              <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-1.5 list-disc">
-                <strong className="text-gray-800 dark:text-[#E5E5E5]">No account required:</strong> works immediately with no signup
+              <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
+                <strong className="text-gray-800">No account required:</strong> works immediately with no signup
               </li>
             </ul>
 
-            <p className="text-sm font-semibold text-gray-800 dark:text-[#E5E5E5] mt-4 mb-1">
+            <p className="text-sm font-semibold text-gray-800 mt-4 mb-1">
               Cons
             </p>
             <ul className="mb-4">
-              <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-1.5 list-disc">
+              <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
                 Single image only . No batch processing on the free plan
               </li>
-              <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-1.5 list-disc">
+              <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
                 No WebP, HEIC, or AVIF support
               </li>
-              <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-1.5 list-disc">
+              <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
                 Server-based processing. Images are uploaded to Compressor.io&apos;s servers
               </li>
             </ul>
 
-            <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
-              <strong className="text-gray-800 dark:text-[#E5E5E5]">Best for:</strong> developers who occasionally need to optimize a single JPEG, PNG, or
+            <p className="text-sm text-gray-600 leading-relaxed mb-3">
+              <strong className="text-gray-800">Best for:</strong> developers who occasionally need to optimize a single JPEG, PNG, or
               SVG and want a fast, clean tool without distractions.
             </p>
 
-            <hr className="my-8 border-gray-100 dark:border-[#2A2A2A]" />
+            <hr className="my-8 border-gray-100" />
 
             {/* Tool 7 - Optimizilla */}
-            <h2 id="optimizilla" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight" >
+            <h2 id="optimizilla" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight" >
               7. Optimizilla: Straightforward but showing its age
             </h2>
 
-            <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+            <p className="text-sm text-gray-600 leading-relaxed mb-3">
               Optimizilla is one of the older free image compression tools
               online, and it shows. The interface has not changed meaningfully
               in several years. It supports JPEG and PNG, allows up to 20 files
@@ -639,10 +639,10 @@ export default function FreeImageOptimizationToolsOnlinePage() {
               a preview , a useful feature that some newer tools lack.
             </p>
 
-            <p className="text-sm font-semibold text-gray-800 dark:text-[#E5E5E5] mt-4 mb-1">
+            <p className="text-sm font-semibold text-gray-800 mt-4 mb-1">
               Benchmark result
             </p>
-            <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+            <p className="text-sm text-gray-600 leading-relaxed mb-3">
               The 4.2MB JPEG compressed to 1.5MB at the default quality setting
               (64% reduction) . The lowest compression ratio in this comparison.
               At quality 60 the result improved to 980KB but visual artifacts
@@ -650,39 +650,39 @@ export default function FreeImageOptimizationToolsOnlinePage() {
             </p>
 
             <ul className="mb-4">
-              <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-1.5 list-disc">
-                <strong className="text-gray-800 dark:text-[#E5E5E5]">Batch processing:</strong> up to 20 images at a time on the free plan
+              <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
+                <strong className="text-gray-800">Batch processing:</strong> up to 20 images at a time on the free plan
               </li>
-              <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-1.5 list-disc">
-                <strong className="text-gray-800 dark:text-[#E5E5E5]">Quality slider:</strong> per-image quality adjustment with a side-by-side preview
+              <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
+                <strong className="text-gray-800">Quality slider:</strong> per-image quality adjustment with a side-by-side preview
               </li>
-              <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-1.5 list-disc">
-                <strong className="text-gray-800 dark:text-[#E5E5E5]">No signup required:</strong> works immediately
+              <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
+                <strong className="text-gray-800">No signup required:</strong> works immediately
               </li>
             </ul>
 
-            <p className="text-sm font-semibold text-gray-800 dark:text-[#E5E5E5] mt-4 mb-1">
+            <p className="text-sm font-semibold text-gray-800 mt-4 mb-1">
               Cons
             </p>
             <ul className="mb-4">
-              <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-1.5 list-disc">
+              <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
                 Weakest compression results in this comparison
               </li>
-              <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-1.5 list-disc">
+              <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
                 Outdated interface , not mobile-friendly
               </li>
-              <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-1.5 list-disc">
+              <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
                 JPEG and PNG only . No WebP, AVIF, or HEIC support
               </li>
             </ul>
 
-            <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
-              <strong className="text-gray-800 dark:text-[#E5E5E5]">Best for:</strong> users who specifically need a quality slider with per-image
+            <p className="text-sm text-gray-600 leading-relaxed mb-3">
+              <strong className="text-gray-800">Best for:</strong> users who specifically need a quality slider with per-image
               preview and are working with a small batch of JPEG or PNG files.
               Better options exist for every other use case.
             </p>
 
-            <hr className="my-8 border-gray-100 dark:border-[#2A2A2A]" />
+            <hr className="my-8 border-gray-100" />
 
             <figure className="my-8">
               <img
@@ -691,119 +691,119 @@ export default function FreeImageOptimizationToolsOnlinePage() {
                 className="w-full rounded-lg"
                 loading="lazy"
               />
-              <figcaption className="text-xs text-[#A3A3A3] mt-2 text-center">
+              <figcaption className="text-xs text-grey/70 mt-2 text-center">
                 Real benchmark data is the only reliable way to compare image optimization tools. Photo by Luke Chesser on Unsplash
               </figcaption>
             </figure>
 
-            <h2 id="faq" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight" >
+            <h2 id="faq" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight" >
               Side-by-side comparison
             </h2>
 
-            <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+            <p className="text-sm text-gray-600 leading-relaxed mb-3">
               All results use the same 4.2MB JPEG source image. Compression
               ratios reflect default or quality-80 settings where applicable.
             </p>
 
             <div className="overflow-x-auto mb-6">
-              <table className="w-full text-sm border border-gray-200 dark:border-[#2A2A2A] rounded-md overflow-hidden">
+              <table className="w-full text-sm border border-gray-200 rounded-md overflow-hidden">
                 <thead>
-                  <tr className="bg-gray-50 dark:bg-[#252525]">
-                    <th className="text-left px-3 py-2.5 text-xs font-semibold text-gray-700 dark:text-[#E5E5E5] border-b border-gray-200 dark:border-[#2A2A2A]">Tool</th>
-                    <th className="text-left px-3 py-2.5 text-xs font-semibold text-gray-700 dark:text-[#E5E5E5] border-b border-gray-200 dark:border-[#2A2A2A]">Output (4.2MB JPEG)</th>
-                    <th className="text-left px-3 py-2.5 text-xs font-semibold text-gray-700 dark:text-[#E5E5E5] border-b border-gray-200 dark:border-[#2A2A2A]">Browser-based</th>
-                    <th className="text-left px-3 py-2.5 text-xs font-semibold text-gray-700 dark:text-[#E5E5E5] border-b border-gray-200 dark:border-[#2A2A2A]">Batch</th>
-                    <th className="text-left px-3 py-2.5 text-xs font-semibold text-gray-700 dark:text-[#E5E5E5] border-b border-gray-200 dark:border-[#2A2A2A]">HEIC</th>
+                  <tr className="bg-gray-50">
+                    <th className="text-left px-3 py-2.5 text-xs font-semibold text-gray-700 border-b border-gray-200">Tool</th>
+                    <th className="text-left px-3 py-2.5 text-xs font-semibold text-gray-700 border-b border-gray-200">Output (4.2MB JPEG)</th>
+                    <th className="text-left px-3 py-2.5 text-xs font-semibold text-gray-700 border-b border-gray-200">Browser-based</th>
+                    <th className="text-left px-3 py-2.5 text-xs font-semibold text-gray-700 border-b border-gray-200">Batch</th>
+                    <th className="text-left px-3 py-2.5 text-xs font-semibold text-gray-700 border-b border-gray-200">HEIC</th>
                   </tr>
                 </thead>
                 <tbody>
-                  <tr className="border-b border-gray-100 dark:border-[#2A2A2A] bg-indigo-50/30 dark:bg-indigo-950/10">
-                    <td className="px-3 py-2.5 text-gray-800 dark:text-[#E5E5E5] font-semibold">SammaPix</td>
-                    <td className="px-3 py-2.5 text-gray-600 dark:text-[#A3A3A3]">890KB (−79%)</td>
-                    <td className="px-3 py-2.5 text-gray-600 dark:text-[#A3A3A3]">Yes</td>
-                    <td className="px-3 py-2.5 text-gray-600 dark:text-[#A3A3A3]">Yes</td>
-                    <td className="px-3 py-2.5 text-gray-600 dark:text-[#A3A3A3]">Yes</td>
+                  <tr className="border-b border-gray-100 bg-paper">
+                    <td className="px-3 py-2.5 text-gray-800 font-semibold">SammaPix</td>
+                    <td className="px-3 py-2.5 text-gray-600">890KB (−79%)</td>
+                    <td className="px-3 py-2.5 text-gray-600">Yes</td>
+                    <td className="px-3 py-2.5 text-gray-600">Yes</td>
+                    <td className="px-3 py-2.5 text-gray-600">Yes</td>
                   </tr>
-                  <tr className="border-b border-gray-100 dark:border-[#2A2A2A]">
-                    <td className="px-3 py-2.5 text-gray-800 dark:text-[#E5E5E5] font-medium">TinyPNG</td>
-                    <td className="px-3 py-2.5 text-gray-600 dark:text-[#A3A3A3]">1.1MB (−73%)</td>
-                    <td className="px-3 py-2.5 text-gray-600 dark:text-[#A3A3A3]">No</td>
-                    <td className="px-3 py-2.5 text-gray-600 dark:text-[#A3A3A3]">Yes (20/day)</td>
-                    <td className="px-3 py-2.5 text-gray-600 dark:text-[#A3A3A3]">No</td>
+                  <tr className="border-b border-gray-100">
+                    <td className="px-3 py-2.5 text-gray-800 font-medium">TinyPNG</td>
+                    <td className="px-3 py-2.5 text-gray-600">1.1MB (−73%)</td>
+                    <td className="px-3 py-2.5 text-gray-600">No</td>
+                    <td className="px-3 py-2.5 text-gray-600">Yes (20/day)</td>
+                    <td className="px-3 py-2.5 text-gray-600">No</td>
                   </tr>
-                  <tr className="border-b border-gray-100 dark:border-[#2A2A2A]">
-                    <td className="px-3 py-2.5 text-gray-800 dark:text-[#E5E5E5] font-medium">Squoosh</td>
-                    <td className="px-3 py-2.5 text-gray-600 dark:text-[#A3A3A3]">810KB (−81%)</td>
-                    <td className="px-3 py-2.5 text-gray-600 dark:text-[#A3A3A3]">Yes</td>
-                    <td className="px-3 py-2.5 text-gray-600 dark:text-[#A3A3A3]">No</td>
-                    <td className="px-3 py-2.5 text-gray-600 dark:text-[#A3A3A3]">No</td>
+                  <tr className="border-b border-gray-100">
+                    <td className="px-3 py-2.5 text-gray-800 font-medium">Squoosh</td>
+                    <td className="px-3 py-2.5 text-gray-600">810KB (−81%)</td>
+                    <td className="px-3 py-2.5 text-gray-600">Yes</td>
+                    <td className="px-3 py-2.5 text-gray-600">No</td>
+                    <td className="px-3 py-2.5 text-gray-600">No</td>
                   </tr>
-                  <tr className="border-b border-gray-100 dark:border-[#2A2A2A]">
-                    <td className="px-3 py-2.5 text-gray-800 dark:text-[#E5E5E5] font-medium">iLoveIMG</td>
-                    <td className="px-3 py-2.5 text-gray-600 dark:text-[#A3A3A3]">1.4MB (−67%)</td>
-                    <td className="px-3 py-2.5 text-gray-600 dark:text-[#A3A3A3]">No</td>
-                    <td className="px-3 py-2.5 text-gray-600 dark:text-[#A3A3A3]">Yes</td>
-                    <td className="px-3 py-2.5 text-gray-600 dark:text-[#A3A3A3]">No</td>
+                  <tr className="border-b border-gray-100">
+                    <td className="px-3 py-2.5 text-gray-800 font-medium">iLoveIMG</td>
+                    <td className="px-3 py-2.5 text-gray-600">1.4MB (−67%)</td>
+                    <td className="px-3 py-2.5 text-gray-600">No</td>
+                    <td className="px-3 py-2.5 text-gray-600">Yes</td>
+                    <td className="px-3 py-2.5 text-gray-600">No</td>
                   </tr>
-                  <tr className="border-b border-gray-100 dark:border-[#2A2A2A]">
-                    <td className="px-3 py-2.5 text-gray-800 dark:text-[#E5E5E5] font-medium">ShortPixel</td>
-                    <td className="px-3 py-2.5 text-gray-600 dark:text-[#A3A3A3]">960KB (−77%)</td>
-                    <td className="px-3 py-2.5 text-gray-600 dark:text-[#A3A3A3]">No</td>
-                    <td className="px-3 py-2.5 text-gray-600 dark:text-[#A3A3A3]">Yes (100/mo)</td>
-                    <td className="px-3 py-2.5 text-gray-600 dark:text-[#A3A3A3]">No</td>
+                  <tr className="border-b border-gray-100">
+                    <td className="px-3 py-2.5 text-gray-800 font-medium">ShortPixel</td>
+                    <td className="px-3 py-2.5 text-gray-600">960KB (−77%)</td>
+                    <td className="px-3 py-2.5 text-gray-600">No</td>
+                    <td className="px-3 py-2.5 text-gray-600">Yes (100/mo)</td>
+                    <td className="px-3 py-2.5 text-gray-600">No</td>
                   </tr>
-                  <tr className="border-b border-gray-100 dark:border-[#2A2A2A]">
-                    <td className="px-3 py-2.5 text-gray-800 dark:text-[#E5E5E5] font-medium">Compressor.io</td>
-                    <td className="px-3 py-2.5 text-gray-600 dark:text-[#A3A3A3]">1.2MB (−71%)</td>
-                    <td className="px-3 py-2.5 text-gray-600 dark:text-[#A3A3A3]">No</td>
-                    <td className="px-3 py-2.5 text-gray-600 dark:text-[#A3A3A3]">No</td>
-                    <td className="px-3 py-2.5 text-gray-600 dark:text-[#A3A3A3]">No</td>
+                  <tr className="border-b border-gray-100">
+                    <td className="px-3 py-2.5 text-gray-800 font-medium">Compressor.io</td>
+                    <td className="px-3 py-2.5 text-gray-600">1.2MB (−71%)</td>
+                    <td className="px-3 py-2.5 text-gray-600">No</td>
+                    <td className="px-3 py-2.5 text-gray-600">No</td>
+                    <td className="px-3 py-2.5 text-gray-600">No</td>
                   </tr>
                   <tr>
-                    <td className="px-3 py-2.5 text-gray-800 dark:text-[#E5E5E5] font-medium">Optimizilla</td>
-                    <td className="px-3 py-2.5 text-gray-600 dark:text-[#A3A3A3]">1.5MB (−64%)</td>
-                    <td className="px-3 py-2.5 text-gray-600 dark:text-[#A3A3A3]">No</td>
-                    <td className="px-3 py-2.5 text-gray-600 dark:text-[#A3A3A3]">Yes (20 max)</td>
-                    <td className="px-3 py-2.5 text-gray-600 dark:text-[#A3A3A3]">No</td>
+                    <td className="px-3 py-2.5 text-gray-800 font-medium">Optimizilla</td>
+                    <td className="px-3 py-2.5 text-gray-600">1.5MB (−64%)</td>
+                    <td className="px-3 py-2.5 text-gray-600">No</td>
+                    <td className="px-3 py-2.5 text-gray-600">Yes (20 max)</td>
+                    <td className="px-3 py-2.5 text-gray-600">No</td>
                   </tr>
                 </tbody>
               </table>
             </div>
 
-            <h2 id="which-tool" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+            <h2 id="which-tool" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
               Which tool should you choose
             </h2>
 
-            <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+            <p className="text-sm text-gray-600 leading-relaxed mb-3">
               The answer depends on three variables: how many images you process
               at once, how sensitive those images are, and whether you need
               format support beyond JPEG and PNG.
             </p>
 
             <ul className="mb-4">
-              <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-2 list-disc">
-                <strong className="text-gray-800 dark:text-[#E5E5E5]">For most users:</strong> SammaPix is the best free image optimization tool online because it combines privacy, format breadth, and batch capability without usage caps.
+              <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
+                <strong className="text-gray-800">For most users:</strong> SammaPix is the best free image optimization tool online because it combines privacy, format breadth, and batch capability without usage caps.
               </li>
-              <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-2 list-disc">
-                <strong className="text-gray-800 dark:text-[#E5E5E5]">For maximum compression quality on a single image:</strong> Squoosh&apos;s MozJPEG encoder produces the smallest files at equivalent visual quality.
+              <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
+                <strong className="text-gray-800">For maximum compression quality on a single image:</strong> Squoosh&apos;s MozJPEG encoder produces the smallest files at equivalent visual quality.
               </li>
-              <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-2 list-disc">
-                <strong className="text-gray-800 dark:text-[#E5E5E5]">For WordPress sites:</strong> ShortPixel&apos;s plugin integration is the most seamless hands-off solution.
+              <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
+                <strong className="text-gray-800">For WordPress sites:</strong> ShortPixel&apos;s plugin integration is the most seamless hands-off solution.
               </li>
-              <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-2 list-disc">
-                <strong className="text-gray-800 dark:text-[#E5E5E5]">For SVG optimization:</strong> Compressor.io is the only tool in this list that handles SVG files.
+              <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
+                <strong className="text-gray-800">For SVG optimization:</strong> Compressor.io is the only tool in this list that handles SVG files.
               </li>
-              <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-2 list-disc">
-                <strong className="text-gray-800 dark:text-[#E5E5E5]">For iPhone HEIC photos:</strong> SammaPix is the only browser-based tool here that converts HEIC directly without server upload.
+              <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
+                <strong className="text-gray-800">For iPhone HEIC photos:</strong> SammaPix is the only browser-based tool here that converts HEIC directly without server upload.
               </li>
             </ul>
 
-            <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+            <p className="text-sm text-gray-600 leading-relaxed mb-3">
               For teams doing regular image optimization at scale, content
               creators, e-commerce managers, web agencies, the{" "}
               <Link
                 href="/pricing"
-                className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors"
+                className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
               >
                 SammaPix Pro plan at ${PRICE_PRO_MONTHLY}/month
               </Link>{" "}
@@ -812,16 +812,16 @@ export default function FreeImageOptimizationToolsOnlinePage() {
               plans.
             </p>
 
-            <hr className="my-8 border-gray-100 dark:border-[#2A2A2A]" />
+            <hr className="my-8 border-gray-100" />
 
-            <h2 id="faq-section" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+            <h2 id="faq-section" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
               FAQ
             </h2>
 
-            <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+            <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
               What is the best free image optimization tool online in 2026?
             </h3>
-            <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+            <p className="text-sm text-gray-600 leading-relaxed mb-3">
               SammaPix is the best free image optimization tool online in 2026.
               It processes images entirely in your browser without uploading
               files to any server, supports JPEG, PNG, WebP, HEIC, and AVIF,
@@ -831,10 +831,10 @@ export default function FreeImageOptimizationToolsOnlinePage() {
               processing for free.
             </p>
 
-            <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+            <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
               Are online image optimization tools safe to use?
             </h3>
-            <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+            <p className="text-sm text-gray-600 leading-relaxed mb-3">
               It depends on the tool. Browser-based tools like SammaPix and
               Squoosh process images entirely on your device . Your files never
               leave your computer, which is completely safe. Server-based tools
@@ -843,10 +843,10 @@ export default function FreeImageOptimizationToolsOnlinePage() {
               confidential documents), choose a browser-based tool.
             </p>
 
-            <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+            <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
               How much can I reduce an image file size without losing quality?
             </h3>
-            <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+            <p className="text-sm text-gray-600 leading-relaxed mb-3">
               For JPEG photos, you can typically achieve 50–70% file size
               reduction at quality 80 with no visible difference at normal
               screen sizes. Converting to WebP adds another 25–35% on top.
@@ -854,10 +854,10 @@ export default function FreeImageOptimizationToolsOnlinePage() {
               with no perceptible quality loss when viewed on a screen.
             </p>
 
-            <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+            <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
               What is the difference between image compression and image optimization?
             </h3>
-            <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+            <p className="text-sm text-gray-600 leading-relaxed mb-3">
               Image compression reduces the data used to encode pixels, either
               losslessly or lossily. Image optimization is broader: it includes
               compression, format conversion (e.g., JPEG to WebP), resizing to
@@ -866,10 +866,10 @@ export default function FreeImageOptimizationToolsOnlinePage() {
               handle all of these steps, not just compression alone.
             </p>
 
-            <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+            <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
               Can I optimize images in bulk for free?
             </h3>
-            <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+            <p className="text-sm text-gray-600 leading-relaxed mb-3">
               Yes. SammaPix supports bulk image optimization entirely in the
               browser at no cost, with no daily limit on the number of files.
               TinyPNG offers batch processing but caps free users at 20 images

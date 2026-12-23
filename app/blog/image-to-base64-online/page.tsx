@@ -272,36 +272,36 @@ export default function ImageToBase64OnlinePage() {
               className="w-full max-h-[460px] object-cover rounded-lg"
               loading="eager"
             />
-            <figcaption className="text-xs text-[#A3A3A3] mt-2 text-center">
+            <figcaption className="text-xs text-grey/70 mt-2 text-center">
               Converting an image to Base64 inline eliminates HTTP requests — but only when the image is small enough to make the trade-off worthwhile.
             </figcaption>
           </figure>
         }
         ctaBlock={
-          <div className="bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 rounded-md p-6">
-            <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mb-2">
+          <div className="bg-paper border border-hair rounded-md p-6">
+            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
               Encode any image to Base64 in your browser right now
             </h3>
-            <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-4">
+            <p className="text-sm text-gray-600 mb-4">
               Plain Base64, Data URI, CSS snippet, or HTML img tag. Reverse decode included. No upload, no server, no signup. Free.
             </p>
             <div className="flex flex-wrap gap-3 items-center">
               <Link
                 href="/tools/image-to-base64"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 dark:bg-white text-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
               >
                 Open Image to Base64, Free
                 <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
               </Link>
               <Link
                 href="/blog/base64-to-image-converter"
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6366F1] hover:text-[#4F46E5]"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-ink"
               >
                 Base64 to image decode guide <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
               </Link>
               <Link
                 href="/tools/svg-to-png"
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6366F1] hover:text-[#4F46E5]"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-ink"
               >
                 SVG to PNG <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
               </Link>
@@ -312,99 +312,99 @@ export default function ImageToBase64OnlinePage() {
 
         {/* ── Section 1: What is Base64 ──────────────────────────────────── */}
 
-        <h2 id="what-is-base64" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="what-is-base64" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           What Base64 encoding actually is
         </h2>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           Image files are binary data: sequences of bytes representing pixel colors, metadata, and compression information. HTML, CSS, JSON, and email are text formats. They were not designed to carry raw binary data.
         </p>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           Base64 solves this problem by converting every 3 bytes of binary data into 4 printable ASCII characters drawn from a 64-character alphabet (A–Z, a–z, 0–9, +, /). The result is a string that text-based formats can safely carry without corruption — because every character in it is a printable ASCII character with no special meaning in HTML, CSS, or JSON.
         </p>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           When you embed a Base64-encoded image in an HTML document, the browser decodes the string back into binary data in memory and displays the image — without making a network request for a separate image file. This is the core reason developers use Base64 image encoding: to eliminate HTTP requests.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           What a Data URI looks like
         </h3>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           A Data URI combines the Base64-encoded bytes with a MIME type prefix so the browser knows the data type:
         </p>
 
-        <div className="bg-gray-50 dark:bg-[#1E1E1E] border border-gray-200 dark:border-[#2A2A2A] rounded-md p-4 mb-4 overflow-x-auto">
-          <pre className="text-xs font-mono text-gray-800 dark:text-[#E5E5E5] whitespace-pre-wrap break-all">
+        <div className="bg-gray-50 border border-gray-200 rounded-md p-4 mb-4 overflow-x-auto">
+          <pre className="text-xs font-mono text-gray-800 whitespace-pre-wrap break-all">
 {`data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==`}
           </pre>
         </div>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           This is a 1x1 transparent PNG expressed as a Data URI. The three parts are: the scheme{" "}
-          <code className="text-xs bg-gray-100 dark:bg-[#2A2A2A] px-1 py-0.5 rounded font-mono">data:</code>,
+          <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">data:</code>,
           the MIME type{" "}
-          <code className="text-xs bg-gray-100 dark:bg-[#2A2A2A] px-1 py-0.5 rounded font-mono">image/png;base64</code>,
+          <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">image/png;base64</code>,
           and the encoded payload after the comma. The browser parses this the same way it parses a URL — except the data is embedded rather than fetched.
         </p>
 
         {/* ── Section 2: Use cases ───────────────────────────────────────── */}
 
-        <h2 id="use-cases" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="use-cases" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           When to use Base64 images: the honest answer
         </h2>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           Base64 inlining is a genuine performance optimization in a narrow set of circumstances. Here are the cases where it makes sense:
         </p>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Small, frequently used UI assets (under 5 to 10KB).</strong> Icons, spinners, decorative SVGs, small checkmark images — assets that appear on every page and change rarely. Inlining them in the CSS eliminates one HTTP request per icon. Below about 2KB, the encoding overhead is negligible and the saved round-trip is a net win.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800">Small, frequently used UI assets (under 5 to 10KB).</strong> Icons, spinners, decorative SVGs, small checkmark images — assets that appear on every page and change rarely. Inlining them in the CSS eliminates one HTTP request per icon. Below about 2KB, the encoding overhead is negligible and the saved round-trip is a net win.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">HTML email with remote image blocking.</strong> Many email clients (Outlook, Apple Mail with privacy settings, corporate email) block externally hosted images by default. A logo or banner encoded inline as Base64 displays even when remote images are blocked. Keep total HTML size under the email client limits (typically 100 to 200KB).
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800">HTML email with remote image blocking.</strong> Many email clients (Outlook, Apple Mail with privacy settings, corporate email) block externally hosted images by default. A logo or banner encoded inline as Base64 displays even when remote images are blocked. Keep total HTML size under the email client limits (typically 100 to 200KB).
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Single-file HTML deliverables.</strong> When you are generating a standalone HTML report, a self-contained email template, or a snapshot document that must contain all its assets inline — so it displays correctly when opened from disk without internet access. Reporting tools, audit exports, and generated invoices often use this pattern.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800">Single-file HTML deliverables.</strong> When you are generating a standalone HTML report, a self-contained email template, or a snapshot document that must contain all its assets inline — so it displays correctly when opened from disk without internet access. Reporting tools, audit exports, and generated invoices often use this pattern.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">API payloads and JSON data structures.</strong> When passing images through an API that accepts JSON, Base64 is often the required format. Vision AI APIs (including many LLM multimodal endpoints) accept images as Base64 strings in JSON request bodies. This is a data transport use case, not a performance one.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800">API payloads and JSON data structures.</strong> When passing images through an API that accepts JSON, Base64 is often the required format. Vision AI APIs (including many LLM multimodal endpoints) accept images as Base64 strings in JSON request bodies. This is a data transport use case, not a performance one.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">CSS custom cursors and loading spinners.</strong> Browser CSS allows custom cursors via{" "}
-            <code className="text-xs bg-gray-100 dark:bg-[#2A2A2A] px-1 py-0.5 rounded font-mono">cursor: url('data:...')</code>.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800">CSS custom cursors and loading spinners.</strong> Browser CSS allows custom cursors via{" "}
+            <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">cursor: url('data:...')</code>.
             Inlining the cursor image prevents a flash of the default cursor while the cursor image loads. Same logic applies for CSS loading spinners: inline the image to eliminate the load delay.
           </li>
         </ul>
 
         {/* ── Section 3: When NOT to use ─────────────────────────────────── */}
 
-        <h2 id="when-not-to-use" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="when-not-to-use" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           When NOT to use Base64: the +33% problem
         </h2>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           Base64 encoding inflates file size by approximately 33% compared to the binary original. This is not a limitation of the tool — it is a mathematical property of the encoding: 3 binary bytes become 4 ASCII characters, which is a 4/3 ratio, or 33.3% overhead.
         </p>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           For a 200KB JPEG, inlining it as Base64 in your HTML produces a 267KB string embedded in the HTML document. That bloat has two compounding consequences:
         </p>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-2 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">No independent browser cache.</strong> A standalone image file can be cached by the browser with a long{" "}
-            <code className="text-xs bg-gray-100 dark:bg-[#2A2A2A] px-1 py-0.5 rounded font-mono">Cache-Control: max-age</code>{" "}
+          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
+            <strong className="text-gray-800">No independent browser cache.</strong> A standalone image file can be cached by the browser with a long{" "}
+            <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">Cache-Control: max-age</code>{" "}
             header. After the first visit, the browser serves it from disk. An inlined Base64 string lives inside the HTML document — when the HTML changes, the entire document re-downloads, including the re-encoded image bytes.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-2 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Larger initial payload = slower Time to First Byte and LCP.</strong> A large Base64 blob in your HTML or CSS bloats the document download, delays parsing, and postpones the Largest Contentful Paint. This is the opposite of what image optimization should accomplish.
+          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
+            <strong className="text-gray-800">Larger initial payload = slower Time to First Byte and LCP.</strong> A large Base64 blob in your HTML or CSS bloats the document download, delays parsing, and postpones the Largest Contentful Paint. This is the opposite of what image optimization should accomplish.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-2 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">CDN and compression are less effective.</strong> Binary image files compressed with Brotli or Gzip shrink dramatically. A Base64 string also compresses, but the 33% overhead makes the starting point much larger. The CDN cannot serve the image file independently from the HTML if it is inlined.
+          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
+            <strong className="text-gray-800">CDN and compression are less effective.</strong> Binary image files compressed with Brotli or Gzip shrink dramatically. A Base64 string also compresses, but the 33% overhead makes the starting point much larger. The CDN cannot serve the image file independently from the HTML if it is inlined.
           </li>
         </ul>
 
@@ -412,87 +412,87 @@ export default function ImageToBase64OnlinePage() {
           <table className="w-full text-sm border-collapse">
             <thead>
               <tr>
-                <th className="text-left p-3 bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] font-medium text-gray-900 dark:text-[#E5E5E5]">Image size (binary)</th>
-                <th className="text-left p-3 bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] font-medium text-gray-900 dark:text-[#E5E5E5]">Base64 size (approx.)</th>
-                <th className="text-left p-3 bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] font-medium text-gray-900 dark:text-[#E5E5E5]">Recommendation</th>
+                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Image size (binary)</th>
+                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Base64 size (approx.)</th>
+                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Recommendation</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">Under 2KB</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Under 2.7KB</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Safe to inline. Overhead minimal, HTTP request saved is a net win.</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Under 2KB</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Under 2.7KB</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Safe to inline. Overhead minimal, HTTP request saved is a net win.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">2 to 10KB</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">2.7 to 13.3KB</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Case-by-case. Measure before committing. Useful for icons and small logos.</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">2 to 10KB</td>
+                <td className="p-3 border border-gray-200 text-gray-600">2.7 to 13.3KB</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Case-by-case. Measure before committing. Useful for icons and small logos.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">Over 10KB</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Over 13.3KB</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Do not inline. Serve as a separate file with cache-control headers.</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Over 10KB</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Over 13.3KB</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Do not inline. Serve as a separate file with cache-control headers.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">Photographs</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Typically 100KB to 500KB encoded</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Never inline. Use a CDN and lazy loading.</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Photographs</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Typically 100KB to 500KB encoded</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Never inline. Use a CDN and lazy loading.</td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           The exception is email: in HTML email, the total document size limit matters more than caching concerns, because emails are not cached like web pages. Even in email, keep Base64-inlined images to the absolute minimum necessary.
         </p>
 
         {/* ── Section 4: How it works ────────────────────────────────────── */}
 
-        <h2 id="how-it-works" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="how-it-works" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           How the browser encodes images without uploading
         </h2>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           The SammaPix Image to Base64 tool uses the{" "}
-          <a href="https://developer.mozilla.org/en-US/docs/Web/API/FileReader" target="_blank" rel="noopener noreferrer" className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors">FileReader API</a>{" "}
+          <a href="https://developer.mozilla.org/en-US/docs/Web/API/FileReader" target="_blank" rel="noopener noreferrer" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">FileReader API</a>{" "}
           — a standard browser API that reads local files into memory without any network request. Here is the exact sequence:
         </p>
 
         <ol className="mb-4 space-y-3">
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">You drop a file onto the tool or click to browse.</strong> The browser creates a File object pointing to the local file. No data has moved yet — the File object is just a reference.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">You drop a file onto the tool or click to browse.</strong> The browser creates a File object pointing to the local file. No data has moved yet — the File object is just a reference.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">FileReader.readAsDataURL() is called on the File object.</strong> This is the key API. It reads the binary file data, encodes it as Base64, and prepends the Data URI prefix with the MIME type — all in memory, with no network I/O.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">FileReader.readAsDataURL() is called on the File object.</strong> This is the key API. It reads the binary file data, encodes it as Base64, and prepends the Data URI prefix with the MIME type — all in memory, with no network I/O.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">The onload event fires with the result.</strong> The FileReader result property contains the complete Data URI string. The tool extracts this and displays it in the output field.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">The onload event fires with the result.</strong> The FileReader result property contains the complete Data URI string. The tool extracts this and displays it in the output field.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">The output is formatted according to the selected mode.</strong> Plain Base64 strips the{" "}
-            <code className="text-xs bg-gray-100 dark:bg-[#2A2A2A] px-1 py-0.5 rounded font-mono">data:[type];base64,</code>{" "}
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">The output is formatted according to the selected mode.</strong> Plain Base64 strips the{" "}
+            <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">data:[type];base64,</code>{" "}
             prefix. Data URI keeps the full string. CSS wraps it in{" "}
-            <code className="text-xs bg-gray-100 dark:bg-[#2A2A2A] px-1 py-0.5 rounded font-mono">background-image: url('...')</code>.
+            <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">background-image: url('...')</code>.
             HTML wraps it in an{" "}
-            <code className="text-xs bg-gray-100 dark:bg-[#2A2A2A] px-1 py-0.5 rounded font-mono">&lt;img&gt;</code>{" "}
+            <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">&lt;img&gt;</code>{" "}
             tag with the appropriate attributes.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">You copy the output and paste it into your code.</strong> No file was transmitted anywhere. The entire operation happened in your browser tab.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">You copy the output and paste it into your code.</strong> No file was transmitted anywhere. The entire operation happened in your browser tab.
           </li>
         </ol>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           The FileReader API has been part of the HTML5 standard since 2012 and is supported in every modern browser including Chrome, Safari, Firefox, and Edge. It is the same API used by browser-based file editors, image processors, and drag-and-drop upload interfaces — except here the file data never leaves the browser because there is no upload step.
         </p>
 
         {/* ── Section 5: Output formats ──────────────────────────────────── */}
 
-        <h2 id="output-formats" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="output-formats" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Output formats: plain, Data URI, CSS, HTML
         </h2>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           The tool provides four output modes, each optimized for a different integration target:
         </p>
 
@@ -500,31 +500,31 @@ export default function ImageToBase64OnlinePage() {
           <table className="w-full text-sm border-collapse">
             <thead>
               <tr>
-                <th className="text-left p-3 bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] font-medium text-gray-900 dark:text-[#E5E5E5]">Mode</th>
-                <th className="text-left p-3 bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] font-medium text-gray-900 dark:text-[#E5E5E5]">Output format</th>
-                <th className="text-left p-3 bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] font-medium text-gray-900 dark:text-[#E5E5E5]">Best for</th>
+                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Mode</th>
+                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Output format</th>
+                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Best for</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">Plain Base64</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-mono text-xs">iVBORw0KGgo...</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">API request bodies, JSON payloads, database storage, multimodal LLM APIs.</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Plain Base64</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-mono text-xs">iVBORw0KGgo...</td>
+                <td className="p-3 border border-gray-200 text-gray-600">API request bodies, JSON payloads, database storage, multimodal LLM APIs.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">Data URI</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-mono text-xs">data:image/png;base64,...</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Anywhere a URL is accepted: img src, CSS url(), anchor href.</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Data URI</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-mono text-xs">data:image/png;base64,...</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Anywhere a URL is accepted: img src, CSS url(), anchor href.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">CSS</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-mono text-xs">background-image: url('...')</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">CSS files, style attributes. Paste directly into a CSS rule.</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">CSS</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-mono text-xs">background-image: url('...')</td>
+                <td className="p-3 border border-gray-200 text-gray-600">CSS files, style attributes. Paste directly into a CSS rule.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">HTML</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-mono text-xs">&lt;img src="data:..." alt="..."&gt;</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">HTML documents, email templates, generated reports. Complete img tag ready to paste.</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">HTML</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-mono text-xs">&lt;img src="data:..." alt="..."&gt;</td>
+                <td className="p-3 border border-gray-200 text-gray-600">HTML documents, email templates, generated reports. Complete img tag ready to paste.</td>
               </tr>
             </tbody>
           </table>
@@ -532,14 +532,14 @@ export default function ImageToBase64OnlinePage() {
 
         {/* ── Tool CTA #1 ─────────────────────────────────────────────────── */}
 
-        <div data-tts-skip className="bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 rounded-md p-5 mb-8">
-          <p className="text-sm font-medium text-gray-900 dark:text-[#E5E5E5] mb-2">Encode your image to Base64 now, no upload</p>
-          <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-3">
+        <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
+          <p className="text-sm font-medium text-gray-900 mb-2">Encode your image to Base64 now, no upload</p>
+          <p className="text-sm text-gray-600 mb-3">
             Plain Base64, Data URI, CSS, or HTML output. Reverse decode also available. Runs entirely in your browser.
           </p>
           <Link
             href="/tools/image-to-base64"
-            className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 dark:bg-white text-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
           >
             Open Image to Base64, Free <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
           </Link>
@@ -547,46 +547,46 @@ export default function ImageToBase64OnlinePage() {
 
         {/* ── Section 6: Step by step ───────────────────────────────────── */}
 
-        <h2 id="step-by-step" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="step-by-step" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           How to encode an image to Base64, step by step
         </h2>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           The full process takes under 30 seconds:
         </p>
 
         <ol className="mb-4 space-y-3">
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Go to sammapix.com/tools/image-to-base64</strong> in any modern browser. No account or signup required.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Go to sammapix.com/tools/image-to-base64</strong> in any modern browser. No account or signup required.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Drop your image or click to browse.</strong> Supported formats include JPEG, PNG, WebP, GIF, SVG, and AVIF. The file is read locally — nothing is transmitted.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Drop your image or click to browse.</strong> Supported formats include JPEG, PNG, WebP, GIF, SVG, and AVIF. The file is read locally — nothing is transmitted.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Select your output mode.</strong> Choose Plain Base64, Data URI, CSS, or HTML depending on where you will paste the result.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Select your output mode.</strong> Choose Plain Base64, Data URI, CSS, or HTML depending on where you will paste the result.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Click Copy.</strong> The encoded string is copied to your clipboard. It is ready to paste directly into your editor, template, or API request.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Click Copy.</strong> The encoded string is copied to your clipboard. It is ready to paste directly into your editor, template, or API request.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Paste and test.</strong> If you used the HTML or CSS mode, paste the snippet into your markup and open the page in a browser to confirm the image renders correctly inline.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Paste and test.</strong> If you used the HTML or CSS mode, paste the snippet into your markup and open the page in a browser to confirm the image renders correctly inline.
           </li>
         </ol>
 
         {/* ── Section 7: CSS usage ──────────────────────────────────────── */}
 
-        <h2 id="css-usage" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="css-usage" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Using Base64 in CSS background-image
         </h2>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           The CSS output mode produces a ready-to-use{" "}
-          <code className="text-xs bg-gray-100 dark:bg-[#2A2A2A] px-1 py-0.5 rounded font-mono">background-image</code>{" "}
+          <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">background-image</code>{" "}
           declaration. Paste it into any CSS rule:
         </p>
 
-        <div className="bg-gray-50 dark:bg-[#1E1E1E] border border-gray-200 dark:border-[#2A2A2A] rounded-md p-4 mb-4 overflow-x-auto">
-          <pre className="text-xs font-mono text-gray-800 dark:text-[#E5E5E5] whitespace-pre-wrap break-all">
+        <div className="bg-gray-50 border border-gray-200 rounded-md p-4 mb-4 overflow-x-auto">
+          <pre className="text-xs font-mono text-gray-800 whitespace-pre-wrap break-all">
 {`.icon-check {
   background-image: url('data:image/png;base64,iVBORw0KGgo...');
   background-size: contain;
@@ -597,32 +597,32 @@ export default function ImageToBase64OnlinePage() {
           </pre>
         </div>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           This pattern is most effective for small UI icons that are used across many components. By embedding the icon in the CSS, you avoid one HTTP request per icon and ensure the icon loads at the same time as the stylesheet, with no flash of missing icon on first render.
         </p>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           For SVG images, the CSS pattern is even more efficient. SVG is a text-based format and can sometimes be embedded directly (without Base64 encoding) using URL-encoded SVG. However, Base64-encoding SVG is simpler, more broadly supported, and avoids the escaping complexity of URL-encoding.
         </p>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           If you need to convert an SVG file to a rasterized PNG before encoding (for compatibility with older email clients or browsers), use{" "}
-          <Link href="/tools/svg-to-png" className="text-[#6366F1] hover:underline">SammaPix SVG to PNG</Link>{" "}
+          <Link href="/tools/svg-to-png" className="text-ink hover:underline">SammaPix SVG to PNG</Link>{" "}
           first, then encode the PNG output to Base64 with this tool.
         </p>
 
         {/* ── Section 8: HTML email ─────────────────────────────────────── */}
 
-        <h2 id="html-email-usage" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="html-email-usage" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Embedding Base64 in HTML email
         </h2>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           Inline Base64 images are one of the few reliable techniques for making images appear in HTML email when remote image loading is disabled. The HTML output mode produces a complete img tag:
         </p>
 
-        <div className="bg-gray-50 dark:bg-[#1E1E1E] border border-gray-200 dark:border-[#2A2A2A] rounded-md p-4 mb-4 overflow-x-auto">
-          <pre className="text-xs font-mono text-gray-800 dark:text-[#E5E5E5] whitespace-pre-wrap break-all">
+        <div className="bg-gray-50 border border-gray-200 rounded-md p-4 mb-4 overflow-x-auto">
+          <pre className="text-xs font-mono text-gray-800 whitespace-pre-wrap break-all">
 {`<img
   src="data:image/png;base64,iVBORw0KGgo..."
   alt="Company logo"
@@ -632,37 +632,37 @@ export default function ImageToBase64OnlinePage() {
           </pre>
         </div>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           Practical guidelines for Base64 images in email:
         </p>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-2 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Keep total email HTML under 100KB.</strong> Gmail, Outlook, and Apple Mail clip emails exceeding approximately 102KB. A single large Base64 image can push a transactional email over this limit.
+          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
+            <strong className="text-gray-800">Keep total email HTML under 100KB.</strong> Gmail, Outlook, and Apple Mail clip emails exceeding approximately 102KB. A single large Base64 image can push a transactional email over this limit.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-2 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Always include width and height attributes.</strong> Email clients do not run JavaScript. Without width and height, images in emails collapse to zero dimensions until fully loaded.
+          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
+            <strong className="text-gray-800">Always include width and height attributes.</strong> Email clients do not run JavaScript. Without width and height, images in emails collapse to zero dimensions until fully loaded.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-2 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Some spam filters flag large Base64 blobs.</strong> Inlining a large image can trigger spam scoring in aggressive filters. Keep Base64 images small (under 20KB encoded) and supplement with alt text.
+          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
+            <strong className="text-gray-800">Some spam filters flag large Base64 blobs.</strong> Inlining a large image can trigger spam scoring in aggressive filters. Keep Base64 images small (under 20KB encoded) and supplement with alt text.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-2 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Test in actual email clients before sending.</strong> Outlook desktop, Gmail web, Apple Mail, and mobile clients each handle Base64 differently. What renders correctly in one may not in another.
+          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
+            <strong className="text-gray-800">Test in actual email clients before sending.</strong> Outlook desktop, Gmail web, Apple Mail, and mobile clients each handle Base64 differently. What renders correctly in one may not in another.
           </li>
         </ul>
 
         {/* ── Section 9: JavaScript snippet ─────────────────────────────── */}
 
-        <h2 id="javascript-snippet" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="javascript-snippet" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           JavaScript snippet: encode any image in the browser
         </h2>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           If you are building your own tool or need to encode images programmatically in JavaScript, the FileReader API is two dozen lines:
         </p>
 
-        <div className="bg-gray-50 dark:bg-[#1E1E1E] border border-gray-200 dark:border-[#2A2A2A] rounded-md p-4 mb-4 overflow-x-auto">
-          <pre className="text-xs font-mono text-gray-800 dark:text-[#E5E5E5] whitespace-pre">
+        <div className="bg-gray-50 border border-gray-200 rounded-md p-4 mb-4 overflow-x-auto">
+          <pre className="text-xs font-mono text-gray-800 whitespace-pre">
 {`/**
  * Encode a File or Blob to a Base64 Data URI.
  * Runs entirely client-side — no network request.
@@ -693,33 +693,33 @@ document.querySelector('#fileInput').addEventListener('change', async (e) => {
           </pre>
         </div>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           The{" "}
-          <code className="text-xs bg-gray-100 dark:bg-[#2A2A2A] px-1 py-0.5 rounded font-mono">readAsDataURL</code>{" "}
+          <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">readAsDataURL</code>{" "}
           method does the encoding. The{" "}
-          <code className="text-xs bg-gray-100 dark:bg-[#2A2A2A] px-1 py-0.5 rounded font-mono">reader.result</code>{" "}
+          <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">reader.result</code>{" "}
           on the{" "}
-          <code className="text-xs bg-gray-100 dark:bg-[#2A2A2A] px-1 py-0.5 rounded font-mono">onload</code>{" "}
+          <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">onload</code>{" "}
           event is the complete Data URI. Splitting on the comma gives you the plain Base64. No library required. No upload. This is exactly what the SammaPix tool does under the hood.
         </p>
 
         {/* ── Tool CTA #2 ─────────────────────────────────────────────────── */}
 
-        <div data-tts-skip className="bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 rounded-md p-5 mb-8">
-          <p className="text-sm font-medium text-gray-900 dark:text-[#E5E5E5] mb-2">No JavaScript to write — use the tool directly</p>
-          <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-3">
+        <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
+          <p className="text-sm font-medium text-gray-900 mb-2">No JavaScript to write — use the tool directly</p>
+          <p className="text-sm text-gray-600 mb-3">
             Drop any image, choose your output format, copy the result. No upload, no server. Free.
           </p>
           <div className="flex flex-wrap gap-3">
             <Link
               href="/tools/image-to-base64"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 dark:bg-white text-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
             >
               Open Image to Base64, Free <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
             <Link
               href="/blog/base64-to-image-converter"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6366F1] hover:text-[#4F46E5]"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-ink"
             >
               Decode Base64 back to image <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
@@ -728,11 +728,11 @@ document.querySelector('#fileInput').addEventListener('change', async (e) => {
 
         {/* ── Section 10: Comparison ────────────────────────────────────── */}
 
-        <h2 id="comparison-table" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="comparison-table" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Inline Base64 vs external file: honest performance comparison
         </h2>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           The right choice between inlining an image as Base64 and serving it as a separate file depends on the image size, change frequency, and how many pages it appears on:
         </p>
 
@@ -740,36 +740,36 @@ document.querySelector('#fileInput').addEventListener('change', async (e) => {
           <table className="w-full text-sm border-collapse">
             <thead>
               <tr>
-                <th className="text-left p-3 bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] font-medium text-gray-900 dark:text-[#E5E5E5]">Dimension</th>
-                <th className="text-left p-3 bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] font-medium text-gray-900 dark:text-[#E5E5E5]">Base64 inline</th>
-                <th className="text-left p-3 bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] font-medium text-gray-900 dark:text-[#E5E5E5]">External file</th>
+                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Dimension</th>
+                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Base64 inline</th>
+                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">External file</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">HTTP requests</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">0 (image in document)</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">1 per unique image URL</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">HTTP requests</td>
+                <td className="p-3 border border-gray-200 text-gray-600">0 (image in document)</td>
+                <td className="p-3 border border-gray-200 text-gray-600">1 per unique image URL</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">File size overhead</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">+33% vs binary</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">None (serves binary directly)</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">File size overhead</td>
+                <td className="p-3 border border-gray-200 text-gray-600">+33% vs binary</td>
+                <td className="p-3 border border-gray-200 text-gray-600">None (serves binary directly)</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">Browser caching</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Not cached independently (part of document)</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Cached by URL. Subsequent page loads serve from disk.</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Browser caching</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Not cached independently (part of document)</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Cached by URL. Subsequent page loads serve from disk.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">CDN delivery</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Inline with the HTML — no independent CDN delivery</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">CDN serves from edge node closest to user</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">CDN delivery</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Inline with the HTML — no independent CDN delivery</td>
+                <td className="p-3 border border-gray-200 text-gray-600">CDN serves from edge node closest to user</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">Best for</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Small icons, email images, API payloads, single-file documents</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">All photographs, hero images, product images, large illustrations</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Best for</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Small icons, email images, API payloads, single-file documents</td>
+                <td className="p-3 border border-gray-200 text-gray-600">All photographs, hero images, product images, large illustrations</td>
               </tr>
             </tbody>
           </table>
@@ -777,85 +777,85 @@ document.querySelector('#fileInput').addEventListener('change', async (e) => {
 
         {/* ── Section 11: Verify no upload ──────────────────────────────── */}
 
-        <h2 id="verify-no-upload" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="verify-no-upload" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           How to verify no upload happens (DevTools)
         </h2>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           You can verify that the tool is genuinely client-side in under two minutes:
         </p>
 
         <ol className="mb-4 space-y-3">
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Open DevTools.</strong> Press F12 (Windows/Linux) or Command Option I (Mac).
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Open DevTools.</strong> Press F12 (Windows/Linux) or Command Option I (Mac).
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Go to the Network tab and clear existing requests.</strong> Make sure the tab is recording.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Go to the Network tab and clear existing requests.</strong> Make sure the tab is recording.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Drop your image into the tool.</strong> Watch the Network panel during the drop and encoding.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Drop your image into the tool.</strong> Watch the Network panel during the drop and encoding.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Observe: no outgoing requests during encoding.</strong> The only requests visible are the initial static page assets (JavaScript, CSS) loaded when you first opened the tool. No request carries your image file to any server. The encoding happens entirely in memory.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Observe: no outgoing requests during encoding.</strong> The only requests visible are the initial static page assets (JavaScript, CSS) loaded when you first opened the tool. No request carries your image file to any server. The encoding happens entirely in memory.
           </li>
         </ol>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           This is the definitive check. Tools that actually upload your file will show a POST or PUT request to their server during the drop or encode step. You will see none here because the FileReader API does not make network requests.
         </p>
 
         {/* ── Section 12: Related tools ──────────────────────────────────── */}
 
-        <h2 id="related-tools" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="related-tools" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Related tools
         </h2>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]"><Link href="/tools/image-to-base64" className="text-[#6366F1] hover:underline">Image to Base64</Link></strong>: the tool this article covers. Encode and decode. Four output modes. No upload.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800"><Link href="/tools/image-to-base64" className="text-ink hover:underline">Image to Base64</Link></strong>: the tool this article covers. Encode and decode. Four output modes. No upload.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]"><Link href="/tools/svg-to-png" className="text-[#6366F1] hover:underline">SVG to PNG</Link></strong>: rasterize an SVG to PNG before encoding. Useful when the target (email client, older browser) does not support SVG Data URIs. See the{" "}
-            <Link href="/blog/svg-to-png-complete-guide-developers" className="text-[#6366F1] hover:underline">SVG to PNG developer guide</Link>.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800"><Link href="/tools/svg-to-png" className="text-ink hover:underline">SVG to PNG</Link></strong>: rasterize an SVG to PNG before encoding. Useful when the target (email client, older browser) does not support SVG Data URIs. See the{" "}
+            <Link href="/blog/svg-to-png-complete-guide-developers" className="text-ink hover:underline">SVG to PNG developer guide</Link>.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]"><Link href="/tools/ico-generator" className="text-[#6366F1] hover:underline">ICO Generator</Link></strong>: generate a multi-size ICO favicon from a PNG. ICO files are often the source image for Base64 favicon embedding. See the{" "}
-            <Link href="/blog/favicon-best-practices-2026" className="text-[#6366F1] hover:underline">favicon best practices guide</Link>.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800"><Link href="/tools/ico-generator" className="text-ink hover:underline">ICO Generator</Link></strong>: generate a multi-size ICO favicon from a PNG. ICO files are often the source image for Base64 favicon embedding. See the{" "}
+            <Link href="/blog/favicon-best-practices-2026" className="text-ink hover:underline">favicon best practices guide</Link>.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]"><Link href="/tools/compress" className="text-[#6366F1] hover:underline">Compress Images</Link></strong>: reduce image file size before encoding to Base64. Smaller binary = smaller Base64 string = less overhead in your document. Always compress before encoding when file size matters.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800"><Link href="/tools/compress" className="text-ink hover:underline">Compress Images</Link></strong>: reduce image file size before encoding to Base64. Smaller binary = smaller Base64 string = less overhead in your document. Always compress before encoding when file size matters.
           </li>
         </ul>
 
         {/* ── Tool CTA #3 ─────────────────────────────────────────────────── */}
 
-        <div data-tts-skip className="bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] rounded-md p-5 mb-8">
-          <p className="text-sm font-medium text-gray-900 dark:text-[#E5E5E5] mb-2">All browser-based. All free. No upload.</p>
-          <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-3">
+        <div data-tts-skip className="bg-gray-50 border border-gray-200 rounded-md p-5 mb-8">
+          <p className="text-sm font-medium text-gray-900 mb-2">All browser-based. All free. No upload.</p>
+          <p className="text-sm text-gray-600 mb-3">
             Image to Base64, SVG to PNG, ICO Generator, Compress — every tool runs locally in your browser. No signup, no server, no watermark.
           </p>
           <div className="flex flex-wrap gap-3">
             <Link
               href="/tools/image-to-base64"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6366F1] hover:text-[#4F46E5]"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-ink"
             >
               Image to Base64 <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
             <Link
               href="/tools/svg-to-png"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6366F1] hover:text-[#4F46E5]"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-ink"
             >
               SVG to PNG <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
             <Link
               href="/tools/ico-generator"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6366F1] hover:text-[#4F46E5]"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-ink"
             >
               ICO Generator <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
             <Link
               href="/tools/compress"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6366F1] hover:text-[#4F46E5]"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-ink"
             >
               Compress Images <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
@@ -865,13 +865,13 @@ document.querySelector('#fileInput').addEventListener('change', async (e) => {
         {/* ── FAQ ──────────────────────────────────────────────────────────── */}
 
         <section id="faq">
-          <h2 className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+          <h2 className="font-display text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
             FAQ
           </h2>
           {faqSchema.mainEntity.map((item, i) => (
             <div key={i} className="mb-6">
-              <h3 className="text-base font-medium text-gray-900 dark:text-[#E5E5E5] mb-2">{item.name}</h3>
-              <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed">{item.acceptedAnswer.text}</p>
+              <h3 className="font-display text-base font-medium text-gray-900 mb-2">{item.name}</h3>
+              <p className="text-sm text-gray-600 leading-relaxed">{item.acceptedAnswer.text}</p>
             </div>
           ))}
         </section>

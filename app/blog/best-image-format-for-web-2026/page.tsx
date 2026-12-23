@@ -204,7 +204,7 @@ export default function BestImageFormatForWeb2026Page() {
                           className="w-full rounded-lg"
                           loading="eager"
                         />
-                        <figcaption className="text-xs text-[#A3A3A3] mt-2 text-center">
+                        <figcaption className="text-xs text-grey/70 mt-2 text-center">
                           Image format choice directly affects Core Web Vitals and page
                           load speed - Photo by Carlos Muza on Unsplash
                         </figcaption>
@@ -216,10 +216,10 @@ export default function BestImageFormatForWeb2026Page() {
             
 
             {/* Introduction */}
-            <h2 id="why-format-matters" className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4">
+            <h2 id="why-format-matters" className="text-lg font-semibold text-ink mt-10 mb-4">
               Why your image format choice matters more than you think
             </h2>
-            <p className="text-sm text-[#737373] leading-relaxed mb-4">
+            <p className="text-sm text-grey leading-relaxed mb-4">
               Images are the single largest contributor to page weight on most
               websites. According to HTTP Archive data from early 2026, images
               account for 45–65% of total page bytes on the median web page.
@@ -227,7 +227,7 @@ export default function BestImageFormatForWeb2026Page() {
               more direct impact on page load time than nearly any other
               optimization decision you can make.
             </p>
-            <p className="text-sm text-[#737373] leading-relaxed mb-4">
+            <p className="text-sm text-grey leading-relaxed mb-4">
               This is not a theoretical concern. Google&apos;s Core Web Vitals
               program, which directly influences search rankings, measures
               Largest Contentful Paint (LCP)- and the LCP element is almost
@@ -235,7 +235,7 @@ export default function BestImageFormatForWeb2026Page() {
               AVIF, can shave hundreds of kilobytes off a page and meaningfully
               improve LCP scores without any visible change in perceived quality.
             </p>
-            <p className="text-sm text-[#737373] leading-relaxed mb-4">
+            <p className="text-sm text-grey leading-relaxed mb-4">
               In 2026, you have more format choices than ever. JPEG and PNG have
               been the defaults for decades. WebP has achieved near-universal
               browser support. AVIF- the next-generation format based on the AV1
@@ -245,10 +245,10 @@ export default function BestImageFormatForWeb2026Page() {
             </p>
 
             {/* JPEG */}
-            <h2 id="jpeg" className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4">
+            <h2 id="jpeg" className="text-lg font-semibold text-ink mt-10 mb-4">
               JPEG: the veteran format that still works
             </h2>
-            <p className="text-sm text-[#737373] leading-relaxed mb-4">
+            <p className="text-sm text-grey leading-relaxed mb-4">
               JPEG (Joint Photographic Experts Group) was introduced in 1992 and
               remains one of the most widely used image formats in the world.
               It uses Discrete Cosine Transform (DCT) compression- a lossy
@@ -256,7 +256,7 @@ export default function BestImageFormatForWeb2026Page() {
               is least sensitive to. The result is substantial file size
               reduction with surprisingly good perceptual quality.
             </p>
-            <p className="text-sm text-[#737373] leading-relaxed mb-4">
+            <p className="text-sm text-grey leading-relaxed mb-4">
               JPEG&apos;s quality setting is the primary lever. At quality 85,
               most photos are visually indistinguishable from the original at a
               fraction of the file size. At quality 60–70, files get even smaller
@@ -265,7 +265,7 @@ export default function BestImageFormatForWeb2026Page() {
               is no lossless JPEG mode in the traditional sense.
             </p>
 
-            <h3 className="text-sm font-semibold text-[#171717] dark:text-[#D4D4D4] mt-6 mb-2">
+            <h3 className="font-display text-sm font-semibold text-ink mt-6 mb-2">
               JPEG strengths
             </h3>
             <ul className="space-y-1.5 mb-4 pl-4">
@@ -278,15 +278,15 @@ export default function BestImageFormatForWeb2026Page() {
               ].map((item) => (
                 <li
                   key={item}
-                  className="flex items-start gap-2 text-sm text-[#737373] leading-relaxed"
+                  className="flex items-start gap-2 text-sm text-grey leading-relaxed"
                 >
-                  <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-400 dark:bg-gray-600 shrink-0" />
+                  <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-400 shrink-0" />
                   {item}
                 </li>
               ))}
             </ul>
 
-            <h3 className="text-sm font-semibold text-[#171717] dark:text-[#D4D4D4] mt-6 mb-2">
+            <h3 className="font-display text-sm font-semibold text-ink mt-6 mb-2">
               JPEG limitations
             </h3>
             <ul className="space-y-1.5 mb-4 pl-4">
@@ -299,16 +299,16 @@ export default function BestImageFormatForWeb2026Page() {
               ].map((item) => (
                 <li
                   key={item}
-                  className="flex items-start gap-2 text-sm text-[#737373] leading-relaxed"
+                  className="flex items-start gap-2 text-sm text-grey leading-relaxed"
                 >
-                  <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-400 dark:bg-gray-600 shrink-0" />
+                  <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-400 shrink-0" />
                   {item}
                 </li>
               ))}
             </ul>
 
-            <p className="text-sm text-[#737373] leading-relaxed mb-4">
-              <strong className="text-[#171717] dark:text-[#E5E5E5] font-medium">
+            <p className="text-sm text-grey leading-relaxed mb-4">
+              <strong className="text-ink font-medium">
                 Best use cases for JPEG in 2026:
               </strong>{" "}
               email attachments, print workflows, legacy CMS systems that do not
@@ -319,10 +319,10 @@ export default function BestImageFormatForWeb2026Page() {
             </p>
 
             {/* PNG */}
-            <h2 id="png" className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4">
+            <h2 id="png" className="text-lg font-semibold text-ink mt-10 mb-4">
               PNG: lossless quality with transparency
             </h2>
-            <p className="text-sm text-[#737373] leading-relaxed mb-4">
+            <p className="text-sm text-grey leading-relaxed mb-4">
               PNG (Portable Network Graphics) was created in 1996 as an
               open-source, patent-free alternative to GIF. Its defining
               characteristic is lossless compression- every pixel in a PNG is
@@ -330,7 +330,7 @@ export default function BestImageFormatForWeb2026Page() {
               makes PNG the format of choice whenever pixel-perfect accuracy is
               non-negotiable.
             </p>
-            <p className="text-sm text-[#737373] leading-relaxed mb-4">
+            <p className="text-sm text-grey leading-relaxed mb-4">
               PNG uses DEFLATE compression (a combination of LZ77 and Huffman
               coding) which is entirely reversible. The compression reduces file
               size through pattern recognition rather than data loss. This is why
@@ -338,8 +338,8 @@ export default function BestImageFormatForWeb2026Page() {
               without degradation- unlike JPEG, which accumulates compression
               artifacts on every resave.
             </p>
-            <p className="text-sm text-[#737373] leading-relaxed mb-4">
-              <strong className="text-[#171717] dark:text-[#E5E5E5] font-medium">
+            <p className="text-sm text-grey leading-relaxed mb-4">
+              <strong className="text-ink font-medium">
                 PNG-8 vs PNG-24:
               </strong>{" "}
               PNG-8 stores images with a palette of up to 256 colors (like GIF)
@@ -350,8 +350,8 @@ export default function BestImageFormatForWeb2026Page() {
               competitive.
             </p>
 
-            <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md p-4 mb-6 bg-[#FAFAFA] dark:bg-[#1E1E1E]">
-              <p className="text-xs font-semibold text-[#171717] dark:text-[#E5E5E5] mb-2">
+            <div className="border border-hair rounded-md p-4 mb-6 bg-paper">
+              <p className="text-xs font-semibold text-ink mb-2">
                 When PNG is the right choice
               </p>
               <ul className="space-y-1.5">
@@ -364,7 +364,7 @@ export default function BestImageFormatForWeb2026Page() {
                 ].map((item) => (
                   <li
                     key={item}
-                    className="flex items-start gap-2 text-xs text-[#737373] leading-relaxed"
+                    className="flex items-start gap-2 text-xs text-grey leading-relaxed"
                   >
                     <Check
                       className="h-3 w-3 mt-0.5 text-green-600 shrink-0"
@@ -376,7 +376,7 @@ export default function BestImageFormatForWeb2026Page() {
               </ul>
             </div>
 
-            <p className="text-sm text-[#737373] leading-relaxed mb-4">
+            <p className="text-sm text-grey leading-relaxed mb-4">
               The main limitation of PNG for web use is file size. A full-resolution
               photograph saved as PNG-24 can easily be 10 megabytes or more- the
               same image as a quality-85 JPEG might be 300 kilobytes. For the web,
@@ -385,10 +385,10 @@ export default function BestImageFormatForWeb2026Page() {
             </p>
 
             {/* WebP */}
-            <h2 id="webp" className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4">
+            <h2 id="webp" className="text-lg font-semibold text-ink mt-10 mb-4">
               WebP: the pragmatic default for web in 2026
             </h2>
-            <p className="text-sm text-[#737373] leading-relaxed mb-4">
+            <p className="text-sm text-grey leading-relaxed mb-4">
               WebP was developed by Google and first released in 2010, built on
               the VP8 video codec. It was designed to replace JPEG, PNG, and GIF
               simultaneously- one format that handles lossy compression, lossless
@@ -396,13 +396,13 @@ export default function BestImageFormatForWeb2026Page() {
               Safari support holding it back, WebP has now achieved mainstream
               adoption.
             </p>
-            <p className="text-sm text-[#737373] leading-relaxed mb-4">
+            <p className="text-sm text-grey leading-relaxed mb-4">
               The compression advantage is consistent and significant. In{" "}
               <a
                 href="https://developers.google.com/speed/webp"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[#171717] dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#525252] hover:decoration-gray-600 transition-colors"
+                className="text-ink underline underline-offset-2 decoration-gray-300 hover:decoration-gray-600 transition-colors"
               >
                 Google&apos;s published WebP benchmarks
               </a>
@@ -419,22 +419,22 @@ export default function BestImageFormatForWeb2026Page() {
                 className="w-full rounded-lg"
                 loading="lazy"
               />
-              <figcaption className="text-xs text-[#A3A3A3] mt-2 text-center">
+              <figcaption className="text-xs text-grey/70 mt-2 text-center">
                 Modern web development workflows in 2026 default to WebP for all
                 image delivery - Photo by Domenico Loia on Unsplash
               </figcaption>
             </figure>
 
-            <h3 className="text-sm font-semibold text-[#171717] dark:text-[#D4D4D4] mt-6 mb-2">
+            <h3 className="font-display text-sm font-semibold text-ink mt-6 mb-2">
               WebP browser support in 2026
             </h3>
-            <p className="text-sm text-[#737373] leading-relaxed mb-4">
+            <p className="text-sm text-grey leading-relaxed mb-4">
               WebP now has over 98% global browser support according to{" "}
               <a
                 href="https://caniuse.com/webp"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[#171717] dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#525252] hover:decoration-gray-600 transition-colors"
+                className="text-ink underline underline-offset-2 decoration-gray-300 hover:decoration-gray-600 transition-colors"
               >
                 Can I Use
               </a>
@@ -443,7 +443,7 @@ export default function BestImageFormatForWeb2026Page() {
               needing JPEG fallbacks for Safari is over.
             </p>
 
-            <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md divide-y divide-[#E5E5E5] dark:divide-[#2A2A2A] mb-6">
+            <div className="border border-hair rounded-md divide-y divide-hair mb-6">
               {[
                 { browser: "Chrome", support: "Since v23 (2012)", status: true },
                 { browser: "Firefox", support: "Since v65 (2019)", status: true },
@@ -461,16 +461,16 @@ export default function BestImageFormatForWeb2026Page() {
                   className="flex items-center justify-between px-4 py-2.5"
                 >
                   <div>
-                    <span className="text-xs font-medium text-[#171717] dark:text-[#E5E5E5] mr-3">
+                    <span className="text-xs font-medium text-ink mr-3">
                       {browser}
                     </span>
-                    <span className="text-xs text-[#A3A3A3] dark:text-[#737373]">
+                    <span className="text-xs text-grey/70">
                       {support}
                     </span>
                   </div>
                   {status ? (
                     <Check
-                      className="h-3.5 w-3.5 text-green-600 dark:text-green-500"
+                      className="h-3.5 w-3.5 text-green-600"
                       strokeWidth={2}
                     />
                   ) : (
@@ -480,12 +480,12 @@ export default function BestImageFormatForWeb2026Page() {
               ))}
             </div>
 
-            <p className="text-sm text-[#737373] leading-relaxed mb-4">
+            <p className="text-sm text-grey leading-relaxed mb-4">
               You can convert any JPEG or PNG to WebP directly in your browser
               using{" "}
               <Link
                 href="/tools/webp"
-                className="text-[#171717] dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#525252] hover:decoration-gray-600 transition-colors"
+                className="text-ink underline underline-offset-2 decoration-gray-300 hover:decoration-gray-600 transition-colors"
               >
                 SammaPix&apos;s free WebP converter
               </Link>{" "}
@@ -493,7 +493,7 @@ export default function BestImageFormatForWeb2026Page() {
               also read the{" "}
               <Link
                 href="/blog/complete-guide-webp-format"
-                className="text-[#171717] dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 hover:decoration-gray-600 transition-colors"
+                className="text-ink underline underline-offset-2 decoration-gray-300 hover:decoration-gray-600 transition-colors"
               >
                 complete guide to WebP
               </Link>{" "}
@@ -501,7 +501,7 @@ export default function BestImageFormatForWeb2026Page() {
               the{" "}
               <Link
                 href="/blog/png-to-jpg-vs-webp-2026"
-                className="text-[#171717] dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 hover:decoration-gray-600 transition-colors"
+                className="text-ink underline underline-offset-2 decoration-gray-300 hover:decoration-gray-600 transition-colors"
               >
                 PNG to JPG vs WebP benchmark
               </Link>{" "}
@@ -509,17 +509,17 @@ export default function BestImageFormatForWeb2026Page() {
             </p>
 
             {/* AVIF */}
-            <h2 id="avif" className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4">
+            <h2 id="avif" className="text-lg font-semibold text-ink mt-10 mb-4">
               AVIF: the next-generation format gaining ground fast
             </h2>
-            <p className="text-sm text-[#737373] leading-relaxed mb-4">
+            <p className="text-sm text-grey leading-relaxed mb-4">
               AVIF (AV1 Image File Format) is the still-image format derived from
               the AV1 video codec, developed by the Alliance for Open Media.
               First practically usable around 2019–2020, it has matured
               significantly and by 2026 represents a genuine production-ready
               option for high-performance web delivery.
             </p>
-            <p className="text-sm text-[#737373] leading-relaxed mb-4">
+            <p className="text-sm text-grey leading-relaxed mb-4">
               The compression gains over WebP are substantial. Independent
               benchmarks consistently show AVIF files are 20–50% smaller than
               equivalent JPEG files at the same perceptual quality- and
@@ -527,7 +527,7 @@ export default function BestImageFormatForWeb2026Page() {
               of image views per month, that difference translates directly into
               bandwidth savings and faster LCP scores.
             </p>
-            <p className="text-sm text-[#737373] leading-relaxed mb-4">
+            <p className="text-sm text-grey leading-relaxed mb-4">
               AVIF also introduces capabilities no previous web format offered.
               It supports HDR (High Dynamic Range) with up to 12-bit color depth,
               meaning images can carry a wider range of brightness and color than
@@ -535,17 +535,17 @@ export default function BestImageFormatForWeb2026Page() {
               consumer devices, this will matter increasingly.
             </p>
 
-            <h3 className="text-sm font-semibold text-[#171717] dark:text-[#D4D4D4] mt-6 mb-2">
+            <h3 className="font-display text-sm font-semibold text-ink mt-6 mb-2">
               AVIF browser support in 2026
             </h3>
-            <p className="text-sm text-[#737373] leading-relaxed mb-4">
+            <p className="text-sm text-grey leading-relaxed mb-4">
               AVIF browser support has reached approximately 92–93% globally in
               2026, according to{" "}
               <a
                 href="https://caniuse.com/avif"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[#171717] dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 hover:decoration-gray-600 transition-colors"
+                className="text-ink underline underline-offset-2 decoration-gray-300 hover:decoration-gray-600 transition-colors"
               >
                 Can I Use: AVIF
               </a>
@@ -553,31 +553,31 @@ export default function BestImageFormatForWeb2026Page() {
               is primarily older browser versions and some Samsung Internet
               versions. The practical recommendation is to serve AVIF with a
               WebP fallback using the HTML{" "}
-              <code className="text-xs bg-[#F5F5F5] dark:bg-[#252525] text-[#525252] dark:text-[#A3A3A3] px-1 py-0.5 rounded font-mono">
+              <code className="text-xs bg-paper text-grey px-1 py-0.5 rounded font-mono">
                 {"<picture>"}
               </code>{" "}
               element.
             </p>
 
-            <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md p-4 mb-6 bg-[#FAFAFA] dark:bg-[#1E1E1E]">
-              <p className="text-xs font-semibold text-[#171717] dark:text-[#E5E5E5] mb-2">
+            <div className="border border-hair rounded-md p-4 mb-6 bg-paper">
+              <p className="text-xs font-semibold text-ink mb-2">
                 Recommended AVIF + WebP serving pattern
               </p>
-              <pre className="text-xs text-[#525252] dark:text-[#A3A3A3] font-mono leading-relaxed overflow-x-auto whitespace-pre-wrap">
+              <pre className="text-xs text-grey font-mono leading-relaxed overflow-x-auto whitespace-pre-wrap">
                 {`<picture>
   <source srcSet="image.avif" type="image/avif" />
   <source srcSet="image.webp" type="image/webp" />
   <img src="image.jpg" alt="..." loading="lazy" />
 </picture>`}
               </pre>
-              <p className="text-xs text-[#A3A3A3] mt-2">
+              <p className="text-xs text-grey/70 mt-2">
                 Browsers pick the first format they support. AVIF-capable
                 browsers get the smallest file. Older browsers fall back to WebP,
                 then JPEG.
               </p>
             </div>
 
-            <p className="text-sm text-[#737373] leading-relaxed mb-4">
+            <p className="text-sm text-grey leading-relaxed mb-4">
               The main practical limitation of AVIF in 2026 is encoding speed.
               AVIF compression is computationally intensive- encoding a single
               high-resolution image can take several seconds compared to
@@ -587,10 +587,10 @@ export default function BestImageFormatForWeb2026Page() {
             </p>
 
             {/* GIF */}
-            <h2 id="gif" className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4">
+            <h2 id="gif" className="text-lg font-semibold text-ink mt-10 mb-4">
               GIF: still relevant, but barely
             </h2>
-            <p className="text-sm text-[#737373] leading-relaxed mb-4">
+            <p className="text-sm text-grey leading-relaxed mb-4">
               GIF (Graphics Interchange Format) dates to 1987 and remains
               ubiquitous for animated images on social platforms, messaging apps,
               and reaction content. Its technical limitations are significant- 
@@ -598,13 +598,13 @@ export default function BestImageFormatForWeb2026Page() {
               (only full transparent or fully opaque pixels), and its LZW
               compression is inefficient by modern standards.
             </p>
-            <p className="text-sm text-[#737373] leading-relaxed mb-4">
+            <p className="text-sm text-grey leading-relaxed mb-4">
               For new content in 2026, animated WebP is the superior choice in
               almost every way. An animated WebP file is typically 64% smaller
               than the equivalent GIF while supporting full color and
               semi-transparency. Animated AVIF compresses further still.
             </p>
-            <p className="text-sm text-[#737373] leading-relaxed mb-4">
+            <p className="text-sm text-grey leading-relaxed mb-4">
               The one case where GIF survives is platform compatibility. Twitter,
               Discord, Slack, and many email clients still render animated GIFs
               reliably. If you are creating content for those platforms rather
@@ -614,7 +614,7 @@ export default function BestImageFormatForWeb2026Page() {
               GIF on modern platforms see{" "}
               <Link
                 href="/blog/gif-to-mp4-stop-using-gifs-2026"
-                className="text-[#171717] dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 hover:decoration-gray-600 transition-colors"
+                className="text-ink underline underline-offset-2 decoration-gray-300 hover:decoration-gray-600 transition-colors"
               >
                 GIF to MP4: Stop Using Animated GIFs in 2026
               </Link>
@@ -622,16 +622,16 @@ export default function BestImageFormatForWeb2026Page() {
             </p>
 
             {/* SVG */}
-            <h2 id="svg" className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4">
+            <h2 id="svg" className="text-lg font-semibold text-ink mt-10 mb-4">
               SVG: the right answer for a specific class of images
             </h2>
-            <p className="text-sm text-[#737373] leading-relaxed mb-4">
+            <p className="text-sm text-grey leading-relaxed mb-4">
               SVG (Scalable Vector Graphics) is fundamentally different from
               every other format on this list. While JPEG, PNG, WebP, AVIF, and
               GIF are all raster formats- grids of pixels - SVG is a vector
               format that stores mathematical descriptions of shapes and paths.
             </p>
-            <p className="text-sm text-[#737373] leading-relaxed mb-4">
+            <p className="text-sm text-grey leading-relaxed mb-4">
               The practical implication: SVG files scale to any size with zero
               quality loss. A logo stored as SVG looks identical on a 320px
               mobile screen and a 5K display. The same image as PNG would either
@@ -639,7 +639,7 @@ export default function BestImageFormatForWeb2026Page() {
               variants. For logos, icons, illustrations with flat colors, and
               data visualizations, SVG is almost always the correct choice.
             </p>
-            <p className="text-sm text-[#737373] leading-relaxed mb-4">
+            <p className="text-sm text-grey leading-relaxed mb-4">
               SVG files are also extremely small for appropriate content. A
               complex logo SVG might be 2–5 kilobytes- far smaller than any
               raster equivalent. They can be styled with CSS and animated with
@@ -648,14 +648,14 @@ export default function BestImageFormatForWeb2026Page() {
               to ship PNG anyway (app icons, favicons, email, print) see the{" "}
               <Link
                 href="/blog/svg-to-png-complete-guide-developers"
-                className="text-[#171717] dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 hover:decoration-gray-600 transition-colors"
+                className="text-ink underline underline-offset-2 decoration-gray-300 hover:decoration-gray-600 transition-colors"
               >
                 SVG to PNG developer guide
               </Link>
               {" "}and the{" "}
               <Link
                 href="/blog/favicon-best-practices-2026"
-                className="text-[#171717] dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 hover:decoration-gray-600 transition-colors"
+                className="text-ink underline underline-offset-2 decoration-gray-300 hover:decoration-gray-600 transition-colors"
               >
                 favicon best practices guide
               </Link>
@@ -663,10 +663,10 @@ export default function BestImageFormatForWeb2026Page() {
             </p>
 
             {/* Comparison Table */}
-            <h2 id="comparison-table" className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4">
+            <h2 id="comparison-table" className="text-lg font-semibold text-ink mt-10 mb-4">
               Complete format comparison table
             </h2>
-            <p className="text-sm text-[#737373] leading-relaxed mb-4">
+            <p className="text-sm text-grey leading-relaxed mb-4">
               Here is the full side-by-side comparison of all six formats across
               the metrics that matter most for web use.
             </p>
@@ -674,7 +674,7 @@ export default function BestImageFormatForWeb2026Page() {
             <div className="overflow-x-auto mb-6 -mx-4 sm:mx-0">
               <table className="w-full text-xs border-collapse min-w-[600px]">
                 <thead>
-                  <tr className="border-b border-[#E5E5E5] dark:border-[#2A2A2A]">
+                  <tr className="border-b border-hair">
                     {[
                       "Format",
                       "Compression",
@@ -686,14 +686,14 @@ export default function BestImageFormatForWeb2026Page() {
                     ].map((h) => (
                       <th
                         key={h}
-                        className="text-left py-2.5 px-3 font-semibold text-[#171717] dark:text-[#E5E5E5] bg-[#FAFAFA] dark:bg-[#1E1E1E]"
+                        className="text-left py-2.5 px-3 font-semibold text-ink bg-paper"
                       >
                         {h}
                       </th>
                     ))}
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#E5E5E5] dark:divide-[#2A2A2A]">
+                <tbody className="divide-y divide-hair">
                   {[
                     {
                       format: "JPEG",
@@ -754,20 +754,20 @@ export default function BestImageFormatForWeb2026Page() {
                       key={row.format}
                       className={
                         i % 2 === 1
-                          ? "bg-[#FAFAFA] dark:bg-[#1A1A1A]"
-                          : "bg-white dark:bg-[#191919]"
+                          ? "bg-paper"
+                          : "bg-white"
                       }
                     >
-                      <td className="py-2.5 px-3 font-semibold text-[#171717] dark:text-[#E5E5E5]">
+                      <td className="py-2.5 px-3 font-semibold text-ink">
                         {row.format}
                       </td>
-                      <td className="py-2.5 px-3 text-[#737373]">
+                      <td className="py-2.5 px-3 text-grey">
                         {row.compression}
                       </td>
-                      <td className="py-2.5 px-3 text-[#737373]">
+                      <td className="py-2.5 px-3 text-grey">
                         {row.quality}
                       </td>
-                      <td className="py-2.5 px-3 text-[#737373]">
+                      <td className="py-2.5 px-3 text-grey">
                         {row.transparency === "Yes" ? (
                           <Check
                             className="h-3.5 w-3.5 text-green-600"
@@ -779,7 +779,7 @@ export default function BestImageFormatForWeb2026Page() {
                           <span>{row.transparency}</span>
                         )}
                       </td>
-                      <td className="py-2.5 px-3 text-[#737373]">
+                      <td className="py-2.5 px-3 text-grey">
                         {row.animation === "Yes" || row.animation === "Yes (CSS/JS)" ? (
                           <Check
                             className="h-3.5 w-3.5 text-green-600"
@@ -789,10 +789,10 @@ export default function BestImageFormatForWeb2026Page() {
                           <X className="h-3.5 w-3.5 text-red-500" strokeWidth={2} />
                         )}
                       </td>
-                      <td className="py-2.5 px-3 text-[#737373]">
+                      <td className="py-2.5 px-3 text-grey">
                         {row.support}
                       </td>
-                      <td className="py-2.5 px-3 text-[#737373]">
+                      <td className="py-2.5 px-3 text-grey">
                         {row.bestFor}
                       </td>
                     </tr>
@@ -802,15 +802,15 @@ export default function BestImageFormatForWeb2026Page() {
             </div>
 
             {/* Decision flowchart */}
-            <h2 id="decision-framework" className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4">
+            <h2 id="decision-framework" className="text-lg font-semibold text-ink mt-10 mb-4">
               How to choose the right format: a decision framework
             </h2>
-            <p className="text-sm text-[#737373] leading-relaxed mb-4">
+            <p className="text-sm text-grey leading-relaxed mb-4">
               Ignore the technical details for a moment. Here is a plain-language
               flowchart for making the format decision correctly, every time.
             </p>
 
-            <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md divide-y divide-[#E5E5E5] dark:divide-[#2A2A2A] mb-6">
+            <div className="border border-hair rounded-md divide-y divide-hair mb-6">
               {[
                 {
                   question: "Is it a logo, icon, or flat-color illustration?",
@@ -844,14 +844,14 @@ export default function BestImageFormatForWeb2026Page() {
                 <div key={question} className="px-4 py-3">
                   <div className="flex items-start gap-2">
                     <ChevronRight
-                      className="h-3.5 w-3.5 mt-0.5 text-indigo-500 shrink-0"
+                      className="h-3.5 w-3.5 mt-0.5 text-ink shrink-0"
                       strokeWidth={2}
                     />
                     <div>
-                      <p className="text-xs font-semibold text-[#171717] dark:text-[#E5E5E5] mb-0.5">
+                      <p className="text-xs font-semibold text-ink mb-0.5">
                         {question}
                       </p>
-                      <p className="text-xs text-[#737373] leading-relaxed">
+                      <p className="text-xs text-grey leading-relaxed">
                         {answer}
                       </p>
                     </div>
@@ -861,17 +861,17 @@ export default function BestImageFormatForWeb2026Page() {
             </div>
 
             {/* Performance Impact */}
-            <h2 id="performance-impact" className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4">
+            <h2 id="performance-impact" className="text-lg font-semibold text-ink mt-10 mb-4">
               Performance impact: real numbers
             </h2>
-            <p className="text-sm text-[#737373] leading-relaxed mb-4">
+            <p className="text-sm text-grey leading-relaxed mb-4">
               Abstract percentages are useful, but what does a format switch
               actually mean for a real web page? To make this concrete, here are
               representative file sizes for a 1920x1080 photograph across
               formats, at settings tuned for equivalent perceptual quality.
             </p>
 
-            <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md divide-y divide-[#E5E5E5] dark:divide-[#2A2A2A] mb-6">
+            <div className="border border-hair rounded-md divide-y divide-hair mb-6">
               {[
                 {
                   format: "JPEG (quality 85)",
@@ -903,23 +903,23 @@ export default function BestImageFormatForWeb2026Page() {
                   className="flex items-center justify-between px-4 py-3 gap-4"
                 >
                   <div className="min-w-0">
-                    <p className="text-xs font-medium text-[#171717] dark:text-[#E5E5E5]">
+                    <p className="text-xs font-medium text-ink">
                       {format}
                     </p>
                     {note && (
-                      <p className="text-xs text-[#A3A3A3] mt-0.5">{note}</p>
+                      <p className="text-xs text-grey/70 mt-0.5">{note}</p>
                     )}
                   </div>
                   <div className="text-right shrink-0">
-                    <p className="text-xs font-medium text-[#171717] dark:text-[#E5E5E5]">
+                    <p className="text-xs font-medium text-ink">
                       {size}
                     </p>
                     <p
                       className={`text-xs ${
                         savings.startsWith("-")
-                          ? "text-green-600 dark:text-green-500"
+                          ? "text-green-600"
                           : savings === "Baseline"
-                          ? "text-[#A3A3A3]"
+                          ? "text-grey/70"
                           : "text-red-500"
                       }`}
                     >
@@ -930,19 +930,19 @@ export default function BestImageFormatForWeb2026Page() {
               ))}
             </div>
 
-            <p className="text-sm text-[#737373] leading-relaxed mb-4">
+            <p className="text-sm text-grey leading-relaxed mb-4">
               On a page with 10 images, switching from JPEG to WebP saves
               approximately 900 KB on average. Switching to AVIF saves around
               1.5 MB. For a site serving 100,000 page views per month, that is
               roughly 150 GB less bandwidth transferred monthly- which directly
               reduces hosting costs and improves LCP scores across the board.
             </p>
-            <p className="text-sm text-[#737373] leading-relaxed mb-4">
+            <p className="text-sm text-grey leading-relaxed mb-4">
               For a practical deep dive on compression techniques that work
               across all formats, read{" "}
               <Link
                 href="/tools/compress"
-                className="text-[#171717] dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 hover:decoration-gray-600 transition-colors"
+                className="text-ink underline underline-offset-2 decoration-gray-300 hover:decoration-gray-600 transition-colors"
               >
                 SammaPix&apos;s image compression tool
               </Link>{" "}
@@ -950,7 +950,7 @@ export default function BestImageFormatForWeb2026Page() {
               For a detailed guide on preserving quality during compression, read our{" "}
               <Link
                 href="/blog/compress-images-without-losing-quality"
-                className="text-[#171717] dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 hover:decoration-gray-600 transition-colors"
+                className="text-ink underline underline-offset-2 decoration-gray-300 hover:decoration-gray-600 transition-colors"
               >
                 compress images without losing quality
               </Link>{" "}
@@ -959,7 +959,7 @@ export default function BestImageFormatForWeb2026Page() {
                 href="https://web.dev/learn/images"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[#171717] dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 hover:decoration-gray-600 transition-colors"
+                className="text-ink underline underline-offset-2 decoration-gray-300 hover:decoration-gray-600 transition-colors"
               >
                 web.dev image optimization guide
               </a>{" "}
@@ -967,12 +967,12 @@ export default function BestImageFormatForWeb2026Page() {
             </p>
 
             {/* How to convert */}
-            <h2 id="convert-with-sammapix" className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4">
+            <h2 id="convert-with-sammapix" className="text-lg font-semibold text-ink mt-10 mb-4">
               How to convert between formats with SammaPix
             </h2>
-            <p className="text-sm text-[#737373] leading-relaxed mb-4">
+            <p className="text-sm text-grey leading-relaxed mb-4">
               Converting images between formats does not require software
-              installation or cloud upload. <Link href="/" className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors">SammaPix</Link> handles all conversions
+              installation or cloud upload. <Link href="/" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">SammaPix</Link> handles all conversions
               directly in your browser using the Canvas API- your images never
               leave your device.
             </p>
@@ -1010,19 +1010,19 @@ export default function BestImageFormatForWeb2026Page() {
               ].map(({ title, description, href, cta }) => (
                 <div
                   key={title}
-                  className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md px-4 py-3 flex flex-col justify-between gap-3"
+                  className="border border-hair rounded-md px-4 py-3 flex flex-col justify-between gap-3"
                 >
                   <div>
-                    <p className="text-xs font-semibold text-[#171717] dark:text-[#E5E5E5] mb-1">
+                    <p className="text-xs font-semibold text-ink mb-1">
                       {title}
                     </p>
-                    <p className="text-xs text-[#737373] leading-relaxed">
+                    <p className="text-xs text-grey leading-relaxed">
                       {description}
                     </p>
                   </div>
                   <Link
                     href={href}
-                    className="inline-flex items-center gap-1 text-xs font-medium text-[#171717] dark:text-[#E5E5E5] hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
+                    className="inline-flex items-center gap-1 text-xs font-medium text-ink hover:text-ink transition-colors"
                   >
                     {cta}
                     <ArrowRight className="h-3 w-3" strokeWidth={1.5} />
@@ -1032,8 +1032,8 @@ export default function BestImageFormatForWeb2026Page() {
             </div>
 
             {/* Key takeaways */}
-            <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md p-5 mb-8 bg-[#FAFAFA] dark:bg-[#1E1E1E]">
-              <p className="text-xs font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3 uppercase tracking-wide">
+            <div className="border border-hair rounded-md p-5 mb-8 bg-paper">
+              <p className="text-xs font-semibold text-ink mb-3 uppercase tracking-wide">
                 Key takeaways
               </p>
               <ul className="space-y-2">
@@ -1048,10 +1048,10 @@ export default function BestImageFormatForWeb2026Page() {
                 ].map((item) => (
                   <li
                     key={item}
-                    className="flex items-start gap-2 text-xs text-[#737373] leading-relaxed"
+                    className="flex items-start gap-2 text-xs text-grey leading-relaxed"
                   >
                     <Check
-                      className="h-3 w-3 mt-0.5 text-indigo-500 shrink-0"
+                      className="h-3 w-3 mt-0.5 text-ink shrink-0"
                       strokeWidth={2}
                     />
                     {item}
@@ -1061,7 +1061,7 @@ export default function BestImageFormatForWeb2026Page() {
             </div>
 
             {/* FAQ */}
-            <h2 id="faq" className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4">
+            <h2 id="faq" className="text-lg font-semibold text-ink mt-10 mb-4">
               Frequently asked questions
             </h2>
 
@@ -1094,36 +1094,36 @@ export default function BestImageFormatForWeb2026Page() {
               ].map(({ q, a }) => (
                 <div
                   key={q}
-                  className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md px-4 py-4"
+                  className="border border-hair rounded-md px-4 py-4"
                 >
-                  <p className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-2">
+                  <p className="text-sm font-semibold text-ink mb-2">
                     {q}
                   </p>
-                  <p className="text-sm text-[#737373] leading-relaxed">{a}</p>
+                  <p className="text-sm text-grey leading-relaxed">{a}</p>
                 </div>
               ))}
             </div>
 
             {/* CTA */}
-            <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md p-6 mb-10 text-center">
-              <p className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-2">
+            <div className="border border-hair rounded-md p-6 mb-10 text-center">
+              <p className="text-sm font-semibold text-ink mb-2">
                 Ready to switch to WebP?
               </p>
-              <p className="text-sm text-[#737373] leading-relaxed mb-5">
+              <p className="text-sm text-grey leading-relaxed mb-5">
                 Convert your existing JPEG and PNG files to WebP instantly- 
                 directly in your browser, no upload, no account required.
               </p>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
                 <Link
                   href="/tools/webp"
-                  className="inline-flex items-center gap-2 bg-[#171717] dark:bg-[#E5E5E5] text-white dark:text-[#171717] text-sm font-medium px-5 py-2.5 rounded-md hover:bg-[#262626] dark:hover:bg-[#D4D4D4] transition-colors"
+                  className="inline-flex items-center gap-2 bg-ink text-white text-sm font-medium px-5 py-2.5 rounded-md hover:bg-ink/85 transition-colors"
                 >
                   Convert to WebP- free
                   <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
                 </Link>
                 <Link
                   href="/tools/compress"
-                  className="inline-flex items-center gap-2 bg-white dark:bg-[#252525] text-[#171717] dark:text-[#E5E5E5] text-sm font-medium px-5 py-2.5 rounded-md border border-[#E5E5E5] dark:border-[#333] hover:bg-[#F5F5F5] dark:hover:bg-[#2A2A2A] transition-colors"
+                  className="inline-flex items-center gap-2 bg-white text-ink text-sm font-medium px-5 py-2.5 rounded-md border border-hair hover:bg-paper transition-colors"
                 >
                   Compress images
                 </Link>
@@ -1132,7 +1132,7 @@ export default function BestImageFormatForWeb2026Page() {
               </div>
             </div>
             <div className="my-8">
-              <p className="text-xs text-[#737373] dark:text-[#A3A3A3] mb-2">Fast images deserve fast hosting. If you run or are building the site:</p>
+              <p className="text-xs text-grey mb-2">Fast images deserve fast hosting. If you run or are building the site:</p>
               <AffiliateBanner variant="siteground-hosting" />
             </div>
 

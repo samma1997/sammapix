@@ -535,3 +535,6 @@ body:has(main[data-nf]) footer { display: none; }
 .blog-art a:is(.bg-gray-900, .bg-black, .bg-ink, [class*="bg-[#171717]"], [class*="bg-[#0A0A0A]"]) { color: #fff !important; text-decoration: none; background: #0A0A0A !important; }
 .blog-art a:is(.bg-gray-900, .bg-black, .bg-ink, [class*="bg-[#171717]"], [class*="bg-[#0A0A0A]"]):hover { background: #CCFF4D !important; color: #0A0A0A !important; }
 .blog-art ul > li { list-style: none !important; }
+/* Blog: voci di elenco che hanno già la loro icona (✓, ✗): niente quadratino in più. */
+.blog-art ul > li:has(> svg:first-child)::before { display: none; }
+.blog-art ul > li:has(> svg:first-child) { padding-left: 0; }

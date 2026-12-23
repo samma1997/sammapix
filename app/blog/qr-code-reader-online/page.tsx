@@ -265,37 +265,37 @@ export default function QrCodeReaderOnlinePage() {
               className="w-full max-h-[460px] object-cover rounded-lg"
               loading="eager"
             />
-            <figcaption className="text-xs text-[#A3A3A3] mt-2 text-center">
+            <figcaption className="text-xs text-grey/70 mt-2 text-center">
               A QR code reader decodes the data from an image — no camera needed, no upload required.
             </figcaption>
           </figure>
         }
         ctaBlock={
-          <div className="bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 rounded-md p-6">
-            <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mb-2">
+          <div className="bg-paper border border-hair rounded-md p-6">
+            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
               Read a QR code from any image — free, no upload
             </h3>
-            <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-4">
+            <p className="text-sm text-gray-600 mb-4">
               Upload a screenshot, photo, or any image file. jsQR decodes the QR code locally in your browser.
               Copy or open the result. No signup, no server, no upload.
             </p>
             <div className="flex flex-wrap gap-3 items-center">
               <Link
                 href="/tools/qr-code-reader"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 dark:bg-white text-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
               >
                 Open QR Code Reader, Free
                 <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
               </Link>
               <Link
                 href="/blog/scan-qr-code-from-image"
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6366F1] hover:text-[#4F46E5]"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-ink"
               >
                 Scan a QR code from a screenshot <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
               </Link>
               <Link
                 href="/tools/qr-code-generator"
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6366F1] hover:text-[#4F46E5]"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-ink"
               >
                 Generate a QR code free <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
               </Link>
@@ -306,192 +306,192 @@ export default function QrCodeReaderOnlinePage() {
 
         {/* ── Section 1: Reader vs scanner ──────────────────────────────────── */}
 
-        <h2 id="reader-vs-scanner" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="reader-vs-scanner" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           QR code reader vs scanner app: the key difference
         </h2>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           The terms &quot;QR code reader&quot; and &quot;QR code scanner&quot; are often used interchangeably, but they describe two different input methods for the same underlying decoding process.
         </p>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
-          A <strong className="text-gray-800 dark:text-[#E5E5E5]">QR code scanner</strong> works with a live camera feed. Your phone&apos;s camera app is a scanner: it reads successive video frames in real time and detects QR codes as you point the camera at a physical code. Most people encounter this every day — scanning restaurant menus, boarding passes, or product codes. The input is a stream of live frames from a camera.
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+          A <strong className="text-gray-800">QR code scanner</strong> works with a live camera feed. Your phone&apos;s camera app is a scanner: it reads successive video frames in real time and detects QR codes as you point the camera at a physical code. Most people encounter this every day — scanning restaurant menus, boarding passes, or product codes. The input is a stream of live frames from a camera.
         </p>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
-          A <strong className="text-gray-800 dark:text-[#E5E5E5]">QR code reader</strong> (also called a QR code decoder) works with a static image file. You provide an image — a screenshot, a JPEG, a PNG, a cropped photo — and the reader analyzes the pixel data to find and decode any QR code present in the image. The decoding algorithm is identical; the difference is the source of the image data.
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+          A <strong className="text-gray-800">QR code reader</strong> (also called a QR code decoder) works with a static image file. You provide an image — a screenshot, a JPEG, a PNG, a cropped photo — and the reader analyzes the pixel data to find and decode any QR code present in the image. The decoding algorithm is identical; the difference is the source of the image data.
         </p>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           The underlying technology is the same in both cases: the QR code standard (ISO/IEC 18004) defines a deterministic decoding algorithm. Given pixel data containing a QR code, the decoder finds the finder patterns, maps the module grid, applies error correction, and extracts the data. This works on a live camera frame or a static image with equal fidelity.
         </p>
 
         {/* ── Section 2: When you need a reader ───────────────────────────────── */}
 
-        <h2 id="when-you-need-reader" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="when-you-need-reader" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           When you need a reader, not a camera scanner
         </h2>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           Camera-based scanning only works when you can physically point a camera at a QR code. There are many everyday situations where that is not possible:
         </p>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">QR code received via chat or email.</strong> Someone sends you a QR code image via WhatsApp, Telegram, iMessage, Slack, or email. The code exists as an image file on your device. You cannot point your camera at your own screen to scan it — you need a reader that accepts the image as input.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800">QR code received via chat or email.</strong> Someone sends you a QR code image via WhatsApp, Telegram, iMessage, Slack, or email. The code exists as an image file on your device. You cannot point your camera at your own screen to scan it — you need a reader that accepts the image as input.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">QR code in a PDF or document.</strong> A boarding pass, event ticket, invoice, or contract has a QR code embedded. You received it as a PDF and want to see what URL or data the QR code contains without printing the document and scanning it physically.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800">QR code in a PDF or document.</strong> A boarding pass, event ticket, invoice, or contract has a QR code embedded. You received it as a PDF and want to see what URL or data the QR code contains without printing the document and scanning it physically.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">QR code on a screen you are already using.</strong> You are working on a desktop computer and a QR code appears on your screen — from a login flow, a payment confirmation, or a file transfer app. Your phone might not be nearby, or angling your phone at the monitor is awkward.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800">QR code on a screen you are already using.</strong> You are working on a desktop computer and a QR code appears on your screen — from a login flow, a payment confirmation, or a file transfer app. Your phone might not be nearby, or angling your phone at the monitor is awkward.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">QR code in a photo you took earlier.</strong> You photographed packaging, a poster, or a sign containing a QR code but did not scan it at the time. Now you want to retrieve the URL or data from the photo.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800">QR code in a photo you took earlier.</strong> You photographed packaging, a poster, or a sign containing a QR code but did not scan it at the time. Now you want to retrieve the URL or data from the photo.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Verifying a QR code you generated.</strong> You generated a QR code and want to confirm it decodes to the correct URL before distributing it. Uploading the image to a reader is faster than switching apps to use your phone camera.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800">Verifying a QR code you generated.</strong> You generated a QR code and want to confirm it decodes to the correct URL before distributing it. Uploading the image to a reader is faster than switching apps to use your phone camera.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Security check before clicking.</strong> You received a QR code from an unknown sender and want to see the URL it contains before scanning it with your phone and opening an unknown link. A reader lets you inspect the decoded content safely before acting on it.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800">Security check before clicking.</strong> You received a QR code from an unknown sender and want to see the URL it contains before scanning it with your phone and opening an unknown link. A reader lets you inspect the decoded content safely before acting on it.
           </li>
         </ul>
 
         {/* ── Section 3: How QR decoding works ────────────────────────────────── */}
 
-        <h2 id="how-qr-decoding-works" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="how-qr-decoding-works" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           How QR code decoding works (jsQR explained)
         </h2>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
-          The <Link href="/tools/qr-code-reader" className="text-[#6366F1] hover:underline">SammaPix QR Code Reader</Link> uses <strong className="text-gray-800 dark:text-[#E5E5E5]">jsQR</strong> — an open-source JavaScript implementation of the QR code decoding specification. jsQR runs entirely in your browser tab, processing pixel data locally without any server communication.
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+          The <Link href="/tools/qr-code-reader" className="text-ink hover:underline">SammaPix QR Code Reader</Link> uses <strong className="text-gray-800">jsQR</strong> — an open-source JavaScript implementation of the QR code decoding specification. jsQR runs entirely in your browser tab, processing pixel data locally without any server communication.
         </p>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           Here is what happens step by step when you upload an image containing a QR code:
         </p>
 
         <ol className="mb-4 space-y-3">
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Image rendering.</strong> The browser reads the image file using its native image decoder and renders it to an HTML Canvas element. The Canvas produces an ImageData array: four numbers per pixel (red, green, blue, alpha channel) for every pixel in the image.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Image rendering.</strong> The browser reads the image file using its native image decoder and renders it to an HTML Canvas element. The Canvas produces an ImageData array: four numbers per pixel (red, green, blue, alpha channel) for every pixel in the image.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Finder pattern detection.</strong> jsQR scans the ImageData to locate the three large square finder patterns that appear in the top-left, top-right, and bottom-left corners of every QR code. These are the squares you see when you look at a QR code. Their presence, positions, and relative sizes tell jsQR where the QR code is and what its orientation is.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Finder pattern detection.</strong> jsQR scans the ImageData to locate the three large square finder patterns that appear in the top-left, top-right, and bottom-left corners of every QR code. These are the squares you see when you look at a QR code. Their presence, positions, and relative sizes tell jsQR where the QR code is and what its orientation is.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Perspective correction.</strong> If the image was taken at an angle, jsQR applies a perspective transform to straighten the detected QR region into a flat grid before sampling the modules.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Perspective correction.</strong> If the image was taken at an angle, jsQR applies a perspective transform to straighten the detected QR region into a flat grid before sampling the modules.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Module sampling.</strong> jsQR samples each module position in the corrected grid and determines whether it is dark (1) or light (0), producing the raw bit matrix of the QR code.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Module sampling.</strong> jsQR samples each module position in the corrected grid and determines whether it is dark (1) or light (0), producing the raw bit matrix of the QR code.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Error correction and data decoding.</strong> The bit matrix contains both data codewords and error correction codewords (Reed-Solomon codes). jsQR applies error correction, which can recover corrupted data up to the error correction level capacity (7% for L, 15% for M, 25% for Q, 30% for H). The corrected data codewords are then decoded according to the encoding mode into the final text string.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Error correction and data decoding.</strong> The bit matrix contains both data codewords and error correction codewords (Reed-Solomon codes). jsQR applies error correction, which can recover corrupted data up to the error correction level capacity (7% for L, 15% for M, 25% for Q, 30% for H). The corrected data codewords are then decoded according to the encoding mode into the final text string.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Result display.</strong> The decoded text is displayed in the interface. Copy and Open buttons let you act on the result immediately. The entire process takes milliseconds.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Result display.</strong> The decoded text is displayed in the interface. Copy and Open buttons let you act on the result immediately. The entire process takes milliseconds.
           </li>
         </ol>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           None of steps 1 through 6 involve a network request. The image data and decoded result exist only in your browser&apos;s memory. When you close the tab, they are gone.
         </p>
 
         {/* ── Section 4: Data types ─────────────────────────────────────────── */}
 
-        <h2 id="data-types" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="data-types" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Every data type a QR code can contain
         </h2>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
-          A QR code encodes text. The specific &quot;type&quot; of a QR code is determined by the format of that text — whether it begins with <code className="text-xs bg-gray-100 dark:bg-[#2A2A2A] px-1 py-0.5 rounded font-mono">https://</code>, <code className="text-xs bg-gray-100 dark:bg-[#2A2A2A] px-1 py-0.5 rounded font-mono">WIFI:</code>, <code className="text-xs bg-gray-100 dark:bg-[#2A2A2A] px-1 py-0.5 rounded font-mono">BEGIN:VCARD</code>, and so on. The QR code reader decodes the raw text; your phone then recognizes the format and acts on it automatically.
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+          A QR code encodes text. The specific &quot;type&quot; of a QR code is determined by the format of that text — whether it begins with <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">https://</code>, <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">WIFI:</code>, <code className="text-xs bg-gray-100 px-1 py-0.5 rounded font-mono">BEGIN:VCARD</code>, and so on. The QR code reader decodes the raw text; your phone then recognizes the format and acts on it automatically.
         </p>
 
         <div className="overflow-x-auto mb-6">
           <table className="w-full text-sm border-collapse">
             <thead>
               <tr>
-                <th className="text-left p-3 bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] font-medium text-gray-900 dark:text-[#E5E5E5]">Data type</th>
-                <th className="text-left p-3 bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] font-medium text-gray-900 dark:text-[#E5E5E5]">Encoded text format</th>
-                <th className="text-left p-3 bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] font-medium text-gray-900 dark:text-[#E5E5E5]">What a phone does when scanned</th>
-                <th className="text-left p-3 bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] font-medium text-gray-900 dark:text-[#E5E5E5]">Common use</th>
+                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Data type</th>
+                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Encoded text format</th>
+                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">What a phone does when scanned</th>
+                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Common use</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">URL</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-mono text-xs">https://example.com/page</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Browser opens the URL.</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Business cards, posters, menus, product pages, app download links.</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">URL</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-mono text-xs">https://example.com/page</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Browser opens the URL.</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Business cards, posters, menus, product pages, app download links.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">Plain text</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Any text string.</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Displays the text. No automatic action.</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Coupon codes, event codes, instructions, short messages.</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Plain text</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Any text string.</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Displays the text. No automatic action.</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Coupon codes, event codes, instructions, short messages.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">Wi-Fi</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-mono text-xs">WIFI:T:WPA;S:NetworkName;P:pass;;</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Phone offers to join the Wi-Fi network automatically.</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Restaurants, hotels, offices, Airbnbs — guest network access.</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Wi-Fi</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-mono text-xs">WIFI:T:WPA;S:NetworkName;P:pass;;</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Phone offers to join the Wi-Fi network automatically.</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Restaurants, hotels, offices, Airbnbs — guest network access.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">vCard contact</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-mono text-xs">BEGIN:VCARD ... END:VCARD</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Contacts app offers to add the person to the address book.</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Business cards, conference name badges, digital contact sharing.</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">vCard contact</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-mono text-xs">BEGIN:VCARD ... END:VCARD</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Contacts app offers to add the person to the address book.</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Business cards, conference name badges, digital contact sharing.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">Email</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-mono text-xs">mailto:name@example.com?subject=Hi</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Email client opens with the address pre-filled in the To field.</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Business cards, conference materials, feedback forms.</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Email</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-mono text-xs">mailto:name@example.com?subject=Hi</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Email client opens with the address pre-filled in the To field.</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Business cards, conference materials, feedback forms.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">SMS</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-mono text-xs">sms:+15551234567?body=Hello</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Messages app opens a pre-addressed text message.</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Customer support, marketing opt-in, shortcode messaging.</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">SMS</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-mono text-xs">sms:+15551234567?body=Hello</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Messages app opens a pre-addressed text message.</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Customer support, marketing opt-in, shortcode messaging.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">Phone number</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-mono text-xs">tel:+15551234567</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Dialer opens ready to call the number.</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Business cards, support lines, emergency contact information.</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Phone number</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-mono text-xs">tel:+15551234567</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Dialer opens ready to call the number.</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Business cards, support lines, emergency contact information.</td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           When you decode a QR code with the SammaPix reader, you see the raw text content before acting on it. This is especially useful for inspecting Wi-Fi QR codes (to retrieve the SSID and password in plain text) or for checking what URL a QR code leads to before opening it.
         </p>
 
         {/* ── Section 5: Privacy / no-upload ───────────────────────────────── */}
 
-        <h2 id="privacy-no-upload" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="privacy-no-upload" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Why no-upload matters for QR code decoding
         </h2>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           Many QR code decoders available online are server-based: you upload your image, it is sent to their server, the server decodes it, and the result is returned to you. This architecture raises a specific privacy concern that is easy to overlook.
         </p>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           The image you are decoding may contain sensitive information in the QR code itself — a Wi-Fi password, a private URL, personal contact details, a login verification code. When you upload that image to a third-party server for decoding, you are sharing both the image and the decoded content with that service. You have no visibility into how long they store it or who has access.
         </p>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           Browser-based decoding via jsQR eliminates this entirely. The image stays in your browser. The decoded result stays in your browser. No network request carries either piece of data. You can verify this yourself with browser DevTools.
         </p>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           This matters most for three categories of QR codes: Wi-Fi credentials (which encode your network name and password directly), vCard QR codes (which encode personal contact details including address and phone number), and authentication or payment QR codes (which may encode session tokens or transaction identifiers that are sensitive by design).
         </p>
 
         {/* ── Section 6: Comparison table ───────────────────────────────── */}
 
-        <h2 id="comparison-table" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="comparison-table" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Browser reader vs server-based decoder: comparison
         </h2>
 
@@ -499,41 +499,41 @@ export default function QrCodeReaderOnlinePage() {
           <table className="w-full text-sm border-collapse">
             <thead>
               <tr>
-                <th className="text-left p-3 bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] font-medium text-gray-900 dark:text-[#E5E5E5]">Feature</th>
-                <th className="text-left p-3 bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] font-medium text-gray-900 dark:text-[#E5E5E5]">Browser-based (SammaPix)</th>
-                <th className="text-left p-3 bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] font-medium text-gray-900 dark:text-[#E5E5E5]">Server-based decoder</th>
+                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Feature</th>
+                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Browser-based (SammaPix)</th>
+                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Server-based decoder</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">Image upload</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">No. Image is read locally by your browser. Never sent over the network.</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Yes. Image is uploaded to the service&apos;s server for processing.</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Image upload</td>
+                <td className="p-3 border border-gray-200 text-gray-600">No. Image is read locally by your browser. Never sent over the network.</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Yes. Image is uploaded to the service&apos;s server for processing.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">Privacy</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Complete. No third party sees your image or decoded data.</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Limited. Service receives and may log both the image and decoded content.</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Privacy</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Complete. No third party sees your image or decoded data.</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Limited. Service receives and may log both the image and decoded content.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">Speed</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Fast. No network round trip. Processing is local — milliseconds.</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Depends on upload speed and server load. Slower for large images.</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Speed</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Fast. No network round trip. Processing is local — milliseconds.</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Depends on upload speed and server load. Slower for large images.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">Works offline</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Yes, after the page loads. jsQR runs locally.</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">No. Requires a network connection for the upload and decode request.</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Works offline</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Yes, after the page loads. jsQR runs locally.</td>
+                <td className="p-3 border border-gray-200 text-gray-600">No. Requires a network connection for the upload and decode request.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">Cost</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Free. No account, no plan, no limit.</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Often free with signup; rate limits and watermarks on free tier common.</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Cost</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Free. No account, no plan, no limit.</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Often free with signup; rate limits and watermarks on free tier common.</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">Signup required</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">No. Open the tool and use it immediately.</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Often required to download the result or bypass rate limits.</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">Signup required</td>
+                <td className="p-3 border border-gray-200 text-gray-600">No. Open the tool and use it immediately.</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Often required to download the result or bypass rate limits.</td>
               </tr>
             </tbody>
           </table>
@@ -541,14 +541,14 @@ export default function QrCodeReaderOnlinePage() {
 
         {/* ── Tool CTA #1 ────────────────────────────────────────────────── */}
 
-        <div data-tts-skip className="bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 rounded-md p-5 mb-8">
-          <p className="text-sm font-medium text-gray-900 dark:text-[#E5E5E5] mb-2">Decode any QR code from an image — no upload, no account</p>
-          <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-3">
+        <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
+          <p className="text-sm font-medium text-gray-900 mb-2">Decode any QR code from an image — no upload, no account</p>
+          <p className="text-sm text-gray-600 mb-3">
             Upload a screenshot, JPEG, PNG, or WebP. jsQR decodes the QR code locally in your browser. Copy or open the result. Free.
           </p>
           <Link
             href="/tools/qr-code-reader"
-            className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 dark:bg-white text-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
           >
             Open QR Code Reader, Free <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
           </Link>
@@ -556,77 +556,77 @@ export default function QrCodeReaderOnlinePage() {
 
         {/* ── Section 7: Step by step ────────────────────────────────────────── */}
 
-        <h2 id="how-to-decode" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="how-to-decode" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           How to decode a QR code from an image, step by step
         </h2>
 
         <ol className="mb-4 space-y-3">
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Go to sammapix.com/tools/qr-code-reader</strong> in any modern browser — Chrome, Firefox, Safari, or Edge. No account required.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Go to sammapix.com/tools/qr-code-reader</strong> in any modern browser — Chrome, Firefox, Safari, or Edge. No account required.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Upload your image.</strong> Click the upload area or drag and drop the image file. Supported formats include PNG, JPEG, WebP, GIF, and AVIF. The image is read by your browser — no file is sent to any server.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Upload your image.</strong> Click the upload area or drag and drop the image file. Supported formats include PNG, JPEG, WebP, GIF, and AVIF. The image is read by your browser — no file is sent to any server.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">View the decoded result.</strong> jsQR analyzes the image and displays the decoded content instantly. The full raw text is shown — URL, Wi-Fi credentials, vCard data, or whatever the QR code encodes.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">View the decoded result.</strong> jsQR analyzes the image and displays the decoded content instantly. The full raw text is shown — URL, Wi-Fi credentials, vCard data, or whatever the QR code encodes.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Copy or open.</strong> Use the Copy button to copy the decoded text to your clipboard. If the result is a URL, use the Open button to follow it directly. For Wi-Fi credentials, read the SSID and password from the decoded text.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Copy or open.</strong> Use the Copy button to copy the decoded text to your clipboard. If the result is a URL, use the Open button to follow it directly. For Wi-Fi credentials, read the SSID and password from the decoded text.
           </li>
         </ol>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           If the image also contains other content besides the QR code — a full-page screenshot, a scanned document, or a photo with the QR code in a corner — the reader will still detect the QR code. For best results, ensure the QR code is clearly visible with adequate contrast and is not extremely small relative to the total image dimensions.
         </p>
 
         {/* ── Section 8: Troubleshooting ─────────────────────────────────────── */}
 
-        <h2 id="troubleshooting" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="troubleshooting" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Troubleshooting: when the reader cannot detect the code
         </h2>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           If the QR code reader fails to detect the code in your image, the issue is almost always one of the following:
         </p>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Blurry or low-resolution image.</strong> QR decoding requires clear, sharp module boundaries. A blurry photo — especially one taken at an angle or with motion blur — may not decode. Try taking a sharper photo or screenshot, or find a higher-resolution version of the image.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800">Blurry or low-resolution image.</strong> QR decoding requires clear, sharp module boundaries. A blurry photo — especially one taken at an angle or with motion blur — may not decode. Try taking a sharper photo or screenshot, or find a higher-resolution version of the image.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">QR code too small in the image.</strong> If the QR code occupies only a small fraction of a large image, the modules may not have enough pixels to be reliably detected. Crop the image to focus on the QR code before uploading — most image editors, iOS Photos, and Windows Photos support cropping.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800">QR code too small in the image.</strong> If the QR code occupies only a small fraction of a large image, the modules may not have enough pixels to be reliably detected. Crop the image to focus on the QR code before uploading — most image editors, iOS Photos, and Windows Photos support cropping.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">JPEG compression artifacts.</strong> Heavy JPEG compression introduces pixel noise around module boundaries, making dark and light areas harder to distinguish. If you have access to the original uncompressed image, use that. If not, try a different image source (a screenshot rather than a JPEG photo, for example).
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800">JPEG compression artifacts.</strong> Heavy JPEG compression introduces pixel noise around module boundaries, making dark and light areas harder to distinguish. If you have access to the original uncompressed image, use that. If not, try a different image source (a screenshot rather than a JPEG photo, for example).
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Extreme perspective angle.</strong> jsQR handles moderate perspective distortion, but a very steep angle — more than about 30 degrees from frontal — may cause detection failure. Try cropping and perspective-correcting the image using a photo editor before uploading.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800">Extreme perspective angle.</strong> jsQR handles moderate perspective distortion, but a very steep angle — more than about 30 degrees from frontal — may cause detection failure. Try cropping and perspective-correcting the image using a photo editor before uploading.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Low contrast.</strong> QR codes on non-white backgrounds (dark logos, colored backgrounds, transparent layers) may have insufficient contrast between modules. Increasing the image contrast using a photo editor may resolve the issue.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800">Low contrast.</strong> QR codes on non-white backgrounds (dark logos, colored backgrounds, transparent layers) may have insufficient contrast between modules. Increasing the image contrast using a photo editor may resolve the issue.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Partial coverage.</strong> If the QR code is partially cut off, folded, or covered by another element in the image, the finder patterns may be incomplete and the code will not decode. Try to find an image where all three finder pattern squares are fully visible.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800">Partial coverage.</strong> If the QR code is partially cut off, folded, or covered by another element in the image, the finder patterns may be incomplete and the code will not decode. Try to find an image where all three finder pattern squares are fully visible.
           </li>
         </ul>
 
         {/* ── Tool CTA #2 ────────────────────────────────────────────────── */}
 
-        <div data-tts-skip className="bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 rounded-md p-5 mb-8">
-          <p className="text-sm font-medium text-gray-900 dark:text-[#E5E5E5] mb-2">Decode QR codes from screenshots, photos, and PDFs</p>
-          <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-3">
+        <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
+          <p className="text-sm font-medium text-gray-900 mb-2">Decode QR codes from screenshots, photos, and PDFs</p>
+          <p className="text-sm text-gray-600 mb-3">
             Browser-based jsQR reader. No upload, no camera required, no signup. Also supports live camera scanning.
           </p>
           <div className="flex flex-wrap gap-3">
             <Link
               href="/tools/qr-code-reader"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 dark:bg-white text-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
             >
               Open QR Code Reader, Free <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
             <Link
               href="/blog/scan-qr-code-from-image"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6366F1] hover:text-[#4F46E5]"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-ink"
             >
               Scan QR code from a screenshot — guide <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
@@ -635,49 +635,49 @@ export default function QrCodeReaderOnlinePage() {
 
         {/* ── Section 9: Related tools ──────────────────────────────────────── */}
 
-        <h2 id="related-tools" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="related-tools" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Related tools
         </h2>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]"><Link href="/tools/qr-code-reader" className="text-[#6366F1] hover:underline">QR Code Reader</Link></strong>: the tool covered in this article. Decodes QR codes from images or live camera. No upload, no account.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800"><Link href="/tools/qr-code-reader" className="text-ink hover:underline">QR Code Reader</Link></strong>: the tool covered in this article. Decodes QR codes from images or live camera. No upload, no account.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]"><Link href="/tools/qr-code-generator" className="text-[#6366F1] hover:underline">QR Code Generator</Link></strong>: generate a QR code for any URL, text, Wi-Fi, email, or vCard in your browser. Download PNG or SVG. No upload, no account. See{" "}
-            <Link href="/blog/qr-code-generator-online" className="text-[#6366F1] hover:underline">free QR code generator guide</Link>.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800"><Link href="/tools/qr-code-generator" className="text-ink hover:underline">QR Code Generator</Link></strong>: generate a QR code for any URL, text, Wi-Fi, email, or vCard in your browser. Download PNG or SVG. No upload, no account. See{" "}
+            <Link href="/blog/qr-code-generator-online" className="text-ink hover:underline">free QR code generator guide</Link>.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]"><Link href="/blog/scan-qr-code-from-image" className="text-[#6366F1] hover:underline">How to scan a QR code from a screenshot</Link></strong>: step-by-step guide for the specific case of reading a QR code from a screen capture — the most common reason people search for a QR code reader rather than a scanner app.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800"><Link href="/blog/scan-qr-code-from-image" className="text-ink hover:underline">How to scan a QR code from a screenshot</Link></strong>: step-by-step guide for the specific case of reading a QR code from a screen capture — the most common reason people search for a QR code reader rather than a scanner app.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]"><Link href="/tools/image-to-base64" className="text-[#6366F1] hover:underline">Image to Base64</Link></strong>: encode any image to Base64 for embedding in CSS or HTML. Useful when you need to embed QR code images in web pages or emails without an external file reference. See{" "}
-            <Link href="/blog/image-to-base64-online" className="text-[#6366F1] hover:underline">image to Base64 guide</Link>.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800"><Link href="/tools/image-to-base64" className="text-ink hover:underline">Image to Base64</Link></strong>: encode any image to Base64 for embedding in CSS or HTML. Useful when you need to embed QR code images in web pages or emails without an external file reference. See{" "}
+            <Link href="/blog/image-to-base64-online" className="text-ink hover:underline">image to Base64 guide</Link>.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-3 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]"><Link href="/tools/pdf-to-image" className="text-[#6366F1] hover:underline">PDF to Image</Link></strong>: extract pages from a PDF as images. Useful when the QR code you need to decode is embedded in a PDF document — convert the relevant page to an image and then decode the QR code.
+          <li className="text-sm text-gray-600 ml-5 mb-3 list-disc">
+            <strong className="text-gray-800"><Link href="/tools/pdf-to-image" className="text-ink hover:underline">PDF to Image</Link></strong>: extract pages from a PDF as images. Useful when the QR code you need to decode is embedded in a PDF document — convert the relevant page to an image and then decode the QR code.
           </li>
         </ul>
 
         {/* ── Tool CTA #3 ────────────────────────────────────────────────── */}
 
-        <div data-tts-skip className="bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] rounded-md p-5 mb-8">
-          <p className="text-sm font-medium text-gray-900 dark:text-[#E5E5E5] mb-2">Everything you need for QR codes — all in your browser</p>
-          <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-3">
+        <div data-tts-skip className="bg-gray-50 border border-gray-200 rounded-md p-5 mb-8">
+          <p className="text-sm font-medium text-gray-900 mb-2">Everything you need for QR codes — all in your browser</p>
+          <p className="text-sm text-gray-600 mb-3">
             Read QR codes from images, generate QR codes for any data type, encode images for embedding — without uploading anything anywhere.
             No server. No signup. No watermark.
           </p>
           <div className="flex flex-wrap gap-3">
-            <Link href="/tools/qr-code-reader" className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6366F1] hover:text-[#4F46E5]">
+            <Link href="/tools/qr-code-reader" className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-ink">
               QR Code Reader <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
-            <Link href="/tools/qr-code-generator" className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6366F1] hover:text-[#4F46E5]">
+            <Link href="/tools/qr-code-generator" className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-ink">
               QR Code Generator <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
-            <Link href="/tools/image-to-base64" className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6366F1] hover:text-[#4F46E5]">
+            <Link href="/tools/image-to-base64" className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-ink">
               Image to Base64 <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
-            <Link href="/tools/pdf-to-image" className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6366F1] hover:text-[#4F46E5]">
+            <Link href="/tools/pdf-to-image" className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-ink">
               PDF to Image <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
           </div>
@@ -686,13 +686,13 @@ export default function QrCodeReaderOnlinePage() {
         {/* ── FAQ ──────────────────────────────────────────────────────────── */}
 
         <section id="faq">
-          <h2 className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+          <h2 className="font-display text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
             FAQ
           </h2>
           {faqSchema.mainEntity.map((item, i) => (
             <div key={i} className="mb-6">
-              <h3 className="text-base font-medium text-gray-900 dark:text-[#E5E5E5] mb-2">{item.name}</h3>
-              <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed">{item.acceptedAnswer.text}</p>
+              <h3 className="font-display text-base font-medium text-gray-900 mb-2">{item.name}</h3>
+              <p className="text-sm text-gray-600 leading-relaxed">{item.acceptedAnswer.text}</p>
             </div>
           ))}
         </section>

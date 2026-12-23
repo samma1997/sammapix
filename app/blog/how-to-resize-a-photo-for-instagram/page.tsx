@@ -137,23 +137,23 @@ export default function Page() {
               className="w-full rounded-lg"
               loading="eager"
             />
-            <figcaption className="text-xs text-[#A3A3A3] mt-2 text-center">
+            <figcaption className="text-xs text-grey/70 mt-2 text-center">
               Crop to the right ratio, size to 1080px, compress — then it looks sharp in the feed.
             </figcaption>
           </figure>
         }
         ctaBlock={
-          <div className="bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 rounded-md p-6">
-            <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mb-2">
+          <div className="bg-paper border border-hair rounded-md p-6">
+            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
               Get your photos Instagram-ready, free
             </h3>
-            <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-4">
+            <p className="text-sm text-gray-600 mb-4">
               The SammaPix Resize for Instagram combo crops to a square (or 4:5), resizes to 1080px and compresses —
               in one pass, in batch, in your browser. Drag the crop frame to pick exactly what to keep.
             </p>
             <Link
               href="/tools/instagram-ready"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 dark:bg-white text-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
             >
               Resize for Instagram, Free
               <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -162,13 +162,13 @@ export default function Page() {
         }
       >
         {/* ── Quick Answer ──────────────────────────────────────────────── */}
-        <div className="mb-8 p-4 bg-gray-50 dark:bg-[#1E1E1E] border-l-4 border-[#6366F1] rounded-r-md">
-          <p className="text-xs font-semibold text-[#6366F1] mb-1.5 uppercase tracking-wide">Quick Answer</p>
-          <p className="text-sm text-gray-700 dark:text-[#A3A3A3] leading-relaxed">
+        <div className="mb-8 p-4 bg-gray-50 border-l-4 border-ink rounded-r-md">
+          <p className="text-xs font-semibold text-ink mb-1.5 uppercase tracking-wide">Quick Answer</p>
+          <p className="text-sm text-gray-700 leading-relaxed">
             Instagram displays feed photos at <strong>1080px wide</strong>. Use <strong>1080×1080</strong> for a
             square post, <strong>1080×1350 (4:5)</strong> for a portrait post, and <strong>1080×1920 (9:16)</strong>{" "}
             for stories. The quickest free way is the{" "}
-            <Link href="/tools/instagram-ready" className="text-[#6366F1] hover:underline">SammaPix Resize for Instagram</Link>{" "}
+            <Link href="/tools/instagram-ready" className="text-ink hover:underline">SammaPix Resize for Instagram</Link>{" "}
             combo: it crops to the ratio, resizes to 1080px and compresses in one pass — in your browser, nothing uploaded.
           </p>
         </div>
@@ -181,29 +181,29 @@ export default function Page() {
         <div className="overflow-x-auto my-5">
           <table className="w-full text-sm border-collapse">
             <thead>
-              <tr className="border-b border-gray-200 dark:border-[#2A2A2A] text-left">
+              <tr className="border-b border-gray-200 text-left">
                 <th className="py-2 pr-4 font-semibold">Placement</th>
                 <th className="py-2 pr-4 font-semibold">Ratio</th>
                 <th className="py-2 font-semibold">Pixels</th>
               </tr>
             </thead>
             <tbody>
-              <tr className="border-b border-gray-100 dark:border-[#242424]">
+              <tr className="border-b border-gray-100">
                 <td className="py-2 pr-4 font-medium">Square post</td>
                 <td className="py-2 pr-4">1:1</td>
                 <td className="py-2">1080 × 1080</td>
               </tr>
-              <tr className="border-b border-gray-100 dark:border-[#242424]">
+              <tr className="border-b border-gray-100">
                 <td className="py-2 pr-4 font-medium">Portrait post</td>
                 <td className="py-2 pr-4">4:5</td>
                 <td className="py-2">1080 × 1350</td>
               </tr>
-              <tr className="border-b border-gray-100 dark:border-[#242424]">
+              <tr className="border-b border-gray-100">
                 <td className="py-2 pr-4 font-medium">Stories / Reels</td>
                 <td className="py-2 pr-4">9:16</td>
                 <td className="py-2">1080 × 1920</td>
               </tr>
-              <tr className="border-b border-gray-100 dark:border-[#242424]">
+              <tr className="border-b border-gray-100">
                 <td className="py-2 pr-4 font-medium">Landscape post</td>
                 <td className="py-2 pr-4">1.91:1</td>
                 <td className="py-2">1080 × 566</td>
@@ -225,14 +225,14 @@ export default function Page() {
           Getting a photo &quot;Instagram-ready&quot; is really three small jobs: <strong>crop</strong> to the right
           ratio, <strong>resize</strong> to 1080px, and <strong>compress</strong> so Instagram doesn&apos;t mangle it.
           Instead of doing those in three tools, run them as one combo. The{" "}
-          <Link href="/tools/instagram-ready" className="text-[#6366F1] hover:underline">SammaPix Resize for Instagram</Link>{" "}
+          <Link href="/tools/instagram-ready" className="text-ink hover:underline">SammaPix Resize for Instagram</Link>{" "}
           pipeline chains Crop → Resize → Compress and runs them in a single pass. You can even{" "}
           <strong>drag the crop frame</strong> directly on your photo to choose exactly what stays in the square.
         </p>
 
         <h2 id="steps">Step by step</h2>
         <ol>
-          <li>Open <Link href="/tools/instagram-ready" className="text-[#6366F1] hover:underline">Resize for Instagram</Link>.</li>
+          <li>Open <Link href="/tools/instagram-ready" className="text-ink hover:underline">Resize for Instagram</Link>.</li>
           <li>Drop your photos onto the Input node.</li>
           <li>On the Crop node, keep 1:1 for square or switch to 4:5 for portrait, then drag the frame to pick the composition.</li>
           <li>The pipeline resizes to 1080px and compresses automatically.</li>
@@ -252,7 +252,7 @@ export default function Page() {
         <p>
           Planning a week of posts or a carousel? Drop them all at once. The combo processes the whole batch in a
           single pass and hands you a ZIP. If you want the same look across every shot first, run them through{" "}
-          <Link href="/tools/color-match" className="text-[#6366F1] hover:underline">Color Match</Link> before resizing.
+          <Link href="/tools/color-match" className="text-ink hover:underline">Color Match</Link> before resizing.
         </p>
 
         <h2 id="privacy">A note on privacy</h2>

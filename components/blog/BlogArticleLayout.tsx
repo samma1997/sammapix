@@ -131,7 +131,7 @@ export default function BlogArticleLayout({
                     {t.updated} {dateFormatted} · {readingTime} {t.min}
                   </span>
                 </div>
-                <h1 className="m-0 mt-4 font-display text-[32px] font-bold leading-[1.04] tracking-[-0.045em] md:text-[50px]">{title}</h1>
+                <h1 className="font-display m-0 mt-4 font-display text-[32px] font-bold leading-[1.04] tracking-[-0.045em] md:text-[50px]">{title}</h1>
                 <p className="m-0 mt-4 text-[16px] leading-[1.5] text-grey md:text-[19px]">{description}</p>
               </header>
 
@@ -206,7 +206,7 @@ export default function BlogArticleLayout({
                 <ItRelatedArticles currentSlug={slug} />
               ) : (
                 <>
-                  <h2 className="m-0 font-display text-[28px] font-bold tracking-[-0.04em] md:text-[34px]">{t.keep}</h2>
+                  <h2 className="font-display m-0 font-display text-[28px] font-bold tracking-[-0.04em] md:text-[34px]">{t.keep}</h2>
                   <div className="mt-6 grid gap-3 md:grid-cols-3">
                     {related.map((p) => (
                       <Link key={p.slug} href={`/blog/${p.slug}`} className="group flex flex-col rounded-2xl bg-white p-5 shadow-[inset_0_0_0_1.5px_#0A0A0A] transition-transform duration-200 ease-[cubic-bezier(.32,.72,0,1)] hover:-translate-y-0.5">

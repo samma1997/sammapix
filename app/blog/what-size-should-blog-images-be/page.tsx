@@ -166,99 +166,99 @@ export default function WhatSizeBlogImagesPage() {
               className="w-full rounded-lg"
               loading="eager"
             />
-            <figcaption className="text-xs text-[#A3A3A3] mt-2 text-center">
+            <figcaption className="text-xs text-grey/70 mt-2 text-center">
               The right blog image is a balance of width, weight, and format
             </figcaption>
           </figure>
         }
         ctaBlock={
-          <div className="bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 rounded-md p-6">
-            <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mb-2">
+          <div className="bg-paper border border-hair rounded-md p-6">
+            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
               Get blog-ready images in one drop
             </h3>
-            <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-4">
+            <p className="text-sm text-gray-600 mb-4">
               BlogDrop resizes, compresses, and converts an image to WebP in a single step, so it hits the
               right width, weight, and format without you touching three tools.
             </p>
             <Link
               href="/tools/blogdrop"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 dark:bg-white text-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
             >
               Try BlogDrop, Free <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
           </div>
         }
       >
-        <h2 id="short-answer" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="short-answer" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           The short answer
         </h2>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           A blog image has three numbers worth getting right: how wide it is, how heavy the file is, and what format it is in. For the images that sit inside a post, the spec is simple:
         </p>
         <ul className="mb-4 space-y-2">
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-disc"><strong className="text-gray-800 dark:text-[#E5E5E5]">Width:</strong> 1200 to 1600 pixels wide.</li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-disc"><strong className="text-gray-800 dark:text-[#E5E5E5]">File size:</strong> under 150 to 200 KB each.</li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-disc"><strong className="text-gray-800 dark:text-[#E5E5E5]">Format:</strong> WebP, with JPG as a fallback.</li>
+          <li className="text-sm text-gray-600 ml-5 list-disc"><strong className="text-gray-800">Width:</strong> 1200 to 1600 pixels wide.</li>
+          <li className="text-sm text-gray-600 ml-5 list-disc"><strong className="text-gray-800">File size:</strong> under 150 to 200 KB each.</li>
+          <li className="text-sm text-gray-600 ml-5 list-disc"><strong className="text-gray-800">Format:</strong> WebP, with JPG as a fallback.</li>
         </ul>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           For a featured or hero image, which is shown larger, go 1600 to 2000 pixels wide and keep it to roughly 200 to 300 KB. The rest of this guide explains why each number is what it is, so you can adjust for your own theme.
         </p>
 
-        <h2 id="width" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="width" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Width: how many pixels wide
         </h2>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
-          The trick is to match the image width to the space it actually fills, then account for high-resolution screens. Most blog themes have a content column of 700 to 800 pixels. A retina display packs roughly twice the pixels into that space, so to look crisp the image needs to be about double the column width: <strong className="text-gray-800 dark:text-[#E5E5E5]">1200 to 1600 pixels</strong>. Anything beyond that is wasted, because the browser just scales it down to fit the column while still downloading every extra pixel. That is why a 4000-pixel phone photo is not sharper on your blog, only slower.
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+          The trick is to match the image width to the space it actually fills, then account for high-resolution screens. Most blog themes have a content column of 700 to 800 pixels. A retina display packs roughly twice the pixels into that space, so to look crisp the image needs to be about double the column width: <strong className="text-gray-800">1200 to 1600 pixels</strong>. Anything beyond that is wasted, because the browser just scales it down to fit the column while still downloading every extra pixel. That is why a 4000-pixel phone photo is not sharper on your blog, only slower.
         </p>
 
-        <h2 id="filesize" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="filesize" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           File size: how many KB
         </h2>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
-          Width is about sharpness, file size is about speed, and they are separate. Even at the right pixel width, an uncompressed image can be large. Target <strong className="text-gray-800 dark:text-[#E5E5E5]">under 150 to 200 KB</strong> for in-body images and around 100 KB for thumbnails. The reason matters for more than feel: Google uses page speed as a ranking factor through Core Web Vitals, and images are usually the heaviest thing on a page. One oversized hero image is the single most common cause of a slow post. For the deeper performance angle, see our guide on{" "}
-          <Link href="/blog/optimize-images-core-web-vitals-2026" className="text-[#6366F1] hover:underline">optimizing images for Core Web Vitals</Link>.
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+          Width is about sharpness, file size is about speed, and they are separate. Even at the right pixel width, an uncompressed image can be large. Target <strong className="text-gray-800">under 150 to 200 KB</strong> for in-body images and around 100 KB for thumbnails. The reason matters for more than feel: Google uses page speed as a ranking factor through Core Web Vitals, and images are usually the heaviest thing on a page. One oversized hero image is the single most common cause of a slow post. For the deeper performance angle, see our guide on{" "}
+          <Link href="/blog/optimize-images-core-web-vitals-2026" className="text-ink hover:underline">optimizing images for Core Web Vitals</Link>.
         </p>
 
-        <h2 id="format" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="format" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Format: WebP first
         </h2>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
-          For photographs on a blog, <strong className="text-gray-800 dark:text-[#E5E5E5]">WebP</strong> is the default in 2026. It is 25 to 35 percent smaller than JPG at the same visual quality, and every current browser supports it, so the old reason to avoid it is gone. Keep JPG only as a fallback for ancient software, and reserve PNG for graphics with text, logos, or transparency, never for photos, where it balloons the file. If you are weighing the options, our{" "}
-          <Link href="/blog/best-image-format-for-web-2026" className="text-[#6366F1] hover:underline">best image format for the web</Link>{" "}
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+          For photographs on a blog, <strong className="text-gray-800">WebP</strong> is the default in 2026. It is 25 to 35 percent smaller than JPG at the same visual quality, and every current browser supports it, so the old reason to avoid it is gone. Keep JPG only as a fallback for ancient software, and reserve PNG for graphics with text, logos, or transparency, never for photos, where it balloons the file. If you are weighing the options, our{" "}
+          <Link href="/blog/best-image-format-for-web-2026" className="text-ink hover:underline">best image format for the web</Link>{" "}
           guide breaks down each one.
         </p>
 
-        <h2 id="one-step" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="one-step" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Hitting all three in one step
         </h2>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           Doing this by hand means three tools: one to resize, one to compress, one to convert to WebP. That is the job{" "}
-          <Link href="/tools/blogdrop" className="text-[#6366F1] hover:underline">BlogDrop</Link>{" "}
+          <Link href="/tools/blogdrop" className="text-ink hover:underline">BlogDrop</Link>{" "}
           collapses into one. You drop a full-resolution photo in, and it comes out resized to a sensible blog width, compressed to a light file size, and converted to WebP, ready to upload. It is the fastest way to meet the whole spec above without thinking about it for every image.
         </p>
 
-        <div data-tts-skip className="bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 rounded-md p-5 mb-8">
-          <p className="text-sm font-medium text-gray-900 dark:text-[#E5E5E5] mb-2">Right width, weight, and format in one drop</p>
-          <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-3">BlogDrop resizes, compresses, and converts to WebP in a single step. Free, in your browser.</p>
-          <Link href="/tools/blogdrop" className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 dark:bg-white text-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors">
+        <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
+          <p className="text-sm font-medium text-gray-900 mb-2">Right width, weight, and format in one drop</p>
+          <p className="text-sm text-gray-600 mb-3">BlogDrop resizes, compresses, and converts to WebP in a single step. Free, in your browser.</p>
+          <Link href="/tools/blogdrop" className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors">
             Open BlogDrop, Free <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
           </Link>
         </div>
 
-        <h2 id="mistakes" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="mistakes" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           The mistakes that slow blogs down
         </h2>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
-          Three mistakes account for most slow blogs. The first is <strong className="text-gray-800 dark:text-[#E5E5E5]">uploading the raw photo</strong>, a 4000-pixel, 4 MB file straight off a phone. The second is <strong className="text-gray-800 dark:text-[#E5E5E5]">trusting the CMS to handle it</strong>: WordPress makes smaller display versions but keeps your huge original and often still serves oversized files, so resizing first is the only guarantee. The third is <strong className="text-gray-800 dark:text-[#E5E5E5]">skipping the filename and alt text</strong>: a descriptive filename and alt attribute help both accessibility and image search, and cost nothing to add while you are preparing the image. For the full WordPress-specific routine, see{" "}
-          <Link href="/blog/optimize-images-wordpress-guide" className="text-[#6366F1] hover:underline">how to optimize images for WordPress</Link>.
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+          Three mistakes account for most slow blogs. The first is <strong className="text-gray-800">uploading the raw photo</strong>, a 4000-pixel, 4 MB file straight off a phone. The second is <strong className="text-gray-800">trusting the CMS to handle it</strong>: WordPress makes smaller display versions but keeps your huge original and often still serves oversized files, so resizing first is the only guarantee. The third is <strong className="text-gray-800">skipping the filename and alt text</strong>: a descriptive filename and alt attribute help both accessibility and image search, and cost nothing to add while you are preparing the image. For the full WordPress-specific routine, see{" "}
+          <Link href="/blog/optimize-images-wordpress-guide" className="text-ink hover:underline">how to optimize images for WordPress</Link>.
         </p>
 
         <section id="faq">
-          <h2 className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">FAQ</h2>
+          <h2 className="font-display text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">FAQ</h2>
           {faqSchema.mainEntity.map((item, i) => (
             <div key={i} className="mb-6">
-              <h3 className="text-base font-medium text-gray-900 dark:text-[#E5E5E5] mb-2">{item.name}</h3>
-              <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed">{item.acceptedAnswer.text}</p>
+              <h3 className="font-display text-base font-medium text-gray-900 mb-2">{item.name}</h3>
+              <p className="text-sm text-gray-600 leading-relaxed">{item.acceptedAnswer.text}</p>
             </div>
           ))}
         </section>

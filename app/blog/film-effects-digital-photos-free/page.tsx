@@ -145,30 +145,30 @@ export default function FilmEffectsDigitalPhotosFreePage() {
               className="w-full rounded-lg"
               loading="eager"
             />
-            <figcaption className="text-xs text-[#A3A3A3] mt-2 text-center">
+            <figcaption className="text-xs text-grey/70 mt-2 text-center">
               The analog camera aesthetic millions of photographers want to recreate digitally - Photo via Unsplash
             </figcaption>
           </figure>
         }
         ctaBlock={
-          <div className="bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 rounded-md p-6">
-            <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mb-2">
+          <div className="bg-paper border border-hair rounded-md p-6">
+            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
               Try FilmLab- free, in your browser
             </h3>
-            <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-4">
+            <p className="text-sm text-gray-600 mb-4">
               Apply Kodak Portra, Fuji Superia, Ilford HP5, and more to any digital photo. No Photoshop, no account, no upload. Everything runs locally on your device.
             </p>
             <div className="flex flex-wrap gap-3">
               <Link
                 href="/tools/filmlab"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 dark:bg-white text-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
               >
                 Open FilmLab
                 <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
               </Link>
               <Link
                 href="/tools/compress"
-                className="inline-flex items-center gap-2 px-4 py-2 border border-gray-200 dark:border-[#333] text-gray-700 dark:text-[#A3A3A3] text-sm font-medium rounded-md hover:bg-gray-50 dark:hover:bg-[#252525] transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 border border-gray-200 text-gray-700 text-sm font-medium rounded-md hover:bg-gray-50 transition-colors"
               >
                 Compress after editing
               </Link>
@@ -181,18 +181,18 @@ export default function FilmEffectsDigitalPhotosFreePage() {
 
 
         {/* Section 1 */}
-        <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4" id="why-film-trending">
+        <h2 className="font-display text-lg font-semibold text-ink mt-10 mb-4" id="why-film-trending">
           Why film photography is trending again
         </h2>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           Sales of 35mm film have increased every year since 2020 according
           to industry reports covered by{" "}
           <a
             href="https://petapixel.com"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors"
+            className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
           >
             PetaPixel
           </a>
@@ -203,7 +203,7 @@ export default function FilmEffectsDigitalPhotosFreePage() {
           hipster moment. It is a broad cultural shift.
         </p>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           The reasons are not hard to understand. Digital cameras are now
           so technically perfect that the images they produce can feel
           sterile. Every photo is sharp, noise-free, and correctly
@@ -213,7 +213,7 @@ export default function FilmEffectsDigitalPhotosFreePage() {
           that a technically correct digital image often lacks.
         </p>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           But film photography has real barriers. A roll of Kodak Portra
           400 costs $18 to $22. Developing and scanning adds another $15
           to $30. You shoot 36 frames and wait days for results. Most
@@ -222,11 +222,11 @@ export default function FilmEffectsDigitalPhotosFreePage() {
         </p>
 
         {/* Section 2 */}
-        <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4" id="anatomy-film-look">
+        <h2 className="font-display text-lg font-semibold text-ink mt-10 mb-4" id="anatomy-film-look">
           The anatomy of a film look: five core elements
         </h2>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           Film photographs look the way they do because of the physical
           and chemical properties of the medium. When you add film effects
           to digital photos, you are simulating those physical properties.
@@ -234,11 +234,11 @@ export default function FilmEffectsDigitalPhotosFreePage() {
           intention rather than just slapping on a preset.
         </p>
 
-        <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mt-6 mb-3">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-3">
           1. Film grain
         </h3>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           Grain is the most recognizable film characteristic. It comes
           from the silver halide crystals in the film emulsion- the
           particles that react to light to create the image. Faster films
@@ -248,7 +248,7 @@ export default function FilmEffectsDigitalPhotosFreePage() {
           becomes enormous and painterly.
         </p>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           Digital noise and film grain are fundamentally different. Digital
           noise appears as uniform colored pixel clusters, often with a
           magenta or green cast. Film grain is organic- irregular,
@@ -258,11 +258,11 @@ export default function FilmEffectsDigitalPhotosFreePage() {
           shadows than to the highlights.
         </p>
 
-        <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mt-6 mb-3">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-3">
           2. Color shift and tonal rendering
         </h3>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           Every film stock renders color differently. This is not a
           defect- it is part of what gives each stock its character.
           Kodak Portra is famous for warm, flattering skin tones with a
@@ -272,7 +272,7 @@ export default function FilmEffectsDigitalPhotosFreePage() {
           look with lifted shadows and shifted hues.
         </p>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           Digitally, color shift is achieved through curves adjustments
           and color grading- pushing specific channels in specific tonal
           regions. A Portra look lifts the red and yellow channels in
@@ -281,11 +281,11 @@ export default function FilmEffectsDigitalPhotosFreePage() {
           not simply adding a warm or cool filter to the entire image.
         </p>
 
-        <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mt-6 mb-3">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-3">
           3. Shadow fading and lifted blacks
         </h3>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           Film negatives rarely produce true black. The base of the film
           stock has a slight density that lifts the minimum black point,
           giving shadows a faded, milky quality. This is especially
@@ -294,7 +294,7 @@ export default function FilmEffectsDigitalPhotosFreePage() {
          - preventing the shadows from reaching pure black.
         </p>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           Combined with a subtle color cast in the lifted blacks- often
           a cool cyan or warm amber depending on the stock- shadow
           fading is one of the most effective ways to give a digital
@@ -302,11 +302,11 @@ export default function FilmEffectsDigitalPhotosFreePage() {
           grain.
         </p>
 
-        <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mt-6 mb-3">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-3">
           4. Vignette
         </h3>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           Optical vignetting- the darkening of image corners- occurs
           naturally in many film camera and lens combinations. Wide
           apertures on fast lenses produce the most visible vignetting.
@@ -314,7 +314,7 @@ export default function FilmEffectsDigitalPhotosFreePage() {
           sense of depth and intimacy.
         </p>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           Digital vignetting applied too aggressively looks fake and
           heavy-handed. The analog look uses a gentle, wide-radius
           vignette that barely darkens the corners- you often feel it
@@ -322,11 +322,11 @@ export default function FilmEffectsDigitalPhotosFreePage() {
           a sharp circle darkened around the edges.
         </p>
 
-        <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mt-6 mb-3">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-3">
           5. Light leaks
         </h3>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           Light leaks happen when light enters the film camera body
           through a worn seal or a momentary opening of the film door.
           The light exposes part of the film emulsion, creating streaks
@@ -335,7 +335,7 @@ export default function FilmEffectsDigitalPhotosFreePage() {
           rather than treated as defects.
         </p>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           Used sparingly, a digital light leak overlay adds an authentic
           handmade quality. Used heavily, it looks like an Instagram
           filter from 2013. The key is subtlety- a single soft streak
@@ -344,7 +344,7 @@ export default function FilmEffectsDigitalPhotosFreePage() {
         </p>
 
         {/* Section 3 */}
-        <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4" id="famous-film-stocks">
+        <h2 className="font-display text-lg font-semibold text-ink mt-10 mb-4" id="famous-film-stocks">
           Famous film stocks and what they look like
         </h2>
 
@@ -355,28 +355,28 @@ export default function FilmEffectsDigitalPhotosFreePage() {
             className="w-full rounded-lg"
             loading="lazy"
           />
-          <figcaption className="text-xs text-[#A3A3A3] mt-2 text-center">
+          <figcaption className="text-xs text-grey/70 mt-2 text-center">
             The distinct tonal quality of analog film- something every
             digital shooter wants to recreate - Photo via Unsplash
           </figcaption>
         </figure>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           Knowing the look of specific film stocks helps you understand
           what you are trying to achieve digitally. These are the three
           most-emulated stocks in digital film simulation:
         </p>
 
-        <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mt-6 mb-3">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-3">
           Kodak Portra 400
         </h3>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           <a
             href="https://en.wikipedia.org/wiki/Kodak_Portra"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors"
+            className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
           >
             Kodak Portra
           </a>{" "}
@@ -388,7 +388,7 @@ export default function FilmEffectsDigitalPhotosFreePage() {
           moderate. Grain is fine and almost invisible at box speed.
         </p>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           Portra looks best on portraits, street photography, and travel
           images with warm ambient light. It is the default choice for
           photographers who want a film look that feels professional and
@@ -398,11 +398,11 @@ export default function FilmEffectsDigitalPhotosFreePage() {
           luminance grain.
         </p>
 
-        <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mt-6 mb-3">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-3">
           Fuji Superia 400
         </h3>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           Fuji Superia is Kodak Portra&apos;s cooler, greener counterpart.
           Where Portra goes warm and amber, Superia leans toward a subtle
           green-teal in the shadows and a cooler, slightly desaturated
@@ -411,7 +411,7 @@ export default function FilmEffectsDigitalPhotosFreePage() {
           blue-green channel characteristic at higher ISOs.
         </p>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           Superia looks excellent in urban environments, overcast light,
           and scenes with a lot of greenery. It is the film that many
           street photographers in Japan shot through the 1990s and early
@@ -421,11 +421,11 @@ export default function FilmEffectsDigitalPhotosFreePage() {
           medium-fine grain with a very slight blue channel bias.
         </p>
 
-        <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mt-6 mb-3">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-3">
           Ilford HP5 Plus (Black and White)
         </h3>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           Ilford HP5 is one of the most versatile black and white films
           ever made. Rated at ISO 400, it can be pushed to ISO 1600 or
           3200 with results that remain usable- even desirable for
@@ -435,7 +435,7 @@ export default function FilmEffectsDigitalPhotosFreePage() {
           excellent shadow detail and well-controlled highlights.
         </p>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           To simulate HP5 digitally: convert to grayscale using a
           weighted luminance conversion (not desaturation, which produces
           flat results), apply an S-curve for mild contrast enhancement,
@@ -445,18 +445,18 @@ export default function FilmEffectsDigitalPhotosFreePage() {
         </p>
 
         {/* Section 4 */}
-        <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4" id="sammapix-film-filters">
+        <h2 className="font-display text-lg font-semibold text-ink mt-10 mb-4" id="sammapix-film-filters">
           How SammaPix Film Filters recreates these looks
         </h2>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           Most online filters apply a single LUT (look-up table) to the
           entire image and call it done. The result looks like a filter
           rather than actual film- flat, uniform, clearly artificial.
           SammaPix{" "}
           <Link
             href="/tools/filmlab"
-            className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors"
+            className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
           >
             FilmLab
           </Link>{" "}
@@ -464,7 +464,7 @@ export default function FilmEffectsDigitalPhotosFreePage() {
           look independently and in the correct order.
         </p>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           Film Filters processes images entirely in your browser using the
           Canvas API- no uploads, no server processing, no waiting for
           a file to come back from a cloud service. The entire operation
@@ -472,7 +472,7 @@ export default function FilmEffectsDigitalPhotosFreePage() {
           principle, not a feature: your photos never leave your device.
         </p>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           The grain algorithm generates luminance-based grain rather
           than color noise, with organic distribution that varies by
           tonal zone. The color grading applies per-channel curve
@@ -484,23 +484,23 @@ export default function FilmEffectsDigitalPhotosFreePage() {
         </p>
 
         {/* Section 5 */}
-        <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4" id="step-by-step">
+        <h2 className="font-display text-lg font-semibold text-ink mt-10 mb-4" id="step-by-step">
           Step-by-step: adding film effects to your photos for free
         </h2>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           Here is the exact process for applying professional film effects
           to any digital photo using SammaPix FilmLab- no Photoshop,
           no subscription, no account required.
         </p>
 
-        <ul className="text-sm text-[#737373] leading-relaxed mb-4 list-disc pl-5 space-y-2">
+        <ul className="text-sm text-grey leading-relaxed mb-4 list-disc pl-5 space-y-2">
           <li>
-            <strong className="text-[#171717] dark:text-[#E5E5E5]">Step 1 - Open Film Filters.</strong>{" "}
+            <strong className="text-ink">Step 1 - Open Film Filters.</strong>{" "}
             Go to{" "}
             <Link
               href="/tools/filmlab"
-              className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors"
+              className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
             >
               sammapix.com/tools/filmlab
             </Link>
@@ -508,44 +508,44 @@ export default function FilmEffectsDigitalPhotosFreePage() {
             browser.
           </li>
           <li>
-            <strong className="text-[#171717] dark:text-[#E5E5E5]">Step 2 - Drop your photo.</strong>{" "}
+            <strong className="text-ink">Step 2 - Drop your photo.</strong>{" "}
             Drag any JPEG or PNG onto the drop zone, or click to browse.
             JPEGs from your phone camera work perfectly. RAW files should
             be exported to JPEG first for best results.
           </li>
           <li>
-            <strong className="text-[#171717] dark:text-[#E5E5E5]">Step 3 - Choose a film stock preset.</strong>{" "}
+            <strong className="text-ink">Step 3 - Choose a film stock preset.</strong>{" "}
             Select from the preset list - Kodak Portra 400, Fuji Superia,
             Ilford HP5, Kodak Gold 200, Agfa Vista, and more. Each preset
             applies a complete set of parameters matched to that stock.
           </li>
           <li>
-            <strong className="text-[#171717] dark:text-[#E5E5E5]">Step 4 - Adjust grain intensity.</strong>{" "}
+            <strong className="text-ink">Step 4 - Adjust grain intensity.</strong>{" "}
             The default grain matches box speed. Drag the grain slider
             up to simulate pushed film, or down for a cleaner look that
             retains color grading without visible texture.
           </li>
           <li>
-            <strong className="text-[#171717] dark:text-[#E5E5E5]">Step 5 - Fine-tune vignette and fading.</strong>{" "}
+            <strong className="text-ink">Step 5 - Fine-tune vignette and fading.</strong>{" "}
             Both controls default to moderate values. Reduce them for a
             subtle, barely-there film feel. Increase them for a more
             dramatic, editorial look.
           </li>
           <li>
-            <strong className="text-[#171717] dark:text-[#E5E5E5]">Step 6 - Add a light leak (optional).</strong>{" "}
+            <strong className="text-ink">Step 6 - Add a light leak (optional).</strong>{" "}
             Toggle the light leak overlay and select a position- corner,
             edge, or diagonal. Keep the opacity below 30% for a result
             that reads as authentic rather than applied.
           </li>
           <li>
-            <strong className="text-[#171717] dark:text-[#E5E5E5]">Step 7 - Download.</strong>{" "}
+            <strong className="text-ink">Step 7 - Download.</strong>{" "}
             Hit Download to save the processed JPEG. The file is
             generated entirely in-browser at full resolution. No
             watermarks on free downloads.
           </li>
         </ul>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           The whole process takes under two minutes per photo. For
           batches of images you want to process with consistent
           settings- for a travel series, a portrait session, or a
@@ -555,11 +555,11 @@ export default function FilmEffectsDigitalPhotosFreePage() {
         </p>
 
         {/* Section 6 */}
-        <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4" id="film-vs-instagram">
+        <h2 className="font-display text-lg font-semibold text-ink mt-10 mb-4" id="film-vs-instagram">
           Film effects vs. Instagram filters: why the quality difference matters
         </h2>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           Instagram filters and film emulation tools both try to change
           the look of a photo, but they operate at fundamentally different
           levels of sophistication. Understanding the difference explains
@@ -567,7 +567,7 @@ export default function FilmEffectsDigitalPhotosFreePage() {
           rather than just tapping a filter.
         </p>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           Instagram filters apply a fixed LUT uniformly across the entire
           image, at a resolution optimized for display on a phone screen.
           They use heavy-handed adjustments tuned to look good on a 375px
@@ -577,47 +577,47 @@ export default function FilmEffectsDigitalPhotosFreePage() {
           look strange or harsh on larger screens.
         </p>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           Film emulation tools work at the full resolution of the source
           image and apply adjustments that are designed to survive
           printing, large-format display, and editorial use. The
           differences include:
         </p>
 
-        <ul className="text-sm text-[#737373] leading-relaxed mb-4 list-disc pl-5 space-y-2">
+        <ul className="text-sm text-grey leading-relaxed mb-4 list-disc pl-5 space-y-2">
           <li>
-            <strong className="text-[#171717] dark:text-[#E5E5E5]">Grain quality.</strong>{" "}
+            <strong className="text-ink">Grain quality.</strong>{" "}
             Film emulation uses organic, luminance-based grain with
             irregular distribution. Instagram uses simplified noise
             overlays that read as digital, not analog.
           </li>
           <li>
-            <strong className="text-[#171717] dark:text-[#E5E5E5]">Color precision.</strong>{" "}
+            <strong className="text-ink">Color precision.</strong>{" "}
             Film emulation applies per-channel, per-zone color
             adjustments. Filters apply a single color transformation
             uniformly.
           </li>
           <li>
-            <strong className="text-[#171717] dark:text-[#E5E5E5]">Shadow handling.</strong>{" "}
+            <strong className="text-ink">Shadow handling.</strong>{" "}
             Film emulation lifts the black point with a tinted cast.
             Filters typically crush blacks or push shadows a single color.
           </li>
           <li>
-            <strong className="text-[#171717] dark:text-[#E5E5E5]">Resolution preservation.</strong>{" "}
+            <strong className="text-ink">Resolution preservation.</strong>{" "}
             Good emulation tools preserve sharpness and detail at full
             resolution. In-app filters often apply processing at a
             reduced resolution then upscale, introducing compression
             artifacts.
           </li>
           <li>
-            <strong className="text-[#171717] dark:text-[#E5E5E5]">Intentionality.</strong>{" "}
+            <strong className="text-ink">Intentionality.</strong>{" "}
             Film emulation gives you adjustable parameters you control.
             Filters give you a binary on/off choice with no ability to
             adapt the look to the specific image.
           </li>
         </ul>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           The visual gap between a well-applied film emulation and an
           Instagram filter is immediately obvious to anyone who has spent
           time looking at actual film photographs. One reads as genuine.
@@ -627,11 +627,11 @@ export default function FilmEffectsDigitalPhotosFreePage() {
         </p>
 
         {/* Section 7 */}
-        <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4" id="tips-natural-look">
+        <h2 className="font-display text-lg font-semibold text-ink mt-10 mb-4" id="tips-natural-look">
           7 tips for natural-looking film effects
         </h2>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           The most common mistake when applying film effects is using
           too much of everything. The goal is to make the viewer think
           the photo was shot on film, not to make the photo look like
@@ -640,36 +640,36 @@ export default function FilmEffectsDigitalPhotosFreePage() {
           authentic.
         </p>
 
-        <ul className="text-sm text-[#737373] leading-relaxed mb-4 list-disc pl-5 space-y-2">
+        <ul className="text-sm text-grey leading-relaxed mb-4 list-disc pl-5 space-y-2">
           <li>
-            <strong className="text-[#171717] dark:text-[#E5E5E5]">Match the stock to the subject.</strong>{" "}
+            <strong className="text-ink">Match the stock to the subject.</strong>{" "}
             Portra on portraits, HP5 for moody street work, Superia for
             urban-green environments, Ektar for saturated landscape color.
             Using the wrong stock for the subject reads as random rather
             than intentional.
           </li>
           <li>
-            <strong className="text-[#171717] dark:text-[#E5E5E5]">Reduce grain on clean subjects.</strong>{" "}
+            <strong className="text-ink">Reduce grain on clean subjects.</strong>{" "}
             Heavy grain on a smooth sky or a clean background wall looks
             applied. Real film grain reads most convincingly in textured
             subjects- skin, fabric, stone, foliage. Dial grain back when
             your backgrounds are minimal.
           </li>
           <li>
-            <strong className="text-[#171717] dark:text-[#E5E5E5]">Keep vignette subtle.</strong>{" "}
+            <strong className="text-ink">Keep vignette subtle.</strong>{" "}
             Set the vignette so you can just barely perceive it at the
             corners. If you can clearly see the dark corners when looking
             at the full image, it is too strong.
           </li>
           <li>
-            <strong className="text-[#171717] dark:text-[#E5E5E5]">Use light leaks sparingly- or not at all.</strong>{" "}
+            <strong className="text-ink">Use light leaks sparingly- or not at all.</strong>{" "}
             Light leaks are the most recognizable tell that a photo has
             been processed. They work on some images and ruin others.
             When in doubt, leave them out. The color grading and grain
             alone create a convincing film look without them.
           </li>
           <li>
-            <strong className="text-[#171717] dark:text-[#E5E5E5]">Slightly underexpose your source image.</strong>{" "}
+            <strong className="text-ink">Slightly underexpose your source image.</strong>{" "}
             Film tends to be shot with more intentional exposure than
             digital. A source image that is 0.3 to 0.5 stops darker than
             what an automatic meter would choose often responds better
@@ -677,20 +677,20 @@ export default function FilmEffectsDigitalPhotosFreePage() {
             highlights do not clip.
           </li>
           <li>
-            <strong className="text-[#171717] dark:text-[#E5E5E5]">Apply the same preset consistently.</strong>{" "}
+            <strong className="text-ink">Apply the same preset consistently.</strong>{" "}
             A series of portraits processed with three different film
             looks reads as indecisive editing. Pick one stock per
             session or series and apply it consistently. Consistency
             is the hallmark of intentional creative work.
           </li>
           <li>
-            <strong className="text-[#171717] dark:text-[#E5E5E5]">Compress after applying effects.</strong>{" "}
+            <strong className="text-ink">Compress after applying effects.</strong>{" "}
             Film grain adds file size because it increases image
             complexity. After applying film effects with Film Filters, run
             the result through{" "}
             <Link
               href="/tools/compress"
-              className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors"
+              className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
             >
               SammaPix Compress
             </Link>{" "}
@@ -700,11 +700,11 @@ export default function FilmEffectsDigitalPhotosFreePage() {
         </ul>
 
         {/* Section 8 - Before sharing */}
-        <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4" id="clean-metadata">
+        <h2 className="font-display text-lg font-semibold text-ink mt-10 mb-4" id="clean-metadata">
           Before you share: clean up your metadata
         </h2>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           One thing most photographers overlook: when you share a photo
           publicly, the EXIF metadata travels with it. This includes GPS
           coordinates, the exact timestamp the photo was taken, your camera
@@ -714,11 +714,11 @@ export default function FilmEffectsDigitalPhotosFreePage() {
           is a good habit.
         </p>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           The{" "}
           <Link
             href="/tools/exif"
-            className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors"
+            className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
           >
             SammaPix EXIF tool
           </Link>{" "}
@@ -729,26 +729,26 @@ export default function FilmEffectsDigitalPhotosFreePage() {
         </p>
 
         {/* Section 9 - FAQ */}
-        <hr className="my-8 border-gray-100 dark:border-[#2A2A2A]" />
+        <hr className="my-8 border-gray-100" />
 
-        <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4" id="faq">
+        <h2 className="font-display text-lg font-semibold text-ink mt-10 mb-4" id="faq">
           FAQ
         </h2>
 
-        <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mt-6 mb-3">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-3">
           Can I get film effect photos for free without any app or software?
         </h3>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           Yes. SammaPix Film Filters runs entirely in your browser with no
           download, no account, and no payment required. Open the tool,
           drop your photo, select a preset, and download. The entire
           process is free and runs locally on your device.
         </p>
 
-        <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mt-6 mb-3">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-3">
           What is the best film stock to emulate for portraits?
         </h3>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           Kodak Portra 400 is the gold standard for portrait film
           emulation. Its warm, flattering skin tone rendering and fine
           grain make it the first choice for portrait photographers both
@@ -757,10 +757,10 @@ export default function FilmEffectsDigitalPhotosFreePage() {
           alternatives.
         </p>
 
-        <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mt-6 mb-3">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-3">
           Does adding film grain increase file size?
         </h3>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           Yes. JPEG compression works by reducing redundant pixel
           information. Grain adds complex texture across the entire image,
           which increases file size because more pixel variation means
@@ -769,10 +769,10 @@ export default function FilmEffectsDigitalPhotosFreePage() {
           recover file size without losing visible grain quality.
         </p>
 
-        <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mt-6 mb-3">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-3">
           Is film emulation different from a VSCO or Lightroom preset?
         </h3>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           VSCO and Lightroom presets can be high-quality film emulation
           tools - VSCO in particular is well-regarded for its analog
           presets. The difference is access and cost: VSCO requires a
@@ -781,10 +781,10 @@ export default function FilmEffectsDigitalPhotosFreePage() {
           comparable results with no cost and no software dependency.
         </p>
 
-        <h3 className="text-base font-semibold text-[#171717] dark:text-[#E5E5E5] mt-6 mb-3">
+        <h3 className="font-display text-base font-semibold text-ink mt-6 mb-3">
           Do film effects work on photos taken with a smartphone?
         </h3>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           Yes- and often better than you might expect. Modern smartphone
           cameras produce images that are technically excellent but can
           feel overly clean and processed. Film emulation addresses

@@ -173,24 +173,24 @@ export default function HowToOpenXzFilesPage() {
               className="w-full rounded-lg"
               loading="eager"
             />
-            <figcaption className="text-xs text-[#A3A3A3] mt-2 text-center">
+            <figcaption className="text-xs text-grey/70 mt-2 text-center">
               XZ compression is the standard for Linux kernel and system package distribution
             </figcaption>
           </figure>
         }
         ctaBlock={
-          <div className="bg-sky-50 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-900 rounded-md p-6">
-            <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mb-2">
+          <div className="bg-paper border border-hair rounded-md p-6">
+            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
               Open your XZ right now, nothing to install
             </h3>
-            <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-4">
+            <p className="text-sm text-gray-600 mb-4">
               SammaPix XZ File Opener runs in your browser. Drop your .xz file, see the contents,
               and download the extracted files. Works for both plain XZ and tar.xz archives. Your
               file never leaves your device.
             </p>
             <Link
               href="/tools/open-xz"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 dark:bg-white text-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
             >
               Open XZ File, Free <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
@@ -199,155 +199,155 @@ export default function HowToOpenXzFilesPage() {
       >
 
         {/* Quick Answer */}
-        <div className="mb-8 p-4 bg-gray-50 dark:bg-[#1E1E1E] border-l-4 border-[#0EA5E9] rounded-r-md">
+        <div className="mb-8 p-4 bg-gray-50 border-l-4 border-[#0EA5E9] rounded-r-md">
           <p className="text-xs font-semibold text-[#0EA5E9] mb-1.5 uppercase tracking-wide">
             Quick Answer
           </p>
-          <p className="text-sm text-gray-700 dark:text-[#A3A3A3] leading-relaxed">
+          <p className="text-sm text-gray-700 leading-relaxed">
             The fastest way to open an .xz file without installing anything is the{" "}
-            <Link href="/tools/open-xz" className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2">
+            <Link href="/tools/open-xz" className="text-gray-900 underline underline-offset-2">
               SammaPix XZ File Opener
             </Link>
-            : drop your file in the browser, get the extracted contents immediately. Works for plain .xz and tar.xz archives. Nothing is uploaded. On Linux or Mac you can also run <code className="text-xs px-1.5 py-0.5 bg-gray-100 dark:bg-[#1E1E1E] rounded">tar -xJf file.tar.xz</code> or <code className="text-xs px-1.5 py-0.5 bg-gray-100 dark:bg-[#1E1E1E] rounded">xz -d file.xz</code> in the terminal.
+            : drop your file in the browser, get the extracted contents immediately. Works for plain .xz and tar.xz archives. Nothing is uploaded. On Linux or Mac you can also run <code className="text-xs px-1.5 py-0.5 bg-gray-100 rounded">tar -xJf file.tar.xz</code> or <code className="text-xs px-1.5 py-0.5 bg-gray-100 rounded">xz -d file.xz</code> in the terminal.
           </p>
         </div>
 
-        <h2 id="what-is-xz" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="what-is-xz" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           What an XZ file actually is
         </h2>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
-          The <strong className="text-gray-800 dark:text-[#E5E5E5]">XZ format</strong> uses LZMA2, the same core algorithm as the .7z format. It was developed as an open-source replacement for both bzip2 and gzip with a focus on better compression ratios. The format is maintained by the XZ Utils project, which is bundled with virtually every Linux distribution.
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+          The <strong className="text-gray-800">XZ format</strong> uses LZMA2, the same core algorithm as the .7z format. It was developed as an open-source replacement for both bzip2 and gzip with a focus on better compression ratios. The format is maintained by the XZ Utils project, which is bundled with virtually every Linux distribution.
         </p>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           Like gzip, XZ compresses exactly one file. To pack a folder, convention is to bundle first with tar, producing a .tar, then compress with xz, giving a .tar.xz. You will also see .txz as a shorthand, analogous to .tgz for tar.gz.
         </p>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           XZ is most prominent in the Linux ecosystem: the Linux kernel source is distributed as .tar.xz, Arch Linux packages use the .pkg.tar.xz format, and Fedora and openSUSE use XZ for RPM payload compression. When you see a file with a .tar.xz or .xz extension, it almost certainly came from a Linux or open-source project.
         </p>
 
-        <h2 id="xz-vs-gz-vs-bz2" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="xz-vs-gz-vs-bz2" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           XZ vs GZ vs BZ2
         </h2>
         <div className="overflow-x-auto mb-6">
           <table className="w-full text-sm border-collapse">
             <thead>
               <tr>
-                <th className="text-left p-3 bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] font-medium text-gray-900 dark:text-[#E5E5E5]">Format</th>
-                <th className="text-left p-3 bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] font-medium text-gray-900 dark:text-[#E5E5E5]">Algorithm</th>
-                <th className="text-left p-3 bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] font-medium text-gray-900 dark:text-[#E5E5E5]">Compression</th>
-                <th className="text-left p-3 bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] font-medium text-gray-900 dark:text-[#E5E5E5]">Speed</th>
+                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Format</th>
+                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Algorithm</th>
+                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Compression</th>
+                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Speed</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-mono text-xs">.gz</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">DEFLATE</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Good</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Fast</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-mono text-xs">.gz</td>
+                <td className="p-3 border border-gray-200 text-gray-600">DEFLATE</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Good</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Fast</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-mono text-xs">.bz2</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Burrows-Wheeler</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Better than GZ</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Slow</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-mono text-xs">.bz2</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Burrows-Wheeler</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Better than GZ</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Slow</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-mono text-xs">.xz</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">LZMA2</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Best of the three</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Slow to compress, fast to decompress</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-mono text-xs">.xz</td>
+                <td className="p-3 border border-gray-200 text-gray-600">LZMA2</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Best of the three</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Slow to compress, fast to decompress</td>
               </tr>
             </tbody>
           </table>
         </div>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           In practice, XZ decompression is fast enough that it is transparent to the user. The compression step is what takes longer, which is why it is preferred for distribution archives where one person compresses once and millions of users decompress.
         </p>
 
-        <h2 id="method-comparison" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="method-comparison" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Ways to open an XZ, compared
         </h2>
         <div className="overflow-x-auto mb-6">
           <table className="w-full text-sm border-collapse">
             <thead>
               <tr>
-                <th className="text-left p-3 bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] font-medium text-gray-900 dark:text-[#E5E5E5]">Method</th>
-                <th className="text-left p-3 bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] font-medium text-gray-900 dark:text-[#E5E5E5]">Install needed</th>
-                <th className="text-left p-3 bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] font-medium text-gray-900 dark:text-[#E5E5E5]">Windows?</th>
-                <th className="text-left p-3 bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] font-medium text-gray-900 dark:text-[#E5E5E5]">Upload risk</th>
+                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Method</th>
+                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Install needed</th>
+                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Windows?</th>
+                <th className="text-left p-3 bg-gray-50 border border-gray-200 font-medium text-gray-900">Upload risk</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">
                   <Link href="/tools/open-xz" className="text-[#0EA5E9] hover:underline">SammaPix online</Link>
                 </td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">None (browser)</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Yes</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">None</td>
+                <td className="p-3 border border-gray-200 text-gray-600">None (browser)</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Yes</td>
+                <td className="p-3 border border-gray-200 text-gray-600">None</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">xz / tar command</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Built-in (Linux/Mac)</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">No (needs Git Bash/WSL)</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">None</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">xz / tar command</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Built-in (Linux/Mac)</td>
+                <td className="p-3 border border-gray-200 text-gray-600">No (needs Git Bash/WSL)</td>
+                <td className="p-3 border border-gray-200 text-gray-600">None</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">7-Zip</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Desktop app (Windows)</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Yes</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">None</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">7-Zip</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Desktop app (Windows)</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Yes</td>
+                <td className="p-3 border border-gray-200 text-gray-600">None</td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4] font-medium">The Unarchiver (Mac)</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">Free App Store app</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">No</td>
-                <td className="p-3 border border-gray-200 dark:border-[#2A2A2A] text-gray-600 dark:text-[#D4D4D4]">None</td>
+                <td className="p-3 border border-gray-200 text-gray-600 font-medium">The Unarchiver (Mac)</td>
+                <td className="p-3 border border-gray-200 text-gray-600">Free App Store app</td>
+                <td className="p-3 border border-gray-200 text-gray-600">No</td>
+                <td className="p-3 border border-gray-200 text-gray-600">None</td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <h2 id="method-1-online" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="method-1-online" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Method 1: Online, no upload (SammaPix XZ File Opener)
         </h2>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           The{" "}
           <Link href="/tools/open-xz" className="text-[#0EA5E9] hover:underline">SammaPix XZ File Opener</Link>{" "}
           reads your .xz file using libarchive compiled to WebAssembly. It decompresses the archive in the browser tab, lists all contents, and lets you download individual files or the complete extraction as ZIP. Nothing is uploaded, so it is safe for kernel sources, system configs, and proprietary exports.
         </p>
         <ol className="mb-4 space-y-3">
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Open sammapix.com/tools/open-xz</strong> in any modern browser.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Open sammapix.com/tools/open-xz</strong> in any modern browser.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Drop your file.</strong> Drag an .xz file onto the drop zone.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Drop your file.</strong> Drag an .xz file onto the drop zone.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-decimal">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Browse and download.</strong> For tar.xz you see the full file tree. For a plain .xz the single extracted file downloads automatically.
+          <li className="text-sm text-gray-600 ml-5 list-decimal">
+            <strong className="text-gray-800">Browse and download.</strong> For tar.xz you see the full file tree. For a plain .xz the single extracted file downloads automatically.
           </li>
         </ol>
 
-        <div data-tts-skip className="bg-sky-50 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-900 rounded-md p-5 mb-8">
-          <p className="text-sm font-medium text-gray-900 dark:text-[#E5E5E5] mb-2">Open an XZ with zero install</p>
-          <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-3">
+        <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
+          <p className="text-sm font-medium text-gray-900 mb-2">Open an XZ with zero install</p>
+          <p className="text-sm text-gray-600 mb-3">
             Drop the file, see the contents, download what you need. 100% in your browser, nothing uploaded.
           </p>
           <Link
             href="/tools/open-xz"
-            className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 dark:bg-white text-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
           >
             Open XZ File, Free <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
           </Link>
         </div>
 
-        <h2 id="method-2-terminal" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="method-2-terminal" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Method 2: Terminal (Linux and Mac)
         </h2>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
-          Linux includes xz utilities by default. On macOS, xz is available after installing Xcode Command Line Tools (<code className="text-xs px-1.5 py-0.5 bg-gray-100 dark:bg-[#2A2A2A] rounded text-gray-800 dark:text-[#E5E5E5]">xcode-select --install</code>) or via Homebrew (<code className="text-xs px-1.5 py-0.5 bg-gray-100 dark:bg-[#2A2A2A] rounded text-gray-800 dark:text-[#E5E5E5]">brew install xz</code>).
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+          Linux includes xz utilities by default. On macOS, xz is available after installing Xcode Command Line Tools (<code className="text-xs px-1.5 py-0.5 bg-gray-100 rounded text-gray-800">xcode-select --install</code>) or via Homebrew (<code className="text-xs px-1.5 py-0.5 bg-gray-100 rounded text-gray-800">brew install xz</code>).
         </p>
-        <pre className="text-xs bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] rounded p-4 mb-4 overflow-x-auto leading-relaxed text-gray-800 dark:text-[#D4D4D4]">{`# Decompress a plain .xz file (removes the .xz, leaves the original)
+        <pre className="text-xs bg-gray-50 border border-gray-200 rounded p-4 mb-4 overflow-x-auto leading-relaxed text-gray-800">{`# Decompress a plain .xz file (removes the .xz, leaves the original)
 xz -d file.xz
 
 # Decompress but keep the original .xz
@@ -364,103 +364,103 @@ tar -tJf archive.tar.xz
 
 # Compress a file with XZ
 xz filename`}</pre>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
-          Note the capital <code className="text-xs px-1.5 py-0.5 bg-gray-100 dark:bg-[#2A2A2A] rounded text-gray-800 dark:text-[#E5E5E5]">J</code> flag for xz in tar commands. Lowercase <code className="text-xs px-1.5 py-0.5 bg-gray-100 dark:bg-[#2A2A2A] rounded text-gray-800 dark:text-[#E5E5E5]">z</code> is for gzip (.gz) and lowercase <code className="text-xs px-1.5 py-0.5 bg-gray-100 dark:bg-[#2A2A2A] rounded text-gray-800 dark:text-[#E5E5E5]">j</code> is for bzip2 (.bz2). This is a common source of confusion.
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+          Note the capital <code className="text-xs px-1.5 py-0.5 bg-gray-100 rounded text-gray-800">J</code> flag for xz in tar commands. Lowercase <code className="text-xs px-1.5 py-0.5 bg-gray-100 rounded text-gray-800">z</code> is for gzip (.gz) and lowercase <code className="text-xs px-1.5 py-0.5 bg-gray-100 rounded text-gray-800">j</code> is for bzip2 (.bz2). This is a common source of confusion.
         </p>
 
-        <h2 id="method-3-windows" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="method-3-windows" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Method 3: Windows options
         </h2>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           Windows has no native XZ support. Your options:
         </p>
         <ul className="mb-4 space-y-2">
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Browser tool (recommended):</strong>{" "}
+          <li className="text-sm text-gray-600 ml-5 list-disc">
+            <strong className="text-gray-800">Browser tool (recommended):</strong>{" "}
             <Link href="/tools/open-xz" className="text-[#0EA5E9] hover:underline">sammapix.com/tools/open-xz</Link> handles both plain .xz and .tar.xz with no install at all.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">7-Zip:</strong> Right-click the .xz and choose 7-Zip, then Extract here. For a tar.xz this produces a .tar; extract that too to reach the actual files.
+          <li className="text-sm text-gray-600 ml-5 list-disc">
+            <strong className="text-gray-800">7-Zip:</strong> Right-click the .xz and choose 7-Zip, then Extract here. For a tar.xz this produces a .tar; extract that too to reach the actual files.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Git Bash:</strong> Git for Windows bundles xz. In Git Bash, run <code className="text-xs px-1.5 py-0.5 bg-gray-100 dark:bg-[#2A2A2A] rounded text-gray-800 dark:text-[#E5E5E5]">tar -xJf file.tar.xz</code>.
+          <li className="text-sm text-gray-600 ml-5 list-disc">
+            <strong className="text-gray-800">Git Bash:</strong> Git for Windows bundles xz. In Git Bash, run <code className="text-xs px-1.5 py-0.5 bg-gray-100 rounded text-gray-800">tar -xJf file.tar.xz</code>.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">WSL:</strong> If Windows Subsystem for Linux is installed, open a WSL terminal and use the Linux tar/xz commands.
+          <li className="text-sm text-gray-600 ml-5 list-disc">
+            <strong className="text-gray-800">WSL:</strong> If Windows Subsystem for Linux is installed, open a WSL terminal and use the Linux tar/xz commands.
           </li>
         </ul>
 
-        <h2 id="common-xz-files" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="common-xz-files" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Common XZ file types
         </h2>
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">Linux kernel source (linux-6.x.tar.xz)</h3>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
-          The official Linux kernel releases at kernel.org are distributed as .tar.xz. Extract with <code className="text-xs px-1.5 py-0.5 bg-gray-100 dark:bg-[#2A2A2A] rounded text-gray-800 dark:text-[#E5E5E5]">tar -xJf linux-6.x.tar.xz</code>. This produces a directory of several hundred thousand files.
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">Linux kernel source (linux-6.x.tar.xz)</h3>
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+          The official Linux kernel releases at kernel.org are distributed as .tar.xz. Extract with <code className="text-xs px-1.5 py-0.5 bg-gray-100 rounded text-gray-800">tar -xJf linux-6.x.tar.xz</code>. This produces a directory of several hundred thousand files.
         </p>
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">Arch Linux packages (.pkg.tar.xz, .pkg.tar.zst)</h3>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">Arch Linux packages (.pkg.tar.xz, .pkg.tar.zst)</h3>
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           Arch Linux historically used .pkg.tar.xz for its binary packages. Newer versions moved to .zst (zstd compression), but .xz packages are still common in the Arch User Repository (AUR). The browser tool can inspect these to see what files a package installs before you install it.
         </p>
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">Source releases from open-source projects</h3>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">Source releases from open-source projects</h3>
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           Many open-source projects offer both .tar.gz and .tar.xz source releases. The .tar.xz is typically 10-30% smaller. If you are on a metered connection, choosing .tar.xz saves bandwidth.
         </p>
 
-        <div data-tts-skip className="bg-sky-50 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-900 rounded-md p-5 mb-8">
-          <p className="text-sm font-medium text-gray-900 dark:text-[#E5E5E5] mb-2">Also working with GZ or TAR archives?</p>
-          <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-3">
+        <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
+          <p className="text-sm font-medium text-gray-900 mb-2">Also working with GZ or TAR archives?</p>
+          <p className="text-sm text-gray-600 mb-3">
             SammaPix has dedicated openers for each format. All run in your browser with no upload.
           </p>
           <div className="flex flex-wrap gap-3">
             <Link
               href="/tools/open-gz"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-gray-200 dark:border-[#2A2A2A] rounded text-xs font-medium text-gray-700 dark:text-[#D4D4D4] hover:border-gray-400 dark:hover:border-[#555] transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-gray-200 rounded text-xs font-medium text-gray-700 hover:border-gray-400 transition-colors"
             >
               GZ File Opener
             </Link>
             <Link
               href="/tools/tar-gz"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-gray-200 dark:border-[#2A2A2A] rounded text-xs font-medium text-gray-700 dark:text-[#D4D4D4] hover:border-gray-400 dark:hover:border-[#555] transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-gray-200 rounded text-xs font-medium text-gray-700 hover:border-gray-400 transition-colors"
             >
               tar.gz Extractor
             </Link>
             <Link
               href="/tools/open-7z"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-gray-200 dark:border-[#2A2A2A] rounded text-xs font-medium text-gray-700 dark:text-[#D4D4D4] hover:border-gray-400 dark:hover:border-[#555] transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-gray-200 rounded text-xs font-medium text-gray-700 hover:border-gray-400 transition-colors"
             >
               Open 7z Online
             </Link>
           </div>
         </div>
 
-        <h2 id="errors" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">
+        <h2 id="errors" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">
           Common errors and fixes
         </h2>
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">&quot;xz: (stdin): Compressed data is corrupt&quot;</h3>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">&quot;xz: (stdin): Compressed data is corrupt&quot;</h3>
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           The file was corrupted during download or transfer. Download again and verify the checksum if the source provides one (SHA256 hashes are standard for kernel releases and Arch packages).
         </p>
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">&quot;tar: invalid option -- J&quot;</h3>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
-          You are on an older macOS or BSD system whose tar does not support the J flag. Install GNU tar via Homebrew: <code className="text-xs px-1.5 py-0.5 bg-gray-100 dark:bg-[#2A2A2A] rounded text-gray-800 dark:text-[#E5E5E5]">brew install gnu-tar</code>, then use <code className="text-xs px-1.5 py-0.5 bg-gray-100 dark:bg-[#2A2A2A] rounded text-gray-800 dark:text-[#E5E5E5]">gtar -xJf file.tar.xz</code>.
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">&quot;tar: invalid option -- J&quot;</h3>
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+          You are on an older macOS or BSD system whose tar does not support the J flag. Install GNU tar via Homebrew: <code className="text-xs px-1.5 py-0.5 bg-gray-100 rounded text-gray-800">brew install gnu-tar</code>, then use <code className="text-xs px-1.5 py-0.5 bg-gray-100 rounded text-gray-800">gtar -xJf file.tar.xz</code>.
         </p>
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">It only extracted a .tar on Windows with 7-Zip</h3>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">It only extracted a .tar on Windows with 7-Zip</h3>
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           7-Zip handles tar.xz in two steps. After the first extract you get a .tar file; right-click that and extract again to reach the actual files. The browser tool handles both layers in one step.
         </p>
 
         <section id="faq">
-          <h2 className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">FAQ</h2>
+          <h2 className="font-display text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">FAQ</h2>
           {faqSchema.mainEntity.map((item, i) => (
             <div key={i} className="mb-6">
-              <h3 className="text-base font-medium text-gray-900 dark:text-[#E5E5E5] mb-2">{item.name}</h3>
-              <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed">{item.acceptedAnswer.text}</p>
+              <h3 className="font-display text-base font-medium text-gray-900 mb-2">{item.name}</h3>
+              <p className="text-sm text-gray-600 leading-relaxed">{item.acceptedAnswer.text}</p>
             </div>
           ))}
         </section>
 
-        <div className="mt-10 pt-6 border-t border-gray-100 dark:border-[#2A2A2A]">
-          <p className="text-xs text-[#A3A3A3] mb-3">Related archive tools on SammaPix:</p>
+        <div className="mt-10 pt-6 border-t border-gray-100">
+          <p className="text-xs text-grey/70 mb-3">Related archive tools on SammaPix:</p>
           <div className="flex flex-wrap gap-3">
             <Link href="/tools/open-xz" className="text-xs text-[#0EA5E9] hover:underline">XZ File Opener</Link>
             <Link href="/tools/open-gz" className="text-xs text-[#0EA5E9] hover:underline">GZ File Opener</Link>

@@ -202,13 +202,13 @@ export default function Page() {
           <figure>
             <Link href="/de/portfolio">
               <img
-                src="https://www.sammapix.com/luca-sammarco.jpg"
+                src="/luca-sammarco.jpg"
                 alt="Foto von Luca Sammarco, Gründer von SammaPix, bei der Arbeit mit visuellen Inhalten"
                 className="w-full rounded-lg"
                 loading="eager"
               />
             </Link>
-            <figcaption className="text-xs text-[#A3A3A3] mt-2 text-center">
+            <figcaption className="text-xs text-grey/70 mt-2 text-center">
               KI-Bilder zu erstellen ist schnell. Sie korrekt zu kennzeichnen ist der Teil, den viele
               übersehen. Foto aus dem{" "}
               <Link href="/de/portfolio" className="underline">
@@ -219,18 +219,18 @@ export default function Page() {
           </figure>
         }
         ctaBlock={
-          <div className="bg-violet-50 dark:bg-violet-950/30 border border-violet-200 dark:border-violet-900 rounded-md p-6">
-            <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mb-2">
+          <div className="bg-paper border border-hair rounded-md p-6">
+            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
               &bdquo;Made with AI&ldquo;-Label in Sekunden hinzufügen
             </h3>
-            <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-4">
+            <p className="text-sm text-gray-600 mb-4">
               Bild in das AI-Label-Tool von SammaPix laden, Position und Stil wählen, beschriftetes
               Bild herunterladen. Alles im Browser, ohne Upload auf externe Server, ohne
               Registrierung. Kostenlos.
             </p>
             <Link
               href="/tools/ai-label"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 dark:bg-white text-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
             >
               Bild jetzt kennzeichnen, gratis
               <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -243,7 +243,7 @@ export default function Page() {
         {/* ------------------------------------------------------------------ */}
         <h2
           id="schnellantwort"
-          className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight"
+          className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight"
         >
           Die Schnellantwort
         </h2>
@@ -265,7 +265,7 @@ export default function Page() {
           Dateiupload auf externe Server. Lies weiter, um zu verstehen, warum das notwendig ist und
           wann die Ausnahmen tatsächlich greifen.
         </p>
-        <p className="text-xs text-gray-500 dark:text-[#A3A3A3] border-l-2 border-gray-200 dark:border-gray-700 pl-3 mt-4">
+        <p className="text-xs text-gray-500 border-l-2 border-gray-200 pl-3 mt-4">
           Hinweis: Dieser Artikel dient der allgemeinen Information und stellt keine Rechtsberatung
           dar. Für eine Bewertung deiner konkreten Situation wende dich an eine qualifizierte
           Fachkraft.
@@ -276,7 +276,7 @@ export default function Page() {
         {/* ------------------------------------------------------------------ */}
         <h2
           id="was-sagt-art-50"
-          className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight"
+          className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight"
         >
           Was Art. 50 des EU AI Act sagt
         </h2>
@@ -287,7 +287,7 @@ export default function Page() {
           der Produktions- und Verbreitungskette des Inhalts einnimmst.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Die Anbieterebene: maschinenlesbare Markierung
         </h3>
         <p>
@@ -301,7 +301,7 @@ export default function Page() {
           Werkzeugen wie Midjourney, DALL-E, Stable Diffusion und vergleichbaren Systemen.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Die Deployer-Ebene: wahrnehmbare Offenlegung
         </h3>
         <p>
@@ -336,7 +336,7 @@ export default function Page() {
         {/* ------------------------------------------------------------------ */}
         <h2
           id="wen-es-betrifft"
-          className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight"
+          className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight"
         >
           Wen die Pflicht konkret betrifft
         </h2>
@@ -346,7 +346,7 @@ export default function Page() {
           Beispielen.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Marketing und Agenturen
         </h3>
         <p>
@@ -357,7 +357,7 @@ export default function Page() {
           einer entsprechenden Deklaration fragen.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Creator und Influencer
         </h3>
         <p>
@@ -369,7 +369,7 @@ export default function Page() {
           Markenkooperationen, unterliegt der Kennzeichnungspflicht.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           E-Commerce mit KI-Produktbildern
         </h3>
         <p>
@@ -380,7 +380,7 @@ export default function Page() {
           es von einem KI-System generiert wurde.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Verlage und Blogs mit KI-Illustrationen
         </h3>
         <p>
@@ -390,7 +390,7 @@ export default function Page() {
           Künstlicher Intelligenz&ldquo; oder ein Label auf dem Bild selbst erfüllt die Anforderung.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Unternehmen mit Chatbots und Sprachassistenten
         </h3>
         <p>
@@ -401,7 +401,7 @@ export default function Page() {
           gleichermaßen relevant.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Social-Media-Manager
         </h3>
         <p>
@@ -416,7 +416,7 @@ export default function Page() {
         {/* ------------------------------------------------------------------ */}
         <h2
           id="ausnahmen"
-          className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight"
+          className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight"
         >
           Die gesetzlichen Ausnahmen
         </h2>
@@ -425,7 +425,7 @@ export default function Page() {
           abgemildert werden oder nicht in vollem Umfang gelten.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Inhalte mit menschlicher Überarbeitung und redaktioneller Verantwortung
         </h3>
         <p>
@@ -437,7 +437,7 @@ export default function Page() {
           Grenze ist subjektiv, weshalb dieser Bereich noch auf konkretisierende Leitlinien wartet.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Strafverfolgung und nationale Sicherheit
         </h3>
         <p>
@@ -446,7 +446,7 @@ export default function Page() {
           kreativen Kontexts dieses Guides liegen.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Künstlerische, kreative, satirische und fiktive Werke
         </h3>
         <p>
@@ -459,7 +459,7 @@ export default function Page() {
           ausreichend. Die Pflicht entfällt nicht, sie passt sich an.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Persönliche, nicht vertriebene Nutzung
         </h3>
         <p>
@@ -474,7 +474,7 @@ export default function Page() {
         {/* ------------------------------------------------------------------ */}
         <h2
           id="fristen"
-          className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight"
+          className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight"
         >
           Fristen und wichtige Daten
         </h2>
@@ -528,7 +528,7 @@ export default function Page() {
         {/* ------------------------------------------------------------------ */}
         <h2
           id="sanktionen"
-          className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight"
+          className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight"
         >
           Sanktionen bei Nichteinhaltung
         </h2>
@@ -557,7 +557,7 @@ export default function Page() {
         {/* ------------------------------------------------------------------ */}
         <h2
           id="so-kennzeichnen"
-          className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight"
+          className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight"
         >
           So kennzeichnet man KI-Bilder richtig
         </h2>
@@ -569,7 +569,7 @@ export default function Page() {
           wie bei Wasserzeichen üblich, oder in der Bildunterschrift auf Social Media und Blogs.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Das AI-Label-Tool von SammaPix verwenden
         </h3>
         <p>
@@ -601,7 +601,7 @@ export default function Page() {
           direkt im Browser.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Native Plattformfunktionen auf Social Media
         </h3>
         <p>
@@ -612,7 +612,7 @@ export default function Page() {
           und plattformunabhängige Lösung.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Für Blogs und redaktionelle Websites
         </h3>
         <p>
@@ -636,89 +636,89 @@ export default function Page() {
         {/* ------------------------------------------------------------------ */}
         <h2
           id="uebersicht"
-          className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight"
+          className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight"
         >
           Übersicht der Kennzeichnungspflichten
         </h2>
         <div className="overflow-x-auto mt-4">
           <table className="w-full text-sm border-collapse">
             <thead>
-              <tr className="bg-gray-50 dark:bg-gray-800/50">
-                <th className="text-left font-semibold p-3 border border-gray-200 dark:border-gray-700">
+              <tr className="bg-gray-50">
+                <th className="text-left font-semibold p-3 border border-gray-200">
                   Art des Inhalts
                 </th>
-                <th className="text-left font-semibold p-3 border border-gray-200 dark:border-gray-700">
+                <th className="text-left font-semibold p-3 border border-gray-200">
                   Offenlegungspflicht
                 </th>
-                <th className="text-left font-semibold p-3 border border-gray-200 dark:border-gray-700">
+                <th className="text-left font-semibold p-3 border border-gray-200">
                   Geforderte Form
                 </th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-gray-700">
+                <td className="p-3 border border-gray-200">
                   KI-Bild in einer Werbekampagne
                 </td>
-                <td className="p-3 border border-gray-200 dark:border-gray-700">
+                <td className="p-3 border border-gray-200">
                   Ja, vollständig
                 </td>
-                <td className="p-3 border border-gray-200 dark:border-gray-700">
+                <td className="p-3 border border-gray-200">
                   Sichtbares, wahrnehmbares Label
                 </td>
               </tr>
-              <tr className="bg-gray-50/50 dark:bg-gray-800/20">
-                <td className="p-3 border border-gray-200 dark:border-gray-700">
+              <tr className="bg-gray-50/50">
+                <td className="p-3 border border-gray-200">
                   KI-Video auf einem Social-Media-Kanal (Marke oder Creator)
                 </td>
-                <td className="p-3 border border-gray-200 dark:border-gray-700">
+                <td className="p-3 border border-gray-200">
                   Ja, vollständig
                 </td>
-                <td className="p-3 border border-gray-200 dark:border-gray-700">
+                <td className="p-3 border border-gray-200">
                   Sichtbares Label oder Erklärung in der Beschreibung
                 </td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-gray-700">
+                <td className="p-3 border border-gray-200">
                   KI-Illustration in einem Blogartikel oder redaktionellen Beitrag
                 </td>
-                <td className="p-3 border border-gray-200 dark:border-gray-700">
+                <td className="p-3 border border-gray-200">
                   Ja
                 </td>
-                <td className="p-3 border border-gray-200 dark:border-gray-700">
+                <td className="p-3 border border-gray-200">
                   Label auf dem Bild oder explizite Bildunterschrift
                 </td>
               </tr>
-              <tr className="bg-gray-50/50 dark:bg-gray-800/20">
-                <td className="p-3 border border-gray-200 dark:border-gray-700">
+              <tr className="bg-gray-50/50">
+                <td className="p-3 border border-gray-200">
                   Künstlerisches oder satirisches Werk mit KI-Anteil
                 </td>
-                <td className="p-3 border border-gray-200 dark:border-gray-700">
+                <td className="p-3 border border-gray-200">
                   Ja, abgemildert
                 </td>
-                <td className="p-3 border border-gray-200 dark:border-gray-700">
+                <td className="p-3 border border-gray-200">
                   Dezentes Label oder Vermerk im Abspann
                 </td>
               </tr>
               <tr>
-                <td className="p-3 border border-gray-200 dark:border-gray-700">
+                <td className="p-3 border border-gray-200">
                   Inhalt mit substanzieller menschlicher redaktioneller Überarbeitung
                 </td>
-                <td className="p-3 border border-gray-200 dark:border-gray-700">
+                <td className="p-3 border border-gray-200">
                   Unsicher (abhängig vom Grad der Überarbeitung)
                 </td>
-                <td className="p-3 border border-gray-200 dark:border-gray-700">
+                <td className="p-3 border border-gray-200">
                   Im Einzelfall zu prüfen
                 </td>
               </tr>
-              <tr className="bg-gray-50/50 dark:bg-gray-800/20">
-                <td className="p-3 border border-gray-200 dark:border-gray-700">
+              <tr className="bg-gray-50/50">
+                <td className="p-3 border border-gray-200">
                   Persönliche Nutzung ohne öffentliche Verbreitung
                 </td>
-                <td className="p-3 border border-gray-200 dark:border-gray-700">
+                <td className="p-3 border border-gray-200">
                   Nein
                 </td>
-                <td className="p-3 border border-gray-200 dark:border-gray-700">
+                <td className="p-3 border border-gray-200">
                   Keine Anforderung
                 </td>
               </tr>
@@ -731,12 +731,12 @@ export default function Page() {
         {/* ------------------------------------------------------------------ */}
         <h2
           id="faq"
-          className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight"
+          className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight"
         >
           Häufige Fragen
         </h2>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Muss ich KI-generierte Bilder kennzeichnen?
         </h3>
         <p>
@@ -747,7 +747,7 @@ export default function Page() {
           satirische Inhalte genügt eine abgeschwächte Kennzeichnung.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Reicht ein unsichtbares Wasserzeichen oder brauche ich auch eine sichtbare Kennzeichnung?
         </h3>
         <p>
@@ -757,7 +757,7 @@ export default function Page() {
           erfüllt die menschliche Offenlegungspflicht nicht.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Was gilt für künstlerische oder satirische Inhalte?
         </h3>
         <p>
@@ -767,7 +767,7 @@ export default function Page() {
           Bildunterschrift reicht aus. Ein vollflächiger Warnhinweis ist nicht erforderlich.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Gilt die Kennzeichnungspflicht auch für Creator und Influencer ohne Unternehmen?
         </h3>
         <p>
@@ -776,7 +776,7 @@ export default function Page() {
           kommerziellen Kontext nutzt. Creator, Influencer und Agenturen fallen in diese Kategorie.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Gilt der EU AI Act auch für Unternehmen außerhalb der EU, die in Europa veröffentlichen?
         </h3>
         <p>
@@ -786,7 +786,7 @@ export default function Page() {
           Deployers.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Was passiert bei Verstößen gegen die Kennzeichnungspflicht?
         </h3>
         <p>
@@ -796,7 +796,7 @@ export default function Page() {
           erheblicher Reputationsschäden.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Wie füge ich kostenlos ein &bdquo;Made with AI&ldquo;-Label zu meinen Bildern hinzu?
         </h3>
         <p>
@@ -816,7 +816,7 @@ export default function Page() {
         {/* ------------------------------------------------------------------ */}
         {/* VERWANDTE ARTIKEL                                                    */}
         {/* ------------------------------------------------------------------ */}
-        <h2 className="text-lg font-semibold text-gray-900 dark:text-[#E5E5E5] mt-8 mb-3">
+        <h2 className="font-display text-lg font-semibold text-gray-900 mt-8 mb-3">
           Verwandte Artikel
         </h2>
         <ul className="list-disc pl-5 space-y-1">

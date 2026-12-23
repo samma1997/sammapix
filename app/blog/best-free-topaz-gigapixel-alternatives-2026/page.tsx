@@ -180,23 +180,23 @@ export default function BestFreeTopazAlternatives2026() {
               className="w-full rounded-lg"
               loading="eager"
             />
-            <figcaption className="text-xs text-[#A3A3A3] mt-2 text-center">
+            <figcaption className="text-xs text-grey/70 mt-2 text-center">
               When $199/year feels like too much for upscaling a few photos — Photo by Markus Spiske on Unsplash
             </figcaption>
           </figure>
         }
         ctaBlock={
-          <div className="bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 rounded-md p-6">
-            <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mb-2">
+          <div className="bg-paper border border-hair rounded-md p-6">
+            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
               Try browser-based upscaling — free, no signup
             </h3>
-            <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-4">
+            <p className="text-sm text-gray-600 mb-4">
               Upscale images 2x or 4x directly in your browser. No installation, no upload to any server. Your images never leave your device.
             </p>
             <div className="flex flex-wrap gap-3">
               <Link
                 href="/tools/upscale"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 dark:bg-white text-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
               >
                 Open Enhance Resolution
                 <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -206,24 +206,24 @@ export default function BestFreeTopazAlternatives2026() {
         }
       >
         {/* Above-the-fold CTA — instrada al tool transazionale */}
-        <div className="mb-6 flex flex-col sm:flex-row items-start sm:items-center gap-3 p-4 bg-[#8B5CF6]/[0.05] dark:bg-[#8B5CF6]/[0.08] border border-[#8B5CF6]/20 dark:border-[#8B5CF6]/30 rounded-md">
-          <p className="text-sm text-[#525252] dark:text-[#A3A3A3] flex-1">
+        <div className="mb-6 flex flex-col sm:flex-row items-start sm:items-center gap-3 p-4 bg-lime/50 border border-hair rounded-md">
+          <p className="text-sm text-grey flex-1">
             Want to skip the comparison? Upscale your image free in your browser right now &mdash; no install, no signup.
           </p>
           <Link
             href="/tools/upscale"
-            className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 dark:bg-white text-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors whitespace-nowrap shrink-0"
           >
             Upscale free now
             <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
           </Link>
         </div>
 
-        <div className="mb-8 p-4 bg-gray-50 dark:bg-[#1E1E1E] border-l-4 border-[#6366F1] rounded-r-md">
-          <p className="text-xs font-semibold text-[#6366F1] mb-1.5 uppercase tracking-wide">
+        <div className="mb-8 p-4 bg-gray-50 border-l-4 border-ink rounded-r-md">
+          <p className="text-xs font-semibold text-ink mb-1.5 uppercase tracking-wide">
             TL;DR — best free Topaz Gigapixel alternative
           </p>
-          <p className="text-sm text-gray-700 dark:text-[#A3A3A3] leading-relaxed">
+          <p className="text-sm text-gray-700 leading-relaxed">
             <strong>Upscayl</strong> (desktop) and <strong>SammaPix Enhance Resolution</strong> (browser, no install)
             are the two free alternatives that get closest to Topaz Gigapixel quality on real photos.
             Real-ESRGAN and Waifu2x come next for specific use cases. We tested all 7 on the same source images —
@@ -231,31 +231,31 @@ export default function BestFreeTopazAlternatives2026() {
           </p>
         </div>
 
-        <p className="text-xs text-[#737373] dark:text-[#A3A3A3] mb-6 italic">
-          Tested by <a href="/about" className="text-[#525252] dark:text-[#E5E5E5] underline underline-offset-2 hover:text-[#171717] dark:hover:text-white">Luca Sammarco</a>, builder of SammaPix — 7 tools tested on the same 4 source images, May 2026.
+        <p className="text-xs text-grey mb-6 italic">
+          Tested by <a href="/about" className="text-grey underline underline-offset-2 hover:text-ink">Luca Sammarco</a>, builder of SammaPix — 7 tools tested on the same 4 source images, May 2026.
         </p>
 
         {/* ════════════════════════════════════════════════════════════ */}
         {/* WHY PEOPLE ARE LEAVING TOPAZ */}
         {/* ════════════════════════════════════════════════════════════ */}
 
-        <h2 id="why-people-are-leaving-topaz" className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4">
+        <h2 id="why-people-are-leaving-topaz" className="text-lg font-semibold text-ink mt-10 mb-4">
           Why people are leaving Topaz
         </h2>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           Topaz Gigapixel AI was the gold standard for image upscaling. You paid once ($99), you owned it forever. Then Topaz Labs switched to a subscription model.
         </p>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
-          As of 2026, Topaz Photo AI &mdash; which bundles Gigapixel, DeNoise, and Sharpen &mdash; costs <strong className="text-[#171717] dark:text-[#E5E5E5]">$199/year</strong> or roughly $17&ndash;25/month. Users who bought the perpetual license before the switch can still use their old version, but they no longer receive model updates.
+        <p className="text-sm text-grey leading-relaxed mb-4">
+          As of 2026, Topaz Photo AI &mdash; which bundles Gigapixel, DeNoise, and Sharpen &mdash; costs <strong className="text-ink">$199/year</strong> or roughly $17&ndash;25/month. Users who bought the perpetual license before the switch can still use their old version, but they no longer receive model updates.
         </p>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           The backlash was immediate. On Reddit alone, threads about Topaz alternatives have accumulated hundreds of upvotes and comments from frustrated users. The recurring complaint: &ldquo;I paid $99 for a tool that worked. Now they want $199 every year for the same thing.&rdquo;
         </p>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-6">
+        <p className="text-sm text-grey leading-relaxed mb-6">
           If you&rsquo;re one of those users &mdash; or if you simply don&rsquo;t want to pay $199/year to upscale a few photos &mdash; here are seven alternatives that cost nothing.
         </p>
 
@@ -263,17 +263,17 @@ export default function BestFreeTopazAlternatives2026() {
         {/* THE 7 ALTERNATIVES */}
         {/* ════════════════════════════════════════════════════════════ */}
 
-        <h2 id="the-7-alternatives" className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4">
+        <h2 id="the-7-alternatives" className="text-lg font-semibold text-ink mt-10 mb-4">
           The 7 alternatives
         </h2>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-6">
+        <p className="text-sm text-grey leading-relaxed mb-6">
           I tested each tool on the same set of photos: portraits, landscapes, product shots, and old family photos. Here&rsquo;s what I found.
         </p>
 
         {/* ── 1. UPSCAYL ────────────────────────────────────────────── */}
 
-        <h2 id="upscayl" className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4">
+        <h2 id="upscayl" className="text-lg font-semibold text-ink mt-10 mb-4">
           1. Upscayl &mdash; best overall free alternative
         </h2>
 
@@ -285,28 +285,28 @@ export default function BestFreeTopazAlternatives2026() {
             { label: "Price", detail: "Free, open-source (MIT license)" },
             { label: "Privacy", detail: "100% local processing, nothing uploaded" },
           ].map(({ label, detail }) => (
-            <li key={label} className="flex items-start gap-2 text-sm text-[#737373] leading-relaxed">
-              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-300 dark:bg-[#525252] shrink-0" />
-              <span><strong className="text-[#171717] dark:text-[#E5E5E5]">{label}</strong> &mdash; {detail}</span>
+            <li key={label} className="flex items-start gap-2 text-sm text-grey leading-relaxed">
+              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-300 shrink-0" />
+              <span><strong className="text-ink">{label}</strong> &mdash; {detail}</span>
             </li>
           ))}
         </ul>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
-          <a href="https://upscayl.org/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors">Upscayl</a> is the closest thing to a free Topaz Gigapixel. It&rsquo;s a desktop app with a clean GUI that uses Real-ESRGAN models under the hood. You drag in your image, pick a scale factor, and it processes everything on your GPU.
+        <p className="text-sm text-grey leading-relaxed mb-4">
+          <a href="https://upscayl.org/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">Upscayl</a> is the closest thing to a free Topaz Gigapixel. It&rsquo;s a desktop app with a clean GUI that uses Real-ESRGAN models under the hood. You drag in your image, pick a scale factor, and it processes everything on your GPU.
         </p>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
-          With over 30,000 stars on <a href="https://github.com/upscayl/upscayl" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors">GitHub</a> and active development, it&rsquo;s the most popular open-source upscaler available. The results at 2x are genuinely comparable to Topaz. At 4x, Topaz still has a slight edge on fine details like hair strands and small text, but the gap has narrowed significantly.
+        <p className="text-sm text-grey leading-relaxed mb-4">
+          With over 30,000 stars on <a href="https://github.com/upscayl/upscayl" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">GitHub</a> and active development, it&rsquo;s the most popular open-source upscaler available. The results at 2x are genuinely comparable to Topaz. At 4x, Topaz still has a slight edge on fine details like hair strands and small text, but the gap has narrowed significantly.
         </p>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-6">
-          <strong className="text-[#171717] dark:text-[#E5E5E5]">Best for:</strong> anyone who wants Topaz-quality results without paying. You need to install a desktop app, but the results justify it.
+        <p className="text-sm text-grey leading-relaxed mb-6">
+          <strong className="text-ink">Best for:</strong> anyone who wants Topaz-quality results without paying. You need to install a desktop app, but the results justify it.
         </p>
 
         {/* ── 2. REAL-ESRGAN ────────────────────────────────────────── */}
 
-        <h2 id="real-esrgan" className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4">
+        <h2 id="real-esrgan" className="text-lg font-semibold text-ink mt-10 mb-4">
           2. Real-ESRGAN &mdash; the engine behind most free upscalers
         </h2>
 
@@ -318,28 +318,28 @@ export default function BestFreeTopazAlternatives2026() {
             { label: "Price", detail: "Free, open-source (BSD-3)" },
             { label: "Privacy", detail: "Runs locally, no network calls" },
           ].map(({ label, detail }) => (
-            <li key={label} className="flex items-start gap-2 text-sm text-[#737373] leading-relaxed">
-              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-300 dark:bg-[#525252] shrink-0" />
-              <span><strong className="text-[#171717] dark:text-[#E5E5E5]">{label}</strong> &mdash; {detail}</span>
+            <li key={label} className="flex items-start gap-2 text-sm text-grey leading-relaxed">
+              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-300 shrink-0" />
+              <span><strong className="text-ink">{label}</strong> &mdash; {detail}</span>
             </li>
           ))}
         </ul>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
-          <a href="https://github.com/xinntao/Real-ESRGAN" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors">Real-ESRGAN</a> is the actual AI model that powers Upscayl and most other free upscalers. Developed by Tencent&rsquo;s ARC Lab, it&rsquo;s one of the most cited super-resolution papers in computer vision.
+        <p className="text-sm text-grey leading-relaxed mb-4">
+          <a href="https://github.com/xinntao/Real-ESRGAN" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">Real-ESRGAN</a> is the actual AI model that powers Upscayl and most other free upscalers. Developed by Tencent&rsquo;s ARC Lab, it&rsquo;s one of the most cited super-resolution papers in computer vision.
         </p>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           If you&rsquo;re comfortable with the command line, using Real-ESRGAN directly gives you the most control. You can batch-process thousands of images, choose specific models for different content types (photos vs. anime vs. video frames), and fine-tune parameters.
         </p>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-6">
-          <strong className="text-[#171717] dark:text-[#E5E5E5]">Best for:</strong> developers, photographers with large batches, and anyone who wants maximum control over the upscaling process.
+        <p className="text-sm text-grey leading-relaxed mb-6">
+          <strong className="text-ink">Best for:</strong> developers, photographers with large batches, and anyone who wants maximum control over the upscaling process.
         </p>
 
         {/* ── 3. WAIFU2X ────────────────────────────────────────────── */}
 
-        <h2 id="waifu2x" className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4">
+        <h2 id="waifu2x" className="text-lg font-semibold text-ink mt-10 mb-4">
           3. Waifu2x &mdash; best for illustrations and anime
         </h2>
 
@@ -351,28 +351,28 @@ export default function BestFreeTopazAlternatives2026() {
             { label: "Price", detail: "Free" },
             { label: "Privacy", detail: "Web version uploads images; desktop versions are local" },
           ].map(({ label, detail }) => (
-            <li key={label} className="flex items-start gap-2 text-sm text-[#737373] leading-relaxed">
-              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-300 dark:bg-[#525252] shrink-0" />
-              <span><strong className="text-[#171717] dark:text-[#E5E5E5]">{label}</strong> &mdash; {detail}</span>
+            <li key={label} className="flex items-start gap-2 text-sm text-grey leading-relaxed">
+              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-300 shrink-0" />
+              <span><strong className="text-ink">{label}</strong> &mdash; {detail}</span>
             </li>
           ))}
         </ul>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
-          <a href="https://waifu2x.udp.jp/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors">Waifu2x</a> was one of the first neural network upscalers to go mainstream. It&rsquo;s been around since 2015 and is still excellent at what it was designed for: upscaling anime art, illustrations, and graphics with clean lines.
+        <p className="text-sm text-grey leading-relaxed mb-4">
+          <a href="https://waifu2x.udp.jp/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">Waifu2x</a> was one of the first neural network upscalers to go mainstream. It&rsquo;s been around since 2015 and is still excellent at what it was designed for: upscaling anime art, illustrations, and graphics with clean lines.
         </p>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           For photographs, Real-ESRGAN and Upscayl produce better results. But if you work with digital art, manga, or graphic design, Waifu2x handles flat colors and sharp edges better than general-purpose upscalers.
         </p>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-6">
-          <strong className="text-[#171717] dark:text-[#E5E5E5]">Best for:</strong> digital artists, manga readers, and anyone upscaling illustrations or graphics rather than photographs.
+        <p className="text-sm text-grey leading-relaxed mb-6">
+          <strong className="text-ink">Best for:</strong> digital artists, manga readers, and anyone upscaling illustrations or graphics rather than photographs.
         </p>
 
         {/* ── 4. SAMMAPIX ───────────────────────────────────────────── */}
 
-        <h2 id="sammapix" className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4">
+        <h2 id="sammapix" className="text-lg font-semibold text-ink mt-10 mb-4">
           4. SammaPix &mdash; best for quick browser-based upscaling
         </h2>
 
@@ -384,32 +384,32 @@ export default function BestFreeTopazAlternatives2026() {
             { label: "Price", detail: "Free (5 upscales/day, Pro for 100/day)" },
             { label: "Privacy", detail: "100% client-side, nothing ever uploaded" },
           ].map(({ label, detail }) => (
-            <li key={label} className="flex items-start gap-2 text-sm text-[#737373] leading-relaxed">
-              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-300 dark:bg-[#525252] shrink-0" />
-              <span><strong className="text-[#171717] dark:text-[#E5E5E5]">{label}</strong> &mdash; {detail}</span>
+            <li key={label} className="flex items-start gap-2 text-sm text-grey leading-relaxed">
+              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-300 shrink-0" />
+              <span><strong className="text-ink">{label}</strong> &mdash; {detail}</span>
             </li>
           ))}
         </ul>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           Full disclosure: this is our tool. SammaPix&rsquo;s upscaler uses high-quality browser-based interpolation, not AI super-resolution. It won&rsquo;t hallucinate new detail like Real-ESRGAN does &mdash; it smoothly scales what&rsquo;s already there using multi-pass algorithms.
         </p>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           That means it won&rsquo;t add fake sharpness or introduce artifacts. The trade-off is that it doesn&rsquo;t &ldquo;invent&rdquo; detail that wasn&rsquo;t in the original image. For social media posts, web thumbnails, and email images, the results are clean and fast. For print-quality enlargements from very low-res sources, you&rsquo;ll want Upscayl or Real-ESRGAN instead.
         </p>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
-          The advantage: zero installation, zero signup, and your images never leave your device. Open the tool, drop your image, click upscale. Plus, if you need to <Link href="/tools/compress" className="underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors">compress</Link>, <Link href="/tools/webp" className="underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors">convert to WebP</Link>, or <Link href="/tools/remove-bg" className="underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors">remove the background</Link> afterward, everything is in the same place. We also wrote a detailed <Link href="/blog/best-free-remove-bg-alternatives-2026" className="underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors">comparison of the best free remove.bg alternatives</Link> if background removal is your main need.
+        <p className="text-sm text-grey leading-relaxed mb-4">
+          The advantage: zero installation, zero signup, and your images never leave your device. Open the tool, drop your image, click upscale. Plus, if you need to <Link href="/tools/compress" className="underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">compress</Link>, <Link href="/tools/webp" className="underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">convert to WebP</Link>, or <Link href="/tools/remove-bg" className="underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">remove the background</Link> afterward, everything is in the same place. We also wrote a detailed <Link href="/blog/best-free-remove-bg-alternatives-2026" className="underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">comparison of the best free remove.bg alternatives</Link> if background removal is your main need.
         </p>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-6">
-          <strong className="text-[#171717] dark:text-[#E5E5E5]">Best for:</strong> quick upscaling for web, social media, or email without installing anything. Not a replacement for AI super-resolution on heavily degraded images.
+        <p className="text-sm text-grey leading-relaxed mb-6">
+          <strong className="text-ink">Best for:</strong> quick upscaling for web, social media, or email without installing anything. Not a replacement for AI super-resolution on heavily degraded images.
         </p>
 
         {/* ── 5. BIGJPG ─────────────────────────────────────────────── */}
 
-        <h2 id="bigjpg" className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4">
+        <h2 id="bigjpg" className="text-lg font-semibold text-ink mt-10 mb-4">
           5. Bigjpg &mdash; simple online AI upscaler
         </h2>
 
@@ -421,28 +421,28 @@ export default function BestFreeTopazAlternatives2026() {
             { label: "Price", detail: "Free tier: 20 images/month, 5MB limit. Paid: from $6/month" },
             { label: "Privacy", detail: "Images uploaded to server for processing" },
           ].map(({ label, detail }) => (
-            <li key={label} className="flex items-start gap-2 text-sm text-[#737373] leading-relaxed">
-              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-300 dark:bg-[#525252] shrink-0" />
-              <span><strong className="text-[#171717] dark:text-[#E5E5E5]">{label}</strong> &mdash; {detail}</span>
+            <li key={label} className="flex items-start gap-2 text-sm text-grey leading-relaxed">
+              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-300 shrink-0" />
+              <span><strong className="text-ink">{label}</strong> &mdash; {detail}</span>
             </li>
           ))}
         </ul>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
-          <a href="https://bigjpg.com/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors">Bigjpg</a> is a straightforward online upscaler that uses a Waifu2x-based model. The free tier gives you 20 images per month at up to 4x. The interface is minimal &mdash; upload, choose scale, download.
+        <p className="text-sm text-grey leading-relaxed mb-4">
+          <a href="https://bigjpg.com/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">Bigjpg</a> is a straightforward online upscaler that uses a Waifu2x-based model. The free tier gives you 20 images per month at up to 4x. The interface is minimal &mdash; upload, choose scale, download.
         </p>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           Quality is decent for illustrations and clean photos. On noisy or heavily compressed JPEGs, it tends to produce smoother but slightly plastic-looking results. The main drawback: your images are uploaded to their servers.
         </p>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-6">
-          <strong className="text-[#171717] dark:text-[#E5E5E5]">Best for:</strong> occasional use when you need a quick AI upscale without installing anything and don&rsquo;t mind server-side processing.
+        <p className="text-sm text-grey leading-relaxed mb-6">
+          <strong className="text-ink">Best for:</strong> occasional use when you need a quick AI upscale without installing anything and don&rsquo;t mind server-side processing.
         </p>
 
         {/* ── 6. PIXELCUT ───────────────────────────────────────────── */}
 
-        <h2 id="pixelcut" className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4">
+        <h2 id="pixelcut" className="text-lg font-semibold text-ink mt-10 mb-4">
           6. Pixelcut &mdash; best for e-commerce product photos
         </h2>
 
@@ -454,24 +454,24 @@ export default function BestFreeTopazAlternatives2026() {
             { label: "Price", detail: "Free tier with watermark. Pro from $9.99/month" },
             { label: "Privacy", detail: "Images uploaded to server" },
           ].map(({ label, detail }) => (
-            <li key={label} className="flex items-start gap-2 text-sm text-[#737373] leading-relaxed">
-              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-300 dark:bg-[#525252] shrink-0" />
-              <span><strong className="text-[#171717] dark:text-[#E5E5E5]">{label}</strong> &mdash; {detail}</span>
+            <li key={label} className="flex items-start gap-2 text-sm text-grey leading-relaxed">
+              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-300 shrink-0" />
+              <span><strong className="text-ink">{label}</strong> &mdash; {detail}</span>
             </li>
           ))}
         </ul>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
-          <a href="https://www.pixelcut.ai/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors">Pixelcut</a> positions itself as an all-in-one tool for e-commerce sellers. The upscaler is part of a suite that includes background removal, product mockups, and batch editing. The AI upscaling quality is good, particularly for product photos on white backgrounds.
+        <p className="text-sm text-grey leading-relaxed mb-4">
+          <a href="https://www.pixelcut.ai/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">Pixelcut</a> positions itself as an all-in-one tool for e-commerce sellers. The upscaler is part of a suite that includes background removal, product mockups, and batch editing. The AI upscaling quality is good, particularly for product photos on white backgrounds.
         </p>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-6">
-          <strong className="text-[#171717] dark:text-[#E5E5E5]">Best for:</strong> e-commerce sellers who need upscaling as part of a product photo workflow. Less useful as a standalone upscaler.
+        <p className="text-sm text-grey leading-relaxed mb-6">
+          <strong className="text-ink">Best for:</strong> e-commerce sellers who need upscaling as part of a product photo workflow. Less useful as a standalone upscaler.
         </p>
 
         {/* ── 7. CHAINNER ───────────────────────────────────────────── */}
 
-        <h2 id="chaiNNer" className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4">
+        <h2 id="chaiNNer" className="text-lg font-semibold text-ink mt-10 mb-4">
           7. chaiNNer &mdash; best for power users
         </h2>
 
@@ -483,42 +483,42 @@ export default function BestFreeTopazAlternatives2026() {
             { label: "Price", detail: "Free, open-source" },
             { label: "Privacy", detail: "100% local processing" },
           ].map(({ label, detail }) => (
-            <li key={label} className="flex items-start gap-2 text-sm text-[#737373] leading-relaxed">
-              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-300 dark:bg-[#525252] shrink-0" />
-              <span><strong className="text-[#171717] dark:text-[#E5E5E5]">{label}</strong> &mdash; {detail}</span>
+            <li key={label} className="flex items-start gap-2 text-sm text-grey leading-relaxed">
+              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-300 shrink-0" />
+              <span><strong className="text-ink">{label}</strong> &mdash; {detail}</span>
             </li>
           ))}
         </ul>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
-          <a href="https://github.com/chaiNNer-org/chaiNNer" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors">chaiNNer</a> is a visual node-based editor for image processing. Think of it as a visual programming environment where you can chain together upscaling models, denoisers, sharpeners, and format converters into custom pipelines.
+        <p className="text-sm text-grey leading-relaxed mb-4">
+          <a href="https://github.com/chaiNNer-org/chaiNNer" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">chaiNNer</a> is a visual node-based editor for image processing. Think of it as a visual programming environment where you can chain together upscaling models, denoisers, sharpeners, and format converters into custom pipelines.
         </p>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           It supports more AI models than any other tool on this list: Real-ESRGAN, BSRGAN, SwinIR, HAT, and many community-trained models. The learning curve is steeper than Upscayl, but if you process large batches or need specific model combinations, it&rsquo;s unmatched.
         </p>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-6">
-          <strong className="text-[#171717] dark:text-[#E5E5E5]">Best for:</strong> power users who want to build custom upscaling workflows, test different models, or batch-process with fine-grained control.
+        <p className="text-sm text-grey leading-relaxed mb-6">
+          <strong className="text-ink">Best for:</strong> power users who want to build custom upscaling workflows, test different models, or batch-process with fine-grained control.
         </p>
 
         {/* ════════════════════════════════════════════════════════════ */}
         {/* COMPARISON TABLE */}
         {/* ════════════════════════════════════════════════════════════ */}
 
-        <h2 id="comparison-table" className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4">
+        <h2 id="comparison-table" className="text-lg font-semibold text-ink mt-10 mb-4">
           Comparison table
         </h2>
 
         <div className="overflow-x-auto mb-6">
-          <table className="w-full text-sm border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg overflow-hidden">
+          <table className="w-full text-sm border border-hair rounded-lg overflow-hidden">
             <thead>
-              <tr className="bg-[#F5F5F5] dark:bg-[#1E1E1E]">
-                <th className="text-left px-3 py-2 text-[#171717] dark:text-[#E5E5E5] font-semibold border-b border-[#E5E5E5] dark:border-[#2A2A2A]">Tool</th>
-                <th className="text-left px-3 py-2 text-[#171717] dark:text-[#E5E5E5] font-semibold border-b border-[#E5E5E5] dark:border-[#2A2A2A]">Type</th>
-                <th className="text-left px-3 py-2 text-[#171717] dark:text-[#E5E5E5] font-semibold border-b border-[#E5E5E5] dark:border-[#2A2A2A]">AI</th>
-                <th className="text-left px-3 py-2 text-[#171717] dark:text-[#E5E5E5] font-semibold border-b border-[#E5E5E5] dark:border-[#2A2A2A]">Privacy</th>
-                <th className="text-left px-3 py-2 text-[#171717] dark:text-[#E5E5E5] font-semibold border-b border-[#E5E5E5] dark:border-[#2A2A2A]">Cost</th>
+              <tr className="bg-paper">
+                <th className="text-left px-3 py-2 text-ink font-semibold border-b border-hair">Tool</th>
+                <th className="text-left px-3 py-2 text-ink font-semibold border-b border-hair">Type</th>
+                <th className="text-left px-3 py-2 text-ink font-semibold border-b border-hair">AI</th>
+                <th className="text-left px-3 py-2 text-ink font-semibold border-b border-hair">Privacy</th>
+                <th className="text-left px-3 py-2 text-ink font-semibold border-b border-hair">Cost</th>
               </tr>
             </thead>
             <tbody>
@@ -532,12 +532,12 @@ export default function BestFreeTopazAlternatives2026() {
                 { tool: "chaiNNer", type: "Desktop", ai: "Multi-model", privacy: "Local", cost: "Free" },
                 { tool: "Topaz Gigapixel", type: "Desktop", ai: "Proprietary", privacy: "Local", cost: "$199/yr" },
               ].map(({ tool, type, ai, privacy, cost }) => (
-                <tr key={tool} className={`border-b border-[#E5E5E5] dark:border-[#2A2A2A] ${tool === "Topaz Gigapixel" ? "bg-red-50/50 dark:bg-red-950/10" : ""}`}>
-                  <td className="px-3 py-2 text-[#171717] dark:text-[#E5E5E5] font-medium">{tool}</td>
-                  <td className="px-3 py-2 text-[#737373]">{type}</td>
-                  <td className="px-3 py-2 text-[#737373]">{ai}</td>
-                  <td className="px-3 py-2 text-[#737373]">{privacy}</td>
-                  <td className="px-3 py-2 text-[#737373]">{cost}</td>
+                <tr key={tool} className={`border-b border-hair ${tool === "Topaz Gigapixel" ? "bg-red-50/50" : ""}`}>
+                  <td className="px-3 py-2 text-ink font-medium">{tool}</td>
+                  <td className="px-3 py-2 text-grey">{type}</td>
+                  <td className="px-3 py-2 text-grey">{ai}</td>
+                  <td className="px-3 py-2 text-grey">{privacy}</td>
+                  <td className="px-3 py-2 text-grey">{cost}</td>
                 </tr>
               ))}
             </tbody>
@@ -548,7 +548,7 @@ export default function BestFreeTopazAlternatives2026() {
         {/* WHICH ONE SHOULD YOU USE */}
         {/* ════════════════════════════════════════════════════════════ */}
 
-        <h2 id="which-one-should-you-use" className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4">
+        <h2 id="which-one-should-you-use" className="text-lg font-semibold text-ink mt-10 mb-4">
           Which one should you use
         </h2>
 
@@ -561,39 +561,39 @@ export default function BestFreeTopazAlternatives2026() {
             { label: "You sell products on Amazon, Etsy, or Shopify", detail: "Pixelcut if you need a full product photo suite." },
             { label: "You\u2019re restoring old family photos", detail: "Upscayl at 4x with the Real-ESRGAN x4plus model. Then use SammaPix to compress the result for sharing." },
           ].map(({ label, detail }) => (
-            <li key={label} className="flex items-start gap-2 text-sm text-[#737373] leading-relaxed">
-              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-300 dark:bg-[#525252] shrink-0" />
-              <span><strong className="text-[#171717] dark:text-[#E5E5E5]">{label}</strong> &mdash; {detail}</span>
+            <li key={label} className="flex items-start gap-2 text-sm text-grey leading-relaxed">
+              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-300 shrink-0" />
+              <span><strong className="text-ink">{label}</strong> &mdash; {detail}</span>
             </li>
           ))}
         </ul>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-6">
+        <p className="text-sm text-grey leading-relaxed mb-6">
           The bottom line: you no longer need to pay $199/year for good upscaling. For most use cases &mdash; web, social media, e-commerce, personal photos &mdash; the free alternatives on this list produce results that are indistinguishable from Topaz at 2x magnification. At 4x, Topaz still holds a marginal edge on extreme detail recovery, but the gap is closing with every new model release.
         </p>
 
         {/* RELATED GUIDES & TOOLS */}
         <div className="mt-8 mb-4">
-          <p className="text-xs font-medium uppercase tracking-wider text-[#A3A3A3] mb-3">Related guides &amp; tools</p>
+          <p className="text-xs font-medium uppercase tracking-wider text-grey/70 mb-3">Related guides &amp; tools</p>
           <div className="flex flex-wrap gap-2">
-            <Link href="/tools/upscale" className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md text-[#525252] hover:border-[#A3A3A3] hover:text-[#171717] dark:text-[#E5E5E5] bg-white dark:bg-[#1E1E1E] transition-colors">
+            <Link href="/tools/upscale" className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-hair rounded-md text-grey hover:border-ink hover:text-ink bg-white transition-colors">
               Enhance Resolution (Upscale)
             </Link>
-            <Link href="/tools/compress" className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md text-[#525252] hover:border-[#A3A3A3] hover:text-[#171717] dark:text-[#E5E5E5] bg-white dark:bg-[#1E1E1E] transition-colors">
+            <Link href="/tools/compress" className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-hair rounded-md text-grey hover:border-ink hover:text-ink bg-white transition-colors">
               Compress Images
             </Link>
-            <Link href="/tools/remove-bg" className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md text-[#525252] hover:border-[#A3A3A3] hover:text-[#171717] dark:text-[#E5E5E5] bg-white dark:bg-[#1E1E1E] transition-colors">
+            <Link href="/tools/remove-bg" className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-hair rounded-md text-grey hover:border-ink hover:text-ink bg-white transition-colors">
               Remove Background
             </Link>
-            <Link href="/blog/compress-images-without-losing-quality" className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md text-[#525252] hover:border-[#A3A3A3] hover:text-[#171717] dark:text-[#E5E5E5] bg-white dark:bg-[#1E1E1E] transition-colors">
+            <Link href="/blog/compress-images-without-losing-quality" className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-hair rounded-md text-grey hover:border-ink hover:text-ink bg-white transition-colors">
               Compress Without Losing Quality
             </Link>
           </div>
         </div>
 
         {/* FAQ */}
-        <div className="mt-10 pt-8 border-t border-gray-100 dark:border-[#2A2A2A]">
-          <h2 id="faq" className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mb-6">
+        <div className="mt-10 pt-8 border-t border-gray-100">
+          <h2 id="faq" className="text-lg font-semibold text-ink mb-6">
             FAQ
           </h2>
           <div className="space-y-6">
@@ -620,8 +620,8 @@ export default function BestFreeTopazAlternatives2026() {
               },
             ].map(({ q, a }) => (
               <div key={q}>
-                <h3 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-1.5">{q}</h3>
-                <p className="text-sm text-[#737373] leading-relaxed">{a}</p>
+                <h3 className="font-display text-sm font-semibold text-ink mb-1.5">{q}</h3>
+                <p className="text-sm text-grey leading-relaxed">{a}</p>
               </div>
             ))}
           </div>

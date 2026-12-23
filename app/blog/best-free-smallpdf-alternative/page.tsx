@@ -186,23 +186,23 @@ export default function BestFreeSmallpdfAlternativePage() {
               className="w-full rounded-lg"
               loading="eager"
             />
-            <figcaption className="text-xs text-[#A3A3A3] mt-2 text-center">
+            <figcaption className="text-xs text-grey/70 mt-2 text-center">
               Taito, Tokyo, Japan. One of my own travel photos, see more in the{" "}
-              <Link href="/portfolio" className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors">SammaPix portfolio</Link> , all edited with these same tools.
+              <Link href="/portfolio" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">SammaPix portfolio</Link> , all edited with these same tools.
             </figcaption>
           </figure>
         }
         ctaBlock={
-          <div className="bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 rounded-md p-6">
-            <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mb-2">
+          <div className="bg-paper border border-hair rounded-md p-6">
+            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
               Compress PDFs free — no upload, no daily limit
             </h3>
-            <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-4">
+            <p className="text-sm text-gray-600 mb-4">
               Drop your PDF into SammaPix and it compresses entirely in your browser. No account needed, no file size cap enforced by a server, no 2-task daily limit. Your document never leaves your device.
             </p>
             <Link
               href="/tools/pdf-compress"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 dark:bg-white text-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
             >
               Compress PDF free
               <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -212,13 +212,13 @@ export default function BestFreeSmallpdfAlternativePage() {
       >
 
         {/* Quick answer block */}
-        <div className="bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] rounded-md p-5 mb-8">
-          <p className="text-xs font-semibold uppercase tracking-wide text-gray-400 dark:text-[#737373] mb-2">
+        <div className="bg-gray-50 border border-gray-200 rounded-md p-5 mb-8">
+          <p className="text-xs font-semibold uppercase tracking-wide text-gray-400 mb-2">
             Quick answer
           </p>
-          <p className="text-sm text-gray-700 dark:text-[#E5E5E5] leading-relaxed">
+          <p className="text-sm text-gray-700 leading-relaxed">
             The best free Smallpdf alternative in 2026 is{" "}
-            <strong className="text-gray-900 dark:text-[#E5E5E5]">SammaPix</strong>.
+            <strong className="text-gray-900">SammaPix</strong>.
             It covers compress, merge, split, rotate, PDF to image, Word to PDF,
             and JPG to PDF — all free with no daily task limit. Unlike Smallpdf,
             every operation runs 100% in your browser using WebAssembly. Your
@@ -228,26 +228,26 @@ export default function BestFreeSmallpdfAlternativePage() {
 
         <h2
           id="smallpdf-free-limit"
-          className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight"
+          className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight"
         >
           What Smallpdf&apos;s free tier actually gives you
         </h2>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           Smallpdf has been the default answer for online PDF work for years.
           The brand is established, the interface is polished, and it covers an
           impressive range of operations: compression, merging, splitting,
           conversion, e-signing, OCR, and more. For many users, it was the
           first PDF tool they ever trusted.
         </p>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           But the free tier has tightened considerably. Today, Smallpdf allows
           free users to perform a limited number of PDF tasks per day. Once you
           hit that cap, you must wait until the following day or upgrade to a
           paid plan. The exact number has changed over time, and Smallpdf
           applies additional restrictions based on file size for free users.
         </p>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           For anyone who processes PDFs regularly at work — even just a handful
           of documents in a morning — that cap disappears fast. A typical
           office workflow might involve compressing a report, splitting a
@@ -255,20 +255,20 @@ export default function BestFreeSmallpdfAlternativePage() {
           noon. Three tasks. Free tier exhausted before lunch.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           The two real frustrations with Smallpdf&apos;s free tier
         </h3>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-1.5 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">The daily task cap:</strong> A hard limit on how many operations you can run per day before the tool stops working. There is no workaround other than waiting or paying.
+          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
+            <strong className="text-gray-800">The daily task cap:</strong> A hard limit on how many operations you can run per day before the tool stops working. There is no workaround other than waiting or paying.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-1.5 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Cloud file upload:</strong> Every file you process is uploaded to Smallpdf&apos;s servers. This is a fundamental part of how server-side PDF processing works, not a bug or an oversight. For sensitive documents, this matters.
+          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
+            <strong className="text-gray-800">Cloud file upload:</strong> Every file you process is uploaded to Smallpdf&apos;s servers. This is a fundamental part of how server-side PDF processing works, not a bug or an oversight. For sensitive documents, this matters.
           </li>
         </ul>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           Both of these constraints are structural. They cannot be solved with
           a better browser extension or a different Smallpdf plan. You either
           pay for unlimited access, or you find a different tool.
@@ -276,12 +276,12 @@ export default function BestFreeSmallpdfAlternativePage() {
 
         <h2
           id="privacy-problem"
-          className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight"
+          className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight"
         >
           The upload problem: why cloud PDF tools are risky
         </h2>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           Smallpdf is not unusual in uploading files — almost every server-side
           PDF tool does this, because PDF compression and manipulation are
           compute-intensive operations that traditionally required a server.
@@ -289,7 +289,7 @@ export default function BestFreeSmallpdfAlternativePage() {
           from their servers after processing, and their track record is
           reasonable.
         </p>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           The problem is not Smallpdf specifically. The problem is the
           architecture. When a file leaves your device, you lose control of it.
           It travels over a network. It touches infrastructure you do not own.
@@ -297,34 +297,34 @@ export default function BestFreeSmallpdfAlternativePage() {
           marketing PDFs or public documents, this is a completely acceptable
           tradeoff.
         </p>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           For a specific category of documents that people process with PDF
           tools every day, it is not acceptable at all.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Documents that should never be uploaded to a third-party server
         </h3>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-1.5 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Legal contracts and NDAs:</strong> Confidential terms, trade secrets, settlement details, and any document covered by privilege or a non-disclosure agreement
+          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
+            <strong className="text-gray-800">Legal contracts and NDAs:</strong> Confidential terms, trade secrets, settlement details, and any document covered by privilege or a non-disclosure agreement
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-1.5 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Medical records:</strong> Patient data, clinical reports, and diagnostic documents subject to HIPAA (US) or GDPR (EU) restrictions
+          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
+            <strong className="text-gray-800">Medical records:</strong> Patient data, clinical reports, and diagnostic documents subject to HIPAA (US) or GDPR (EU) restrictions
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-1.5 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Financial documents:</strong> Tax returns, bank statements, payslips, and investment portfolios
+          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
+            <strong className="text-gray-800">Financial documents:</strong> Tax returns, bank statements, payslips, and investment portfolios
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-1.5 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Identity documents:</strong> Scanned passports, national IDs, and residence permits
+          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
+            <strong className="text-gray-800">Identity documents:</strong> Scanned passports, national IDs, and residence permits
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-1.5 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Unreleased business materials:</strong> Pitch decks, product roadmaps, pricing strategies, and internal strategy documents
+          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
+            <strong className="text-gray-800">Unreleased business materials:</strong> Pitch decks, product roadmaps, pricing strategies, and internal strategy documents
           </li>
         </ul>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           If you have ever compressed a contract or split a financial report
           using an online PDF tool, your document was uploaded to a server you
           do not control. Most people do this without thinking about it. A
@@ -338,32 +338,32 @@ export default function BestFreeSmallpdfAlternativePage() {
             className="w-full rounded-lg"
             loading="lazy"
           />
-          <figcaption className="text-xs text-[#A3A3A3] mt-2 text-center">
+          <figcaption className="text-xs text-grey/70 mt-2 text-center">
             Sri Lanka, from my own travel photography. See the full set in the{" "}
-            <Link href="/portfolio" className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors">SammaPix portfolio</Link> , every shot edited with these tools.
+            <Link href="/portfolio" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">SammaPix portfolio</Link> , every shot edited with these tools.
           </figcaption>
         </figure>
 
         <h2
           id="sammapix-as-alternative"
-          className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight"
+          className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight"
         >
           SammaPix: the no-upload, no-limit alternative
         </h2>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           SammaPix is an online toolkit that runs entirely in your browser using
           WebAssembly. The PDF tools — compress, merge, split, rotate, convert
           to image, and more — execute on your device&apos;s own CPU. Nothing is
           sent to any server at any point during the process.
         </p>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           This is verifiable. Open your browser&apos;s network inspector
           (F12 in most browsers, then the Network tab) and watch the requests
           while you use the{" "}
           <Link
             href="/tools/pdf-compress"
-            className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors"
+            className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
           >
             PDF compress tool
           </Link>
@@ -371,18 +371,18 @@ export default function BestFreeSmallpdfAlternativePage() {
           outbound request carries your document. The compression happens
           locally and the result appears in your browser.
         </p>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           There is also no daily task limit. You can compress 1 PDF or 100 PDFs
           in the same session. You can split a document, rotate its pages, and
           convert it to images in sequence. No cap, no paywall, no countdown
           timer telling you to come back tomorrow.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Why browser-based PDF processing is now possible
         </h3>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           For most of the internet&apos;s history, PDF manipulation required a
           server because the underlying libraries — Ghostscript, PDF.js, pdfium,
           and others — were too compute-heavy to run in a browser at acceptable
@@ -390,7 +390,7 @@ export default function BestFreeSmallpdfAlternativePage() {
           libraries to be compiled to a format that browsers can execute at
           near-native speed, using your own hardware.
         </p>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           The result is that a browser tab can now compress, merge, split, and
           rotate PDFs with performance comparable to desktop software. The
           only difference is that you open a URL instead of installing an app,
@@ -399,145 +399,145 @@ export default function BestFreeSmallpdfAlternativePage() {
 
         <h2
           id="feature-comparison"
-          className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight"
+          className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight"
         >
           Feature comparison: Smallpdf vs SammaPix
         </h2>
 
         <div className="overflow-x-auto mb-6">
-          <table className="w-full text-sm border border-gray-200 dark:border-[#2A2A2A] rounded-md overflow-hidden">
+          <table className="w-full text-sm border border-gray-200 rounded-md overflow-hidden">
             <thead>
-              <tr className="bg-gray-50 dark:bg-[#252525]">
-                <th className="text-left px-4 py-2.5 text-xs font-semibold text-gray-700 dark:text-[#E5E5E5] border-b border-gray-200 dark:border-[#2A2A2A]">
+              <tr className="bg-gray-50">
+                <th className="text-left px-4 py-2.5 text-xs font-semibold text-gray-700 border-b border-gray-200">
                   Feature
                 </th>
-                <th className="text-left px-4 py-2.5 text-xs font-semibold text-gray-700 dark:text-[#E5E5E5] border-b border-gray-200 dark:border-[#2A2A2A]">
+                <th className="text-left px-4 py-2.5 text-xs font-semibold text-gray-700 border-b border-gray-200">
                   Smallpdf (free)
                 </th>
-                <th className="text-left px-4 py-2.5 text-xs font-semibold text-gray-700 dark:text-[#E5E5E5] border-b border-gray-200 dark:border-[#2A2A2A]">
+                <th className="text-left px-4 py-2.5 text-xs font-semibold text-gray-700 border-b border-gray-200">
                   SammaPix (free)
                 </th>
               </tr>
             </thead>
             <tbody>
-              <tr className="border-b border-gray-100 dark:border-[#2A2A2A]">
-                <td className="px-4 py-2.5 text-gray-800 dark:text-[#E5E5E5] font-medium text-xs">
+              <tr className="border-b border-gray-100">
+                <td className="px-4 py-2.5 text-gray-800 font-medium text-xs">
                   Daily task limit
                 </td>
-                <td className="px-4 py-2.5 text-gray-600 dark:text-[#A3A3A3] text-xs">
+                <td className="px-4 py-2.5 text-gray-600 text-xs">
                   Limited (a small number of tasks/day)
                 </td>
-                <td className="px-4 py-2.5 text-gray-700 dark:text-[#E5E5E5] text-xs font-medium">
+                <td className="px-4 py-2.5 text-gray-700 text-xs font-medium">
                   Unlimited
                 </td>
               </tr>
-              <tr className="border-b border-gray-100 dark:border-[#2A2A2A]">
-                <td className="px-4 py-2.5 text-gray-800 dark:text-[#E5E5E5] font-medium text-xs">
+              <tr className="border-b border-gray-100">
+                <td className="px-4 py-2.5 text-gray-800 font-medium text-xs">
                   File processing location
                 </td>
-                <td className="px-4 py-2.5 text-gray-600 dark:text-[#A3A3A3] text-xs">
+                <td className="px-4 py-2.5 text-gray-600 text-xs">
                   Smallpdf cloud servers
                 </td>
-                <td className="px-4 py-2.5 text-gray-700 dark:text-[#E5E5E5] text-xs font-medium">
+                <td className="px-4 py-2.5 text-gray-700 text-xs font-medium">
                   100% in your browser
                 </td>
               </tr>
-              <tr className="border-b border-gray-100 dark:border-[#2A2A2A]">
-                <td className="px-4 py-2.5 text-gray-800 dark:text-[#E5E5E5] font-medium text-xs">
+              <tr className="border-b border-gray-100">
+                <td className="px-4 py-2.5 text-gray-800 font-medium text-xs">
                   PDF compression
                 </td>
-                <td className="px-4 py-2.5 text-gray-600 dark:text-[#A3A3A3] text-xs">
+                <td className="px-4 py-2.5 text-gray-600 text-xs">
                   Yes (counts toward daily cap)
                 </td>
-                <td className="px-4 py-2.5 text-gray-700 dark:text-[#E5E5E5] text-xs font-medium">
+                <td className="px-4 py-2.5 text-gray-700 text-xs font-medium">
                   Yes — no cap
                 </td>
               </tr>
-              <tr className="border-b border-gray-100 dark:border-[#2A2A2A]">
-                <td className="px-4 py-2.5 text-gray-800 dark:text-[#E5E5E5] font-medium text-xs">
+              <tr className="border-b border-gray-100">
+                <td className="px-4 py-2.5 text-gray-800 font-medium text-xs">
                   Merge PDFs
                 </td>
-                <td className="px-4 py-2.5 text-gray-600 dark:text-[#A3A3A3] text-xs">
+                <td className="px-4 py-2.5 text-gray-600 text-xs">
                   Yes (counts toward daily cap)
                 </td>
-                <td className="px-4 py-2.5 text-gray-700 dark:text-[#E5E5E5] text-xs font-medium">
+                <td className="px-4 py-2.5 text-gray-700 text-xs font-medium">
                   Yes — no cap
                 </td>
               </tr>
-              <tr className="border-b border-gray-100 dark:border-[#2A2A2A]">
-                <td className="px-4 py-2.5 text-gray-800 dark:text-[#E5E5E5] font-medium text-xs">
+              <tr className="border-b border-gray-100">
+                <td className="px-4 py-2.5 text-gray-800 font-medium text-xs">
                   Split PDF
                 </td>
-                <td className="px-4 py-2.5 text-gray-600 dark:text-[#A3A3A3] text-xs">
+                <td className="px-4 py-2.5 text-gray-600 text-xs">
                   Yes (counts toward daily cap)
                 </td>
-                <td className="px-4 py-2.5 text-gray-700 dark:text-[#E5E5E5] text-xs font-medium">
+                <td className="px-4 py-2.5 text-gray-700 text-xs font-medium">
                   Yes — no cap
                 </td>
               </tr>
-              <tr className="border-b border-gray-100 dark:border-[#2A2A2A]">
-                <td className="px-4 py-2.5 text-gray-800 dark:text-[#E5E5E5] font-medium text-xs">
+              <tr className="border-b border-gray-100">
+                <td className="px-4 py-2.5 text-gray-800 font-medium text-xs">
                   Rotate PDF pages
                 </td>
-                <td className="px-4 py-2.5 text-gray-600 dark:text-[#A3A3A3] text-xs">
+                <td className="px-4 py-2.5 text-gray-600 text-xs">
                   Yes (counts toward daily cap)
                 </td>
-                <td className="px-4 py-2.5 text-gray-700 dark:text-[#E5E5E5] text-xs font-medium">
+                <td className="px-4 py-2.5 text-gray-700 text-xs font-medium">
                   Yes — no cap
                 </td>
               </tr>
-              <tr className="border-b border-gray-100 dark:border-[#2A2A2A]">
-                <td className="px-4 py-2.5 text-gray-800 dark:text-[#E5E5E5] font-medium text-xs">
+              <tr className="border-b border-gray-100">
+                <td className="px-4 py-2.5 text-gray-800 font-medium text-xs">
                   Word to PDF
                 </td>
-                <td className="px-4 py-2.5 text-gray-600 dark:text-[#A3A3A3] text-xs">
+                <td className="px-4 py-2.5 text-gray-600 text-xs">
                   Yes (counts toward daily cap)
                 </td>
-                <td className="px-4 py-2.5 text-gray-700 dark:text-[#E5E5E5] text-xs font-medium">
+                <td className="px-4 py-2.5 text-gray-700 text-xs font-medium">
                   Yes — no cap
                 </td>
               </tr>
-              <tr className="border-b border-gray-100 dark:border-[#2A2A2A]">
-                <td className="px-4 py-2.5 text-gray-800 dark:text-[#E5E5E5] font-medium text-xs">
+              <tr className="border-b border-gray-100">
+                <td className="px-4 py-2.5 text-gray-800 font-medium text-xs">
                   PDF to image
                 </td>
-                <td className="px-4 py-2.5 text-gray-600 dark:text-[#A3A3A3] text-xs">
+                <td className="px-4 py-2.5 text-gray-600 text-xs">
                   Yes (counts toward daily cap)
                 </td>
-                <td className="px-4 py-2.5 text-gray-700 dark:text-[#E5E5E5] text-xs font-medium">
+                <td className="px-4 py-2.5 text-gray-700 text-xs font-medium">
                   Yes — no cap
                 </td>
               </tr>
-              <tr className="border-b border-gray-100 dark:border-[#2A2A2A]">
-                <td className="px-4 py-2.5 text-gray-800 dark:text-[#E5E5E5] font-medium text-xs">
+              <tr className="border-b border-gray-100">
+                <td className="px-4 py-2.5 text-gray-800 font-medium text-xs">
                   E-signing
                 </td>
-                <td className="px-4 py-2.5 text-gray-600 dark:text-[#A3A3A3] text-xs">
+                <td className="px-4 py-2.5 text-gray-600 text-xs">
                   Yes (Smallpdf strength)
                 </td>
-                <td className="px-4 py-2.5 text-gray-600 dark:text-[#A3A3A3] text-xs">
+                <td className="px-4 py-2.5 text-gray-600 text-xs">
                   Not available
                 </td>
               </tr>
-              <tr className="border-b border-gray-100 dark:border-[#2A2A2A]">
-                <td className="px-4 py-2.5 text-gray-800 dark:text-[#E5E5E5] font-medium text-xs">
+              <tr className="border-b border-gray-100">
+                <td className="px-4 py-2.5 text-gray-800 font-medium text-xs">
                   OCR (scanned PDF to text)
                 </td>
-                <td className="px-4 py-2.5 text-gray-600 dark:text-[#A3A3A3] text-xs">
+                <td className="px-4 py-2.5 text-gray-600 text-xs">
                   Yes (paid)
                 </td>
-                <td className="px-4 py-2.5 text-gray-600 dark:text-[#A3A3A3] text-xs">
+                <td className="px-4 py-2.5 text-gray-600 text-xs">
                   Not available
                 </td>
               </tr>
               <tr>
-                <td className="px-4 py-2.5 text-gray-800 dark:text-[#E5E5E5] font-medium text-xs">
+                <td className="px-4 py-2.5 text-gray-800 font-medium text-xs">
                   Account required
                 </td>
-                <td className="px-4 py-2.5 text-gray-600 dark:text-[#A3A3A3] text-xs">
+                <td className="px-4 py-2.5 text-gray-600 text-xs">
                   Yes (to access free tier fully)
                 </td>
-                <td className="px-4 py-2.5 text-gray-700 dark:text-[#E5E5E5] text-xs font-medium">
+                <td className="px-4 py-2.5 text-gray-700 text-xs font-medium">
                   No — use tools anonymously
                 </td>
               </tr>
@@ -545,7 +545,7 @@ export default function BestFreeSmallpdfAlternativePage() {
           </table>
         </div>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           The gap is clear: Smallpdf covers a wider feature surface (e-sign,
           OCR, form filling), but every free task eats into your daily cap and
           every file you process leaves your device. SammaPix covers the most
@@ -554,82 +554,82 @@ export default function BestFreeSmallpdfAlternativePage() {
 
         <h2
           id="pdf-tools-overview"
-          className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight"
+          className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight"
         >
           The full SammaPix PDF suite
         </h2>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           SammaPix covers the core PDF tasks that most users need on a daily
           basis. Each tool runs entirely in the browser with no upload required.
         </p>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-2 list-disc">
+          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
             <Link
               href="/tools/pdf-compress"
-              className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors font-medium"
+              className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors font-medium"
             >
               PDF Compress
             </Link>
             {" "}— Reduces PDF file size by resampling and recompressing embedded images. Most text-heavy PDFs shrink by 20–40%. Image-heavy PDFs often shrink by 50–70%.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-2 list-disc">
+          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
             <Link
               href="/tools/pdf-merge"
-              className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors font-medium"
+              className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors font-medium"
             >
               PDF Merge
             </Link>
             {" "}— Combines multiple PDF files into a single document. Drag files into the order you want, click merge. No page limit, no upload.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-2 list-disc">
+          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
             <Link
               href="/tools/pdf-split"
-              className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors font-medium"
+              className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors font-medium"
             >
               PDF Split
             </Link>
             {" "}— Extracts individual pages or page ranges from a PDF. Useful for separating contracts, extracting sections from reports, or archiving individual pages.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-2 list-disc">
+          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
             <Link
               href="/tools/pdf-rotate"
-              className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors font-medium"
+              className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors font-medium"
             >
               PDF Rotate
             </Link>
             {" "}— Rotates pages 90, 180, or 270 degrees. Handles scanned documents that come in sideways from a flatbed scanner.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-2 list-disc">
+          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
             <Link
               href="/tools/pdf-to-image"
-              className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors font-medium"
+              className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors font-medium"
             >
               PDF to Image
             </Link>
             {" "}— Converts each PDF page to a high-resolution PNG or JPEG. Useful for embedding pages in presentations, documents, or web pages.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-2 list-disc">
+          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
             <Link
               href="/tools/word-to-pdf"
-              className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors font-medium"
+              className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors font-medium"
             >
               Word to PDF
             </Link>
             {" "}— Converts .docx files to PDF directly in the browser. See also our guide on{" "}
             <Link
               href="/blog/how-to-convert-word-to-pdf-online-free"
-              className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors"
+              className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
             >
               how to convert Word to PDF online for free
             </Link>
             {" "}for tips on preserving formatting.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-2 list-disc">
+          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
             <Link
               href="/tools/jpg-to-pdf"
-              className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors font-medium"
+              className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors font-medium"
             >
               JPG to PDF
             </Link>
@@ -637,80 +637,80 @@ export default function BestFreeSmallpdfAlternativePage() {
           </li>
         </ul>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           Every tool in this list is free and has no daily usage cap. You do
           not need to create an account to use any of them.
         </p>
 
         <h2
           id="compress-pdf-free"
-          className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight"
+          className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight"
         >
           How to compress a PDF free without Smallpdf
         </h2>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           PDF compression on SammaPix takes under a minute for most files.
           Here is the exact process.
         </p>
 
         <ol className="mb-4">
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-2 list-decimal">
+          <li className="text-sm text-gray-600 ml-5 mb-2 list-decimal">
             Open the{" "}
             <Link
               href="/tools/pdf-compress"
-              className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors"
+              className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
             >
               SammaPix PDF Compress tool
             </Link>
             {" "}in any modern browser (Chrome, Firefox, Edge, Safari).
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-2 list-decimal">
+          <li className="text-sm text-gray-600 ml-5 mb-2 list-decimal">
             Drop your PDF onto the upload area, or click to select it from your device. No account, no sign-in required.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-2 list-decimal">
+          <li className="text-sm text-gray-600 ml-5 mb-2 list-decimal">
             Choose a compression level. Higher compression produces a smaller file but slightly lower image quality inside the PDF. For most business documents, the default setting is appropriate.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-2 list-decimal">
+          <li className="text-sm text-gray-600 ml-5 mb-2 list-decimal">
             Click Compress. The tool processes the file in your browser and shows the original and compressed file sizes.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-2 list-decimal">
+          <li className="text-sm text-gray-600 ml-5 mb-2 list-decimal">
             Click Download to save the compressed PDF to your device.
           </li>
         </ol>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           The entire process happens locally. You can disconnect from the
           internet after the page loads and the tool will still work. The
           output file is identical in every way to what you would get from a
           server-side tool, except that no server ever touched your document.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           How much does PDF compression reduce file size?
         </h3>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           The answer depends almost entirely on what is inside the PDF. PDFs
           are containers, and their file size is driven by the content they hold.
         </p>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-1.5 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Text-only PDFs</strong> (reports, contracts, invoices): typically 10–30% reduction. Most of the size is already encoded efficiently.
+          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
+            <strong className="text-gray-800">Text-only PDFs</strong> (reports, contracts, invoices): typically 10–30% reduction. Most of the size is already encoded efficiently.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-1.5 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Mixed text and images</strong> (slide decks, brochures): typically 30–55% reduction. The images are the main target.
+          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
+            <strong className="text-gray-800">Mixed text and images</strong> (slide decks, brochures): typically 30–55% reduction. The images are the main target.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-1.5 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Image-heavy PDFs</strong> (photo portfolios, scanned documents, marketing materials): typically 50–70% reduction. Embedded high-resolution images compress dramatically.
+          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
+            <strong className="text-gray-800">Image-heavy PDFs</strong> (photo portfolios, scanned documents, marketing materials): typically 50–70% reduction. Embedded high-resolution images compress dramatically.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-1.5 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Already-compressed PDFs:</strong> minimal reduction. If the file was already exported at low quality, there is little left to compress.
+          <li className="text-sm text-gray-600 ml-5 mb-1.5 list-disc">
+            <strong className="text-gray-800">Already-compressed PDFs:</strong> minimal reduction. If the file was already exported at low quality, there is little left to compress.
           </li>
         </ul>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           These ranges are consistent with what server-side tools like Smallpdf
           achieve, because the underlying PDF compression algorithms are the
           same. The difference is where the computation runs.
@@ -718,33 +718,33 @@ export default function BestFreeSmallpdfAlternativePage() {
 
         <h2
           id="when-smallpdf-wins"
-          className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight"
+          className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight"
         >
           When Smallpdf is still the better choice
         </h2>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           This article is not a blanket dismissal of Smallpdf. It is a
           genuinely useful product with a decade of refinement behind it. There
           are specific use cases where it remains the better tool.
         </p>
 
         <ul className="mb-4">
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-2 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">E-signing:</strong> Smallpdf has a native e-sign feature that is well-designed and widely accepted. If you need to sign PDFs regularly and do not have a dedicated e-signature platform, Smallpdf&apos;s paid plan handles this cleanly. SammaPix does not offer e-signing.
+          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
+            <strong className="text-gray-800">E-signing:</strong> Smallpdf has a native e-sign feature that is well-designed and widely accepted. If you need to sign PDFs regularly and do not have a dedicated e-signature platform, Smallpdf&apos;s paid plan handles this cleanly. SammaPix does not offer e-signing.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-2 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">OCR on scanned documents:</strong> If you need to convert a scanned PDF into a searchable, selectable text document, Smallpdf&apos;s OCR feature handles this. SammaPix does not currently offer OCR.
+          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
+            <strong className="text-gray-800">OCR on scanned documents:</strong> If you need to convert a scanned PDF into a searchable, selectable text document, Smallpdf&apos;s OCR feature handles this. SammaPix does not currently offer OCR.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-2 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Form filling:</strong> Smallpdf supports filling interactive PDF forms directly in the browser. SammaPix does not.
+          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
+            <strong className="text-gray-800">Form filling:</strong> Smallpdf supports filling interactive PDF forms directly in the browser. SammaPix does not.
           </li>
-          <li className="text-sm text-gray-600 dark:text-[#A3A3A3] ml-5 mb-2 list-disc">
-            <strong className="text-gray-800 dark:text-[#E5E5E5]">Very large files on older hardware:</strong> Browser-based processing uses your device&apos;s CPU. On very old hardware or with extremely large PDFs (hundreds of high-resolution pages), a server-side tool can be faster because it offloads computation to dedicated infrastructure.
+          <li className="text-sm text-gray-600 ml-5 mb-2 list-disc">
+            <strong className="text-gray-800">Very large files on older hardware:</strong> Browser-based processing uses your device&apos;s CPU. On very old hardware or with extremely large PDFs (hundreds of high-resolution pages), a server-side tool can be faster because it offloads computation to dedicated infrastructure.
           </li>
         </ul>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           If you do not need e-signing, OCR, or form filling, and you are
           working with standard-size PDFs on a computer manufactured in the
           last five years, SammaPix covers everything you need without the
@@ -753,18 +753,18 @@ export default function BestFreeSmallpdfAlternativePage() {
 
         <h2
           id="verdict"
-          className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight"
+          className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight"
         >
           Verdict: the best free Smallpdf alternative in 2026
         </h2>
 
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           Smallpdf&apos;s free tier works if your PDF needs are genuinely occasional.
           If you process more than a couple of files on a busy day, you will
           hit the cap and be stopped. And regardless of the cap, every file you
           process with Smallpdf leaves your device.
         </p>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           SammaPix resolves both constraints. The PDF suite — compress, merge,
           split, rotate, convert to image, Word to PDF, JPG to PDF — is
           entirely free, has no daily task limit, and runs 100% in your browser
@@ -772,106 +772,106 @@ export default function BestFreeSmallpdfAlternativePage() {
           matters for anyone handling contracts, financial records, medical
           files, or any other sensitive PDF content.
         </p>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           Smallpdf remains the stronger choice for e-signing and OCR. For
           everything else, SammaPix is the better free alternative in 2026 —
           no limit, no upload, no account required to get started.
         </p>
 
-        <div className="bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] rounded-md p-5 mb-8 mt-6">
-          <p className="text-xs font-semibold uppercase tracking-wide text-gray-400 dark:text-[#737373] mb-3">
+        <div className="bg-gray-50 border border-gray-200 rounded-md p-5 mb-8 mt-6">
+          <p className="text-xs font-semibold uppercase tracking-wide text-gray-400 mb-3">
             SammaPix PDF tools — quick links
           </p>
           <ul className="space-y-1.5">
             <li>
               <Link
                 href="/tools/pdf-compress"
-                className="text-sm text-gray-700 dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors"
+                className="text-sm text-gray-700 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
               >
                 Compress PDF
               </Link>
-              <span className="text-xs text-gray-400 dark:text-[#737373] ml-2">— reduce file size, no upload</span>
+              <span className="text-xs text-gray-400 ml-2">— reduce file size, no upload</span>
             </li>
             <li>
               <Link
                 href="/tools/pdf-merge"
-                className="text-sm text-gray-700 dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors"
+                className="text-sm text-gray-700 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
               >
                 Merge PDF
               </Link>
-              <span className="text-xs text-gray-400 dark:text-[#737373] ml-2">— combine multiple PDFs into one</span>
+              <span className="text-xs text-gray-400 ml-2">— combine multiple PDFs into one</span>
             </li>
             <li>
               <Link
                 href="/tools/pdf-split"
-                className="text-sm text-gray-700 dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors"
+                className="text-sm text-gray-700 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
               >
                 Split PDF
               </Link>
-              <span className="text-xs text-gray-400 dark:text-[#737373] ml-2">— extract pages or page ranges</span>
+              <span className="text-xs text-gray-400 ml-2">— extract pages or page ranges</span>
             </li>
             <li>
               <Link
                 href="/tools/pdf-rotate"
-                className="text-sm text-gray-700 dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors"
+                className="text-sm text-gray-700 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
               >
                 Rotate PDF
               </Link>
-              <span className="text-xs text-gray-400 dark:text-[#737373] ml-2">— fix sideways scanned pages</span>
+              <span className="text-xs text-gray-400 ml-2">— fix sideways scanned pages</span>
             </li>
             <li>
               <Link
                 href="/tools/pdf-to-image"
-                className="text-sm text-gray-700 dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors"
+                className="text-sm text-gray-700 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
               >
                 PDF to Image
               </Link>
-              <span className="text-xs text-gray-400 dark:text-[#737373] ml-2">— convert pages to PNG or JPEG</span>
+              <span className="text-xs text-gray-400 ml-2">— convert pages to PNG or JPEG</span>
             </li>
             <li>
               <Link
                 href="/tools/word-to-pdf"
-                className="text-sm text-gray-700 dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors"
+                className="text-sm text-gray-700 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
               >
                 Word to PDF
               </Link>
-              <span className="text-xs text-gray-400 dark:text-[#737373] ml-2">— convert .docx files in-browser</span>
+              <span className="text-xs text-gray-400 ml-2">— convert .docx files in-browser</span>
             </li>
             <li>
               <Link
                 href="/tools/jpg-to-pdf"
-                className="text-sm text-gray-700 dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors"
+                className="text-sm text-gray-700 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
               >
                 JPG to PDF
               </Link>
-              <span className="text-xs text-gray-400 dark:text-[#737373] ml-2">— pack images into a PDF</span>
+              <span className="text-xs text-gray-400 ml-2">— pack images into a PDF</span>
             </li>
           </ul>
         </div>
 
-        <hr className="my-8 border-gray-100 dark:border-[#2A2A2A]" />
+        <hr className="my-8 border-gray-100" />
 
         <h2
           id="faq"
-          className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight"
+          className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight"
         >
           FAQ
         </h2>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           What is the best free alternative to Smallpdf?
         </h3>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           SammaPix is the strongest free Smallpdf alternative in 2026. It
           covers compress, merge, split, rotate, PDF to image, Word to PDF,
           and JPG to PDF — all free with no daily task limit and no file
           upload. Every operation runs entirely in your browser.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Does Smallpdf have a free version?
         </h3>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           Yes, but the free tier is limited to a small number of PDF tasks per
           day. Once you reach that cap, you must wait until the following day
           or subscribe to a paid plan. Files are also uploaded to Smallpdf&apos;s
@@ -879,10 +879,10 @@ export default function BestFreeSmallpdfAlternativePage() {
           or paid tier.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Is there a PDF tool that does not upload files?
         </h3>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           Yes. SammaPix processes PDFs entirely in your browser using
           WebAssembly. No file is ever sent to any server. You can verify this
           by opening your browser&apos;s network inspector while using any
@@ -890,14 +890,14 @@ export default function BestFreeSmallpdfAlternativePage() {
           document data.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Can I compress a PDF for free without Smallpdf?
         </h3>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           Yes. The{" "}
           <Link
             href="/tools/pdf-compress"
-            className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors"
+            className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors"
           >
             SammaPix PDF Compress tool
           </Link>{" "}
@@ -906,10 +906,10 @@ export default function BestFreeSmallpdfAlternativePage() {
           No account or upload required.
         </p>
 
-        <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mt-6 mb-2">
+        <h3 className="font-display text-base font-semibold text-gray-900 mt-6 mb-2">
           Is SammaPix safe for confidential PDFs?
         </h3>
-        <p className="text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed mb-3">
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
           Yes. Because SammaPix runs entirely client-side, your PDF never
           travels over the internet during processing. No server receives your
           document. This makes it the appropriate choice for legal contracts,

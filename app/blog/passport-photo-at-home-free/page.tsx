@@ -174,30 +174,30 @@ export default function PassportPhotoAtHomeFreePage() {
               className="w-full rounded-lg"
               loading="eager"
             />
-            <figcaption className="text-xs text-[#A3A3A3] mt-2 text-center">
+            <figcaption className="text-xs text-grey/70 mt-2 text-center">
               You don&apos;t need a photo studio for a compliant passport photo &mdash; just your phone and the right tool - Photo by Dariusz Sankowski on Unsplash
             </figcaption>
           </figure>
         }
         ctaBlock={
-          <div className="bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 rounded-md p-6">
-            <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mb-2">
+          <div className="bg-paper border border-hair rounded-md p-6">
+            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">
               Create your passport photo now &mdash; free, in your browser
             </h3>
-            <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-4">
+            <p className="text-sm text-gray-600 mb-4">
               Select your country, upload a photo, AI removes the background. Download a compliant passport photo in seconds. 140+ countries supported.
             </p>
             <div className="flex flex-wrap gap-3">
               <Link
                 href="/tools/passport-photo"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 dark:bg-white text-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors"
               >
                 Open Passport Photo Tool
                 <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
               </Link>
               <Link
                 href="/passport-photo"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-white dark:bg-[#1A1A1A] text-gray-700 dark:text-[#A3A3A3] text-sm font-medium rounded-md border border-gray-200 dark:border-[#333] hover:bg-gray-50 dark:hover:bg-[#222] transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-white text-gray-700 text-sm font-medium rounded-md border border-gray-200 hover:bg-gray-50 transition-colors"
               >
                 All 140+ countries
               </Link>
@@ -206,10 +206,10 @@ export default function PassportPhotoAtHomeFreePage() {
         }
       >
         {/* Section: What you need */}
-        <h2 id="what-you-need" className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4">
+        <h2 id="what-you-need" className="text-lg font-semibold text-ink mt-10 mb-4">
           What you need (spoiler: just your phone)
         </h2>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           You do not need a professional camera, a photo studio, or special lighting equipment. Here is everything you need to create a passport photo that passes government requirements:
         </p>
         <ul className="space-y-3 mb-6 pl-4">
@@ -220,21 +220,21 @@ export default function PassportPhotoAtHomeFreePage() {
             { label: "A friend to take the photo", detail: "or use a timer and prop your phone at eye level" },
             { label: "SammaPix Passport Photo tool", detail: "free, browser-based, handles cropping and background removal" },
           ].map(({ label, detail }) => (
-            <li key={label} className="flex items-start gap-2 text-sm text-[#737373] leading-relaxed">
-              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-300 dark:bg-[#525252] shrink-0" />
-              <span><strong className="text-[#171717] dark:text-[#E5E5E5]">{label}</strong> \u2014 {detail}</span>
+            <li key={label} className="flex items-start gap-2 text-sm text-grey leading-relaxed">
+              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-300 shrink-0" />
+              <span><strong className="text-ink">{label}</strong> \u2014 {detail}</span>
             </li>
           ))}
         </ul>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           That is it. No tripod, no ring light, no Photoshop. The whole process takes under 5 minutes.
         </p>
 
         {/* Section: Step 1 */}
-        <h2 id="step-1-take-the-photo" className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4">
+        <h2 id="step-1-take-the-photo" className="text-lg font-semibold text-ink mt-10 mb-4">
           Step 1 &mdash; Take the photo right
         </h2>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           The photo itself is the most important part. Get this right and everything else is automatic. Here are the rules that apply to virtually every country:
         </p>
         <ul className="space-y-3 mb-6 pl-4">
@@ -247,141 +247,141 @@ export default function PassportPhotoAtHomeFreePage() {
             "No shadows on your face or the background",
             "Phone at eye level, not from above or below",
           ].map((item) => (
-            <li key={item} className="flex items-start gap-2 text-sm text-[#737373] leading-relaxed">
-              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-300 dark:bg-[#525252] shrink-0" />
+            <li key={item} className="flex items-start gap-2 text-sm text-grey leading-relaxed">
+              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-300 shrink-0" />
               {item}
             </li>
           ))}
         </ul>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
-          <strong className="text-[#171717] dark:text-[#E5E5E5]">Tip:</strong> turn portrait mode OFF. Portrait mode creates depth blur (bokeh) which can cause rejection. Passport photos need flat, even lighting across your face and the background.
+        <p className="text-sm text-grey leading-relaxed mb-4">
+          <strong className="text-ink">Tip:</strong> turn portrait mode OFF. Portrait mode creates depth blur (bokeh) which can cause rejection. Passport photos need flat, even lighting across your face and the background.
         </p>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           If you are using a timer, prop the phone on a shelf or stack of books at eye level. The camera should be roughly 1.5 meters away. Take several shots so you can pick the best one.
         </p>
 
         {/* Section: Step 2 */}
-        <h2 id="step-2-make-it-compliant" className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4">
+        <h2 id="step-2-make-it-compliant" className="text-lg font-semibold text-ink mt-10 mb-4">
           Step 2 &mdash; Use SammaPix to make it compliant
         </h2>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           Once you have a good photo, the rest is handled automatically. Here is the process:
         </p>
         <ol className="space-y-3 mb-6 pl-4 list-decimal list-inside">
-          <li className="text-sm text-[#737373] leading-relaxed">
+          <li className="text-sm text-grey leading-relaxed">
             Go to{" "}
-            <Link href="/tools/passport-photo" className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors">
+            <Link href="/tools/passport-photo" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">
               sammapix.com/tools/passport-photo
             </Link>
           </li>
-          <li className="text-sm text-[#737373] leading-relaxed">
+          <li className="text-sm text-grey leading-relaxed">
             Select your country from the dropdown (140+ countries available)
           </li>
-          <li className="text-sm text-[#737373] leading-relaxed">
+          <li className="text-sm text-grey leading-relaxed">
             Upload your photo
           </li>
-          <li className="text-sm text-[#737373] leading-relaxed">
+          <li className="text-sm text-grey leading-relaxed">
             The AI removes the background automatically and replaces it with pure white
           </li>
-          <li className="text-sm text-[#737373] leading-relaxed">
+          <li className="text-sm text-grey leading-relaxed">
             The tool crops to the exact dimensions required by your country
           </li>
-          <li className="text-sm text-[#737373] leading-relaxed">
+          <li className="text-sm text-grey leading-relaxed">
             Download the compliant photo &mdash; done
           </li>
         </ol>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           No account needed. No watermark. The tool runs in your browser, so your photo never gets stored on any server.
         </p>
 
         {/* Inline CTA */}
-        <Link href="/tools/passport-photo" className="flex items-center justify-between gap-4 bg-[#171717] text-white rounded-md px-6 py-5 hover:bg-[#262626] transition-colors group mt-2 mb-8">
+        <Link href="/tools/passport-photo" className="flex items-center justify-between gap-4 bg-ink text-white rounded-md px-6 py-5 hover:bg-ink/85 transition-colors group mt-2 mb-8">
           <div>
-            <p className="text-xs font-medium text-[#A3A3A3] uppercase tracking-wide mb-1">Free tool - no signup required</p>
+            <p className="text-xs font-medium text-grey/70 uppercase tracking-wide mb-1">Free tool - no signup required</p>
             <p className="text-sm font-semibold text-white leading-snug">Create your passport photo now &mdash; 140+ countries supported</p>
           </div>
-          <ArrowRight className="h-4 w-4 text-[#737373] group-hover:text-white group-hover:translate-x-0.5 transition-all shrink-0" strokeWidth={1.5} />
+          <ArrowRight className="h-4 w-4 text-grey group-hover:text-white group-hover:translate-x-0.5 transition-all shrink-0" strokeWidth={1.5} />
         </Link>
 
         {/* Section: Country-specific requirements */}
-        <h2 id="country-requirements" className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4">
+        <h2 id="country-requirements" className="text-lg font-semibold text-ink mt-10 mb-4">
           Country-specific requirements (the confusing part)
         </h2>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           Every country has its own passport photo specifications. This is where most people get confused &mdash; and where most rejections happen. Here are the requirements for the most common countries:
         </p>
 
         <div className="overflow-x-auto mb-6">
-          <table className="w-full text-sm border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md overflow-hidden">
+          <table className="w-full text-sm border border-hair rounded-md overflow-hidden">
             <thead>
-              <tr className="bg-[#FAFAFA] dark:bg-[#1A1A1A]">
-                <th className="text-left px-4 py-2.5 text-xs font-semibold text-[#525252] dark:text-[#A3A3A3] border-b border-[#E5E5E5] dark:border-[#2A2A2A]">Country</th>
-                <th className="text-left px-4 py-2.5 text-xs font-semibold text-[#525252] dark:text-[#A3A3A3] border-b border-[#E5E5E5] dark:border-[#2A2A2A]">Size</th>
-                <th className="text-left px-4 py-2.5 text-xs font-semibold text-[#525252] dark:text-[#A3A3A3] border-b border-[#E5E5E5] dark:border-[#2A2A2A]">Dimensions (px)</th>
-                <th className="text-left px-4 py-2.5 text-xs font-semibold text-[#525252] dark:text-[#A3A3A3] border-b border-[#E5E5E5] dark:border-[#2A2A2A]">Background</th>
-                <th className="text-left px-4 py-2.5 text-xs font-semibold text-[#525252] dark:text-[#A3A3A3] border-b border-[#E5E5E5] dark:border-[#2A2A2A]">File size</th>
+              <tr className="bg-paper">
+                <th className="text-left px-4 py-2.5 text-xs font-semibold text-grey border-b border-hair">Country</th>
+                <th className="text-left px-4 py-2.5 text-xs font-semibold text-grey border-b border-hair">Size</th>
+                <th className="text-left px-4 py-2.5 text-xs font-semibold text-grey border-b border-hair">Dimensions (px)</th>
+                <th className="text-left px-4 py-2.5 text-xs font-semibold text-grey border-b border-hair">Background</th>
+                <th className="text-left px-4 py-2.5 text-xs font-semibold text-grey border-b border-hair">File size</th>
               </tr>
             </thead>
-            <tbody className="text-[#737373] dark:text-[#737373]">
-              <tr className="border-b border-[#E5E5E5] dark:border-[#2A2A2A]">
-                <td className="px-4 py-2.5 text-xs font-medium text-[#171717] dark:text-[#E5E5E5]">
-                  <Link href="/passport-photo/us" className="underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors">US</Link>
+            <tbody className="text-grey">
+              <tr className="border-b border-hair">
+                <td className="px-4 py-2.5 text-xs font-medium text-ink">
+                  <Link href="/passport-photo/us" className="underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">US</Link>
                 </td>
                 <td className="px-4 py-2.5 text-xs">2&times;2&quot; (51&times;51mm)</td>
                 <td className="px-4 py-2.5 text-xs">600&times;600</td>
                 <td className="px-4 py-2.5 text-xs">White</td>
                 <td className="px-4 py-2.5 text-xs">&mdash;</td>
               </tr>
-              <tr className="border-b border-[#E5E5E5] dark:border-[#2A2A2A] bg-[#FAFAFA] dark:bg-[#1A1A1A]/50">
-                <td className="px-4 py-2.5 text-xs font-medium text-[#171717] dark:text-[#E5E5E5]">
-                  <Link href="/passport-photo/uk" className="underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors">UK</Link>
+              <tr className="border-b border-hair bg-paper">
+                <td className="px-4 py-2.5 text-xs font-medium text-ink">
+                  <Link href="/passport-photo/uk" className="underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">UK</Link>
                 </td>
                 <td className="px-4 py-2.5 text-xs">35&times;45mm</td>
                 <td className="px-4 py-2.5 text-xs">420&times;540</td>
                 <td className="px-4 py-2.5 text-xs">Light grey or white</td>
                 <td className="px-4 py-2.5 text-xs">&mdash;</td>
               </tr>
-              <tr className="border-b border-[#E5E5E5] dark:border-[#2A2A2A]">
-                <td className="px-4 py-2.5 text-xs font-medium text-[#171717] dark:text-[#E5E5E5]">
-                  <Link href="/passport-photo/eu" className="underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors">EU / Schengen</Link>
+              <tr className="border-b border-hair">
+                <td className="px-4 py-2.5 text-xs font-medium text-ink">
+                  <Link href="/passport-photo/eu" className="underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">EU / Schengen</Link>
                 </td>
                 <td className="px-4 py-2.5 text-xs">35&times;45mm</td>
                 <td className="px-4 py-2.5 text-xs">413&times;531</td>
                 <td className="px-4 py-2.5 text-xs">White / light</td>
                 <td className="px-4 py-2.5 text-xs">&mdash;</td>
               </tr>
-              <tr className="border-b border-[#E5E5E5] dark:border-[#2A2A2A] bg-[#FAFAFA] dark:bg-[#1A1A1A]/50">
-                <td className="px-4 py-2.5 text-xs font-medium text-[#171717] dark:text-[#E5E5E5]">
-                  <Link href="/passport-photo/india" className="underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors">India</Link>
+              <tr className="border-b border-hair bg-paper">
+                <td className="px-4 py-2.5 text-xs font-medium text-ink">
+                  <Link href="/passport-photo/india" className="underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">India</Link>
                 </td>
                 <td className="px-4 py-2.5 text-xs">35&times;45mm</td>
                 <td className="px-4 py-2.5 text-xs">413&times;531</td>
                 <td className="px-4 py-2.5 text-xs">White</td>
                 <td className="px-4 py-2.5 text-xs">10&ndash;200KB</td>
               </tr>
-              <tr className="border-b border-[#E5E5E5] dark:border-[#2A2A2A]">
-                <td className="px-4 py-2.5 text-xs font-medium text-[#171717] dark:text-[#E5E5E5]">Canada</td>
+              <tr className="border-b border-hair">
+                <td className="px-4 py-2.5 text-xs font-medium text-ink">Canada</td>
                 <td className="px-4 py-2.5 text-xs">50&times;70mm</td>
                 <td className="px-4 py-2.5 text-xs">591&times;827</td>
                 <td className="px-4 py-2.5 text-xs">White</td>
                 <td className="px-4 py-2.5 text-xs">&mdash;</td>
               </tr>
-              <tr className="border-b border-[#E5E5E5] dark:border-[#2A2A2A] bg-[#FAFAFA] dark:bg-[#1A1A1A]/50">
-                <td className="px-4 py-2.5 text-xs font-medium text-[#171717] dark:text-[#E5E5E5]">Australia</td>
+              <tr className="border-b border-hair bg-paper">
+                <td className="px-4 py-2.5 text-xs font-medium text-ink">Australia</td>
                 <td className="px-4 py-2.5 text-xs">35&times;45mm</td>
                 <td className="px-4 py-2.5 text-xs">413&times;531</td>
                 <td className="px-4 py-2.5 text-xs">White</td>
                 <td className="px-4 py-2.5 text-xs">&mdash;</td>
               </tr>
-              <tr className="border-b border-[#E5E5E5] dark:border-[#2A2A2A]">
-                <td className="px-4 py-2.5 text-xs font-medium text-[#171717] dark:text-[#E5E5E5]">Japan</td>
+              <tr className="border-b border-hair">
+                <td className="px-4 py-2.5 text-xs font-medium text-ink">Japan</td>
                 <td className="px-4 py-2.5 text-xs">35&times;45mm</td>
                 <td className="px-4 py-2.5 text-xs">413&times;531</td>
                 <td className="px-4 py-2.5 text-xs">White</td>
                 <td className="px-4 py-2.5 text-xs">&mdash;</td>
               </tr>
               <tr className="last:border-b-0">
-                <td className="px-4 py-2.5 text-xs font-medium text-[#171717] dark:text-[#E5E5E5]">China</td>
+                <td className="px-4 py-2.5 text-xs font-medium text-ink">China</td>
                 <td className="px-4 py-2.5 text-xs">33&times;48mm</td>
                 <td className="px-4 py-2.5 text-xs">390&times;567</td>
                 <td className="px-4 py-2.5 text-xs">White</td>
@@ -391,54 +391,54 @@ export default function PassportPhotoAtHomeFreePage() {
           </table>
         </div>
 
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
-          <strong className="text-[#171717] dark:text-[#E5E5E5]">Important note on India:</strong> the Indian domestic passport uses 35&times;45mm &mdash; not 2&times;2&quot;. The 2&times;2&quot; format is only for the Indian e-Visa application. Many guides online get this wrong. SammaPix has separate presets for both, so you always get the correct size.
+        <p className="text-sm text-grey leading-relaxed mb-4">
+          <strong className="text-ink">Important note on India:</strong> the Indian domestic passport uses 35&times;45mm &mdash; not 2&times;2&quot;. The 2&times;2&quot; format is only for the Indian e-Visa application. Many guides online get this wrong. SammaPix has separate presets for both, so you always get the correct size.
         </p>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           SammaPix supports all of these countries and 130+ more. Select your country from the dropdown and the tool automatically applies the correct dimensions, background color, and file size requirements.
         </p>
 
         {/* Section: Common mistakes */}
-        <h2 id="common-mistakes" className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4">
+        <h2 id="common-mistakes" className="text-lg font-semibold text-ink mt-10 mb-4">
           Common mistakes that get your photo rejected
         </h2>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           Passport offices reject millions of photos every year. These are the most common reasons &mdash; and how to avoid each one:
         </p>
         <ul className="space-y-3 mb-6 pl-4">
-          <li className="flex items-start gap-2 text-sm text-[#737373] leading-relaxed">
+          <li className="flex items-start gap-2 text-sm text-grey leading-relaxed">
             <span className="mt-2 h-1.5 w-1.5 rounded-full bg-red-400 shrink-0" />
-            <span><strong className="text-[#171717] dark:text-[#E5E5E5]">Shadow on face or background</strong> &mdash; use natural light from a window, not overhead lighting. Stand far enough from the wall to avoid casting a shadow behind you.</span>
+            <span><strong className="text-ink">Shadow on face or background</strong> &mdash; use natural light from a window, not overhead lighting. Stand far enough from the wall to avoid casting a shadow behind you.</span>
           </li>
-          <li className="flex items-start gap-2 text-sm text-[#737373] leading-relaxed">
+          <li className="flex items-start gap-2 text-sm text-grey leading-relaxed">
             <span className="mt-2 h-1.5 w-1.5 rounded-full bg-red-400 shrink-0" />
-            <span><strong className="text-[#171717] dark:text-[#E5E5E5]">Head too small or too large in frame</strong> &mdash; most countries require the head to be 70&ndash;80% of the photo height. SammaPix crops to this ratio automatically.</span>
+            <span><strong className="text-ink">Head too small or too large in frame</strong> &mdash; most countries require the head to be 70&ndash;80% of the photo height. SammaPix crops to this ratio automatically.</span>
           </li>
-          <li className="flex items-start gap-2 text-sm text-[#737373] leading-relaxed">
+          <li className="flex items-start gap-2 text-sm text-grey leading-relaxed">
             <span className="mt-2 h-1.5 w-1.5 rounded-full bg-red-400 shrink-0" />
-            <span><strong className="text-[#171717] dark:text-[#E5E5E5]">Wrong background color</strong> &mdash; some countries require pure white, others accept light grey. SammaPix&apos;s AI removes your background entirely and replaces it with the correct color.</span>
+            <span><strong className="text-ink">Wrong background color</strong> &mdash; some countries require pure white, others accept light grey. SammaPix&apos;s AI removes your background entirely and replaces it with the correct color.</span>
           </li>
-          <li className="flex items-start gap-2 text-sm text-[#737373] leading-relaxed">
+          <li className="flex items-start gap-2 text-sm text-grey leading-relaxed">
             <span className="mt-2 h-1.5 w-1.5 rounded-full bg-red-400 shrink-0" />
-            <span><strong className="text-[#171717] dark:text-[#E5E5E5]">Glasses visible</strong> &mdash; the US has required no glasses since 2016, and most countries have followed since 2020. Remove glasses before taking the photo, even if they are prescription.</span>
+            <span><strong className="text-ink">Glasses visible</strong> &mdash; the US has required no glasses since 2016, and most countries have followed since 2020. Remove glasses before taking the photo, even if they are prescription.</span>
           </li>
-          <li className="flex items-start gap-2 text-sm text-[#737373] leading-relaxed">
+          <li className="flex items-start gap-2 text-sm text-grey leading-relaxed">
             <span className="mt-2 h-1.5 w-1.5 rounded-full bg-red-400 shrink-0" />
-            <span><strong className="text-[#171717] dark:text-[#E5E5E5]">Photo taken from above</strong> &mdash; holding the phone above your head changes facial proportions and makes your chin look smaller. Always shoot at eye level.</span>
+            <span><strong className="text-ink">Photo taken from above</strong> &mdash; holding the phone above your head changes facial proportions and makes your chin look smaller. Always shoot at eye level.</span>
           </li>
-          <li className="flex items-start gap-2 text-sm text-[#737373] leading-relaxed">
+          <li className="flex items-start gap-2 text-sm text-grey leading-relaxed">
             <span className="mt-2 h-1.5 w-1.5 rounded-full bg-red-400 shrink-0" />
-            <span><strong className="text-[#171717] dark:text-[#E5E5E5]">Too much compression</strong> &mdash; India requires 10&ndash;200KB for passport uploads. Over-compressing loses detail and can cause rejection. Use{" "}
-              <Link href="/compress-to/200kb" className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors">SammaPix compress-to</Link>
+            <span><strong className="text-ink">Too much compression</strong> &mdash; India requires 10&ndash;200KB for passport uploads. Over-compressing loses detail and can cause rejection. Use{" "}
+              <Link href="/compress-to/200kb" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">SammaPix compress-to</Link>
               {" "}for exact file size control.</span>
           </li>
         </ul>
 
         {/* Section: How to compress */}
-        <h2 id="compress-for-upload" className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4">
+        <h2 id="compress-for-upload" className="text-lg font-semibold text-ink mt-10 mb-4">
           How to compress for upload requirements
         </h2>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           Some countries and exam forms require your passport photo to be within a specific file size range. This is especially common in India, where government portals and competitive exam applications have strict KB limits:
         </p>
         <ul className="space-y-2 mb-4 pl-4">
@@ -448,51 +448,51 @@ export default function PassportPhotoAtHomeFreePage() {
             "NEET application: 10\u2013200KB",
             "UPSC application: 10\u2013200KB",
           ].map((item) => (
-            <li key={item} className="flex items-start gap-2 text-sm text-[#737373] leading-relaxed">
-              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-300 dark:bg-[#525252] shrink-0" />
+            <li key={item} className="flex items-start gap-2 text-sm text-grey leading-relaxed">
+              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-300 shrink-0" />
               {item}
             </li>
           ))}
         </ul>
-        <p className="text-sm text-[#737373] leading-relaxed mb-4">
+        <p className="text-sm text-grey leading-relaxed mb-4">
           After creating your passport photo with SammaPix, you can use the{" "}
-          <Link href="/compress-to/100kb" className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors">compress to 100KB</Link>
+          <Link href="/compress-to/100kb" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">compress to 100KB</Link>
           {" "}or{" "}
-          <Link href="/compress-to/200kb" className="text-gray-900 dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors">compress to 200KB</Link>
+          <Link href="/compress-to/200kb" className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-700 transition-colors">compress to 200KB</Link>
           {" "}tools to hit the exact target. The compression is smart &mdash; it reduces file size while preserving enough detail for the photo to remain compliant.
         </p>
 
         {/* Related guides & tools */}
         <div className="mt-8 mb-4">
-          <p className="text-xs font-medium uppercase tracking-wider text-[#A3A3A3] mb-3">Related guides &amp; tools</p>
+          <p className="text-xs font-medium uppercase tracking-wider text-grey/70 mb-3">Related guides &amp; tools</p>
           <div className="flex flex-wrap gap-2">
-            <Link href="/passport-photo/us" className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md text-[#525252] hover:border-[#A3A3A3] hover:text-[#171717] dark:text-[#E5E5E5] bg-white dark:bg-[#1E1E1E] transition-colors">
+            <Link href="/passport-photo/us" className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-hair rounded-md text-grey hover:border-ink hover:text-ink bg-white transition-colors">
               US Passport Photo
             </Link>
-            <Link href="/passport-photo/uk" className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md text-[#525252] hover:border-[#A3A3A3] hover:text-[#171717] dark:text-[#E5E5E5] bg-white dark:bg-[#1E1E1E] transition-colors">
+            <Link href="/passport-photo/uk" className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-hair rounded-md text-grey hover:border-ink hover:text-ink bg-white transition-colors">
               UK Passport Photo
             </Link>
-            <Link href="/passport-photo/india" className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md text-[#525252] hover:border-[#A3A3A3] hover:text-[#171717] dark:text-[#E5E5E5] bg-white dark:bg-[#1E1E1E] transition-colors">
+            <Link href="/passport-photo/india" className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-hair rounded-md text-grey hover:border-ink hover:text-ink bg-white transition-colors">
               India Passport Photo
             </Link>
-            <Link href="/passport-photo/eu" className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md text-[#525252] hover:border-[#A3A3A3] hover:text-[#171717] dark:text-[#E5E5E5] bg-white dark:bg-[#1E1E1E] transition-colors">
+            <Link href="/passport-photo/eu" className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-hair rounded-md text-grey hover:border-ink hover:text-ink bg-white transition-colors">
               EU Passport Photo
             </Link>
-            <Link href="/compress-to/200kb" className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md text-[#525252] hover:border-[#A3A3A3] hover:text-[#171717] dark:text-[#E5E5E5] bg-white dark:bg-[#1E1E1E] transition-colors">
+            <Link href="/compress-to/200kb" className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-hair rounded-md text-grey hover:border-ink hover:text-ink bg-white transition-colors">
               Compress to 200KB
             </Link>
-            <Link href="/compress-to/100kb" className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md text-[#525252] hover:border-[#A3A3A3] hover:text-[#171717] dark:text-[#E5E5E5] bg-white dark:bg-[#1E1E1E] transition-colors">
+            <Link href="/compress-to/100kb" className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-hair rounded-md text-grey hover:border-ink hover:text-ink bg-white transition-colors">
               Compress to 100KB
             </Link>
-            <Link href="/blog/check-remove-exif-data-photos" className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md text-[#525252] hover:border-[#A3A3A3] hover:text-[#171717] dark:text-[#E5E5E5] bg-white dark:bg-[#1E1E1E] transition-colors">
+            <Link href="/blog/check-remove-exif-data-photos" className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-hair rounded-md text-grey hover:border-ink hover:text-ink bg-white transition-colors">
               How to Check &amp; Remove EXIF Data
             </Link>
           </div>
         </div>
 
         {/* FAQ Section */}
-        <div className="mt-10 pt-8 border-t border-gray-100 dark:border-[#2A2A2A]">
-          <h2 id="faq" className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mb-6">
+        <div className="mt-10 pt-8 border-t border-gray-100">
+          <h2 id="faq" className="text-lg font-semibold text-ink mb-6">
             FAQ
           </h2>
           <div className="space-y-6">
@@ -519,8 +519,8 @@ export default function PassportPhotoAtHomeFreePage() {
               },
             ].map(({ q, a }) => (
               <div key={q}>
-                <h3 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-1.5">{q}</h3>
-                <p className="text-sm text-[#737373] leading-relaxed">{a}</p>
+                <h3 className="font-display text-sm font-semibold text-ink mb-1.5">{q}</h3>
+                <p className="text-sm text-grey leading-relaxed">{a}</p>
               </div>
             ))}
           </div>

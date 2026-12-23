@@ -162,45 +162,45 @@ export default function ExtractAudioArticle() {
               className="w-full max-h-[520px] object-cover rounded-lg"
               loading="eager"
             />
-            <figcaption className="text-xs text-[#A3A3A3] mt-2 text-center">
+            <figcaption className="text-xs text-grey/70 mt-2 text-center">
               Sometimes the audio is the part you actually want to keep.
             </figcaption>
           </figure>
         }
         ctaBlock={
-          <div className="bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 rounded-md p-6">
-            <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mb-2">Extract the audio from your video now</h3>
-            <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-4">
+          <div className="bg-paper border border-hair rounded-md p-6">
+            <h3 className="font-display text-base font-semibold text-gray-900 mb-2">Extract the audio from your video now</h3>
+            <p className="text-sm text-gray-600 mb-4">
               SammaPix Extract Audio runs entirely in your browser. Drop an MP4, MOV or WebM, choose MP3 or
               M4A, and download the audio. No upload, no signup, no watermark.
             </p>
             <div className="flex flex-wrap gap-3 items-center">
-              <Link href="/tools/extract-audio" className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 dark:bg-white text-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors">
+              <Link href="/tools/extract-audio" className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors">
                 Open Extract Audio, Free <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
               </Link>
-              <Link href="/convert/mp4-to-mp3" className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6366F1] hover:text-[#4F46E5]">
+              <Link href="/convert/mp4-to-mp3" className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-ink">
                 MP4 to MP3 <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
               </Link>
             </div>
           </div>
         }
       >
-        <h2 id="just-the-sound" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">When you only want the sound</h2>
-        <p className="text-[15px] leading-7 text-gray-700 dark:text-[#B5B5B5] mb-4">
+        <h2 id="just-the-sound" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">When you only want the sound</h2>
+        <p className="text-[15px] leading-7 text-gray-700 mb-4">
           You have a video, but the part you want is the audio: a song from a live performance, the talk
           inside a recorded lecture, a podcast someone published as a video, or a voice note you filmed by
           accident. Keeping the whole video just to hear the sound is wasteful, and it will not drop into a
           music app or a playlist. What you want is to pull out the audio and save it as a small, portable
           file.
         </p>
-        <p className="text-[15px] leading-7 text-gray-700 dark:text-[#B5B5B5] mb-4">
+        <p className="text-[15px] leading-7 text-gray-700 mb-4">
           That used to mean an app or an online converter that uploaded your whole video to a server. It does
           not anymore. A modern browser can decode the audio and write an MP3 right on your device, in
           seconds, with nothing uploaded and no watermark. Here is how, and how to choose the right settings.
         </p>
 
-        <h2 id="what-it-means" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">What extracting audio actually means</h2>
-        <p className="text-[15px] leading-7 text-gray-700 dark:text-[#B5B5B5] mb-4">
+        <h2 id="what-it-means" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">What extracting audio actually means</h2>
+        <p className="text-[15px] leading-7 text-gray-700 mb-4">
           A video file is really two streams wrapped together: the moving picture and the sound. Extracting
           audio means decoding just the audio stream and saving it on its own, with the video discarded. The
           audio inside a video is usually already compressed (often AAC), and when you save it as MP3 or M4A
@@ -208,93 +208,93 @@ export default function ExtractAudioArticle() {
           of the original size, because all the video data is gone.
         </p>
 
-        <h2 id="mp3-or-m4a" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">MP3 or M4A: which to pick</h2>
-        <p className="text-[15px] leading-7 text-gray-700 dark:text-[#B5B5B5] mb-4">
+        <h2 id="mp3-or-m4a" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">MP3 or M4A: which to pick</h2>
+        <p className="text-[15px] leading-7 text-gray-700 mb-4">
           Both are good. The difference is compatibility versus efficiency.
         </p>
         <div className="overflow-x-auto mb-6">
           <table className="w-full text-sm border-collapse">
-            <thead><tr className="border-b border-gray-200 dark:border-[#2A2A2A]"><th className="text-left py-2 pr-4 font-semibold text-gray-900 dark:text-[#E5E5E5]">Format</th><th className="text-left py-2 pr-4 font-semibold text-gray-900 dark:text-[#E5E5E5]">Best for</th><th className="text-left py-2 font-semibold text-gray-900 dark:text-[#E5E5E5]">Note</th></tr></thead>
-            <tbody className="text-gray-700 dark:text-[#B5B5B5]">
-              <tr className="border-b border-gray-100 dark:border-[#222]"><td className="py-2 pr-4">MP3</td><td className="py-2 pr-4">Anything, anywhere</td><td className="py-2">Plays on every device and app, the safe default</td></tr>
-              <tr className="border-b border-gray-100 dark:border-[#222]"><td className="py-2 pr-4">M4A (AAC)</td><td className="py-2 pr-4">Apple, modern players</td><td className="py-2">Slightly smaller at the same quality</td></tr>
+            <thead><tr className="border-b border-gray-200"><th className="text-left py-2 pr-4 font-semibold text-gray-900">Format</th><th className="text-left py-2 pr-4 font-semibold text-gray-900">Best for</th><th className="text-left py-2 font-semibold text-gray-900">Note</th></tr></thead>
+            <tbody className="text-gray-700">
+              <tr className="border-b border-gray-100"><td className="py-2 pr-4">MP3</td><td className="py-2 pr-4">Anything, anywhere</td><td className="py-2">Plays on every device and app, the safe default</td></tr>
+              <tr className="border-b border-gray-100"><td className="py-2 pr-4">M4A (AAC)</td><td className="py-2 pr-4">Apple, modern players</td><td className="py-2">Slightly smaller at the same quality</td></tr>
               <tr><td className="py-2 pr-4">WAV</td><td className="py-2 pr-4">Editing, mastering</td><td className="py-2">Lossless but large, no compression</td></tr>
             </tbody>
           </table>
         </div>
-        <p className="text-[15px] leading-7 text-gray-700 dark:text-[#B5B5B5] mb-4">
+        <p className="text-[15px] leading-7 text-gray-700 mb-4">
           For sending a clip, saving a song, or listening on the go, MP3 is the right call. Choose M4A if you
           live in the Apple world and want the smallest file at the same quality.
         </p>
 
         {/* CTA 1 */}
-        <div data-tts-skip className="bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 rounded-md p-5 mb-8">
-          <p className="text-sm text-gray-700 dark:text-[#B5B5B5] mb-3">Just want the MP3? Drop your video and pick the bitrate.</p>
-          <Link href="/tools/extract-audio" className="inline-flex items-center gap-2 text-sm font-medium text-[#6366F1] hover:text-[#4F46E5]">Open the Extract Audio tool <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} /></Link>
+        <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
+          <p className="text-sm text-gray-700 mb-3">Just want the MP3? Drop your video and pick the bitrate.</p>
+          <Link href="/tools/extract-audio" className="inline-flex items-center gap-2 text-sm font-medium text-ink hover:text-ink">Open the Extract Audio tool <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} /></Link>
         </div>
 
-        <h2 id="how-to" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">How to extract audio in your browser</h2>
-        <ol className="list-decimal pl-5 space-y-3 text-[15px] leading-7 text-gray-700 dark:text-[#B5B5B5] mb-4">
-          <li><strong className="text-gray-900 dark:text-[#E5E5E5]">Drop your video.</strong> Open <Link href="/tools/extract-audio" className="text-[#6366F1] hover:underline">the Extract Audio tool</Link> and drag an MP4, MOV, WebM or MKV onto the page. It is read locally, never uploaded.</li>
-          <li><strong className="text-gray-900 dark:text-[#E5E5E5]">Pick MP3 or M4A.</strong> Choose the format and a bitrate from 128 to 320 kbps.</li>
-          <li><strong className="text-gray-900 dark:text-[#E5E5E5]">Extract.</strong> The audio track is decoded with WebCodecs and encoded to your chosen format, right on your device.</li>
-          <li><strong className="text-gray-900 dark:text-[#E5E5E5]">Preview and download.</strong> Listen to the result in the player, then download the audio file.</li>
+        <h2 id="how-to" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">How to extract audio in your browser</h2>
+        <ol className="list-decimal pl-5 space-y-3 text-[15px] leading-7 text-gray-700 mb-4">
+          <li><strong className="text-gray-900">Drop your video.</strong> Open <Link href="/tools/extract-audio" className="text-ink hover:underline">the Extract Audio tool</Link> and drag an MP4, MOV, WebM or MKV onto the page. It is read locally, never uploaded.</li>
+          <li><strong className="text-gray-900">Pick MP3 or M4A.</strong> Choose the format and a bitrate from 128 to 320 kbps.</li>
+          <li><strong className="text-gray-900">Extract.</strong> The audio track is decoded with WebCodecs and encoded to your chosen format, right on your device.</li>
+          <li><strong className="text-gray-900">Preview and download.</strong> Listen to the result in the player, then download the audio file.</li>
         </ol>
 
-        <h2 id="bitrate" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">Bitrate: how much quality do you need?</h2>
-        <p className="text-[15px] leading-7 text-gray-700 dark:text-[#B5B5B5] mb-4">
+        <h2 id="bitrate" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">Bitrate: how much quality do you need?</h2>
+        <p className="text-[15px] leading-7 text-gray-700 mb-4">
           Bitrate is how much data the audio uses per second. Higher means better quality and a bigger file.
           Here is the simple guide.
         </p>
         <div className="overflow-x-auto mb-6">
           <table className="w-full text-sm border-collapse">
-            <thead><tr className="border-b border-gray-200 dark:border-[#2A2A2A]"><th className="text-left py-2 pr-4 font-semibold text-gray-900 dark:text-[#E5E5E5]">Bitrate</th><th className="text-left py-2 font-semibold text-gray-900 dark:text-[#E5E5E5]">Use it for</th></tr></thead>
-            <tbody className="text-gray-700 dark:text-[#B5B5B5]">
-              <tr className="border-b border-gray-100 dark:border-[#222]"><td className="py-2 pr-4">128 kbps</td><td className="py-2">Voice, podcasts, lectures, smallest file</td></tr>
-              <tr className="border-b border-gray-100 dark:border-[#222]"><td className="py-2 pr-4">192 kbps</td><td className="py-2">A great all-round choice for most audio</td></tr>
+            <thead><tr className="border-b border-gray-200"><th className="text-left py-2 pr-4 font-semibold text-gray-900">Bitrate</th><th className="text-left py-2 font-semibold text-gray-900">Use it for</th></tr></thead>
+            <tbody className="text-gray-700">
+              <tr className="border-b border-gray-100"><td className="py-2 pr-4">128 kbps</td><td className="py-2">Voice, podcasts, lectures, smallest file</td></tr>
+              <tr className="border-b border-gray-100"><td className="py-2 pr-4">192 kbps</td><td className="py-2">A great all-round choice for most audio</td></tr>
               <tr><td className="py-2 pr-4">320 kbps</td><td className="py-2">Music, when you want it effectively transparent</td></tr>
             </tbody>
           </table>
         </div>
 
-        <h2 id="common-uses" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">What people use this for</h2>
-        <ul className="list-disc pl-5 space-y-2 text-[15px] leading-7 text-gray-700 dark:text-[#B5B5B5] mb-4">
-          <li><strong className="text-gray-900 dark:text-[#E5E5E5]">Saving a song</strong> from a music video or live performance to listen offline.</li>
-          <li><strong className="text-gray-900 dark:text-[#E5E5E5]">Turning a talk or lecture</strong> filmed as video into a podcast-style MP3 for the commute.</li>
-          <li><strong className="text-gray-900 dark:text-[#E5E5E5]">Pulling a voice note</strong> out of a clip you recorded as video.</li>
-          <li><strong className="text-gray-900 dark:text-[#E5E5E5]">Grabbing a sound or sample</strong> for editing in another app.</li>
+        <h2 id="common-uses" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">What people use this for</h2>
+        <ul className="list-disc pl-5 space-y-2 text-[15px] leading-7 text-gray-700 mb-4">
+          <li><strong className="text-gray-900">Saving a song</strong> from a music video or live performance to listen offline.</li>
+          <li><strong className="text-gray-900">Turning a talk or lecture</strong> filmed as video into a podcast-style MP3 for the commute.</li>
+          <li><strong className="text-gray-900">Pulling a voice note</strong> out of a clip you recorded as video.</li>
+          <li><strong className="text-gray-900">Grabbing a sound or sample</strong> for editing in another app.</li>
         </ul>
-        <p className="text-[15px] leading-7 text-gray-700 dark:text-[#B5B5B5] mb-4">
+        <p className="text-[15px] leading-7 text-gray-700 mb-4">
           A reminder on respecting copyright: extract audio from videos you own or have the right to use.
         </p>
 
         {/* CTA 2 */}
-        <div data-tts-skip className="bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 rounded-md p-5 mb-8">
-          <p className="text-sm text-gray-700 dark:text-[#B5B5B5] mb-3">MP4, MOV or WebM to MP3, all in your browser, nothing uploaded.</p>
-          <Link href="/convert/mp4-to-mp3" className="inline-flex items-center gap-2 text-sm font-medium text-[#6366F1] hover:text-[#4F46E5]">Convert MP4 to MP3 <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} /></Link>
+        <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
+          <p className="text-sm text-gray-700 mb-3">MP4, MOV or WebM to MP3, all in your browser, nothing uploaded.</p>
+          <Link href="/convert/mp4-to-mp3" className="inline-flex items-center gap-2 text-sm font-medium text-ink hover:text-ink">Convert MP4 to MP3 <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} /></Link>
         </div>
 
-        <h2 id="privacy" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">Why no upload matters</h2>
-        <p className="text-[15px] leading-7 text-gray-700 dark:text-[#B5B5B5] mb-4">
+        <h2 id="privacy" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">Why no upload matters</h2>
+        <p className="text-[15px] leading-7 text-gray-700 mb-4">
           Most MP4 to MP3 sites upload your entire video to a server, transcode it there, and hand you a
           download. That means your footage, which often includes people, voices and private moments, sits on
           someone else&apos;s machine. SammaPix does the whole job in your browser, so the file never leaves your
           device. It is faster, and it is the same principle behind every SammaPix tool, explained more in the{" "}
-          <Link href="/blog/browser-based-image-tools-privacy-guide" className="text-[#6366F1] hover:underline">guide to browser-based privacy tools</Link>.
+          <Link href="/blog/browser-based-image-tools-privacy-guide" className="text-ink hover:underline">guide to browser-based privacy tools</Link>.
         </p>
 
         {/* CTA 3 */}
-        <div data-tts-skip className="bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#2A2A2A] rounded-md p-5 mb-8">
-          <h3 className="text-base font-semibold text-gray-900 dark:text-[#E5E5E5] mb-2">Extract audio from a video, no upload</h3>
-          <p className="text-sm text-gray-600 dark:text-[#A3A3A3] mb-3">MP3 or M4A, 128 to 320 kbps, no watermark, all in your browser.</p>
-          <Link href="/tools/extract-audio" className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 dark:bg-white text-white dark:text-[#171717] text-sm font-medium rounded-md hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors">Open Extract Audio <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} /></Link>
+        <div data-tts-skip className="bg-gray-50 border border-gray-200 rounded-md p-5 mb-8">
+          <h3 className="font-display text-base font-semibold text-gray-900 mb-2">Extract audio from a video, no upload</h3>
+          <p className="text-sm text-gray-600 mb-3">MP3 or M4A, 128 to 320 kbps, no watermark, all in your browser.</p>
+          <Link href="/tools/extract-audio" className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors">Open Extract Audio <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} /></Link>
         </div>
 
-        <h2 id="faq" className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mt-10 mb-3 tracking-tight">FAQ</h2>
+        <h2 id="faq" className="text-xl font-semibold text-gray-900 mt-10 mb-3 tracking-tight">FAQ</h2>
         {faqSchema.mainEntity.map((item) => (
           <div key={item.name} className="mb-5">
-            <h3 className="text-base font-medium text-gray-900 dark:text-[#E5E5E5] mb-2">{item.name}</h3>
-            <p className="text-[15px] leading-7 text-gray-700 dark:text-[#B5B5B5]">{item.acceptedAnswer.text}</p>
+            <h3 className="font-display text-base font-medium text-gray-900 mb-2">{item.name}</h3>
+            <p className="text-[15px] leading-7 text-gray-700">{item.acceptedAnswer.text}</p>
           </div>
         ))}
       </BlogArticleLayout>
