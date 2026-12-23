@@ -14,8 +14,8 @@ import { fireBeginCheckoutEvent } from "@/lib/checkout-tracking";
 // Free a sinistra, Pro a destra (rebrand 2026, tavola "Upgrade · B · Bilancia").
 const ROWS: [string, string | number, string | number][] = [
   ["AI credits a day", AI_OPS_FREE_PER_DAY, AI_OPS_PRO_PER_DAY],
-  ["Files at once", MAX_FILES_REGISTERED, MAX_FILES_PRO],
-  ["File size", mb(MAX_FILE_SIZE_FREE), mb(MAX_FILE_SIZE_PRO)],
+  ["Photos at once", MAX_FILES_REGISTERED, MAX_FILES_PRO],
+  ["Size per photo", mb(MAX_FILE_SIZE_FREE), mb(MAX_FILE_SIZE_PRO)],
   ["Node Studio steps", 3, "No limit"],
   ["API free units a day", 25, 500],
 ];

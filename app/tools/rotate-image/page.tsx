@@ -75,7 +75,7 @@ const features = [
     icon: <CheckCircle2 className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "Batch rotate with ZIP download",
     description:
-      "Drop up to 20 images at once (free) or 200 on Pro. Download each rotated image individually or grab all as a single ZIP archive.",
+      "Drop up to 20 images at once (free) or 500 on Pro. Download each rotated image individually or grab all as a single ZIP archive.",
   },
 ];
 

@@ -1965,7 +1965,7 @@ const CONVERSIONS: Record<string, ConversionData> = {
     faqs: [
       { q: "Why convert JXL to PNG instead of JPG?", a: "Choose PNG when you need lossless quality, transparency support, or plan to edit the image further. Choose JPG when file size matters more than perfect fidelity." },
       { q: "Does JXL to PNG conversion lose quality?", a: "No. PNG is lossless. The conversion preserves every pixel from the JXL source without any compression artifacts." },
-      { q: "Can I convert multiple JXL files at once?", a: "Yes. SammaPix supports batch conversion. Drop up to 20 files at once (free plan) or 200 on Pro." },
+      { q: "Can I convert multiple JXL files at once?", a: "Yes. SammaPix supports batch conversion. Drop up to 20 files at once (free plan) or 500 on Pro." },
     ],
     related: ["jxl-to-jpg", "jxl-to-webp", "avif-to-png"],
     blogSlugs: [

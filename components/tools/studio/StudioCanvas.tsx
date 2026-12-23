@@ -348,11 +348,14 @@ const HANDLE_CSS = `
 export interface StudioCanvasProps {
   /** Preset graph to start with (e.g. a combo pipeline). Defaults to Input→Resize→Compress→Output. */
   initialGraph?: { nodes: StudioFlowNode[]; edges: Edge[] };
+  /** Dashboard: blocchi con cui partire (consigli) e foto già scelte. */
+  startSteps?: { kind: NodeKind; config?: Record<string, unknown> }[];
+  startFiles?: File[];
   /** When true, skip the first-visit onboarding overlay (used on combo landing pages). */
   disableOnboarding?: boolean;
 }
 
-export default function StudioCanvas({ initialGraph, disableOnboarding }: StudioCanvasProps = {}) {
+export default function StudioCanvas({ initialGraph, startSteps, startFiles, disableOnboarding }: StudioCanvasProps = {}) {
   // Nella dashboard le impostazioni stanno nel pannello a destra. Nelle pagine combo si aprono sopra il blocco.
   const dash = !initialGraph;
   const phone = useNarrow(767);
@@ -369,7 +372,8 @@ export default function StudioCanvas({ initialGraph, disableOnboarding }: Studio
   const isAuthenticated = sessionStatus === "authenticated";
 
   const [{ nodes: initNodes, edges: initEdges }] = useState(() => {
-    const g = initialGraph ?? buildInitialGraph();
+    const g = initialGraph ?? (startSteps?.length ? buildComboGraph(startSteps) : buildInitialGraph());
+    if (startFiles?.length) g.nodes.forEach((n) => { if (n.data.kind === "input") n.data = { ...n.data, files: startFiles }; });
     return { nodes: lineUp(g.nodes, g.edges, gap), edges: g.edges };
   });
   const [nodes, setNodes, onNodesChangeRaw] = useNodesState<StudioFlowNode>(initNodes);
@@ -416,7 +420,7 @@ export default function StudioCanvas({ initialGraph, disableOnboarding }: Studio
   // Show only on the very first visit; localStorage key guards it.
   const ONBOARDING_KEY = "sammapix-studio-welcomed";
   const [showOnboarding, setShowOnboarding] = useState<boolean>(() => {
-    if (disableOnboarding) return false;
+    if (disableOnboarding || startSteps?.length) return false;
     if (typeof window === "undefined") return false;
     return !localStorage.getItem(ONBOARDING_KEY);
   });

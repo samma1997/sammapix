@@ -19,7 +19,7 @@ const STEPS = [
   ["Then your credits", "1 credit per AI action, only when the daily ones run out."],
   ["They never expire", "Unused credits stay in your account."],
 ];
-const USES = ["AI Rename", "AI Alt Text", "AI Organize", "Image to Text", "Extract Document", "Transcribe"];
+const USES = ["AI Rename", "AI Alt Text", "AI Organize", "AI Photo Sort", "Image to Text", "Extract Document", "Transcribe"];
 const FAQ = [
   ["Do credits expire?", "No. Once bought, they stay in your account."],
   ["Can I use credits without Pro?", "Yes, credits work on any plan. You can buy them on Free and use them right away."],

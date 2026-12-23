@@ -90,8 +90,8 @@ export default function DashboardSettings({ userName, userEmail, userImage, user
           <dl className="m-0">
             <Row k="Current plan" v={pro ? "Pro" : "Free"} />
             <Row k="AI credits" v={`${pro ? AI_OPS_PRO_PER_DAY : AI_OPS_FREE_PER_DAY} a day`} />
-            <Row k="Files at once" v={String(pro ? MAX_FILES_PRO : MAX_FILES_REGISTERED)} />
-            <Row k="File size" v={mb(pro ? MAX_FILE_SIZE_PRO : MAX_FILE_SIZE_FREE)} />
+            <Row k="Photos at once" v={String(pro ? MAX_FILES_PRO : MAX_FILES_REGISTERED)} />
+            <Row k="Size per photo" v={mb(pro ? MAX_FILE_SIZE_PRO : MAX_FILE_SIZE_FREE)} />
           </dl>
           <div className="mt-auto flex flex-col items-start gap-3">
             {pro ? (

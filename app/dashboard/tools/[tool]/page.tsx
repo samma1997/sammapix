@@ -281,7 +281,7 @@ const TOOL_DATA: Record<string, ToolData> = {
     label: "PNG to JPG",
     tagline: "Convert PNG to JPG. 70-90% smaller for photos.",
     steps: [
-      { title: "Drop PNG files", desc: "Add PNG images (up to 20 per batch on Free, 200 on Pro)." },
+      { title: "Drop PNG files", desc: "Add PNG images (up to 50 at once, 500 with Pro)." },
       { title: "Adjust settings", desc: "Set quality (50-100%) + background for transparent PNGs." },
       { title: "Download", desc: "Get JPG files individually or all as ZIP." },
     ],
@@ -291,7 +291,7 @@ const TOOL_DATA: Record<string, ToolData> = {
     label: "WebP to JPG",
     tagline: "Convert WebP to JPG for universal compatibility with older apps.",
     steps: [
-      { title: "Drop WebP files", desc: "Add WebP images (up to 20 per batch on Free, 200 on Pro)." },
+      { title: "Drop WebP files", desc: "Add WebP images (up to 50 at once, 500 with Pro)." },
       { title: "Adjust settings", desc: "Set quality (50-100%) + background for transparent WebPs." },
       { title: "Download", desc: "Get JPG files individually or all as ZIP." },
     ],
@@ -301,7 +301,7 @@ const TOOL_DATA: Record<string, ToolData> = {
     label: "WebP to PNG",
     tagline: "Convert WebP to PNG — lossless, transparency preserved.",
     steps: [
-      { title: "Drop WebP files", desc: "Add WebP images (up to 20 per batch on Free, 200 on Pro). Transparent WebPs welcome." },
+      { title: "Drop WebP files", desc: "Add WebP images (up to 50 at once, 500 with Pro). Transparent WebPs welcome." },
       { title: "Automatic lossless conversion", desc: "PNG is lossless — no settings needed. Alpha channel preserved pixel-perfect." },
       { title: "Download", desc: "Get PNG files individually or all as ZIP. Ready for any app." },
     ],
@@ -311,7 +311,7 @@ const TOOL_DATA: Record<string, ToolData> = {
     label: "SVG to PNG",
     tagline: "Rasterize SVG vectors to PNG at any resolution.",
     steps: [
-      { title: "Drop SVG files", desc: "Add .svg files (up to 20 per batch on Free, 200 on Pro)." },
+      { title: "Drop SVG files", desc: "Add .svg files (up to 50 at once, 500 with Pro)." },
       { title: "Choose output size & background", desc: "Pick 1x-4x scale or enter custom width up to 8192 px. Transparent, white, or black background." },
       { title: "Download", desc: "PNG files individually or all as ZIP. Alpha channel fully preserved." },
     ],
@@ -321,7 +321,7 @@ const TOOL_DATA: Record<string, ToolData> = {
     label: "GIF to MP4",
     tagline: "Animated GIF to MP4 or WebM — 80-90% smaller files.",
     steps: [
-      { title: "Drop GIF files", desc: "Add .gif files (up to 10 per batch on Free, 100 on Pro). Max 50 MB each." },
+      { title: "Drop GIF files", desc: "Add .gif files (up to 50 at once, 500 with Pro). Max 50 MB each." },
       { title: "Pick a quality preset", desc: "High (8 Mbps) / Balanced (3.5 Mbps) / Small (1.5 Mbps)." },
       { title: "Download", desc: "MP4 where supported, WebM fallback otherwise. Individually or all as ZIP." },
     ],
@@ -341,7 +341,7 @@ const TOOL_DATA: Record<string, ToolData> = {
     label: "Merge PDF",
     tagline: "Combine multiple PDFs into one — drag to reorder.",
     steps: [
-      { title: "Drop PDF files", desc: "Up to 10 per batch on Free, 50 on Pro. Max 100 MB each." },
+      { title: "Drop PDF files", desc: "Up to 50 at once, 500 with Pro. Max 100 MB each." },
       { title: "Drag rows to reorder", desc: "Set the final page order. Remove files you don't want." },
       { title: "Merge and download", desc: "One combined PDF built locally in your browser." },
     ],
@@ -623,7 +623,7 @@ const TOOL_DATA: Record<string, ToolData> = {
     tagline: "Extract a 3D LUT from any photo, apply to a batch, export .cube.",
     steps: [
       { title: "Pick source", desc: "Drop a reference photo or upload a .cube file." },
-      { title: "Drop the batch", desc: "Up to 50 photos (300 Pro). They inherit the look." },
+      { title: "Drop the batch", desc: "Up to 50 photos (500 with Pro). They inherit the look." },
       { title: "Download ZIP or .cube", desc: "Get the batch processed, or the LUT for Lightroom." },
     ],
     proTip: { text: "Use FilmLab presets if you want a pre-baked look instead of extracting one.", linkLabel: "Go to FilmLab", linkHref: "/dashboard/tools/filmlab" },
@@ -742,7 +742,7 @@ const TOOL_DATA: Record<string, ToolData> = {
     label: "Rotate Image",
     tagline: "Rotate photos 90°, 180° or any custom angle. Files never leave your browser.",
     steps: [
-      { title: "Drop your images", desc: "Add JPG, PNG or WebP files (up to 20 per batch on Free, 200 on Pro). No size limit up to 50 MB per file." },
+      { title: "Drop your images", desc: "Add JPG, PNG or WebP files (up to 50 at once, 500 with Pro). Max 50 MB each." },
       { title: "Choose a rotation angle", desc: "Click 90° CW, 90° CCW, or 180° for standard rotations. Use the slider for any angle from -180° to +180°." },
       { title: "Download rotated images", desc: "Click Rotate, then download each image individually or grab all as a ZIP archive." },
     ],
@@ -752,7 +752,7 @@ const TOOL_DATA: Record<string, ToolData> = {
     label: "Flip Image",
     tagline: "Mirror photos horizontally or vertically. Files never leave your browser.",
     steps: [
-      { title: "Drop your images", desc: "Add JPG, PNG or WebP files (up to 20 per batch on Free, 200 on Pro). No size limit up to 50 MB per file." },
+      { title: "Drop your images", desc: "Add JPG, PNG or WebP files (up to 50 at once, 500 with Pro). Max 50 MB each." },
       { title: "Choose flip direction", desc: "Click Flip Horizontal to mirror left-right, Flip Vertical to mirror top-bottom, or enable both at once." },
       { title: "Download flipped images", desc: "Click Flip, then download each image individually or grab all as a ZIP archive." },
     ],
@@ -762,7 +762,7 @@ const TOOL_DATA: Record<string, ToolData> = {
     label: "Add Border to Image",
     tagline: "Add a colored border or frame to photos. Custom color and width. Files never leave your browser.",
     steps: [
-      { title: "Drop your images", desc: "Add JPG, PNG or WebP files (up to 20 per batch on Free, 200 on Pro). No size limit up to 50 MB per file." },
+      { title: "Drop your images", desc: "Add JPG, PNG or WebP files (up to 50 at once, 500 with Pro). Max 50 MB each." },
       { title: "Choose color and width", desc: "Set border width with the slider (1-200 px). Pick a preset color or use the color picker. Toggle advanced mode for per-side control." },
       { title: "Download bordered images", desc: "Click Add border, then download each image individually or grab all as a ZIP archive." },
     ],
@@ -772,7 +772,7 @@ const TOOL_DATA: Record<string, ToolData> = {
     label: "Round Image",
     tagline: "Circle crop or rounded corners with transparent PNG output. Files never leave your browser.",
     steps: [
-      { title: "Drop your images", desc: "Add JPG, PNG or WebP files (up to 20 per batch on Free, 200 on Pro). No size limit up to 50 MB per file." },
+      { title: "Drop your images", desc: "Add JPG, PNG or WebP files (up to 50 at once, 500 with Pro). Max 50 MB each." },
       { title: "Choose shape and radius", desc: "Select Circle for a perfect circular crop, or Rounded corners and adjust the corner radius with the slider (4–400 px)." },
       { title: "Download transparent PNGs", desc: "Click Round images, then download each PNG individually or grab all as a ZIP archive." },
     ],
@@ -802,7 +802,7 @@ const TOOL_DATA: Record<string, ToolData> = {
     label: "Photo Collage Maker",
     tagline: "Combine 2-9 photos into a grid collage. 8 layouts, custom gap and color. Files never leave your browser.",
     steps: [
-      { title: "Load your photos", desc: "Drop 2-9 JPG, PNG or WebP photos onto the upload area. Up to 20 photos on Free, 200 on Pro. Compatible grid layouts appear automatically." },
+      { title: "Load your photos", desc: "Drop 2-9 JPG, PNG or WebP photos onto the upload area. You can load up to 50 photos, 500 with Pro. Compatible grid layouts appear automatically." },
       { title: "Choose layout and settings", desc: "Pick a grid preset (2×2, 3×3, etc.), set gap between cells, pick a background color, and choose Cover (fill & crop) or Contain (show full photo) fit mode." },
       { title: "Create and download", desc: "Click Create collage. A preview appears instantly. Download as JPG (smaller) or PNG (lossless) at 720, 1080, 1440 or 2048 px." },
     ],
@@ -1169,7 +1169,7 @@ const TOOL_DATA: Record<string, ToolData> = {
     label: "Made with AI Label",
     tagline: "Add a visible AI disclosure label to images. EU AI Act Article 50(4). No upload.",
     steps: [
-      { title: "Drop your images", desc: "Add JPG, PNG or WebP files. Up to 20 per batch on Free, 200 on Pro. Everything runs in your browser — nothing is uploaded." },
+      { title: "Drop your images", desc: "Add JPG, PNG or WebP files. Up to 50 at once, 500 with Pro. Everything runs in your browser — nothing is uploaded." },
       { title: "Customize the label", desc: "Choose text preset (Made with AI, AI-generated, AI-assisted) or type custom text. Set position, style (solid/subtle/outline), and size. A live preview updates on the first image." },
       { title: "Download labeled images", desc: "Click Add label. Download each image individually or grab all as a ZIP archive. Original format and resolution preserved." },
     ],
@@ -1179,7 +1179,7 @@ const TOOL_DATA: Record<string, ToolData> = {
     label: "AVIF to JPG",
     tagline: "Convert AVIF to JPG in your browser — open any .avif file without software.",
     steps: [
-      { title: "Drop your AVIF files", desc: "Add .avif files (up to 20 per batch on Free, 200 on Pro). AVIF is decoded natively by your browser — nothing is uploaded." },
+      { title: "Drop your AVIF files", desc: "Add .avif files (up to 50 at once, 500 with Pro). AVIF is decoded natively by your browser — nothing is uploaded." },
       { title: "Adjust quality and background", desc: "Set JPG quality (50–100%). For AVIF files with transparency, choose white or black background — JPG does not support an alpha channel." },
       { title: "Download JPG files", desc: "Click Convert. Download each JPG individually or grab all as a ZIP archive." },
     ],
@@ -1189,7 +1189,7 @@ const TOOL_DATA: Record<string, ToolData> = {
     label: "Convert to AVIF",
     tagline: "Convert JPG, PNG, WebP to AVIF — 40-60% smaller than JPEG at the same quality.",
     steps: [
-      { title: "Drop your images", desc: "Add JPG, PNG, or WebP files (up to 20 per batch on Free, 200 on Pro). All encoding happens in your browser — nothing is uploaded." },
+      { title: "Drop your images", desc: "Add JPG, PNG, or WebP files (up to 50 at once, 500 with Pro). All encoding happens in your browser — nothing is uploaded." },
       { title: "Set quality", desc: "Use the quality slider (10–90%). The default 50% already produces excellent results — AVIF at 50% matches JPEG at 85% while being 3-4x smaller." },
       { title: "Download AVIF files", desc: "Click Convert. Download each AVIF individually or grab all as a ZIP archive. Use them directly on your website." },
     ],

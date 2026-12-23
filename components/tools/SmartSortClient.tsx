@@ -190,7 +190,7 @@ export default function SmartSortClient() {
 
     if (currentAiRemaining <= 0) {
       setLimitError(
-        "You've used all your AI sorts for today (10/day on free plan). Upgrade to Pro for 500/day."
+        "You've used all your AI sorts for today (10 a day on Free). Pro gives you 200 a day."
       );
       return;
     }
@@ -487,8 +487,8 @@ export default function SmartSortClient() {
             <p className="text-xs text-grey">
               JPG, PNG, WebP, GIF, AVIF.{" "}
               {isPro
-                ? "500 AI sorts/day (Pro)."
-                : "10 AI sorts/day (free) · 500/day (Pro)."}
+                ? "200 AI sorts/day (Pro)."
+                : "10 AI sorts/day (free) · 200/day (Pro)."}
             </p>
           </div>
         )}

@@ -86,11 +86,11 @@ function getSubtext(
       case "file_size": return "Il piano gratis supporta file fino a 20 MB. Pro arriva a 50 MB.";
       case "video_size": return "Il gratis comprime video fino a 500 MB. Con Pro sblocchi i video grandi (fino a diversi GB), oppure prendi un Day Pass video singolo. Tutto resta nel browser, niente upload.";
       case "batch": return "Hai raggiunto il limite del batch. Pro gestisce fino a 500 file insieme.";
-      case "steps": return "Il gratis permette 3 passaggi attivi per flusso. Pro li rende illimitati.";
-      case "daily": return "Piano gratis: 50 immagini al giorno. Pro toglie il limite giornaliero.";
+      case "steps": return "Il gratis fa una catena più corta. Con Pro i passaggi non hanno limite.";
+      case "daily": return "Il gratis include 10 crediti AI al giorno. Pro ne dà 200, più 500 file insieme.";
       case "zip": return "Con un Day Pass o con Pro, un clic mette tutti i file in un unico archivio.";
-      case "upscale_daily": return "Il gratis limita gli upscale giornalieri. Pro toglie il limite e aggiunge la scala 4x e 8x.";
-      case "power_user": return `Hai già provato ${toolsExplored ?? 3} strumenti, ce ne sono ${TOOL_COUNT} in totale. Pro toglie il limite di immagini al giorno e gestisce fino a 500 file insieme.`;
+      case "upscale_daily": return "Il gratis include 5 upscale AI al giorno. Pro ne dà 100, più la scala 4x.";
+      case "power_user": return `Hai già provato ${toolsExplored ?? 3} strumenti, ce ne sono ${TOOL_COUNT} in totale. Pro gestisce fino a 500 file insieme e dà 200 crediti AI al giorno.`;
       case "lut_export": return "Pro applica il tuo LUT fino a 500 foto insieme ed esporta file .cube illimitati. Il gratis include sempre l'export su singola foto.";
       default: {
         if (filesDropped && freeLimit) return `Hai caricato ${filesDropped} foto, il piano gratis ne elabora le prime ${freeLimit}. Pro ne gestisce 500 insieme.`;
@@ -110,15 +110,15 @@ function getSubtext(
     case "batch":
       return "You've hit the batch limit. Pro handles up to 500 files at once.";
     case "steps":
-      return "Free allows 3 active steps per workflow. Pro unlocks unlimited steps.";
+      return "Free runs a shorter chain. Pro has no limit on steps.";
     case "daily":
-      return "Free plan: 50 images per day. Pro removes the daily cap.";
+      return "Free gives you 10 AI credits a day. Pro gives you 200, plus 500 files at once.";
     case "zip":
       return "With a Day Pass or Pro, one click puts all your files in a single archive.";
     case "upscale_daily":
-      return "Free plan limits daily upscales. Pro removes the cap and adds 4x/8x scale.";
+      return "Free gives you 5 AI upscales a day. Pro gives you 100, and the 4x scale.";
     case "power_user":
-      return `You've explored ${toolsExplored ?? 3}+ of our ${TOOL_COUNT} tools already. Pro removes the daily image cap and takes up to 500 files at once.`;
+      return `You've explored ${toolsExplored ?? 3}+ of our ${TOOL_COUNT} tools already. Pro takes up to 500 files at once and gives you 200 AI credits a day.`;
     case "lut_export":
       return "Pro applies your LUT to up to 500 photos at once and exports unlimited .cube files. Free always includes single-photo exports — no change there.";
     default: {

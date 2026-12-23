@@ -17,7 +17,7 @@ const TOOL_URL = `${APP_URL}/tools/pdf-merge`;
 export const metadata: Metadata = {
   title: "Merge PDF Files — Free, Browser-Based",
   description:
-    "Merge multiple PDF files into one online free. Drag to reorder, up to 10 files (50 on Pro), no signup, no upload. 100% in your browser — files stay private.",
+    "Merge multiple PDF files into one online free. Drag to reorder, up to 10 files (500 on Pro), no signup, no upload. 100% in your browser — files stay private.",
   keywords: [
     "merge pdf",
     "combine pdf",
@@ -101,7 +101,7 @@ export default function PdfMergePage() {
         steps={[
           {
             title: "Drop your PDF files",
-            desc: "Drag and drop PDF files onto the upload area — up to 10 per batch (50 on Pro). Max 100 MB each.",
+            desc: "Drag and drop PDF files onto the upload area — up to 10 per batch (500 on Pro). Max 100 MB each.",
           },
           {
             title: "Drag rows to reorder",
@@ -113,7 +113,7 @@ export default function PdfMergePage() {
           },
         ]}
         proTip={{
-          text: "Merging lots of big PDFs? Clear the tab cache first, or upgrade to Pro for 50 files per batch.",
+          text: "Merging lots of big PDFs? Clear the tab cache first, or upgrade to Pro for 500 files per batch.",
           linkLabel: "Convert JPGs to a single PDF",
           linkHref: "/tools/jpg-to-pdf",
         }}
@@ -201,7 +201,7 @@ export default function PdfMergePage() {
                 "@type": "HowToStep",
                 position: 1,
                 name: "Drop your PDF files",
-                text: "Drag and drop PDF files onto the upload area. You can merge up to 10 files on the Free plan and 50 on Pro.",
+                text: "Drag and drop PDF files onto the upload area. You can merge up to 10 files on the Free plan and 500 on Pro.",
                 url: TOOL_URL,
               },
               {
@@ -256,7 +256,7 @@ export default function PdfMergePage() {
                 featureList: [
                   "Merge multiple PDFs into one",
                   "Drag-and-drop reorder",
-                  "Up to 10 files (50 on Pro)",
+                  "Up to 10 files (500 on Pro)",
                   "Up to 100 MB per file",
                   "Client-side — no upload",
                 ],

@@ -75,7 +75,7 @@ const features = [
     icon: <CheckCircle2 className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "Batch framing with ZIP",
     description:
-      "Drop up to 20 images at once (free) or 200 on Pro. Apply the same border settings to all files in one click and download as a single ZIP archive.",
+      "Drop up to 20 images at once (free) or 500 on Pro. Apply the same border settings to all files in one click and download as a single ZIP archive.",
   },
 ];
 
@@ -301,7 +301,7 @@ export default function AddBorderPage() {
                   "Per-side advanced mode for asymmetric frames (polaroid effect)",
                   "Expand mode — canvas grows, image untouched",
                   "Inset mode — maintains original image dimensions",
-                  "Batch process up to 20 images at once (free) / 200 with Pro",
+                  "Batch process up to 20 images at once (free) / 500 with Pro",
                   "Download all as ZIP archive",
                   "Client-side only — files never leave your browser",
                 ],

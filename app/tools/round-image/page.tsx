@@ -75,7 +75,7 @@ const features = [
     icon: <CheckCircle2 className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "Batch with ZIP download",
     description:
-      "Drop up to 20 images at once (free) or 200 on Pro. Apply the same shape to every file in one click and download a ZIP archive with all rounded PNGs.",
+      "Drop up to 20 images at once (free) or 500 on Pro. Apply the same shape to every file in one click and download a ZIP archive with all rounded PNGs.",
   },
 ];
 
@@ -281,7 +281,7 @@ export default function RoundImagePage() {
                   "Rounded corners with custom radius (4–400 px)",
                   "Transparent PNG output — alpha channel preserved",
                   "Canvas API — 100% client-side, no upload",
-                  "Batch process up to 20 images at once (free) / 200 with Pro",
+                  "Batch process up to 20 images at once (free) / 500 with Pro",
                   "Download all as ZIP archive",
                 ],
               },
@@ -333,7 +333,7 @@ export default function RoundImagePage() {
                     name: "Can I round multiple images at the same time?",
                     acceptedAnswer: {
                       "@type": "Answer",
-                      text: "Yes. Drop up to 20 images at once on the free plan (200 on Pro). All files are processed with the same shape settings and can be downloaded as individual PNGs or as a single ZIP archive.",
+                      text: "Yes. Drop up to 20 images at once on the free plan (500 on Pro). All files are processed with the same shape settings and can be downloaded as individual PNGs or as a single ZIP archive.",
                     },
                   },
                 ],

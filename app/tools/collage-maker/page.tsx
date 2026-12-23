@@ -193,7 +193,7 @@ export default function CollageMakerPage() {
             How many photos can I combine?
           </h3>
           <p className="text-[15px] md:text-base text-grey leading-[1.65]">
-            You can load up to 20 photos in the free tier (200 with Pro). The available grid
+            You can load up to 20 photos in the free tier (500 with Pro). The available grid
             layouts adapt to how many photos you have: with 4 photos the 2×2 layout unlocks, with
             9 photos the 3×3 is available. The tool uses the first N photos for the selected layout
             (where N = rows × columns). Any extras are ignored but can be swapped in by reordering

@@ -72,7 +72,7 @@ const features = [
     icon: <Film className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "Batch + quality presets",
     description:
-      "Convert up to 10 GIFs per batch (100 on Pro). Pick High (8 Mbps), Balanced (3.5 Mbps), or Small (1.5 Mbps) based on your target.",
+      "Convert up to 10 GIFs per batch (500 on Pro). Pick High (8 Mbps), Balanced (3.5 Mbps), or Small (1.5 Mbps) based on your target.",
   },
 ];
 
@@ -101,7 +101,7 @@ export default function GifToMp4Page() {
         steps={[
           {
             title: "Drop your GIF files",
-            desc: "Drag and drop animated .gif files — up to 10 per batch (100 on Pro). Max 50 MB each.",
+            desc: "Drag and drop animated .gif files — up to 10 per batch (500 on Pro). Max 50 MB each.",
           },
           {
             title: "Pick a quality preset",
@@ -197,7 +197,7 @@ export default function GifToMp4Page() {
           </h3>
           <div data-tts-skip className="rounded-2xl bg-paper p-5">
             <p className="text-[15px] md:text-base text-grey leading-[1.65]">
-              SammaPix GIF to MP4 converts animated GIF files to MP4 (or WebM) for free, entirely in your browser using the ImageDecoder and MediaRecorder APIs — your files never leave your device. MP4 files produced by modern H.264 encoding are typically 80-90% smaller than the source GIF while keeping the same visuals. The free tier supports up to 10 GIFs per batch (100 on Pro) with three quality presets: High (8 Mbps), Balanced (3.5 Mbps), and Small (1.5 Mbps). The resulting MP4 auto-plays silently on Twitter, Discord, Reddit, and all major platforms just like a GIF.
+              SammaPix GIF to MP4 converts animated GIF files to MP4 (or WebM) for free, entirely in your browser using the ImageDecoder and MediaRecorder APIs — your files never leave your device. MP4 files produced by modern H.264 encoding are typically 80-90% smaller than the source GIF while keeping the same visuals. The free tier supports up to 10 GIFs per batch (500 on Pro) with three quality presets: High (8 Mbps), Balanced (3.5 Mbps), and Small (1.5 Mbps). The resulting MP4 auto-plays silently on Twitter, Discord, Reddit, and all major platforms just like a GIF.
             </p>
           </div>
         </div>
@@ -226,7 +226,7 @@ export default function GifToMp4Page() {
                 "@type": "HowToStep",
                 position: 1,
                 name: "Drop your GIF files",
-                text: "Drag and drop animated .gif files onto the upload area. You can convert up to 10 GIFs per batch on the Free plan and 100 on Pro.",
+                text: "Drag and drop animated .gif files onto the upload area. You can convert up to 10 GIFs per batch on the Free plan and 500 on Pro.",
                 url: TOOL_URL,
               },
               {
@@ -281,7 +281,7 @@ export default function GifToMp4Page() {
                 featureList: [
                   "GIF to MP4 conversion",
                   "Fallback to WebM",
-                  "Batch up to 10 files (100 on Pro)",
+                  "Batch up to 10 files (500 on Pro)",
                   "Quality presets (High / Balanced / Small)",
                   "Up to 50 MB per file",
                   "ZIP download for batches",

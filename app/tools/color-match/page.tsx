@@ -91,7 +91,7 @@ const faqs = [
   {
     question: "Is it really free? Any signup needed?",
     answer:
-      "Yes, 100% free with no signup, no watermark, no upload. The LUT generation + batch apply run entirely in your browser. Free batch: up to 50 photos per session. Pro: 300 per session.",
+      "Yes, 100% free with no signup, no watermark, no upload. The LUT generation + batch apply run entirely in your browser. Free batch: up to 50 photos per session. Pro: 500 per session.",
   },
   {
     question: "When does the LUT generator work best?",
@@ -191,7 +191,7 @@ export default function ColorMatchPage() {
           name="Color Match"
           title="Free LUT Generator."
           sub={"Give a batch of 50 photos a cinematic color grade in one click. Pick from 14 built-in looks (Teal & Orange, Kodak, Noir, Golden Hour…), or extract a 3D LUT from a reference photo, or upload your existing .cube from Lightroom, Premiere, VSCO. Export as .cube. Browser-based, free, no upload, no signup."}
-          chips={["Real 3D LUT (trilinear interp.)", "Export .cube for Lightroom/Premiere", "Up to 50 photos (300 Pro)", "Browser-based, no upload"]}
+          chips={["Real 3D LUT (trilinear interp.)", "Export .cube for Lightroom/Premiere", "Up to 50 photos (500 Pro)", "Browser-based, no upload"]}
         />
         <ToolStage kind={toolKind("color-match")} text={stageText("color-match")}>
           <ColorMatchClient />

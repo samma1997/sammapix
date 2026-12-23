@@ -10,7 +10,7 @@ import { toolIcon } from "@/lib/dashboard/dash-tools";
 
 export const metadata: Metadata = { title: "AI tools | SammaPix", robots: { index: false, follow: false } };
 
-type T = { slug: string; name: string; text: string; tag: string; free?: boolean };
+type T = { slug: string; name: string; text: string; tag: string };
 const GROUPS: { title: string; tools: T[] }[] = [
   { title: "Uses your AI credits", tools: [
     { slug: "ai-rename", name: "AI Rename", text: "File names that say what is in the photo.", tag: "1 credit per photo" },
@@ -19,13 +19,11 @@ const GROUPS: { title: string; tools: T[] }[] = [
     { slug: "image-to-text", name: "Image to Text", text: "Pulls the text out of photos, screenshots and scans.", tag: "1 credit per image" },
     { slug: "extract-document", name: "Extract Document", text: "Reads receipts and invoices: vendor, date, total, line items.", tag: "1 credit per document" },
     { slug: "transcribe", name: "Transcribe", text: "Video or audio to text and SRT subtitles, with timestamps.", tag: "1 credit per file" },
-  ] },
-  { title: "Free", tools: [
-    { slug: "smartsort", name: "AI Photo Sort", text: "Sorts your images into categories.", tag: "Free · limited per minute", free: true },
+    { slug: "smartsort", name: "AI Photo Sort", text: "Sorts your images into categories.", tag: "1 credit per photo" },
   ] },
   { title: "Several steps in one", tools: [
-    { slug: "weblift", name: "Web Optimize", text: "Compress, WebP and AI rename in one click.", tag: "AI rename step included" },
-    { slug: "blogdrop", name: "Blog Ready", text: "Compress, resize to 1200 px, WebP and AI names in one drop.", tag: "AI rename step included" },
+    { slug: "weblift", name: "Web Optimize", text: "Compress, WebP and AI rename in one drop.", tag: "2 steps on Free, all on Pro" },
+    { slug: "blogdrop", name: "Blog Ready", text: "Compress, resize to 1200 px, WebP and AI names in one drop.", tag: "2 steps on Free, all on Pro" },
   ] },
 ];
 
@@ -51,7 +49,7 @@ export default function AiToolsPage() {
                 <PixelIcon kind={toolIcon(t.slug)} size={32} />
                 <span className="font-display text-[21px] font-bold leading-tight tracking-[-0.02em]">{t.name}</span>
                 <span className="flex-1 text-sm leading-[1.45] text-[#3A3A3A]">{t.text}</span>
-                <span className={`self-start rounded-full px-2 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.06em] ${t.free ? "bg-ink text-lime" : "bg-white shadow-[inset_0_0_0_1.5px_#0A0A0A]"}`}>{t.tag}</span>
+                <span className={`self-start rounded-full px-2 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.06em] bg-white shadow-[inset_0_0_0_1.5px_#0A0A0A]`}>{t.tag}</span>
                 <span className="text-sm font-bold">Open {t.name} →</span>
               </Link>
             ))}

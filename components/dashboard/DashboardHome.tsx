@@ -15,6 +15,7 @@ import { searchTools } from "@/components/layout/NavSearch";
 import { GROUPS } from "@/lib/all-tools";
 import { TOOL_COUNT } from "@/lib/constants";
 import { DASH_TOOLS, PERSONAS, PERSONA_KEY, dashTool, describeFile, fileSize, toolIcon } from "@/lib/dashboard/dash-tools";
+import { PERSONA_CHAIN, chainHref, mostUsed, stepName, usualChain } from "@/lib/dashboard/for-you";
 import { setHandoff } from "@/lib/dashboard/file-handoff";
 import { clearRecents, getFavoriteSlugs, getRecentSlugs, getRecentWhen, toggleFavorite } from "@/lib/dashboard/tool-history";
 import type { Persona } from "@/types/persona";
@@ -66,7 +67,7 @@ const Head = ({ title, children }: { title: string; children?: React.ReactNode }
 );
 
 // ── Riquadro lime: lascia un file, poi scegli ────────────────────────────────
-function DropCard({ recents }: { recents: string[] }) {
+function DropCard({ recents, most, chain }: { recents: string[]; most: string[]; chain: string[] | null }) {
   const router = useRouter();
   const input = useRef<HTMLInputElement>(null);
   const [files, setFiles] = useState<File[]>([]);
@@ -100,13 +101,16 @@ function DropCard({ recents }: { recents: string[] }) {
   if (first && !actions.length && info?.ext) {
     actions = searchTools(info.ext).list.map((t) => ({ title: t.name, slug: t.href.split("/").pop() || "" }));
   }
-  const usual = actions.find((a) => recents.includes(a.slug))?.slug;
+  const usual = [...most, ...recents].find((s) => actions.some((a) => a.slug === s));
   if (usual) actions = [...actions.filter((a) => a.slug === usual), ...actions.filter((a) => a.slug !== usual)];
 
   const go = (slug: string) => {
     setHandoff(files, slug);
     router.push(`/dashboard/tools/${slug}`);
   };
+  // Le foto entrano nella catena di sempre senza sceglierle due volte.
+  const canChain = !!chain && files.length > 0 && files.every((f) => /\.(jpe?g|png|webp)$/i.test(f.name));
+  const goChain = () => { setHandoff(files, "studio"); router.push(chainHref(chain!)); };
   const picker = (
     <input ref={input} type="file" multiple className="hidden" onChange={(e) => { const l = Array.from(e.target.files ?? []); if (l.length) setFiles(l); e.target.value = ""; }} />
   );
@@ -143,6 +147,16 @@ function DropCard({ recents }: { recents: string[] }) {
       <h2 className="m-0 font-display text-[22px] font-bold leading-tight tracking-[-0.035em] md:text-[28px]">
         {actions.length ? "What do you want to do with it?" : "We have no tool for this kind of file yet."}
       </h2>
+      {canChain && (
+        <button type="button" onClick={goChain} className={`flex items-center gap-3 rounded-xl bg-white p-3.5 text-left shadow-[inset_0_0_0_2px_#0A0A0A] transition-[transform,background-color,color] duration-200 ${EASE} hover:bg-ink hover:text-white active:scale-[.98]`}>
+          <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center bg-lime"><PixelIcon kind="node" size={20} /></span>
+          <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+            <span className="text-[15px] font-bold leading-tight">{chain!.map(stepName).join(" → ")}, in one go</span>
+            <span className="text-xs">Your usual steps, in Node Studio</span>
+          </span>
+          <span aria-hidden="true">→</span>
+        </button>
+      )}
       {actions.length > 0 && (
         <div className="grid gap-2.5 md:grid-cols-2 xl:grid-cols-3">
           {actions.map((a, i) => (
@@ -169,6 +183,26 @@ function DropCard({ recents }: { recents: string[] }) {
   );
 }
 
+// ── Una catena pronta: quella che fa di solito, o una per il suo lavoro ──────
+function ChainCard({ slugs, label, text }: { slugs: string[]; label: string; text: string }) {
+  return (
+    <section className="flex flex-col gap-5 rounded-[18px] p-5 shadow-[inset_0_0_0_2px_#0A0A0A] md:p-6">
+      <div className="flex flex-col gap-1"><h2 className={H2}>{label}</h2><p className="m-0 text-sm text-grey">{text}</p></div>
+      <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
+        <ol className="m-0 flex list-none flex-wrap items-center gap-y-3 p-0">
+          {slugs.map((s, i) => (
+            <li key={s} className="flex items-center">
+              {i > 0 && <span aria-hidden="true" className="h-0.5 w-4 bg-ink md:w-7" />}
+              <span className="inline-flex h-12 items-center gap-2 rounded-xl px-3 text-sm font-bold shadow-[inset_0_0_0_1.5px_#0A0A0A]"><PixelIcon kind={toolIcon(s)} size={18} />{stepName(s)}</span>
+            </li>
+          ))}
+        </ol>
+        <Link href={chainHref(slugs)} className={`inline-flex h-12 shrink-0 items-center justify-center rounded-xl bg-ink px-5 text-sm font-bold text-white transition-colors duration-200 ${EASE} hover:bg-lime hover:text-ink`}>Open this chain</Link>
+      </div>
+    </section>
+  );
+}
+
 const Note = ({ children, onClose }: { children: React.ReactNode; onClose: () => void }) => (
   <div role="status" className="flex items-start justify-between gap-4 rounded-2xl bg-ink px-5 py-4 text-[15px] text-white">
     <p className="m-0">{children}</p>
@@ -188,6 +222,8 @@ export default function DashboardHome({ userName, userPlan }: { userName: string
   const [recents, setRecents] = useState<string[]>([]);
   const [when, setWhen] = useState<Record<string, number>>({});
   const [favs, setFavs] = useState<string[]>([]);
+  const [most, setMost] = useState<{ slug: string; times: number }[]>([]);
+  const [chain, setChain] = useState<string[] | null>(null);
   const [ready, setReady] = useState(false);
 
   // Ritorno dal pagamento del Day Pass: rilegge subito la sessione, così il piano è già Pro.
@@ -205,6 +241,8 @@ export default function DashboardHome({ userName, userPlan }: { userName: string
     setRecents(getRecentSlugs().filter(dashTool));
     setWhen(getRecentWhen());
     setFavs(getFavoriteSlugs().filter(dashTool));
+    setMost(mostUsed().filter((m) => dashTool(m.slug)));
+    setChain(usualChain());
   }, []);
   useEffect(() => {
     read();
@@ -224,6 +262,10 @@ export default function DashboardHome({ userName, userPlan }: { userName: string
     window.dispatchEvent(new CustomEvent("sammapix-persona-change", { detail: p === "skipped" ? null : p }));
   };
   const role = PERSONAS.find((p) => p.id === persona);
+  // Ogni tool compare una volta sola: prima i più usati, poi i recenti, poi i consigli per il lavoro.
+  const top = most.slice(0, 4);
+  const latest = recents.filter((s) => !top.some((t) => t.slug === s)).slice(0, 4);
+  const forRole = role?.tools.filter((s) => !top.some((t) => t.slug === s) && !latest.includes(s)) ?? [];
 
   return (
     <DashPage>
@@ -234,18 +276,31 @@ export default function DashboardHome({ userName, userPlan }: { userName: string
       <div className="flex flex-col gap-1.5">
         <span className={`min-h-[17px] text-grey ${MONO}`}>{today}</span>
         <div className="flex flex-wrap items-center gap-3">
-          <h1 className="m-0 font-display text-[30px] font-bold leading-[1.05] tracking-[-0.045em] md:text-[44px]">Welcome back{firstName ? `, ${firstName}` : ""}</h1>
+          <h1 className="m-0 font-display text-[30px] font-bold leading-[1.05] tracking-[-0.045em] md:text-[44px]">Welcome{ready && recents.length > 0 ? " back" : ""}{firstName ? `, ${firstName}` : ""}</h1>
           <span className={`px-2.5 py-1 shadow-[inset_0_0_0_1.5px_#0A0A0A] ${MONO} ${isPro ? "bg-lime" : ""}`}>{isPro ? "Pro" : "Free"}</span>
           {role && <span className={`bg-paper px-2.5 py-1 text-grey ${MONO}`}>{role.label}</span>}
         </div>
       </div>
 
-      <DropCard recents={recents} />
+      <DropCard recents={recents} most={most.map((m) => m.slug)} chain={chain} />
 
-      {recents.length > 0 && (
+      {chain ? (
+        <ChainCard slugs={chain} label="Your usual steps, in one go" text="You often use these tools one after the other. Node Studio runs them together on all your photos." />
+      ) : role && !asking ? (
+        <ChainCard slugs={PERSONA_CHAIN[role.id]} label={`A ready chain for ${role.plural}`} text="Drop your photos once, get them back with every step done. You can change each step." />
+      ) : null}
+
+      {top.length > 0 && (
         <section>
-          <Head title="Recently used"><button type="button" onClick={clearRecents} className={LINK}>Clear</button></Head>
-          <div className={GRID}>{recents.slice(0, 4).map((s) => <Tile key={s} slug={s} fav={favs.includes(s)} when={ago(when[s])} />)}</div>
+          <Head title="You use these most"><button type="button" onClick={clearRecents} className={LINK}>Clear</button></Head>
+          <div className={GRID}>{top.map((m) => <Tile key={m.slug} slug={m.slug} fav={favs.includes(m.slug)} when={`${m.times} times`} />)}</div>
+        </section>
+      )}
+
+      {latest.length > 0 && (
+        <section>
+          <Head title="Recently opened">{top.length === 0 && <button type="button" onClick={clearRecents} className={LINK}>Clear</button>}</Head>
+          <div className={GRID}>{latest.map((s) => <Tile key={s} slug={s} fav={favs.includes(s)} when={ago(when[s])} />)}</div>
         </section>
       )}
 
@@ -271,10 +326,10 @@ export default function DashboardHome({ userName, userPlan }: { userName: string
         </section>
       )}
 
-      {role && !asking && (
+      {role && !asking && forRole.length > 0 && (
         <section>
           <Head title={`For ${role.plural}`}><button type="button" onClick={() => setAsking(true)} className={LINK}>Change profile</button></Head>
-          <div className={GRID}>{role.tools.map((s) => <Tile key={s} slug={s} fav={favs.includes(s)} />)}</div>
+          <div className={GRID}>{forRole.map((s) => <Tile key={s} slug={s} fav={favs.includes(s)} />)}</div>
         </section>
       )}
 

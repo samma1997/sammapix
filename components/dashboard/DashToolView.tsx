@@ -2,38 +2,36 @@
 
 // Tool aperto dentro la dashboard (rebrand 2026, tavola "Dash · Tool"): testa con stella,
 // i 3 passi e il riquadro lime (gli stessi delle pagine pubbliche), a destra limiti e altri tool.
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import PixelIcon from "@/components/brand/PixelIcon";
 import ToolStage from "@/components/tool-ui/ToolStage";
-import { DashPage, PlanCard, mb } from "@/components/dashboard/shell/DashAside";
+import { DashPage, PlanCard } from "@/components/dashboard/shell/DashAside";
 import { useIsPro } from "@/components/dashboard/shell/dash-data";
 import { BTN_ON_INK, CreditsBar, EASE, LINK, MONO, useDayPass } from "@/components/dashboard/shell/dash-ui";
-import { MAX_FILES_PRO, MAX_FILES_REGISTERED, MAX_FILE_SIZE_FREE, MAX_FILE_SIZE_PRO, PRICE_PRO_MONTHLY } from "@/lib/constants";
+import { PRICE_PRO_MONTHLY } from "@/lib/constants";
 import { DASH_TOOLS, dashTool, toolIcon } from "@/lib/dashboard/dash-tools";
-import { isFavorite, toggleFavorite } from "@/lib/dashboard/tool-history";
+import { chainHref, stepName, usualChain, usualNext } from "@/lib/dashboard/for-you";
+import { isFavorite, recordToolWork, toggleFavorite } from "@/lib/dashboard/tool-history";
+import { limitsFor } from "@/lib/dashboard/tool-limits";
 import { stageText, toolKind } from "@/lib/tool-kind";
 import { TOOLS } from "@/lib/tools-metadata";
 
 // Tool che usano le azioni AI del giorno.
-const AI = new Set(["ai-rename", "alt-text", "ai-organize", "image-to-text", "extract-document", "transcribe", "weblift", "blogdrop"]);
+const AI = new Set(["ai-rename", "alt-text", "ai-organize", "image-to-text", "extract-document", "transcribe", "smartsort", "weblift", "blogdrop"]);
 
 function Limits({ slug }: { slug: string }) {
   const pro = useIsPro();
   const [busy, dayPass] = useDayPass(`dashboard_tool_${slug}`);
-  // I numeri qui sotto valgono per i tool che lavorano sulle immagini; gli altri mostrano il piano.
-  if (toolKind(slug) !== "img" && !AI.has(slug)) return <PlanCard />;
-  const rows: [string, string, string][] = [
-    ["Images at once", String(MAX_FILES_REGISTERED), String(MAX_FILES_PRO)],
-    ["Size per image", mb(MAX_FILE_SIZE_FREE), mb(MAX_FILE_SIZE_PRO)],
-  ];
+  const rows = limitsFor(slug);
+  if (!rows.length && !AI.has(slug)) return <PlanCard />;
   return (
     <section className="flex flex-col gap-3 rounded-2xl bg-ink p-5 text-white" aria-label="Your limits">
       <span className={`${MONO} text-lime`}>Your limits · {pro ? "Pro" : "Free"}</span>
       {AI.has(slug) && <div className="border-b border-[#333] pb-3"><CreditsBar dark /></div>}
-      {toolKind(slug) === "img" && rows.map(([k, a, b]) => (
+      {rows.map(([k, a, b]) => (
         <div key={k} className="flex justify-between gap-3 text-[13px]">
-          <span className="text-[#A3A3A3]">{k}</span><span className="font-bold">{pro ? b : `${a} → ${b}`}</span>
+          <span className="text-[#A3A3A3]">{k}</span><span className="font-bold">{pro ? b : a === b ? a : `${a} → ${b}`}</span>
         </div>
       ))}
       {!pro && (
@@ -55,28 +53,54 @@ export default function DashToolView({ slug, label, tagline, steps, proTip, chil
   children: React.ReactNode;
 }) {
   const [fav, setFav] = useState(false);
+  // Le abitudini di chi usa il tool: cosa apre dopo, e la catena che fa a mano.
+  const [next, setNext] = useState<string | null>(null);
+  const [chain, setChain] = useState<string[] | null>(null);
   useEffect(() => {
-    const read = () => setFav(isFavorite(slug));
+    const read = () => { setFav(isFavorite(slug)); setNext(usualNext(slug)); setChain(usualChain(slug)); };
     read();
     window.addEventListener("sammapix-tools-changed", read);
     return () => window.removeEventListener("sammapix-tools-changed", read);
   }, [slug]);
 
+
+  // "Usato" vuol dire che il tool ha ricevuto qualcosa, non che la pagina è stata aperta. Una volta per visita.
+  const work = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = work.current;
+    if (!el) return;
+    const kinds = ["change", "input", "drop"] as const;
+    const off = () => kinds.forEach((k) => el.removeEventListener(k, once));
+    const once = () => { off(); recordToolWork(slug); };
+    kinds.forEach((k) => el.addEventListener(k, once));
+    return off;
+  }, [slug]);
+
   const kind = toolKind(slug);
   const me = dashTool(slug);
   const related = (TOOLS[slug]?.relatedTools ?? []).map((id) => dashTool(id)).filter((t): t is NonNullable<typeof t> => !!t && t.slug !== slug);
-  const more = (related.length >= 3 ? related : [...related, ...DASH_TOOLS.filter((t) => t.g === me?.g && t.slug !== slug && !related.includes(t))]).slice(0, 4);
+  const list = (related.length >= 3 ? related : [...related, ...DASH_TOOLS.filter((t) => t.g === me?.g && t.slug !== slug && !related.includes(t))]).slice(0, 4);
+  const usual = next ? dashTool(next) : undefined;
+  const more = usual ? [usual, ...list.filter((t) => t.slug !== usual.slug)].slice(0, 4) : list;
   const same = kind === "img" ? "Same images, other tool" : kind === "pdf" ? "Same PDF, other tool" : kind === "vid" ? "Same video, other tool" : "Other tools like this";
 
   const aside = (
     <aside className="flex w-full shrink-0 flex-col gap-4 lg:sticky lg:top-6 lg:w-[290px] xl:w-[320px]">
       <Limits slug={slug} />
+      {chain && (
+        <section className="flex flex-col gap-3 rounded-[14px] bg-lime p-[18px] shadow-[inset_0_0_0_1.5px_#0A0A0A]">
+          <span className={MONO}>Your usual steps</span>
+          <span className="font-display text-xl font-bold leading-tight tracking-[-0.03em]">{chain.map(stepName).join(" → ")}</span>
+          <span className="text-[13px] leading-normal">You often use them one after the other. Node Studio does them in one go.</span>
+          <Link href={chainHref(chain)} className="inline-flex h-11 items-center justify-center rounded-xl bg-ink text-sm font-bold text-white hover:bg-white hover:text-ink">Open this chain</Link>
+        </section>
+      )}
       {more.length > 0 && (
         <section className="flex flex-col rounded-[14px] p-[18px] shadow-[inset_0_0_0_1.5px_#0A0A0A]">
           <h2 className={`m-0 mb-2.5 text-grey ${MONO}`}>{same}</h2>
           {more.map((t) => (
             <Link key={t.slug} href={t.href} className={`flex items-center gap-2.5 border-t border-hair py-2.5 text-sm font-semibold transition-[background-color,padding] duration-200 ${EASE} hover:bg-lime hover:px-2`}>
-              <PixelIcon kind={toolIcon(t.slug)} size={18} /><span className="flex-1">{t.name}</span><span aria-hidden="true">→</span>
+              <PixelIcon kind={toolIcon(t.slug)} size={18} /><span className="flex min-w-0 flex-1 flex-col">{t.name}{t.slug === next && <span className="text-xs font-normal text-grey">You often use it next</span>}</span><span aria-hidden="true">→</span>
             </Link>
           ))}
         </section>
@@ -113,7 +137,7 @@ export default function DashToolView({ slug, label, tagline, steps, proTip, chil
         </div>
       </div>
 
-      <ToolStage kind={kind} text={stageText(slug)} slug={slug}>{children}</ToolStage>
+      <div ref={work}><ToolStage kind={kind} text={stageText(slug)} slug={slug}>{children}</ToolStage></div>
 
       {steps && steps.length > 0 && (
         <details className="group border-y border-ink">

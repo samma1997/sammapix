@@ -208,7 +208,7 @@ export default function WebpToPngPage() {
                 "@type": "HowToStep",
                 position: 1,
                 name: "Drop your WebP files",
-                text: "Drag and drop WebP files onto the upload area. Up to 20 WebPs per batch on Free, 200 on Pro.",
+                text: "Drag and drop WebP files onto the upload area. Up to 20 WebPs per batch on Free, 500 on Pro.",
                 url: TOOL_URL,
               },
               {

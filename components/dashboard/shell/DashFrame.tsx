@@ -60,7 +60,7 @@ function AccountMenu({ user }: { user: DashUser }) {
             <p className={`m-0 mt-1.5 text-grey ${MONO}`}>{pro ? "Pro" : "Free"} plan</p>
           </div>
           {items.map(([t, h]) => <Link key={h} href={h} className={row}>{t}</Link>)}
-          {!pro && <Link href="/dashboard/upgrade" className={`${row} bg-lime hover:bg-ink hover:text-lime`}>Go Pro</Link>}
+          {!pro && <Link href="/dashboard/upgrade" className="flex w-full items-center bg-lime px-4 py-2.5 text-left text-sm font-bold text-ink hover:bg-ink hover:text-lime focus-visible:bg-ink focus-visible:text-lime focus-visible:outline-none">Go Pro</Link>}
           <button type="button" onClick={() => signOut({ callbackUrl: "/" })} className={`${row} border-t border-hair`}>Sign out</button>
         </div>
       )}
