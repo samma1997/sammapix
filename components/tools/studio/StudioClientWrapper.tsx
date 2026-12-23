@@ -21,7 +21,7 @@ const StudioCanvas = dynamic(() => import("./StudioCanvas"), {
 export default function StudioClientWrapper({ chain }: { chain?: string }) {
   const steps = useMemo(() => chainSteps(chain), [chain]);
   const [files, setFiles] = useState<File[] | null>(null);
-  useEffect(() => { const f = takeHandoff("studio"); setFiles((cur) => f ?? cur ?? []); }, []);
+  useEffect(() => { const f = takeHandoff("studio", "image/*"); setFiles((cur) => f ?? cur ?? []); }, []);
   if (!files) return null;
   return <StudioCanvas startSteps={steps} startFiles={files} />;
 }

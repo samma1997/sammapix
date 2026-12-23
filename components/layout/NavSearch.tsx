@@ -9,7 +9,7 @@ import dynamic from "next/dynamic";
 import { usePathname, useRouter } from "next/navigation";
 import { TOOLS } from "@/lib/tools-metadata";
 import { getFavoriteSlugs, getRecentSlugs } from "@/lib/dashboard/tool-history";
-import { setHandoff } from "@/lib/dashboard/file-handoff";
+import { keepFiles, setHandoff, useKeptFiles } from "@/lib/dashboard/file-handoff";
 
 const NavDrop = dynamic(() => import("@/components/layout/NavDrop"), { ssr: false, loading: () => <div className="h-[112px]" /> });
 
@@ -162,7 +162,8 @@ export default function NavSearch({ placeholder, variant = "nav", toHref }: { pl
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [q, setQ] = useState("");
-  const [files, setFiles] = useState<File[]>([]);
+  const files = useKeptFiles(); // resta qui anche cambiando pagina, finché non lo togli
+  const [fresh, setFresh] = useState(false); // appena arrivato: Invio apre la prima azione
   const file = files[0] ?? null;
   const [dragMime, setDragMime] = useState<string | null>(null); // un file sta passando sopra la pagina
   const [sel, setSel] = useState(0);
@@ -178,10 +179,11 @@ export default function NavSearch({ placeholder, variant = "nav", toHref }: { pl
     () => mine.map((s) => ITEMS.find((i) => i.href.split("/").pop() === s)).filter((i): i is Item => !!i).slice(0, 6),
     [mine]
   );
-  const empty = !q.trim() && !file;
+  const empty = !q.trim();
+  const take = useCallback((l: File[]) => { if (l.length) { keepFiles(l); setQ(""); setFresh(true); setOpen(true); } }, []);
 
   const res = useMemo(
-    () => (file ? { list: [], fixed: undefined } : empty ? { list: own, fixed: undefined } : searchTools(q, 6, mine)),
+    () => (empty ? (file ? { list: [], fixed: undefined } : { list: own, fixed: undefined }) : searchTools(q, 6, mine)),
     [q, file, empty, own, mine]
   );
 
@@ -223,8 +225,7 @@ export default function NavSearch({ placeholder, variant = "nav", toHref }: { pl
     const onDropPage = (e: DragEvent) => {
       if (e.defaultPrevented || !hasFiles(e) || !mine()) return;
       e.preventDefault();
-      const l = Array.from(e.dataTransfer!.files);
-      if (l.length) { setFiles(l); setOpen(true); }
+      take(Array.from(e.dataTransfer!.files));
     };
     window.addEventListener("dragover", onOver);
     window.addEventListener("dragleave", onLeave);
@@ -236,17 +237,19 @@ export default function NavSearch({ placeholder, variant = "nav", toHref }: { pl
       window.removeEventListener("drop", onEnd, true);
       window.removeEventListener("drop", onDropPage);
     };
-  }, [hero]);
+  }, [hero, take]);
+
+  useEffect(() => { if (!open) setFresh(false); }, [open]);
 
   const go = useCallback(
     (it?: Item) => {
       if (!it) return;
       setOpen(false);
       setQ("");
-      setFiles([]);
+      if (files.length) setHandoff(files, it.href.split("/").pop() || "", true);
       router.push(toHref ? toHref(it.href) : it.href);
     },
-    [router, toHref]
+    [router, toHref, files]
   );
 
   const pick = useCallback(
@@ -254,7 +257,6 @@ export default function NavSearch({ placeholder, variant = "nav", toHref }: { pl
       setHandoff(list, slug);
       setOpen(false);
       setQ("");
-      setFiles([]);
       setDragMime(null);
       router.push(toHref ? toHref(`/tools/${slug}`) : `/tools/${slug}`);
     },
@@ -264,8 +266,7 @@ export default function NavSearch({ placeholder, variant = "nav", toHref }: { pl
   const onDrop = (e: React.DragEvent) => {
     e.preventDefault();
     e.nativeEvent.stopPropagation(); // il file è per la ricerca, non per il tool della pagina
-    const l = Array.from(e.dataTransfer.files);
-    if (l.length) { setFiles(l); setOpen(true); }
+    take(Array.from(e.dataTransfer.files));
   };
 
   return (
@@ -280,19 +281,36 @@ export default function NavSearch({ placeholder, variant = "nav", toHref }: { pl
         }
       >
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg>
+        {file && (
+          <span className={`inline-flex min-w-0 shrink items-center gap-1 rounded-md bg-lime pl-2 font-bold text-ink shadow-[inset_0_0_0_1.5px_#0A0A0A] ${hero ? "h-10 max-w-[45%] text-sm" : "h-8 max-w-[48%] text-[13px]"}`}>
+            <span className="truncate">{file.name}</span>
+            {files.length > 1 && <span className="shrink-0">+{files.length - 1}</span>}
+            <button
+              type="button"
+              aria-label={tt(`Remove ${file.name}`, `Togli ${file.name}`)}
+              onClick={(e) => { e.preventDefault(); keepFiles([]); setFresh(false); inputRef.current?.focus(); }}
+              className="inline-flex h-8 w-7 shrink-0 items-center justify-center text-base leading-none hover:text-grey"
+            >
+              ×
+            </button>
+          </span>
+        )}
         <input
           ref={inputRef}
-          value={file ? file.name : q}
-          onChange={(e) => { setFiles([]); setQ(e.target.value); setOpen(true); }}
+          value={q}
+          onChange={(e) => { setQ(e.target.value); setOpen(true); }}
           onFocus={() => setOpen(true)}
           onClick={() => setOpen(true)}
           onKeyDown={(e) => {
             if (e.key === "ArrowDown") { e.preventDefault(); setSel((s) => Math.min(s + 1, res.list.length - 1)); }
             if (e.key === "ArrowUp") { e.preventDefault(); setSel((s) => Math.max(s - 1, 0)); }
-            if (e.key === "Enter") go(res.list[sel]);
+            if (e.key === "Enter") {
+              if (file && empty) boxRef.current?.querySelector<HTMLButtonElement>("[data-first-action]")?.click();
+              else go(res.list[sel]);
+            }
             if (e.key === "Escape") { setOpen(false); inputRef.current?.blur(); }
           }}
-          placeholder={placeholder}
+          placeholder={file ? tt("What now?", "E adesso?") : placeholder}
           aria-label={tt("Search tools", "Cerca strumenti")}
           className={`min-w-0 flex-1 bg-transparent text-ink outline-none ${hero ? "text-base font-medium placeholder:text-ink md:text-lg" : "placeholder:text-[#8A8A85]"}`}
         />
@@ -312,8 +330,7 @@ export default function NavSearch({ placeholder, variant = "nav", toHref }: { pl
               data-nav-file=""
               className="hidden"
               onChange={(e) => {
-                const l = Array.from(e.target.files ?? []);
-                if (l.length) { setFiles(l); setOpen(true); }
+                take(Array.from(e.target.files ?? []));
                 e.target.value = "";
               }}
             />
@@ -341,21 +358,22 @@ export default function NavSearch({ placeholder, variant = "nav", toHref }: { pl
         </button>
       )}
       {dragMime !== null && <div aria-hidden="true" className="nav-scrim pointer-events-none fixed inset-x-0 bottom-0 top-14 z-40 bg-ink/40 lg:top-[72px]" />}
-      {(dragMime !== null || (open && (!empty || !hero))) && (
+      {(dragMime !== null || (open && (!empty || !!file || !hero))) && (
         <div className={`absolute left-0 right-0 z-50 text-left ${hero ? "top-[134px] md:top-[80px]" : "top-[52px]"} nav-drop max-h-[calc(100dvh-130px)] overflow-y-auto rounded-2xl bg-white shadow-[inset_0_0_0_2px_#0A0A0A,0_18px_40px_rgba(0,0,0,0.12)]`}>
-          {(file || empty || dragMime !== null) && (
+          {(empty || dragMime !== null) && (
             <NavDrop
               it={it}
               files={dragMime !== null ? [] : files}
               dragMime={dragMime}
               popular={!own.length}
-              onFiles={(l) => { setFiles(l); setOpen(true); }}
+              fresh={fresh}
+              onFiles={take}
               onPick={pick}
               to={toHref}
-              onClose={() => { setOpen(false); setFiles([]); }}
+              onClose={() => setOpen(false)}
             />
           )}
-          {empty && own.length > 0 && dragMime === null && (
+          {empty && !file && own.length > 0 && dragMime === null && (
             <p className="m-0 border-y border-hair px-4 py-2.5 font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-grey">Your tools</p>
           )}
           {res.fixed && (
@@ -363,7 +381,7 @@ export default function NavSearch({ placeholder, variant = "nav", toHref }: { pl
               {tt("Showing results for", "Risultati per")} <b className="text-ink">{res.fixed}</b>
             </p>
           )}
-          {dragMime !== null || file || (empty && !own.length) ? null : res.list.length === 0 ? (
+          {dragMime !== null || (empty && (file || !own.length)) ? null : res.list.length === 0 ? (
             <p className="px-4 py-4 text-sm text-grey">{tt("No tool found. Try other words, or see all tools.", "Nessuno strumento trovato. Prova altre parole o guarda tutti gli strumenti.")}</p>
           ) : (
             <ul role="listbox">
@@ -385,7 +403,7 @@ export default function NavSearch({ placeholder, variant = "nav", toHref }: { pl
               ))}
             </ul>
           )}
-          {dragMime === null && !file && res.list.length > 0 && <div className="flex gap-4 border-t border-hair px-4 py-2.5 font-mono text-[11px] text-grey">
+          {dragMime === null && res.list.length > 0 && <div className="flex gap-4 border-t border-hair px-4 py-2.5 font-mono text-[11px] text-grey">
             <span>↑ ↓ {tt("move", "sposta")}</span><span>↵ {tt("open", "apri")}</span><span>esc {tt("close", "chiudi")}</span>
           </div>}
         </div>

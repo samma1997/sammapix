@@ -10,7 +10,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import PixelIcon from "@/components/brand/PixelIcon";
 import type { ToolKind } from "@/lib/tool-kind";
-import { HANDOFF_EVENT, takeHandoff } from "@/lib/dashboard/file-handoff";
+import { HANDOFF_EVENT, filesThatFit, keepFiles, takeHandoff, useKeptFiles } from "@/lib/dashboard/file-handoff";
 
 export type StageText = {
   direct?: boolean; // il tool si usa senza partire da un file: niente passo 1
@@ -62,6 +62,7 @@ export default function ToolStage({ kind, text, children, slug: given }: { kind:
   const [run, setRun] = useState(0); // cambia per rimontare il tool ("Open another file")
   const [over, setOver] = useState(false);
   const [input, setInput] = useState<{ accept: string; multiple: boolean }>({ accept: "", multiple: true });
+  const kept = useKeptFiles(); // file usato nel tool di prima
   const early = useRef<File[] | null>(null); // file scelto prima che il tool sia caricato
 
   const [direct, setDirect] = useState(!!text.direct); // tool senza file (generatori, testo): si mostra subito
@@ -72,6 +73,7 @@ export default function ToolStage({ kind, text, children, slug: given }: { kind:
     const el = toolRef.current?.querySelector<HTMLInputElement>('input[type="file"]');
     if (!el) { early.current = list; return; }
     early.current = null;
+    keepFiles(list); // resta nella barra in alto per il prossimo tool
     const dt = new DataTransfer();
     (el.multiple ? list : list.slice(0, 1)).forEach((f) => dt.items.add(f));
     el.files = dt.files;
@@ -92,7 +94,7 @@ export default function ToolStage({ kind, text, children, slug: given }: { kind:
       if (el) {
         setInput({ accept: el.accept, multiple: el.multiple });
         // File già scelto nella Home della dashboard: il tool parte subito con quello.
-        const ready = (slug ? takeHandoff(slug) : null) ?? early.current;
+        const ready = (slug ? takeHandoff(slug, el.accept) : null) ?? early.current;
         if (ready) hand(ready);
         return true;
       }
@@ -152,9 +154,22 @@ export default function ToolStage({ kind, text, children, slug: given }: { kind:
   }
 
   const L = text.labels ?? EN_LABELS;
+  const again = phase === 0 ? filesThatFit(kept, input.accept) : [];
   return (
     <div className="flex flex-col gap-3 md:gap-4">
       <Stepper steps={text.steps} cur={phase} />
+
+      {again.length > 0 && (
+        <div className="flex items-center gap-3 rounded-xl bg-white p-2.5 pl-3.5 shadow-[inset_0_0_0_1.5px_#0A0A0A]">
+          <PixelIcon kind={kind} size={20} />
+          <span className="min-w-0 flex-1 truncate text-sm">
+            <span className="text-grey">{text.labels ? "Hai ancora" : "You still have"}</span> <b>{again[0].name}</b>{again.length > 1 ? ` +${again.length - 1}` : ""}
+          </span>
+          <button type="button" onClick={() => hand(again)} className="inline-flex h-10 shrink-0 items-center rounded-[10px] bg-lime px-4 text-sm font-bold text-ink shadow-[inset_0_0_0_1.5px_#0A0A0A] transition-[transform,background-color,color] duration-200 ease-[cubic-bezier(.32,.72,0,1)] hover:bg-ink hover:text-white active:scale-[.97]">
+            {text.labels ? "Usalo qui" : "Use it here"}
+          </button>
+        </div>
+      )}
 
       {phase === 0 && (
         <div className="grid gap-3 md:min-h-[380px] md:grid-cols-[1.1fr_0.9fr] md:gap-5">

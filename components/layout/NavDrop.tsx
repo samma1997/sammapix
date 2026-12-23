@@ -79,21 +79,22 @@ type Props = {
   files: File[];
   dragMime: string | null; // non nullo = un file sta passando sopra la pagina
   popular: boolean;
+  fresh: boolean; // file appena arrivato
   onFiles: (f: File[]) => void;
   onPick: (slug: string, files: File[]) => void;
   onClose: () => void;
   to?: (href: string) => string; // nella dashboard i tool si aprono dentro la dashboard
 };
 
-export default function NavDrop({ it, files, dragMime, popular, onFiles, onPick, onClose, to = (h) => h }: Props) {
+export default function NavDrop({ it, files, dragMime, popular, fresh, onFiles, onPick, onClose, to = (h) => h }: Props) {
   const input = useRef<HTMLInputElement>(null);
   const firstAction = useRef<HTMLButtonElement>(null);
   const [over, setOver] = useState<string | null>(null); // "zone" oppure lo slug sotto il file
   const tt = (en: string, itText: string) => (it ? itText : en);
   const first = files[0];
 
-  // Con un file scelto, Invio apre subito l'azione più comune.
-  useEffect(() => { if (first) firstAction.current?.focus({ preventScroll: true }); }, [first]);
+  // Con un file appena scelto, Invio apre subito l'azione più comune.
+  useEffect(() => { if (first && fresh) firstAction.current?.focus({ preventScroll: true }); }, [first, fresh]);
   useEffect(() => { if (dragMime === null) setOver(null); }, [dragMime]);
 
   const picker = (
@@ -111,6 +112,7 @@ export default function NavDrop({ it, files, dragMime, popular, onFiles, onPick,
           <button
             key={a.slug}
             ref={i === 0 && !drop ? firstAction : undefined}
+            data-first-action={i === 0 && !drop ? "" : undefined}
             type="button"
             onClick={() => onPick(a.slug, files)}
             onDragOver={(e) => { e.preventDefault(); setOver(a.slug); }}
