@@ -91,9 +91,9 @@ const SIZES = getAllTargets()
 
 export default function CompressToIndexPage() {
   return (
-    <div className="max-w-3xl mx-auto px-4 sm:px-6 py-14">
+    <div className="mx-auto max-w-[1100px] px-4 py-10 text-ink md:px-14 md:py-14">
       {/* Breadcrumb */}
-      <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-[#A3A3A3] mb-10">
+      <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-grey">
         <Link href="/" className="hover:text-[#525252] transition-colors">
           {APP_NAME}
         </Link>
@@ -101,10 +101,10 @@ export default function CompressToIndexPage() {
         <span className="text-[#525252]">Compress To</span>
       </nav>
 
-      <h1 className="text-2xl font-bold text-[#171717] dark:text-[#E5E5E5] mb-3">
+      <h1 className="mb-4 font-display text-[40px] font-bold leading-[1.02] tracking-[-0.05em] md:text-[60px]">
         Compress Image to Exact File Size
       </h1>
-      <p className="text-sm text-[#737373] leading-relaxed mb-10">
+      <p className="mb-10 max-w-[720px] text-[16px] leading-[1.5] text-grey md:text-[18px]">
         Compress images to exact file sizes for free. All processing happens inside your browser — your images never leave your device.
       </p>
 
@@ -165,15 +165,15 @@ export default function CompressToIndexPage() {
         }}
       />
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {SIZES.map(({ slug, label, description }) => (
           <Link
             key={slug}
             href={`/compress-to/${slug}`}
-            className="group p-4 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md bg-white dark:bg-[#191919] hover:bg-[#FAFAFA] dark:hover:bg-[#1F1F1F] transition-colors"
+            className="group rounded-2xl bg-white p-5 shadow-[inset_0_0_0_1.5px_#0A0A0A] hover:bg-paper transition-colors"
           >
             <div className="flex items-center justify-between mb-1.5">
-              <p className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5]">
+              <p className="text-[16px] font-bold">
                 {label}
               </p>
               <ArrowRight
@@ -181,14 +181,14 @@ export default function CompressToIndexPage() {
                 strokeWidth={1.5}
               />
             </div>
-            <p className="text-xs text-[#737373] leading-relaxed">{description}</p>
+            <p className="text-[13px] leading-relaxed text-grey">{description}</p>
           </Link>
         ))}
       </div>
 
       {/* ── Explore more ── */}
-      <div className="mt-12 pt-8 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <h2 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">Explore more</h2>
+      <div className="mt-12 pt-8 border-t-[1.5px] border-ink">
+        <h2 className="mb-4 font-display text-[24px] font-bold tracking-[-0.04em] md:text-[30px]">Explore more</h2>
         <div className="flex flex-wrap gap-2">
           {[
             { name: "Resize for platforms", href: "/resize" },
@@ -197,7 +197,7 @@ export default function CompressToIndexPage() {
             { name: "Image size guides", href: "/image-size" },
             { name: "Passport photos", href: "/passport-photo" },
           ].map(l => (
-            <Link key={l.href} href={l.href} className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md text-[#525252] hover:border-[#A3A3A3] hover:text-[#171717] dark:text-[#E5E5E5] bg-white dark:bg-[#1E1E1E] transition-colors">
+            <Link key={l.href} href={l.href} className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[13px] font-bold shadow-[inset_0_0_0_1.5px_#0A0A0A] hover:bg-paper text-[#525252] hover:border-[#A3A3A3] hover:text-[#171717] dark:text-[#E5E5E5] bg-white dark:bg-[#1E1E1E] transition-colors">
               {l.name} <ArrowRight className="h-3 w-3" strokeWidth={1.5} />
             </Link>
           ))}

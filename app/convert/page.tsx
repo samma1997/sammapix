@@ -6,7 +6,7 @@ import { APP_URL, APP_NAME } from "@/lib/constants";
 export const metadata: Metadata = {
   title: `Free Image Format Converter - Convert Any Format | ${APP_NAME}`,
   description:
-    "Convert HEIC to JPG, PNG to WebP, JPG to WebP, and more. All conversions are free, browser-based, and private- your images never leave your device.",
+    "Convert HEIC to JPG, PNG to WebP, JPG to WebP, and more. All free, no signup. Most run in your browser; HEIC photos up to 4.4 MB are converted on our server and sent back.",
   keywords: [
     "image converter online free",
     "heic to jpg",
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: `Free Image Format Converter | ${APP_NAME}`,
     description:
-      "Convert HEIC to JPG, PNG to WebP, JPG to WebP and more. 100 % browser-based- no upload, no signup, no cost.",
+      "Convert HEIC to JPG, PNG to WebP, JPG to WebP and more. Free, no signup. Most run in your browser.",
     type: "website",
     url: `${APP_URL}/convert`,
     siteName: APP_NAME,
@@ -44,7 +44,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `Free Image Format Converter - Convert Any Format | ${APP_NAME}`,
     description:
-      "Convert HEIC to JPG, PNG to WebP, JPG to WebP, and more. All conversions are free, browser-based, and private- your images never leave your device.",
+      "Convert HEIC to JPG, PNG to WebP, JPG to WebP, and more. All free, no signup. Most run in your browser; HEIC photos up to 4.4 MB are converted on our server and sent back.",
   },
 };
 
@@ -302,9 +302,9 @@ const VIDEO_CONVERSIONS = [
 
 export default function ConvertIndexPage() {
   return (
-    <div className="max-w-3xl mx-auto px-4 sm:px-6 py-14">
+    <div className="mx-auto max-w-[1100px] px-4 py-10 text-ink md:px-14 md:py-14">
       {/* Breadcrumb */}
-      <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-[#A3A3A3] mb-10">
+      <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-grey">
         <Link href="/" className="hover:text-[#525252] transition-colors">
           {APP_NAME}
         </Link>
@@ -312,11 +312,11 @@ export default function ConvertIndexPage() {
         <span className="text-[#525252]">Convert</span>
       </nav>
 
-      <h1 className="text-2xl font-bold text-[#171717] dark:text-[#E5E5E5] mb-3">
+      <h1 className="mb-4 font-display text-[40px] font-bold leading-[1.02] tracking-[-0.05em] md:text-[60px]">
         Free Image Format Converter
       </h1>
-      <p className="text-sm text-[#737373] leading-relaxed mb-10">
-        Convert between image formats for free. All processing happens inside your browser- your images never leave your device.
+      <p className="mb-10 max-w-[720px] text-[16px] leading-[1.5] text-grey md:text-[18px]">
+        Convert between image formats for free. Most conversions run in your browser; HEIC photos up to 4.4 MB are converted on our server and sent back, not stored.
       </p>
 
       {/* JSON-LD BreadcrumbList */}
@@ -376,15 +376,15 @@ export default function ConvertIndexPage() {
         }}
       />
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {CONVERSIONS.map(({ pair, from, to, description }) => (
           <Link
             key={pair}
             href={`/convert/${pair}`}
-            className="group p-4 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md bg-white dark:bg-[#191919] hover:bg-[#FAFAFA] dark:hover:bg-[#1F1F1F] transition-colors"
+            className="group rounded-2xl bg-white p-5 shadow-[inset_0_0_0_1.5px_#0A0A0A] hover:bg-paper transition-colors"
           >
             <div className="flex items-center justify-between mb-1.5">
-              <p className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5]">
+              <p className="text-[16px] font-bold">
                 {from} → {to}
               </p>
               <ArrowRight
@@ -392,7 +392,7 @@ export default function ConvertIndexPage() {
                 strokeWidth={1.5}
               />
             </div>
-            <p className="text-xs text-[#737373] leading-relaxed">{description}</p>
+            <p className="text-[13px] leading-relaxed text-grey">{description}</p>
           </Link>
         ))}
       </div>
@@ -406,15 +406,15 @@ export default function ConvertIndexPage() {
       <p className="text-sm text-[#737373] leading-relaxed mb-6">
         Convert video and audio formats right in your browser. Nothing is uploaded.
       </p>
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {VIDEO_CONVERSIONS.map(({ pair, from, to, description }) => (
           <Link
             key={pair}
             href={`/convert/${pair}`}
-            className="group p-4 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md bg-white dark:bg-[#191919] hover:bg-[#FAFAFA] dark:hover:bg-[#1F1F1F] transition-colors"
+            className="group rounded-2xl bg-white p-5 shadow-[inset_0_0_0_1.5px_#0A0A0A] hover:bg-paper transition-colors"
           >
             <div className="flex items-center justify-between mb-1.5">
-              <p className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5]">
+              <p className="text-[16px] font-bold">
                 {from} → {to}
               </p>
               <ArrowRight
@@ -422,7 +422,7 @@ export default function ConvertIndexPage() {
                 strokeWidth={1.5}
               />
             </div>
-            <p className="text-xs text-[#737373] leading-relaxed">{description}</p>
+            <p className="text-[13px] leading-relaxed text-grey">{description}</p>
           </Link>
         ))}
       </div>
