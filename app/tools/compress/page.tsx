@@ -129,7 +129,7 @@ export default function CompressPage() {
           kind={toolKind("compress")}
           name="Compress"
           title="Compress Images Online."
-          sub={"Reduce image file size up to 90% without visible quality loss. Adjust quality from 60 to 95 to find your sweet spot. Supports JPG, PNG, WebP, GIF, AVIF and HEIC, {MAX_FILES_FREE} files at a time free ({MAX_FILES_PRO} with Pro). Everything runs in your browser. No upload, no signup."}
+          sub={`Reduce image file size up to 90% without visible quality loss. Adjust quality from 60 to 95 to find your sweet spot. Supports JPG, PNG, WebP, GIF, AVIF and HEIC, ${MAX_FILES_FREE} files at a time free (${MAX_FILES_PRO} with Pro). Everything runs in your browser. No upload, no signup.`}
           chips={["Free forever", "No sign-up", "No upload", "20+ formats"]}
         />
         <ToolStage kind={toolKind("compress")} text={stageText("compress")}>
