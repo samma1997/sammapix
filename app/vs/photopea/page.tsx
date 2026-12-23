@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "SammaPix vs Photopea - Image Optimization Comparison 2026",
-    description: "Photopea is a full Photoshop clone. SammaPix is the dedicated tool for compression, WebP conversion, and AI rename- no learning curve, no upload.",
+    description: "Photopea is a full Photoshop clone. SammaPix is the dedicated tool for compression, WebP conversion, and AI rename, no learning curve, no upload.",
     type: "website",
     url: `${APP_URL}/vs/photopea`,
     images: [
@@ -42,7 +42,7 @@ const tableRows = [
   { feature: "JPG / PNG compression", sammapix: true, photopea: "Manual export" },
   { feature: "WebP conversion", sammapix: true, photopea: "Manual export" },
   { feature: "Batch / multiple files at once", sammapix: true, photopea: false },
-  { feature: "Bulk ZIP download", sammapix: true, photopea: false },
+  { feature: "Bulk ZIP download", sammapix: "Pro", photopea: false },
   { feature: "AI-powered image renaming", sammapix: true, photopea: false },
   { feature: "AI alt text generation", sammapix: true, photopea: false },
   { feature: "Quality control slider (compression)", sammapix: true, photopea: "On export" },
@@ -58,35 +58,35 @@ const tableRows = [
 ];
 
 function Cell({ value }: { value: boolean | string }) {
-  if (value === true) return <Check className="h-4 w-4 text-ink mx-auto" strokeWidth={2} />;
-  if (value === false) return <X className="h-4 w-4 text-grey/70 mx-auto" strokeWidth={2} />;
-  return <span className="text-xs text-grey font-medium">{value}</span>;
+  if (value === true) return <Check className="mx-auto h-5 w-5 text-ink" strokeWidth={2} />;
+  if (value === false) return <X className="mx-auto h-5 w-5 text-[#A3A3A3]" strokeWidth={2} />;
+  return <span className="text-[13px] font-semibold text-ink md:text-sm">{value}</span>;
 }
 
 export default function VsPhotopeaPage() {
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 py-16">
+    <div className="mx-auto max-w-[1440px] px-[18px] pb-16 pt-6 text-ink md:px-14 md:pb-24 md:pt-12">
       {/* Breadcrumb */}
-      <div className="flex items-center gap-2 text-xs text-grey/70 mb-10">
-        <Link href="/" className="hover:text-grey transition-colors">SammaPix</Link>
+      <div className="mb-4 flex items-center gap-2 text-grey md:mb-5 font-mono text-[11px] font-bold uppercase tracking-[0.06em]">
+        <Link href="/" className="transition-colors hover:text-ink">SammaPix</Link>
         <span>/</span>
         <span>vs Photopea</span>
       </div>
 
       {/* Hero */}
-      <div className="text-center mb-14">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-paper border border-hair rounded-full text-xs text-grey font-medium mb-6">
-          Honest comparison- no sponsored ranking
+      <div className="mb-8 flex flex-col items-start md:mb-12">
+        <div className="order-last mt-5 text-grey font-mono text-[11px] font-bold uppercase tracking-[0.06em]">
+          Honest comparison. No sponsored ranking.
         </div>
-        <h1 className="font-display text-4xl sm:text-5xl font-bold text-ink tracking-tight mb-4 leading-tight">
+        <h1 className="m-0 font-display text-[38px] font-bold leading-[.98] tracking-[-0.05em] text-ink md:text-[72px]">
           SammaPix vs Photopea
         </h1>
-        <p className="text-lg text-grey max-w-xl mx-auto">
-          Photopea is an impressive free Photoshop alternative built into the browser. But if your goal is to compress a batch of images, convert them to WebP, and rename them with AI for SEO - SammaPix does that in seconds, without the learning curve.
+        <p className="m-0 mt-4 max-w-[720px] text-base leading-[1.55] text-grey md:text-xl">
+          Photopea is an impressive free Photoshop alternative built into the browser. But if your goal is to compress a batch of images, convert them to WebP, and rename them with AI for SEO. SammaPix does that in seconds, without the learning curve.
         </p>
-        <div className="mt-8">
+        <div className="mt-6">
           <Link href="/">
-            <button className="inline-flex items-center gap-2 px-5 py-2.5 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink/85 transition-colors">
+            <button className="inline-flex h-12 items-center gap-2 whitespace-nowrap rounded-xl px-6 text-[15px] font-bold transition-[transform,background-color,color] duration-200 ease-[cubic-bezier(.32,.72,0,1)] active:scale-[.97] bg-ink text-white hover:bg-lime hover:text-ink">
               Try SammaPix free
               <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
             </button>
@@ -95,44 +95,44 @@ export default function VsPhotopeaPage() {
       </div>
 
       {/* Quick verdict */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-14">
-        <div className="p-5 border border-hair bg-paper rounded-md">
-          <p className="text-xs font-semibold text-ink uppercase tracking-wide mb-2">Choose SammaPix if you…</p>
-          <ul className="space-y-1.5 text-sm text-ink">
-            <li className="flex items-start gap-2"><Check className="h-4 w-4 text-ink mt-0.5 shrink-0" strokeWidth={2} /> Need to compress or convert multiple images quickly</li>
-            <li className="flex items-start gap-2"><Check className="h-4 w-4 text-ink mt-0.5 shrink-0" strokeWidth={2} /> Want AI-generated filenames and alt text for SEO</li>
-            <li className="flex items-start gap-2"><Check className="h-4 w-4 text-ink mt-0.5 shrink-0" strokeWidth={2} /> Don&apos;t need layers or advanced photo manipulation</li>
-            <li className="flex items-start gap-2"><Check className="h-4 w-4 text-ink mt-0.5 shrink-0" strokeWidth={2} /> Work on mobile or need a minimal, fast interface</li>
+      <div className="mb-14 grid shadow-[0_0_0_2px_#0A0A0A] md:mb-20 md:grid-cols-2">
+        <div className="bg-lime p-6 md:p-10">
+          <h2 className="m-0 mb-5 font-display text-[28px] font-bold leading-none tracking-[-0.04em] text-ink md:text-[40px]">SammaPix<span className="mt-2 block font-mono text-[11px] font-bold uppercase tracking-[0.06em]">Choose it if you</span></h2>
+          <ul className="m-0 flex list-none flex-col gap-2.5 p-0 text-[15px] leading-normal text-ink md:text-[17px]">
+            <li className="flex items-start gap-2"><Check className="mt-1 h-4 w-4 shrink-0 text-ink" strokeWidth={2} /> Need to compress or convert multiple images quickly</li>
+            <li className="flex items-start gap-2"><Check className="mt-1 h-4 w-4 shrink-0 text-ink" strokeWidth={2} /> Want AI-generated filenames and alt text for SEO</li>
+            <li className="flex items-start gap-2"><Check className="mt-1 h-4 w-4 shrink-0 text-ink" strokeWidth={2} /> Don&apos;t need layers or advanced photo manipulation</li>
+            <li className="flex items-start gap-2"><Check className="mt-1 h-4 w-4 shrink-0 text-ink" strokeWidth={2} /> Work on mobile or need a minimal, fast interface</li>
           </ul>
         </div>
-        <div className="p-5 border border-hair bg-paper rounded-md">
-          <p className="text-xs font-semibold text-grey uppercase tracking-wide mb-2">Choose Photopea if you…</p>
-          <ul className="space-y-1.5 text-sm text-ink">
-            <li className="flex items-start gap-2"><Check className="h-4 w-4 text-grey/70 mt-0.5 shrink-0" strokeWidth={2} /> Need to edit PSD, XCF, or Sketch files in the browser</li>
-            <li className="flex items-start gap-2"><Check className="h-4 w-4 text-grey/70 mt-0.5 shrink-0" strokeWidth={2} /> Need layers, masks, brushes, or advanced selection tools</li>
-            <li className="flex items-start gap-2"><Check className="h-4 w-4 text-grey/70 mt-0.5 shrink-0" strokeWidth={2} /> Want a full Photoshop-like experience without paying for Adobe</li>
+        <div className="border-t-2 border-ink bg-white p-6 md:border-l-2 md:border-t-0 md:p-10">
+          <h2 className="m-0 mb-5 font-display text-[28px] font-bold leading-none tracking-[-0.04em] text-ink md:text-[40px]">Photopea<span className="mt-2 block font-mono text-[11px] font-bold uppercase tracking-[0.06em]">Choose it if you</span></h2>
+          <ul className="m-0 flex list-none flex-col gap-2.5 p-0 text-[15px] leading-normal text-ink md:text-[17px]">
+            <li className="flex items-start gap-2"><Check className="mt-1 h-4 w-4 shrink-0 text-grey" strokeWidth={2} /> Need to edit PSD, XCF, or Sketch files in the browser</li>
+            <li className="flex items-start gap-2"><Check className="mt-1 h-4 w-4 shrink-0 text-grey" strokeWidth={2} /> Need layers, masks, brushes, or advanced selection tools</li>
+            <li className="flex items-start gap-2"><Check className="mt-1 h-4 w-4 shrink-0 text-grey" strokeWidth={2} /> Want a full Photoshop-like experience without paying for Adobe</li>
           </ul>
         </div>
       </div>
 
       {/* Comparison table */}
-      <div className="mb-14">
-        <h2 className="font-display text-xl font-semibold text-ink mb-6">Feature comparison</h2>
-        <div className="border border-hair rounded-md overflow-hidden">
-          <table className="w-full text-sm">
+      <div className="mb-14 md:mb-20">
+        <h2 className="m-0 mb-6 font-display text-[28px] font-bold leading-none tracking-[-0.04em] text-ink md:mb-8 md:text-[44px]">Feature comparison</h2>
+        <div className="overflow-x-auto border-t-2 border-ink">
+          <table className="w-full border-collapse text-sm md:text-base">
             <thead>
-              <tr className="bg-paper border-b border-hair">
-                <th className="text-left px-4 py-3 font-medium text-grey w-1/2">Feature</th>
-                <th className="text-center px-4 py-3 font-semibold text-ink w-1/4">SammaPix</th>
-                <th className="text-center px-4 py-3 font-medium text-grey w-1/4">Photopea</th>
+              <tr className="border-b border-ink">
+                <th className="w-1/2 py-3.5 pr-3 text-left text-grey font-mono text-[11px] font-bold uppercase tracking-[0.06em]">Feature</th>
+                <th className="w-1/4 bg-lime px-3 py-3.5 text-center text-ink font-mono text-[11px] font-bold uppercase tracking-[0.06em]">SammaPix</th>
+                <th className="w-1/4 px-3 py-3.5 text-center text-grey font-mono text-[11px] font-bold uppercase tracking-[0.06em]">Photopea</th>
               </tr>
             </thead>
             <tbody>
               {tableRows.map((row, i) => (
-                <tr key={i} className={i % 2 === 0 ? "bg-white" : "bg-paper"}>
-                  <td className="px-4 py-3 text-grey">{row.feature}</td>
-                  <td className="px-4 py-3 text-center"><Cell value={row.sammapix} /></td>
-                  <td className="px-4 py-3 text-center"><Cell value={row.photopea} /></td>
+                <tr key={i} className="border-b border-hair">
+                  <td className="py-3.5 pr-3 font-semibold text-ink">{row.feature}</td>
+                  <td className="px-3 py-3.5 text-center"><Cell value={row.sammapix} /></td>
+                  <td className="px-3 py-3.5 text-center"><Cell value={row.photopea} /></td>
                 </tr>
               ))}
             </tbody>
@@ -141,112 +141,112 @@ export default function VsPhotopeaPage() {
       </div>
 
       {/* Key differences */}
-      <div className="mb-14">
-        <h2 className="font-display text-xl font-semibold text-ink mb-6">The key differences</h2>
-        <div className="space-y-6">
+      <div className="mb-14 md:mb-20">
+        <h2 className="m-0 mb-6 font-display text-[28px] font-bold leading-none tracking-[-0.04em] text-ink md:mb-8 md:text-[44px]">The key differences</h2>
+        <div className="grid gap-x-12 gap-y-9 md:grid-cols-2">
           <div>
-            <h3 className="font-display text-base font-semibold text-ink mb-2 flex items-center gap-2">
+            <h3 className="m-0 mb-2.5 border-t-2 border-ink pt-4 font-display text-xl font-bold leading-tight tracking-[-0.02em] text-ink [&>svg]:hidden md:text-2xl">
               <FileImage className="h-4 w-4 text-grey" strokeWidth={1.5} />
               Compressing in Photopea requires many manual steps
             </h3>
-            <p className="text-sm text-grey leading-relaxed">
+            <p className="m-0 text-[15px] leading-[1.65] text-grey md:text-base">
               To compress an image in Photopea, you open the file, go to File, then Export As, choose the format, adjust quality, and save. For a single image that is manageable. For 20 product photos, you repeat those steps 20 times. SammaPix lets you drop all 20 images at once, set quality once, and download a ZIP. The workflow difference is enormous in practice.
             </p>
           </div>
           <div>
-            <h3 className="font-display text-base font-semibold text-ink mb-2 flex items-center gap-2">
+            <h3 className="m-0 mb-2.5 border-t-2 border-ink pt-4 font-display text-xl font-bold leading-tight tracking-[-0.02em] text-ink [&>svg]:hidden md:text-2xl">
               <Lock className="h-4 w-4 text-grey" strokeWidth={1.5} />
-              Both are browser-based- but only SammaPix removes EXIF
+              Both are browser-based, but only SammaPix removes EXIF
             </h3>
-            <p className="text-sm text-grey leading-relaxed">
-              Photopea runs entirely in the browser and does not upload your files, which is excellent for privacy. SammaPix shares this approach. The difference is that SammaPix includes a dedicated EXIF Remover that strips GPS coordinates, device model, timestamps, and other metadata from your output files before download - Photopea does not offer this feature.
+            <p className="m-0 text-[15px] leading-[1.65] text-grey md:text-base">
+              Photopea runs entirely in the browser and does not upload your files, which is excellent for privacy. SammaPix shares this approach. The difference is that SammaPix includes a dedicated EXIF Remover that strips GPS coordinates, device model, timestamps, and other metadata from your output files before download. Photopea does not offer this feature.
             </p>
           </div>
           <div>
-            <h3 className="font-display text-base font-semibold text-ink mb-2 flex items-center gap-2">
+            <h3 className="m-0 mb-2.5 border-t-2 border-ink pt-4 font-display text-xl font-bold leading-tight tracking-[-0.02em] text-ink [&>svg]:hidden md:text-2xl">
               <Sparkles className="h-4 w-4 text-ink" strokeWidth={1.5} />
-              AI rename- purpose-built for SEO workflows
+              AI rename, purpose-built for SEO workflows
             </h3>
-            <p className="text-sm text-grey leading-relaxed">
+            <p className="m-0 text-[15px] leading-[1.65] text-grey md:text-base">
               After compressing an image in Photopea, you manually type a filename in the save dialog. SammaPix can analyze each image with Google Gemini and suggest a descriptive SEO filename automatically. For content creators, bloggers, and e-commerce teams who publish dozens of images per week, this saves significant time and improves search visibility.
             </p>
           </div>
           <div>
-            <h3 className="font-display text-base font-semibold text-ink mb-2 flex items-center gap-2">
+            <h3 className="m-0 mb-2.5 border-t-2 border-ink pt-4 font-display text-xl font-bold leading-tight tracking-[-0.02em] text-ink [&>svg]:hidden md:text-2xl">
               <Check className="h-4 w-4 text-grey" strokeWidth={1.5} />
-              Where Photopea wins- full image editing power
+              Where Photopea wins, full image editing power
             </h3>
-            <p className="text-sm text-grey leading-relaxed">
-              Photopea is technically remarkable- it supports PSD, XCF, and Sketch files in the browser, with full layer support, adjustment layers, blending modes, and advanced selection tools. No image optimizer, including SammaPix, comes close. If you need to edit, retouch, or composite images, Photopea is the right choice. SammaPix is for optimizing images that are already ready to publish.
+            <p className="m-0 text-[15px] leading-[1.65] text-grey md:text-base">
+              Photopea is technically remarkable, it supports PSD, XCF, and Sketch files in the browser, with full layer support, adjustment layers, blending modes, and advanced selection tools. No image optimizer, including SammaPix, comes close. If you need to edit, retouch, or composite images, Photopea is the right choice. SammaPix is for optimizing images that are already ready to publish.
             </p>
           </div>
           <div>
-            <h3 className="font-display text-base font-semibold text-ink mb-2 flex items-center gap-2">
+            <h3 className="m-0 mb-2.5 border-t-2 border-ink pt-4 font-display text-xl font-bold leading-tight tracking-[-0.02em] text-ink [&>svg]:hidden md:text-2xl">
               <Zap className="h-4 w-4 text-grey" strokeWidth={1.5} />
-              Mobile experience - SammaPix is built for it
+              Mobile experience: SammaPix is built for it
             </h3>
-            <p className="text-sm text-grey leading-relaxed">
-              Photopea&apos;s complex interface- panels, menus, toolbars- is not practical on a phone screen. SammaPix&apos;s simple drop-and-download interface works well on mobile, so you can quickly compress and convert images you&apos;ve shot on your phone without switching to a desktop.
+            <p className="m-0 text-[15px] leading-[1.65] text-grey md:text-base">
+              Photopea&apos;s complex interface, panels, menus, toolbars, is not practical on a phone screen. SammaPix&apos;s simple drop-and-download interface works well on mobile, so you can quickly compress and convert images you&apos;ve shot on your phone without switching to a desktop.
             </p>
           </div>
         </div>
       </div>
 
       {/* Who should switch */}
-      <div className="mb-14 p-6 border border-hair rounded-md bg-paper">
-        <h2 className="font-display text-lg font-semibold text-ink mb-4">When to use SammaPix instead of Photopea</h2>
-        <p className="text-sm text-grey leading-relaxed mb-4">
+      <div className="mb-14 bg-paper p-5 md:mb-20 md:p-10">
+        <h2 className="m-0 mb-5 font-display text-2xl font-bold tracking-[-0.03em] text-ink md:text-[32px]">When to use SammaPix instead of Photopea</h2>
+        <p className="m-0 mb-4 text-[15px] leading-[1.65] text-grey md:text-base">
           These two tools solve different problems. Use SammaPix when:
         </p>
-        <ul className="space-y-3 text-sm text-grey">
+        <ul className="m-0 flex list-none flex-col gap-3 p-0 text-[15px] leading-[1.6] text-ink md:text-base">
           <li className="flex items-start gap-3">
-            <Check className="h-4 w-4 text-ink mt-0.5 shrink-0" strokeWidth={2} />
-            <span><strong className="text-ink">Your images are already edited and ready to publish.</strong> SammaPix is the last step in your workflow- compress, convert, rename, download.</span>
+            <Check className="mt-1 h-4 w-4 shrink-0 text-ink" strokeWidth={2} />
+            <span><strong className="text-ink">Your images are already edited and ready to publish.</strong> SammaPix is the last step in your workflow, compress, convert, rename, download.</span>
           </li>
           <li className="flex items-start gap-3">
-            <Check className="h-4 w-4 text-ink mt-0.5 shrink-0" strokeWidth={2} />
+            <Check className="mt-1 h-4 w-4 shrink-0 text-ink" strokeWidth={2} />
             <span><strong className="text-ink">You have more than one image to process.</strong> Batch workflows in Photopea are manual and slow. SammaPix handles 20 files simultaneously.</span>
           </li>
           <li className="flex items-start gap-3">
-            <Check className="h-4 w-4 text-ink mt-0.5 shrink-0" strokeWidth={2} />
+            <Check className="mt-1 h-4 w-4 shrink-0 text-ink" strokeWidth={2} />
             <span><strong className="text-ink">You care about Core Web Vitals or page speed.</strong> AI rename, WebP conversion, and compression are all designed with web performance in mind.</span>
           </li>
           <li className="flex items-start gap-3">
-            <Check className="h-4 w-4 text-ink mt-0.5 shrink-0" strokeWidth={2} />
-            <span><strong className="text-ink">You want EXIF data removed before sharing.</strong> SammaPix strips all metadata client-side - Photopea does not.</span>
+            <Check className="mt-1 h-4 w-4 shrink-0 text-ink" strokeWidth={2} />
+            <span><strong className="text-ink">You want EXIF data removed before sharing.</strong> SammaPix strips all metadata client-side. Photopea does not.</span>
           </li>
         </ul>
       </div>
 
       {/* Internal links */}
-      <div className="mb-14">
-        <h2 className="font-display text-lg font-semibold text-ink mb-4">Explore SammaPix tools</h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <Link href="/tools/compress" className="flex items-center justify-between p-4 border border-hair rounded-md hover:bg-paper transition-colors group">
+      <div className="mb-14 md:mb-20">
+        <h2 className="m-0 mb-5 font-display text-2xl font-bold tracking-[-0.03em] text-ink md:text-[32px]">Explore SammaPix tools</h2>
+        <div className="grid gap-3 md:grid-cols-2">
+          <Link href="/tools/compress" className="group flex items-center justify-between gap-4 rounded-2xl bg-white p-5 shadow-[inset_0_0_0_1.5px_#0A0A0A] transition-colors duration-200 ease-[cubic-bezier(.32,.72,0,1)] hover:bg-lime">
             <div>
-              <p className="text-sm font-medium text-ink">Image Compressor</p>
-              <p className="text-xs text-grey mt-0.5">Compress up to 20 images at once- free, in-browser</p>
+              <p className="m-0 font-display text-lg font-bold tracking-[-0.02em] text-ink">Image Compressor</p>
+              <p className="m-0 mt-1 text-sm leading-snug text-grey group-hover:text-ink">Compress up to 20 images at once, free, in-browser</p>
             </div>
-            <ArrowRight className="h-4 w-4 text-grey/70 group-hover:text-grey transition-colors" strokeWidth={1.5} />
+            <ArrowRight className="h-5 w-5 shrink-0 text-ink" strokeWidth={1.5} />
           </Link>
-          <Link href="/tools/exif" className="flex items-center justify-between p-4 border border-hair rounded-md hover:bg-paper transition-colors group">
+          <Link href="/tools/exif" className="group flex items-center justify-between gap-4 rounded-2xl bg-white p-5 shadow-[inset_0_0_0_1.5px_#0A0A0A] transition-colors duration-200 ease-[cubic-bezier(.32,.72,0,1)] hover:bg-lime">
             <div>
-              <p className="text-sm font-medium text-ink">EXIF Remover</p>
-              <p className="text-xs text-grey mt-0.5">Strip GPS, device, and timestamp metadata from photos</p>
+              <p className="m-0 font-display text-lg font-bold tracking-[-0.02em] text-ink">EXIF Remover</p>
+              <p className="m-0 mt-1 text-sm leading-snug text-grey group-hover:text-ink">Strip GPS, device, and timestamp metadata from photos</p>
             </div>
-            <ArrowRight className="h-4 w-4 text-grey/70 group-hover:text-grey transition-colors" strokeWidth={1.5} />
+            <ArrowRight className="h-5 w-5 shrink-0 text-ink" strokeWidth={1.5} />
           </Link>
         </div>
       </div>
 
       {/* Bottom CTA */}
-      <div className="border border-hair rounded-md p-8 text-center bg-paper">
-        <h2 className="font-display text-xl font-semibold text-ink mb-2">Ready to optimize images in seconds?</h2>
-        <p className="text-sm text-grey mb-6">
-          No Photoshop skills required. Drop, compress, convert, rename- done.
+      <div className="flex flex-col items-start bg-ink p-6 text-white md:p-14">
+        <h2 className="m-0 mb-3 font-display text-[28px] font-bold leading-[1.02] tracking-[-0.04em] text-white md:text-[44px]">Ready to optimize images in seconds?</h2>
+        <p className="m-0 mb-7 max-w-[640px] text-[15px] leading-[1.6] text-[#D4D4D4] md:text-lg">
+          No Photoshop skills required. Drop, compress, convert, rename, done.
         </p>
         <Link href="/">
-          <button className="inline-flex items-center gap-2 px-5 py-2.5 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink/85 transition-colors">
+          <button className="inline-flex h-12 items-center gap-2 whitespace-nowrap rounded-xl px-6 text-[15px] font-bold transition-[transform,background-color,color] duration-200 ease-[cubic-bezier(.32,.72,0,1)] active:scale-[.97] bg-lime text-ink hover:bg-white">
             Open SammaPix
             <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
           </button>
@@ -289,7 +289,7 @@ export default function VsPhotopeaPage() {
               "@type": "ItemList",
               name: "Feature Comparison",
               itemListElement: [
-                { "@type": "ListItem", position: 1, name: "Batch processing", description: "SammaPix: Yes, up to 20 files | Photopea: No- one file at a time" },
+                { "@type": "ListItem", position: 1, name: "Batch processing", description: "SammaPix: Yes, up to 20 files | Photopea: No, one file at a time" },
                 { "@type": "ListItem", position: 2, name: "AI image renaming", description: "SammaPix: Yes (Google Gemini) | Photopea: No" },
                 { "@type": "ListItem", position: 3, name: "Browser-based (no upload)", description: "SammaPix: Yes | Photopea: Yes" },
                 { "@type": "ListItem", position: 4, name: "EXIF metadata removal", description: "SammaPix: Yes | Photopea: No" },
@@ -331,7 +331,7 @@ export default function VsPhotopeaPage() {
                 name: "Is SammaPix better than Photopea?",
                 acceptedAnswer: {
                   "@type": "Answer",
-                  text: "SammaPix and Photopea serve different purposes. Photopea is a full-featured image editor with layer support, PSD files, and advanced selection tools- perfect for editing and retouching. SammaPix is a specialized optimization tool designed for the final step: batch compression, WebP conversion, AI naming, and EXIF removal before publishing. Use both together: edit in Photopea, then optimize with SammaPix.",
+                  text: "SammaPix and Photopea serve different purposes. Photopea is a full-featured image editor with layer support, PSD files, and advanced selection tools, perfect for editing and retouching. SammaPix is a specialized optimization tool designed for the final step: batch compression, WebP conversion, AI naming, and EXIF removal before publishing. Use both together: edit in Photopea, then optimize with SammaPix.",
                 },
               },
               {

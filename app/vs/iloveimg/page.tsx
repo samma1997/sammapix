@@ -53,35 +53,35 @@ const tableRows: { feature: string; sammapix: boolean | string; iloveimg: boolea
 ];
 
 function Cell({ value }: { value: boolean | string }) {
-  if (value === true) return <Check className="h-4 w-4 text-ink mx-auto" strokeWidth={2} />;
-  if (value === false) return <X className="h-4 w-4 text-grey/70 mx-auto" strokeWidth={2} />;
-  return <span className="text-xs text-grey font-medium">{value}</span>;
+  if (value === true) return <Check className="mx-auto h-5 w-5 text-ink" strokeWidth={2} />;
+  if (value === false) return <X className="mx-auto h-5 w-5 text-[#A3A3A3]" strokeWidth={2} />;
+  return <span className="text-[13px] font-semibold text-ink md:text-sm">{value}</span>;
 }
 
 export default function VsILoveImgPage() {
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 py-16">
+    <div className="mx-auto max-w-[1440px] px-[18px] pb-16 pt-6 text-ink md:px-14 md:pb-24 md:pt-12">
       {/* Breadcrumb */}
-      <div className="flex items-center gap-2 text-xs text-grey/70 mb-10">
-        <Link href="/" className="hover:text-grey transition-colors">SammaPix</Link>
+      <div className="mb-4 flex items-center gap-2 text-grey md:mb-5 font-mono text-[11px] font-bold uppercase tracking-[0.06em]">
+        <Link href="/" className="transition-colors hover:text-ink">SammaPix</Link>
         <span>/</span>
         <span>vs iLoveIMG</span>
       </div>
 
       {/* Hero */}
-      <div className="text-center mb-14">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-paper border border-hair rounded-full text-xs text-grey font-medium mb-6">
-          Honest comparison- no sponsored ranking
+      <div className="mb-8 flex flex-col items-start md:mb-12">
+        <div className="order-last mt-5 text-grey font-mono text-[11px] font-bold uppercase tracking-[0.06em]">
+          Honest comparison. No sponsored ranking.
         </div>
-        <h1 className="font-display text-4xl sm:text-5xl font-bold text-ink tracking-tight mb-4 leading-tight">
+        <h1 className="m-0 font-display text-[38px] font-bold leading-[.98] tracking-[-0.05em] text-ink md:text-[72px]">
           SammaPix vs iLoveIMG
         </h1>
-        <p className="text-lg text-grey max-w-xl mx-auto">
+        <p className="m-0 mt-4 max-w-[720px] text-base leading-[1.55] text-grey md:text-xl">
           iLoveIMG is a popular multi-tool suite, but it uploads files to remote servers, has a 200 MB free limit, and no AI features. Here&apos;s the full comparison.
         </p>
-        <div className="mt-8">
+        <div className="mt-6">
           <Link href="/">
-            <button className="inline-flex items-center gap-2 px-5 py-2.5 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink/85 transition-colors">
+            <button className="inline-flex h-12 items-center gap-2 whitespace-nowrap rounded-xl px-6 text-[15px] font-bold transition-[transform,background-color,color] duration-200 ease-[cubic-bezier(.32,.72,0,1)] active:scale-[.97] bg-ink text-white hover:bg-lime hover:text-ink">
               Try SammaPix free
               <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
             </button>
@@ -90,44 +90,44 @@ export default function VsILoveImgPage() {
       </div>
 
       {/* Quick verdict */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-14">
-        <div className="p-5 border border-hair bg-paper rounded-md">
-          <p className="text-xs font-semibold text-ink uppercase tracking-wide mb-2">Choose SammaPix if you…</p>
-          <ul className="space-y-1.5 text-sm text-ink">
-            <li className="flex items-start gap-2"><Check className="h-4 w-4 text-ink mt-0.5 shrink-0" strokeWidth={2} /> Privacy matters- you don&apos;t want files uploaded to a server</li>
-            <li className="flex items-start gap-2"><Check className="h-4 w-4 text-ink mt-0.5 shrink-0" strokeWidth={2} /> Need AI-generated SEO filenames and alt text</li>
-            <li className="flex items-start gap-2"><Check className="h-4 w-4 text-ink mt-0.5 shrink-0" strokeWidth={2} /> Want EXIF/GPS metadata removal</li>
-            <li className="flex items-start gap-2"><Check className="h-4 w-4 text-ink mt-0.5 shrink-0" strokeWidth={2} /> Want faster processing (client-side is instant)</li>
+      <div className="mb-14 grid shadow-[0_0_0_2px_#0A0A0A] md:mb-20 md:grid-cols-2">
+        <div className="bg-lime p-6 md:p-10">
+          <h2 className="m-0 mb-5 font-display text-[28px] font-bold leading-none tracking-[-0.04em] text-ink md:text-[40px]">SammaPix<span className="mt-2 block font-mono text-[11px] font-bold uppercase tracking-[0.06em]">Choose it if you</span></h2>
+          <ul className="m-0 flex list-none flex-col gap-2.5 p-0 text-[15px] leading-normal text-ink md:text-[17px]">
+            <li className="flex items-start gap-2"><Check className="mt-1 h-4 w-4 shrink-0 text-ink" strokeWidth={2} /> Privacy matters, you don&apos;t want files uploaded to a server</li>
+            <li className="flex items-start gap-2"><Check className="mt-1 h-4 w-4 shrink-0 text-ink" strokeWidth={2} /> Need AI-generated SEO filenames and alt text</li>
+            <li className="flex items-start gap-2"><Check className="mt-1 h-4 w-4 shrink-0 text-ink" strokeWidth={2} /> Want EXIF/GPS metadata removal</li>
+            <li className="flex items-start gap-2"><Check className="mt-1 h-4 w-4 shrink-0 text-ink" strokeWidth={2} /> Want faster processing (client-side is instant)</li>
           </ul>
         </div>
-        <div className="p-5 border border-hair bg-paper rounded-md">
-          <p className="text-xs font-semibold text-grey uppercase tracking-wide mb-2">Choose iLoveIMG if you…</p>
-          <ul className="space-y-1.5 text-sm text-ink">
-            <li className="flex items-start gap-2"><Check className="h-4 w-4 text-grey/70 mt-0.5 shrink-0" strokeWidth={2} /> Need a full suite of image tools (resize, crop, watermark)</li>
-            <li className="flex items-start gap-2"><Check className="h-4 w-4 text-grey/70 mt-0.5 shrink-0" strokeWidth={2} /> Want to edit images as well as compress them</li>
-            <li className="flex items-start gap-2"><Check className="h-4 w-4 text-grey/70 mt-0.5 shrink-0" strokeWidth={2} /> Work with very large files over 20 MB</li>
+        <div className="border-t-2 border-ink bg-white p-6 md:border-l-2 md:border-t-0 md:p-10">
+          <h2 className="m-0 mb-5 font-display text-[28px] font-bold leading-none tracking-[-0.04em] text-ink md:text-[40px]">iLoveIMG<span className="mt-2 block font-mono text-[11px] font-bold uppercase tracking-[0.06em]">Choose it if you</span></h2>
+          <ul className="m-0 flex list-none flex-col gap-2.5 p-0 text-[15px] leading-normal text-ink md:text-[17px]">
+            <li className="flex items-start gap-2"><Check className="mt-1 h-4 w-4 shrink-0 text-grey" strokeWidth={2} /> Need a full suite of image tools (resize, crop, watermark)</li>
+            <li className="flex items-start gap-2"><Check className="mt-1 h-4 w-4 shrink-0 text-grey" strokeWidth={2} /> Want to edit images as well as compress them</li>
+            <li className="flex items-start gap-2"><Check className="mt-1 h-4 w-4 shrink-0 text-grey" strokeWidth={2} /> Work with very large files over 20 MB</li>
           </ul>
         </div>
       </div>
 
       {/* Comparison table */}
-      <div className="mb-14">
-        <h2 className="font-display text-xl font-semibold text-ink mb-6">Feature comparison</h2>
-        <div className="border border-hair rounded-md overflow-hidden">
-          <table className="w-full text-sm">
+      <div className="mb-14 md:mb-20">
+        <h2 className="m-0 mb-6 font-display text-[28px] font-bold leading-none tracking-[-0.04em] text-ink md:mb-8 md:text-[44px]">Feature comparison</h2>
+        <div className="overflow-x-auto border-t-2 border-ink">
+          <table className="w-full border-collapse text-sm md:text-base">
             <thead>
-              <tr className="bg-paper border-b border-hair">
-                <th className="text-left px-4 py-3 font-medium text-grey w-1/2">Feature</th>
-                <th className="text-center px-4 py-3 font-semibold text-ink w-1/4">SammaPix</th>
-                <th className="text-center px-4 py-3 font-medium text-grey w-1/4">iLoveIMG</th>
+              <tr className="border-b border-ink">
+                <th className="w-1/2 py-3.5 pr-3 text-left text-grey font-mono text-[11px] font-bold uppercase tracking-[0.06em]">Feature</th>
+                <th className="w-1/4 bg-lime px-3 py-3.5 text-center text-ink font-mono text-[11px] font-bold uppercase tracking-[0.06em]">SammaPix</th>
+                <th className="w-1/4 px-3 py-3.5 text-center text-grey font-mono text-[11px] font-bold uppercase tracking-[0.06em]">iLoveIMG</th>
               </tr>
             </thead>
             <tbody>
               {tableRows.map((row, i) => (
-                <tr key={i} className={i % 2 === 0 ? "bg-white" : "bg-paper"}>
-                  <td className="px-4 py-3 text-grey">{row.feature}</td>
-                  <td className="px-4 py-3 text-center"><Cell value={row.sammapix} /></td>
-                  <td className="px-4 py-3 text-center"><Cell value={row.iloveimg} /></td>
+                <tr key={i} className="border-b border-hair">
+                  <td className="py-3.5 pr-3 font-semibold text-ink">{row.feature}</td>
+                  <td className="px-3 py-3.5 text-center"><Cell value={row.sammapix} /></td>
+                  <td className="px-3 py-3.5 text-center"><Cell value={row.iloveimg} /></td>
                 </tr>
               ))}
             </tbody>
@@ -136,121 +136,121 @@ export default function VsILoveImgPage() {
       </div>
 
       {/* Real-world compression benchmark */}
-      <div className="mb-14">
-        <h2 className="font-display text-xl font-semibold text-ink mb-6">Real-world compression test</h2>
-        <p className="text-sm text-grey mb-4">
+      <div className="mb-14 md:mb-20">
+        <h2 className="m-0 mb-6 font-display text-[28px] font-bold leading-none tracking-[-0.04em] text-ink md:mb-8 md:text-[44px]">Real-world compression test</h2>
+        <p className="m-0 mb-4 text-[15px] leading-[1.65] text-grey md:text-base">
           We tested both tools with the same 5 MB JPEG photo (4000x3000px, landscape). Results:
         </p>
-        <div className="border border-hair rounded-md overflow-hidden">
-          <table className="w-full text-sm">
+        <div className="overflow-x-auto border-t-2 border-ink">
+          <table className="w-full border-collapse text-sm md:text-base">
             <thead>
-              <tr className="bg-paper border-b border-hair">
-                <th className="text-left px-4 py-3 font-medium text-grey">Metric</th>
-                <th className="text-center px-4 py-3 font-semibold text-ink">SammaPix</th>
-                <th className="text-center px-4 py-3 font-medium text-grey">iLoveIMG</th>
+              <tr className="border-b border-ink">
+                <th className="py-3.5 pr-3 text-left text-grey font-mono text-[11px] font-bold uppercase tracking-[0.06em]">Metric</th>
+                <th className="bg-lime px-3 py-3.5 text-center text-ink font-mono text-[11px] font-bold uppercase tracking-[0.06em]">SammaPix</th>
+                <th className="px-3 py-3.5 text-center text-grey font-mono text-[11px] font-bold uppercase tracking-[0.06em]">iLoveIMG</th>
               </tr>
             </thead>
             <tbody>
-              <tr className="bg-white">
-                <td className="px-4 py-3 text-grey">Original file</td>
-                <td className="px-4 py-3 text-center text-xs text-grey font-medium">5.0 MB JPEG</td>
-                <td className="px-4 py-3 text-center text-xs text-grey font-medium">5.0 MB JPEG</td>
+              <tr className="border-b border-hair">
+                <td className="py-3.5 pr-3 font-semibold text-ink">Original file</td>
+                <td className="px-3 py-3.5 text-center text-[13px] font-semibold text-ink md:text-sm">5.0 MB JPEG</td>
+                <td className="px-3 py-3.5 text-center text-[13px] font-semibold text-ink md:text-sm">5.0 MB JPEG</td>
               </tr>
-              <tr className="bg-paper">
-                <td className="px-4 py-3 text-grey">Compressed JPEG output</td>
-                <td className="px-4 py-3 text-center text-xs text-grey font-medium">812 KB (84% smaller)</td>
-                <td className="px-4 py-3 text-center text-xs text-grey font-medium">920 KB (82% smaller)</td>
+              <tr className="border-b border-hair">
+                <td className="py-3.5 pr-3 font-semibold text-ink">Compressed JPEG output</td>
+                <td className="px-3 py-3.5 text-center text-[13px] font-semibold text-ink md:text-sm">812 KB (84% smaller)</td>
+                <td className="px-3 py-3.5 text-center text-[13px] font-semibold text-ink md:text-sm">920 KB (82% smaller)</td>
               </tr>
-              <tr className="bg-white">
-                <td className="px-4 py-3 text-grey">WebP output</td>
-                <td className="px-4 py-3 text-center text-xs text-grey font-medium">624 KB (87% smaller)</td>
-                <td className="px-4 py-3 text-center text-xs text-grey font-medium">710 KB (86% smaller)</td>
+              <tr className="border-b border-hair">
+                <td className="py-3.5 pr-3 font-semibold text-ink">WebP output</td>
+                <td className="px-3 py-3.5 text-center text-[13px] font-semibold text-ink md:text-sm">624 KB (87% smaller)</td>
+                <td className="px-3 py-3.5 text-center text-[13px] font-semibold text-ink md:text-sm">710 KB (86% smaller)</td>
               </tr>
-              <tr className="bg-paper">
-                <td className="px-4 py-3 text-grey">Processing time</td>
-                <td className="px-4 py-3 text-center text-xs text-grey font-medium">~1.2s (in-browser)</td>
-                <td className="px-4 py-3 text-center text-xs text-grey font-medium">~4.8s (upload + server)</td>
+              <tr className="border-b border-hair">
+                <td className="py-3.5 pr-3 font-semibold text-ink">Processing time</td>
+                <td className="px-3 py-3.5 text-center text-[13px] font-semibold text-ink md:text-sm">~1.2s (in-browser)</td>
+                <td className="px-3 py-3.5 text-center text-[13px] font-semibold text-ink md:text-sm">~4.8s (upload + server)</td>
               </tr>
-              <tr className="bg-white">
-                <td className="px-4 py-3 text-grey">File uploaded to server?</td>
-                <td className="px-4 py-3 text-center"><Check className="h-4 w-4 text-ink mx-auto" strokeWidth={2} /><span className="text-xs text-green-600">No</span></td>
-                <td className="px-4 py-3 text-center"><X className="h-4 w-4 text-red-400 mx-auto" strokeWidth={2} /><span className="text-xs text-red-500">Yes</span></td>
+              <tr className="border-b border-hair">
+                <td className="py-3.5 pr-3 font-semibold text-ink">File uploaded to server?</td>
+                <td className="px-3 py-3.5 text-center"><Check className="mx-auto h-5 w-5 text-ink" strokeWidth={2} /><span className="text-[13px] font-semibold text-ink md:text-sm">No</span></td>
+                <td className="px-3 py-3.5 text-center"><X className="mx-auto h-5 w-5 text-[#A3A3A3]" strokeWidth={2} /><span className="text-[13px] font-semibold text-grey md:text-sm">Yes</span></td>
               </tr>
-              <tr className="bg-paper">
-                <td className="px-4 py-3 text-grey">EXIF metadata stripped?</td>
-                <td className="px-4 py-3 text-center text-xs text-green-600 font-medium">Yes (automatic)</td>
-                <td className="px-4 py-3 text-center text-xs text-grey/70 font-medium">No</td>
+              <tr className="border-b border-hair">
+                <td className="py-3.5 pr-3 font-semibold text-ink">EXIF metadata stripped?</td>
+                <td className="px-3 py-3.5 text-center text-[13px] font-semibold text-ink md:text-sm">Yes (automatic)</td>
+                <td className="px-3 py-3.5 text-center text-[13px] font-semibold text-grey md:text-sm">No</td>
               </tr>
             </tbody>
           </table>
         </div>
-        <p className="text-xs text-grey/70 mt-3">
+        <p className="m-0 mt-4 max-w-[860px] text-[13px] leading-relaxed text-grey">
           Test performed March 2026. SammaPix quality set to 80. iLoveIMG uses automatic quality. Results may vary depending on image content.
         </p>
       </div>
 
       {/* Verdict */}
-      <div className="mb-14 p-6 border border-hair bg-paper rounded-md">
-        <h2 className="font-display text-lg font-semibold text-ink mb-3">Verdict: SammaPix vs iLoveIMG</h2>
-        <p className="text-sm text-ink leading-relaxed mb-3">
+      <div className="mb-14 bg-paper p-5 md:mb-20 md:p-10">
+        <h2 className="m-0 mb-4 font-display text-2xl font-bold tracking-[-0.03em] text-ink md:text-[32px]">Verdict: SammaPix vs iLoveIMG</h2>
+        <p className="m-0 mb-3 text-[15px] leading-[1.65] text-ink md:text-lg">
           <strong>SammaPix is better for</strong> users who care about privacy (files never leave the browser), need AI-powered renaming and alt text for SEO, want EXIF metadata removal, and prefer faster client-side processing. SammaPix compresses slightly more (84% vs 82% on JPEG) and is 4x faster because nothing is uploaded.
         </p>
-        <p className="text-sm text-ink leading-relaxed">
+        <p className="m-0 text-[15px] leading-[1.65] text-ink md:text-lg">
           <strong>iLoveIMG is better for</strong> users who need a full editing suite (crop, watermark, rotate, meme generator) and don&apos;t mind uploading files to a server. iLoveIMG offers 30+ tools including PDF conversion, which SammaPix does not.
         </p>
       </div>
 
       {/* Key differences */}
-      <div className="mb-14">
-        <h2 className="font-display text-xl font-semibold text-ink mb-6">The key differences</h2>
-        <div className="space-y-6">
+      <div className="mb-14 md:mb-20">
+        <h2 className="m-0 mb-6 font-display text-[28px] font-bold leading-none tracking-[-0.04em] text-ink md:mb-8 md:text-[44px]">The key differences</h2>
+        <div className="grid gap-x-12 gap-y-9 md:grid-cols-2">
           <div>
-            <h3 className="font-display text-base font-semibold text-ink mb-2 flex items-center gap-2">
+            <h3 className="m-0 mb-2.5 border-t-2 border-ink pt-4 font-display text-xl font-bold leading-tight tracking-[-0.02em] text-ink [&>svg]:hidden md:text-2xl">
               <Lock className="h-4 w-4 text-grey" strokeWidth={1.5} />
-              File privacy- iLoveIMG uploads your files to their servers
+              File privacy, iLoveIMG uploads your files to their servers
             </h3>
-            <p className="text-sm text-grey leading-relaxed">
+            <p className="m-0 text-[15px] leading-[1.65] text-grey md:text-base">
               iLoveIMG transmits every image you process to their remote servers. While they state files are deleted after a few hours, your data still travels across the internet. SammaPix compresses and converts everything locally using WebAssembly and the Canvas API- your files never leave your device, making it the only truly private option.
             </p>
           </div>
           <div>
-            <h3 className="font-display text-base font-semibold text-ink mb-2 flex items-center gap-2">
+            <h3 className="m-0 mb-2.5 border-t-2 border-ink pt-4 font-display text-xl font-bold leading-tight tracking-[-0.02em] text-ink [&>svg]:hidden md:text-2xl">
               <Sparkles className="h-4 w-4 text-ink" strokeWidth={1.5} />
-              AI features- iLoveIMG has zero AI capabilities
+              AI features, iLoveIMG has zero AI capabilities
             </h3>
-            <p className="text-sm text-grey leading-relaxed">
-              SammaPix uses Google Gemini to analyze each image and generate an SEO-optimized filename and alt text. Upload <code className="text-xs bg-paper px-1 py-0.5 rounded">DSC_0387.jpg</code>, get back <code className="text-xs bg-paper px-1 py-0.5 rounded">fresh-avocado-toast-sourdough-breakfast.webp</code>- automatically. iLoveIMG has no AI features at all; it is purely a manual tool.
+            <p className="m-0 text-[15px] leading-[1.65] text-grey md:text-base">
+              SammaPix uses Google Gemini to analyze each image and generate an SEO-optimized filename and alt text. Upload <code className="bg-paper px-1.5 py-0.5 font-mono text-[13px] text-ink">DSC_0387.jpg</code>, get back <code className="bg-paper px-1.5 py-0.5 font-mono text-[13px] text-ink">fresh-avocado-toast-sourdough-breakfast.webp</code>, automatically. iLoveIMG has no AI features at all; it is purely a manual tool.
             </p>
           </div>
           <div>
-            <h3 className="font-display text-base font-semibold text-ink mb-2 flex items-center gap-2">
+            <h3 className="m-0 mb-2.5 border-t-2 border-ink pt-4 font-display text-xl font-bold leading-tight tracking-[-0.02em] text-ink [&>svg]:hidden md:text-2xl">
               <Zap className="h-4 w-4 text-grey" strokeWidth={1.5} />
-              EXIF removal- iLoveIMG doesn&apos;t offer it
+              EXIF removal, iLoveIMG doesn&apos;t offer it
             </h3>
-            <p className="text-sm text-grey leading-relaxed">
-              Photos taken with smartphones embed GPS coordinates, device model, date, and other metadata directly in the file. SammaPix strips all EXIF data before download- protecting your privacy and reducing file size. iLoveIMG has no EXIF removal feature, so any metadata in your original file stays in the exported image.
+            <p className="m-0 text-[15px] leading-[1.65] text-grey md:text-base">
+              Photos taken with smartphones embed GPS coordinates, device model, date, and other metadata directly in the file. SammaPix strips all EXIF data before download, protecting your privacy and reducing file size. iLoveIMG has no EXIF removal feature, so any metadata in your original file stays in the exported image.
             </p>
           </div>
           <div>
-            <h3 className="font-display text-base font-semibold text-ink mb-2 flex items-center gap-2">
+            <h3 className="m-0 mb-2.5 border-t-2 border-ink pt-4 font-display text-xl font-bold leading-tight tracking-[-0.02em] text-ink [&>svg]:hidden md:text-2xl">
               <Check className="h-4 w-4 text-grey" strokeWidth={1.5} />
-              Where iLoveIMG wins- full editing suite
+              Where iLoveIMG wins, full editing suite
             </h3>
-            <p className="text-sm text-grey leading-relaxed">
-              iLoveIMG is a comprehensive image toolbox offering resize, crop, rotate, watermark, add text, meme generator, and more. If you need to edit images in addition to compressing them- and you&apos;re not concerned about server-side processing- iLoveIMG provides a much broader range of tools than SammaPix currently offers.
+            <p className="m-0 text-[15px] leading-[1.65] text-grey md:text-base">
+              iLoveIMG is a comprehensive image toolbox offering resize, crop, rotate, watermark, add text, meme generator, and more. If you need to edit images in addition to compressing them, and you&apos;re not concerned about server-side processing, iLoveIMG provides a much broader range of tools than SammaPix currently offers.
             </p>
           </div>
         </div>
       </div>
 
       {/* Bottom CTA */}
-      <div className="border border-hair rounded-md p-8 text-center bg-paper">
-        <h2 className="font-display text-xl font-semibold text-ink mb-2">Need private, AI-powered image optimization?</h2>
-        <p className="text-sm text-grey mb-6">
+      <div className="flex flex-col items-start bg-ink p-6 text-white md:p-14">
+        <h2 className="m-0 mb-3 font-display text-[28px] font-bold leading-[1.02] tracking-[-0.04em] text-white md:text-[44px]">Need private, AI-powered image optimization?</h2>
+        <p className="m-0 mb-7 max-w-[640px] text-[15px] leading-[1.6] text-[#D4D4D4] md:text-lg">
           SammaPix keeps your files in the browser and renames them with AI. Free, no signup for compression.
         </p>
         <Link href="/">
-          <button className="inline-flex items-center gap-2 px-5 py-2.5 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink/85 transition-colors">
+          <button className="inline-flex h-12 items-center gap-2 whitespace-nowrap rounded-xl px-6 text-[15px] font-bold transition-[transform,background-color,color] duration-200 ease-[cubic-bezier(.32,.72,0,1)] active:scale-[.97] bg-lime text-ink hover:bg-white">
             Open SammaPix
             <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
           </button>
@@ -296,7 +296,7 @@ export default function VsILoveImgPage() {
               itemListElement: [
                 { "@type": "ListItem", "position": 1, name: "Price", description: "SammaPix: Free (Pro $9/mo) | iLoveIMG: Free (Premium $4/mo)" },
                 { "@type": "ListItem", "position": 2, name: "Tools available", description: `SammaPix: ${TOOL_COUNT} image, PDF, video and archive tools | iLoveIMG: 30+ image and PDF tools` },
-                { "@type": "ListItem", "position": 3, name: "Browser-based (no upload)", description: "SammaPix: Yes- 100% browser-based, files never leave device | iLoveIMG: No- uploads to server" },
+                { "@type": "ListItem", "position": 3, name: "Browser-based (no upload)", description: "SammaPix: Yes, browser-based, files never leave device | iLoveIMG: No, uploads to server" },
                 { "@type": "ListItem", "position": 4, name: "AI features", description: "SammaPix: Yes (AI rename, alt text, smart sort via Google Gemini) | iLoveIMG: No AI features" },
                 { "@type": "ListItem", "position": 5, name: "Batch processing", description: "SammaPix: 20 free / 500 Pro | iLoveIMG: 200 MB free / 4 GB Premium" },
                 { "@type": "ListItem", "position": 6, name: "Format support", description: "SammaPix: JPEG, PNG, WebP, HEIC, GIF, AVIF | iLoveIMG: JPEG, PNG, GIF, SVG, WebP" },
@@ -354,7 +354,7 @@ export default function VsILoveImgPage() {
                 name: "What can SammaPix do that iLoveIMG can't?",
                 acceptedAnswer: {
                   "@type": "Answer",
-                  text: "SammaPix offers unique privacy and AI features: 100% in-browser processing (files never leave your device), AI-powered image renaming and alt text generation via Google Gemini, EXIF/GPS metadata removal, HEIC and AVIF format support, and quality control sliders. In compression tests, SammaPix produces smaller files (812 KB vs 920 KB on a 5 MB JPEG) and processes 4x faster because nothing is uploaded.",
+                  text: "SammaPix offers unique privacy and AI features: in-browser compression with no uploads, AI-powered image renaming and alt text generation via Google Gemini, EXIF/GPS metadata removal, HEIC and AVIF format support, and quality control sliders. In compression tests, SammaPix produces smaller files (812 KB vs 920 KB on a 5 MB JPEG) and processes 4x faster because nothing is uploaded.",
                 },
               },
               {

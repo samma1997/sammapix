@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Check, X, ExternalLink } from "lucide-react";
+import { ArrowRight, Check, X } from "lucide-react";
+import { Crumbs } from "@/components/seo/SeoParts";
 import { APP_URL, TOOL_COUNT, MAX_FILES_FREE } from "@/lib/constants";
 
 export const metadata: Metadata = {
@@ -37,7 +38,7 @@ const competitors = [
     name: "Cloudinary",
     tagline: "Media CDN with a monthly plan",
     highlight:
-      "SammaPix is pay-as-you-go and MCP-native for AI agents - Cloudinary needs a plan",
+      "SammaPix is pay-as-you-go and MCP-native for AI agents. Cloudinary needs a plan",
     category: "API / CDN",
   },
   {
@@ -45,7 +46,7 @@ const competitors = [
     name: "imgix",
     tagline: "Real-time image CDN",
     highlight:
-      "SammaPix processes on demand with no bandwidth billing - imgix bills delivery",
+      "SammaPix processes on demand with no bandwidth billing. imgix bills delivery",
     category: "API / CDN",
   },
   {
@@ -53,7 +54,7 @@ const competitors = [
     name: "TinyPNG",
     tagline: "The most popular image compressor",
     highlight:
-      "SammaPix processes locally - TinyPNG uploads to their servers",
+      "SammaPix processes locally. TinyPNG uploads to their servers",
     category: "Compression",
   },
   {
@@ -61,7 +62,7 @@ const competitors = [
     name: "Squoosh",
     tagline: "Google's image optimizer",
     highlight:
-      "SammaPix handles batch processing - Squoosh is single-file only",
+      "SammaPix handles batch processing. Squoosh is single-file only",
     category: "Compression",
   },
   {
@@ -69,7 +70,7 @@ const competitors = [
     name: "Canva",
     tagline: "Design platform with compression",
     highlight:
-      "SammaPix is purpose-built for optimization- no account needed",
+      "SammaPix is purpose-built for optimization, no account needed",
     category: "Design",
   },
   {
@@ -77,7 +78,7 @@ const competitors = [
     name: "ShortPixel",
     tagline: "WordPress image optimizer",
     highlight:
-      "SammaPix is free with no monthly limits - ShortPixel charges per image",
+      "SammaPix is free with no monthly limits. ShortPixel charges per image",
     category: "Compression",
   },
   {
@@ -85,7 +86,7 @@ const competitors = [
     name: "Photopea",
     tagline: "Free Photoshop alternative",
     highlight:
-      "SammaPix focuses on batch optimization - Photopea is a full editor",
+      "SammaPix focuses on batch optimization. Photopea is a full editor",
     category: "Editor",
   },
   {
@@ -93,7 +94,7 @@ const competitors = [
     name: "Optimizilla",
     tagline: "Online image compressor",
     highlight:
-      `SammaPix supports ${TOOL_COUNT} tools - Optimizilla only compresses`,
+      `SammaPix supports ${TOOL_COUNT} tools. Optimizilla only compresses`,
     category: "Compression",
   },
   {
@@ -101,7 +102,7 @@ const competitors = [
     name: "BIRME",
     tagline: "Bulk image resizer",
     highlight:
-      "SammaPix adds AI rename, EXIF strip, and more - BIRME only resizes",
+      "SammaPix adds AI rename, EXIF strip, and more. BIRME only resizes",
     category: "Resize",
   },
   {
@@ -109,7 +110,7 @@ const competitors = [
     name: "Compressor.io",
     tagline: "Lossy and lossless compression",
     highlight:
-      "SammaPix never uploads your files - Compressor.io requires server upload",
+      "SammaPix compresses in your browser. Compressor.io requires server upload",
     category: "Compression",
   },
   {
@@ -117,7 +118,7 @@ const competitors = [
     name: "iLoveIMG",
     tagline: "All-in-one image tool suite",
     highlight:
-      "SammaPix compresses in your browser - iLoveIMG uploads to servers",
+      "SammaPix compresses in your browser. iLoveIMG uploads to servers",
     category: "Suite",
   },
   {
@@ -125,7 +126,7 @@ const competitors = [
     name: "ImageOptim",
     tagline: "Mac-only image optimizer",
     highlight:
-      "SammaPix works on any device - ImageOptim is Mac-only",
+      "SammaPix works on any device. ImageOptim is Mac-only",
     category: "Desktop",
   },
   {
@@ -133,7 +134,7 @@ const competitors = [
     name: "FilterPixel",
     tagline: "AI photo culling tool",
     highlight:
-      "SammaPix culling is free and private - FilterPixel requires upload and payment",
+      "SammaPix culling is free and private. FilterPixel requires upload and payment",
     category: "AI / Culling",
   },
   {
@@ -141,7 +142,7 @@ const competitors = [
     name: "VSCO",
     tagline: "Photo editing and filters",
     highlight:
-      "SammaPix Film Filters is free - VSCO requires subscription for premium filters",
+      "SammaPix Film Filters is free. VSCO requires subscription for premium filters",
     category: "Filters",
   },
 ];
@@ -203,221 +204,105 @@ const summaryRows: SummaryRow[] = [
 
 function CheckCell({ value }: { value: FeatureValue }) {
   if (value === true)
-    return <Check className="h-4 w-4 text-ink mx-auto" strokeWidth={2} />;
+    return <Check className="mx-auto h-5 w-5 text-ink" strokeWidth={2} />;
   if (value === false)
-    return <X className="h-4 w-4 text-grey/70 mx-auto" strokeWidth={2} />;
+    return <X className="mx-auto h-5 w-5 text-[#A3A3A3]" strokeWidth={2} />;
   return (
-    <span className="text-xs text-grey font-medium">
+    <span className="text-[14px] font-semibold text-ink">
       {value}
     </span>
   );
 }
 
-export default function VsHubPage() {
-  return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 py-16">
-      {/* Breadcrumb */}
-      <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-grey/70 mb-10">
-        <Link href="/" className="hover:text-grey transition-colors">
-          SammaPix
-        </Link>
-        <span>/</span>
-        <span className="text-grey">Comparisons</span>
-      </nav>
+const BTN =
+  "inline-flex h-12 items-center whitespace-nowrap rounded-xl px-6 text-[15px] font-bold transition-[transform,background-color,color] duration-200 ease-[cubic-bezier(.32,.72,0,1)] active:scale-[.97]";
 
-      {/* Page header */}
-      <div className="mb-14">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-paper border border-hair rounded-full text-xs text-grey font-medium mb-6">
-          Honest comparison- no sponsored ranking
-        </div>
-        <h1 className="font-display text-4xl sm:text-5xl font-bold text-ink tracking-tight mb-4 leading-tight">
+export default function VsHubPage() {
+  const cols = [
+    { key: "sammapix", name: "SammaPix", href: null },
+    { key: "tinypng", name: "TinyPNG", href: "/vs/tinypng" },
+    { key: "squoosh", name: "Squoosh", href: "/vs/squoosh" },
+    { key: "iloveimg", name: "iLoveIMG", href: "/vs/iloveimg" },
+    { key: "canva", name: "Canva", href: "/vs/canva" },
+  ] as const;
+
+  return (
+    <div className="mx-auto max-w-[1440px] text-ink">
+      <header className="px-[18px] pb-9 pt-6 md:px-14 md:pb-12 md:pt-12">
+        <Crumbs items={[{ label: "SammaPix", href: "/" }, { label: "Comparisons" }]} />
+        <h1 className="m-0 mt-4 font-display text-[38px] font-bold leading-[.98] tracking-[-0.05em] md:text-[72px]">
           SammaPix vs Competitors
         </h1>
-        <p className="text-lg text-grey max-w-2xl leading-relaxed">
-          We believe in transparency. Here&apos;s how SammaPix stacks up against {competitors.length}{" "}
-          popular image tools- no marketing spin, just facts.
+        <p className="m-0 mt-4 max-w-[720px] text-base leading-[1.55] text-grey md:text-xl">
+          How SammaPix compares with {competitors.length} popular image tools, including where they do it better. No
+          sponsored ranking.
         </p>
-        <div className="mt-8 flex flex-wrap gap-3">
-          <Link href="/tools">
-            <button className="inline-flex items-center gap-2 px-5 py-2.5 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink/85 transition-colors">
-              Try SammaPix free
-              <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
-            </button>
-          </Link>
-          <Link href="/blog">
-            <button className="inline-flex items-center gap-2 px-5 py-2.5 bg-white text-ink text-sm font-medium rounded-md border border-hair hover:bg-paper transition-colors">
-              Read our blog
-              <ExternalLink className="h-3.5 w-3.5" strokeWidth={1.5} />
-            </button>
-          </Link>
+        <div className="mt-6 flex flex-wrap gap-3">
+          <Link href="/tools" className={`${BTN} bg-ink text-white hover:bg-lime hover:text-ink`}>Try SammaPix free</Link>
+          <Link href="/blog" className={`${BTN} bg-white text-ink shadow-[inset_0_0_0_1.5px_#0A0A0A] hover:bg-lime`}>Read our blog</Link>
         </div>
-      </div>
+      </header>
 
-      {/* Competitors grid */}
-      <section aria-labelledby="comparisons-heading" className="mb-16">
-        <h2
-          id="comparisons-heading"
-          className="font-display text-xl font-semibold text-ink mb-2"
-        >
-          All {competitors.length} comparisons
-        </h2>
-        <p className="text-sm text-grey mb-8">
-          Each page includes a full feature table, key differences, and an honest verdict.
-        </p>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <section aria-labelledby="comparisons-heading">
+        <h2 id="comparisons-heading" className="sr-only">All {competitors.length} comparisons</h2>
+        <ul className="m-0 grid list-none border-t-2 border-ink p-0">
           {competitors.map((c) => (
-            <Link
-              key={c.slug}
-              href={`/vs/${c.slug}`}
-              className="group block p-5 border border-hair rounded-md bg-white hover:bg-paper hover:border-hair transition-all duration-150"
-            >
-              {/* Category badge */}
-              <span className="inline-block px-2 py-0.5 bg-paper border border-hair text-grey text-[10px] font-medium uppercase tracking-widest rounded mb-3">
-                {c.category}
-              </span>
-
-              {/* Title row */}
-              <div className="flex items-start justify-between gap-2 mb-1">
-                <h3 className="font-display text-base font-semibold text-ink leading-snug">
-                  SammaPix vs {c.name}
-                </h3>
-                <ArrowRight
-                  className="h-4 w-4 text-grey/70 group-hover:text-grey shrink-0 mt-0.5 transition-colors"
-                  strokeWidth={1.5}
-                />
-              </div>
-
-              {/* Competitor tagline */}
-              <p className="text-xs text-grey/70 mb-3">
-                {c.tagline}
-              </p>
-
-              {/* Key differentiator */}
-              <p className="text-xs text-grey leading-relaxed border-t border-hair pt-3">
-                {c.highlight}
-              </p>
-
-              {/* Read link */}
-              <span className="inline-flex items-center gap-1 mt-4 text-xs font-medium text-ink group-hover:underline">
-                Read comparison
-                <ArrowRight className="h-3 w-3" strokeWidth={2} />
-              </span>
-            </Link>
+            <li key={c.slug} className="border-b border-ink">
+              <Link
+                href={`/vs/${c.slug}`}
+                className="group grid gap-x-8 gap-y-2 px-[18px] py-5 transition-colors duration-200 ease-[cubic-bezier(.32,.72,0,1)] hover:bg-lime md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)_auto] md:items-center md:px-14 md:py-6"
+              >
+                <span>
+                  <h3 className="m-0 font-display text-2xl font-bold leading-none tracking-[-0.04em] md:text-[34px]">vs {c.name}</h3>
+                  <span className="mt-2 block font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-grey group-hover:text-ink">{c.tagline}</span>
+                </span>
+                <span className="text-[15px] leading-normal md:text-[17px]">{c.highlight}</span>
+                <ArrowRight className="hidden h-6 w-6 md:block" strokeWidth={2} aria-hidden="true" />
+              </Link>
+            </li>
           ))}
-        </div>
+        </ul>
       </section>
 
-      {/* Summary comparison table */}
-      <section aria-labelledby="summary-table-heading" className="mb-16">
-        <h2
-          id="summary-table-heading"
-          className="font-display text-xl font-semibold text-ink mb-2"
-        >
-          Quick feature overview
-        </h2>
-        <p className="text-sm text-grey mb-6">
-          A high-level look at how the five most-compared tools stack up on the features that matter most.
-        </p>
-
-        <div className="border border-hair rounded-md overflow-hidden">
-          <div className="overflow-x-auto">
-            <table className="w-full text-sm min-w-[600px]">
-              <thead>
-                <tr className="bg-paper border-b border-hair">
-                  <th className="text-left px-4 py-3 font-medium text-grey w-[34%]">
-                    Feature
+      <section aria-labelledby="summary-table-heading" className="px-[18px] py-14 md:px-14 md:py-20">
+        <h2 id="summary-table-heading" className="m-0 font-display text-[28px] font-bold leading-none tracking-[-0.04em] md:text-[44px]">Quick feature overview</h2>
+        <p className="m-0 mt-3 text-base text-grey md:text-lg">The four most compared tools next to SammaPix.</p>
+        <div className="mt-7 overflow-x-auto border-t-2 border-ink">
+          <table className="w-full min-w-[680px] border-collapse text-[15px]">
+            <thead>
+              <tr className="border-b border-ink font-mono text-[11px] font-bold uppercase tracking-[0.06em]">
+                <th className="w-[30%] py-3.5 pr-3 text-left text-grey">Feature</th>
+                {cols.map((c) => (
+                  <th key={c.key} className={`px-3 py-3.5 text-center ${c.href ? "text-grey" : "bg-lime text-ink"}`}>
+                    {c.href ? <Link href={c.href} className="hover:text-ink hover:underline">{c.name}</Link> : c.name}
                   </th>
-                  <th className="text-center px-3 py-3 font-semibold text-ink w-[13%]">
-                    SammaPix
-                  </th>
-                  <th className="text-center px-3 py-3 font-medium text-grey w-[13%]">
-                    <Link href="/vs/tinypng" className="hover:underline">
-                      TinyPNG
-                    </Link>
-                  </th>
-                  <th className="text-center px-3 py-3 font-medium text-grey w-[13%]">
-                    <Link href="/vs/squoosh" className="hover:underline">
-                      Squoosh
-                    </Link>
-                  </th>
-                  <th className="text-center px-3 py-3 font-medium text-grey w-[13%]">
-                    <Link href="/vs/iloveimg" className="hover:underline">
-                      iLoveIMG
-                    </Link>
-                  </th>
-                  <th className="text-center px-3 py-3 font-medium text-grey w-[14%]">
-                    <Link href="/vs/canva" className="hover:underline">
-                      Canva
-                    </Link>
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {summaryRows.map((row, i) => (
-                  <tr
-                    key={i}
-                    className={
-                      i % 2 === 0
-                        ? "bg-white"
-                        : "bg-paper"
-                    }
-                  >
-                    <td className="px-4 py-3 text-ink font-medium">
-                      {row.feature}
-                    </td>
-                    <td className="px-3 py-3 text-center">
-                      <CheckCell value={row.sammapix} />
-                    </td>
-                    <td className="px-3 py-3 text-center">
-                      <CheckCell value={row.tinypng} />
-                    </td>
-                    <td className="px-3 py-3 text-center">
-                      <CheckCell value={row.squoosh} />
-                    </td>
-                    <td className="px-3 py-3 text-center">
-                      <CheckCell value={row.iloveimg} />
-                    </td>
-                    <td className="px-3 py-3 text-center">
-                      <CheckCell value={row.canva} />
-                    </td>
-                  </tr>
                 ))}
-              </tbody>
-            </table>
-          </div>
+              </tr>
+            </thead>
+            <tbody>
+              {summaryRows.map((row) => (
+                <tr key={row.feature} className="border-b border-hair">
+                  <td className="py-3.5 pr-3 font-semibold">{row.feature}</td>
+                  {cols.map((c) => <td key={c.key} className="px-3 py-3.5 text-center"><CheckCell value={row[c.key]} /></td>)}
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
-
-        <p className="text-xs text-grey/70 mt-3">
-          Data accurate as of March 2026. We update these comparisons regularly.{" "}
-          <Link
-            href="/blog"
-            className="underline hover:text-grey transition-colors"
-          >
-            See our blog for in-depth guides.
-          </Link>
+        <p className="m-0 mt-4 text-[13px] leading-relaxed text-grey">
+          Competitor data as of March 2026.{" "}
+          <Link href="/blog" className="font-semibold text-ink underline underline-offset-4">See our blog for in-depth guides.</Link>
         </p>
       </section>
 
-      {/* Bottom CTA */}
-      <section className="border border-hair rounded-md p-8 sm:p-10 text-center bg-paper">
-        <h2 className="font-display text-xl font-semibold text-ink mb-2">
-          Ready to try the alternative?
-        </h2>
-        <p className="text-sm text-grey mb-6 max-w-md mx-auto">
+      <section className="flex flex-col items-start bg-ink px-[18px] py-12 text-white md:px-14 md:py-16">
+        <h2 className="m-0 font-display text-[28px] font-bold leading-[1.02] tracking-[-0.04em] md:text-[44px]">Ready to try the alternative?</h2>
+        <p className="m-0 mt-3 max-w-[640px] text-[15px] leading-[1.6] text-[#D4D4D4] md:text-lg">
           {TOOL_COUNT} free tools. No signup for core features. Most of them run right in your browser.
         </p>
-        <div className="flex flex-col sm:flex-row gap-3 justify-center">
-          <Link href="/tools">
-            <button className="inline-flex items-center gap-2 px-5 py-2.5 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink/85 transition-colors">
-              Explore all {TOOL_COUNT} tools
-              <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
-            </button>
-          </Link>
-          <Link href="/blog">
-            <button className="inline-flex items-center gap-2 px-5 py-2.5 bg-white text-ink text-sm font-medium rounded-md border border-hair hover:bg-paper transition-colors">
-              Read optimization guides
-            </button>
-          </Link>
+        <div className="mt-7 flex flex-wrap gap-3">
+          <Link href="/tools" className={`${BTN} bg-lime text-ink hover:bg-white`}>Explore all {TOOL_COUNT} tools</Link>
+          <Link href="/blog" className={`${BTN} text-white shadow-[inset_0_0_0_1.5px_#FFF] hover:bg-white hover:text-ink`}>Read optimization guides</Link>
         </div>
       </section>
 
@@ -465,7 +350,7 @@ export default function VsHubPage() {
             mainEntity: {
               "@type": "ItemList",
               name: "SammaPix Competitor Comparisons",
-              numberOfItems: 12,
+              numberOfItems: competitors.length,
               itemListElement: competitors.map((c, i) => ({
                 "@type": "ListItem",
                 position: i + 1,

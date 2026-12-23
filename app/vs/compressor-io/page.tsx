@@ -49,35 +49,35 @@ const tableRows: { feature: string; sammapix: boolean | string; compressorio: bo
 ];
 
 function Cell({ value }: { value: boolean | string }) {
-  if (value === true) return <Check className="h-4 w-4 text-ink mx-auto" strokeWidth={2} />;
-  if (value === false) return <X className="h-4 w-4 text-grey/70 mx-auto" strokeWidth={2} />;
-  return <span className="text-xs text-grey font-medium">{value}</span>;
+  if (value === true) return <Check className="mx-auto h-5 w-5 text-ink" strokeWidth={2} />;
+  if (value === false) return <X className="mx-auto h-5 w-5 text-[#A3A3A3]" strokeWidth={2} />;
+  return <span className="text-[13px] font-semibold text-ink md:text-sm">{value}</span>;
 }
 
 export default function VsCompressorIoPage() {
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 py-16">
+    <div className="mx-auto max-w-[1440px] px-[18px] pb-16 pt-6 text-ink md:px-14 md:pb-24 md:pt-12">
       {/* Breadcrumb */}
-      <div className="flex items-center gap-2 text-xs text-grey/70 mb-10">
-        <Link href="/" className="hover:text-grey transition-colors">SammaPix</Link>
+      <div className="mb-4 flex items-center gap-2 text-grey md:mb-5 font-mono text-[11px] font-bold uppercase tracking-[0.06em]">
+        <Link href="/" className="transition-colors hover:text-ink">SammaPix</Link>
         <span>/</span>
         <span>vs Compressor.io</span>
       </div>
 
       {/* Hero */}
-      <div className="text-center mb-14">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-paper border border-hair rounded-full text-xs text-grey font-medium mb-6">
-          Honest comparison- no sponsored ranking
+      <div className="mb-8 flex flex-col items-start md:mb-12">
+        <div className="order-last mt-5 text-grey font-mono text-[11px] font-bold uppercase tracking-[0.06em]">
+          Honest comparison. No sponsored ranking.
         </div>
-        <h1 className="font-display text-4xl sm:text-5xl font-bold text-ink tracking-tight mb-4 leading-tight">
+        <h1 className="m-0 font-display text-[38px] font-bold leading-[.98] tracking-[-0.05em] text-ink md:text-[72px]">
           SammaPix vs Compressor.io
         </h1>
-        <p className="text-lg text-grey max-w-xl mx-auto">
+        <p className="m-0 mt-4 max-w-[720px] text-base leading-[1.55] text-grey md:text-xl">
           Compressor.io is clean and fast, but limited to 10 MB files, one at a time, with files uploaded to their servers. Here&apos;s the full comparison.
         </p>
-        <div className="mt-8">
+        <div className="mt-6">
           <Link href="/">
-            <button className="inline-flex items-center gap-2 px-5 py-2.5 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink/85 transition-colors">
+            <button className="inline-flex h-12 items-center gap-2 whitespace-nowrap rounded-xl px-6 text-[15px] font-bold transition-[transform,background-color,color] duration-200 ease-[cubic-bezier(.32,.72,0,1)] active:scale-[.97] bg-ink text-white hover:bg-lime hover:text-ink">
               Try SammaPix free
               <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
             </button>
@@ -86,44 +86,44 @@ export default function VsCompressorIoPage() {
       </div>
 
       {/* Quick verdict */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-14">
-        <div className="p-5 border border-hair bg-paper rounded-md">
-          <p className="text-xs font-semibold text-ink uppercase tracking-wide mb-2">Choose SammaPix if you…</p>
-          <ul className="space-y-1.5 text-sm text-ink">
-            <li className="flex items-start gap-2"><Check className="h-4 w-4 text-ink mt-0.5 shrink-0" strokeWidth={2} /> Need to compress more than one file at a time</li>
-            <li className="flex items-start gap-2"><Check className="h-4 w-4 text-ink mt-0.5 shrink-0" strokeWidth={2} /> Privacy matters- files never leave your browser</li>
-            <li className="flex items-start gap-2"><Check className="h-4 w-4 text-ink mt-0.5 shrink-0" strokeWidth={2} /> Need files larger than 10 MB</li>
-            <li className="flex items-start gap-2"><Check className="h-4 w-4 text-ink mt-0.5 shrink-0" strokeWidth={2} /> Want AI-generated SEO filenames</li>
+      <div className="mb-14 grid shadow-[0_0_0_2px_#0A0A0A] md:mb-20 md:grid-cols-2">
+        <div className="bg-lime p-6 md:p-10">
+          <h2 className="m-0 mb-5 font-display text-[28px] font-bold leading-none tracking-[-0.04em] text-ink md:text-[40px]">SammaPix<span className="mt-2 block font-mono text-[11px] font-bold uppercase tracking-[0.06em]">Choose it if you</span></h2>
+          <ul className="m-0 flex list-none flex-col gap-2.5 p-0 text-[15px] leading-normal text-ink md:text-[17px]">
+            <li className="flex items-start gap-2"><Check className="mt-1 h-4 w-4 shrink-0 text-ink" strokeWidth={2} /> Need to compress more than one file at a time</li>
+            <li className="flex items-start gap-2"><Check className="mt-1 h-4 w-4 shrink-0 text-ink" strokeWidth={2} /> Privacy matters, files never leave your browser</li>
+            <li className="flex items-start gap-2"><Check className="mt-1 h-4 w-4 shrink-0 text-ink" strokeWidth={2} /> Need files larger than 10 MB</li>
+            <li className="flex items-start gap-2"><Check className="mt-1 h-4 w-4 shrink-0 text-ink" strokeWidth={2} /> Want AI-generated SEO filenames</li>
           </ul>
         </div>
-        <div className="p-5 border border-hair bg-paper rounded-md">
-          <p className="text-xs font-semibold text-grey uppercase tracking-wide mb-2">Choose Compressor.io if you…</p>
-          <ul className="space-y-1.5 text-sm text-ink">
-            <li className="flex items-start gap-2"><Check className="h-4 w-4 text-grey/70 mt-0.5 shrink-0" strokeWidth={2} /> Need to compress a single image quickly</li>
-            <li className="flex items-start gap-2"><Check className="h-4 w-4 text-grey/70 mt-0.5 shrink-0" strokeWidth={2} /> Want a very simple, minimal interface</li>
-            <li className="flex items-start gap-2"><Check className="h-4 w-4 text-grey/70 mt-0.5 shrink-0" strokeWidth={2} /> File size is under 10 MB</li>
+        <div className="border-t-2 border-ink bg-white p-6 md:border-l-2 md:border-t-0 md:p-10">
+          <h2 className="m-0 mb-5 font-display text-[28px] font-bold leading-none tracking-[-0.04em] text-ink md:text-[40px]">Compressor.io<span className="mt-2 block font-mono text-[11px] font-bold uppercase tracking-[0.06em]">Choose it if you</span></h2>
+          <ul className="m-0 flex list-none flex-col gap-2.5 p-0 text-[15px] leading-normal text-ink md:text-[17px]">
+            <li className="flex items-start gap-2"><Check className="mt-1 h-4 w-4 shrink-0 text-grey" strokeWidth={2} /> Need to compress a single image quickly</li>
+            <li className="flex items-start gap-2"><Check className="mt-1 h-4 w-4 shrink-0 text-grey" strokeWidth={2} /> Want a very simple, minimal interface</li>
+            <li className="flex items-start gap-2"><Check className="mt-1 h-4 w-4 shrink-0 text-grey" strokeWidth={2} /> File size is under 10 MB</li>
           </ul>
         </div>
       </div>
 
       {/* Comparison table */}
-      <div className="mb-14">
-        <h2 className="font-display text-xl font-semibold text-ink mb-6">Feature comparison</h2>
-        <div className="border border-hair rounded-md overflow-hidden">
-          <table className="w-full text-sm">
+      <div className="mb-14 md:mb-20">
+        <h2 className="m-0 mb-6 font-display text-[28px] font-bold leading-none tracking-[-0.04em] text-ink md:mb-8 md:text-[44px]">Feature comparison</h2>
+        <div className="overflow-x-auto border-t-2 border-ink">
+          <table className="w-full border-collapse text-sm md:text-base">
             <thead>
-              <tr className="bg-paper border-b border-hair">
-                <th className="text-left px-4 py-3 font-medium text-grey w-1/2">Feature</th>
-                <th className="text-center px-4 py-3 font-semibold text-ink w-1/4">SammaPix</th>
-                <th className="text-center px-4 py-3 font-medium text-grey w-1/4">Compressor.io</th>
+              <tr className="border-b border-ink">
+                <th className="w-1/2 py-3.5 pr-3 text-left text-grey font-mono text-[11px] font-bold uppercase tracking-[0.06em]">Feature</th>
+                <th className="w-1/4 bg-lime px-3 py-3.5 text-center text-ink font-mono text-[11px] font-bold uppercase tracking-[0.06em]">SammaPix</th>
+                <th className="w-1/4 px-3 py-3.5 text-center text-grey font-mono text-[11px] font-bold uppercase tracking-[0.06em]">Compressor.io</th>
               </tr>
             </thead>
             <tbody>
               {tableRows.map((row, i) => (
-                <tr key={i} className={i % 2 === 0 ? "bg-white" : "bg-paper"}>
-                  <td className="px-4 py-3 text-grey">{row.feature}</td>
-                  <td className="px-4 py-3 text-center"><Cell value={row.sammapix} /></td>
-                  <td className="px-4 py-3 text-center"><Cell value={row.compressorio} /></td>
+                <tr key={i} className="border-b border-hair">
+                  <td className="py-3.5 pr-3 font-semibold text-ink">{row.feature}</td>
+                  <td className="px-3 py-3.5 text-center"><Cell value={row.sammapix} /></td>
+                  <td className="px-3 py-3.5 text-center"><Cell value={row.compressorio} /></td>
                 </tr>
               ))}
             </tbody>
@@ -132,56 +132,56 @@ export default function VsCompressorIoPage() {
       </div>
 
       {/* Key differences */}
-      <div className="mb-14">
-        <h2 className="font-display text-xl font-semibold text-ink mb-6">The key differences</h2>
-        <div className="space-y-6">
+      <div className="mb-14 md:mb-20">
+        <h2 className="m-0 mb-6 font-display text-[28px] font-bold leading-none tracking-[-0.04em] text-ink md:mb-8 md:text-[44px]">The key differences</h2>
+        <div className="grid gap-x-12 gap-y-9 md:grid-cols-2">
           <div>
-            <h3 className="font-display text-base font-semibold text-ink mb-2 flex items-center gap-2">
+            <h3 className="m-0 mb-2.5 border-t-2 border-ink pt-4 font-display text-xl font-bold leading-tight tracking-[-0.02em] text-ink [&>svg]:hidden md:text-2xl">
               <Lock className="h-4 w-4 text-grey" strokeWidth={1.5} />
-              Files never leave your browser - Compressor.io uploads to their server
+              Files never leave your browser: Compressor.io uploads to their server
             </h3>
-            <p className="text-sm text-grey leading-relaxed">
+            <p className="m-0 text-[15px] leading-[1.65] text-grey md:text-base">
               Every image you compress with Compressor.io is uploaded to their servers for processing. SammaPix runs entirely client-side using WebAssembly and the Canvas API- your files are processed locally and never transmitted anywhere. This matters for client photos, confidential screenshots, or any image containing sensitive information.
             </p>
           </div>
           <div>
-            <h3 className="font-display text-base font-semibold text-ink mb-2 flex items-center gap-2">
+            <h3 className="m-0 mb-2.5 border-t-2 border-ink pt-4 font-display text-xl font-bold leading-tight tracking-[-0.02em] text-ink [&>svg]:hidden md:text-2xl">
               <Zap className="h-4 w-4 text-grey" strokeWidth={1.5} />
-              Batch processing - Compressor.io only does one file
+              Batch processing: Compressor.io only does one file
             </h3>
-            <p className="text-sm text-grey leading-relaxed">
+            <p className="m-0 text-[15px] leading-[1.65] text-grey md:text-base">
               Compressor.io processes a single image per session. If you have 15 product photos to optimize, you repeat the process 15 times. SammaPix processes up to 20 files at once on the free plan, with a single ZIP download at the end. This alone saves significant time for any real-world workflow.
             </p>
           </div>
           <div>
-            <h3 className="font-display text-base font-semibold text-ink mb-2 flex items-center gap-2">
+            <h3 className="m-0 mb-2.5 border-t-2 border-ink pt-4 font-display text-xl font-bold leading-tight tracking-[-0.02em] text-ink [&>svg]:hidden md:text-2xl">
               <Sparkles className="h-4 w-4 text-ink" strokeWidth={1.5} />
-              AI rename - Compressor.io has none
+              AI rename: Compressor.io has none
             </h3>
-            <p className="text-sm text-grey leading-relaxed">
-              SammaPix uses Google Gemini to analyze each image and generate an SEO-optimized filename and alt text. Upload <code className="text-xs bg-paper px-1 py-0.5 rounded">photo_2024.jpg</code>, get back <code className="text-xs bg-paper px-1 py-0.5 rounded">blue-denim-jacket-product-photo.webp</code>- automatically. Compressor.io has no AI features whatsoever; it only compresses.
+            <p className="m-0 text-[15px] leading-[1.65] text-grey md:text-base">
+              SammaPix uses Google Gemini to analyze each image and generate an SEO-optimized filename and alt text. Upload <code className="bg-paper px-1.5 py-0.5 font-mono text-[13px] text-ink">photo_2024.jpg</code>, get back <code className="bg-paper px-1.5 py-0.5 font-mono text-[13px] text-ink">blue-denim-jacket-product-photo.webp</code>, automatically. Compressor.io has no AI features whatsoever; it only compresses.
             </p>
           </div>
           <div>
-            <h3 className="font-display text-base font-semibold text-ink mb-2 flex items-center gap-2">
+            <h3 className="m-0 mb-2.5 border-t-2 border-ink pt-4 font-display text-xl font-bold leading-tight tracking-[-0.02em] text-ink [&>svg]:hidden md:text-2xl">
               <Check className="h-4 w-4 text-grey" strokeWidth={1.5} />
-              Where Compressor.io wins- pure simplicity
+              Where Compressor.io wins, pure simplicity
             </h3>
-            <p className="text-sm text-grey leading-relaxed">
-              Compressor.io has an extremely minimal interface- drag one file, see the result. If you just need to quickly compress a single image and don&apos;t need batch, privacy, or AI features, its simplicity is a genuine advantage. It also offers lossy and lossless modes side by side for easy comparison.
+            <p className="m-0 text-[15px] leading-[1.65] text-grey md:text-base">
+              Compressor.io has an extremely minimal interface, drag one file, see the result. If you just need to quickly compress a single image and don&apos;t need batch, privacy, or AI features, its simplicity is a genuine advantage. It also offers lossy and lossless modes side by side for easy comparison.
             </p>
           </div>
         </div>
       </div>
 
       {/* Bottom CTA */}
-      <div className="border border-hair rounded-md p-8 text-center bg-paper">
-        <h2 className="font-display text-xl font-semibold text-ink mb-2">Need batch compression with full privacy?</h2>
-        <p className="text-sm text-grey mb-6">
-          SammaPix processes up to 20 files at once- entirely in your browser. Zero uploads.
+      <div className="flex flex-col items-start bg-ink p-6 text-white md:p-14">
+        <h2 className="m-0 mb-3 font-display text-[28px] font-bold leading-[1.02] tracking-[-0.04em] text-white md:text-[44px]">Need batch compression with full privacy?</h2>
+        <p className="m-0 mb-7 max-w-[640px] text-[15px] leading-[1.6] text-[#D4D4D4] md:text-lg">
+          SammaPix processes up to 20 files at once, entirely in your browser. No upload.
         </p>
         <Link href="/">
-          <button className="inline-flex items-center gap-2 px-5 py-2.5 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink/85 transition-colors">
+          <button className="inline-flex h-12 items-center gap-2 whitespace-nowrap rounded-xl px-6 text-[15px] font-bold transition-[transform,background-color,color] duration-200 ease-[cubic-bezier(.32,.72,0,1)] active:scale-[.97] bg-lime text-ink hover:bg-white">
             Open SammaPix
             <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
           </button>
@@ -226,8 +226,8 @@ export default function VsCompressorIoPage() {
               name: "Feature Comparison",
               itemListElement: [
                 { "@type": "ListItem", "position": 1, name: "Price", description: "SammaPix: Free (Pro $9/mo) | Compressor.io: Free (Pro available)" },
-                { "@type": "ListItem", "position": 2, name: "Batch processing", description: "SammaPix: Yes, up to 20 files free | Compressor.io: No- one file at a time" },
-                { "@type": "ListItem", "position": 3, name: "No upload required", description: "SammaPix: Yes- 100% browser-based | Compressor.io: No- uploads to server" },
+                { "@type": "ListItem", "position": 2, name: "Batch processing", description: "SammaPix: Yes, up to 20 files free | Compressor.io: No, one file at a time" },
+                { "@type": "ListItem", "position": 3, name: "No upload required", description: "SammaPix: Yes, browser-based | Compressor.io: No, uploads to server" },
                 { "@type": "ListItem", "position": 4, name: "Max file size", description: "SammaPix: 20 MB free, 50 MB Pro | Compressor.io: 10 MB" },
                 { "@type": "ListItem", "position": 5, name: "WebP conversion", description: "SammaPix: Yes | Compressor.io: Limited" },
                 { "@type": "ListItem", "position": 6, name: "AI image renaming", description: "SammaPix: Yes (Google Gemini) | Compressor.io: No" },
@@ -267,7 +267,7 @@ export default function VsCompressorIoPage() {
                 name: "Is SammaPix better than Compressor.io?",
                 acceptedAnswer: {
                   "@type": "Answer",
-                  text: "SammaPix and Compressor.io are both free image compressors, but SammaPix offers more powerful features. SammaPix supports batch processing of up to 20 files, AI-powered image renaming, WebP conversion, and 100% in-browser processing with no file uploads to servers. Compressor.io handles one file at a time and uploads images to their servers.",
+                  text: "SammaPix and Compressor.io are both free image compressors, but SammaPix offers more powerful features. SammaPix supports batch processing of up to 20 files, AI-powered image renaming, WebP conversion, and in-browser compression with no uploads. Compressor.io handles one file at a time and uploads images to their servers.",
                 },
               },
               {

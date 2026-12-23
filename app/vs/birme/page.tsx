@@ -44,11 +44,11 @@ const tableRows = [
   { feature: "WebP conversion", sammapix: true, birme: false },
   { feature: "AI-powered image renaming", sammapix: true, birme: false },
   { feature: "AI alt text generation", sammapix: true, birme: false },
-  { feature: "Processes entirely in browser", sammapix: true, birme: true },
-  { feature: "No file upload to server", sammapix: true, birme: true },
+  { feature: "Compresses inside the browser", sammapix: true, birme: true },
+  { feature: "No upload to compress", sammapix: true, birme: true },
   { feature: "EXIF data removal", sammapix: true, birme: false },
   { feature: "Quality control slider", sammapix: true, birme: false },
-  { feature: "Batch download as ZIP", sammapix: true, birme: true },
+  { feature: "Batch download as ZIP", sammapix: "Pro", birme: true },
   { feature: "Resize by pixels or percentage", sammapix: true, birme: true },
   { feature: "Crop / aspect ratio control", sammapix: true, birme: true },
   { feature: "No account required", sammapix: true, birme: true },
@@ -58,35 +58,35 @@ const tableRows = [
 ];
 
 function Cell({ value }: { value: boolean | string }) {
-  if (value === true) return <Check className="h-4 w-4 text-ink mx-auto" strokeWidth={2} />;
-  if (value === false) return <X className="h-4 w-4 text-grey/70 mx-auto" strokeWidth={2} />;
-  return <span className="text-xs text-grey font-medium">{value}</span>;
+  if (value === true) return <Check className="mx-auto h-5 w-5 text-ink" strokeWidth={2} />;
+  if (value === false) return <X className="mx-auto h-5 w-5 text-[#A3A3A3]" strokeWidth={2} />;
+  return <span className="text-[13px] font-semibold text-ink md:text-sm">{value}</span>;
 }
 
 export default function VsBirmePage() {
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 py-16">
+    <div className="mx-auto max-w-[1440px] px-[18px] pb-16 pt-6 text-ink md:px-14 md:pb-24 md:pt-12">
       {/* Breadcrumb */}
-      <div className="flex items-center gap-2 text-xs text-grey/70 mb-10">
-        <Link href="/" className="hover:text-grey transition-colors">SammaPix</Link>
+      <div className="mb-4 flex items-center gap-2 text-grey md:mb-5 font-mono text-[11px] font-bold uppercase tracking-[0.06em]">
+        <Link href="/" className="transition-colors hover:text-ink">SammaPix</Link>
         <span>/</span>
         <span>vs Birme</span>
       </div>
 
       {/* Hero */}
-      <div className="text-center mb-14">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-paper border border-hair rounded-full text-xs text-grey font-medium mb-6">
-          Honest comparison- no sponsored ranking
+      <div className="mb-8 flex flex-col items-start md:mb-12">
+        <div className="order-last mt-5 text-grey font-mono text-[11px] font-bold uppercase tracking-[0.06em]">
+          Honest comparison. No sponsored ranking.
         </div>
-        <h1 className="font-display text-4xl sm:text-5xl font-bold text-ink tracking-tight mb-4 leading-tight">
+        <h1 className="m-0 font-display text-[38px] font-bold leading-[.98] tracking-[-0.05em] text-ink md:text-[72px]">
           SammaPix vs Birme
         </h1>
-        <p className="text-lg text-grey max-w-xl mx-auto">
-          Birme is a solid free tool for bulk image resizing. SammaPix covers everything Birme does- and adds compression, WebP conversion, AI-powered renaming, and EXIF removal in the same browser-based, no-upload workflow.
+        <p className="m-0 mt-4 max-w-[720px] text-base leading-[1.55] text-grey md:text-xl">
+          Birme is a solid free tool for bulk image resizing. SammaPix covers everything Birme does, and adds compression, WebP conversion, AI-powered renaming, and EXIF removal in the same browser-based, no-upload workflow.
         </p>
-        <div className="mt-8">
+        <div className="mt-6">
           <Link href="/">
-            <button className="inline-flex items-center gap-2 px-5 py-2.5 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink/85 transition-colors">
+            <button className="inline-flex h-12 items-center gap-2 whitespace-nowrap rounded-xl px-6 text-[15px] font-bold transition-[transform,background-color,color] duration-200 ease-[cubic-bezier(.32,.72,0,1)] active:scale-[.97] bg-ink text-white hover:bg-lime hover:text-ink">
               Try SammaPix free
               <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
             </button>
@@ -95,43 +95,43 @@ export default function VsBirmePage() {
       </div>
 
       {/* Quick verdict */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-14">
-        <div className="p-5 border border-hair bg-paper rounded-md">
-          <p className="text-xs font-semibold text-ink uppercase tracking-wide mb-2">Choose SammaPix if you…</p>
-          <ul className="space-y-1.5 text-sm text-ink">
-            <li className="flex items-start gap-2"><Check className="h-4 w-4 text-ink mt-0.5 shrink-0" strokeWidth={2} /> Need bulk resize AND compression in one workflow</li>
-            <li className="flex items-start gap-2"><Check className="h-4 w-4 text-ink mt-0.5 shrink-0" strokeWidth={2} /> Want WebP output for better web performance</li>
-            <li className="flex items-start gap-2"><Check className="h-4 w-4 text-ink mt-0.5 shrink-0" strokeWidth={2} /> Need AI-generated filenames for SEO</li>
-            <li className="flex items-start gap-2"><Check className="h-4 w-4 text-ink mt-0.5 shrink-0" strokeWidth={2} /> Want EXIF metadata stripped from output files</li>
+      <div className="mb-14 grid shadow-[0_0_0_2px_#0A0A0A] md:mb-20 md:grid-cols-2">
+        <div className="bg-lime p-6 md:p-10">
+          <h2 className="m-0 mb-5 font-display text-[28px] font-bold leading-none tracking-[-0.04em] text-ink md:text-[40px]">SammaPix<span className="mt-2 block font-mono text-[11px] font-bold uppercase tracking-[0.06em]">Choose it if you</span></h2>
+          <ul className="m-0 flex list-none flex-col gap-2.5 p-0 text-[15px] leading-normal text-ink md:text-[17px]">
+            <li className="flex items-start gap-2"><Check className="mt-1 h-4 w-4 shrink-0 text-ink" strokeWidth={2} /> Need bulk resize AND compression in one workflow</li>
+            <li className="flex items-start gap-2"><Check className="mt-1 h-4 w-4 shrink-0 text-ink" strokeWidth={2} /> Want WebP output for better web performance</li>
+            <li className="flex items-start gap-2"><Check className="mt-1 h-4 w-4 shrink-0 text-ink" strokeWidth={2} /> Need AI-generated filenames for SEO</li>
+            <li className="flex items-start gap-2"><Check className="mt-1 h-4 w-4 shrink-0 text-ink" strokeWidth={2} /> Want EXIF metadata stripped from output files</li>
           </ul>
         </div>
-        <div className="p-5 border border-hair bg-paper rounded-md">
-          <p className="text-xs font-semibold text-grey uppercase tracking-wide mb-2">Choose Birme if you…</p>
-          <ul className="space-y-1.5 text-sm text-ink">
-            <li className="flex items-start gap-2"><Check className="h-4 w-4 text-grey/70 mt-0.5 shrink-0" strokeWidth={2} /> Only need bulk resizing with no other features</li>
-            <li className="flex items-start gap-2"><Check className="h-4 w-4 text-grey/70 mt-0.5 shrink-0" strokeWidth={2} /> Are familiar with Birme&apos;s interface and workflow</li>
+        <div className="border-t-2 border-ink bg-white p-6 md:border-l-2 md:border-t-0 md:p-10">
+          <h2 className="m-0 mb-5 font-display text-[28px] font-bold leading-none tracking-[-0.04em] text-ink md:text-[40px]">Birme<span className="mt-2 block font-mono text-[11px] font-bold uppercase tracking-[0.06em]">Choose it if you</span></h2>
+          <ul className="m-0 flex list-none flex-col gap-2.5 p-0 text-[15px] leading-normal text-ink md:text-[17px]">
+            <li className="flex items-start gap-2"><Check className="mt-1 h-4 w-4 shrink-0 text-grey" strokeWidth={2} /> Only need bulk resizing with no other features</li>
+            <li className="flex items-start gap-2"><Check className="mt-1 h-4 w-4 shrink-0 text-grey" strokeWidth={2} /> Are familiar with Birme&apos;s interface and workflow</li>
           </ul>
         </div>
       </div>
 
       {/* Comparison table */}
-      <div className="mb-14">
-        <h2 className="font-display text-xl font-semibold text-ink mb-6">Feature comparison</h2>
-        <div className="border border-hair rounded-md overflow-hidden">
-          <table className="w-full text-sm">
+      <div className="mb-14 md:mb-20">
+        <h2 className="m-0 mb-6 font-display text-[28px] font-bold leading-none tracking-[-0.04em] text-ink md:mb-8 md:text-[44px]">Feature comparison</h2>
+        <div className="overflow-x-auto border-t-2 border-ink">
+          <table className="w-full border-collapse text-sm md:text-base">
             <thead>
-              <tr className="bg-paper border-b border-hair">
-                <th className="text-left px-4 py-3 font-medium text-grey w-1/2">Feature</th>
-                <th className="text-center px-4 py-3 font-semibold text-ink w-1/4">SammaPix</th>
-                <th className="text-center px-4 py-3 font-medium text-grey w-1/4">Birme</th>
+              <tr className="border-b border-ink">
+                <th className="w-1/2 py-3.5 pr-3 text-left text-grey font-mono text-[11px] font-bold uppercase tracking-[0.06em]">Feature</th>
+                <th className="w-1/4 bg-lime px-3 py-3.5 text-center text-ink font-mono text-[11px] font-bold uppercase tracking-[0.06em]">SammaPix</th>
+                <th className="w-1/4 px-3 py-3.5 text-center text-grey font-mono text-[11px] font-bold uppercase tracking-[0.06em]">Birme</th>
               </tr>
             </thead>
             <tbody>
               {tableRows.map((row, i) => (
-                <tr key={i} className={i % 2 === 0 ? "bg-white" : "bg-paper"}>
-                  <td className="px-4 py-3 text-grey">{row.feature}</td>
-                  <td className="px-4 py-3 text-center"><Cell value={row.sammapix} /></td>
-                  <td className="px-4 py-3 text-center"><Cell value={row.birme} /></td>
+                <tr key={i} className="border-b border-hair">
+                  <td className="py-3.5 pr-3 font-semibold text-ink">{row.feature}</td>
+                  <td className="px-3 py-3.5 text-center"><Cell value={row.sammapix} /></td>
+                  <td className="px-3 py-3.5 text-center"><Cell value={row.birme} /></td>
                 </tr>
               ))}
             </tbody>
@@ -140,112 +140,112 @@ export default function VsBirmePage() {
       </div>
 
       {/* Key differences */}
-      <div className="mb-14">
-        <h2 className="font-display text-xl font-semibold text-ink mb-6">The key differences</h2>
-        <div className="space-y-6">
+      <div className="mb-14 md:mb-20">
+        <h2 className="m-0 mb-6 font-display text-[28px] font-bold leading-none tracking-[-0.04em] text-ink md:mb-8 md:text-[44px]">The key differences</h2>
+        <div className="grid gap-x-12 gap-y-9 md:grid-cols-2">
           <div>
-            <h3 className="font-display text-base font-semibold text-ink mb-2 flex items-center gap-2">
+            <h3 className="m-0 mb-2.5 border-t-2 border-ink pt-4 font-display text-xl font-bold leading-tight tracking-[-0.02em] text-ink [&>svg]:hidden md:text-2xl">
               <FileImage className="h-4 w-4 text-grey" strokeWidth={1.5} />
-              Birme resizes - SammaPix resizes AND optimizes
+              Birme resizes: SammaPix resizes AND optimizes
             </h3>
-            <p className="text-sm text-grey leading-relaxed">
-              Birme is purpose-built for resizing: set a target width, crop to aspect ratio, download. It does not compress the output or convert to WebP. SammaPix&apos;s Batch Resize tool does everything Birme does, and the result can then be run through compression or WebP conversion in the same session. You leave with smaller, optimized files- not just resized ones.
+            <p className="m-0 text-[15px] leading-[1.65] text-grey md:text-base">
+              Birme is purpose-built for resizing: set a target width, crop to aspect ratio, download. It does not compress the output or convert to WebP. SammaPix&apos;s Batch Resize tool does everything Birme does, and the result can then be run through compression or WebP conversion in the same session. You leave with smaller, optimized files, not just resized ones.
             </p>
           </div>
           <div>
-            <h3 className="font-display text-base font-semibold text-ink mb-2 flex items-center gap-2">
+            <h3 className="m-0 mb-2.5 border-t-2 border-ink pt-4 font-display text-xl font-bold leading-tight tracking-[-0.02em] text-ink [&>svg]:hidden md:text-2xl">
               <Lock className="h-4 w-4 text-grey" strokeWidth={1.5} />
-              Both are browser-based- but SammaPix is actively maintained
+              Both are browser-based, but SammaPix is actively maintained
             </h3>
-            <p className="text-sm text-grey leading-relaxed">
-              Both Birme and SammaPix process files in the browser without uploading them, which is excellent for privacy. The difference is development velocity - SammaPix ships new features regularly on a modern Next.js stack. Birme&apos;s development status is less clear, with infrequent updates. For a tool you rely on professionally, active maintenance matters.
+            <p className="m-0 text-[15px] leading-[1.65] text-grey md:text-base">
+              Both Birme and SammaPix process files in the browser without uploading them, which is excellent for privacy. The difference is development velocity. SammaPix ships new features regularly on a modern Next.js stack. Birme&apos;s development status is less clear, with infrequent updates. For a tool you rely on professionally, active maintenance matters.
             </p>
           </div>
           <div>
-            <h3 className="font-display text-base font-semibold text-ink mb-2 flex items-center gap-2">
+            <h3 className="m-0 mb-2.5 border-t-2 border-ink pt-4 font-display text-xl font-bold leading-tight tracking-[-0.02em] text-ink [&>svg]:hidden md:text-2xl">
               <Sparkles className="h-4 w-4 text-ink" strokeWidth={1.5} />
-              AI rename- turn bulk-resized files into SEO assets
+              AI rename, turn bulk-resized files into SEO assets
             </h3>
-            <p className="text-sm text-grey leading-relaxed">
-              After resizing in Birme, your files still have names like <code className="text-xs bg-paper px-1 py-0.5 rounded">image_1_resized.jpg</code>. SammaPix&apos;s AI rename uses Google Gemini to analyze each image and generate a descriptive, keyword-rich filename automatically. For anyone publishing images to a website or e-commerce store, this is a direct SEO improvement- not just an optimization step.
+            <p className="m-0 text-[15px] leading-[1.65] text-grey md:text-base">
+              After resizing in Birme, your files still have names like <code className="bg-paper px-1.5 py-0.5 font-mono text-[13px] text-ink">image_1_resized.jpg</code>. SammaPix&apos;s AI rename uses Google Gemini to analyze each image and generate a descriptive, keyword-rich filename automatically. For anyone publishing images to a website or e-commerce store, this is a direct SEO improvement, not just an optimization step.
             </p>
           </div>
           <div>
-            <h3 className="font-display text-base font-semibold text-ink mb-2 flex items-center gap-2">
+            <h3 className="m-0 mb-2.5 border-t-2 border-ink pt-4 font-display text-xl font-bold leading-tight tracking-[-0.02em] text-ink [&>svg]:hidden md:text-2xl">
               <Zap className="h-4 w-4 text-grey" strokeWidth={1.5} />
-              WebP conversion- a format Birme doesn&apos;t output
+              WebP conversion, a format Birme doesn&apos;t output
             </h3>
-            <p className="text-sm text-grey leading-relaxed">
+            <p className="m-0 text-[15px] leading-[1.65] text-grey md:text-base">
               Birme outputs JPEG and PNG- it does not convert to WebP. WebP files are 25-34% smaller at comparable quality and improve Core Web Vitals scores. SammaPix converts any image to WebP in-browser for free, making it the better choice for anyone optimizing a website for speed.
             </p>
           </div>
           <div>
-            <h3 className="font-display text-base font-semibold text-ink mb-2 flex items-center gap-2">
+            <h3 className="m-0 mb-2.5 border-t-2 border-ink pt-4 font-display text-xl font-bold leading-tight tracking-[-0.02em] text-ink [&>svg]:hidden md:text-2xl">
               <Lock className="h-4 w-4 text-grey" strokeWidth={1.5} />
-              EXIF removal- strip location data Birme leaves behind
+              EXIF removal, strip location data Birme leaves behind
             </h3>
-            <p className="text-sm text-grey leading-relaxed">
-              Birme preserves EXIF metadata in resized output files. That metadata can include GPS coordinates, camera model, and timestamps. SammaPix&apos;s EXIF Remover strips this data client-side before download. For photographers who publish location-sensitive images, this privacy feature is important- and Birme simply does not offer it.
+            <p className="m-0 text-[15px] leading-[1.65] text-grey md:text-base">
+              Birme preserves EXIF metadata in resized output files. That metadata can include GPS coordinates, camera model, and timestamps. SammaPix&apos;s EXIF Remover strips this data client-side before download. For photographers who publish location-sensitive images, this privacy feature is important, and Birme simply does not offer it.
             </p>
           </div>
         </div>
       </div>
 
       {/* Who should switch */}
-      <div className="mb-14 p-6 border border-hair rounded-md bg-paper">
-        <h2 className="font-display text-lg font-semibold text-ink mb-4">Who should switch from Birme to SammaPix?</h2>
-        <p className="text-sm text-grey leading-relaxed mb-4">
+      <div className="mb-14 bg-paper p-5 md:mb-20 md:p-10">
+        <h2 className="m-0 mb-5 font-display text-2xl font-bold tracking-[-0.03em] text-ink md:text-[32px]">Who should switch from Birme to SammaPix?</h2>
+        <p className="m-0 mb-4 text-[15px] leading-[1.65] text-grey md:text-base">
           Birme handles resizing well. Consider SammaPix if your workflow has grown beyond just resizing:
         </p>
-        <ul className="space-y-3 text-sm text-grey">
+        <ul className="m-0 flex list-none flex-col gap-3 p-0 text-[15px] leading-[1.6] text-ink md:text-base">
           <li className="flex items-start gap-3">
-            <Check className="h-4 w-4 text-ink mt-0.5 shrink-0" strokeWidth={2} />
+            <Check className="mt-1 h-4 w-4 shrink-0 text-ink" strokeWidth={2} />
             <span><strong className="text-ink">You publish images to a website.</strong> Web-ready images need to be compressed, in WebP format, and properly named for SEO. SammaPix covers all three steps.</span>
           </li>
           <li className="flex items-start gap-3">
-            <Check className="h-4 w-4 text-ink mt-0.5 shrink-0" strokeWidth={2} />
+            <Check className="mt-1 h-4 w-4 shrink-0 text-ink" strokeWidth={2} />
             <span><strong className="text-ink">You have resized images but still need to compress them.</strong> Rather than switching between tools, SammaPix handles both in one session.</span>
           </li>
           <li className="flex items-start gap-3">
-            <Check className="h-4 w-4 text-ink mt-0.5 shrink-0" strokeWidth={2} />
-            <span><strong className="text-ink">Your image files still contain GPS or device metadata.</strong> SammaPix strips EXIF data before download - Birme does not.</span>
+            <Check className="mt-1 h-4 w-4 shrink-0 text-ink" strokeWidth={2} />
+            <span><strong className="text-ink">Your image files still contain GPS or device metadata.</strong> SammaPix strips EXIF data before download. Birme does not.</span>
           </li>
           <li className="flex items-start gap-3">
-            <Check className="h-4 w-4 text-ink mt-0.5 shrink-0" strokeWidth={2} />
+            <Check className="mt-1 h-4 w-4 shrink-0 text-ink" strokeWidth={2} />
             <span><strong className="text-ink">You want a tool that will be supported long-term.</strong> SammaPix is actively developed and ships new features regularly.</span>
           </li>
         </ul>
       </div>
 
       {/* Internal links */}
-      <div className="mb-14">
-        <h2 className="font-display text-lg font-semibold text-ink mb-4">Explore SammaPix tools</h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <Link href="/tools/resizepack" className="flex items-center justify-between p-4 border border-hair rounded-md hover:bg-paper transition-colors group">
+      <div className="mb-14 md:mb-20">
+        <h2 className="m-0 mb-5 font-display text-2xl font-bold tracking-[-0.03em] text-ink md:text-[32px]">Explore SammaPix tools</h2>
+        <div className="grid gap-3 md:grid-cols-2">
+          <Link href="/tools/resizepack" className="group flex items-center justify-between gap-4 rounded-2xl bg-white p-5 shadow-[inset_0_0_0_1.5px_#0A0A0A] transition-colors duration-200 ease-[cubic-bezier(.32,.72,0,1)] hover:bg-lime">
             <div>
-              <p className="text-sm font-medium text-ink">Batch Resize</p>
-              <p className="text-xs text-grey mt-0.5">Bulk resize images by pixels or percentage- free</p>
+              <p className="m-0 font-display text-lg font-bold tracking-[-0.02em] text-ink">Batch Resize</p>
+              <p className="m-0 mt-1 text-sm leading-snug text-grey group-hover:text-ink">Bulk resize images by pixels or percentage, free</p>
             </div>
-            <ArrowRight className="h-4 w-4 text-grey/70 group-hover:text-grey transition-colors" strokeWidth={1.5} />
+            <ArrowRight className="h-5 w-5 shrink-0 text-ink" strokeWidth={1.5} />
           </Link>
-          <Link href="/tools/compress" className="flex items-center justify-between p-4 border border-hair rounded-md hover:bg-paper transition-colors group">
+          <Link href="/tools/compress" className="group flex items-center justify-between gap-4 rounded-2xl bg-white p-5 shadow-[inset_0_0_0_1.5px_#0A0A0A] transition-colors duration-200 ease-[cubic-bezier(.32,.72,0,1)] hover:bg-lime">
             <div>
-              <p className="text-sm font-medium text-ink">Image Compressor</p>
-              <p className="text-xs text-grey mt-0.5">Compress JPG, PNG, WebP- no upload required</p>
+              <p className="m-0 font-display text-lg font-bold tracking-[-0.02em] text-ink">Image Compressor</p>
+              <p className="m-0 mt-1 text-sm leading-snug text-grey group-hover:text-ink">Compress JPG, PNG, WebP- no upload required</p>
             </div>
-            <ArrowRight className="h-4 w-4 text-grey/70 group-hover:text-grey transition-colors" strokeWidth={1.5} />
+            <ArrowRight className="h-5 w-5 shrink-0 text-ink" strokeWidth={1.5} />
           </Link>
         </div>
       </div>
 
       {/* Bottom CTA */}
-      <div className="border border-hair rounded-md p-8 text-center bg-paper">
-        <h2 className="font-display text-xl font-semibold text-ink mb-2">Need more than just bulk resize?</h2>
-        <p className="text-sm text-grey mb-6">
-          SammaPix resizes, compresses, converts, and renames- all free, all in-browser.
+      <div className="flex flex-col items-start bg-ink p-6 text-white md:p-14">
+        <h2 className="m-0 mb-3 font-display text-[28px] font-bold leading-[1.02] tracking-[-0.04em] text-white md:text-[44px]">Need more than just bulk resize?</h2>
+        <p className="m-0 mb-7 max-w-[640px] text-[15px] leading-[1.6] text-[#D4D4D4] md:text-lg">
+          SammaPix resizes, compresses, converts, and renames, all free, all in-browser.
         </p>
         <Link href="/">
-          <button className="inline-flex items-center gap-2 px-5 py-2.5 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink/85 transition-colors">
+          <button className="inline-flex h-12 items-center gap-2 whitespace-nowrap rounded-xl px-6 text-[15px] font-bold transition-[transform,background-color,color] duration-200 ease-[cubic-bezier(.32,.72,0,1)] active:scale-[.97] bg-lime text-ink hover:bg-white">
             Open SammaPix
             <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
           </button>

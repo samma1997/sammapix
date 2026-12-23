@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { ArrowRight, Crop, Calculator, Ruler } from "lucide-react";
 import {
   getAllRatios,
   getRatio,
@@ -12,6 +11,8 @@ import {
 } from "@/lib/aspect-ratios";
 import { APP_URL } from "@/lib/constants";
 import AspectRatioClient from "@/components/tools/AspectRatioClient";
+import { ChipCloud, Crumbs, QuickAnswer, ScaleSizes, SeoTitle } from "@/components/seo/SeoParts";
+import ToolFaq from "@/components/tool-ui/ToolFaq";
 
 // ─── Static params ─────────────────────────────────────────────────────────
 
@@ -91,10 +92,11 @@ function buildFaqs(slug: string) {
       q: `How do I convert ${rl} to width and height in pixels?`,
       a: `Enter any width in the calculator above and it returns the exact ${rl} height instantly (height = width × ${r.aspectH} ÷ ${r.aspectW}), or enter a height to get the width. It also works in reverse: paste any pixel size and it tells you the ratio.`,
     },
-    {
+    // 1:1 flipped is still 1:1: the question makes no sense there.
+    ...(r.aspectW === r.aspectH ? [] : [{
       q: `Is ${rl} the same as ${flipped}?`,
       a: `No. ${rl} and ${flipped} use the same numbers but swapped, so one is landscape and the other portrait. ${r.aspectW >= r.aspectH ? `${rl} is wider than it is tall; ${flipped} is the portrait version.` : `${rl} is taller than it is wide; ${flipped} is the landscape version.`}`,
-    },
+    }]),
     {
       q: `How do I crop a photo to ${rl}?`,
       a: `Use the free SammaPix crop tool: open it, choose the ${rl} preset, drag the box over the area to keep, and download. It locks to ${rl} so the proportions are always exact, and it runs 100% in your browser.`,
@@ -145,6 +147,11 @@ function buildJsonLd(slug: string) {
   return [webPage, faqPage, breadcrumb];
 }
 
+const BTN =
+  "inline-flex h-12 items-center whitespace-nowrap rounded-xl px-6 text-[15px] font-bold transition-[transform,background-color,color] duration-200 ease-[cubic-bezier(.32,.72,0,1)] active:scale-[.97]";
+const H2 = "m-0 font-display text-[28px] font-bold leading-[1.02] tracking-[-0.045em] md:text-[40px]";
+const TH = "py-3 pr-2 text-left font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-grey";
+
 // ─── Page ───────────────────────────────────────────────────────────────────
 
 export default async function AspectRatioPixelsPage({
@@ -166,8 +173,15 @@ export default async function AspectRatioPixelsPage({
     .map((x) => getRatio(x))
     .filter(Boolean) as NonNullable<ReturnType<typeof getRatio>>[];
 
+  const scale = named
+    .map((n) => {
+      const [width, height] = n.px.split(" × ").map(Number);
+      return { label: n.use, width, height };
+    })
+    .filter((n) => n.width > 0 && n.height > 0);
+
   return (
-    <main className="min-h-screen bg-white">
+    <main className="mx-auto max-w-[1440px] bg-white text-ink">
       {schemas.map((schema, i) => (
         <script
           key={i}
@@ -176,261 +190,106 @@ export default async function AspectRatioPixelsPage({
         />
       ))}
 
-      {/* Breadcrumb */}
-      <nav aria-label="Breadcrumb" className="px-4 sm:px-6 pt-6 pb-0">
-        <div className="max-w-3xl mx-auto">
-          <ol className="flex items-center gap-1.5 text-xs text-grey/70">
-            <li>
-              <Link href="/" className="hover:text-grey transition-colors">Home</Link>
-            </li>
-            <li aria-hidden="true">/</li>
-            <li>
-              <Link href="/aspect-ratio" className="hover:text-grey transition-colors">Aspect Ratio</Link>
-            </li>
-            <li aria-hidden="true">/</li>
-            <li className="text-grey">{rl} in Pixels</li>
-          </ol>
-        </div>
-      </nav>
-
-      {/* Hero */}
-      <section className="px-4 sm:px-6 pt-10 pb-8">
-        <div className="max-w-3xl mx-auto">
-          <h1 className="font-display text-2xl font-bold text-ink mb-4">
-            {rl} Aspect Ratio in Pixels
-          </h1>
-          <p className="text-sm text-grey leading-relaxed mb-6 max-w-xl">
-            The {rl} aspect ratio means {r.aspectW} units wide for every {r.aspectH} units
-            tall (a decimal ratio of {dec}:1). Below are the exact {rl} pixel sizes, a full
-            dimensions table, and a free calculator to convert any {rl} ratio to width × height.
+      <section className="grid gap-8 px-4 pb-8 pt-7 md:px-14 md:pt-14 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:gap-14">
+        <div>
+          <Crumbs items={[{ label: "Home", href: "/" }, { label: "Aspect Ratio", href: "/aspect-ratio" }, { label: `${rl} in Pixels` }]} />
+          <SeoTitle main={`${rl} Aspect Ratio`} mark="in Pixels" />
+          <p className="m-0 mt-3 max-w-[600px] text-[16px] leading-[1.5] text-grey">
+            {r.aspectW} units wide for every {r.aspectH} units tall, a decimal ratio of {dec}:1. Below are the exact{" "}
+            {rl} pixel sizes, a full table and a free calculator.
           </p>
-          <div className="flex flex-wrap gap-3">
-            <a
-              href="#calculator"
-              className="inline-flex items-center gap-2 bg-ink text-white rounded-md px-4 py-2 text-sm font-medium hover:bg-ink/85 transition-colors"
-            >
-              <Calculator className="h-3.5 w-3.5" strokeWidth={1.5} />
-              {rl} calculator
-            </a>
-            <Link
-              href={`/crop/${slug}`}
-              className="inline-flex items-center gap-2 border border-hair text-grey rounded-md px-4 py-2 text-sm hover:border-ink hover:text-ink bg-white transition-colors"
-            >
-              <Crop className="h-3.5 w-3.5" strokeWidth={1.5} />
-              Crop an image to {rl}
-            </Link>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <a href="#calculator" className={`${BTN} bg-ink text-white hover:bg-lime hover:text-ink`}>{rl} calculator</a>
+            <Link href={`/crop/${slug}`} className={`${BTN} bg-white text-ink shadow-[inset_0_0_0_1.5px_#0A0A0A] hover:bg-lime`}>Crop an image to {rl}</Link>
           </div>
         </div>
+        {scale.length > 0 && <ScaleSizes sizes={scale} box={scale.length > 3 ? 140 : 190} />}
       </section>
 
-      {/* Quick answer — AI citation hook */}
-      <section className="px-4 sm:px-6 pb-4">
-        <div className="max-w-3xl mx-auto">
-          <div data-tts-skip className="bg-gray-50 border border-gray-200 rounded-md p-5">
-            <h2 className="font-display text-sm font-semibold text-ink mb-2">
-              Quick answer
-            </h2>
-            <p className="text-sm text-grey leading-relaxed">
-              <strong>{rl}</strong> is an aspect ratio, not a fixed pixel size — any width and
-              height that divide to <strong>{dec}</strong> is {rl}.
-              {named[0] ? (
-                <>
-                  {" "}The most common {rl} size is <strong>{named[0].px}</strong> px.
-                </>
-              ) : null}{" "}
-              To get exact pixels, use the calculator below, or multiply your chosen width by{" "}
-              {r.aspectH}/{r.aspectW} to get the height.
-            </p>
-          </div>
-        </div>
+      <div className="px-4 md:px-14" data-tts-skip>
+        <QuickAnswer>
+          <b>{rl}</b> is a ratio, not a fixed pixel size: any width and height that divide to <b>{dec}</b> is {rl}.
+          {named[0] ? <> The most common size is <b>{named[0].px}</b> px.</> : null} For exact pixels, multiply your
+          width by {r.aspectH}/{r.aspectW} to get the height.
+        </QuickAnswer>
+      </div>
+
+      <div className="grid gap-12 px-4 py-12 md:px-14 md:py-16 lg:grid-cols-2 lg:gap-14">
+        {named.length > 0 && (
+          <section aria-labelledby="common">
+            <h2 id="common" className={H2}>Common {rl} sizes</h2>
+            <table className="mt-6 w-full border-collapse">
+              <thead><tr className="border-b-[1.5px] border-ink"><th className={TH}>Use</th><th className={`${TH} text-right`}>Pixels (W × H)</th></tr></thead>
+              <tbody>
+                {named.map((s, i) => (
+                  <tr key={s.use + i} className="border-b border-hair">
+                    <td className="py-3.5 pr-3 text-[15px] font-semibold">{s.use}</td>
+                    <td className="whitespace-nowrap py-3.5 text-right font-display text-[18px] font-bold tracking-[-0.03em] md:text-[22px]">{s.px}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </section>
+        )}
+        {rows.length > 0 && (
+          <section aria-labelledby="table">
+            <h2 id="table" className={H2}>{rl} pixel dimensions table</h2>
+            <table className="mt-6 w-full border-collapse">
+              <thead><tr className="border-b-[1.5px] border-ink"><th className={TH}>Tier</th><th className={TH}>Width</th><th className={TH}>Height</th><th className={`${TH} text-right`}>Pixels</th></tr></thead>
+              <tbody>
+                {rows.map((s) => (
+                  <tr key={`${s.w}x${s.h}`} className="border-b border-hair font-mono text-[13px] md:text-[14px]">
+                    <td className="py-3 pr-2 text-grey">{s.label}</td>
+                    <td className="py-3 pr-2">{s.w}</td>
+                    <td className="py-3 pr-2">{s.h}</td>
+                    <td className="whitespace-nowrap py-3 text-right font-bold">{s.w} × {s.h}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <p className="m-0 mt-3 text-[13px] leading-relaxed text-grey">Rounded to whole pixels where the ratio does not divide evenly.</p>
+          </section>
+        )}
+      </div>
+
+      <section id="calculator" className="scroll-mt-20 bg-paper px-4 py-12 md:px-14 md:py-16" aria-labelledby="calc">
+        <h2 id="calc" className={H2}>{rl} aspect ratio calculator</h2>
+        <p className="m-0 mt-3 text-[16px] leading-[1.5] text-grey">
+          Convert a ratio to pixels, pixels to a ratio, or resize while keeping {rl} locked.
+        </p>
+        <div className="mt-7"><AspectRatioClient initialRatio={rl} wide /></div>
       </section>
 
-      {/* Named sizes */}
-      {named.length > 0 && (
-        <section className="px-4 sm:px-6 py-10 border-t border-hair">
-          <div className="max-w-3xl mx-auto">
-            <h2 className="font-display text-lg font-semibold text-ink mt-0 mb-4">
-              Common {rl} sizes
-            </h2>
-            <div className="border border-hair rounded-lg overflow-hidden">
-              <table className="w-full text-sm">
-                <thead>
-                  <tr className="bg-paper">
-                    <th className="text-left px-4 py-3 text-xs font-medium text-grey uppercase tracking-wide border-b border-hair">Use</th>
-                    <th className="text-left px-4 py-3 text-xs font-medium text-grey uppercase tracking-wide border-b border-hair">Pixels (W × H)</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {named.map((s, i) => (
-                    <tr key={s.use + i} className={i % 2 === 0 ? "bg-white" : "bg-paper"}>
-                      <td className="px-4 py-3 font-medium text-ink border-b border-hair">{s.use}</td>
-                      <td className="px-4 py-3 text-grey font-mono border-b border-hair">{s.px}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </section>
-      )}
-
-      {/* Full pixel table */}
-      {rows.length > 0 && (
-        <section className="px-4 sm:px-6 py-10 border-t border-hair">
-          <div className="max-w-3xl mx-auto">
-            <h2 className="font-display text-lg font-semibold text-ink mt-0 mb-4">
-              {rl} pixel dimensions table
-            </h2>
-            <p className="text-sm text-grey leading-relaxed mb-6">
-              Every row below is a perfect {rl} ratio. Pick the resolution you need, or enter your
-              own numbers in the calculator.
-            </p>
-            <div className="border border-hair rounded-lg overflow-hidden">
-              <table className="w-full text-sm">
-                <thead>
-                  <tr className="bg-paper">
-                    <th className="text-left px-4 py-3 text-xs font-medium text-grey uppercase tracking-wide border-b border-hair">Tier</th>
-                    <th className="text-left px-4 py-3 text-xs font-medium text-grey uppercase tracking-wide border-b border-hair">Width</th>
-                    <th className="text-left px-4 py-3 text-xs font-medium text-grey uppercase tracking-wide border-b border-hair">Height</th>
-                    <th className="text-left px-4 py-3 text-xs font-medium text-grey uppercase tracking-wide border-b border-hair">Pixels</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {rows.map((s, i) => (
-                    <tr key={`${s.w}x${s.h}`} className={i % 2 === 0 ? "bg-white" : "bg-paper"}>
-                      <td className="px-4 py-3 text-grey border-b border-hair">{s.label}</td>
-                      <td className="px-4 py-3 text-grey font-mono border-b border-hair">{s.w}</td>
-                      <td className="px-4 py-3 text-grey font-mono border-b border-hair">{s.h}</td>
-                      <td className="px-4 py-3 font-medium text-ink font-mono border-b border-hair">{s.w} × {s.h}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </section>
-      )}
-
-      {/* Calculator */}
-      <section id="calculator" className="px-4 sm:px-6 py-10 border-t border-hair">
-        <div className="max-w-3xl mx-auto">
-          <h2 className="font-display text-lg font-semibold text-ink mt-0 mb-1 flex items-center gap-2">
-            <Ruler className="h-4 w-4 text-grey" strokeWidth={1.5} />
-            {rl} aspect ratio calculator
-          </h2>
-          <p className="text-sm text-grey leading-relaxed mb-6">
-            Convert a ratio to pixels, pixels to a ratio, or resize while keeping {rl} locked.
+      <section className="flex flex-col gap-5 bg-lime px-4 py-10 md:flex-row md:items-center md:justify-between md:px-14 md:py-12">
+        <div>
+          <h2 className={H2}>Need to crop an image to {rl}?</h2>
+          <p className="m-0 mt-2 max-w-[620px] text-[16px] leading-[1.5]">
+            Use the free{" "}
+            <Link href={`/crop/${slug}`} className="font-bold underline underline-offset-4">{rl} crop tool</Link>. It locks the crop
+            box to {rl}, so the proportions are always exact.
           </p>
         </div>
-        <AspectRatioClient />
+        <Link href={`/crop/${slug}`} className={`${BTN} shrink-0 self-start bg-ink text-white hover:bg-white hover:text-ink md:self-auto`}>Crop to {rl}</Link>
       </section>
 
-      {/* Crop CTA band — funnel to the converting tool */}
-      <section className="px-4 sm:px-6 py-10 border-t border-hair">
-        <div className="max-w-3xl mx-auto flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-          <div>
-            <p className="text-sm font-semibold text-ink">
-              Need to crop an image to {rl}?
-            </p>
-            <p className="text-sm text-grey leading-relaxed">
-              Use the free{" "}
-              <Link href={`/crop/${slug}`} className="underline underline-offset-2 hover:text-ink transition-colors">
-                {rl} crop tool
-              </Link>{" "}
-              — it locks the crop box to {rl} so the proportions are always exact.
-            </p>
-          </div>
-          <Link
-            href={`/crop/${slug}`}
-            className="inline-flex items-center gap-1.5 bg-ink text-white rounded-md px-4 py-2 text-sm font-medium hover:bg-ink/85 transition-colors flex-shrink-0"
-          >
-            Crop to {rl}
-            <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
-          </Link>
-        </div>
-      </section>
+      <ToolFaq title="Questions" items={faqs} />
 
-      {/* FAQ */}
-      <section className="px-4 sm:px-6 py-12 border-t border-hair">
-        <div className="max-w-2xl mx-auto">
-          <h2 className="font-display text-lg font-semibold text-ink mt-0 mb-4">
-            Frequently asked questions
-          </h2>
-          <div className="space-y-0">
-            {faqs.map((faq, i) => (
-              <div key={i} className="py-5 border-b border-hair last:border-0">
-                <h3 className="font-display text-sm font-semibold text-ink mb-1.5">{faq.q}</h3>
-                <p className="text-sm text-grey leading-relaxed">{faq.a}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Related ratios */}
-      {related.length > 0 && (
-        <section className="px-4 sm:px-6 py-10 border-t border-hair">
-          <div className="max-w-3xl mx-auto">
-            <h2 className="font-display text-lg font-semibold text-ink mt-0 mb-4">
-              Related aspect ratios
-            </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              {related.map((rel) => (
-                <Link
-                  key={rel.slug}
-                  href={`/aspect-ratio/${rel.slug}`}
-                  className="group p-4 border border-hair rounded-md bg-white hover:border-ink transition-colors"
-                >
-                  <p className="text-sm font-medium text-ink mb-1">
-                    {rel.ratioLabel} in pixels
-                  </p>
-                  <p className="text-xs text-grey/70 line-clamp-2">{rel.useCase}</p>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
-
-      {/* All ratios sibling grid */}
-      <section className="px-4 sm:px-6 py-10 border-t border-hair">
-        <div className="max-w-3xl mx-auto">
-          <h2 className="font-display text-sm font-semibold text-ink mb-4">
-            Other aspect ratios in pixels
-          </h2>
-          <div className="flex flex-wrap gap-2">
-            {getAllRatios()
-              .filter((sib) => sib.slug !== slug)
-              .map((sib) => (
-                <Link
-                  key={sib.slug}
-                  href={`/aspect-ratio/${sib.slug}`}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-hair rounded-md text-grey hover:border-ink hover:text-ink bg-white transition-colors"
-                >
-                  {sib.ratioLabel}
-                </Link>
-              ))}
-          </div>
-        </div>
-      </section>
-
-      {/* More tools */}
-      <section className="px-4 sm:px-6 py-10 border-t border-hair">
-        <div className="max-w-3xl mx-auto">
-          <h2 className="font-display text-sm font-semibold text-ink mb-4">More tools</h2>
-          <div className="flex flex-wrap gap-2">
-            <Link href={`/crop/${slug}`} className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-ink rounded-md text-ink hover:bg-lime/50 bg-white transition-colors">
-              <Crop className="h-3 w-3" strokeWidth={1.5} /> Crop to {rl}
-            </Link>
-            <Link href="/crop" className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-hair rounded-md text-grey hover:border-ink hover:text-ink bg-white transition-colors">
-              All crop ratios
-            </Link>
-            <Link href="/resize/instagram" className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-hair rounded-md text-grey hover:border-ink hover:text-ink bg-white transition-colors">
-              Resize for platforms
-            </Link>
-          </div>
-        </div>
-      </section>
+      <div className="bg-paper [&>section]:bg-paper">
+        <ChipCloud
+          title="Other aspect ratios in pixels"
+          items={getAllRatios()
+            .filter((x) => x.slug !== slug)
+            .map((x) => ({ label: `${x.ratioLabel} in pixels`, href: `/aspect-ratio/${x.slug}`, hot: related.some((y) => y.slug === x.slug) }))}
+        />
+      </div>
+      <ChipCloud
+        title="More tools"
+        items={[
+          { label: `Crop to ${rl}`, href: `/crop/${slug}`, hot: true },
+          { label: "All crop ratios", href: "/crop" },
+          { label: "Resize for platforms", href: "/resize/instagram" },
+        ]}
+      />
     </main>
   );
 }

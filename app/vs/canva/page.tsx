@@ -6,7 +6,7 @@ import SiteGroundBanner from "@/components/ads/SiteGroundBanner";
 
 export const metadata: Metadata = {
   title: "SammaPix vs Canva - Image Tools Comparison 2026 | Free",
-  description: "SammaPix vs Canva for image compression and photo tools. SammaPix is faster, fully browser-based, and built specifically for image optimization- not graphic design.",
+  description: "SammaPix vs Canva for image compression and photo tools. SammaPix is faster, fully browser-based, and built specifically for image optimization, not graphic design.",
   keywords: [
     "canva image compress",
     "canva alternative for photo tools",
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "SammaPix vs Canva - Image Tools Comparison 2026 | Free",
-    description: "SammaPix vs Canva for image compression and photo tools. SammaPix is faster, fully browser-based, and built specifically for image optimization- not graphic design.",
+    description: "SammaPix vs Canva for image compression and photo tools. SammaPix is faster, fully browser-based, and built specifically for image optimization, not graphic design.",
   },
 };
 
@@ -44,11 +44,11 @@ const tableRows = [
   { feature: "Batch file compression", sammapix: true, canva: false },
   { feature: "AI-powered image renaming", sammapix: true, canva: false },
   { feature: "AI alt text generation", sammapix: true, canva: false },
-  { feature: "Processes entirely in browser", sammapix: true, canva: false },
-  { feature: "No file upload to server", sammapix: true, canva: false },
+  { feature: "Compresses inside the browser", sammapix: true, canva: false },
+  { feature: "No upload to compress", sammapix: true, canva: false },
   { feature: "EXIF data removal", sammapix: true, canva: false },
   { feature: "Quality control slider", sammapix: true, canva: false },
-  { feature: "Bulk ZIP download", sammapix: true, canva: "Pro only" },
+  { feature: "Bulk ZIP download", sammapix: "Pro", canva: "Pro only" },
   { feature: "No account required (compress)", sammapix: true, canva: false },
   { feature: "Graphic design / templates", sammapix: false, canva: true },
   { feature: "Brand kits / team collaboration", sammapix: false, canva: true },
@@ -58,35 +58,35 @@ const tableRows = [
 ];
 
 function Cell({ value }: { value: boolean | string }) {
-  if (value === true) return <Check className="h-4 w-4 text-ink mx-auto" strokeWidth={2} />;
-  if (value === false) return <X className="h-4 w-4 text-grey/70 mx-auto" strokeWidth={2} />;
-  return <span className="text-xs text-grey font-medium">{value}</span>;
+  if (value === true) return <Check className="mx-auto h-5 w-5 text-ink" strokeWidth={2} />;
+  if (value === false) return <X className="mx-auto h-5 w-5 text-[#A3A3A3]" strokeWidth={2} />;
+  return <span className="text-[13px] font-semibold text-ink md:text-sm">{value}</span>;
 }
 
 export default function VsCanvaPage() {
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 py-16">
+    <div className="mx-auto max-w-[1440px] px-[18px] pb-16 pt-6 text-ink md:px-14 md:pb-24 md:pt-12">
       {/* Breadcrumb */}
-      <div className="flex items-center gap-2 text-xs text-grey/70 mb-10">
-        <Link href="/" className="hover:text-grey transition-colors">SammaPix</Link>
+      <div className="mb-4 flex items-center gap-2 text-grey md:mb-5 font-mono text-[11px] font-bold uppercase tracking-[0.06em]">
+        <Link href="/" className="transition-colors hover:text-ink">SammaPix</Link>
         <span>/</span>
         <span>vs Canva</span>
       </div>
 
       {/* Hero */}
-      <div className="text-center mb-14">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-paper border border-hair rounded-full text-xs text-grey font-medium mb-6">
-          Honest comparison- no sponsored ranking
+      <div className="mb-8 flex flex-col items-start md:mb-12">
+        <div className="order-last mt-5 text-grey font-mono text-[11px] font-bold uppercase tracking-[0.06em]">
+          Honest comparison. No sponsored ranking.
         </div>
-        <h1 className="font-display text-4xl sm:text-5xl font-bold text-ink tracking-tight mb-4 leading-tight">
+        <h1 className="m-0 font-display text-[38px] font-bold leading-[.98] tracking-[-0.05em] text-ink md:text-[72px]">
           SammaPix vs Canva
         </h1>
-        <p className="text-lg text-grey max-w-xl mx-auto">
-          Canva is an excellent design platform. But if you need to compress images, convert to WebP, or rename files with AI for SEO, SammaPix is the dedicated tool built specifically for that- faster, free, and with no upload required.
+        <p className="m-0 mt-4 max-w-[720px] text-base leading-[1.55] text-grey md:text-xl">
+          Canva is an excellent design platform. But if you need to compress images, convert to WebP, or rename files with AI for SEO, SammaPix is the dedicated tool built specifically for that, faster, free, and with no upload required.
         </p>
-        <div className="mt-8">
+        <div className="mt-6">
           <Link href="/">
-            <button className="inline-flex items-center gap-2 px-5 py-2.5 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink/85 transition-colors">
+            <button className="inline-flex h-12 items-center gap-2 whitespace-nowrap rounded-xl px-6 text-[15px] font-bold transition-[transform,background-color,color] duration-200 ease-[cubic-bezier(.32,.72,0,1)] active:scale-[.97] bg-ink text-white hover:bg-lime hover:text-ink">
               Try SammaPix free
               <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
             </button>
@@ -95,44 +95,44 @@ export default function VsCanvaPage() {
       </div>
 
       {/* Quick verdict */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-14">
-        <div className="p-5 border border-hair bg-paper rounded-md">
-          <p className="text-xs font-semibold text-ink uppercase tracking-wide mb-2">Choose SammaPix if you…</p>
-          <ul className="space-y-1.5 text-sm text-ink">
-            <li className="flex items-start gap-2"><Check className="h-4 w-4 text-ink mt-0.5 shrink-0" strokeWidth={2} /> Need to compress or convert images for the web</li>
-            <li className="flex items-start gap-2"><Check className="h-4 w-4 text-ink mt-0.5 shrink-0" strokeWidth={2} /> Want batch WebP conversion with one click</li>
-            <li className="flex items-start gap-2"><Check className="h-4 w-4 text-ink mt-0.5 shrink-0" strokeWidth={2} /> Need AI-generated filenames and alt text for SEO</li>
-            <li className="flex items-start gap-2"><Check className="h-4 w-4 text-ink mt-0.5 shrink-0" strokeWidth={2} /> Want files processed privately in-browser (no upload)</li>
+      <div className="mb-14 grid shadow-[0_0_0_2px_#0A0A0A] md:mb-20 md:grid-cols-2">
+        <div className="bg-lime p-6 md:p-10">
+          <h2 className="m-0 mb-5 font-display text-[28px] font-bold leading-none tracking-[-0.04em] text-ink md:text-[40px]">SammaPix<span className="mt-2 block font-mono text-[11px] font-bold uppercase tracking-[0.06em]">Choose it if you</span></h2>
+          <ul className="m-0 flex list-none flex-col gap-2.5 p-0 text-[15px] leading-normal text-ink md:text-[17px]">
+            <li className="flex items-start gap-2"><Check className="mt-1 h-4 w-4 shrink-0 text-ink" strokeWidth={2} /> Need to compress or convert images for the web</li>
+            <li className="flex items-start gap-2"><Check className="mt-1 h-4 w-4 shrink-0 text-ink" strokeWidth={2} /> Want batch WebP conversion with one click</li>
+            <li className="flex items-start gap-2"><Check className="mt-1 h-4 w-4 shrink-0 text-ink" strokeWidth={2} /> Need AI-generated filenames and alt text for SEO</li>
+            <li className="flex items-start gap-2"><Check className="mt-1 h-4 w-4 shrink-0 text-ink" strokeWidth={2} /> Want files processed privately in-browser (no upload)</li>
           </ul>
         </div>
-        <div className="p-5 border border-hair bg-paper rounded-md">
-          <p className="text-xs font-semibold text-grey uppercase tracking-wide mb-2">Choose Canva if you…</p>
-          <ul className="space-y-1.5 text-sm text-ink">
-            <li className="flex items-start gap-2"><Check className="h-4 w-4 text-grey/70 mt-0.5 shrink-0" strokeWidth={2} /> Create social media graphics, presentations, or branded content</li>
-            <li className="flex items-start gap-2"><Check className="h-4 w-4 text-grey/70 mt-0.5 shrink-0" strokeWidth={2} /> Collaborate with a team on design assets</li>
-            <li className="flex items-start gap-2"><Check className="h-4 w-4 text-grey/70 mt-0.5 shrink-0" strokeWidth={2} /> Need a built-in template library and stock photos</li>
+        <div className="border-t-2 border-ink bg-white p-6 md:border-l-2 md:border-t-0 md:p-10">
+          <h2 className="m-0 mb-5 font-display text-[28px] font-bold leading-none tracking-[-0.04em] text-ink md:text-[40px]">Canva<span className="mt-2 block font-mono text-[11px] font-bold uppercase tracking-[0.06em]">Choose it if you</span></h2>
+          <ul className="m-0 flex list-none flex-col gap-2.5 p-0 text-[15px] leading-normal text-ink md:text-[17px]">
+            <li className="flex items-start gap-2"><Check className="mt-1 h-4 w-4 shrink-0 text-grey" strokeWidth={2} /> Create social media graphics, presentations, or branded content</li>
+            <li className="flex items-start gap-2"><Check className="mt-1 h-4 w-4 shrink-0 text-grey" strokeWidth={2} /> Collaborate with a team on design assets</li>
+            <li className="flex items-start gap-2"><Check className="mt-1 h-4 w-4 shrink-0 text-grey" strokeWidth={2} /> Need a built-in template library and stock photos</li>
           </ul>
         </div>
       </div>
 
       {/* Comparison table */}
-      <div className="mb-14">
-        <h2 className="font-display text-xl font-semibold text-ink mb-6">Feature comparison</h2>
-        <div className="border border-hair rounded-md overflow-hidden">
-          <table className="w-full text-sm">
+      <div className="mb-14 md:mb-20">
+        <h2 className="m-0 mb-6 font-display text-[28px] font-bold leading-none tracking-[-0.04em] text-ink md:mb-8 md:text-[44px]">Feature comparison</h2>
+        <div className="overflow-x-auto border-t-2 border-ink">
+          <table className="w-full border-collapse text-sm md:text-base">
             <thead>
-              <tr className="bg-paper border-b border-hair">
-                <th className="text-left px-4 py-3 font-medium text-grey w-1/2">Feature</th>
-                <th className="text-center px-4 py-3 font-semibold text-ink w-1/4">SammaPix</th>
-                <th className="text-center px-4 py-3 font-medium text-grey w-1/4">Canva</th>
+              <tr className="border-b border-ink">
+                <th className="w-1/2 py-3.5 pr-3 text-left text-grey font-mono text-[11px] font-bold uppercase tracking-[0.06em]">Feature</th>
+                <th className="w-1/4 bg-lime px-3 py-3.5 text-center text-ink font-mono text-[11px] font-bold uppercase tracking-[0.06em]">SammaPix</th>
+                <th className="w-1/4 px-3 py-3.5 text-center text-grey font-mono text-[11px] font-bold uppercase tracking-[0.06em]">Canva</th>
               </tr>
             </thead>
             <tbody>
               {tableRows.map((row, i) => (
-                <tr key={i} className={i % 2 === 0 ? "bg-white" : "bg-paper"}>
-                  <td className="px-4 py-3 text-grey">{row.feature}</td>
-                  <td className="px-4 py-3 text-center"><Cell value={row.sammapix} /></td>
-                  <td className="px-4 py-3 text-center"><Cell value={row.canva} /></td>
+                <tr key={i} className="border-b border-hair">
+                  <td className="py-3.5 pr-3 font-semibold text-ink">{row.feature}</td>
+                  <td className="px-3 py-3.5 text-center"><Cell value={row.sammapix} /></td>
+                  <td className="px-3 py-3.5 text-center"><Cell value={row.canva} /></td>
                 </tr>
               ))}
             </tbody>
@@ -141,86 +141,86 @@ export default function VsCanvaPage() {
       </div>
 
       {/* Key differences */}
-      <div className="mb-14">
-        <h2 className="font-display text-xl font-semibold text-ink mb-6">The key differences</h2>
-        <div className="space-y-6">
+      <div className="mb-14 md:mb-20">
+        <h2 className="m-0 mb-6 font-display text-[28px] font-bold leading-none tracking-[-0.04em] text-ink md:mb-8 md:text-[44px]">The key differences</h2>
+        <div className="grid gap-x-12 gap-y-9 md:grid-cols-2">
           <div>
-            <h3 className="font-display text-base font-semibold text-ink mb-2 flex items-center gap-2">
+            <h3 className="m-0 mb-2.5 border-t-2 border-ink pt-4 font-display text-xl font-bold leading-tight tracking-[-0.02em] text-ink [&>svg]:hidden md:text-2xl">
               <FileImage className="h-4 w-4 text-grey" strokeWidth={1.5} />
               Different tools for different jobs
             </h3>
-            <p className="text-sm text-grey leading-relaxed">
-              Canva is a graphic design platform built around templates, layouts, and visual creation. SammaPix is an image optimization tool built around compression, format conversion, and SEO metadata. Using Canva to compress images is like using Photoshop to send an email- technically possible, but awkward and slow. SammaPix does this one thing exceptionally well.
+            <p className="m-0 text-[15px] leading-[1.65] text-grey md:text-base">
+              Canva is a graphic design platform built around templates, layouts, and visual creation. SammaPix is an image optimization tool built around compression, format conversion, and SEO metadata. Using Canva to compress images is like using Photoshop to send an email, technically possible, but awkward and slow. SammaPix does this one thing exceptionally well.
             </p>
           </div>
           <div>
-            <h3 className="font-display text-base font-semibold text-ink mb-2 flex items-center gap-2">
+            <h3 className="m-0 mb-2.5 border-t-2 border-ink pt-4 font-display text-xl font-bold leading-tight tracking-[-0.02em] text-ink [&>svg]:hidden md:text-2xl">
               <Lock className="h-4 w-4 text-grey" strokeWidth={1.5} />
-              Privacy - Canva stores your uploads in the cloud
+              Privacy: Canva stores your uploads in the cloud
             </h3>
-            <p className="text-sm text-grey leading-relaxed">
-              When you upload images to Canva, they are stored on Canva&apos;s servers as part of your media library. SammaPix compresses and converts entirely inside your browser- nothing is uploaded, nothing is stored remotely. For confidential photos, client work, or personally identifiable images, this is an important distinction.
+            <p className="m-0 text-[15px] leading-[1.65] text-grey md:text-base">
+              When you upload images to Canva, they are stored on Canva&apos;s servers as part of your media library. SammaPix compresses and converts entirely inside your browser, nothing is uploaded, nothing is stored remotely. For confidential photos, client work, or personally identifiable images, this is an important distinction.
             </p>
           </div>
           <div>
-            <h3 className="font-display text-base font-semibold text-ink mb-2 flex items-center gap-2">
+            <h3 className="m-0 mb-2.5 border-t-2 border-ink pt-4 font-display text-xl font-bold leading-tight tracking-[-0.02em] text-ink [&>svg]:hidden md:text-2xl">
               <Sparkles className="h-4 w-4 text-ink" strokeWidth={1.5} />
-              AI rename- zero clicks from upload to SEO-ready filename
+              AI rename, zero clicks from upload to SEO-ready filename
             </h3>
-            <p className="text-sm text-grey leading-relaxed">
-              SammaPix uses Google Gemini to look at each image and generate a descriptive, SEO-optimized filename and alt text. Drop in a folder of product photos with names like <code className="text-xs bg-paper px-1 py-0.5 rounded">photo_001.jpg</code>, and get back <code className="text-xs bg-paper px-1 py-0.5 rounded">red-leather-handbag-womens-fashion.webp</code> with matching alt text. Canva has no equivalent feature- it preserves the original filename you uploaded.
+            <p className="m-0 text-[15px] leading-[1.65] text-grey md:text-base">
+              SammaPix uses Google Gemini to look at each image and generate a descriptive, SEO-optimized filename and alt text. Drop in a folder of product photos with names like <code className="bg-paper px-1.5 py-0.5 font-mono text-[13px] text-ink">photo_001.jpg</code>, and get back <code className="bg-paper px-1.5 py-0.5 font-mono text-[13px] text-ink">red-leather-handbag-womens-fashion.webp</code> with matching alt text. Canva has no equivalent feature, it preserves the original filename you uploaded.
             </p>
           </div>
           <div>
-            <h3 className="font-display text-base font-semibold text-ink mb-2 flex items-center gap-2">
+            <h3 className="m-0 mb-2.5 border-t-2 border-ink pt-4 font-display text-xl font-bold leading-tight tracking-[-0.02em] text-ink [&>svg]:hidden md:text-2xl">
               <Zap className="h-4 w-4 text-grey" strokeWidth={1.5} />
-              WebP conversion - Canva doesn&apos;t export WebP on the free plan
+              WebP conversion: Canva doesn&apos;t export WebP on the free plan
             </h3>
-            <p className="text-sm text-grey leading-relaxed">
+            <p className="m-0 text-[15px] leading-[1.65] text-grey md:text-base">
               WebP is 25-34% smaller than JPEG at comparable quality and is now supported by all modern browsers. Canva&apos;s free plan does not export WebP directly. SammaPix converts any image to WebP in-browser for free, with no account required. For anyone optimizing web performance or Core Web Vitals, this is a significant advantage.
             </p>
           </div>
           <div>
-            <h3 className="font-display text-base font-semibold text-ink mb-2 flex items-center gap-2">
+            <h3 className="m-0 mb-2.5 border-t-2 border-ink pt-4 font-display text-xl font-bold leading-tight tracking-[-0.02em] text-ink [&>svg]:hidden md:text-2xl">
               <Check className="h-4 w-4 text-grey" strokeWidth={1.5} />
-              Price - SammaPix is free where it matters most
+              Price: SammaPix is free where it matters most
             </h3>
-            <p className="text-sm text-grey leading-relaxed">
-              Canva Pro is $15/month and unlocks premium templates, brand kits, and expanded export options. SammaPix Pro is $9/month and unlocks 100-file batch processing, unlimited AI rename (200/day), ZIP download, and no ads. The core compression and WebP tools on SammaPix are free forever with no account required - Canva requires an account for most workflows.
+            <p className="m-0 text-[15px] leading-[1.65] text-grey md:text-base">
+              Canva Pro is $15/month and unlocks premium templates, brand kits, and expanded export options. SammaPix Pro is $9/month and unlocks batches of 500 files, 200 AI actions a day, ZIP download, and no ads. The core compression and WebP tools on SammaPix are free forever with no account required. Canva requires an account for most workflows.
             </p>
           </div>
         </div>
       </div>
 
       {/* Internal links */}
-      <div className="mb-14">
-        <h2 className="font-display text-lg font-semibold text-ink mb-4">Explore SammaPix tools</h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <Link href="/tools/webp" className="flex items-center justify-between p-4 border border-hair rounded-md hover:bg-paper transition-colors group">
+      <div className="mb-14 md:mb-20">
+        <h2 className="m-0 mb-5 font-display text-2xl font-bold tracking-[-0.03em] text-ink md:text-[32px]">Explore SammaPix tools</h2>
+        <div className="grid gap-3 md:grid-cols-2">
+          <Link href="/tools/webp" className="group flex items-center justify-between gap-4 rounded-2xl bg-white p-5 shadow-[inset_0_0_0_1.5px_#0A0A0A] transition-colors duration-200 ease-[cubic-bezier(.32,.72,0,1)] hover:bg-lime">
             <div>
-              <p className="text-sm font-medium text-ink">Convert to WebP</p>
-              <p className="text-xs text-grey mt-0.5">Convert any image to WebP- free, in-browser, no upload</p>
+              <p className="m-0 font-display text-lg font-bold tracking-[-0.02em] text-ink">Convert to WebP</p>
+              <p className="m-0 mt-1 text-sm leading-snug text-grey group-hover:text-ink">Convert any image to WebP- free, in-browser, no upload</p>
             </div>
-            <ArrowRight className="h-4 w-4 text-grey/70 group-hover:text-grey transition-colors" strokeWidth={1.5} />
+            <ArrowRight className="h-5 w-5 shrink-0 text-ink" strokeWidth={1.5} />
           </Link>
-          <Link href="/tools/ai-rename" className="flex items-center justify-between p-4 border border-hair rounded-md hover:bg-paper transition-colors group">
+          <Link href="/tools/ai-rename" className="group flex items-center justify-between gap-4 rounded-2xl bg-white p-5 shadow-[inset_0_0_0_1.5px_#0A0A0A] transition-colors duration-200 ease-[cubic-bezier(.32,.72,0,1)] hover:bg-lime">
             <div>
-              <p className="text-sm font-medium text-ink">AI Rename</p>
-              <p className="text-xs text-grey mt-0.5">Generate SEO filenames and alt text with Gemini</p>
+              <p className="m-0 font-display text-lg font-bold tracking-[-0.02em] text-ink">AI Rename</p>
+              <p className="m-0 mt-1 text-sm leading-snug text-grey group-hover:text-ink">Generate SEO filenames and alt text with Gemini</p>
             </div>
-            <ArrowRight className="h-4 w-4 text-grey/70 group-hover:text-grey transition-colors" strokeWidth={1.5} />
+            <ArrowRight className="h-5 w-5 shrink-0 text-ink" strokeWidth={1.5} />
           </Link>
         </div>
       </div>
 
       {/* Bottom CTA */}
-      <div className="border border-hair rounded-md p-8 text-center bg-paper">
-        <h2 className="font-display text-xl font-semibold text-ink mb-2">Need image optimization, not graphic design?</h2>
-        <p className="text-sm text-grey mb-6">
-          SammaPix compresses, converts, and renames images- free, private, no account required.
+      <div className="flex flex-col items-start bg-ink p-6 text-white md:p-14">
+        <h2 className="m-0 mb-3 font-display text-[28px] font-bold leading-[1.02] tracking-[-0.04em] text-white md:text-[44px]">Need image optimization, not graphic design?</h2>
+        <p className="m-0 mb-7 max-w-[640px] text-[15px] leading-[1.6] text-[#D4D4D4] md:text-lg">
+          SammaPix compresses, converts, and renames images, free, private, no account required.
         </p>
         <Link href="/">
-          <button className="inline-flex items-center gap-2 px-5 py-2.5 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink/85 transition-colors">
+          <button className="inline-flex h-12 items-center gap-2 whitespace-nowrap rounded-xl px-6 text-[15px] font-bold transition-[transform,background-color,color] duration-200 ease-[cubic-bezier(.32,.72,0,1)] active:scale-[.97] bg-lime text-ink hover:bg-white">
             Open SammaPix
             <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
           </button>
@@ -265,7 +265,7 @@ export default function VsCanvaPage() {
               itemListElement: [
                 { "@type": "ListItem", position: 1, name: "Primary purpose", description: "SammaPix: Image optimization | Canva: Graphic design" },
                 { "@type": "ListItem", position: 2, name: "WebP conversion", description: "SammaPix: Yes, free | Canva: Not on free plan" },
-                { "@type": "ListItem", position: 3, name: "No upload required", description: "SammaPix: Yes- 100% browser-based | Canva: No- cloud storage" },
+                { "@type": "ListItem", position: 3, name: "No upload required", description: "SammaPix: Yes, browser-based | Canva: No, cloud storage" },
                 { "@type": "ListItem", position: 4, name: "AI image renaming", description: "SammaPix: Yes (Google Gemini) | Canva: No" },
                 { "@type": "ListItem", position: 5, name: "Batch compression", description: "SammaPix: Yes, free up to 20 files | Canva: No dedicated compression" },
                 { "@type": "ListItem", position: 6, name: "Price", description: "SammaPix: Free (Pro $9/mo) | Canva: Free (Pro $15/mo)" },
@@ -321,7 +321,7 @@ export default function VsCanvaPage() {
                 name: "What can SammaPix do that Canva can't?",
                 acceptedAnswer: {
                   "@type": "Answer",
-                  text: "SammaPix offers image optimization features that Canva does not provide: WebP conversion for free, batch processing of up to 20 images simultaneously, AI-powered image renaming and alt text generation, EXIF metadata removal for privacy, and 100% in-browser processing with no server uploads.",
+                  text: "SammaPix offers image optimization features that Canva does not provide: WebP conversion for free, batch processing of up to 20 images simultaneously, AI-powered image renaming and alt text generation, EXIF metadata removal for privacy, and in-browser compression with no uploads.",
                 },
               },
             ],

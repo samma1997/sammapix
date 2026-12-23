@@ -49,186 +49,186 @@ const tableRows = [
 ];
 
 function Cell({ value }: { value: boolean | string }) {
-  if (value === true) return <Check className="h-4 w-4 text-ink mx-auto" strokeWidth={2} />;
-  if (value === false) return <X className="h-4 w-4 text-grey/70 mx-auto" strokeWidth={2} />;
-  return <span className="text-xs text-grey font-medium">{value}</span>;
+  if (value === true) return <Check className="mx-auto h-5 w-5 text-ink" strokeWidth={2} />;
+  if (value === false) return <X className="mx-auto h-5 w-5 text-[#A3A3A3]" strokeWidth={2} />;
+  return <span className="text-[13px] font-semibold text-ink md:text-sm">{value}</span>;
 }
 
 export default function VsCloudinaryPage() {
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 py-16">
-      <div className="flex items-center gap-2 text-xs text-grey/70 mb-10">
-        <Link href="/" className="hover:text-grey transition-colors">SammaPix</Link>
+    <div className="mx-auto max-w-[1440px] px-[18px] pb-16 pt-6 text-ink md:px-14 md:pb-24 md:pt-12">
+      <div className="mb-4 flex items-center gap-2 text-grey md:mb-5 font-mono text-[11px] font-bold uppercase tracking-[0.06em]">
+        <Link href="/" className="transition-colors hover:text-ink">SammaPix</Link>
         <span>/</span>
-        <Link href="/vs" className="hover:text-grey transition-colors">Comparisons</Link>
+        <Link href="/vs" className="transition-colors hover:text-ink">Comparisons</Link>
         <span>/</span>
         <span>vs Cloudinary</span>
       </div>
 
-      <div className="text-center mb-14">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-paper border border-hair rounded-full text-xs text-grey font-medium mb-6">
-          Honest comparison- no sponsored ranking
+      <div className="mb-8 flex flex-col items-start md:mb-12">
+        <div className="order-last mt-5 text-grey font-mono text-[11px] font-bold uppercase tracking-[0.06em]">
+          Honest comparison. No sponsored ranking.
         </div>
-        <h1 className="font-display text-4xl sm:text-5xl font-bold text-ink tracking-tight mb-4 leading-tight">
+        <h1 className="m-0 font-display text-[38px] font-bold leading-[.98] tracking-[-0.05em] text-ink md:text-[72px]">
           SammaPix vs Cloudinary
         </h1>
-        <p className="text-lg text-grey max-w-xl mx-auto">
+        <p className="m-0 mt-4 max-w-[720px] text-base leading-[1.55] text-grey md:text-xl">
           Cloudinary is a full media CDN — storage, delivery, video, and a huge transformation catalog, on a monthly plan. SammaPix is pay-as-you-go image and PDF processing an AI agent can call over MCP, with no key and zero-retention. They solve different problems.
         </p>
-        <div className="mt-8 flex flex-wrap justify-center gap-3">
+        <div className="mt-6 flex flex-wrap gap-3">
           <Link href="/for-ai-agents">
-            <button className="inline-flex items-center gap-2 px-5 py-2.5 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink/85 transition-colors">
+            <button className="inline-flex h-12 items-center gap-2 whitespace-nowrap rounded-xl px-6 text-[15px] font-bold transition-[transform,background-color,color] duration-200 ease-[cubic-bezier(.32,.72,0,1)] active:scale-[.97] bg-ink text-white hover:bg-lime hover:text-ink">
               SammaPix for AI agents
               <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
             </button>
           </Link>
           <Link href="/pricing">
-            <button className="inline-flex items-center gap-2 px-5 py-2.5 bg-white border border-hair text-ink text-sm font-medium rounded-md hover:bg-paper transition-colors">
+            <button className="inline-flex h-12 items-center gap-2 whitespace-nowrap rounded-xl px-6 text-[15px] font-bold transition-[transform,background-color,color] duration-200 ease-[cubic-bezier(.32,.72,0,1)] active:scale-[.97] bg-white text-ink shadow-[inset_0_0_0_1.5px_#0A0A0A] hover:bg-lime">
               See pricing
             </button>
           </Link>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-14">
-        <div className="p-5 border border-hair bg-paper rounded-md">
-          <p className="text-xs font-semibold text-ink uppercase tracking-wide mb-2">Choose SammaPix if you…</p>
-          <ul className="space-y-1.5 text-sm text-ink">
-            <li className="flex items-start gap-2"><Check className="h-4 w-4 text-ink mt-0.5 shrink-0" strokeWidth={2} /> Want an AI agent to process images + PDFs over MCP</li>
-            <li className="flex items-start gap-2"><Check className="h-4 w-4 text-ink mt-0.5 shrink-0" strokeWidth={2} /> Prefer pay-as-you-go with no monthly commitment</li>
-            <li className="flex items-start gap-2"><Check className="h-4 w-4 text-ink mt-0.5 shrink-0" strokeWidth={2} /> Need zero-retention for private files</li>
-            <li className="flex items-start gap-2"><Check className="h-4 w-4 text-ink mt-0.5 shrink-0" strokeWidth={2} /> Want to chain operations in one pipeline call</li>
-            <li className="flex items-start gap-2"><Check className="h-4 w-4 text-ink mt-0.5 shrink-0" strokeWidth={2} /> Don&apos;t need to host or deliver the images</li>
+      <div className="mb-14 grid shadow-[0_0_0_2px_#0A0A0A] md:mb-20 md:grid-cols-2">
+        <div className="bg-lime p-6 md:p-10">
+          <h2 className="m-0 mb-5 font-display text-[28px] font-bold leading-none tracking-[-0.04em] text-ink md:text-[40px]">SammaPix<span className="mt-2 block font-mono text-[11px] font-bold uppercase tracking-[0.06em]">Choose it if you</span></h2>
+          <ul className="m-0 flex list-none flex-col gap-2.5 p-0 text-[15px] leading-normal text-ink md:text-[17px]">
+            <li className="flex items-start gap-2"><Check className="mt-1 h-4 w-4 shrink-0 text-ink" strokeWidth={2} /> Want an AI agent to process images + PDFs over MCP</li>
+            <li className="flex items-start gap-2"><Check className="mt-1 h-4 w-4 shrink-0 text-ink" strokeWidth={2} /> Prefer pay-as-you-go with no monthly commitment</li>
+            <li className="flex items-start gap-2"><Check className="mt-1 h-4 w-4 shrink-0 text-ink" strokeWidth={2} /> Need zero-retention for private files</li>
+            <li className="flex items-start gap-2"><Check className="mt-1 h-4 w-4 shrink-0 text-ink" strokeWidth={2} /> Want to chain operations in one pipeline call</li>
+            <li className="flex items-start gap-2"><Check className="mt-1 h-4 w-4 shrink-0 text-ink" strokeWidth={2} /> Don&apos;t need to host or deliver the images</li>
           </ul>
         </div>
-        <div className="p-5 border border-hair bg-paper rounded-md">
-          <p className="text-xs font-semibold text-grey uppercase tracking-wide mb-2">Choose Cloudinary if you…</p>
-          <ul className="space-y-1.5 text-sm text-ink">
-            <li className="flex items-start gap-2"><Check className="h-4 w-4 text-grey/70 mt-0.5 shrink-0" strokeWidth={2} /> Need a media CDN that stores and delivers assets</li>
-            <li className="flex items-start gap-2"><Check className="h-4 w-4 text-grey/70 mt-0.5 shrink-0" strokeWidth={2} /> Process video as well as images</li>
-            <li className="flex items-start gap-2"><Check className="h-4 w-4 text-grey/70 mt-0.5 shrink-0" strokeWidth={2} /> Run high volume and can commit to a monthly plan</li>
-            <li className="flex items-start gap-2"><Check className="h-4 w-4 text-grey/70 mt-0.5 shrink-0" strokeWidth={2} /> Want a full DAM and URL-based transformations</li>
+        <div className="border-t-2 border-ink bg-white p-6 md:border-l-2 md:border-t-0 md:p-10">
+          <h2 className="m-0 mb-5 font-display text-[28px] font-bold leading-none tracking-[-0.04em] text-ink md:text-[40px]">Cloudinary<span className="mt-2 block font-mono text-[11px] font-bold uppercase tracking-[0.06em]">Choose it if you</span></h2>
+          <ul className="m-0 flex list-none flex-col gap-2.5 p-0 text-[15px] leading-normal text-ink md:text-[17px]">
+            <li className="flex items-start gap-2"><Check className="mt-1 h-4 w-4 shrink-0 text-grey" strokeWidth={2} /> Need a media CDN that stores and delivers assets</li>
+            <li className="flex items-start gap-2"><Check className="mt-1 h-4 w-4 shrink-0 text-grey" strokeWidth={2} /> Process video as well as images</li>
+            <li className="flex items-start gap-2"><Check className="mt-1 h-4 w-4 shrink-0 text-grey" strokeWidth={2} /> Run high volume and can commit to a monthly plan</li>
+            <li className="flex items-start gap-2"><Check className="mt-1 h-4 w-4 shrink-0 text-grey" strokeWidth={2} /> Want a full DAM and URL-based transformations</li>
           </ul>
         </div>
       </div>
 
-      <div className="mb-14">
-        <h2 className="font-display text-xl font-semibold text-ink mb-6">Feature comparison</h2>
-        <div className="border border-hair rounded-md overflow-hidden">
-          <table className="w-full text-sm">
+      <div className="mb-14 md:mb-20">
+        <h2 className="m-0 mb-6 font-display text-[28px] font-bold leading-none tracking-[-0.04em] text-ink md:mb-8 md:text-[44px]">Feature comparison</h2>
+        <div className="overflow-x-auto border-t-2 border-ink">
+          <table className="w-full border-collapse text-sm md:text-base">
             <thead>
-              <tr className="bg-paper border-b border-hair">
-                <th className="text-left px-4 py-3 font-medium text-grey w-1/2">Feature</th>
-                <th className="text-center px-4 py-3 font-semibold text-ink w-1/4">SammaPix</th>
-                <th className="text-center px-4 py-3 font-medium text-grey w-1/4">Cloudinary</th>
+              <tr className="border-b border-ink">
+                <th className="w-1/2 py-3.5 pr-3 text-left text-grey font-mono text-[11px] font-bold uppercase tracking-[0.06em]">Feature</th>
+                <th className="w-1/4 bg-lime px-3 py-3.5 text-center text-ink font-mono text-[11px] font-bold uppercase tracking-[0.06em]">SammaPix</th>
+                <th className="w-1/4 px-3 py-3.5 text-center text-grey font-mono text-[11px] font-bold uppercase tracking-[0.06em]">Cloudinary</th>
               </tr>
             </thead>
             <tbody>
               {tableRows.map((row, i) => (
-                <tr key={i} className={i % 2 === 0 ? "bg-white" : "bg-paper"}>
-                  <td className="px-4 py-3 text-grey">{row.feature}</td>
-                  <td className="px-4 py-3 text-center"><Cell value={row.sammapix} /></td>
-                  <td className="px-4 py-3 text-center"><Cell value={row.other} /></td>
+                <tr key={i} className="border-b border-hair">
+                  <td className="py-3.5 pr-3 font-semibold text-ink">{row.feature}</td>
+                  <td className="px-3 py-3.5 text-center"><Cell value={row.sammapix} /></td>
+                  <td className="px-3 py-3.5 text-center"><Cell value={row.other} /></td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
-        <p className="text-xs text-grey/70 mt-3">
+        <p className="m-0 mt-4 max-w-[860px] text-[13px] leading-relaxed text-grey">
           * Cloudinary&apos;s per-transform price is lower, but it is pooled with storage and bandwidth and requires a monthly plan (Free 25 credits/mo, Plus ~$89/mo, Advanced ~$224/mo). Prices as of 2026; check each vendor for current rates.
         </p>
       </div>
 
-      <div className="mb-14">
-        <h2 className="font-display text-xl font-semibold text-ink mb-6">The key differences</h2>
-        <div className="space-y-6">
+      <div className="mb-14 md:mb-20">
+        <h2 className="m-0 mb-6 font-display text-[28px] font-bold leading-none tracking-[-0.04em] text-ink md:mb-8 md:text-[44px]">The key differences</h2>
+        <div className="grid gap-x-12 gap-y-9 md:grid-cols-2">
           <div>
-            <h3 className="font-display text-base font-semibold text-ink mb-2 flex items-center gap-2">
+            <h3 className="m-0 mb-2.5 border-t-2 border-ink pt-4 font-display text-xl font-bold leading-tight tracking-[-0.02em] text-ink [&>svg]:hidden md:text-2xl">
               <Boxes className="h-4 w-4 text-grey" strokeWidth={1.5} />
-              Cloudinary hosts your media - SammaPix processes and hands it back
+              Cloudinary hosts your media: SammaPix processes and hands it back
             </h3>
-            <p className="text-sm text-grey leading-relaxed">
+            <p className="m-0 text-[15px] leading-[1.65] text-grey md:text-base">
               This is the fundamental difference, and we will be plain about it: Cloudinary is a media platform. It stores your assets, serves them from a CDN, transforms them on the fly via URL, handles video, and gives you a digital asset manager. SammaPix is not a CDN and does not host anything. You send a file, it is processed in memory, and you get the result back. If you need to store and deliver images to end users at scale, Cloudinary is the right category of tool. If you need on-demand processing an agent or backend can call, SammaPix is simpler and cheaper to start.
             </p>
           </div>
           <div>
-            <h3 className="font-display text-base font-semibold text-ink mb-2 flex items-center gap-2">
+            <h3 className="m-0 mb-2.5 border-t-2 border-ink pt-4 font-display text-xl font-bold leading-tight tracking-[-0.02em] text-ink [&>svg]:hidden md:text-2xl">
               <DollarSign className="h-4 w-4 text-grey" strokeWidth={1.5} />
               No monthly commitment
             </h3>
-            <p className="text-sm text-grey leading-relaxed">
+            <p className="m-0 text-[15px] leading-[1.65] text-grey md:text-base">
               Cloudinary&apos;s per-transform price is genuinely low, but you access it through a plan: Free at 25 credits per month, then roughly $89/month and $224/month tiers, with overages on top. For a small project, an occasional workload, or an agent that processes a handful of images a day, that is a commitment you may not want. SammaPix charges per operation from a prepaid credit balance, with a free daily tier and no monthly floor. You pay for what you use and nothing when you don&apos;t.
             </p>
           </div>
           <div>
-            <h3 className="font-display text-base font-semibold text-ink mb-2 flex items-center gap-2">
+            <h3 className="m-0 mb-2.5 border-t-2 border-ink pt-4 font-display text-xl font-bold leading-tight tracking-[-0.02em] text-ink [&>svg]:hidden md:text-2xl">
               <Bot className="h-4 w-4 text-ink" strokeWidth={1.5} />
               Built for AI agents (MCP), not just developers
             </h3>
-            <p className="text-sm text-grey leading-relaxed">
+            <p className="m-0 text-[15px] leading-[1.65] text-grey md:text-base">
               Cloudinary is an excellent developer platform, but connecting an AI agent means provisioning keys and writing an integration. SammaPix runs as a remote MCP server: an agent adds one URL, authorizes with Google (OAuth, no key to paste), and discovers 20+ image and PDF tools plus AI vision automatically. The pipeline tool chains operations in a single call, which matters because for an agent tokens are the real cost.
             </p>
           </div>
           <div>
-            <h3 className="font-display text-base font-semibold text-ink mb-2 flex items-center gap-2">
+            <h3 className="m-0 mb-2.5 border-t-2 border-ink pt-4 font-display text-xl font-bold leading-tight tracking-[-0.02em] text-ink [&>svg]:hidden md:text-2xl">
               <Lock className="h-4 w-4 text-grey" strokeWidth={1.5} />
               Zero-retention by design
             </h3>
-            <p className="text-sm text-grey leading-relaxed">
+            <p className="m-0 text-[15px] leading-[1.65] text-grey md:text-base">
               Because Cloudinary is a storage-and-delivery platform, your assets live on its servers by design — that is the point of a DAM. SammaPix stores nothing: files are processed in memory and discarded when the request ends. For an agent handling a user&apos;s private photos, contracts or scans, that difference is the deciding factor.
             </p>
           </div>
           <div>
-            <h3 className="font-display text-base font-semibold text-ink mb-2 flex items-center gap-2">
+            <h3 className="m-0 mb-2.5 border-t-2 border-ink pt-4 font-display text-xl font-bold leading-tight tracking-[-0.02em] text-ink [&>svg]:hidden md:text-2xl">
               <Check className="h-4 w-4 text-grey" strokeWidth={1.5} />
               Where Cloudinary genuinely wins
             </h3>
-            <p className="text-sm text-grey leading-relaxed">
+            <p className="m-0 text-[15px] leading-[1.65] text-grey md:text-base">
               Cloudinary is a far larger platform. Storage, global CDN delivery, video transcoding, a huge transformation catalog, responsive delivery, and a mature DAM are things SammaPix does not do and is not trying to do. If your job is to host and serve media to millions of users, or to manage a large asset library with on-the-fly URL transformations, Cloudinary is the better tool and its per-transform economics are hard to beat. The two are complementary more than competitive.
             </p>
           </div>
         </div>
       </div>
 
-      <div className="mb-14 p-6 border border-hair rounded-md bg-paper">
+      <div className="mb-14 bg-paper p-5 md:mb-20 md:p-10">
         <div className="flex items-center gap-2 mb-3">
           <Zap className="h-4 w-4 text-ink" strokeWidth={1.5} />
-          <h2 className="font-display text-lg font-semibold text-ink">The short version</h2>
+          <h2 className="m-0 font-display text-2xl font-bold tracking-[-0.03em] text-ink md:text-[32px]">The short version</h2>
         </div>
-        <p className="text-sm text-grey leading-relaxed">
+        <p className="m-0 text-[15px] leading-[1.65] text-grey md:text-base">
           Use Cloudinary when you need to store and deliver media at scale and can commit to a plan. Use SammaPix when you need on-demand image and PDF processing — especially for an AI agent — with pay-as-you-go pricing, no key, and nothing stored. For a deeper look at the agent side, see our{" "}
-          <Link href="/blog/image-api-for-ai-agents-comparison-2026" className="text-ink underline underline-offset-2">image API comparison for agents</Link>{" "}and how to{" "}
-          <Link href="/blog/image-pipelines-for-ai-agents" className="text-ink underline underline-offset-2">build image pipelines</Link>.
+          <Link href="/blog/image-api-for-ai-agents-comparison-2026" className="font-semibold text-ink underline decoration-lime decoration-2 underline-offset-4 hover:decoration-ink">image API comparison for agents</Link>{" "}and how to{" "}
+          <Link href="/blog/image-pipelines-for-ai-agents" className="font-semibold text-ink underline decoration-lime decoration-2 underline-offset-4 hover:decoration-ink">build image pipelines</Link>.
         </p>
       </div>
 
-      <div className="mb-14">
-        <h2 className="font-display text-lg font-semibold text-ink mb-4">Explore SammaPix</h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <Link href="/for-ai-agents" className="flex items-center justify-between p-4 border border-hair rounded-md hover:bg-paper transition-colors group">
+      <div className="mb-14 md:mb-20">
+        <h2 className="m-0 mb-5 font-display text-2xl font-bold tracking-[-0.03em] text-ink md:text-[32px]">Explore SammaPix</h2>
+        <div className="grid gap-3 md:grid-cols-2">
+          <Link href="/for-ai-agents" className="group flex items-center justify-between gap-4 rounded-2xl bg-white p-5 shadow-[inset_0_0_0_1.5px_#0A0A0A] transition-colors duration-200 ease-[cubic-bezier(.32,.72,0,1)] hover:bg-lime">
             <div>
-              <p className="text-sm font-medium text-ink">For AI Agents</p>
-              <p className="text-xs text-grey mt-0.5">MCP server, pipeline, OAuth, zero-retention</p>
+              <p className="m-0 font-display text-lg font-bold tracking-[-0.02em] text-ink">For AI Agents</p>
+              <p className="m-0 mt-1 text-sm leading-snug text-grey group-hover:text-ink">MCP server, pipeline, OAuth, zero-retention</p>
             </div>
-            <ArrowRight className="h-4 w-4 text-grey/70 group-hover:text-grey transition-colors" strokeWidth={1.5} />
+            <ArrowRight className="h-5 w-5 shrink-0 text-ink" strokeWidth={1.5} />
           </Link>
-          <Link href="/pricing" className="flex items-center justify-between p-4 border border-hair rounded-md hover:bg-paper transition-colors group">
+          <Link href="/pricing" className="group flex items-center justify-between gap-4 rounded-2xl bg-white p-5 shadow-[inset_0_0_0_1.5px_#0A0A0A] transition-colors duration-200 ease-[cubic-bezier(.32,.72,0,1)] hover:bg-lime">
             <div>
-              <p className="text-sm font-medium text-ink">Pricing</p>
-              <p className="text-xs text-grey mt-0.5">Pay-as-you-go credits, free daily tier</p>
+              <p className="m-0 font-display text-lg font-bold tracking-[-0.02em] text-ink">Pricing</p>
+              <p className="m-0 mt-1 text-sm leading-snug text-grey group-hover:text-ink">Pay-as-you-go credits, free daily tier</p>
             </div>
-            <ArrowRight className="h-4 w-4 text-grey/70 group-hover:text-grey transition-colors" strokeWidth={1.5} />
+            <ArrowRight className="h-5 w-5 shrink-0 text-ink" strokeWidth={1.5} />
           </Link>
         </div>
       </div>
 
-      <div className="border border-hair rounded-md p-8 text-center bg-paper">
-        <h2 className="font-display text-xl font-semibold text-ink mb-2">Give your agent image + PDF tools</h2>
-        <p className="text-sm text-grey mb-6">
+      <div className="flex flex-col items-start bg-ink p-6 text-white md:p-14">
+        <h2 className="m-0 mb-3 font-display text-[28px] font-bold leading-[1.02] tracking-[-0.04em] text-white md:text-[44px]">Give your agent image + PDF tools</h2>
+        <p className="m-0 mb-7 max-w-[640px] text-[15px] leading-[1.6] text-[#D4D4D4] md:text-lg">
           One MCP connection, pay-as-you-go, zero-retention. No monthly plan, no key to paste.
         </p>
         <Link href="/for-ai-agents">
-          <button className="inline-flex items-center gap-2 px-5 py-2.5 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink/85 transition-colors">
+          <button className="inline-flex h-12 items-center gap-2 whitespace-nowrap rounded-xl px-6 text-[15px] font-bold transition-[transform,background-color,color] duration-200 ease-[cubic-bezier(.32,.72,0,1)] active:scale-[.97] bg-lime text-ink hover:bg-white">
             See the agent toolbox
             <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
           </button>

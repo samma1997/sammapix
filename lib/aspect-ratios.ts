@@ -98,9 +98,8 @@ export function pixelRows(
     const key = `${w}x${h}`;
     if (seen.has(key)) continue;
     seen.add(key);
-    const long = Math.max(w, h);
-    const label =
-      long >= 3840 ? "4K" : long >= 2160 ? "QHD+" : long >= 1080 ? "Full HD" : long >= 720 ? "HD" : "SD";
+    // Named by the short side, the way 720p / 1080p / 1440p / 2160p are.
+    const label = b >= 2160 ? "4K" : b >= 1440 ? "QHD" : b >= 1080 ? "Full HD" : b >= 720 ? "HD" : "SD";
     rows.push({ w, h, label });
   }
   return rows;
