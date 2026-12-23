@@ -169,7 +169,7 @@ export default function TerminiItPage() {
 
           <p className="mt-4 font-medium text-[#404040] dark:text-[#D4D4D4]">Piano Pro</p>
           <p className="mt-2">
-            Il piano Pro è un abbonamento a pagamento attualmente al prezzo di 9 USD al mese o 79 USD all&apos;anno (ove sia offerto il piano annuale). Gli abbonati al piano Pro ricevono limiti di utilizzo più elevati, la rimozione della pubblicità, download batch in ZIP e ulteriori vantaggi descritti nella{" "}
+            Il piano Pro è un abbonamento a pagamento attualmente al prezzo di 9 USD al mese o 65 USD all&apos;anno (ove sia offerto il piano annuale). Gli abbonati al piano Pro ricevono limiti di utilizzo più elevati, la rimozione della pubblicità, download batch in ZIP e ulteriori vantaggi descritti nella{" "}
             <Link href="/prezzi" className="text-[#6366F1] hover:underline">
               pagina Prezzi
             </Link>

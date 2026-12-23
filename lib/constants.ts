@@ -239,7 +239,7 @@ export const DEFAULT_AI_RENAME = false;
 
 // Pricing
 export const PRICE_PRO_MONTHLY = 9;
-export const PRICE_PRO_YEARLY = 79;
+export const PRICE_PRO_YEARLY = 65;
 export const DAY_PASS_PRICE = 299; // $2.99 in cents
 // Premium Video Day Pass — higher price for the high-value large-video buyer.
 // Grants the same 24h full Pro access as the standard Day Pass.
