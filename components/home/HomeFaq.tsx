@@ -12,7 +12,7 @@
 // Le stesse domande alimentano lo schema FAQPage in app/page.tsx.
 import { useState } from "react";
 import PixelIcon from "@/components/brand/PixelIcon";
-import { HOME_FAQ } from "@/lib/home-faq";
+import { HOME_FAQ, HOME_FAQ_IT } from "@/lib/home-faq";
 
 function Item({ q, open, onToggle, id }: { q: (typeof HOME_FAQ)[number]; open: boolean; onToggle: () => void; id: string }) {
   return (
@@ -42,14 +42,14 @@ function Item({ q, open, onToggle, id }: { q: (typeof HOME_FAQ)[number]; open: b
   );
 }
 
-export default function HomeFaq() {
+export default function HomeFaq({ it = false }: { it?: boolean }) {
   const [open, setOpen] = useState<number | null>(0);
   const toggle = (i: number) => setOpen((o) => (o === i ? null : i));
   return (
     <section className="bg-white px-[18px] pb-8 pt-10 text-ink md:px-14 md:pb-20 md:pt-24">
-      <h2 className="m-0 font-display text-[32px] font-bold leading-none tracking-[-0.045em] md:text-[52px]">Questions.</h2>
+      <h2 className="m-0 font-display text-[32px] font-bold leading-none tracking-[-0.045em] md:text-[52px]">{it ? "Domande." : "Questions."}</h2>
       <div className="mt-4 grid border-t-2 border-ink md:mt-9 md:grid-cols-2 md:gap-x-12">
-        {HOME_FAQ.map((q, i) => (
+        {(it ? HOME_FAQ_IT : HOME_FAQ).map((q, i) => (
           <Item key={q.question} q={q} id={`faq-${i}`} open={open === i} onToggle={() => toggle(i)} />
         ))}
       </div>

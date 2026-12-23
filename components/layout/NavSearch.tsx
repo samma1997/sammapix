@@ -4,7 +4,7 @@
 // Tutto in locale sulla lista vera degli strumenti (lib/tools-metadata).
 // Il file trascinato NON viene caricato: si legge solo nome e tipo.
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { TOOLS } from "@/lib/tools-metadata";
 
 export type Item = { name: string; desc: string; href: string; hay: string };
@@ -36,6 +36,30 @@ const SYNONYMS: Record<string, string> = {
   signature: "sign",
   movie: "video",
   clip: "video",
+  // Italiano (Home /it e chi scrive in italiano)
+  comprim: "compress",
+  ridurre: "compress",
+  riduci: "compress",
+  "peso": "compress",
+  alleggerisci: "compress",
+  ridimension: "resize",
+  converti: "convert",
+  leggera: "compress",
+  unisci: "merge",
+  dividi: "split",
+  ritaglia: "crop",
+  ruota: "rotate",
+  sfondo: "remove background",
+  firma: "sign",
+  sblocca: "unlock",
+  apri: "open",
+  metadati: "exif",
+  filigrana: "watermark",
+  trascrivi: "transcribe",
+  estrai: "extract",
+  testo: "text",
+  tessera: "passport",
+  ingrandisci: "upscale",
 };
 
 function lev(a: string, b: string) {
@@ -52,7 +76,7 @@ const VOCAB = Array.from(new Set(ITEMS.flatMap((i) => i.hay.split(/[^a-z0-9]+/))
 
 // Parole generiche: non dicono quale strumento serve.
 const STOP = new Set(
-  "a an the my me i to of in on and or for with from into want need how do can make get online free photo photos image images picture pictures pic pics file files".split(" ")
+  "a an the my me i to of in on and or for with from into want need how do can make get online free photo photos image images picture pictures pic pics file files foto immagine immagini una uno il lo la le gli di da per con come voglio gratis".split(" ")
 );
 
 export function searchTools(q: string, limit = 6): { list: Item[]; fixed?: string; understood: string[] } {
@@ -107,9 +131,12 @@ function forFile(name: string): Item[] {
 }
 
 const TRY = ["open rar", "compress jpg", "merge pdf"];
+const TRY_IT = ["apri rar", "comprimi jpg", "unisci pdf"];
 
 export default function NavSearch({ placeholder, variant = "nav" }: { placeholder: string; variant?: "nav" | "hero" }) {
   const hero = variant === "hero";
+  const it = (usePathname() || "").startsWith("/it");
+  const tt = (en: string, itText: string) => (it ? itText : en);
   const fileRef = useRef<HTMLInputElement>(null);
   const router = useRouter();
   const [open, setOpen] = useState(false);
@@ -181,13 +208,13 @@ export default function NavSearch({ placeholder, variant = "nav" }: { placeholde
             if (e.key === "Escape") { setOpen(false); inputRef.current?.blur(); }
           }}
           placeholder={placeholder}
-          aria-label="Search tools"
+          aria-label={tt("Search tools", "Cerca strumenti")}
           className={`min-w-0 flex-1 bg-transparent text-ink outline-none ${hero ? "text-base font-medium placeholder:text-ink md:text-lg" : "placeholder:text-[#8A8A85]"}`}
         />
         {hero && !q && !file && (
           <span aria-hidden="true" className="relative hidden h-[22px] w-[150px] font-mono text-sm text-[#8A8A85] lg:block">
-            {TRY.map((t, i) => (
-              <span key={t} className="hero-try absolute left-0 top-0 whitespace-nowrap" style={{ animationDelay: `${i * 3}s` }}>try “{t}”</span>
+            {(it ? TRY_IT : TRY).map((t, i) => (
+              <span key={t} className="hero-try absolute left-0 top-0 whitespace-nowrap" style={{ animationDelay: `${i * 3}s` }}>{tt("try", "prova")} “{t}”</span>
             ))}
           </span>
         )}
@@ -209,7 +236,7 @@ export default function NavSearch({ placeholder, variant = "nav" }: { placeholde
               className="hidden h-14 shrink-0 items-center gap-2 rounded-[10px] bg-ink px-[22px] text-base font-bold text-white transition-transform duration-200 [transition-timing-function:cubic-bezier(.32,.72,0,1)] active:scale-[.97] md:inline-flex"
             >
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true"><path d="M12 16V4M6 10l6-6 6 6M4 20h16" /></svg>
-              Choose file
+              {tt("Choose file", "Scegli file")}
             </button>
           </>
         )}
@@ -223,7 +250,7 @@ export default function NavSearch({ placeholder, variant = "nav" }: { placeholde
           className="order-first mb-2.5 flex h-[58px] w-full items-center justify-center gap-2.5 rounded-xl bg-ink text-[17px] font-bold text-white md:hidden"
         >
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true"><path d="M12 16V4M6 10l6-6 6 6M4 20h16" /></svg>
-          Choose a file
+          {tt("Choose a file", "Scegli un file")}
         </button>
       )}
       {open && (q || file) && (
@@ -231,16 +258,16 @@ export default function NavSearch({ placeholder, variant = "nav" }: { placeholde
           {file && (
             <p className="border-b border-hair px-4 py-3 text-sm text-grey">
               <span className="font-mono text-[11px] font-bold uppercase text-ink">{file.name.split(".").pop()}</span>{" "}
-              · {file.size < 1048576 ? `${Math.max(1, Math.round(file.size / 1024))} KB` : `${(file.size / 1048576).toFixed(1)} MB`}. Pick a tool, then drop the file there: nothing has been sent anywhere.
+              · {file.size < 1048576 ? `${Math.max(1, Math.round(file.size / 1024))} KB` : `${(file.size / 1048576).toFixed(1)} MB`}. {tt("Pick a tool, then drop the file there: nothing has been sent anywhere.", "Scegli uno strumento e trascina lì il file: per ora non è stato inviato da nessuna parte.")}
             </p>
           )}
           {res.fixed && (
             <p className="border-b border-hair px-4 py-2.5 text-[13px] text-grey">
-              Showing results for <b className="text-ink">{res.fixed}</b>
+              {tt("Showing results for", "Risultati per")} <b className="text-ink">{res.fixed}</b>
             </p>
           )}
           {res.list.length === 0 ? (
-            <p className="px-4 py-4 text-sm text-grey">No tool found. Try other words, or see all tools.</p>
+            <p className="px-4 py-4 text-sm text-grey">{tt("No tool found. Try other words, or see all tools.", "Nessuno strumento trovato. Prova altre parole o guarda tutti gli strumenti.")}</p>
           ) : (
             <ul role="listbox">
               {res.list.map((it, i) => (
@@ -262,7 +289,7 @@ export default function NavSearch({ placeholder, variant = "nav" }: { placeholde
             </ul>
           )}
           <div className="flex gap-4 border-t border-hair px-4 py-2.5 font-mono text-[11px] text-grey">
-            <span>↑ ↓ move</span><span>↵ open</span><span>esc close</span>
+            <span>↑ ↓ {tt("move", "sposta")}</span><span>↵ {tt("open", "apri")}</span><span>esc {tt("close", "chiudi")}</span>
           </div>
         </div>
       )}

@@ -50,20 +50,62 @@ const QUICK: { name: string; href: string }[] = [
   { name: "SammaPix vs TinyPNG", href: "/vs/tinypng" },
 ];
 
-export default function HomeLinks() {
+// Versione italiana (Home /it): guide del blog italiano e pagine italiane.
+const GUIDES_IT: typeof GUIDES = [
+  {
+    href: "/it/blog/come-ridurre-peso-di-una-foto",
+    tag: "GUIDA",
+    icon: "compress",
+    title: "Come ridurre il peso di una foto senza perdere qualità",
+    summary: "Formati, qualità giusta e strumenti per foto leggere.",
+  },
+  {
+    href: "/it/blog/come-convertire-heic-in-jpg",
+    tag: "COME FARE",
+    icon: "convert",
+    title: "Come convertire HEIC in JPG, gratis e senza programmi",
+    summary: "Le foto dell’iPhone in JPG, passo per passo.",
+  },
+  {
+    href: "/it/blog/come-fare-una-foto-tessera-a-casa",
+    tag: "COME FARE",
+    icon: "img",
+    title: "Come fare una foto tessera a casa col telefono",
+    summary: "Misure giuste e regole, senza andare dal fotografo.",
+  },
+];
+
+const QUICK_IT: typeof QUICK = [
+  { name: "Comprimi immagini", href: "/it/tools/comprimere-immagini" },
+  { name: "Comprimi a una dimensione", href: "/it/comprimi-a-dimensione" },
+  { name: "Comprimi a 100KB", href: "/it/comprimi-a/100kb" },
+  { name: "Comprimi a 200KB", href: "/it/comprimi-a/200kb" },
+  { name: "Ridimensiona immagini", href: "/it/ridimensionare-immagini" },
+  { name: "Converti formato", href: "/it/convertire-immagini" },
+  { name: "Foto tessera", href: "/it/foto-tessera" },
+  { name: "Togli lo sfondo", href: "/tools/remove-bg" },
+  { name: "Trova duplicati", href: "/tools/twinhunt" },
+  { name: "Rinomina con AI", href: "/tools/ai-rename" },
+  { name: "Ritaglia e proporzioni", href: "/tools/croproatio" },
+  { name: "Filigrana", href: "/tools/stampit" },
+];
+
+export default function HomeLinks({ it = false }: { it?: boolean }) {
+  const guides = it ? GUIDES_IT : GUIDES;
+  const quick = it ? QUICK_IT : QUICK;
   return (
     <section className="bg-white px-[18px] pb-4 pt-6 text-ink md:px-14 md:pb-0 md:pt-6">
       <div className="grid gap-12 border-t-2 border-ink pt-8 md:pt-12 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
         {/* Guide */}
         <div>
           <div className="flex items-end justify-between gap-6">
-            <h2 className="m-0 font-display text-[32px] font-bold leading-none tracking-[-0.045em] md:text-[44px]">Guides.</h2>
-            <Link href="/blog" className="whitespace-nowrap text-[15px] font-bold underline decoration-2 underline-offset-4 hover:decoration-lime">
-              All articles
+            <h2 className="m-0 font-display text-[32px] font-bold leading-none tracking-[-0.045em] md:text-[44px]">{it ? "Guide." : "Guides."}</h2>
+            <Link href={it ? "/it/blog" : "/blog"} className="whitespace-nowrap text-[15px] font-bold underline decoration-2 underline-offset-4 hover:decoration-lime">
+              {it ? "Tutti gli articoli" : "All articles"}
             </Link>
           </div>
           <div className="mt-5 border-t border-ink md:mt-8">
-            {GUIDES.map((g) => (
+            {guides.map((g) => (
               <Link
                 key={g.href}
                 href={g.href}
@@ -90,13 +132,13 @@ export default function HomeLinks() {
         {/* Link rapidi */}
         <div>
           <div className="flex items-end justify-between gap-6">
-            <h2 className="m-0 font-display text-[32px] font-bold leading-none tracking-[-0.045em] md:text-[44px]">Quick links.</h2>
-            <Link href="/compress-to" className="whitespace-nowrap text-[15px] font-bold underline decoration-2 underline-offset-4 hover:decoration-lime">
-              All sizes
+            <h2 className="m-0 font-display text-[32px] font-bold leading-none tracking-[-0.045em] md:text-[44px]">{it ? "Link rapidi." : "Quick links."}</h2>
+            <Link href={it ? "/it/comprimi-a-dimensione" : "/compress-to"} className="whitespace-nowrap text-[15px] font-bold underline decoration-2 underline-offset-4 hover:decoration-lime">
+              {it ? "Tutte le dimensioni" : "All sizes"}
             </Link>
           </div>
           <ul className="m-0 mt-5 flex list-none flex-wrap gap-2 p-0 md:mt-8 md:gap-2.5">
-            {QUICK.map((q) => (
+            {quick.map((q) => (
               <li key={q.href}>
                 <Link
                   href={q.href}

@@ -34,11 +34,21 @@ function Landscape({ w }: { w: number }) {
   );
 }
 
-const sizeAfter = (steps: Step[]) => {
+// Testi italiani per la Home /it: la chiave è il testo inglese.
+const IT: Record<string, string> = {
+  Resize: "Ridimensiona", Crop: "Ritaglia", Compress: "Comprimi", Convert: "Converti", "Strip EXIF": "Togli EXIF", "GPS · camera": "GPS · fotocamera",
+  "Optimize for web": "Ottimizza per il web", "Resize + compress": "Ridimensiona + comprimi", "Resize + WebP": "Ridimensiona + WebP",
+  "Strip EXIF + compress": "Togli EXIF + comprimi", "Crop + resize": "Ritaglia + ridimensiona",
+  "EXAMPLE PHOTO": "FOTO DI ESEMPIO", SIZE: "DIMENSIONI", WEIGHT: "PESO", FORMAT: "FORMATO", "LOCATION DATA": "POSIZIONE GPS",
+  STEP: "PASSO", "BEFORE · EXAMPLE": "PRIMA · ESEMPIO", AFTER: "DOPO",
+};
+const tr = (it: boolean | undefined, en: string) => (it ? IT[en] ?? en : en);
+
+const sizeAfter = (steps: Step[], it?: boolean) => {
   let rz = "4032 × 3024";
   for (const s of steps) {
     if (s.n === "Crop") rz = "3024 × 3024";
-    if (s.n === "Resize") rz = s.v.replace(" px", "") + " px wide";
+    if (s.n === "Resize") rz = s.v.replace(" px", "") + (it ? " px di larghezza" : " px wide");
   }
   return rz;
 };
@@ -57,30 +67,30 @@ function Swap({ a, b, on }: { a: string; b: string; on: string }) {
   );
 }
 
-function Meter({ label, children }: { label: string; children: React.ReactNode }) {
+function Meter({ label, children, it }: { label: string; children: React.ReactNode; it?: boolean }) {
   return (
     <div className="flex flex-col gap-2.5 border-t border-ink py-4">
-      <Mono className="text-grey">{label}</Mono>
+      <Mono className="text-grey">{tr(it, label)}</Mono>
       {children}
     </div>
   );
 }
 
-function Stage({ steps, k }: { steps: Step[]; k: number }) {
+function Stage({ steps, k, it }: { steps: Step[]; k: number; it?: boolean }) {
   const flags = steps.map((s) => s.flag).join(" ");
   return (
     <div key={k} className={`cmb-stg ${flags} flex items-end justify-between gap-12 px-10 pb-8 pt-2`}>
       <div className="relative flex h-[360px] items-end justify-center">
-        <Mono className="absolute left-0 top-0 text-grey">EXAMPLE PHOTO</Mono>
+        <Mono className="absolute left-0 top-0 text-grey">{tr(it, "EXAMPLE PHOTO")}</Mono>
         <div className="cmb-ph bg-white p-2.5 shadow-[inset_0_0_0_2px_#0A0A0A]"><Landscape w={400} /></div>
       </div>
       <div className="flex w-[340px] flex-col">
-        <Meter label="SIZE"><Swap a="4032 × 3024" b={sizeAfter(steps)} on="cmb-z" /></Meter>
-        <Meter label="WEIGHT">
+        <Meter it={it} label="SIZE"><Swap a="4032 × 3024" b={sizeAfter(steps, it)} on="cmb-z" /></Meter>
+        <Meter it={it} label="WEIGHT">
           <span className="block h-[18px] shadow-[inset_0_0_0_1.5px_#0A0A0A]"><span className="cmb-wb block h-full w-full bg-ink" /></span>
         </Meter>
-        <Meter label="FORMAT"><Swap a="JPG" b={fmtAfter(steps)} on="cmb-f" /></Meter>
-        <Meter label="LOCATION DATA">
+        <Meter it={it} label="FORMAT"><Swap a="JPG" b={fmtAfter(steps)} on="cmb-f" /></Meter>
+        <Meter it={it} label="LOCATION DATA">
           <span className="cmb-gp relative self-start font-mono text-[15px] font-semibold">
             GPS 45.4642, 9.1900
             <span className="cmb-gs absolute left-0 top-1/2 h-0.5 w-0 bg-ink" />
@@ -107,16 +117,16 @@ function EndNode({ label, name, dark, small }: { label: string; name: string; da
   );
 }
 
-function StepNode({ s, i, small }: { s: Step; i: number; small?: boolean }) {
+function StepNode({ s, i, small, it }: { s: Step; i: number; small?: boolean; it?: boolean }) {
   return (
     <div className={`cmb-node flex bg-white shadow-[inset_0_0_0_2px_#0A0A0A] ${small ? "flex-row items-center gap-3 p-3" : "min-w-[150px] flex-col gap-3 p-[18px]"}`}>
       <span className="cmb-pop inline-block" style={{ animationDelay: `${(i * 0.55).toFixed(2)}s` }}>
         <PixelIcon kind={s.icon} size={small ? 27 : 54} />
       </span>
       <span className="flex flex-col gap-1.5">
-        <Mono className="text-grey">STEP {i}</Mono>
-        <span className={`font-display font-bold tracking-[-0.02em] ${small ? "text-base" : "text-[22px]"}`}>{s.n}</span>
-        <Mono>{s.v}</Mono>
+        <Mono className="text-grey">{tr(it, "STEP")} {i}</Mono>
+        <span className={`font-display font-bold tracking-[-0.02em] ${small ? "text-base" : "text-[22px]"}`}>{tr(it, s.n)}</span>
+        <Mono>{tr(it, s.v)}</Mono>
       </span>
     </div>
   );
@@ -124,7 +134,7 @@ function StepNode({ s, i, small }: { s: Step; i: number; small?: boolean }) {
 
 const Wire = () => <div className="h-0.5 min-w-7 flex-1 bg-ink" />;
 
-export default function HomeCombos() {
+export default function HomeCombos({ it = false }: { it?: boolean }) {
   const [c, setC] = useState(0);
   const combo = COMBOS[c];
   const chips = (small?: boolean) => (
@@ -137,14 +147,14 @@ export default function HomeCombos() {
           aria-pressed={c === i}
           className={`inline-flex shrink-0 items-center rounded-full px-[18px] text-[15px] font-semibold shadow-[inset_0_0_0_1.5px_#0A0A0A] transition-colors duration-150 ${small ? "h-10 text-sm" : "h-11"} ${c === i ? "bg-ink text-white" : "bg-white text-ink hover:bg-paper"}`}
         >
-          {x.name}
+          {tr(it, x.name)}
         </button>
       ))}
     </div>
   );
   const tryBtn = (
     <Link href={combo.href} className="flex h-[52px] items-center justify-between gap-3 rounded-xl bg-ink px-[18px] text-base font-bold text-white md:inline-flex md:px-[22px]">
-      Try this combo <span className="text-lime">→</span>
+      {it ? "Prova questa combo" : "Try this combo"} <span className="text-lime">→</span>
     </Link>
   );
 
@@ -154,23 +164,25 @@ export default function HomeCombos() {
       <div className="hidden flex-col gap-9 lg:flex">
         <div className="flex items-end justify-between gap-12">
           <div className="flex max-w-[760px] flex-col gap-[18px]">
-            <h2 className="m-0 font-display text-[52px] font-bold leading-none tracking-[-0.045em]">Several tools. One click.</h2>
+            <h2 className="m-0 font-display text-[52px] font-bold leading-none tracking-[-0.045em]">{it ? "Più strumenti. Un clic." : "Several tools. One click."}</h2>
             <p className="m-0 text-[19px] leading-[1.55] text-grey">
-              Combos chain the tools you’d use one after another. Drop your photos once, get them back finished.
+              {it
+                ? "Le combo mettono in fila gli strumenti che useresti uno dopo l’altro. Trascini le foto una volta e le riprendi già finite."
+                : "Combos chain the tools you’d use one after another. Drop your photos once, get them back finished."}
             </p>
           </div>
-          <Link href="/combos" className="whitespace-nowrap text-[15px] font-bold underline decoration-2 underline-offset-4 hover:decoration-lime">See all combos</Link>
+          <Link href="/combos" className="whitespace-nowrap text-[15px] font-bold underline decoration-2 underline-offset-4 hover:decoration-lime">{it ? "Vedi tutte le combo" : "See all combos"}</Link>
         </div>
         {chips()}
         <div className="flex flex-col gap-8 bg-paper px-10 pb-12 pt-10">
-          <Stage steps={combo.steps} k={c} />
+          <Stage steps={combo.steps} k={c} it={it} />
           <div className="relative">
             <div className="flex items-center">
               <EndNode label="IN" name="photo.jpg" />
               {combo.steps.map((s, i) => (
                 <React.Fragment key={s.n}>
                   <Wire />
-                  <StepNode s={s} i={i + 1} />
+                  <StepNode s={s} i={i + 1} it={it} />
                 </React.Fragment>
               ))}
               <Wire />
@@ -181,7 +193,7 @@ export default function HomeCombos() {
         </div>
         <div className="flex items-center justify-between">
           <span className="flex gap-7 font-mono text-xs font-bold tracking-[0.06em]">
-            <span>1 DROP</span><span>1 CLICK</span><span>BATCH · ZIP</span>
+            {it ? <><span>1 TRASCINAMENTO</span><span>1 CLIC</span><span>IN BLOCCO · ZIP</span></> : <><span>1 DROP</span><span>1 CLICK</span><span>BATCH · ZIP</span></>}
           </span>
           {tryBtn}
         </div>
@@ -189,26 +201,26 @@ export default function HomeCombos() {
 
       {/* Telefono */}
       <div className="flex flex-col gap-[18px] lg:hidden">
-        <h2 className="m-0 font-display text-[32px] font-bold leading-none tracking-[-0.045em]">Several tools. One click.</h2>
-        <p className="m-0 text-base leading-[1.55] text-grey">Drop your photos once, get them back finished.</p>
+        <h2 className="m-0 font-display text-[32px] font-bold leading-none tracking-[-0.045em]">{it ? "Più strumenti. Un clic." : "Several tools. One click."}</h2>
+        <p className="m-0 text-base leading-[1.55] text-grey">{it ? "Trascini le foto una volta e le riprendi già finite." : "Drop your photos once, get them back finished."}</p>
         {chips(true)}
         <div className="flex items-end gap-3.5 bg-paper p-4">
           <div className="flex flex-1 flex-col gap-2">
-            <Mono className="text-[10px] text-grey">BEFORE · EXAMPLE</Mono>
+            <Mono className="text-[10px] text-grey">{tr(it, "BEFORE · EXAMPLE")}</Mono>
             <div className="bg-white p-1.5 shadow-[inset_0_0_0_2px_#0A0A0A]"><Landscape w={138} /></div>
             <span className="text-xs font-bold">4032 px · JPG</span>
             <span className="block h-2 bg-ink" />
           </div>
           <span className="pb-10 font-display text-[22px]">→</span>
           <div className="flex flex-1 flex-col justify-end gap-2">
-            <Mono className="text-[10px] font-bold">AFTER</Mono>
+            <Mono className="text-[10px] font-bold">{tr(it, "AFTER")}</Mono>
             <div className="self-start bg-lime p-[5px] shadow-[inset_0_0_0_2px_#0A0A0A]"><Landscape w={86} /></div>
-            <span className="text-xs font-bold">{sizeAfter(combo.steps).replace(" wide", "").replace("3024 × 3024", "3024 px")} · {fmtAfter(combo.steps)}</span>
+            <span className="text-xs font-bold">{sizeAfter(combo.steps, it).replace(" wide", "").replace(" di larghezza", "").replace("3024 × 3024", "3024 px")} · {fmtAfter(combo.steps)}</span>
             <span className={`block h-2 bg-ink ${combo.steps.some((s) => s.n === "Compress") ? "w-[30%]" : "w-full"}`} />
           </div>
         </div>
         <div className="flex flex-col bg-paper p-[18px]">
-          {[<EndNode key="in" label="IN" name="photo.jpg" small />, ...combo.steps.map((s, i) => <StepNode key={s.n} s={s} i={i + 1} small />), <EndNode key="out" label="OUT" name={combo.out} dark small />].map((el, i) => (
+          {[<EndNode key="in" label="IN" name="photo.jpg" small />, ...combo.steps.map((s, i) => <StepNode key={s.n} s={s} i={i + 1} small it={it} />), <EndNode key="out" label="OUT" name={combo.out} dark small />].map((el, i) => (
             <React.Fragment key={i}>
               {i > 0 && <div className="ml-[22px] h-4 w-0.5 bg-ink" />}
               {el}

@@ -11,6 +11,17 @@ import { TOOL_COUNT } from "@/lib/constants";
 
 type Kind = Extract<PixelKind, "arch" | "img" | "pdf" | "vid" | "app">;
 const TAG: Record<Kind, string> = { arch: "ARCHIVE", img: "IMAGE", pdf: "PDF", vid: "VIDEO", app: "APP / DISK" };
+const TAG_IT: Record<Kind, string> = { arch: "ARCHIVIO", img: "IMMAGINE", pdf: "PDF", vid: "VIDEO", app: "APP / DISCO" };
+const FILTER_IT: Record<string, string> = { all: "Tutti", arch: "Archivi", img: "Immagini", pdf: "PDF", vid: "Video", app: "App e dischi" };
+// Nomi italiani dei 30 strumenti scelti (stesso ordine di PICKS).
+const PICK_IT: Record<string, string> = {
+  unrar: "Apri RAR", "open-7z": "Apri 7Z", "tar-gz": "Apri tar.gz", "rar-to-zip": "Da RAR a ZIP", "7z-to-zip": "Da 7Z a ZIP", "zip-creator": "Crea uno ZIP",
+  compress: "Comprimi immagine", heic: "Da HEIC a JPG", webp: "Convertitore WebP", "png-to-jpg": "Da PNG a JPG", resizepack: "Ridimensiona in blocco", croproatio: "Ritaglia e proporzioni",
+  "pdf-merge": "Unisci PDF", "pdf-compress": "Comprimi PDF", "pdf-split": "Dividi PDF", "pdf-to-image": "Da PDF a immagine", "pdf-sign": "Firma PDF", "pdf-unlock": "Sblocca PDF",
+  "compress-video": "Comprimi video", "convert-video": "Converti video", "resize-video": "Ridimensiona video", "gif-to-mp4": "Da GIF a MP4", "apk-extractor": "Estrai APK", "ipa-extractor": "Estrai IPA",
+  "iso-extractor": "Estrai ISO", "minecraft-extractor": "File di Minecraft", "raw-converter": "Convertitore RAW", "rotate-image": "Ruota immagine", "jpg-to-pdf": "Da JPG a PDF", "pdf-rotate": "Ruota PDF",
+  "open-cab": "Apri CAB", "qr-code-generator": "Genera codice QR",
+};
 const FILTERS: { k: Kind | "all"; label: string }[] = [
   { k: "all", label: "All" },
   { k: "arch", label: "Archives" },
@@ -51,7 +62,7 @@ const PICKED = PICKS.flatMap(([id, label]) => {
   return it ? [{ ...it, name: label }] : [];
 });
 
-export default function HomeTools() {
+export default function HomeTools({ it: itLang = false }: { it?: boolean }) {
   const [f, setF] = useState<Kind | "all">("all");
   const [q, setQ] = useState("");
   const [short, setShort] = useState(false);
@@ -69,16 +80,18 @@ export default function HomeTools() {
       const r = searchTools(query, 40);
       const l = r.list.filter((it) => f === "all" || kindOf(it) === f).slice(0, 16);
       const notes = [...r.understood, ...(r.fixed ? [`showing results for ${r.fixed}`] : [])];
-      return { list: l, hint: `${l.length} ${l.length === 1 ? "tool" : "tools"}${notes.length ? " · understood: " + notes.join(", ") : ""}` };
+      return { list: l, hint: itLang
+        ? `${l.length} ${l.length === 1 ? "strumento" : "strumenti"}${notes.length ? " · capito: " + notes.join(", ") : ""}`
+        : `${l.length} ${l.length === 1 ? "tool" : "tools"}${notes.length ? " · understood: " + notes.join(", ") : ""}` };
     }
-    if (f === "all") return { list: PICKED, hint: "" };
+    if (f === "all") return { list: itLang ? PICKED.map((p) => ({ ...p, name: PICK_IT[idOf(p)] ?? p.name })) : PICKED, hint: "" };
     return { list: ITEMS.filter((it) => kindOf(it) === f).slice(0, 16), hint: "" };
-  }, [q, f]);
+  }, [q, f, itLang]);
 
   return (
     <section className="bg-white pb-10 pt-9 text-ink md:px-14 md:py-[88px]">
       <h2 className="mx-[18px] mb-4 font-display text-[32px] font-bold leading-none tracking-[-0.04em] md:mx-0 md:mb-7 md:text-[52px] md:tracking-[-0.045em]">
-        {TOOL_COUNT} tools. Pick yours.
+        {itLang ? `${TOOL_COUNT} strumenti. Scegli il tuo.` : `${TOOL_COUNT} tools. Pick yours.`}
       </h2>
 
       <div className="sticky top-14 z-10 bg-white px-[18px] pb-3 md:static md:p-0">
@@ -87,8 +100,10 @@ export default function HomeTools() {
           <input
             value={q}
             onChange={(e) => setQ(e.target.value)}
-            placeholder={short ? "Search or say what you need" : "Search a tool or say what you need — e.g. “make photo smaller”"}
-            aria-label="Search tools"
+            placeholder={itLang
+              ? (short ? "Cerca o scrivi cosa ti serve" : "Cerca uno strumento o scrivi cosa ti serve, es. “rendi la foto più leggera”")
+              : (short ? "Search or say what you need" : "Search a tool or say what you need — e.g. “make photo smaller”")}
+            aria-label={itLang ? "Cerca strumenti" : "Search tools"}
             className="min-w-0 flex-1 bg-transparent text-[15px] font-medium outline-none placeholder:text-[#8A8A85] md:text-lg"
           />
         </label>
@@ -109,13 +124,13 @@ export default function HomeTools() {
                 <PixelIcon kind={k} size={18} className="md:h-[27px] md:w-[27px]" />
               </span>
             )}
-            {label}
+            {itLang ? FILTER_IT[k] : label}
           </button>
         ))}
       </div>
 
       {list.length === 0 ? (
-        <p className="mx-[18px] py-10 text-lg md:mx-0">No tool for that yet. Try “compress”, “rar” or “pdf”.</p>
+        <p className="mx-[18px] py-10 text-lg md:mx-0">{itLang ? "Ancora nessuno strumento per questo. Prova “comprimi”, “rar” o “pdf”." : "No tool for that yet. Try “compress”, “rar” or “pdf”."}</p>
       ) : (
         <>
           {/* Computer: griglia a 4 con linee nere */}
@@ -127,7 +142,7 @@ export default function HomeTools() {
                   <PixelIcon kind={k} size={27} />
                   <span className="flex flex-col gap-1">
                     <span className="text-[17px] font-bold">{it.name}</span>
-                    <span className="font-mono text-[10px] font-semibold tracking-[0.06em] text-grey">{TAG[k]}</span>
+                    <span className="font-mono text-[10px] font-semibold tracking-[0.06em] text-grey">{(itLang ? TAG_IT : TAG)[k]}</span>
                   </span>
                 </Link>
               );
@@ -146,8 +161,8 @@ export default function HomeTools() {
       )}
 
       <Link href="/tools" className="mx-[18px] mt-4 flex h-[52px] items-center justify-between rounded-xl px-4 text-[15px] font-bold shadow-[inset_0_0_0_1.5px_#0A0A0A] md:mx-0 md:mt-5 md:inline-flex md:h-auto md:rounded-none md:px-0 md:underline md:decoration-2 md:underline-offset-4 md:shadow-none">
-        <span className="md:hidden">Show all {TOOL_COUNT}</span>
-        <span className="hidden md:inline">See all {TOOL_COUNT} tools</span>
+        <span className="md:hidden">{itLang ? `Mostra tutti i ${TOOL_COUNT}` : `Show all ${TOOL_COUNT}`}</span>
+        <span className="hidden md:inline">{itLang ? `Vedi tutti i ${TOOL_COUNT} strumenti` : `See all ${TOOL_COUNT} tools`}</span>
         <span className="md:hidden">→</span>
       </Link>
     </section>

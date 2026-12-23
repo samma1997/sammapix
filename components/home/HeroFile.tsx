@@ -39,22 +39,25 @@ function FileIcon() {
 }
 
 const STEPS = ["Drop a file", "Pick what to do", "Download"];
+const STEPS_IT = ["Trascina un file", "Scegli cosa fare", "Scarica"];
 
-export default function HeroFile() {
+export default function HeroFile({ it = false }: { it?: boolean }) {
   return (
     <section className="flex flex-col items-center gap-5 bg-white px-[18px] pb-11 pt-9 text-center md:gap-7 md:px-7 md:pb-20 md:pt-16">
       <FileIcon />
       <h1 className="m-0 font-display text-[40px] font-bold leading-[1.02] tracking-[-0.05em] text-ink md:text-[76px]">
-        Any file. Fixed in seconds.
+        {it ? "Qualsiasi file. Sistemato in pochi secondi." : "Any file. Fixed in seconds."}
         <br />
-        <span className="bg-lime px-[0.12em] [box-decoration-break:clone] [-webkit-box-decoration-break:clone]">No app to install.</span>
+        <span className="bg-lime px-[0.12em] [box-decoration-break:clone] [-webkit-box-decoration-break:clone]">{it ? "Nessuna app da installare." : "No app to install."}</span>
       </h1>
       <p className="m-0 max-w-[620px] text-base leading-normal text-grey md:text-xl">
-        RAR, PDF, photos and video — {TOOL_COUNT} tools. Most run right in your browser, so your file never leaves it.
+        {it
+          ? `RAR, PDF, foto e video — ${TOOL_COUNT} strumenti. Quasi tutti lavorano nel tuo browser, così il file non esce dal tuo dispositivo.`
+          : `RAR, PDF, photos and video — ${TOOL_COUNT} tools. Most run right in your browser, so your file never leaves it.`}
       </p>
-      <NavSearch variant="hero" placeholder="Drop a file or type what you need" />
+      <NavSearch variant="hero" placeholder={it ? "Trascina un file o scrivi cosa ti serve" : "Drop a file or type what you need"} />
       <ol className="m-0 flex list-none items-center justify-center gap-3 p-0 md:gap-4">
-        {STEPS.map((s, i) => (
+        {(it ? STEPS_IT : STEPS).map((s, i) => (
           <li key={s} className="flex items-center gap-3 md:gap-4">
             {i > 0 && <span aria-hidden="true" className="hidden text-[#B5B5AE] md:inline">→</span>}
             <span className="inline-flex items-center gap-2 whitespace-nowrap text-xs font-semibold text-ink md:text-[15px]">
