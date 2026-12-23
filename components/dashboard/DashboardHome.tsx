@@ -33,7 +33,7 @@ import type { LucideIcon } from "lucide-react";
 import type { Persona } from "@/types/persona";
 import DashboardReferralCard from "@/components/referral/DashboardReferralCard";
 import FoundingBanner from "@/components/dashboard/FoundingBanner";
-import { AI_OPS_PRO_PER_DAY } from "@/lib/constants";
+import { AI_OPS_PRO_PER_DAY, TOOL_COUNT } from "@/lib/constants";
 import {
   ToolCard,
   IconCompress,
@@ -422,7 +422,7 @@ const ALL_DASH_TOOLS: DashToolEntry[] = [
     name: "Compress",
     slug: "compress",
     href: "/dashboard/tools/compress",
-    tagline: "Shrink JPG, PNG, WebP, GIF -- no quality loss. Up to 90% smaller.",
+    tagline: "Shrink JPG, PNG, WebP, GIF with barely visible quality loss. Up to 90% smaller.",
     accent: "#0A0A0A",
     badges: ["Free", "Up to 90% smaller"],
     Icon: IconCompress,
@@ -532,7 +532,7 @@ const ALL_DASH_TOOLS: DashToolEntry[] = [
     name: "HEIC Converter",
     slug: "heic",
     href: "/dashboard/tools/heic",
-    tagline: "Convert iPhone HEIC photos to JPG or WebP. Free, no upload limit.",
+    tagline: "Convert iPhone HEIC photos to JPG or WebP. Batch, free.",
     accent: "#0A0A0A",
     badges: ["Free", "iPhone", "Batch"],
     Icon: IconHEIC,
@@ -2190,7 +2190,7 @@ export default function DashboardHome({ userName, userPlan }: DashboardHomeProps
           aria-expanded={browseOpen}
         >
           <p className="text-[10px] font-semibold uppercase tracking-widest text-grey/70 group-hover:text-grey transition-colors">
-            Browse all {gridTools.length} tools
+            Browse {gridTools.length} tools
           </p>
           {browseOpen
             ? <ChevronUp className="h-3.5 w-3.5 text-grey/70" strokeWidth={1.5} />
@@ -2236,7 +2236,7 @@ export default function DashboardHome({ userName, userPlan }: DashboardHomeProps
                         flex-shrink-0 px-3 py-1.5 rounded-full text-xs font-medium transition-all
                         ${activeCategory === cat
                           ? "bg-ink text-white"
-                          : "bg-transparent text-gray-500 hover:bg-gray-100 hover:text-ink"
+                          : "bg-transparent text-grey hover:bg-paper hover:text-ink"
                         }
                       `}
                     >
@@ -2253,7 +2253,7 @@ export default function DashboardHome({ userName, userPlan }: DashboardHomeProps
             {/* Grid */}
             {isFiltering ? (
               <div>
-                <p className="text-xs text-gray-400 mb-4">
+                <p className="mb-4 font-mono text-[11px] text-grey">
                   {isSearching
                     ? `${filteredTools.length} result${filteredTools.length !== 1 ? "s" : ""} for "${query}"`
                     : `${filteredTools.length} tool${filteredTools.length !== 1 ? "s" : ""} in ${activeCategory}`}
@@ -2266,7 +2266,7 @@ export default function DashboardHome({ userName, userPlan }: DashboardHomeProps
                   </div>
                 ) : (
                   <div className="py-12 text-center">
-                    <p className="text-sm text-gray-500">No tools found. Try a different search.</p>
+                    <p className="text-sm text-grey">No tools found here. Try a different search, or look in <Link href="/tools" className="text-ink underline underline-offset-2">all {TOOL_COUNT} tools</Link>.</p>
                     <button
                       onClick={() => { setQuery(""); setActiveCategory("All"); }}
                       className="mt-4 text-xs text-ink hover:underline"
@@ -2278,8 +2278,11 @@ export default function DashboardHome({ userName, userPlan }: DashboardHomeProps
               </div>
             ) : (
               <div>
-                <p className="text-xs text-gray-400 mb-4">
-                  {gridTools.length} tools
+                <p className="mb-4 flex flex-wrap items-baseline gap-x-3 font-mono text-[11px] text-grey">
+                  <span>{gridTools.length} tools here</span>
+                  <Link href="/tools" className="font-bold text-ink underline underline-offset-2 hover:bg-lime">
+                    All {TOOL_COUNT} tools on the site &rarr;
+                  </Link>
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                   {gridTools.map((tool) => (

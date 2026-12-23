@@ -489,7 +489,7 @@ interface ToolData {
 const TOOL_DATA: Record<string, ToolData> = {
   compress: {
     label: "Compress",
-    tagline: "Shrink JPG, PNG, WebP, GIF -- no quality loss.",
+    tagline: "Shrink JPG, PNG, WebP, GIF with barely visible quality loss.",
     steps: [
       { title: "Drop your images", desc: "Drag & drop JPG, PNG, WebP, or GIF files." },
       { title: "Adjust quality", desc: "Use the slider to set compression level." },

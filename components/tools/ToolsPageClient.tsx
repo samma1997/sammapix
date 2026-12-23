@@ -357,7 +357,7 @@ const TOOLS: ToolWithCategory[] = [
   {
     name: "Compress",
     href: "/tools/compress",
-    tagline: "Shrink JPG, PNG, WebP, GIF -- no quality loss. Up to 90% smaller.",
+    tagline: "Shrink JPG, PNG, WebP, GIF with barely visible quality loss. Up to 90% smaller.",
     accent: "#0A0A0A",
     badges: ["Free", "Up to 90% smaller"],
     Icon: IconCompress,
@@ -447,7 +447,7 @@ const TOOLS: ToolWithCategory[] = [
   {
     name: "HEIC Converter",
     href: "/tools/heic",
-    tagline: "Convert iPhone HEIC photos to JPG or WebP. Free, no upload limit.",
+    tagline: "Convert iPhone HEIC photos to JPG or WebP. Batch, free.",
     accent: "#0A0A0A",
     badges: ["Free", "iPhone", "Batch"],
     Icon: IconHEIC,
