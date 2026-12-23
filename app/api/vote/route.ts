@@ -97,8 +97,8 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
 
     return NextResponse.json({ ok: true });
   } catch {
-    // Never surface internal errors to the client
-    return NextResponse.json({ ok: true });
+    // No internal details to the client, but no false "ok" either: the page says it failed.
+    return NextResponse.json({ ok: false }, { status: 500 });
   }
 }
 
