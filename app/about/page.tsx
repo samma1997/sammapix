@@ -3,7 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { APP_URL, TOOL_COUNT } from "@/lib/constants";
 import { getAllTrips } from "@/lib/destinations";
-import { HeroPhotoStrip } from "@/components/portfolio/HeroPhotoStrip";
+import PixelIcon, { type PixelKind } from "@/components/brand/PixelIcon";
 
 export const metadata: Metadata = {
   title: "About Luca Sammarco — Digital Product Builder & Travel Photographer",
@@ -46,20 +46,6 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   const allTrips = getAllTrips();
-  // Hero background: photos mixed across all trips (interleaved, deterministic
-  // so SSR and client match), capped for performance.
-  const heroPhotos = (() => {
-    const out: (typeof allTrips)[number]["photos"] = [];
-    const max = Math.max(0, ...allTrips.map((t) => t.photos.length));
-    for (let i = 0; i < max && out.length < 24; i++) {
-      for (const t of allTrips) {
-        if (t.photos[i]) out.push(t.photos[i]);
-        if (out.length >= 24) break;
-      }
-    }
-    return out;
-  })();
-
   // Real destination cards, newest trip first (getAllTrips is already sorted by
   // start date desc), using each trip's chosen cover (a people shot). Dynamic so
   // new trips (like Bali 2026) appear automatically in the right order.
@@ -104,226 +90,152 @@ export default function AboutPage() {
     ],
   };
 
+  const totalPhotos = allTrips.reduce((n, t) => n + t.photos.length, 0);
+  const sriLanka = allTrips.find((t) => t.destination.toLowerCase().startsWith("sri lanka"));
+  const stats = [
+    { n: String(TOOL_COUNT), l: "free tools" },
+    { n: "40+", l: "countries" },
+    { n: String(totalPhotos), l: "travel photos" },
+    { n: "97–99", l: "Lighthouse score" },
+  ];
+  const cards: { icon: PixelKind; title: string; text: string }[] = [
+    { icon: "phone", title: "Build Digital Products", text: `I design and develop SaaS tools, websites, and platforms. SammaPix is my latest product — ${TOOL_COUNT} browser-based image tools used in 40+ countries.` },
+    { icon: "img", title: "Travel Photography", text: `I document my travels through photography. ${sriLanka?.photos.length ?? 71} photos from Sri Lanka, shot and optimized using the tools I built.` },
+    { icon: "compress", title: "Web Performance", text: "I obsess over Core Web Vitals, image optimization, and making the web faster. SammaPix scores 97–99 on Lighthouse." },
+  ];
+  const featured = [
+    { name: "Product Hunt", url: "https://www.producthunt.com/" },
+    { name: "Dang.ai", url: "https://dang.ai/" },
+    { name: "G2", url: "https://www.g2.com/" },
+    { name: "SaaSHub", url: "https://www.saashub.com/" },
+    { name: "StackShare", url: "https://stackshare.io/" },
+    { name: "Dev.to", url: "https://dev.to/samma1997" },
+    { name: "Hashnode", url: "https://sammapix.hashnode.dev/" },
+    { name: "SourceForge", url: "https://sourceforge.net/" },
+    { name: "Futurepedia", url: "https://futurepedia.io/" },
+    { name: "BetaList", url: "https://betalist.com/" },
+  ];
+  const pill =
+    "inline-flex h-8 items-center rounded-full px-3 text-[12px] font-bold text-ink shadow-[inset_0_0_0_1.5px_#0A0A0A] transition-colors duration-150 ease-[cubic-bezier(.32,.72,0,1)] hover:bg-lime";
+
   return (
-    <div className="min-h-screen bg-white dark:bg-[#191919]">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
-      />
+    <div className="min-h-screen bg-white text-ink">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }} />
 
-      {/* ── Photo Strip Hero ──────────────────────────────────────────────── */}
-      <section
-        className="relative w-full overflow-hidden bg-[#0a0a0a]"
-        style={{ height: "calc(70vh - 56px)" }}
-        aria-label="Photo strip hero"
-      >
-        {/* Animated marquee of photos mixed across all trips, scrolling behind the title */}
-        <HeroPhotoStrip photos={heroPhotos} />
-
-        {/* Gradient overlay at bottom for text legibility */}
-        <div
-          className="absolute inset-x-0 bottom-0 h-48 pointer-events-none"
-          style={{
-            background:
-              "linear-gradient(to top, rgba(10,10,10,0.85) 0%, rgba(10,10,10,0.4) 60%, transparent 100%)",
-          }}
-        />
-
-        {/* Overlaid text */}
-        <div className="absolute bottom-0 left-0 right-0 px-6 pb-8 sm:px-10 sm:pb-10">
-          <p className="text-xs font-medium tracking-[0.2em] uppercase text-white/50 mb-1.5">
-            Travel Photography
-          </p>
-          <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-white/90">
-            Luca Sammarco
-          </h1>
-        </div>
-      </section>
-
-      <main>
-        {/* ── Portfolio ──────────────────────────────────────────────────────── */}
-        <section className="bg-white dark:bg-[#191919] px-4 sm:px-8 py-16 sm:py-20">
-          <div className="max-w-6xl mx-auto">
-            <div className="mb-10">
-              <p className="text-xs font-semibold text-[#A3A3A3] dark:text-[#737373] uppercase tracking-widest mb-2">
-                Portfolio
-              </p>
-              <h2 className="text-xl sm:text-2xl font-semibold text-[#171717] dark:text-[#E5E5E5]">
-                Travel Photography
-              </h2>
-              <p className="mt-2 text-sm text-[#737373] dark:text-[#A3A3A3] max-w-xl">
-                Documenting the world through a travel lens. Click a destination to explore the full gallery.
-              </p>
+      {/* Rebrand 2026 · tavola «About · C · Profilo a lato» */}
+      <div className="grid gap-8 px-4 pb-16 pt-7 md:grid-cols-[minmax(0,380px)_1fr] md:gap-14 md:px-14 md:pb-24 md:pt-14">
+        <aside className="md:sticky md:top-24 md:self-start">
+          <div className="rounded-2xl p-5 shadow-[inset_0_0_0_1.5px_#0A0A0A] md:p-6">
+            <div className="flex items-center gap-4 md:block">
+              <Image
+                src="/luca-sammarco.jpg"
+                alt="Luca Sammarco — Digital Product Builder & Travel Photographer"
+                width={340}
+                height={340}
+                className="h-20 w-20 shrink-0 object-cover md:aspect-square md:h-auto md:w-full"
+                priority
+              />
+              <div className="md:mt-5">
+                <h1 className="m-0 font-display text-[26px] font-bold leading-none tracking-[-0.04em] md:text-[32px]">Luca Sammarco</h1>
+                <p className="m-0 mt-2 text-[13px] leading-[1.4] text-grey md:mt-4">
+                  Digital Product Builder · Travel Photographer. Founder of SammaPix.
+                </p>
+              </div>
             </div>
+            <div className="mt-4 flex flex-wrap gap-2">
+              <a href="https://lucasammarco.com" target="_blank" rel="noopener noreferrer" className={pill}>lucasammarco.com</a>
+              <a href="https://github.com/samma1997" target="_blank" rel="noopener noreferrer" className={pill}>GitHub</a>
+              <a href="https://www.instagram.com/lucasammarco.web/" target="_blank" rel="noopener noreferrer" className={pill}>Instagram</a>
+            </div>
+          </div>
+        </aside>
 
-            {/* Destination cards- vertical, like the old hero strip */}
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
-              {/* Real destinations- clickable */}
+        <main className="min-w-0">
+          <h2 className="m-0 font-display text-[30px] font-bold leading-[1.02] tracking-[-0.045em] md:text-[40px]">
+            Photographer first. Then I built the tools.
+          </h2>
+          <div className="mt-6 flex flex-col gap-4 text-[15px] leading-[1.7] text-ink/85 md:mt-8 md:text-[17px]">
+            <p className="m-0">
+              Travel photographer and full-stack developer. Passionate about photography since 2015, I&apos;ve shot my way
+              through Sri Lanka, Bali, Japan, Thailand, and China — always coming home with thousands of photos that needed
+              optimizing, renaming, and organizing before they could go anywhere useful.
+            </p>
+            <p className="m-0">
+              I built SammaPix because every tool I tried was either too slow, too expensive, or required uploading my photos
+              to someone else&apos;s server. The first version was just a personal script to compress and rename my travel
+              photos in the browser. Then I added WebP conversion, EXIF stripping, film effects — and before I knew it, I had
+              a full toolkit. I made it public because if I needed these tools, other photographers probably did too.
+            </p>
+            <p className="m-0">
+              Today, SammaPix has {TOOL_COUNT} free tools used by photographers, bloggers, and developers in 40+ countries.
+              I also build{" "}
+              <a href="https://sammagym.com" target="_blank" rel="noopener noreferrer" className="font-semibold text-ink underline underline-offset-2">
+                SammaGym
+              </a>
+              , a free, offline-first workout tracker. Same philosophy, different problem.
+            </p>
+          </div>
+
+          <dl className="m-0 mt-8 grid grid-cols-2 gap-y-6 border-t-2 border-ink pt-6 md:mt-10 md:grid-cols-4">
+            {stats.map((s) => (
+              <div key={s.l}>
+                <dt className="sr-only">{s.l}</dt>
+                <dd className="m-0 font-display text-[40px] font-bold leading-none tracking-[-0.06em] md:text-[56px]">{s.n}</dd>
+                <dd className="m-0 mt-2 text-[13px] text-grey">{s.l}</dd>
+              </div>
+            ))}
+          </dl>
+
+          <section className="mt-14 md:mt-16" aria-labelledby="trips">
+            <h2 id="trips" className="m-0 font-display text-[30px] font-bold leading-none tracking-[-0.045em] md:text-[44px]">Travel Photography</h2>
+            <p className="m-0 mt-2 text-[15px] text-ink/80">
+              {totalPhotos} photos from {allTrips.length} trips, all optimized with SammaPix.
+            </p>
+            <div className="mt-6 grid grid-cols-2 gap-2.5 md:mt-8 md:grid-cols-3 md:gap-3.5">
               {realTrips.map((trip) => (
-                <Link
-                  key={trip.slug}
-                  href={`/about/${trip.slug}`}
-                  className="group relative overflow-hidden rounded-lg"
-                  style={{ aspectRatio: "3/4" }}
-                >
+                <Link key={trip.slug} href={`/about/${trip.slug}`} className="group relative block aspect-[3/4] overflow-hidden rounded-xl bg-ink">
                   <Image
                     src={coverThumb(trip)}
                     alt={`${trip.destination} travel photography ${new Date(trip.startDate).getFullYear()}`}
                     fill
-                    className="object-cover brightness-80 group-hover:brightness-100 group-hover:scale-[1.03] transition-all duration-500"
-                    sizes="(max-width: 640px) 50vw, 20vw"
+                    className="object-cover transition-transform duration-500 ease-[cubic-bezier(.32,.72,0,1)] group-hover:scale-[1.03] motion-reduce:transition-none"
+                    sizes="(max-width: 768px) 50vw, 25vw"
                     unoptimized
-                    priority
                   />
-                  <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/70 to-transparent" />
-                  <div className="absolute bottom-4 left-4">
-                    <p className="text-white text-sm font-semibold">{trip.destination}</p>
-                    <p className="text-white/50 text-xs">
-                      {new Date(trip.startDate).getFullYear()} &middot; {trip.photos.length} photos
+                  <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/75 to-transparent" />
+                  <div className="absolute bottom-3 left-3 md:bottom-4 md:left-4">
+                    <p className="m-0 font-display text-[16px] font-bold text-white md:text-[20px]">{trip.destination}</p>
+                    <p className="m-0 font-mono text-[9px] font-bold uppercase tracking-[0.06em] text-lime md:text-[10px]">
+                      {new Date(trip.startDate).getFullYear()} · {trip.photos.length} photos
                     </p>
                   </div>
                 </Link>
               ))}
-
             </div>
-          </div>
-        </section>
+          </section>
 
-        {/* ── Brief bio ─────────────────────────────────────────────────────── */}
-        <section className="bg-[#FAFAFA] dark:bg-[#111111] border-t border-[#E5E5E5] dark:border-[#2A2A2A] px-4 sm:px-8 py-12">
-          <div className="max-w-2xl mx-auto">
-            <div className="flex items-center gap-4 mb-6">
-              <Image
-                src="/luca-sammarco.jpg"
-                alt="Luca Sammarco — Digital Product Builder & Travel Photographer"
-                width={56}
-                height={56}
-                className="rounded-md object-cover flex-shrink-0"
-                priority
-              />
-              <div>
-                <p className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5]">
-                  Luca Sammarco
-                </p>
-                <p className="text-xs text-[#737373] dark:text-[#A3A3A3]">
-                  Digital Product Builder &middot; Travel Photographer
-                </p>
+          <section className="mt-12 grid gap-3 md:mt-14 md:grid-cols-3 md:gap-3.5" aria-label="What I do">
+            {cards.map((c) => (
+              <div key={c.title} className="rounded-2xl p-5 shadow-[inset_0_0_0_1.5px_#0A0A0A]">
+                <span className="grid h-11 w-11 place-items-center bg-lime shadow-[inset_0_0_0_1.5px_#0A0A0A]">
+                  <PixelIcon kind={c.icon} size={22} />
+                </span>
+                <h3 className="m-0 mt-4 font-display text-[20px] font-bold tracking-[-0.03em]">{c.title}</h3>
+                <p className="m-0 mt-2 text-[14px] leading-[1.6] text-grey">{c.text}</p>
               </div>
-            </div>
-            <p className="text-sm text-[#525252] dark:text-[#A3A3A3] leading-relaxed mb-4">
-              Travel photographer and full-stack developer. Passionate about photography since 2015, I&apos;ve shot my way
-              through Sri Lanka, Bali, Japan, Thailand, and China -- always coming home with thousands of photos that needed
-              optimizing, renaming, and organizing before they could go anywhere useful.
-            </p>
-            <p className="text-sm text-[#525252] dark:text-[#A3A3A3] leading-relaxed mb-4">
-              I built SammaPix because every tool I tried was either too slow, too expensive, or required uploading
-              my photos to someone else&apos;s server. The first version was just a personal script to compress and
-              rename my travel photos in the browser. Then I added WebP conversion, EXIF stripping, film effects --
-              and before I knew it, I had a full toolkit. I made it public because if I needed these tools, other
-              photographers probably did too.
-            </p>
-            <p className="text-sm text-[#525252] dark:text-[#A3A3A3] leading-relaxed mb-4">
-              Today, SammaPix has {TOOL_COUNT} free tools used by photographers, bloggers, and developers in 40+ countries.
-              Everything still runs in the browser. Your photos never leave your device. That was the promise from
-              day one, and it hasn&apos;t changed.
-            </p>
-            <p className="text-sm text-[#525252] dark:text-[#A3A3A3] leading-relaxed mb-4">
-              SammaPix is part of a small family of tools I build on the same idea: genuinely useful, free, and respectful
-              of your data. The latest is{" "}
-              <a
-                href="https://sammagym.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-[#171717] dark:text-[#E5E5E5] underline underline-offset-2 decoration-gray-300 dark:decoration-[#444] hover:decoration-gray-700 dark:hover:decoration-[#A3A3A3] transition-colors"
-              >
-                SammaGym
-              </a>
-              , a free, offline-first workout tracker with an evidence-based training program. Same philosophy, different problem.
-            </p>
-            <Link
-              href="/tools"
-              className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5] hover:text-[#6366F1] dark:hover:text-[#8B5CF6] transition-colors"
-            >
-              Try the tools I built →
-            </Link>
-          </div>
-        </section>
+            ))}
+          </section>
 
-        {/* ── What I do ────────────────────────────────────────────────────── */}
-        <section className="bg-white dark:bg-[#191919] border-t border-[#E5E5E5] dark:border-[#2A2A2A] px-4 sm:px-8 py-16">
-          <div className="max-w-4xl mx-auto">
-            <p className="text-xs font-semibold text-[#A3A3A3] dark:text-[#737373] uppercase tracking-widest mb-2">
-              What I do
-            </p>
-            <h2 className="text-xl sm:text-2xl font-semibold text-[#171717] dark:text-[#E5E5E5] mb-8">
-              Build, shoot, optimize
-            </h2>
-
-            <div className="grid sm:grid-cols-3 gap-4">
-              {[
-                {
-                  title: "Build Digital Products",
-                  description:
-                    `I design and develop SaaS tools, websites, and platforms. SammaPix is my latest product — ${TOOL_COUNT} browser-based image tools used in 40+ countries.`,
-                },
-                {
-                  title: "Travel Photography",
-                  description:
-                    "I document my travels through photography. 71 photos from Sri Lanka, shot and optimized using the tools I built.",
-                },
-                {
-                  title: "Web Performance",
-                  description:
-                    "I obsess over Core Web Vitals, image optimization, and making the web faster. SammaPix scores 97-99 on Lighthouse.",
-                },
-              ].map((card) => (
-                <div
-                  key={card.title}
-                  className="p-5 bg-[#FAFAFA] dark:bg-[#1E1E1E] border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg"
-                >
-                  <h3 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-2">
-                    {card.title}
-                  </h3>
-                  <p className="text-sm text-[#737373] dark:text-[#A3A3A3] leading-relaxed">
-                    {card.description}
-                  </p>
-                </div>
+          <section className="mt-10" aria-labelledby="featured">
+            <p id="featured" className="m-0 font-mono text-[10px] font-bold uppercase tracking-[0.08em] text-grey">Featured on</p>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {featured.map((f) => (
+                <a key={f.name} href={f.url} target="_blank" rel="noopener noreferrer" className={pill}>{f.name}</a>
               ))}
             </div>
-          </div>
-        </section>
-
-        {/* Featured on */}
-        <section className="mt-16 mb-8">
-          <p className="text-[10px] font-medium uppercase tracking-[0.1em] text-[#A3A3A3] dark:text-[#525252] mb-4 text-center">
-            Featured on
-          </p>
-          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
-            {[
-              { name: "Product Hunt", url: "https://www.producthunt.com/" },
-              { name: "Dang.ai", url: "https://dang.ai/" },
-              { name: "G2", url: "https://www.g2.com/" },
-              { name: "SaaSHub", url: "https://www.saashub.com/" },
-              { name: "StackShare", url: "https://stackshare.io/" },
-              { name: "Dev.to", url: "https://dev.to/samma1997" },
-              { name: "Hashnode", url: "https://sammapix.hashnode.dev/" },
-              { name: "SourceForge", url: "https://sourceforge.net/" },
-              { name: "Futurepedia", url: "https://futurepedia.io/" },
-              { name: "BetaList", url: "https://betalist.com/" },
-            ].map((site) => (
-              <a
-                key={site.name}
-                href={site.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-xs text-[#A3A3A3] dark:text-[#525252] hover:text-[#737373] dark:hover:text-[#737373] transition-colors"
-              >
-                {site.name}
-              </a>
-            ))}
-          </div>
-        </section>
-      </main>
+          </section>
+        </main>
+      </div>
     </div>
   );
 }
