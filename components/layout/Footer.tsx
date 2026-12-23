@@ -1,5 +1,5 @@
 import React from "react";
-import Link from "next/link";
+import Link from "@/components/ui/HoverLink";
 import { counterpartPath } from "@/lib/i18n-routes";
 import { Logo, Wordmark } from "@/components/brand/Brand";
 import { TOOL_COUNT } from "@/lib/constants";

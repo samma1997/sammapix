@@ -108,14 +108,16 @@ function initClarity(projectId: string): void {
   );
 }
 
-export default function CookieConsent({ country = "" }: { country?: string }) {
+/** Country set by the middleware. No cookie at all = cookies blocked → ask first. */
+function consentRequired(): boolean {
+  const country = document.cookie.match(/(?:^|; )sp_country=([^;]*)/)?.[1];
+  return country === undefined || CONSENT_REQUIRED.has(country.toUpperCase());
+}
+
+export default function CookieConsent() {
   const [consent, setConsentState] = useState<ConsentState>("pending");
   const [mounted, setMounted] = useState(false);
   const pathname = usePathname();
-  // Serve consenso opt-in solo in UE/UK/CH. Paese sconosciuto (raro dietro Cloudflare)
-  // → trattato come fuori-UE (carica): CF popola cf-ipcountry per il traffico reale.
-  const needsConsent = CONSENT_REQUIRED.has((country || "").toUpperCase());
-
   const loadAllTracking = useCallback(() => {
     if (typeof window === "undefined") return;
     if (GOOGLE_ADS_ID || GA4_ID) initGtag(GOOGLE_ADS_ID, GA4_ID);
@@ -126,7 +128,8 @@ export default function CookieConsent({ country = "" }: { country?: string }) {
   useEffect(() => {
     setMounted(true);
     const saved = getConsent();
-    if (!needsConsent) {
+    // Opt-in solo in UE/UK/CH. Il paese arriva dal cookie sp_country (middleware).
+    if (!consentRequired()) {
       // Fuori UE/UK/CH: nessun opt-in richiesto → carica subito (a meno di rifiuto esplicito).
       if (saved === "rejected") { setConsentState("rejected"); return; }
       loadAllTracking();
@@ -135,7 +138,7 @@ export default function CookieConsent({ country = "" }: { country?: string }) {
     }
     setConsentState(saved);
     if (saved === "accepted") loadAllTracking();
-  }, [loadAllTracking, needsConsent]);
+  }, [loadAllTracking]);
 
   const handleAccept = () => {
     setConsent("accepted");
@@ -148,7 +151,7 @@ export default function CookieConsent({ country = "" }: { country?: string }) {
     setConsentState("rejected");
   };
 
-  if (!mounted || consent !== "pending") return null;
+  if (!mounted || consent !== "pending" || pathname?.startsWith("/growth-login")) return null;
 
   const isIt = (pathname || "").startsWith("/it");
 

@@ -10,7 +10,6 @@ import AntiCopy from "@/components/layout/AntiCopy";
 import CrossToolToast from "@/components/tools/CrossToolToast";
 import PowerUserUpgradeTrigger from "@/components/tools/PowerUserUpgradeTrigger";
 import AttributionTracker from "@/components/AttributionTracker";
-import { headers } from "next/headers";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -112,41 +111,18 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function RootLayout({
+export default function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  // Detect growth subdomain on the server side using request headers.
-  // On growth.sammapix.com we render a completely bare shell with zero
-  // SammaPix chrome — no Providers, no LayoutShell, no CookieConsent,
-  // no AntiCopy, no Analytics. The growth app is fully self-contained.
-  const headersList = await headers();
-  const hostname = headersList.get("host") || "";
-  const isGrowthSubdomain = hostname.startsWith("growth.");
-
-  // Italian SEO section (/it) must render <html lang="it"> for correct
-  // hreflang signalling and accessibility. Pathname injected by middleware.
-  const pathname = headersList.get("x-sp-pathname") || "";
-  const htmlLang = (pathname.match(/^\/(it|de|fr|es)(\/|$)/)?.[1]) || "en";
-  // Paese visitatore (iniettato dal middleware) → il banner cookie decide se
-  // richiedere consenso (UE/UK/CH) o caricare le ads subito (resto del mondo).
-  const country = headersList.get("x-sp-country") || "";
-
-  if (isGrowthSubdomain) {
-    return (
-      <html lang="en" className={fontVars} suppressHydrationWarning>
-        <head>
-        </head>
-        <body className="font-sans antialiased bg-white dark:bg-[#191919] text-ink dark:text-[#E5E5E5] min-h-screen">
-          {children}
-        </body>
-      </html>
-    );
-  }
-
+  // Nothing here may read the request (headers, cookies): one call would make
+  // EVERY page render on the server at each visit instead of being served ready
+  // from the CDN. The visitor's country reaches CookieConsent through the
+  // `sp_country` cookie (middleware), the language is set by HtmlLang, and the
+  // growth area drops the site chrome in Providers / LayoutShell.
   return (
-    <html lang={htmlLang} className={fontVars} suppressHydrationWarning>
+    <html lang="en" className={fontVars} suppressHydrationWarning>
       <head>
         {/* Font is self-hosted via next/font/google — no external preconnect needed */}
         {/* Tracker preconnects removed: scripts are deferred via requestIdleCallback so preconnect is wasteful (Lighthouse: unused preconnect) */}
@@ -168,7 +144,7 @@ export default async function RootLayout({
         <Providers>
           <LayoutShell>{children}</LayoutShell>
           {/* Tracking scripts are loaded by CookieConsent after user consent */}
-          <CookieConsent country={country} />
+          <CookieConsent />
           <AntiCopy />
           <CrossToolToast />
           <PowerUserUpgradeTrigger />
@@ -220,11 +196,8 @@ export default async function RootLayout({
                   "url": "https://sammapix.com",
                   "name": "SammaPix",
                   "publisher": { "@id": "https://sammapix.com/#organization" },
-                  "inLanguage": htmlLang,
-                  "description":
-                    htmlLang === "it"
-                      ? "L'ottimizzatore di immagini gratis più veloce. Comprimi e converti in WebP senza registrazione, rinomina le foto con AI con un account gratuito."
-                      : "The fastest free image optimizer. Compress and convert to WebP with no signup, rename photos with AI with a free account.",
+                  "inLanguage": ["en", "it", "de", "fr", "es"],
+                  "description": "The fastest free image optimizer. Compress and convert to WebP with no signup, rename photos with AI with a free account.",
                   "potentialAction": {
                     "@type": "SearchAction",
                     "target": "https://sammapix.com/tools?q={search_term_string}",

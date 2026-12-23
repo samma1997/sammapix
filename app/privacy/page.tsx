@@ -464,6 +464,11 @@ export default function PrivacyPage() {
                       <td className="py-1.5 pr-3">Stores your cookie consent preference</td>
                       <td className="py-1.5">1 year</td>
                     </tr>
+                    <tr>
+                      <td className="py-1.5 pr-3"><code className="bg-[#F5F5F5] dark:bg-[#262626] px-1 rounded">sp_country</code></td>
+                      <td className="py-1.5 pr-3">Country code of your connection, used only to show the cookie banner where the law requires it</td>
+                      <td className="py-1.5">Session</td>
+                    </tr>
                   </tbody>
                 </table>
               </div>

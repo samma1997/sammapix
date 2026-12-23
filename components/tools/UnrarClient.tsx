@@ -23,7 +23,7 @@ import ProUpsellModal from "@/components/ui/ProUpsellModal";
 import JSZip from "jszip";
 import { saveAs } from "file-saver";
 import { useSession } from "next-auth/react";
-import { useSearchParams } from "next/navigation";
+import { useQueryParams } from "@/lib/use-query-params";
 import { trackEvent } from "@/lib/analytics";
 import { incrementDownloadCount, shouldShowSuccessUpsell, markSuccessUpsellShown } from "@/lib/success-upsell";
 
@@ -86,7 +86,7 @@ function totalBytes(entries: RarEntry[]): number {
 
 export default function UnrarClient() {
   const { data: session } = useSession();
-  const searchParams = useSearchParams();
+  const searchParams = useQueryParams();
 
   // Plan detection — session JWT may lag up to 5 min; for the gate we also
   // poll Redis live via /api/day-pass/status, so this is only the initial check.

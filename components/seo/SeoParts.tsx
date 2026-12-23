@@ -1,6 +1,6 @@
 // Pagine guida (rebrand 2026, tavola «Pagine SEO · B Misure in scala»): pezzi in comune
 // a /resize, /image-size, /optimize-for, /crop, /compress-to, /convert, /passport-photo.
-import Link from "next/link";
+import Link from "@/components/ui/HoverLink";
 
 export function Crumbs({ items }: { items: { label: string; href?: string }[] }) {
   return (

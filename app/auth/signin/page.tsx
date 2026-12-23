@@ -6,7 +6,7 @@
 // da cui arrivi (callbackUrl → nome dal catalogo di /tools).
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
+import { useQueryParams } from "@/lib/use-query-params";
 import { getProviders, signIn, ClientSafeProvider } from "next-auth/react";
 import { Logo, Wordmark } from "@/components/brand/Brand";
 import PixelIcon, { type PixelKind } from "@/components/brand/PixelIcon";
@@ -38,7 +38,7 @@ const PERKS: { icon: PixelKind; title: string; sub: string }[] = [
 ];
 
 export default function SignInPage() {
-  const searchParams = useSearchParams();
+  const searchParams = useQueryParams();
   const callbackUrl = safeCallback(searchParams.get("callbackUrl"));
   const fromTool = toolName(callbackUrl);
   const [providers, setProviders] = useState<Record<string, ClientSafeProvider> | null>(null);

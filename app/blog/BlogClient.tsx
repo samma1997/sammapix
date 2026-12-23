@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useMemo } from "react";
-import Link from "next/link";
+import Link from "@/components/ui/HoverLink";
 import Image from "next/image";
 import { Search, ArrowRight, X } from "lucide-react";
 import { POSTS, ALL_CATEGORIES, TAG_GRADIENTS, formatDate } from "@/lib/blog-posts";
@@ -120,7 +120,7 @@ export default function BlogClient() {
         {/* Articles grid */}
         {filtered.length > 0 && (
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {filtered.map((post) => (
+            {filtered.map((post, i) => (
               <Link
                 key={post.slug}
                 href={`/blog/${post.slug}`}
@@ -134,7 +134,8 @@ export default function BlogClient() {
                       alt=""
                       fill
                       className="object-cover"
-                      sizes="(max-width: 640px) 100vw, 50vw"
+                      sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 330px"
+                      priority={i < 3}
                     />
                   )}
                   <span className="relative z-10 font-mono text-[10px] font-bold uppercase tracking-[0.06em] bg-lime text-ink px-2 py-0.5 border border-[#E5E5E5]/50 dark:border-[#333]/50 uppercase tracking-wide">

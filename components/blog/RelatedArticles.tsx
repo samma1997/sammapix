@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/ui/HoverLink";
 import { getRelatedPosts, TAG_GRADIENTS, formatDate } from "@/lib/blog-posts";
 import type { PostTag } from "@/lib/blog-posts";
 

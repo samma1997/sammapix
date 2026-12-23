@@ -4,7 +4,7 @@
 // parole normali, filtri per gruppo, gruppi con icona pixel e nomi come elenco semplice.
 // Sul telefono ogni gruppo mostra 3 tool + «See all».
 import { useEffect, useMemo, useRef, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/ui/HoverLink";
 import PixelIcon, { type PixelKind } from "@/components/brand/PixelIcon";
 import { searchTools } from "@/components/layout/NavSearch";
 import { ALL_TOOLS, GROUPS, SYNONYMS } from "@/lib/all-tools";

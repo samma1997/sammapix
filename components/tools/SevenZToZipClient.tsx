@@ -17,7 +17,7 @@ import {
 import JSZip from "jszip";
 import { saveAs } from "file-saver";
 import { useSession } from "next-auth/react";
-import { useSearchParams } from "next/navigation";
+import { useQueryParams } from "@/lib/use-query-params";
 import { trackEvent } from "@/lib/analytics";
 import {
   incrementDownloadCount,
@@ -108,7 +108,7 @@ async function openArchive(file: File): Promise<LibArchiveObj> {
 
 export default function SevenZToZipClient() {
   const { data: session } = useSession();
-  const searchParams = useSearchParams();
+  const searchParams = useQueryParams();
 
   const isPro =
     (session?.user as { plan?: string } | undefined)?.plan === "pro";

@@ -61,6 +61,8 @@ const nextConfig = {
     ];
   },
   images: {
+    // Keep each resized picture for 31 days instead of redoing it all the time
+    minimumCacheTTL: 2678400,
     remotePatterns: [
       { protocol: "https", hostname: "lh3.googleusercontent.com" },
       { protocol: "https", hostname: "avatars.githubusercontent.com" },

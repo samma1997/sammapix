@@ -222,6 +222,27 @@ function attachRefCookie(response: NextResponse, code: string | null): NextRespo
   return response;
 }
 
+// ── Visitor country ───────────────────────────────────────────────────────────
+
+/**
+ * Paese del visitatore (Cloudflare in front → cf-ipcountry; fallback Vercel) in un
+ * cookie leggibile dal banner: UE/UK/CH chiedono il consenso, il resto no. Sta nel
+ * cookie e non nella pagina, così le pagine restano uguali per tutti e pronte in cache.
+ */
+function attachCountryCookie(response: NextResponse, request: NextRequest): NextResponse {
+  const country =
+    request.headers.get("cf-ipcountry") || request.headers.get("x-vercel-ip-country") || "XX";
+  if (request.cookies.get("sp_country")?.value !== country) {
+    response.cookies.set("sp_country", country, {
+      path: "/",
+      httpOnly: false, // CookieConsent legge il valore nel browser
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "lax",
+    });
+  }
+  return response;
+}
+
 // ── Middleware ────────────────────────────────────────────────────────────────
 
 export async function middleware(request: NextRequest, event: NextFetchEvent) {
@@ -250,7 +271,7 @@ export async function middleware(request: NextRequest, event: NextFetchEvent) {
     if (growthSession !== expectedSecret) {
       // Not authenticated — show login page
       if (!pathname.startsWith("/growth-login")) {
-        return NextResponse.rewrite(new URL("/growth-login", request.url));
+        return NextResponse.redirect(new URL("/growth-login", request.url));
       }
       return NextResponse.next();
     }
@@ -394,15 +415,7 @@ export async function middleware(request: NextRequest, event: NextFetchEvent) {
   }
 
   if (!isProtected) {
-    // Expose the pathname to Server Components (root layout uses it to set
-    // <html lang> = "it" on the /it Italian section).
-    const requestHeaders = new Headers(request.headers);
-    requestHeaders.set("x-sp-pathname", pathname);
-    // Paese del visitatore (Cloudflare in front → cf-ipcountry; fallback Vercel).
-    // Serve al banner cookie per caricare le ads SUBITO fuori UE/UK (consenso
-    // opt-in non richiesto per legge lì) e gate solo per SEE/UK/CH.
-    requestHeaders.set("x-sp-country", request.headers.get("cf-ipcountry") || request.headers.get("x-vercel-ip-country") || "");
-    const response = NextResponse.next({ request: { headers: requestHeaders } });
+    const response = attachCountryCookie(NextResponse.next(), request);
     // No "noarchive" on public content: it blocks Bing Copilot / AI grounding
     // (GEO) with zero ranking benefit. API stays noindex,noarchive elsewhere.
     return attachRefCookie(response, referralCookieResponse);
@@ -424,7 +437,7 @@ export async function middleware(request: NextRequest, event: NextFetchEvent) {
     return attachRefCookie(redirect, referralCookieResponse);
   }
 
-  const response = NextResponse.next();
+  const response = attachCountryCookie(NextResponse.next(), request);
   response.headers.set("X-Robots-Tag", "noarchive");
   return attachRefCookie(response, referralCookieResponse);
 }

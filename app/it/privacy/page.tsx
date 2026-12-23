@@ -452,6 +452,11 @@ export default function PrivacyItPage() {
                       <td className="py-1.5 pr-3">Memorizza la tua preferenza di consenso ai cookie</td>
                       <td className="py-1.5">1 anno</td>
                     </tr>
+                    <tr>
+                      <td className="py-1.5 pr-3"><code className="bg-[#F5F5F5] dark:bg-[#262626] px-1 rounded">sp_country</code></td>
+                      <td className="py-1.5 pr-3">Sigla del paese da cui ti colleghi, usata solo per mostrare il banner cookie dove la legge lo richiede</td>
+                      <td className="py-1.5">Sessione</td>
+                    </tr>
                   </tbody>
                 </table>
               </div>

@@ -4,7 +4,7 @@
 // Senza ricerca mostra i 30 strumenti scelti nella tavola; scrivendo cerca tra TUTTI
 // gli strumenti con la stessa ricerca del menu (components/layout/NavSearch).
 import React, { useEffect, useMemo, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/ui/HoverLink";
 import PixelIcon, { type PixelKind } from "@/components/brand/PixelIcon";
 import { ITEMS, searchTools, type Item } from "@/components/layout/NavSearch";
 import { TOOL_COUNT } from "@/lib/constants";

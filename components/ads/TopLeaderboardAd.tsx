@@ -13,7 +13,9 @@ import AdUnit from "@/components/ads/AdUnit";
  */
 export default function TopLeaderboardAd() {
   const { status } = useSession();
-  if (status !== "unauthenticated") return null;
+  // While the session is still unknown keep the band empty but reserved, so the page
+  // does not jump when the ad arrives (signed-in people are sent to /dashboard/tools).
+  if (status === "authenticated") return null;
   // In development the ad renders nothing, so don't reserve the empty band.
   if (process.env.NODE_ENV !== "production") return null;
 

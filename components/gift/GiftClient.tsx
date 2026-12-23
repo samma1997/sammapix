@@ -2,7 +2,7 @@
 
 // Regala Pro (rebrand 2026, tavola "Gift · A · Banco"): durata, invio, anteprima e i regali fatti o ricevuti.
 import React, { useEffect, useState } from "react";
-import { useSearchParams } from "next/navigation";
+import { useQueryParams } from "@/lib/use-query-params";
 import { DashPage } from "@/components/dashboard/shell/DashAside";
 import { useDashUser } from "@/components/dashboard/shell/dash-data";
 import { BTN_LIME, CARD, EASE, H2, LINK, MONO, PageHead, useCopy } from "@/components/dashboard/shell/dash-ui";
@@ -27,7 +27,7 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
 
 export default function GiftClient() {
   const { name } = useDashUser();
-  const canceled = useSearchParams().get("canceled") === "true";
+  const canceled = useQueryParams().get("canceled") === "true";
   const [planId, setPlanId] = useState<"monthly" | "annual">("annual");
   const [byEmail, setByEmail] = useState(true);
   const [from, setFrom] = useState(name ?? "");

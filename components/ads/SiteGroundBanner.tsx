@@ -55,6 +55,7 @@ export default function SiteGroundBanner({
       <img
         src={banner.src}
         alt={bannerAlt}
+        loading="lazy"
         className="w-full h-auto border-0"
       />
     </a>

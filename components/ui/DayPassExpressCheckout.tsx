@@ -25,11 +25,12 @@
  */
 
 import { useEffect, useRef, useState } from "react";
-import {
-  loadStripe,
-  type Stripe,
-  type StripeElements,
-  type StripeExpressCheckoutElement,
+// "/pure": the main entry downloads Stripe on every page that merely imports it.
+import { loadStripe } from "@stripe/stripe-js/pure";
+import type {
+  Stripe,
+  StripeElements,
+  StripeExpressCheckoutElement,
 } from "@stripe/stripe-js";
 
 // ── Types ────────────────────────────────────────────────────────────────────

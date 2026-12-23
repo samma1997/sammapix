@@ -5,7 +5,7 @@
 // Tutti i link verificati 200 in locale.
 // Guida HEIC: il riassunto vecchio diceva "without software or uploads needed", ma il
 // convertitore HEIC usa il server per i file piccoli -> "no software to install".
-import Link from "next/link";
+import Link from "@/components/ui/HoverLink";
 import PixelIcon, { type PixelKind } from "@/components/brand/PixelIcon";
 
 const GUIDES: { href: string; tag: string; icon: PixelKind; title: string; summary: string }[] = [

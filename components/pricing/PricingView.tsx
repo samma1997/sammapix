@@ -6,7 +6,8 @@
 // prezzi Pro come nel checkout ($9 / $65, €8,99 / €64,99), sconto «founding» se ancora attivo.
 import React, { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
-import { useSearchParams, usePathname } from "next/navigation";
+import { usePathname } from "next/navigation";
+import { useQueryParams } from "@/lib/use-query-params";
 import CheckoutButton from "@/components/ui/CheckoutButton";
 import MetaAddToWishlist from "@/components/tracking/MetaAddToWishlist";
 import PixelIcon, { type PixelKind } from "@/components/brand/PixelIcon";
@@ -74,7 +75,7 @@ function DayPassButton({ isIt, pathname, label, className }: { isIt: boolean; pa
 // ─── Payment banners ───────────────────────────────────────────────────────────
 
 function PaymentBanners({ isIt }: { isIt: boolean }) {
-  const searchParams = useSearchParams();
+  const searchParams = useQueryParams();
   const success = searchParams.get("success") === "true";
   const canceled = searchParams.get("canceled") === "true";
 

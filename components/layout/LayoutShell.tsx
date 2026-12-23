@@ -14,15 +14,16 @@ import ExtensionAhaPrompt from "@/components/ExtensionAhaPrompt";
 export default function LayoutShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const locale = pathname.startsWith("/it") ? "it" : "en";
+  const htmlLang = pathname.match(/^\/(it|de|fr|es)(\/|$)/)?.[1] ?? "en";
 
   // Keep <html lang> in sync with the locale (root layout renders lang="en" by
-  // default; on /it pages we correct it so screen readers and search engines
-  // see Italian). Additive: English pages stay "en".
+  // default; the /it, /de, /fr and /es layouts correct it before paint, this
+  // keeps it right while moving between pages).
   useEffect(() => {
     if (typeof document !== "undefined") {
-      document.documentElement.lang = locale;
+      document.documentElement.lang = htmlLang;
     }
-  }, [locale]);
+  }, [htmlLang]);
 
   const isDashboard = pathname.startsWith("/dashboard");
   const isGrowthLogin = pathname.startsWith("/growth-login");
@@ -33,9 +34,7 @@ export default function LayoutShell({ children }: { children: React.ReactNode })
     pathname.startsWith("/admin/seo") ||
     pathname.startsWith("/admin/directory");
 
-  // On the growth subdomain, the root layout renders bare <html><body>{children}</body></html>
-  // without mounting LayoutShell at all. The checks below are a safety net for edge cases
-  // where the path starts with /dashboard, /growth-login, or /admin on the main domain.
+  // These areas bring their own chrome (or none).
   if (isDashboard || isGrowthLogin || isAdminPanel || isExtWelcome || isSignIn) {
     return <>{children}</>;
   }
