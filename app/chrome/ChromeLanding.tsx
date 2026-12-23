@@ -1,196 +1,228 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+// /chrome — dalla tavola canvas "Chrome-A-Pannello" (rebrand 2026).
+// Versione e voci del tasto destro come in chrome-extension/ (manifest 5.7.1, contextMenus).
+import { useState } from "react";
 import Link from "next/link";
-import { TOOL_COUNT } from "@/lib/constants";
+import PixelIcon, { type PixelKind } from "@/components/brand/PixelIcon";
+import { Logo, Wordmark } from "@/components/brand/Brand";
+import { TOOL_COUNT, DAY_PASS_PRICE, PRICE_PRO_MONTHLY, PRICE_PRO_YEARLY } from "@/lib/constants";
 
-// TODO: swap for the real Chrome Web Store listing URL once approved.
 const STORE_URL = "https://chromewebstore.google.com/detail/hjapemceemgeefiojpngmnpblokkacgd";
 
-function Mark({ size = 24 }: { size?: number }) {
+const PANEL: [PixelKind, string, boolean, string][] = [
+  ["compress", "Compress", true, "Lighter JPG or WebP. You see the new size before you save."],
+  ["convert", "Convert", true, "Change to WebP, PNG or JPG."],
+  ["arch", "Open RAR", true, "See the files inside and save them."],
+  ["arch", "7z · ZIP", true, "Also TAR, GZ, BZ2, XZ, CBR and CBZ."],
+  ["crop", "Crop", true, "Cut the image to the part you need."],
+  ["watermark", "Watermark", true, "Put your name or logo on the image."],
+  ["img", "Blur", true, "Hide faces, plates or text."],
+  ["exif", "Clean EXIF", true, "Remove camera and location data."],
+  ["dl", "From page", true, "Every image on the page you are on."],
+  ["convert", "HEIC → JPG", false, "iPhone photos to JPG."],
+  ["pdf", "PDF", false, "Merge or split PDF files."],
+  ["list", `All ${TOOL_COUNT} tools`, false, "The whole site."],
+];
+
+const MENU: [string, string][] = [
+  ["Save as JPG (remove EXIF)", "Saves a JPG copy without camera and location data."],
+  ["Save as PNG (remove EXIF)", "Saves a PNG copy without camera and location data."],
+  ["Save as WebP (smaller)", "Saves a WebP copy of the image."],
+  ["Compress (80% quality)", "Saves a lighter JPG copy at 80% quality."],
+  ["Grab all images on this page (SammaPix)", "Opens the side panel with every image on the page."],
+];
+
+const ARCHIVES = ["RAR", "7Z", "ZIP", "TAR", "GZ", "BZ2", "XZ", "CBR", "CBZ"];
+
+const FREE: [string, string][] = [
+  ["Add the extension", "Free"],
+  ["Tools in the panel", "Free, no account"],
+  ["Bulk actions on a page (download, convert, rename)", "Free account, 50 images a day"],
+  ["Day Pass", `$${(DAY_PASS_PRICE / 100).toFixed(2)}, Pro for 24 hours`],
+  ["Pro", `No daily limit · $${PRICE_PRO_MONTHLY} a month or $${PRICE_PRO_YEARLY} a year`],
+];
+
+const h2 = "m-0 font-display text-[30px] font-bold leading-none tracking-[-0.045em] text-ink md:text-[40px]";
+const sec = "flex flex-col gap-7 px-[18px] py-12 md:px-14 md:py-[72px]";
+const btn =
+  "inline-flex h-[58px] items-center justify-center gap-2.5 rounded-xl px-[26px] text-[17px] font-bold text-ink transition-colors duration-150";
+
+function ChromeMark() {
   return (
-    <svg viewBox="0 0 32 32" width={size} height={size} aria-hidden="true">
-      <rect width="32" height="32" rx="7" fill="#0A0A0A" />
-      <g fill="#fff">
-        <rect x="8" y="6" width="4" height="4" /><rect x="12" y="6" width="4" height="4" /><rect x="16" y="6" width="4" height="4" /><rect x="20" y="6" width="4" height="4" />
-        <rect x="8" y="10" width="4" height="4" />
-        <rect x="8" y="14" width="4" height="4" /><rect x="12" y="14" width="4" height="4" /><rect x="16" y="14" width="4" height="4" /><rect x="20" y="14" width="4" height="4" />
-        <rect x="20" y="18" width="4" height="4" />
-        <rect x="8" y="22" width="4" height="4" /><rect x="12" y="22" width="4" height="4" /><rect x="16" y="22" width="4" height="4" /><rect x="20" y="22" width="4" height="4" />
-      </g>
+    <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" strokeWidth="2" />
+      <circle cx="12" cy="12" r="4" fill="currentColor" />
     </svg>
   );
 }
 
-// Clean product frame — matches the site's card language (light, subtle border, soft shadow).
-function Device({ src, alt }: { src: string; alt: string }) {
-  return (
-    <div className="relative mx-auto w-full max-w-[300px]">
-      <div className="absolute -inset-6 bg-[radial-gradient(closest-side,rgba(139,92,246,0.16),transparent)]" aria-hidden="true" />
-      <div className="relative rounded-2xl border border-hair bg-white shadow-[0_20px_50px_-20px_rgba(23,23,23,0.25)] overflow-hidden">
-        <div className="flex gap-1.5 px-3.5 py-2.5 border-b border-[#F0F0F0] bg-paper">
-          <span className="h-2.5 w-2.5 rounded-full bg-[#E5E5E5]" />
-          <span className="h-2.5 w-2.5 rounded-full bg-[#E5E5E5]" />
-          <span className="h-2.5 w-2.5 rounded-full bg-[#E5E5E5]" />
-        </div>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={src} alt={alt} loading="lazy" className="block w-full h-auto" />
-      </div>
-    </div>
-  );
-}
-
-const H2 = "text-2xl sm:text-3xl font-semibold tracking-tight text-ink";
-const P = "mt-3 text-[15px] leading-relaxed text-grey";
-const KICK = "text-xs font-semibold tracking-wider uppercase text-ink";
-const BTN_PRIMARY =
-  "inline-flex items-center justify-center gap-2 rounded-lg bg-ink text-white font-medium px-5 py-2.5 text-sm hover:opacity-90 transition-opacity";
-const BTN_GHOST =
-  "inline-flex items-center justify-center rounded-lg border border-hair text-ink font-medium px-5 py-2.5 text-sm hover:bg-paper transition-colors";
-
 export default function ChromeLanding() {
-  const root = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const els = root.current?.querySelectorAll<HTMLElement>(".rv");
-    if (!els) return;
-    const io = new IntersectionObserver(
-      (es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }),
-      { threshold: 0.15, rootMargin: "0px 0px -6% 0px" }
-    );
-    els.forEach((el) => io.observe(el));
-    return () => io.disconnect();
-  }, []);
+  const [t, setT] = useState(0);
+  const sel = PANEL[t];
 
   return (
-    <div ref={root} className="bg-white">
-      <style>{`.rv{opacity:0;transform:translateY(14px);transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}`}</style>
+    <main className="min-h-screen bg-white text-ink">
+      {/* 01 · Testo + finestra col pannello */}
+      <section className="grid grid-cols-1 items-center gap-8 px-[18px] py-10 md:grid-cols-[0.9fr_1.1fr] md:gap-12 md:p-14">
+        <div className="flex min-w-0 flex-col gap-5">
+          <span className="inline-flex items-center gap-2">
+            <span className="font-mono text-xs font-bold tracking-[0.06em]">CHROME EXTENSION</span>
+            <span className="font-mono text-xs font-bold tracking-[0.06em] text-grey">· V5.7.1</span>
+          </span>
+          <h1 className="m-0 font-display text-[40px] font-bold leading-[0.98] tracking-[-0.05em] md:text-[68px]">
+            SammaPix, in your Chrome side panel.
+          </h1>
+          <p className="m-0 max-w-[560px] text-[17px] leading-normal text-grey md:text-[19px]">
+            Compress and edit images, open RAR, 7z and ZIP, and grab every image on the page you&rsquo;re on. Your images
+            don&rsquo;t leave the browser.
+          </p>
+          <div className="flex flex-wrap gap-2.5">
+            <a
+              href={STORE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`${btn} bg-lime shadow-[inset_0_0_0_2px_#0A0A0A] hover:bg-ink hover:text-lime`}
+            >
+              <ChromeMark />
+              Add to Chrome · free
+            </a>
+            <Link href="/tools" className={`${btn} px-[22px] text-base font-semibold shadow-[inset_0_0_0_1.5px_#0A0A0A] hover:bg-paper`}>
+              Use the web app
+            </Link>
+          </div>
+        </div>
 
-      {/* HERO */}
-      <section className="px-4 sm:px-6 pt-16 sm:pt-24 pb-14 sm:pb-20">
-        <div className="max-w-5xl mx-auto grid lg:grid-cols-2 gap-12 lg:gap-10 items-center">
-          <div>
-            <span className="inline-flex items-center gap-2 rounded-full border border-hair bg-paper px-3 py-1.5 text-xs font-medium text-grey">
-              <Mark size={15} /> Chrome extension
+        <div className="flex min-w-0 flex-col overflow-hidden rounded-2xl bg-white shadow-[inset_0_0_0_2px_#0A0A0A]">
+          <div className="flex items-center gap-2 border-b-[1.5px] border-ink bg-paper px-3.5 py-2.5">
+            {[0, 1, 2].map((i) => (
+              <span key={i} className="h-2.5 w-2.5 rounded-full shadow-[inset_0_0_0_1.5px_#0A0A0A]" />
+            ))}
+            <span className="ml-2.5 flex h-6 flex-1 items-center rounded-md bg-white px-2.5 font-mono text-[11px] text-grey shadow-[inset_0_0_0_1px_#D4D4D0]">
+              any-website.com
             </span>
-            <h1 className="font-display mt-5 text-4xl sm:text-5xl font-semibold tracking-tight text-ink leading-[1.08]">
-              Every image tool, right in your browser
-            </h1>
-            <p className="mt-5 text-base sm:text-lg leading-relaxed text-grey max-w-lg">
-              Compress, convert, crop and clean images, extract RAR/7z/ZIP archives, and grab every image from any page — from the browser side panel. 100% private, no uploads.
-            </p>
-            <div className="mt-7 flex flex-wrap gap-3">
-              <a href={STORE_URL} target="_blank" rel="noopener" className={BTN_PRIMARY}>Add to Chrome — free</a>
-              <Link href="/" className={BTN_GHOST}>Use the web app →</Link>
+          </div>
+          <div className="flex items-stretch">
+            <div className="hidden flex-1 flex-col gap-3.5 p-[22px] md:flex" aria-hidden="true">
+              <div className="h-[18px] rounded-md bg-hair" />
+              <div className="h-[150px] rounded-md bg-[#DCDCD5]" />
+              <div className="h-3 rounded-md bg-[#EDEDE8]" />
+              <div className="h-3 rounded-md bg-[#EDEDE8]" />
+              <div className="h-[110px] rounded-md bg-[#E4E4DE]" />
             </div>
-            <p className="mt-4 text-[13px] text-grey/70">100% in your browser · No account for single tools · Works on any page</p>
-          </div>
-          <div className="rv"><Device src="/chrome/panel-home.png" alt="SammaPix toolbox in the browser side panel" /></div>
-        </div>
-      </section>
-
-      {/* TRUST */}
-      <section className="px-4 sm:px-6 py-4 border-y border-hair bg-paper">
-        <div className="max-w-5xl mx-auto flex flex-wrap justify-center gap-x-8 gap-y-2 text-[13px] text-grey">
-          {["100% in your browser", "No uploads, ever", "Free to start", "12 native tools"].map((t) => (
-            <span key={t} className="inline-flex items-center gap-2">
-              <span className="h-1.5 w-1.5 rounded-full bg-ink" />{t}
-            </span>
-          ))}
-        </div>
-      </section>
-
-      {/* FEATURE 1 — compress */}
-      <section className="px-4 sm:px-6 py-16 sm:py-24">
-        <div className="max-w-5xl mx-auto grid lg:grid-cols-2 gap-12 items-center rv">
-          <div className="order-2 lg:order-1">
-            <span className={KICK}>Compress &amp; convert</span>
-            <h2 className={`mt-3 ${H2}`}>See the savings before you save</h2>
-            <p className={P}>
-              Drag the quality slider and watch the file size drop in real time — <b className="text-ink font-semibold">2.4&nbsp;MB → 480&nbsp;KB, −80%</b>. Choose WebP, PNG or JPG, then download. Convert, crop, watermark, blur and EXIF cleaning all work the same way, on your device.
-            </p>
-          </div>
-          <div className="order-1 lg:order-2"><Device src="/chrome/panel-compress.png" alt="Compress with a live size preview" /></div>
-        </div>
-      </section>
-
-      {/* FEATURE 2 — from page (killer) */}
-      <section className="px-4 sm:px-6 py-16 sm:py-24 border-t border-hair bg-paper">
-        <div className="max-w-5xl mx-auto grid lg:grid-cols-2 gap-12 items-center rv">
-          <div><Device src="/chrome/panel-page.png" alt="Grab and act on every image of a page" /></div>
-          <div>
-            <span className={KICK}>Grab from any page</span>
-            <h2 className={`mt-3 ${H2}`}>The one thing a website can&apos;t do</h2>
-            <p className={P}>
-              Open the panel on a shop, a gallery, a moodboard — SammaPix shows you every image on the page. Select the ones you want and download, compress or rename them in bulk. Free up to 50 images a day, unlimited with Pro.
-            </p>
-            <ul className="mt-5 space-y-2.5">
-              {["Bulk download to a single ZIP", "Bulk compress to save space", "Bulk rename with a pattern (photo-001, 002…)"].map((t) => (
-                <li key={t} className="flex items-center gap-3 text-sm text-ink">
-                  <span className="h-4 w-4 rounded-md bg-ink flex-none inline-flex items-center justify-center">
-                    <svg width="10" height="10" viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 6" stroke="#fff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" /></svg>
-                  </span>
-                  {t}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* FEATURE 3 — archives */}
-      <section className="px-4 sm:px-6 py-16 sm:py-24">
-        <div className="max-w-5xl mx-auto grid lg:grid-cols-2 gap-12 items-center rv">
-          <div className="order-2 lg:order-1">
-            <span className={KICK}>Archives</span>
-            <h2 className={`mt-3 ${H2}`}>Open RAR &amp; 7z without installing anything</h2>
-            <p className={P}>
-              Extract RAR, 7z, ZIP and TAR right in the browser, powered by WebAssembly. Save files one by one or all at once. No desktop software, no uploads.
-            </p>
-            <div className="mt-5 flex flex-wrap gap-2">
-              {["RAR", "7z", "ZIP", "TAR", "GZ"].map((c) => (
-                <span key={c} className="px-3 py-1.5 rounded-lg border border-hair bg-paper text-xs font-medium text-grey">{c}</span>
-              ))}
-            </div>
-          </div>
-          <div className="order-1 lg:order-2"><Device src="/chrome/panel-gate.png" alt="Fair usage — 50 images a day free, unlimited with Pro" /></div>
-        </div>
-      </section>
-
-      {/* HOW IT WORKS */}
-      <section className="px-4 sm:px-6 py-16 sm:py-20 border-t border-hair bg-paper">
-        <div className="max-w-4xl mx-auto text-center">
-          <h2 className={H2}>Three clicks, done</h2>
-          <div className="mt-10 grid md:grid-cols-3 gap-4 text-left">
-            {[
-              { e: "🧩", t: "Open the panel", d: "Click the SammaPix icon on any page. The whole toolbox lives in the side panel." },
-              { e: "🛠️", t: "Pick a tool", d: "Compress, extract an archive, or grab the images off the page you're on." },
-              { e: "⬇️", t: "Save locally", d: "Everything is processed on your device and saved straight to your downloads." },
-            ].map((s) => (
-              <div key={s.t} className="p-6 rounded-xl border border-hair bg-white">
-                <p className="text-xl mb-3">{s.e}</p>
-                <h3 className="font-display text-base font-semibold text-ink">{s.t}</h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-grey">{s.d}</p>
+            <div className="w-full border-ink bg-paper p-3 md:w-[380px] md:border-l-[1.5px]">
+              <div className="flex flex-col overflow-hidden rounded-[14px] bg-white shadow-[inset_0_0_0_2px_#0A0A0A]">
+                <div className="flex items-center gap-2.5 border-b border-ink px-3.5 py-3">
+                  <Logo size={24} />
+                  <Wordmark size={11} className="text-ink" />
+                  <span className="flex-1" />
+                  <span className="font-mono text-[10px] font-bold tracking-[0.06em] text-grey">SIDE PANEL</span>
+                </div>
+                <div className="flex flex-col gap-3 p-3.5">
+                  <span className="font-mono text-[10px] font-bold tracking-[0.06em] text-grey">TAP A TOOL</span>
+                  <div className="grid grid-cols-3 shadow-[inset_0_0_0_1px_#0A0A0A]">
+                    {PANEL.map(([kind, name], i) => (
+                      <button
+                        key={name}
+                        type="button"
+                        aria-pressed={t === i}
+                        onClick={() => setT(i)}
+                        className={`flex flex-col items-start gap-2 p-3 text-left shadow-[inset_0_0_0_1px_#0A0A0A] transition-colors duration-150 ${
+                          t === i ? "bg-lime" : "bg-white hover:bg-paper"
+                        }`}
+                      >
+                        <PixelIcon kind={kind} size={18} />
+                        <span className="text-[13px] font-bold leading-[1.15]">{name}</span>
+                      </button>
+                    ))}
+                  </div>
+                  <div className="flex flex-col gap-1.5 bg-ink p-3.5 text-white" aria-live="polite">
+                    <span className="font-mono text-[10px] font-bold tracking-[0.06em] text-lime">
+                      {sel[2] ? "IN THE PANEL" : "OPENS SAMMAPIX.COM"}
+                    </span>
+                    <span className="font-display text-xl font-bold tracking-[-0.02em]">{sel[1]}</span>
+                    <span className="text-[13px] leading-[1.45] text-[#D4D4D4]">{sel[3]}</span>
+                  </div>
+                </div>
               </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 02 · Tasto destro */}
+      <section className={sec}>
+        <h2 className={h2}>Right-click any image</h2>
+        <div className="flex flex-col">
+          {MENU.map(([l, d]) => (
+            <div key={l} className="flex flex-col gap-1 border-t border-ink py-3 md:flex-row md:items-baseline md:gap-5">
+              <span className="text-[15px] font-bold md:w-[380px] md:shrink-0">{l}</span>
+              <span className="text-sm text-grey">{d}</span>
+            </div>
+          ))}
+          <span className="border-t border-ink pt-3 text-[13px] text-grey">
+            The first time, Chrome asks you to let SammaPix read images on websites.
+          </span>
+        </div>
+      </section>
+
+      {/* 03 · Archivi */}
+      <section className={sec}>
+        <h2 className={h2}>Open RAR, 7z and ZIP</h2>
+        <div className="flex flex-col gap-3.5">
+          <p className="m-0 max-w-[640px] text-[17px] leading-normal text-grey">
+            Drop an archive in the panel. You see every file inside and save one, or all of them. No desktop app.
+          </p>
+          <div className="flex flex-wrap gap-1.5">
+            {ARCHIVES.map((a) => (
+              <span key={a} className="px-[11px] py-[7px] font-mono text-xs font-bold shadow-[inset_0_0_0_1.5px_#0A0A0A]">
+                {a}
+              </span>
             ))}
           </div>
         </div>
       </section>
 
-      {/* FINAL CTA */}
-      <section className="px-4 sm:px-6 py-20 sm:py-28 text-center">
-        <div className="max-w-2xl mx-auto rv">
-          <div className="inline-flex mb-6"><Mark size={40} /></div>
-          <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-ink">Put the toolbox in your browser</h2>
-          <p className="mt-4 text-base text-grey">Free. Private. No uploads. Works on every page.</p>
-          <div className="mt-8">
-            <a href={STORE_URL} target="_blank" rel="noopener" className={`${BTN_PRIMARY} px-6 py-3 text-[15px]`}>Add to Chrome — free</a>
-          </div>
-          <p className="mt-6 text-sm text-grey">
-            Prefer the web? All {TOOL_COUNT} tools live at{" "}
-            <Link href="/" className="text-ink font-medium hover:underline">sammapix.com</Link>.
-          </p>
+      {/* 04 · Cosa è gratis */}
+      <section className={sec}>
+        <h2 className={h2}>What&rsquo;s free</h2>
+        <div>
+          {FREE.map(([l, v]) => (
+            <div key={l} className="flex items-baseline justify-between gap-5 border-t border-ink py-3.5">
+              <span className="text-[15px]">{l}</span>
+              <span className="text-right font-display text-base font-bold md:text-xl">{v}</span>
+            </div>
+          ))}
         </div>
       </section>
-    </div>
+
+      {/* 05 · Privacy + chiusura */}
+      <section className="flex flex-col gap-7 px-[18px] pb-12 pt-6 md:px-14">
+        <div className="grid grid-cols-[auto_1fr] items-start gap-5 rounded-2xl bg-ink p-6 text-white md:gap-7 md:p-7">
+          <span className="inline-flex self-start bg-lime p-1.5">
+            <PixelIcon kind="lock" size={18} />
+          </span>
+          <span className="text-base leading-[1.55] md:text-lg">
+            Your images are processed inside the extension and saved to your downloads. They don&rsquo;t leave the browser.
+            The extension sends anonymous usage counts, with no images and no web addresses, and you can turn them off in
+            the panel.
+          </span>
+        </div>
+        <div className="flex flex-col items-start justify-between gap-[18px] rounded-[18px] bg-lime p-6 shadow-[inset_0_0_0_2px_#0A0A0A] md:flex-row md:items-center md:p-9">
+          <h2 className="m-0 font-display text-[30px] font-bold leading-none tracking-[-0.04em] text-ink md:text-[40px]">
+            Put the toolbox in your browser.
+          </h2>
+          <a
+            href={STORE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`${btn} bg-white shadow-[inset_0_0_0_2px_#0A0A0A] hover:bg-ink hover:text-lime`}
+          >
+            <ChromeMark />
+            Add to Chrome · free
+          </a>
+        </div>
+      </section>
+    </main>
   );
 }
