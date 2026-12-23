@@ -16,17 +16,24 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ success: true });
     }
 
-    // Update contact to unsubscribed in Resend
-    await resend.contacts.update({
+    // Update contact to unsubscribed in Resend. The SDK takes the address as `email`
+    // (`id` is Resend's contact id) and returns { error } instead of throwing.
+    const { error } = await resend.contacts.update({
       audienceId,
-      id: email,
+      email: email.trim().toLowerCase(),
       unsubscribed: true,
     });
+
+    // Not on the list: nothing to unsubscribe, so the result is the same.
+    if (error && error.name !== "not_found") {
+      console.error("[unsubscribe] Resend error:", error.name, error.message);
+      return NextResponse.json({ error: "Could not unsubscribe" }, { status: 502 });
+    }
 
     return NextResponse.json({ success: true });
   } catch (err) {
     console.error("[unsubscribe] Error:", err instanceof Error ? err.message : err);
-    // Return success anyway — don't leak internal errors and assume unsubscribed
-    return NextResponse.json({ success: true });
+    // Don't tell someone they are unsubscribed when we don't know: the page shows the error.
+    return NextResponse.json({ error: "Could not unsubscribe" }, { status: 500 });
   }
 }
