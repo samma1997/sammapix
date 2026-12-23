@@ -530,3 +530,8 @@ body:has(main[data-nf]) footer { display: none; }
 .blog-art.legal h2 { margin-top: 0; }
 .blog-art.legal code, .blog-art.legal .bg-\[\#F5F5F5\] { background: #F6F6F1; font-family: var(--font-mono), ui-monospace, monospace; font-size: 0.85em; }
 .blog-art.legal p.font-medium { font-weight: 700; color: #0A0A0A; margin-top: 1.6em; }
+/* Blog: pulsanti scuri dentro gli articoli (il colore dei link li rendeva neri su nero)
+   e niente doppio pallino negli elenchi con la classe list-disc. */
+.blog-art a:is(.bg-gray-900, .bg-black, .bg-ink, [class*="bg-[#171717]"], [class*="bg-[#0A0A0A]"]) { color: #fff !important; text-decoration: none; background: #0A0A0A !important; }
+.blog-art a:is(.bg-gray-900, .bg-black, .bg-ink, [class*="bg-[#171717]"], [class*="bg-[#0A0A0A]"]):hover { background: #CCFF4D !important; color: #0A0A0A !important; }
+.blog-art ul > li { list-style: none !important; }
