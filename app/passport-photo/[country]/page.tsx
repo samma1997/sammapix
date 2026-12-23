@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import Link from "next/link";
-import { ArrowLeft, ArrowRight, Shield, Camera, CheckCircle2, Globe } from "lucide-react";
 import { APP_URL } from "@/lib/constants";
 import { getAllPassportPresets, getPassportPresetByCountry } from "@/lib/passport-presets";
 import PassportPhotoClient from "@/components/tools/PassportPhotoClient";
-import RelatedTools from "@/components/tools/RelatedTools";
+import ToolStage from "@/components/tool-ui/ToolStage";
+import ToolFaq from "@/components/tool-ui/ToolFaq";
+import { toolKind, stageText } from "@/lib/tool-kind";
+import { Crumbs, SeoTitle, ScaleSizes, QuickAnswer, ChipCloud } from "@/components/seo/SeoParts";
 import MetaViewContent from "@/components/tracking/MetaViewContent";
 
 // ---------------------------------------------------------------------------
@@ -88,15 +89,15 @@ export default async function PassportPhotoCountryPage({
   if (!preset) return notFound();
 
   const name = countryTitle(preset.label);
+  // "US Passport" / "China Visa" already say what the photo is for: don't repeat "Passport".
+  const what = /visa$/i.test(name) ? `${name} photo` : `${name.replace(/ passport$/i, "")} passport photo`;
+  const What = what.charAt(0).toUpperCase() + what.slice(1);
   const dims = preset.label.match(/\(([^)]+)\)/)?.[1] || "";
   const widthMm = Math.round(preset.widthPx / 11.81);
   const heightMm = Math.round(preset.heightPx / 11.81);
 
   // Related countries (same region or popular)
   const allPresets = getAllPassportPresets();
-  const otherCountries = allPresets
-    .filter((p) => p.country !== country)
-    .slice(0, 8);
 
   const softwareSchema = {
     "@context": "https://schema.org",
@@ -160,178 +161,60 @@ export default async function PassportPhotoCountryPage({
       />
       <MetaViewContent contentName={`Passport Photo ${name}`} contentCategory="tool" />
 
-      <main className="min-h-screen bg-white dark:bg-[#191919]">
-        {/* Nav */}
-        <div className="border-b border-[#E5E5E5] dark:border-[#2A2A2A]">
-          <div className="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex items-center gap-3">
-            <Link
-              href="/tools/passport-photo"
-              className="inline-flex items-center gap-1.5 text-xs text-[#737373] hover:text-[#171717] dark:hover:text-[#E5E5E5] transition-colors"
-            >
-              <ArrowLeft className="h-3 w-3" strokeWidth={1.5} />
-              Passport Photo Tool
-            </Link>
+      <main className="min-h-screen bg-white text-ink">
+        <section className="grid gap-8 px-4 pb-8 pt-7 md:px-14 md:pt-14 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:gap-12">
+          <div>
+            <Crumbs items={[{ label: "Tools", href: "/tools" }, { label: "Passport photo", href: "/tools/passport-photo" }, { label: name }]} />
+            <SeoTitle main={`${What.replace(/ photo$/, " Photo").replace(/ passport /, " Passport ")} Maker`} mark="Free" />
+            <p className="m-0 mt-3 max-w-[560px] text-[16px] leading-[1.5] text-grey">
+              Make a {what} ({dims}) in your browser: background removal, crop and the exact size.
+            </p>
           </div>
+          <ScaleSizes sizes={[{ label: `${preset.flag ?? ""} ${dims}`.trim(), width: preset.widthPx, height: preset.heightPx }]} box={130} />
+        </section>
+
+        <div className="px-4 md:px-14">
+          <QuickAnswer>
+            A {what} is <b>{dims}</b>, <b>{preset.widthPx}×{preset.heightPx} px</b> at 300 DPI, on a plain white background.
+          </QuickAnswer>
         </div>
 
-        {/* Hero */}
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 pt-10 pb-8 text-center">
-          <p className="text-3xl mb-3">{preset.flag}</p>
-          <h1 className="text-2xl sm:text-3xl font-bold text-[#171717] dark:text-[#E5E5E5] tracking-tight mb-3">
-            {name} Passport Photo Maker
-          </h1>
-          <p className="text-sm text-[#737373] max-w-lg mx-auto leading-relaxed">
-            Create a {name} passport photo ({dims}) in seconds.
-            Auto background removal, smart crop, and exact pixel dimensions.
-            100% free, private, and browser-based.
-          </p>
-
-          {/* Specs badges */}
-          <div className="flex items-center justify-center gap-4 mt-5 flex-wrap">
-            <span className="inline-flex items-center gap-1 text-[11px] text-[#737373] bg-[#F5F5F5] dark:bg-[#252525] px-2.5 py-1 rounded-full">
-              <Camera className="h-3 w-3" strokeWidth={1.5} />
-              {dims}
-            </span>
-            <span className="inline-flex items-center gap-1 text-[11px] text-[#737373] bg-[#F5F5F5] dark:bg-[#252525] px-2.5 py-1 rounded-full">
-              {preset.widthPx}×{preset.heightPx} px
-            </span>
-            <span className="inline-flex items-center gap-1 text-[11px] text-[#737373] bg-[#F5F5F5] dark:bg-[#252525] px-2.5 py-1 rounded-full">
-              <Shield className="h-3 w-3" strokeWidth={1.5} />
-              100% Private
-            </span>
-          </div>
+        <div className="px-[18px] pt-6 md:px-14 md:pt-8">
+          <ToolStage kind={toolKind("passport-photo")} text={stageText("passport-photo")}>
+            <PassportPhotoClient defaultCountry={country} />
+          </ToolStage>
         </div>
 
-        {/* Tool */}
-        <PassportPhotoClient defaultCountry={country} />
-
-        {/* Requirements section */}
-        <section className="max-w-3xl mx-auto px-4 sm:px-6 py-12">
-          <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mb-6">
-            {name} Passport Photo Requirements
-          </h2>
-          <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg overflow-hidden">
-            <table className="w-full text-sm">
+        <section className="px-4 py-12 md:px-14 md:py-16" aria-labelledby="req">
+          <h2 id="req" className="m-0 font-display text-[28px] font-bold tracking-[-0.045em] md:text-[40px]">{What} requirements</h2>
+          <div className="mt-6 overflow-hidden rounded-xl shadow-[inset_0_0_0_1.5px_#0A0A0A]">
+            <table className="w-full border-collapse text-left text-[15px]">
               <tbody>
-                <tr className="border-b border-[#E5E5E5] dark:border-[#2A2A2A]">
-                  <td className="px-4 py-3 font-medium text-[#525252] dark:text-[#A3A3A3] bg-[#FAFAFA] dark:bg-[#1E1E1E] w-1/3">Size</td>
-                  <td className="px-4 py-3 text-[#171717] dark:text-[#E5E5E5]">{dims}</td>
-                </tr>
-                <tr className="border-b border-[#E5E5E5] dark:border-[#2A2A2A]">
-                  <td className="px-4 py-3 font-medium text-[#525252] dark:text-[#A3A3A3] bg-[#FAFAFA] dark:bg-[#1E1E1E]">Pixels</td>
-                  <td className="px-4 py-3 text-[#171717] dark:text-[#E5E5E5]">{preset.widthPx} × {preset.heightPx} px (300 DPI)</td>
-                </tr>
-                <tr className="border-b border-[#E5E5E5] dark:border-[#2A2A2A]">
-                  <td className="px-4 py-3 font-medium text-[#525252] dark:text-[#A3A3A3] bg-[#FAFAFA] dark:bg-[#1E1E1E]">Background</td>
-                  <td className="px-4 py-3 text-[#171717] dark:text-[#E5E5E5]">Plain white</td>
-                </tr>
-                <tr className="border-b border-[#E5E5E5] dark:border-[#2A2A2A]">
-                  <td className="px-4 py-3 font-medium text-[#525252] dark:text-[#A3A3A3] bg-[#FAFAFA] dark:bg-[#1E1E1E]">Format</td>
-                  <td className="px-4 py-3 text-[#171717] dark:text-[#E5E5E5]">JPEG (95% quality)</td>
-                </tr>
-                <tr>
-                  <td className="px-4 py-3 font-medium text-[#525252] dark:text-[#A3A3A3] bg-[#FAFAFA] dark:bg-[#1E1E1E]">Use for</td>
-                  <td className="px-4 py-3 text-[#171717] dark:text-[#E5E5E5]">{preset.description}</td>
-                </tr>
+                {[
+                  ["Size", dims],
+                  ["Pixels", `${preset.widthPx} × ${preset.heightPx} px (300 DPI)`],
+                  ["Background", "Plain white"],
+                  ["Format", "JPEG (95% quality)"],
+                  ["Use for", preset.description],
+                ].map(([k, v], i) => (
+                  <tr key={k} className={i ? "border-t border-hair" : ""}>
+                    <th scope="row" className="w-1/3 bg-paper px-4 py-3 font-medium text-grey">{k}</th>
+                    <td className="px-4 py-3 font-bold">{v}</td>
+                  </tr>
+                ))}
               </tbody>
             </table>
           </div>
         </section>
 
-        {/* FAQ */}
-        <section className="max-w-3xl mx-auto px-4 sm:px-6 pb-12">
-          <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mb-6 text-center">
-            Frequently Asked Questions
-          </h2>
-          <div className="space-y-4">
-            {faqSchema.mainEntity.map((faq, i) => (
-              <details
-                key={i}
-                className="group border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md"
-              >
-                <summary className="flex items-center justify-between px-4 py-3 cursor-pointer text-sm font-medium text-[#171717] dark:text-[#E5E5E5] hover:bg-[#FAFAFA] dark:hover:bg-[#1E1E1E] rounded-md">
-                  {faq.name}
-                  <span className="text-[#A3A3A3] group-open:rotate-45 transition-transform text-lg leading-none">
-                    +
-                  </span>
-                </summary>
-                <div className="px-4 pb-4 text-xs text-[#737373] leading-relaxed">
-                  {faq.acceptedAnswer.text}
-                </div>
-              </details>
-            ))}
-          </div>
-        </section>
-
-        {/* Other countries */}
-        <section className="max-w-3xl mx-auto px-4 sm:px-6 pb-12">
-          <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mb-4">
-            Other Countries
-          </h2>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-            {otherCountries.map((p) => (
-              <Link
-                key={p.country}
-                href={`/passport-photo/${p.country}`}
-                className="flex items-center gap-2 px-3 py-2.5 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md hover:border-[#A3A3A3] hover:bg-[#FAFAFA] dark:hover:bg-[#1E1E1E] transition-colors"
-              >
-                <span className="text-base">{p.flag}</span>
-                <span className="text-xs font-medium text-[#171717] dark:text-[#E5E5E5] truncate">
-                  {countryTitle(p.label)}
-                </span>
-              </Link>
-            ))}
-          </div>
-          <p className="mt-3 text-center">
-            <Link
-              href="/tools/passport-photo"
-              className="text-xs text-[#6366F1] hover:text-[#4F46E5] font-medium"
-            >
-              View all {allPresets.length} countries &rarr;
-            </Link>
-          </p>
-        </section>
-
-        {/* Cross-category links */}
-        <section className="max-w-3xl mx-auto px-4 sm:px-6 pb-12">
-          <h2 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-4">
-            More tools
-          </h2>
-          <div className="flex flex-wrap gap-2">
-            <Link
-              href="/passport-photo"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-[#6366F1]/30 dark:border-[#6366F1]/20 rounded-md text-[#6366F1] hover:bg-[#6366F1]/5 bg-white dark:bg-[#1E1E1E] transition-colors"
-            >
-              All 140+ countries <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
-            </Link>
-            <Link
-              href="/compress-to/200kb"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md text-[#525252] hover:border-[#A3A3A3] hover:text-[#171717] dark:text-[#E5E5E5] bg-white dark:bg-[#1E1E1E] transition-colors"
-            >
-              Compress to 200KB
-              <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
-            </Link>
-            <Link
-              href="/resize/passport"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md text-[#525252] hover:border-[#A3A3A3] hover:text-[#171717] dark:text-[#E5E5E5] bg-white dark:bg-[#1E1E1E] transition-colors"
-            >
-              Resize for Passport
-              <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
-            </Link>
-            <Link
-              href="/blog/passport-photo-requirements-2026"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md text-[#525252] hover:border-[#A3A3A3] hover:text-[#171717] dark:text-[#E5E5E5] bg-white dark:bg-[#1E1E1E] transition-colors"
-            >
-              Guide: Passport Photo Requirements
-              <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
-            </Link>
-          </div>
-        </section>
-
-        {/* Related tools */}
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 pb-16">
-          <RelatedTools toolId="passport-photo" />
+        <div className="bg-paper [&>section]:bg-paper">
+          <ToolFaq title="Questions" items={faqSchema.mainEntity.map((f) => ({ q: f.name, a: f.acceptedAnswer.text }))} />
         </div>
+
+        <ChipCloud
+          title="Other countries"
+          items={allPresets.filter((p) => p.country !== country).map((p) => ({ label: countryTitle(p.label), href: `/passport-photo/${p.country}` }))}
+        />
       </main>
     </>
   );
