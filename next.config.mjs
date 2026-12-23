@@ -82,13 +82,19 @@ const nextConfig = {
           { key: "Content-Security-Policy", value: "frame-ancestors 'none'" },
         ],
       },
-      // Static assets — immutable cache for hashed files
-      {
-        source: "/_next/static/:path*",
-        headers: [
-          { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
-        ],
-      },
+      // Static assets — immutable cache for hashed files. Only in production:
+      // in `next dev` the chunk names are NOT hashed, so a year-long cache makes
+      // the browser run stale code after an edit (crash «reading 'call'»).
+      ...(process.env.NODE_ENV === "production"
+        ? [
+            {
+              source: "/_next/static/:path*",
+              headers: [
+                { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
+              ],
+            },
+          ]
+        : []),
       // libarchive.js assets — correct MIME types required
       {
         source: "/libarchive-worker.js",
