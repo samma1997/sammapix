@@ -116,7 +116,16 @@ export default function PricingView() {
   const fmt = (c: number) => num((c / 100).toFixed(c % 100 === 0 ? 0 : 2));
   const savePercent = Math.round((1 - 65 / (9 * 12)) * 100);
   const proPrice = `${curr}${fmt(annual ? annualCents : monthlyCents)}`;
-  const proPer = annual ? (isIt ? "all’anno" : "per year") : isIt ? "al mese" : "per month";
+  const proPeriod = annual ? (isIt ? "all’anno" : "per year") : isIt ? "al mese" : "per month";
+  const fullCents = annual ? (isIt ? 6499 : 6500) : isIt ? 899 : 900;
+  const nowCents = annual ? annualCents : monthlyCents;
+  // Con lo sconto founding attivo si vede anche il prezzo pieno, altrimenti la cifra non si capisce.
+  const proPer: React.ReactNode = nowCents < fullCents ? (
+    <>
+      {proPeriod} · <s>{curr}{fmt(fullCents)}</s>{" "}
+      <b className="text-lime">{Math.round((1 - nowCents / fullCents) * 100)}% {isIt ? "di sconto" : "off"}</b>
+    </>
+  ) : proPeriod;
 
   const t = isIt
     ? {
@@ -155,7 +164,7 @@ export default function PricingView() {
   };
 
   const btn = "inline-flex h-12 w-full items-center justify-center rounded-[10px] px-4 text-[15px] font-bold transition-colors duration-150 ease-[cubic-bezier(.32,.72,0,1)] disabled:opacity-60";
-  const plans: { key: PlanKey; name: string; price: string; per: string; head: string; cell: string; cta: React.ReactNode }[] = [
+  const plans: { key: PlanKey; name: string; price: string; per: React.ReactNode; head: string; cell: string; cta: React.ReactNode }[] = [
     {
       key: "free", name: t.free, price: `${curr}0`, per: t.forever, head: "bg-white text-ink", cell: "bg-white text-ink",
       cta: <Link href={isIt ? "/it" : "/tools"} className={`${btn} bg-ink text-white hover:bg-lime hover:text-ink`}>{t.startFree}</Link>,
