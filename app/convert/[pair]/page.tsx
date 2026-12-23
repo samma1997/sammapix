@@ -1,8 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, Shield, Zap, Layers, CheckCircle2 } from "lucide-react";
 import { APP_URL, APP_NAME } from "@/lib/constants";
+import ToolFaq from "@/components/tool-ui/ToolFaq";
+import ConvertToolEmbed, { type ConvertToolId } from "@/components/seo/ConvertToolEmbed";
+
+const EMBEDDED: ConvertToolId[] = ["compress", "convert-video", "extract-audio", "heic", "jxl", "raw-converter", "webp"];
+import { Crumbs, SeoTitle, QuickAnswer, StepsRow, ChipCloud } from "@/components/seo/SeoParts";
 
 // ---------------------------------------------------------------------------
 // Data model
@@ -56,13 +60,13 @@ const CONVERSIONS: Record<string, ConversionData> = {
     toLabel: "JPG",
     toolPath: "/tools/heic",
     toolLabel: "Open HEIC Converter",
-    tagline: "Convert iPhone HEIC photos to universally-compatible JPG- free, instant, no upload.",
+    tagline: "Convert iPhone HEIC photos to universally-compatible JPG- free and instant.",
     whyCopy:
       "HEIC is Apple's default photo format since iOS 11. It offers excellent compression but most Windows PCs, websites, and apps cannot open it natively. Converting HEIC to JPG makes your photos work everywhere- from email attachments to social media uploads- without any software installs on the recipient's side.",
     qualityNote:
       "Converting HEIC to JPG involves recompression. At quality 80–90 the visual difference is invisible to the human eye, and the resulting file is typically 40–60 % smaller than the original HEIC.",
     technicalNote:
-      "SammaPix decodes the HEIC file entirely inside your browser using a WebAssembly-based HEIC decoder (libheif), then re-encodes it as JPEG using the Canvas API. Your photos never leave your device.",
+      "Photos up to 4.4 MB are sent to our server, converted and sent back; bigger ones are decoded in your browser with a WebAssembly HEIC decoder (libheif). The result is re-encoded with the Canvas API.",
     formatTable: [
       {
         format: "HEIC",
@@ -100,7 +104,7 @@ const CONVERSIONS: Record<string, ConversionData> = {
       },
       {
         q: "Is it safe to convert my iPhone photos online?",
-        a: "With SammaPix, yes- conversion happens 100 % inside your browser. No image data is sent to any server. You can even disconnect from the internet after the page loads and the tool still works.",
+        a: "Photos up to 4.4 MB are sent to our server only to be converted and sent straight back; they are not saved. Bigger photos are converted inside your browser and never leave your device.",
       },
       {
         q: "Can I convert multiple HEIC files at once?",
@@ -125,13 +129,13 @@ const CONVERSIONS: Record<string, ConversionData> = {
     toLabel: "PNG",
     toolPath: "/tools/heic",
     toolLabel: "Open HEIC Converter",
-    tagline: "Convert iPhone HEIC photos to lossless PNG- free, browser-based, no server upload.",
+    tagline: "Convert iPhone HEIC photos to lossless PNG- free and instant.",
     whyCopy:
       "While JPG is the most common conversion target, PNG gives you a pixel-perfect lossless copy of your HEIC photo. This is the right choice when you need to edit the image further in Photoshop or Figma, use it as a design asset, or need to preserve exact colour data without any generation loss.",
     qualityNote:
       "PNG is lossless: the output contains every pixel from the original HEIC image without compression artefacts. The file size will be larger than JPG but you gain zero quality loss- ideal for source files you will edit later.",
     technicalNote:
-      "The HEIC file is decoded in-browser via a WebAssembly HEIC decoder, then the raw pixel data is written to a Canvas element and exported as PNG via `canvas.toBlob('image/png')`. No server involved.",
+      "Photos up to 4.4 MB are sent to our server, converted and sent back; bigger ones are decoded in your browser with a WebAssembly HEIC decoder (libheif). The pixels are then exported with the Canvas API.",
     formatTable: [
       {
         format: "HEIC",
@@ -1780,7 +1784,7 @@ const CONVERSIONS: Record<string, ConversionData> = {
     qualityNote:
       "Both HEIC and WebP are modern high-efficiency formats. At quality 80, WebP produces files roughly the same size as HEIC with indistinguishable visual quality. The output is ideal for web use- dramatically smaller than JPG while looking identical.",
     technicalNote:
-      "The HEIC file is decoded in-browser via a WebAssembly-based HEIC decoder (libheif), the raw pixel data is drawn onto a Canvas element, and exported as WebP via `canvas.toBlob('image/webp', quality)`. Your photos never leave your device.",
+      "Photos up to 4.4 MB are sent to our server, converted and sent back; bigger ones are decoded in your browser with a WebAssembly HEIC decoder (libheif). The pixels are then exported with the Canvas API.",
     formatTable: [
       {
         format: "HEIC",
@@ -2451,315 +2455,92 @@ export default async function ConvertPairPage({
   if (!data) notFound();
 
   const jsonLd = buildJsonLd(pair, data);
+  const toolId = EMBEDDED.find((t) => `/tools/${t}` === data.toolPath);
+  const relatedPairs = data.related.filter((r) => CONVERSIONS[r]);
 
   return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: jsonLd }}
+    <main className="min-h-screen bg-white text-ink">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
+
+      <section className="grid gap-8 px-4 pb-8 pt-7 md:px-14 md:pt-14 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:gap-12">
+        <div>
+          <Crumbs items={[{ label: "Tools", href: "/tools" }, { label: "Convert", href: "/convert" }, { label: `${data.fromLabel} to ${data.toLabel}` }]} />
+          <SeoTitle main={`Convert ${data.fromLabel} to ${data.toLabel}`} mark="Free Online" />
+          <p className="m-0 mt-3 max-w-[560px] text-[16px] leading-[1.5] text-grey">{data.tagline}</p>
+        </div>
+        <div className="flex items-center gap-3" aria-hidden="true">
+          <span className="grid h-24 w-24 place-items-center rounded-xl font-mono text-[15px] font-bold shadow-[inset_0_0_0_1.5px_#0A0A0A] md:h-28 md:w-28">{data.fromLabel}</span>
+          <span className="font-display text-[28px] font-bold">→</span>
+          <span className="grid h-24 w-24 place-items-center rounded-xl bg-lime font-mono text-[15px] font-bold shadow-[inset_0_0_0_1.5px_#0A0A0A] md:h-28 md:w-28">{data.toLabel}</span>
+        </div>
+      </section>
+
+      <div className="px-4 md:px-14">
+        <QuickAnswer>
+          Drop your <b>{data.fromLabel}</b> files in the tool below and download them as <b>{data.toLabel}</b>. {data.qualityNote}
+        </QuickAnswer>
+      </div>
+
+      <div id="tool" className="px-[18px] pt-6 md:px-14 md:pt-8">
+        {toolId ? (
+          <ConvertToolEmbed id={toolId} />
+        ) : (
+          <Link href={data.toolPath} className="inline-flex h-12 items-center rounded-[10px] bg-ink px-6 text-[15px] font-bold text-white">{data.toolLabel} →</Link>
+        )}
+      </div>
+
+      <section className="px-4 pt-12 md:px-14 md:pt-16" aria-labelledby="why-heading">
+        <h2 id="why-heading" className="m-0 font-display text-[28px] font-bold tracking-[-0.045em] md:text-[40px]">Why convert {data.fromLabel} to {data.toLabel}?</h2>
+        <p className="m-0 mt-4 max-w-[760px] text-[16px] leading-[1.6] text-ink/80">{data.whyCopy}</p>
+      </section>
+
+      <section className="px-4 pt-12 md:px-14 md:pt-16" aria-labelledby="formats-heading">
+        <h2 id="formats-heading" className="m-0 font-display text-[28px] font-bold tracking-[-0.045em] md:text-[40px]">Format comparison</h2>
+        <div className="mt-6 overflow-x-auto rounded-xl shadow-[inset_0_0_0_1.5px_#0A0A0A]">
+          <table className="w-full min-w-[640px] border-collapse text-left text-[14px]">
+            <thead>
+              <tr className="bg-ink font-mono text-[10px] uppercase tracking-[0.06em] text-white">
+                <th className="px-4 py-3 font-bold">Format</th><th className="px-4 py-3 font-bold">File size</th><th className="px-4 py-3 font-bold">Quality</th><th className="px-4 py-3 font-bold">Compatibility</th><th className="px-4 py-3 font-bold">Use case</th>
+              </tr>
+            </thead>
+            <tbody>
+              {data.formatTable.map((row) => (
+                <tr key={row.format} className="border-t border-hair">
+                  <td className="whitespace-nowrap px-4 py-3 font-bold">{row.format}</td>
+                  <td className="px-4 py-3 text-grey">{row.fileSize}</td>
+                  <td className="px-4 py-3 text-grey">{row.quality}</td>
+                  <td className="px-4 py-3 text-grey">{row.compatibility}</td>
+                  <td className="px-4 py-3 text-grey">{row.useCase}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <StepsRow
+        title={`How to convert ${data.fromLabel} to ${data.toLabel}`}
+        steps={[
+          `Drop your ${data.fromLabel} files in the tool above, or click to choose them.`,
+          `The tool converts them to ${data.toLabel}.`,
+          `Download your ${data.toLabel} files.`,
+        ]}
       />
 
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 py-14">
-
-        {/* Breadcrumb */}
-        <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-[#A3A3A3] mb-10">
-          <Link href="/" className="hover:text-[#525252] transition-colors">
-            {APP_NAME}
-          </Link>
-          <span>/</span>
-          <Link href="/convert" className="hover:text-[#525252] transition-colors">
-            Convert
-          </Link>
-          <span>/</span>
-          <span className="text-[#525252]">
-            {data.fromLabel} to {data.toLabel}
-          </span>
-        </nav>
-
-        {/* H1 */}
-        <h1 className="text-2xl font-bold text-[#171717] dark:text-[#E5E5E5] mb-3 leading-snug">
-          Convert {data.fromLabel} to {data.toLabel} Free Online - No Upload
-        </h1>
-        <p className="text-sm text-[#737373] leading-relaxed mb-8">
-          {data.tagline}
-        </p>
-
-        {/* Primary CTA */}
-        <Link
-          href={data.toolPath}
-          className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#171717] text-white text-sm font-medium rounded-md hover:bg-[#262626] transition-colors mb-14"
-        >
-          {data.toolLabel}
-          <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
-        </Link>
-
-        {/* Why convert section */}
-        <section aria-labelledby="why-heading">
-          <h2
-            id="why-heading"
-            className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4"
-          >
-            Why convert {data.fromLabel} to {data.toLabel}?
-          </h2>
-          <p className="text-sm text-[#737373] leading-relaxed mb-4">
-            {data.whyCopy}
-          </p>
-          <p className="text-sm text-[#737373] leading-relaxed mb-4">
-            {data.qualityNote}
-          </p>
-        </section>
-
-        {/* Comparison table */}
-        <section aria-labelledby="formats-heading">
-          <h2
-            id="formats-heading"
-            className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4"
-          >
-            Format comparison
-          </h2>
-          <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md overflow-x-auto mb-4">
-            <table className="w-full text-xs text-left min-w-[560px]">
-              <thead>
-                <tr className="bg-[#FAFAFA] dark:bg-[#1F1F1F] border-b border-[#E5E5E5] dark:border-[#2A2A2A]">
-                  <th className="px-4 py-3 font-medium text-[#525252] dark:text-[#A3A3A3]">Format</th>
-                  <th className="px-4 py-3 font-medium text-[#525252] dark:text-[#A3A3A3]">File Size</th>
-                  <th className="px-4 py-3 font-medium text-[#525252] dark:text-[#A3A3A3]">Quality</th>
-                  <th className="px-4 py-3 font-medium text-[#525252] dark:text-[#A3A3A3]">Compatibility</th>
-                  <th className="px-4 py-3 font-medium text-[#525252] dark:text-[#A3A3A3]">Use Case</th>
-                </tr>
-              </thead>
-              <tbody>
-                {data.formatTable.map((row, i) => (
-                  <tr
-                    key={row.format}
-                    className={
-                      i % 2 === 0
-                        ? "bg-white dark:bg-[#191919]"
-                        : "bg-[#FAFAFA] dark:bg-[#1A1A1A]"
-                    }
-                  >
-                    <td className="px-4 py-3 font-medium text-[#171717] dark:text-[#E5E5E5] whitespace-nowrap">
-                      {row.format}
-                    </td>
-                    <td className="px-4 py-3 text-[#737373]">{row.fileSize}</td>
-                    <td className="px-4 py-3 text-[#737373]">{row.quality}</td>
-                    <td className="px-4 py-3 text-[#737373]">{row.compatibility}</td>
-                    <td className="px-4 py-3 text-[#737373]">{row.useCase}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </section>
-
-        {/* How to convert- 3-step guide */}
-        <section aria-labelledby="howto-heading">
-          <h2
-            id="howto-heading"
-            className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4"
-          >
-            How to convert {data.fromLabel} to {data.toLabel}
-          </h2>
-          <ol className="space-y-4 mb-6">
-            {[
-              {
-                step: "1",
-                title: `Open the ${data.fromLabel} to ${data.toLabel} converter`,
-                body: `Click the button above or go directly to ${data.toolPath.replace("/tools/", "/tools/")}. No signup required- the tool is free and works instantly in your browser.`,
-              },
-              {
-                step: "2",
-                title: "Drop your files",
-                body: `Drag and drop your ${data.fromLabel} files onto the upload area, or click to browse. You can convert up to 20 files at once on the free plan (500 on Pro).`,
-              },
-              {
-                step: "3",
-                title: `Download your ${data.toLabel} files`,
-                body: `Click Download on each file or use Download All as ZIP to save everything at once. All processing happens in your browser- nothing is uploaded to a server.`,
-              },
-            ].map((item) => (
-              <li key={item.step} className="flex gap-4">
-                <span className="flex-shrink-0 w-7 h-7 rounded-full bg-[#F5F5F5] dark:bg-[#262626] border border-[#E5E5E5] dark:border-[#2A2A2A] flex items-center justify-center text-xs font-semibold text-[#525252] dark:text-[#A3A3A3]">
-                  {item.step}
-                </span>
-                <div>
-                  <p className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5] mb-0.5">
-                    {item.title}
-                  </p>
-                  <p className="text-sm text-[#737373] leading-relaxed">{item.body}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-
-          <Link
-            href={data.toolPath}
-            className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#171717] text-white text-sm font-medium rounded-md hover:bg-[#262626] transition-colors"
-          >
-            {data.toolLabel}
-            <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
-          </Link>
-        </section>
-
-        {/* Why SammaPix */}
-        <section aria-labelledby="why-sammapix-heading">
-          <h2
-            id="why-sammapix-heading"
-            className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4"
-          >
-            Why SammaPix?
-          </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            {[
-              {
-                icon: Shield,
-                title: "Complete privacy",
-                body: "Your files never leave your device. All conversion happens inside your browser using the Canvas API and WebAssembly.",
-              },
-              {
-                icon: Zap,
-                title: "Instant results",
-                body: "No upload, no queue, no waiting for a server. Conversion starts the moment you drop your files.",
-              },
-              {
-                icon: Layers,
-                title: "True batch processing",
-                body: "Convert up to 20 files at once on free (500 on Pro) and download them all as a ZIP. No signup required.",
-              },
-              {
-                icon: CheckCircle2,
-                title: "Always free",
-                body: "Core conversion tools are free forever. No watermarks, no file size caps on common formats, no account required.",
-              },
-            ].map(({ icon: Icon, title, body }) => (
-              <div
-                key={title}
-                className="p-4 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md bg-white dark:bg-[#191919]"
-              >
-                <div className="flex items-center gap-2 mb-2">
-                  <Icon className="h-4 w-4 text-[#525252] dark:text-[#A3A3A3]" strokeWidth={1.5} />
-                  <p className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5]">{title}</p>
-                </div>
-                <p className="text-xs text-[#737373] leading-relaxed">{body}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* FAQ */}
-        <section aria-labelledby="faq-heading">
-          <h2
-            id="faq-heading"
-            className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4"
-          >
-            Frequently asked questions
-          </h2>
-          <div className="space-y-0 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md divide-y divide-[#E5E5E5] dark:divide-[#2A2A2A] overflow-hidden">
-            {data.faqs.map((faq) => (
-              <div key={faq.q} className="px-5 py-4 bg-white dark:bg-[#191919]">
-                <p className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5] mb-1.5">
-                  {faq.q}
-                </p>
-                <p className="text-sm text-[#737373] leading-relaxed">{faq.a}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* Related blog articles */}
-        {data.blogSlugs.length > 0 && (
-          <section aria-labelledby="blog-heading">
-            <h2
-              id="blog-heading"
-              className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4"
-            >
-              Related articles
-            </h2>
-            <ul className="space-y-2">
-              {data.blogSlugs.map(({ slug, title }) => (
-                <li key={slug}>
-                  <Link
-                    href={`/blog/${slug}`}
-                    className="text-sm text-[#525252] dark:text-[#A3A3A3] hover:text-[#171717] dark:hover:text-[#E5E5E5] underline underline-offset-2 transition-colors"
-                  >
-                    {title}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
-
-        {/* Sitemap internal links for SEO */}
-        <section aria-labelledby="tools-heading" className="mt-10">
-          <h2 id="tools-heading" className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mb-4">
-            More conversion tools
-          </h2>
-          <div className="flex flex-wrap gap-2">
-            <Link href="/convert" className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-[#6366F1]/30 dark:border-[#6366F1]/20 rounded-md text-[#6366F1] hover:bg-[#6366F1]/5 bg-white dark:bg-[#1E1E1E] transition-colors">
-              All conversions
-              <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
-            </Link>
-            <Link href="/tools/compress" className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md text-[#525252] hover:border-[#A3A3A3] hover:text-[#171717] dark:text-[#E5E5E5] bg-white dark:bg-[#1E1E1E] transition-colors">
-              Compress images
-              <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
-            </Link>
-            <Link href="/tools/webp" className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md text-[#525252] hover:border-[#A3A3A3] hover:text-[#171717] dark:text-[#E5E5E5] bg-white dark:bg-[#1E1E1E] transition-colors">
-              Convert to WebP
-              <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
-            </Link>
-            <Link href="/compress-to/100kb" className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md text-[#525252] hover:border-[#A3A3A3] hover:text-[#171717] dark:text-[#E5E5E5] bg-white dark:bg-[#1E1E1E] transition-colors">
-              Compress to 100KB
-              <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
-            </Link>
-            <Link href="/resize/instagram" className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md text-[#525252] hover:border-[#A3A3A3] hover:text-[#171717] dark:text-[#E5E5E5] bg-white dark:bg-[#1E1E1E] transition-colors">
-              Resize for Instagram
-              <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
-            </Link>
-          </div>
-        </section>
-
-        {/* Related conversions */}
-        <section aria-labelledby="related-heading">
-          <h2
-            id="related-heading"
-            className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mt-10 mb-4"
-          >
-            Other conversions
-          </h2>
-          <div className="flex flex-wrap gap-2">
-            {data.related.map((relatedPair) => {
-              const rel = CONVERSIONS[relatedPair];
-              if (!rel) return null;
-              return (
-                <Link
-                  key={relatedPair}
-                  href={`/convert/${relatedPair}`}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#F5F5F5] dark:bg-[#262626] border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md text-xs font-medium text-[#525252] dark:text-[#A3A3A3] hover:bg-[#EBEBEB] dark:hover:bg-[#2F2F2F] transition-colors"
-                >
-                  {rel.fromLabel} to {rel.toLabel}
-                  <ArrowRight className="h-3 w-3" strokeWidth={1.5} />
-                </Link>
-              );
-            })}
-          </div>
-        </section>
-
-        {/* Bottom CTA */}
-        <div className="mt-14 pt-8 border-t border-[#E5E5E5] dark:border-[#2A2A2A] text-center">
-          <p className="text-sm text-[#737373] mb-4">
-            Ready to convert? It takes less than 10 seconds.
-          </p>
-          <Link
-            href={data.toolPath}
-            className="inline-flex items-center gap-2 px-6 py-3 bg-[#171717] text-white text-sm font-medium rounded-md hover:bg-[#262626] transition-colors"
-          >
-            {data.toolLabel}
-            <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
-          </Link>
-        </div>
-
+      <div className="bg-paper [&>section]:bg-paper">
+        <ToolFaq title="Questions" items={data.faqs} />
       </div>
-    </>
+
+      {data.blogSlugs.length > 0 && (
+        <ChipCloud title="Related guides" items={data.blogSlugs.map((b) => ({ label: b.title, href: `/blog/${b.slug}` }))} />
+      )}
+
+      {relatedPairs.length > 0 && (
+        <ChipCloud
+          title="Other conversions"
+          items={relatedPairs.map((r) => ({ label: `${CONVERSIONS[r].fromLabel} to ${CONVERSIONS[r].toLabel}`, href: `/convert/${r}`, hot: true }))}
+        />
+      )}
+    </main>
   );
 }
