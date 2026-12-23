@@ -106,7 +106,7 @@ export default function CrossToolToast() {
             🎉
           </div>
           <div className="flex-1 min-w-0">
-            <p className="text-xs font-semibold uppercase tracking-wide text-[#10B981] mb-1">
+            <p className="text-xs font-semibold uppercase tracking-wide text-ink mb-1">
               Done!
             </p>
             <p className="text-sm font-medium text-ink mb-1">
@@ -128,7 +128,7 @@ export default function CrossToolToast() {
             type="button"
             onClick={() => setOpen(false)}
             aria-label="Dismiss"
-            className="flex-shrink-0 -mt-1 -mr-1 p-1.5 rounded-md text-grey/70 hover:text-grey hover:bg-paper transition-colors"
+            className="flex-shrink-0 -mt-1 -mr-1 p-1.5 rounded-md text-grey hover:text-grey hover:bg-paper transition-colors"
           >
             <X className="h-4 w-4" />
           </button>

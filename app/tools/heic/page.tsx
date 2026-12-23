@@ -56,19 +56,19 @@ export const metadata: Metadata = {
 
 const features = [
   {
-    icon: <Smartphone className="h-5 w-5 text-gray-700 dark:text-gray-400" strokeWidth={1.5} />,
+    icon: <Smartphone className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "Convert iPhone photos",
     description:
       "Every iPhone photo taken since iOS 11 is HEIC. SammaPix converts them instantly to universally supported JPG or WebP.",
   },
   {
-    icon: <Layers className="h-5 w-5 text-gray-700 dark:text-gray-400" strokeWidth={1.5} />,
+    icon: <Layers className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "Batch conversion",
     description:
       "Convert up to 20 HEIC files at once on the free plan. Pro users can batch convert 500 files in a single session.",
   },
   {
-    icon: <FileImage className="h-5 w-5 text-gray-700 dark:text-gray-400" strokeWidth={1.5} />,
+    icon: <FileImage className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "JPG or WebP output",
     description:
       "Choose JPG for maximum compatibility or WebP for ~25% smaller files. Adjustable quality from 60% to 100%.",
@@ -120,7 +120,7 @@ export default function HeicPage() {
 
       {/* Features */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
           <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Why use SammaPix to convert HEIC?
           </h2>
@@ -128,9 +128,9 @@ export default function HeicPage() {
             {features.map((f) => (
               <div
                 key={f.title}
-                className="p-5 border border-hair bg-white"
+                className="rounded-2xl bg-white p-5 shadow-[inset_0_0_0_1.5px_#0A0A0A]"
               >
-                <div className="h-9 w-9 border border-hair bg-paper flex items-center justify-center mb-4">
+                <div className="mb-4 flex h-10 w-10 items-center justify-center bg-lime">
                   {f.icon}
                 </div>
                 <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
@@ -145,7 +145,7 @@ export default function HeicPage() {
 
       {/* Long-form SEO content */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
           <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             What is HEIC?
           </h2>
@@ -160,7 +160,7 @@ export default function HeicPage() {
           <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
             Why convert HEIC to JPG?
           </h3>
-          <ul className="text-sm text-grey leading-relaxed space-y-2 list-none pl-0 mb-6">
+          <ul className="text-[15px] md:text-base text-grey leading-[1.65] space-y-2 list-none pl-0 mb-6">
             <li className="flex items-start gap-2">
               <span className="text-ink mt-0.5"> - </span>
               Windows and older software often cannot open HEIC files natively
@@ -199,7 +199,7 @@ export default function HeicPage() {
           </h3>
           <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-4">
             SammaPix uses a server-side conversion pipeline powered by{" "}
-            <code className="text-xs bg-paper px-1.5 py-0.5 border border-hair">
+            <code className="bg-paper px-1.5 py-0.5 font-mono text-[13px] text-ink">
               heic-convert
             </code>
             , a pure JavaScript/WebAssembly library that does not require native system libraries.

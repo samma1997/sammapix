@@ -219,21 +219,21 @@ export default function QrCodeGeneratorPage() {
       </section>
 
       {/* ── Related tools ── */}
-      <div className="max-w-[760px] px-[18px] md:px-14 pb-8">
+      <div>
         <RelatedTools toolId="qr-code-generator" />
       </div>
 
       {/* ── SEO content ── */}
-      <div className="bg-white border-t border-hair">
+      <div className="bg-white border-t border-ink">
         <div className="max-w-[760px] px-[18px] md:px-14 py-12 space-y-10">
 
           {/* About */}
           <section>
-            <h2 className="font-display m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
+            <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
               Generate QR codes without uploading anything
             </h2>
             <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-3">
-              This tool uses the open-source <code className="text-xs font-mono bg-gray-100 px-1 py-0.5">qrcode</code> library to generate QR codes entirely inside your browser. No server receives your data — not the URL, not the Wi-Fi password, not anything you type. The QR code is rendered on an HTML Canvas and can be exported as PNG or as an SVG vector.
+              This tool uses the open-source <code className="bg-paper px-1.5 py-0.5 font-mono text-[13px] text-ink">qrcode</code> library to generate QR codes entirely inside your browser. No server receives your data — not the URL, not the Wi-Fi password, not anything you type. The QR code is rendered on an HTML Canvas and can be exported as PNG or as an SVG vector.
             </p>
             <p className="text-[15px] md:text-base text-grey leading-[1.65]">
               The generated codes are standard QR Code Model 2, compatible with all modern smartphone cameras and barcode apps. They contain no watermark and have no usage restrictions — commercial use is fine.
@@ -242,7 +242,7 @@ export default function QrCodeGeneratorPage() {
 
           {/* Presets */}
           <section>
-            <h2 className="font-display m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
+            <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
               Four content presets
             </h2>
             <div className="grid sm:grid-cols-2 gap-4">
@@ -252,9 +252,9 @@ export default function QrCodeGeneratorPage() {
                 { title: "Wi-Fi", desc: "Guests scan the code and join your network automatically, no typing needed. Supports WPA, WEP and open networks." },
                 { title: "Email", desc: "Encodes a mailto: link. Scanning opens the default email app with the address pre-filled." },
               ].map(({ title, desc }) => (
-                <div key={title} className="px-4 py-4 border border-hair bg-white">
+                <div key={title} className="rounded-2xl bg-white p-5 shadow-[inset_0_0_0_1.5px_#0A0A0A]">
                   <p className="text-[15px] md:text-base font-semibold text-ink mb-1.5">{title}</p>
-                  <p className="text-xs text-grey leading-[1.65]">{desc}</p>
+                  <p className="text-[13px] md:text-sm text-grey leading-[1.65]">{desc}</p>
                 </div>
               ))}
             </div>
@@ -262,7 +262,7 @@ export default function QrCodeGeneratorPage() {
 
           {/* PNG vs SVG */}
           <section>
-            <h2 className="font-display m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
+            <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
               PNG vs SVG — which format to download?
             </h2>
             <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-3">
@@ -275,7 +275,7 @@ export default function QrCodeGeneratorPage() {
 
           {/* Related tools inline links */}
           <section>
-            <h2 className="font-display m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
+            <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
               Related tools
             </h2>
             <div className="grid sm:grid-cols-3 gap-3">
@@ -287,10 +287,10 @@ export default function QrCodeGeneratorPage() {
                 <Link
                   key={t.href}
                   href={t.href}
-                  className="px-3 py-3 border border-hair bg-white hover:border-ink transition-colors"
+                  className="rounded-2xl bg-white p-4 shadow-[inset_0_0_0_1.5px_#0A0A0A] transition-colors duration-150 hover:bg-lime"
                 >
-                  <p className="text-xs font-semibold text-ink mb-0.5">{t.label}</p>
-                  <p className="text-[11px] text-grey">{t.desc}</p>
+                  <p className="text-[13px] md:text-sm font-semibold text-ink mb-0.5">{t.label}</p>
+                  <p className="text-[13px] text-grey">{t.desc}</p>
                 </Link>
               ))}
             </div>
@@ -298,14 +298,14 @@ export default function QrCodeGeneratorPage() {
 
           {/* FAQ */}
           <section>
-            <h2 className="font-display m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
+            <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
               Frequently asked questions
             </h2>
             <div className="space-y-4">
               {faqSchema.mainEntity.map((q) => (
-                <div key={q.name} className="border border-hair px-4 py-4 bg-white">
+                <div key={q.name} className="rounded-2xl bg-white p-5 shadow-[inset_0_0_0_1.5px_#0A0A0A]">
                   <p className="text-[15px] md:text-base font-semibold text-ink mb-1.5">{q.name}</p>
-                  <p className="text-xs text-grey leading-[1.65]">{q.acceptedAnswer.text}</p>
+                  <p className="text-[13px] md:text-sm text-grey leading-[1.65]">{q.acceptedAnswer.text}</p>
                 </div>
               ))}
             </div>

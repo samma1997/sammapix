@@ -253,7 +253,7 @@ function StepSettings({
         <select
           value={step.locale}
           onChange={(e) => onChange({ locale: e.target.value })}
-          className="text-xs bg-transparent border border-hair rounded px-2 py-1 text-ink focus:outline-none focus:border-ink"
+          className="text-xs bg-transparent border border-ink rounded px-2 py-1 text-ink focus:outline-none focus:border-ink"
         >
           {langs.map((l) => (
             <option key={l.code} value={l.code}>
@@ -267,7 +267,7 @@ function StepSettings({
 
   if (step.id === "exif-strip") {
     return (
-      <p className="text-xs text-grey/70 mt-1.5">
+      <p className="text-xs text-grey mt-1.5">
         Removes all EXIF data including GPS location.
       </p>
     );
@@ -621,7 +621,7 @@ export default function WorkflowBuilderClient() {
     <div className="space-y-5">
       {/* ── Recipe row ────────────────────────────────────────────────────── */}
       <div>
-        <p className="text-[11px] font-medium text-grey/70 uppercase tracking-wider mb-2">
+        <p className="text-[11px] font-medium text-grey uppercase tracking-wider mb-2">
           Start from a recipe
         </p>
         <div className="flex flex-wrap gap-2">
@@ -639,7 +639,7 @@ export default function WorkflowBuilderClient() {
                   "transition-all duration-150",
                   "focus:outline-none focus-visible:ring-2 focus-visible:ring-ink",
                   isProLocked
-                    ? "border-hair text-grey/70 bg-paper hover:border-ink"
+                    ? "border-hair text-grey bg-paper hover:border-ink"
                     : "border-hair text-grey bg-white hover:border-ink hover:text-ink hover:bg-lime/50",
                 ].join(" ")}
                 style={{ transition: "border-color 0.15s cubic-bezier(0.32,0.72,0,1), color 0.15s cubic-bezier(0.32,0.72,0,1)" }}
@@ -647,7 +647,7 @@ export default function WorkflowBuilderClient() {
                 <Icon className="h-3.5 w-3.5 shrink-0" strokeWidth={1.5} />
                 {recipe.label}
                 {isProLocked && (
-                  <Lock className="h-3 w-3 shrink-0 text-[#F59E0B]" strokeWidth={1.5} />
+                  <Lock className="h-3 w-3 shrink-0 text-ink" strokeWidth={1.5} />
                 )}
               </button>
             );
@@ -664,7 +664,7 @@ export default function WorkflowBuilderClient() {
               Add steps
             </h2>
             {effectiveStepLimit !== null && (
-              <span className="text-[10px] text-grey/70">
+              <span className="text-[10px] text-grey">
                 Free: {steps.length}/{FREE_MAX_STEPS} steps
               </span>
             )}
@@ -696,7 +696,7 @@ export default function WorkflowBuilderClient() {
                       "h-3.5 w-3.5 mt-0.5 shrink-0 transition-colors",
                       disabled
                         ? "text-[#D4D4D4]"
-                        : "text-grey/70 group-hover:text-ink",
+                        : "text-grey group-hover:text-ink",
                     ].join(" ")}
                     strokeWidth={2}
                   />
@@ -712,18 +712,18 @@ export default function WorkflowBuilderClient() {
                         </span>
                       )}
                       {wouldExceedLimit && (
-                        <span className="inline-flex items-center gap-0.5 text-[9px] font-semibold text-[#F59E0B] bg-[#F59E0B]/10 px-1.5 py-0.5 rounded">
+                        <span className="inline-flex items-center gap-0.5 text-[9px] font-semibold text-ink bg-paper px-1.5 py-0.5 rounded">
                           <Lock className="h-2.5 w-2.5" strokeWidth={1.5} />
                           Pro
                         </span>
                       )}
                       {alreadyAdded && (
-                        <span className="text-[9px] text-grey/70">
+                        <span className="text-[9px] text-grey">
                           Added
                         </span>
                       )}
                     </div>
-                    <p className="text-[10px] text-grey/70 mt-0.5 leading-relaxed">
+                    <p className="text-[10px] text-grey mt-0.5 leading-relaxed">
                       {def.description}
                     </p>
                   </div>
@@ -737,13 +737,13 @@ export default function WorkflowBuilderClient() {
         <div className="border border-hair rounded-xl bg-white p-4">
           <h2 className="font-display text-sm font-semibold text-ink mb-3">
             Pipeline{" "}
-            <span className="font-normal text-grey/70">
+            <span className="font-normal text-grey">
               ({steps.length} step{steps.length !== 1 ? "s" : ""})
             </span>
           </h2>
 
           {steps.length === 0 ? (
-            <p className="text-xs text-grey/70 py-4 text-center">
+            <p className="text-xs text-grey py-4 text-center">
               No steps yet. Add steps from the palette.
             </p>
           ) : (
@@ -783,7 +783,7 @@ export default function WorkflowBuilderClient() {
                         type="button"
                         onClick={() => moveStep(step.uid, "up")}
                         disabled={idx === 0}
-                        className="p-1 rounded hover:bg-paper text-grey/70 disabled:opacity-30 transition-colors"
+                        className="p-1 rounded hover:bg-paper text-grey disabled:opacity-30 transition-colors"
                         aria-label="Move step up"
                       >
                         <ChevronUp className="h-3.5 w-3.5" strokeWidth={2} />
@@ -792,7 +792,7 @@ export default function WorkflowBuilderClient() {
                         type="button"
                         onClick={() => moveStep(step.uid, "down")}
                         disabled={idx === steps.length - 1}
-                        className="p-1 rounded hover:bg-paper text-grey/70 disabled:opacity-30 transition-colors"
+                        className="p-1 rounded hover:bg-paper text-grey disabled:opacity-30 transition-colors"
                         aria-label="Move step down"
                       >
                         <ChevronDown className="h-3.5 w-3.5" strokeWidth={2} />
@@ -801,7 +801,7 @@ export default function WorkflowBuilderClient() {
                         type="button"
                         onClick={() => removeStep(step.uid)}
                         disabled={steps.length <= 1}
-                        className="p-1 rounded hover:bg-[#FEE2E2] text-grey/70 hover:text-[#DC2626] disabled:opacity-30 transition-colors"
+                        className="p-1 rounded hover:bg-white text-grey hover:text-[#B42318] disabled:opacity-30 transition-colors"
                         aria-label="Remove step"
                       >
                         <Trash2 className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -827,7 +827,7 @@ export default function WorkflowBuilderClient() {
               <button
                 type="button"
                 onClick={() => setSteps(defaultWorkflow())}
-                className="text-[10px] text-grey/70 hover:text-grey transition-colors"
+                className="text-[10px] text-grey hover:text-grey transition-colors"
               >
                 Reset to defaults
               </button>
@@ -864,19 +864,19 @@ export default function WorkflowBuilderClient() {
           "border-[1.5px] border-dashed rounded-xl p-8 text-center cursor-pointer transition-all",
           isDragActive
             ? "border-ink bg-lime/50"
-            : "border-[#D4D4D4] bg-paper hover:bg-paper hover:border-ink",
+            : "border-ink bg-paper hover:bg-paper hover:border-ink",
         ].join(" ")}
         style={{ transition: "border-color 0.15s cubic-bezier(0.32,0.72,0,1), background-color 0.15s cubic-bezier(0.32,0.72,0,1)" }}
       >
         <input {...getInputProps()} />
-        <Upload className="h-6 w-6 text-grey/70 mx-auto mb-3" strokeWidth={1.5} />
+        <Upload className="h-6 w-6 text-grey mx-auto mb-3" strokeWidth={1.5} />
         <p className="text-sm text-grey mb-1">
           {isDragActive ? "Drop images here" : "Drag and drop images here, or click to browse"}
         </p>
-        <p className="text-xs text-grey/70">
+        <p className="text-xs text-grey">
           JPG, PNG, WebP, GIF, AVIF, HEIC
         </p>
-        <p className="text-[11px] text-grey/70 mt-2">
+        <p className="text-[11px] text-grey mt-2">
           Free: {fileLimit} files per run &middot; Pro: {MAX_FILES_PRO}
           {dailyUsage !== null && (
             <span className="ml-2">
@@ -888,7 +888,7 @@ export default function WorkflowBuilderClient() {
 
       {/* ── AI daily limit note ───────────────────────────────────────────── */}
       {hasAiStep && isAuthenticated && (
-        <p className="text-[11px] text-grey/70 text-center">
+        <p className="text-[11px] text-grey text-center">
           AI Rename uses your daily limit ({AI_OPS_FREE_PER_DAY}/day free, unlimited Pro).
         </p>
       )}
@@ -898,7 +898,7 @@ export default function WorkflowBuilderClient() {
         <div className="border border-hair rounded-xl bg-white px-4 py-3 flex items-center gap-3 flex-wrap">
           <p className="text-xs text-grey flex-1 min-w-[120px]">
             {files.length} file{files.length !== 1 ? "s" : ""} queued
-            {doneCount > 0 && <span className="text-[#16A34A] ml-1">({doneCount} done)</span>}
+            {doneCount > 0 && <span className="text-ink ml-1">({doneCount} done)</span>}
           </p>
 
           {hasPending && (
@@ -937,7 +937,7 @@ export default function WorkflowBuilderClient() {
           <button
             type="button"
             onClick={() => { setFiles([]); setSummary(null); }}
-            className="text-xs text-grey/70 hover:text-grey transition-colors ml-auto"
+            className="text-xs text-grey hover:text-grey transition-colors ml-auto"
           >
             Clear all
           </button>
@@ -949,8 +949,8 @@ export default function WorkflowBuilderClient() {
         <div className="border border-hair rounded-xl bg-white px-5 py-4">
           {/* Header row */}
           <div className="flex items-center gap-2 mb-3">
-            <div className="flex items-center justify-center w-6 h-6 rounded-full bg-[#16A34A]/10">
-              <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
+            <div className="flex items-center justify-center w-6 h-6 rounded-full bg-lime/50">
+              <CheckCircle2 className="h-3.5 w-3.5 text-ink" strokeWidth={2} />
             </div>
             <span className="text-sm font-semibold text-ink">
               Workflow complete
@@ -979,7 +979,7 @@ export default function WorkflowBuilderClient() {
                   ? `${Math.round(summary.totalAfter / 1024)} KB`
                   : `${(summary.totalAfter / (1024 * 1024)).toFixed(1)} MB`}
                 {summary.totalAfter < summary.totalBefore && (
-                  <span className="text-[#16A34A] ml-1 font-semibold">
+                  <span className="text-ink ml-1 font-semibold">
                     -{Math.round((1 - summary.totalAfter / summary.totalBefore) * 100)}%
                   </span>
                 )}
@@ -1009,7 +1009,7 @@ export default function WorkflowBuilderClient() {
 
           {/* Day Pass nudge for free users only */}
           {!isPro && (
-            <div className="border-t border-[#F0F0F0] pt-3 flex items-center justify-between gap-3 flex-wrap">
+            <div className="border-t border-hair pt-3 flex items-center justify-between gap-3 flex-wrap">
               <p className="text-[11px] text-grey">
                 Run unlimited files and unlock all 5 pipeline steps with a Day Pass.
               </p>
@@ -1044,7 +1044,7 @@ export default function WorkflowBuilderClient() {
                 <div className="shrink-0">
                   {pf.status === "done" && (
                     <CheckCircle2
-                      className="text-[#16A34A]"
+                      className="text-ink"
                       style={{ width: 18, height: 18 }}
                       strokeWidth={1.5}
                     />
@@ -1065,7 +1065,7 @@ export default function WorkflowBuilderClient() {
                   )}
                   {pf.status === "error" && (
                     <AlertCircle
-                      className="text-[#DC2626]"
+                      className="text-[#B42318]"
                       style={{ width: 18, height: 18 }}
                       strokeWidth={1.5}
                     />
@@ -1079,12 +1079,12 @@ export default function WorkflowBuilderClient() {
                   </p>
 
                   {pf.status === "done" && pf.resultBlob && (
-                    <p className="text-[11px] text-grey/70 mt-0.5">
+                    <p className="text-[11px] text-grey mt-0.5">
                       {(pf.originalFile.size / 1024).toFixed(0)} KB{" "}
                       <span className="text-[#D4D4D4]">-&gt;</span>{" "}
                       {(pf.resultBlob.size / 1024).toFixed(0)} KB
                       {pf.resultBlob.size < pf.originalFile.size && (
-                        <span className="text-[#16A34A] font-medium ml-1">
+                        <span className="text-ink font-medium ml-1">
                           -{Math.round((1 - pf.resultBlob.size / pf.originalFile.size) * 100)}%
                         </span>
                       )}
@@ -1101,7 +1101,7 @@ export default function WorkflowBuilderClient() {
                               "h-1 flex-1 rounded-full transition-colors",
                               i <= pf.currentStepIdx
                                 ? "bg-ink"
-                                : "bg-[#E5E5E5]",
+                                : "bg-hair",
                             ].join(" ")}
                           />
                         ))}
@@ -1115,7 +1115,7 @@ export default function WorkflowBuilderClient() {
                   )}
 
                   {pf.status === "error" && (
-                    <p className="text-[11px] text-[#DC2626] mt-0.5">{pf.error}</p>
+                    <p className="text-[11px] text-[#B42318] mt-0.5">{pf.error}</p>
                   )}
                 </div>
 
@@ -1138,7 +1138,7 @@ export default function WorkflowBuilderClient() {
                     onClick={() =>
                       setFiles((prev) => prev.filter((f) => f.uid !== pf.uid))
                     }
-                    className="shrink-0 p-1.5 rounded-md hover:bg-paper text-grey/70 hover:text-grey transition-colors"
+                    className="shrink-0 p-1.5 rounded-md hover:bg-paper text-grey hover:text-grey transition-colors"
                     aria-label="Remove file"
                   >
                     <X className="h-3.5 w-3.5" strokeWidth={1.5} />

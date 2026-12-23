@@ -60,19 +60,19 @@ export const metadata: Metadata = {
 
 const features = [
   {
-    icon: <RotateCw className="h-5 w-5 text-gray-700" strokeWidth={1.5} />,
+    icon: <RotateCw className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "Per-page or bulk rotation",
     description:
       "Rotate individual pages independently using the thumbnail buttons, or apply 90° CW, 90° CCW, and 180° to all pages at once with a single click.",
   },
   {
-    icon: <Shield className="h-5 w-5 text-gray-700" strokeWidth={1.5} />,
+    icon: <Shield className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "Text stays selectable",
     description:
       "Rotation is applied as PDF metadata — not rasterization. Text remains fully selectable, searchable, and copy-pasteable. Your PDF quality is unchanged.",
   },
   {
-    icon: <FileText className="h-5 w-5 text-gray-700" strokeWidth={1.5} />,
+    icon: <FileText className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "Fully private, no upload",
     description:
       "Everything runs in your browser using pdf-lib. Your PDF never leaves your device and is never stored on any server.",
@@ -124,7 +124,7 @@ export default function PdfRotatePage() {
 
       {/* Features */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
           <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Why rotate PDFs in your browser?
           </h2>
@@ -132,9 +132,9 @@ export default function PdfRotatePage() {
             {features.map((f) => (
               <div
                 key={f.title}
-                className="p-5 border border-hair bg-white"
+                className="rounded-2xl bg-white p-5 shadow-[inset_0_0_0_1.5px_#0A0A0A]"
               >
-                <div className="h-9 w-9 border border-hair bg-paper flex items-center justify-center mb-4">
+                <div className="mb-4 flex h-10 w-10 items-center justify-center bg-lime">
                   {f.icon}
                 </div>
                 <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">{f.title}</h3>
@@ -147,7 +147,7 @@ export default function PdfRotatePage() {
 
       {/* SEO content */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
           <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             When do you need to rotate a PDF?
           </h2>
@@ -163,9 +163,9 @@ export default function PdfRotatePage() {
           <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-4">
             Yes — and this is the key advantage of SammaPix over most online PDF rotators. Rotation
             here is applied by setting the{" "}
-            <code className="text-xs bg-paper px-1 py-0.5">Rotate</code>{" "}
+            <code className="bg-paper px-1.5 py-0.5 font-mono text-[13px] text-ink">Rotate</code>{" "}
             property on each PDF page using{" "}
-            <code className="text-xs bg-paper px-1 py-0.5">pdf-lib</code>
+            <code className="bg-paper px-1.5 py-0.5 font-mono text-[13px] text-ink">pdf-lib</code>
             . This is a metadata change — the page content (text, vector graphics, embedded images) is
             untouched. Tools that instead render each page to a canvas and re-export as JPEG lose
             text selectability and increase file size. This tool does not do that.

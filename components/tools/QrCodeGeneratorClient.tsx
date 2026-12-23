@@ -224,15 +224,15 @@ export default function QrCodeGeneratorClient() {
         <div className="flex flex-col gap-4">
 
           {/* Preset tabs */}
-          <div className="flex rounded-xl border border-gray-200 overflow-hidden bg-gray-50 p-1 gap-1">
+          <div className="flex rounded-xl border border-hair overflow-hidden bg-paper p-1 gap-1">
             {presetTabs.map(({ id, label, icon }) => (
               <button
                 key={id}
                 onClick={() => setPreset(id)}
                 className={`flex-1 flex items-center justify-center gap-1.5 px-2 py-1.5 rounded-lg text-xs font-medium transition-all duration-150
                   ${preset === id
-                    ? "bg-white text-ink shadow-sm border border-gray-200"
-                    : "text-gray-500 hover:text-gray-700"
+                    ? "bg-white text-ink shadow-sm border border-hair"
+                    : "text-grey hover:text-ink"
                   }`}
               >
                 {icon}
@@ -243,7 +243,7 @@ export default function QrCodeGeneratorClient() {
 
           {/* Content input */}
           <div className="flex flex-col gap-2">
-            <label className="text-xs font-semibold text-gray-500 uppercase tracking-wide">
+            <label className="text-xs font-semibold text-grey uppercase tracking-wide">
               {preset === "url" ? "URL" : preset === "text" ? "Text" : preset === "email" ? "Email address" : "Wi-Fi details"}
             </label>
 
@@ -254,30 +254,30 @@ export default function QrCodeGeneratorClient() {
                   placeholder="Network name (SSID)"
                   value={wifi.ssid}
                   onChange={(e) => setWifi((w) => ({ ...w, ssid: e.target.value }))}
-                  className="w-full px-3 py-2.5 text-sm rounded-xl border border-gray-200 bg-white text-ink placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-ink"
+                  className="w-full px-3 py-2.5 text-sm rounded-xl border border-ink bg-white text-ink placeholder:text-[#767676] focus:outline-none focus:ring-2 focus:ring-ink"
                 />
                 <input
                   type="text"
                   placeholder="Password"
                   value={wifi.password}
                   onChange={(e) => setWifi((w) => ({ ...w, password: e.target.value }))}
-                  className="w-full px-3 py-2.5 text-sm rounded-xl border border-gray-200 bg-white text-ink placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-ink"
+                  className="w-full px-3 py-2.5 text-sm rounded-xl border border-ink bg-white text-ink placeholder:text-[#767676] focus:outline-none focus:ring-2 focus:ring-ink"
                 />
                 <select
                   value={wifi.encryption}
                   onChange={(e) => setWifi((w) => ({ ...w, encryption: e.target.value as WifiFields["encryption"] }))}
-                  className="w-full px-3 py-2.5 text-sm rounded-xl border border-gray-200 bg-white text-ink focus:outline-none focus:ring-2 focus:ring-ink"
+                  className="w-full px-3 py-2.5 text-sm rounded-xl border border-ink bg-white text-ink focus:outline-none focus:ring-2 focus:ring-ink"
                 >
                   <option value="WPA">WPA / WPA2</option>
                   <option value="WEP">WEP</option>
                   <option value="nopass">No password</option>
                 </select>
-                <label className="flex items-center gap-2 text-sm text-gray-600 cursor-pointer">
+                <label className="flex items-center gap-2 text-sm text-grey cursor-pointer">
                   <input
                     type="checkbox"
                     checked={wifi.hidden}
                     onChange={(e) => setWifi((w) => ({ ...w, hidden: e.target.checked }))}
-                    className="rounded border-gray-300 text-ink"
+                    className="rounded border-ink text-ink"
                   />
                   Hidden network
                 </label>
@@ -288,7 +288,7 @@ export default function QrCodeGeneratorClient() {
                 placeholder="user@example.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full px-3 py-2.5 text-sm rounded-xl border border-gray-200 bg-white text-ink placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-ink"
+                className="w-full px-3 py-2.5 text-sm rounded-xl border border-ink bg-white text-ink placeholder:text-[#767676] focus:outline-none focus:ring-2 focus:ring-ink"
               />
             ) : (
               <textarea
@@ -296,19 +296,19 @@ export default function QrCodeGeneratorClient() {
                 placeholder={preset === "url" ? "https://example.com" : "Enter any text…"}
                 value={text}
                 onChange={(e) => setText(e.target.value)}
-                className="w-full px-3 py-2.5 text-sm rounded-xl border border-gray-200 bg-white text-ink placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-ink resize-none"
+                className="w-full px-3 py-2.5 text-sm rounded-xl border border-ink bg-white text-ink placeholder:text-[#767676] focus:outline-none focus:ring-2 focus:ring-ink resize-none"
               />
             )}
           </div>
 
           {/* Options */}
-          <div className="flex flex-col gap-3 p-4 rounded-xl border border-gray-200 bg-gray-50">
-            <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide">Options</p>
+          <div className="flex flex-col gap-3 p-4 rounded-xl border border-hair bg-paper">
+            <p className="text-xs font-semibold text-grey uppercase tracking-wide">Options</p>
 
             {/* Size */}
             <div className="flex flex-col gap-1.5">
               <div className="flex items-center justify-between">
-                <span className="text-xs text-gray-600">Size</span>
+                <span className="text-xs text-grey">Size</span>
                 <span className="text-xs font-mono text-ink">{size}px</span>
               </div>
               <input
@@ -324,7 +324,7 @@ export default function QrCodeGeneratorClient() {
 
             {/* Error correction */}
             <div className="flex items-center justify-between gap-2">
-              <span className="text-xs text-gray-600">Error correction</span>
+              <span className="text-xs text-grey">Error correction</span>
               <div className="flex gap-1">
                 {(["L", "M", "Q", "H"] as ErrorCorrectionLevel[]).map((lvl) => (
                   <button
@@ -334,7 +334,7 @@ export default function QrCodeGeneratorClient() {
                     className={`w-7 h-7 rounded-lg text-xs font-bold transition-all
                       ${ecLevel === lvl
                         ? "bg-ink text-white"
-                        : "bg-white text-gray-500 border border-gray-200 hover:border-ink hover:text-ink"
+                        : "bg-white text-grey border border-hair hover:border-ink hover:text-ink"
                       }`}
                   >
                     {lvl}
@@ -346,7 +346,7 @@ export default function QrCodeGeneratorClient() {
             {/* Margin */}
             <div className="flex flex-col gap-1.5">
               <div className="flex items-center justify-between">
-                <span className="text-xs text-gray-600">Margin (modules)</span>
+                <span className="text-xs text-grey">Margin (modules)</span>
                 <span className="text-xs font-mono text-ink">{margin}</span>
               </div>
               <input
@@ -362,10 +362,10 @@ export default function QrCodeGeneratorClient() {
 
             {/* Colors */}
             <div className="flex items-center gap-4">
-              <label className="flex items-center gap-2 text-xs text-gray-600 cursor-pointer">
+              <label className="flex items-center gap-2 text-xs text-grey cursor-pointer">
                 <span>Foreground</span>
                 <span
-                  className="w-7 h-7 rounded-lg border-2 border-gray-200 inline-block cursor-pointer overflow-hidden"
+                  className="w-7 h-7 rounded-lg border-2 border-hair inline-block cursor-pointer overflow-hidden"
                   style={{ background: fgColor }}
                 >
                   <input
@@ -376,10 +376,10 @@ export default function QrCodeGeneratorClient() {
                   />
                 </span>
               </label>
-              <label className={`flex items-center gap-2 text-xs text-gray-600 cursor-pointer transition-opacity ${transparentBg ? "opacity-40 pointer-events-none" : ""}`}>
+              <label className={`flex items-center gap-2 text-xs text-grey cursor-pointer transition-opacity ${transparentBg ? "opacity-40 pointer-events-none" : ""}`}>
                 <span>Background</span>
                 <span
-                  className="w-7 h-7 rounded-lg border-2 border-gray-200 inline-block cursor-pointer overflow-hidden"
+                  className="w-7 h-7 rounded-lg border-2 border-hair inline-block cursor-pointer overflow-hidden"
                   style={{ background: bgColor }}
                 >
                   <input
@@ -394,12 +394,12 @@ export default function QrCodeGeneratorClient() {
             </div>
 
             {/* Transparent background */}
-            <label className="flex items-center gap-2 text-xs text-gray-600 cursor-pointer select-none">
+            <label className="flex items-center gap-2 text-xs text-grey cursor-pointer select-none">
               <input
                 type="checkbox"
                 checked={transparentBg}
                 onChange={(e) => setTransparentBg(e.target.checked)}
-                className="rounded border-gray-300 text-ink accent-[#0A0A0A]"
+                className="rounded border-ink text-ink accent-[#0A0A0A]"
               />
               Transparent background (PNG & SVG)
             </label>
@@ -408,7 +408,7 @@ export default function QrCodeGeneratorClient() {
           {/* Reset */}
           <button
             onClick={reset}
-            className="flex items-center gap-1.5 text-xs text-gray-400 hover:text-gray-600 transition-colors w-fit"
+            className="flex items-center gap-1.5 text-xs text-grey hover:text-grey transition-colors w-fit"
           >
             <RotateCcw className="h-3.5 w-3.5" />
             Reset to defaults
@@ -418,7 +418,7 @@ export default function QrCodeGeneratorClient() {
         {/* RIGHT: Preview + Download */}
         <div className="flex flex-col gap-4">
           {/* Canvas preview */}
-          <div className="relative flex items-center justify-center rounded-2xl border border-gray-200 bg-white p-6 min-h-[280px]">
+          <div className="relative flex items-center justify-center rounded-2xl border border-hair bg-white p-6 min-h-[280px]">
             {/* Single, always-mounted canvas — the ref must stay stable so what we
                 draw into it survives re-renders (shown only once it has a QR). */}
             <canvas
@@ -442,7 +442,7 @@ export default function QrCodeGeneratorClient() {
                 <div className="w-16 h-16 rounded-2xl bg-lime/50 flex items-center justify-center">
                   <QrCode className="h-8 w-8 text-ink" strokeWidth={1.5} />
                 </div>
-                <p className="text-sm text-gray-400">
+                <p className="text-sm text-grey">
                   Enter content to generate your QR code
                 </p>
               </div>
@@ -450,8 +450,8 @@ export default function QrCodeGeneratorClient() {
 
             {uiState === "error" && (
               <div className="flex flex-col items-center gap-3 text-center">
-                <AlertCircle className="h-8 w-8 text-red-400" />
-                <p className="text-sm text-red-500">{errorMsg}</p>
+                <AlertCircle className="h-8 w-8 text-[#B42318]" />
+                <p className="text-sm text-[#B42318]">{errorMsg}</p>
               </div>
             )}
           </div>
@@ -461,7 +461,7 @@ export default function QrCodeGeneratorClient() {
             <button
               onClick={downloadPng}
               disabled={uiState !== "ready"}
-              className="flex items-center justify-center gap-2 w-full px-4 py-3 rounded-xl bg-ink hover:bg-[#4F52D8] disabled:opacity-40 disabled:cursor-not-allowed text-white font-semibold text-sm transition-colors duration-150"
+              className="flex items-center justify-center gap-2 w-full px-4 py-3 rounded-xl bg-ink hover:bg-ink/85 disabled:opacity-40 disabled:cursor-not-allowed text-white font-semibold text-sm transition-colors duration-150"
             >
               <Download className="h-4 w-4" />
               Download PNG
@@ -477,12 +477,12 @@ export default function QrCodeGeneratorClient() {
             <button
               onClick={copySvg}
               disabled={uiState !== "ready"}
-              className="flex items-center justify-center gap-2 w-full px-4 py-3 rounded-xl border border-gray-200 hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed text-gray-600 font-medium text-sm transition-colors duration-150"
+              className="flex items-center justify-center gap-2 w-full px-4 py-3 rounded-xl border border-hair hover:bg-paper disabled:opacity-40 disabled:cursor-not-allowed text-grey font-medium text-sm transition-colors duration-150"
             >
               {copied ? (
                 <>
-                  <CheckCircle2 className="h-4 w-4 text-green-500" />
-                  <span className="text-green-600">SVG copied!</span>
+                  <CheckCircle2 className="h-4 w-4 text-ink" />
+                  <span className="text-ink">SVG copied!</span>
                 </>
               ) : (
                 <>
@@ -494,7 +494,7 @@ export default function QrCodeGeneratorClient() {
           </div>
 
           {/* Privacy note */}
-          <p className="text-xs text-center text-gray-400">
+          <p className="text-xs text-center text-grey">
             Everything runs in your browser — no data is sent to any server.
           </p>
         </div>

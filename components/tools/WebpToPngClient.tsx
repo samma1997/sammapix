@@ -300,7 +300,7 @@ export default function WebpToPngClient() {
               className="hidden"
             />
             <FileImage
-              className="mx-auto h-10 w-10 text-grey/70 mb-3"
+              className="mx-auto h-10 w-10 text-grey mb-3"
               strokeWidth={1.5}
             />
             <p className="text-sm font-medium text-ink mb-1">
@@ -332,13 +332,13 @@ export default function WebpToPngClient() {
                   className="flex items-center gap-3 px-3 py-2 bg-white border border-hair rounded-md"
                 >
                   {it.status === "done" && (
-                    <CheckCircle2 className="h-4 w-4 text-emerald-500 shrink-0" strokeWidth={2} />
+                    <CheckCircle2 className="h-4 w-4 text-ink shrink-0" strokeWidth={2} />
                   )}
                   {it.status === "error" && (
-                    <XCircle className="h-4 w-4 text-red-500 shrink-0" strokeWidth={2} />
+                    <XCircle className="h-4 w-4 text-[#B42318] shrink-0" strokeWidth={2} />
                   )}
                   {(it.status === "pending" || it.status === "processing") && (
-                    <FileImage className="h-4 w-4 text-grey/70 shrink-0" strokeWidth={1.5} />
+                    <FileImage className="h-4 w-4 text-grey shrink-0" strokeWidth={1.5} />
                   )}
                   <span className="flex-1 text-xs text-ink truncate">
                     {it.file.name}
@@ -406,7 +406,7 @@ export default function WebpToPngClient() {
               Converting WebP → PNG (lossless)...
             </p>
             <p className="text-xs text-grey">{progress}% complete</p>
-            <div className="max-w-xs mx-auto mt-4 h-1 bg-[#E5E5E5] rounded-full overflow-hidden">
+            <div className="max-w-xs mx-auto mt-4 h-1 bg-hair rounded-full overflow-hidden">
               <div
                 className="h-full bg-ink transition-all"
                 style={{ width: `${progress}%` }}
@@ -429,7 +429,7 @@ export default function WebpToPngClient() {
               Total size: {formatBytes(totalOriginalSize)} → {formatBytes(totalResultSize)}{" "}
               <span
                 className={`font-semibold ${
-                  hugeBloat ? "text-red-600" : "text-ink"
+                  hugeBloat ? "text-[#B42318]" : "text-ink"
                 }`}
               >
                 ({sizeDeltaPct >= 0 ? "+" : ""}
@@ -444,9 +444,9 @@ export default function WebpToPngClient() {
 
         {/* WARNING: nessuna transparency nel source / size esploso → suggerisci JPG */}
         {uiState === "results" && doneCount > 0 && (mostOpaque || hugeBloat) && (
-          <div className="mt-3 p-4 bg-yellow-50 border-l-4 border-yellow-500 rounded-md">
+          <div className="mt-3 p-4 bg-paper border-l-4 border-ink rounded-md">
             <div className="flex items-start gap-3">
-              <AlertCircle className="h-5 w-5 text-yellow-700 shrink-0 mt-0.5" strokeWidth={2} />
+              <AlertCircle className="h-5 w-5 text-ink shrink-0 mt-0.5" strokeWidth={2} />
               <div className="flex-1">
                 <p className="text-sm font-semibold text-ink mb-1">
                   {hugeBloat
@@ -460,7 +460,7 @@ export default function WebpToPngClient() {
                 </p>
                 <a
                   href="/tools/webp-to-jpg"
-                  className="inline-flex items-center gap-1.5 text-xs font-medium text-yellow-900 bg-yellow-200 px-3 py-1.5 rounded-md hover:bg-yellow-300 transition-colors"
+                  className="inline-flex items-center gap-1.5 text-xs font-medium text-ink bg-yellow-200 px-3 py-1.5 rounded-md hover:bg-yellow-300 transition-colors"
                 >
                   Use WebP to JPG instead →
                 </a>
@@ -471,9 +471,9 @@ export default function WebpToPngClient() {
 
         {/* Pro upsell banner */}
         {showProBanner && !isPro && (
-          <div className="mt-4 p-3 bg-[#FFF8EB] border border-yellow-200 rounded-md flex items-center gap-2">
-            <AlertCircle className="h-4 w-4 text-yellow-700 shrink-0" strokeWidth={2} />
-            <p className="text-xs text-yellow-900">
+          <div className="mt-4 p-3 bg-paper border border-ink rounded-md flex items-center gap-2">
+            <AlertCircle className="h-4 w-4 text-ink shrink-0" strokeWidth={2} />
+            <p className="text-xs text-ink">
               Free tier: max {fileLimit} files per batch. Upgrade to Pro for up to {MAX_FILES_PRO}.
             </p>
           </div>

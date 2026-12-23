@@ -355,7 +355,6 @@ const LETTERS_WITH_TERMS = Array.from(
 ).sort();
 
 // All letters that appear in the nav
-const NAV_LETTERS = LETTERS_WITH_TERMS;
 
 // ─── Schema ───────────────────────────────────────────────────────────────────
 
@@ -396,86 +395,81 @@ const breadcrumbSchema = {
 
 // ─── Component ────────────────────────────────────────────────────────────────
 
+const ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+
+/** First sentence, for the closed card. */
+const lead = (text: string) => text.match(/^.*?\.(?=\s[A-Z]|$)/)?.[0] ?? text;
+
 export default function GlossaryPage() {
-  const termsByLetter = LETTERS_WITH_TERMS.reduce<
-    Record<string, typeof GLOSSARY_TERMS>
-  >((acc, letter) => {
-    acc[letter] = GLOSSARY_TERMS.filter((t) => t.letter === letter);
-    return acc;
-  }, {});
+  const seen = new Set<string>();
 
   return (
     <div className="min-h-screen bg-white text-ink">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(definedTermSetSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
 
-      <main className="mx-auto max-w-[1100px] px-4 pb-16 pt-8 md:px-14 md:pt-14">
-        <header>
-          <p className="m-0 font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-grey">Reference · {GLOSSARY_TERMS.length} terms · Updated March 2026</p>
-          <h1 className="m-0 mt-3 font-display text-[40px] font-bold leading-[1.02] tracking-[-0.05em] md:text-[64px]">
-            Image Optimization <span className="bg-lime px-1.5">Glossary</span>
-          </h1>
-          <p className="m-0 mt-4 max-w-[640px] text-[16px] leading-[1.5] text-grey md:text-[18px]">
-            Plain-English definitions for every image format, compression concept, and metadata term you will encounter while working with digital photos and web images.
-          </p>
-
-          <nav aria-label="Alphabet navigation" className="sticky top-14 z-10 md:top-[72px] -mx-4 mt-8 flex gap-1.5 overflow-x-auto md:flex-wrap md:overflow-visible border-y border-hair bg-white/95 px-4 py-3 backdrop-blur md:mx-0 md:rounded-xl md:border md:border-ink md:px-3">
-            {NAV_LETTERS.map((letter) => (
-              <a
-                key={letter}
-                href={`#letter-${letter}`}
-                className="grid h-8 w-8 shrink-0 place-items-center rounded-[6px] font-mono text-[13px] font-bold shadow-[inset_0_0_0_1px_#E5E5E0] transition-colors duration-150 hover:bg-lime hover:shadow-[inset_0_0_0_1.5px_#0A0A0A]"
-              >
-                {letter}
-              </a>
-            ))}
+      <main>
+        <header className="flex flex-col gap-[18px] px-4 pb-2 pt-6 md:gap-7 md:px-14 md:pb-6 md:pt-16">
+          <div className="flex flex-col gap-4">
+            <p className="m-0 font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-grey">Reference · {GLOSSARY_TERMS.length} terms</p>
+            <h1 className="m-0 font-display text-[38px] font-bold leading-[.95] tracking-[-0.055em] md:text-[76px]">Image glossary</h1>
+            <p className="m-0 max-w-[620px] text-[16px] leading-[1.5] text-grey md:text-[19px]">
+              Plain-English definitions for image formats, compression, metadata and color. {GLOSSARY_TERMS.length} terms, A to Z.
+            </p>
+          </div>
+          <nav aria-label="Alphabet" className="flex flex-wrap gap-1 md:gap-1.5">
+            {ALPHABET.map((l) =>
+              LETTERS_WITH_TERMS.includes(l) ? (
+                <a key={l} href={`#letter-${l}`} className="grid h-8 w-8 place-items-center rounded-lg font-mono text-[12px] font-bold shadow-[inset_0_0_0_1.5px_#0A0A0A] transition-colors duration-150 hover:bg-lime md:h-9 md:w-9 md:text-[14px]">{l}</a>
+              ) : (
+                <span key={l} aria-hidden="true" className="grid h-8 w-8 place-items-center font-mono text-[12px] font-bold text-[#C4C4C4] md:h-9 md:w-9 md:text-[14px]">{l}</span>
+              ),
+            )}
           </nav>
         </header>
 
-        <div className="mt-10">
-          {LETTERS_WITH_TERMS.map((letter) => (
-            <section key={letter} id={`letter-${letter}`} className="grid scroll-mt-32 gap-4 border-t-[1.5px] border-ink py-8 md:grid-cols-[120px_minmax(0,1fr)] md:gap-8">
-              <h2 className="m-0 font-display text-[44px] font-bold leading-none tracking-[-0.05em] md:text-[64px]">{letter}</h2>
-              <div className="grid gap-8">
-                {termsByLetter[letter].map((entry) => (
-                  <article key={entry.id} id={entry.id} className="scroll-mt-32">
-                    <h3 className="m-0 font-display text-[22px] font-bold tracking-[-0.03em] md:text-[26px]">{entry.term}</h3>
-                    <p className="m-0 mt-2 max-w-[720px] text-[16px] leading-[1.6] text-ink/80">{entry.definition}</p>
-                    {entry.links.length > 0 && (
-                      <div className="mt-3 flex flex-wrap gap-2">
-                        {entry.links.map((link) => (
-                          <Link key={link.href} href={link.href} className="rounded-full px-3 py-1.5 text-[13px] font-bold shadow-[inset_0_0_0_1.5px_#0A0A0A] transition-colors duration-150 hover:bg-lime">
-                            {link.label} →
-                          </Link>
-                        ))}
-                      </div>
-                    )}
-                  </article>
-                ))}
-              </div>
-            </section>
-          ))}
-        </div>
+        <section className="grid gap-2.5 px-4 pb-8 pt-4 [grid-auto-flow:row_dense] md:grid-cols-2 md:gap-3.5 md:px-14 md:pb-14 md:pt-2 lg:grid-cols-3" aria-label="Terms">
+          {GLOSSARY_TERMS.map((entry) => {
+            const first = !seen.has(entry.letter);
+            seen.add(entry.letter);
+            return (
+              <details key={entry.id} id={entry.id} name="glossary" className="group scroll-mt-24 rounded-[14px] bg-white shadow-[inset_0_0_0_1.5px_#0A0A0A] transition-colors duration-200 open:col-span-full open:bg-lime open:shadow-[inset_0_0_0_2px_#0A0A0A]">
+                <summary id={first ? `letter-${entry.letter}` : undefined} className="flex h-full cursor-pointer scroll-mt-24 list-none flex-col gap-2 rounded-[14px] p-5 hover:bg-paper group-open:h-auto group-open:pb-3 group-open:hover:bg-transparent [&::-webkit-details-marker]:hidden">
+                  <span className="flex justify-between font-mono font-bold">
+                    <span className="text-[11px] tracking-[0.06em] text-grey group-open:text-ink">{entry.letter}</span>
+                    <span aria-hidden="true" className="text-[16px] leading-none"><span className="group-open:hidden">+</span><span className="hidden group-open:inline">−</span></span>
+                  </span>
+                  <h2 className="m-0 font-display text-[21px] font-bold tracking-[-0.02em] group-open:text-[28px] group-open:leading-none md:group-open:text-[40px]">{entry.term}</h2>
+                  <span className="text-[14px] leading-[1.5] text-grey group-open:hidden">{lead(entry.definition)}</span>
+                </summary>
+                <div className="flex max-w-[920px] flex-col gap-2.5 px-5 pb-5">
+                  <p className="m-0 text-[16px] leading-[1.6] md:text-[17px]">{entry.definition}</p>
+                  {entry.links.length > 0 && (
+                    <div className="flex flex-wrap gap-x-[18px] gap-y-2">
+                      {entry.links.map((link) => (
+                        <Link key={link.href} href={link.href} className="text-[14px] font-bold underline underline-offset-[3px]">{link.label} →</Link>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </details>
+            );
+          })}
+        </section>
 
-        <a href="#" className="font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-grey hover:text-ink">↑ Back to top</a>
-
-        <section className="mt-12 rounded-2xl bg-ink p-6 text-white md:p-10">
-          <p className="m-0 font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-lime">Put the theory to work</p>
-          <p className="m-0 mt-3 max-w-[640px] font-display text-[24px] font-bold leading-[1.15] tracking-[-0.03em] md:text-[32px]">
-            Every term here maps to something you can do right now.
-          </p>
-          <p className="m-0 mt-3 max-w-[560px] text-[15px] leading-[1.5] text-white/70">
-            Compress, convert to WebP or strip EXIF data: free, and these three run in your browser.
-          </p>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <Link href="/tools/compress" className="inline-flex h-11 items-center rounded-[10px] bg-lime px-5 text-[15px] font-bold text-ink">Compress images</Link>
-            <Link href="/tools/webp" className="inline-flex h-11 items-center rounded-[10px] px-5 text-[15px] font-bold shadow-[inset_0_0_0_1.5px_#FFFFFF] hover:bg-white hover:text-ink">Convert to WebP</Link>
-            <Link href="/tools/exif" className="inline-flex h-11 items-center rounded-[10px] px-5 text-[15px] font-bold shadow-[inset_0_0_0_1.5px_#FFFFFF] hover:bg-white hover:text-ink">Remove EXIF</Link>
+        <section className="px-4 pb-8 md:px-14 md:pb-10">
+          <div className="flex flex-col gap-[18px] rounded-[18px] bg-ink p-6 text-white md:flex-row md:items-center md:justify-between md:p-9">
+            <h2 className="m-0 font-display text-[28px] font-bold leading-[1.05] text-white tracking-[-0.04em] md:text-[40px]">Try it on your own photos.</h2>
+            <div className="flex flex-wrap gap-2.5">
+              {[["Compress", "/tools/compress"], ["Convert to WebP", "/tools/webp"], ["EXIF viewer", "/tools/exif"], ["HEIC to JPG", "/tools/heic"]].map(([label, href]) => (
+                <Link key={href} href={href} className="rounded-full px-4 py-2.5 text-[14px] font-bold shadow-[inset_0_0_0_1.5px_#FFFFFF] transition-colors duration-150 hover:bg-lime hover:text-ink hover:shadow-none">{label}</Link>
+              ))}
+            </div>
           </div>
         </section>
 
-        <section className="mt-12" aria-labelledby="reading">
-          <h2 id="reading" className="m-0 font-display text-[28px] font-bold tracking-[-0.045em] md:text-[36px]">Related reading</h2>
+        <section className="px-4 pb-14 md:px-14 md:pb-20" aria-labelledby="reading">
+          <h2 id="reading" className="m-0 font-display text-[28px] font-bold tracking-[-0.045em] md:text-[40px]">Related reading</h2>
           <ul className="m-0 mt-4 list-none p-0">
             {[
               { label: "The complete guide to WebP format", href: "/blog/complete-guide-webp-format" },

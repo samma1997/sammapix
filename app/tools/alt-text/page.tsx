@@ -64,14 +64,14 @@ const features = [
     highlight: true,
   },
   {
-    icon: <Eye className="h-5 w-5 text-gray-700" strokeWidth={1.5} />,
+    icon: <Eye className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "WCAG 2.1 compliant",
     description:
       "Generated alt texts follow web accessibility guidelines- descriptive, meaningful, and appropriate length (50-125 characters) for screen readers.",
     highlight: false,
   },
   {
-    icon: <Globe className="h-5 w-5 text-gray-700" strokeWidth={1.5} />,
+    icon: <Globe className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "SEO-optimized output",
     description:
       "Alt text doubles as image SEO signal. Get descriptions that help your images rank in Google Image Search while serving accessibility requirements.",
@@ -101,30 +101,22 @@ export default function AltTextPage() {
 
       {/* Features */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
-          <h2 className="font-display m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             How AI alt text generation works
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {features.map((f) => (
               <div
                 key={f.title}
-                className={`p-5 border  ${
-                  f.highlight
-                    ? "border-[#E5E5E0] bg-[#F6F6F1]/30"
-                    : "border-hair bg-white"
-                }`}
+                className={`rounded-2xl p-5 shadow-[inset_0_0_0_1.5px_#0A0A0A] ${f.highlight ? "bg-lime" : "bg-white"}`}
               >
                 <div
-                  className={`h-9 w-9  border flex items-center justify-center mb-4 ${
-                    f.highlight
-                      ? "border-[#E5E5E0] bg-white"
-                      : "border-hair bg-paper"
-                  }`}
+                  className={`mb-4 flex h-10 w-10 items-center justify-center ${f.highlight ? "bg-white" : "bg-lime"}`}
                 >
                   {f.icon}
                 </div>
-                <h3 className="font-display m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
+                <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
                   {f.title}
                 </h3>
                 <p className="text-[15px] md:text-base text-grey leading-[1.65]">{f.description}</p>
@@ -136,35 +128,35 @@ export default function AltTextPage() {
 
       {/* SEO content */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
-          <h2 className="font-display m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             What is alt text and why does it matter?
           </h2>
           <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-6">
             Alt text (alternative text) is an HTML attribute added to image tags that describes the image for screen readers used by visually impaired users. It is also a key SEO signal - Google uses alt text to understand the content and context of images on your page.
           </p>
-          <h2 className="font-display m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             What makes good alt text?
           </h2>
           <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-4">
             Good alt text is specific, concise, and describes the key visual content without starting with &quot;image of&quot; or &quot;photo of&quot;. WCAG guidelines recommend 50-125 characters for most images. SammaPix AI generates alt texts that follow these conventions automatically.
           </p>
-          <div className="border border-hair bg-paper p-4 space-y-2">
+          <div className="rounded-2xl bg-paper p-5 space-y-2">
             <div className="flex items-start gap-3">
-              <span className="text-xs text-grey font-mono w-20 shrink-0 mt-0.5">Bad:</span>
-              <code className="text-xs bg-white border border-hair px-2 py-1 font-mono text-grey">
+              <span className="text-[13px] text-grey font-mono w-20 shrink-0 mt-0.5">Bad:</span>
+              <code className="bg-paper px-1.5 py-0.5 font-mono text-[13px] text-ink">
                 image.jpg
               </code>
             </div>
             <div className="flex items-start gap-3">
-              <span className="text-xs text-grey font-mono w-20 shrink-0 mt-0.5">Better:</span>
-              <code className="text-xs bg-white border border-hair px-2 py-1 font-mono text-grey">
+              <span className="text-[13px] text-grey font-mono w-20 shrink-0 mt-0.5">Better:</span>
+              <code className="bg-paper px-1.5 py-0.5 font-mono text-[13px] text-ink">
                 Photo of a dog
               </code>
             </div>
             <div className="flex items-start gap-3">
-              <span className="text-xs text-ink font-mono w-20 shrink-0 mt-0.5">AI output:</span>
-              <code className="text-xs bg-white border border-[#E5E5E0] px-2 py-1 font-mono text-ink">
+              <span className="text-[13px] text-ink font-mono w-20 shrink-0 mt-0.5">AI output:</span>
+              <code className="bg-paper px-1.5 py-0.5 font-mono text-[13px] text-ink">
                 Golden retriever puppy playing with a red ball on green grass in bright sunlight
               </code>
             </div>

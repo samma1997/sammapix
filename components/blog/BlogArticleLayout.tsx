@@ -78,7 +78,16 @@ export default function BlogArticleLayout({
   const tool = useArticleTool(articleRef);
   const [copied, setCopied] = useState(false);
 
-  const t = isIt
+  // de/fr/es have single articles but no list page of their own: "← Blog" goes to the main one.
+  const blogIndex = locale === "en" || isIt ? blogBase : "/blog";
+
+  const t = locale === "es"
+    ? { blog: "Blog", updated: "Actualizado", min: "min de lectura", short: "En resumen", toc: "En este artículo", try: "Pruébalo aquí · gratis", fromArticle: "La herramienta de este artículo", open: "Abrir la herramienta", all: `Las ${TOOL_COUNT} herramientas`, allDesc: "Comprime, convierte, redimensiona y más, gratis.", share: "Compartir", copy: "Copiar enlace", copiedL: "Copiado", keep: "Sigue leyendo (en inglés)" }
+    : locale === "fr"
+    ? { blog: "Blog", updated: "Mis à jour le", min: "min de lecture", short: "En bref", toc: "Dans cet article", try: "Essayez ici · gratuit", fromArticle: "L'outil de cet article", open: "Ouvrir l'outil", all: `Les ${TOOL_COUNT} outils`, allDesc: "Compresser, convertir, redimensionner et plus, gratuitement.", share: "Partager", copy: "Copier le lien", copiedL: "Copié", keep: "À lire aussi (en anglais)" }
+    : locale === "de"
+    ? { blog: "Blog", updated: "Aktualisiert am", min: "Min. Lesezeit", short: "Kurz gesagt", toc: "In diesem Artikel", try: "Hier ausprobieren · gratis", fromArticle: "Das Tool aus diesem Artikel", open: "Tool öffnen", all: `Alle ${TOOL_COUNT} Tools`, allDesc: "Komprimieren, konvertieren, skalieren und mehr, gratis.", share: "Teilen", copy: "Link kopieren", copiedL: "Kopiert", keep: "Weiterlesen (auf Englisch)" }
+    : isIt
     ? { blog: "Blog", updated: "Aggiornato", min: "min di lettura", short: "In breve", toc: "In questo articolo", try: "Provalo qui · gratis", fromArticle: "Il tool di questo articolo", open: "Apri il tool", all: `Tutti i ${TOOL_COUNT} tool`, allDesc: "Comprimi, converti, ridimensiona e altro, gratis.", share: "Condividi", copy: "Copia link", copiedL: "Copiato", keep: "Continua a leggere" }
     : { blog: "Blog", updated: "Updated", min: "min read", short: "In short", toc: "In this article", try: "Try it here · free", fromArticle: "The tool from this article", open: "Open the tool", all: `All ${TOOL_COUNT} tools`, allDesc: "Compress, convert, resize and more, free.", share: "Share", copy: "Copy link", copiedL: "Copied", keep: "Keep reading" };
 
@@ -98,7 +107,7 @@ export default function BlogArticleLayout({
     <div className="rounded-2xl bg-lime p-5 shadow-[inset_0_0_0_2px_#0A0A0A]">
       <p className="m-0 font-mono text-[10px] font-bold uppercase tracking-[0.08em]">{t.try}</p>
       <p className="m-0 mt-2 font-display text-[22px] font-bold leading-[1.1] tracking-[-0.03em]">{tool ? card.name : t.fromArticle}</p>
-      <p className="m-0 mt-2 text-[14px] leading-[1.45]">{tool ? card.desc : `${card.name}: ${card.desc}`}</p>
+      <p className="m-0 mt-2 text-[14px] leading-[1.45]">{tool ? (locale === "en" ? card.desc : t.allDesc) : `${card.name}: ${card.desc}`}</p>
       <Link
         href={card.href}
         className="mt-4 flex h-12 items-center justify-center gap-2.5 rounded-[10px] bg-ink text-[15px] font-bold text-white transition-transform duration-150 ease-[cubic-bezier(.32,.72,0,1)] active:scale-[0.98]"
@@ -117,7 +126,7 @@ export default function BlogArticleLayout({
       <div className="bg-white text-ink">
         <div className="mx-auto max-w-[1360px] px-4 pb-24 pt-6 md:px-14 md:pt-12 lg:grid lg:grid-cols-[minmax(0,800px)_360px] lg:justify-between lg:gap-12 lg:pb-16">
           <div className="min-w-0">
-            <Link href={blogBase} className="font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-grey hover:text-ink">
+            <Link href={blogIndex} className="font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-grey hover:text-ink">
               ← {t.blog}
             </Link>
 

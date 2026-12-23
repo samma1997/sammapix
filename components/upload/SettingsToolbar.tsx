@@ -61,7 +61,7 @@ export default function SettingsToolbar({ onAiRenameClick, showWebPToggle = fals
   };
 
   return (
-    <div className="animate-slide-down border border-gray-200 rounded-md bg-white p-4">
+    <div className="animate-slide-down border border-hair rounded-md bg-white p-4">
       <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center">
         {/* Quality slider - hidden for AI Rename (no compression) */}
         {mode !== "ai-rename" && (
@@ -85,7 +85,7 @@ export default function SettingsToolbar({ onAiRenameClick, showWebPToggle = fals
             <select
               value={settings.aiRenameLocale}
               onChange={(e) => setAiRenameLocale(e.target.value)}
-              className="text-xs bg-transparent border border-gray-200 rounded px-2 py-1.5 text-gray-600 focus:outline-none focus:border-ink cursor-pointer"
+              className="text-xs bg-transparent border border-ink rounded px-2 py-1.5 text-grey focus:outline-none focus:border-ink cursor-pointer"
             >
               {AI_RENAME_LANGUAGES.map((lang) => (
                 <option key={lang.code} value={lang.code}>
@@ -94,7 +94,7 @@ export default function SettingsToolbar({ onAiRenameClick, showWebPToggle = fals
               ))}
             </select>
             {session && (
-              <span className="text-xs text-grey/70 ml-2">
+              <span className="text-xs text-grey ml-2">
                 {remaining}/{AI_OPS_FREE_PER_DAY} {isIt ? "rimaste" : "remaining"}
               </span>
             )}
@@ -109,7 +109,7 @@ export default function SettingsToolbar({ onAiRenameClick, showWebPToggle = fals
               <div
                 className={cn(
                   "relative w-9 h-5 rounded-full transition-colors duration-150",
-                  settings.convertToWebP ? "bg-gray-900" : "bg-gray-200"
+                  settings.convertToWebP ? "bg-ink" : "bg-hair"
                 )}
                 onClick={() => setConvertToWebP(!settings.convertToWebP)}
               >
@@ -120,7 +120,7 @@ export default function SettingsToolbar({ onAiRenameClick, showWebPToggle = fals
                   )}
                 />
               </div>
-              <span className="text-sm text-gray-600">{isIt ? "Converti in WebP" : "Convert to WebP"}</span>
+              <span className="text-sm text-grey">{isIt ? "Converti in WebP" : "Convert to WebP"}</span>
             </label>
           )}
 
@@ -130,7 +130,7 @@ export default function SettingsToolbar({ onAiRenameClick, showWebPToggle = fals
               <div
                 className={cn(
                   "relative w-9 h-5 rounded-full transition-colors duration-150",
-                  settings.aiRenameEnabled ? "bg-brand" : "bg-gray-200"
+                  settings.aiRenameEnabled ? "bg-brand" : "bg-hair"
                 )}
                 onClick={handleAiRenameToggle}
               >
@@ -141,7 +141,7 @@ export default function SettingsToolbar({ onAiRenameClick, showWebPToggle = fals
                   )}
                 />
               </div>
-              <span className="text-sm text-gray-600 flex items-center gap-1.5">
+              <span className="text-sm text-grey flex items-center gap-1.5">
                 <Sparkles className="h-3.5 w-3.5 text-brand" strokeWidth={1.5} />
                 AI Rename
               </span>
@@ -150,10 +150,10 @@ export default function SettingsToolbar({ onAiRenameClick, showWebPToggle = fals
                   className={cn(
                     "text-xs font-semibold tabular-nums px-1.5 py-0.5 rounded",
                     remaining === 0
-                      ? "bg-red-100 text-red-600"
+                      ? "bg-white text-[#B42318]"
                       : remaining <= 2
-                      ? "bg-orange-50 text-orange-600"
-                      : "bg-gray-100 text-gray-500"
+                      ? "bg-paper text-ink"
+                      : "bg-paper text-grey"
                   )}
                 >
                   {remaining}/{AI_OPS_FREE_PER_DAY}
@@ -170,7 +170,7 @@ export default function SettingsToolbar({ onAiRenameClick, showWebPToggle = fals
               <select
                 value={settings.aiRenameLocale}
                 onChange={(e) => setAiRenameLocale(e.target.value)}
-                className="text-xs bg-transparent border border-gray-200 rounded px-1.5 py-1 text-gray-600 focus:outline-none focus:border-ink cursor-pointer"
+                className="text-xs bg-transparent border border-ink rounded px-1.5 py-1 text-grey focus:outline-none focus:border-ink cursor-pointer"
               >
                 {AI_RENAME_LANGUAGES.map((lang) => (
                   <option key={lang.code} value={lang.code}>
@@ -182,7 +182,7 @@ export default function SettingsToolbar({ onAiRenameClick, showWebPToggle = fals
           )}
 
           {showAiToggle && remaining === 0 && session && (
-            <span className="text-[10px] text-red-500">
+            <span className="text-[10px] text-[#B42318]">
               {isIt ? "Limite raggiunto" : "Limit reached"} &middot;{" "}
               <a href={isIt ? "/it/prezzi" : "/dashboard/upgrade"} className="underline">{isIt ? "Passa a Pro" : "Go Pro"}</a>
             </span>

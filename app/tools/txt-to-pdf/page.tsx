@@ -61,19 +61,19 @@ export const metadata: Metadata = {
 
 const features = [
   {
-    icon: <AlignLeft className="h-5 w-5 text-gray-700" strokeWidth={1.5} />,
+    icon: <AlignLeft className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "Word-wrap and pagination",
     description:
       "Long lines are automatically wrapped to fit the page width. Text is paginated across as many pages as needed — no content is clipped or lost.",
   },
   {
-    icon: <Shield className="h-5 w-5 text-gray-700" strokeWidth={1.5} />,
+    icon: <Shield className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "Fully private, no upload",
     description:
       "Everything runs locally via pdf-lib in your browser tab. Your text file is never sent to any server, never stored, and requires no account or signup.",
   },
   {
-    icon: <FileText className="h-5 w-5 text-gray-700" strokeWidth={1.5} />,
+    icon: <FileText className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "Flexible options",
     description:
       "Choose A4 or US Letter page size, Courier (monospace, great for code) or Helvetica (clean sans-serif), font size from 7 to 24 pt and custom margins.",
@@ -125,7 +125,7 @@ export default function TxtToPdfPage() {
 
       {/* Features */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
           <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Why convert TXT to PDF in your browser?
           </h2>
@@ -133,9 +133,9 @@ export default function TxtToPdfPage() {
             {features.map((f) => (
               <div
                 key={f.title}
-                className="p-5 border border-hair bg-white"
+                className="rounded-2xl bg-white p-5 shadow-[inset_0_0_0_1.5px_#0A0A0A]"
               >
-                <div className="h-9 w-9 border border-hair bg-paper flex items-center justify-center mb-4">
+                <div className="mb-4 flex h-10 w-10 items-center justify-center bg-lime">
                   {f.icon}
                 </div>
                 <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
@@ -150,7 +150,7 @@ export default function TxtToPdfPage() {
 
       {/* SEO content */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
           <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             How TXT to PDF conversion works
           </h2>
@@ -162,13 +162,13 @@ export default function TxtToPdfPage() {
           </p>
           <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-4">
             This tool uses{" "}
-            <code className="text-xs bg-paper px-1 py-0.5">pdf-lib</code>{" "}
+            <code className="bg-paper px-1.5 py-0.5 font-mono text-[13px] text-ink">pdf-lib</code>{" "}
             entirely in your browser. It reads the file via{" "}
-            <code className="text-xs bg-paper px-1 py-0.5">FileReader.readAsText</code>,
+            <code className="bg-paper px-1.5 py-0.5 font-mono text-[13px] text-ink">FileReader.readAsText</code>,
             embeds a standard font (Courier or Helvetica), and then iterates over every
             logical line. Long lines are split into visual lines by measuring the text width
             with{" "}
-            <code className="text-xs bg-paper px-1 py-0.5">font.widthOfTextAtSize()</code>{" "}
+            <code className="bg-paper px-1.5 py-0.5 font-mono text-[13px] text-ink">font.widthOfTextAtSize()</code>{" "}
             — the same approach used by professional typesetting tools. When a page fills
             up, a new page is added automatically.
           </p>

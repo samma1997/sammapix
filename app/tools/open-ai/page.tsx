@@ -122,19 +122,19 @@ const breadcrumbSchema = {
 
 const features = [
   {
-    icon: <PenTool className="h-5 w-5 text-gray-700 dark:text-gray-400" strokeWidth={1.5} />,
+    icon: <PenTool className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "No Illustrator needed",
     description:
       "Got a .ai file but no Illustrator? Open it instantly in your browser and see the artwork without installing anything.",
   },
   {
-    icon: <FileImage className="h-5 w-5 text-gray-700 dark:text-gray-400" strokeWidth={1.5} />,
+    icon: <FileImage className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "Export PNG or JPG",
     description:
       "Render the first artboard at high resolution and download it as a web-friendly PNG or JPG in one click.",
   },
   {
-    icon: <Lock className="h-5 w-5 text-gray-700 dark:text-gray-400" strokeWidth={1.5} />,
+    icon: <Lock className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "100% private",
     description:
       "Design files can be confidential. Yours never leave your device — everything is processed locally in your browser.",
@@ -174,14 +174,14 @@ export default function OpenAiPage() {
       />
 
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
           <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">Why open .ai files with SammaPix?</h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {features.map((f) => (
-              <div key={f.title} className="p-4 border border-hair">
+              <div key={f.title} className="rounded-2xl bg-white p-5 shadow-[inset_0_0_0_1.5px_#0A0A0A]">
                 <div className="mb-2">{f.icon}</div>
                 <p className="text-[15px] md:text-base font-semibold text-ink mb-1">{f.title}</p>
-                <p className="text-xs text-grey leading-[1.65]">{f.description}</p>
+                <p className="text-[13px] md:text-sm text-grey leading-[1.65]">{f.description}</p>
               </div>
             ))}
           </div>
@@ -189,9 +189,9 @@ export default function OpenAiPage() {
       </section>
 
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
-          <h3 id="quick-answer" className="text-sm font-semibold text-ink mb-3">Quick answer</h3>
-          <div data-tts-skip className="bg-gray-50 border border-gray-200 p-5">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
+          <h3 id="quick-answer" className="text-[15px] md:text-base font-semibold text-ink mb-3">Quick answer</h3>
+          <div data-tts-skip className="rounded-2xl bg-paper p-5">
             <p className="text-[15px] md:text-base text-grey leading-[1.65]">
               To open an Adobe Illustrator .ai file without Illustrator, use SammaPix Open AI File: a free, browser-based .ai viewer. Drop your .ai file and it renders the artwork instantly (from the PDF-compatible data Illustrator saves by default), shows the artboard count, and lets you download it as PNG or JPG. You can open several at once. Nothing is uploaded — the file is read entirely in your browser, so it stays private on your device. No Illustrator, no signup, no install.
             </p>

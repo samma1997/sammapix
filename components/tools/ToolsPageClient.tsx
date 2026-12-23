@@ -1427,12 +1427,12 @@ export function ToolsPageClient() {
   return (
     <>
       {/* -- Search + Category tabs -- */}
-      <div className="sticky top-14 z-20 bg-white border-b border-gray-100">
+      <div className="sticky top-14 z-20 bg-white border-b border-hair">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex flex-col gap-3">
 
           {/* Search input */}
           <div className="relative">
-            <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none">
+            <span className="absolute left-3 top-1/2 -translate-y-1/2 text-grey pointer-events-none">
               <SearchIcon />
             </span>
             <input
@@ -1441,9 +1441,9 @@ export function ToolsPageClient() {
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search tools... (e.g. compress, resize, watermark)"
               aria-label="Search tools"
-              className="w-full pl-9 pr-4 py-2 text-sm rounded-lg border border-gray-200
+              className="w-full pl-9 pr-4 py-2 text-sm rounded-lg border border-ink
                          bg-paper text-ink
-                         placeholder-gray-400
+                         placeholder:text-[#767676]
                          focus:outline-none focus:ring-2 focus:ring-ink focus:border-transparent
                          transition-all"
             />
@@ -1469,7 +1469,7 @@ export function ToolsPageClient() {
                   flex-shrink-0 px-3 py-1.5 rounded-full text-xs font-medium transition-all
                   ${activeCategory === cat
                     ? "bg-ink text-white"
-                    : "bg-transparent text-gray-500 hover:bg-gray-100 hover:text-ink"
+                    : "bg-transparent text-grey hover:bg-paper hover:text-ink"
                   }
                 `}
               >
@@ -1485,7 +1485,7 @@ export function ToolsPageClient() {
         <div className="max-w-5xl mx-auto">
 
           {/* Result count */}
-          <p className="text-xs text-gray-400 mb-5">
+          <p className="text-xs text-grey mb-5">
             {isSearching
               ? `${filteredTools.length} result${filteredTools.length !== 1 ? "s" : ""} for "${query}"`
               : activeCategory === "All"
@@ -1511,7 +1511,7 @@ export function ToolsPageClient() {
             </div>
           ) : (
             <div className="py-16 text-center">
-              <p className="text-sm text-gray-500">
+              <p className="text-sm text-grey">
                 No tools found. Try a different search.
               </p>
               <button
@@ -1527,9 +1527,9 @@ export function ToolsPageClient() {
 
       {/* -- Use case quick links -- */}
       {!isSearching && activeCategory === "All" && (
-        <section className="py-12 px-4 sm:px-6 border-t border-gray-100 bg-paper">
+        <section className="py-12 px-4 sm:px-6 border-t border-hair bg-paper">
           <div className="max-w-5xl mx-auto">
-            <p className="text-xs font-medium text-gray-400 uppercase tracking-widest mb-5">
+            <p className="text-xs font-medium text-grey uppercase tracking-widest mb-5">
               Not sure where to start?
             </p>
             <h2 className="font-display text-base font-semibold text-ink mb-6">
@@ -1539,8 +1539,8 @@ export function ToolsPageClient() {
               {USE_CASES.map((uc) => (
                 <div
                   key={uc.title}
-                  className="bg-white border border-gray-200
-                             rounded-xl p-4 hover:border-gray-300
+                  className="bg-white border border-hair
+                             rounded-xl p-4 hover:border-hair
                              hover:shadow-[0_2px_8px_rgba(0,0,0,0.06)]
                              transition-all"
                 >
@@ -1570,11 +1570,11 @@ export function ToolsPageClient() {
       )}
 
       {/* -- Trust strip -- */}
-      <section className="border-t border-gray-100 bg-paper py-10 px-4 sm:px-6">
+      <section className="border-t border-hair bg-paper py-10 px-4 sm:px-6">
         <div className="max-w-5xl mx-auto">
           <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-3" role="list">
             {TRUST_ITEMS.map((item) => (
-              <li key={item} className="flex items-center gap-2.5 text-sm text-gray-600">
+              <li key={item} className="flex items-center gap-2.5 text-sm text-grey">
                 <svg
                   width="16"
                   height="16"

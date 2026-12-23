@@ -452,9 +452,9 @@ export default function CompressVideoClient({ initialTargetMB }: CompressVideoCl
 
       {/* Unsupported-browser honest notice */}
       {supportChecked && !webcodecsOk && uiState === "idle" && (
-        <div className="mb-4 flex items-start gap-2 px-4 py-3 border border-[#FDE68A] bg-[#FFFBEB] dark:bg-[#1C1700] dark:border-[#854D0E] rounded-md">
-          <AlertCircle className="h-4 w-4 text-[#D97706] shrink-0 mt-0.5" strokeWidth={1.5} />
-          <p className="text-xs text-[#B45309] dark:text-[#D97706]">
+        <div className="mb-4 flex items-start gap-2 px-4 py-3 border border-ink bg-paper rounded-md">
+          <AlertCircle className="h-4 w-4 text-ink shrink-0 mt-0.5" strokeWidth={1.5} />
+          <p className="text-xs text-ink ">
             This browser doesn&apos;t support fast video compression (WebCodecs). For the best
             experience use <strong>desktop Chrome or Edge</strong>, or a recent Safari / iOS.
           </p>
@@ -463,14 +463,14 @@ export default function CompressVideoClient({ initialTargetMB }: CompressVideoCl
 
       {/* Error */}
       {error && (
-        <div className="mb-4 flex items-start justify-between gap-3 px-4 py-3 border border-[#FCA5A5] bg-[#FEF2F2] dark:bg-[#1C0A0A] dark:border-[#7F1D1D] rounded-md">
+        <div className="mb-4 flex items-start justify-between gap-3 px-4 py-3 border border-[#B42318] bg-white rounded-md">
           <div className="flex items-start gap-2">
-            <AlertCircle className="h-4 w-4 text-[#DC2626] shrink-0 mt-0.5" strokeWidth={1.5} />
-            <p className="text-xs text-[#B91C1C] dark:text-[#F87171]">{error}</p>
+            <AlertCircle className="h-4 w-4 text-[#B42318] shrink-0 mt-0.5" strokeWidth={1.5} />
+            <p className="text-xs text-[#B42318] ">{error}</p>
           </div>
           <button
             onClick={() => setError(null)}
-            className="shrink-0 text-[#DC2626] hover:text-[#991B1B] text-xs font-medium"
+            className="shrink-0 text-[#B42318] hover:text-[#B42318] text-xs font-medium"
             aria-label="Dismiss"
           >
             &times;
@@ -487,8 +487,8 @@ export default function CompressVideoClient({ initialTargetMB }: CompressVideoCl
           className={[
             "border-2 border-dashed rounded-lg p-8 sm:p-14 text-center cursor-pointer transition-colors",
             isDragOver
-              ? "bg-[#7C3AED]/5"
-              : "border-[#D4D4D4] dark:border-[#444] bg-[#FAFAFA] dark:bg-[#1E1E1E] hover:border-[#A3A3A3] hover:bg-[#F5F5F5] dark:hover:bg-[#252525]",
+              ? "bg-lime/50"
+              : "border-ink bg-paper hover:border-ink hover:bg-paper ",
           ].join(" ")}
           style={isDragOver ? { borderColor: ACCENT } : undefined}
           onClick={() => fileInputRef.current?.click()}
@@ -513,7 +513,7 @@ export default function CompressVideoClient({ initialTargetMB }: CompressVideoCl
             onChange={handleFileInput}
           />
           <div className="flex flex-col items-center gap-3">
-            <div className="h-12 w-12 rounded-lg border border-[#E5E5E5] dark:border-[#333] bg-white dark:bg-[#252525] flex items-center justify-center">
+            <div className="h-12 w-12 rounded-lg border border-hair bg-white flex items-center justify-center">
               <Video
                 className="h-6 w-6 transition-colors"
                 style={{ color: isDragOver ? ACCENT : "#737373" }}
@@ -521,14 +521,14 @@ export default function CompressVideoClient({ initialTargetMB }: CompressVideoCl
               />
             </div>
             <div>
-              <p className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5] mb-1">
+              <p className="text-sm font-medium text-ink mb-1">
                 Drop a video or click to browse
               </p>
-              <p className="text-xs text-[#737373]">
+              <p className="text-xs text-grey">
                 MP4, MOV, WebM, MKV, AVI — shrink files by up to 80%
               </p>
             </div>
-            <p className="text-xs text-[#A3A3A3]">
+            <p className="text-xs text-grey">
               100% in your browser &mdash; your video never leaves your device &middot; up to{" "}
               {isMobile() ? "250 MB" : "500 MB"}
             </p>
@@ -540,13 +540,13 @@ export default function CompressVideoClient({ initialTargetMB }: CompressVideoCl
       {uiState === "ready" && meta && file && (
         <div className="space-y-4">
           {/* File summary */}
-          <div className="flex items-center gap-3 px-4 py-3 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg bg-white dark:bg-[#1E1E1E]">
+          <div className="flex items-center gap-3 px-4 py-3 border border-hair rounded-lg bg-white ">
             <Video className="h-5 w-5 shrink-0" style={{ color: ACCENT }} strokeWidth={1.5} />
             <div className="flex-1 min-w-0">
-              <p className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5] truncate">
+              <p className="text-sm font-medium text-ink truncate">
                 {file.name}
               </p>
-              <p className="text-[11px] text-[#A3A3A3]">
+              <p className="text-[11px] text-grey">
                 {meta.width}&times;{meta.height} &middot; {formatTime(meta.durationSec)} &middot;{" "}
                 {formatBytes(file.size)}
                 {meta.codec ? ` · ${meta.codec.toUpperCase()}` : ""}
@@ -554,7 +554,7 @@ export default function CompressVideoClient({ initialTargetMB }: CompressVideoCl
             </div>
             <button
               onClick={handleReset}
-              className="shrink-0 text-[#A3A3A3] hover:text-[#171717] dark:hover:text-[#E5E5E5] transition-colors"
+              className="shrink-0 text-grey hover:text-ink transition-colors"
               aria-label="Remove file"
             >
               <X className="h-4 w-4" strokeWidth={1.5} />
@@ -562,9 +562,9 @@ export default function CompressVideoClient({ initialTargetMB }: CompressVideoCl
           </div>
 
           {/* Quality preset */}
-          <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg p-5 bg-white dark:bg-[#1E1E1E]">
+          <div className="border border-hair rounded-lg p-5 bg-white ">
             {/* Mode toggle: by quality vs by target size */}
-            <div className="flex gap-1 mb-4 p-1 bg-[#F5F5F5] dark:bg-[#252525] rounded-md">
+            <div className="flex gap-1 mb-4 p-1 bg-paper rounded-md">
               {([
                 { v: "quality" as const, label: "By quality" },
                 { v: "target" as const, label: "By target size" },
@@ -575,8 +575,8 @@ export default function CompressVideoClient({ initialTargetMB }: CompressVideoCl
                   className={[
                     "flex-1 px-3 py-1.5 text-xs font-medium rounded transition-colors",
                     sizeMode === m.v
-                      ? "bg-white dark:bg-[#1E1E1E] text-[#171717] dark:text-[#E5E5E5] shadow-sm"
-                      : "text-[#737373] hover:text-[#171717] dark:hover:text-[#E5E5E5]",
+                      ? "bg-white text-ink shadow-sm"
+                      : "text-grey hover:text-ink ",
                   ].join(" ")}
                 >
                   {m.label}
@@ -586,7 +586,7 @@ export default function CompressVideoClient({ initialTargetMB }: CompressVideoCl
 
             {sizeMode === "quality" ? (
               <>
-                <p className="text-xs font-medium text-[#525252] dark:text-[#A3A3A3] mb-2">Quality</p>
+                <p className="text-xs font-medium text-grey mb-2">Quality</p>
                 <div className="flex gap-2">
                   {(["high", "balanced", "small"] as const).map((opt) => {
                     const active = preset === opt;
@@ -598,7 +598,7 @@ export default function CompressVideoClient({ initialTargetMB }: CompressVideoCl
                           "flex-1 px-3 py-2 text-sm font-medium rounded-md border transition-colors",
                           active
                             ? "text-white"
-                            : "border-[#E5E5E5] dark:border-[#333] bg-white dark:bg-[#252525] text-[#525252] dark:text-[#A3A3A3] hover:border-[#A3A3A3]",
+                            : "border-hair bg-white text-grey hover:border-ink",
                         ].join(" ")}
                         style={active ? { backgroundColor: ACCENT, borderColor: ACCENT } : undefined}
                       >
@@ -613,7 +613,7 @@ export default function CompressVideoClient({ initialTargetMB }: CompressVideoCl
               </>
             ) : (
               <>
-                <p className="text-xs font-medium text-[#525252] dark:text-[#A3A3A3] mb-2">
+                <p className="text-xs font-medium text-grey mb-2">
                   Target size
                 </p>
                 <div className="flex flex-wrap gap-2">
@@ -627,7 +627,7 @@ export default function CompressVideoClient({ initialTargetMB }: CompressVideoCl
                           "flex-1 min-w-[64px] px-3 py-2 text-sm font-medium rounded-md border transition-colors",
                           active
                             ? "text-white"
-                            : "border-[#E5E5E5] dark:border-[#333] bg-white dark:bg-[#252525] text-[#525252] dark:text-[#A3A3A3] hover:border-[#A3A3A3]",
+                            : "border-hair bg-white text-grey hover:border-ink",
                         ].join(" ")}
                         style={active ? { backgroundColor: ACCENT, borderColor: ACCENT } : undefined}
                       >
@@ -637,7 +637,7 @@ export default function CompressVideoClient({ initialTargetMB }: CompressVideoCl
                   })}
                 </div>
                 {targetTooLow && (
-                  <p className="text-[11px] text-[#B45309] dark:text-[#D97706] mt-2">
+                  <p className="text-[11px] text-ink mt-2">
                     {targetMB} MB is tight for this video. Keep the 1080p downscale on, or the result may
                     look blocky.
                   </p>
@@ -664,9 +664,9 @@ export default function CompressVideoClient({ initialTargetMB }: CompressVideoCl
                     ].join(" ")}
                   />
                 </button>
-                <span className="text-xs text-[#525252] dark:text-[#A3A3A3]">
+                <span className="text-xs text-grey ">
                   Downscale to 1080p{" "}
-                  <span className="text-[#16A34A] font-medium">(saves ~75%)</span> — {meta.width}
+                  <span className="text-ink font-medium">(saves ~75%)</span> — {meta.width}
                   &times;{meta.height} &rarr; {fitTo1080p(meta.width, meta.height).width}&times;
                   {fitTo1080p(meta.width, meta.height).height}
                 </span>
@@ -676,7 +676,7 @@ export default function CompressVideoClient({ initialTargetMB }: CompressVideoCl
             {/* Advanced */}
             <button
               onClick={() => setShowAdvanced((v) => !v)}
-              className="mt-4 inline-flex items-center gap-1 text-[11px] font-medium text-[#737373] hover:text-[#171717] dark:hover:text-[#E5E5E5]"
+              className="mt-4 inline-flex items-center gap-1 text-[11px] font-medium text-grey hover:text-ink "
             >
               <ChevronDown
                 className={["h-3.5 w-3.5 transition-transform", showAdvanced ? "rotate-180" : ""].join(" ")}
@@ -685,8 +685,8 @@ export default function CompressVideoClient({ initialTargetMB }: CompressVideoCl
               Advanced
             </button>
             {showAdvanced && (
-              <div className="mt-3 pt-3 border-t border-[#F0F0F0] dark:border-[#2A2A2A]">
-                <p className="text-xs font-medium text-[#525252] dark:text-[#A3A3A3] mb-2">Codec</p>
+              <div className="mt-3 pt-3 border-t border-hair ">
+                <p className="text-xs font-medium text-grey mb-2">Codec</p>
                 <div className="flex gap-2">
                   <button
                     onClick={() => setCodec("avc")}
@@ -694,7 +694,7 @@ export default function CompressVideoClient({ initialTargetMB }: CompressVideoCl
                       "flex-1 px-3 py-2 text-xs font-medium rounded-md border transition-colors",
                       codec === "avc"
                         ? "text-white"
-                        : "border-[#E5E5E5] dark:border-[#333] bg-white dark:bg-[#252525] text-[#525252] dark:text-[#A3A3A3] hover:border-[#A3A3A3]",
+                        : "border-hair bg-white text-grey hover:border-ink",
                     ].join(" ")}
                     style={codec === "avc" ? { backgroundColor: "#171717", borderColor: "#171717" } : undefined}
                   >
@@ -708,7 +708,7 @@ export default function CompressVideoClient({ initialTargetMB }: CompressVideoCl
                       "flex-1 px-3 py-2 text-xs font-medium rounded-md border transition-colors",
                       codec === "av1"
                         ? "text-white"
-                        : "border-[#E5E5E5] dark:border-[#333] bg-white dark:bg-[#252525] text-[#525252] dark:text-[#A3A3A3] hover:border-[#A3A3A3]",
+                        : "border-hair bg-white text-grey hover:border-ink",
                       !av1Supported ? "opacity-40 cursor-not-allowed" : "",
                     ].join(" ")}
                     style={codec === "av1" ? { backgroundColor: ACCENT, borderColor: ACCENT } : undefined}
@@ -721,7 +721,7 @@ export default function CompressVideoClient({ initialTargetMB }: CompressVideoCl
                     </span>
                   </button>
                 </div>
-                <p className="text-[10px] text-[#A3A3A3] mt-2">
+                <p className="text-[10px] text-grey mt-2">
                   AV1 produces smaller files at the same quality but encodes slower and needs a
                   recent browser to play. H.264 is the safe default.
                 </p>
@@ -731,12 +731,12 @@ export default function CompressVideoClient({ initialTargetMB }: CompressVideoCl
 
           {/* Predicted output */}
           {predictedBytes > 0 && (
-            <div className="flex items-center justify-between px-4 py-3 rounded-lg border border-[#E5E5E5] dark:border-[#2A2A2A] bg-[#FAFAFA] dark:bg-[#191919]">
-              <span className="text-xs text-[#737373]">Estimated size</span>
-              <span className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5]">
+            <div className="flex items-center justify-between px-4 py-3 rounded-lg border border-hair bg-paper ">
+              <span className="text-xs text-grey">Estimated size</span>
+              <span className="text-sm font-semibold text-ink ">
                 ≈ {formatBytes(predictedBytes)}{" "}
                 {predictedBytes < file.size && (
-                  <span className="text-[#16A34A] text-xs font-medium">
+                  <span className="text-ink text-xs font-medium">
                     (-{Math.round((1 - predictedBytes / file.size) * 100)}%)
                   </span>
                 )}
@@ -759,27 +759,27 @@ export default function CompressVideoClient({ initialTargetMB }: CompressVideoCl
 
       {/* ── Processing ── */}
       {uiState === "processing" && (
-        <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg p-8 bg-white dark:bg-[#191919]">
+        <div className="border border-hair rounded-lg p-8 bg-white ">
           <div className="mb-3 flex justify-between items-center">
-            <span className="text-xs font-medium text-[#525252] dark:text-[#A3A3A3]">
+            <span className="text-xs font-medium text-grey ">
               Compressing… {etaSec != null ? `about ${formatTime(etaSec)} left` : "preparing…"}
             </span>
-            <span className="text-xs text-[#A3A3A3] tabular-nums">{progress}%</span>
+            <span className="text-xs text-grey tabular-nums">{progress}%</span>
           </div>
-          <div className="w-full h-1.5 bg-[#F5F5F5] dark:bg-[#333] rounded-full overflow-hidden">
+          <div className="w-full h-1.5 bg-paper rounded-full overflow-hidden">
             <div
               className="h-full rounded-full transition-all duration-300"
               style={{ width: `${progress}%`, backgroundColor: ACCENT }}
             />
           </div>
           <div className="mt-4 flex items-center justify-between">
-            <p className="text-xs text-[#737373] inline-flex items-center gap-1.5">
+            <p className="text-xs text-grey inline-flex items-center gap-1.5">
               <Loader2 className="h-3.5 w-3.5 animate-spin" strokeWidth={1.5} />
               Processing locally via WebCodecs — keep this tab open
             </p>
             <button
               onClick={handleCancel}
-              className="text-xs font-medium text-[#737373] hover:text-[#DC2626] transition-colors"
+              className="text-xs font-medium text-grey hover:text-[#B42318] transition-colors"
             >
               Cancel
             </button>
@@ -791,18 +791,18 @@ export default function CompressVideoClient({ initialTargetMB }: CompressVideoCl
       {uiState === "results" && resultBlob && file && (
         <div className="space-y-4">
           {/* Savings banner */}
-          <div className="flex items-center justify-between px-4 py-3 rounded-lg border border-[#BBF7D0] bg-[#F0FDF4] dark:bg-[#0A1A0F] dark:border-[#14532D]">
+          <div className="flex items-center justify-between px-4 py-3 rounded-lg border border-ink bg-lime/50 ">
             <div>
-              <p className="text-sm font-semibold text-[#16A34A]">
+              <p className="text-sm font-semibold text-ink">
                 {savedPercent > 0 ? `Saved ${savedPercent}%` : "Compressed"}
               </p>
-              <p className="text-[11px] text-[#15803D] dark:text-[#4ADE80]">
+              <p className="text-[11px] text-ink ">
                 {formatBytes(file.size)} &rarr; {formatBytes(resultBlob.size)}
               </p>
             </div>
             <button
               onClick={handleReset}
-              className="inline-flex items-center gap-1.5 text-xs text-[#15803D] dark:text-[#4ADE80] hover:opacity-70 transition-opacity"
+              className="inline-flex items-center gap-1.5 text-xs text-ink hover:opacity-70 transition-opacity"
             >
               <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.5} />
               Compress another
@@ -810,9 +810,9 @@ export default function CompressVideoClient({ initialTargetMB }: CompressVideoCl
           </div>
 
           {warn && (
-            <div className="flex items-start gap-2 px-4 py-3 border border-[#FDE68A] bg-[#FFFBEB] dark:bg-[#1C1700] dark:border-[#854D0E] rounded-md">
-              <AlertCircle className="h-4 w-4 text-[#D97706] shrink-0 mt-0.5" strokeWidth={1.5} />
-              <p className="text-xs text-[#B45309] dark:text-[#D97706]">{warn}</p>
+            <div className="flex items-start gap-2 px-4 py-3 border border-ink bg-paper rounded-md">
+              <AlertCircle className="h-4 w-4 text-ink shrink-0 mt-0.5" strokeWidth={1.5} />
+              <p className="text-xs text-ink ">{warn}</p>
             </div>
           )}
 
@@ -836,9 +836,9 @@ export default function CompressVideoClient({ initialTargetMB }: CompressVideoCl
             Download MP4 ({formatBytes(resultBlob.size)})
           </button>
 
-          <p className="text-center text-[11px] text-[#A3A3A3]">
+          <p className="text-center text-[11px] text-grey">
             Just want to mute it or change the format?{" "}
-            <Link href="/tools" className="underline hover:text-[#737373]">
+            <Link href="/tools" className="underline hover:text-grey">
               see all tools
             </Link>
           </p>
@@ -902,8 +902,8 @@ function BeforeAfterPlayer({
   }, []);
 
   return (
-    <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg overflow-hidden bg-white dark:bg-[#1E1E1E]">
-      <div className="grid grid-cols-2 divide-x divide-[#E5E5E5] dark:divide-[#2A2A2A]">
+    <div className="border border-hair rounded-lg overflow-hidden bg-white ">
+      <div className="grid grid-cols-2 divide-x divide-hair ">
         <div className="relative">
           <video
             ref={aRef}
@@ -937,7 +937,7 @@ function BeforeAfterPlayer({
         </div>
       </div>
       {/* Shared controls */}
-      <div className="flex items-center gap-3 px-3 py-2.5 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
+      <div className="flex items-center gap-3 px-3 py-2.5 border-t border-hair ">
         <button
           onClick={togglePlay}
           className="shrink-0 h-8 w-8 rounded-full flex items-center justify-center text-white"
@@ -957,10 +957,10 @@ function BeforeAfterPlayer({
           step={0.1}
           value={pct}
           onChange={onSeek}
-          className="flex-1 h-1 accent-[#7C3AED] cursor-pointer"
+          className="flex-1 h-1 accent-ink cursor-pointer"
           aria-label="Video position"
         />
-        <span className="shrink-0 text-[10px] text-[#A3A3A3]">synced playback</span>
+        <span className="shrink-0 text-[10px] text-grey">synced playback</span>
       </div>
     </div>
   );

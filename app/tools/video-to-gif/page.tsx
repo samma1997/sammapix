@@ -49,19 +49,19 @@ export const metadata: Metadata = {
 
 const features = [
   {
-    icon: <Shield className="h-5 w-5 text-gray-700" strokeWidth={1.5} />,
+    icon: <Shield className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "Nothing is uploaded",
     description:
       "Frames are decoded and the GIF is built entirely on your device with WebCodecs. Your video never leaves your browser, so it stays private.",
   },
   {
-    icon: <Palette className="h-5 w-5 text-gray-700" strokeWidth={1.5} />,
+    icon: <Palette className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "No watermark, crisp colors",
     description:
       "Unlike many free GIF makers, SammaPix never adds a watermark and uses smart color quantization for each frame, so the GIF looks clean rather than washed out.",
   },
   {
-    icon: <Zap className="h-5 w-5 text-gray-700" strokeWidth={1.5} />,
+    icon: <Zap className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "You control size and smoothness",
     description:
       "Pick the width (320, 480 or 640 px) and frame rate (10 to 15 fps). Smaller and slower means a lighter GIF, larger and faster means smoother motion.",
@@ -101,12 +101,12 @@ export default function VideoToGifPage() {
       />
 
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
           <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">Why this GIF maker is different</h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {features.map((f) => (
-              <div key={f.title} className="p-5 border border-hair bg-white">
-                <div className="h-9 w-9 border border-hair bg-paper flex items-center justify-center mb-4">{f.icon}</div>
+              <div key={f.title} className="rounded-2xl bg-white p-5 shadow-[inset_0_0_0_1.5px_#0A0A0A]">
+                <div className="mb-4 flex h-10 w-10 items-center justify-center bg-lime">{f.icon}</div>
                 <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">{f.title}</h3>
                 <p className="text-[15px] md:text-base text-grey leading-[1.65]">{f.description}</p>
               </div>
@@ -116,7 +116,7 @@ export default function VideoToGifPage() {
       </section>
 
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
           <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">How to turn a video into a GIF</h2>
           <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-4">
             A GIF is just a short, looping animation made of individual frames. To make one from a video, SammaPix decodes the video frame by frame using your browser&apos;s built-in WebCodecs decoder, samples them at the frame rate you choose, reduces each frame to a 256-color palette, and stitches them into a single animated GIF. All of this happens on your device, so nothing is uploaded and there is no watermark.

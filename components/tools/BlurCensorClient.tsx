@@ -183,8 +183,8 @@ interface SliderProps {
 const Slider = ({ min, max, value, onChange, label, unit = "" }: SliderProps) => (
   <div>
     <div className="flex items-center justify-between mb-1.5">
-      <label className="text-xs text-[#525252] dark:text-[#A3A3A3]">{label}</label>
-      <span className="text-xs font-medium text-[#171717] dark:text-[#E5E5E5] tabular-nums">
+      <label className="text-xs text-grey ">{label}</label>
+      <span className="text-xs font-medium text-ink tabular-nums">
         {value}
         {unit}
       </span>
@@ -195,7 +195,7 @@ const Slider = ({ min, max, value, onChange, label, unit = "" }: SliderProps) =>
       max={max}
       value={value}
       onChange={(e) => onChange(Number(e.target.value))}
-      className="w-full h-1.5 bg-[#E5E5E5] dark:bg-[#333] rounded-full appearance-none cursor-pointer accent-[#475569]"
+      className="w-full h-1.5 bg-hair rounded-full appearance-none cursor-pointer accent-ink"
     />
   </div>
 );
@@ -429,13 +429,13 @@ export default function BlurCensorClient() {
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 pt-6 pb-20">
       {/* Privacy banner, the core USP */}
-      <div className="mb-5 flex items-start gap-3 px-4 py-3 bg-[#475569]/[0.06] dark:bg-[#475569]/15 border border-[#475569]/20 dark:border-[#475569]/30 rounded-md">
+      <div className="mb-5 flex items-start gap-3 px-4 py-3 bg-paper border border-paper rounded-md">
         <ShieldCheck
-          className="h-4 w-4 text-[#475569] dark:text-[#94A3B8] mt-0.5 flex-shrink-0"
+          className="h-4 w-4 text-grey mt-0.5 flex-shrink-0"
           strokeWidth={1.5}
         />
-        <p className="text-sm text-[#525252] dark:text-[#A3A3A3] leading-relaxed">
-          <strong className="text-[#171717] dark:text-[#E5E5E5]">
+        <p className="text-sm text-grey leading-relaxed">
+          <strong className="text-ink ">
             100% in your browser.
           </strong>{" "}
           Your image never leaves your device. No upload, no signup. Faces, plates
@@ -457,18 +457,18 @@ export default function BlurCensorClient() {
             "flex flex-col items-center justify-center gap-4 py-16 px-8",
             "border-[1.5px] border-dashed rounded-lg cursor-pointer transition-all duration-150",
             isDragging
-              ? "border-[#475569] bg-[#475569]/[0.06] dark:bg-[#475569]/15"
-              : "border-[#D4D4D4] dark:border-[#444] bg-[#FAFAFA] dark:bg-[#1E1E1E] hover:border-[#A3A3A3] hover:bg-[#F5F5F5] dark:hover:bg-[#252525]",
+              ? "border-ink bg-paper "
+              : "border-ink bg-paper hover:border-ink hover:bg-paper ",
           ].join(" ")}
         >
-          <div className="h-10 w-10 rounded-md border border-[#E5E5E5] dark:border-[#333] bg-white dark:bg-[#252525] flex items-center justify-center">
-            <Upload className="h-5 w-5 text-[#A3A3A3]" strokeWidth={1.5} />
+          <div className="h-10 w-10 rounded-md border border-hair bg-white flex items-center justify-center">
+            <Upload className="h-5 w-5 text-grey" strokeWidth={1.5} />
           </div>
           <div className="text-center">
-            <p className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5]">
+            <p className="text-sm font-medium text-ink ">
               Drop an image here
             </p>
-            <p className="text-xs text-[#A3A3A3] mt-1">
+            <p className="text-xs text-grey mt-1">
               JPG, PNG, WebP · processed entirely in your browser
             </p>
           </div>
@@ -490,14 +490,14 @@ export default function BlurCensorClient() {
         <>
           {/* Toolbar */}
           <div className="flex items-center justify-between mb-4 flex-wrap gap-2">
-            <span className="text-sm text-[#525252] dark:text-[#A3A3A3]">
+            <span className="text-sm text-grey ">
               {regions.length === 0
                 ? "Drag on the image to mark a region"
                 : `${regions.length} region${regions.length !== 1 ? "s" : ""} censored`}
             </span>
             <button
               onClick={handleReset}
-              className="inline-flex items-center gap-1.5 text-xs text-[#525252] dark:text-[#A3A3A3] border border-[#E5E5E5] dark:border-[#333] px-3 py-1.5 rounded-md hover:border-[#A3A3A3] hover:bg-[#F5F5F5] dark:hover:bg-[#252525] transition-colors"
+              className="inline-flex items-center gap-1.5 text-xs text-grey border border-hair px-3 py-1.5 rounded-md hover:border-ink hover:bg-paper transition-colors"
             >
               <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.5} />
               New image
@@ -508,7 +508,7 @@ export default function BlurCensorClient() {
             {/* Canvas */}
             <div
               ref={wrapRef}
-              className="rounded-lg border border-[#E5E5E5] dark:border-[#2A2A2A] bg-[#F5F5F5] dark:bg-[#161616] p-3 flex items-center justify-center overflow-hidden"
+              className="rounded-lg border border-hair bg-paper p-3 flex items-center justify-center overflow-hidden"
             >
               <canvas
                 ref={canvasRef}
@@ -528,10 +528,10 @@ export default function BlurCensorClient() {
             <div className="space-y-5">
               {/* Mode toggle */}
               <div>
-                <p className="text-xs font-medium text-[#A3A3A3] uppercase tracking-wider mb-2">
+                <p className="text-xs font-medium text-grey uppercase tracking-wider mb-2">
                   Censor mode
                 </p>
-                <div className="inline-flex w-full bg-[#F5F5F5] dark:bg-[#252525] border border-[#E5E5E5] dark:border-[#333] rounded-md p-0.5">
+                <div className="inline-flex w-full bg-paper border border-hair rounded-md p-0.5">
                   {MODES.map((m) => (
                     <button
                       key={m.value}
@@ -539,8 +539,8 @@ export default function BlurCensorClient() {
                       className={[
                         "flex-1 flex items-center justify-center gap-1.5 px-2 py-1.5 text-xs rounded transition-colors",
                         mode === m.value
-                          ? "bg-white dark:bg-[#191919] text-[#171717] dark:text-[#E5E5E5] border border-[#E5E5E5] dark:border-[#333] shadow-sm"
-                          : "text-[#737373] hover:text-[#525252] dark:hover:text-[#A3A3A3]",
+                          ? "bg-white text-ink border border-hair shadow-sm"
+                          : "text-grey hover:text-grey ",
                       ].join(" ")}
                     >
                       {m.icon}
@@ -565,7 +565,7 @@ export default function BlurCensorClient() {
               {/* Block color */}
               {mode === "block" && (
                 <div>
-                  <label className="text-xs text-[#525252] dark:text-[#A3A3A3] block mb-2">
+                  <label className="text-xs text-grey block mb-2">
                     Block color
                   </label>
                   <div className="flex items-center gap-2 flex-wrap">
@@ -579,12 +579,12 @@ export default function BlurCensorClient() {
                         className={[
                           "px-3 py-1.5 text-xs rounded-md border transition-colors",
                           blockColor === c.value
-                            ? "border-[#171717] dark:border-white bg-[#171717] dark:bg-white text-white dark:text-[#171717]"
-                            : "border-[#E5E5E5] dark:border-[#333] text-[#525252] dark:text-[#A3A3A3] hover:border-[#A3A3A3]",
+                            ? "border-ink bg-ink text-white "
+                            : "border-hair text-grey hover:border-ink",
                         ].join(" ")}
                       >
                         <span
-                          className="inline-block w-3 h-3 rounded-full border border-[#E5E5E5] mr-1.5 align-middle"
+                          className="inline-block w-3 h-3 rounded-full border border-hair mr-1.5 align-middle"
                           style={{ background: c.value }}
                         />
                         {c.label}
@@ -594,7 +594,7 @@ export default function BlurCensorClient() {
                       type="color"
                       value={blockColor}
                       onChange={(e) => setBlockColor(e.target.value)}
-                      className="h-8 w-8 rounded cursor-pointer border border-[#E5E5E5] p-0"
+                      className="h-8 w-8 rounded cursor-pointer border border-ink p-0"
                       aria-label="Custom block color"
                     />
                   </div>
@@ -607,7 +607,7 @@ export default function BlurCensorClient() {
                   <button
                     onClick={undoLast}
                     disabled={regions.length === 0}
-                    className="flex-1 inline-flex items-center justify-center gap-1.5 py-2 text-xs font-medium border border-[#E5E5E5] dark:border-[#333] rounded-md text-[#525252] dark:text-[#A3A3A3] hover:border-[#A3A3A3] hover:bg-[#F5F5F5] dark:hover:bg-[#252525] disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                    className="flex-1 inline-flex items-center justify-center gap-1.5 py-2 text-xs font-medium border border-hair rounded-md text-grey hover:border-ink hover:bg-paper disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
                   >
                     <Undo2 className="h-3.5 w-3.5" strokeWidth={1.5} />
                     Undo last
@@ -615,7 +615,7 @@ export default function BlurCensorClient() {
                   <button
                     onClick={clearAll}
                     disabled={regions.length === 0}
-                    className="flex-1 inline-flex items-center justify-center gap-1.5 py-2 text-xs font-medium border border-[#E5E5E5] dark:border-[#333] rounded-md text-[#525252] dark:text-[#A3A3A3] hover:border-[#A3A3A3] hover:bg-[#F5F5F5] dark:hover:bg-[#252525] disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                    className="flex-1 inline-flex items-center justify-center gap-1.5 py-2 text-xs font-medium border border-hair rounded-md text-grey hover:border-ink hover:bg-paper disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
                   >
                     <Trash2 className="h-3.5 w-3.5" strokeWidth={1.5} />
                     Clear all
@@ -630,7 +630,7 @@ export default function BlurCensorClient() {
                         key={r.id}
                         onClick={() => removeRegion(r.id)}
                         title="Click to remove this region"
-                        className="inline-flex items-center gap-1 px-2 py-1 text-[11px] rounded border border-[#E5E5E5] dark:border-[#333] text-[#525252] dark:text-[#A3A3A3] hover:border-red-300 hover:text-red-600 dark:hover:text-red-400 transition-colors"
+                        className="inline-flex items-center gap-1 px-2 py-1 text-[11px] rounded border border-hair text-grey hover:border-[#B42318] hover:text-[#B42318] transition-colors"
                       >
                         Region {i + 1}
                         <Trash2 className="h-3 w-3" strokeWidth={1.5} />
@@ -644,20 +644,20 @@ export default function BlurCensorClient() {
               <button
                 onClick={handleDownload}
                 disabled={regions.length === 0}
-                className="w-full flex items-center justify-center gap-2 py-2.5 text-sm font-medium bg-[#171717] dark:bg-white text-white dark:text-[#171717] rounded-md hover:bg-[#262626] dark:hover:bg-[#E5E5E5] disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                className="w-full flex items-center justify-center gap-2 py-2.5 text-sm font-medium bg-ink text-white rounded-md hover:bg-ink/85 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
               >
                 <Download className="h-4 w-4" strokeWidth={1.5} />
                 Download {hasAlpha ? "PNG" : "JPG"}
               </button>
 
               {regions.length === 0 && (
-                <p className="text-[11px] text-[#A3A3A3] flex items-center gap-1.5 leading-relaxed">
+                <p className="text-[11px] text-grey flex items-center gap-1.5 leading-relaxed">
                   <ImageIcon className="h-3.5 w-3.5 flex-shrink-0" strokeWidth={1.5} />
                   Drag a rectangle over a face, plate or any sensitive area to start.
                 </p>
               )}
 
-              <p className="text-[11px] text-[#A3A3A3] leading-relaxed">
+              <p className="text-[11px] text-grey leading-relaxed">
                 The censored pixels are baked into the exported file, so the
                 original cannot be recovered from the download.
               </p>

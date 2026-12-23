@@ -42,9 +42,9 @@ export const metadata: Metadata = {
 };
 
 const features = [
-  { icon: <Zap className="h-5 w-5 text-gray-700" strokeWidth={1.5} />, title: "Instant, no quality loss", description: "Only the audio track is dropped. The video is copied untouched, not re-encoded, so it finishes almost instantly and the picture stays identical." },
-  { icon: <Shield className="h-5 w-5 text-gray-700" strokeWidth={1.5} />, title: "Nothing is uploaded", description: "The whole thing runs in your browser via WebCodecs. Your video never leaves your device, which is faster and fully private." },
-  { icon: <Lock className="h-5 w-5 text-gray-700" strokeWidth={1.5} />, title: "Great for privacy", description: "Remove background conversations, music with copyright issues, or any sound you do not want to share before posting a clip." },
+  { icon: <Zap className="h-5 w-5 text-ink" strokeWidth={1.5} />, title: "Instant, no quality loss", description: "Only the audio track is dropped. The video is copied untouched, not re-encoded, so it finishes almost instantly and the picture stays identical." },
+  { icon: <Shield className="h-5 w-5 text-ink" strokeWidth={1.5} />, title: "Nothing is uploaded", description: "The whole thing runs in your browser via WebCodecs. Your video never leaves your device, which is faster and fully private." },
+  { icon: <Lock className="h-5 w-5 text-ink" strokeWidth={1.5} />, title: "Great for privacy", description: "Remove background conversations, music with copyright issues, or any sound you do not want to share before posting a clip." },
 ];
 
 export default function MuteVideoPage() {
@@ -71,12 +71,12 @@ export default function MuteVideoPage() {
       ]} proTip={{ text: "Muting does not change the picture at all. If you also want a smaller file, compress the muted video afterwards.", linkLabel: "Compress video", linkHref: "/tools/compress-video" }} />
 
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
           <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">Why mute a video here</h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {features.map((f) => (
-              <div key={f.title} className="p-5 border border-hair bg-white">
-                <div className="h-9 w-9 border border-hair bg-paper flex items-center justify-center mb-4">{f.icon}</div>
+              <div key={f.title} className="rounded-2xl bg-white p-5 shadow-[inset_0_0_0_1.5px_#0A0A0A]">
+                <div className="mb-4 flex h-10 w-10 items-center justify-center bg-lime">{f.icon}</div>
                 <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">{f.title}</h3>
                 <p className="text-[15px] md:text-base text-grey leading-[1.65]">{f.description}</p>
               </div>

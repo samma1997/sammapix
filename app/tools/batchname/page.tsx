@@ -231,48 +231,48 @@ export default function BatchNamePage() {
 
       {/* Why use this tool */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
           <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             When to use Batch Rename
           </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm text-grey leading-relaxed">
-            <div className="p-4 border border-hair bg-white">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-[15px] md:text-base text-grey leading-[1.65]">
+            <div className="rounded-2xl bg-white p-5 shadow-[inset_0_0_0_1.5px_#0A0A0A]">
               <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">Photographers</h3>
               <p>
                 Use{" "}
-                <code className="text-[11px] font-mono bg-paper px-1">
+                <code className="bg-paper px-1.5 py-0.5 font-mono text-[13px] text-ink">
                   {`{exif:date}-shoot-{n:3}`}
                 </code>{" "}
                 to rename a chronological set of photos like{" "}
-                <code className="text-[11px] font-mono">2024-08-15-shoot-001.jpg</code>. Sort by date
+                <code className="text-[13px] font-mono">2024-08-15-shoot-001.jpg</code>. Sort by date
                 taken so the counter matches the actual sequence.
               </p>
             </div>
-            <div className="p-4 border border-hair bg-white">
+            <div className="rounded-2xl bg-white p-5 shadow-[inset_0_0_0_1.5px_#0A0A0A]">
               <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">E-commerce</h3>
               <p>
                 Rename product photos with consistent SKU-based names. Pattern{" "}
-                <code className="text-[11px] font-mono bg-paper px-1">
+                <code className="bg-paper px-1.5 py-0.5 font-mono text-[13px] text-ink">
                   {`product-{name}-{n:3}`}
                 </code>{" "}
                 keeps the original name + adds a counter for variants.
               </p>
             </div>
-            <div className="p-4 border border-hair bg-white">
+            <div className="rounded-2xl bg-white p-5 shadow-[inset_0_0_0_1.5px_#0A0A0A]">
               <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">Bloggers / SEO</h3>
               <p>
                 Rename downloaded images to lowercase kebab-case before publishing. Use Case Convert
                 mode → kebab-case to turn{" "}
-                <code className="text-[11px] font-mono">My Photo (1).JPG</code> into{" "}
-                <code className="text-[11px] font-mono">my-photo-1.jpg</code>.
+                <code className="text-[13px] font-mono">My Photo (1).JPG</code> into{" "}
+                <code className="text-[13px] font-mono">my-photo-1.jpg</code>.
               </p>
             </div>
-            <div className="p-4 border border-hair bg-white">
+            <div className="rounded-2xl bg-white p-5 shadow-[inset_0_0_0_1.5px_#0A0A0A]">
               <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">Cleanup tasks</h3>
               <p>
                 Strip a common prefix from hundreds of files in one shot. Use Find &amp; Replace mode:
-                find <code className="text-[11px] font-mono">IMG_</code>, replace with{" "}
-                <code className="text-[11px] font-mono">vacation-</code>.
+                find <code className="text-[13px] font-mono">IMG_</code>, replace with{" "}
+                <code className="text-[13px] font-mono">vacation-</code>.
               </p>
             </div>
           </div>
@@ -290,17 +290,17 @@ export default function BatchNamePage() {
 
       {/* FAQ */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
           <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Frequently Asked Questions
           </h2>
-          <dl className="divide-y divide-[#E5E5E5]">
+          <dl className="divide-y divide-hair">
             {faqItems.map((item) => (
               <div key={item.q} className="py-4">
-                <dt className="text-sm font-medium text-ink mb-1.5">
+                <dt className="text-[15px] md:text-base font-bold text-ink mb-1.5">
                   {item.q}
                 </dt>
-                <dd className="text-sm text-grey leading-relaxed">
+                <dd className="text-[15px] md:text-base text-grey leading-[1.65]">
                   {item.a}
                 </dd>
               </div>

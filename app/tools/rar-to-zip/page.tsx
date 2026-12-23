@@ -205,31 +205,31 @@ export default function RarToZipPage() {
 
         {/* ── Internal links ── */}
         <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-          <p className="text-xs text-grey text-center mb-4">
+          <p className="text-[13px] md:text-sm text-grey text-center mb-4">
             Other archive tools you might need
           </p>
           <div className="flex flex-wrap gap-2 justify-center">
             <Link
               href="/tools/unrar"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-grey border border-hair hover:border-ink hover:text-ink transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-2 text-sm font-bold text-ink shadow-[inset_0_0_0_1.5px_#0A0A0A] transition-colors duration-150 hover:bg-lime"
             >
               Open RAR Online
             </Link>
             <Link
               href="/tools/open-7z"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-grey border border-hair hover:border-ink hover:text-ink transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-2 text-sm font-bold text-ink shadow-[inset_0_0_0_1.5px_#0A0A0A] transition-colors duration-150 hover:bg-lime"
             >
               Open 7z Online
             </Link>
             <Link
               href="/tools/zip-creator"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-grey border border-hair hover:border-ink hover:text-ink transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-2 text-sm font-bold text-ink shadow-[inset_0_0_0_1.5px_#0A0A0A] transition-colors duration-150 hover:bg-lime"
             >
               Create ZIP
             </Link>
             <Link
               href="/tools/tar-gz"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-grey border border-hair hover:border-ink hover:text-ink transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-2 text-sm font-bold text-ink shadow-[inset_0_0_0_1.5px_#0A0A0A] transition-colors duration-150 hover:bg-lime"
             >
               Open tar.gz Online
             </Link>

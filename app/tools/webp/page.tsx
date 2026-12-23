@@ -57,19 +57,19 @@ export const metadata: Metadata = {
 
 const features = [
   {
-    icon: <TrendingUp className="h-5 w-5 text-gray-700" strokeWidth={1.5} />,
+    icon: <TrendingUp className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "Up to 30% smaller files",
     description:
       "WebP consistently produces smaller files than JPEG and PNG at equivalent visual quality- improving your Core Web Vitals score.",
   },
   {
-    icon: <Shield className="h-5 w-5 text-gray-700" strokeWidth={1.5} />,
+    icon: <Shield className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "Fully browser-based",
     description:
       "Conversion uses the Canvas API natively in your browser. No files are sent to any server- your images stay private.",
   },
   {
-    icon: <FileImage className="h-5 w-5 text-gray-700" strokeWidth={1.5} />,
+    icon: <FileImage className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "JPG · PNG · GIF supported",
     description:
       "Convert from JPEG, PNG, and GIF to WebP. Batch-process multiple images at once and download as a ZIP archive.",
@@ -120,7 +120,7 @@ export default function WebpPage() {
 
       {/* Features */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
           <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Why convert to WebP?
           </h2>
@@ -128,9 +128,9 @@ export default function WebpPage() {
             {features.map((f) => (
               <div
                 key={f.title}
-                className="p-5 border border-hair bg-white"
+                className="rounded-2xl bg-white p-5 shadow-[inset_0_0_0_1.5px_#0A0A0A]"
               >
-                <div className="h-9 w-9 border border-hair bg-paper flex items-center justify-center mb-4">
+                <div className="mb-4 flex h-10 w-10 items-center justify-center bg-lime">
                   {f.icon}
                 </div>
                 <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
@@ -147,7 +147,7 @@ export default function WebpPage() {
 
       {/* SEO content */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
           <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             What is WebP and why does it matter?
           </h2>
@@ -177,10 +177,10 @@ export default function WebpPage() {
 
       {/* Related guide */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
-          <div className="border border-hair p-4 bg-paper mt-8">
-            <p className="text-xs text-grey uppercase tracking-wide mb-1">📖 Related guide</p>
-            <a href="/blog/best-image-format-for-web-2026" className="text-sm font-medium text-ink hover:text-ink flex items-center gap-1">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
+          <div className="rounded-2xl bg-paper p-5 mt-8">
+            <p className="font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-grey mb-1">📖 Related guide</p>
+            <a href="/blog/best-image-format-for-web-2026" className="text-[15px] md:text-base font-bold text-ink flex items-center gap-1">
               How to Convert JPG to WebP (and Why You Should) →
             </a>
           </div>

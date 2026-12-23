@@ -180,7 +180,7 @@ export default function OpenCabPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }} />
 
-      <main className="min-h-screen bg-white dark:bg-[#191919]">
+      <main className="min-h-screen bg-white">
         {/* Hero */}
         <section className="flex flex-col gap-3 bg-white px-4 pb-7 pt-5 text-ink md:gap-5 md:px-14 md:pb-16 md:pt-10">
         <ToolHero
@@ -233,23 +233,23 @@ export default function OpenCabPage() {
             Windows Cabinet archives appear in several common scenarios where you may need to extract
             specific files without running an installer:
           </p>
-          <ul className="mb-6 space-y-2 text-sm text-grey">
-            <li className="ml-5 list-disc leading-relaxed">
+          <ul className="mb-6 space-y-2 text-[15px] md:text-base text-grey">
+            <li className="ml-5 list-disc leading-[1.65]">
               <strong className="text-grey">Driver packages:</strong> Hardware
               manufacturers distribute drivers as .cab files. You can extract the .inf, .sys, or .dll
               files to manually install or inspect a specific driver version.
             </li>
-            <li className="ml-5 list-disc leading-relaxed">
+            <li className="ml-5 list-disc leading-[1.65]">
               <strong className="text-grey">Windows Update (.msu) contents:</strong> Windows
               Update packages (.msu) contain .cab files internally. Extracting gives you individual
               hotfix files, useful for offline deployment.
             </li>
-            <li className="ml-5 list-disc leading-relaxed">
+            <li className="ml-5 list-disc leading-[1.65]">
               <strong className="text-grey">Legacy InstallShield installers:</strong> Many
               older Windows applications use .cab files as part of their setup. You can extract and
               inspect the payload without running the installer.
             </li>
-            <li className="ml-5 list-disc leading-relaxed">
+            <li className="ml-5 list-disc leading-[1.65]">
               <strong className="text-grey">Font packages and Office updates:</strong> Microsoft
               distributes some fonts and Office language packs as .cab archives that you can open and
               inspect here.
@@ -261,7 +261,7 @@ export default function OpenCabPage() {
           </h2>
           <p className="text-[15px] md:text-base text-grey mb-6 leading-[1.65]">
             macOS and Linux have no native .cab support. On Linux the{" "}
-            <code className="text-xs px-1.5 py-0.5 bg-paper">cabextract</code>{" "}
+            <code className="bg-paper px-1.5 py-0.5 font-mono text-[13px] text-ink">cabextract</code>{" "}
             command-line utility handles .cab files, but it requires installation. On Mac, there is no
             built-in option at all. This browser tool is the fastest cross-platform solution: drop the
             file, get the contents, no install required on any OS.
@@ -273,8 +273,8 @@ export default function OpenCabPage() {
           </h2>
           <div className="space-y-4">
             {faqSchema.mainEntity.map((q) => (
-              <div key={q.name} className="border border-hair p-4">
-                <p className="text-[15px] md:text-base font-medium text-ink mb-1">{q.name}</p>
+              <div key={q.name} className="rounded-2xl bg-white p-5 shadow-[inset_0_0_0_1.5px_#0A0A0A]">
+                <p className="text-[15px] md:text-base font-bold text-ink mb-1">{q.name}</p>
                 <p className="text-[15px] md:text-base text-grey">{q.acceptedAnswer.text}</p>
               </div>
             ))}

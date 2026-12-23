@@ -272,19 +272,19 @@ export default function PdfPageNumbersClient() {
 
       {/* Process error banner */}
       {processError && (
-        <div className="mb-4 flex items-start justify-between gap-3 px-4 py-3 border border-[#FECACA] bg-[#FEF2F2] dark:bg-[#1C0000] dark:border-[#991B1B] rounded-md">
+        <div className="mb-4 flex items-start justify-between gap-3 px-4 py-3 border border-[#B42318] bg-white rounded-md">
           <div className="flex items-start gap-2">
-            <AlertCircle className="h-4 w-4 text-[#DC2626] shrink-0 mt-0.5" strokeWidth={1.5} />
+            <AlertCircle className="h-4 w-4 text-[#B42318] shrink-0 mt-0.5" strokeWidth={1.5} />
             <div>
-              <p className="text-xs font-medium text-[#991B1B] dark:text-[#FCA5A5] mb-0.5">
+              <p className="text-xs font-medium text-[#B42318] mb-0.5">
                 Could not add page numbers
               </p>
-              <p className="text-xs text-[#B91C1C] dark:text-[#F87171]">{processError}</p>
+              <p className="text-xs text-[#B42318] ">{processError}</p>
             </div>
           </div>
           <button
             onClick={() => setProcessError(null)}
-            className="shrink-0 text-[#DC2626] hover:text-[#991B1B] text-xs font-medium"
+            className="shrink-0 text-[#B42318] hover:text-[#B42318] text-xs font-medium"
             aria-label="Dismiss"
           >
             &times;
@@ -304,8 +304,8 @@ export default function PdfPageNumbersClient() {
               className={[
                 "border-2 border-dashed rounded-lg p-8 sm:p-12 text-center cursor-pointer transition-colors",
                 isDragOver
-                  ? "border-[#EF4444] bg-[#EF4444]/5"
-                  : "border-[#D4D4D4] dark:border-[#444] bg-[#FAFAFA] dark:bg-[#1E1E1E] hover:border-[#A3A3A3] hover:bg-[#F5F5F5] dark:hover:bg-[#252525]",
+                  ? "border-[#B42318] bg-white"
+                  : "border-ink bg-paper hover:border-ink hover:bg-paper ",
               ].join(" ")}
               onClick={() => fileInputRef.current?.click()}
               onKeyDown={(e) => {
@@ -329,24 +329,24 @@ export default function PdfPageNumbersClient() {
                 onChange={handleFileInput}
               />
               <div className="flex flex-col items-center gap-3">
-                <div className="h-12 w-12 rounded-lg border border-[#E5E5E5] dark:border-[#333] bg-white dark:bg-[#252525] flex items-center justify-center">
+                <div className="h-12 w-12 rounded-lg border border-hair bg-white flex items-center justify-center">
                   <Hash
                     className={[
                       "h-6 w-6 transition-colors",
-                      isDragOver ? "text-[#EF4444]" : "text-[#737373]",
+                      isDragOver ? "text-[#B42318]" : "text-grey",
                     ].join(" ")}
                     strokeWidth={1.5}
                   />
                 </div>
                 <div>
-                  <p className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5] mb-1">
+                  <p className="text-sm font-medium text-ink mb-1">
                     Drop a PDF or click to browse
                   </p>
-                  <p className="text-xs text-[#737373]">
+                  <p className="text-xs text-grey">
                     Add page numbers to every page — choose position and format
                   </p>
                 </div>
-                <p className="text-xs text-[#A3A3A3]">
+                <p className="text-xs text-grey">
                   100% in your browser &middot; Your PDF never leaves your device &middot; No upload, no signup
                 </p>
               </div>
@@ -355,14 +355,14 @@ export default function PdfPageNumbersClient() {
 
           {/* Load error */}
           {loadError && (
-            <div className="mt-3 flex items-start justify-between gap-3 px-4 py-3 border border-[#FECACA] bg-[#FEF2F2] dark:bg-[#1C0000] dark:border-[#991B1B] rounded-md">
+            <div className="mt-3 flex items-start justify-between gap-3 px-4 py-3 border border-[#B42318] bg-white rounded-md">
               <div className="flex items-start gap-2">
-                <AlertCircle className="h-4 w-4 text-[#DC2626] shrink-0 mt-0.5" strokeWidth={1.5} />
-                <p className="text-xs text-[#B91C1C] dark:text-[#F87171]">{loadError}</p>
+                <AlertCircle className="h-4 w-4 text-[#B42318] shrink-0 mt-0.5" strokeWidth={1.5} />
+                <p className="text-xs text-[#B42318] ">{loadError}</p>
               </div>
               <button
                 onClick={() => setLoadError(null)}
-                className="shrink-0 text-[#DC2626] hover:text-[#991B1B] text-xs font-medium"
+                className="shrink-0 text-[#B42318] hover:text-[#B42318] text-xs font-medium"
                 aria-label="Dismiss"
               >
                 &times;
@@ -374,21 +374,21 @@ export default function PdfPageNumbersClient() {
           {hasSource && uiState === "idle" && (
             <div className="space-y-4">
               {/* Source file card */}
-              <div className="flex items-center gap-3 px-3 py-3 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md bg-white dark:bg-[#1E1E1E]">
-                <div className="w-9 h-10 rounded-sm bg-[#EF4444]/10 border border-[#EF4444]/30 flex items-center justify-center flex-shrink-0">
-                  <FileText className="h-4 w-4 text-[#EF4444]" strokeWidth={1.5} />
+              <div className="flex items-center gap-3 px-3 py-3 border border-hair rounded-md bg-white ">
+                <div className="w-9 h-10 rounded-sm bg-white border border-[#B42318] flex items-center justify-center flex-shrink-0">
+                  <FileText className="h-4 w-4 text-[#B42318]" strokeWidth={1.5} />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <p className="text-xs font-medium text-[#171717] dark:text-[#E5E5E5] truncate">
+                  <p className="text-xs font-medium text-ink truncate">
                     {sourceFile!.name}
                   </p>
-                  <p className="text-[11px] text-[#A3A3A3] tabular-nums">
+                  <p className="text-[11px] text-grey tabular-nums">
                     {pageCount} page{pageCount !== 1 ? "s" : ""} &middot; {formatBytes(originalSize)}
                   </p>
                 </div>
                 <button
                   onClick={handleReset}
-                  className="text-[11px] text-[#A3A3A3] hover:text-[#DC2626] transition-colors shrink-0"
+                  className="text-[11px] text-grey hover:text-[#B42318] transition-colors shrink-0"
                   aria-label="Remove file and start over"
                 >
                   Change file
@@ -396,10 +396,10 @@ export default function PdfPageNumbersClient() {
               </div>
 
               {/* Options panel */}
-              <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md bg-white dark:bg-[#1E1E1E] divide-y divide-[#E5E5E5] dark:divide-[#2A2A2A]">
+              <div className="border border-hair rounded-md bg-white divide-y divide-hair ">
                 {/* Position */}
                 <div className="px-4 py-3">
-                  <p className="text-xs font-semibold text-[#171717] dark:text-[#E5E5E5] mb-2">Position</p>
+                  <p className="text-xs font-semibold text-ink mb-2">Position</p>
                   <div className="grid grid-cols-3 gap-2">
                     {POSITIONS.map((p) => (
                       <button
@@ -408,8 +408,8 @@ export default function PdfPageNumbersClient() {
                         className={[
                           "px-2 py-1.5 text-[11px] font-medium rounded border transition-colors",
                           position === p.value
-                            ? "border-[#EF4444] bg-[#EF4444]/8 text-[#EF4444] dark:text-[#FCA5A5]"
-                            : "border-[#E5E5E5] dark:border-[#333] text-[#525252] dark:text-[#A3A3A3] hover:border-[#A3A3A3]",
+                            ? "border-[#B42318] bg-white text-[#B42318] "
+                            : "border-hair text-grey hover:border-ink",
                         ].join(" ")}
                       >
                         {p.label}
@@ -420,7 +420,7 @@ export default function PdfPageNumbersClient() {
 
                 {/* Format */}
                 <div className="px-4 py-3">
-                  <p className="text-xs font-semibold text-[#171717] dark:text-[#E5E5E5] mb-2">Format</p>
+                  <p className="text-xs font-semibold text-ink mb-2">Format</p>
                   <div className="flex flex-col gap-1.5">
                     {FORMATS.map((f) => (
                       <label key={f.value} className="flex items-center gap-2.5 cursor-pointer">
@@ -430,10 +430,10 @@ export default function PdfPageNumbersClient() {
                           value={f.value}
                           checked={format === f.value}
                           onChange={() => setFormat(f.value)}
-                          className="accent-[#EF4444]"
+                          className="accent-ink"
                         />
-                        <span className="text-xs text-[#171717] dark:text-[#E5E5E5]">{f.label}</span>
-                        <span className="ml-auto text-[11px] text-[#737373] font-mono tabular-nums">{f.example}</span>
+                        <span className="text-xs text-ink ">{f.label}</span>
+                        <span className="ml-auto text-[11px] text-grey font-mono tabular-nums">{f.example}</span>
                       </label>
                     ))}
                   </div>
@@ -441,39 +441,39 @@ export default function PdfPageNumbersClient() {
 
                 {/* Advanced: start number, font size, margin */}
                 <div className="px-4 py-3">
-                  <p className="text-xs font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">Options</p>
+                  <p className="text-xs font-semibold text-ink mb-3">Options</p>
                   <div className="grid grid-cols-3 gap-3">
                     <div>
-                      <label className="block text-[11px] text-[#737373] mb-1">Start number</label>
+                      <label className="block text-[11px] text-grey mb-1">Start number</label>
                       <input
                         type="number"
                         min={0}
                         max={999}
                         value={startNumber}
                         onChange={(e) => setStartNumber(Math.max(0, Math.min(999, parseInt(e.target.value) || 1)))}
-                        className="w-full px-2 py-1.5 text-xs border border-[#E5E5E5] dark:border-[#333] rounded bg-white dark:bg-[#252525] text-[#171717] dark:text-[#E5E5E5] focus:outline-none focus:border-[#EF4444] tabular-nums"
+                        className="w-full px-2 py-1.5 text-xs border border-ink rounded bg-white text-ink focus:outline-none focus:border-[#B42318] tabular-nums"
                       />
                     </div>
                     <div>
-                      <label className="block text-[11px] text-[#737373] mb-1">Font size (pt)</label>
+                      <label className="block text-[11px] text-grey mb-1">Font size (pt)</label>
                       <input
                         type="number"
                         min={6}
                         max={24}
                         value={fontSize}
                         onChange={(e) => setFontSize(Math.max(6, Math.min(24, parseInt(e.target.value) || 11)))}
-                        className="w-full px-2 py-1.5 text-xs border border-[#E5E5E5] dark:border-[#333] rounded bg-white dark:bg-[#252525] text-[#171717] dark:text-[#E5E5E5] focus:outline-none focus:border-[#EF4444] tabular-nums"
+                        className="w-full px-2 py-1.5 text-xs border border-ink rounded bg-white text-ink focus:outline-none focus:border-[#B42318] tabular-nums"
                       />
                     </div>
                     <div>
-                      <label className="block text-[11px] text-[#737373] mb-1">Margin (pt)</label>
+                      <label className="block text-[11px] text-grey mb-1">Margin (pt)</label>
                       <input
                         type="number"
                         min={4}
                         max={72}
                         value={margin}
                         onChange={(e) => setMargin(Math.max(4, Math.min(72, parseInt(e.target.value) || 28)))}
-                        className="w-full px-2 py-1.5 text-xs border border-[#E5E5E5] dark:border-[#333] rounded bg-white dark:bg-[#252525] text-[#171717] dark:text-[#E5E5E5] focus:outline-none focus:border-[#EF4444] tabular-nums"
+                        className="w-full px-2 py-1.5 text-xs border border-ink rounded bg-white text-ink focus:outline-none focus:border-[#B42318] tabular-nums"
                       />
                     </div>
                   </div>
@@ -483,14 +483,14 @@ export default function PdfPageNumbersClient() {
               {/* Action button */}
               <button
                 onClick={handleProcess}
-                className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-semibold bg-[#171717] dark:bg-white text-white dark:text-[#171717] rounded-md hover:bg-[#262626] dark:hover:bg-[#E5E5E5] transition-colors shadow-sm"
+                className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-semibold bg-ink text-white rounded-md hover:bg-ink/85 transition-colors shadow-sm"
               >
                 <Hash className="h-4 w-4" strokeWidth={1.5} />
                 Add Page Numbers &rarr;
               </button>
 
               {/* Privacy note */}
-              <p className="text-center text-[11px] text-[#A3A3A3]">
+              <p className="text-center text-[11px] text-grey">
                 100% in your browser &middot; Your PDF never leaves your device &middot; No upload, no signup
               </p>
             </div>
@@ -498,13 +498,13 @@ export default function PdfPageNumbersClient() {
 
           {/* Processing spinner */}
           {uiState === "processing" && (
-            <div className="mt-6 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg p-8 bg-white dark:bg-[#191919]">
+            <div className="mt-6 border border-hair rounded-lg p-8 bg-white ">
               <div className="flex flex-col items-center gap-3">
-                <Loader2 className="h-8 w-8 animate-spin text-[#EF4444]" strokeWidth={1.5} />
-                <p className="text-sm text-[#525252] dark:text-[#A3A3A3] font-medium">
+                <Loader2 className="h-8 w-8 animate-spin text-[#B42318]" strokeWidth={1.5} />
+                <p className="text-sm text-grey font-medium">
                   Adding page numbers&hellip;
                 </p>
-                <p className="text-xs text-[#737373]">
+                <p className="text-xs text-grey">
                   Processing entirely in your browser, please keep the tab active.
                 </p>
               </div>
@@ -517,29 +517,29 @@ export default function PdfPageNumbersClient() {
       {uiState === "done" && numberedBytes && (
         <div className="space-y-4">
           {/* Success card */}
-          <div className="border border-[#BBF7D0] dark:border-[#166534] bg-[#F0FDF4] dark:bg-[#052E16] rounded-lg p-6">
+          <div className="border border-ink bg-lime/50 rounded-lg p-6">
             <div className="flex items-center gap-2 mb-4">
-              <CheckCircle2 className="h-5 w-5 text-[#16A34A] shrink-0" strokeWidth={1.5} />
-              <p className="text-sm font-semibold text-[#166534] dark:text-[#4ADE80]">
+              <CheckCircle2 className="h-5 w-5 text-ink shrink-0" strokeWidth={1.5} />
+              <p className="text-sm font-semibold text-ink ">
                 Page numbers added successfully
               </p>
             </div>
             <div className="grid grid-cols-3 gap-3 text-center">
-              <div className="p-3 rounded-md bg-white dark:bg-[#052E16] border border-[#D1FAE5] dark:border-[#166534]">
-                <p className="text-[11px] text-[#737373] dark:text-[#A3A3A3] mb-1">Pages</p>
-                <p className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] tabular-nums">
+              <div className="p-3 rounded-md bg-white border border-ink ">
+                <p className="text-[11px] text-grey mb-1">Pages</p>
+                <p className="text-sm font-semibold text-ink tabular-nums">
                   {pageCount}
                 </p>
               </div>
-              <div className="p-3 rounded-md bg-white dark:bg-[#052E16] border border-[#D1FAE5] dark:border-[#166534]">
-                <p className="text-[11px] text-[#737373] dark:text-[#A3A3A3] mb-1">Format</p>
-                <p className="text-sm font-semibold text-[#16A34A] dark:text-[#4ADE80] tabular-nums">
+              <div className="p-3 rounded-md bg-white border border-ink ">
+                <p className="text-[11px] text-grey mb-1">Format</p>
+                <p className="text-sm font-semibold text-ink tabular-nums">
                   {FORMATS.find((f) => f.value === format)?.example ?? format}
                 </p>
               </div>
-              <div className="p-3 rounded-md bg-white dark:bg-[#052E16] border border-[#D1FAE5] dark:border-[#166534]">
-                <p className="text-[11px] text-[#737373] dark:text-[#A3A3A3] mb-1">Position</p>
-                <p className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] capitalize">
+              <div className="p-3 rounded-md bg-white border border-ink ">
+                <p className="text-[11px] text-grey mb-1">Position</p>
+                <p className="text-sm font-semibold text-ink capitalize">
                   {POSITIONS.find((p) => p.value === position)?.label ?? position}
                 </p>
               </div>
@@ -549,14 +549,14 @@ export default function PdfPageNumbersClient() {
           <div className="flex flex-col sm:flex-row gap-2">
             <button
               onClick={handleDownload}
-              className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-medium bg-[#171717] dark:bg-white text-white dark:text-[#171717] rounded-md hover:bg-[#262626] dark:hover:bg-[#E5E5E5] transition-colors"
+              className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-medium bg-ink text-white rounded-md hover:bg-ink/85 transition-colors"
             >
               <Download className="h-4 w-4" strokeWidth={1.5} />
               Download numbered PDF
             </button>
             <button
               onClick={handleReset}
-              className="sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-medium border border-[#E5E5E5] dark:border-[#333] rounded-md text-[#525252] dark:text-[#A3A3A3] hover:border-[#A3A3A3] bg-white dark:bg-[#1E1E1E] transition-colors"
+              className="sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-medium border border-hair rounded-md text-grey hover:border-ink bg-white transition-colors"
             >
               <RotateCcw className="h-4 w-4" strokeWidth={1.5} />
               Number another PDF

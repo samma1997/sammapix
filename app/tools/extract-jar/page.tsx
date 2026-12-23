@@ -180,7 +180,7 @@ export default function ExtractJarPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }} />
 
-      <main className="min-h-screen bg-white dark:bg-[#191919]">
+      <main className="min-h-screen bg-white">
         {/* Hero */}
         <section className="flex flex-col gap-3 bg-white px-4 pb-7 pt-5 text-ink md:gap-5 md:px-14 md:pb-16 md:pt-10">
         <ToolHero
@@ -258,8 +258,8 @@ export default function ExtractJarPage() {
           </h2>
           <div className="space-y-4">
             {faqSchema.mainEntity.map((q) => (
-              <div key={q.name} className="border border-hair p-4">
-                <p className="text-[15px] md:text-base font-medium text-ink mb-1">{q.name}</p>
+              <div key={q.name} className="rounded-2xl bg-white p-5 shadow-[inset_0_0_0_1.5px_#0A0A0A]">
+                <p className="text-[15px] md:text-base font-bold text-ink mb-1">{q.name}</p>
                 <p className="text-[15px] md:text-base text-grey">{q.acceptedAnswer.text}</p>
               </div>
             ))}

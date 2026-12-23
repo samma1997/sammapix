@@ -585,17 +585,17 @@ export default function OpenCabClient() {
 
       {/* Banner: popup-blocked redirect fallback */}
       {justUnlockedViaRedirect && (
-        <div className="mb-4 flex items-start gap-3 px-4 py-3 bg-emerald-50 border border-emerald-200 rounded-xl">
+        <div className="mb-4 flex items-start gap-3 px-4 py-3 bg-lime/50 border border-ink rounded-xl">
           <CheckCircle2
             size={18}
-            className="text-emerald-600 shrink-0 mt-0.5"
+            className="text-ink shrink-0 mt-0.5"
             strokeWidth={1.5}
           />
           <div>
-            <p className="text-sm font-medium text-emerald-800">
+            <p className="text-sm font-medium text-ink">
               You&apos;re unlocked for 24 hours.
             </p>
-            <p className="text-xs text-emerald-700 mt-0.5">
+            <p className="text-xs text-ink mt-0.5">
               Drop your .cab file again below to extract it instantly.
             </p>
           </div>
@@ -639,11 +639,11 @@ export default function OpenCabClient() {
           <p className="text-sm text-grey mb-4">
             or click to select from your computer
           </p>
-          <span className="inline-flex items-center gap-1.5 text-xs text-grey/70">
+          <span className="inline-flex items-center gap-1.5 text-xs text-grey">
             <Lock size={11} />
             Files never leave your device. 100% in-browser
           </span>
-          <p className="text-xs text-grey/70 mt-1">
+          <p className="text-xs text-grey mt-1">
             Windows Cabinet archives (drivers, installers, updates) · Free up to 200 MB
           </p>
         </div>
@@ -673,7 +673,7 @@ export default function OpenCabClient() {
                 />
               </div>
               {entries.length > 0 && (
-                <p className="text-xs text-grey/70 mt-2">
+                <p className="text-xs text-grey mt-2">
                   {readyEntries.length} / {entries.length} files extracted
                 </p>
               )}
@@ -685,13 +685,13 @@ export default function OpenCabClient() {
       {/* FILELIST GATE */}
       {uiState === "filelist_gate" && archiveFile && (
         <div className="space-y-4">
-          <div className="flex items-center gap-2.5 px-4 py-3 bg-[#F0FDF4] border border-[#BBF7D0] rounded-xl">
+          <div className="flex items-center gap-2.5 px-4 py-3 bg-lime/50 border border-ink rounded-xl">
             <CheckCircle2
               size={16}
-              className="text-emerald-600 shrink-0"
+              className="text-ink shrink-0"
               strokeWidth={1.5}
             />
-            <p className="text-sm text-emerald-800">
+            <p className="text-sm text-ink">
               <span className="font-semibold">
                 Found {entries.length} file{entries.length !== 1 ? "s" : ""} inside
               </span>{" "}
@@ -707,27 +707,27 @@ export default function OpenCabClient() {
               >
                 <FileText
                   size={15}
-                  className="text-grey/70 shrink-0"
+                  className="text-grey shrink-0"
                   strokeWidth={1.5}
                 />
                 <div className="flex-1 min-w-0">
                   <p className="text-sm text-ink truncate">
                     {basename(entry.name)}
                   </p>
-                  <p className="text-xs text-grey/70">
+                  <p className="text-xs text-grey">
                     {formatBytes(entry.size)}
                   </p>
                 </div>
               </div>
             ))}
             {entries.length > 8 && (
-              <div className="px-4 py-2.5 bg-paper text-xs text-grey/70">
+              <div className="px-4 py-2.5 bg-paper text-xs text-grey">
                 + {entries.length - 8} more file{entries.length - 8 !== 1 ? "s" : ""}
               </div>
             )}
           </div>
 
-          <div className="border border-ink bg-[#F5F3FF] rounded-2xl p-5">
+          <div className="border border-ink bg-lime/50 rounded-2xl p-5">
             <div className="flex items-start gap-3">
               <div className="w-9 h-9 rounded-xl bg-lime/50 flex items-center justify-center shrink-0">
                 <Upload size={16} className="text-ink" strokeWidth={1.5} />
@@ -746,7 +746,7 @@ export default function OpenCabClient() {
                   <Zap size={15} strokeWidth={2} />
                   Unlock &amp; extract for $2.99
                 </button>
-                <p className="text-xs text-grey/70 mt-2">
+                <p className="text-xs text-grey mt-2">
                   24-hour Day Pass · No subscription · Instant unlock
                 </p>
               </div>
@@ -756,7 +756,7 @@ export default function OpenCabClient() {
           <div className="text-center">
             <button
               onClick={handleReset}
-              className="text-xs text-grey/70 hover:text-grey transition-colors"
+              className="text-xs text-grey hover:text-grey transition-colors"
             >
               Choose a different file
             </button>
@@ -771,7 +771,7 @@ export default function OpenCabClient() {
             <>
               <AlertCircle
                 size={32}
-                className="mx-auto text-amber-500"
+                className="mx-auto text-ink"
                 strokeWidth={1.5}
               />
               <p className="text-sm font-medium text-ink">
@@ -813,7 +813,7 @@ export default function OpenCabClient() {
               <p className="text-xs text-grey">
                 Complete the checkout in the popup. Your file will extract automatically the moment the payment goes through.
               </p>
-              <div className="inline-flex items-center gap-1.5 text-xs text-grey/70">
+              <div className="inline-flex items-center gap-1.5 text-xs text-grey">
                 <ExternalLink size={11} strokeWidth={1.5} />
                 Popup not showing?{" "}
                 <button
@@ -832,7 +832,7 @@ export default function OpenCabClient() {
       {uiState === "needs_password" && (
         <div className="border border-hair rounded-2xl p-8">
           <div className="flex items-center gap-2 mb-4">
-            <Lock size={18} className="text-[#F59E0B]" strokeWidth={1.5} />
+            <Lock size={18} className="text-ink" strokeWidth={1.5} />
             <p className="text-sm font-medium text-ink">
               This archive is password-protected
             </p>
@@ -844,7 +844,7 @@ export default function OpenCabClient() {
               value={passwordInput}
               onChange={(e) => setPasswordInput(e.target.value)}
               autoFocus
-              className="flex-1 text-sm px-3 py-2 rounded-lg border border-hair bg-white text-ink placeholder:text-grey/70 focus:outline-none focus:border-ink"
+              className="flex-1 text-sm px-3 py-2 rounded-lg border border-ink bg-white text-ink placeholder:text-grey focus:outline-none focus:border-ink"
             />
             <button
               type="submit"
@@ -856,7 +856,7 @@ export default function OpenCabClient() {
           </form>
           <button
             onClick={handleReset}
-            className="mt-3 text-xs text-grey/70 hover:text-grey transition-colors"
+            className="mt-3 text-xs text-grey hover:text-grey transition-colors"
           >
             Cancel
           </button>
@@ -865,8 +865,8 @@ export default function OpenCabClient() {
 
       {/* ERROR */}
       {uiState === "error" && (
-        <div className="border border-red-200 bg-red-50 rounded-2xl p-6 flex flex-col items-center text-center gap-3">
-          <AlertCircle size={28} className="text-red-500" strokeWidth={1.5} />
+        <div className="border border-[#B42318] bg-white rounded-2xl p-6 flex flex-col items-center text-center gap-3">
+          <AlertCircle size={28} className="text-[#B42318]" strokeWidth={1.5} />
           <p className="text-sm font-medium text-ink">
             {errorMsg || "Extraction failed"}
           </p>
@@ -927,7 +927,7 @@ export default function OpenCabClient() {
           )}
 
           <div className="flex items-center gap-2 px-3 py-2 bg-paper rounded-lg">
-            <Lock size={13} className="text-[#10B981] shrink-0" strokeWidth={1.5} />
+            <Lock size={13} className="text-ink shrink-0" strokeWidth={1.5} />
             <p className="text-xs text-grey">
               Files were extracted locally in your browser and are never uploaded.
             </p>
@@ -1014,14 +1014,14 @@ export default function OpenCabClient() {
               >
                 <FileText
                   size={16}
-                  className="text-grey/70 shrink-0"
+                  className="text-grey shrink-0"
                   strokeWidth={1.5}
                 />
                 <div className="flex-1 min-w-0">
                   <p className="text-sm text-ink truncate">
                     {entry.name}
                   </p>
-                  <p className="text-xs text-grey/70">
+                  <p className="text-xs text-grey">
                     {formatBytes(entry.size)}
                   </p>
                 </div>
@@ -1037,7 +1037,7 @@ export default function OpenCabClient() {
                 ) : (
                   <Loader2
                     size={14}
-                    className="text-grey/70 animate-spin shrink-0"
+                    className="text-grey animate-spin shrink-0"
                     strokeWidth={1.5}
                   />
                 )}
@@ -1045,7 +1045,7 @@ export default function OpenCabClient() {
             ))}
           </div>
 
-          <p className="text-xs text-grey/70 text-center">
+          <p className="text-xs text-grey text-center">
             Files were extracted from the Windows Cabinet archive in your browser.
             Your original .cab file was not modified.
           </p>
@@ -1054,7 +1054,7 @@ export default function OpenCabClient() {
 
       {/* CTA links */}
       {(uiState === "idle" || uiState === "error") && (
-        <div className="mt-6 flex flex-wrap gap-3 justify-center text-xs text-grey/70">
+        <div className="mt-6 flex flex-wrap gap-3 justify-center text-xs text-grey">
           <span className="flex items-center gap-1">
             Need to open a RAR archive?{" "}
             <a

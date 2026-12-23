@@ -79,7 +79,7 @@ const features = [
   {
     icon: (
       <ShieldCheck
-        className="h-5 w-5 text-gray-700 dark:text-gray-400"
+        className="h-5 w-5 text-ink"
         strokeWidth={1.5}
       />
     ),
@@ -90,7 +90,7 @@ const features = [
   {
     icon: (
       <Layers
-        className="h-5 w-5 text-gray-700 dark:text-gray-400"
+        className="h-5 w-5 text-ink"
         strokeWidth={1.5}
       />
     ),
@@ -101,7 +101,7 @@ const features = [
   {
     icon: (
       <FileImage
-        className="h-5 w-5 text-gray-700 dark:text-gray-400"
+        className="h-5 w-5 text-ink"
         strokeWidth={1.5}
       />
     ),
@@ -203,7 +203,7 @@ export default function RawConverterPage() {
 
       {/* Features */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
           <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Why use SammaPix to convert RAW files?
           </h2>
@@ -211,9 +211,9 @@ export default function RawConverterPage() {
             {features.map((f) => (
               <div
                 key={f.title}
-                className="p-5 border border-hair bg-white"
+                className="rounded-2xl bg-white p-5 shadow-[inset_0_0_0_1.5px_#0A0A0A]"
               >
-                <div className="h-9 w-9 border border-hair bg-paper flex items-center justify-center mb-4">
+                <div className="mb-4 flex h-10 w-10 items-center justify-center bg-lime">
                   {f.icon}
                 </div>
                 <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
@@ -228,7 +228,7 @@ export default function RawConverterPage() {
 
       {/* Supported formats table */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
           <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Supported RAW formats
           </h2>
@@ -242,12 +242,12 @@ export default function RawConverterPage() {
             {SUPPORTED_FORMATS.map(({ ext, brand }) => (
               <div
                 key={ext}
-                className="flex items-center gap-3 px-3 py-2 border border-hair bg-paper"
+                className="rounded-2xl bg-paper p-4 flex items-center gap-3"
               >
-                <span className="text-[11px] font-mono font-semibold text-ink w-28 shrink-0">
+                <span className="text-[13px] font-mono font-semibold text-ink w-28 shrink-0">
                   {ext}
                 </span>
-                <span className="text-xs text-grey">{brand}</span>
+                <span className="text-[13px] md:text-sm text-grey">{brand}</span>
               </div>
             ))}
           </div>
@@ -256,7 +256,7 @@ export default function RawConverterPage() {
 
       {/* Long-form SEO content */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
           <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             What is a camera RAW file?
           </h2>
@@ -277,7 +277,7 @@ export default function RawConverterPage() {
           <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
             Why convert RAW to JPG?
           </h3>
-          <ul className="text-sm text-grey leading-relaxed space-y-2 list-none pl-0 mb-6">
+          <ul className="text-[15px] md:text-base text-grey leading-[1.65] space-y-2 list-none pl-0 mb-6">
             <li className="flex items-start gap-2">
               <span className="text-ink mt-0.5"> - </span>
               Share photos instantly without requiring the recipient to have RAW-capable software
@@ -305,7 +305,7 @@ export default function RawConverterPage() {
           </h3>
           <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-4">
             SammaPix uses{" "}
-            <code className="text-xs bg-paper px-1.5 py-0.5 border border-hair">
+            <code className="bg-paper px-1.5 py-0.5 font-mono text-[13px] text-ink">
               libraw-wasm
             </code>
             , the official WebAssembly build of libraw. When you drop a RAW file, the browser reads it
@@ -336,7 +336,7 @@ export default function RawConverterPage() {
 
       {/* FAQ */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
           <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Frequently asked questions
           </h2>

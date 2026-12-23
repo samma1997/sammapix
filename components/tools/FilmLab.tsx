@@ -463,12 +463,12 @@ function FilmSlider({ label, value, min, max, onChange }: SliderProps) {
     <div className="flex flex-col gap-1.5">
       <div className="flex items-center justify-between">
         <label className="text-xs text-grey font-medium">{label}</label>
-        <span className="text-xs text-grey/70 tabular-nums w-8 text-right">
+        <span className="text-xs text-grey tabular-nums w-8 text-right">
           {value > 0 && min < 0 ? `+${value}` : value}
         </span>
       </div>
       <div className="relative h-5 flex items-center">
-        <div className="w-full h-1 bg-[#E5E5E5] rounded-full relative">
+        <div className="w-full h-1 bg-hair rounded-full relative">
           {/* Filled track */}
           {min < 0 ? (
             // Bipolar slider- fill from center
@@ -503,7 +503,7 @@ function FilmSlider({ label, value, min, max, onChange }: SliderProps) {
         />
         {/* Thumb indicator */}
         <div
-          className="absolute w-3.5 h-3.5 bg-white border border-[#D4D4D4] rounded-full shadow-sm pointer-events-none"
+          className="absolute w-3.5 h-3.5 bg-white border border-ink rounded-full shadow-sm pointer-events-none"
           style={{ left: `calc(${pct}% - 7px)` }}
         />
       </div>
@@ -535,7 +535,7 @@ function HuePicker({ label, value, onChange }: HuePickerProps) {
     <div className="flex flex-col gap-1.5">
       <div className="flex items-center justify-between">
         <label className="text-xs text-grey font-medium">{label}</label>
-        <span className="text-xs text-grey/70 tabular-nums">{value}°</span>
+        <span className="text-xs text-grey tabular-nums">{value}°</span>
       </div>
       <div className="flex flex-wrap gap-1.5">
         {HUE_PRESETS.map((p) => (
@@ -614,8 +614,8 @@ function DropZone({ onFiles }: DropZoneProps) {
       onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") inputRef.current?.click(); }}
       className={`relative flex flex-col items-center justify-center gap-3 rounded-lg border-[1.5px] border-dashed py-12 px-6 cursor-pointer transition-colors ${
         dragging
-          ? "border-ink bg-[#F6F6F1]"
-          : "border-[#D4D4D4] bg-paper hover:border-ink hover:bg-paper"
+          ? "border-ink bg-paper"
+          : "border-ink bg-paper hover:border-ink hover:bg-paper"
       }`}
     >
       <input
@@ -627,12 +627,12 @@ function DropZone({ onFiles }: DropZoneProps) {
         onChange={handleChange}
         aria-label="Upload images"
       />
-      <Upload className="h-6 w-6 text-grey/70" strokeWidth={1.5} />
+      <Upload className="h-6 w-6 text-grey" strokeWidth={1.5} />
       <div className="text-center">
         <p className="text-sm text-grey">
           Drop photos here or <span className="text-ink font-medium">click to browse</span>
         </p>
-        <p className="text-xs text-grey/70 mt-1">JPG, PNG, WebP, HEIC- multiple files supported</p>
+        <p className="text-xs text-grey mt-1">JPG, PNG, WebP, HEIC- multiple files supported</p>
       </div>
     </div>
   );
@@ -868,7 +868,7 @@ export default function FilmLab() {
         {PRESET_GROUP_NAMES.map((groupName) => (
           <div key={groupName}>
             <div className="flex items-center gap-2 mb-2">
-              <p className="text-[10px] text-grey/70 uppercase tracking-widest font-medium">{groupName}</p>
+              <p className="text-[10px] text-grey uppercase tracking-widest font-medium">{groupName}</p>
               {groupName === "Samma" && (
                 <span className="text-[9px] font-semibold bg-ink text-white px-1.5 py-0.5 rounded tracking-wide">
                   Original
@@ -899,7 +899,7 @@ export default function FilmLab() {
 
         {/* Controls panel */}
         <div className="space-y-4 border border-hair rounded-lg p-4 bg-white">
-          <p className="text-xs text-grey/70 uppercase tracking-widest">Manual Controls</p>
+          <p className="text-xs text-grey uppercase tracking-widest">Manual Controls</p>
 
           {/* Basic sliders */}
           <div className="space-y-4">
@@ -972,7 +972,7 @@ export default function FilmLab() {
                     <path d="M2 12 L6 8 L9 11 L12 8 L16 12" stroke="#D4D4D4" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
                   </svg>
                 </div>
-                <p className="text-xs text-grey/70">
+                <p className="text-xs text-grey">
                   Drop a photo to see a live preview
                 </p>
               </div>
@@ -985,7 +985,7 @@ export default function FilmLab() {
           ) : (
             <div className="border border-dashed border-hair rounded-lg p-3 flex items-center gap-2 cursor-pointer hover:bg-paper transition-colors">
               <label className="flex items-center gap-2 cursor-pointer w-full text-xs text-grey">
-                <Upload className="h-4 w-4 text-grey/70" strokeWidth={1.5} />
+                <Upload className="h-4 w-4 text-grey" strokeWidth={1.5} />
                 Add more photos
                 <input
                   type="file"
@@ -1008,12 +1008,12 @@ export default function FilmLab() {
       {files.length > 0 && (
         <div className="mb-6">
           <div className="flex items-center justify-between mb-3">
-            <p className="text-xs text-grey/70 uppercase tracking-widest">
+            <p className="text-xs text-grey uppercase tracking-widest">
               {files.length} photo{files.length !== 1 ? "s" : ""}
             </p>
             <button
               onClick={resetAll}
-              className="flex items-center gap-1.5 text-xs text-grey/70 hover:text-ink transition-colors"
+              className="flex items-center gap-1.5 text-xs text-grey hover:text-ink transition-colors"
             >
               <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.5} />
               Reset all
@@ -1028,7 +1028,7 @@ export default function FilmLab() {
                   {entry.originalUrl === "" ? (
                     /* HEIC conversion still in flight- show a spinner */
                     <div className="w-full h-full flex items-center justify-center">
-                      <div className="w-5 h-5 border-2 border-[#D4D4D4] border-t-[#171717] rounded-full animate-spin" />
+                      <div className="w-5 h-5 border-2 border-ink border-t-ink rounded-full animate-spin" />
                     </div>
                   ) : (
                     /* eslint-disable-next-line @next/next/no-img-element */
@@ -1071,7 +1071,7 @@ export default function FilmLab() {
 
                 {/* Info row */}
                 <div className="px-2.5 py-2 flex items-center justify-between gap-1 bg-white">
-                  <span className="text-[11px] text-grey/70 truncate flex-1">
+                  <span className="text-[11px] text-grey truncate flex-1">
                     {entry.file.name}
                   </span>
                   {entry.resultBlob && (

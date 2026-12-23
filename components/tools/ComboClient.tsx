@@ -163,7 +163,7 @@ function ToggleSwitch({
         ${disabled ? "opacity-40 cursor-not-allowed" : "cursor-pointer"}
         ${checked
           ? "bg-ink"
-          : "bg-[#E5E5E5]"
+          : "bg-hair"
         }
       `}
     >
@@ -421,25 +421,25 @@ export default function ComboClient({ toolName, steps: initialSteps, requiresLog
               border-[1.5px] border-dashed rounded-lg p-8 text-center cursor-pointer transition-all
               ${isDragActive
                 ? "border-ink bg-lime/50"
-                : "border-[#D4D4D4] bg-paper hover:bg-paper hover:border-ink"
+                : "border-ink bg-paper hover:bg-paper hover:border-ink"
               }
             `}
           >
             <input {...getInputProps()} />
-            <Upload className="h-6 w-6 text-grey/70 mx-auto mb-3" strokeWidth={1.5} />
+            <Upload className="h-6 w-6 text-grey mx-auto mb-3" strokeWidth={1.5} />
             <p className="text-sm text-grey mb-1">
               {isDragActive ? "Drop images here" : "Drag and drop images here, or click to browse"}
             </p>
-            <p className="text-xs text-grey/70">
+            <p className="text-xs text-grey">
               JPG, PNG, WebP, GIF, AVIF, HEIC
             </p>
             <div onClick={(e) => e.stopPropagation()}>
               <ImportSourceButtons onFilesImported={onDrop} disabled={needsAuthForAi} />
             </div>
-            <p className="text-[11px] text-grey/70 mt-2">
+            <p className="text-[11px] text-grey mt-2">
               Free: {fileLimit} files per batch &middot; Pro: {MAX_FILES_PRO}
               {dailyUsage !== null && (
-                <span className="ml-2 text-grey/70">
+                <span className="ml-2 text-grey">
                   &middot; Today: {dailyUsage.used}/{dailyUsage.limit} images
                 </span>
               )}
@@ -449,7 +449,7 @@ export default function ComboClient({ toolName, steps: initialSteps, requiresLog
 
         {/* Toolbar — horizontal compact bar with toggles (below dropzone) */}
         {files.length > 0 && (
-          <div className="border border-gray-200 rounded-md bg-white p-4">
+          <div className="border border-hair rounded-md bg-white p-4">
             <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center">
               <div className="flex items-center gap-4 flex-wrap flex-1">
                 {stepToggles.map((step) => {
@@ -463,7 +463,7 @@ export default function ComboClient({ toolName, steps: initialSteps, requiresLog
                           onChange={(v) => handleToggleStep(step.id, v)}
                           disabled={isLastEnabled && step.enabled}
                         />
-                        <span className={`text-sm ${step.enabled ? "text-gray-600" : "text-grey/70"}`}>
+                        <span className={`text-sm ${step.enabled ? "text-grey" : "text-grey"}`}>
                           {step.label}
                         </span>
                         {step.isAi && (
@@ -473,7 +473,7 @@ export default function ComboClient({ toolName, steps: initialSteps, requiresLog
                               AI
                             </span>
                           ) : (
-                            <span className="inline-flex items-center gap-0.5 text-[10px] font-medium text-grey/70 bg-gray-100 px-1.5 py-0.5 rounded">
+                            <span className="inline-flex items-center gap-0.5 text-[10px] font-medium text-grey bg-paper px-1.5 py-0.5 rounded">
                               <Lock className="h-2.5 w-2.5" strokeWidth={1.5} />
                               Login
                             </span>
@@ -484,7 +484,7 @@ export default function ComboClient({ toolName, steps: initialSteps, requiresLog
                         <select
                           value={locale}
                           onChange={(e) => setLocale(e.target.value)}
-                          className="text-xs bg-transparent border border-gray-200 rounded px-1.5 py-1 text-gray-600 focus:outline-none focus:border-ink"
+                          className="text-xs bg-transparent border border-ink rounded px-1.5 py-1 text-grey focus:outline-none focus:border-ink"
                         >
                           {AI_RENAME_LANGUAGES.map((lang) => (
                             <option key={lang.code} value={lang.code}>
@@ -498,7 +498,7 @@ export default function ComboClient({ toolName, steps: initialSteps, requiresLog
                 })}
               </div>
 
-              <span className="text-[10px] text-grey/70 whitespace-nowrap">
+              <span className="text-[10px] text-grey whitespace-nowrap">
                 Free: max 2 steps &middot; Pro: unlimited
               </span>
 
@@ -537,7 +537,7 @@ export default function ComboClient({ toolName, steps: initialSteps, requiresLog
 
         {/* AI rename daily limit note */}
         {enabledAiSteps.length > 0 && isAuthenticated && (
-          <p className="text-[11px] text-grey/70 text-center">
+          <p className="text-[11px] text-grey text-center">
             AI features use your daily limit ({AI_OPS_FREE_PER_DAY}/day free, unlimited Pro)
           </p>
         )}
@@ -552,10 +552,10 @@ export default function ComboClient({ toolName, steps: initialSteps, requiresLog
               >
                 {/* Status icon */}
                 <div className="flex-shrink-0">
-                  {pf.status === "done" && <CheckCircle2 className="text-[#16A34A]" style={{ width: 18, height: 18 }} strokeWidth={1.5} />}
+                  {pf.status === "done" && <CheckCircle2 className="text-ink" style={{ width: 18, height: 18 }} strokeWidth={1.5} />}
                   {pf.status === "processing" && <Loader2 className="text-ink animate-spin" style={{ width: 18, height: 18 }} strokeWidth={1.5} />}
                   {pf.status === "pending" && <Circle className="text-[#D4D4D4]" style={{ width: 18, height: 18 }} strokeWidth={1.5} />}
-                  {pf.status === "error" && <AlertCircle className="text-[#DC2626]" style={{ width: 18, height: 18 }} strokeWidth={1.5} />}
+                  {pf.status === "error" && <AlertCircle className="text-[#B42318]" style={{ width: 18, height: 18 }} strokeWidth={1.5} />}
                 </div>
 
                 {/* File name + step progress + size info */}
@@ -564,10 +564,10 @@ export default function ComboClient({ toolName, steps: initialSteps, requiresLog
                     {pf.status === "done" ? pf.resultName : pf.originalName}
                   </p>
                   {pf.status === "done" && pf.resultBlob && (
-                    <p className="text-[11px] text-grey/70 mt-0.5">
+                    <p className="text-[11px] text-grey mt-0.5">
                       {(pf.originalFile.size / 1024).toFixed(0)} KB → {(pf.resultBlob.size / 1024).toFixed(0)} KB
                       {pf.resultBlob.size < pf.originalFile.size && (
-                        <span className="text-[#16A34A] font-medium ml-1">
+                        <span className="text-ink font-medium ml-1">
                           -{Math.round((1 - pf.resultBlob.size / pf.originalFile.size) * 100)}%
                         </span>
                       )}
@@ -579,7 +579,7 @@ export default function ComboClient({ toolName, steps: initialSteps, requiresLog
                         <div
                           key={step.id}
                           className={`h-1 flex-1 rounded-full transition-colors ${
-                            i <= pf.currentStep ? "bg-ink" : "bg-[#E5E5E5]"
+                            i <= pf.currentStep ? "bg-ink" : "bg-hair"
                           }`}
                         />
                       ))}
@@ -589,7 +589,7 @@ export default function ComboClient({ toolName, steps: initialSteps, requiresLog
                     <p className="text-[11px] text-grey mt-0.5">{activeSteps[pf.currentStep].label}...</p>
                   )}
                   {pf.status === "error" && (
-                    <p className="text-[11px] text-[#DC2626] mt-0.5">{pf.error}</p>
+                    <p className="text-[11px] text-[#B42318] mt-0.5">{pf.error}</p>
                   )}
                 </div>
 
@@ -613,7 +613,7 @@ export default function ComboClient({ toolName, steps: initialSteps, requiresLog
           <div className="flex justify-end">
             <button
               onClick={() => setFiles([])}
-              className="text-xs text-grey/70 hover:text-grey transition-colors"
+              className="text-xs text-grey hover:text-grey transition-colors"
             >
               Clear all
             </button>

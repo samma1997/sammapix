@@ -385,7 +385,7 @@ export default function GeoSortClient() {
             "border-2 border-dashed rounded-lg p-12 text-center cursor-pointer transition-colors",
             isDragOver
               ? "border-ink bg-lime/50"
-              : "border-[#D4D4D4] bg-paper hover:border-ink hover:bg-paper",
+              : "border-ink bg-paper hover:border-ink hover:bg-paper",
           ].join(" ")}
           onClick={() => fileInputRef.current?.click()}
           onKeyDown={(e) => {
@@ -424,16 +424,16 @@ export default function GeoSortClient() {
                 JPG and HEIC files with GPS metadata
               </p>
             </div>
-            <p className="text-xs text-grey/70 max-w-xs leading-relaxed">
+            <p className="text-xs text-grey max-w-xs leading-relaxed">
               GPS metadata is read locally- photos never leave your device
             </p>
             {isPro ? (
-              <span className="text-[11px] text-grey/70">
+              <span className="text-[11px] text-grey">
                 <span className="inline-flex items-center gap-0.5 text-[10px] font-semibold bg-ink text-white px-1.5 py-0.5 rounded mr-1">PRO</span>
                 Up to 500 photos
               </span>
             ) : (
-              <p className="text-[11px] text-[#C4C4C4]">
+              <p className="text-[11px] text-grey">
                 Free: up to {MAX_GEOSORT_FREE} photos &middot;{" "}
                 <Link href="/dashboard/upgrade" className="underline hover:text-grey">
                   Pro: 500
@@ -452,7 +452,7 @@ export default function GeoSortClient() {
               <span className="text-xs font-medium text-grey">
                 Processing
               </span>
-              <span className="text-xs text-grey/70">{progressPercent}%</span>
+              <span className="text-xs text-grey">{progressPercent}%</span>
             </div>
             <div className="w-full h-1.5 bg-paper rounded-full overflow-hidden">
               <div
@@ -462,7 +462,7 @@ export default function GeoSortClient() {
             </div>
           </div>
           <p className="text-xs text-grey truncate">{progressMessage}</p>
-          <p className="text-xs text-grey/70 mt-2">
+          <p className="text-xs text-grey mt-2">
             Nominatim requires 1 request/sec- please wait
           </p>
         </div>
@@ -494,7 +494,7 @@ export default function GeoSortClient() {
             <div className="border border-hair rounded-md p-4 bg-paper">
               <div className="flex items-center gap-2 mb-2">
                 <AlertCircle
-                  className="h-4 w-4 text-[#D97706] shrink-0"
+                  className="h-4 w-4 text-ink shrink-0"
                   strokeWidth={1.5}
                 />
                 <span className="text-xs font-medium text-grey">
@@ -554,7 +554,7 @@ export default function GeoSortClient() {
                   Download sorting guide (.csv)
                 </button>
 
-                <p className="text-center text-xs text-grey/70">
+                <p className="text-center text-xs text-grey">
                   The CSV lists each filename and its destination folder- sort files manually without re-downloading.
                 </p>
               </>
@@ -578,7 +578,7 @@ export default function GeoSortClient() {
                     </>
                   )}
                 </button>
-                <p className="text-center text-xs text-grey/70">
+                <p className="text-center text-xs text-grey">
                   ZIP contains folders for each country + _unsorted for photos without GPS
                 </p>
                 {/* Free: the sorting guide is always available (ZIP is Pro) */}
@@ -632,7 +632,7 @@ const LocationCard = ({ group }: LocationCardProps) => {
         </div>
         <svg
           className={[
-            "h-4 w-4 text-grey/70 transition-transform shrink-0",
+            "h-4 w-4 text-grey transition-transform shrink-0",
             expanded ? "rotate-180" : "",
           ].join(" ")}
           fill="none"
@@ -656,7 +656,7 @@ const LocationCard = ({ group }: LocationCardProps) => {
                 key={i}
                 className="text-xs text-grey truncate flex items-center gap-2"
               >
-                <span className="h-1 w-1 rounded-full bg-[#D4D4D4] shrink-0" />
+                <span className="h-1 w-1 rounded-full bg-hair shrink-0" />
                 {file.name}
               </li>
             ))}
@@ -676,7 +676,7 @@ const LocationCard = ({ group }: LocationCardProps) => {
             </span>
           ))}
           {remainder > 0 && (
-            <span className="text-[11px] text-grey/70">
+            <span className="text-[11px] text-grey">
               +{remainder} more
             </span>
           )}
@@ -701,19 +701,19 @@ const UnsortedCard = ({ files }: UnsortedCardProps) => {
         aria-expanded={expanded}
       >
         <div className="h-8 w-8 rounded-md border border-hair bg-paper flex items-center justify-center shrink-0">
-          <ImageOff className="h-4 w-4 text-grey/70" strokeWidth={1.5} />
+          <ImageOff className="h-4 w-4 text-grey" strokeWidth={1.5} />
         </div>
         <div className="flex-1 min-w-0">
           <p className="text-sm font-medium text-grey truncate">
             _unsorted/
           </p>
-          <p className="text-xs text-grey/70">
+          <p className="text-xs text-grey">
             {files.length} photo{files.length !== 1 ? "s" : ""} without GPS data
           </p>
         </div>
         <svg
           className={[
-            "h-4 w-4 text-grey/70 transition-transform shrink-0",
+            "h-4 w-4 text-grey transition-transform shrink-0",
             expanded ? "rotate-180" : "",
           ].join(" ")}
           fill="none"
@@ -737,7 +737,7 @@ const UnsortedCard = ({ files }: UnsortedCardProps) => {
                 key={i}
                 className="text-xs text-grey truncate flex items-center gap-2"
               >
-                <span className="h-1 w-1 rounded-full bg-[#D4D4D4] shrink-0" />
+                <span className="h-1 w-1 rounded-full bg-hair shrink-0" />
                 {file.name}
               </li>
             ))}

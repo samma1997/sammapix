@@ -137,55 +137,55 @@ export default function MuteVideoClient() {
       <ProUpsellModal open={upsellOpen} onClose={() => setUpsellOpen(false)} trigger="video_size" />
 
       {!supported && uiState === "idle" && (
-        <div className="mb-4 flex items-start gap-2 px-4 py-3 border border-[#FDE68A] bg-[#FFFBEB] dark:bg-[#1C1700] dark:border-[#854D0E] rounded-md">
-          <AlertCircle className="h-4 w-4 text-[#D97706] shrink-0 mt-0.5" strokeWidth={1.5} />
-          <p className="text-xs text-[#B45309] dark:text-[#D97706]">This browser doesn&apos;t support in-browser video processing (WebCodecs). Use <strong>desktop Chrome or Edge</strong>, or a recent Safari / iOS.</p>
+        <div className="mb-4 flex items-start gap-2 px-4 py-3 border border-ink bg-paper rounded-md">
+          <AlertCircle className="h-4 w-4 text-ink shrink-0 mt-0.5" strokeWidth={1.5} />
+          <p className="text-xs text-ink ">This browser doesn&apos;t support in-browser video processing (WebCodecs). Use <strong>desktop Chrome or Edge</strong>, or a recent Safari / iOS.</p>
         </div>
       )}
       {error && (
-        <div className="mb-4 flex items-start justify-between gap-3 px-4 py-3 border border-[#FCA5A5] bg-[#FEF2F2] dark:bg-[#1C0A0A] dark:border-[#7F1D1D] rounded-md">
-          <div className="flex items-start gap-2"><AlertCircle className="h-4 w-4 text-[#DC2626] shrink-0 mt-0.5" strokeWidth={1.5} /><p className="text-xs text-[#B91C1C] dark:text-[#F87171]">{error}</p></div>
-          <button onClick={() => setError(null)} className="shrink-0 text-[#DC2626] hover:text-[#991B1B] text-xs font-medium" aria-label="Dismiss">&times;</button>
+        <div className="mb-4 flex items-start justify-between gap-3 px-4 py-3 border border-[#B42318] bg-white rounded-md">
+          <div className="flex items-start gap-2"><AlertCircle className="h-4 w-4 text-[#B42318] shrink-0 mt-0.5" strokeWidth={1.5} /><p className="text-xs text-[#B42318] ">{error}</p></div>
+          <button onClick={() => setError(null)} className="shrink-0 text-[#B42318] hover:text-[#B42318] text-xs font-medium" aria-label="Dismiss">&times;</button>
         </div>
       )}
 
       {uiState === "idle" && (
         <div role="button" tabIndex={0} aria-label="Drop zone: click or drag a video to mute"
-          className={["border-2 border-dashed rounded-lg p-8 sm:p-14 text-center cursor-pointer transition-colors", isDragOver ? "" : "border-[#D4D4D4] dark:border-[#444] bg-[#FAFAFA] dark:bg-[#1E1E1E] hover:border-[#A3A3A3] hover:bg-[#F5F5F5] dark:hover:bg-[#252525]"].join(" ")}
+          className={["border-2 border-dashed rounded-lg p-8 sm:p-14 text-center cursor-pointer transition-colors", isDragOver ? "" : "border-ink bg-paper hover:border-ink hover:bg-paper "].join(" ")}
           style={isDragOver ? { borderColor: ACCENT, backgroundColor: `${ACCENT}0D` } : undefined}
           onClick={() => fileInputRef.current?.click()}
           onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fileInputRef.current?.click(); } }}
           onDragOver={(e) => { e.preventDefault(); setIsDragOver(true); }} onDragLeave={() => setIsDragOver(false)} onDrop={handleDrop}>
           <input ref={fileInputRef} type="file" accept={ACCEPT_EXT.join(",") + ",video/*"} className="hidden" onChange={handleFileInput} />
           <div className="flex flex-col items-center gap-3">
-            <div className="h-12 w-12 rounded-lg border border-[#E5E5E5] dark:border-[#333] bg-white dark:bg-[#252525] flex items-center justify-center">
+            <div className="h-12 w-12 rounded-lg border border-hair bg-white flex items-center justify-center">
               <VolumeX className="h-6 w-6 transition-colors" style={{ color: isDragOver ? ACCENT : "#737373" }} strokeWidth={1.5} />
             </div>
             <div>
-              <p className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5] mb-1">Drop a video or click to browse</p>
-              <p className="text-xs text-[#737373]">Remove the audio from any video — instant, in your browser</p>
+              <p className="text-sm font-medium text-ink mb-1">Drop a video or click to browse</p>
+              <p className="text-xs text-grey">Remove the audio from any video — instant, in your browser</p>
             </div>
-            <p className="text-xs text-[#A3A3A3]">100% in your browser &mdash; your video never leaves your device &middot; up to {isMobile() ? "250 MB" : "500 MB"}</p>
+            <p className="text-xs text-grey">100% in your browser &mdash; your video never leaves your device &middot; up to {isMobile() ? "250 MB" : "500 MB"}</p>
           </div>
         </div>
       )}
 
       {uiState === "ready" && meta && file && (
         <div className="space-y-4">
-          <div className="flex items-center gap-3 px-4 py-3 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg bg-white dark:bg-[#1E1E1E]">
+          <div className="flex items-center gap-3 px-4 py-3 border border-hair rounded-lg bg-white ">
             <VolumeX className="h-5 w-5 shrink-0" style={{ color: ACCENT }} strokeWidth={1.5} />
             <div className="flex-1 min-w-0">
-              <p className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5] truncate">{file.name}</p>
-              <p className="text-[11px] text-[#A3A3A3]">{meta.width}&times;{meta.height} &middot; {formatTime(meta.durationSec)} &middot; {formatBytes(file.size)} &middot; {meta.hasAudio ? "has audio" : "no audio"}</p>
+              <p className="text-sm font-medium text-ink truncate">{file.name}</p>
+              <p className="text-[11px] text-grey">{meta.width}&times;{meta.height} &middot; {formatTime(meta.durationSec)} &middot; {formatBytes(file.size)} &middot; {meta.hasAudio ? "has audio" : "no audio"}</p>
             </div>
-            <button onClick={handleReset} className="shrink-0 text-[#A3A3A3] hover:text-[#171717] dark:hover:text-[#E5E5E5] transition-colors" aria-label="Remove file"><X className="h-4 w-4" strokeWidth={1.5} /></button>
+            <button onClick={handleReset} className="shrink-0 text-grey hover:text-ink transition-colors" aria-label="Remove file"><X className="h-4 w-4" strokeWidth={1.5} /></button>
           </div>
           {warn && (
-            <div className="flex items-start gap-2 px-4 py-3 border border-[#FDE68A] bg-[#FFFBEB] dark:bg-[#1C1700] dark:border-[#854D0E] rounded-md">
-              <AlertCircle className="h-4 w-4 text-[#D97706] shrink-0 mt-0.5" strokeWidth={1.5} /><p className="text-xs text-[#B45309] dark:text-[#D97706]">{warn}</p>
+            <div className="flex items-start gap-2 px-4 py-3 border border-ink bg-paper rounded-md">
+              <AlertCircle className="h-4 w-4 text-ink shrink-0 mt-0.5" strokeWidth={1.5} /><p className="text-xs text-ink ">{warn}</p>
             </div>
           )}
-          <p className="text-xs text-[#737373] px-1">The video stays exactly as is — only the audio track is removed. This is near-instant because the video is not re-encoded.</p>
+          <p className="text-xs text-grey px-1">The video stays exactly as is — only the audio track is removed. This is near-instant because the video is not re-encoded.</p>
           <button onClick={handleMute} disabled={!supported} className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-semibold text-white rounded-md transition-colors shadow-sm disabled:opacity-40 disabled:cursor-not-allowed" style={{ backgroundColor: ACCENT }}>
             <VolumeX className="h-4 w-4" strokeWidth={1.5} /> Remove audio &rarr;
           </button>
@@ -193,23 +193,23 @@ export default function MuteVideoClient() {
       )}
 
       {uiState === "processing" && (
-        <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg p-8 bg-white dark:bg-[#191919]">
-          <div className="mb-3 flex justify-between items-center"><span className="text-xs font-medium text-[#525252] dark:text-[#A3A3A3]">Removing audio…</span><span className="text-xs text-[#A3A3A3] tabular-nums">{progress}%</span></div>
-          <div className="w-full h-1.5 bg-[#F5F5F5] dark:bg-[#333] rounded-full overflow-hidden"><div className="h-full rounded-full transition-all duration-300" style={{ width: `${progress}%`, backgroundColor: ACCENT }} /></div>
-          <p className="mt-4 text-xs text-[#737373] inline-flex items-center gap-1.5"><Loader2 className="h-3.5 w-3.5 animate-spin" strokeWidth={1.5} /> Processing locally — keep this tab open</p>
+        <div className="border border-hair rounded-lg p-8 bg-white ">
+          <div className="mb-3 flex justify-between items-center"><span className="text-xs font-medium text-grey ">Removing audio…</span><span className="text-xs text-grey tabular-nums">{progress}%</span></div>
+          <div className="w-full h-1.5 bg-paper rounded-full overflow-hidden"><div className="h-full rounded-full transition-all duration-300" style={{ width: `${progress}%`, backgroundColor: ACCENT }} /></div>
+          <p className="mt-4 text-xs text-grey inline-flex items-center gap-1.5"><Loader2 className="h-3.5 w-3.5 animate-spin" strokeWidth={1.5} /> Processing locally — keep this tab open</p>
         </div>
       )}
 
       {uiState === "results" && resultBlob && file && (
         <div className="space-y-4">
-          <div className="flex items-center justify-between px-4 py-3 rounded-lg border border-[#BBF7D0] bg-[#F0FDF4] dark:bg-[#0A1A0F] dark:border-[#14532D]">
-            <div><p className="text-sm font-semibold text-[#16A34A]">Audio removed</p><p className="text-[11px] text-[#15803D] dark:text-[#4ADE80]">{formatBytes(resultBlob.size)}</p></div>
-            <button onClick={handleReset} className="inline-flex items-center gap-1.5 text-xs text-[#15803D] dark:text-[#4ADE80] hover:opacity-70 transition-opacity"><RotateCcw className="h-3.5 w-3.5" strokeWidth={1.5} /> Mute another</button>
+          <div className="flex items-center justify-between px-4 py-3 rounded-lg border border-ink bg-lime/50 ">
+            <div><p className="text-sm font-semibold text-ink">Audio removed</p><p className="text-[11px] text-ink ">{formatBytes(resultBlob.size)}</p></div>
+            <button onClick={handleReset} className="inline-flex items-center gap-1.5 text-xs text-ink hover:opacity-70 transition-opacity"><RotateCcw className="h-3.5 w-3.5" strokeWidth={1.5} /> Mute another</button>
           </div>
           <button onClick={handleDownload} className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-semibold text-white rounded-md transition-colors shadow-sm" style={{ backgroundColor: ACCENT }}>
             <Download className="h-4 w-4" strokeWidth={1.5} /> Download muted MP4 ({formatBytes(resultBlob.size)})
           </button>
-          <p className="text-center text-[11px] text-[#A3A3A3]">Need it smaller?{" "}<Link href="/tools/compress-video" className="underline hover:text-[#737373]">Compress video</Link></p>
+          <p className="text-center text-[11px] text-grey">Need it smaller?{" "}<Link href="/tools/compress-video" className="underline hover:text-grey">Compress video</Link></p>
         </div>
       )}
     </div>

@@ -583,7 +583,7 @@ export default function CompressVideoOnlineNoUploadPage() {
 
         <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
           <p className="text-sm text-gray-700 mb-3">
-            Need to get under WhatsApp's 16 MB or email's 25 MB limit? Set 1080p plus the Small preset and
+            Need to get under WhatsApp's 64 MB or email's 25 MB limit? Set 1080p plus the Small preset and
             watch the live size land where you need it.
           </p>
           <Link

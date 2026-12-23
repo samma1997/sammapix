@@ -346,18 +346,18 @@ export default function AiLabelVideoClient() {
       <ProUpsellModal open={upsellOpen} onClose={() => setUpsellOpen(false)} trigger="video_size" />
 
       {!supported && uiState === "idle" && (
-        <div className="mb-4 flex items-start gap-2 px-4 py-3 border border-[#FDE68A] bg-[#FFFBEB] rounded-md">
-          <AlertCircle className="h-4 w-4 text-[#D97706] shrink-0 mt-0.5" strokeWidth={1.5} />
-          <p className="text-xs text-[#B45309]">This browser doesn&apos;t support in-browser video processing (WebCodecs). Use <strong>desktop Chrome or Edge</strong>, or a recent Safari / iOS.</p>
+        <div className="mb-4 flex items-start gap-2 px-4 py-3 border border-ink bg-paper rounded-md">
+          <AlertCircle className="h-4 w-4 text-ink shrink-0 mt-0.5" strokeWidth={1.5} />
+          <p className="text-xs text-ink">This browser doesn&apos;t support in-browser video processing (WebCodecs). Use <strong>desktop Chrome or Edge</strong>, or a recent Safari / iOS.</p>
         </div>
       )}
       {error && (
-        <div className="mb-4 flex items-start justify-between gap-3 px-4 py-3 border border-[#FCA5A5] bg-[#FEF2F2] rounded-md">
+        <div className="mb-4 flex items-start justify-between gap-3 px-4 py-3 border border-[#B42318] bg-white rounded-md">
           <div className="flex items-start gap-2">
-            <AlertCircle className="h-4 w-4 text-[#DC2626] shrink-0 mt-0.5" strokeWidth={1.5} />
-            <p className="text-xs text-[#B91C1C]">{error}</p>
+            <AlertCircle className="h-4 w-4 text-[#B42318] shrink-0 mt-0.5" strokeWidth={1.5} />
+            <p className="text-xs text-[#B42318]">{error}</p>
           </div>
-          <button onClick={() => setError(null)} className="shrink-0 text-[#DC2626] hover:text-[#991B1B] text-xs font-medium" aria-label="Dismiss">&times;</button>
+          <button onClick={() => setError(null)} className="shrink-0 text-[#B42318] hover:text-[#B42318] text-xs font-medium" aria-label="Dismiss">&times;</button>
         </div>
       )}
 
@@ -366,7 +366,7 @@ export default function AiLabelVideoClient() {
         <div
           role="button" tabIndex={0} aria-label="Drop zone: click or drag a video to add the AI label"
           className={["border-2 border-dashed rounded-lg p-8 sm:p-14 text-center cursor-pointer transition-colors",
-            isDragOver ? "" : "border-[#D4D4D4] bg-paper hover:border-ink hover:bg-paper"].join(" ")}
+            isDragOver ? "" : "border-ink bg-paper hover:border-ink hover:bg-paper"].join(" ")}
           style={isDragOver ? { borderColor: ACCENT, backgroundColor: `${ACCENT}0D` } : undefined}
           onClick={() => fileInputRef.current?.click()}
           onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fileInputRef.current?.click(); } }}
@@ -383,7 +383,7 @@ export default function AiLabelVideoClient() {
               <p className="text-sm font-medium text-ink mb-1">Drop a video or click to browse</p>
               <p className="text-xs text-grey">Burns a &ldquo;Made with AI&rdquo; label into every frame — EU AI Act Article 50 compliant</p>
             </div>
-            <p className="text-xs text-grey/70">100% in your browser &mdash; your video never leaves your device &middot; up to {isMobile() ? "250 MB" : "500 MB"}</p>
+            <p className="text-xs text-grey">100% in your browser &mdash; your video never leaves your device &middot; up to {isMobile() ? "250 MB" : "500 MB"}</p>
           </div>
         </div>
       )}
@@ -396,9 +396,9 @@ export default function AiLabelVideoClient() {
             <Play className="h-5 w-5 shrink-0" style={{ color: ACCENT }} strokeWidth={1.5} />
             <div className="flex-1 min-w-0">
               <p className="text-sm font-medium text-ink truncate">{file.name}</p>
-              <p className="text-[11px] text-grey/70">{meta.width}&times;{meta.height} &middot; {formatTime(meta.durationSec)} &middot; {formatBytes(file.size)}</p>
+              <p className="text-[11px] text-grey">{meta.width}&times;{meta.height} &middot; {formatTime(meta.durationSec)} &middot; {formatBytes(file.size)}</p>
             </div>
-            <button onClick={handleReset} className="shrink-0 text-grey/70 hover:text-ink transition-colors" aria-label="Remove file">
+            <button onClick={handleReset} className="shrink-0 text-grey hover:text-ink transition-colors" aria-label="Remove file">
               <X className="h-4 w-4" strokeWidth={1.5} />
             </button>
           </div>
@@ -440,7 +440,7 @@ export default function AiLabelVideoClient() {
                   onChange={(e) => setCustomText(e.target.value)}
                   placeholder="Type your label text…"
                   maxLength={60}
-                  className="w-full px-3 py-2 text-sm border border-hair rounded-md bg-white text-ink placeholder:text-grey/70 focus:outline-none focus:ring-2 focus:ring-ink"
+                  className="w-full px-3 py-2 text-sm border border-ink rounded-md bg-white text-ink placeholder:text-grey focus:outline-none focus:ring-2 focus:ring-ink"
                 />
               )}
             </div>
@@ -452,7 +452,7 @@ export default function AiLabelVideoClient() {
                 <select
                   value={position}
                   onChange={(e) => setPosition(e.target.value as Position)}
-                  className="w-full px-3 py-2 text-sm border border-hair rounded-md bg-white text-ink focus:outline-none focus:ring-2 focus:ring-ink"
+                  className="w-full px-3 py-2 text-sm border border-ink rounded-md bg-white text-ink focus:outline-none focus:ring-2 focus:ring-ink"
                 >
                   {POSITIONS.map((p) => (
                     <option key={p.value} value={p.value}>{p.label}</option>
@@ -483,7 +483,7 @@ export default function AiLabelVideoClient() {
             <div className="flex items-center justify-between px-4 py-2 bg-white border-b border-hair">
               <p className="text-xs font-medium text-grey">Preview (frame 0)</p>
               {!previewReady && (
-                <p className="text-[11px] text-grey/70">Generating…</p>
+                <p className="text-[11px] text-grey">Generating…</p>
               )}
             </div>
             <div className="flex items-center justify-center min-h-[120px] p-2">
@@ -512,12 +512,12 @@ export default function AiLabelVideoClient() {
 
           {uiState === "results" && resultBlob && (
             <div className="space-y-3">
-              <div className="flex items-center justify-between px-4 py-3 rounded-lg border border-[#BBF7D0] bg-[#F0FDF4]">
+              <div className="flex items-center justify-between px-4 py-3 rounded-lg border border-ink bg-lime/50">
                 <div>
-                  <p className="text-sm font-semibold text-[#16A34A]">Label burned in</p>
-                  <p className="text-[11px] text-[#15803D]">{formatBytes(file.size)} &rarr; {formatBytes(resultBlob.size)}</p>
+                  <p className="text-sm font-semibold text-ink">Label burned in</p>
+                  <p className="text-[11px] text-ink">{formatBytes(file.size)} &rarr; {formatBytes(resultBlob.size)}</p>
                 </div>
-                <button onClick={handleReset} className="inline-flex items-center gap-1.5 text-xs text-[#15803D] hover:opacity-70 transition-opacity">
+                <button onClick={handleReset} className="inline-flex items-center gap-1.5 text-xs text-ink hover:opacity-70 transition-opacity">
                   <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.5} /> Label another
                 </button>
               </div>
@@ -528,7 +528,7 @@ export default function AiLabelVideoClient() {
               >
                 <Download className="h-4 w-4" strokeWidth={1.5} /> Download labeled MP4 ({formatBytes(resultBlob.size)})
               </button>
-              <p className="text-center text-[11px] text-grey/70">
+              <p className="text-center text-[11px] text-grey">
                 Need to add a label to an image instead?{" "}
                 <Link href="/tools/ai-label" className="underline hover:text-grey">Made with AI Label for Images</Link>
               </p>
@@ -544,7 +544,7 @@ export default function AiLabelVideoClient() {
             <span className="text-xs font-medium text-grey">
               Burning label… {etaSec != null ? `about ${formatTime(etaSec)} left` : "preparing…"}
             </span>
-            <span className="text-xs text-grey/70 tabular-nums">{progress}%</span>
+            <span className="text-xs text-grey tabular-nums">{progress}%</span>
           </div>
           <div className="w-full h-1.5 bg-paper rounded-full overflow-hidden">
             <div className="h-full rounded-full transition-all duration-300" style={{ width: `${progress}%`, backgroundColor: ACCENT }} />
@@ -553,7 +553,7 @@ export default function AiLabelVideoClient() {
             <p className="text-xs text-grey inline-flex items-center gap-1.5">
               <Loader2 className="h-3.5 w-3.5 animate-spin" strokeWidth={1.5} /> Processing locally via WebCodecs — keep this tab open
             </p>
-            <button onClick={handleCancel} className="text-xs font-medium text-grey hover:text-[#DC2626] transition-colors">Cancel</button>
+            <button onClick={handleCancel} className="text-xs font-medium text-grey hover:text-[#B42318] transition-colors">Cancel</button>
           </div>
         </div>
       )}

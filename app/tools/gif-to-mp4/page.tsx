@@ -57,19 +57,19 @@ export const metadata: Metadata = {
 
 const features = [
   {
-    icon: <TrendingUp className="h-5 w-5 text-gray-700" strokeWidth={1.5} />,
+    icon: <TrendingUp className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "80-90% smaller",
     description:
       "Modern video codecs (H.264, VP9) crush animated GIFs. A 10 MB GIF typically ends up at 1-2 MB as MP4 with no perceived quality loss.",
   },
   {
-    icon: <Shield className="h-5 w-5 text-gray-700" strokeWidth={1.5} />,
+    icon: <Shield className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "Fully browser-based",
     description:
       "Uses the browser ImageDecoder + MediaRecorder APIs. No FFmpeg upload, no server. Your GIFs never leave your device.",
   },
   {
-    icon: <Film className="h-5 w-5 text-gray-700" strokeWidth={1.5} />,
+    icon: <Film className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "Batch + quality presets",
     description:
       "Convert up to 10 GIFs per batch (100 on Pro). Pick High (8 Mbps), Balanced (3.5 Mbps), or Small (1.5 Mbps) based on your target.",
@@ -121,7 +121,7 @@ export default function GifToMp4Page() {
 
       {/* Features */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
           <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Why convert GIF to MP4?
           </h2>
@@ -129,9 +129,9 @@ export default function GifToMp4Page() {
             {features.map((f) => (
               <div
                 key={f.title}
-                className="p-5 border border-hair bg-white"
+                className="rounded-2xl bg-white p-5 shadow-[inset_0_0_0_1.5px_#0A0A0A]"
               >
-                <div className="h-9 w-9 border border-hair bg-paper flex items-center justify-center mb-4">
+                <div className="mb-4 flex h-10 w-10 items-center justify-center bg-lime">
                   {f.icon}
                 </div>
                 <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
@@ -146,7 +146,7 @@ export default function GifToMp4Page() {
 
       {/* SEO content */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
           <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Why MP4 replaced GIF on the web
           </h2>
@@ -179,7 +179,7 @@ export default function GifToMp4Page() {
             Yes. Every social network treats uploaded MP4 exactly like a GIF for short silent
             clips: auto-play, loop, muted by default. If you embed it in your own HTML,
             add{" "}
-            <code className="text-xs bg-paper px-1 py-0.5">
+            <code className="bg-paper px-1.5 py-0.5 font-mono text-[13px] text-ink">
               autoplay loop muted playsinline
             </code>{" "}
             on the video tag.
@@ -191,11 +191,11 @@ export default function GifToMp4Page() {
       {/*  Quick answer — AI citation hook                             */}
       {/* ============================================================ */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
-          <h3 id="quick-answer" className="text-sm font-semibold text-ink mb-3">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
+          <h3 id="quick-answer" className="text-[15px] md:text-base font-semibold text-ink mb-3">
             Quick answer
           </h3>
-          <div data-tts-skip className="bg-gray-50 border border-gray-200 p-5">
+          <div data-tts-skip className="rounded-2xl bg-paper p-5">
             <p className="text-[15px] md:text-base text-grey leading-[1.65]">
               SammaPix GIF to MP4 converts animated GIF files to MP4 (or WebM) for free, entirely in your browser using the ImageDecoder and MediaRecorder APIs — your files never leave your device. MP4 files produced by modern H.264 encoding are typically 80-90% smaller than the source GIF while keeping the same visuals. The free tier supports up to 10 GIFs per batch (100 on Pro) with three quality presets: High (8 Mbps), Balanced (3.5 Mbps), and Small (1.5 Mbps). The resulting MP4 auto-plays silently on Twitter, Discord, Reddit, and all major platforms just like a GIF.
             </p>

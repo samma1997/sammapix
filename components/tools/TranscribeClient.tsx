@@ -363,7 +363,7 @@ export default function TranscribeClient() {
 
       {/* Auth gate */}
       {!isLoggedIn && (
-        <div className="border border-[#E5E5E0] bg-[#F6F6F1]/40 rounded-md p-4 flex items-start gap-3">
+        <div className="border border-hair bg-paper rounded-md p-4 flex items-start gap-3">
           <Sparkles className="h-4 w-4 text-ink mt-0.5 shrink-0" strokeWidth={1.5} />
           <div className="flex-1 min-w-0">
             <p className="text-sm font-medium text-ink mb-1">
@@ -401,8 +401,8 @@ export default function TranscribeClient() {
           onClick={() => fileInputRef.current?.click()}
           className={`border rounded-lg p-10 text-center cursor-pointer transition-all ${
             isDragging
-              ? "border-ink bg-[#F6F6F1]/20"
-              : "border-dashed border-[#D4D4D4] bg-paper hover:bg-paper hover:border-ink"
+              ? "border-ink bg-paper"
+              : "border-dashed border-ink bg-paper hover:bg-paper hover:border-ink"
           }`}
           role="button"
           tabIndex={0}
@@ -418,7 +418,7 @@ export default function TranscribeClient() {
           />
           <div className="flex flex-col items-center gap-3">
             <div className="h-12 w-12 rounded-lg border border-hair bg-white flex items-center justify-center">
-              <Mic className="h-6 w-6 text-grey/70" strokeWidth={1.5} />
+              <Mic className="h-6 w-6 text-grey" strokeWidth={1.5} />
             </div>
             <div>
               <p className="text-sm font-medium text-ink">
@@ -428,7 +428,7 @@ export default function TranscribeClient() {
                 MP4, WebM, MOV, MP3, WAV, M4A- up to 100 MB
               </p>
             </div>
-            <p className="text-xs text-grey/70">
+            <p className="text-xs text-grey">
               or click to browse
             </p>
           </div>
@@ -444,16 +444,16 @@ export default function TranscribeClient() {
             <div className="flex items-center gap-2 min-w-0">
               <div className="h-8 w-8 rounded border border-hair bg-white flex items-center justify-center shrink-0">
                 {file.type.startsWith("audio/") ? (
-                  <Mic className="h-4 w-4 text-grey/70" strokeWidth={1.5} />
+                  <Mic className="h-4 w-4 text-grey" strokeWidth={1.5} />
                 ) : (
-                  <Upload className="h-4 w-4 text-grey/70" strokeWidth={1.5} />
+                  <Upload className="h-4 w-4 text-grey" strokeWidth={1.5} />
                 )}
               </div>
               <div className="min-w-0">
                 <p className="text-xs font-medium text-ink truncate">
                   {file.name}
                 </p>
-                <p className="text-[10px] text-grey/70">
+                <p className="text-[10px] text-grey">
                   {formatFileSize(file.size)}
                 </p>
               </div>
@@ -461,7 +461,7 @@ export default function TranscribeClient() {
             <button
               onClick={clearFile}
               disabled={isProcessing}
-              className="p-1 text-grey/70 hover:text-grey transition-colors shrink-0 disabled:opacity-40 disabled:cursor-not-allowed"
+              className="p-1 text-grey hover:text-grey transition-colors shrink-0 disabled:opacity-40 disabled:cursor-not-allowed"
               aria-label="Remove file"
             >
               <X className="h-4 w-4" strokeWidth={1.5} />
@@ -490,7 +490,7 @@ export default function TranscribeClient() {
                 </span>
               </div>
               {status === "uploading" && (
-                <p className="text-[10px] text-grey/70">
+                <p className="text-[10px] text-grey">
                   Audio is extracted from your video locally before sending- this keeps uploads small and fast.
                 </p>
               )}
@@ -499,10 +499,10 @@ export default function TranscribeClient() {
 
           {/* Error state */}
           {status === "error" && error && (
-            <div className="flex items-start gap-2 p-3 border border-[#FCA5A5] bg-[#FEF2F2] rounded-md">
-              <AlertCircle className="h-4 w-4 text-[#DC2626] mt-0.5 shrink-0" strokeWidth={1.5} />
+            <div className="flex items-start gap-2 p-3 border border-[#B42318] bg-white rounded-md">
+              <AlertCircle className="h-4 w-4 text-[#B42318] mt-0.5 shrink-0" strokeWidth={1.5} />
               <div className="flex-1 min-w-0">
-                <p className="text-sm text-[#DC2626]">{error}</p>
+                <p className="text-sm text-[#B42318]">{error}</p>
                 <button
                   onClick={() => { setStatus("idle"); setError(null); }}
                   className="inline-flex items-center gap-1 mt-2 text-xs text-ink hover:underline"
@@ -530,7 +530,7 @@ export default function TranscribeClient() {
                       {formatSecondsHuman(transcript.durationSeconds)}
                     </span>
                   )}
-                  <span className="inline-flex items-center gap-1 text-xs text-[#16A34A]">
+                  <span className="inline-flex items-center gap-1 text-xs text-ink">
                     <CheckCircle2 className="h-3 w-3" strokeWidth={1.5} />
                     Done
                   </span>
@@ -542,7 +542,7 @@ export default function TranscribeClient() {
                     className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs border border-hair rounded-md text-grey bg-white hover:border-ink hover:text-ink transition-colors"
                   >
                     {copiedText ? (
-                      <CheckCircle2 className="h-3 w-3 text-[#16A34A]" strokeWidth={1.5} />
+                      <CheckCircle2 className="h-3 w-3 text-ink" strokeWidth={1.5} />
                     ) : (
                       <Copy className="h-3 w-3" strokeWidth={1.5} />
                     )}
@@ -576,11 +576,11 @@ export default function TranscribeClient() {
                   value={editedText}
                   onChange={(e) => setEditedText(e.target.value)}
                   rows={10}
-                  className="w-full text-sm text-ink bg-paper border border-hair rounded-md px-3 py-2.5 resize-y focus:outline-none focus:border-ink transition-colors leading-relaxed"
+                  className="w-full text-sm text-ink bg-paper border border-ink rounded-md px-3 py-2.5 resize-y focus:outline-none focus:border-ink transition-colors leading-relaxed"
                   aria-label="Transcript text- editable"
                   spellCheck
                 />
-                <p className="text-[10px] text-grey/70 text-right">
+                <p className="text-[10px] text-grey text-right">
                   {editedText.length} characters &middot; {editedText.trim().split(/\s+/).filter(Boolean).length} words
                 </p>
               </div>
@@ -609,7 +609,7 @@ export default function TranscribeClient() {
                               : ""
                           }`}
                         >
-                          <span className="shrink-0 font-mono text-grey/70 text-[10px] pt-0.5 w-20">
+                          <span className="shrink-0 font-mono text-grey text-[10px] pt-0.5 w-20">
                             {startLabel} → {endLabel}
                           </span>
                           <span className="text-grey leading-relaxed">
@@ -647,7 +647,7 @@ export default function TranscribeClient() {
 
       {/* Limit info */}
       {isLoggedIn && (
-        <p className="text-xs text-grey/70 text-center">
+        <p className="text-xs text-grey text-center">
           Free: 10 min/day &middot;{" "}
           <a href="/dashboard/upgrade" className="text-ink hover:underline">
             Pro
@@ -657,7 +657,7 @@ export default function TranscribeClient() {
       )}
 
       {/* Privacy note */}
-      <p className="text-xs text-grey/70 text-center">
+      <p className="text-xs text-grey text-center">
         Your file is sent to Google Gemini for transcription and immediately discarded- never stored.
       </p>
     </div>

@@ -355,10 +355,10 @@ export default function PhotoEnhanceClient() {
               <p className="text-sm font-medium text-ink">
                 {stats.total} {stats.total === 1 ? "photo" : "photos"} loaded
                 {stats.done > 0 && (
-                  <span className="text-[#16A34A]"> · {stats.done} enhanced</span>
+                  <span className="text-ink"> · {stats.done} enhanced</span>
                 )}
                 {stats.errored > 0 && (
-                  <span className="text-[#DC2626]"> · {stats.errored} failed</span>
+                  <span className="text-[#B42318]"> · {stats.errored} failed</span>
                 )}
               </p>
               {batchRunning && (
@@ -394,7 +394,7 @@ export default function PhotoEnhanceClient() {
               {stats.done > 0 && (
                 <button
                   onClick={downloadZip}
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium bg-ink text-white hover:bg-[#404040] transition-colors"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium bg-ink text-white hover:bg-ink/85 transition-colors"
                 >
                   <Download className="h-4 w-4" strokeWidth={1.5} />
                   Download ZIP ({stats.done})
@@ -451,7 +451,7 @@ export default function PhotoEnhanceClient() {
                   {f.stats &&
                     ` → ${formatBytes(f.stats.outputSize)} · ${f.stats.enhancedWidth}×${f.stats.enhancedHeight}px`}
                   {f.status === "error" && f.error && (
-                    <span className="text-[#DC2626]"> · {f.error}</span>
+                    <span className="text-[#B42318]"> · {f.error}</span>
                   )}
                 </p>
                 {f.status === "processing" && (
@@ -467,7 +467,7 @@ export default function PhotoEnhanceClient() {
               {/* Status indicator */}
               <div className="flex items-center gap-2 flex-shrink-0">
                 {f.status === "idle" && (
-                  <span className="text-xs text-grey/70">
+                  <span className="text-xs text-grey">
                     Queued
                   </span>
                 )}
@@ -476,7 +476,7 @@ export default function PhotoEnhanceClient() {
                 )}
                 {f.status === "done" && (
                   <>
-                    <CheckCircle2 className="h-4 w-4 text-[#16A34A]" strokeWidth={1.5} />
+                    <CheckCircle2 className="h-4 w-4 text-ink" strokeWidth={1.5} />
                     <button
                       onClick={() => downloadOne(f)}
                       className="text-grey hover:text-ink"
@@ -487,12 +487,12 @@ export default function PhotoEnhanceClient() {
                   </>
                 )}
                 {f.status === "error" && (
-                  <AlertCircle className="h-4 w-4 text-[#DC2626]" strokeWidth={1.5} />
+                  <AlertCircle className="h-4 w-4 text-[#B42318]" strokeWidth={1.5} />
                 )}
                 {!batchRunning && (
                   <button
                     onClick={() => removeFile(f.id)}
-                    className="text-grey/70 hover:text-[#DC2626]"
+                    className="text-grey hover:text-[#B42318]"
                     title="Remove"
                   >
                     <X className="h-4 w-4" strokeWidth={1.5} />
@@ -517,7 +517,7 @@ export default function PhotoEnhanceClient() {
             </p>
           </div>
           <div className="p-4 border border-hair rounded-lg">
-            <Sparkles className="h-4 w-4 text-[#EC4899] mb-2" strokeWidth={1.5} />
+            <Sparkles className="h-4 w-4 text-ink mb-2" strokeWidth={1.5} />
             <p className="text-xs font-medium text-ink mb-0.5">
               AI runs in your browser
             </p>
@@ -526,7 +526,7 @@ export default function PhotoEnhanceClient() {
             </p>
           </div>
           <div className="p-4 border border-hair rounded-lg">
-            <Download className="h-4 w-4 text-[#16A34A] mb-2" strokeWidth={1.5} />
+            <Download className="h-4 w-4 text-ink mb-2" strokeWidth={1.5} />
             <p className="text-xs font-medium text-ink mb-0.5">
               Download as ZIP
             </p>

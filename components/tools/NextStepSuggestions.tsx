@@ -241,17 +241,17 @@ function ShareButton() {
       onClick={handleShare}
       className={cn(
         "inline-flex items-center gap-1.5 px-3 py-1.5",
-        "text-sm font-medium text-[#525252] dark:text-[#A3A3A3]",
-        "border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md",
-        "bg-white dark:bg-[#252525]",
-        "hover:border-[#A3A3A3] dark:hover:border-[#444]",
-        "hover:text-[#171717] dark:hover:text-[#E5E5E5]",
-        "hover:bg-[#F5F5F5] dark:hover:bg-[#2E2E2E]",
+        "text-sm font-medium text-grey ",
+        "border border-hair rounded-md",
+        "bg-white ",
+        "hover:border-ink ",
+        "hover:text-ink ",
+        "hover:bg-paper ",
         "transition-colors duration-150"
       )}
     >
       {copied ? (
-        <Check className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={1.75} />
+        <Check className="h-3.5 w-3.5 text-ink" strokeWidth={1.75} />
       ) : (
         <Share2 className="h-3.5 w-3.5" strokeWidth={1.5} />
       )}
@@ -323,8 +323,8 @@ export default function NextStepSuggestions({
     <ProUpsellModal open={showUpsell} onClose={() => setShowUpsell(false)} trigger="daily" />
     <div
       className={cn(
-        "mt-4 rounded-lg border border-[#E5E5E5] dark:border-[#2A2A2A]",
-        "bg-[#FAFAFA] dark:bg-[#1E1E1E] p-4 sm:p-5",
+        "mt-4 rounded-lg border border-hair ",
+        "bg-paper p-4 sm:p-5",
         "animate-in fade-in slide-in-from-bottom-2 duration-300"
       )}
       role="complementary"
@@ -333,17 +333,17 @@ export default function NextStepSuggestions({
       {/* Completion badge */}
       <div className="flex items-center gap-2 mb-4">
         <CheckCircle2
-          className="h-4 w-4 text-[#16A34A] shrink-0"
+          className="h-4 w-4 text-ink shrink-0"
           strokeWidth={1.75}
           aria-hidden="true"
         />
-        <span className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5]">
+        <span className="text-sm font-medium text-ink ">
           {completionLabel(currentTool, displayCount)}
         </span>
       </div>
 
       {/* "What's next" heading */}
-      <p className="text-xs font-semibold text-[#737373] dark:text-[#A3A3A3] uppercase tracking-wide mb-3">
+      <p className="text-xs font-semibold text-grey uppercase tracking-wide mb-3">
         What&apos;s next?
       </p>
 
@@ -357,12 +357,12 @@ export default function NextStepSuggestions({
               href={s.href}
               className={cn(
                 "inline-flex items-center gap-1.5 px-3 py-1.5",
-                "text-sm font-medium text-[#525252] dark:text-[#A3A3A3]",
-                "border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md",
-                "bg-white dark:bg-[#252525]",
-                "hover:border-[#A3A3A3] dark:hover:border-[#444]",
-                "hover:text-[#171717] dark:hover:text-[#E5E5E5]",
-                "hover:bg-[#F5F5F5] dark:hover:bg-[#2E2E2E]",
+                "text-sm font-medium text-grey ",
+                "border border-hair rounded-md",
+                "bg-white ",
+                "hover:border-ink ",
+                "hover:text-ink ",
+                "hover:bg-paper ",
                 "transition-colors duration-150"
               )}
             >

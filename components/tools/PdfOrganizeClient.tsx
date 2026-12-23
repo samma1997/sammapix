@@ -109,31 +109,31 @@ function DraggableThumbnail({
       className={[
         "group relative flex flex-col items-center gap-2 p-2 rounded-lg border transition-all duration-150 cursor-grab active:cursor-grabbing select-none",
         isDragging
-          ? "opacity-40 border-[#EF4444] bg-[#EF4444]/5"
+          ? "opacity-40 border-ink bg-lime/50"
           : isDraggedOver
-          ? "border-[#EF4444] bg-[#EF4444]/8 scale-[1.02]"
-          : "border-[#E5E5E5] dark:border-[#2A2A2A] bg-white dark:bg-[#1E1E1E] hover:border-[#EF4444]/50",
+          ? "border-ink bg-lime/50 scale-[1.02]"
+          : "border-hair bg-white hover:border-ink",
       ].join(" ")}
     >
       {/* Drag handle indicator */}
       <div className="absolute top-1.5 left-1.5 opacity-0 group-hover:opacity-60 transition-opacity">
-        <GripVertical className="h-3.5 w-3.5 text-[#A3A3A3]" strokeWidth={1.5} />
+        <GripVertical className="h-3.5 w-3.5 text-grey" strokeWidth={1.5} />
       </div>
 
       {/* Position badge */}
-      <div className="absolute top-1.5 right-1.5 min-w-[20px] h-5 px-1 rounded text-[9px] font-bold text-white bg-[#EF4444] flex items-center justify-center tabular-nums">
+      <div className="absolute top-1.5 right-1.5 min-w-[20px] h-5 px-1 rounded text-[9px] font-bold text-white bg-ink flex items-center justify-center tabular-nums">
         {position}
       </div>
 
       {/* Canvas preview */}
       <div
         ref={containerRef}
-        className="bg-white dark:bg-[#1A1A1A] rounded border border-[#F0F0F0] dark:border-[#2A2A2A]"
+        className="bg-white rounded border border-hair "
         style={{ width: 88, height: 116 }}
       />
 
       {/* Page label */}
-      <p className="text-[10px] text-[#737373] dark:text-[#A3A3A3] tabular-nums">
+      <p className="text-[10px] text-grey tabular-nums">
         p.{originalIndex + 1}
       </p>
 
@@ -143,7 +143,7 @@ function DraggableThumbnail({
           type="button"
           onClick={() => onMoveTop(originalIndex)}
           disabled={isFirst}
-          className="p-1 rounded border border-[#E5E5E5] dark:border-[#333] bg-white dark:bg-[#1E1E1E] text-[#737373] dark:text-[#A3A3A3] hover:border-[#EF4444] hover:text-[#EF4444] transition-colors disabled:opacity-30 disabled:pointer-events-none"
+          className="p-1 rounded border border-hair bg-white text-grey hover:border-ink hover:text-ink transition-colors disabled:opacity-30 disabled:pointer-events-none"
           title="Move to top"
           aria-label={`Move page ${originalIndex + 1} to top`}
         >
@@ -153,7 +153,7 @@ function DraggableThumbnail({
           type="button"
           onClick={() => onMoveUp(originalIndex)}
           disabled={isFirst}
-          className="p-1 rounded border border-[#E5E5E5] dark:border-[#333] bg-white dark:bg-[#1E1E1E] text-[#737373] dark:text-[#A3A3A3] hover:border-[#EF4444] hover:text-[#EF4444] transition-colors disabled:opacity-30 disabled:pointer-events-none"
+          className="p-1 rounded border border-hair bg-white text-grey hover:border-ink hover:text-ink transition-colors disabled:opacity-30 disabled:pointer-events-none"
           title="Move up"
           aria-label={`Move page ${originalIndex + 1} up`}
         >
@@ -163,7 +163,7 @@ function DraggableThumbnail({
           type="button"
           onClick={() => onMoveDown(originalIndex)}
           disabled={isLast}
-          className="p-1 rounded border border-[#E5E5E5] dark:border-[#333] bg-white dark:bg-[#1E1E1E] text-[#737373] dark:text-[#A3A3A3] hover:border-[#EF4444] hover:text-[#EF4444] transition-colors disabled:opacity-30 disabled:pointer-events-none"
+          className="p-1 rounded border border-hair bg-white text-grey hover:border-ink hover:text-ink transition-colors disabled:opacity-30 disabled:pointer-events-none"
           title="Move down"
           aria-label={`Move page ${originalIndex + 1} down`}
         >
@@ -173,7 +173,7 @@ function DraggableThumbnail({
           type="button"
           onClick={() => onMoveBottom(originalIndex)}
           disabled={isLast}
-          className="p-1 rounded border border-[#E5E5E5] dark:border-[#333] bg-white dark:bg-[#1E1E1E] text-[#737373] dark:text-[#A3A3A3] hover:border-[#EF4444] hover:text-[#EF4444] transition-colors disabled:opacity-30 disabled:pointer-events-none"
+          className="p-1 rounded border border-hair bg-white text-grey hover:border-ink hover:text-ink transition-colors disabled:opacity-30 disabled:pointer-events-none"
           title="Move to bottom"
           aria-label={`Move page ${originalIndex + 1} to bottom`}
         >
@@ -486,17 +486,17 @@ export default function PdfOrganizeClient() {
 
       {/* Process error banner */}
       {processError && (
-        <div className="mb-4 flex items-start justify-between gap-3 px-4 py-3 border border-[#FECACA] bg-[#FEF2F2] dark:bg-[#1C0000] dark:border-[#991B1B] rounded-md">
+        <div className="mb-4 flex items-start justify-between gap-3 px-4 py-3 border border-[#B42318] bg-white rounded-md">
           <div className="flex items-start gap-2">
-            <AlertCircle className="h-4 w-4 text-[#DC2626] shrink-0 mt-0.5" strokeWidth={1.5} />
+            <AlertCircle className="h-4 w-4 text-[#B42318] shrink-0 mt-0.5" strokeWidth={1.5} />
             <div>
-              <p className="text-xs font-medium text-[#991B1B] dark:text-[#FCA5A5] mb-0.5">Processing failed</p>
-              <p className="text-xs text-[#B91C1C] dark:text-[#F87171]">{processError}</p>
+              <p className="text-xs font-medium text-[#B42318] mb-0.5">Processing failed</p>
+              <p className="text-xs text-[#B42318] ">{processError}</p>
             </div>
           </div>
           <button
             onClick={() => setProcessError(null)}
-            className="shrink-0 text-[#DC2626] hover:text-[#991B1B]"
+            className="shrink-0 text-[#B42318] hover:text-[#B42318]"
             aria-label="Dismiss"
           >
             <X className="h-3.5 w-3.5" strokeWidth={2} />
@@ -514,8 +514,8 @@ export default function PdfOrganizeClient() {
             className={[
               "border-2 border-dashed rounded-lg p-8 sm:p-12 text-center cursor-pointer transition-colors",
               isDragOver
-                ? "border-[#EF4444] bg-[#EF4444]/5"
-                : "border-[#D4D4D4] dark:border-[#444] bg-[#FAFAFA] dark:bg-[#1E1E1E] hover:border-[#A3A3A3] hover:bg-[#F5F5F5] dark:hover:bg-[#252525]",
+                ? "border-ink bg-lime/50"
+                : "border-ink bg-paper hover:border-ink hover:bg-paper ",
             ].join(" ")}
             onClick={() => fileInputRef.current?.click()}
             onKeyDown={(e) => {
@@ -533,35 +533,35 @@ export default function PdfOrganizeClient() {
               onChange={handleFileInput}
             />
             <div className="flex flex-col items-center gap-3">
-              <div className="h-12 w-12 rounded-lg border border-[#E5E5E5] dark:border-[#333] bg-white dark:bg-[#252525] flex items-center justify-center">
+              <div className="h-12 w-12 rounded-lg border border-hair bg-white flex items-center justify-center">
                 <GripVertical
-                  className={["h-6 w-6 transition-colors", isDragOver ? "text-[#EF4444]" : "text-[#737373]"].join(" ")}
+                  className={["h-6 w-6 transition-colors", isDragOver ? "text-ink" : "text-grey"].join(" ")}
                   strokeWidth={1.5}
                 />
               </div>
               <div>
-                <p className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5] mb-1">
+                <p className="text-sm font-medium text-ink mb-1">
                   Drop a PDF or click to browse
                 </p>
-                <p className="text-xs text-[#737373]">
+                <p className="text-xs text-grey">
                   Drag thumbnails or use arrow buttons to rearrange pages
                 </p>
               </div>
-              <p className="text-xs text-[#A3A3A3]">
+              <p className="text-xs text-grey">
                 100% in your browser &middot; Your PDF never leaves your device &middot; No upload, no signup
               </p>
             </div>
           </div>
 
           {loadError && (
-            <div className="mt-3 flex items-start justify-between gap-3 px-4 py-3 border border-[#FECACA] bg-[#FEF2F2] dark:bg-[#1C0000] dark:border-[#991B1B] rounded-md">
+            <div className="mt-3 flex items-start justify-between gap-3 px-4 py-3 border border-[#B42318] bg-white rounded-md">
               <div className="flex items-start gap-2">
-                <AlertCircle className="h-4 w-4 text-[#DC2626] shrink-0 mt-0.5" strokeWidth={1.5} />
-                <p className="text-xs text-[#B91C1C] dark:text-[#F87171]">{loadError}</p>
+                <AlertCircle className="h-4 w-4 text-[#B42318] shrink-0 mt-0.5" strokeWidth={1.5} />
+                <p className="text-xs text-[#B42318] ">{loadError}</p>
               </div>
               <button
                 onClick={() => setLoadError(null)}
-                className="shrink-0 text-[#DC2626] hover:text-[#991B1B]"
+                className="shrink-0 text-[#B42318] hover:text-[#B42318]"
                 aria-label="Dismiss"
               >
                 <X className="h-3.5 w-3.5" strokeWidth={2} />
@@ -573,23 +573,23 @@ export default function PdfOrganizeClient() {
 
       {/* ── Loading thumbnails ── */}
       {uiState === "loading-thumbnails" && (
-        <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg p-8 bg-white dark:bg-[#191919]">
+        <div className="border border-hair rounded-lg p-8 bg-white ">
           <div className="mb-4">
             <div className="flex justify-between items-center mb-2">
-              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#525252] dark:text-[#A3A3A3]">
+              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-grey ">
                 <Loader2 className="h-3.5 w-3.5 animate-spin" strokeWidth={1.5} />
                 Rendering page thumbnails
               </span>
-              <span className="text-xs text-[#A3A3A3] tabular-nums">{progress}%</span>
+              <span className="text-xs text-grey tabular-nums">{progress}%</span>
             </div>
-            <div className="w-full h-1.5 bg-[#F5F5F5] dark:bg-[#333] rounded-full overflow-hidden">
+            <div className="w-full h-1.5 bg-paper rounded-full overflow-hidden">
               <div
-                className="h-full bg-[#EF4444] rounded-full transition-all duration-300"
+                className="h-full bg-ink rounded-full transition-all duration-300"
                 style={{ width: `${progress}%` }}
               />
             </div>
           </div>
-          <p className="text-xs text-[#737373]">Processing in your browser, please keep the tab active.</p>
+          <p className="text-xs text-grey">Processing in your browser, please keep the tab active.</p>
         </div>
       )}
 
@@ -597,19 +597,19 @@ export default function PdfOrganizeClient() {
       {(uiState === "ready" || uiState === "processing") && sourceFile && (
         <div className="space-y-4">
           {/* File info */}
-          <div className="flex items-center gap-3 px-3 py-3 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md bg-white dark:bg-[#1E1E1E]">
-            <div className="w-9 h-10 rounded-sm bg-[#EF4444]/10 border border-[#EF4444]/30 flex items-center justify-center flex-shrink-0">
-              <FileText className="h-4 w-4 text-[#EF4444]" strokeWidth={1.5} />
+          <div className="flex items-center gap-3 px-3 py-3 border border-hair rounded-md bg-white ">
+            <div className="w-9 h-10 rounded-sm bg-lime/50 border border-ink flex items-center justify-center flex-shrink-0">
+              <FileText className="h-4 w-4 text-ink" strokeWidth={1.5} />
             </div>
             <div className="flex-1 min-w-0">
-              <p className="text-xs font-medium text-[#171717] dark:text-[#E5E5E5] truncate">{sourceFile.name}</p>
-              <p className="text-[11px] text-[#A3A3A3] tabular-nums">
+              <p className="text-xs font-medium text-ink truncate">{sourceFile.name}</p>
+              <p className="text-[11px] text-grey tabular-nums">
                 {pageCount} page{pageCount !== 1 ? "s" : ""} &middot; {formatBytes(sourceFile.size)}
               </p>
             </div>
             <button
               onClick={handleReset}
-              className="text-[11px] text-[#A3A3A3] hover:text-[#DC2626] transition-colors shrink-0"
+              className="text-[11px] text-grey hover:text-[#B42318] transition-colors shrink-0"
               aria-label="Remove file and start over"
             >
               Change file
@@ -617,16 +617,16 @@ export default function PdfOrganizeClient() {
           </div>
 
           {/* Instructions + reset order */}
-          <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md bg-white dark:bg-[#1E1E1E] px-4 py-3 flex items-center justify-between gap-3">
-            <p className="text-xs text-[#737373] dark:text-[#A3A3A3]">
-              <span className="font-semibold text-[#171717] dark:text-[#E5E5E5]">Drag</span> thumbnails to rearrange, or use the{" "}
-              <span className="font-semibold text-[#171717] dark:text-[#E5E5E5]">arrow buttons</span> on each card. The red badge shows the new page number.
+          <div className="border border-hair rounded-md bg-white px-4 py-3 flex items-center justify-between gap-3">
+            <p className="text-xs text-grey ">
+              <span className="font-semibold text-ink ">Drag</span> thumbnails to rearrange, or use the{" "}
+              <span className="font-semibold text-ink ">arrow buttons</span> on each card. The red badge shows the new page number.
             </p>
             {isOrderChanged && (
               <button
                 onClick={handleResetOrder}
                 disabled={uiState === "processing"}
-                className="shrink-0 text-[11px] text-[#A3A3A3] hover:text-[#DC2626] transition-colors whitespace-nowrap"
+                className="shrink-0 text-[11px] text-grey hover:text-[#B42318] transition-colors whitespace-nowrap"
               >
                 Reset order
               </button>
@@ -634,11 +634,11 @@ export default function PdfOrganizeClient() {
           </div>
 
           {/* Thumbnails drag grid */}
-          <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md bg-[#FAFAFA] dark:bg-[#191919] p-4">
-            <p className="text-xs font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+          <div className="border border-hair rounded-md bg-paper p-4">
+            <p className="text-xs font-semibold text-ink mb-3">
               Pages — drag to reorder
               {isOrderChanged && (
-                <span className="ml-1.5 text-[#EF4444] font-normal">(order changed)</span>
+                <span className="ml-1.5 text-ink font-normal">(order changed)</span>
               )}
             </p>
             <div
@@ -668,17 +668,17 @@ export default function PdfOrganizeClient() {
 
           {/* Progress bar while processing */}
           {uiState === "processing" && (
-            <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg p-6 bg-white dark:bg-[#191919]">
+            <div className="border border-hair rounded-lg p-6 bg-white ">
               <div className="flex justify-between items-center mb-2">
-                <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#525252] dark:text-[#A3A3A3]">
+                <span className="inline-flex items-center gap-1.5 text-xs font-medium text-grey ">
                   <Loader2 className="h-3.5 w-3.5 animate-spin" strokeWidth={1.5} />
                   Building reordered PDF
                 </span>
-                <span className="text-xs text-[#A3A3A3] tabular-nums">{progress}%</span>
+                <span className="text-xs text-grey tabular-nums">{progress}%</span>
               </div>
-              <div className="w-full h-1.5 bg-[#F5F5F5] dark:bg-[#333] rounded-full overflow-hidden">
+              <div className="w-full h-1.5 bg-paper rounded-full overflow-hidden">
                 <div
-                  className="h-full bg-[#171717] dark:bg-white rounded-full transition-all duration-300"
+                  className="h-full bg-ink rounded-full transition-all duration-300"
                   style={{ width: `${progress}%` }}
                 />
               </div>
@@ -694,14 +694,14 @@ export default function PdfOrganizeClient() {
                 className={[
                   "w-full inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-semibold rounded-md transition-colors shadow-sm",
                   isOrderChanged
-                    ? "bg-[#EF4444] text-white hover:bg-[#DC2626]"
-                    : "bg-[#E5E5E5] dark:bg-[#333] text-[#A3A3A3] cursor-not-allowed",
+                    ? "bg-ink text-white hover:bg-ink/85"
+                    : "bg-hair text-grey cursor-not-allowed",
                 ].join(" ")}
               >
                 <Download className="h-4 w-4" strokeWidth={1.5} />
                 {isOrderChanged ? "Save reordered PDF" : "Rearrange pages above to continue"}
               </button>
-              <p className="text-center text-[11px] text-[#A3A3A3]">
+              <p className="text-center text-[11px] text-grey">
                 Runs 100% in your browser &middot; Nothing is uploaded
               </p>
             </div>
@@ -712,14 +712,14 @@ export default function PdfOrganizeClient() {
       {/* ── Done ── */}
       {uiState === "done" && resultBytes && (
         <div className="space-y-4">
-          <div className="border border-[#BBF7D0] dark:border-[#166534] bg-[#F0FDF4] dark:bg-[#052E16] rounded-lg p-6">
+          <div className="border border-ink bg-lime/50 rounded-lg p-6">
             <div className="flex items-center gap-2 mb-3">
-              <CheckCircle2 className="h-5 w-5 text-[#16A34A] shrink-0" strokeWidth={1.5} />
-              <p className="text-sm font-semibold text-[#166534] dark:text-[#4ADE80]">
+              <CheckCircle2 className="h-5 w-5 text-ink shrink-0" strokeWidth={1.5} />
+              <p className="text-sm font-semibold text-ink ">
                 PDF reordered successfully
               </p>
             </div>
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#166534] dark:text-[#4ADE80]">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-ink ">
               <span>{pageCount} pages reorganized</span>
               <span>{formatBytes(resultBytes.byteLength)} output</span>
             </div>
@@ -728,14 +728,14 @@ export default function PdfOrganizeClient() {
           <div className="flex flex-col sm:flex-row gap-2">
             <button
               onClick={handleDownload}
-              className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-medium bg-[#171717] dark:bg-white text-white dark:text-[#171717] rounded-md hover:bg-[#262626] dark:hover:bg-[#E5E5E5] transition-colors"
+              className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-medium bg-ink text-white rounded-md hover:bg-ink/85 transition-colors"
             >
               <Download className="h-4 w-4" strokeWidth={1.5} />
               Download organized PDF
             </button>
             <button
               onClick={handleReset}
-              className="sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-medium border border-[#E5E5E5] dark:border-[#333] rounded-md text-[#525252] dark:text-[#A3A3A3] hover:border-[#A3A3A3] bg-white dark:bg-[#1E1E1E] transition-colors"
+              className="sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-medium border border-hair rounded-md text-grey hover:border-ink bg-white transition-colors"
             >
               <RotateCcw className="h-4 w-4" strokeWidth={1.5} />
               Organize another PDF
@@ -743,15 +743,15 @@ export default function PdfOrganizeClient() {
           </div>
 
           {/* Quick tips */}
-          <div className="flex items-start gap-2 px-4 py-3 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md bg-white dark:bg-[#1E1E1E]">
-            <FileText className="h-4 w-4 text-[#737373] shrink-0 mt-0.5" strokeWidth={1.5} />
-            <p className="text-xs text-[#737373] leading-relaxed">
+          <div className="flex items-start gap-2 px-4 py-3 border border-hair rounded-md bg-white ">
+            <FileText className="h-4 w-4 text-grey shrink-0 mt-0.5" strokeWidth={1.5} />
+            <p className="text-xs text-grey leading-relaxed">
               Need to remove unwanted pages? Try{" "}
-              <Link href="/tools/remove-pdf-pages" className="underline font-medium text-[#525252] dark:text-[#A3A3A3] hover:text-[#171717]">
+              <Link href="/tools/remove-pdf-pages" className="underline font-medium text-grey hover:text-ink">
                 Delete PDF Pages
               </Link>
               . Need to split sections into separate files? Use{" "}
-              <Link href="/tools/pdf-split" className="underline font-medium text-[#525252] dark:text-[#A3A3A3] hover:text-[#171717]">
+              <Link href="/tools/pdf-split" className="underline font-medium text-grey hover:text-ink">
                 PDF Split
               </Link>
               .

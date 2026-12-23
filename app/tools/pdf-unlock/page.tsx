@@ -60,19 +60,19 @@ export const metadata: Metadata = {
 
 const features = [
   {
-    icon: <Unlock className="h-5 w-5 text-gray-700" strokeWidth={1.5} />,
+    icon: <Unlock className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "Removes usage restrictions",
     description:
       "Owner-password restrictions prevent printing, copying and editing even when you can open the file. This tool strips those flags in your browser using pdf-lib, restoring full access.",
   },
   {
-    icon: <Shield className="h-5 w-5 text-gray-700" strokeWidth={1.5} />,
+    icon: <Shield className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "Fully private, no upload",
     description:
       "Everything runs locally via pdf-lib. Your PDF never leaves your device, is never stored on a server, and requires no account or login to use.",
   },
   {
-    icon: <FileText className="h-5 w-5 text-gray-700" strokeWidth={1.5} />,
+    icon: <FileText className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "Honest about limitations",
     description:
       "We clearly state what this tool can and cannot do. It removes owner-password restrictions. It cannot decrypt PDFs that require a password just to open — that requires the original password.",
@@ -124,7 +124,7 @@ export default function PdfUnlockPage() {
 
       {/* Features */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
           <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Why unlock PDFs in your browser?
           </h2>
@@ -132,9 +132,9 @@ export default function PdfUnlockPage() {
             {features.map((f) => (
               <div
                 key={f.title}
-                className="p-5 border border-hair bg-white"
+                className="rounded-2xl bg-white p-5 shadow-[inset_0_0_0_1.5px_#0A0A0A]"
               >
-                <div className="h-9 w-9 border border-hair bg-paper flex items-center justify-center mb-4">
+                <div className="mb-4 flex h-10 w-10 items-center justify-center bg-lime">
                   {f.icon}
                 </div>
                 <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
@@ -149,7 +149,7 @@ export default function PdfUnlockPage() {
 
       {/* SEO content */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
           <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             What does &ldquo;unlock PDF&rdquo; actually mean?
           </h2>
@@ -168,9 +168,9 @@ export default function PdfUnlockPage() {
             Most online PDF unlocking tools upload your file to a remote server. For contracts, legal
             documents, medical records or financial reports, that is a serious privacy concern.
             SammaPix runs{" "}
-            <code className="text-xs bg-paper px-1 py-0.5">pdf-lib</code>{" "}
+            <code className="bg-paper px-1.5 py-0.5 font-mono text-[13px] text-ink">pdf-lib</code>{" "}
             entirely inside your browser tab using{" "}
-            <code className="text-xs bg-paper px-1 py-0.5">PDFDocument.load(..., {`{`} ignoreEncryption: true {`}`})</code>.
+            <code className="bg-paper px-1.5 py-0.5 font-mono text-[13px] text-ink">PDFDocument.load(..., {`{`} ignoreEncryption: true {`}`})</code>.
             Nothing ever leaves your machine.
           </p>
           <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">

@@ -54,37 +54,37 @@ export const metadata: Metadata = {
 
 const features = [
   {
-    icon: <MapPin className="h-5 w-5 text-gray-700 dark:text-[#A3A3A3]" strokeWidth={1.5} />,
+    icon: <MapPin className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "Reads GPS from EXIF",
     description:
       "Every photo taken with a smartphone or GPS-enabled camera stores coordinates in the file. GeoSort reads them instantly.",
   },
   {
-    icon: <Zap className="h-5 w-5 text-gray-700 dark:text-[#A3A3A3]" strokeWidth={1.5} />,
+    icon: <Zap className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "Smart- only 2-3 API calls for a full trip",
     description:
       "200 photos from Japan? GeoSort detects they're all in the same area and makes just 2–3 location lookups instead of 200. Done in seconds.",
   },
   {
-    icon: <FolderOpen className="h-5 w-5 text-gray-700 dark:text-[#A3A3A3]" strokeWidth={1.5} />,
+    icon: <FolderOpen className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "Auto-organizes by country",
     description:
       "Photos are grouped into folders like Japan/, Thailand/, Italy/. Mixed trips sorted in seconds- no manual work.",
   },
   {
-    icon: <FileText className="h-5 w-5 text-gray-700 dark:text-[#A3A3A3]" strokeWidth={1.5} />,
+    icon: <FileText className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "ZIP or sorting guide for large batches",
     description:
       "Small batch? Download a ZIP. Big shoot (200+ RAW files at 7 MB each)? Download a lightweight CSV guide with filename → folder- no need to re-download 1.4 GB.",
   },
   {
-    icon: <Shield className="h-5 w-5 text-gray-700 dark:text-[#A3A3A3]" strokeWidth={1.5} />,
+    icon: <Shield className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "100% private- runs in your browser",
     description:
       "GPS reading and file sorting happen entirely on your device. Your photos are never uploaded to any server.",
   },
   {
-    icon: <Smartphone className="h-5 w-5 text-gray-700 dark:text-[#A3A3A3]" strokeWidth={1.5} />,
+    icon: <Smartphone className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "Works with iPhone & Android",
     description:
       "Supports JPG and HEIC (iPhone format). Photos from any camera with GPS are supported- travel, street, landscape.",
@@ -142,29 +142,29 @@ export default function GeoSortPage() {
 
       {/* What is GeoSort */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
           <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">What is GeoSort?</h2>
           <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-4">
             GeoSort is a free browser-based tool that reads GPS coordinates from your photo EXIF data and automatically sorts images into folders by country. It processes all files locally- no photos are uploaded to any server. A trip of 200 photos typically requires only 2–3 location API calls due to smart geographic clustering.
           </p>
           <p className="text-[15px] md:text-base text-grey leading-[1.65]">
-            It supports JPG and HEIC (iPhone format). Photos without GPS coordinates are placed in an <code className="text-xs bg-paper border border-hair px-1.5 py-0.5 font-mono">_unsorted/</code> folder. For batches over 150 MB, GeoSort generates a CSV sorting guide instead of a ZIP to avoid re-downloading large RAW files.
+            It supports JPG and HEIC (iPhone format). Photos without GPS coordinates are placed in an <code className="bg-paper px-1.5 py-0.5 font-mono text-[13px] text-ink">_unsorted/</code> folder. For batches over 150 MB, GeoSort generates a CSV sorting guide instead of a ZIP to avoid re-downloading large RAW files.
           </p>
         </div>
       </section>
 
       {/* How it works */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
           <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">How it works</h2>
           <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
             {steps.map((s) => (
-              <div key={s.n} className="p-4 border border-hair bg-white">
-                <div className="h-7 w-7 rounded-full bg-paper border border-hair flex items-center justify-center mb-3">
-                  <span className="text-xs font-semibold text-grey">{s.n}</span>
+              <div key={s.n} className="rounded-2xl bg-white p-5 shadow-[inset_0_0_0_1.5px_#0A0A0A]">
+                <div className="mb-4 flex h-10 w-10 items-center justify-center bg-lime">
+                  <span className="text-[13px] md:text-sm font-semibold text-grey">{s.n}</span>
                 </div>
                 <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">{s.title}</h3>
-                <p className="text-xs text-grey leading-[1.65]">{s.desc}</p>
+                <p className="text-[13px] md:text-sm text-grey leading-[1.65]">{s.desc}</p>
               </div>
             ))}
           </div>
@@ -173,12 +173,12 @@ export default function GeoSortPage() {
 
       {/* Features */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
           <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">Why GeoSort?</h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {features.map((f) => (
-              <div key={f.title} className="p-5 border border-hair bg-white">
-                <div className="h-9 w-9 border border-hair bg-paper flex items-center justify-center mb-4">
+              <div key={f.title} className="rounded-2xl bg-white p-5 shadow-[inset_0_0_0_1.5px_#0A0A0A]">
+                <div className="mb-4 flex h-10 w-10 items-center justify-center bg-lime">
                   {f.icon}
                 </div>
                 <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">{f.title}</h3>
@@ -191,7 +191,7 @@ export default function GeoSortPage() {
 
       {/* FAQ */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
           <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">Common questions</h2>
           <div className="space-y-5">
             {[
@@ -223,10 +223,10 @@ export default function GeoSortPage() {
 
       {/* Related guide */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
-          <div className="border border-hair p-4 bg-paper">
-            <p className="text-xs text-grey uppercase tracking-wide mb-1">📖 Related guide</p>
-            <a href="/blog/organize-travel-photos-by-country" className="text-sm font-medium text-ink hover:text-ink flex items-center gap-1">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
+          <div className="rounded-2xl bg-paper p-5">
+            <p className="font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-grey mb-1">📖 Related guide</p>
+            <a href="/blog/organize-travel-photos-by-country" className="text-[15px] md:text-base font-bold text-ink flex items-center gap-1">
               GeoSort: Sort Your Photos by Location Automatically →
             </a>
           </div>

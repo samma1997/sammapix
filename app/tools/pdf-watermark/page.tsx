@@ -61,19 +61,19 @@ export const metadata: Metadata = {
 
 const features = [
   {
-    icon: <Stamp className="h-5 w-5 text-gray-700" strokeWidth={1.5} />,
+    icon: <Stamp className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "Text and image watermarks",
     description:
       "Choose between a text watermark (CONFIDENTIAL, DRAFT, or any custom text) or upload a PNG/JPG logo. Control font size, color, opacity, rotation, and position.",
   },
   {
-    icon: <Shield className="h-5 w-5 text-gray-700" strokeWidth={1.5} />,
+    icon: <Shield className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "Fully private, no upload",
     description:
       "Everything runs in your browser via pdf-lib. Your PDF and logo never leave your device, are never stored on a server, and require no account to use.",
   },
   {
-    icon: <FileText className="h-5 w-5 text-gray-700" strokeWidth={1.5} />,
+    icon: <FileText className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "Three placement modes",
     description:
       "Center (diagonal stamp), Tile (repeated pattern across the whole page) or Bottom. Combine with opacity and rotation for exactly the look you need.",
@@ -125,7 +125,7 @@ export default function PdfWatermarkPage() {
 
       {/* Features */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
           <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Why watermark a PDF in your browser?
           </h2>
@@ -133,9 +133,9 @@ export default function PdfWatermarkPage() {
             {features.map((f) => (
               <div
                 key={f.title}
-                className="p-5 border border-hair bg-white"
+                className="rounded-2xl bg-white p-5 shadow-[inset_0_0_0_1.5px_#0A0A0A]"
               >
-                <div className="h-9 w-9 border border-hair bg-paper flex items-center justify-center mb-4">
+                <div className="mb-4 flex h-10 w-10 items-center justify-center bg-lime">
                   {f.icon}
                 </div>
                 <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
@@ -150,7 +150,7 @@ export default function PdfWatermarkPage() {
 
       {/* SEO content */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
           <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             How PDF watermarking works
           </h2>
@@ -158,9 +158,9 @@ export default function PdfWatermarkPage() {
             A PDF watermark is text or an image drawn directly onto every page of the document.
             Unlike a header or footer in a word processor, a PDF watermark is embedded into the
             page content layer itself using{" "}
-            <code className="text-xs bg-paper px-1 py-0.5">page.drawText()</code>
+            <code className="bg-paper px-1.5 py-0.5 font-mono text-[13px] text-ink">page.drawText()</code>
             {" "}or{" "}
-            <code className="text-xs bg-paper px-1 py-0.5">page.drawImage()</code>
+            <code className="bg-paper px-1.5 py-0.5 font-mono text-[13px] text-ink">page.drawImage()</code>
             {" "}from the pdf-lib library. This tool runs entirely client-side: the PDF is never
             sent anywhere.
           </p>

@@ -1058,8 +1058,8 @@ export default function CropRatio({ initialRatio }: CropRatioProps = {}) {
           className={[
             "flex flex-col items-center justify-center gap-4 h-64 border-2 border-dashed rounded-lg cursor-pointer transition-colors",
             isDragOver
-              ? "border-ink bg-[#F6F6F1]"
-              : "border-[#D4D4D4] bg-paper hover:border-ink hover:bg-paper",
+              ? "border-ink bg-paper"
+              : "border-ink bg-paper hover:border-ink hover:bg-paper",
           ].join(" ")}
         >
           <input
@@ -1071,13 +1071,13 @@ export default function CropRatio({ initialRatio }: CropRatioProps = {}) {
           />
           <div className="flex flex-col items-center gap-2 text-center px-6">
             <Crop
-              className="h-8 w-8 text-grey/70"
+              className="h-8 w-8 text-grey"
               strokeWidth={1.5}
             />
             <p className="text-sm font-medium text-grey">
               Drop images here or click to browse
             </p>
-            <p className="text-xs text-grey/70">
+            <p className="text-xs text-grey">
               JPG, PNG, WebP- up to {limit} images
             </p>
             {!isPro && (
@@ -1104,14 +1104,14 @@ export default function CropRatio({ initialRatio }: CropRatioProps = {}) {
         {/* File count header */}
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <ImageIcon className="h-4 w-4 text-grey/70" strokeWidth={1.5} />
+            <ImageIcon className="h-4 w-4 text-grey" strokeWidth={1.5} />
             <span className="text-sm text-grey">
               {pendingFiles.length} image{pendingFiles.length !== 1 ? "s" : ""} ready
             </span>
           </div>
           <button
             onClick={handleReset}
-            className="flex items-center gap-1.5 text-xs text-grey/70 hover:text-grey transition-colors"
+            className="flex items-center gap-1.5 text-xs text-grey hover:text-grey transition-colors"
           >
             <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.5} />
             Start over
@@ -1160,20 +1160,20 @@ export default function CropRatio({ initialRatio }: CropRatioProps = {}) {
                 max={9999}
                 value={customW}
                 onChange={(e) => setCustomW(Math.max(1, parseInt(e.target.value) || 1))}
-                className="w-20 px-2 py-1.5 text-sm border border-hair rounded-md focus:outline-none focus:border-ink text-ink bg-white"
+                className="w-20 px-2 py-1.5 text-sm border border-ink rounded-md focus:outline-none focus:border-ink text-ink bg-white"
                 aria-label="Custom width ratio"
               />
-              <span className="text-grey/70 font-medium">:</span>
+              <span className="text-grey font-medium">:</span>
               <input
                 type="number"
                 min={1}
                 max={9999}
                 value={customH}
                 onChange={(e) => setCustomH(Math.max(1, parseInt(e.target.value) || 1))}
-                className="w-20 px-2 py-1.5 text-sm border border-hair rounded-md focus:outline-none focus:border-ink text-ink bg-white"
+                className="w-20 px-2 py-1.5 text-sm border border-ink rounded-md focus:outline-none focus:border-ink text-ink bg-white"
                 aria-label="Custom height ratio"
               />
-              <span className="text-xs text-grey/70">W : H</span>
+              <span className="text-xs text-grey">W : H</span>
             </div>
           )}
         </div>
@@ -1182,7 +1182,7 @@ export default function CropRatio({ initialRatio }: CropRatioProps = {}) {
         <div>
           <label className="block text-xs font-medium text-grey uppercase tracking-wider mb-3">
             Max Output Dimension{" "}
-            <span className="text-grey/70 normal-case font-normal tracking-normal">
+            <span className="text-grey normal-case font-normal tracking-normal">
               (optional- leave blank to keep original size)
             </span>
           </label>
@@ -1194,10 +1194,10 @@ export default function CropRatio({ initialRatio }: CropRatioProps = {}) {
               placeholder="e.g. 2000"
               value={maxDim}
               onChange={(e) => setMaxDim(e.target.value)}
-              className="w-32 px-2 py-1.5 text-sm border border-hair rounded-md focus:outline-none focus:border-ink text-ink bg-white"
+              className="w-32 px-2 py-1.5 text-sm border border-ink rounded-md focus:outline-none focus:border-ink text-ink bg-white"
               aria-label="Maximum output dimension in pixels"
             />
-            <span className="text-xs text-grey/70">px</span>
+            <span className="text-xs text-grey">px</span>
           </div>
         </div>
 
@@ -1227,7 +1227,7 @@ export default function CropRatio({ initialRatio }: CropRatioProps = {}) {
             <Crop className="h-4 w-4" strokeWidth={1.5} />
             Crop {pendingFiles.length} image{pendingFiles.length !== 1 ? "s" : ""}
           </button>
-          <span className="text-xs text-grey/70">
+          <span className="text-xs text-grey">
             Output: {ratio.label} ratio
           </span>
         </div>
@@ -1240,9 +1240,9 @@ export default function CropRatio({ initialRatio }: CropRatioProps = {}) {
   if (uiState === "processing") {
     return (
       <div className="max-w-2xl mx-auto flex flex-col items-center gap-6 py-16">
-        <Crop className="h-8 w-8 text-grey/70 animate-pulse" strokeWidth={1.5} />
+        <Crop className="h-8 w-8 text-grey animate-pulse" strokeWidth={1.5} />
         <div className="w-full max-w-xs">
-          <div className="flex justify-between text-xs text-grey/70 mb-2">
+          <div className="flex justify-between text-xs text-grey mb-2">
             <span>Cropping...</span>
             <span>{progress}%</span>
           </div>
@@ -1253,7 +1253,7 @@ export default function CropRatio({ initialRatio }: CropRatioProps = {}) {
             />
           </div>
         </div>
-        <p className="text-xs text-grey/70">
+        <p className="text-xs text-grey">
           Processing {pendingFiles.length} image{pendingFiles.length !== 1 ? "s" : ""}
         </p>
       </div>
@@ -1285,7 +1285,7 @@ export default function CropRatio({ initialRatio }: CropRatioProps = {}) {
             {successCount} of {results.length} cropped successfully
           </span>
           {successCount < results.length && (
-            <span className="text-[11px] text-[#DC2626] bg-red-50 border border-red-100 px-2 py-0.5 rounded">
+            <span className="text-[11px] text-[#B42318] bg-white border border-[#B42318] px-2 py-0.5 rounded">
               {results.length - successCount} failed
             </span>
           )}
@@ -1356,7 +1356,7 @@ function ResultCard({ entry, ratioW, ratioH, onDownload }: ResultCardProps) {
           />
         ) : (
           <div className="absolute inset-0 flex items-center justify-center bg-paper">
-            <span className="text-xs text-[#DC2626]">Error</span>
+            <span className="text-xs text-[#B42318]">Error</span>
           </div>
         )}
       </div>
@@ -1371,10 +1371,10 @@ function ResultCard({ entry, ratioW, ratioH, onDownload }: ResultCardProps) {
         </p>
 
         {entry.error ? (
-          <p className="text-[10px] text-[#DC2626]">{entry.error}</p>
+          <p className="text-[10px] text-[#B42318]">{entry.error}</p>
         ) : (
           <div className="flex items-center justify-between">
-            <span className="text-[10px] text-grey/70">
+            <span className="text-[10px] text-grey">
               {entry.resultW} × {entry.resultH}
             </span>
             <button

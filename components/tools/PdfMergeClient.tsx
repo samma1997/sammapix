@@ -237,19 +237,19 @@ export default function PdfMergeClient() {
     <div className="max-w-3xl mx-auto px-4 sm:px-6 pt-6 pb-16">
       {/* Merge error banner */}
       {mergeError && (
-        <div className="mb-4 flex items-start justify-between gap-3 px-4 py-3 border border-[#FECACA] bg-[#FEF2F2] dark:bg-[#1C0000] dark:border-[#991B1B] rounded-md">
+        <div className="mb-4 flex items-start justify-between gap-3 px-4 py-3 border border-[#B42318] bg-white rounded-md">
           <div className="flex items-start gap-2">
-            <AlertCircle className="h-4 w-4 text-[#DC2626] shrink-0 mt-0.5" strokeWidth={1.5} />
+            <AlertCircle className="h-4 w-4 text-[#B42318] shrink-0 mt-0.5" strokeWidth={1.5} />
             <div>
-              <p className="text-xs font-medium text-[#991B1B] dark:text-[#FCA5A5] mb-0.5">
+              <p className="text-xs font-medium text-[#B42318] mb-0.5">
                 Merge failed
               </p>
-              <p className="text-xs text-[#B91C1C] dark:text-[#F87171]">{mergeError}</p>
+              <p className="text-xs text-[#B42318] ">{mergeError}</p>
             </div>
           </div>
           <button
             onClick={() => setMergeError(null)}
-            className="shrink-0 text-[#DC2626] hover:text-[#991B1B] text-xs font-medium"
+            className="shrink-0 text-[#B42318] hover:text-[#B42318] text-xs font-medium"
             aria-label="Dismiss"
           >
             &times;
@@ -268,8 +268,8 @@ export default function PdfMergeClient() {
             className={[
               "border-2 border-dashed rounded-lg p-8 sm:p-12 text-center cursor-pointer transition-colors",
               isDragOver
-                ? "border-[#DC2626] bg-[#DC2626]/5"
-                : "border-[#D4D4D4] dark:border-[#444] bg-[#FAFAFA] dark:bg-[#1E1E1E] hover:border-[#A3A3A3] hover:bg-[#F5F5F5] dark:hover:bg-[#252525]",
+                ? "border-[#B42318] bg-white"
+                : "border-ink bg-paper hover:border-ink hover:bg-paper ",
             ].join(" ")}
             onClick={() => fileInputRef.current?.click()}
             onKeyDown={(e) => {
@@ -294,30 +294,30 @@ export default function PdfMergeClient() {
               onChange={handleFileInput}
             />
             <div className="flex flex-col items-center gap-3">
-              <div className="h-12 w-12 rounded-lg border border-[#E5E5E5] dark:border-[#333] bg-white dark:bg-[#252525] flex items-center justify-center">
+              <div className="h-12 w-12 rounded-lg border border-hair bg-white flex items-center justify-center">
                 <FileText
                   className={[
                     "h-6 w-6 transition-colors",
-                    isDragOver ? "text-[#DC2626]" : "text-[#737373]",
+                    isDragOver ? "text-[#B42318]" : "text-grey",
                   ].join(" ")}
                   strokeWidth={1.5}
                 />
               </div>
               <div>
-                <p className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5] mb-1">
+                <p className="text-sm font-medium text-ink mb-1">
                   {hasItems ? "Add more PDFs" : "Drop PDFs or click to browse"}
                 </p>
-                <p className="text-xs text-[#737373]">
+                <p className="text-xs text-grey">
                   Merge multiple PDF files into one &mdash; drag to reorder after upload
                 </p>
               </div>
-              <p className="text-xs text-[#A3A3A3]">
+              <p className="text-xs text-grey">
                 100% in your browser &mdash; files never leave your device &middot; max 100 MB each
               </p>
               {!isPro && (
-                <p className="text-[11px] text-[#C4C4C4]">
+                <p className="text-[11px] text-grey">
                   Free: up to {fileLimit} PDFs &middot;{" "}
-                  <Link href="/dashboard/upgrade" className="underline hover:text-[#737373]">
+                  <Link href="/dashboard/upgrade" className="underline hover:text-grey">
                     Pro: {MAX_FILES_PRO} PDFs
                   </Link>
                 </p>
@@ -327,14 +327,14 @@ export default function PdfMergeClient() {
 
           {/* Size warning */}
           {sizeWarning && (
-            <div className="mt-3 flex items-start justify-between gap-3 px-4 py-3 border border-[#FDE68A] bg-[#FFFBEB] dark:bg-[#1C1700] dark:border-[#854D0E] rounded-md">
+            <div className="mt-3 flex items-start justify-between gap-3 px-4 py-3 border border-ink bg-paper rounded-md">
               <div className="flex items-start gap-2">
-                <AlertCircle className="h-4 w-4 text-[#D97706] shrink-0 mt-0.5" strokeWidth={1.5} />
-                <p className="text-xs text-[#B45309] dark:text-[#D97706]">{sizeWarning}</p>
+                <AlertCircle className="h-4 w-4 text-ink shrink-0 mt-0.5" strokeWidth={1.5} />
+                <p className="text-xs text-ink ">{sizeWarning}</p>
               </div>
               <button
                 onClick={() => setSizeWarning(null)}
-                className="shrink-0 text-[#D97706] hover:text-[#92400E] text-xs font-medium"
+                className="shrink-0 text-ink hover:text-ink text-xs font-medium"
                 aria-label="Dismiss"
               >
                 &times;
@@ -344,9 +344,9 @@ export default function PdfMergeClient() {
 
           {/* Pro banner */}
           {showProBanner && (
-            <div className="mt-4 flex items-start gap-2 px-4 py-3 border border-[#FDE68A] bg-[#FFFBEB] dark:bg-[#1C1700] dark:border-[#854D0E] rounded-md">
-              <AlertCircle className="h-4 w-4 text-[#D97706] shrink-0 mt-0.5" strokeWidth={1.5} />
-              <p className="text-xs text-[#B45309] dark:text-[#D97706]">
+            <div className="mt-4 flex items-start gap-2 px-4 py-3 border border-ink bg-paper rounded-md">
+              <AlertCircle className="h-4 w-4 text-ink shrink-0 mt-0.5" strokeWidth={1.5} />
+              <p className="text-xs text-ink ">
                 Free plan: {fileLimit} PDFs per batch.{" "}
                 <Link href="/dashboard/upgrade" className="underline font-medium">
                   Upgrade to Pro
@@ -360,13 +360,13 @@ export default function PdfMergeClient() {
           {hasItems && uiState === "idle" && (
             <div className="mt-6 space-y-4">
               <div className="flex items-center justify-between">
-                <p className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5]">
+                <p className="text-sm font-medium text-ink ">
                   {items.length} PDF{items.length !== 1 ? "s" : ""} &middot; {aggregatePages} total
                   page{aggregatePages !== 1 ? "s" : ""}
                 </p>
                 <button
                   onClick={() => fileInputRef.current?.click()}
-                  className="inline-flex items-center gap-1 text-xs text-[#DC2626] hover:text-[#B91C1C] font-medium"
+                  className="inline-flex items-center gap-1 text-xs text-[#B42318] hover:text-[#B42318] font-medium"
                 >
                   <Plus className="h-3 w-3" strokeWidth={2} />
                   Add more
@@ -382,20 +382,20 @@ export default function PdfMergeClient() {
                     onDragEnter={() => handleDragEnter(index)}
                     onDragEnd={handleDragEnd}
                     onDragOver={(e) => e.preventDefault()}
-                    className="flex items-center gap-3 px-3 py-2.5 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md bg-white dark:bg-[#1E1E1E] cursor-grab active:cursor-grabbing hover:border-[#A3A3A3] transition-colors"
+                    className="flex items-center gap-3 px-3 py-2.5 border border-hair rounded-md bg-white cursor-grab active:cursor-grabbing hover:border-ink transition-colors"
                   >
                     <GripVertical className="h-4 w-4 text-[#D4D4D4] shrink-0" strokeWidth={1.5} />
-                    <FileText className="h-4 w-4 text-[#DC2626] shrink-0" strokeWidth={1.5} />
+                    <FileText className="h-4 w-4 text-[#B42318] shrink-0" strokeWidth={1.5} />
                     <div className="flex-1 min-w-0">
-                      <p className="text-xs font-medium text-[#171717] dark:text-[#E5E5E5] truncate">
+                      <p className="text-xs font-medium text-ink truncate">
                         {item.file.name}
                       </p>
-                      <p className="text-[11px] text-[#A3A3A3]">
+                      <p className="text-[11px] text-grey">
                         {item.pageCount} page{item.pageCount !== 1 ? "s" : ""} &middot;{" "}
                         {formatBytes(item.file.size)}
                       </p>
                     </div>
-                    <span className="text-[11px] text-[#A3A3A3] font-medium tabular-nums shrink-0">
+                    <span className="text-[11px] text-grey font-medium tabular-nums shrink-0">
                       #{index + 1}
                     </span>
                     <button
@@ -403,7 +403,7 @@ export default function PdfMergeClient() {
                         e.stopPropagation();
                         removeItem(item.id);
                       }}
-                      className="p-1 text-[#D4D4D4] hover:text-[#DC2626] transition-colors shrink-0"
+                      className="p-1 text-[#D4D4D4] hover:text-[#B42318] transition-colors shrink-0"
                       aria-label={`Remove ${item.file.name}`}
                     >
                       <Trash2 className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -415,7 +415,7 @@ export default function PdfMergeClient() {
               {/* Merge button */}
               <button
                 onClick={handleMerge}
-                className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-semibold bg-[#171717] dark:bg-white text-white dark:text-[#171717] rounded-md hover:bg-[#262626] dark:hover:bg-[#E5E5E5] transition-colors shadow-sm"
+                className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-semibold bg-ink text-white rounded-md hover:bg-ink/85 transition-colors shadow-sm"
               >
                 <FileText className="h-4 w-4" strokeWidth={1.5} />
                 Merge {items.length} PDF{items.length !== 1 ? "s" : ""} ({aggregatePages} pages) &rarr;
@@ -425,23 +425,23 @@ export default function PdfMergeClient() {
 
           {/* Merging progress */}
           {uiState === "merging" && (
-            <div className="mt-6 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg p-8 bg-white dark:bg-[#191919]">
+            <div className="mt-6 border border-hair rounded-lg p-8 bg-white ">
               <div className="mb-4">
                 <div className="flex justify-between items-center mb-2">
-                  <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#525252] dark:text-[#A3A3A3]">
+                  <span className="inline-flex items-center gap-1.5 text-xs font-medium text-grey ">
                     <Loader2 className="h-3.5 w-3.5 animate-spin" strokeWidth={1.5} />
                     Merging PDFs
                   </span>
-                  <span className="text-xs text-[#A3A3A3] tabular-nums">{progress}%</span>
+                  <span className="text-xs text-grey tabular-nums">{progress}%</span>
                 </div>
-                <div className="w-full h-1.5 bg-[#F5F5F5] dark:bg-[#333] rounded-full overflow-hidden">
+                <div className="w-full h-1.5 bg-paper rounded-full overflow-hidden">
                   <div
-                    className="h-full bg-[#171717] dark:bg-white rounded-full transition-all duration-300"
+                    className="h-full bg-ink rounded-full transition-all duration-300"
                     style={{ width: `${progress}%` }}
                   />
                 </div>
               </div>
-              <p className="text-xs text-[#737373]">
+              <p className="text-xs text-grey">
                 Combining {items.length} PDFs into one &mdash; please keep the tab active.
               </p>
             </div>
@@ -452,12 +452,12 @@ export default function PdfMergeClient() {
       {/* ── Done ── */}
       {uiState === "done" && resultBlob && (
         <div className="space-y-4">
-          <div className="border border-[#BBF7D0] dark:border-[#166534] bg-[#F0FDF4] dark:bg-[#052E16] rounded-lg p-8 text-center">
-            <CheckCircle2 className="h-10 w-10 text-[#16A34A] mx-auto mb-3" strokeWidth={1.5} />
-            <p className="text-sm font-semibold text-[#166534] dark:text-[#4ADE80] mb-1">
+          <div className="border border-ink bg-lime/50 rounded-lg p-8 text-center">
+            <CheckCircle2 className="h-10 w-10 text-ink mx-auto mb-3" strokeWidth={1.5} />
+            <p className="text-sm font-semibold text-ink mb-1">
               PDFs merged successfully
             </p>
-            <p className="text-xs text-[#15803D] dark:text-[#86EFAC]">
+            <p className="text-xs text-ink ">
               {mergedFilesCount} file{mergedFilesCount !== 1 ? "s" : ""} &middot; {totalPages} page
               {totalPages !== 1 ? "s" : ""} &middot; {formatBytes(resultSize)}
             </p>
@@ -466,14 +466,14 @@ export default function PdfMergeClient() {
           <div className="flex flex-col sm:flex-row gap-2">
             <button
               onClick={handleDownload}
-              className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-medium bg-[#171717] dark:bg-white text-white dark:text-[#171717] rounded-md hover:bg-[#262626] dark:hover:bg-[#E5E5E5] transition-colors"
+              className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-medium bg-ink text-white rounded-md hover:bg-ink/85 transition-colors"
             >
               <Download className="h-4 w-4" strokeWidth={1.5} />
               Download merged PDF
             </button>
             <button
               onClick={handleReset}
-              className="sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-medium border border-[#E5E5E5] dark:border-[#333] rounded-md text-[#525252] dark:text-[#A3A3A3] hover:border-[#A3A3A3] bg-white dark:bg-[#1E1E1E] transition-colors"
+              className="sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-medium border border-hair rounded-md text-grey hover:border-ink bg-white transition-colors"
             >
               <RotateCcw className="h-4 w-4" strokeWidth={1.5} />
               New batch

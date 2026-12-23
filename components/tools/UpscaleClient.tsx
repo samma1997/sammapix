@@ -450,7 +450,7 @@ export default function UpscaleClient() {
 
           {/* ── AI badge ── */}
           <div className="mb-3">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-violet-50 text-violet-700 border border-violet-200">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-lime/50 text-ink border border-ink">
               <Sparkles className="h-3 w-3" strokeWidth={2} />
               Real AI super-resolution · ESRGAN · runs entirely in your browser
             </span>
@@ -465,17 +465,17 @@ export default function UpscaleClient() {
                 "flex flex-col items-center justify-center py-16 px-6 text-center",
                 isDragActive
                   ? "border-ink bg-lime/50"
-                  : "border-[#D4D4D4] bg-paper hover:bg-paper hover:border-ink"
+                  : "border-ink bg-paper hover:bg-paper hover:border-ink"
               )}
             >
               <input {...getInputProps()} />
               <div className="h-11 w-11 rounded-lg border border-hair bg-white flex items-center justify-center mb-4">
-                <Upload className="h-5 w-5 text-grey/70" strokeWidth={1.5} />
+                <Upload className="h-5 w-5 text-grey" strokeWidth={1.5} />
               </div>
               <p className="text-sm font-medium text-ink mb-1">
                 Drop your image{isPro ? "s" : ""} here
               </p>
-              <p className="text-xs text-grey/70">
+              <p className="text-xs text-grey">
                 JPG, PNG, WebP, GIF, AVIF, HEIC{isPro ? " · up to 20 files" : ""}
               </p>
             </div>
@@ -507,16 +507,16 @@ export default function UpscaleClient() {
                     >
                       {s}x
                       {locked && (
-                        <span className="ml-1 text-[9px] font-bold text-violet-500 uppercase tracking-wide">Pro</span>
+                        <span className="ml-1 text-[9px] font-bold text-ink uppercase tracking-wide">Pro</span>
                       )}
                     </button>
                   );
                 })}
               </div>
               {!isPro && (
-                <p className="text-xs text-grey/70 mt-1.5">
+                <p className="text-xs text-grey mt-1.5">
                   Free: real AI 2x.{" "}
-                  <button onClick={openUpsell4x} className="text-violet-500 hover:underline">
+                  <button onClick={openUpsell4x} className="text-ink hover:underline">
                     Go Pro
                   </button>{" "}
                   for AI 4x, larger images &amp; batch.
@@ -537,7 +537,7 @@ export default function UpscaleClient() {
                   </div>
                   <div className="min-w-0">
                     <p className="text-sm font-medium text-ink truncate">{item.file.name}</p>
-                    <p className="text-xs text-grey/70">
+                    <p className="text-xs text-grey">
                       {item.originalWidth}x{item.originalHeight}px
                       {item.done && item.newWidth && (
                         <>
@@ -552,7 +552,7 @@ export default function UpscaleClient() {
                 </div>
                 <button
                   onClick={handleClear}
-                  className="h-7 w-7 rounded-md border border-hair bg-paper flex items-center justify-center hover:bg-[#E5E5E5] transition-colors shrink-0"
+                  className="h-7 w-7 rounded-md border border-hair bg-paper flex items-center justify-center hover:bg-hair transition-colors shrink-0"
                   aria-label="Remove image"
                 >
                   <X className="h-3.5 w-3.5 text-grey" strokeWidth={1.5} />
@@ -561,7 +561,7 @@ export default function UpscaleClient() {
 
               {/* Model loading indicator */}
               {item.modelLoading && (
-                <div className="mb-3 flex items-center gap-2 text-xs text-violet-600">
+                <div className="mb-3 flex items-center gap-2 text-xs text-ink">
                   <Cpu className="h-3.5 w-3.5 animate-pulse" strokeWidth={1.5} />
                   Loading AI model… (first use only, ~2–4s)
                 </div>
@@ -569,16 +569,16 @@ export default function UpscaleClient() {
 
               {/* Fallback notice (informational, not a hard error) */}
               {item.done && item.processMode === "canvas-fallback" && item.error && (
-                <div className="rounded-md bg-amber-50 border border-amber-200 px-3 py-2 mb-3 flex items-start gap-2">
-                  <AlertTriangle className="h-3.5 w-3.5 text-amber-600 mt-0.5 shrink-0" strokeWidth={1.5} />
-                  <p className="text-xs text-amber-700">{item.error}</p>
+                <div className="rounded-md bg-paper border border-ink px-3 py-2 mb-3 flex items-start gap-2">
+                  <AlertTriangle className="h-3.5 w-3.5 text-ink mt-0.5 shrink-0" strokeWidth={1.5} />
+                  <p className="text-xs text-ink">{item.error}</p>
                 </div>
               )}
 
               {/* Hard error (no result) */}
               {item.error && !item.done && (
-                <div className="rounded-md bg-red-50 border border-red-200 px-3 py-2 mb-3">
-                  <p className="text-xs text-red-700">{item.error}</p>
+                <div className="rounded-md bg-white border border-[#B42318] px-3 py-2 mb-3">
+                  <p className="text-xs text-[#B42318]">{item.error}</p>
                 </div>
               )}
 
@@ -587,11 +587,11 @@ export default function UpscaleClient() {
                 <div className="mb-3">
                   <div className="h-1.5 w-full bg-paper rounded-full overflow-hidden">
                     <div
-                      className="h-full bg-violet-600 rounded-full transition-all duration-300"
+                      className="h-full bg-ink rounded-full transition-all duration-300"
                       style={{ width: `${item.progress}%` }}
                     />
                   </div>
-                  <p className="text-xs text-grey/70 mt-1.5 flex items-center gap-1.5">
+                  <p className="text-xs text-grey mt-1.5 flex items-center gap-1.5">
                     <Loader2 className="h-3 w-3 animate-spin" strokeWidth={1.5} />
                     {item.modelLoading
                       ? "Loading AI model…"
@@ -604,7 +604,7 @@ export default function UpscaleClient() {
               {item.done && item.resultUrl && (
                 <div className="grid grid-cols-2 gap-3 mb-3">
                   <div className="rounded-md border border-hair overflow-hidden bg-paper">
-                    <p className="text-[10px] font-semibold text-grey/70 uppercase tracking-wide px-2 py-1.5 border-b border-hair">
+                    <p className="text-[10px] font-semibold text-grey uppercase tracking-wide px-2 py-1.5 border-b border-hair">
                       Original
                     </p>
                     <div className="aspect-video flex items-center justify-center p-2">
@@ -616,12 +616,12 @@ export default function UpscaleClient() {
                         style={{ imageRendering: "pixelated" }}
                       />
                     </div>
-                    <p className="text-[10px] text-grey/70 text-center py-1 border-t border-hair">
+                    <p className="text-[10px] text-grey text-center py-1 border-t border-hair">
                       {item.originalWidth}x{item.originalHeight}
                     </p>
                   </div>
-                  <div className="rounded-md border border-violet-200 overflow-hidden bg-violet-50/30">
-                    <p className="text-[10px] font-semibold text-violet-600 uppercase tracking-wide px-2 py-1.5 border-b border-violet-200 flex items-center gap-1">
+                  <div className="rounded-md border border-ink overflow-hidden bg-lime/50">
+                    <p className="text-[10px] font-semibold text-ink uppercase tracking-wide px-2 py-1.5 border-b border-ink flex items-center gap-1">
                       {item.processMode === "ai" && (
                         <Sparkles className="h-2.5 w-2.5" strokeWidth={2} />
                       )}
@@ -635,7 +635,7 @@ export default function UpscaleClient() {
                         className="max-h-full max-w-full object-contain"
                       />
                     </div>
-                    <p className="text-[10px] text-violet-600 text-center py-1 border-t border-violet-200">
+                    <p className="text-[10px] text-ink text-center py-1 border-t border-ink">
                       {item.newWidth}x{item.newHeight}
                     </p>
                   </div>
@@ -664,7 +664,7 @@ export default function UpscaleClient() {
                   </button>
                 )}
                 {item.done && (
-                  <button onClick={handleClear} className="text-xs text-grey/70 hover:text-grey transition-colors">
+                  <button onClick={handleClear} className="text-xs text-grey hover:text-grey transition-colors">
                     Try another
                   </button>
                 )}
@@ -686,31 +686,31 @@ export default function UpscaleClient() {
                   </div>
                   <div className="flex-1 min-w-0">
                     <p className="text-xs font-medium text-ink truncate">{f.file.name}</p>
-                    <p className="text-[11px] text-grey/70">
+                    <p className="text-[11px] text-grey">
                       {f.originalWidth}x{f.originalHeight}
                       {f.done && f.newWidth && (
-                        <> → <span className="text-violet-600 font-medium">{f.newWidth}x{f.newHeight}</span></>
+                        <> → <span className="text-ink font-medium">{f.newWidth}x{f.newHeight}</span></>
                       )}
                     </p>
                     {f.processing && (
                       <div className="mt-1 h-1 w-full bg-paper rounded-full overflow-hidden">
-                        <div className="h-full bg-violet-500 rounded-full transition-all" style={{ width: `${f.progress}%` }} />
+                        <div className="h-full bg-ink rounded-full transition-all" style={{ width: `${f.progress}%` }} />
                       </div>
                     )}
                     {f.error && !f.done && (
-                      <p className="text-[11px] text-red-500 mt-0.5">{f.error}</p>
+                      <p className="text-[11px] text-[#B42318] mt-0.5">{f.error}</p>
                     )}
                   </div>
                   <div className="flex items-center gap-1.5 shrink-0">
-                    {f.done && <span className="text-[11px] text-violet-600 font-medium">Done</span>}
-                    {f.processing && <Loader2 className="h-4 w-4 animate-spin text-violet-500" />}
+                    {f.done && <span className="text-[11px] text-ink font-medium">Done</span>}
+                    {f.processing && <Loader2 className="h-4 w-4 animate-spin text-ink" />}
                     {!f.processing && (
                       <button
                         onClick={() => removeFile(f.id)}
                         className="h-6 w-6 rounded flex items-center justify-center hover:bg-paper"
                         aria-label="Remove file"
                       >
-                        <X className="h-3.5 w-3.5 text-grey/70" strokeWidth={1.5} />
+                        <X className="h-3.5 w-3.5 text-grey" strokeWidth={1.5} />
                       </button>
                     )}
                   </div>
@@ -729,7 +729,7 @@ export default function UpscaleClient() {
                   </button>
                 )}
                 {batchProcessing && (
-                  <div className="flex items-center gap-2 text-sm text-grey/70">
+                  <div className="flex items-center gap-2 text-sm text-grey">
                     <Loader2 className="h-4 w-4 animate-spin" strokeWidth={1.5} />
                     Processing batch…
                   </div>
@@ -743,7 +743,7 @@ export default function UpscaleClient() {
                     Download ZIP ({doneCount})
                   </button>
                 )}
-                <button onClick={handleClear} className="text-xs text-grey/70 hover:text-grey transition-colors ml-auto">
+                <button onClick={handleClear} className="text-xs text-grey hover:text-grey transition-colors ml-auto">
                   Clear all
                 </button>
               </div>
@@ -754,23 +754,23 @@ export default function UpscaleClient() {
           {isPro && hasFiles && files.length < 20 && (
             <div
               {...getRootProps()}
-              className="mt-3 rounded border border-dashed border-[#D4D4D4] py-3 px-4 text-center cursor-pointer hover:border-ink transition-colors"
+              className="mt-3 rounded border border-dashed border-ink py-3 px-4 text-center cursor-pointer hover:border-ink transition-colors"
             >
               <input {...getInputProps()} />
-              <p className="text-xs text-grey/70">+ Add more images ({20 - files.length} slots left)</p>
+              <p className="text-xs text-grey">+ Add more images ({20 - files.length} slots left)</p>
             </div>
           )}
 
           {/* ── Usage counter ── */}
           <div className="mt-3 flex items-center justify-between">
-            <p className="text-xs text-grey/70">
+            <p className="text-xs text-grey">
               {remaining} upscale{remaining !== 1 ? "s" : ""} remaining today
               {!isPro && " (free plan)"}
             </p>
             {!isPro && (
               <button
                 onClick={openUpsell4x}
-                className="text-xs text-violet-600 hover:underline font-medium"
+                className="text-xs text-ink hover:underline font-medium"
               >
                 Go Pro for AI 4x &amp; batch
               </button>

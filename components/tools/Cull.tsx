@@ -360,7 +360,7 @@ export default function CullClient() {
             "border-2 border-dashed rounded-lg p-12 text-center cursor-pointer transition-colors",
             isDragOver
               ? "border-ink bg-lime/50"
-              : "border-[#D4D4D4] bg-paper hover:border-ink hover:bg-paper",
+              : "border-ink bg-paper hover:border-ink hover:bg-paper",
           ].join(" ")}
           onClick={() => fileInputRef.current?.click()}
           onKeyDown={(e) => {
@@ -393,7 +393,7 @@ export default function CullClient() {
                 JPG, PNG, WebP, HEIC &mdash; reviewed one at a time
               </p>
             </div>
-            <div className="flex items-center gap-3 text-xs text-grey/70">
+            <div className="flex items-center gap-3 text-xs text-grey">
               <span className="flex items-center gap-1.5">
                 <kbd className="px-1.5 py-0.5 text-[10px] bg-white border border-hair rounded font-mono">K</kbd>
                 Keep
@@ -410,12 +410,12 @@ export default function CullClient() {
               </span>
             </div>
             {isPro ? (
-              <span className="text-[11px] text-grey/70">
+              <span className="text-[11px] text-grey">
                 <span className="inline-flex items-center gap-0.5 text-[10px] font-semibold bg-ink text-white px-1.5 py-0.5 rounded mr-1">PRO</span>
                 Up to {MAX_FILES_PRO} photos
               </span>
             ) : (
-              <p className="text-[11px] text-[#C4C4C4]">
+              <p className="text-[11px] text-grey">
                 Free: up to {cullLimit} files &middot;{" "}
                 <Link href="/dashboard/upgrade" className="underline hover:text-grey">
                   Pro: {MAX_FILES_PRO}
@@ -437,7 +437,7 @@ export default function CullClient() {
                 <Camera className="h-7 w-7 text-grey" strokeWidth={1.5} />
               </div>
               {/* spinning ring- circle */}
-              <div className="absolute inset-0 rounded-full border-2 border-hair border-t-[#171717] animate-spin" />
+              <div className="absolute inset-0 rounded-full border-2 border-hair border-t-ink animate-spin" />
             </div>
 
             {/* Rotating message */}
@@ -445,7 +445,7 @@ export default function CullClient() {
               <p className="text-sm font-medium text-ink mb-1 transition-all">
                 {PREP_MESSAGES[prepMsgIndex]}
               </p>
-              <p className="text-xs text-grey/70">
+              <p className="text-xs text-grey">
                 {prepDone} of {prepTotal} photo{prepTotal !== 1 ? "s" : ""} ready
               </p>
             </div>
@@ -459,13 +459,13 @@ export default function CullClient() {
                 />
               </div>
               <div className="flex justify-between mt-1.5">
-                <span className="text-[10px] text-[#C4C4C4]">0</span>
+                <span className="text-[10px] text-grey">0</span>
                 <span className="text-[10px] text-grey font-medium">{Math.round(prepPct)}%</span>
-                <span className="text-[10px] text-[#C4C4C4]">{prepTotal}</span>
+                <span className="text-[10px] text-grey">{prepTotal}</span>
               </div>
             </div>
 
-            <p className="text-[11px] text-[#C4C4C4] max-w-xs">
+            <p className="text-[11px] text-grey max-w-xs">
               HEIC photos are being converted in the background- this only happens once
             </p>
           </div>
@@ -483,13 +483,13 @@ export default function CullClient() {
             </span>
             <div className="flex items-center gap-3">
               {keptCount > 0 && (
-                <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[#16A34A] bg-[#F0FDF4] border border-[#BBF7D0] px-2 py-0.5 rounded">
+                <span className="inline-flex items-center gap-1 text-[11px] font-medium text-ink bg-lime/50 border border-ink px-2 py-0.5 rounded">
                   <Check className="h-3 w-3" strokeWidth={2} />
                   {keptCount} kept
                 </span>
               )}
               {rejectedCount > 0 && (
-                <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[#DC2626] bg-[#FEF2F2] border border-[#FECACA] px-2 py-0.5 rounded">
+                <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[#B42318] bg-white border border-[#B42318] px-2 py-0.5 rounded">
                   <X className="h-3 w-3" strokeWidth={2} />
                   {rejectedCount} rejected
                 </span>
@@ -514,13 +514,13 @@ export default function CullClient() {
           {/* Photo preview */}
           <div className="relative bg-[#0A0A0A] flex items-center justify-center" style={{ minHeight: "380px" }}>
             {currentDecision === "keep" && (
-              <div className="absolute top-4 right-4 z-10 flex items-center gap-1.5 px-3 py-1.5 bg-[#16A34A] text-white text-xs font-medium rounded-md shadow-sm">
+              <div className="absolute top-4 right-4 z-10 flex items-center gap-1.5 px-3 py-1.5 bg-ink text-white text-xs font-medium rounded-md shadow-sm">
                 <Check className="h-3.5 w-3.5" strokeWidth={2} />
                 Kept
               </div>
             )}
             {currentDecision === "reject" && (
-              <div className="absolute top-4 right-4 z-10 flex items-center gap-1.5 px-3 py-1.5 bg-[#DC2626] text-white text-xs font-medium rounded-md shadow-sm">
+              <div className="absolute top-4 right-4 z-10 flex items-center gap-1.5 px-3 py-1.5 bg-ink text-white text-xs font-medium rounded-md shadow-sm">
                 <X className="h-3.5 w-3.5" strokeWidth={2} />
                 Rejected
               </div>
@@ -528,9 +528,9 @@ export default function CullClient() {
 
             {currentPhoto.previewUrl === null ? (
               <div className="flex flex-col items-center gap-3 py-8">
-                <ImageIcon className="h-10 w-10 text-[#404040]" strokeWidth={1} />
+                <ImageIcon className="h-10 w-10 text-grey" strokeWidth={1} />
                 <div className="text-center">
-                  <p className="text-sm font-medium text-grey/70">{currentPhoto.file.name}</p>
+                  <p className="text-sm font-medium text-grey">{currentPhoto.file.name}</p>
                   <p className="text-xs text-grey mt-1">Preview not available</p>
                   <p className="text-xs text-grey mt-0.5">Use K to keep or X to reject</p>
                 </div>
@@ -559,11 +559,11 @@ export default function CullClient() {
               <button
                 onClick={() => markAndAdvance("reject")}
                 aria-label="Reject (X)"
-                className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2 border border-hair rounded-md text-sm font-medium text-grey bg-white hover:border-[#DC2626] hover:text-[#DC2626] hover:bg-[#FEF2F2] transition-colors"
+                className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2 border border-hair rounded-md text-sm font-medium text-grey bg-white hover:border-[#B42318] hover:text-[#B42318] hover:bg-white transition-colors"
               >
                 <X className="h-4 w-4" strokeWidth={1.5} />
                 Reject
-                <kbd className="hidden sm:inline ml-0.5 px-1 py-0.5 text-[9px] bg-paper border border-hair rounded font-mono text-grey/70">X</kbd>
+                <kbd className="hidden sm:inline ml-0.5 px-1 py-0.5 text-[9px] bg-paper border border-hair rounded font-mono text-grey">X</kbd>
               </button>
 
               <button
@@ -603,8 +603,8 @@ export default function CullClient() {
         <div className="space-y-6">
           <div className="border border-hair rounded-lg p-6 bg-white">
             <div className="flex items-center gap-3 mb-1">
-              <div className="h-8 w-8 rounded-full bg-[#F0FDF4] border border-[#BBF7D0] flex items-center justify-center">
-                <Check className="h-4 w-4 text-[#16A34A]" strokeWidth={2} />
+              <div className="h-8 w-8 rounded-full bg-lime/50 border border-ink flex items-center justify-center">
+                <Check className="h-4 w-4 text-ink" strokeWidth={2} />
               </div>
               <h2 className="font-display text-base font-semibold text-ink">Review complete</h2>
             </div>
@@ -629,10 +629,10 @@ export default function CullClient() {
                         <img src={entry.previewUrl} alt={entry.file.name} className="w-full h-full object-cover" />
                       ) : (
                         <div className="w-full h-full flex items-center justify-center">
-                          <Flag className="h-5 w-5 text-grey/70" strokeWidth={1.5} />
+                          <Flag className="h-5 w-5 text-grey" strokeWidth={1.5} />
                         </div>
                       )}
-                      <div className="absolute top-1.5 right-1.5 h-4 w-4 rounded-full bg-[#16A34A] flex items-center justify-center">
+                      <div className="absolute top-1.5 right-1.5 h-4 w-4 rounded-full bg-lime flex items-center justify-center">
                         <Check className="h-2.5 w-2.5 text-white" strokeWidth={2.5} />
                       </div>
                     </div>

@@ -74,7 +74,7 @@ const features = [
   {
     icon: (
       <ShieldCheck
-        className="h-5 w-5 text-gray-700 dark:text-gray-400"
+        className="h-5 w-5 text-ink"
         strokeWidth={1.5}
       />
     ),
@@ -85,7 +85,7 @@ const features = [
   {
     icon: (
       <Lock
-        className="h-5 w-5 text-gray-700 dark:text-gray-400"
+        className="h-5 w-5 text-ink"
         strokeWidth={1.5}
       />
     ),
@@ -96,7 +96,7 @@ const features = [
   {
     icon: (
       <FileText
-        className="h-5 w-5 text-gray-700 dark:text-gray-400"
+        className="h-5 w-5 text-ink"
         strokeWidth={1.5}
       />
     ),
@@ -182,7 +182,7 @@ export default function RedactPdfPage() {
 
       {/* Features */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
           <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Why use SammaPix to redact PDFs?
           </h2>
@@ -190,9 +190,9 @@ export default function RedactPdfPage() {
             {features.map((f) => (
               <div
                 key={f.title}
-                className="p-5 border border-hair bg-white"
+                className="rounded-2xl bg-white p-5 shadow-[inset_0_0_0_1.5px_#0A0A0A]"
               >
-                <div className="h-9 w-9 border border-hair bg-paper flex items-center justify-center mb-4">
+                <div className="mb-4 flex h-10 w-10 items-center justify-center bg-lime">
                   {f.icon}
                 </div>
                 <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
@@ -209,7 +209,7 @@ export default function RedactPdfPage() {
 
       {/* Long-form SEO content */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
           <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             What is PDF redaction and why does it matter?
           </h2>
@@ -251,25 +251,25 @@ export default function RedactPdfPage() {
           <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
             Common scenarios where PDF redaction is required
           </h3>
-          <ul className="text-sm text-grey leading-relaxed space-y-2 list-none pl-0 mb-6">
+          <ul className="text-[15px] md:text-base text-grey leading-[1.65] space-y-2 list-none pl-0 mb-6">
             <li className="flex items-start gap-2">
-              <span className="text-[#334155] mt-0.5"> - </span>
+              <span className="text-ink mt-0.5"> - </span>
               Sharing a contract with a third party while hiding compensation figures
             </li>
             <li className="flex items-start gap-2">
-              <span className="text-[#334155] mt-0.5"> - </span>
+              <span className="text-ink mt-0.5"> - </span>
               Submitting a court document with personal identifiers removed
             </li>
             <li className="flex items-start gap-2">
-              <span className="text-[#334155] mt-0.5"> - </span>
+              <span className="text-ink mt-0.5"> - </span>
               Sharing a bank statement to prove income while hiding the account number
             </li>
             <li className="flex items-start gap-2">
-              <span className="text-[#334155] mt-0.5"> - </span>
+              <span className="text-ink mt-0.5"> - </span>
               Removing patient names or dates from a medical form before research use
             </li>
             <li className="flex items-start gap-2">
-              <span className="text-[#334155] mt-0.5"> - </span>
+              <span className="text-ink mt-0.5"> - </span>
               Publishing an invoice publicly while hiding client contact information
             </li>
           </ul>
@@ -291,7 +291,7 @@ export default function RedactPdfPage() {
 
       {/* FAQ */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
           <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Frequently asked questions
           </h2>

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import LegalPage from "@/components/legal/LegalPage";
 import Link from "next/link";
 import { APP_URL } from "@/lib/constants";
 
@@ -25,18 +26,31 @@ export const metadata: Metadata = {
   },
 };
 
+const SECTIONS = [
+  { n: "01", label: "Accettazione" },
+  { n: "02", label: "Descrizione del servizio" },
+  { n: "03", label: "Account" },
+  { n: "04", label: "Uso accettabile" },
+  { n: "05", label: "Piano Free e Pro" },
+  { n: "06", label: "I tuoi file: responsabilità" },
+  { n: "07", label: "Pagamento e rimborsi" },
+  { n: "08", label: "Strumenti AI" },
+  { n: "09", label: "Fine dell’abbonamento" },
+  { n: "10", label: "Proprietà intellettuale" },
+  { n: "11", label: "Servizi di terze parti" },
+  { n: "12", label: "Esclusione di garanzie" },
+  { n: "13", label: "Limitazione di responsabilità" },
+  { n: "14", label: "Manleva" },
+  { n: "15", label: "Email" },
+  { n: "16", label: "Legge applicabile" },
+  { n: "17", label: "Modifiche ai termini" },
+  { n: "18", label: "Varie" },
+  { n: "19", label: "Contatti" },
+];
+
 export default function TerminiItPage() {
   return (
-    <div className="mx-auto max-w-[800px] px-4 pb-16 pt-8 text-ink sm:px-6 md:pt-14">
-      <header className="mb-10 border-b-[1.5px] border-ink pb-8">
-        <p className="m-0 font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-grey">Note legali · Ultimo aggiornamento: 23 dicembre 2026</p>
-        <h1 className="m-0 mt-3 font-display text-[40px] font-bold leading-[1.02] tracking-[-0.05em] md:text-[60px]">
-          Termini di <span className="bg-lime px-1.5">Servizio</span>
-        </h1>
-      </header>
-
-      {/* Body */}
-      <div className="blog-art legal space-y-10">
+    <LegalPage doc="terms" locale="it" title="Termini di Servizio" sections={SECTIONS} start={0}>
 
         {/* 1. Accettazione */}
         <section>
@@ -540,13 +554,12 @@ export default function TerminiItPage() {
         </section>
 
         {/* Disclaimer */}
-        <div className="border-t border-[#E5E5E5] dark:border-[#2A2A2A] pt-6 text-xs text-[#A3A3A3] dark:text-[#737373]">
+        <div className="border-t border-[#E5E5E5] dark:border-[#2A2A2A] pt-6 text-xs text-grey dark:text-[#737373]">
           <p>
             Il presente documento dei Termini di Servizio è fornito a scopo informativo e riflette le nostre politiche attuali alla data indicata sopra. Questo documento non costituisce consulenza legale. Consulta un avvocato qualificato per una consulenza legale specifica alla tua situazione.
           </p>
         </div>
 
-      </div>
-    </div>
+    </LegalPage>
   );
 }

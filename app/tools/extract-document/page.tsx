@@ -65,14 +65,14 @@ const features = [
     highlight: true,
   },
   {
-    icon: <FileSearch className="h-5 w-5 text-gray-700" strokeWidth={1.5} />,
+    icon: <FileSearch className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "Images & PDFs accepted",
     description:
       "Upload a photo of a paper receipt, a scanned invoice image (JPG, PNG, WebP), or a native PDF — the extractor handles all formats without any conversion step.",
     highlight: false,
   },
   {
-    icon: <ShieldCheck className="h-5 w-5 text-gray-700" strokeWidth={1.5} />,
+    icon: <ShieldCheck className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "Zero-retention privacy",
     description:
       "Your document is sent to Gemini for extraction and immediately discarded. SammaPix never stores your receipts, invoices, or the extracted data.",
@@ -120,30 +120,22 @@ export default function ExtractDocumentPage() {
 
       {/* Features */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
-          <h2 className="font-display m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             How AI document extraction works
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {features.map((f) => (
               <div
                 key={f.title}
-                className={`p-5 border  ${
-                  f.highlight
-                    ? "border-[#E5E5E0] bg-[#F6F6F1]/30"
-                    : "border-hair bg-white"
-                }`}
+                className={`rounded-2xl p-5 shadow-[inset_0_0_0_1.5px_#0A0A0A] ${f.highlight ? "bg-lime" : "bg-white"}`}
               >
                 <div
-                  className={`h-9 w-9  border flex items-center justify-center mb-4 ${
-                    f.highlight
-                      ? "border-[#E5E5E0] bg-white"
-                      : "border-hair bg-paper"
-                  }`}
+                  className={`mb-4 flex h-10 w-10 items-center justify-center ${f.highlight ? "bg-white" : "bg-lime"}`}
                 >
                   {f.icon}
                 </div>
-                <h3 className="font-display m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
+                <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
                   {f.title}
                 </h3>
                 <p className="text-[15px] md:text-base text-grey leading-[1.65]">{f.description}</p>
@@ -155,8 +147,8 @@ export default function ExtractDocumentPage() {
 
       {/* SEO content */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
-          <h2 className="font-display m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Why extract structured data from documents?
           </h2>
           <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-6">
@@ -166,7 +158,7 @@ export default function ExtractDocumentPage() {
             seconds. This structured output feeds directly into accounting software, expense
             management tools, or any custom workflow via CSV.
           </p>
-          <h2 className="font-display m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             What makes a good document for extraction?
           </h2>
           <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-4">
@@ -180,14 +172,14 @@ export default function ExtractDocumentPage() {
 
       {/* FAQ section */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
-          <h2 className="font-display m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Frequently asked questions
           </h2>
           <div className="space-y-5">
             {faqItems.map((item) => (
               <div key={item.q}>
-                <h3 className="font-display m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
+                <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
                   {item.q}
                 </h3>
                 <p className="text-[15px] md:text-base text-grey leading-[1.65]">{item.a}</p>

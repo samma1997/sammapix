@@ -28,54 +28,44 @@ export default function UnsubscribePage() {
     }
   };
 
+  const done = status === "done";
+  const failed = status === "error";
+
   return (
-    <main className="flex min-h-[calc(100svh-64px)] items-center justify-center bg-paper px-4 py-16 text-ink">
-      <div className="w-full max-w-[440px] rounded-2xl bg-white p-6 shadow-[inset_0_0_0_1.5px_#0A0A0A] md:p-8">
-        <p className="m-0 font-mono text-[10px] font-bold uppercase tracking-[0.08em] text-grey">Emails · SammaPix</p>
-        {status === "done" ? (
-          <>
-            <h1 className="m-0 mt-3 font-display text-[34px] font-bold leading-none tracking-[-0.05em]">
-              <span className="bg-lime px-1.5">Unsubscribed</span>
-            </h1>
-            <p className="m-0 mt-4 text-[15px] leading-[1.5] text-grey">
-              You have been removed from our mailing list. You will no longer receive marketing emails from SammaPix.
-            </p>
-            <Link href="/" className="mt-6 inline-flex h-10 items-center rounded-lg bg-ink px-4 text-sm font-bold text-white hover:bg-lime hover:text-ink">
-              Back to SammaPix →
-            </Link>
-          </>
+    <main className="bg-white px-4 pb-12 pt-6 md:px-14 md:pb-24 md:pt-14">
+      <div className={`flex flex-col gap-[22px] rounded-3xl p-6 transition-colors duration-300 md:p-16 ${done ? "bg-lime text-ink shadow-[inset_0_0_0_2px_#0A0A0A]" : "bg-ink text-white"}`} aria-live="polite">
+        <span aria-hidden="true" className={`grid h-16 w-16 place-items-center rounded-[14px] font-mono text-[30px] font-bold text-ink shadow-[inset_0_0_0_2px_#0A0A0A] ${done ? "bg-lime" : failed ? "bg-white" : "bg-paper"}`}>
+          {done ? "✓" : failed ? "!" : "@"}
+        </span>
+        <h1 className="m-0 font-display text-[44px] font-bold leading-none tracking-[-0.05em] text-inherit md:text-[88px]">
+          {done ? "You’re unsubscribed." : failed ? "That didn’t work." : "Unsubscribe"}
+        </h1>
+        <p className={`m-0 max-w-[600px] text-[16px] leading-[1.55] md:text-[18px] ${done ? "" : "text-[#A3A3A3]"}`}>
+          {done
+            ? "You won’t get marketing emails from SammaPix anymore."
+            : failed
+              ? "Nothing changed yet. Try again, or write to support@sammapix.com."
+              : "Enter your email to stop SammaPix marketing emails. You will still get essential account notifications."}
+        </p>
+        {done ? (
+          <Link href="/" className="self-start text-[15px] font-bold underline underline-offset-4">Back to SammaPix →</Link>
         ) : (
-          <>
-            <h1 className="m-0 mt-3 font-display text-[34px] font-bold leading-none tracking-[-0.05em]">Unsubscribe</h1>
-            <p className="m-0 mt-4 text-[15px] leading-[1.5] text-grey">
-              Enter your email to unsubscribe from SammaPix marketing emails. You will still receive essential account notifications.
-            </p>
-            <form onSubmit={handleUnsubscribe} className="mt-6 flex flex-col gap-3">
-              <label htmlFor="unsub-email" className="font-mono text-[10px] font-bold uppercase tracking-[0.06em]">Your email</label>
-              <input
-                id="unsub-email"
-                type="email"
-                required
-                autoComplete="email"
-                placeholder="your@email.com"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                className="h-11 w-full rounded-lg bg-white px-3 text-[15px] text-ink shadow-[inset_0_0_0_1.5px_#0A0A0A] outline-none placeholder:text-grey/70 focus:shadow-[inset_0_0_0_2px_#0A0A0A,0_0_0_3px_#CCFF4D]"
-              />
-              <button
-                type="submit"
-                disabled={status === "loading"}
-                className="h-11 w-full rounded-lg bg-ink text-sm font-bold text-white transition-colors duration-150 hover:bg-lime hover:text-ink disabled:opacity-50"
-              >
-                {status === "loading" ? "Unsubscribing…" : "Unsubscribe"}
-              </button>
-              {status === "error" && (
-                <p role="alert" className="m-0 rounded-lg bg-paper p-3 text-sm shadow-[inset_0_0_0_1.5px_#0A0A0A]">
-                  Something went wrong. Please try again or email support@sammapix.com.
-                </p>
-              )}
-            </form>
-          </>
+          <form onSubmit={handleUnsubscribe} className="flex max-w-[620px] flex-col gap-2.5 md:flex-row">
+            <label htmlFor="unsub-email" className="sr-only">Your email</label>
+            <input
+              id="unsub-email"
+              type="email"
+              required
+              autoComplete="email"
+              placeholder="your@email.com"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              className="h-14 w-full min-w-0 shrink-0 rounded-xl md:w-auto md:flex-1 md:shrink bg-white px-4 text-[16px] text-ink outline-none placeholder:text-[#767676] focus:shadow-[0_0_0_3px_#CCFF4D]"
+            />
+            <button type="submit" disabled={status === "loading"} className="h-14 rounded-xl bg-lime px-[26px] text-[16px] font-bold text-ink transition-[background-color,transform] duration-150 ease-[cubic-bezier(.32,.72,0,1)] hover:bg-white active:scale-[.98] disabled:opacity-60">
+              {status === "loading" ? "One moment…" : "Unsubscribe"}
+            </button>
+          </form>
         )}
       </div>
     </main>

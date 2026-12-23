@@ -137,30 +137,30 @@ export default function RemoveBgPage() {
       {/*  BEFORE / AFTER — Visual proof                               */}
       {/* ============================================================ */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
           <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             See the difference
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {/* Original */}
-            <div className="border border-hair bg-white p-6 text-center">
-              <div className="w-16 h-16 mx-auto mb-4 bg-paper border border-hair flex items-center justify-center">
+            <div className="rounded-2xl bg-white p-5 shadow-[inset_0_0_0_1.5px_#0A0A0A] text-center">
+              <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center bg-paper">
                 <ImageIcon
                   className="h-7 w-7 text-grey"
                   strokeWidth={1.5}
                 />
               </div>
-              <p className="text-xs uppercase tracking-wide text-grey mb-1">
+              <p className="font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-grey mb-1">
                 Original
               </p>
-              <p className="text-2xl font-semibold text-ink">
+              <p className="font-display text-4xl font-bold tracking-[-0.04em] md:text-5xl text-ink">
                 With Background
               </p>
             </div>
             {/* Transparent */}
-            <div className="border border-[#EC4899]/30 bg-[#EC4899]/[0.03] p-6 text-center">
+            <div className="rounded-2xl bg-lime p-5 text-center shadow-[inset_0_0_0_1.5px_#0A0A0A]">
               <div
-                className="w-16 h-16 mx-auto mb-4 border border-[#EC4899]/20 flex items-center justify-center"
+                className="mx-auto mb-4 flex h-16 w-16 items-center justify-center bg-paper"
                 style={{
                   backgroundImage:
                     "linear-gradient(45deg, #eee 25%, transparent 25%), linear-gradient(-45deg, #eee 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #eee 75%), linear-gradient(-45deg, transparent 75%, #eee 75%)",
@@ -169,17 +169,17 @@ export default function RemoveBgPage() {
                 }}
               >
                 <Scissors
-                  className="h-7 w-7 text-[#EC4899]"
+                  className="h-7 w-7 text-ink"
                   strokeWidth={1.5}
                 />
               </div>
-              <p className="text-xs uppercase tracking-wide text-[#EC4899] mb-1">
+              <p className="font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-ink mb-1">
                 Transparent
               </p>
-              <p className="text-2xl font-semibold text-ink">
+              <p className="font-display text-4xl font-bold tracking-[-0.04em] md:text-5xl text-ink">
                 Clean PNG
               </p>
-              <p className="text-[15px] md:text-base text-[#16A34A] font-medium mt-1">
+              <p className="text-[15px] md:text-base text-ink font-bold mt-1">
                 Background removed
               </p>
             </div>
@@ -191,28 +191,28 @@ export default function RemoveBgPage() {
       {/*  SOCIAL PROOF                                                */}
       {/* ============================================================ */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px] text-center">
-          <p className="text-xs uppercase tracking-wide text-grey mb-5">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
+          <p className="font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-grey mb-5">
             In numbers
           </p>
           <div className="grid grid-cols-3 gap-4">
             <div>
-              <p className="text-2xl sm:text-3xl font-semibold text-ink">
+              <p className="font-display text-4xl font-bold tracking-[-0.04em] md:text-5xl text-ink">
                 100%
               </p>
-              <p className="text-xs text-grey mt-1">Browser-based AI</p>
+              <p className="text-[13px] md:text-sm text-grey mt-1">Browser-based AI</p>
             </div>
             <div>
-              <p className="text-2xl sm:text-3xl font-semibold text-ink">
+              <p className="font-display text-4xl font-bold tracking-[-0.04em] md:text-5xl text-ink">
                 Zero
               </p>
-              <p className="text-xs text-grey mt-1">Server uploads</p>
+              <p className="text-[13px] md:text-sm text-grey mt-1">Server uploads</p>
             </div>
             <div>
-              <p className="text-2xl sm:text-3xl font-semibold text-ink">
+              <p className="font-display text-4xl font-bold tracking-[-0.04em] md:text-5xl text-ink">
                 PNG
               </p>
-              <p className="text-xs text-grey mt-1">Transparent output</p>
+              <p className="text-[13px] md:text-sm text-grey mt-1">Transparent output</p>
             </div>
           </div>
         </div>
@@ -222,16 +222,16 @@ export default function RemoveBgPage() {
       {/*  WHY SAMMAPIX — 3 value prop cards                          */}
       {/* ============================================================ */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
           <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Why SammaPix?
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {/* Card 1 */}
-            <div className="p-5 border border-hair bg-white">
-              <div className="h-9 w-9 border border-hair bg-paper flex items-center justify-center mb-4">
+            <div className="rounded-2xl bg-white p-5 shadow-[inset_0_0_0_1.5px_#0A0A0A]">
+              <div className="mb-4 flex h-10 w-10 items-center justify-center bg-lime">
                 <Shield
-                  className="h-5 w-5 text-gray-700"
+                  className="h-5 w-5 text-ink"
                   strokeWidth={1.5}
                 />
               </div>
@@ -244,10 +244,10 @@ export default function RemoveBgPage() {
               </p>
             </div>
             {/* Card 2 */}
-            <div className="p-5 border border-hair bg-white">
-              <div className="h-9 w-9 border border-hair bg-paper flex items-center justify-center mb-4">
+            <div className="rounded-2xl bg-white p-5 shadow-[inset_0_0_0_1.5px_#0A0A0A]">
+              <div className="mb-4 flex h-10 w-10 items-center justify-center bg-lime">
                 <Sparkles
-                  className="h-5 w-5 text-gray-700"
+                  className="h-5 w-5 text-ink"
                   strokeWidth={1.5}
                 />
               </div>
@@ -260,10 +260,10 @@ export default function RemoveBgPage() {
               </p>
             </div>
             {/* Card 3 */}
-            <div className="p-5 border border-hair bg-white">
-              <div className="h-9 w-9 border border-hair bg-paper flex items-center justify-center mb-4">
+            <div className="rounded-2xl bg-white p-5 shadow-[inset_0_0_0_1.5px_#0A0A0A]">
+              <div className="mb-4 flex h-10 w-10 items-center justify-center bg-lime">
                 <Layers
-                  className="h-5 w-5 text-gray-700"
+                  className="h-5 w-5 text-ink"
                   strokeWidth={1.5}
                 />
               </div>
@@ -285,11 +285,11 @@ export default function RemoveBgPage() {
       {/*  Quick answer — AI citation hook                             */}
       {/* ============================================================ */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
-          <h3 id="quick-answer" className="text-sm font-semibold text-ink mb-3">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
+          <h3 id="quick-answer" className="text-[15px] md:text-base font-semibold text-ink mb-3">
             Quick answer
           </h3>
-          <div data-tts-skip className="bg-gray-50 border border-gray-200 p-5">
+          <div data-tts-skip className="rounded-2xl bg-paper p-5">
             <p className="text-[15px] md:text-base text-grey leading-[1.65]">
               SammaPix Clean Background is a free, browser-based AI background remover that runs an ISNet model via the @imgly/background-removal WebAssembly runtime. Your images never leave your device. Processes a 2000×2000 photo in 3-8 seconds, produces transparent PNG output. Free tier: unlimited images, no daily cap. Pro (${PRICE_PRO_MONTHLY}/mo): batch ZIP for up to {MAX_FILES_PRO} images. Compared to Remove.bg, it eliminates the €0.36/image cost and the upload-to-server step. <a href="/blog/best-free-remove-bg-alternatives-2026" className="underline underline-offset-2 hover:text-ink">See full alternatives benchmark</a>.
             </p>
@@ -301,14 +301,14 @@ export default function RemoveBgPage() {
       {/*  FAQ — Visible + Schema                                      */}
       {/* ============================================================ */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
           <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Frequently asked questions
           </h2>
-          <div className="divide-y divide-[#E5E5E5]">
+          <div className="divide-y divide-hair">
             {faqs.map((faq) => (
               <details key={faq.question} className="group py-4">
-                <summary className="cursor-pointer list-none flex items-start justify-between gap-4 text-sm font-medium text-ink hover:text-[#EC4899] transition-colors [&::-webkit-details-marker]:hidden">
+                <summary className="cursor-pointer list-none flex items-start justify-between gap-4 text-[15px] md:text-base font-bold text-ink transition-colors [&::-webkit-details-marker]:hidden">
                   {faq.question}
                   <span className="flex-shrink-0 text-grey group-open:rotate-45 transition-transform text-lg leading-none">
                     +
@@ -327,7 +327,7 @@ export default function RemoveBgPage() {
       {/*  SEO long-form content                                       */}
       {/* ============================================================ */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
           <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Why remove image backgrounds online?
           </h2>
@@ -350,23 +350,23 @@ export default function RemoveBgPage() {
           <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
             When should you remove image backgrounds?
           </h3>
-          <ul className="text-sm text-grey leading-relaxed space-y-2 list-none pl-0">
+          <ul className="text-[15px] md:text-base text-grey leading-[1.65] space-y-2 list-none pl-0">
             <li className="flex items-start gap-2">
-              <span className="text-[#EC4899] mt-0.5">-</span>
+              <span className="text-ink mt-0.5">-</span>
               Product photography for e-commerce stores: clean white or
               transparent backgrounds sell more
             </li>
             <li className="flex items-start gap-2">
-              <span className="text-[#EC4899] mt-0.5">-</span>
+              <span className="text-ink mt-0.5">-</span>
               Social media graphics: overlay subjects on branded backgrounds
             </li>
             <li className="flex items-start gap-2">
-              <span className="text-[#EC4899] mt-0.5">-</span>
+              <span className="text-ink mt-0.5">-</span>
               Presentations and documents: professional cutouts without
               Photoshop
             </li>
             <li className="flex items-start gap-2">
-              <span className="text-[#EC4899] mt-0.5">-</span>
+              <span className="text-ink mt-0.5">-</span>
               Profile pictures and headshots: clean transparent or custom
               backgrounds
             </li>

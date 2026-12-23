@@ -1604,17 +1604,17 @@ export default function ThreeDViewerClient() {
 
       {/* Day Pass redirect banner */}
       {justUnlockedViaRedirect && (
-        <div className="mb-4 flex items-start gap-3 px-4 py-3 bg-emerald-50 border border-emerald-200 rounded-xl">
+        <div className="mb-4 flex items-start gap-3 px-4 py-3 bg-lime/50 border border-ink rounded-xl">
           <CheckCircle2
             size={18}
-            className="text-emerald-600 shrink-0 mt-0.5"
+            className="text-ink shrink-0 mt-0.5"
             strokeWidth={1.5}
           />
           <div>
-            <p className="text-sm font-medium text-emerald-800">
+            <p className="text-sm font-medium text-ink">
               You are unlocked for 24 hours!
             </p>
-            <p className="text-xs text-emerald-700 mt-0.5">
+            <p className="text-xs text-ink mt-0.5">
               Add your 3D files to the batch panel below to convert and download the ZIP.
             </p>
           </div>
@@ -1623,7 +1623,7 @@ export default function ThreeDViewerClient() {
 
       {/* Privacy badge */}
       <div className="flex justify-center mb-4">
-        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-[#16A34A]/30 bg-[#16A34A]/8 text-xs text-[#16A34A] font-medium">
+        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-ink bg-lime/50 text-xs text-ink font-medium">
           <CheckCircle2 className="h-3.5 w-3.5" strokeWidth={2} />
           100% in your browser. Your 3D file never leaves your device.
         </div>
@@ -1759,7 +1759,7 @@ export default function ThreeDViewerClient() {
               )}
               {error && (
                 <div className="absolute inset-0 flex items-center justify-center bg-[#1a1a2e] z-20">
-                  <div className="text-sm text-red-400 text-center max-w-xs px-4">
+                  <div className="text-sm text-[#B42318] text-center max-w-xs px-4">
                     {error}
                   </div>
                 </div>
@@ -1853,7 +1853,7 @@ export default function ThreeDViewerClient() {
                     />
                   </>
                 ) : (
-                  <div className="py-8 text-center text-xs text-grey/70">
+                  <div className="py-8 text-center text-xs text-grey">
                     Load a 3D file to see stats
                   </div>
                 )}
@@ -1879,13 +1879,13 @@ export default function ThreeDViewerClient() {
                           value={p.color}
                           onChange={(e) => setPartColor(p.id, e.target.value)}
                           aria-label={`Color ${p.name}`}
-                          className="h-6 w-6 rounded cursor-pointer bg-transparent border border-hair p-0"
+                          className="h-6 w-6 rounded cursor-pointer bg-transparent border border-ink p-0"
                         />
                       </div>
                     </div>
                   ))}
                 </div>
-                <p className="mt-3 text-[10px] text-grey/70 leading-relaxed">
+                <p className="mt-3 text-[10px] text-grey leading-relaxed">
                   Export as GLB to keep the colors. STL and OBJ do not store color.
                 </p>
               </CollapsibleSection>
@@ -1914,7 +1914,7 @@ export default function ThreeDViewerClient() {
                       value={matColor}
                       onChange={(e) => setMatColor(e.target.value)}
                       aria-label="Custom color"
-                      className="h-5 w-5 rounded cursor-pointer bg-transparent border border-hair p-0"
+                      className="h-5 w-5 rounded cursor-pointer bg-transparent border border-ink p-0"
                     />
                   </div>
                 </div>
@@ -1926,7 +1926,7 @@ export default function ThreeDViewerClient() {
                     onClick={() => setWireframe((w) => !w)}
                     role="switch"
                     aria-checked={wireframe}
-                    className={`relative h-5 w-9 rounded-full transition-colors ${wireframe ? "bg-ink" : "bg-[#E5E5E5]"}`}
+                    className={`relative h-5 w-9 rounded-full transition-colors ${wireframe ? "bg-ink" : "bg-hair"}`}
                   >
                     <span className={`absolute top-0.5 h-4 w-4 rounded-full bg-white transition-transform ${wireframe ? "translate-x-4" : "translate-x-0.5"}`} />
                   </button>
@@ -1936,7 +1936,7 @@ export default function ThreeDViewerClient() {
                 <div className="mb-3">
                   <div className="flex items-center justify-between mb-1">
                     <span className="text-xs text-grey">Metalness</span>
-                    <span className="text-[10px] font-mono text-grey/70">{metalness.toFixed(2)}</span>
+                    <span className="text-[10px] font-mono text-grey">{metalness.toFixed(2)}</span>
                   </div>
                   <input
                     type="range" min={0} max={1} step={0.05} value={metalness}
@@ -1949,7 +1949,7 @@ export default function ThreeDViewerClient() {
                 <div>
                   <div className="flex items-center justify-between mb-1">
                     <span className="text-xs text-grey">Roughness</span>
-                    <span className="text-[10px] font-mono text-grey/70">{roughness.toFixed(2)}</span>
+                    <span className="text-[10px] font-mono text-grey">{roughness.toFixed(2)}</span>
                   </div>
                   <input
                     type="range" min={0} max={1} step={0.05} value={roughness}
@@ -1978,7 +1978,7 @@ export default function ThreeDViewerClient() {
                       role="switch"
                       aria-checked={val}
                       aria-label={label}
-                      className={`relative h-5 w-9 rounded-full transition-colors ${val ? "bg-ink" : "bg-[#E5E5E5]"}`}
+                      className={`relative h-5 w-9 rounded-full transition-colors ${val ? "bg-ink" : "bg-hair"}`}
                     >
                       <span className={`absolute top-0.5 h-4 w-4 rounded-full bg-white transition-transform ${val ? "translate-x-4" : "translate-x-0.5"}`} />
                     </button>
@@ -1994,7 +1994,7 @@ export default function ThreeDViewerClient() {
                 defaultOpen={false}
                 headerRight={
                   envLoading ? (
-                    <span className="text-[10px] text-grey/70 animate-pulse">loading…</span>
+                    <span className="text-[10px] text-grey animate-pulse">loading…</span>
                   ) : undefined
                 }
               >
@@ -2030,7 +2030,7 @@ export default function ThreeDViewerClient() {
                       role="switch"
                       aria-checked={showEnvBg}
                       aria-label="Show environment in background"
-                      className={`relative h-5 w-9 rounded-full transition-colors ${showEnvBg ? "bg-ink" : "bg-[#E5E5E5]"}`}
+                      className={`relative h-5 w-9 rounded-full transition-colors ${showEnvBg ? "bg-ink" : "bg-hair"}`}
                     >
                       <span className={`absolute top-0.5 h-4 w-4 rounded-full bg-white transition-transform ${showEnvBg ? "translate-x-4" : "translate-x-0.5"}`} />
                     </button>
@@ -2040,7 +2040,7 @@ export default function ThreeDViewerClient() {
                 {/* Plain backdrop (used when the HDRI isn't shown as background) */}
                 {!(env !== "soft" && showEnvBg) && (
                   <>
-                    <p className="text-[10px] uppercase tracking-wide text-grey/70 mb-1.5">Backdrop</p>
+                    <p className="text-[10px] uppercase tracking-wide text-grey mb-1.5">Backdrop</p>
                     <div className="grid grid-cols-3 gap-1.5 mb-2">
                       {([
                         ["studio", "Studio"],
@@ -2070,7 +2070,7 @@ export default function ThreeDViewerClient() {
                           setBgMode("color");
                         }}
                         aria-label="Background color"
-                        className="h-6 w-6 rounded cursor-pointer bg-transparent border border-hair p-0"
+                        className="h-6 w-6 rounded cursor-pointer bg-transparent border border-ink p-0"
                       />
                     </div>
                   </>
@@ -2081,7 +2081,7 @@ export default function ThreeDViewerClient() {
             {/* Render — export a high-res image of the current view */}
             {fileName && (
               <CollapsibleSection title="Render">
-                <p className="text-[10px] uppercase tracking-wide text-grey/70 mb-1.5">
+                <p className="text-[10px] uppercase tracking-wide text-grey mb-1.5">
                   Resolution
                 </p>
                 <div className="grid grid-cols-3 gap-1.5 mb-3">
@@ -2110,7 +2110,7 @@ export default function ThreeDViewerClient() {
                     role="switch"
                     aria-checked={renderTransparent}
                     aria-label="Transparent background"
-                    className={`relative h-5 w-9 rounded-full transition-colors ${renderTransparent ? "bg-ink" : "bg-[#E5E5E5]"}`}
+                    className={`relative h-5 w-9 rounded-full transition-colors ${renderTransparent ? "bg-ink" : "bg-hair"}`}
                   >
                     <span className={`absolute top-0.5 h-4 w-4 rounded-full bg-white transition-transform ${renderTransparent ? "translate-x-4" : "translate-x-0.5"}`} />
                   </button>
@@ -2127,7 +2127,7 @@ export default function ThreeDViewerClient() {
                   )}
                   {rendering ? "Rendering..." : "Render PNG"}
                 </button>
-                <p className="mt-2 text-[10px] text-grey/70 leading-relaxed">
+                <p className="mt-2 text-[10px] text-grey leading-relaxed">
                   Renders the current angle, lighting and background. Rotate/zoom
                   to frame it first. Transparent background is great for product
                   shots on any page.
@@ -2172,7 +2172,7 @@ export default function ThreeDViewerClient() {
                   </span>
                 ))}
               </div>
-              <p className="mt-2 text-[11px] text-grey/70 leading-relaxed">
+              <p className="mt-2 text-[11px] text-grey leading-relaxed">
                 Input: STL (binary and ASCII), OBJ, GLB, GLTF, PLY. Export: STL, OBJ, GLB, PLY.
               </p>
             </CollapsibleSection>
@@ -2204,13 +2204,13 @@ export default function ThreeDViewerClient() {
 
           {/* Error msg */}
           {errorMsg && (
-            <div className="flex items-center gap-2 px-4 py-3 bg-red-50 border border-red-200 rounded-xl">
+            <div className="flex items-center gap-2 px-4 py-3 bg-white border border-[#B42318] rounded-xl">
               <AlertCircle
                 size={16}
-                className="text-red-500 shrink-0"
+                className="text-[#B42318] shrink-0"
                 strokeWidth={1.5}
               />
-              <p className="text-sm text-red-700">{errorMsg}</p>
+              <p className="text-sm text-[#B42318]">{errorMsg}</p>
             </div>
           )}
 
@@ -2276,12 +2276,12 @@ export default function ThreeDViewerClient() {
                     <p className="text-sm text-ink truncate">
                       {item.file.name}
                     </p>
-                    <p className="text-xs text-grey/70">
+                    <p className="text-xs text-grey">
                       {(item.file.size / 1024).toFixed(0)} KB
                     </p>
                   </div>
                   {item.status === "pending" && (
-                    <span className="text-xs text-grey/70">Queued</span>
+                    <span className="text-xs text-grey">Queued</span>
                   )}
                   {item.status === "converting" && (
                     <Loader2
@@ -2293,21 +2293,21 @@ export default function ThreeDViewerClient() {
                   {item.status === "done" && (
                     <CheckCircle2
                       size={14}
-                      className="text-emerald-500"
+                      className="text-ink"
                       strokeWidth={1.5}
                     />
                   )}
                   {item.status === "error" && (
                     <AlertCircle
                       size={14}
-                      className="text-red-400"
+                      className="text-[#B42318]"
                       strokeWidth={1.5}
                     />
                   )}
                   {item.status === "pending" && !batchConverting && (
                     <button
                       onClick={() => removeBatchFile(i)}
-                      className="text-grey/70 hover:text-grey transition-colors"
+                      className="text-grey hover:text-grey transition-colors"
                       aria-label="Remove file"
                     >
                       <X size={14} strokeWidth={1.5} />
@@ -2340,7 +2340,7 @@ export default function ThreeDViewerClient() {
                     <Zap size={15} strokeWidth={2} />
                     Unlock &amp; convert all for $2.99
                   </button>
-                  <p className="text-xs text-grey/70 mt-2">
+                  <p className="text-xs text-grey mt-2">
                     24-hour Day Pass · No subscription · Instant unlock
                   </p>
                 </div>
@@ -2389,7 +2389,7 @@ export default function ThreeDViewerClient() {
                 <>
                   <AlertCircle
                     size={32}
-                    className="mx-auto text-amber-500"
+                    className="mx-auto text-ink"
                     strokeWidth={1.5}
                   />
                   <p className="text-sm font-medium text-ink">
@@ -2433,7 +2433,7 @@ export default function ThreeDViewerClient() {
                     Complete the checkout in the popup. Conversion will start
                     automatically once payment goes through.
                   </p>
-                  <div className="inline-flex items-center gap-1.5 text-xs text-grey/70">
+                  <div className="inline-flex items-center gap-1.5 text-xs text-grey">
                     <ExternalLink size={11} strokeWidth={1.5} />
                     Popup not showing?{" "}
                     <button
@@ -2450,13 +2450,13 @@ export default function ThreeDViewerClient() {
 
           {/* Guest unlock note */}
           {batchDone && guestEmail && !session?.user?.email && (
-            <div className="flex items-start gap-2 px-3 py-2.5 bg-sky-50 border border-sky-200 rounded-xl">
+            <div className="flex items-start gap-2 px-3 py-2.5 bg-lime/50 border border-ink rounded-xl">
               <Zap
                 size={13}
-                className="text-sky-500 shrink-0 mt-0.5"
+                className="text-ink shrink-0 mt-0.5"
                 strokeWidth={1.5}
               />
-              <p className="text-xs text-sky-800">
+              <p className="text-xs text-ink">
                 Your 24-hour pass is active.{" "}
                 <a
                   href={`/auth/signin?callbackUrl=/tools/3d-viewer`}
@@ -2472,13 +2472,13 @@ export default function ThreeDViewerClient() {
           {/* Done: download ZIP */}
           {batchDone && batchZipBlob && (
             <div className="space-y-4">
-              <div className="flex items-center gap-2.5 px-4 py-3 bg-[#F0FDF4] border border-[#BBF7D0] rounded-xl">
+              <div className="flex items-center gap-2.5 px-4 py-3 bg-lime/50 border border-ink rounded-xl">
                 <CheckCircle2
                   size={16}
-                  className="text-emerald-600 shrink-0"
+                  className="text-ink shrink-0"
                   strokeWidth={1.5}
                 />
-                <p className="text-sm text-emerald-800">
+                <p className="text-sm text-ink">
                   <span className="font-semibold">
                     {batchFiles.filter((f) => f.status === "done").length} file
                     {batchFiles.filter((f) => f.status === "done").length !== 1
@@ -2529,8 +2529,8 @@ export default function ThreeDViewerClient() {
                   <RotateCcw size={11} strokeWidth={1.5} />
                   Convert another batch
                 </button>
-                <div className="flex items-center gap-1.5 text-xs text-grey/70">
-                  <Lock size={11} strokeWidth={1.5} className="text-[#10B981]" />
+                <div className="flex items-center gap-1.5 text-xs text-grey">
+                  <Lock size={11} strokeWidth={1.5} className="text-ink" />
                   Files never uploaded
                 </div>
               </div>
@@ -2606,7 +2606,7 @@ function CollapsibleSection({
           aria-expanded={open}
         >
           <ChevronDown
-            className={`h-3.5 w-3.5 text-grey/70 shrink-0 transition-transform ${open ? "" : "-rotate-90"}`}
+            className={`h-3.5 w-3.5 text-grey shrink-0 transition-transform ${open ? "" : "-rotate-90"}`}
             strokeWidth={2}
           />
           <span className="text-xs font-semibold text-ink truncate">

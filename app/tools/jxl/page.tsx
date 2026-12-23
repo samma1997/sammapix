@@ -136,7 +136,7 @@ export default function JxlConverterPage() {
       />
       <MetaViewContent contentName="JXL Converter" contentCategory="tool" />
 
-      <main className="min-h-screen bg-white dark:bg-[#191919]">
+      <main className="min-h-screen bg-white">
         {/* Hero — Split layout: text left, animated demo right */}
         <section className="flex flex-col gap-3 bg-white px-4 pb-7 pt-5 text-ink md:gap-5 md:px-14 md:pb-16 md:pt-10">
         <ToolHero
@@ -175,13 +175,13 @@ export default function JxlConverterPage() {
               },
             ].map((s) => (
               <div key={s.step} className="text-center">
-                <div className="inline-flex items-center justify-center h-8 w-8 rounded-full bg-paper text-sm font-bold text-ink mb-3">
+                <div className="mb-3 flex h-10 w-10 items-center justify-center bg-lime font-display text-lg font-bold text-ink">
                   {s.step}
                 </div>
                 <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
                   {s.title}
                 </h3>
-                <p className="text-xs text-grey leading-[1.65]">{s.desc}</p>
+                <p className="text-[13px] md:text-sm text-grey leading-[1.65]">{s.desc}</p>
               </div>
             ))}
           </div>
@@ -189,25 +189,25 @@ export default function JxlConverterPage() {
 
         {/* What is JXL section */}
         <section className="max-w-[760px] px-[18px] md:px-14 pb-8">
-          <div className="border border-hair p-6 bg-paper">
+          <div className="rounded-2xl bg-paper p-5">
             <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
               Why JPEG XL?
             </h2>
-            <div className="grid sm:grid-cols-2 gap-4 text-xs text-grey leading-relaxed">
+            <div className="grid sm:grid-cols-2 gap-4 text-[13px] md:text-sm text-grey leading-[1.65]">
               <div>
-                <p className="font-medium text-ink mb-1">Superior compression</p>
+                <p className="font-bold text-ink mb-1">Superior compression</p>
                 <p>30&ndash;60% smaller than JPEG at equivalent quality. Even better than WebP and AVIF for photographic content.</p>
               </div>
               <div>
-                <p className="font-medium text-ink mb-1">Lossless &amp; lossy</p>
+                <p className="font-bold text-ink mb-1">Lossless &amp; lossy</p>
                 <p>Supports both modes. Lossless JXL is 35% smaller than PNG. Can also losslessly recompress existing JPEG files.</p>
               </div>
               <div>
-                <p className="font-medium text-ink mb-1">HDR &amp; wide color</p>
+                <p className="font-bold text-ink mb-1">HDR &amp; wide color</p>
                 <p>Native support for HDR, 10-bit and higher color depth, and wide color gamuts like Display P3.</p>
               </div>
               <div>
-                <p className="font-medium text-ink mb-1">Growing browser support</p>
+                <p className="font-bold text-ink mb-1">Growing browser support</p>
                 <p>Safari 17+ supports JXL natively. Chrome is re-adding support. An ISO standard (18181) since 2022.</p>
               </div>
             </div>
@@ -230,15 +230,15 @@ export default function JxlConverterPage() {
             {faqSchema.mainEntity.map((faq, i) => (
               <details
                 key={i}
-                className="group border border-hair"
+                className="group border-b border-ink"
               >
-                <summary className="flex items-center justify-between px-4 py-3 cursor-pointer text-sm font-medium text-ink hover:bg-paper">
+                <summary className="flex items-center justify-between px-4 py-3 cursor-pointer text-[15px] md:text-base font-bold text-ink hover:bg-paper">
                   {faq.name}
                   <span className="text-grey group-open:rotate-45 transition-transform text-lg leading-none">
                     +
                   </span>
                 </summary>
-                <div className="px-4 pb-4 text-xs text-grey leading-relaxed">
+                <div className="px-4 pb-4 text-[13px] md:text-sm text-grey leading-[1.65]">
                   {faq.acceptedAnswer.text}
                 </div>
               </details>
@@ -247,7 +247,7 @@ export default function JxlConverterPage() {
         </section>
 
         {/* Related tools */}
-        <div className="max-w-[760px] px-[18px] md:px-14 pb-16">
+        <div>
           <RelatedTools toolId="jxl" />
         </div>
       </main>

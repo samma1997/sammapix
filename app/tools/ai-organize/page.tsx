@@ -245,17 +245,17 @@ export default function AiOrganizePage() {
 
       {/* FAQ */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
           <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Frequently Asked Questions
           </h2>
-          <dl className="divide-y divide-[#E5E5E5]">
+          <dl className="divide-y divide-hair">
             {faqItems.map((item) => (
               <div key={item.q} className="py-4">
-                <dt className="text-sm font-medium text-ink mb-1">
+                <dt className="text-[15px] md:text-base font-bold text-ink mb-1">
                   {item.q}
                 </dt>
-                <dd className="text-sm text-grey">
+                <dd className="text-[15px] md:text-base text-grey">
                   {item.a}
                 </dd>
               </div>

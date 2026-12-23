@@ -114,7 +114,7 @@ export default function WebLiftPage() {
 
       {/* Features */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
           <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Why use WebLift?
           </h2>
@@ -122,7 +122,7 @@ export default function WebLiftPage() {
             {features.map((f) => (
               <div
                 key={f.title}
-                className="p-5 border border-hair bg-white"
+                className="rounded-2xl bg-white p-5 shadow-[inset_0_0_0_1.5px_#0A0A0A]"
               >
                 <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
                   {f.title}
@@ -148,17 +148,17 @@ export default function WebLiftPage() {
 
       {/* FAQ */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
           <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">Frequently asked questions</h2>
-          <dl className="divide-y divide-[#E5E5E5]">
+          <dl className="divide-y divide-hair">
             {[
               { q: "Do I need an account to use WebLift?", a: "Yes, because WebLift includes AI Rename which sends a thumbnail to Google Gemini. A free account is required to prevent API abuse. The compression and WebP conversion steps run entirely in your browser." },
               { q: "Can I disable individual steps?", a: "Yes. Each step (Compress, Convert to WebP, AI Rename) can be toggled on or off before processing. If you disable AI Rename, no login is required." },
               { q: "How much smaller will my images be?", a: "Typically 60-70% smaller. The compression step reduces file size by 50-80%, and WebP conversion adds another 25-34% reduction compared to JPEG." },
             ].map((faq) => (
               <div key={faq.q} className="py-4">
-                <dt className="text-sm font-medium text-ink mb-1">{faq.q}</dt>
-                <dd className="text-sm text-grey leading-relaxed">{faq.a}</dd>
+                <dt className="text-[15px] md:text-base font-bold text-ink mb-1">{faq.q}</dt>
+                <dd className="text-[15px] md:text-base text-grey leading-[1.65]">{faq.a}</dd>
               </div>
             ))}
           </dl>

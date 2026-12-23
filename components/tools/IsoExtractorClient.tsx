@@ -372,8 +372,8 @@ export default function IsoExtractorClient() {
           className={[
             "border-2 border-dashed rounded-2xl p-10 text-center cursor-pointer transition-colors",
             dragOver
-              ? "border-[#0EA5E9] bg-[#0EA5E9]/5 dark:bg-[#0EA5E9]/10"
-              : "border-[#E5E5E5] dark:border-[#2A2A2A] hover:border-[#0EA5E9] hover:bg-[#0EA5E9]/5 dark:hover:bg-[#0EA5E9]/10",
+              ? "border-ink bg-lime/50 "
+              : "border-hair hover:border-ink hover:bg-lime/50 ",
           ].join(" ")}
           onDragOver={(e) => { e.preventDefault(); setDragOver(true); }}
           onDragLeave={() => setDragOver(false)}
@@ -390,21 +390,21 @@ export default function IsoExtractorClient() {
             onChange={onInputChange}
           />
           <FolderArchive
-            className="mx-auto mb-4 text-[#0EA5E9]"
+            className="mx-auto mb-4 text-ink"
             size={40}
             strokeWidth={1.5}
           />
-          <p className="text-base font-medium text-[#171717] dark:text-[#E5E5E5] mb-1">
+          <p className="text-base font-medium text-ink mb-1">
             Drop an ISO disc image here
           </p>
-          <p className="text-sm text-[#737373] dark:text-[#A3A3A3] mb-4">
+          <p className="text-sm text-grey mb-4">
             .iso — click to select from your computer
           </p>
-          <span className="inline-flex items-center gap-1.5 text-xs text-[#A3A3A3] dark:text-[#525252]">
+          <span className="inline-flex items-center gap-1.5 text-xs text-grey ">
             <Lock size={11} />
             Files never leave your device. 100% in-browser.
           </span>
-          <p className="text-xs text-[#A3A3A3] dark:text-[#525252] mt-1">
+          <p className="text-xs text-grey mt-1">
             ISO9660 disc images supported. No mount, no burn needed.
           </p>
         </div>
@@ -412,27 +412,27 @@ export default function IsoExtractorClient() {
 
       {/* ── LOADING / EXTRACTING ── */}
       {(uiState === "loading" || uiState === "extracting") && (
-        <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-2xl p-8 text-center">
+        <div className="border border-hair rounded-2xl p-8 text-center">
           <Loader2
-            className="mx-auto mb-4 text-[#0EA5E9] animate-spin"
+            className="mx-auto mb-4 text-ink animate-spin"
             size={36}
             strokeWidth={1.5}
           />
-          <p className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5] mb-2">
+          <p className="text-sm font-medium text-ink mb-2">
             {uiState === "loading"
               ? "Reading disc image..."
               : `Extracting files ${progress}%`}
           </p>
           {uiState === "extracting" && (
             <>
-              <div className="w-full bg-[#F5F5F5] dark:bg-[#252525] rounded-full h-1.5 overflow-hidden mt-4">
+              <div className="w-full bg-paper rounded-full h-1.5 overflow-hidden mt-4">
                 <div
-                  className="h-full bg-[#0EA5E9] transition-all duration-200 rounded-full"
+                  className="h-full bg-lime transition-all duration-200 rounded-full"
                   style={{ width: `${progress}%` }}
                 />
               </div>
               {entries.length > 0 && (
-                <p className="text-xs text-[#A3A3A3] dark:text-[#525252] mt-2">
+                <p className="text-xs text-grey mt-2">
                   {readyEntries.length} / {fileEntries.length} files extracted
                 </p>
               )}
@@ -443,18 +443,18 @@ export default function IsoExtractorClient() {
 
       {/* ── ERROR ── */}
       {uiState === "error" && (
-        <div className="border border-red-200 dark:border-red-900/40 bg-red-50 dark:bg-red-950/20 rounded-2xl p-6 flex flex-col items-center text-center gap-3">
-          <AlertCircle size={28} className="text-red-500" strokeWidth={1.5} />
-          <p className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5]">
+        <div className="border border-[#B42318] bg-white rounded-2xl p-6 flex flex-col items-center text-center gap-3">
+          <AlertCircle size={28} className="text-[#B42318]" strokeWidth={1.5} />
+          <p className="text-sm font-medium text-ink ">
             {errorMsg || "Could not open this disc image."}
           </p>
-          <p className="text-xs text-[#737373] dark:text-[#A3A3A3]">
+          <p className="text-xs text-grey ">
             Some disc images use the UDF filesystem which may not be readable;
             ISO9660 images work best.
           </p>
           <button
             onClick={handleReset}
-            className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium bg-[#171717] dark:bg-white text-white dark:text-[#171717] rounded-lg hover:opacity-90 transition-opacity"
+            className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium bg-ink text-white rounded-lg hover:opacity-90 transition-opacity"
           >
             <RotateCcw size={14} strokeWidth={1.5} />
             Try another file
@@ -466,14 +466,14 @@ export default function IsoExtractorClient() {
       {uiState === "results" && sourceFile && (
         <div className="space-y-4">
           {/* Summary */}
-          <div className="flex items-center gap-2.5 px-4 py-3 bg-[#F0FDF4] dark:bg-[#052E16]/40 border border-[#BBF7D0] dark:border-[#166534]/40 rounded-xl">
+          <div className="flex items-center gap-2.5 px-4 py-3 bg-lime/50 border border-ink rounded-xl">
             <CheckCircle2
               size={16}
-              className="text-emerald-600 dark:text-emerald-400 shrink-0"
+              className="text-ink shrink-0"
               strokeWidth={1.5}
             />
             <div className="flex-1 min-w-0">
-              <p className="text-sm text-emerald-800 dark:text-emerald-300">
+              <p className="text-sm text-ink ">
                 <span className="font-semibold">
                   {fileEntries.length} file{fileEntries.length !== 1 ? "s" : ""}
                   {dirEntries.length > 0 &&
@@ -488,12 +488,12 @@ export default function IsoExtractorClient() {
 
           {/* Actions row */}
           <div className="flex items-center justify-between gap-2">
-            <p className="text-xs text-[#737373] dark:text-[#A3A3A3]">
+            <p className="text-xs text-grey ">
               Click any file to download it individually.
             </p>
             <button
               onClick={handleReset}
-              className="inline-flex items-center gap-1 px-3 py-1.5 text-xs text-[#737373] dark:text-[#A3A3A3] hover:text-[#171717] dark:hover:text-[#E5E5E5] border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg transition-colors"
+              className="inline-flex items-center gap-1 px-3 py-1.5 text-xs text-grey hover:text-ink border border-hair rounded-lg transition-colors"
             >
               <RotateCcw size={11} strokeWidth={1.5} />
               New file
@@ -501,24 +501,24 @@ export default function IsoExtractorClient() {
           </div>
 
           {/* Privacy note */}
-          <div className="flex items-center gap-2 px-3 py-2 bg-[#F5F5F5] dark:bg-[#252525] rounded-lg">
-            <Lock size={13} className="text-[#10B981] shrink-0" strokeWidth={1.5} />
-            <p className="text-xs text-[#737373] dark:text-[#A3A3A3]">
+          <div className="flex items-center gap-2 px-3 py-2 bg-paper rounded-lg">
+            <Lock size={13} className="text-ink shrink-0" strokeWidth={1.5} />
+            <p className="text-xs text-grey ">
               Files were extracted locally in your browser and are never uploaded.
             </p>
           </div>
 
           {/* Download all as ZIP — moment of value */}
           {fileEntries.length > 1 && (
-            <div className="flex items-center gap-3 px-4 py-3.5 bg-white dark:bg-[#191919] border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-xl">
-              <div className="w-9 h-9 rounded-lg bg-[#0EA5E9]/10 flex items-center justify-center shrink-0">
-                <FolderArchive size={17} className="text-[#0EA5E9]" strokeWidth={1.75} />
+            <div className="flex items-center gap-3 px-4 py-3.5 bg-white border border-hair rounded-xl">
+              <div className="w-9 h-9 rounded-lg bg-lime/50 flex items-center justify-center shrink-0">
+                <FolderArchive size={17} className="text-ink" strokeWidth={1.75} />
               </div>
               <div className="flex-1 min-w-0">
-                <p className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5]">
+                <p className="text-sm font-semibold text-ink ">
                   Save all {fileEntries.length} files at once
                 </p>
-                <p className="text-xs text-[#737373] dark:text-[#A3A3A3]">
+                <p className="text-xs text-grey ">
                   {isPro
                     ? "Bundle everything into one .zip — folder structure preserved."
                     : "Skip saving them one by one. One .zip with a Day Pass or Pro."}
@@ -527,7 +527,7 @@ export default function IsoExtractorClient() {
               <button
                 onClick={downloadAllZip}
                 disabled={zipBuilding}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold bg-[#171717] dark:bg-white text-white dark:text-[#171717] rounded-lg hover:opacity-90 active:scale-[0.98] transition-all disabled:opacity-50 shrink-0"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold bg-ink text-white rounded-lg hover:opacity-90 active:scale-[0.98] transition-all disabled:opacity-50 shrink-0"
               >
                 {zipBuilding ? (
                   <Loader2 size={13} strokeWidth={1.75} className="animate-spin" />
@@ -540,34 +540,34 @@ export default function IsoExtractorClient() {
           )}
 
           {/* File list */}
-          <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-xl overflow-hidden divide-y divide-[#F5F5F5] dark:divide-[#252525]">
+          <div className="border border-hair rounded-xl overflow-hidden divide-y divide-hair ">
             {entries.map((entry) => (
               <div
                 key={entry.name}
                 className={[
-                  "flex items-center gap-3 px-4 py-3 bg-white dark:bg-[#191919] transition-colors group",
-                  !entry.isDir ? "hover:bg-[#FAFAFA] dark:hover:bg-[#252525]" : "",
+                  "flex items-center gap-3 px-4 py-3 bg-white transition-colors group",
+                  !entry.isDir ? "hover:bg-paper " : "",
                 ].join(" ")}
               >
                 {entry.isDir ? (
                   <Folder
                     size={16}
-                    className="text-[#F59E0B] shrink-0"
+                    className="text-ink shrink-0"
                     strokeWidth={1.5}
                   />
                 ) : (
                   <FileText
                     size={16}
-                    className="text-[#A3A3A3] shrink-0"
+                    className="text-grey shrink-0"
                     strokeWidth={1.5}
                   />
                 )}
                 <div className="flex-1 min-w-0">
-                  <p className="text-sm text-[#171717] dark:text-[#E5E5E5] truncate">
+                  <p className="text-sm text-ink truncate">
                     {entry.name}
                   </p>
                   {!entry.isDir && (
-                    <p className="text-xs text-[#A3A3A3] dark:text-[#525252]">
+                    <p className="text-xs text-grey ">
                       {formatBytes(entry.size)}
                     </p>
                   )}
@@ -575,7 +575,7 @@ export default function IsoExtractorClient() {
                 {!entry.isDir && entry.status === "ready" && entry.buffer ? (
                   <button
                     onClick={() => downloadSingle(entry)}
-                    className="opacity-0 group-hover:opacity-100 inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium text-[#0EA5E9] border border-[#0EA5E9]/30 rounded-md hover:bg-[#0EA5E9]/10 transition-all"
+                    className="opacity-0 group-hover:opacity-100 inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium text-ink border border-ink rounded-md hover:bg-lime/50 transition-all"
                     aria-label={`Download ${basename(entry.name)}`}
                   >
                     <Download size={11} strokeWidth={1.5} />
@@ -584,7 +584,7 @@ export default function IsoExtractorClient() {
                 ) : !entry.isDir && entry.status === "pending" ? (
                   <Loader2
                     size={14}
-                    className="text-[#A3A3A3] animate-spin shrink-0"
+                    className="text-grey animate-spin shrink-0"
                     strokeWidth={1.5}
                   />
                 ) : null}
@@ -592,7 +592,7 @@ export default function IsoExtractorClient() {
             ))}
           </div>
 
-          <p className="text-xs text-[#A3A3A3] dark:text-[#525252] text-center">
+          <p className="text-xs text-grey text-center">
             Folder structure is preserved exactly as stored on the disc.
           </p>
         </div>
@@ -600,12 +600,12 @@ export default function IsoExtractorClient() {
 
       {/* CTA links (idle / error) */}
       {(uiState === "idle" || uiState === "error") && (
-        <div className="mt-6 flex flex-wrap gap-3 justify-center text-xs text-[#A3A3A3] dark:text-[#525252]">
+        <div className="mt-6 flex flex-wrap gap-3 justify-center text-xs text-grey ">
           <span className="flex items-center gap-1">
             Need to open a RAR archive?{" "}
             <Link
               href="/tools/unrar"
-              className="text-[#0EA5E9] hover:underline inline-flex items-center gap-0.5"
+              className="text-ink hover:underline inline-flex items-center gap-0.5"
             >
               Open RAR Online <ChevronRight size={10} />
             </Link>
@@ -614,7 +614,7 @@ export default function IsoExtractorClient() {
             Need to open a .7z file?{" "}
             <Link
               href="/tools/open-7z"
-              className="text-[#0EA5E9] hover:underline inline-flex items-center gap-0.5"
+              className="text-ink hover:underline inline-flex items-center gap-0.5"
             >
               Open 7z Online <ChevronRight size={10} />
             </Link>

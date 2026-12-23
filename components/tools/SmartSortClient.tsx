@@ -425,7 +425,7 @@ export default function SmartSortClient() {
     return (
       <section className="py-10 px-4 sm:px-6 bg-white">
         <div className="max-w-3xl mx-auto flex justify-center">
-          <Loader2 className="h-5 w-5 animate-spin text-grey/70" strokeWidth={1.5} />
+          <Loader2 className="h-5 w-5 animate-spin text-grey" strokeWidth={1.5} />
         </div>
       </section>
     );
@@ -475,16 +475,16 @@ export default function SmartSortClient() {
               border-[1.5px] border-dashed rounded-lg cursor-pointer transition-all
               ${isDragActive
                 ? "border-ink bg-lime/50"
-                : "border-[#D4D4D4] bg-paper hover:border-ink hover:bg-paper"
+                : "border-ink bg-paper hover:border-ink hover:bg-paper"
               }
             `}
           >
             <input {...getInputProps()} />
-            <Upload className="h-6 w-6 text-grey/70" strokeWidth={1.5} />
+            <Upload className="h-6 w-6 text-grey" strokeWidth={1.5} />
             <p className="text-sm text-grey">
               {isDragActive ? "Drop images here" : "Drop images or click to browse"}
             </p>
-            <p className="text-xs text-grey/70">
+            <p className="text-xs text-grey">
               JPG, PNG, WebP, GIF, AVIF.{" "}
               {isPro
                 ? "500 AI sorts/day (Pro)."
@@ -506,12 +506,12 @@ export default function SmartSortClient() {
                 + Add more images
               </div>
               <div className="flex items-center gap-3">
-                <span className="text-xs text-grey/70">
+                <span className="text-xs text-grey">
                   {files.length} file{files.length !== 1 ? "s" : ""}
                 </span>
                 <button
                   onClick={clearAll}
-                  className="flex items-center gap-1 text-xs text-grey/70 hover:text-[#DC2626] transition-colors"
+                  className="flex items-center gap-1 text-xs text-grey hover:text-[#B42318] transition-colors"
                 >
                   <Trash2 className="h-3 w-3" strokeWidth={1.5} />
                   Clear
@@ -524,22 +524,22 @@ export default function SmartSortClient() {
               <div className="space-y-2">
                 {/* AI usage badge — shown for free users */}
                 {!isPro && aiUsage !== null && (
-                  <div className="flex items-center justify-between text-xs text-grey/70">
+                  <div className="flex items-center justify-between text-xs text-grey">
                     <span>
                       AI:{" "}
                       <span
                         className={
                           aiUsage.remaining === 0
-                            ? "text-[#DC2626] font-medium"
+                            ? "text-[#B42318] font-medium"
                             : aiUsage.remaining <= 3
-                            ? "text-[#D97706] font-medium"
+                            ? "text-ink font-medium"
                             : "text-grey"
                         }
                       >
                         {aiUsage.used}/{aiUsage.limit} used today
                       </span>
                       {aiUsage.remaining > 0 && (
-                        <span className="ml-1 text-grey/70">
+                        <span className="ml-1 text-grey">
                           ({aiUsage.remaining} remaining)
                         </span>
                       )}
@@ -582,7 +582,7 @@ export default function SmartSortClient() {
 
             {/* Progress bar */}
             {sorting && (
-              <div className="w-full bg-[#E5E5E5] rounded-full h-1.5">
+              <div className="w-full bg-hair rounded-full h-1.5">
                 <div
                   className="bg-ink h-1.5 rounded-full transition-all duration-300"
                   style={{ width: `${progress.total > 0 ? (progress.done / progress.total) * 100 : 0}%` }}
@@ -592,10 +592,10 @@ export default function SmartSortClient() {
 
             {/* Limit error / upsell */}
             {limitError && (
-              <div className="flex items-start gap-2 px-3 py-2.5 rounded-md bg-[#FEF2F2] border border-[#FECACA]">
-                <AlertCircle className="h-4 w-4 text-[#DC2626] mt-0.5 shrink-0" strokeWidth={1.5} />
+              <div className="flex items-start gap-2 px-3 py-2.5 rounded-md bg-white border border-[#B42318]">
+                <AlertCircle className="h-4 w-4 text-[#B42318] mt-0.5 shrink-0" strokeWidth={1.5} />
                 <div className="flex-1 min-w-0">
-                  <p className="text-xs text-[#DC2626]">{limitError}</p>
+                  <p className="text-xs text-[#B42318]">{limitError}</p>
                   {!isPro && (
                     <a
                       href="/dashboard/upgrade"
@@ -627,14 +627,14 @@ export default function SmartSortClient() {
                         >
                           <div className="flex items-center gap-2">
                             {isCollapsed ? (
-                              <ChevronRight className="h-3.5 w-3.5 text-grey/70" strokeWidth={1.5} />
+                              <ChevronRight className="h-3.5 w-3.5 text-grey" strokeWidth={1.5} />
                             ) : (
-                              <ChevronDown className="h-3.5 w-3.5 text-grey/70" strokeWidth={1.5} />
+                              <ChevronDown className="h-3.5 w-3.5 text-grey" strokeWidth={1.5} />
                             )}
                             <span className="text-sm font-medium text-ink">
                               {CATEGORY_LABELS[category] || category}
                             </span>
-                            <span className="text-xs text-grey/70">
+                            <span className="text-xs text-grey">
                               {catFiles.length} file{catFiles.length !== 1 ? "s" : ""}
                             </span>
                           </div>
@@ -698,10 +698,10 @@ export default function SmartSortClient() {
 
             {/* Errors summary */}
             {files.some((f) => f.status === "error") && (
-              <div className="text-xs text-[#DC2626]">
+              <div className="text-xs text-[#B42318]">
                 {files.filter((f) => f.status === "error").length} file(s) failed to categorize.
                 {files.find((f) => f.status === "error")?.error && (
-                  <span className="ml-1 text-grey/70">
+                  <span className="ml-1 text-grey">
                     ({files.find((f) => f.status === "error")!.error})
                   </span>
                 )}

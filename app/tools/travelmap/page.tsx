@@ -54,37 +54,37 @@ export const metadata: Metadata = {
 
 const features = [
   {
-    icon: <MapPin className="h-5 w-5 text-gray-700 dark:text-[#A3A3A3]" strokeWidth={1.5} />,
+    icon: <MapPin className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "Interactive map",
     description:
       "Powered by OpenStreetMap and Leaflet. Zoom, pan, and click each pin to see the photo filename, location name, and date it was taken.",
   },
   {
-    icon: <Globe className="h-5 w-5 text-gray-700 dark:text-[#A3A3A3]" strokeWidth={1.5} />,
+    icon: <Globe className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "Counts countries",
     description:
       "TravelMap automatically groups your photos by country and shows a country breakdown with photo counts- see exactly which countries you covered.",
   },
   {
-    icon: <Navigation className="h-5 w-5 text-gray-700 dark:text-[#A3A3A3]" strokeWidth={1.5} />,
+    icon: <Navigation className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "Measures km traveled",
     description:
       "Using the Haversine formula, TravelMap calculates the straight-line distance between all your GPS points in chronological order and shows total km.",
   },
   {
-    icon: <Shield className="h-5 w-5 text-gray-700 dark:text-[#A3A3A3]" strokeWidth={1.5} />,
+    icon: <Shield className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "100% private",
     description:
       "GPS coordinates are extracted from EXIF data entirely inside your browser. Your photos never leave your device- only lat/lon values hit our API for location names.",
   },
   {
-    icon: <Camera className="h-5 w-5 text-gray-700 dark:text-[#A3A3A3]" strokeWidth={1.5} />,
+    icon: <Camera className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "Works with any camera",
     description:
       "iPhone HEIC, Android JPG, mirrorless cameras with GPS- if the file has GPS in its EXIF, TravelMap plots it. Sorted chronologically by capture date.",
   },
   {
-    icon: <MapPin className="h-5 w-5 text-gray-700 dark:text-[#A3A3A3]" strokeWidth={1.5} />,
+    icon: <MapPin className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "Export your journey",
     description:
       "Copy all coordinates as JSON for use in other apps, or open the full route in Google Maps. Use browser screenshot for a quick map image.",
@@ -172,7 +172,7 @@ export default function TravelMapPage() {
 
       {/* What is TravelMap */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
           <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">What is TravelMap?</h2>
           <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-4">
             TravelMap is a free browser-based tool that reads GPS coordinates from your photo EXIF data and visualizes them on an interactive map powered by OpenStreetMap. Each photo appears as a numbered pin, color-coded by country, connected by a dashed line in chronological order of capture date.
@@ -185,7 +185,7 @@ export default function TravelMapPage() {
 
       {/* How it works */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
           <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             How it works
           </h2>
@@ -193,17 +193,17 @@ export default function TravelMapPage() {
             {steps.map((s) => (
               <div
                 key={s.n}
-                className="p-4 border border-hair bg-white"
+                className="rounded-2xl bg-white p-5 shadow-[inset_0_0_0_1.5px_#0A0A0A]"
               >
-                <div className="h-7 w-7 rounded-full bg-paper border border-hair flex items-center justify-center mb-3">
-                  <span className="text-xs font-semibold text-grey">
+                <div className="mb-4 flex h-10 w-10 items-center justify-center bg-lime">
+                  <span className="text-[13px] md:text-sm font-semibold text-grey">
                     {s.n}
                   </span>
                 </div>
                 <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
                   {s.title}
                 </h3>
-                <p className="text-xs text-grey leading-[1.65]">
+                <p className="text-[13px] md:text-sm text-grey leading-[1.65]">
                   {s.desc}
                 </p>
               </div>
@@ -214,7 +214,7 @@ export default function TravelMapPage() {
 
       {/* Features */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
           <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Why TravelMap?
           </h2>
@@ -222,9 +222,9 @@ export default function TravelMapPage() {
             {features.map((f) => (
               <div
                 key={f.title}
-                className="p-5 border border-hair bg-white"
+                className="rounded-2xl bg-white p-5 shadow-[inset_0_0_0_1.5px_#0A0A0A]"
               >
-                <div className="h-9 w-9 border border-hair bg-paper flex items-center justify-center mb-4">
+                <div className="mb-4 flex h-10 w-10 items-center justify-center bg-lime">
                   {f.icon}
                 </div>
                 <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
@@ -241,7 +241,7 @@ export default function TravelMapPage() {
 
       {/* FAQ */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
           <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Common questions
           </h2>
@@ -265,10 +265,10 @@ export default function TravelMapPage() {
 
       {/* Related guide */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
-          <div className="border border-hair p-4 bg-paper">
-            <p className="text-xs text-grey uppercase tracking-wide mb-1">📖 Related guide</p>
-            <a href="/blog/create-travel-photo-map" className="text-sm font-medium text-ink hover:text-ink flex items-center gap-1">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
+          <div className="rounded-2xl bg-paper p-5">
+            <p className="font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-grey mb-1">📖 Related guide</p>
+            <a href="/blog/create-travel-photo-map" className="text-[15px] md:text-base font-bold text-ink flex items-center gap-1">
               Turn Your GPS Photos into a Travel Map →
             </a>
           </div>

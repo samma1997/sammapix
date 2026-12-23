@@ -175,14 +175,14 @@ export default function PassportPhotoClient({ defaultCountry }: { defaultCountry
           onDragOver={(e) => e.preventDefault()}
           onDrop={onDrop}
           onClick={() => inputRef.current?.click()}
-          className="border-[1.5px] border-dashed border-[#D4D4D4] rounded-lg
+          className="border-[1.5px] border-dashed border-ink rounded-lg
                      bg-paper hover:bg-paper
                      transition-colors cursor-pointer flex flex-col items-center justify-center
                      py-16 px-6 text-center"
         >
           <div className="w-12 h-12 rounded-full bg-paper border border-hair flex items-center justify-center mb-4">
             <Camera
-              className="h-6 w-6 text-grey/70"
+              className="h-6 w-6 text-grey"
               strokeWidth={1.5}
             />
           </div>
@@ -190,7 +190,7 @@ export default function PassportPhotoClient({ defaultCountry }: { defaultCountry
             Drag & drop your photo here, or{" "}
             <span className="text-ink font-medium">browse</span>
           </p>
-          <p className="text-xs text-grey/70">
+          <p className="text-xs text-grey">
             JPG, PNG or WebP — max 20 MB
           </p>
           <input
@@ -217,12 +217,12 @@ export default function PassportPhotoClient({ defaultCountry }: { defaultCountry
               <p className="text-sm font-medium text-ink truncate">
                 {file.name}
               </p>
-              <p className="text-xs text-grey/70 mt-0.5">
+              <p className="text-xs text-grey mt-0.5">
                 {(file.size / 1024).toFixed(0)} KB
               </p>
               <button
                 onClick={handleReset}
-                className="mt-2 inline-flex items-center gap-1 text-xs text-grey hover:text-[#DC2626] transition-colors"
+                className="mt-2 inline-flex items-center gap-1 text-xs text-grey hover:text-[#B42318] transition-colors"
               >
                 <X className="h-3 w-3" strokeWidth={2} />
                 Remove
@@ -248,12 +248,12 @@ export default function PassportPhotoClient({ defaultCountry }: { defaultCountry
                   <p className="text-sm font-medium text-ink">
                     {selectedPreset.label}
                   </p>
-                  <p className="text-[11px] text-grey/70">
+                  <p className="text-[11px] text-grey">
                     {selectedPreset.widthPx} &times; {selectedPreset.heightPx} px
                   </p>
                 </div>
               </div>
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" className={`text-grey/70 transition-transform ${countryDropdownOpen ? "rotate-180" : ""}`}>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" className={`text-grey transition-transform ${countryDropdownOpen ? "rotate-180" : ""}`}>
                 <path d="M4 6L8 10L12 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
               </svg>
             </button>
@@ -269,13 +269,13 @@ export default function PassportPhotoClient({ defaultCountry }: { defaultCountry
                     onChange={(e) => setCountrySearch(e.target.value)}
                     placeholder="Search country or visa type..."
                     autoFocus
-                    className="w-full px-3 py-2 text-sm rounded-md border border-hair bg-paper text-ink placeholder:text-grey/70 focus:outline-none focus:border-ink"
+                    className="w-full px-3 py-2 text-sm rounded-md border border-ink bg-paper text-ink placeholder:text-grey focus:outline-none focus:border-ink"
                   />
                 </div>
                 {/* Results */}
                 <div className="max-h-64 overflow-y-auto">
                   {filteredPresets.length === 0 ? (
-                    <p className="px-4 py-3 text-xs text-grey/70">No countries found</p>
+                    <p className="px-4 py-3 text-xs text-grey">No countries found</p>
                   ) : (
                     filteredPresets.map((preset) => (
                       <button
@@ -296,9 +296,9 @@ export default function PassportPhotoClient({ defaultCountry }: { defaultCountry
                           <p className="text-sm font-medium text-ink truncate">
                             {preset.label}
                           </p>
-                          <p className="text-[11px] text-grey/70">{preset.description}</p>
+                          <p className="text-[11px] text-grey">{preset.description}</p>
                         </div>
-                        <span className="text-[11px] text-grey/70 shrink-0 tabular-nums">
+                        <span className="text-[11px] text-grey shrink-0 tabular-nums">
                           {preset.widthPx}&times;{preset.heightPx}
                         </span>
                         {selectedPreset.country === preset.country && (
@@ -309,7 +309,7 @@ export default function PassportPhotoClient({ defaultCountry }: { defaultCountry
                   )}
                 </div>
                 {!countrySearch && (
-                  <p className="px-3 py-2 text-[10px] text-grey/70 border-t border-hair">
+                  <p className="px-3 py-2 text-[10px] text-grey border-t border-hair">
                     Showing top 12 &mdash; type to search all {PASSPORT_PRESETS.length} countries
                   </p>
                 )}
@@ -323,7 +323,7 @@ export default function PassportPhotoClient({ defaultCountry }: { defaultCountry
               <p className="text-sm font-medium text-ink">
                 Remove background
               </p>
-              <p className="text-xs text-grey/70">
+              <p className="text-xs text-grey">
                 Replace with pure white — standard for passports
               </p>
             </div>
@@ -333,13 +333,13 @@ export default function PassportPhotoClient({ defaultCountry }: { defaultCountry
               className={`relative w-10 h-[22px] rounded-full transition-colors ${
                 removeBg
                   ? "bg-ink"
-                  : "bg-[#E5E5E5]"
+                  : "bg-hair"
               }`}
               role="switch"
               aria-checked={removeBg}
             >
               <span
-                className={`block w-[18px] h-[18px] rounded-full bg-white border border-[#D4D4D4] shadow-sm transition-transform ${
+                className={`block w-[18px] h-[18px] rounded-full bg-white border border-ink shadow-sm transition-transform ${
                   removeBg ? "translate-x-[20px]" : "translate-x-[2px]"
                 }`}
               />
@@ -348,7 +348,7 @@ export default function PassportPhotoClient({ defaultCountry }: { defaultCountry
 
           {/* Error message */}
           {error && (
-            <div className="p-3 rounded-md border border-[#DC2626]/30 bg-[#DC2626]/[0.04] text-sm text-[#DC2626]">
+            <div className="p-3 rounded-md border border-[#B42318] bg-white text-sm text-[#B42318]">
               {error}
             </div>
           )}
@@ -371,7 +371,7 @@ export default function PassportPhotoClient({ defaultCountry }: { defaultCountry
                 <Loader2 className="h-4 w-4 animate-spin" strokeWidth={2} />
                 <span>{progressLabel || "Processing\u2026"}</span>
               </div>
-              <div className="w-full h-1.5 rounded-full bg-[#E5E5E5] overflow-hidden">
+              <div className="w-full h-1.5 rounded-full bg-hair overflow-hidden">
                 <div
                   className="h-full bg-ink rounded-full transition-all duration-300"
                   style={{ width: `${progress}%` }}
@@ -383,7 +383,7 @@ export default function PassportPhotoClient({ defaultCountry }: { defaultCountry
           {/* Result */}
           {stage === "done" && result && resultUrl && (
             <div className="space-y-4">
-              <div className="flex items-center gap-2 text-sm text-[#16A34A] font-medium">
+              <div className="flex items-center gap-2 text-sm text-ink font-medium">
                 <CheckCircle2 className="h-4 w-4" strokeWidth={2} />
                 Passport photo ready!
               </div>
@@ -392,7 +392,7 @@ export default function PassportPhotoClient({ defaultCountry }: { defaultCountry
               <div className="grid grid-cols-2 gap-4">
                 {/* Original */}
                 <div className="text-center">
-                  <p className="text-xs uppercase tracking-wide text-grey/70 mb-2">
+                  <p className="text-xs uppercase tracking-wide text-grey mb-2">
                     Original
                   </p>
                   <div className="border border-hair rounded-md overflow-hidden bg-paper aspect-[3/4] flex items-center justify-center">
@@ -406,7 +406,7 @@ export default function PassportPhotoClient({ defaultCountry }: { defaultCountry
                 </div>
                 {/* Result */}
                 <div className="text-center">
-                  <p className="text-xs uppercase tracking-wide text-grey/70 mb-2">
+                  <p className="text-xs uppercase tracking-wide text-grey mb-2">
                     Passport photo
                   </p>
                   <div className="border border-ink rounded-md overflow-hidden bg-white aspect-[3/4] flex items-center justify-center">

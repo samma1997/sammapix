@@ -60,19 +60,19 @@ export const metadata: Metadata = {
 
 const features = [
   {
-    icon: <Circle className="h-5 w-5 text-gray-700 dark:text-gray-300" strokeWidth={1.5} />,
+    icon: <Circle className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "Circle and rounded corners",
     description:
       "Choose between a perfect circle (cropped from the center on the shortest side) or rounded corners with a custom radius from 4 to 400 px. Both modes output a transparent PNG so the background stays invisible on any surface.",
   },
   {
-    icon: <Shield className="h-5 w-5 text-gray-700 dark:text-gray-300" strokeWidth={1.5} />,
+    icon: <Shield className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "Fully private, no upload",
     description:
       "All processing runs in your browser using the native Canvas API and a clip path. Your images never leave your device and are never stored on any server.",
   },
   {
-    icon: <CheckCircle2 className="h-5 w-5 text-gray-700 dark:text-gray-300" strokeWidth={1.5} />,
+    icon: <CheckCircle2 className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "Batch with ZIP download",
     description:
       "Drop up to 20 images at once (free) or 200 on Pro. Apply the same shape to every file in one click and download a ZIP archive with all rounded PNGs.",
@@ -124,7 +124,7 @@ export default function RoundImagePage() {
 
       {/* Features */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
           <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Why round images in your browser?
           </h2>
@@ -132,9 +132,9 @@ export default function RoundImagePage() {
             {features.map((f) => (
               <div
                 key={f.title}
-                className="p-5 border border-hair bg-white"
+                className="rounded-2xl bg-white p-5 shadow-[inset_0_0_0_1.5px_#0A0A0A]"
               >
-                <div className="h-9 w-9 border border-hair bg-paper flex items-center justify-center mb-4">
+                <div className="mb-4 flex h-10 w-10 items-center justify-center bg-lime">
                   {f.icon}
                 </div>
                 <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
@@ -149,7 +149,7 @@ export default function RoundImagePage() {
 
       {/* SEO content */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
           <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             When do you need to round an image?
           </h2>
@@ -157,7 +157,7 @@ export default function RoundImagePage() {
             Circular profile pictures are the standard on every social platform — LinkedIn, Twitter, Instagram, Slack, Discord and most CMS editors all display avatars in a circle. Preparing your photo as a circle before upload ensures it is cropped exactly the way you want it rather than relying on the platform&apos;s auto-crop.
           </p>
           <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-4">
-            Rounded corners give product thumbnails, blog headers and UI mockups a polished, modern feel. A 16–24 px radius matches typical CSS <code className="text-[11px] bg-paper px-1">border-radius</code> values for cards; a 48–80 px radius creates pill-shaped badges.
+            Rounded corners give product thumbnails, blog headers and UI mockups a polished, modern feel. A 16–24 px radius matches typical CSS <code className="bg-paper px-1.5 py-0.5 font-mono text-[13px] text-ink">border-radius</code> values for cards; a 48–80 px radius creates pill-shaped badges.
           </p>
           <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
             What does &quot;transparent background&quot; mean?
@@ -175,15 +175,15 @@ export default function RoundImagePage() {
             Can I set the corner radius in percent?
           </h3>
           <p className="text-[15px] md:text-base text-grey leading-[1.65]">
-            The slider works in pixels and the radius is capped at half the shortest side of each image. For an effect equivalent to CSS <code className="text-[11px] bg-paper px-1">border-radius: 50%</code> (a circle), use Circle mode instead of Rounded corners with a very large radius. This avoids the elliptical distortion that can occur when a large px radius is applied to a non-square image.
+            The slider works in pixels and the radius is capped at half the shortest side of each image. For an effect equivalent to CSS <code className="bg-paper px-1.5 py-0.5 font-mono text-[13px] text-ink">border-radius: 50%</code> (a circle), use Circle mode instead of Rounded corners with a very large radius. This avoids the elliptical distortion that can occur when a large px radius is applied to a non-square image.
           </p>
         </div>
       </section>
 
       {/* Internal links */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
-          <p className="text-xs text-grey leading-[1.65]">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
+          <p className="text-[13px] md:text-sm text-grey leading-[1.65]">
             After rounding your image, you may want to{" "}
             <Link href="/tools/croproatio" className="underline hover:text-grey">
               crop it to an exact aspect ratio first

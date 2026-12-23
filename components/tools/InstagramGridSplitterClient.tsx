@@ -299,9 +299,9 @@ export default function InstagramGridSplitterClient() {
     return (
       <div className="max-w-2xl mx-auto px-4 sm:px-6 pt-6 pb-16">
         {error && (
-          <div className="mb-4 flex items-start gap-2 px-4 py-3 border border-[#FDE68A] bg-[#FFFBEB] rounded-md">
-            <AlertCircle className="h-4 w-4 text-[#D97706] shrink-0 mt-0.5" strokeWidth={1.5} />
-            <p className="text-xs text-[#B45309]">{error}</p>
+          <div className="mb-4 flex items-start gap-2 px-4 py-3 border border-ink bg-paper rounded-md">
+            <AlertCircle className="h-4 w-4 text-ink shrink-0 mt-0.5" strokeWidth={1.5} />
+            <p className="text-xs text-ink">{error}</p>
           </div>
         )}
         <div
@@ -311,8 +311,8 @@ export default function InstagramGridSplitterClient() {
           className={[
             "border-2 border-dashed rounded-lg p-10 sm:p-14 text-center cursor-pointer transition-colors",
             isDragOver
-              ? "border-ink bg-[#F6F6F1]"
-              : "border-[#D4D4D4] bg-paper hover:border-ink hover:bg-paper",
+              ? "border-ink bg-paper"
+              : "border-ink bg-paper hover:border-ink hover:bg-paper",
           ].join(" ")}
           onClick={() => fileInputRef.current?.click()}
           onKeyDown={(e) => {
@@ -350,7 +350,7 @@ export default function InstagramGridSplitterClient() {
                 Works best with square or panoramic images for Instagram puzzle feeds
               </p>
             </div>
-            <p className="text-xs text-grey/70">
+            <p className="text-xs text-grey">
               100% in your browser &mdash; files never leave your device
             </p>
           </div>
@@ -367,11 +367,11 @@ export default function InstagramGridSplitterClient() {
         {/* Header */}
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <ImageIcon className="h-4 w-4 text-grey/70" strokeWidth={1.5} />
+            <ImageIcon className="h-4 w-4 text-grey" strokeWidth={1.5} />
             <span className="text-sm text-grey">
               {imageFile?.name}
               {imageDims && (
-                <span className="ml-2 text-grey/70">
+                <span className="ml-2 text-grey">
                   ({imageDims.w}&times;{imageDims.h}px)
                 </span>
               )}
@@ -379,7 +379,7 @@ export default function InstagramGridSplitterClient() {
           </div>
           <button
             onClick={handleReset}
-            className="flex items-center gap-1.5 text-xs text-grey/70 hover:text-grey transition-colors"
+            className="flex items-center gap-1.5 text-xs text-grey hover:text-grey transition-colors"
           >
             <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.5} />
             Start over
@@ -387,9 +387,9 @@ export default function InstagramGridSplitterClient() {
         </div>
 
         {error && (
-          <div className="flex items-start gap-2 px-4 py-3 border border-[#FDE68A] bg-[#FFFBEB] rounded-md">
-            <AlertCircle className="h-4 w-4 text-[#D97706] shrink-0 mt-0.5" strokeWidth={1.5} />
-            <p className="text-xs text-[#B45309]">{error}</p>
+          <div className="flex items-start gap-2 px-4 py-3 border border-ink bg-paper rounded-md">
+            <AlertCircle className="h-4 w-4 text-ink shrink-0 mt-0.5" strokeWidth={1.5} />
+            <p className="text-xs text-ink">{error}</p>
           </div>
         )}
 
@@ -425,7 +425,7 @@ export default function InstagramGridSplitterClient() {
               Custom
             </button>
           </div>
-          <p className="text-[11px] text-grey/70 mt-2">
+          <p className="text-[11px] text-grey mt-2">
             {cols}&times;{rows} = {cols * rows} tiles &mdash; files numbered in Instagram posting order (post 01 first, last tile last)
           </p>
 
@@ -440,10 +440,10 @@ export default function InstagramGridSplitterClient() {
                   max={9}
                   value={customCols}
                   onChange={(e) => setCustomCols(Math.max(1, Math.min(9, parseInt(e.target.value) || 1)))}
-                  className="w-16 px-2 py-1.5 text-sm border border-hair rounded-md focus:outline-none focus:border-ink text-ink bg-white"
+                  className="w-16 px-2 py-1.5 text-sm border border-ink rounded-md focus:outline-none focus:border-ink text-ink bg-white"
                 />
               </div>
-              <span className="text-grey/70">&times;</span>
+              <span className="text-grey">&times;</span>
               <div className="flex items-center gap-2">
                 <label className="text-xs text-grey">Rows</label>
                 <input
@@ -452,7 +452,7 @@ export default function InstagramGridSplitterClient() {
                   max={9}
                   value={customRows}
                   onChange={(e) => setCustomRows(Math.max(1, Math.min(9, parseInt(e.target.value) || 1)))}
-                  className="w-16 px-2 py-1.5 text-sm border border-hair rounded-md focus:outline-none focus:border-ink text-ink bg-white"
+                  className="w-16 px-2 py-1.5 text-sm border border-ink rounded-md focus:outline-none focus:border-ink text-ink bg-white"
                 />
               </div>
             </div>
@@ -472,7 +472,7 @@ export default function InstagramGridSplitterClient() {
               cols={cols}
               rows={rows}
             />
-            <p className="text-[11px] text-grey/70 mt-2">
+            <p className="text-[11px] text-grey mt-2">
               Each tile will be {Math.floor(imageDims.w / cols)}&times;{Math.floor(imageDims.h / rows)}px
             </p>
           </div>
@@ -495,9 +495,9 @@ export default function InstagramGridSplitterClient() {
   if (uiState === "processing") {
     return (
       <div className="max-w-2xl mx-auto flex flex-col items-center gap-6 py-16 px-4">
-        <Grid className="h-8 w-8 text-grey/70 animate-pulse" strokeWidth={1.5} />
+        <Grid className="h-8 w-8 text-grey animate-pulse" strokeWidth={1.5} />
         <div className="w-full max-w-xs">
-          <div className="flex justify-between text-xs text-grey/70 mb-2">
+          <div className="flex justify-between text-xs text-grey mb-2">
             <span>Slicing image...</span>
             <span>{progress}%</span>
           </div>
@@ -521,7 +521,7 @@ export default function InstagramGridSplitterClient() {
       {/* Toolbar */}
       <div className="flex items-center justify-between flex-wrap gap-3">
         <div className="flex items-center gap-2">
-          <CheckCircle2 className="h-4 w-4 text-[#16A34A]" strokeWidth={1.5} />
+          <CheckCircle2 className="h-4 w-4 text-ink" strokeWidth={1.5} />
           <span className="text-sm text-grey">
             {tiles.length} tiles ready &middot; {formatBytes(totalSize)} total
           </span>
@@ -687,7 +687,7 @@ function TileCard({ tile, onDownload }: TileCardProps) {
 
       {/* Info */}
       <div className="p-2">
-        <p className="text-[10px] text-grey/70 mb-1.5">
+        <p className="text-[10px] text-grey mb-1.5">
           {formatBytes(tile.blob.size)}
         </p>
         <button

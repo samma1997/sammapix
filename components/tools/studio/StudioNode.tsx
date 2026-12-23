@@ -1161,7 +1161,7 @@ export function NodeFace({ data, step, row = false }: { data: StudioNodeData; st
       <span className="flex min-w-0 flex-col gap-1">
         <span className={`font-mono text-[10px] font-bold uppercase tracking-[0.06em] ${out ? "text-lime" : status === "error" ? "text-[#B42318]" : "text-grey"}`}>{eyebrow}</span>
         <span className={`truncate font-display font-bold leading-tight ${row ? "text-base" : "text-lg"}`}>{title}</span>
-        {value && <span className={`truncate font-mono text-[10px] font-semibold uppercase tracking-[0.06em] ${out ? "text-[#A3A3A3]" : "text-ink"}`}>{value}</span>}
+        {value && <span className={`truncate font-mono text-[10px] font-semibold uppercase tracking-[0.06em] ${out ? "text-grey" : "text-ink"}`}>{value}</span>}
       </span>
     </span>
   );

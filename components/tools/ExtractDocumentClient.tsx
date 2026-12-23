@@ -303,7 +303,7 @@ export default function ExtractDocumentClient() {
     <div className="max-w-3xl mx-auto px-4 py-6 space-y-4">
       {/* Auth gate */}
       {!isLoggedIn && (
-        <div className="border border-[#E5E5E0] bg-[#F6F6F1]/40 rounded-md p-4 flex items-start gap-3">
+        <div className="border border-hair bg-paper rounded-md p-4 flex items-start gap-3">
           <Sparkles className="h-4 w-4 text-ink mt-0.5 shrink-0" strokeWidth={1.5} />
           <div className="flex-1 min-w-0">
             <p className="text-sm font-medium text-ink mb-1">
@@ -343,8 +343,8 @@ export default function ExtractDocumentClient() {
         onClick={() => fileInputRef.current?.click()}
         className={`border rounded-lg p-8 text-center cursor-pointer transition-all ${
           isDragging
-            ? "border-ink bg-[#F6F6F1]/20"
-            : "border-dashed border-[#D4D4D4] bg-paper hover:bg-paper hover:border-ink"
+            ? "border-ink bg-paper"
+            : "border-dashed border-ink bg-paper hover:bg-paper hover:border-ink"
         }`}
         role="button"
         tabIndex={0}
@@ -361,7 +361,7 @@ export default function ExtractDocumentClient() {
         />
         <div className="flex flex-col items-center gap-2">
           <div className="h-10 w-10 rounded-lg border border-hair bg-white flex items-center justify-center">
-            <Upload className="h-5 w-5 text-grey/70" strokeWidth={1.5} />
+            <Upload className="h-5 w-5 text-grey" strokeWidth={1.5} />
           </div>
           <div>
             <p className="text-sm font-medium text-ink">
@@ -376,14 +376,14 @@ export default function ExtractDocumentClient() {
 
       {/* Size warning banner */}
       {sizeWarning && (
-        <div className="flex items-start justify-between gap-3 px-4 py-3 border border-[#FDE68A] bg-[#FFFBEB] rounded-md">
+        <div className="flex items-start justify-between gap-3 px-4 py-3 border border-ink bg-paper rounded-md">
           <div className="flex items-start gap-2">
-            <AlertCircle className="h-4 w-4 text-[#D97706] shrink-0 mt-0.5" strokeWidth={1.5} />
-            <p className="text-xs text-[#B45309]">{sizeWarning}</p>
+            <AlertCircle className="h-4 w-4 text-ink shrink-0 mt-0.5" strokeWidth={1.5} />
+            <p className="text-xs text-ink">{sizeWarning}</p>
           </div>
           <button
             onClick={() => setSizeWarning(null)}
-            className="shrink-0 text-[#D97706] hover:text-[#92400E] text-xs font-medium"
+            className="shrink-0 text-ink hover:text-ink text-xs font-medium"
             aria-label="Dismiss"
           >
             &times;
@@ -416,7 +416,7 @@ export default function ExtractDocumentClient() {
             )}
           </div>
           {doneCount > 0 && (
-            <span className="text-xs text-grey/70">
+            <span className="text-xs text-grey">
               {doneCount} document{doneCount !== 1 ? "s" : ""} extracted
             </span>
           )}
@@ -434,7 +434,7 @@ export default function ExtractDocumentClient() {
               {/* File header */}
               <div className="flex items-center justify-between gap-2 px-3 py-2 border-b border-hair bg-paper">
                 <div className="flex items-center gap-2 min-w-0">
-                  <FileText className="h-3.5 w-3.5 text-grey/70 shrink-0" strokeWidth={1.5} />
+                  <FileText className="h-3.5 w-3.5 text-grey shrink-0" strokeWidth={1.5} />
                   <p className="text-xs font-medium text-grey truncate">
                     {item.file.name}
                   </p>
@@ -450,7 +450,7 @@ export default function ExtractDocumentClient() {
                   )}
                   <button
                     onClick={() => removeItem(item.id)}
-                    className="p-0.5 text-grey/70 hover:text-grey transition-colors"
+                    className="p-0.5 text-grey hover:text-grey transition-colors"
                     aria-label="Remove file"
                   >
                     <X className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -461,7 +461,7 @@ export default function ExtractDocumentClient() {
               {/* Status / result */}
               <div className="p-3">
                 {item.status === "idle" && (
-                  <p className="text-xs text-grey/70">Ready to extract</p>
+                  <p className="text-xs text-grey">Ready to extract</p>
                 )}
 
                 {item.status === "processing" && (
@@ -472,7 +472,7 @@ export default function ExtractDocumentClient() {
                 )}
 
                 {item.status === "error" && (
-                  <div className="flex items-center gap-1.5 text-xs text-[#DC2626]">
+                  <div className="flex items-center gap-1.5 text-xs text-[#B42318]">
                     <AlertCircle className="h-3 w-3 shrink-0" strokeWidth={1.5} />
                     <span>{item.error}</span>
                   </div>
@@ -495,7 +495,7 @@ export default function ExtractDocumentClient() {
 
       {/* PRO badge note */}
       {isLoggedIn && (
-        <p className="text-xs text-grey/70 text-center">
+        <p className="text-xs text-grey text-center">
           Free: {AI_OPS_FREE_PER_DAY} AI credits/day &middot;{" "}
           <a href="/dashboard/upgrade" className="text-ink hover:underline">
             Pro
@@ -617,7 +617,7 @@ function ExtractedResult({
           className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs border border-hair rounded-md text-grey bg-white hover:border-ink hover:text-ink transition-colors"
         >
           {copied ? (
-            <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={1.5} />
+            <CheckCircle2 className="h-3.5 w-3.5 text-ink" strokeWidth={1.5} />
           ) : (
             <Copy className="h-3.5 w-3.5" strokeWidth={1.5} />
           )}
@@ -652,11 +652,11 @@ function FieldBox({
     <div
       className={`rounded-md border px-2.5 py-2 ${
         highlight
-          ? "border-[#E5E5E0] bg-[#F6F6F1]/40"
+          ? "border-hair bg-paper"
           : "border-hair bg-paper"
       }`}
     >
-      <p className="text-[9px] font-semibold text-grey/70 uppercase tracking-wide mb-0.5">
+      <p className="text-[9px] font-semibold text-grey uppercase tracking-wide mb-0.5">
         {label}
       </p>
       <p

@@ -214,12 +214,12 @@ export default function PdfSignPage() {
       </section>
 
       {/* ── Related tools ── */}
-      <div className="max-w-[760px] px-[18px] md:px-14 pb-8">
+      <div>
         <RelatedTools toolId="pdf-sign" />
       </div>
 
       {/* ── SEO content ── */}
-      <div className="bg-white border-t border-hair">
+      <div className="bg-white border-t border-ink">
         <div className="max-w-[760px] px-[18px] md:px-14 py-12 space-y-10">
 
           {/* About */}
@@ -241,15 +241,15 @@ export default function PdfSignPage() {
               Draw vs Upload — which to use?
             </h2>
             <div className="grid sm:grid-cols-2 gap-4">
-              <div className="px-4 py-4 border border-hair bg-white">
+              <div className="rounded-2xl bg-white p-5 shadow-[inset_0_0_0_1.5px_#0A0A0A]">
                 <p className="text-[15px] md:text-base font-semibold text-ink mb-1.5">Draw signature</p>
-                <p className="text-xs text-grey leading-[1.65]">
+                <p className="text-[13px] md:text-sm text-grey leading-[1.65]">
                   Best for quick signing on desktop or tablet. Use your mouse, trackpad, or a stylus. The canvas exports as a transparent PNG, so your drawn signature blends cleanly into the PDF background.
                 </p>
               </div>
-              <div className="px-4 py-4 border border-hair bg-white">
+              <div className="rounded-2xl bg-white p-5 shadow-[inset_0_0_0_1.5px_#0A0A0A]">
                 <p className="text-[15px] md:text-base font-semibold text-ink mb-1.5">Upload image</p>
-                <p className="text-xs text-grey leading-[1.65]">
+                <p className="text-[13px] md:text-sm text-grey leading-[1.65]">
                   Best when you have a scanned or photographed signature. Use a PNG with transparent background for the cleanest result. JPG works too, but the white background will be visible on the PDF.
                 </p>
               </div>
@@ -286,10 +286,10 @@ export default function PdfSignPage() {
                 <Link
                   key={t.href}
                   href={t.href}
-                  className="px-3 py-3 border border-hair bg-white hover:border-[#EF4444]/60 transition-colors"
+                  className="rounded-2xl bg-white p-4 shadow-[inset_0_0_0_1.5px_#0A0A0A] transition-colors duration-150 hover:bg-lime"
                 >
-                  <p className="text-xs font-semibold text-ink mb-0.5">{t.label}</p>
-                  <p className="text-[11px] text-grey">{t.desc}</p>
+                  <p className="text-[13px] md:text-sm font-semibold text-ink mb-0.5">{t.label}</p>
+                  <p className="text-[13px] text-grey">{t.desc}</p>
                 </Link>
               ))}
             </div>
@@ -327,9 +327,9 @@ export default function PdfSignPage() {
                   a: "PNG with a transparent background gives the cleanest result — the background disappears on the PDF. JPG also works but includes a white background rectangle.",
                 },
               ].map(({ q, a }) => (
-                <div key={q} className="border border-hair px-4 py-4 bg-white">
+                <div key={q} className="rounded-2xl bg-white p-5 shadow-[inset_0_0_0_1.5px_#0A0A0A]">
                   <p className="text-[15px] md:text-base font-semibold text-ink mb-1.5">{q}</p>
-                  <p className="text-xs text-grey leading-[1.65]">{a}</p>
+                  <p className="text-[13px] md:text-sm text-grey leading-[1.65]">{a}</p>
                 </div>
               ))}
             </div>

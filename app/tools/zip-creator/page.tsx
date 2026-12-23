@@ -152,7 +152,7 @@ export default function ZipCreatorPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }} />
 
-      <main className="min-h-screen bg-white dark:bg-[#191919]">
+      <main className="min-h-screen bg-white">
         {/* Hero */}
         <section className="flex flex-col gap-3 bg-white px-4 pb-7 pt-5 text-ink md:gap-5 md:px-14 md:pb-16 md:pt-10">
         <ToolHero
@@ -203,10 +203,10 @@ export default function ZipCreatorPage() {
           {/* ============================================================ */}
           <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
             <div className="max-w-2xl">
-              <h3 id="quick-answer" className="text-sm font-semibold text-ink mb-3">
+              <h3 id="quick-answer" className="text-[15px] md:text-base font-semibold text-ink mb-3">
                 Quick answer
               </h3>
-              <div data-tts-skip className="bg-gray-50 border border-gray-200 p-5">
+              <div data-tts-skip className="rounded-2xl bg-paper p-5">
                 <p className="text-[15px] md:text-base text-grey leading-[1.65]">
                   SammaPix ZIP Creator lets you create a ZIP file online for free without installing any software. Drag in multiple files or an entire folder — the ZIP is built entirely in your browser using JavaScript, so your files never leave your device and nothing is uploaded to any server. The folder structure is preserved inside the archive. It is free, unlimited, and requires no signup.
                 </p>
@@ -220,8 +220,8 @@ export default function ZipCreatorPage() {
           </h2>
           <div className="space-y-4">
             {faqSchema.mainEntity.map((q) => (
-              <div key={q.name} className="border border-hair p-4">
-                <p className="text-[15px] md:text-base font-medium text-ink mb-1">{q.name}</p>
+              <div key={q.name} className="rounded-2xl bg-white p-5 shadow-[inset_0_0_0_1.5px_#0A0A0A]">
+                <p className="text-[15px] md:text-base font-bold text-ink mb-1">{q.name}</p>
                 <p className="text-[15px] md:text-base text-grey">{q.acceptedAnswer.text}</p>
               </div>
             ))}

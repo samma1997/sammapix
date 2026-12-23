@@ -486,7 +486,7 @@ const CropPreview = ({
       </div>
 
       {/* Hint */}
-      <p className="text-[11px] text-grey/70 text-center">
+      <p className="text-[11px] text-grey text-center">
         Drag the frame to choose which area to keep
       </p>
     </div>
@@ -910,7 +910,7 @@ export default function ResizePack({
             "border-2 border-dashed rounded-lg p-12 text-center cursor-pointer transition-colors",
             isDragOver
               ? "border-ink bg-lime/50"
-              : "border-[#D4D4D4] bg-paper hover:border-ink hover:bg-paper",
+              : "border-ink bg-paper hover:border-ink hover:bg-paper",
           ].join(" ")}
           onClick={() => fileInputRef.current?.click()}
           onKeyDown={(e) => {
@@ -950,14 +950,14 @@ export default function ResizePack({
               </p>
             </div>
             {isPro ? (
-              <span className="text-[11px] text-grey/70">
+              <span className="text-[11px] text-grey">
                 <span className="inline-flex items-center gap-0.5 text-[10px] font-semibold bg-ink text-white px-1.5 py-0.5 rounded mr-1">
                   PRO
                 </span>
                 Up to {MAX_FILES_PRO} photos
               </span>
             ) : (
-              <p className="text-[11px] text-[#C4C4C4]">
+              <p className="text-[11px] text-grey">
                 Free: up to {limit} files &middot;{" "}
                 <Link
                   href="/dashboard/upgrade"
@@ -997,7 +997,7 @@ export default function ResizePack({
                 {/* W × H inputs */}
                 <div className="flex items-center gap-3 flex-wrap">
                   <div className="flex flex-col gap-1">
-                    <label className="text-[11px] text-grey/70 uppercase tracking-wide">
+                    <label className="text-[11px] text-grey uppercase tracking-wide">
                       Width (px)
                     </label>
                     <input
@@ -1008,7 +1008,7 @@ export default function ResizePack({
                       onChange={(e) =>
                         handleWidthChange(Number(e.target.value))
                       }
-                      className="w-28 px-3 py-2 text-sm border border-hair rounded-md focus:outline-none focus:border-ink text-ink bg-white"
+                      className="w-28 px-3 py-2 text-sm border border-ink rounded-md focus:outline-none focus:border-ink text-ink bg-white"
                     />
                   </div>
 
@@ -1024,7 +1024,7 @@ export default function ResizePack({
                         "flex items-center justify-center h-8 w-8 rounded-md border transition-colors",
                         lockAspect
                           ? "border-ink bg-paper text-ink"
-                          : "border-hair bg-white text-grey/70 hover:border-ink",
+                          : "border-hair bg-white text-grey hover:border-ink",
                       ].join(" ")}
                     >
                       {lockAspect ? (
@@ -1036,7 +1036,7 @@ export default function ResizePack({
                   </div>
 
                   <div className="flex flex-col gap-1">
-                    <label className="text-[11px] text-grey/70 uppercase tracking-wide">
+                    <label className="text-[11px] text-grey uppercase tracking-wide">
                       Height (px)
                     </label>
                     <input
@@ -1051,7 +1051,7 @@ export default function ResizePack({
                       className={[
                         "w-28 px-3 py-2 text-sm border rounded-md focus:outline-none text-ink",
                         lockAspect
-                          ? "border-hair bg-paper text-grey/70 cursor-not-allowed"
+                          ? "border-hair bg-paper text-grey cursor-not-allowed"
                           : "border-hair focus:border-ink",
                       ].join(" ")}
                     />
@@ -1059,7 +1059,7 @@ export default function ResizePack({
                 </div>
 
                 {lockAspect && (
-                  <p className="text-[11px] text-grey/70">
+                  <p className="text-[11px] text-grey">
                     Aspect ratio is locked. Height auto-adjusts per file
                     based on its original ratio.
                   </p>
@@ -1068,7 +1068,7 @@ export default function ResizePack({
                 {/* Platform quick-pick presets (only when injected from a /resize/[platform] page) */}
                 {platformPresets && platformPresets.length > 0 && (
                   <div>
-                    <p className="text-[11px] text-grey/70 uppercase tracking-wide mb-2">
+                    <p className="text-[11px] text-grey uppercase tracking-wide mb-2">
                       Platform sizes
                     </p>
                     <div className="flex flex-wrap gap-2">
@@ -1103,7 +1103,7 @@ export default function ResizePack({
 
                 {/* Social presets */}
                 <div>
-                  <p className="text-[11px] text-grey/70 uppercase tracking-wide mb-2">
+                  <p className="text-[11px] text-grey uppercase tracking-wide mb-2">
                     Quick presets
                   </p>
                   <div className="flex flex-wrap gap-2">
@@ -1173,7 +1173,7 @@ export default function ResizePack({
                     </button>
                   ))}
                 </div>
-                <p className="text-[11px] text-grey/70 mt-2">
+                <p className="text-[11px] text-grey mt-2">
                   {fitMode === "cover" &&
                     "Crops from center to fill exactly- no distortion, some edges may be cut."}
                   {fitMode === "contain" &&
@@ -1262,7 +1262,7 @@ export default function ResizePack({
             </div>
 
             {/* File name */}
-            <p className="text-[11px] text-grey/70 truncate">
+            <p className="text-[11px] text-grey truncate">
               {pendingFiles[cropIndex]?.file.name}
             </p>
 
@@ -1312,14 +1312,14 @@ export default function ResizePack({
                   strokeWidth={1.5}
                 />
               </div>
-              <div className="absolute inset-0 rounded-full border-2 border-hair border-t-[#171717] animate-spin" />
+              <div className="absolute inset-0 rounded-full border-2 border-hair border-t-ink animate-spin" />
             </div>
 
             <div>
               <p className="text-sm font-medium text-ink mb-1">
                 Resizing your images&hellip;
               </p>
-              <p className="text-xs text-grey/70">
+              <p className="text-xs text-grey">
                 {processingDone} of {processingTotal} done
               </p>
             </div>
@@ -1332,11 +1332,11 @@ export default function ResizePack({
                 />
               </div>
               <div className="flex justify-between mt-1.5">
-                <span className="text-[10px] text-[#C4C4C4]">0</span>
+                <span className="text-[10px] text-grey">0</span>
                 <span className="text-[10px] text-grey font-medium">
                   {Math.round(progressPct)}%
                 </span>
-                <span className="text-[10px] text-[#C4C4C4]">
+                <span className="text-[10px] text-grey">
                   {processingTotal}
                 </span>
               </div>
@@ -1355,7 +1355,7 @@ export default function ResizePack({
                 {successCount} image{successCount !== 1 ? "s" : ""} resized
               </p>
               {entries.length - successCount > 0 && (
-                <p className="text-xs text-[#DC2626] mt-0.5">
+                <p className="text-xs text-[#B42318] mt-0.5">
                   {entries.length - successCount} failed
                 </p>
               )}
@@ -1425,11 +1425,11 @@ export default function ResizePack({
                       {entry.file.name}
                     </p>
                     {entry.error ? (
-                      <p className="text-[11px] text-[#DC2626] mt-0.5">
+                      <p className="text-[11px] text-[#B42318] mt-0.5">
                         Failed
                       </p>
                     ) : (
-                      <p className="text-[11px] text-grey/70 mt-0.5">
+                      <p className="text-[11px] text-grey mt-0.5">
                         {entry.resultW} &times; {entry.resultH} px
                       </p>
                     )}

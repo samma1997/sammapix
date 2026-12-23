@@ -586,7 +586,7 @@ export default function ExifLens() {
             "border-2 border-dashed rounded-lg p-12 text-center cursor-pointer transition-colors",
             isDragOver
               ? "border-ink bg-lime/50"
-              : "border-[#D4D4D4] bg-paper hover:border-ink hover:bg-paper",
+              : "border-ink bg-paper hover:border-ink hover:bg-paper",
           ].join(" ")}
           onClick={() => fileInputRef.current?.click()}
           onKeyDown={(e) => {
@@ -622,17 +622,17 @@ export default function ExifLens() {
                 JPG, JPEG, HEIC, PNG - EXIF metadata read locally
               </p>
             </div>
-            <p className="text-xs text-grey/70 max-w-xs leading-relaxed">
+            <p className="text-xs text-grey max-w-xs leading-relaxed">
               Your photos never leave your device- all processing happens in
               your browser
             </p>
             {isPro ? (
-              <span className="text-[11px] text-grey/70">
+              <span className="text-[11px] text-grey">
                 <span className="inline-flex items-center gap-0.5 text-[10px] font-semibold bg-ink text-white px-1.5 py-0.5 rounded mr-1">PRO</span>
                 Up to 500 photos
               </span>
             ) : (
-              <p className="text-[11px] text-[#C4C4C4]">
+              <p className="text-[11px] text-grey">
                 Free: up to {exifLimit} files &middot;{" "}
                 <Link href="/dashboard/upgrade" className="underline hover:text-grey">
                   Pro: 500
@@ -650,7 +650,7 @@ export default function ExifLens() {
               <span className="text-xs font-medium text-grey">
                 Reading metadata
               </span>
-              <span className="text-xs text-grey/70">{parseProgress}%</span>
+              <span className="text-xs text-grey">{parseProgress}%</span>
             </div>
             <div className="w-full h-1.5 bg-paper rounded-full overflow-hidden">
               <div
@@ -670,7 +670,7 @@ export default function ExifLens() {
               <span className="text-xs font-medium text-grey">
                 Removing sensitive data
               </span>
-              <span className="text-xs text-grey/70">{parseProgress}%</span>
+              <span className="text-xs text-grey">{parseProgress}%</span>
             </div>
             <div className="w-full h-1.5 bg-paper rounded-full overflow-hidden">
               <div
@@ -690,7 +690,7 @@ export default function ExifLens() {
               <span className="text-xs font-medium text-grey">
                 Building ZIP archive
               </span>
-              <span className="text-xs text-grey/70">…</span>
+              <span className="text-xs text-grey">…</span>
             </div>
             <div className="w-full h-1.5 bg-paper rounded-full overflow-hidden">
               <div className="h-full bg-ink rounded-full animate-pulse w-full" />
@@ -707,7 +707,7 @@ export default function ExifLens() {
             <p className="text-sm font-medium text-ink">
               {files.length} file{files.length !== 1 ? "s" : ""}
               {filesWithGps.length > 0 && (
-                <span className="ml-2 inline-flex items-center gap-1 text-[11px] font-medium bg-[#FEF2F2] text-[#DC2626] border border-[#FECACA] px-2 py-0.5 rounded">
+                <span className="ml-2 inline-flex items-center gap-1 text-[11px] font-medium bg-white text-[#B42318] border border-[#B42318] px-2 py-0.5 rounded">
                   <MapPin className="h-3 w-3" strokeWidth={2} />
                   {filesWithGps.length} with GPS
                 </span>
@@ -740,7 +740,7 @@ export default function ExifLens() {
                     <div className="flex items-center gap-2 mb-1">
                       <div className={[
                         "h-3.5 w-3.5 rounded-full border-2 flex items-center justify-center shrink-0",
-                        cleanMode === "gps" ? "border-ink" : "border-[#D4D4D4]",
+                        cleanMode === "gps" ? "border-ink" : "border-ink",
                       ].join(" ")}>
                         {cleanMode === "gps" && <div className="h-1.5 w-1.5 rounded-full bg-ink" />}
                       </div>
@@ -761,7 +761,7 @@ export default function ExifLens() {
                     <div className="flex items-center gap-2 mb-1">
                       <div className={[
                         "h-3.5 w-3.5 rounded-full border-2 flex items-center justify-center shrink-0",
-                        cleanMode === "all" ? "border-ink" : "border-[#D4D4D4]",
+                        cleanMode === "all" ? "border-ink" : "border-ink",
                       ].join(" ")}>
                         {cleanMode === "all" && <div className="h-1.5 w-1.5 rounded-full bg-ink" />}
                       </div>
@@ -774,21 +774,21 @@ export default function ExifLens() {
 
               {/* HEIC warning banner- shown before first clean when HEIC files are present */}
               {heicCount > 0 && !heicWarningDismissed && (
-                <div className="flex items-start justify-between gap-3 px-4 py-3 border border-[#FED7AA] bg-[#FFF7ED] rounded-md">
+                <div className="flex items-start justify-between gap-3 px-4 py-3 border border-ink bg-paper rounded-md">
                   <div className="flex items-start gap-2">
-                    <AlertCircle className="h-4 w-4 text-[#D97706] shrink-0 mt-0.5" strokeWidth={1.5} />
+                    <AlertCircle className="h-4 w-4 text-ink shrink-0 mt-0.5" strokeWidth={1.5} />
                     <div>
-                      <p className="text-xs font-medium text-[#92400E] mb-0.5">
+                      <p className="text-xs font-medium text-ink mb-0.5">
                         HEIC files take 15–30s each- please keep this tab open
                       </p>
-                      <p className="text-xs text-[#B45309]">
+                      <p className="text-xs text-ink">
                         {heicCount} HEIC file{heicCount !== 1 ? "s" : ""} detected. They will be converted to JPEG server-side before stripping EXIF. Output files will be saved as .jpg. Keep this tab open during processing.
                       </p>
                     </div>
                   </div>
                   <button
                     onClick={() => setHeicWarningDismissed(true)}
-                    className="shrink-0 text-[#D97706] hover:text-[#92400E] text-xs font-medium"
+                    className="shrink-0 text-ink hover:text-ink text-xs font-medium"
                     aria-label="Dismiss warning"
                   >
                     ✕
@@ -810,11 +810,11 @@ export default function ExifLens() {
               {/* Step 2: Success banner + Download button- shown after cleaning */}
               {isCleaned && (
                 <div className="space-y-3">
-                  <div className="flex items-center gap-2 px-4 py-3 bg-[#F0FDF4] border border-[#BBF7D0] rounded-md">
-                    <svg className="h-4 w-4 text-[#16A34A] shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <div className="flex items-center gap-2 px-4 py-3 bg-lime/50 border border-ink rounded-md">
+                    <svg className="h-4 w-4 text-ink shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                       <path fillRule="evenodd" d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z" clipRule="evenodd" />
                     </svg>
-                    <p className="text-sm font-medium text-[#16A34A]">
+                    <p className="text-sm font-medium text-ink">
                       {cleanMode === "gps" ? "GPS data removed from all files." : "All EXIF metadata removed."}
                     </p>
                   </div>
@@ -866,7 +866,7 @@ const ExifFileCard = ({ file }: ExifFileCardProps) => {
         >
           <svg
             className={[
-              "h-4 w-4 text-grey/70 transition-transform shrink-0",
+              "h-4 w-4 text-grey transition-transform shrink-0",
               expanded ? "rotate-180" : "",
             ].join(" ")}
             fill="none"
@@ -890,18 +890,18 @@ const ExifFileCard = ({ file }: ExifFileCardProps) => {
             {formatBytes(file.original.size)}
           </span>
           {file.hasGps && file.status !== "done-gps" && file.status !== "done-exif" && (
-            <span className="inline-flex items-center gap-1 text-[11px] font-medium bg-[#FEF2F2] text-[#DC2626] border border-[#FECACA] px-2 py-0.5 rounded">
+            <span className="inline-flex items-center gap-1 text-[11px] font-medium bg-white text-[#B42318] border border-[#B42318] px-2 py-0.5 rounded">
               <MapPin className="h-3 w-3" strokeWidth={2} />
               GPS
             </span>
           )}
           {(file.status === "done-gps" || file.status === "done-exif") && (
-            <span className="text-[11px] font-medium bg-[#F0FDF4] text-[#16A34A] border border-[#BBF7D0] px-2 py-0.5 rounded">
+            <span className="text-[11px] font-medium bg-lime/50 text-ink border border-ink px-2 py-0.5 rounded">
               ✓ Cleaned
             </span>
           )}
           {file.status === "error" && (
-            <span className="text-[11px] font-medium bg-[#FEF2F2] text-[#DC2626] border border-[#FECACA] px-2 py-0.5 rounded">
+            <span className="text-[11px] font-medium bg-white text-[#B42318] border border-[#B42318] px-2 py-0.5 rounded">
               Error
             </span>
           )}
@@ -921,7 +921,7 @@ const ExifFileCard = ({ file }: ExifFileCardProps) => {
           {(isHeic || file.fileType === "jpeg") && (
             (file.status === "done-gps" || file.status === "done-exif") ? (
               <div className="px-4 py-3">
-                <p className="text-xs text-[#16A34A]">
+                <p className="text-xs text-ink">
                   {file.status === "done-gps" ? "GPS location removed." : "All EXIF metadata removed."}
                   {isHeic && " Downloaded as .jpg."}
                 </p>
@@ -934,10 +934,10 @@ const ExifFileCard = ({ file }: ExifFileCardProps) => {
           {file.status === "error" && (
             <div className="px-4 pb-3 flex items-center gap-2">
               <AlertCircle
-                className="h-4 w-4 text-[#D97706] shrink-0"
+                className="h-4 w-4 text-ink shrink-0"
                 strokeWidth={1.5}
               />
-              <p className="text-xs text-[#D97706]">{file.errorMessage}</p>
+              <p className="text-xs text-ink">{file.errorMessage}</p>
             </div>
           )}
         </div>
@@ -956,7 +956,7 @@ const ExifMetadataGrid = ({ exif }: ExifMetadataGridProps) => {
   if (!exif) {
     return (
       <div className="px-4 py-3">
-        <p className="text-xs text-grey/70">
+        <p className="text-xs text-grey">
           No EXIF metadata found in this file.
         </p>
       </div>
@@ -1099,14 +1099,14 @@ const MetaSection = ({
 }: MetaSectionProps) => (
   <div className="p-3 border border-hair rounded-md bg-white">
     <div className="flex items-center gap-1.5 mb-2">
-      <span className={warning ? "text-[#DC2626]" : "text-grey"}>
+      <span className={warning ? "text-[#B42318]" : "text-grey"}>
         {icon}
       </span>
       <span className="text-[11px] font-semibold text-grey uppercase tracking-wider">
         {label}
       </span>
       {warning && (
-        <span className="text-[10px] font-medium bg-[#FEF2F2] text-[#DC2626] border border-[#FECACA] px-1.5 py-0.5 rounded ml-auto">
+        <span className="text-[10px] font-medium bg-white text-[#B42318] border border-[#B42318] px-1.5 py-0.5 rounded ml-auto">
           Privacy risk
         </span>
       )}
@@ -1115,7 +1115,7 @@ const MetaSection = ({
   </div>
 );
 
-const NoData = () => <p className="text-xs text-grey/70">No data</p>;
+const NoData = () => <p className="text-xs text-grey">No data</p>;
 
 interface MetaBadgeProps {
   label: string;

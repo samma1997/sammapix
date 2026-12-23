@@ -285,7 +285,7 @@ export default function ConvertToAvifClient() {
               className="hidden"
             />
             <FileImage
-              className="mx-auto h-10 w-10 text-grey/70 mb-3"
+              className="mx-auto h-10 w-10 text-grey mb-3"
               strokeWidth={1.5}
             />
             <p className="text-sm font-medium text-ink mb-1">
@@ -312,7 +312,7 @@ export default function ConvertToAvifClient() {
                     <span className="text-ink font-semibold">
                       {quality}%
                     </span>
-                    <span className="text-grey/70 ml-1 font-normal">
+                    <span className="text-grey ml-1 font-normal">
                       (AVIF is very efficient — 50% often looks great)
                     </span>
                   </label>
@@ -338,19 +338,19 @@ export default function ConvertToAvifClient() {
                 >
                   {it.status === "done" && (
                     <CheckCircle2
-                      className="h-4 w-4 text-emerald-500 shrink-0"
+                      className="h-4 w-4 text-ink shrink-0"
                       strokeWidth={2}
                     />
                   )}
                   {it.status === "error" && (
                     <XCircle
-                      className="h-4 w-4 text-red-500 shrink-0"
+                      className="h-4 w-4 text-[#B42318] shrink-0"
                       strokeWidth={2}
                     />
                   )}
                   {(it.status === "pending" || it.status === "processing") && (
                     <FileImage
-                      className="h-4 w-4 text-grey/70 shrink-0"
+                      className="h-4 w-4 text-grey shrink-0"
                       strokeWidth={1.5}
                     />
                   )}
@@ -362,7 +362,7 @@ export default function ConvertToAvifClient() {
                     {it.status === "done" && (
                       <>
                         {" → "}
-                        <span className="text-emerald-600">
+                        <span className="text-ink">
                           {formatBytes(it.resultSize)}
                         </span>
                       </>
@@ -382,7 +382,7 @@ export default function ConvertToAvifClient() {
                   )}
                   {it.status === "error" && (
                     <span
-                      className="text-xs text-red-500 shrink-0 max-w-[200px] truncate"
+                      className="text-xs text-[#B42318] shrink-0 max-w-[200px] truncate"
                       title={it.error}
                     >
                       {it.error}
@@ -436,7 +436,7 @@ export default function ConvertToAvifClient() {
             <p className="text-xs text-grey">
               {progress}% complete
             </p>
-            <div className="max-w-xs mx-auto mt-4 h-1 bg-[#E5E5E5] rounded-full overflow-hidden">
+            <div className="max-w-xs mx-auto mt-4 h-1 bg-hair rounded-full overflow-hidden">
               <div
                 className="h-full bg-ink transition-all"
                 style={{ width: `${progress}%` }}
@@ -447,10 +447,10 @@ export default function ConvertToAvifClient() {
 
         {/* Results summary */}
         {uiState === "results" && doneCount > 0 && (
-          <div className="mt-4 p-4 bg-emerald-50 border border-emerald-200 rounded-md">
+          <div className="mt-4 p-4 bg-lime/50 border border-ink rounded-md">
             <div className="flex items-center gap-2 mb-2">
               <CheckCircle2
-                className="h-5 w-5 text-emerald-600"
+                className="h-5 w-5 text-ink"
                 strokeWidth={2}
               />
               <span className="text-sm font-semibold text-ink">
@@ -464,10 +464,10 @@ export default function ConvertToAvifClient() {
               <span
                 className={`font-semibold ${
                   savedPct > 0
-                    ? "text-emerald-700"
+                    ? "text-ink"
                     : savedPct < 0
-                    ? "text-amber-700"
-                    : "text-grey/70"
+                    ? "text-ink"
+                    : "text-grey"
                 }`}
               >
                 ({savedPct > 0 ? "−" : savedPct < 0 ? "+" : ""}
@@ -479,10 +479,10 @@ export default function ConvertToAvifClient() {
 
         {/* AVIF encoding not supported (older Safari) */}
         {avifUnsupported && (
-          <div className="mt-3 p-4 bg-amber-50 border-l-4 border-amber-500 rounded-md">
+          <div className="mt-3 p-4 bg-paper border-l-4 border-ink rounded-md">
             <div className="flex items-start gap-3">
               <AlertCircle
-                className="h-5 w-5 text-amber-700 shrink-0 mt-0.5"
+                className="h-5 w-5 text-ink shrink-0 mt-0.5"
                 strokeWidth={2}
               />
               <div className="flex-1">
@@ -502,12 +502,12 @@ export default function ConvertToAvifClient() {
 
         {/* Pro upsell banner */}
         {showProBanner && !isPro && (
-          <div className="mt-4 p-3 bg-[#FFF8EB] border border-yellow-200 rounded-md flex items-center gap-2">
+          <div className="mt-4 p-3 bg-paper border border-ink rounded-md flex items-center gap-2">
             <AlertCircle
-              className="h-4 w-4 text-yellow-700 shrink-0"
+              className="h-4 w-4 text-ink shrink-0"
               strokeWidth={2}
             />
-            <p className="text-xs text-yellow-900">
+            <p className="text-xs text-ink">
               Free tier: max {fileLimit} files per batch. Upgrade to Pro
               for up to {MAX_FILES_PRO}.
             </p>

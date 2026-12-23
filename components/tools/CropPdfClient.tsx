@@ -159,7 +159,7 @@ interface MarginRowProps {
 function MarginRow({ label, value, unit, max, onChange }: MarginRowProps) {
   return (
     <div className="flex items-center gap-3">
-      <span className="w-14 text-[11px] text-[#737373] shrink-0">{label}</span>
+      <span className="w-14 text-[11px] text-grey shrink-0">{label}</span>
       <input
         type="range"
         min={0}
@@ -167,7 +167,7 @@ function MarginRow({ label, value, unit, max, onChange }: MarginRowProps) {
         step={unit === "pct" ? 0.5 : 1}
         value={value}
         onChange={(e) => onChange(parseFloat(e.target.value))}
-        className="flex-1 h-1.5 appearance-none rounded-full cursor-pointer accent-[#EF4444] bg-[#E5E5E5] dark:bg-[#333]"
+        className="flex-1 h-1.5 appearance-none rounded-full cursor-pointer accent-ink bg-hair "
         aria-label={`${label} margin`}
       />
       <input
@@ -180,10 +180,10 @@ function MarginRow({ label, value, unit, max, onChange }: MarginRowProps) {
           const v = parseFloat(e.target.value);
           if (!isNaN(v)) onChange(Math.max(0, Math.min(max, v)));
         }}
-        className="w-16 px-2 py-1 text-xs border border-[#E5E5E5] dark:border-[#333] rounded bg-white dark:bg-[#252525] text-[#171717] dark:text-[#E5E5E5] focus:outline-none focus:border-[#EF4444] tabular-nums text-right"
+        className="w-16 px-2 py-1 text-xs border border-ink rounded bg-white text-ink focus:outline-none focus:border-[#B42318] tabular-nums text-right"
         aria-label={`${label} margin value`}
       />
-      <span className="text-[11px] text-[#737373] w-6 shrink-0">{unit}</span>
+      <span className="text-[11px] text-grey w-6 shrink-0">{unit}</span>
     </div>
   );
 }
@@ -476,19 +476,19 @@ export default function CropPdfClient() {
 
       {/* Error banner */}
       {cropError && (
-        <div className="mb-4 flex items-start justify-between gap-3 px-4 py-3 border border-[#FECACA] bg-[#FEF2F2] dark:bg-[#1C0000] dark:border-[#991B1B] rounded-md">
+        <div className="mb-4 flex items-start justify-between gap-3 px-4 py-3 border border-[#B42318] bg-white rounded-md">
           <div className="flex items-start gap-2">
-            <AlertCircle className="h-4 w-4 text-[#DC2626] shrink-0 mt-0.5" strokeWidth={1.5} />
+            <AlertCircle className="h-4 w-4 text-[#B42318] shrink-0 mt-0.5" strokeWidth={1.5} />
             <div>
-              <p className="text-xs font-medium text-[#991B1B] dark:text-[#FCA5A5] mb-0.5">
+              <p className="text-xs font-medium text-[#B42318] mb-0.5">
                 Crop failed
               </p>
-              <p className="text-xs text-[#B91C1C] dark:text-[#F87171]">{cropError}</p>
+              <p className="text-xs text-[#B42318] ">{cropError}</p>
             </div>
           </div>
           <button
             onClick={() => setCropError(null)}
-            className="shrink-0 text-[#DC2626] hover:text-[#991B1B] text-xs font-medium"
+            className="shrink-0 text-[#B42318] hover:text-[#B42318] text-xs font-medium"
             aria-label="Dismiss"
           >
             &times;
@@ -506,8 +506,8 @@ export default function CropPdfClient() {
             className={[
               "border-2 border-dashed rounded-lg p-8 sm:p-12 text-center cursor-pointer transition-colors",
               isDragOver
-                ? "border-[#EF4444] bg-[#EF4444]/5"
-                : "border-[#D4D4D4] dark:border-[#444] bg-[#FAFAFA] dark:bg-[#1E1E1E] hover:border-[#A3A3A3] hover:bg-[#F5F5F5] dark:hover:bg-[#252525]",
+                ? "border-[#B42318] bg-white"
+                : "border-ink bg-paper hover:border-ink hover:bg-paper ",
             ].join(" ")}
             onClick={() => fileInputRef.current?.click()}
             onKeyDown={(e) => {
@@ -531,40 +531,40 @@ export default function CropPdfClient() {
               onChange={handleFileInput}
             />
             <div className="flex flex-col items-center gap-3">
-              <div className="h-12 w-12 rounded-lg border border-[#E5E5E5] dark:border-[#333] bg-white dark:bg-[#252525] flex items-center justify-center">
+              <div className="h-12 w-12 rounded-lg border border-hair bg-white flex items-center justify-center">
                 <Crop
                   className={[
                     "h-6 w-6 transition-colors",
-                    isDragOver ? "text-[#EF4444]" : "text-[#737373]",
+                    isDragOver ? "text-[#B42318]" : "text-grey",
                   ].join(" ")}
                   strokeWidth={1.5}
                 />
               </div>
               <div>
-                <p className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5] mb-1">
+                <p className="text-sm font-medium text-ink mb-1">
                   Drop a PDF or click to browse
                 </p>
-                <p className="text-xs text-[#737373]">
+                <p className="text-xs text-grey">
                   Crop margins from every page — set Top, Right, Bottom, Left in points or %
                 </p>
               </div>
-              <p className="text-xs text-[#A3A3A3]">
+              <p className="text-xs text-grey">
                 100% in your browser &middot; PDF never leaves your device &middot; No upload, no signup
               </p>
             </div>
           </div>
           {loadError && (
-            <div className="mt-3 flex items-start justify-between gap-3 px-4 py-3 border border-[#FECACA] bg-[#FEF2F2] dark:bg-[#1C0000] dark:border-[#991B1B] rounded-md">
+            <div className="mt-3 flex items-start justify-between gap-3 px-4 py-3 border border-[#B42318] bg-white rounded-md">
               <div className="flex items-start gap-2">
                 <AlertCircle
-                  className="h-4 w-4 text-[#DC2626] shrink-0 mt-0.5"
+                  className="h-4 w-4 text-[#B42318] shrink-0 mt-0.5"
                   strokeWidth={1.5}
                 />
-                <p className="text-xs text-[#B91C1C] dark:text-[#F87171]">{loadError}</p>
+                <p className="text-xs text-[#B42318] ">{loadError}</p>
               </div>
               <button
                 onClick={() => setLoadError(null)}
-                className="shrink-0 text-[#DC2626] hover:text-[#991B1B] text-xs font-medium"
+                className="shrink-0 text-[#B42318] hover:text-[#B42318] text-xs font-medium"
                 aria-label="Dismiss"
               >
                 &times;
@@ -576,13 +576,13 @@ export default function CropPdfClient() {
 
       {/* ── Loading preview ── */}
       {uiState === "loading-preview" && (
-        <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg p-8 bg-white dark:bg-[#191919]">
+        <div className="border border-hair rounded-lg p-8 bg-white ">
           <div className="flex flex-col items-center gap-3">
-            <Loader2 className="h-8 w-8 animate-spin text-[#EF4444]" strokeWidth={1.5} />
-            <p className="text-sm text-[#525252] dark:text-[#A3A3A3] font-medium">
+            <Loader2 className="h-8 w-8 animate-spin text-[#B42318]" strokeWidth={1.5} />
+            <p className="text-sm text-grey font-medium">
               Rendering preview&hellip;
             </p>
-            <p className="text-xs text-[#737373]">
+            <p className="text-xs text-grey">
               Processing in your browser, please keep the tab active.
             </p>
           </div>
@@ -593,15 +593,15 @@ export default function CropPdfClient() {
       {(uiState === "ready" || uiState === "cropping") && hasSource && (
         <div className="space-y-4">
           {/* File info card */}
-          <div className="flex items-center gap-3 px-3 py-3 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md bg-white dark:bg-[#1E1E1E]">
-            <div className="w-9 h-10 rounded-sm bg-[#EF4444]/10 border border-[#EF4444]/30 flex items-center justify-center flex-shrink-0">
-              <FileText className="h-4 w-4 text-[#EF4444]" strokeWidth={1.5} />
+          <div className="flex items-center gap-3 px-3 py-3 border border-hair rounded-md bg-white ">
+            <div className="w-9 h-10 rounded-sm bg-white border border-[#B42318] flex items-center justify-center flex-shrink-0">
+              <FileText className="h-4 w-4 text-[#B42318]" strokeWidth={1.5} />
             </div>
             <div className="flex-1 min-w-0">
-              <p className="text-xs font-medium text-[#171717] dark:text-[#E5E5E5] truncate">
+              <p className="text-xs font-medium text-ink truncate">
                 {sourceFile!.name}
               </p>
-              <p className="text-[11px] text-[#A3A3A3] tabular-nums">
+              <p className="text-[11px] text-grey tabular-nums">
                 {pageCount} page{pageCount !== 1 ? "s" : ""} &middot;{" "}
                 {formatBytes(originalSize)} &middot; {Math.round(pageWidthPt)}&times;
                 {Math.round(pageHeightPt)} pt
@@ -609,7 +609,7 @@ export default function CropPdfClient() {
             </div>
             <button
               onClick={handleReset}
-              className="text-[11px] text-[#A3A3A3] hover:text-[#DC2626] transition-colors shrink-0"
+              className="text-[11px] text-grey hover:text-[#B42318] transition-colors shrink-0"
               aria-label="Remove file and start over"
             >
               Change file
@@ -617,10 +617,10 @@ export default function CropPdfClient() {
           </div>
 
           {/* Live preview */}
-          <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md bg-white dark:bg-[#1E1E1E] p-4">
-            <p className="text-xs font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+          <div className="border border-hair rounded-md bg-white p-4">
+            <p className="text-xs font-semibold text-ink mb-3">
               Preview — first page
-              <span className="ml-1.5 font-normal text-[#A3A3A3]">
+              <span className="ml-1.5 font-normal text-grey">
                 (crop applied to all pages)
               </span>
             </p>
@@ -636,10 +636,10 @@ export default function CropPdfClient() {
           </div>
 
           {/* Controls */}
-          <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md bg-white dark:bg-[#1E1E1E] divide-y divide-[#E5E5E5] dark:divide-[#2A2A2A]">
+          <div className="border border-hair rounded-md bg-white divide-y divide-hair ">
             {/* Unit toggle */}
             <div className="px-4 py-3 flex items-center gap-3">
-              <p className="text-xs font-semibold text-[#171717] dark:text-[#E5E5E5]">Unit</p>
+              <p className="text-xs font-semibold text-ink ">Unit</p>
               <div className="flex gap-1 ml-auto">
                 {(["pt", "pct"] as Unit[]).map((u) => (
                   <button
@@ -648,8 +648,8 @@ export default function CropPdfClient() {
                     className={[
                       "px-2.5 py-1 text-[11px] font-medium rounded border transition-colors",
                       unit === u
-                        ? "border-[#EF4444] bg-[#EF4444]/8 text-[#EF4444]"
-                        : "border-[#E5E5E5] dark:border-[#333] text-[#525252] dark:text-[#A3A3A3] hover:border-[#A3A3A3]",
+                        ? "border-[#B42318] bg-white text-[#B42318]"
+                        : "border-hair text-grey hover:border-ink",
                     ].join(" ")}
                   >
                     {u === "pct" ? "%" : "pt"}
@@ -660,7 +660,7 @@ export default function CropPdfClient() {
 
             {/* Sliders */}
             <div className="px-4 py-4 space-y-3">
-              <p className="text-xs font-semibold text-[#171717] dark:text-[#E5E5E5] mb-1">
+              <p className="text-xs font-semibold text-ink mb-1">
                 Margins to remove
               </p>
               {(["top", "right", "bottom", "left"] as (keyof Margins)[]).map((side) => (
@@ -677,7 +677,7 @@ export default function CropPdfClient() {
 
             {/* Note */}
             <div className="px-4 py-2.5">
-              <p className="text-[11px] text-[#A3A3A3]">
+              <p className="text-[11px] text-grey">
                 Margins applied to all {pageCount} page{pageCount !== 1 ? "s" : ""}. Uses
                 PDF CropBox + MediaBox — text and vectors remain fully selectable.
               </p>
@@ -686,10 +686,10 @@ export default function CropPdfClient() {
 
           {/* Processing spinner */}
           {uiState === "cropping" && (
-            <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg p-6 bg-white dark:bg-[#191919]">
+            <div className="border border-hair rounded-lg p-6 bg-white ">
               <div className="flex flex-col items-center gap-3">
-                <Loader2 className="h-6 w-6 animate-spin text-[#EF4444]" strokeWidth={1.5} />
-                <p className="text-sm text-[#525252] dark:text-[#A3A3A3] font-medium">
+                <Loader2 className="h-6 w-6 animate-spin text-[#B42318]" strokeWidth={1.5} />
+                <p className="text-sm text-grey font-medium">
                   Cropping {pageCount} page{pageCount !== 1 ? "s" : ""}&hellip;
                 </p>
               </div>
@@ -705,14 +705,14 @@ export default function CropPdfClient() {
                 className={[
                   "w-full inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-semibold rounded-md transition-colors shadow-sm",
                   allZero
-                    ? "bg-[#E5E5E5] dark:bg-[#333] text-[#A3A3A3] cursor-not-allowed"
-                    : "bg-[#171717] dark:bg-white text-white dark:text-[#171717] hover:bg-[#262626] dark:hover:bg-[#E5E5E5]",
+                    ? "bg-hair text-grey cursor-not-allowed"
+                    : "bg-ink text-white hover:bg-ink/85 ",
                 ].join(" ")}
               >
                 <Crop className="h-4 w-4" strokeWidth={1.5} />
                 {allZero ? "Set at least one margin above" : "Crop PDF →"}
               </button>
-              <p className="text-center text-[11px] text-[#A3A3A3]">
+              <p className="text-center text-[11px] text-grey">
                 Text stays selectable &middot; No quality loss &middot; 100% in your browser
               </p>
             </div>
@@ -723,34 +723,34 @@ export default function CropPdfClient() {
       {/* ── Done ── */}
       {uiState === "done" && resultBytes && (
         <div className="space-y-4">
-          <div className="border border-[#BBF7D0] dark:border-[#166534] bg-[#F0FDF4] dark:bg-[#052E16] rounded-lg p-6">
+          <div className="border border-ink bg-lime/50 rounded-lg p-6">
             <div className="flex items-center gap-2 mb-3">
-              <CheckCircle2 className="h-5 w-5 text-[#16A34A] shrink-0" strokeWidth={1.5} />
-              <p className="text-sm font-semibold text-[#166534] dark:text-[#4ADE80]">
+              <CheckCircle2 className="h-5 w-5 text-ink shrink-0" strokeWidth={1.5} />
+              <p className="text-sm font-semibold text-ink ">
                 PDF cropped successfully
               </p>
             </div>
             <div className="grid grid-cols-3 gap-3 text-center">
-              <div className="p-3 rounded-md bg-white dark:bg-[#052E16] border border-[#D1FAE5] dark:border-[#166534]">
-                <p className="text-[11px] text-[#737373] dark:text-[#A3A3A3] mb-1">Pages</p>
-                <p className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] tabular-nums">
+              <div className="p-3 rounded-md bg-white border border-ink ">
+                <p className="text-[11px] text-grey mb-1">Pages</p>
+                <p className="text-sm font-semibold text-ink tabular-nums">
                   {pageCount}
                 </p>
               </div>
-              <div className="p-3 rounded-md bg-white dark:bg-[#052E16] border border-[#D1FAE5] dark:border-[#166534]">
-                <p className="text-[11px] text-[#737373] dark:text-[#A3A3A3] mb-1">Original</p>
-                <p className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] tabular-nums">
+              <div className="p-3 rounded-md bg-white border border-ink ">
+                <p className="text-[11px] text-grey mb-1">Original</p>
+                <p className="text-sm font-semibold text-ink tabular-nums">
                   {formatBytes(originalSize)}
                 </p>
               </div>
-              <div className="p-3 rounded-md bg-white dark:bg-[#052E16] border border-[#D1FAE5] dark:border-[#166534]">
-                <p className="text-[11px] text-[#737373] dark:text-[#A3A3A3] mb-1">Output</p>
-                <p className="text-sm font-semibold text-[#16A34A] dark:text-[#4ADE80] tabular-nums">
+              <div className="p-3 rounded-md bg-white border border-ink ">
+                <p className="text-[11px] text-grey mb-1">Output</p>
+                <p className="text-sm font-semibold text-ink tabular-nums">
                   {formatBytes(resultBytes.byteLength)}
                 </p>
               </div>
             </div>
-            <p className="mt-3 text-xs text-[#166534] dark:text-[#86EFAC]">
+            <p className="mt-3 text-xs text-ink ">
               Text remains fully selectable — crop is CropBox/MediaBox metadata, not
               rasterization.
             </p>
@@ -759,14 +759,14 @@ export default function CropPdfClient() {
           <div className="flex flex-col sm:flex-row gap-2">
             <button
               onClick={handleDownload}
-              className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-medium bg-[#171717] dark:bg-white text-white dark:text-[#171717] rounded-md hover:bg-[#262626] dark:hover:bg-[#E5E5E5] transition-colors"
+              className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-medium bg-ink text-white rounded-md hover:bg-ink/85 transition-colors"
             >
               <Download className="h-4 w-4" strokeWidth={1.5} />
               Download cropped PDF
             </button>
             <button
               onClick={handleReset}
-              className="sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-medium border border-[#E5E5E5] dark:border-[#333] rounded-md text-[#525252] dark:text-[#A3A3A3] hover:border-[#A3A3A3] bg-white dark:bg-[#1E1E1E] transition-colors"
+              className="sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-medium border border-hair rounded-md text-grey hover:border-ink bg-white transition-colors"
             >
               <RotateCcw className="h-4 w-4" strokeWidth={1.5} />
               Crop another PDF

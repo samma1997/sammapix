@@ -60,19 +60,19 @@ export const metadata: Metadata = {
 
 const features = [
   {
-    icon: <Hash className="h-5 w-5 text-gray-700" strokeWidth={1.5} />,
+    icon: <Hash className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "6 positions, 3 formats",
     description:
       "Place page numbers at bottom-center, bottom-right, bottom-left, top-center, top-right or top-left. Choose between plain number (1), number/total (1 / 12) or full label (Page 1 of 12).",
   },
   {
-    icon: <Shield className="h-5 w-5 text-gray-700" strokeWidth={1.5} />,
+    icon: <Shield className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "Fully private, no upload",
     description:
       "Everything runs locally via pdf-lib. Your PDF never leaves your device, is never stored on a server, and requires no account or login to use.",
   },
   {
-    icon: <FileText className="h-5 w-5 text-gray-700" strokeWidth={1.5} />,
+    icon: <FileText className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "Text stays selectable",
     description:
       "Page numbers are drawn as real text directly onto the PDF pages. The rest of your document is unchanged — text remains selectable, hyperlinks stay active.",
@@ -124,7 +124,7 @@ export default function PdfPageNumbersPage() {
 
       {/* Features */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
           <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Why add page numbers in your browser?
           </h2>
@@ -132,9 +132,9 @@ export default function PdfPageNumbersPage() {
             {features.map((f) => (
               <div
                 key={f.title}
-                className="p-5 border border-hair bg-white"
+                className="rounded-2xl bg-white p-5 shadow-[inset_0_0_0_1.5px_#0A0A0A]"
               >
-                <div className="h-9 w-9 border border-hair bg-paper flex items-center justify-center mb-4">
+                <div className="mb-4 flex h-10 w-10 items-center justify-center bg-lime">
                   {f.icon}
                 </div>
                 <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
@@ -149,7 +149,7 @@ export default function PdfPageNumbersPage() {
 
       {/* SEO content */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
           <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             How page numbering works in a PDF
           </h2>
@@ -158,10 +158,10 @@ export default function PdfPageNumbersPage() {
             PDF reader&apos;s toolbar is just a viewer count, not text on the page itself. To have a
             visible number printed at the bottom or top of every page (e.g. for a report or legal
             document), that text must be drawn explicitly onto each page. This tool uses{" "}
-            <code className="text-xs bg-paper px-1 py-0.5">pdf-lib</code>{" "}
+            <code className="bg-paper px-1.5 py-0.5 font-mono text-[13px] text-ink">pdf-lib</code>{" "}
             to do exactly that: it embeds Helvetica (a standard PDF font), iterates over every page,
             and calls{" "}
-            <code className="text-xs bg-paper px-1 py-0.5">page.drawText()</code>{" "}
+            <code className="bg-paper px-1.5 py-0.5 font-mono text-[13px] text-ink">page.drawText()</code>{" "}
             at the computed X/Y coordinates.
           </p>
           <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">

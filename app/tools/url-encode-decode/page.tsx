@@ -221,17 +221,17 @@ export default function UrlEncodeDecodePage() {
       </section>
 
       {/* ── Related tools ── */}
-      <div className="max-w-[760px] px-[18px] md:px-14 pb-8">
+      <div>
         <RelatedTools toolId="url-encode-decode" />
       </div>
 
       {/* ── SEO content ── */}
-      <div className="bg-white border-t border-hair">
+      <div className="bg-white border-t border-ink">
         <div className="max-w-[760px] px-[18px] md:px-14 py-12 space-y-10">
 
           {/* About */}
           <section>
-            <h2 className="font-display m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
+            <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
               URL encoding and decoding without uploading anything
             </h2>
             <p className="text-[15px] md:text-base text-grey leading-[1.65]">
@@ -245,10 +245,10 @@ export default function UrlEncodeDecodePage() {
 
           {/* When to use */}
           <section>
-            <h2 className="font-display m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
+            <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
               encodeURIComponent vs encodeURI — which one to use?
             </h2>
-            <div className="space-y-3 text-sm text-grey leading-relaxed">
+            <div className="space-y-3 text-[15px] md:text-base text-grey leading-[1.65]">
               <p>
                 <strong className="text-ink">encodeURIComponent</strong> encodes nearly every character
                 except <code className="font-mono">A-Z a-z 0-9 - _ . ! ~ * &apos; ( )</code>. It is the correct choice for
@@ -265,10 +265,10 @@ export default function UrlEncodeDecodePage() {
 
           {/* Use cases */}
           <section>
-            <h2 className="font-display m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
+            <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
               Common use cases
             </h2>
-            <ul className="space-y-2 text-sm text-grey">
+            <ul className="space-y-2 text-[15px] md:text-base text-grey">
               {[
                 "Building API query strings that include special characters like spaces, ampersands, or equals signs",
                 "Encoding user input before embedding it in a URL to prevent injection or broken links",
@@ -286,7 +286,7 @@ export default function UrlEncodeDecodePage() {
 
           {/* Internal links */}
           <section>
-            <h2 className="font-display m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
+            <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
               Related developer tools on SammaPix
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -298,10 +298,10 @@ export default function UrlEncodeDecodePage() {
                 <Link
                   key={tool.href}
                   href={tool.href}
-                  className="block p-3 border border-gray-200 bg-white hover:border-ink transition-colors group"
+                  className="rounded-2xl bg-white p-4 shadow-[inset_0_0_0_1.5px_#0A0A0A] transition-colors duration-150 hover:bg-lime block group"
                 >
-                  <p className="text-[15px] md:text-base font-medium text-ink group-hover:text-ink transition-colors">{tool.name}</p>
-                  <p className="text-xs text-gray-500 mt-0.5">{tool.desc}</p>
+                  <p className="text-[15px] md:text-base font-bold text-ink group- transition-colors">{tool.name}</p>
+                  <p className="text-[13px] md:text-sm text-grey mt-0.5">{tool.desc}</p>
                 </Link>
               ))}
             </div>

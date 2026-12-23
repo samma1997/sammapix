@@ -60,19 +60,19 @@ export const metadata: Metadata = {
 
 const features = [
   {
-    icon: <Lock className="h-5 w-5 text-gray-700" strokeWidth={1.5} />,
+    icon: <Lock className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "Open-password encryption",
     description:
       "Sets an open password (user password) on the PDF so that anyone who tries to open the file must enter the correct password. The encryption is applied using @cantoo/pdf-lib entirely inside your browser tab.",
   },
   {
-    icon: <Shield className="h-5 w-5 text-gray-700" strokeWidth={1.5} />,
+    icon: <Shield className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "Fully private, no upload",
     description:
       "Your PDF never leaves your device. Encryption runs locally in JavaScript. We never see your file, your password, or any of its contents. No account is needed.",
   },
   {
-    icon: <FileText className="h-5 w-5 text-gray-700" strokeWidth={1.5} />,
+    icon: <FileText className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "Honest about limitations",
     description:
       "We are upfront that forgetting the password means permanent loss of access. There is no reset, no backdoor, no way to recover the file. We only show this warning — we do not hide it in fine print.",
@@ -124,7 +124,7 @@ export default function PdfProtectPage() {
 
       {/* Features */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
           <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Why protect PDFs in your browser?
           </h2>
@@ -132,9 +132,9 @@ export default function PdfProtectPage() {
             {features.map((f) => (
               <div
                 key={f.title}
-                className="p-5 border border-hair bg-white"
+                className="rounded-2xl bg-white p-5 shadow-[inset_0_0_0_1.5px_#0A0A0A]"
               >
-                <div className="h-9 w-9 border border-hair bg-paper flex items-center justify-center mb-4">
+                <div className="mb-4 flex h-10 w-10 items-center justify-center bg-lime">
                   {f.icon}
                 </div>
                 <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
@@ -149,7 +149,7 @@ export default function PdfProtectPage() {
 
       {/* SEO content */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
           <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             What does &ldquo;password protect a PDF&rdquo; actually do?
           </h2>
@@ -159,7 +159,7 @@ export default function PdfProtectPage() {
             the document. This is called a <em>user password</em> or <em>open password</em>. Without
             the correct key, the encrypted content is unreadable. This tool sets that open password
             using{" "}
-            <code className="text-xs bg-paper px-1 py-0.5">@cantoo/pdf-lib</code>
+            <code className="bg-paper px-1.5 py-0.5 font-mono text-[13px] text-ink">@cantoo/pdf-lib</code>
             , a pure-JavaScript fork of pdf-lib that adds encryption support without requiring
             WebAssembly or any network call.
           </p>
@@ -188,7 +188,7 @@ export default function PdfProtectPage() {
           </h3>
           <p className="text-[15px] md:text-base text-grey leading-[1.65]">
             The{" "}
-            <code className="text-xs bg-paper px-1 py-0.5">@cantoo/pdf-lib</code>{" "}
+            <code className="bg-paper px-1.5 py-0.5 font-mono text-[13px] text-ink">@cantoo/pdf-lib</code>{" "}
             library applies the standard PDF encryption scheme (AES-based, compatible with the PDF
             specification). The result is a standard encrypted PDF that any compliant reader will
             recognize. The strength of the protection depends on the strength of your chosen password

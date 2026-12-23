@@ -60,19 +60,19 @@ export const metadata: Metadata = {
 
 const features = [
   {
-    icon: <Scissors className="h-5 w-5 text-gray-700" strokeWidth={1.5} />,
+    icon: <Scissors className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "Three split modes",
     description:
       "Split into individual pages, extract a custom range like \"1-3, 5, 8-10\", or divide into equal chunks every N pages. Each mode outputs clean PDFs ready to share.",
   },
   {
-    icon: <Shield className="h-5 w-5 text-gray-700" strokeWidth={1.5} />,
+    icon: <Shield className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "Fully private, no upload",
     description:
       "Everything runs locally via pdf-lib. Your document never leaves your device, is never stored on a server, and requires no account or login.",
   },
   {
-    icon: <FileText className="h-5 w-5 text-gray-700" strokeWidth={1.5} />,
+    icon: <FileText className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "ZIP download for bulk output",
     description:
       "Splitting 50 pages produces 50 PDFs. They are automatically packaged into a single ZIP archive, one click to download the entire batch.",
@@ -124,7 +124,7 @@ export default function PdfSplitPage() {
 
       {/* Features */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
           <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Why split PDFs in your browser?
           </h2>
@@ -132,9 +132,9 @@ export default function PdfSplitPage() {
             {features.map((f) => (
               <div
                 key={f.title}
-                className="p-5 border border-hair bg-white"
+                className="rounded-2xl bg-white p-5 shadow-[inset_0_0_0_1.5px_#0A0A0A]"
               >
-                <div className="h-9 w-9 border border-hair bg-paper flex items-center justify-center mb-4">
+                <div className="mb-4 flex h-10 w-10 items-center justify-center bg-lime">
                   {f.icon}
                 </div>
                 <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
@@ -149,7 +149,7 @@ export default function PdfSplitPage() {
 
       {/* SEO content */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
           <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             When should you split a PDF?
           </h2>
@@ -167,7 +167,7 @@ export default function PdfSplitPage() {
             Most PDF splitters upload your file to a remote server. That&apos;s a serious privacy
             concern for anything sensitive, contracts, medical records, tax documents, or legal
             filings. SammaPix runs{" "}
-            <code className="text-xs bg-paper px-1 py-0.5">pdf-lib</code>{" "}
+            <code className="bg-paper px-1.5 py-0.5 font-mono text-[13px] text-ink">pdf-lib</code>{" "}
             entirely in your browser tab. Nothing ever leaves your machine, and there is no account
             required.
           </p>
@@ -178,7 +178,7 @@ export default function PdfSplitPage() {
             Yes. The split copies individual page objects from the source document using pdf-lib,
             preserving text, images, vector graphics, and most form fields exactly as they appeared
             in the original. Encrypted PDFs are handled with{" "}
-            <code className="text-xs bg-paper px-1 py-0.5">ignoreEncryption: true</code>{" "}
+            <code className="bg-paper px-1.5 py-0.5 font-mono text-[13px] text-ink">ignoreEncryption: true</code>{" "}
            , please only split files you are authorized to open.
           </p>
         </div>

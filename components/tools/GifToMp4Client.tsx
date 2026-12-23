@@ -417,8 +417,8 @@ export default function GifToMp4Client() {
             className={[
               "border-2 border-dashed rounded-lg p-8 sm:p-12 text-center cursor-pointer transition-colors",
               isDragOver
-                ? "border-[#EC4899] bg-[#EC4899]/5"
-                : "border-[#D4D4D4] dark:border-[#444] bg-[#FAFAFA] dark:bg-[#1E1E1E] hover:border-[#A3A3A3] hover:bg-[#F5F5F5] dark:hover:bg-[#252525]",
+                ? "border-ink bg-lime/50"
+                : "border-ink bg-paper hover:border-ink hover:bg-paper ",
             ].join(" ")}
             onClick={() => fileInputRef.current?.click()}
             onKeyDown={(e) => {
@@ -443,24 +443,24 @@ export default function GifToMp4Client() {
               onChange={handleFileInput}
             />
             <div className="flex flex-col items-center gap-3">
-              <div className="h-12 w-12 rounded-lg border border-[#E5E5E5] dark:border-[#333] bg-white dark:bg-[#252525] flex items-center justify-center">
+              <div className="h-12 w-12 rounded-lg border border-hair bg-white flex items-center justify-center">
                 <Film
                   className={[
                     "h-6 w-6 transition-colors",
-                    isDragOver ? "text-[#EC4899]" : "text-[#737373]",
+                    isDragOver ? "text-ink" : "text-grey",
                   ].join(" ")}
                   strokeWidth={1.5}
                 />
               </div>
               <div>
-                <p className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5] mb-1">
+                <p className="text-sm font-medium text-ink mb-1">
                   Drop .gif files or click to browse
                 </p>
-                <p className="text-xs text-[#737373]">
+                <p className="text-xs text-grey">
                   Convert animated GIFs to MP4/WebM — 80-90% smaller
                 </p>
               </div>
-              <p className="text-xs text-[#A3A3A3]">
+              <p className="text-xs text-grey">
                 100% in your browser &mdash; files never leave your device &middot; max 50 MB each
               </p>
             </div>
@@ -468,9 +468,9 @@ export default function GifToMp4Client() {
 
           {/* Browser support note */}
           {noDecoder && (
-            <div className="mt-3 flex items-start gap-2 px-4 py-3 border border-[#FDE68A] bg-[#FFFBEB] dark:bg-[#1C1700] dark:border-[#854D0E] rounded-md">
-              <AlertCircle className="h-4 w-4 text-[#D97706] shrink-0 mt-0.5" strokeWidth={1.5} />
-              <p className="text-xs text-[#B45309] dark:text-[#D97706]">
+            <div className="mt-3 flex items-start gap-2 px-4 py-3 border border-ink bg-paper rounded-md">
+              <AlertCircle className="h-4 w-4 text-ink shrink-0 mt-0.5" strokeWidth={1.5} />
+              <p className="text-xs text-ink ">
                 Your browser doesn&apos;t support GIF decoding. For best results, use{" "}
                 <strong>Chrome, Edge, or Safari 17+</strong>.
               </p>
@@ -479,14 +479,14 @@ export default function GifToMp4Client() {
 
           {/* Size warning */}
           {sizeWarning && (
-            <div className="mt-3 flex items-start justify-between gap-3 px-4 py-3 border border-[#FDE68A] bg-[#FFFBEB] dark:bg-[#1C1700] dark:border-[#854D0E] rounded-md">
+            <div className="mt-3 flex items-start justify-between gap-3 px-4 py-3 border border-ink bg-paper rounded-md">
               <div className="flex items-start gap-2">
-                <AlertCircle className="h-4 w-4 text-[#D97706] shrink-0 mt-0.5" strokeWidth={1.5} />
-                <p className="text-xs text-[#B45309] dark:text-[#D97706]">{sizeWarning}</p>
+                <AlertCircle className="h-4 w-4 text-ink shrink-0 mt-0.5" strokeWidth={1.5} />
+                <p className="text-xs text-ink ">{sizeWarning}</p>
               </div>
               <button
                 onClick={() => setSizeWarning(null)}
-                className="shrink-0 text-[#D97706] hover:text-[#92400E] text-xs font-medium"
+                className="shrink-0 text-ink hover:text-ink text-xs font-medium"
                 aria-label="Dismiss"
               >
                 &times;
@@ -496,9 +496,9 @@ export default function GifToMp4Client() {
 
           {/* Pro banner */}
           {showProBanner && (
-            <div className="mt-4 flex items-start gap-2 px-4 py-3 border border-[#FDE68A] bg-[#FFFBEB] dark:bg-[#1C1700] dark:border-[#854D0E] rounded-md">
-              <AlertCircle className="h-4 w-4 text-[#D97706] shrink-0 mt-0.5" strokeWidth={1.5} />
-              <p className="text-xs text-[#B45309] dark:text-[#D97706]">
+            <div className="mt-4 flex items-start gap-2 px-4 py-3 border border-ink bg-paper rounded-md">
+              <AlertCircle className="h-4 w-4 text-ink shrink-0 mt-0.5" strokeWidth={1.5} />
+              <p className="text-xs text-ink ">
                 Free plan: {fileLimit} GIFs per batch.{" "}
                 <Link href="/dashboard/upgrade" className="underline font-medium">
                   Upgrade to Pro
@@ -513,8 +513,8 @@ export default function GifToMp4Client() {
       {/* Settings + file list (before convert) */}
       {hasItems && uiState === "idle" && (
         <div className="mt-6 space-y-4">
-          <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg p-5 bg-white dark:bg-[#1E1E1E]">
-            <p className="text-xs font-medium text-[#525252] dark:text-[#A3A3A3] mb-2">
+          <div className="border border-hair rounded-lg p-5 bg-white ">
+            <p className="text-xs font-medium text-grey mb-2">
               Quality
             </p>
             <div className="flex gap-2">
@@ -531,8 +531,8 @@ export default function GifToMp4Client() {
                   className={[
                     "flex-1 px-3 py-2 text-sm font-medium rounded-md border transition-colors",
                     quality === opt.value
-                      ? "border-[#171717] dark:border-white bg-[#171717] dark:bg-white text-white dark:text-[#171717]"
-                      : "border-[#E5E5E5] dark:border-[#333] bg-white dark:bg-[#252525] text-[#525252] dark:text-[#A3A3A3] hover:border-[#A3A3A3]",
+                      ? "border-ink bg-ink text-white "
+                      : "border-hair bg-white text-grey hover:border-ink",
                   ].join(" ")}
                 >
                   <span className="block">{opt.label}</span>
@@ -540,26 +540,26 @@ export default function GifToMp4Client() {
                 </button>
               ))}
             </div>
-            <p className="text-[11px] text-[#A3A3A3] mt-2">
+            <p className="text-[11px] text-grey mt-2">
               Output format is MP4 where supported, WebM otherwise (both play everywhere).
             </p>
           </div>
 
           {/* File list */}
-          <p className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5]">
+          <p className="text-sm font-medium text-ink ">
             {items.length} file{items.length !== 1 ? "s" : ""} ready
           </p>
           <div className="space-y-1.5">
             {items.map((item) => (
               <div
                 key={item.id}
-                className="flex items-center gap-3 px-3 py-2 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md bg-white dark:bg-[#1E1E1E]"
+                className="flex items-center gap-3 px-3 py-2 border border-hair rounded-md bg-white "
               >
-                <Film className="h-4 w-4 text-[#737373] shrink-0" strokeWidth={1.5} />
-                <p className="flex-1 text-xs font-medium text-[#171717] dark:text-[#E5E5E5] truncate">
+                <Film className="h-4 w-4 text-grey shrink-0" strokeWidth={1.5} />
+                <p className="flex-1 text-xs font-medium text-ink truncate">
                   {item.file.name}
                 </p>
-                <span className="text-[11px] text-[#A3A3A3] shrink-0">
+                <span className="text-[11px] text-grey shrink-0">
                   {formatBytes(item.originalSize)}
                 </span>
               </div>
@@ -569,7 +569,7 @@ export default function GifToMp4Client() {
           {/* Convert button */}
           <button
             onClick={handleConvert}
-            className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-semibold bg-[#171717] dark:bg-white text-white dark:text-[#171717] rounded-md hover:bg-[#262626] dark:hover:bg-[#E5E5E5] transition-colors shadow-sm"
+            className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-semibold bg-ink text-white rounded-md hover:bg-ink/85 transition-colors shadow-sm"
           >
             <Film className="h-4 w-4" strokeWidth={1.5} />
             Convert {items.length} GIF{items.length !== 1 ? "s" : ""} &rarr;
@@ -579,22 +579,22 @@ export default function GifToMp4Client() {
 
       {/* Processing progress */}
       {uiState === "processing" && (
-        <div className="mt-6 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg p-8 bg-white dark:bg-[#191919]">
+        <div className="mt-6 border border-hair rounded-lg p-8 bg-white ">
           <div className="mb-4">
             <div className="flex justify-between items-center mb-2">
-              <span className="text-xs font-medium text-[#525252] dark:text-[#A3A3A3]">
+              <span className="text-xs font-medium text-grey ">
                 {progressLabel || "Converting"}
               </span>
-              <span className="text-xs text-[#A3A3A3] tabular-nums">{progress}%</span>
+              <span className="text-xs text-grey tabular-nums">{progress}%</span>
             </div>
-            <div className="w-full h-1.5 bg-[#F5F5F5] dark:bg-[#333] rounded-full overflow-hidden">
+            <div className="w-full h-1.5 bg-paper rounded-full overflow-hidden">
               <div
-                className="h-full bg-[#171717] dark:bg-white rounded-full transition-all duration-300"
+                className="h-full bg-ink rounded-full transition-all duration-300"
                 style={{ width: `${progress}%` }}
               />
             </div>
           </div>
-          <p className="text-xs text-[#737373]">
+          <p className="text-xs text-grey">
             Decoding frames and encoding video &mdash; this runs in real time, please keep the tab active.
           </p>
         </div>
@@ -604,21 +604,21 @@ export default function GifToMp4Client() {
       {uiState === "results" && (
         <div className="mt-6 space-y-4">
           {/* Summary */}
-          <div className="flex items-center justify-between py-3 border-b border-[#E5E5E5] dark:border-[#2A2A2A]">
+          <div className="flex items-center justify-between py-3 border-b border-hair ">
             <div className="flex items-center gap-2">
-              <span className="inline-flex items-center gap-1 text-[11px] font-medium bg-[#F0FDF4] text-[#16A34A] border border-[#BBF7D0] px-2 py-0.5 rounded">
+              <span className="inline-flex items-center gap-1 text-[11px] font-medium bg-lime/50 text-ink border border-ink px-2 py-0.5 rounded">
                 <CheckCircle2 className="h-3 w-3" strokeWidth={2} />
                 {doneCount} converted
               </span>
               {savedPercent > 0 && (
-                <span className="text-[11px] text-[#16A34A]">
+                <span className="text-[11px] text-ink">
                   Saved {savedPercent}%
                 </span>
               )}
             </div>
             <button
               onClick={handleReset}
-              className="inline-flex items-center gap-1.5 text-xs text-[#737373] hover:text-[#171717] dark:hover:text-[#E5E5E5] transition-colors"
+              className="inline-flex items-center gap-1.5 text-xs text-grey hover:text-ink transition-colors"
             >
               <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.5} />
               Start over
@@ -627,13 +627,13 @@ export default function GifToMp4Client() {
 
           {/* Bloat warning */}
           {hugeBloat && (
-            <div className="flex items-start gap-3 px-4 py-3 border border-[#FDE68A] bg-[#FFFBEB] dark:bg-[#1C1700] dark:border-[#854D0E] rounded-md">
-              <AlertCircle className="h-4 w-4 text-[#D97706] shrink-0 mt-0.5" strokeWidth={1.5} />
+            <div className="flex items-start gap-3 px-4 py-3 border border-ink bg-paper rounded-md">
+              <AlertCircle className="h-4 w-4 text-ink shrink-0 mt-0.5" strokeWidth={1.5} />
               <div className="flex-1 text-xs">
-                <p className="font-medium text-[#92400E] dark:text-[#FCD34D] mb-0.5">
+                <p className="font-medium text-ink mb-0.5">
                   Video is larger than the source GIF
                 </p>
-                <p className="text-[#B45309] dark:text-[#D97706]">
+                <p className="text-ink ">
                   Short, simple GIFs sometimes compress better than video. Try the &ldquo;Small&rdquo; quality preset or
                   keep the GIF &mdash; or use{" "}
                   <Link href="/tools/compress" className="underline font-medium">
@@ -650,38 +650,38 @@ export default function GifToMp4Client() {
             {items.map((item) => (
               <div
                 key={item.id}
-                className="flex items-center gap-3 px-3 py-2.5 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md bg-white dark:bg-[#1E1E1E]"
+                className="flex items-center gap-3 px-3 py-2.5 border border-hair rounded-md bg-white "
               >
                 {item.status === "done" ? (
-                  <CheckCircle2 className="h-4 w-4 text-[#16A34A] shrink-0" strokeWidth={1.5} />
+                  <CheckCircle2 className="h-4 w-4 text-ink shrink-0" strokeWidth={1.5} />
                 ) : item.status === "error" ? (
-                  <XCircle className="h-4 w-4 text-[#DC2626] shrink-0" strokeWidth={1.5} />
+                  <XCircle className="h-4 w-4 text-[#B42318] shrink-0" strokeWidth={1.5} />
                 ) : (
-                  <Loader2 className="h-4 w-4 text-[#EC4899] animate-spin shrink-0" strokeWidth={1.5} />
+                  <Loader2 className="h-4 w-4 text-ink animate-spin shrink-0" strokeWidth={1.5} />
                 )}
                 <div className="flex-1 min-w-0">
-                  <p className="text-xs font-medium text-[#171717] dark:text-[#E5E5E5] truncate">
+                  <p className="text-xs font-medium text-ink truncate">
                     {item.file.name}
                   </p>
                   {item.status === "done" && (
-                    <p className="text-[11px] text-[#A3A3A3]">
+                    <p className="text-[11px] text-grey">
                       {item.width}&times;{item.height} &middot; {item.frameCount} frames &middot;{" "}
                       {formatBytes(item.originalSize)} &rarr; {formatBytes(item.resultSize)}
                       {item.resultSize < item.originalSize && (
-                        <span className="text-[#16A34A] ml-1">
+                        <span className="text-ink ml-1">
                           (-{Math.round((1 - item.resultSize / item.originalSize) * 100)}%)
                         </span>
                       )}
                     </p>
                   )}
                   {item.status === "error" && (
-                    <p className="text-[11px] text-[#DC2626] truncate">{item.error}</p>
+                    <p className="text-[11px] text-[#B42318] truncate">{item.error}</p>
                   )}
                 </div>
                 {item.status === "done" && (
                   <button
                     onClick={() => handleDownloadSingle(item)}
-                    className="inline-flex items-center gap-1 px-2.5 py-1.5 text-[11px] font-medium border border-[#E5E5E5] dark:border-[#333] rounded-md text-[#525252] dark:text-[#A3A3A3] hover:border-[#A3A3A3] bg-white dark:bg-[#252525] transition-colors shrink-0"
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 text-[11px] font-medium border border-hair rounded-md text-grey hover:border-ink bg-white transition-colors shrink-0"
                   >
                     <Download className="h-3 w-3" strokeWidth={1.5} />
                     Save
@@ -696,7 +696,7 @@ export default function GifToMp4Client() {
             <div className="flex flex-col sm:flex-row gap-2">
               <button
                 onClick={handleDownloadAll}
-                className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-medium bg-[#171717] dark:bg-white text-white dark:text-[#171717] rounded-md hover:bg-[#262626] dark:hover:bg-[#E5E5E5] transition-colors"
+                className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-medium bg-ink text-white rounded-md hover:bg-ink/85 transition-colors"
               >
                 <Download className="h-4 w-4" strokeWidth={1.5} />
                 Download all as ZIP ({doneCount})

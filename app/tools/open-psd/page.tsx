@@ -123,19 +123,19 @@ const breadcrumbSchema = {
 
 const features = [
   {
-    icon: <FileImage className="h-5 w-5 text-gray-700 dark:text-gray-400" strokeWidth={1.5} />,
+    icon: <FileImage className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "No Photoshop needed",
     description:
       "Got a .psd but no Photoshop? Open it instantly in your browser and see the image without installing anything.",
   },
   {
-    icon: <Layers className="h-5 w-5 text-gray-700 dark:text-gray-400" strokeWidth={1.5} />,
+    icon: <Layers className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "View image + layers",
     description:
       "See the composited Photoshop image and how many layers the file contains, then export the flattened result.",
   },
   {
-    icon: <Lock className="h-5 w-5 text-gray-700 dark:text-gray-400" strokeWidth={1.5} />,
+    icon: <Lock className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "100% private",
     description:
       "PSDs can be big and sensitive. Yours never leave your device — everything is processed locally in your browser.",
@@ -181,16 +181,16 @@ export default function OpenPsdPage() {
 
       {/* Features */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
           <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Why open PSDs with SammaPix?
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {features.map((f) => (
-              <div key={f.title} className="p-4 border border-hair">
+              <div key={f.title} className="rounded-2xl bg-white p-5 shadow-[inset_0_0_0_1.5px_#0A0A0A]">
                 <div className="mb-2">{f.icon}</div>
                 <p className="text-[15px] md:text-base font-semibold text-ink mb-1">{f.title}</p>
-                <p className="text-xs text-grey leading-[1.65]">{f.description}</p>
+                <p className="text-[13px] md:text-sm text-grey leading-[1.65]">{f.description}</p>
               </div>
             ))}
           </div>
@@ -199,9 +199,9 @@ export default function OpenPsdPage() {
 
       {/* Quick answer — AI citation hook */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
-          <h3 id="quick-answer" className="text-sm font-semibold text-ink mb-3">Quick answer</h3>
-          <div data-tts-skip className="bg-gray-50 border border-gray-200 p-5">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
+          <h3 id="quick-answer" className="text-[15px] md:text-base font-semibold text-ink mb-3">Quick answer</h3>
+          <div data-tts-skip className="rounded-2xl bg-paper p-5">
             <p className="text-[15px] md:text-base text-grey leading-[1.65]">
               To open a PSD file without Photoshop, use SammaPix Open PSD: a free, browser-based PSD viewer. Drop your .psd file and it renders the composited Photoshop image instantly, shows the layer count, and lets you download it as PNG (with transparency) or JPG. You can open several PSDs at once. Nothing is uploaded — the file is read entirely in your browser, so it stays private on your device. No Photoshop, no signup, no install.
             </p>

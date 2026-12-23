@@ -244,7 +244,7 @@ export default function RemoveBgClient() {
             "border-[1.5px] border-dashed rounded-lg cursor-pointer transition-all duration-200",
             isDragActive
               ? "border-ink bg-lime/50"
-              : "border-[#D4D4D4] bg-paper hover:bg-paper hover:border-ink"
+              : "border-ink bg-paper hover:bg-paper hover:border-ink"
           )}
         >
           <input {...getInputProps()} />
@@ -259,7 +259,7 @@ export default function RemoveBgClient() {
             <Upload
               className={cn(
                 "h-5 w-5",
-                isDragActive ? "text-ink" : "text-grey/70"
+                isDragActive ? "text-ink" : "text-grey"
               )}
               strokeWidth={1.5}
             />
@@ -268,7 +268,7 @@ export default function RemoveBgClient() {
             <p className="text-sm font-medium text-ink">
               {isDragActive ? "Drop images here" : "Drop images or click to browse"}
             </p>
-            <p className="text-xs text-grey/70 mt-1">
+            <p className="text-xs text-grey mt-1">
               JPG, PNG, WebP up to {isPro ? "50" : "20"} MB
             </p>
           </div>
@@ -339,12 +339,12 @@ export default function RemoveBgClient() {
                 setCustomHex(v);
                 setBgColor(v);
               }}
-              className="h-7 w-9 rounded border border-hair cursor-pointer bg-transparent"
+              className="h-7 w-9 rounded border border-ink cursor-pointer bg-transparent"
               aria-label="Custom background color"
             />
           )}
           {isJpegOutput && (
-            <span className="text-[11px] text-grey/70 ml-auto">
+            <span className="text-[11px] text-grey ml-auto">
               Output: JPG
             </span>
           )}
@@ -385,7 +385,7 @@ export default function RemoveBgClient() {
             </div>
             <button
               onClick={clearAll}
-              className="text-xs text-grey/70 hover:text-[#DC2626] transition-colors"
+              className="text-xs text-grey hover:text-[#B42318] transition-colors"
             >
               Clear all
             </button>
@@ -458,18 +458,18 @@ export default function RemoveBgClient() {
                     {item.file.name}
                   </p>
                   <div className="flex items-center gap-2 mt-0.5">
-                    <span className="text-xs text-grey/70">
+                    <span className="text-xs text-grey">
                       {formatBytes(item.file.size)}
                     </span>
                     {item.status === "done" && item.result && (
-                      <span className="text-xs text-[#16A34A] font-medium">
+                      <span className="text-xs text-ink font-medium">
                         {item.result.blob.type === "image/jpeg" ? "JPG" : "PNG"} {formatBytes(item.result.outputSize)}
                       </span>
                     )}
                   </div>
                   {/* Progress bar */}
                   {item.status === "processing" && (
-                    <div className="mt-1.5 h-1 w-full bg-[#E5E5E5] rounded-full overflow-hidden">
+                    <div className="mt-1.5 h-1 w-full bg-hair rounded-full overflow-hidden">
                       <div
                         className="h-full bg-ink rounded-full transition-all duration-300"
                         style={{ width: `${item.progress}%` }}
@@ -477,7 +477,7 @@ export default function RemoveBgClient() {
                     </div>
                   )}
                   {item.status === "error" && (
-                    <p className="text-xs text-[#DC2626] mt-0.5 flex items-center gap-1">
+                    <p className="text-xs text-[#B42318] mt-0.5 flex items-center gap-1">
                       <AlertCircle className="h-3 w-3" strokeWidth={2} />
                       {item.error}
                     </p>
@@ -491,7 +491,7 @@ export default function RemoveBgClient() {
                   )}
                   {item.status === "done" && (
                     <>
-                      <CheckCircle2 className="h-4 w-4 text-[#16A34A]" strokeWidth={2} />
+                      <CheckCircle2 className="h-4 w-4 text-ink" strokeWidth={2} />
                       <button
                         onClick={() => downloadFile(item)}
                         className="p-1.5 rounded-md hover:bg-paper transition-colors"
@@ -506,7 +506,7 @@ export default function RemoveBgClient() {
                     className="p-1.5 rounded-md hover:bg-paper transition-colors"
                     aria-label="Remove"
                   >
-                    <X className="h-4 w-4 text-grey/70 hover:text-[#DC2626]" strokeWidth={1.5} />
+                    <X className="h-4 w-4 text-grey hover:text-[#B42318]" strokeWidth={1.5} />
                   </button>
                 </div>
               </div>
@@ -516,7 +516,7 @@ export default function RemoveBgClient() {
 
         {/* ── First-use model notice ── */}
         {!hasFiles && (
-          <p className="text-center text-xs text-grey/70 mt-4">
+          <p className="text-center text-xs text-grey mt-4">
             The AI model (~40 MB) is downloaded once on first use and cached in your browser.
           </p>
         )}

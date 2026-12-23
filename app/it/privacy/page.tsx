@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import LegalPage from "@/components/legal/LegalPage";
 import { APP_URL } from "@/lib/constants";
 
 export const metadata: Metadata = {
@@ -24,18 +25,29 @@ export const metadata: Metadata = {
   },
 };
 
+const SECTIONS = [
+  { n: "01", label: "Panoramica e titolare" },
+  { n: "02", label: "Le tue foto e i tuoi file" },
+  { n: "03", label: "Archivi cloud" },
+  { n: "04", label: "Dati dell’account" },
+  { n: "05", label: "Accesso" },
+  { n: "06", label: "Pagamenti" },
+  { n: "07", label: "Statistiche" },
+  { n: "08", label: "Pubblicità" },
+  { n: "09", label: "Email" },
+  { n: "10", label: "Cookie", id: "cookies" },
+  { n: "11", label: "Servizi di terze parti" },
+  { n: "12", label: "Conservazione dei dati" },
+  { n: "13", label: "I tuoi diritti GDPR" },
+  { n: "14", label: "Minori" },
+  { n: "15", label: "Sicurezza" },
+  { n: "16", label: "Modifiche" },
+  { n: "17", label: "Contatti" },
+];
+
 export default function PrivacyItPage() {
   return (
-    <div className="mx-auto max-w-[800px] px-4 pb-16 pt-8 text-ink sm:px-6 md:pt-14">
-      <header className="mb-10 border-b-[1.5px] border-ink pb-8">
-        <p className="m-0 font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-grey">Note legali · Ultimo aggiornamento: 23 dicembre 2026</p>
-        <h1 className="m-0 mt-3 font-display text-[40px] font-bold leading-[1.02] tracking-[-0.05em] md:text-[60px]">
-          Informativa sulla <span className="bg-lime px-1.5">Privacy</span>
-        </h1>
-      </header>
-
-      {/* Body */}
-      <div className="blog-art legal space-y-10">
+    <LegalPage doc="privacy" locale="it" title="Informativa sulla Privacy" sections={SECTIONS} start={1}>
 
         {/* 1. Panoramica e titolare del trattamento */}
         <section>
@@ -173,7 +185,7 @@ export default function PrivacyItPage() {
           <ul className="mt-3 pl-5 list-disc space-y-2">
             <li>
               <strong className="text-[#404040] dark:text-[#D4D4D4]">Google Drive</strong> — I file vengono acceduti tramite l&apos;API Google Picker utilizzando lo scope OAuth{" "}
-              <code className="text-xs bg-[#F5F5F5] dark:bg-[#262626] text-[#525252] dark:text-[#A3A3A3] px-1.5 py-0.5 rounded">drive.readonly</code>.{" "}
+              <code className="text-xs bg-[#F5F5F5] dark:bg-[#262626] text-[#525252] dark:text-grey px-1.5 py-0.5 rounded">drive.readonly</code>.{" "}
               SammaPix legge solo i file che selezioni esplicitamente. Non navighiamo nell&apos;intero Drive, non archiviamo i tuoi file e non conserviamo il tuo token di accesso Google oltre la sessione del browser attiva.
             </li>
             <li>
@@ -806,13 +818,12 @@ export default function PrivacyItPage() {
         </section>
 
         {/* Disclaimer */}
-        <div className="border-t border-[#E5E5E5] dark:border-[#2A2A2A] pt-6 text-xs text-[#A3A3A3] dark:text-[#737373]">
+        <div className="border-t border-[#E5E5E5] dark:border-[#2A2A2A] pt-6 text-xs text-grey dark:text-[#737373]">
           <p>
             La presente Informativa sulla Privacy è fornita a scopo informativo e riflette le nostre attuali pratiche di trattamento dei dati alla data indicata sopra. Questo documento non costituisce consulenza legale. Consulta un avvocato qualificato per una consulenza legale specifica alla tua situazione.
           </p>
         </div>
 
-      </div>
-    </div>
+    </LegalPage>
   );
 }

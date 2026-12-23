@@ -315,7 +315,7 @@ export default function ImageToBase64Client() {
                   className="hidden"
                 />
                 <FileImage
-                  className="mx-auto h-10 w-10 text-grey/70 mb-3"
+                  className="mx-auto h-10 w-10 text-grey mb-3"
                   strokeWidth={1.5}
                 />
                 <p className="text-sm font-medium text-ink mb-1">
@@ -332,7 +332,7 @@ export default function ImageToBase64Client() {
               <div className="space-y-4">
                 {/* File info row */}
                 <div className="flex items-center gap-3 px-3 py-2.5 bg-white border border-hair rounded-md">
-                  <CheckCircle2 className="h-4 w-4 text-emerald-500 shrink-0" strokeWidth={2} />
+                  <CheckCircle2 className="h-4 w-4 text-ink shrink-0" strokeWidth={2} />
                   <span className="flex-1 text-xs text-ink truncate font-medium">
                     {encodeFile?.name}
                   </span>
@@ -388,16 +388,16 @@ export default function ImageToBase64Client() {
                       readOnly
                       value={outputStr}
                       rows={6}
-                      className="w-full font-mono text-[11px] leading-relaxed text-ink bg-paper border border-hair rounded p-3 resize-none focus:outline-none"
+                      className="w-full font-mono text-[11px] leading-relaxed text-ink bg-paper border border-ink rounded p-3 resize-none focus:outline-none"
                       aria-label="Base64 output"
                     />
                   </div>
 
                   {/* Stats */}
-                  <div className="flex items-center justify-between text-[11px] text-grey/70">
+                  <div className="flex items-center justify-between text-[11px] text-grey">
                     <span className="font-mono">{formatBytes(outputBytes)} of text</span>
                     {isLarge && (
-                      <span className="text-amber-600 flex items-center gap-1">
+                      <span className="text-ink flex items-center gap-1">
                         <AlertCircle className="h-3 w-3" strokeWidth={2} />
                         Large string &mdash; base64 is ~33% bigger than the original file
                       </span>
@@ -412,7 +412,7 @@ export default function ImageToBase64Client() {
                     onClick={copyOutput}
                     className={`flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-md text-sm font-medium transition-colors ${
                       copied
-                        ? "bg-emerald-500 text-white"
+                        ? "bg-lime text-ink"
                         : "bg-ink text-white hover:bg-ink/85"
                     }`}
                     aria-label={copied ? "Copied" : "Copy to clipboard"}
@@ -440,7 +440,7 @@ export default function ImageToBase64Client() {
                 </div>
 
                 {/* Tip */}
-                <p className="text-[11px] text-grey/70 border-t border-[#F0F0F0] pt-3">
+                <p className="text-[11px] text-grey border-t border-hair pt-3">
                   Paste the string directly into CSS, HTML, or JSON &mdash; no server needed. Files never leave your browser.
                 </p>
               </div>
@@ -448,17 +448,17 @@ export default function ImageToBase64Client() {
 
             {/* Error */}
             {encodeState === "error" && (
-              <div className="p-4 bg-red-50 border border-red-200 rounded-md flex items-start gap-2">
-                <AlertCircle className="h-4 w-4 text-red-500 shrink-0 mt-0.5" strokeWidth={2} />
+              <div className="p-4 bg-white border border-[#B42318] rounded-md flex items-start gap-2">
+                <AlertCircle className="h-4 w-4 text-[#B42318] shrink-0 mt-0.5" strokeWidth={2} />
                 <div>
-                  <p className="text-sm font-medium text-red-700">Could not read image</p>
-                  <p className="text-xs text-red-600 mt-0.5">
+                  <p className="text-sm font-medium text-[#B42318]">Could not read image</p>
+                  <p className="text-xs text-[#B42318] mt-0.5">
                     Make sure the file is a valid image and under 10 MB.
                   </p>
                   <button
                     type="button"
                     onClick={resetEncode}
-                    className="mt-2 text-xs text-red-600 underline hover:no-underline"
+                    className="mt-2 text-xs text-[#B42318] underline hover:no-underline"
                   >
                     Try again
                   </button>
@@ -487,7 +487,7 @@ export default function ImageToBase64Client() {
                 }}
                 placeholder="data:image/png;base64,iVBOR... or just the raw base64 characters"
                 rows={5}
-                className="w-full font-mono text-[11px] leading-relaxed text-ink bg-paper border border-hair rounded p-3 resize-none focus:outline-none focus:border-ink placeholder:text-grey/70 transition-colors"
+                className="w-full font-mono text-[11px] leading-relaxed text-ink bg-paper border border-ink rounded p-3 resize-none focus:outline-none focus:border-ink placeholder:text-grey transition-colors"
                 aria-label="Base64 input"
               />
             </div>
@@ -519,7 +519,7 @@ export default function ImageToBase64Client() {
               <div className="space-y-3">
                 <div className="bg-white border border-hair rounded-md p-4">
                   <p className="text-xs font-medium text-grey mb-3 flex items-center gap-1.5">
-                    <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" strokeWidth={2} />
+                    <CheckCircle2 className="h-3.5 w-3.5 text-ink" strokeWidth={2} />
                     Valid image decoded successfully
                   </p>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -552,16 +552,16 @@ export default function ImageToBase64Client() {
 
             {/* Decode error */}
             {decodeState === "error" && decodeError && (
-              <div className="p-4 bg-red-50 border border-red-200 rounded-md flex items-start gap-2">
-                <AlertCircle className="h-4 w-4 text-red-500 shrink-0 mt-0.5" strokeWidth={2} />
+              <div className="p-4 bg-white border border-[#B42318] rounded-md flex items-start gap-2">
+                <AlertCircle className="h-4 w-4 text-[#B42318] shrink-0 mt-0.5" strokeWidth={2} />
                 <div>
-                  <p className="text-sm font-medium text-red-700">Invalid base64 image</p>
-                  <p className="text-xs text-red-600 mt-0.5">{decodeError}</p>
+                  <p className="text-sm font-medium text-[#B42318]">Invalid base64 image</p>
+                  <p className="text-xs text-[#B42318] mt-0.5">{decodeError}</p>
                 </div>
               </div>
             )}
 
-            <p className="text-[11px] text-grey/70 border-t border-[#F0F0F0] pt-3">
+            <p className="text-[11px] text-grey border-t border-hair pt-3">
               Files never leave your browser. All decoding happens locally via native browser APIs.
             </p>
           </div>

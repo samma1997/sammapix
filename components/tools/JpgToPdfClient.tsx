@@ -325,19 +325,19 @@ export default function JpgToPdfClient() {
     <div className="max-w-3xl mx-auto px-4 sm:px-6 pt-6 pb-16">
       {/* Build error banner */}
       {buildError && (
-        <div className="mb-4 flex items-start justify-between gap-3 px-4 py-3 border border-[#FECACA] bg-[#FEF2F2] rounded-md">
+        <div className="mb-4 flex items-start justify-between gap-3 px-4 py-3 border border-[#B42318] bg-white rounded-md">
           <div className="flex items-start gap-2">
-            <AlertCircle className="h-4 w-4 text-[#DC2626] shrink-0 mt-0.5" strokeWidth={1.5} />
+            <AlertCircle className="h-4 w-4 text-[#B42318] shrink-0 mt-0.5" strokeWidth={1.5} />
             <div>
-              <p className="text-xs font-medium text-[#991B1B] mb-0.5">
+              <p className="text-xs font-medium text-[#B42318] mb-0.5">
                 PDF creation failed
               </p>
-              <p className="text-xs text-[#B91C1C]">{buildError}</p>
+              <p className="text-xs text-[#B42318]">{buildError}</p>
             </div>
           </div>
           <button
             onClick={() => setBuildError(null)}
-            className="shrink-0 text-[#DC2626] hover:text-[#991B1B] text-xs font-medium"
+            className="shrink-0 text-[#B42318] hover:text-[#B42318] text-xs font-medium"
             aria-label="Dismiss error"
           >
             &times;
@@ -357,7 +357,7 @@ export default function JpgToPdfClient() {
               "border-2 border-dashed rounded-lg p-8 sm:p-12 text-center cursor-pointer transition-colors",
               isDragOver
                 ? "border-ink bg-lime/50"
-                : "border-[#D4D4D4] bg-paper hover:border-ink hover:bg-paper",
+                : "border-ink bg-paper hover:border-ink hover:bg-paper",
             ].join(" ")}
             onClick={() => fileInputRef.current?.click()}
             onKeyDown={(e) => {
@@ -399,11 +399,11 @@ export default function JpgToPdfClient() {
                   JPG, PNG, WebP, GIF &mdash; drag to reorder after upload
                 </p>
               </div>
-              <p className="text-xs text-grey/70">
+              <p className="text-xs text-grey">
                 100% in your browser &mdash; your images never leave your device
               </p>
               {!isPro && (
-                <p className="text-[11px] text-[#C4C4C4]">
+                <p className="text-[11px] text-grey">
                   Free: up to {MAX_IMAGES_FREE} images &middot;{" "}
                   <Link href="/dashboard/upgrade" className="underline hover:text-grey">
                     Pro: {MAX_IMAGES_PRO} images
@@ -415,16 +415,16 @@ export default function JpgToPdfClient() {
 
           {/* Pro banner */}
           {showProBanner && (
-            <div className="mt-4 flex items-start justify-between gap-3 px-4 py-3 border border-[#FDE68A] bg-[#FFFBEB] rounded-md">
+            <div className="mt-4 flex items-start justify-between gap-3 px-4 py-3 border border-ink bg-paper rounded-md">
               <div className="flex items-start gap-2">
-                <AlertCircle className="h-4 w-4 text-[#D97706] shrink-0 mt-0.5" strokeWidth={1.5} />
+                <AlertCircle className="h-4 w-4 text-ink shrink-0 mt-0.5" strokeWidth={1.5} />
                 <div>
-                  <p className="text-xs font-medium text-[#92400E] mb-0.5">
+                  <p className="text-xs font-medium text-ink mb-0.5">
                     Free plan limit reached &mdash; {MAX_IMAGES_FREE} images max
                   </p>
-                  <p className="text-xs text-[#B45309]">
+                  <p className="text-xs text-ink">
                     Upgrade to Pro for up to {MAX_IMAGES_PRO} images per PDF.{" "}
-                    <Link href="/dashboard/upgrade" className="underline font-medium hover:text-[#92400E]">
+                    <Link href="/dashboard/upgrade" className="underline font-medium hover:text-ink">
                       See Pro plans
                     </Link>
                   </p>
@@ -432,7 +432,7 @@ export default function JpgToPdfClient() {
               </div>
               <button
                 onClick={() => setShowProBanner(false)}
-                className="shrink-0 text-[#D97706] hover:text-[#92400E] text-xs font-medium"
+                className="shrink-0 text-ink hover:text-ink text-xs font-medium"
               >
                 &times;
               </button>
@@ -477,11 +477,11 @@ export default function JpgToPdfClient() {
                       <p className="text-xs font-medium text-ink truncate">
                         {img.file.name}
                       </p>
-                      <p className="text-[11px] text-grey/70">
+                      <p className="text-[11px] text-grey">
                         {img.width}&times;{img.height} &middot; {formatBytes(img.file.size)}
                       </p>
                     </div>
-                    <span className="text-[11px] text-grey/70 font-medium tabular-nums shrink-0">
+                    <span className="text-[11px] text-grey font-medium tabular-nums shrink-0">
                       #{index + 1}
                     </span>
                     <button
@@ -489,7 +489,7 @@ export default function JpgToPdfClient() {
                         e.stopPropagation();
                         removeImage(img.id);
                       }}
-                      className="p-1 text-[#D4D4D4] hover:text-[#DC2626] transition-colors shrink-0"
+                      className="p-1 text-[#D4D4D4] hover:text-[#B42318] transition-colors shrink-0"
                       aria-label={`Remove ${img.file.name}`}
                     >
                       <Trash2 className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -557,7 +557,7 @@ export default function JpgToPdfClient() {
                         </button>
                       ))}
                     </div>
-                    <p className="text-[11px] text-grey/70 mt-1.5">
+                    <p className="text-[11px] text-grey mt-1.5">
                       Auto rotates each page to best fit the image
                     </p>
                   </div>
@@ -583,7 +583,7 @@ export default function JpgToPdfClient() {
                   <span className="text-xs font-medium text-grey">
                     Building PDF
                   </span>
-                  <span className="text-xs text-grey/70 tabular-nums">{progress}%</span>
+                  <span className="text-xs text-grey tabular-nums">{progress}%</span>
                 </div>
                 <div className="w-full h-1.5 bg-paper rounded-full overflow-hidden">
                   <div
@@ -603,12 +603,12 @@ export default function JpgToPdfClient() {
       {/* ── Done ── */}
       {uiState === "done" && resultBlob && (
         <div className="space-y-4">
-          <div className="border border-[#BBF7D0] bg-[#F0FDF4] rounded-lg p-8 text-center">
-            <CheckCircle2 className="h-10 w-10 text-[#16A34A] mx-auto mb-3" strokeWidth={1.5} />
-            <p className="text-sm font-semibold text-[#166534] mb-1">
+          <div className="border border-ink bg-lime/50 rounded-lg p-8 text-center">
+            <CheckCircle2 className="h-10 w-10 text-ink mx-auto mb-3" strokeWidth={1.5} />
+            <p className="text-sm font-semibold text-ink mb-1">
               PDF created successfully
             </p>
-            <p className="text-xs text-[#15803D]">
+            <p className="text-xs text-ink">
               {images.length} page{images.length !== 1 ? "s" : ""} &middot; {formatBytes(resultSize)}
             </p>
           </div>

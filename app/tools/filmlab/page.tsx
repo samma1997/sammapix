@@ -57,19 +57,19 @@ export const metadata: Metadata = {
 
 const features = [
   {
-    icon: <Shield className="h-5 w-5 text-gray-700 dark:text-[#A3A3A3]" strokeWidth={1.5} />,
+    icon: <Shield className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "100% browser-based- nothing uploaded",
     description:
       "All image processing runs on your device using the Canvas API. Your photos never leave your browser.",
   },
   {
-    icon: <Layers className="h-5 w-5 text-gray-700 dark:text-[#A3A3A3]" strokeWidth={1.5} />,
+    icon: <Layers className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "6 film stock presets + manual controls",
     description:
       "Start from Kodak Gold, Fuji Pro 400H, Ilford HP5 or Cinematic Teal, then fine-tune grain, vignette, fade, temperature, contrast, saturation and split toning.",
   },
   {
-    icon: <Archive className="h-5 w-5 text-gray-700 dark:text-[#A3A3A3]" strokeWidth={1.5} />,
+    icon: <Archive className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "Batch processing with ZIP download",
     description:
       "Apply the same analog look to all your photos at once and download all processed images in a single ZIP archive.",
@@ -121,7 +121,7 @@ export default function FilmLabPage() {
 
       {/* Features */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
           <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Why use FilmLab for analog effects?
           </h2>
@@ -129,9 +129,9 @@ export default function FilmLabPage() {
             {features.map((f) => (
               <div
                 key={f.title}
-                className="p-5 border border-hair bg-white"
+                className="rounded-2xl bg-white p-5 shadow-[inset_0_0_0_1.5px_#0A0A0A]"
               >
-                <div className="h-9 w-9 border border-hair bg-paper flex items-center justify-center mb-4">
+                <div className="mb-4 flex h-10 w-10 items-center justify-center bg-lime">
                   {f.icon}
                 </div>
                 <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
@@ -148,7 +148,7 @@ export default function FilmLabPage() {
 
       {/* Long-form SEO content */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
           <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             What is FilmLab?
           </h2>
@@ -175,7 +175,7 @@ export default function FilmLabPage() {
           <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
             Film stock presets explained
           </h3>
-          <ul className="text-sm text-grey leading-relaxed space-y-2 list-none pl-0 mb-4">
+          <ul className="text-[15px] md:text-base text-grey leading-[1.65] space-y-2 list-none pl-0 mb-4">
             <li className="flex items-start gap-2">
               <span className="text-ink mt-0.5"> - </span>
               <span><strong className="text-grey">Kodak Gold</strong>- warm tones, moderate grain and a subtle light fade. The classic holiday roll.</span>
@@ -201,7 +201,7 @@ export default function FilmLabPage() {
           <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
             Tips for better analog results
           </h3>
-          <ul className="text-sm text-grey leading-relaxed space-y-2 list-none pl-0">
+          <ul className="text-[15px] md:text-base text-grey leading-[1.65] space-y-2 list-none pl-0">
             <li className="flex items-start gap-2">
               <span className="text-ink mt-0.5"> - </span>
               Start from a preset, then reduce grain if the photo is already noisy

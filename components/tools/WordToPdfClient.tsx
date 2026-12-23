@@ -430,13 +430,13 @@ export default function WordToPdfClient() {
 
       {/* Day-pass redirect banner */}
       {justUnlockedViaRedirect && (
-        <div className="mb-4 flex items-start gap-3 px-4 py-3 bg-emerald-50 border border-emerald-200 rounded-xl">
-          <CheckCircle2 size={18} className="text-emerald-600 shrink-0 mt-0.5" strokeWidth={1.5} />
+        <div className="mb-4 flex items-start gap-3 px-4 py-3 bg-lime/50 border border-ink rounded-xl">
+          <CheckCircle2 size={18} className="text-ink shrink-0 mt-0.5" strokeWidth={1.5} />
           <div>
-            <p className="text-sm font-medium text-emerald-800">
+            <p className="text-sm font-medium text-ink">
               You&apos;re unlocked for 24 hours.
             </p>
-            <p className="text-xs text-emerald-700 mt-0.5">
+            <p className="text-xs text-ink mt-0.5">
               Drop your .docx files again to convert them instantly.
             </p>
           </div>
@@ -474,10 +474,10 @@ export default function WordToPdfClient() {
           <p className="text-sm text-grey mb-1">
             or click to select from your computer
           </p>
-          <p className="text-xs text-grey/70 mb-4">
+          <p className="text-xs text-grey mb-4">
             Drop multiple .docx files for batch conversion (Day Pass required for batch)
           </p>
-          <span className="inline-flex items-center gap-1.5 text-xs text-grey/70">
+          <span className="inline-flex items-center gap-1.5 text-xs text-grey">
             <Lock size={11} />
             Files never leave your device. 100% in-browser
           </span>
@@ -486,9 +486,9 @@ export default function WordToPdfClient() {
 
       {/* Fidelity notice (below dropzone) */}
       {uiState === "idle" && (
-        <div className="mt-3 flex items-start gap-2 px-3 py-2.5 bg-amber-50 border border-amber-200 rounded-xl">
-          <Info size={14} className="text-amber-500 shrink-0 mt-0.5" strokeWidth={1.5} />
-          <p className="text-xs text-amber-800 leading-relaxed">
+        <div className="mt-3 flex items-start gap-2 px-3 py-2.5 bg-paper border border-ink rounded-xl">
+          <Info size={14} className="text-ink shrink-0 mt-0.5" strokeWidth={1.5} />
+          <p className="text-xs text-ink leading-relaxed">
             Best for standard documents. Very complex layouts (heavy tables, tracked changes, SmartArt) may shift slightly.
             For pixel-perfect results, export to PDF directly from Word or LibreOffice.
           </p>
@@ -508,7 +508,7 @@ export default function WordToPdfClient() {
                 <p className="text-sm font-medium text-ink truncate">
                   {entry.file.name}
                 </p>
-                <p className="text-xs text-grey/70">
+                <p className="text-xs text-grey">
                   {formatBytes(entry.file.size)}
                 </p>
               </div>
@@ -520,13 +520,13 @@ export default function WordToPdfClient() {
                   </>
                 )}
                 {entry.status === "done" && (
-                  <CheckCircle2 size={16} className="text-[#16A34A]" strokeWidth={1.5} />
+                  <CheckCircle2 size={16} className="text-ink" strokeWidth={1.5} />
                 )}
                 {entry.status === "error" && (
-                  <AlertCircle size={16} className="text-red-500" strokeWidth={1.5} />
+                  <AlertCircle size={16} className="text-[#B42318]" strokeWidth={1.5} />
                 )}
                 {entry.status === "idle" && (
-                  <span className="text-xs text-grey/70">waiting...</span>
+                  <span className="text-xs text-grey">waiting...</span>
                 )}
               </div>
             </div>
@@ -536,7 +536,7 @@ export default function WordToPdfClient() {
             <div className="text-center mt-2">
               <button
                 onClick={handleReset}
-                className="text-xs text-grey/70 hover:text-grey transition-colors"
+                className="text-xs text-grey hover:text-grey transition-colors"
               >
                 Cancel
               </button>
@@ -550,7 +550,7 @@ export default function WordToPdfClient() {
         <div className="border border-hair rounded-2xl p-8 text-center space-y-4">
           {pollTimedOut ? (
             <>
-              <AlertCircle size={32} className="mx-auto text-amber-500" strokeWidth={1.5} />
+              <AlertCircle size={32} className="mx-auto text-ink" strokeWidth={1.5} />
               <p className="text-sm font-medium text-ink">
                 Payment window timed out
               </p>
@@ -581,7 +581,7 @@ export default function WordToPdfClient() {
               <p className="text-xs text-grey">
                 Complete the checkout in the popup. Conversion starts automatically once payment is confirmed.
               </p>
-              <div className="inline-flex items-center gap-1.5 text-xs text-grey/70">
+              <div className="inline-flex items-center gap-1.5 text-xs text-grey">
                 <ExternalLink size={11} strokeWidth={1.5} />
                 Popup not showing?{" "}
                 <button
@@ -598,8 +598,8 @@ export default function WordToPdfClient() {
 
       {/* ERROR (top-level) */}
       {uiState === "error" && (
-        <div className="border border-red-200 bg-red-50 rounded-2xl p-6 flex flex-col items-center text-center gap-3">
-          <AlertCircle size={28} className="text-red-500" strokeWidth={1.5} />
+        <div className="border border-[#B42318] bg-white rounded-2xl p-6 flex flex-col items-center text-center gap-3">
+          <AlertCircle size={28} className="text-[#B42318]" strokeWidth={1.5} />
           <p className="text-sm font-medium text-ink">
             {currentMsg || "Conversion failed"}
           </p>
@@ -643,7 +643,7 @@ export default function WordToPdfClient() {
 
           {/* Privacy note */}
           <div className="flex items-center gap-2 px-3 py-2 bg-paper rounded-lg">
-            <Lock size={13} className="text-[#10B981] shrink-0" strokeWidth={1.5} />
+            <Lock size={13} className="text-ink shrink-0" strokeWidth={1.5} />
             <p className="text-xs text-grey">
               Converted locally in your browser. Nothing was uploaded.
             </p>
@@ -702,12 +702,12 @@ export default function WordToPdfClient() {
                 key={i}
                 className="flex items-center gap-3 px-4 py-3 bg-white hover:bg-paper transition-colors group"
               >
-                <FileText size={16} className="text-grey/70 shrink-0" strokeWidth={1.5} />
+                <FileText size={16} className="text-grey shrink-0" strokeWidth={1.5} />
                 <div className="flex-1 min-w-0">
                   <p className="text-sm text-ink truncate">
                     {stripExtension(entry.file.name)}.pdf
                   </p>
-                  <p className="text-xs text-grey/70">
+                  <p className="text-xs text-grey">
                     {entry.status === "error"
                       ? `Error: ${entry.errorMsg ?? "failed"}`
                       : entry.pdfBlob
@@ -726,9 +726,9 @@ export default function WordToPdfClient() {
                     Download
                   </button>
                 ) : entry.status === "error" ? (
-                  <AlertCircle size={14} className="text-red-400 shrink-0" strokeWidth={1.5} />
+                  <AlertCircle size={14} className="text-[#B42318] shrink-0" strokeWidth={1.5} />
                 ) : (
-                  <Loader2 size={14} className="text-grey/70 animate-spin shrink-0" strokeWidth={1.5} />
+                  <Loader2 size={14} className="text-grey animate-spin shrink-0" strokeWidth={1.5} />
                 )}
               </div>
             ))}
@@ -763,7 +763,7 @@ export default function WordToPdfClient() {
 
       {/* CTA links (idle / error) */}
       {(uiState === "idle" || uiState === "error") && (
-        <div className="mt-6 flex flex-wrap gap-3 justify-center text-xs text-grey/70">
+        <div className="mt-6 flex flex-wrap gap-3 justify-center text-xs text-grey">
           <span className="flex items-center gap-1">
             Have images to turn into PDF?{" "}
             <Link href="/tools/jpg-to-pdf" className="text-ink hover:underline">
@@ -788,7 +788,7 @@ export default function WordToPdfClient() {
           <div className="relative max-w-sm w-full bg-white rounded-2xl shadow-2xl p-6 border border-hair">
             <button
               onClick={() => setBatchUpsellOpen(false)}
-              className="absolute top-4 right-4 text-grey/70 hover:text-ink transition-colors"
+              className="absolute top-4 right-4 text-grey hover:text-ink transition-colors"
               aria-label="Close"
             >
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
@@ -810,11 +810,11 @@ export default function WordToPdfClient() {
               <Zap size={15} strokeWidth={2} />
               Unlock batch for $2.99
             </button>
-            <p className="text-xs text-center text-grey/70 mt-2">
+            <p className="text-xs text-center text-grey mt-2">
               24-hour Day Pass. No subscription. Instant unlock.
             </p>
             <div className="mt-3 pt-3 border-t border-hair text-center">
-              <p className="text-xs text-grey/70">
+              <p className="text-xs text-grey">
                 Single file?{" "}
                 <button
                   onClick={() => {

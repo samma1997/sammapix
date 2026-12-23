@@ -513,13 +513,13 @@ export default function RedactPdfClient() {
       />
 
       {/* Privacy banner */}
-      <div className="mb-5 flex items-start gap-3 px-4 py-3 bg-[#334155]/[0.06] dark:bg-[#334155]/15 border border-[#334155]/20 dark:border-[#334155]/30 rounded-md">
+      <div className="mb-5 flex items-start gap-3 px-4 py-3 bg-paper border border-paper rounded-md">
         <ShieldCheck
-          className="h-4 w-4 text-[#334155] dark:text-[#94A3B8] mt-0.5 flex-shrink-0"
+          className="h-4 w-4 text-ink mt-0.5 flex-shrink-0"
           strokeWidth={1.5}
         />
-        <p className="text-sm text-[#525252] dark:text-[#A3A3A3] leading-relaxed">
-          <strong className="text-[#171717] dark:text-[#E5E5E5]">
+        <p className="text-sm text-grey leading-relaxed">
+          <strong className="text-ink ">
             100% in your browser.
           </strong>{" "}
           Your document never leaves your device. No upload, no signup. Redacted content
@@ -530,14 +530,14 @@ export default function RedactPdfClient() {
 
       {/* Page limit banner (free plan) */}
       {showPageLimitBanner && (
-        <div className="mb-4 flex items-start justify-between gap-3 px-4 py-3 border border-[#FDE68A] bg-[#FFFBEB] dark:bg-[#1C1700] dark:border-[#854D0E] rounded-md">
-          <p className="text-xs text-[#B45309] dark:text-[#D97706]">
+        <div className="mb-4 flex items-start justify-between gap-3 px-4 py-3 border border-ink bg-paper rounded-md">
+          <p className="text-xs text-ink ">
             Free plan: first {REDACT_PAGES_FREE} pages redacted. Upgrade to Pro for up to{" "}
             {REDACT_PAGES_PRO} pages.
           </p>
           <button
             onClick={() => setShowPageLimitBanner(false)}
-            className="shrink-0 text-[#D97706] hover:text-[#92400E] text-xs"
+            className="shrink-0 text-ink hover:text-ink text-xs"
             aria-label="Dismiss"
           >
             &times;
@@ -554,8 +554,8 @@ export default function RedactPdfClient() {
           className={[
             "border-2 border-dashed rounded-lg p-12 text-center cursor-pointer transition-colors",
             isDragOver
-              ? "border-[#334155] bg-[#334155]/5"
-              : "border-[#D4D4D4] dark:border-[#444] bg-[#FAFAFA] dark:bg-[#1E1E1E] hover:border-[#A3A3A3] hover:bg-[#F5F5F5] dark:hover:bg-[#252525]",
+              ? "border-ink bg-paper"
+              : "border-ink bg-paper hover:border-ink hover:bg-paper ",
           ].join(" ")}
           onClick={() => fileInputRef.current?.click()}
           onKeyDown={(e) => {
@@ -576,35 +576,35 @@ export default function RedactPdfClient() {
             onChange={handleFileInput}
           />
           <div className="flex flex-col items-center gap-4">
-            <div className="h-12 w-12 rounded-lg border border-[#E5E5E5] dark:border-[#333] bg-white dark:bg-[#252525] flex items-center justify-center">
+            <div className="h-12 w-12 rounded-lg border border-hair bg-white flex items-center justify-center">
               <Upload
                 className={[
                   "h-6 w-6 transition-colors",
-                  isDragOver ? "text-[#334155]" : "text-[#737373]",
+                  isDragOver ? "text-ink" : "text-grey",
                 ].join(" ")}
                 strokeWidth={1.5}
               />
             </div>
             <div>
-              <p className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5] mb-1">
+              <p className="text-sm font-medium text-ink mb-1">
                 Drop a PDF or click to browse
               </p>
-              <p className="text-xs text-[#737373]">
+              <p className="text-xs text-grey">
                 Draw black redaction boxes over sensitive areas, then download the permanently redacted PDF
               </p>
             </div>
-            <p className="text-xs text-[#A3A3A3] max-w-sm leading-relaxed">
+            <p className="text-xs text-grey max-w-sm leading-relaxed">
               100% in your browser · your file never leaves your device · no signup required
             </p>
             {isPro ? (
-              <span className="text-[11px] text-[#A3A3A3]">
-                <span className="inline-flex items-center gap-0.5 text-[10px] font-semibold bg-[#171717] text-white px-1.5 py-0.5 rounded mr-1">
+              <span className="text-[11px] text-grey">
+                <span className="inline-flex items-center gap-0.5 text-[10px] font-semibold bg-ink text-white px-1.5 py-0.5 rounded mr-1">
                   PRO
                 </span>
                 Up to {REDACT_PAGES_PRO} pages
               </span>
             ) : (
-              <p className="text-[11px] text-[#C4C4C4]">
+              <p className="text-[11px] text-grey">
                 Free: up to {REDACT_PAGES_FREE} pages · Pro: {REDACT_PAGES_PRO} pages
               </p>
             )}
@@ -614,32 +614,32 @@ export default function RedactPdfClient() {
 
       {/* ── LOADING ── */}
       {uiState === "loading" && (
-        <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg p-12 bg-white dark:bg-[#191919] flex flex-col items-center gap-3">
-          <Loader2 className="h-8 w-8 text-[#334155] animate-spin" strokeWidth={1.5} />
-          <p className="text-sm text-[#737373]">Loading PDF...</p>
+        <div className="border border-hair rounded-lg p-12 bg-white flex flex-col items-center gap-3">
+          <Loader2 className="h-8 w-8 text-ink animate-spin" strokeWidth={1.5} />
+          <p className="text-sm text-grey">Loading PDF...</p>
         </div>
       )}
 
       {/* ── PROCESSING ── */}
       {uiState === "processing" && (
-        <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg p-8 bg-white dark:bg-[#191919]">
+        <div className="border border-hair rounded-lg p-8 bg-white ">
           <div className="mb-4">
             <div className="flex justify-between items-center mb-2">
-              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#525252] dark:text-[#A3A3A3]">
+              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-grey ">
                 <Loader2 className="h-3.5 w-3.5 animate-spin" strokeWidth={1.5} />
                 Redacting document
               </span>
-              <span className="text-xs text-[#A3A3A3] tabular-nums">{progress}%</span>
+              <span className="text-xs text-grey tabular-nums">{progress}%</span>
             </div>
-            <div className="w-full h-1.5 bg-[#F5F5F5] dark:bg-[#333] rounded-full overflow-hidden">
+            <div className="w-full h-1.5 bg-paper rounded-full overflow-hidden">
               <div
-                className="h-full bg-[#334155] rounded-full transition-all duration-300"
+                className="h-full bg-ink rounded-full transition-all duration-300"
                 style={{ width: `${progress}%` }}
               />
             </div>
           </div>
-          <p className="text-xs text-[#737373] truncate">{progressMessage}</p>
-          <p className="text-[11px] text-[#A3A3A3] mt-2 leading-relaxed">
+          <p className="text-xs text-grey truncate">{progressMessage}</p>
+          <p className="text-[11px] text-grey mt-2 leading-relaxed">
             Each page is being flattened to an image with the redaction boxes baked in.
             Please keep this tab active.
           </p>
@@ -652,19 +652,19 @@ export default function RedactPdfClient() {
           {/* Top bar: file name + page nav + reset */}
           <div className="flex items-center justify-between mb-4 gap-3 flex-wrap">
             <div className="flex items-center gap-2 min-w-0">
-              <File className="h-4 w-4 text-[#334155] dark:text-[#94A3B8] shrink-0" strokeWidth={1.5} />
-              <span className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5] truncate max-w-[200px] sm:max-w-xs">
+              <File className="h-4 w-4 text-ink shrink-0" strokeWidth={1.5} />
+              <span className="text-sm font-medium text-ink truncate max-w-[200px] sm:max-w-xs">
                 {pdfFile.name}
               </span>
               {pagesWithBoxes > 0 && (
-                <span className="text-[11px] font-medium text-[#334155] dark:text-[#94A3B8] bg-[#334155]/10 dark:bg-[#334155]/20 px-2 py-0.5 rounded shrink-0">
+                <span className="text-[11px] font-medium text-ink bg-paper px-2 py-0.5 rounded shrink-0">
                   {totalBoxCount} box{totalBoxCount !== 1 ? "es" : ""} on {pagesWithBoxes} page{pagesWithBoxes !== 1 ? "s" : ""}
                 </span>
               )}
             </div>
             <button
               onClick={handleReset}
-              className="inline-flex items-center gap-1.5 text-xs text-[#737373] hover:text-[#171717] dark:hover:text-[#E5E5E5] transition-colors shrink-0"
+              className="inline-flex items-center gap-1.5 text-xs text-grey hover:text-ink transition-colors shrink-0"
             >
               <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.5} />
               New file
@@ -675,14 +675,14 @@ export default function RedactPdfClient() {
             {/* Canvas area */}
             <div className="space-y-2">
               {/* Instruction hint */}
-              <p className="text-[11px] text-[#A3A3A3]">
+              <p className="text-[11px] text-grey">
                 {currentBoxes.length === 0
                   ? "Drag on the document to draw a redaction box over sensitive content."
                   : `${currentBoxes.length} redaction box${currentBoxes.length !== 1 ? "es" : ""} on this page. Drag to add more.`}
               </p>
 
               {/* Canvas wrapper */}
-              <div className="rounded-lg border border-[#E5E5E5] dark:border-[#2A2A2A] bg-[#F5F5F5] dark:bg-[#161616] p-2 flex items-center justify-center overflow-hidden">
+              <div className="rounded-lg border border-hair bg-paper p-2 flex items-center justify-center overflow-hidden">
                 <canvas
                   ref={canvasRef}
                   onMouseDown={onMouseDown}
@@ -703,19 +703,19 @@ export default function RedactPdfClient() {
                   <button
                     onClick={() => goToPage(currentPage - 1)}
                     disabled={currentPage <= 1}
-                    className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs border border-[#E5E5E5] dark:border-[#333] rounded-md text-[#525252] dark:text-[#A3A3A3] hover:border-[#A3A3A3] bg-white dark:bg-[#1E1E1E] disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs border border-hair rounded-md text-grey hover:border-ink bg-white disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
                   >
                     <ChevronLeft className="h-3.5 w-3.5" strokeWidth={1.5} />
                     Prev
                   </button>
-                  <span className="text-xs text-[#737373] tabular-nums">
+                  <span className="text-xs text-grey tabular-nums">
                     Page{" "}
-                    <strong className="text-[#171717] dark:text-[#E5E5E5]">
+                    <strong className="text-ink ">
                       {currentPage}
                     </strong>{" "}
                     of {totalPages}
                     {(boxesByPage.get(currentPage)?.length ?? 0) > 0 && (
-                      <span className="ml-2 text-[#334155] dark:text-[#94A3B8]">
+                      <span className="ml-2 text-ink ">
                         · {boxesByPage.get(currentPage)!.length} box{boxesByPage.get(currentPage)!.length !== 1 ? "es" : ""}
                       </span>
                     )}
@@ -723,7 +723,7 @@ export default function RedactPdfClient() {
                   <button
                     onClick={() => goToPage(currentPage + 1)}
                     disabled={currentPage >= totalPages}
-                    className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs border border-[#E5E5E5] dark:border-[#333] rounded-md text-[#525252] dark:text-[#A3A3A3] hover:border-[#A3A3A3] bg-white dark:bg-[#1E1E1E] disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs border border-hair rounded-md text-grey hover:border-ink bg-white disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
                   >
                     Next
                     <ChevronRight className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -736,14 +736,14 @@ export default function RedactPdfClient() {
             <div className="space-y-5">
               {/* Per-page actions */}
               <div>
-                <p className="text-xs font-medium text-[#A3A3A3] uppercase tracking-wider mb-2">
+                <p className="text-xs font-medium text-grey uppercase tracking-wider mb-2">
                   This page
                 </p>
                 <div className="flex items-center gap-2">
                   <button
                     onClick={undoLast}
                     disabled={currentBoxes.length === 0}
-                    className="flex-1 inline-flex items-center justify-center gap-1.5 py-2 text-xs font-medium border border-[#E5E5E5] dark:border-[#333] rounded-md text-[#525252] dark:text-[#A3A3A3] hover:border-[#A3A3A3] hover:bg-[#F5F5F5] dark:hover:bg-[#252525] disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                    className="flex-1 inline-flex items-center justify-center gap-1.5 py-2 text-xs font-medium border border-hair rounded-md text-grey hover:border-ink hover:bg-paper disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
                   >
                     <Undo2 className="h-3.5 w-3.5" strokeWidth={1.5} />
                     Undo
@@ -751,7 +751,7 @@ export default function RedactPdfClient() {
                   <button
                     onClick={clearCurrentPage}
                     disabled={currentBoxes.length === 0}
-                    className="flex-1 inline-flex items-center justify-center gap-1.5 py-2 text-xs font-medium border border-[#E5E5E5] dark:border-[#333] rounded-md text-[#525252] dark:text-[#A3A3A3] hover:border-[#A3A3A3] hover:bg-[#F5F5F5] dark:hover:bg-[#252525] disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                    className="flex-1 inline-flex items-center justify-center gap-1.5 py-2 text-xs font-medium border border-hair rounded-md text-grey hover:border-ink hover:bg-paper disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
                   >
                     <Trash2 className="h-3.5 w-3.5" strokeWidth={1.5} />
                     Clear page
@@ -777,7 +777,7 @@ export default function RedactPdfClient() {
                           })
                         }
                         title="Click to remove this box"
-                        className="inline-flex items-center gap-1 px-2 py-1 text-[11px] rounded border border-[#E5E5E5] dark:border-[#333] text-[#525252] dark:text-[#A3A3A3] hover:border-red-300 hover:text-red-600 dark:hover:text-red-400 transition-colors"
+                        className="inline-flex items-center gap-1 px-2 py-1 text-[11px] rounded border border-hair text-grey hover:border-[#B42318] hover:text-[#B42318] transition-colors"
                       >
                         Box {i + 1}
                         <Trash2 className="h-3 w-3" strokeWidth={1.5} />
@@ -790,7 +790,7 @@ export default function RedactPdfClient() {
               {/* All-pages summary */}
               {totalBoxCount > 0 && totalPages > 1 && (
                 <div>
-                  <p className="text-xs font-medium text-[#A3A3A3] uppercase tracking-wider mb-2">
+                  <p className="text-xs font-medium text-grey uppercase tracking-wider mb-2">
                     All pages
                   </p>
                   <div className="space-y-1">
@@ -799,11 +799,11 @@ export default function RedactPdfClient() {
                       .map(([pg, boxes]) => (
                         <div
                           key={pg}
-                          className="flex items-center justify-between text-xs text-[#737373] dark:text-[#A3A3A3]"
+                          className="flex items-center justify-between text-xs text-grey "
                         >
                           <button
                             onClick={() => goToPage(pg)}
-                            className="hover:text-[#334155] dark:hover:text-[#94A3B8] transition-colors"
+                            className="hover:text-ink transition-colors"
                           >
                             Page {pg}
                           </button>
@@ -815,7 +815,7 @@ export default function RedactPdfClient() {
                   </div>
                   <button
                     onClick={clearAll}
-                    className="mt-2 text-[11px] text-red-400 hover:text-red-600 transition-colors"
+                    className="mt-2 text-[11px] text-[#B42318] hover:text-[#B42318] transition-colors"
                   >
                     Clear all pages
                   </button>
@@ -823,11 +823,11 @@ export default function RedactPdfClient() {
               )}
 
               {/* Trade-off notice */}
-              <div className="bg-[#F5F5F5] dark:bg-[#1E1E1E] border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md p-3 space-y-1">
-                <p className="text-[11px] font-medium text-[#525252] dark:text-[#A3A3A3]">
+              <div className="bg-paper border border-hair rounded-md p-3 space-y-1">
+                <p className="text-[11px] font-medium text-grey ">
                   How redaction works
                 </p>
-                <p className="text-[11px] text-[#737373] dark:text-[#737373] leading-relaxed">
+                <p className="text-[11px] text-grey leading-relaxed">
                   Each page is flattened to an image with the black boxes baked in.
                   The redacted content is permanently removed and cannot be recovered.
                   The output PDF is image-based: text will not be selectable or searchable,
@@ -846,8 +846,8 @@ export default function RedactPdfClient() {
                 className={[
                   "w-full flex items-center justify-center gap-2 py-2.5 text-sm font-semibold rounded-md transition-colors",
                   totalBoxCount === 0 || isProcessing
-                    ? "bg-[#E5E5E5] dark:bg-[#2A2A2A] text-[#A3A3A3] cursor-not-allowed"
-                    : "bg-[#334155] text-white hover:bg-[#475569]",
+                    ? "bg-hair text-grey cursor-not-allowed"
+                    : "bg-ink text-white hover:bg-ink/85",
                 ].join(" ")}
               >
                 {isProcessing ? (
@@ -864,7 +864,7 @@ export default function RedactPdfClient() {
               </button>
 
               {totalBoxCount === 0 && (
-                <p className="text-[11px] text-[#A3A3A3] leading-relaxed">
+                <p className="text-[11px] text-grey leading-relaxed">
                   Draw at least one black redaction box on a page to enable download.
                 </p>
               )}
@@ -873,7 +873,7 @@ export default function RedactPdfClient() {
               <button
                 onClick={handleRedactDownload}
                 disabled={isProcessing}
-                className="w-full flex items-center justify-center gap-2 py-2 text-xs font-medium border border-[#E5E5E5] dark:border-[#333] rounded-md text-[#737373] dark:text-[#A3A3A3] hover:border-[#A3A3A3] bg-white dark:bg-[#1E1E1E] disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                className="w-full flex items-center justify-center gap-2 py-2 text-xs font-medium border border-hair rounded-md text-grey hover:border-ink bg-white disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
               >
                 <Download className="h-3.5 w-3.5" strokeWidth={1.5} />
                 Download flattened PDF (no redaction)

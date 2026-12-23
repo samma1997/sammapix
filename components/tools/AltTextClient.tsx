@@ -269,7 +269,7 @@ export default function AltTextClient() {
 
       {/* Auth gate */}
       {!isLoggedIn && (
-        <div className="border border-[#E5E5E0] bg-[#F6F6F1]/40 rounded-md p-4 flex items-start gap-3">
+        <div className="border border-hair bg-paper rounded-md p-4 flex items-start gap-3">
           <Sparkles className="h-4 w-4 text-ink mt-0.5 shrink-0" strokeWidth={1.5} />
           <div className="flex-1 min-w-0">
             <p className="text-sm font-medium text-ink mb-1">
@@ -306,8 +306,8 @@ export default function AltTextClient() {
         onClick={() => fileInputRef.current?.click()}
         className={`border rounded-lg p-8 text-center cursor-pointer transition-all ${
           isDragging
-            ? "border-ink bg-[#F6F6F1]/20"
-            : "border-dashed border-[#D4D4D4] bg-paper hover:bg-paper hover:border-ink"
+            ? "border-ink bg-paper"
+            : "border-dashed border-ink bg-paper hover:bg-paper hover:border-ink"
         }`}
         role="button"
         tabIndex={0}
@@ -324,7 +324,7 @@ export default function AltTextClient() {
         />
         <div className="flex flex-col items-center gap-2">
           <div className="h-10 w-10 rounded-lg border border-hair bg-white flex items-center justify-center">
-            <Upload className="h-5 w-5 text-grey/70" strokeWidth={1.5} />
+            <Upload className="h-5 w-5 text-grey" strokeWidth={1.5} />
           </div>
           <div>
             <p className="text-sm font-medium text-ink">
@@ -339,14 +339,14 @@ export default function AltTextClient() {
 
       {/* Size warning banner */}
       {sizeWarning && (
-        <div className="mt-3 flex items-start justify-between gap-3 px-4 py-3 border border-[#FDE68A] bg-[#FFFBEB] rounded-md">
+        <div className="mt-3 flex items-start justify-between gap-3 px-4 py-3 border border-ink bg-paper rounded-md">
           <div className="flex items-start gap-2">
-            <AlertCircle className="h-4 w-4 text-[#D97706] shrink-0 mt-0.5" strokeWidth={1.5} />
-            <p className="text-xs text-[#B45309]">{sizeWarning}</p>
+            <AlertCircle className="h-4 w-4 text-ink shrink-0 mt-0.5" strokeWidth={1.5} />
+            <p className="text-xs text-ink">{sizeWarning}</p>
           </div>
           <button
             onClick={() => setSizeWarning(null)}
-            className="shrink-0 text-[#D97706] hover:text-[#92400E] text-xs font-medium"
+            className="shrink-0 text-ink hover:text-ink text-xs font-medium"
             aria-label="Dismiss"
           >
             &times;
@@ -385,7 +385,7 @@ export default function AltTextClient() {
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-hair rounded-md text-grey bg-white hover:border-ink hover:text-ink transition-colors"
               >
                 {copiedAll ? (
-                  <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={1.5} />
+                  <CheckCircle2 className="h-3.5 w-3.5 text-ink" strokeWidth={1.5} />
                 ) : (
                   <Copy className="h-3.5 w-3.5" strokeWidth={1.5} />
                 )}
@@ -429,7 +429,7 @@ export default function AltTextClient() {
                       className="w-full h-full object-cover"
                     />
                   ) : (
-                    <div className="w-full h-full flex items-center justify-center text-grey/70">
+                    <div className="w-full h-full flex items-center justify-center text-grey">
                       <Upload className="h-5 w-5" strokeWidth={1.5} />
                     </div>
                   )}
@@ -443,7 +443,7 @@ export default function AltTextClient() {
                     </p>
                     <button
                       onClick={() => removeItem(item.id)}
-                      className="shrink-0 p-0.5 text-grey/70 hover:text-grey transition-colors"
+                      className="shrink-0 p-0.5 text-grey hover:text-grey transition-colors"
                       aria-label="Remove image"
                     >
                       <X className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -453,7 +453,7 @@ export default function AltTextClient() {
                   {/* Status / alt text area */}
                   {item.status === "idle" && (
                     <div className="flex items-center gap-2">
-                      <span className="text-xs text-grey/70">Ready to process</span>
+                      <span className="text-xs text-grey">Ready to process</span>
                       {isLoggedIn && (
                         <button
                           onClick={() => processItem(item)}
@@ -473,7 +473,7 @@ export default function AltTextClient() {
                   )}
 
                   {item.status === "error" && (
-                    <div className="flex items-center gap-1.5 text-xs text-[#DC2626]">
+                    <div className="flex items-center gap-1.5 text-xs text-[#B42318]">
                       <AlertCircle className="h-3 w-3 shrink-0" strokeWidth={1.5} />
                       <span>{item.error}</span>
                     </div>
@@ -485,11 +485,11 @@ export default function AltTextClient() {
                         value={item.altText}
                         onChange={(e) => updateAltText(item.id, e.target.value)}
                         rows={2}
-                        className="w-full text-xs text-ink bg-paper border border-hair rounded px-2 py-1.5 resize-none focus:outline-none focus:border-ink transition-colors"
+                        className="w-full text-xs text-ink bg-paper border border-ink rounded px-2 py-1.5 resize-none focus:outline-none focus:border-ink transition-colors"
                         aria-label={`Alt text for ${item.file.name}`}
                       />
                       <div className="flex items-center justify-between">
-                        <span className={`text-[10px] ${item.altText.length > 125 ? "text-[#D97706]" : "text-grey/70"}`}>
+                        <span className={`text-[10px] ${item.altText.length > 125 ? "text-ink" : "text-grey"}`}>
                           {item.altText.length} chars
                           {item.edited && " · edited"}
                         </span>
@@ -512,7 +512,7 @@ export default function AltTextClient() {
 
       {/* PRO badge note */}
       {isLoggedIn && (
-        <p className="text-xs text-grey/70 text-center">
+        <p className="text-xs text-grey text-center">
           Free: {AI_OPS_FREE_PER_DAY} AI credits/day &middot;{" "}
           <a href="/dashboard/upgrade" className="text-ink hover:underline">
             Pro

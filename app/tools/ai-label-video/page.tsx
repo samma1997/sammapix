@@ -51,19 +51,19 @@ export const metadata: Metadata = {
 
 const features = [
   {
-    icon: <Scale className="h-5 w-5 text-gray-700" strokeWidth={1.5} />,
+    icon: <Scale className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "EU AI Act compliant",
     description:
       "Article 50 of the EU AI Act requires AI-generated video to carry a machine-readable or visible disclosure. Burning a label directly into the frames satisfies the visible disclosure requirement for Sora, Veo, Kling and similar outputs.",
   },
   {
-    icon: <Shield className="h-5 w-5 text-gray-700" strokeWidth={1.5} />,
+    icon: <Shield className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "Nothing is uploaded",
     description:
       "Every frame is processed via WebCodecs and the Canvas API entirely in your browser. Your video is never sent to any server, so you retain full privacy and control of the content.",
   },
   {
-    icon: <Zap className="h-5 w-5 text-gray-700" strokeWidth={1.5} />,
+    icon: <Zap className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "First-mover compliance",
     description:
       "Most tools remove watermarks. This one adds a disclosure label — the legally correct direction for AI-generated content. Custom text, 5 positions, 3 sizes, live preview before encoding.",
@@ -103,17 +103,17 @@ export default function AiLabelVideoPage() {
       />
 
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
-          <h2 className="font-display m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Why label AI-generated video
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {features.map((f) => (
-              <div key={f.title} className="p-5 border border-hair bg-white">
-                <div className="h-9 w-9 border border-hair bg-paper flex items-center justify-center mb-4">
+              <div key={f.title} className="rounded-2xl bg-white p-5 shadow-[inset_0_0_0_1.5px_#0A0A0A]">
+                <div className="mb-4 flex h-10 w-10 items-center justify-center bg-lime">
                   {f.icon}
                 </div>
-                <h3 className="font-display m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">{f.title}</h3>
+                <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">{f.title}</h3>
                 <p className="text-[15px] md:text-base text-grey leading-[1.65]">{f.description}</p>
               </div>
             ))}

@@ -57,19 +57,19 @@ export const metadata: Metadata = {
 
 const features = [
   {
-    icon: <Shield className="h-5 w-5 text-gray-700 dark:text-[#A3A3A3]" strokeWidth={1.5} />,
+    icon: <Shield className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "Browser-based- 100% private",
     description:
       "All resizing happens in your browser using the Canvas API. Your images are never uploaded to any server.",
   },
   {
-    icon: <Layout className="h-5 w-5 text-gray-700 dark:text-[#A3A3A3]" strokeWidth={1.5} />,
+    icon: <Layout className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "Social media presets",
     description:
       "One-click presets for Instagram Post, Story, Twitter/X, LinkedIn, YouTube Thumbnail and A4 print at 300 dpi.",
   },
   {
-    icon: <Archive className="h-5 w-5 text-gray-700 dark:text-[#A3A3A3]" strokeWidth={1.5} />,
+    icon: <Archive className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "Batch ZIP download",
     description:
       "Resize hundreds of images at once and download all results in a single ZIP archive. Files are renamed with their new dimensions.",
@@ -121,7 +121,7 @@ export default function ResizePackPage() {
 
       {/* Features */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
           <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Why use SammaPix to resize images?
           </h2>
@@ -129,9 +129,9 @@ export default function ResizePackPage() {
             {features.map((f) => (
               <div
                 key={f.title}
-                className="p-5 border border-hair bg-white"
+                className="rounded-2xl bg-white p-5 shadow-[inset_0_0_0_1.5px_#0A0A0A]"
               >
-                <div className="h-9 w-9 border border-hair bg-paper flex items-center justify-center mb-4">
+                <div className="mb-4 flex h-10 w-10 items-center justify-center bg-lime">
                   {f.icon}
                 </div>
                 <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
@@ -148,7 +148,7 @@ export default function ResizePackPage() {
 
       {/* Long-form SEO content */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
           <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             What is ResizePack?
           </h2>
@@ -175,7 +175,7 @@ export default function ResizePackPage() {
           <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
             When should you resize images?
           </h3>
-          <ul className="text-sm text-grey leading-relaxed space-y-2 list-none pl-0">
+          <ul className="text-[15px] md:text-base text-grey leading-[1.65] space-y-2 list-none pl-0">
             <li className="flex items-start gap-2">
               <span className="text-ink mt-0.5"> - </span>
               Before uploading to Instagram, Twitter/X or LinkedIn to meet platform requirements
@@ -200,16 +200,16 @@ export default function ResizePackPage() {
 
       {/* ── Resize for a specific platform — hub-and-spoke internal linking ── */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
           <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Resize for a specific platform
           </h2>
-          <p className="text-xs text-grey mb-4">
+          <p className="text-[13px] md:text-sm text-grey mb-4">
             Each page below sets the exact pixel dimensions required by that platform — no guesswork.
           </p>
 
           {/* Top platforms — highest GSC demand first */}
-          <p className="text-[11px] font-medium text-grey uppercase tracking-wide mb-2">Most popular</p>
+          <p className="font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-grey mb-2">Most popular</p>
           <div className="flex flex-wrap gap-2 mb-5">
             {[
               { slug: "discord",          name: "Resize for Discord"    },
@@ -224,7 +224,7 @@ export default function ResizePackPage() {
               <Link
                 key={slug}
                 href={`/resize/${slug}`}
-                className="inline-flex items-center px-3 py-1.5 text-sm border border-[#14B8A6]/25 text-[#14B8A6] hover:bg-[#14B8A6]/5 bg-white transition-colors font-medium"
+                className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-2 text-sm font-bold text-ink shadow-[inset_0_0_0_1.5px_#0A0A0A] transition-colors duration-150 hover:bg-lime"
               >
                 {name}
               </Link>
@@ -232,7 +232,7 @@ export default function ResizePackPage() {
           </div>
 
           {/* All platforms */}
-          <p className="text-[11px] font-medium text-grey uppercase tracking-wide mb-2">All platforms</p>
+          <p className="font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-grey mb-2">All platforms</p>
           <div className="flex flex-wrap gap-2">
             {[
               { slug: "facebook",       name: "Facebook"         },
@@ -254,14 +254,14 @@ export default function ResizePackPage() {
               <Link
                 key={slug}
                 href={`/resize/${slug}`}
-                className="inline-flex items-center px-3 py-1.5 text-sm border border-hair text-grey hover:border-[#A3A3A3] hover:text-ink bg-white transition-colors"
+                className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-2 text-sm font-bold text-ink shadow-[inset_0_0_0_1.5px_#0A0A0A] transition-colors duration-150 hover:bg-lime"
               >
                 {name}
               </Link>
             ))}
             <Link
               href="/resize"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-[#14B8A6]/30 text-[#14B8A6] hover:bg-[#14B8A6]/5 bg-white transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-2 text-sm font-bold text-ink shadow-[inset_0_0_0_1.5px_#0A0A0A] transition-colors duration-150 hover:bg-lime"
             >
               Browse all <ArrowRight className="h-3 w-3" strokeWidth={1.5} />
             </Link>

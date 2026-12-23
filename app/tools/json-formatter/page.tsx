@@ -265,33 +265,33 @@ export default function JsonFormatterPage() {
       {/* ============================================================ */}
       {/*  SEO content                                                  */}
       {/* ============================================================ */}
-      <div className="bg-white border-t border-hair">
+      <div className="bg-white border-t border-ink">
         <div className="max-w-[760px] px-[18px] md:px-14 py-12 space-y-10">
 
           {/* About */}
           <section>
-            <h2 className="font-display m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
+            <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
               Format JSON without uploading it anywhere
             </h2>
             <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-3">
               This tool uses the browser&apos;s built-in{" "}
-              <code className="text-xs font-mono bg-gray-100 px-1 py-0.5">JSON.parse()</code>
+              <code className="bg-paper px-1.5 py-0.5 font-mono text-[13px] text-ink">JSON.parse()</code>
               {" "}and{" "}
-              <code className="text-xs font-mono bg-gray-100 px-1 py-0.5">JSON.stringify()</code>
+              <code className="bg-paper px-1.5 py-0.5 font-mono text-[13px] text-ink">JSON.stringify()</code>
               {" "}APIs. No third-party library, no network request. Your JSON string is processed entirely on your machine, which also makes it fast: even large JSON files (hundreds of kilobytes) format in milliseconds.
             </p>
             <p className="text-[15px] md:text-base text-grey leading-[1.65]">
               When your JSON is invalid,{" "}
-              <code className="text-xs font-mono bg-gray-100 px-1 py-0.5">JSON.parse()</code>
+              <code className="bg-paper px-1.5 py-0.5 font-mono text-[13px] text-ink">JSON.parse()</code>
               {" "}throws a{" "}
-              <code className="text-xs font-mono bg-gray-100 px-1 py-0.5">SyntaxError</code>
+              <code className="bg-paper px-1.5 py-0.5 font-mono text-[13px] text-ink">SyntaxError</code>
               {" "}with a position offset in the message. The tool parses that offset to calculate the exact line and column number, so you can jump straight to the mistake in your editor.
             </p>
           </section>
 
           {/* Use cases */}
           <section>
-            <h2 className="font-display m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
+            <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
               Common use cases
             </h2>
             <div className="grid sm:grid-cols-2 gap-4">
@@ -301,9 +301,9 @@ export default function JsonFormatterPage() {
                 { title: "Minify for production", desc: "Collapse pretty-printed JSON to a single line to reduce payload size when embedding it in a script tag or shipping in a response body." },
                 { title: "Inspect log output", desc: "Structured logs often arrive as minified JSON objects. Beautify them to read the nested keys without squinting at a single line." },
               ].map(({ title, desc }) => (
-                <div key={title} className="px-4 py-4 border border-hair bg-white">
+                <div key={title} className="rounded-2xl bg-white p-5 shadow-[inset_0_0_0_1.5px_#0A0A0A]">
                   <p className="text-[15px] md:text-base font-semibold text-ink mb-1.5">{title}</p>
-                  <p className="text-xs text-grey leading-[1.65]">{desc}</p>
+                  <p className="text-[13px] md:text-sm text-grey leading-[1.65]">{desc}</p>
                 </div>
               ))}
             </div>
@@ -311,7 +311,7 @@ export default function JsonFormatterPage() {
 
           {/* Related developer tools */}
           <section>
-            <h2 className="font-display m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
+            <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
               Related developer tools
             </h2>
             <div className="grid sm:grid-cols-3 gap-3">
@@ -323,10 +323,10 @@ export default function JsonFormatterPage() {
                 <Link
                   key={t.href}
                   href={t.href}
-                  className="px-3 py-3 border border-hair bg-white hover:border-ink transition-colors"
+                  className="rounded-2xl bg-white p-4 shadow-[inset_0_0_0_1.5px_#0A0A0A] transition-colors duration-150 hover:bg-lime"
                 >
-                  <p className="text-xs font-semibold text-ink mb-0.5">{t.label}</p>
-                  <p className="text-[11px] text-grey">{t.desc}</p>
+                  <p className="text-[13px] md:text-sm font-semibold text-ink mb-0.5">{t.label}</p>
+                  <p className="text-[13px] text-grey">{t.desc}</p>
                 </Link>
               ))}
             </div>
@@ -334,13 +334,13 @@ export default function JsonFormatterPage() {
 
           {/* FAQ */}
           <section>
-            <h2 className="font-display m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
+            <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
               Frequently asked questions
             </h2>
             <div className="divide-y divide-hair">
               {faqSchema.mainEntity.map((q) => (
                 <details key={q.name} className="group py-4">
-                  <summary className="cursor-pointer list-none flex items-start justify-between gap-4 text-sm font-medium text-ink hover:text-ink transition-colors [&::-webkit-details-marker]:hidden">
+                  <summary className="cursor-pointer list-none flex items-start justify-between gap-4 text-[15px] md:text-base font-bold text-ink transition-colors [&::-webkit-details-marker]:hidden">
                     {q.name}
                     <span className="flex-shrink-0 text-grey group-open:rotate-45 transition-transform text-lg leading-none">
                       +

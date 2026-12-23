@@ -233,11 +233,11 @@ export default function ZipCreatorClient() {
               <p className="text-sm text-grey mb-4">
                 or click to select from your computer
               </p>
-              <span className="inline-flex items-center gap-1.5 text-xs text-grey/70">
+              <span className="inline-flex items-center gap-1.5 text-xs text-grey">
                 <Lock size={11} />
                 Files never leave your device. 100% in-browser
               </span>
-              <p className="text-xs text-grey/70 mt-1">
+              <p className="text-xs text-grey mt-1">
                 Bundle any files into one .zip · Free · No signup
               </p>
             </>
@@ -255,7 +255,7 @@ export default function ZipCreatorClient() {
           <div className="flex items-center justify-between">
             <p className="text-sm font-semibold text-ink">
               {items.length} file{items.length !== 1 ? "s" : ""}
-              <span className="font-normal text-grey/70">
+              <span className="font-normal text-grey">
                 {" "}· {formatBytes(totalBytes)}
               </span>
             </p>
@@ -273,18 +273,18 @@ export default function ZipCreatorClient() {
                 key={it.id}
                 className="flex items-center gap-3 px-4 py-2.5 bg-white group"
               >
-                <FileText size={15} className="text-grey/70 shrink-0" strokeWidth={1.5} />
+                <FileText size={15} className="text-grey shrink-0" strokeWidth={1.5} />
                 <div className="flex-1 min-w-0">
                   <p className="text-sm text-ink truncate">
                     {it.path}
                   </p>
-                  <p className="text-xs text-grey/70">
+                  <p className="text-xs text-grey">
                     {formatBytes(it.file.size)}
                   </p>
                 </div>
                 <button
                   onClick={() => removeItem(it.id)}
-                  className="opacity-0 group-hover:opacity-100 text-grey/70 hover:text-red-500 transition-all shrink-0"
+                  className="opacity-0 group-hover:opacity-100 text-grey hover:text-[#B42318] transition-all shrink-0"
                   aria-label={`Remove ${it.path}`}
                 >
                   <X size={15} strokeWidth={1.5} />
@@ -301,9 +301,9 @@ export default function ZipCreatorClient() {
                 onChange={(e) => setZipName(e.target.value)}
                 placeholder="archive"
                 aria-label="ZIP file name"
-                className="flex-1 text-sm px-3 py-2.5 bg-transparent text-ink placeholder:text-grey/70 focus:outline-none"
+                className="flex-1 text-sm px-3 py-2.5 bg-transparent text-ink placeholder:text-grey focus:outline-none"
               />
-              <span className="px-3 text-sm text-grey/70 select-none">
+              <span className="px-3 text-sm text-grey select-none">
                 .zip
               </span>
             </div>
@@ -317,7 +317,7 @@ export default function ZipCreatorClient() {
           </div>
 
           <div className="flex items-center gap-2 px-3 py-2 bg-paper rounded-lg">
-            <Lock size={13} className="text-[#10B981] shrink-0" strokeWidth={1.5} />
+            <Lock size={13} className="text-ink shrink-0" strokeWidth={1.5} />
             <p className="text-xs text-grey">
               The ZIP is built locally in your browser. Your files are never uploaded.
             </p>
@@ -344,7 +344,7 @@ export default function ZipCreatorClient() {
       {/* DONE */}
       {uiState === "done" && (
         <div className="border border-hair rounded-2xl p-8 text-center space-y-4">
-          <FolderArchive className="mx-auto text-[#10B981]" size={36} strokeWidth={1.5} />
+          <FolderArchive className="mx-auto text-ink" size={36} strokeWidth={1.5} />
           <p className="text-sm font-medium text-ink">
             Your ZIP is ready and downloading.
           </p>
@@ -371,8 +371,8 @@ export default function ZipCreatorClient() {
 
       {/* ERROR */}
       {uiState === "error" && (
-        <div className="border border-red-200 bg-red-50 rounded-2xl p-6 flex flex-col items-center text-center gap-3">
-          <AlertCircle size={28} className="text-red-500" strokeWidth={1.5} />
+        <div className="border border-[#B42318] bg-white rounded-2xl p-6 flex flex-col items-center text-center gap-3">
+          <AlertCircle size={28} className="text-[#B42318]" strokeWidth={1.5} />
           <p className="text-sm font-medium text-ink">
             {errorMsg || "Could not create the ZIP"}
           </p>
@@ -387,7 +387,7 @@ export default function ZipCreatorClient() {
 
       {/* CTA links */}
       {(uiState === "idle" || uiState === "done" || uiState === "error") && (
-        <div className="mt-6 flex flex-wrap gap-3 justify-center text-xs text-grey/70">
+        <div className="mt-6 flex flex-wrap gap-3 justify-center text-xs text-grey">
           <span className="flex items-center gap-1">
             Need to open a RAR archive?{" "}
             <a href="/tools/unrar" className="text-ink hover:underline inline-flex items-center gap-0.5">

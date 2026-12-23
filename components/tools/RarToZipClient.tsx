@@ -525,13 +525,13 @@ export default function RarToZipClient() {
 
       {/* ── Banner: popup-blocked redirect fallback ── */}
       {justUnlockedViaRedirect && (
-        <div className="mb-4 flex items-start gap-3 px-4 py-3 bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/50 rounded-xl">
-          <CheckCircle2 size={18} className="text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" strokeWidth={1.5} />
+        <div className="mb-4 flex items-start gap-3 px-4 py-3 bg-lime/50 border border-ink rounded-xl">
+          <CheckCircle2 size={18} className="text-ink shrink-0 mt-0.5" strokeWidth={1.5} />
           <div>
-            <p className="text-sm font-medium text-emerald-800 dark:text-emerald-300">
+            <p className="text-sm font-medium text-ink ">
               You are unlocked for 24 hours!
             </p>
-            <p className="text-xs text-emerald-700 dark:text-emerald-400 mt-0.5">
+            <p className="text-xs text-ink mt-0.5">
               Drop your .rar file again below to convert it.
             </p>
           </div>
@@ -544,8 +544,8 @@ export default function RarToZipClient() {
           className={[
             "border-2 border-dashed rounded-2xl p-10 text-center cursor-pointer transition-colors",
             dragOver
-              ? "border-[#0EA5E9] bg-[#0EA5E9]/5 dark:bg-[#0EA5E9]/10"
-              : "border-[#E5E5E5] dark:border-[#2A2A2A] hover:border-[#0EA5E9] hover:bg-[#0EA5E9]/5 dark:hover:bg-[#0EA5E9]/10",
+              ? "border-ink bg-lime/50 "
+              : "border-hair hover:border-ink hover:bg-lime/50 ",
           ].join(" ")}
           onDragOver={(e) => {
             e.preventDefault();
@@ -565,21 +565,21 @@ export default function RarToZipClient() {
             onChange={onInputChange}
           />
           <FolderArchive
-            className="mx-auto mb-4 text-[#0EA5E9]"
+            className="mx-auto mb-4 text-ink"
             size={40}
             strokeWidth={1.5}
           />
-          <p className="text-base font-medium text-[#171717] dark:text-[#E5E5E5] mb-1">
+          <p className="text-base font-medium text-ink mb-1">
             Drop a .rar file here
           </p>
-          <p className="text-sm text-[#737373] dark:text-[#A3A3A3] mb-4">
+          <p className="text-sm text-grey mb-4">
             or click to select from your computer
           </p>
-          <span className="inline-flex items-center gap-1.5 text-xs text-[#A3A3A3] dark:text-[#525252]">
+          <span className="inline-flex items-center gap-1.5 text-xs text-grey ">
             <Lock size={11} />
             Files never leave your device. 100% in-browser
           </span>
-          <p className="text-xs text-[#A3A3A3] dark:text-[#525252] mt-1">
+          <p className="text-xs text-grey mt-1">
             RAR4, RAR5, password-protected · Free up to 200 MB
           </p>
         </div>
@@ -590,13 +590,13 @@ export default function RarToZipClient() {
         uiState === "listing" ||
         uiState === "extracting" ||
         uiState === "building_zip") && (
-        <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-2xl p-8 text-center">
+        <div className="border border-hair rounded-2xl p-8 text-center">
           <Loader2
-            className="mx-auto mb-4 text-[#0EA5E9] animate-spin"
+            className="mx-auto mb-4 text-ink animate-spin"
             size={36}
             strokeWidth={1.5}
           />
-          <p className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5] mb-2">
+          <p className="text-sm font-medium text-ink mb-2">
             {uiState === "loading"
               ? "Reading file..."
               : uiState === "listing"
@@ -607,14 +607,14 @@ export default function RarToZipClient() {
           </p>
           {uiState === "extracting" && (
             <>
-              <div className="w-full bg-[#F5F5F5] dark:bg-[#252525] rounded-full h-1.5 overflow-hidden mt-4">
+              <div className="w-full bg-paper rounded-full h-1.5 overflow-hidden mt-4">
                 <div
-                  className="h-full bg-[#0EA5E9] transition-all duration-200 rounded-full"
+                  className="h-full bg-lime transition-all duration-200 rounded-full"
                   style={{ width: `${progress}%` }}
                 />
               </div>
               {entries.length > 0 && (
-                <p className="text-xs text-[#A3A3A3] dark:text-[#525252] mt-2">
+                <p className="text-xs text-grey mt-2">
                   {readyEntries.length} / {entries.length} files extracted
                 </p>
               )}
@@ -626,9 +626,9 @@ export default function RarToZipClient() {
       {/* ── FILELIST GATE ── */}
       {uiState === "filelist_gate" && rarFile && (
         <div className="space-y-4">
-          <div className="flex items-center gap-2.5 px-4 py-3 bg-[#F0FDF4] dark:bg-[#052E16]/40 border border-[#BBF7D0] dark:border-[#166534]/40 rounded-xl">
-            <CheckCircle2 size={16} className="text-emerald-600 dark:text-emerald-400 shrink-0" strokeWidth={1.5} />
-            <p className="text-sm text-emerald-800 dark:text-emerald-300">
+          <div className="flex items-center gap-2.5 px-4 py-3 bg-lime/50 border border-ink rounded-xl">
+            <CheckCircle2 size={16} className="text-ink shrink-0" strokeWidth={1.5} />
+            <p className="text-sm text-ink ">
               <span className="font-semibold">
                 Found {entries.length} file{entries.length !== 1 ? "s" : ""} inside
               </span>{" "}
@@ -636,47 +636,47 @@ export default function RarToZipClient() {
             </p>
           </div>
 
-          <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-xl overflow-hidden divide-y divide-[#F5F5F5] dark:divide-[#252525]">
+          <div className="border border-hair rounded-xl overflow-hidden divide-y divide-hair ">
             {entries.slice(0, 8).map((entry) => (
-              <div key={entry.name} className="flex items-center gap-3 px-4 py-3 bg-white dark:bg-[#191919]">
-                <FileText size={15} className="text-[#A3A3A3] shrink-0" strokeWidth={1.5} />
+              <div key={entry.name} className="flex items-center gap-3 px-4 py-3 bg-white ">
+                <FileText size={15} className="text-grey shrink-0" strokeWidth={1.5} />
                 <div className="flex-1 min-w-0">
-                  <p className="text-sm text-[#171717] dark:text-[#E5E5E5] truncate">
+                  <p className="text-sm text-ink truncate">
                     {basename(entry.name)}
                   </p>
-                  <p className="text-xs text-[#A3A3A3] dark:text-[#525252]">
+                  <p className="text-xs text-grey ">
                     {formatBytes(entry.size)}
                   </p>
                 </div>
               </div>
             ))}
             {entries.length > 8 && (
-              <div className="px-4 py-2.5 bg-[#FAFAFA] dark:bg-[#191919] text-xs text-[#A3A3A3] dark:text-[#525252]">
+              <div className="px-4 py-2.5 bg-paper text-xs text-grey ">
                 + {entries.length - 8} more file{entries.length - 8 !== 1 ? "s" : ""}
               </div>
             )}
           </div>
 
-          <div className="border border-[#0EA5E9]/30 dark:border-[#0EA5E9]/20 bg-[#F0F9FF] dark:bg-[#082F49]/30 rounded-2xl p-5">
+          <div className="border border-ink bg-lime/50 rounded-2xl p-5">
             <div className="flex items-start gap-3">
-              <div className="w-9 h-9 rounded-xl bg-[#0EA5E9]/10 dark:bg-[#0EA5E9]/20 flex items-center justify-center shrink-0">
-                <Upload size={16} className="text-[#0EA5E9]" strokeWidth={1.5} />
+              <div className="w-9 h-9 rounded-xl bg-lime/50 flex items-center justify-center shrink-0">
+                <Upload size={16} className="text-ink" strokeWidth={1.5} />
               </div>
               <div className="flex-1">
-                <p className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-0.5">
+                <p className="text-sm font-semibold text-ink mb-0.5">
                   This archive is {fileSizeMB} MB, over the 200 MB free limit
                 </p>
-                <p className="text-xs text-[#737373] dark:text-[#A3A3A3] mb-4">
+                <p className="text-xs text-grey mb-4">
                   Unlock extraction and ZIP conversion instantly. One pass, all tools, 24 hours.
                 </p>
                 <button
                   onClick={handleUnlockClick}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold bg-[#0EA5E9] hover:bg-[#0284C7] active:scale-[0.98] text-white rounded-xl transition-all shadow-sm"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold bg-ink hover:bg-ink/85 active:scale-[0.98] text-white rounded-xl transition-all shadow-sm"
                 >
                   <Zap size={15} strokeWidth={2} />
                   Unlock &amp; convert for $2.99
                 </button>
-                <p className="text-xs text-[#A3A3A3] dark:text-[#525252] mt-2">
+                <p className="text-xs text-grey mt-2">
                   24-hour Day Pass · No subscription · Instant unlock
                 </p>
               </div>
@@ -686,7 +686,7 @@ export default function RarToZipClient() {
           <div className="text-center">
             <button
               onClick={handleReset}
-              className="text-xs text-[#A3A3A3] dark:text-[#525252] hover:text-[#737373] dark:hover:text-[#A3A3A3] transition-colors"
+              className="text-xs text-grey hover:text-grey transition-colors"
             >
               Choose a different file
             </button>
@@ -696,14 +696,14 @@ export default function RarToZipClient() {
 
       {/* ── AWAITING PAYMENT ── */}
       {uiState === "awaiting_payment" && rarFile && (
-        <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-2xl p-8 text-center space-y-4">
+        <div className="border border-hair rounded-2xl p-8 text-center space-y-4">
           {pollTimedOut ? (
             <>
-              <AlertCircle size={32} className="mx-auto text-amber-500" strokeWidth={1.5} />
-              <p className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5]">
+              <AlertCircle size={32} className="mx-auto text-ink" strokeWidth={1.5} />
+              <p className="text-sm font-medium text-ink ">
                 Payment window timed out
               </p>
-              <p className="text-xs text-[#737373] dark:text-[#A3A3A3]">
+              <p className="text-xs text-grey ">
                 If you completed the payment, drop the file again. Your pass is active.
               </p>
               <div className="flex justify-center gap-3">
@@ -712,13 +712,13 @@ export default function RarToZipClient() {
                     setPollTimedOut(false);
                     handleReset();
                   }}
-                  className="px-4 py-2 text-sm font-medium border border-[#E5E5E5] dark:border-[#2A2A2A] text-[#171717] dark:text-[#E5E5E5] rounded-lg hover:bg-[#FAFAFA] dark:hover:bg-[#252525] transition-colors"
+                  className="px-4 py-2 text-sm font-medium border border-hair text-ink rounded-lg hover:bg-paper transition-colors"
                 >
                   Drop file again
                 </button>
                 <button
                   onClick={handleUnlockClick}
-                  className="px-4 py-2 text-sm font-medium bg-[#0EA5E9] hover:bg-[#0284C7] text-white rounded-lg transition-colors"
+                  className="px-4 py-2 text-sm font-medium bg-ink hover:bg-ink/85 text-white rounded-lg transition-colors"
                 >
                   Try again
                 </button>
@@ -727,20 +727,20 @@ export default function RarToZipClient() {
           ) : (
             <>
               <div className="relative mx-auto w-10 h-10">
-                <Loader2 className="absolute inset-0 text-[#0EA5E9] animate-spin" size={40} strokeWidth={1.5} />
+                <Loader2 className="absolute inset-0 text-ink animate-spin" size={40} strokeWidth={1.5} />
               </div>
-              <p className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5]">
+              <p className="text-sm font-medium text-ink ">
                 Waiting for payment...
               </p>
-              <p className="text-xs text-[#737373] dark:text-[#A3A3A3]">
+              <p className="text-xs text-grey ">
                 Complete the checkout in the popup. Your file will convert automatically the moment the payment goes through.
               </p>
-              <div className="inline-flex items-center gap-1.5 text-xs text-[#A3A3A3] dark:text-[#525252]">
+              <div className="inline-flex items-center gap-1.5 text-xs text-grey ">
                 <ExternalLink size={11} strokeWidth={1.5} />
                 Popup not showing?{" "}
                 <button
                   onClick={handleUnlockClick}
-                  className="text-[#0EA5E9] hover:underline"
+                  className="text-ink hover:underline"
                 >
                   Open checkout again
                 </button>
@@ -752,10 +752,10 @@ export default function RarToZipClient() {
 
       {/* ── PASSWORD PROMPT ── */}
       {uiState === "needs_password" && (
-        <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-2xl p-8">
+        <div className="border border-hair rounded-2xl p-8">
           <div className="flex items-center gap-2 mb-4">
-            <Lock size={18} className="text-[#F59E0B]" strokeWidth={1.5} />
-            <p className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5]">
+            <Lock size={18} className="text-ink" strokeWidth={1.5} />
+            <p className="text-sm font-medium text-ink ">
               This RAR is password-protected
             </p>
           </div>
@@ -766,19 +766,19 @@ export default function RarToZipClient() {
               value={passwordInput}
               onChange={(e) => setPasswordInput(e.target.value)}
               autoFocus
-              className="flex-1 text-sm px-3 py-2 rounded-lg border border-[#E5E5E5] dark:border-[#2A2A2A] bg-white dark:bg-[#252525] text-[#171717] dark:text-[#E5E5E5] placeholder:text-[#A3A3A3] focus:outline-none focus:border-[#0EA5E9]"
+              className="flex-1 text-sm px-3 py-2 rounded-lg border border-ink bg-white text-ink placeholder:text-grey focus:outline-none focus:border-ink"
             />
             <button
               type="submit"
               disabled={!passwordInput.trim()}
-              className="px-4 py-2 text-sm font-medium bg-[#0EA5E9] hover:bg-[#0284C7] text-white rounded-lg transition-colors disabled:opacity-40"
+              className="px-4 py-2 text-sm font-medium bg-ink hover:bg-ink/85 text-white rounded-lg transition-colors disabled:opacity-40"
             >
               Convert
             </button>
           </form>
           <button
             onClick={handleReset}
-            className="mt-3 text-xs text-[#A3A3A3] hover:text-[#737373] transition-colors"
+            className="mt-3 text-xs text-grey hover:text-grey transition-colors"
           >
             Cancel
           </button>
@@ -787,17 +787,17 @@ export default function RarToZipClient() {
 
       {/* ── ERROR ── */}
       {uiState === "error" && (
-        <div className="border border-red-200 dark:border-red-900/40 bg-red-50 dark:bg-red-950/20 rounded-2xl p-6 flex flex-col items-center text-center gap-3">
-          <AlertCircle size={28} className="text-red-500" strokeWidth={1.5} />
-          <p className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5]">
+        <div className="border border-[#B42318] bg-white rounded-2xl p-6 flex flex-col items-center text-center gap-3">
+          <AlertCircle size={28} className="text-[#B42318]" strokeWidth={1.5} />
+          <p className="text-sm font-medium text-ink ">
             {errorMsg || "Conversion failed"}
           </p>
-          <p className="text-xs text-[#737373] dark:text-[#A3A3A3]">
+          <p className="text-xs text-grey ">
             Multi-volume archives (.part1.rar, .part2.rar) are not supported. For split archives, join them first with WinRAR or 7-Zip.
           </p>
           <button
             onClick={handleReset}
-            className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium bg-[#171717] dark:bg-white text-white dark:text-[#171717] rounded-lg hover:opacity-90 transition-opacity"
+            className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium bg-ink text-white rounded-lg hover:opacity-90 transition-opacity"
           >
             <RotateCcw size={14} strokeWidth={1.5} />
             Try another file
@@ -809,9 +809,9 @@ export default function RarToZipClient() {
       {uiState === "done" && rarFile && (
         <div className="space-y-4">
           {/* Success header */}
-          <div className="flex items-center gap-2.5 px-4 py-3 bg-[#F0FDF4] dark:bg-[#052E16]/40 border border-[#BBF7D0] dark:border-[#166534]/40 rounded-xl">
-            <CheckCircle2 size={16} className="text-emerald-600 dark:text-emerald-400 shrink-0" strokeWidth={1.5} />
-            <p className="text-sm text-emerald-800 dark:text-emerald-300">
+          <div className="flex items-center gap-2.5 px-4 py-3 bg-lime/50 border border-ink rounded-xl">
+            <CheckCircle2 size={16} className="text-ink shrink-0" strokeWidth={1.5} />
+            <p className="text-sm text-ink ">
               <span className="font-semibold">
                 {entries.length} file{entries.length !== 1 ? "s" : ""} converted
               </span>{" "}
@@ -821,9 +821,9 @@ export default function RarToZipClient() {
 
           {/* Guest post-unlock note */}
           {guestEmail && !session?.user?.email && (
-            <div className="flex items-start gap-2 px-3 py-2.5 bg-sky-50 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-800/40 rounded-xl">
-              <Zap size={13} className="text-sky-500 shrink-0 mt-0.5" strokeWidth={1.5} />
-              <p className="text-xs text-sky-800 dark:text-sky-300">
+            <div className="flex items-start gap-2 px-3 py-2.5 bg-lime/50 border border-ink rounded-xl">
+              <Zap size={13} className="text-ink shrink-0 mt-0.5" strokeWidth={1.5} />
+              <p className="text-xs text-ink ">
                 Your 24-hour pass is active.{" "}
                 <a
                   href={`/auth/signin?callbackUrl=/tools/rar-to-zip`}
@@ -837,29 +837,29 @@ export default function RarToZipClient() {
           )}
 
           {/* Privacy note */}
-          <div className="flex items-center gap-2 px-3 py-2 bg-[#F5F5F5] dark:bg-[#252525] rounded-lg">
-            <Lock size={13} className="text-[#10B981] shrink-0" strokeWidth={1.5} />
-            <p className="text-xs text-[#737373] dark:text-[#A3A3A3]">
+          <div className="flex items-center gap-2 px-3 py-2 bg-paper rounded-lg">
+            <Lock size={13} className="text-ink shrink-0" strokeWidth={1.5} />
+            <p className="text-xs text-grey ">
               Converted entirely in your browser. Files were never uploaded.
             </p>
           </div>
 
           {/* Primary download CTA */}
-          <div className="flex items-center gap-3 px-4 py-4 bg-white dark:bg-[#191919] border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-xl">
-            <div className="w-10 h-10 rounded-lg bg-[#0EA5E9]/10 flex items-center justify-center shrink-0">
-              <FolderArchive size={18} className="text-[#0EA5E9]" strokeWidth={1.75} />
+          <div className="flex items-center gap-3 px-4 py-4 bg-white border border-hair rounded-xl">
+            <div className="w-10 h-10 rounded-lg bg-lime/50 flex items-center justify-center shrink-0">
+              <FolderArchive size={18} className="text-ink" strokeWidth={1.75} />
             </div>
             <div className="flex-1 min-w-0">
-              <p className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] truncate">
+              <p className="text-sm font-semibold text-ink truncate">
                 {zipName}
               </p>
-              <p className="text-xs text-[#737373] dark:text-[#A3A3A3]">
+              <p className="text-xs text-grey ">
                 {entries.length} file{entries.length !== 1 ? "s" : ""} inside &middot; opens natively on any OS
               </p>
             </div>
             <button
               onClick={handleDownload}
-              className="inline-flex items-center gap-1.5 px-4 py-2.5 text-sm font-semibold bg-[#0EA5E9] hover:bg-[#0284C7] active:scale-[0.98] text-white rounded-xl transition-all shadow-sm shrink-0"
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 text-sm font-semibold bg-ink hover:bg-ink/85 active:scale-[0.98] text-white rounded-xl transition-all shadow-sm shrink-0"
             >
               <Download size={14} strokeWidth={2} />
               Download ZIP
@@ -867,22 +867,22 @@ export default function RarToZipClient() {
           </div>
 
           {/* File list preview */}
-          <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-xl overflow-hidden divide-y divide-[#F5F5F5] dark:divide-[#252525]">
+          <div className="border border-hair rounded-xl overflow-hidden divide-y divide-hair ">
             {entries.slice(0, 10).map((entry) => (
-              <div key={entry.name} className="flex items-center gap-3 px-4 py-2.5 bg-white dark:bg-[#191919]">
-                <FileText size={14} className="text-[#A3A3A3] shrink-0" strokeWidth={1.5} />
+              <div key={entry.name} className="flex items-center gap-3 px-4 py-2.5 bg-white ">
+                <FileText size={14} className="text-grey shrink-0" strokeWidth={1.5} />
                 <div className="flex-1 min-w-0">
-                  <p className="text-xs text-[#171717] dark:text-[#E5E5E5] truncate">
+                  <p className="text-xs text-ink truncate">
                     {entry.name}
                   </p>
                 </div>
-                <span className="text-xs text-[#A3A3A3] dark:text-[#525252] shrink-0">
+                <span className="text-xs text-grey shrink-0">
                   {formatBytes(entry.size)}
                 </span>
               </div>
             ))}
             {entries.length > 10 && (
-              <div className="px-4 py-2 bg-[#FAFAFA] dark:bg-[#191919] text-xs text-[#A3A3A3] dark:text-[#525252]">
+              <div className="px-4 py-2 bg-paper text-xs text-grey ">
                 + {entries.length - 10} more file{entries.length - 10 !== 1 ? "s" : ""}
               </div>
             )}
@@ -892,12 +892,12 @@ export default function RarToZipClient() {
           <div className="flex items-center justify-between">
             <button
               onClick={handleReset}
-              className="inline-flex items-center gap-1 px-3 py-1.5 text-xs text-[#737373] dark:text-[#A3A3A3] hover:text-[#171717] dark:hover:text-[#E5E5E5] border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg transition-colors"
+              className="inline-flex items-center gap-1 px-3 py-1.5 text-xs text-grey hover:text-ink border border-hair rounded-lg transition-colors"
             >
               <RotateCcw size={11} strokeWidth={1.5} />
               Convert another
             </button>
-            <p className="text-xs text-[#A3A3A3] dark:text-[#525252]">
+            <p className="text-xs text-grey ">
               Multi-volume archives (.part1.rar) are not supported.
             </p>
           </div>
@@ -906,12 +906,12 @@ export default function RarToZipClient() {
 
       {/* ── CTA links (idle/error) ── */}
       {(uiState === "idle" || uiState === "error") && (
-        <div className="mt-6 flex flex-wrap gap-3 justify-center text-xs text-[#A3A3A3] dark:text-[#525252]">
+        <div className="mt-6 flex flex-wrap gap-3 justify-center text-xs text-grey ">
           <span className="flex items-center gap-1">
             Need to open RAR and download files individually?{" "}
             <a
               href="/tools/unrar"
-              className="text-[#0EA5E9] hover:underline inline-flex items-center gap-0.5"
+              className="text-ink hover:underline inline-flex items-center gap-0.5"
             >
               Open RAR Online <ChevronRight size={10} />
             </a>
@@ -920,7 +920,7 @@ export default function RarToZipClient() {
             Want to create a ZIP from scratch?{" "}
             <a
               href="/tools/zip-creator"
-              className="text-[#0EA5E9] hover:underline inline-flex items-center gap-0.5"
+              className="text-ink hover:underline inline-flex items-center gap-0.5"
             >
               Create ZIP <ChevronRight size={10} />
             </a>

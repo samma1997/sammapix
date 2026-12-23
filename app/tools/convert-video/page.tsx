@@ -49,19 +49,19 @@ export const metadata: Metadata = {
 
 const features = [
   {
-    icon: <Zap className="h-5 w-5 text-gray-700" strokeWidth={1.5} />,
+    icon: <Zap className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "Instant when possible",
     description:
       "When only the container changes (like MOV to MP4 with H.264), SammaPix remuxes the stream instead of re-encoding, so the conversion is near-instant with zero quality loss.",
   },
   {
-    icon: <Shield className="h-5 w-5 text-gray-700" strokeWidth={1.5} />,
+    icon: <Shield className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "Nothing is uploaded",
     description:
       "The conversion runs entirely on your device via WebCodecs. Your video is never sent to a server, so it stays private and there is no upload wait.",
   },
   {
-    icon: <RefreshCw className="h-5 w-5 text-gray-700" strokeWidth={1.5} />,
+    icon: <RefreshCw className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "The formats that matter",
     description:
       "Convert between MP4, WebM, MOV and MKV. MP4 with H.264 plays on every device, so it is the safe default for sharing anywhere.",
@@ -102,12 +102,12 @@ export default function ConvertVideoPage() {
       />
 
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
           <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">Why convert video in your browser</h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {features.map((f) => (
-              <div key={f.title} className="p-5 border border-hair bg-white">
-                <div className="h-9 w-9 border border-hair bg-paper flex items-center justify-center mb-4">{f.icon}</div>
+              <div key={f.title} className="rounded-2xl bg-white p-5 shadow-[inset_0_0_0_1.5px_#0A0A0A]">
+                <div className="mb-4 flex h-10 w-10 items-center justify-center bg-lime">{f.icon}</div>
                 <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">{f.title}</h3>
                 <p className="text-[15px] md:text-base text-grey leading-[1.65]">{f.description}</p>
               </div>
@@ -117,7 +117,7 @@ export default function ConvertVideoPage() {
       </section>
 
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
           <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">MOV to MP4, and why the format matters</h2>
           <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-4">
             MOV is Apple&apos;s container, used by iPhones and QuickTime. It is excellent for editing but not always accepted by Windows apps, Android phones, or web uploads. MP4 is the universal container: it plays on essentially every device and platform made in the last fifteen years. Converting MOV to MP4 usually keeps the same H.264 video inside a different wrapper, which means SammaPix can simply rewrap the stream without re-encoding, finishing almost instantly with no quality loss.

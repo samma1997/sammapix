@@ -216,7 +216,7 @@ export default function PdfOrganizePage() {
       </section>
 
       {/* Related tools */}
-      <div className="max-w-[760px] px-[18px] md:px-14 pb-12">
+      <div>
         <RelatedTools toolId="pdf-organize" />
       </div>
     </>

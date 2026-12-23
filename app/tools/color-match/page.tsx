@@ -207,7 +207,7 @@ export default function ColorMatchPage() {
         </h2>
         <p className="text-[15px] md:text-base text-grey mb-5 max-w-2xl leading-[1.65]">
           Every look is a real 3D LUT you can preview live on your own photo, apply to a
-          whole batch, and export as a <code className="text-ink font-mono text-xs">.cube</code> for
+          whole batch, and export as a <code className="text-ink font-mono text-[13px]">.cube</code> for
           Lightroom, Premiere, DaVinci Resolve or Final Cut. No pack to download, no signup.
           Prefer to build your own? Use the <strong>Create your own</strong> sliders to design and
           save a custom LUT.
@@ -229,8 +229,8 @@ export default function ColorMatchPage() {
             ["Crisp Clean", "Natural look with a touch of contrast and clarity."],
             ["Pastel Soft", "Light, airy pastel grade for a soft modern aesthetic."],
           ].map(([name, desc]) => (
-            <div key={name} className="flex gap-2 text-sm">
-              <span className="font-medium text-ink whitespace-nowrap">{name}</span>
+            <div key={name} className="flex gap-2 text-[15px] md:text-base">
+              <span className="font-bold text-ink whitespace-nowrap">{name}</span>
               <span className="text-grey">— {desc}</span>
             </div>
           ))}
@@ -243,29 +243,29 @@ export default function ColorMatchPage() {
           Built for batch shoots
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div className="p-4 border border-hair">
+          <div className="rounded-2xl bg-white p-5 shadow-[inset_0_0_0_1.5px_#0A0A0A]">
             <p className="text-[15px] md:text-base font-semibold text-ink mb-1.5">
               💍 Wedding & event photography
             </p>
-            <p className="text-xs text-grey leading-[1.65]">
+            <p className="text-[13px] md:text-sm text-grey leading-[1.65]">
               8-hour shoot, light changes constantly. Pick the one photo with perfect
               colors, match all 500 in one batch.
             </p>
           </div>
-          <div className="p-4 border border-hair">
+          <div className="rounded-2xl bg-white p-5 shadow-[inset_0_0_0_1.5px_#0A0A0A]">
             <p className="text-[15px] md:text-base font-semibold text-ink mb-1.5">
               📱 Instagram feed consistency
             </p>
-            <p className="text-xs text-grey leading-[1.65]">
+            <p className="text-[13px] md:text-sm text-grey leading-[1.65]">
               Build a cohesive feed: pick the look of your best post, match all the
               others before posting.
             </p>
           </div>
-          <div className="p-4 border border-hair">
+          <div className="rounded-2xl bg-white p-5 shadow-[inset_0_0_0_1.5px_#0A0A0A]">
             <p className="text-[15px] md:text-base font-semibold text-ink mb-1.5">
               🛒 E-commerce product photography
             </p>
-            <p className="text-xs text-grey leading-[1.65]">
+            <p className="text-[13px] md:text-sm text-grey leading-[1.65]">
               Pick the cleanest white-balanced product shot, match all the others for
               consistent listings.
             </p>
@@ -277,11 +277,11 @@ export default function ColorMatchPage() {
       {/*  Quick answer — AI citation hook                             */}
       {/* ============================================================ */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
-          <h3 id="quick-answer" className="text-sm font-semibold text-ink mb-3">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
+          <h3 id="quick-answer" className="text-[15px] md:text-base font-semibold text-ink mb-3">
             Quick answer
           </h3>
-          <div data-tts-skip className="bg-gray-50 border border-gray-200 p-5">
+          <div data-tts-skip className="rounded-2xl bg-paper p-5">
             <p className="text-[15px] md:text-base text-grey leading-[1.65]">
               SammaPix Color Match is a free, browser-based LUT generator and cinematic look tool. You can grade a batch of up to 50 photos in one click three ways: pick from 14 built-in cinematic looks (Teal &amp; Orange, Kodak, Noir, Golden Hour and more), design your own look with sliders, or extract a 3D LUT from a reference photo. You can also upload an existing .cube file from Lightroom, Premiere, or VSCO. Every look previews live on your own photo and exports as a standard .cube compatible with Lightroom, Premiere, DaVinci Resolve, and Final Cut Pro. Custom looks can be saved for reuse, and no photos are uploaded to any server — everything runs in your browser.
             </p>
@@ -298,12 +298,12 @@ export default function ColorMatchPage() {
           {faqs.map((f, i) => (
             <details
               key={i}
-              className="group border border-hair"
+              className="group border-b border-ink"
             >
-              <summary className="cursor-pointer p-4 text-sm font-medium text-ink hover:bg-paper">
+              <summary className="cursor-pointer p-4 text-[15px] md:text-base font-bold text-ink hover:bg-paper">
                 {f.question}
               </summary>
-              <div className="px-4 pb-4 text-sm text-grey leading-relaxed">
+              <div className="px-4 pb-4 text-[15px] md:text-base text-grey leading-[1.65]">
                 {f.answer}
               </div>
             </details>

@@ -667,8 +667,8 @@ export default function ColorMatchClient() {
           {...batchDz.getRootProps()}
           className={cn(
             "border border-dashed rounded-lg text-center transition-colors flex items-center justify-center cursor-pointer",
-            "border-hair bg-paper hover:border-ink hover:bg-[#F6F6F1]",
-            batchDz.isDragActive && "border-ink bg-[#F6F6F1]",
+            "border-hair bg-paper hover:border-ink hover:bg-paper",
+            batchDz.isDragActive && "border-ink bg-paper",
             files.length === 0 ? "min-h-[150px]" : "min-h-[64px]"
           )}
         >
@@ -704,7 +704,7 @@ export default function ColorMatchClient() {
             {!running && (
               <button
                 onClick={clearAll}
-                className="ml-auto inline-flex items-center gap-1 text-[11px] text-grey hover:text-[#DC2626]"
+                className="ml-auto inline-flex items-center gap-1 text-[11px] text-grey hover:text-[#B42318]"
               >
                 <Trash2 className="h-3 w-3" strokeWidth={1.8} />
                 Clear all
@@ -737,12 +737,12 @@ export default function ColorMatchClient() {
               {savedLooks.map((l) => (
                 <span
                   key={l.id}
-                  className="inline-flex items-center gap-1 pl-2.5 pr-1 py-1 rounded-full border border-[#E5E5E0] bg-[#F6F6F1] text-[11px] text-ink"
+                  className="inline-flex items-center gap-1 pl-2.5 pr-1 py-1 rounded-full border border-hair bg-paper text-[11px] text-ink"
                 >
                   <button type="button" onClick={() => applySavedLook(l)} className="font-medium hover:underline max-w-[140px] truncate" title={`Apply "${l.name}"`}>
                     {l.name}
                   </button>
-                  <button type="button" onClick={() => deleteSavedLook(l.id)} className="opacity-60 hover:opacity-100 hover:text-[#DC2626]" title="Delete">
+                  <button type="button" onClick={() => deleteSavedLook(l.id)} className="opacity-60 hover:opacity-100 hover:text-[#B42318]" title="Delete">
                     <X className="h-3 w-3" strokeWidth={2.5} />
                   </button>
                 </span>
@@ -820,7 +820,7 @@ export default function ColorMatchClient() {
                 className={cn(
                   "text-left px-2.5 py-2 rounded-lg border transition-colors",
                   active
-                    ? "border-ink bg-[#F6F6F1]"
+                    ? "border-ink bg-paper"
                     : "border-hair bg-paper hover:border-ink"
                 )}
               >
@@ -830,7 +830,7 @@ export default function ColorMatchClient() {
                 )}>
                   {look.name}
                 </p>
-                <p className="text-[10px] text-grey/70">{look.category}</p>
+                <p className="text-[10px] text-grey">{look.category}</p>
               </button>
             );
           })}
@@ -860,7 +860,7 @@ export default function ColorMatchClient() {
               <div key={s.key}>
                 <div className="flex items-center justify-between text-[11px] mb-0.5">
                   <span className="font-medium text-ink">{s.label}</span>
-                  <span className="text-[10px] text-grey/70">{s.left} · {s.right}</span>
+                  <span className="text-[10px] text-grey">{s.left} · {s.right}</span>
                 </div>
                 <input
                   type="range"
@@ -878,7 +878,7 @@ export default function ColorMatchClient() {
                   <button
                     type="button"
                     onClick={() => { setNameDraft(""); setNamingOpen(true); }}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-medium bg-[#F6F6F1] text-ink hover:bg-[#F6F6F1] transition-colors"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-medium bg-paper text-ink hover:bg-paper transition-colors"
                   >
                     <CheckCircle2 className="h-3.5 w-3.5" strokeWidth={2} />
                     Save this look
@@ -901,7 +901,7 @@ export default function ColorMatchClient() {
                     onKeyDown={(e) => { if (e.key === "Enter") saveCurrentLook(nameDraft); if (e.key === "Escape") setNamingOpen(false); }}
                     placeholder="Name your look (e.g. My Wedding)"
                     maxLength={40}
-                    className="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg text-[11px] border border-hair bg-white text-ink outline-none focus:border-ink"
+                    className="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg text-[11px] border border-ink bg-white text-ink outline-none focus:border-ink"
                   />
                   <button type="button" onClick={() => saveCurrentLook(nameDraft)} className="px-3 py-1.5 rounded-lg text-[11px] font-medium bg-ink text-white hover:bg-ink/85">Save</button>
                   <button type="button" onClick={() => setNamingOpen(false)} className="px-2 py-1.5 text-[11px] text-grey">Cancel</button>
@@ -912,7 +912,7 @@ export default function ColorMatchClient() {
         )}
 
         {/* Advanced sources: reference photo / .cube */}
-        <div className="mt-3 pt-3 border-t border-[#F0F0F0]">
+        <div className="mt-3 pt-3 border-t border-hair">
           <button
             type="button"
             onClick={() => setShowAdvanced((v) => !v)}
@@ -931,8 +931,8 @@ export default function ColorMatchClient() {
                     {...refDz.getRootProps()}
                     className={cn(
                       "border border-dashed rounded-lg p-3 text-center cursor-pointer transition-colors",
-                      "border-hair bg-paper hover:border-ink hover:bg-[#F6F6F1]",
-                      refDz.isDragActive && "border-ink bg-[#F6F6F1]"
+                      "border-hair bg-paper hover:border-ink hover:bg-paper",
+                      refDz.isDragActive && "border-ink bg-paper"
                     )}
                   >
                     <input {...refDz.getInputProps()} />
@@ -949,7 +949,7 @@ export default function ColorMatchClient() {
                           <Loader2 className="h-2.5 w-2.5 animate-spin" strokeWidth={2} /> Building LUT ({refProgress}%)
                         </p>
                       ) : lut ? (
-                        <p className="text-[10px] text-[#16A34A] inline-flex items-center gap-1">
+                        <p className="text-[10px] text-ink inline-flex items-center gap-1">
                           <CheckCircle2 className="h-2.5 w-2.5" strokeWidth={2} /> Ready
                         </p>
                       ) : null}
@@ -962,7 +962,7 @@ export default function ColorMatchClient() {
                         setLut(null);
                         setRefProgress(0);
                       }}
-                      className="text-grey/70 hover:text-[#DC2626]"
+                      className="text-grey hover:text-[#B42318]"
                       title="Remove"
                     >
                       <X className="h-3.5 w-3.5" strokeWidth={2} />
@@ -978,8 +978,8 @@ export default function ColorMatchClient() {
                     {...cubeDz.getRootProps()}
                     className={cn(
                       "border border-dashed rounded-lg p-3 text-center cursor-pointer transition-colors",
-                      "border-hair bg-paper hover:border-ink hover:bg-[#F6F6F1]",
-                      cubeDz.isDragActive && "border-ink bg-[#F6F6F1]"
+                      "border-hair bg-paper hover:border-ink hover:bg-paper",
+                      cubeDz.isDragActive && "border-ink bg-paper"
                     )}
                   >
                     <input {...cubeDz.getInputProps()} />
@@ -990,12 +990,12 @@ export default function ColorMatchClient() {
                     <FileText className="h-4 w-4 text-ink flex-shrink-0" strokeWidth={1.5} />
                     <div className="min-w-0 flex-1">
                       <p className="text-[11px] text-ink truncate">{cubeFile.name}</p>
-                      {lut && !refLoading && <p className="text-[10px] text-[#16A34A]">Loaded</p>}
-                      {refError && <p className="text-[10px] text-[#DC2626]">{refError}</p>}
+                      {lut && !refLoading && <p className="text-[10px] text-ink">Loaded</p>}
+                      {refError && <p className="text-[10px] text-[#B42318]">{refError}</p>}
                     </div>
                     <button
                       onClick={() => { setCubeFile(null); setLut(null); setRefError(""); }}
-                      className="text-grey/70 hover:text-[#DC2626]"
+                      className="text-grey hover:text-[#B42318]"
                       title="Remove"
                     >
                       <X className="h-3.5 w-3.5" strokeWidth={2} />
@@ -1077,7 +1077,7 @@ export default function ColorMatchClient() {
             {stats.done > 0 && (
               <button
                 onClick={stats.done === 1 ? () => { const f = files.find((x) => x.status === "done"); if (f) downloadOne(f); } : downloadZip}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold bg-ink text-white hover:bg-[#404040] transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold bg-ink text-white hover:bg-ink/85 transition-colors"
               >
                 <Download className="h-4 w-4" strokeWidth={1.5} />
                 {stats.done === 1 ? "Download photo" : `Download all (${stats.done}) as ZIP`}
@@ -1085,7 +1085,7 @@ export default function ColorMatchClient() {
             )}
             <button
               onClick={handleDownloadCube}
-              className="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-lg text-sm font-medium border border-hair text-ink hover:bg-[#F6F6F1] transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-lg text-sm font-medium border border-hair text-ink hover:bg-paper transition-colors"
               title="Download this look as a standard .cube for Lightroom / Premiere / DaVinci"
             >
               <FileText className="h-4 w-4" strokeWidth={1.5} />
@@ -1094,7 +1094,7 @@ export default function ColorMatchClient() {
           </div>
 
           {stats.errored > 0 && (
-            <p className="text-[11px] text-[#DC2626] mt-2">{stats.errored} photo(s) failed.</p>
+            <p className="text-[11px] text-[#B42318] mt-2">{stats.errored} photo(s) failed.</p>
           )}
 
           {/* Results grid (after applying) */}
@@ -1115,7 +1115,7 @@ export default function ColorMatchClient() {
                       </button>
                     )}
                     {f.status === "error" && (
-                      <div className="absolute top-1 left-1 bg-[#DC2626] text-white rounded-full p-0.5">
+                      <div className="absolute top-1 left-1 bg-ink text-white rounded-full p-0.5">
                         <AlertCircle className="h-3 w-3" strokeWidth={2} />
                       </div>
                     )}

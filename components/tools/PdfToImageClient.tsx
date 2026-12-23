@@ -67,16 +67,16 @@ function formatMime(format: OutputFormat): string {
 // ── Pro Upsell Banner ─────────────────────────────────────────────────────────
 
 const ProUpsellBanner = ({ onDismiss, limit }: { onDismiss: () => void; limit: number }) => (
-  <div className="flex items-start justify-between gap-3 px-4 py-3 border border-[#FDE68A] bg-[#FFFBEB] rounded-md">
+  <div className="flex items-start justify-between gap-3 px-4 py-3 border border-ink bg-paper rounded-md">
     <div className="flex items-start gap-2">
-      <AlertCircle className="h-4 w-4 text-[#D97706] shrink-0 mt-0.5" strokeWidth={1.5} />
+      <AlertCircle className="h-4 w-4 text-ink shrink-0 mt-0.5" strokeWidth={1.5} />
       <div>
-        <p className="text-xs font-medium text-[#92400E] mb-0.5">
+        <p className="text-xs font-medium text-ink mb-0.5">
           Free plan limit reached &mdash; {limit} pages max
         </p>
-        <p className="text-xs text-[#B45309]">
+        <p className="text-xs text-ink">
           Upgrade to Pro to convert up to {PDF_PAGES_PRO} pages at once.{" "}
-          <Link href="/dashboard/upgrade" className="underline font-medium hover:text-[#92400E]">
+          <Link href="/dashboard/upgrade" className="underline font-medium hover:text-ink">
             See Pro plans
           </Link>
         </p>
@@ -84,7 +84,7 @@ const ProUpsellBanner = ({ onDismiss, limit }: { onDismiss: () => void; limit: n
     </div>
     <button
       onClick={onDismiss}
-      className="shrink-0 text-[#D97706] hover:text-[#92400E] text-xs font-medium"
+      className="shrink-0 text-ink hover:text-ink text-xs font-medium"
       aria-label="Dismiss warning"
     >
       &times;
@@ -123,14 +123,14 @@ const QualitySlider = ({ value, onChange, disabled }: QualitySliderProps) => (
       onChange={(e) => onChange(Number(e.target.value))}
       disabled={disabled}
       className="w-full h-1.5 rounded-full appearance-none cursor-pointer
-                 bg-[#E5E5E5]
+                 bg-hair
                  [&::-webkit-slider-thumb]:appearance-none
                  [&::-webkit-slider-thumb]:w-4
                  [&::-webkit-slider-thumb]:h-4
                  [&::-webkit-slider-thumb]:rounded-full
                  [&::-webkit-slider-thumb]:bg-white
                  [&::-webkit-slider-thumb]:border
-                 [&::-webkit-slider-thumb]:border-[#D4D4D4]
+                 [&::-webkit-slider-thumb]:border-ink
                  [&::-webkit-slider-thumb]:shadow-sm
                  [&::-webkit-slider-thumb]:cursor-pointer
                  disabled:opacity-40 disabled:cursor-not-allowed"
@@ -140,7 +140,7 @@ const QualitySlider = ({ value, onChange, disabled }: QualitySliderProps) => (
           : `linear-gradient(to right, #171717 0%, #171717 ${((value - 60) / 40) * 100}%, transparent ${((value - 60) / 40) * 100}%)`,
       }}
     />
-    <div className="flex justify-between text-[10px] text-grey/70">
+    <div className="flex justify-between text-[10px] text-grey">
       <span>60% &mdash; Smaller file</span>
       <span>100% &mdash; Best quality</span>
     </div>
@@ -181,7 +181,7 @@ const PageCard = ({ page, format, onDownload, onToggleSelect, selectionActive }:
             checked={page.selected}
             onChange={() => onToggleSelect(page.id)}
             aria-label={`Select page ${page.pageNumber}`}
-            className="w-4 h-4 rounded border-[#D4D4D4] accent-[#171717] cursor-pointer"
+            className="w-4 h-4 rounded border-ink accent-ink cursor-pointer"
           />
         </div>
       )}
@@ -204,7 +204,7 @@ const PageCard = ({ page, format, onDownload, onToggleSelect, selectionActive }:
               <div className="h-3 w-3 rounded-full border-2 border-ink border-t-transparent animate-spin" />
             )}
             {isError && (
-              <XCircle className="h-3.5 w-3.5 text-[#DC2626]" strokeWidth={1.5} />
+              <XCircle className="h-3.5 w-3.5 text-[#B42318]" strokeWidth={1.5} />
             )}
           </div>
         )}
@@ -216,17 +216,17 @@ const PageCard = ({ page, format, onDownload, onToggleSelect, selectionActive }:
           {pageFileName(page.pageNumber, format)}
         </p>
         <div className="flex items-center gap-2 mt-0.5 flex-wrap">
-          <span className="text-[11px] text-grey/70">Page {page.pageNumber}</span>
+          <span className="text-[11px] text-grey">Page {page.pageNumber}</span>
           {isDone && page.blob && (
             <>
-              <span className="text-[11px] text-grey/70">&middot;</span>
-              <span className="text-[11px] text-[#16A34A] font-medium">
+              <span className="text-[11px] text-grey">&middot;</span>
+              <span className="text-[11px] text-ink font-medium">
                 {formatBytes(page.blob.size)}
               </span>
             </>
           )}
           {isError && (
-            <span className="text-[11px] text-[#DC2626] truncate">
+            <span className="text-[11px] text-[#B42318] truncate">
               {page.errorMessage}
             </span>
           )}
@@ -240,7 +240,7 @@ const PageCard = ({ page, format, onDownload, onToggleSelect, selectionActive }:
       <div className="shrink-0">
         {isDone && (
           <div className="flex items-center gap-1.5">
-            <CheckCircle2 className="h-4 w-4 text-[#16A34A]" strokeWidth={1.5} />
+            <CheckCircle2 className="h-4 w-4 text-ink" strokeWidth={1.5} />
             <button
               onClick={() => onDownload(page)}
               className="inline-flex items-center gap-1 px-2.5 py-1.5 text-[11px] font-medium border border-hair rounded-md text-grey hover:border-ink hover:text-ink bg-white transition-colors"
@@ -251,7 +251,7 @@ const PageCard = ({ page, format, onDownload, onToggleSelect, selectionActive }:
           </div>
         )}
         {isError && (
-          <XCircle className="h-4 w-4 text-[#DC2626]" strokeWidth={1.5} />
+          <XCircle className="h-4 w-4 text-[#B42318]" strokeWidth={1.5} />
         )}
         {/* During conversion: show spinner (selectionActive is false at that point) */}
         {isConverting && (
@@ -284,7 +284,7 @@ const ProgressBar = ({ progress, message }: ProgressBarProps) => (
         <span className="text-xs font-medium text-grey">
           Converting PDF pages
         </span>
-        <span className="text-xs text-grey/70 tabular-nums">{progress}%</span>
+        <span className="text-xs text-grey tabular-nums">{progress}%</span>
       </div>
       <div className="w-full h-1.5 bg-paper rounded-full overflow-hidden">
         <div
@@ -590,7 +590,7 @@ export default function PdfToImageClient() {
             "border-2 border-dashed rounded-lg p-12 text-center cursor-pointer transition-colors",
             isDragOver
               ? "border-ink bg-lime/50"
-              : "border-[#D4D4D4] bg-paper hover:border-ink hover:bg-paper",
+              : "border-ink bg-paper hover:border-ink hover:bg-paper",
           ].join(" ")}
           onClick={() => fileInputRef.current?.click()}
           onKeyDown={(e) => {
@@ -631,18 +631,18 @@ export default function PdfToImageClient() {
                 One PDF at a time &mdash; each page becomes a separate image
               </p>
             </div>
-            <p className="text-xs text-grey/70 max-w-xs leading-relaxed">
+            <p className="text-xs text-grey max-w-xs leading-relaxed">
               100% in your browser &mdash; your file never leaves your device
             </p>
             {isPro ? (
-              <span className="text-[11px] text-grey/70">
+              <span className="text-[11px] text-grey">
                 <span className="inline-flex items-center gap-0.5 text-[10px] font-semibold bg-ink text-white px-1.5 py-0.5 rounded mr-1">
                   PRO
                 </span>
                 Up to {PDF_PAGES_PRO} pages
               </span>
             ) : (
-              <p className="text-[11px] text-[#C4C4C4]">
+              <p className="text-[11px] text-grey">
                 Free: up to {PDF_PAGES_FREE} pages &middot;{" "}
                 <Link href="/dashboard/upgrade" className="underline hover:text-grey">
                   Pro: {PDF_PAGES_PRO} pages
@@ -680,13 +680,13 @@ export default function PdfToImageClient() {
               <p className="text-sm font-medium text-ink truncate max-w-[200px] sm:max-w-xs">
                 {pdfName || "PDF"}
               </p>
-              <span className="text-xs text-grey/70">
+              <span className="text-xs text-grey">
                 {totalPageCount > pages.length
                   ? `${pages.length} of ${totalPageCount} pages`
                   : `${pages.length} page${pages.length !== 1 ? "s" : ""}`}
               </span>
               {doneCount > 0 && (
-                <span className="inline-flex items-center gap-1 text-[11px] font-medium bg-[#F0FDF4] text-[#16A34A] border border-[#BBF7D0] px-2 py-0.5 rounded">
+                <span className="inline-flex items-center gap-1 text-[11px] font-medium bg-lime/50 text-ink border border-ink px-2 py-0.5 rounded">
                   <CheckCircle2 className="h-3 w-3" strokeWidth={2} />
                   {doneCount} converted
                 </span>
@@ -704,9 +704,9 @@ export default function PdfToImageClient() {
 
           {/* "Ready" banner */}
           {uiState === "results" && allPending && (
-            <div className="flex items-center gap-3 px-4 py-3 rounded-md bg-[#F0FDF4] border border-[#BBF7D0]">
-              <div className="h-2 w-2 rounded-full bg-[#16A34A] shrink-0" />
-              <p className="text-xs font-medium text-[#166534]">
+            <div className="flex items-center gap-3 px-4 py-3 rounded-md bg-lime/50 border border-ink">
+              <div className="h-2 w-2 rounded-full bg-lime shrink-0" />
+              <p className="text-xs font-medium text-ink">
                 {pages.length} page{pages.length !== 1 ? "s" : ""} ready &mdash; select which to convert, then click Convert
               </p>
             </div>
@@ -767,12 +767,12 @@ export default function PdfToImageClient() {
                   ))}
                 </div>
                 {outputFormat === "PNG" && (
-                  <p className="text-[11px] text-grey/70 mt-1.5">
+                  <p className="text-[11px] text-grey mt-1.5">
                     PNG is lossless &mdash; larger files, perfect for text-heavy PDFs
                   </p>
                 )}
                 {outputFormat === "WebP" && (
-                  <p className="text-[11px] text-grey/70 mt-1.5">
+                  <p className="text-[11px] text-grey mt-1.5">
                     WebP is ~25% smaller than JPG &mdash; ideal for web use
                   </p>
                 )}
@@ -807,7 +807,7 @@ export default function PdfToImageClient() {
                     </button>
                   ))}
                 </div>
-                <p className="text-[11px] text-grey/70 mt-1.5">
+                <p className="text-[11px] text-grey mt-1.5">
                   2x (144dpi) is recommended for print-ready output
                 </p>
               </div>

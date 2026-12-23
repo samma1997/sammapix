@@ -42,9 +42,9 @@ export const metadata: Metadata = {
 };
 
 const features = [
-  { icon: <Eye className="h-5 w-5 text-gray-700" strokeWidth={1.5} />, title: "Live preview", description: "Set the start and end with sliders and watch the exact frames update. Hit Preview clip to play just the part you are keeping before you export." },
-  { icon: <Shield className="h-5 w-5 text-gray-700" strokeWidth={1.5} />, title: "Nothing is uploaded", description: "The trim runs entirely in your browser via WebCodecs. Your video never leaves your device, so it stays private with no upload wait." },
-  { icon: <Zap className="h-5 w-5 text-gray-700" strokeWidth={1.5} />, title: "Fast and clean", description: "SammaPix keeps your video quality and exports a standard MP4 that plays everywhere. No watermark, ever." },
+  { icon: <Eye className="h-5 w-5 text-ink" strokeWidth={1.5} />, title: "Live preview", description: "Set the start and end with sliders and watch the exact frames update. Hit Preview clip to play just the part you are keeping before you export." },
+  { icon: <Shield className="h-5 w-5 text-ink" strokeWidth={1.5} />, title: "Nothing is uploaded", description: "The trim runs entirely in your browser via WebCodecs. Your video never leaves your device, so it stays private with no upload wait." },
+  { icon: <Zap className="h-5 w-5 text-ink" strokeWidth={1.5} />, title: "Fast and clean", description: "SammaPix keeps your video quality and exports a standard MP4 that plays everywhere. No watermark, ever." },
 ];
 
 export default function TrimVideoPage() {
@@ -71,12 +71,12 @@ export default function TrimVideoPage() {
       ]} proTip={{ text: "After trimming, you can compress the clip to hit a size limit, or turn a short cut into a GIF.", linkLabel: "Compress video", linkHref: "/tools/compress-video" }} />
 
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
           <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">Why trim a video here</h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {features.map((f) => (
-              <div key={f.title} className="p-5 border border-hair bg-white">
-                <div className="h-9 w-9 border border-hair bg-paper flex items-center justify-center mb-4">{f.icon}</div>
+              <div key={f.title} className="rounded-2xl bg-white p-5 shadow-[inset_0_0_0_1.5px_#0A0A0A]">
+                <div className="mb-4 flex h-10 w-10 items-center justify-center bg-lime">{f.icon}</div>
                 <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">{f.title}</h3>
                 <p className="text-[15px] md:text-base text-grey leading-[1.65]">{f.description}</p>
               </div>

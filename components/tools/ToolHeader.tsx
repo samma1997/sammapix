@@ -20,7 +20,7 @@ export default function ToolHeader({
     <div className="max-w-3xl mx-auto px-4 sm:px-6 pt-8 pb-4">
       <Link
         href="/tools"
-        className="inline-flex items-center gap-1.5 text-xs text-grey/70 hover:text-ink transition-colors mb-5"
+        className="inline-flex items-center gap-1.5 text-xs text-grey hover:text-ink transition-colors mb-5"
       >
         <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.5} />
         All tools

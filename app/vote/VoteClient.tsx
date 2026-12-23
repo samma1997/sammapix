@@ -32,7 +32,7 @@ const TOOLS: Tool[] = [
   {
     key: "word-pdf",
     label: "PDF to Word",
-    sub: "Word to PDF is already here: this is the way back",
+    sub: "Turn a PDF back into an editable document",
   },
   {
     key: "csv-cleaner",
@@ -47,7 +47,7 @@ const TOOLS: Tool[] = [
   {
     key: "unit-converter",
     label: "Unit Converter",
-    sub: "Length, weight, temp, speed...",
+    sub: "Length, weight, temp, speed",
   },
   {
     key: "step-stl",
@@ -152,12 +152,14 @@ function ToolCard({ tool, n, selected, onToggle, disabled }: { tool: Tool; n: nu
       onClick={onToggle}
       disabled={disabled}
       aria-pressed={selected}
-      className={`relative flex h-full w-full flex-col items-start rounded-2xl p-4 text-left shadow-[inset_0_0_0_1.5px_#0A0A0A] transition-[background-color,transform] duration-200 ease-[cubic-bezier(.32,.72,0,1)] active:scale-[0.98] disabled:opacity-60 ${selected ? "bg-lime" : "bg-white hover:bg-paper"}`}
+      className={`flex min-h-[120px] w-full flex-col items-start gap-2.5 rounded-2xl p-3.5 text-left transition-[background-color,transform] duration-200 ease-[cubic-bezier(.32,.72,0,1)] enabled:active:scale-[0.98] md:min-h-[168px] md:p-5 ${selected ? "bg-lime shadow-[inset_0_0_0_2px_#0A0A0A]" : "bg-white shadow-[inset_0_0_0_1.5px_#0A0A0A] enabled:hover:bg-paper"}`}
     >
-      <span className="font-mono text-[10px] font-bold tracking-[0.06em] text-ink/60">{String(n).padStart(2, "0")}</span>
-      <span className={`absolute right-3 top-3 grid h-5 w-5 place-items-center rounded-[5px] text-[11px] font-bold shadow-[inset_0_0_0_1.5px_#0A0A0A] ${selected ? "bg-ink text-lime" : "bg-white text-transparent"}`} aria-hidden="true">✓</span>
-      <span className="mt-6 text-[15px] font-bold leading-tight">{tool.label}</span>
-      <span className="mt-1 text-[12.5px] leading-snug text-ink/70">{tool.sub}</span>
+      <span className="flex w-full items-center justify-between">
+        <span className={`font-mono text-[12px] ${selected ? "text-ink" : "text-grey"}`}>{String(n).padStart(2, "0")}</span>
+        <span aria-hidden="true" className={`grid h-6 w-6 place-items-center rounded-md font-mono text-[16px] font-bold leading-none shadow-[inset_0_0_0_2px_#0A0A0A] ${selected ? "bg-lime" : "bg-white"}`}>{selected ? "✓" : ""}</span>
+      </span>
+      <span className="mt-auto font-display text-[17px] font-bold leading-[1.1] tracking-[-0.02em] md:text-[22px]">{tool.label}</span>
+      <span className={`text-[12px] leading-[1.4] md:text-[14px] ${selected ? "text-ink" : "text-grey"}`}>{tool.sub}</span>
     </button>
   );
 }
@@ -247,117 +249,99 @@ export default function VoteClient() {
   const maxCount = votes ? Math.max(...TOOLS.map((t) => votes[t.key] ?? 0), 0) : 0;
   const sortedTools = votes ? [...TOOLS].sort((a, b) => (votes[b.key] ?? 0) - (votes[a.key] ?? 0)) : TOOLS;
 
+  const sent = phase === "thanks";
+  const picked = sent ? previousSelections : selected;
+  const names = picked.map((k) => TOOLS.find((t) => t.key === k)?.label).filter(Boolean).join(", ");
+
   return (
     <main className="min-h-screen bg-white text-ink">
-      <div className="mx-auto max-w-[880px] px-4 pb-20 pt-8 md:px-8 md:pt-14">
-        <p className="m-0 font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-grey">Shape what we build</p>
+      <section className="flex flex-col gap-5 px-4 pb-8 pt-6 md:gap-8 md:p-14 md:pt-16">
+        <header className="flex flex-col gap-4">
+          <p className="m-0 font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-grey">Vote · next free tool</p>
+          <h1 className="m-0 font-display text-[38px] font-bold leading-[.95] tracking-[-0.055em] md:text-[76px]">What should we build next?</h1>
+          <p className="m-0 max-w-[560px] text-[16px] leading-[1.5] text-grey md:text-[19px]">Pick the tools you want. You can choose more than one, or tell us your own idea.</p>
+        </header>
 
-        {phase === "vote" || phase === "submitting" ? (
-          <>
-            <h1 className="m-0 mt-3 font-display text-[40px] font-bold leading-[1.02] tracking-[-0.05em] md:text-[60px]">
-              What should we <span className="bg-lime px-1.5">build next?</span>
-            </h1>
-            <p className="m-0 mt-4 max-w-[560px] text-[16px] leading-[1.5] text-grey md:text-[18px]">
-              You use these tools every day. Tell us what to build next. We actually build the winner.
-            </p>
+        <div className="grid grid-cols-2 gap-2.5 md:gap-3.5 lg:grid-cols-4">
+          {TOOLS.map((tool, i) => (
+            <ToolCard key={tool.key} tool={tool} n={i + 1} selected={picked.includes(tool.key)} onToggle={() => toggleTool(tool.key)} disabled={phase !== "vote"} />
+          ))}
+        </div>
 
-            <div className="mt-10 flex items-center justify-between">
-              <p className="m-0 font-mono text-[11px] font-bold uppercase tracking-[0.06em]">Pick your favorites · more than one is fine</p>
-              {selected.length > 0 && (
-                <span className="rounded-full bg-ink px-3 py-1 font-mono text-[11px] font-bold text-lime">{selected.length} selected</span>
-              )}
-            </div>
-
-            <div className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-4">
-              {TOOLS.map((tool, i) => (
-                <ToolCard key={tool.key} tool={tool} n={i + 1} selected={selected.includes(tool.key)} onToggle={() => toggleTool(tool.key)} disabled={phase === "submitting"} />
-              ))}
-            </div>
-
-            <p className="m-0 mt-4 text-[13px] text-grey">
-              Already here:{" "}
-              {ALREADY_HERE.map((t, i) => (
-                <span key={t.href}>
-                  {i > 0 && " · "}
-                  <Link href={t.href} className="font-bold text-ink underline decoration-lime decoration-[3px] underline-offset-2">{t.label}</Link>
-                </span>
-              ))}
-            </p>
-
-            <div className="mt-10">
-              <label htmlFor="suggestion" className="mb-2 block font-mono text-[11px] font-bold uppercase tracking-[0.06em]">
-                Something else? Tell us what tool you wish existed
-              </label>
+        {!sent ? (
+          <div className="flex flex-col gap-5 rounded-[18px] bg-ink p-5 text-white md:flex-row md:items-end md:justify-between md:p-7">
+            <div className="flex max-w-[620px] flex-1 flex-col gap-2.5">
+              <p className="m-0 font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-lime" aria-live="polite">
+                {selected.length ? `${selected.length} tool${selected.length > 1 ? "s" : ""} picked` : "Nothing picked yet"}
+              </p>
+              <label htmlFor="suggestion" className="font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-lime">Something else?</label>
               <textarea
                 id="suggestion"
                 value={suggestion}
                 onChange={(e) => setSuggestion(e.target.value)}
                 maxLength={300}
                 rows={3}
-                placeholder="e.g. A tool that converts HEIC to JPG in bulk..."
+                placeholder="Tell us the tool you wish existed"
                 disabled={phase === "submitting"}
-                className="w-full resize-none rounded-xl bg-white px-4 py-3 text-[15px] text-ink shadow-[inset_0_0_0_1.5px_#0A0A0A] outline-none placeholder:text-grey/70 focus:shadow-[inset_0_0_0_2px_#0A0A0A,0_0_0_3px_#CCFF4D] disabled:opacity-50"
+                className="h-24 w-full resize-none rounded-xl bg-transparent p-3.5 text-[16px] text-white shadow-[inset_0_0_0_1.5px_#FFFFFF] outline-none placeholder:text-[#A3A3A3] focus:shadow-[inset_0_0_0_2px_#CCFF4D] disabled:opacity-60 md:text-[15px]"
               />
-              {suggestion.length > 240 && <p className="m-0 mt-1 text-right font-mono text-[11px] text-grey">{300 - suggestion.length} characters left</p>}
+              <span className="self-end font-mono text-[11px] text-[#A3A3A3]">{suggestion.length} / 300</span>
             </div>
-
-            <button
-              type="button"
-              onClick={handleSubmit}
-              disabled={!canSubmit || phase === "submitting"}
-              className="mt-6 flex h-14 w-full items-center justify-center gap-2 rounded-xl bg-ink text-[16px] font-bold text-white transition-colors duration-150 hover:bg-lime hover:text-ink disabled:cursor-not-allowed disabled:bg-hair disabled:text-grey"
-            >
-              {phase === "submitting" ? "Sending…" : "Send my vote →"}
-            </button>
-            {!canSubmit && <p className="m-0 mt-2 text-center text-[12px] text-grey">Pick at least one tool or write a suggestion.</p>}
-            {sendFailed && (
-              <p role="alert" className="m-0 mt-3 rounded-lg bg-paper p-3 text-[14px] shadow-[inset_0_0_0_1.5px_#0A0A0A]">
-                Your vote didn’t go through. Please try again.
-              </p>
-            )}
-          </>
+            <div className="flex flex-col gap-2.5">
+              {sendFailed && <p role="alert" className="m-0 text-[14px] font-bold">Your vote didn’t go through. Please try again.</p>}
+              <button
+                type="button"
+                onClick={handleSubmit}
+                disabled={!canSubmit || phase === "submitting"}
+                className="flex h-[60px] items-center justify-center rounded-xl bg-lime px-7 text-[17px] font-bold text-ink transition-[background-color,transform] duration-150 ease-[cubic-bezier(.32,.72,0,1)] enabled:hover:bg-white enabled:active:scale-[.98] disabled:cursor-not-allowed disabled:bg-hair"
+              >
+                {phase === "submitting" ? "Sending…" : canSubmit ? "Send my vote" : "Pick at least one tool"}
+              </button>
+              <p className="m-0 text-[14px] text-[#A3A3A3]">One vote per tool a day. Ideas are never shown in public.</p>
+            </div>
+          </div>
         ) : (
           <>
-            <h1 className="m-0 mt-3 font-display text-[40px] font-bold leading-[1.02] tracking-[-0.05em] md:text-[56px]">
-              <span className="bg-lime px-1.5">Vote recorded</span>, thank you.
-            </h1>
-            <p className="m-0 mt-4 max-w-[560px] text-[16px] leading-[1.5] text-grey">We will share updates with subscribers first. The winning tool gets built next.</p>
+            <div role="status" className="flex flex-col gap-3.5 rounded-[18px] bg-lime p-6 shadow-[inset_0_0_0_2px_#0A0A0A] md:p-8">
+              <p className="m-0 font-mono text-[11px] font-bold uppercase tracking-[0.06em]">Thank you</p>
+              <p className="m-0 font-display text-[32px] font-bold leading-none tracking-[-0.04em] md:text-[40px]">{names ? "Vote recorded." : "Idea sent."}</p>
+              {names && <p className="m-0 text-[16px]">You voted for {names}.</p>}
+              <Link href="/tools" className="self-start text-[15px] font-bold underline underline-offset-4">Explore all SammaPix tools →</Link>
+            </div>
 
-            {previousSelections.length > 0 && (
-              <ul className="m-0 mt-6 flex list-none flex-wrap gap-2 p-0">
-                {previousSelections.map((key) => {
-                  const tool = TOOLS.find((t) => t.key === key);
-                  return tool ? <li key={key} className="rounded-full bg-lime px-3 py-1.5 text-[13px] font-bold shadow-[inset_0_0_0_1.5px_#0A0A0A]">{tool.label}</li> : null;
-                })}
-              </ul>
-            )}
-
-            <section className="mt-10 overflow-hidden rounded-2xl shadow-[inset_0_0_0_1.5px_#0A0A0A]" aria-labelledby="results">
+            <section className="overflow-hidden rounded-[18px] shadow-[inset_0_0_0_1.5px_#0A0A0A]" aria-labelledby="results">
               <div className="flex items-center justify-between bg-ink px-5 py-3 text-white">
-                <p id="results" className="m-0 font-mono text-[11px] font-bold uppercase tracking-[0.06em]">
+                <h2 id="results" className="m-0 text-white font-mono text-[11px] font-bold uppercase tracking-[0.06em]">
                   Live results{!loadingVotes && total > 0 ? ` · ${total} vote${total !== 1 ? "s" : ""}` : ""}
-                </p>
-                <button type="button" onClick={refreshResults} disabled={loadingVotes} className="font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-lime disabled:opacity-50">
+                </h2>
+                <button type="button" onClick={refreshResults} disabled={loadingVotes} className="font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-lime disabled:opacity-60">
                   {loadingVotes ? "Loading…" : "Refresh"}
                 </button>
               </div>
-              <div className="divide-y divide-hair px-5 py-2">
+              <div className="grid gap-x-10 px-5 py-2 md:grid-cols-2">
                 {votes ? (
                   sortedTools.map((tool, i) => (
                     <ResultBar key={tool.key} tool={tool} count={votes[tool.key] ?? 0} total={total} isWinner={maxCount > 0 && (votes[tool.key] ?? 0) === maxCount} wasVoted={previousSelections.includes(tool.key)} delay={i * 60} />
                   ))
                 ) : (
-                  <p className="m-0 py-8 text-center text-[14px] text-grey">Loading results…</p>
+                  <p className="m-0 py-8 text-[14px] text-grey">Loading results…</p>
                 )}
               </div>
             </section>
-
-            <Link href="/tools" className="mt-8 inline-flex h-12 items-center rounded-xl bg-ink px-5 text-[15px] font-bold text-white hover:bg-lime hover:text-ink">
-              Explore all SammaPix tools →
-            </Link>
           </>
         )}
-      </div>
+      </section>
+
+      <section className="flex flex-col gap-3 px-4 pb-14 md:px-14 md:pb-16" aria-labelledby="here">
+        <h2 id="here" className="m-0 font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-grey">Already on SammaPix</h2>
+        <div className="flex flex-wrap gap-2.5">
+          {ALREADY_HERE.map((t) => (
+            <Link key={t.href} href={t.href} className="inline-flex flex-wrap items-center gap-x-2 rounded-full px-4 py-2.5 text-[15px] font-bold shadow-[inset_0_0_0_1.5px_#0A0A0A] transition-colors duration-150 hover:bg-lime">
+              {t.label} <span className="font-mono text-[12px] font-normal text-grey">{t.href}</span>
+            </Link>
+          ))}
+        </div>
+      </section>
     </main>
   );
 }

@@ -41,9 +41,9 @@ export const metadata: Metadata = {
 };
 
 const features = [
-  { icon: <Music className="h-5 w-5 text-gray-700" strokeWidth={1.5} />, title: "MP3 or M4A", description: "Get a universal MP3 that plays on every device, or a smaller modern M4A (AAC). Pick the bitrate from 128 to 320 kbps." },
-  { icon: <Shield className="h-5 w-5 text-gray-700" strokeWidth={1.5} />, title: "Nothing is uploaded", description: "The audio is decoded and encoded entirely on your device. Your video never leaves your browser, which is faster and private." },
-  { icon: <Zap className="h-5 w-5 text-gray-700" strokeWidth={1.5} />, title: "No software, no watermark", description: "No app to install and never a watermark. Drop a video, choose a format, and download the audio in seconds." },
+  { icon: <Music className="h-5 w-5 text-ink" strokeWidth={1.5} />, title: "MP3 or M4A", description: "Get a universal MP3 that plays on every device, or a smaller modern M4A (AAC). Pick the bitrate from 128 to 320 kbps." },
+  { icon: <Shield className="h-5 w-5 text-ink" strokeWidth={1.5} />, title: "Nothing is uploaded", description: "The audio is decoded and encoded entirely on your device. Your video never leaves your browser, which is faster and private." },
+  { icon: <Zap className="h-5 w-5 text-ink" strokeWidth={1.5} />, title: "No software, no watermark", description: "No app to install and never a watermark. Drop a video, choose a format, and download the audio in seconds." },
 ];
 
 export default function ExtractAudioPage() {
@@ -70,12 +70,12 @@ export default function ExtractAudioPage() {
       ]} proTip={{ text: "320 kbps MP3 is effectively transparent for music. For voice and podcasts, 128 kbps is plenty and keeps the file tiny.", linkLabel: "Compress the video instead", linkHref: "/tools/compress-video" }} />
 
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
           <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">Why extract audio in your browser</h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {features.map((f) => (
-              <div key={f.title} className="p-5 border border-hair bg-white">
-                <div className="h-9 w-9 border border-hair bg-paper flex items-center justify-center mb-4">{f.icon}</div>
+              <div key={f.title} className="rounded-2xl bg-white p-5 shadow-[inset_0_0_0_1.5px_#0A0A0A]">
+                <div className="mb-4 flex h-10 w-10 items-center justify-center bg-lime">{f.icon}</div>
                 <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">{f.title}</h3>
                 <p className="text-[15px] md:text-base text-grey leading-[1.65]">{f.description}</p>
               </div>
@@ -85,7 +85,7 @@ export default function ExtractAudioPage() {
       </section>
 
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
           <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">How to get the audio out of a video</h2>
           <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-4">
             A video file holds a video stream and an audio stream wrapped together. Extracting audio means decoding just the audio stream and saving it on its own. SammaPix decodes the audio in your browser, then encodes it to MP3 (using a built-in encoder) or to M4A with the AAC codec. The whole process runs locally with the WebCodecs API, so the video never leaves your device.

@@ -60,19 +60,19 @@ export const metadata: Metadata = {
 
 const features = [
   {
-    icon: <Minimize2 className="h-5 w-5 text-gray-700" strokeWidth={1.5} />,
+    icon: <Minimize2 className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "Three quality levels",
     description:
       "Choose Low (maximum compression), Medium (balanced quality and size), or High (minimal loss). Each level targets a different JPEG quality and DPI to suit your use case.",
   },
   {
-    icon: <Shield className="h-5 w-5 text-gray-700" strokeWidth={1.5} />,
+    icon: <Shield className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "Fully private, no upload",
     description:
       "Compression runs entirely in your browser using pdf.js and pdf-lib. Your PDF never leaves your device, is never stored on a server, and requires no account or login.",
   },
   {
-    icon: <FileText className="h-5 w-5 text-gray-700" strokeWidth={1.5} />,
+    icon: <FileText className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "Before/after size display",
     description:
       "See the exact original size, compressed size, and percentage reduction after compression, so you can compare and pick the right quality level before downloading.",
@@ -124,7 +124,7 @@ export default function PdfCompressPage() {
 
       {/* Features */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
           <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Why compress PDFs in your browser?
           </h2>
@@ -132,9 +132,9 @@ export default function PdfCompressPage() {
             {features.map((f) => (
               <div
                 key={f.title}
-                className="p-5 border border-hair bg-white"
+                className="rounded-2xl bg-white p-5 shadow-[inset_0_0_0_1.5px_#0A0A0A]"
               >
-                <div className="h-9 w-9 border border-hair bg-paper flex items-center justify-center mb-4">
+                <div className="mb-4 flex h-10 w-10 items-center justify-center bg-lime">
                   {f.icon}
                 </div>
                 <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
@@ -149,7 +149,7 @@ export default function PdfCompressPage() {
 
       {/* SEO content */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
           <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             When should you compress a PDF?
           </h2>
@@ -166,9 +166,9 @@ export default function PdfCompressPage() {
             Most online PDF compressors upload your file to a remote server, which is a serious
             privacy concern for contracts, medical records, tax documents, or legal filings.
             SammaPix compresses PDFs entirely in your browser tab using{" "}
-            <code className="text-xs bg-paper px-1 py-0.5">pdf.js</code>{" "}
+            <code className="bg-paper px-1.5 py-0.5 font-mono text-[13px] text-ink">pdf.js</code>{" "}
             and{" "}
-            <code className="text-xs bg-paper px-1 py-0.5">pdf-lib</code>
+            <code className="bg-paper px-1.5 py-0.5 font-mono text-[13px] text-ink">pdf-lib</code>
             . Nothing ever leaves your machine.
           </p>
           <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">

@@ -565,7 +565,7 @@ export default function TwinHunt() {
             "border-2 border-dashed rounded-lg p-12 text-center cursor-pointer transition-colors",
             isDragOver
               ? "border-ink bg-lime/50"
-              : "border-[#D4D4D4] bg-paper hover:border-ink hover:bg-paper",
+              : "border-ink bg-paper hover:border-ink hover:bg-paper",
           ].join(" ")}
           onClick={() => fileInputRef.current?.click()}
           onKeyDown={(e) => {
@@ -602,12 +602,12 @@ export default function TwinHunt() {
               </p>
             </div>
             {isPro ? (
-              <span className="text-[11px] text-grey/70">
+              <span className="text-[11px] text-grey">
                 <span className="inline-flex items-center gap-0.5 text-[10px] font-semibold bg-ink text-white px-1.5 py-0.5 rounded mr-1">PRO</span>
                 Up to {MAX_FILES_PRO} photos
               </span>
             ) : (
-              <p className="text-[11px] text-[#C4C4C4]">
+              <p className="text-[11px] text-grey">
                 Free: up to {twinLimit} files &middot;{" "}
                 <Link href="/dashboard/upgrade" className="underline hover:text-grey">
                   Pro: {MAX_FILES_PRO}
@@ -639,7 +639,7 @@ export default function TwinHunt() {
                 }}
               />
             </div>
-            <p className="text-[11px] text-grey/70 text-center mt-3">
+            <p className="text-[11px] text-grey text-center mt-3">
               {totalPhotos - processingIdx - 1} remaining
             </p>
           </div>
@@ -688,8 +688,8 @@ export default function TwinHunt() {
           {/* Summary header */}
           {groups.length === 0 ? (
             <div className="border border-hair rounded-lg p-8 bg-white text-center">
-              <div className="h-10 w-10 rounded-full bg-[#F0FDF4] border border-[#BBF7D0] flex items-center justify-center mx-auto mb-3">
-                <Check className="h-5 w-5 text-[#16A34A]" strokeWidth={2} />
+              <div className="h-10 w-10 rounded-full bg-lime/50 border border-ink flex items-center justify-center mx-auto mb-3">
+                <Check className="h-5 w-5 text-ink" strokeWidth={2} />
               </div>
               <p className="text-sm font-semibold text-ink mb-1">
                 No duplicates found in your {totalPhotos} photo{totalPhotos !== 1 ? "s" : ""}
@@ -708,13 +708,13 @@ export default function TwinHunt() {
                       {groups.length} group{groups.length !== 1 ? "s" : ""}
                     </span>
                     <div className="flex items-center gap-1.5 text-xs">
-                      <div className="h-2 w-2 rounded-full bg-[#16A34A]" />
+                      <div className="h-2 w-2 rounded-full bg-lime" />
                       <span className="text-grey">
                         {totalPhotos - totalDeletable} keep
                       </span>
                     </div>
                     <div className="flex items-center gap-1.5 text-xs">
-                      <div className="h-2 w-2 rounded-full bg-[#DC2626]" />
+                      <div className="h-2 w-2 rounded-full bg-ink" />
                       <span className="text-grey">
                         {totalDeletable} delete
                       </span>
@@ -746,7 +746,7 @@ export default function TwinHunt() {
 
               {/* Footer note */}
               <div className="flex items-start gap-2.5 px-1 py-3 border-t border-hair">
-                <FileText className="h-4 w-4 text-grey/70 shrink-0 mt-0.5" strokeWidth={1.5} />
+                <FileText className="h-4 w-4 text-grey shrink-0 mt-0.5" strokeWidth={1.5} />
                 <p className="text-xs text-grey leading-relaxed">
                   TwinHunt can only show you duplicates &mdash; actual deletion must be done in
                   your file manager. Download the report above to get a list of files to remove.
@@ -771,8 +771,8 @@ interface GroupCardProps {
 }
 
 const BADGE_STYLES = {
-  exact: "bg-[#FEF2F2] text-[#DC2626] border-[#FECACA]",
-  "very-similar": "bg-[#FFF7ED] text-[#D97706] border-[#FED7AA]",
+  exact: "bg-white text-[#B42318] border-[#B42318]",
+  "very-similar": "bg-paper text-ink border-ink",
   similar: "bg-paper text-grey border-hair",
 } as const;
 
@@ -803,9 +803,9 @@ const GroupCard = ({
           <span className="text-[11px] text-grey">
             {group.indices.length} photos
           </span>
-          <span className="text-[11px] text-grey/70">&middot;</span>
-          <span className="text-[11px] text-[#16A34A] font-medium">{keepCount} keep</span>
-          <span className="text-[11px] text-[#DC2626] font-medium">{deleteCount} delete</span>
+          <span className="text-[11px] text-grey">&middot;</span>
+          <span className="text-[11px] text-ink font-medium">{keepCount} keep</span>
+          <span className="text-[11px] text-[#B42318] font-medium">{deleteCount} delete</span>
         </div>
         <span
           className={[
@@ -819,7 +819,7 @@ const GroupCard = ({
 
       {/* Photo thumbnails - click to toggle */}
       <div className="p-4">
-        <p className="text-[10px] text-grey/70 mb-3">Click a photo to toggle keep/delete</p>
+        <p className="text-[10px] text-grey mb-3">Click a photo to toggle keep/delete</p>
         <div className="flex flex-wrap gap-4">
           {group.indices.map((photoIdx) => {
             const entry = photos[photoIdx];
@@ -861,19 +861,19 @@ const PhotoThumbnail = ({ entry, markedForDelete, onToggle }: PhotoThumbnailProp
         className={[
           "relative rounded-lg border-2 overflow-hidden bg-paper transition-all",
           markedForDelete
-            ? "border-[#DC2626]/60 opacity-50 grayscale"
-            : "border-[#16A34A] ring-2 ring-[#16A34A]/20",
+            ? "border-[#B42318] opacity-50 grayscale"
+            : "border-ink ring-2 ring-ink",
         ].join(" ")}
         style={{ width: "150px", height: "150px" }}
       >
         {entry.previewUrl === undefined && (
           <div className="w-full h-full flex items-center justify-center">
-            <div className="h-5 w-5 rounded-full border-2 border-[#D4D4D4] border-t-transparent animate-spin" />
+            <div className="h-5 w-5 rounded-full border-2 border-ink border-t-transparent animate-spin" />
           </div>
         )}
         {entry.previewUrl === null && (
           <div className="w-full h-full flex items-center justify-center">
-            <ImageIcon className="h-8 w-8 text-grey/70" strokeWidth={1} />
+            <ImageIcon className="h-8 w-8 text-grey" strokeWidth={1} />
           </div>
         )}
         {entry.previewUrl && (
@@ -887,14 +887,14 @@ const PhotoThumbnail = ({ entry, markedForDelete, onToggle }: PhotoThumbnailProp
 
         {/* Status badge overlay */}
         {markedForDelete ? (
-          <div className="absolute inset-0 bg-[#DC2626]/10 flex items-center justify-center">
-            <div className="h-8 w-8 rounded-full bg-[#DC2626] flex items-center justify-center shadow-md">
+          <div className="absolute inset-0 bg-white flex items-center justify-center">
+            <div className="h-8 w-8 rounded-full bg-ink flex items-center justify-center shadow-md">
               <Trash2 className="h-4 w-4 text-white" strokeWidth={2} />
             </div>
           </div>
         ) : (
           <div className="absolute top-1.5 left-1.5">
-            <div className="flex items-center gap-1 bg-[#16A34A] text-white text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded shadow-sm">
+            <div className="flex items-center gap-1 bg-ink text-white text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded shadow-sm">
               <Shield className="h-2.5 w-2.5" strokeWidth={2.5} />
               Keep
             </div>
@@ -910,7 +910,7 @@ const PhotoThumbnail = ({ entry, markedForDelete, onToggle }: PhotoThumbnailProp
         >
           {entry.file.name}
         </p>
-        <p className="text-[11px] text-grey/70">{formatBytes(entry.file.size)}</p>
+        <p className="text-[11px] text-grey">{formatBytes(entry.file.size)}</p>
       </div>
 
       {/* Action label */}
@@ -918,8 +918,8 @@ const PhotoThumbnail = ({ entry, markedForDelete, onToggle }: PhotoThumbnailProp
         className={[
           "text-[11px] font-medium text-center py-1 rounded transition-colors",
           markedForDelete
-            ? "text-[#DC2626] bg-[#FEF2F2]"
-            : "text-[#16A34A] bg-[#F0FDF4]",
+            ? "text-[#B42318] bg-white"
+            : "text-ink bg-lime/50",
         ].join(" ")}
       >
         {markedForDelete ? "Delete" : "Keep (best)"}

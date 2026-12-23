@@ -221,26 +221,26 @@ export default function PasswordGeneratorPage() {
       </section>
 
       {/* ── Related tools ── */}
-      <div className="max-w-[760px] px-[18px] md:px-14 pb-8">
+      <div>
         <RelatedTools toolId="password-generator" />
       </div>
 
       {/* ── SEO content ── */}
-      <div className="bg-white border-t border-hair">
+      <div className="bg-white border-t border-ink">
         <div className="max-w-[760px] px-[18px] md:px-14 py-12 space-y-10">
 
           {/* About */}
           <section>
-            <h2 className="font-display m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
+            <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
               Cryptographically secure, entirely in your browser
             </h2>
             <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-3">
               This generator uses{" "}
-              <code className="text-xs font-mono bg-gray-100 px-1 py-0.5">
+              <code className="bg-paper px-1.5 py-0.5 font-mono text-[13px] text-ink">
                 crypto.getRandomValues
               </code>
               {" "}— the browser&apos;s built-in CSPRNG, seeded by the operating system&apos;s hardware entropy source. It is the same API used for TLS key generation, not the weaker{" "}
-              <code className="text-xs font-mono bg-gray-100 px-1 py-0.5">
+              <code className="bg-paper px-1.5 py-0.5 font-mono text-[13px] text-ink">
                 Math.random()
               </code>
               {" "}which is predictable and NOT suitable for passwords.
@@ -252,7 +252,7 @@ export default function PasswordGeneratorPage() {
 
           {/* Strength guide */}
           <section>
-            <h2 className="font-display m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
+            <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
               How much entropy do you need?
             </h2>
             <div className="grid sm:grid-cols-2 gap-4">
@@ -260,19 +260,19 @@ export default function PasswordGeneratorPage() {
                 {
                   label: "Weak",
                   bits: "< 40 bits",
-                  color: "text-red-600 bg-red-50",
+                  color: "text-[#B42318] bg-white",
                   desc: "Vulnerable to brute force on consumer hardware within hours or days. Never use for real accounts.",
                 },
                 {
                   label: "Fair",
                   bits: "40-59 bits",
-                  color: "text-amber-600 bg-amber-50",
+                  color: "text-ink bg-paper",
                   desc: "Acceptable for low-value, non-critical accounts. Could be cracked with sustained effort by determined attackers.",
                 },
                 {
                   label: "Strong",
                   bits: "60-89 bits",
-                  color: "text-emerald-600 bg-emerald-50",
+                  color: "text-ink bg-lime/50",
                   desc: "Good for most personal accounts. Resists all but the most determined adversaries with significant compute power.",
                 },
                 {
@@ -282,12 +282,12 @@ export default function PasswordGeneratorPage() {
                   desc: "Recommended for critical accounts: email, banking, password managers. Practically unbreakable with current technology.",
                 },
               ].map(({ label, bits, color, desc }) => (
-                <div key={label} className="px-4 py-4 border border-hair bg-white">
+                <div key={label} className="rounded-2xl bg-white p-5 shadow-[inset_0_0_0_1.5px_#0A0A0A]">
                   <div className="flex items-center gap-2 mb-2">
                     <p className="text-[15px] md:text-base font-semibold text-ink">{label}</p>
                     <span className={`text-[10px] font-medium px-1.5 py-0.5 rounded-full ${color}`}>{bits}</span>
                   </div>
-                  <p className="text-xs text-grey leading-[1.65]">{desc}</p>
+                  <p className="text-[13px] md:text-sm text-grey leading-[1.65]">{desc}</p>
                 </div>
               ))}
             </div>
@@ -295,10 +295,10 @@ export default function PasswordGeneratorPage() {
 
           {/* Tips */}
           <section>
-            <h2 className="font-display m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
+            <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
               Password security best practices
             </h2>
-            <ul className="space-y-2 text-sm text-grey">
+            <ul className="space-y-2 text-[15px] md:text-base text-grey">
               <li className="flex gap-2"><span className="text-ink font-bold shrink-0">—</span><span><strong className="text-ink">Use a unique password for every account.</strong> If one service is breached, attackers use credential stuffing to try the same password everywhere else.</span></li>
               <li className="flex gap-2"><span className="text-ink font-bold shrink-0">—</span><span><strong className="text-ink">Store passwords in a password manager.</strong> Bitwarden (free, open source), 1Password, or similar. Never in a plain text file or browser notes.</span></li>
               <li className="flex gap-2"><span className="text-ink font-bold shrink-0">—</span><span><strong className="text-ink">Enable 2FA on every account that supports it.</strong> A strong password + TOTP 2FA makes account takeover extremely difficult even if the password leaks.</span></li>
@@ -309,7 +309,7 @@ export default function PasswordGeneratorPage() {
 
           {/* Related tools */}
           <section>
-            <h2 className="font-display m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
+            <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
               Related tools
             </h2>
             <div className="grid sm:grid-cols-3 gap-3">
@@ -321,10 +321,10 @@ export default function PasswordGeneratorPage() {
                 <Link
                   key={t.href}
                   href={t.href}
-                  className="px-3 py-3 border border-hair bg-white hover:border-ink transition-colors"
+                  className="rounded-2xl bg-white p-4 shadow-[inset_0_0_0_1.5px_#0A0A0A] transition-colors duration-150 hover:bg-lime"
                 >
-                  <p className="text-xs font-semibold text-ink mb-0.5">{t.label}</p>
-                  <p className="text-[11px] text-grey">{t.desc}</p>
+                  <p className="text-[13px] md:text-sm font-semibold text-ink mb-0.5">{t.label}</p>
+                  <p className="text-[13px] text-grey">{t.desc}</p>
                 </Link>
               ))}
             </div>
@@ -332,14 +332,14 @@ export default function PasswordGeneratorPage() {
 
           {/* FAQ */}
           <section>
-            <h2 className="font-display m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
+            <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
               Frequently asked questions
             </h2>
             <div className="space-y-4">
               {faqSchema.mainEntity.map((q) => (
-                <div key={q.name} className="border border-hair px-4 py-4 bg-white">
+                <div key={q.name} className="rounded-2xl bg-white p-5 shadow-[inset_0_0_0_1.5px_#0A0A0A]">
                   <p className="text-[15px] md:text-base font-semibold text-ink mb-1.5">{q.name}</p>
-                  <p className="text-xs text-grey leading-[1.65]">{q.acceptedAnswer.text}</p>
+                  <p className="text-[13px] md:text-sm text-grey leading-[1.65]">{q.acceptedAnswer.text}</p>
                 </div>
               ))}
             </div>

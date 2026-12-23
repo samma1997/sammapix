@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import Link from "next/link";
-import { ArrowRight, Shield, Zap, Gauge } from "lucide-react";
 import {
   getAllVideoTargets,
   getVideoTarget,
@@ -9,6 +7,10 @@ import {
 } from "@/lib/video-targets";
 import { APP_URL } from "@/lib/constants";
 import CompressVideoClient from "@/components/tools/CompressVideoClient";
+import ToolStage from "@/components/tool-ui/ToolStage";
+import ToolFaq from "@/components/tool-ui/ToolFaq";
+import { toolKind, stageText } from "@/lib/tool-kind";
+import { Crumbs, SeoTitle, QuickAnswer, StepsRow, ChipCloud } from "@/components/seo/SeoParts";
 
 // ─── Static params ─────────────────────────────────────────────────────────
 
@@ -27,7 +29,7 @@ export async function generateMetadata({
   const t = getVideoTarget(slug);
   if (!t) return {};
 
-  const title = `${t.titleKeyword} — Free, No Upload, in Your Browser`;
+  const title = `${t.titleKeyword}: Free, No Upload, in Your Browser`;
   const canonical = getVideoTargetCanonical(slug);
 
   return {
@@ -107,112 +109,69 @@ export default async function CompressVideoForPage({
   const t = getVideoTarget(slug);
   if (!t) notFound();
 
-  const related = t.related
-    .map((r) => getVideoTarget(r))
-    .filter(Boolean) as VideoTargetType[];
+  const related = new Set(t.related);
   const schemas = buildJsonLd(slug);
 
   return (
-    <main className="min-h-screen bg-white dark:bg-[#191919]">
+    <main className="min-h-screen bg-white text-ink">
       {schemas.map((schema, i) => (
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       ))}
 
-      {/* Breadcrumb */}
-      <nav aria-label="Breadcrumb" className="px-4 sm:px-6 pt-6 pb-0">
-        <div className="max-w-3xl mx-auto">
-          <ol className="flex items-center gap-1.5 text-xs text-[#A3A3A3]">
-            <li><Link href="/" className="hover:text-[#525252] transition-colors">Home</Link></li>
-            <li aria-hidden="true">/</li>
-            <li><Link href="/tools/compress-video" className="hover:text-[#525252] transition-colors">Compress Video</Link></li>
-            <li aria-hidden="true">/</li>
-            <li className="text-[#525252]">For {t.platform}</li>
-          </ol>
+      <section className="grid gap-8 px-4 pb-8 pt-7 md:px-14 md:pt-14 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:gap-12">
+        <div>
+          <Crumbs items={[{ label: "Tools", href: "/tools" }, { label: "Compress video", href: "/tools/compress-video" }, { label: `For ${t.platform}` }]} />
+          <SeoTitle main={t.titleKeyword} mark="Free, No Upload" />
+          <p className="m-0 mt-3 max-w-[560px] text-[16px] leading-[1.5] text-grey">{t.useCase}</p>
         </div>
-      </nav>
-
-      {/* Hero */}
-      <section className="px-4 sm:px-6 pt-8 pb-6">
-        <div className="max-w-3xl mx-auto">
-          <h1 className="text-2xl font-bold text-[#171717] dark:text-[#E5E5E5] mb-4">
-            {t.titleKeyword} — Free, No Upload
-          </h1>
-          <p className="text-sm text-[#737373] leading-relaxed mb-3 max-w-xl">{t.metaDescription}</p>
-          <p className="text-sm text-[#525252] dark:text-[#A3A3A3] leading-relaxed mb-5 max-w-xl">{t.useCase}</p>
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#525252] dark:text-[#A3A3A3]">
-            <span className="inline-flex items-center gap-1"><Zap className="h-3.5 w-3.5 text-[#7C3AED]" strokeWidth={2} /> WebCodecs-fast</span>
-            <span className="inline-flex items-center gap-1"><Shield className="h-3.5 w-3.5 text-[#7C3AED]" strokeWidth={2} /> Nothing uploaded</span>
-            <span className="inline-flex items-center gap-1"><Gauge className="h-3.5 w-3.5 text-[#7C3AED]" strokeWidth={2} /> Live size preview</span>
+        {t.targetMB && (
+          <div className="w-fit rounded-xl px-6 py-5 shadow-[inset_0_0_0_1.5px_#0A0A0A]">
+            <p className="m-0 font-mono text-[10px] font-bold uppercase tracking-[0.08em] text-grey">Target</p>
+            <p className="m-0 font-display text-[56px] font-bold leading-none tracking-[-0.05em] md:text-[72px]">{t.limitLabel}</p>
+            <p className="m-0 mt-1 font-mono text-[11px] font-bold text-grey">already set in the tool</p>
           </div>
-        </div>
+        )}
       </section>
 
-      {/* Tool — pre-set to this target size when there is a hard limit */}
-      <section id="tool">
-        <CompressVideoClient initialTargetMB={t.targetMB ?? undefined} />
-      </section>
+      <div className="px-4 md:px-14">
+        <QuickAnswer>
+          {t.targetMB
+            ? <>Drop your video below. The target is already set to <b>{t.limitLabel}</b>: compress, check the result and download the MP4. It runs in your browser.</>
+            : <>Drop your video below, pick a quality, compress and download the MP4. It runs in your browser.</>}
+        </QuickAnswer>
+      </div>
 
-      {/* How it works */}
-      <section className="px-4 sm:px-6 py-12 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <div className="max-w-2xl mx-auto">
-          <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mb-4">
-            How to compress a video for {t.platform}
-          </h2>
-          <ol className="list-decimal pl-5 space-y-2 text-sm text-[#737373] leading-relaxed">
-            <li>Drop your MP4, MOV, WebM or MKV onto the tool above. It stays on your device.</li>
-            <li>
-              {t.targetMB
-                ? `The target size is pre-set to ${t.limitLabel} for ${t.platform}. Keep the 1080p downscale on for 4K clips.`
-                : `Pick a quality preset and keep the 1080p downscale on for 4K clips.`}
-            </li>
-            <li>Compress with WebCodecs, compare before and after, then download your MP4.</li>
-          </ol>
-        </div>
-      </section>
+      {/* Tool, pre-set to this target size when there is a hard limit */}
+      <div id="tool" className="px-[18px] pt-6 md:px-14 md:pt-8">
+        <ToolStage kind={toolKind("compress-video")} text={stageText("compress-video")}>
+          <CompressVideoClient initialTargetMB={t.targetMB ?? undefined} />
+        </ToolStage>
+      </div>
 
-      {/* FAQ */}
-      <section className="px-4 sm:px-6 py-12 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <div className="max-w-2xl mx-auto">
-          <h2 className="text-lg font-semibold text-[#171717] dark:text-[#E5E5E5] mb-5">
-            {t.platform} video compression — FAQ
-          </h2>
-          {t.faqs.map((f) => (
-            <div key={f.q} className="mb-5">
-              <h3 className="text-base font-medium text-[#171717] dark:text-[#E5E5E5] mb-2">{f.q}</h3>
-              <p className="text-sm text-[#737373] leading-relaxed">{f.a}</p>
-            </div>
-          ))}
-        </div>
-      </section>
+      <StepsRow
+        title={`How to compress a video for ${t.platform}`}
+        steps={[
+          "Drop your MP4, MOV, WebM or MKV in the tool above. It stays on your device.",
+          t.targetMB
+            ? `The target size is already set to ${t.limitLabel}. Keep the 1080p downscale on for 4K clips.`
+            : "Pick a quality preset and keep the 1080p downscale on for 4K clips.",
+          "Compress, compare before and after, then download your MP4.",
+        ]}
+      />
 
-      {/* Related */}
-      {related.length > 0 && (
-        <section className="px-4 sm:px-6 py-10 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-          <div className="max-w-2xl mx-auto">
-            <h2 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] mb-4">Compress video for other apps</h2>
-            <div className="flex flex-wrap gap-2">
-              {related.map((r) => (
-                <Link
-                  key={r.slug}
-                  href={`/compress-video/${r.slug}`}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md text-[#525252] dark:text-[#A3A3A3] hover:border-[#A3A3A3] transition-colors"
-                >
-                  {r.titleKeyword.replace("Compress Video for ", "")}
-                  <ArrowRight className="h-3 w-3" strokeWidth={1.5} />
-                </Link>
-              ))}
-              <Link
-                href="/tools/compress-video"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md text-[#525252] dark:text-[#A3A3A3] hover:border-[#A3A3A3] transition-colors"
-              >
-                All sizes <ArrowRight className="h-3 w-3" strokeWidth={1.5} />
-              </Link>
-            </div>
-          </div>
-        </section>
-      )}
+      <div className="bg-paper [&>section]:bg-paper">
+        <ToolFaq title="Questions" items={t.faqs} />
+      </div>
+
+      <ChipCloud
+        title="Compress video for other apps"
+        items={[
+          ...getAllVideoTargets()
+            .filter((x) => x.slug !== slug)
+            .map((x) => ({ label: x.titleKeyword.replace("Compress Video for ", ""), href: `/compress-video/${x.slug}`, hot: related.has(x.slug) })),
+          { label: "Any size", href: "/tools/compress-video" },
+        ]}
+      />
     </main>
   );
 }
-
-type VideoTargetType = NonNullable<ReturnType<typeof getVideoTarget>>;

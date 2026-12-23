@@ -190,8 +190,8 @@ export default function OpenTiffClient() {
           {...dz.getRootProps()}
           className={cn(
             "border border-dashed rounded-xl text-center transition-colors cursor-pointer flex items-center justify-center",
-            "border-hair bg-paper hover:border-ink hover:bg-[#F6F6F1]",
-            dz.isDragActive && "border-ink bg-[#F6F6F1]",
+            "border-hair bg-paper hover:border-ink hover:bg-paper",
+            dz.isDragActive && "border-ink bg-paper",
             files.length === 0 ? "min-h-[200px]" : "min-h-[90px]"
           )}
         >
@@ -211,7 +211,7 @@ export default function OpenTiffClient() {
           <div className="flex items-center justify-between gap-3 mt-4 flex-wrap">
             <p className="text-sm text-ink">
               {files.length} file{files.length > 1 ? "s" : ""}
-              {doneCount > 0 && <span className="text-[#16A34A]"> · {doneCount} ready</span>}
+              {doneCount > 0 && <span className="text-ink"> · {doneCount} ready</span>}
             </p>
             <div className="flex items-center gap-2">
               {doneCount > 0 && (
@@ -222,7 +222,7 @@ export default function OpenTiffClient() {
                   <Download className="h-4 w-4" strokeWidth={1.5} /> Download all ({doneCount}) ZIP
                 </button>
               )}
-              <button onClick={clearAll} className="inline-flex items-center gap-1.5 text-xs text-grey hover:text-[#DC2626]">
+              <button onClick={clearAll} className="inline-flex items-center gap-1.5 text-xs text-grey hover:text-[#B42318]">
                 <Trash2 className="h-3.5 w-3.5" strokeWidth={1.5} /> Clear
               </button>
             </div>
@@ -239,8 +239,8 @@ export default function OpenTiffClient() {
                     <img src={f.pngUrl} alt={f.file.name} className="w-full h-full object-contain" />
                   ) : f.status === "error" ? (
                     <div className="flex flex-col items-center gap-1 px-4 text-center">
-                      <AlertCircle className="h-5 w-5 text-[#DC2626]" strokeWidth={1.5} />
-                      <p className="text-[11px] text-[#DC2626] leading-tight">{f.error}</p>
+                      <AlertCircle className="h-5 w-5 text-[#B42318]" strokeWidth={1.5} />
+                      <p className="text-[11px] text-[#B42318] leading-tight">{f.error}</p>
                     </div>
                   ) : (
                     <Loader2 className="h-5 w-5 animate-spin text-ink" strokeWidth={1.5} />

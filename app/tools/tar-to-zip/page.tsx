@@ -188,7 +188,7 @@ export default function TarToZipPage() {
         />
       ))}
 
-      <main className="min-h-screen bg-white dark:bg-[#0A0A0A]">
+      <main className="min-h-screen bg-white">
         {/* ── Hero ── */}
         <section className="flex flex-col gap-3 bg-white px-4 pb-7 pt-5 text-ink md:gap-5 md:px-14 md:pb-16 md:pt-10">
         <ToolHero
@@ -205,37 +205,37 @@ export default function TarToZipPage() {
 
         {/* ── Internal links ── */}
         <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-          <p className="text-xs text-grey text-center mb-4">
+          <p className="text-[13px] md:text-sm text-grey text-center mb-4">
             Other archive tools you might need
           </p>
           <div className="flex flex-wrap gap-2 justify-center">
             <Link
               href="/tools/rar-to-zip"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-grey border border-hair hover:border-[#0EA5E9] hover:text-ink transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-2 text-sm font-bold text-ink shadow-[inset_0_0_0_1.5px_#0A0A0A] transition-colors duration-150 hover:bg-lime"
             >
               RAR to ZIP
             </Link>
             <Link
               href="/tools/7z-to-zip"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-grey border border-hair hover:border-[#0EA5E9] hover:text-ink transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-2 text-sm font-bold text-ink shadow-[inset_0_0_0_1.5px_#0A0A0A] transition-colors duration-150 hover:bg-lime"
             >
               7Z to ZIP
             </Link>
             <Link
               href="/tools/open-7z"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-grey border border-hair hover:border-[#0EA5E9] hover:text-ink transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-2 text-sm font-bold text-ink shadow-[inset_0_0_0_1.5px_#0A0A0A] transition-colors duration-150 hover:bg-lime"
             >
               Open 7Z Online
             </Link>
             <Link
               href="/tools/tar-gz"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-grey border border-hair hover:border-[#0EA5E9] hover:text-ink transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-2 text-sm font-bold text-ink shadow-[inset_0_0_0_1.5px_#0A0A0A] transition-colors duration-150 hover:bg-lime"
             >
               Open tar.gz Online
             </Link>
             <Link
               href="/tools/zip-creator"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-grey border border-hair hover:border-[#0EA5E9] hover:text-ink transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-2 text-sm font-bold text-ink shadow-[inset_0_0_0_1.5px_#0A0A0A] transition-colors duration-150 hover:bg-lime"
             >
               Create ZIP
             </Link>

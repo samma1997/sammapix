@@ -62,19 +62,19 @@ export const metadata: Metadata = {
 
 const features = [
   {
-    icon: <TrendingDown className="h-5 w-5 text-gray-700" strokeWidth={1.5} />,
+    icon: <TrendingDown className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "40-60% smaller than JPEG",
     description:
       "AVIF uses the AV1 video codec to achieve far better compression than JPEG or WebP. The same visual quality at a fraction of the file size — exactly what your web pages need for faster loading.",
   },
   {
-    icon: <Shield className="h-5 w-5 text-gray-700" strokeWidth={1.5} />,
+    icon: <Shield className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "100% private — no upload",
     description:
       "AVIF encoding uses the browser's built-in Canvas API and the native image/avif MIME type. Your files never leave your device. No server, no cloud, no account required.",
   },
   {
-    icon: <FileImage className="h-5 w-5 text-gray-700" strokeWidth={1.5} />,
+    icon: <FileImage className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "Transparency preserved",
     description:
       "AVIF supports an alpha channel, so transparent PNGs convert to AVIF without losing transparency — unlike converting to JPEG. Quality slider from 10 to 90%; lower values are still sharp.",
@@ -129,7 +129,7 @@ export default function ConvertToAvifPage() {
 
       {/* Features */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
           <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Why convert images to AVIF?
           </h2>
@@ -137,9 +137,9 @@ export default function ConvertToAvifPage() {
             {features.map((f) => (
               <div
                 key={f.title}
-                className="p-5 border border-hair bg-white"
+                className="rounded-2xl bg-white p-5 shadow-[inset_0_0_0_1.5px_#0A0A0A]"
               >
-                <div className="h-9 w-9 border border-hair bg-paper flex items-center justify-center mb-4">
+                <div className="mb-4 flex h-10 w-10 items-center justify-center bg-lime">
                   {f.icon}
                 </div>
                 <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
@@ -156,7 +156,7 @@ export default function ConvertToAvifPage() {
 
       {/* SEO content */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
           <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Why is AVIF the best web image format in 2026?
           </h2>
@@ -182,7 +182,7 @@ export default function ConvertToAvifPage() {
             Modern browsers (Chrome 94+, Firefox 113+, Safari 16.4+) include a
             native AVIF encoder accessible via the Canvas API. SammaPix draws
             your image onto an HTML Canvas element and calls{" "}
-            <code className="text-xs bg-paper px-1 py-0.5">
+            <code className="bg-paper px-1.5 py-0.5 font-mono text-[13px] text-ink">
               canvas.toBlob(&quot;image/avif&quot;, quality)
             </code>{" "}
             to produce the AVIF output. The entire process is local — no file

@@ -57,19 +57,19 @@ export const metadata: Metadata = {
 
 const features = [
   {
-    icon: <Layers className="h-5 w-5 text-gray-700" strokeWidth={1.5} />,
+    icon: <Layers className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "Multi-size .ico",
     description:
       "Pack 16, 32, 48, 64, 128 and 256 px variants into a single .ico file — browsers pick the sharpest size automatically.",
   },
   {
-    icon: <Shield className="h-5 w-5 text-gray-700" strokeWidth={1.5} />,
+    icon: <Shield className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "Fully browser-based",
     description:
       "ICO file is assembled locally with the native Canvas API and a tiny JS encoder. No upload, no server, your image stays on your device.",
   },
   {
-    icon: <Star className="h-5 w-5 text-gray-700" strokeWidth={1.5} />,
+    icon: <Star className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "Any source format",
     description:
       "Start from PNG, SVG, JPG, WebP or GIF. Transparency is preserved — a square source 512×512 or bigger gives the cleanest result.",
@@ -121,7 +121,7 @@ export default function IcoGeneratorPage() {
 
       {/* Features */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
           <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Why you still need a favicon.ico
           </h2>
@@ -129,9 +129,9 @@ export default function IcoGeneratorPage() {
             {features.map((f) => (
               <div
                 key={f.title}
-                className="p-5 border border-hair bg-white"
+                className="rounded-2xl bg-white p-5 shadow-[inset_0_0_0_1.5px_#0A0A0A]"
               >
-                <div className="h-9 w-9 border border-hair bg-paper flex items-center justify-center mb-4">
+                <div className="mb-4 flex h-10 w-10 items-center justify-center bg-lime">
                   {f.icon}
                 </div>
                 <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
@@ -146,7 +146,7 @@ export default function IcoGeneratorPage() {
 
       {/* SEO content */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
           <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Which favicon sizes should I include?
           </h2>
@@ -155,7 +155,7 @@ export default function IcoGeneratorPage() {
             Browsers and operating systems each pick the size that best matches where the icon is
             displayed, from a 16×16 slot in a browser tab to a 256×256 shortcut on Windows 11.
           </p>
-          <ul className="list-disc pl-5 text-sm text-grey leading-relaxed mb-4 space-y-1">
+          <ul className="list-disc pl-5 text-[15px] md:text-base text-grey leading-[1.65] mb-4 space-y-1">
             <li>
               <strong>16×16</strong> — browser tab, bookmark bar (required)
             </li>
@@ -177,20 +177,20 @@ export default function IcoGeneratorPage() {
           </h3>
           <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-4">
             Modern browsers also accept an SVG favicon, which is smaller and scales to any size
-            perfectly. Use both: a multi-size <code className="text-xs bg-paper px-1 py-0.5">.ico</code>{" "}
-            as a universal fallback plus a <code className="text-xs bg-paper px-1 py-0.5">.svg</code>{" "}
+            perfectly. Use both: a multi-size <code className="bg-paper px-1.5 py-0.5 font-mono text-[13px] text-ink">.ico</code>{" "}
+            as a universal fallback plus a <code className="bg-paper px-1.5 py-0.5 font-mono text-[13px] text-ink">.svg</code>{" "}
             for Chrome/Firefox/Edge. Legacy user agents that only read .ico will still get the right icon.
           </p>
           <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
             How do I add the favicon to my site?
           </h3>
-          <pre className="text-[11px] leading-relaxed bg-paper text-ink p-4 overflow-x-auto mb-4">
+          <pre className="text-[13px] leading-[1.65] bg-paper text-ink p-4 overflow-x-auto mb-4">
             <code>{`<link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">`}</code>
           </pre>
           <p className="text-[15px] md:text-base text-grey leading-[1.65]">
-            Drop <code className="text-xs bg-paper px-1 py-0.5">favicon.ico</code> in
+            Drop <code className="bg-paper px-1.5 py-0.5 font-mono text-[13px] text-ink">favicon.ico</code> in
             your site root and add the tags to the document <code>&lt;head&gt;</code>. Clear the browser cache to
             see it update.
           </p>

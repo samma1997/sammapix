@@ -122,19 +122,19 @@ const breadcrumbSchema = {
 
 const features = [
   {
-    icon: <FileImage className="h-5 w-5 text-gray-700 dark:text-gray-400" strokeWidth={1.5} />,
+    icon: <FileImage className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "Browsers can't open TIFF",
     description:
       "Chrome, Firefox and Edge download .tif files instead of showing them. SammaPix renders the image so you can actually see it.",
   },
   {
-    icon: <Layers className="h-5 w-5 text-gray-700 dark:text-gray-400" strokeWidth={1.5} />,
+    icon: <Layers className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "Scans, prints & cameras",
     description:
       "Open multi-page scanned TIFFs, print-ready files and high-bit-depth camera TIFFs, then export a web-friendly PNG or JPG.",
   },
   {
-    icon: <Lock className="h-5 w-5 text-gray-700 dark:text-gray-400" strokeWidth={1.5} />,
+    icon: <Lock className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "100% private",
     description:
       "TIFFs are often large and sensitive. Yours never leave your device — everything is processed locally in your browser.",
@@ -174,14 +174,14 @@ export default function OpenTiffPage() {
       />
 
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
           <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">Why open TIFFs with SammaPix?</h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {features.map((f) => (
-              <div key={f.title} className="p-4 border border-hair">
+              <div key={f.title} className="rounded-2xl bg-white p-5 shadow-[inset_0_0_0_1.5px_#0A0A0A]">
                 <div className="mb-2">{f.icon}</div>
                 <p className="text-[15px] md:text-base font-semibold text-ink mb-1">{f.title}</p>
-                <p className="text-xs text-grey leading-[1.65]">{f.description}</p>
+                <p className="text-[13px] md:text-sm text-grey leading-[1.65]">{f.description}</p>
               </div>
             ))}
           </div>
@@ -189,9 +189,9 @@ export default function OpenTiffPage() {
       </section>
 
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
-          <h3 id="quick-answer" className="text-sm font-semibold text-ink mb-3">Quick answer</h3>
-          <div data-tts-skip className="bg-gray-50 border border-gray-200 p-5">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
+          <h3 id="quick-answer" className="text-[15px] md:text-base font-semibold text-ink mb-3">Quick answer</h3>
+          <div data-tts-skip className="rounded-2xl bg-paper p-5">
             <p className="text-[15px] md:text-base text-grey leading-[1.65]">
               To open a TIFF file online, use SammaPix Open TIFF: a free, browser-based TIFF viewer. Browsers can&apos;t display .tif / .tiff files natively, so drop your file here and it decodes and renders the image instantly, then lets you download it as PNG or JPG. It reads multi-page TIFFs and shows the page count. You can open several at once. Nothing is uploaded — the file is read entirely in your browser, so it stays private on your device. No software, no signup.
             </p>

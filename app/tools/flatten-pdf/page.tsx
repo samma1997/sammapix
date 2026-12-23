@@ -229,7 +229,7 @@ export default function FlattenPdfPage() {
       </div>
 
       {/* FAQ */}
-      <div className="border-t border-hair bg-paper">
+      <div className="border-t border-ink bg-paper">
         <div className="max-w-[760px] px-[18px] md:px-14 py-10">
           <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Frequently asked questions
@@ -279,25 +279,25 @@ export default function FlattenPdfPage() {
 
       {/* Internal link block */}
       <div className="max-w-[760px] px-[18px] md:px-14 py-8">
-        <p className="text-xs text-grey">
+        <p className="text-[13px] md:text-sm text-grey">
           Looking for other PDF tools? Try{" "}
           <Link
             href="/tools/pdf-protect"
-            className="text-[#EF4444] hover:underline"
+            className="font-semibold text-ink underline underline-offset-4"
           >
             Password Protect PDF
           </Link>{" "}
           to lock your flattened document,{" "}
           <Link
             href="/tools/pdf-watermark"
-            className="text-[#EF4444] hover:underline"
+            className="font-semibold text-ink underline underline-offset-4"
           >
             Watermark PDF
           </Link>{" "}
           to stamp CONFIDENTIAL before sharing, or{" "}
           <Link
             href="/tools/pdf-compress"
-            className="text-[#EF4444] hover:underline"
+            className="font-semibold text-ink underline underline-offset-4"
           >
             Compress PDF
           </Link>{" "}

@@ -126,17 +126,17 @@ export default function ImageToTextPage() {
       {/*  HOW IT WORKS — 3 steps                                      */}
       {/* ============================================================ */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
-          <h2 className="font-display m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             How image to text conversion works
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {/* Step 1 */}
-            <div className="p-5 border border-hair bg-white">
-              <div className="h-9 w-9 border border-[#E5E5E0] bg-white flex items-center justify-center mb-4">
+            <div className="rounded-2xl bg-white p-5 shadow-[inset_0_0_0_1.5px_#0A0A0A]">
+              <div className="h-9 w-9 border border-ink bg-white flex items-center justify-center mb-4">
                 <Upload className="h-5 w-5 text-ink" strokeWidth={1.5} />
               </div>
-              <h3 className="font-display m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
+              <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
                 1. Upload your image
               </h3>
               <p className="text-[15px] md:text-base text-grey leading-[1.65]">
@@ -144,11 +144,11 @@ export default function ImageToTextPage() {
               </p>
             </div>
             {/* Step 2 */}
-            <div className="p-5 border border-[#E5E5E0] bg-[#F6F6F1]/30">
-              <div className="h-9 w-9 border border-[#E5E5E0] bg-white flex items-center justify-center mb-4">
+            <div className="rounded-2xl bg-white p-5 shadow-[inset_0_0_0_1.5px_#0A0A0A]">
+              <div className="h-9 w-9 border border-ink bg-white flex items-center justify-center mb-4">
                 <ScanText className="h-5 w-5 text-ink" strokeWidth={1.5} />
               </div>
-              <h3 className="font-display m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
+              <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
                 2. AI extracts text
               </h3>
               <p className="text-[15px] md:text-base text-grey leading-[1.65]">
@@ -156,11 +156,11 @@ export default function ImageToTextPage() {
               </p>
             </div>
             {/* Step 3 */}
-            <div className="p-5 border border-hair bg-white">
-              <div className="h-9 w-9 border border-hair bg-paper flex items-center justify-center mb-4">
-                <Copy className="h-5 w-5 text-gray-700" strokeWidth={1.5} />
+            <div className="rounded-2xl bg-white p-5 shadow-[inset_0_0_0_1.5px_#0A0A0A]">
+              <div className="mb-4 flex h-10 w-10 items-center justify-center bg-lime">
+                <Copy className="h-5 w-5 text-ink" strokeWidth={1.5} />
               </div>
-              <h3 className="font-display m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
+              <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
                 3. Copy or download
               </h3>
               <p className="text-[15px] md:text-base text-grey leading-[1.65]">
@@ -175,8 +175,8 @@ export default function ImageToTextPage() {
       {/*  USE CASES                                                    */}
       {/* ============================================================ */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
-          <h2 className="font-display m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             What you can extract text from
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -204,12 +204,12 @@ export default function ImageToTextPage() {
             ].map((item) => (
               <div
                 key={item.title}
-                className="p-5 border border-hair bg-white"
+                className="rounded-2xl bg-white p-5 shadow-[inset_0_0_0_1.5px_#0A0A0A]"
               >
-                <div className="h-9 w-9 border border-hair bg-paper flex items-center justify-center mb-3">
+                <div className="mb-4 flex h-10 w-10 items-center justify-center bg-lime">
                   {item.icon}
                 </div>
-                <h3 className="font-display m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
+                <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
                   {item.title}
                 </h3>
                 <p className="text-[15px] md:text-base text-grey leading-[1.65]">{item.desc}</p>
@@ -223,20 +223,20 @@ export default function ImageToTextPage() {
       {/*  WHY SAMMAPIX — 3 value prop cards                          */}
       {/* ============================================================ */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
-          <h2 className="font-display m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Why SammaPix for OCR?
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {/* Card 1 */}
-            <div className="p-5 border border-[#E5E5E0] bg-[#F6F6F1]/30">
-              <div className="h-9 w-9 border border-[#E5E5E0] bg-white flex items-center justify-center mb-4">
+            <div className="rounded-2xl bg-white p-5 shadow-[inset_0_0_0_1.5px_#0A0A0A]">
+              <div className="h-9 w-9 border border-ink bg-white flex items-center justify-center mb-4">
                 <Sparkles
                   className="h-5 w-5 text-ink"
                   strokeWidth={1.5}
                 />
               </div>
-              <h3 className="font-display m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
+              <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
                 AI-powered accuracy
               </h3>
               <p className="text-[15px] md:text-base text-grey leading-[1.65]">
@@ -244,14 +244,14 @@ export default function ImageToTextPage() {
               </p>
             </div>
             {/* Card 2 */}
-            <div className="p-5 border border-hair bg-white">
-              <div className="h-9 w-9 border border-hair bg-paper flex items-center justify-center mb-4">
+            <div className="rounded-2xl bg-white p-5 shadow-[inset_0_0_0_1.5px_#0A0A0A]">
+              <div className="mb-4 flex h-10 w-10 items-center justify-center bg-lime">
                 <Globe
-                  className="h-5 w-5 text-gray-700"
+                  className="h-5 w-5 text-ink"
                   strokeWidth={1.5}
                 />
               </div>
-              <h3 className="font-display m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
+              <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
                 50+ languages
               </h3>
               <p className="text-[15px] md:text-base text-grey leading-[1.65]">
@@ -259,14 +259,14 @@ export default function ImageToTextPage() {
               </p>
             </div>
             {/* Card 3 */}
-            <div className="p-5 border border-hair bg-white">
-              <div className="h-9 w-9 border border-hair bg-paper flex items-center justify-center mb-4">
+            <div className="rounded-2xl bg-white p-5 shadow-[inset_0_0_0_1.5px_#0A0A0A]">
+              <div className="mb-4 flex h-10 w-10 items-center justify-center bg-lime">
                 <Shield
-                  className="h-5 w-5 text-gray-700"
+                  className="h-5 w-5 text-ink"
                   strokeWidth={1.5}
                 />
               </div>
-              <h3 className="font-display m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
+              <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
                 Privacy-first
               </h3>
               <p className="text-[15px] md:text-base text-grey leading-[1.65]">
@@ -283,14 +283,14 @@ export default function ImageToTextPage() {
       {/*  FAQ                                                          */}
       {/* ============================================================ */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
-          <h2 className="font-display m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Frequently asked questions
           </h2>
           <div className="divide-y divide-hair">
             {faqs.map((faq) => (
               <details key={faq.question} className="group py-4">
-                <summary className="cursor-pointer list-none flex items-start justify-between gap-4 text-sm font-medium text-ink hover:text-ink transition-colors [&::-webkit-details-marker]:hidden">
+                <summary className="cursor-pointer list-none flex items-start justify-between gap-4 text-[15px] md:text-base font-bold text-ink transition-colors [&::-webkit-details-marker]:hidden">
                   {faq.question}
                   <span className="flex-shrink-0 text-grey group-open:rotate-45 transition-transform text-lg leading-none">
                     +
@@ -309,8 +309,8 @@ export default function ImageToTextPage() {
       {/*  SEO long-form content                                       */}
       {/* ============================================================ */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
-          <h2 className="font-display m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             What is OCR and how does image to text conversion work?
           </h2>
           <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-4">
@@ -320,10 +320,10 @@ export default function ImageToTextPage() {
             When you upload an image to SammaPix, the AI model processes the entire image at once. Unlike older OCR engines that scan line by line, Gemini understands the visual layout of the document — including columns, tables, headers, and paragraphs — and reconstructs the text in a logical reading order. This results in significantly more accurate text extraction, especially for complex documents like invoices, multi-column articles, or photographs with text at various angles.
           </p>
 
-          <h2 className="font-display m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Tips for better text extraction results
           </h2>
-          <ul className="text-sm text-grey leading-relaxed space-y-2 list-none pl-0 mb-6">
+          <ul className="text-[15px] md:text-base text-grey leading-[1.65] space-y-2 list-none pl-0 mb-6">
             {[
               "Use high-resolution images — the clearer the text, the better the result",
               "Ensure good lighting when photographing documents — avoid shadows across text",
@@ -338,7 +338,7 @@ export default function ImageToTextPage() {
             ))}
           </ul>
 
-          <h2 className="font-display m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
+          <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Common use cases for image to text conversion
           </h2>
           <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-4">

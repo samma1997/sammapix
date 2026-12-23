@@ -59,19 +59,19 @@ export const metadata: Metadata = {
 
 const features = [
   {
-    icon: <Trash2 className="h-5 w-5 text-gray-700" strokeWidth={1.5} />,
+    icon: <Trash2 className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "Click to mark, delete instantly",
     description:
       "Thumbnails of every page are rendered in your browser. Click any page to mark it for removal. You can also type a range like \"2, 5-7\" to select multiple pages at once.",
   },
   {
-    icon: <Shield className="h-5 w-5 text-gray-700" strokeWidth={1.5} />,
+    icon: <Shield className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "Fully private — no upload",
     description:
       "Everything runs in your browser using pdf-lib and pdf.js. Your PDF never leaves your device and is never stored on any server. No account required.",
   },
   {
-    icon: <FileText className="h-5 w-5 text-gray-700" strokeWidth={1.5} />,
+    icon: <FileText className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "At least 1 page is guaranteed",
     description:
       "The tool prevents you from accidentally removing all pages. If you mark every page, the Remove button stays disabled and an honest warning appears.",
@@ -123,7 +123,7 @@ export default function RemovePdfPagesPage() {
 
       {/* Features */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
           <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Why delete PDF pages in your browser?
           </h2>
@@ -131,9 +131,9 @@ export default function RemovePdfPagesPage() {
             {features.map((f) => (
               <div
                 key={f.title}
-                className="p-5 border border-hair bg-white"
+                className="rounded-2xl bg-white p-5 shadow-[inset_0_0_0_1.5px_#0A0A0A]"
               >
-                <div className="h-9 w-9 border border-hair bg-paper flex items-center justify-center mb-4">
+                <div className="mb-4 flex h-10 w-10 items-center justify-center bg-lime">
                   {f.icon}
                 </div>
                 <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">{f.title}</h3>
@@ -146,7 +146,7 @@ export default function RemovePdfPagesPage() {
 
       {/* SEO content */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
           <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             When do you need to delete pages from a PDF?
           </h2>
@@ -161,11 +161,11 @@ export default function RemovePdfPagesPage() {
           </h3>
           <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-4">
             This tool uses{" "}
-            <code className="text-xs bg-paper px-1 py-0.5">pdf-lib</code>{" "}
+            <code className="bg-paper px-1.5 py-0.5 font-mono text-[13px] text-ink">pdf-lib</code>{" "}
             to parse the source PDF, copy every page you chose to keep into a new document
-            (using <code className="text-xs bg-paper px-1 py-0.5">copyPages</code>),
+            (using <code className="bg-paper px-1.5 py-0.5 font-mono text-[13px] text-ink">copyPages</code>),
             and save it. Page thumbnails are rendered by{" "}
-            <code className="text-xs bg-paper px-1 py-0.5">pdf.js</code>{" "}
+            <code className="bg-paper px-1.5 py-0.5 font-mono text-[13px] text-ink">pdf.js</code>{" "}
             locally in a canvas element. The entire process happens inside your browser tab —
             no bytes are ever sent to a server.
           </p>

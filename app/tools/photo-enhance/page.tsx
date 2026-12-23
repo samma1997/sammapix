@@ -198,40 +198,40 @@ export default function PhotoEnhancePage() {
           When to use AI photo enhancement
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div className="p-4 border border-hair">
+          <div className="rounded-2xl bg-white p-5 shadow-[inset_0_0_0_1.5px_#0A0A0A]">
             <p className="text-[15px] md:text-base font-semibold text-ink mb-1.5">
               📱 WhatsApp-compressed photos
             </p>
-            <p className="text-xs text-grey leading-[1.65]">
+            <p className="text-[13px] md:text-sm text-grey leading-[1.65]">
               Photos sent over WhatsApp lose detail to aggressive compression. The
               enhancer rebuilds sharpness and removes blocky artifacts.
             </p>
           </div>
-          <div className="p-4 border border-hair">
+          <div className="rounded-2xl bg-white p-5 shadow-[inset_0_0_0_1.5px_#0A0A0A]">
             <p className="text-[15px] md:text-base font-semibold text-ink mb-1.5">
               🖼️ Old scanned photos
             </p>
-            <p className="text-xs text-grey leading-[1.65]">
+            <p className="text-[13px] md:text-sm text-grey leading-[1.65]">
               Family photos scanned at low DPI come out grainy and soft. AI enhancement
               cleans up the grain and adds sharpness.
             </p>
           </div>
-          <div className="p-4 border border-hair">
+          <div className="rounded-2xl bg-white p-5 shadow-[inset_0_0_0_1.5px_#0A0A0A]">
             <p className="text-[15px] md:text-base font-semibold text-ink mb-1.5">
               💻 Low-res screenshots
             </p>
-            <p className="text-xs text-grey leading-[1.65]">
+            <p className="text-[13px] md:text-sm text-grey leading-[1.65]">
               Screenshots used in blog posts or social cards look small and pixelated.
               Upscale 2x while staying sharp.
             </p>
           </div>
         </div>
 
-        <div className="mt-6 p-4 border border-[#FECACA] bg-[#FEF2F2]">
-          <p className="text-[15px] md:text-base font-semibold text-[#991B1B] mb-1.5">
+        <div className="mt-6 p-4 rounded-2xl shadow-[inset_0_0_0_1.5px_#0A0A0A]">
+          <p className="text-[15px] md:text-base font-semibold text-[#B42318] mb-1.5">
             ❌ When NOT to use this tool
           </p>
-          <ul className="text-xs text-[#7F1D1D] leading-relaxed space-y-1 list-disc pl-4">
+          <ul className="text-[13px] md:text-sm text-ink leading-[1.65] space-y-1 list-disc pl-4">
             <li>
               <strong>Motion-blurred photos</strong> (someone or something moved while shooting) —
               needs DeblurGAN-class model.
@@ -248,7 +248,7 @@ export default function PhotoEnhancePage() {
               The tool is for cleaning up <em>compression and grain</em>, not creative enhancement.
             </li>
           </ul>
-          <p className="text-xs text-[#7F1D1D] mt-2 leading-[1.65]">
+          <p className="text-[13px] md:text-sm text-ink mt-2 leading-[1.65]">
             All of the above will be supported in a future <strong>Pro tier</strong> using
             specialized server-side models.
           </p>
@@ -259,11 +259,11 @@ export default function PhotoEnhancePage() {
       {/*  Quick answer — AI citation hook                             */}
       {/* ============================================================ */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
-          <h3 id="quick-answer" className="text-sm font-semibold text-ink mb-3">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
+          <h3 id="quick-answer" className="text-[15px] md:text-base font-semibold text-ink mb-3">
             Quick answer
           </h3>
-          <div data-tts-skip className="bg-gray-50 border border-gray-200 p-5">
+          <div data-tts-skip className="rounded-2xl bg-paper p-5">
             <p className="text-[15px] md:text-base text-grey leading-[1.65]">
               SammaPix AI Photo Enhancer is a free, browser-based batch tool that improves photo quality using Swin2SR, an open-source vision transformer. It removes JPEG compression artifacts, sharpens grain and soft details, and upscales images 2x — processing up to 20 photos at once on the free tier (100 on Pro). The AI runs entirely in your browser via WebGPU or WebAssembly, so your photos never leave your device. Output is lossless PNG at 2x the input dimensions.
             </p>
@@ -282,12 +282,12 @@ export default function PhotoEnhancePage() {
           {faqs.map((f, i) => (
             <details
               key={i}
-              className="group border border-hair"
+              className="group border-b border-ink"
             >
-              <summary className="cursor-pointer p-4 text-sm font-medium text-ink hover:bg-paper">
+              <summary className="cursor-pointer p-4 text-[15px] md:text-base font-bold text-ink hover:bg-paper">
                 {f.question}
               </summary>
-              <div className="px-4 pb-4 text-sm text-grey leading-relaxed">
+              <div className="px-4 pb-4 text-[15px] md:text-base text-grey leading-[1.65]">
                 {f.answer}
               </div>
             </details>

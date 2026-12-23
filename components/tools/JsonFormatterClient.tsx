@@ -244,7 +244,7 @@ export default function JsonFormatterClient() {
         {input && (
           <button
             onClick={handleClear}
-            className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-grey hover:text-[#EF4444] rounded-lg border border-hair bg-white transition-colors"
+            className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-grey hover:text-[#B42318] rounded-lg border border-hair bg-white transition-colors"
           >
             <RotateCcw className="h-3 w-3" />
             Clear
@@ -258,9 +258,9 @@ export default function JsonFormatterClient() {
           isDragging
             ? "border-ink bg-lime/50"
             : uiState === "error"
-            ? "border-[#EF4444]/50"
+            ? "border-[#B42318]"
             : uiState === "valid"
-            ? "border-[#10B981]/50"
+            ? "border-ink"
             : "border-hair"
         }`}
         onDrop={handleDrop}
@@ -268,9 +268,9 @@ export default function JsonFormatterClient() {
         onDragLeave={handleDragLeave}
       >
         <div className="flex items-center justify-between px-3 py-2 border-b border-hair">
-          <span className="text-[10px] font-semibold text-grey/70 uppercase tracking-wide">Input JSON</span>
+          <span className="text-[10px] font-semibold text-grey uppercase tracking-wide">Input JSON</span>
           {input.trim() && (
-            <span className="text-[10px] text-grey/70">
+            <span className="text-[10px] text-grey">
               {formatBytes(new TextEncoder().encode(input).length)}
             </span>
           )}
@@ -280,7 +280,7 @@ export default function JsonFormatterClient() {
           onChange={(e) => setInput(e.target.value)}
           placeholder={isDragging ? "Drop your .json file here…" : 'Paste JSON here or drag a .json file\n\n{"name": "SammaPix", "tools": 89}'}
           spellCheck={false}
-          className="w-full h-60 px-4 py-3 font-mono text-[12px] text-ink bg-transparent resize-none outline-none leading-relaxed placeholder:text-[#D4D4D4]"
+          className="w-full h-60 px-4 py-3 font-mono text-[12px] text-ink bg-transparent resize-none outline-none leading-relaxed placeholder:text-[#767676]"
           aria-label="JSON input"
         />
       </div>
@@ -290,8 +290,8 @@ export default function JsonFormatterClient() {
         <div
           className={`flex items-center gap-2 mb-4 px-3 py-2 rounded-lg text-xs font-medium ${
             uiState === "valid"
-              ? "bg-[#10B981]/10 text-[#059669] border border-[#10B981]/20"
-              : "bg-[#EF4444]/10 text-[#DC2626] border border-[#EF4444]/20"
+              ? "bg-lime/50 text-ink border border-ink"
+              : "bg-white text-[#B42318] border border-[#B42318]"
           }`}
         >
           {uiState === "valid" ? (
@@ -318,13 +318,13 @@ export default function JsonFormatterClient() {
       {/* Output area */}
       <div className="relative rounded-xl border border-hair bg-paper">
         <div className="flex items-center justify-between px-3 py-2 border-b border-hair">
-          <span className="text-[10px] font-semibold text-grey/70 uppercase tracking-wide">Output</span>
+          <span className="text-[10px] font-semibold text-grey uppercase tracking-wide">Output</span>
           {output && (
             <button
               onClick={handleCopy}
               className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-medium transition-colors ${
                 copied
-                  ? "bg-[#10B981]/15 text-[#059669]"
+                  ? "bg-lime/50 text-ink"
                   : "bg-white text-grey hover:text-ink border border-hair"
               }`}
               aria-label="Copy output"
@@ -348,7 +348,7 @@ export default function JsonFormatterClient() {
           value={output || (uiState === "error" ? "" : "")}
           placeholder={uiState === "error" ? "Fix the error above to see output…" : "Formatted output will appear here…"}
           spellCheck={false}
-          className="w-full h-72 px-4 py-3 font-mono text-[12px] text-ink bg-transparent resize-none outline-none leading-relaxed placeholder:text-[#D4D4D4]"
+          className="w-full h-72 px-4 py-3 font-mono text-[12px] text-ink bg-transparent resize-none outline-none leading-relaxed placeholder:text-[#767676]"
           aria-label="Formatted JSON output"
           aria-live="polite"
         />

@@ -441,13 +441,13 @@ export default function OpenXzClient() {
     <div className="max-w-3xl mx-auto px-4 sm:px-6 pt-4 pb-16">
 
       {justUnlockedViaRedirect && (
-        <div className="mb-4 flex items-start gap-3 px-4 py-3 bg-emerald-50 border border-emerald-200 rounded-xl">
-          <CheckCircle2 size={18} className="text-emerald-600 shrink-0 mt-0.5" strokeWidth={1.5} />
+        <div className="mb-4 flex items-start gap-3 px-4 py-3 bg-lime/50 border border-ink rounded-xl">
+          <CheckCircle2 size={18} className="text-ink shrink-0 mt-0.5" strokeWidth={1.5} />
           <div>
-            <p className="text-sm font-medium text-emerald-800">
+            <p className="text-sm font-medium text-ink">
               You are unlocked for 24 hours.
             </p>
-            <p className="text-xs text-emerald-700 mt-0.5">
+            <p className="text-xs text-ink mt-0.5">
               Drop your .xz file again below to extract it instantly.
             </p>
           </div>
@@ -483,11 +483,11 @@ export default function OpenXzClient() {
           <p className="text-sm text-grey mb-4">
             or click to select from your computer
           </p>
-          <span className="inline-flex items-center gap-1.5 text-xs text-grey/70">
+          <span className="inline-flex items-center gap-1.5 text-xs text-grey">
             <Lock size={11} />
             Files never leave your device. 100% in-browser
           </span>
-          <p className="text-xs text-grey/70 mt-1">
+          <p className="text-xs text-grey mt-1">
             XZ archives (LZMA2 compression) · Free up to 200 MB
           </p>
         </div>
@@ -512,7 +512,7 @@ export default function OpenXzClient() {
                 />
               </div>
               {entries.length > 0 && (
-                <p className="text-xs text-grey/70 mt-2">
+                <p className="text-xs text-grey mt-2">
                   {readyEntries.length} / {entries.length} files extracted
                 </p>
               )}
@@ -523,9 +523,9 @@ export default function OpenXzClient() {
 
       {uiState === "filelist_gate" && archiveFile && (
         <div className="space-y-4">
-          <div className="flex items-center gap-2.5 px-4 py-3 bg-[#F0FDF4] border border-[#BBF7D0] rounded-xl">
-            <CheckCircle2 size={16} className="text-emerald-600 shrink-0" strokeWidth={1.5} />
-            <p className="text-sm text-emerald-800">
+          <div className="flex items-center gap-2.5 px-4 py-3 bg-lime/50 border border-ink rounded-xl">
+            <CheckCircle2 size={16} className="text-ink shrink-0" strokeWidth={1.5} />
+            <p className="text-sm text-ink">
               <span className="font-semibold">
                 Found {entries.length} file{entries.length !== 1 ? "s" : ""} inside
               </span>{" "}
@@ -536,21 +536,21 @@ export default function OpenXzClient() {
           <div className="border border-hair rounded-xl overflow-hidden divide-y divide-hair">
             {entries.slice(0, 8).map((entry) => (
               <div key={entry.name} className="flex items-center gap-3 px-4 py-3 bg-white">
-                <FileText size={15} className="text-grey/70 shrink-0" strokeWidth={1.5} />
+                <FileText size={15} className="text-grey shrink-0" strokeWidth={1.5} />
                 <div className="flex-1 min-w-0">
                   <p className="text-sm text-ink truncate">{basename(entry.name)}</p>
-                  <p className="text-xs text-grey/70">{formatBytes(entry.size)}</p>
+                  <p className="text-xs text-grey">{formatBytes(entry.size)}</p>
                 </div>
               </div>
             ))}
             {entries.length > 8 && (
-              <div className="px-4 py-2.5 bg-paper text-xs text-grey/70">
+              <div className="px-4 py-2.5 bg-paper text-xs text-grey">
                 + {entries.length - 8} more file{entries.length - 8 !== 1 ? "s" : ""}
               </div>
             )}
           </div>
 
-          <div className="border border-ink bg-[#F5F3FF] rounded-2xl p-5">
+          <div className="border border-ink bg-lime/50 rounded-2xl p-5">
             <div className="flex items-start gap-3">
               <div className="w-9 h-9 rounded-xl bg-lime/50 flex items-center justify-center shrink-0">
                 <Upload size={16} className="text-ink" strokeWidth={1.5} />
@@ -569,7 +569,7 @@ export default function OpenXzClient() {
                   <Zap size={15} strokeWidth={2} />
                   Unlock and extract for $2.99
                 </button>
-                <p className="text-xs text-grey/70 mt-2">
+                <p className="text-xs text-grey mt-2">
                   24-hour Day Pass · No subscription · Instant unlock
                 </p>
               </div>
@@ -579,7 +579,7 @@ export default function OpenXzClient() {
           <div className="text-center">
             <button
               onClick={handleReset}
-              className="text-xs text-grey/70 hover:text-grey transition-colors"
+              className="text-xs text-grey hover:text-grey transition-colors"
             >
               Choose a different file
             </button>
@@ -591,7 +591,7 @@ export default function OpenXzClient() {
         <div className="border border-hair rounded-2xl p-8 text-center space-y-4">
           {pollTimedOut ? (
             <>
-              <AlertCircle size={32} className="mx-auto text-amber-500" strokeWidth={1.5} />
+              <AlertCircle size={32} className="mx-auto text-ink" strokeWidth={1.5} />
               <p className="text-sm font-medium text-ink">Payment window timed out</p>
               <p className="text-xs text-grey">
                 If you completed the payment, drop the file again. Your pass is active.
@@ -620,7 +620,7 @@ export default function OpenXzClient() {
               <p className="text-xs text-grey">
                 Complete the checkout in the popup. Your file will extract automatically the moment the payment goes through.
               </p>
-              <div className="inline-flex items-center gap-1.5 text-xs text-grey/70">
+              <div className="inline-flex items-center gap-1.5 text-xs text-grey">
                 <ExternalLink size={11} strokeWidth={1.5} />
                 Popup not showing?{" "}
                 <button onClick={handleUnlockClick} className="text-ink hover:underline">
@@ -633,8 +633,8 @@ export default function OpenXzClient() {
       )}
 
       {uiState === "error" && (
-        <div className="border border-red-200 bg-red-50 rounded-2xl p-6 flex flex-col items-center text-center gap-3">
-          <AlertCircle size={28} className="text-red-500" strokeWidth={1.5} />
+        <div className="border border-[#B42318] bg-white rounded-2xl p-6 flex flex-col items-center text-center gap-3">
+          <AlertCircle size={28} className="text-[#B42318]" strokeWidth={1.5} />
           <p className="text-sm font-medium text-ink">
             {errorMsg || "Extraction failed"}
           </p>
@@ -686,7 +686,7 @@ export default function OpenXzClient() {
           )}
 
           <div className="flex items-center gap-2 px-3 py-2 bg-paper rounded-lg">
-            <Lock size={13} className="text-[#10B981] shrink-0" strokeWidth={1.5} />
+            <Lock size={13} className="text-ink shrink-0" strokeWidth={1.5} />
             <p className="text-xs text-grey">
               Files were extracted locally in your browser and are never uploaded.
             </p>
@@ -760,10 +760,10 @@ export default function OpenXzClient() {
                 key={entry.name}
                 className="flex items-center gap-3 px-4 py-3 bg-white hover:bg-paper transition-colors group"
               >
-                <FileText size={16} className="text-grey/70 shrink-0" strokeWidth={1.5} />
+                <FileText size={16} className="text-grey shrink-0" strokeWidth={1.5} />
                 <div className="flex-1 min-w-0">
                   <p className="text-sm text-ink truncate">{entry.name}</p>
-                  <p className="text-xs text-grey/70">{formatBytes(entry.size)}</p>
+                  <p className="text-xs text-grey">{formatBytes(entry.size)}</p>
                 </div>
                 {entry.status === "ready" && entry.buffer ? (
                   <button
@@ -775,7 +775,7 @@ export default function OpenXzClient() {
                     Download
                   </button>
                 ) : (
-                  <Loader2 size={14} className="text-grey/70 animate-spin shrink-0" strokeWidth={1.5} />
+                  <Loader2 size={14} className="text-grey animate-spin shrink-0" strokeWidth={1.5} />
                 )}
               </div>
             ))}
@@ -784,7 +784,7 @@ export default function OpenXzClient() {
       )}
 
       {(uiState === "idle" || uiState === "error") && (
-        <div className="mt-6 flex flex-wrap gap-3 justify-center text-xs text-grey/70">
+        <div className="mt-6 flex flex-wrap gap-3 justify-center text-xs text-grey">
           <span className="flex items-center gap-1">
             Need to open a .tar.xz?{" "}
             <a href="/tools/tar-gz" className="text-ink hover:underline inline-flex items-center gap-0.5">

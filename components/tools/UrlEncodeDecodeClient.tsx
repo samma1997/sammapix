@@ -60,8 +60,8 @@ function CopyButton({ value, label = "Copy" }: { value: string; label?: string }
       disabled={!value}
       className={`flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-lg font-medium transition-colors duration-150 ${
         copied
-          ? "bg-emerald-100 text-emerald-700"
-          : "bg-gray-100 text-gray-600 hover:bg-lime/50 hover:text-ink disabled:opacity-40 disabled:cursor-not-allowed"
+          ? "bg-lime/50 text-ink"
+          : "bg-paper text-grey hover:bg-lime/50 hover:text-ink disabled:opacity-40 disabled:cursor-not-allowed"
       }`}
       aria-label={label}
     >
@@ -173,7 +173,7 @@ export default function UrlEncodeDecodeClient() {
 
         {/* Encode variant options */}
         <div className="flex items-center gap-4">
-          <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide">
+          <p className="text-xs font-semibold text-grey uppercase tracking-wide">
             {mode === "encode" ? "Encode mode" : "Decode mode"}
           </p>
           {(["component", "full"] as EncodeVariant[]).map((v) => (
@@ -201,11 +201,11 @@ export default function UrlEncodeDecodeClient() {
         {/* Input */}
         <div className="flex flex-col gap-2">
           <div className="flex items-center justify-between">
-            <label className="text-xs font-semibold text-gray-500 uppercase tracking-wide">
+            <label className="text-xs font-semibold text-grey uppercase tracking-wide">
               {mode === "encode" ? "Plain text" : "Encoded text"}
             </label>
             {inputLen > 0 && (
-              <span className="text-[11px] text-grey/70">{inputLen.toLocaleString()} chars</span>
+              <span className="text-[11px] text-grey">{inputLen.toLocaleString()} chars</span>
             )}
           </div>
           <textarea
@@ -217,19 +217,19 @@ export default function UrlEncodeDecodeClient() {
             }
             value={inputText}
             onChange={(e) => setInputText(e.target.value)}
-            className="w-full px-3 py-2.5 text-sm rounded-xl border border-gray-200 bg-white text-ink placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-ink resize-y font-mono leading-relaxed"
+            className="w-full px-3 py-2.5 text-sm rounded-xl border border-ink bg-white text-ink placeholder:text-[#767676] focus:outline-none focus:ring-2 focus:ring-ink resize-y font-mono leading-relaxed"
           />
         </div>
 
         {/* Output */}
         <div className="flex flex-col gap-2">
           <div className="flex items-center justify-between">
-            <label className="text-xs font-semibold text-gray-500 uppercase tracking-wide">
+            <label className="text-xs font-semibold text-grey uppercase tracking-wide">
               {mode === "encode" ? "Encoded output" : "Decoded output"}
             </label>
             <div className="flex items-center gap-2">
               {outputLen > 0 && (
-                <span className="text-[11px] text-grey/70">{outputLen.toLocaleString()} chars</span>
+                <span className="text-[11px] text-grey">{outputLen.toLocaleString()} chars</span>
               )}
               <CopyButton value={outputText} />
             </div>
@@ -237,11 +237,11 @@ export default function UrlEncodeDecodeClient() {
 
           {/* Error state */}
           {errorMsg ? (
-            <div className="flex items-start gap-2 p-4 bg-red-50 border border-red-200 rounded-xl">
-              <AlertCircle className="h-4 w-4 text-red-500 shrink-0 mt-0.5" strokeWidth={2} />
+            <div className="flex items-start gap-2 p-4 bg-white border border-[#B42318] rounded-xl">
+              <AlertCircle className="h-4 w-4 text-[#B42318] shrink-0 mt-0.5" strokeWidth={2} />
               <div>
-                <p className="text-sm font-medium text-red-700">Decode error</p>
-                <p className="text-xs text-red-600 mt-0.5">{errorMsg}</p>
+                <p className="text-sm font-medium text-[#B42318]">Decode error</p>
+                <p className="text-xs text-[#B42318] mt-0.5">{errorMsg}</p>
               </div>
             </div>
           ) : (
@@ -251,7 +251,7 @@ export default function UrlEncodeDecodeClient() {
                 readOnly
                 placeholder={inputText ? "Output will appear here..." : "Enter text above to see the result"}
                 value={outputText}
-                className="w-full px-3 py-2.5 text-sm rounded-xl border border-gray-200 bg-gray-50 text-ink placeholder-gray-400 focus:outline-none resize-y font-mono leading-relaxed select-all"
+                className="w-full px-3 py-2.5 text-sm rounded-xl border border-ink bg-paper text-ink placeholder:text-[#767676] focus:outline-none resize-y font-mono leading-relaxed select-all"
               />
             </div>
           )}
@@ -263,7 +263,7 @@ export default function UrlEncodeDecodeClient() {
             type="button"
             onClick={handleSwap}
             disabled={!outputText || !!errorMsg}
-            className="flex items-center gap-2 text-sm font-medium px-4 py-2 rounded-xl border border-gray-200 bg-white text-grey hover:border-ink hover:text-ink transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+            className="flex items-center gap-2 text-sm font-medium px-4 py-2 rounded-xl border border-hair bg-white text-grey hover:border-ink hover:text-ink transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
             title="Move output to input and toggle mode"
           >
             <ArrowLeftRight className="h-4 w-4" />
@@ -274,7 +274,7 @@ export default function UrlEncodeDecodeClient() {
             <button
               type="button"
               onClick={handleClear}
-              className="flex items-center gap-1.5 text-xs text-gray-400 hover:text-gray-600 transition-colors"
+              className="flex items-center gap-1.5 text-xs text-grey hover:text-grey transition-colors"
             >
               <RotateCcw className="h-3.5 w-3.5" />
               Clear
@@ -283,9 +283,9 @@ export default function UrlEncodeDecodeClient() {
         </div>
 
         {/* Hint about modes */}
-        <div className="p-4 rounded-xl border border-gray-100 bg-gray-50 space-y-2">
-          <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide">When to use each mode</p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-gray-600">
+        <div className="p-4 rounded-xl border border-hair bg-paper space-y-2">
+          <p className="text-xs font-semibold text-grey uppercase tracking-wide">When to use each mode</p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-grey">
             <div>
               <span className="font-semibold text-ink">encodeURIComponent</span>
               {" "}— encodes everything except <code className="font-mono">A-Z a-z 0-9 - _ . ! ~ * &apos; ( )</code>. Use for query parameters, form values, path segments.
@@ -298,7 +298,7 @@ export default function UrlEncodeDecodeClient() {
         </div>
 
         {/* Privacy note */}
-        <p className="text-[11px] text-grey/70 text-center border-t border-gray-100 pt-3">
+        <p className="text-[11px] text-grey text-center border-t border-hair pt-3">
           Everything runs in your browser with native JS functions. No text is ever uploaded.
         </p>
       </div>

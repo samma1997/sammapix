@@ -73,7 +73,7 @@ function PageThumbnail({ canvas, pageIndex, rotation, onRotate }: ThumbnailProps
     <div className="flex flex-col items-center gap-2">
       {/* Thumbnail wrapper */}
       <div
-        className="relative border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md bg-white dark:bg-[#1E1E1E] overflow-hidden flex items-center justify-center"
+        className="relative border border-hair rounded-md bg-white overflow-hidden flex items-center justify-center"
         style={{ width: 100, height: 130 }}
       >
         <div
@@ -86,7 +86,7 @@ function PageThumbnail({ canvas, pageIndex, rotation, onRotate }: ThumbnailProps
           {pageIndex + 1}
         </div>
         {displayRotation !== 0 && (
-          <div className="absolute top-1 left-1 text-[9px] font-semibold text-white bg-[#EF4444]/80 rounded px-1 py-0.5 tabular-nums">
+          <div className="absolute top-1 left-1 text-[9px] font-semibold text-white bg-lime/50 rounded px-1 py-0.5 tabular-nums">
             {displayRotation}°
           </div>
         )}
@@ -95,7 +95,7 @@ function PageThumbnail({ canvas, pageIndex, rotation, onRotate }: ThumbnailProps
       <div className="flex gap-1">
         <button
           onClick={() => onRotate(pageIndex, -90)}
-          className="p-1 rounded border border-[#E5E5E5] dark:border-[#333] bg-white dark:bg-[#1E1E1E] hover:bg-[#F5F5F5] dark:hover:bg-[#252525] text-[#525252] dark:text-[#A3A3A3] transition-colors"
+          className="p-1 rounded border border-hair bg-white hover:bg-paper text-grey transition-colors"
           title="Rotate 90° counter-clockwise"
           aria-label={`Rotate page ${pageIndex + 1} counter-clockwise`}
         >
@@ -103,7 +103,7 @@ function PageThumbnail({ canvas, pageIndex, rotation, onRotate }: ThumbnailProps
         </button>
         <button
           onClick={() => onRotate(pageIndex, 90)}
-          className="p-1 rounded border border-[#E5E5E5] dark:border-[#333] bg-white dark:bg-[#1E1E1E] hover:bg-[#F5F5F5] dark:hover:bg-[#252525] text-[#525252] dark:text-[#A3A3A3] transition-colors"
+          className="p-1 rounded border border-hair bg-white hover:bg-paper text-grey transition-colors"
           title="Rotate 90° clockwise"
           aria-label={`Rotate page ${pageIndex + 1} clockwise`}
         >
@@ -354,15 +354,15 @@ export default function PdfRotateClient() {
 
       {/* Error banners */}
       {rotateError && (
-        <div className="mb-4 flex items-start justify-between gap-3 px-4 py-3 border border-[#FECACA] bg-[#FEF2F2] dark:bg-[#1C0000] dark:border-[#991B1B] rounded-md">
+        <div className="mb-4 flex items-start justify-between gap-3 px-4 py-3 border border-[#B42318] bg-white rounded-md">
           <div className="flex items-start gap-2">
-            <AlertCircle className="h-4 w-4 text-[#DC2626] shrink-0 mt-0.5" strokeWidth={1.5} />
+            <AlertCircle className="h-4 w-4 text-[#B42318] shrink-0 mt-0.5" strokeWidth={1.5} />
             <div>
-              <p className="text-xs font-medium text-[#991B1B] dark:text-[#FCA5A5] mb-0.5">Rotation failed</p>
-              <p className="text-xs text-[#B91C1C] dark:text-[#F87171]">{rotateError}</p>
+              <p className="text-xs font-medium text-[#B42318] mb-0.5">Rotation failed</p>
+              <p className="text-xs text-[#B42318] ">{rotateError}</p>
             </div>
           </div>
-          <button onClick={() => setRotateError(null)} className="shrink-0 text-[#DC2626] hover:text-[#991B1B] text-xs font-medium" aria-label="Dismiss">&times;</button>
+          <button onClick={() => setRotateError(null)} className="shrink-0 text-[#B42318] hover:text-[#B42318] text-xs font-medium" aria-label="Dismiss">&times;</button>
         </div>
       )}
 
@@ -376,8 +376,8 @@ export default function PdfRotateClient() {
             className={[
               "border-2 border-dashed rounded-lg p-8 sm:p-12 text-center cursor-pointer transition-colors",
               isDragOver
-                ? "border-[#EF4444] bg-[#EF4444]/5"
-                : "border-[#D4D4D4] dark:border-[#444] bg-[#FAFAFA] dark:bg-[#1E1E1E] hover:border-[#A3A3A3] hover:bg-[#F5F5F5] dark:hover:bg-[#252525]",
+                ? "border-ink bg-lime/50"
+                : "border-ink bg-paper hover:border-ink hover:bg-paper ",
             ].join(" ")}
             onClick={() => fileInputRef.current?.click()}
             onKeyDown={(e) => {
@@ -395,27 +395,27 @@ export default function PdfRotateClient() {
               onChange={handleFileInput}
             />
             <div className="flex flex-col items-center gap-3">
-              <div className="h-12 w-12 rounded-lg border border-[#E5E5E5] dark:border-[#333] bg-white dark:bg-[#252525] flex items-center justify-center">
+              <div className="h-12 w-12 rounded-lg border border-hair bg-white flex items-center justify-center">
                 <RotateCw
-                  className={["h-6 w-6 transition-colors", isDragOver ? "text-[#EF4444]" : "text-[#737373]"].join(" ")}
+                  className={["h-6 w-6 transition-colors", isDragOver ? "text-ink" : "text-grey"].join(" ")}
                   strokeWidth={1.5}
                 />
               </div>
               <div>
-                <p className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5] mb-1">Drop a PDF or click to browse</p>
-                <p className="text-xs text-[#737373]">Rotate pages without losing quality — text stays selectable</p>
+                <p className="text-sm font-medium text-ink mb-1">Drop a PDF or click to browse</p>
+                <p className="text-xs text-grey">Rotate pages without losing quality — text stays selectable</p>
               </div>
-              <p className="text-xs text-[#A3A3A3]">100% in your browser &middot; Your PDF never leaves your device &middot; No upload, no signup</p>
+              <p className="text-xs text-grey">100% in your browser &middot; Your PDF never leaves your device &middot; No upload, no signup</p>
             </div>
           </div>
 
           {loadError && (
-            <div className="mt-3 flex items-start justify-between gap-3 px-4 py-3 border border-[#FECACA] bg-[#FEF2F2] dark:bg-[#1C0000] dark:border-[#991B1B] rounded-md">
+            <div className="mt-3 flex items-start justify-between gap-3 px-4 py-3 border border-[#B42318] bg-white rounded-md">
               <div className="flex items-start gap-2">
-                <AlertCircle className="h-4 w-4 text-[#DC2626] shrink-0 mt-0.5" strokeWidth={1.5} />
-                <p className="text-xs text-[#B91C1C] dark:text-[#F87171]">{loadError}</p>
+                <AlertCircle className="h-4 w-4 text-[#B42318] shrink-0 mt-0.5" strokeWidth={1.5} />
+                <p className="text-xs text-[#B42318] ">{loadError}</p>
               </div>
-              <button onClick={() => setLoadError(null)} className="shrink-0 text-[#DC2626] hover:text-[#991B1B] text-xs font-medium" aria-label="Dismiss">&times;</button>
+              <button onClick={() => setLoadError(null)} className="shrink-0 text-[#B42318] hover:text-[#B42318] text-xs font-medium" aria-label="Dismiss">&times;</button>
             </div>
           )}
         </>
@@ -423,20 +423,20 @@ export default function PdfRotateClient() {
 
       {/* ── Loading thumbnails ── */}
       {uiState === "loading-thumbnails" && (
-        <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg p-8 bg-white dark:bg-[#191919]">
+        <div className="border border-hair rounded-lg p-8 bg-white ">
           <div className="mb-4">
             <div className="flex justify-between items-center mb-2">
-              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#525252] dark:text-[#A3A3A3]">
+              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-grey ">
                 <Loader2 className="h-3.5 w-3.5 animate-spin" strokeWidth={1.5} />
                 Rendering page thumbnails
               </span>
-              <span className="text-xs text-[#A3A3A3] tabular-nums">{progress}%</span>
+              <span className="text-xs text-grey tabular-nums">{progress}%</span>
             </div>
-            <div className="w-full h-1.5 bg-[#F5F5F5] dark:bg-[#333] rounded-full overflow-hidden">
-              <div className="h-full bg-[#EF4444] rounded-full transition-all duration-300" style={{ width: `${progress}%` }} />
+            <div className="w-full h-1.5 bg-paper rounded-full overflow-hidden">
+              <div className="h-full bg-ink rounded-full transition-all duration-300" style={{ width: `${progress}%` }} />
             </div>
           </div>
-          <p className="text-xs text-[#737373]">Processing in your browser, please keep the tab active.</p>
+          <p className="text-xs text-grey">Processing in your browser, please keep the tab active.</p>
         </div>
       )}
 
@@ -444,19 +444,19 @@ export default function PdfRotateClient() {
       {(uiState === "ready" || uiState === "rotating") && sourceFile && (
         <div className="space-y-4">
           {/* File info */}
-          <div className="flex items-center gap-3 px-3 py-3 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md bg-white dark:bg-[#1E1E1E]">
-            <div className="w-9 h-10 rounded-sm bg-[#EF4444]/10 border border-[#EF4444]/30 flex items-center justify-center flex-shrink-0">
-              <FileText className="h-4 w-4 text-[#EF4444]" strokeWidth={1.5} />
+          <div className="flex items-center gap-3 px-3 py-3 border border-hair rounded-md bg-white ">
+            <div className="w-9 h-10 rounded-sm bg-lime/50 border border-ink flex items-center justify-center flex-shrink-0">
+              <FileText className="h-4 w-4 text-ink" strokeWidth={1.5} />
             </div>
             <div className="flex-1 min-w-0">
-              <p className="text-xs font-medium text-[#171717] dark:text-[#E5E5E5] truncate">{sourceFile.name}</p>
-              <p className="text-[11px] text-[#A3A3A3] tabular-nums">
+              <p className="text-xs font-medium text-ink truncate">{sourceFile.name}</p>
+              <p className="text-[11px] text-grey tabular-nums">
                 {pageCount} page{pageCount !== 1 ? "s" : ""} &middot; {formatBytes(sourceFile.size)}
               </p>
             </div>
             <button
               onClick={handleReset}
-              className="text-[11px] text-[#A3A3A3] hover:text-[#DC2626] transition-colors shrink-0"
+              className="text-[11px] text-grey hover:text-[#B42318] transition-colors shrink-0"
               aria-label="Remove file and start over"
             >
               Change file
@@ -464,12 +464,12 @@ export default function PdfRotateClient() {
           </div>
 
           {/* Bulk rotation buttons */}
-          <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md bg-white dark:bg-[#1E1E1E] p-4">
-            <p className="text-xs font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">Rotate all pages</p>
+          <div className="border border-hair rounded-md bg-white p-4">
+            <p className="text-xs font-semibold text-ink mb-3">Rotate all pages</p>
             <div className="flex flex-wrap gap-2">
               <button
                 onClick={() => handleBulkRotate(-90)}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border border-[#E5E5E5] dark:border-[#333] rounded-md text-[#525252] dark:text-[#A3A3A3] hover:border-[#EF4444] hover:text-[#EF4444] bg-white dark:bg-[#1E1E1E] transition-colors"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border border-hair rounded-md text-grey hover:border-ink hover:text-ink bg-white transition-colors"
                 disabled={uiState === "rotating"}
               >
                 <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -477,7 +477,7 @@ export default function PdfRotateClient() {
               </button>
               <button
                 onClick={() => handleBulkRotate(90)}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border border-[#E5E5E5] dark:border-[#333] rounded-md text-[#525252] dark:text-[#A3A3A3] hover:border-[#EF4444] hover:text-[#EF4444] bg-white dark:bg-[#1E1E1E] transition-colors"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border border-hair rounded-md text-grey hover:border-ink hover:text-ink bg-white transition-colors"
                 disabled={uiState === "rotating"}
               >
                 <RotateCw className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -485,7 +485,7 @@ export default function PdfRotateClient() {
               </button>
               <button
                 onClick={() => handleBulkRotate(180)}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border border-[#E5E5E5] dark:border-[#333] rounded-md text-[#525252] dark:text-[#A3A3A3] hover:border-[#EF4444] hover:text-[#EF4444] bg-white dark:bg-[#1E1E1E] transition-colors"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border border-hair rounded-md text-grey hover:border-ink hover:text-ink bg-white transition-colors"
                 disabled={uiState === "rotating"}
               >
                 <RefreshCw className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -494,7 +494,7 @@ export default function PdfRotateClient() {
               {hasAnyRotation && (
                 <button
                   onClick={() => setPageRotations({})}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border border-[#E5E5E5] dark:border-[#333] rounded-md text-[#A3A3A3] hover:text-[#DC2626] bg-white dark:bg-[#1E1E1E] transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border border-hair rounded-md text-grey hover:text-[#B42318] bg-white transition-colors"
                   disabled={uiState === "rotating"}
                 >
                   Reset all
@@ -504,11 +504,11 @@ export default function PdfRotateClient() {
           </div>
 
           {/* Thumbnails grid */}
-          <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md bg-white dark:bg-[#1E1E1E] p-4">
-            <p className="text-xs font-semibold text-[#171717] dark:text-[#E5E5E5] mb-3">
+          <div className="border border-hair rounded-md bg-white p-4">
+            <p className="text-xs font-semibold text-ink mb-3">
               Rotate individual pages
               {rotatedPageCount > 0 && (
-                <span className="ml-1.5 text-[#EF4444] font-normal">({rotatedPageCount} page{rotatedPageCount !== 1 ? "s" : ""} changed)</span>
+                <span className="ml-1.5 text-ink font-normal">({rotatedPageCount} page{rotatedPageCount !== 1 ? "s" : ""} changed)</span>
               )}
             </p>
             <div className="flex flex-wrap gap-4">
@@ -526,16 +526,16 @@ export default function PdfRotateClient() {
 
           {/* Progress bar while rotating */}
           {uiState === "rotating" && (
-            <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg p-6 bg-white dark:bg-[#191919]">
+            <div className="border border-hair rounded-lg p-6 bg-white ">
               <div className="flex justify-between items-center mb-2">
-                <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#525252] dark:text-[#A3A3A3]">
+                <span className="inline-flex items-center gap-1.5 text-xs font-medium text-grey ">
                   <Loader2 className="h-3.5 w-3.5 animate-spin" strokeWidth={1.5} />
                   Applying rotations
                 </span>
-                <span className="text-xs text-[#A3A3A3] tabular-nums">{progress}%</span>
+                <span className="text-xs text-grey tabular-nums">{progress}%</span>
               </div>
-              <div className="w-full h-1.5 bg-[#F5F5F5] dark:bg-[#333] rounded-full overflow-hidden">
-                <div className="h-full bg-[#171717] dark:bg-white rounded-full transition-all duration-300" style={{ width: `${progress}%` }} />
+              <div className="w-full h-1.5 bg-paper rounded-full overflow-hidden">
+                <div className="h-full bg-ink rounded-full transition-all duration-300" style={{ width: `${progress}%` }} />
               </div>
             </div>
           )}
@@ -549,14 +549,14 @@ export default function PdfRotateClient() {
                 className={[
                   "w-full inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-semibold rounded-md transition-colors shadow-sm",
                   hasAnyRotation
-                    ? "bg-[#171717] dark:bg-white text-white dark:text-[#171717] hover:bg-[#262626] dark:hover:bg-[#E5E5E5]"
-                    : "bg-[#E5E5E5] dark:bg-[#333] text-[#A3A3A3] cursor-not-allowed",
+                    ? "bg-ink text-white hover:bg-ink/85 "
+                    : "bg-hair text-grey cursor-not-allowed",
                 ].join(" ")}
               >
                 <RotateCw className="h-4 w-4" strokeWidth={1.5} />
                 {hasAnyRotation ? `Apply rotations (${rotatedPageCount} page${rotatedPageCount !== 1 ? "s" : ""}) →` : "Select rotations above"}
               </button>
-              <p className="text-center text-[11px] text-[#A3A3A3]">
+              <p className="text-center text-[11px] text-grey">
                 Text stays selectable &middot; Quality unchanged &middot; 100% in your browser
               </p>
             </div>
@@ -567,18 +567,18 @@ export default function PdfRotateClient() {
       {/* ── Done ── */}
       {uiState === "done" && resultBytes && (
         <div className="space-y-4">
-          <div className="border border-[#BBF7D0] dark:border-[#166534] bg-[#F0FDF4] dark:bg-[#052E16] rounded-lg p-6">
+          <div className="border border-ink bg-lime/50 rounded-lg p-6">
             <div className="flex items-center gap-2 mb-3">
-              <CheckCircle2 className="h-5 w-5 text-[#16A34A] shrink-0" strokeWidth={1.5} />
-              <p className="text-sm font-semibold text-[#166534] dark:text-[#4ADE80]">
+              <CheckCircle2 className="h-5 w-5 text-ink shrink-0" strokeWidth={1.5} />
+              <p className="text-sm font-semibold text-ink ">
                 PDF rotated successfully
               </p>
             </div>
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#166534] dark:text-[#4ADE80]">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-ink ">
               <span>{rotatedPageCount} page{rotatedPageCount !== 1 ? "s" : ""} rotated</span>
               <span>{formatBytes(resultBytes.byteLength)} output</span>
             </div>
-            <p className="mt-2 text-xs text-[#166534] dark:text-[#86EFAC]">
+            <p className="mt-2 text-xs text-ink ">
               Text remains fully selectable and searchable — rotation is metadata-level, not rasterization.
             </p>
           </div>
@@ -586,14 +586,14 @@ export default function PdfRotateClient() {
           <div className="flex flex-col sm:flex-row gap-2">
             <button
               onClick={handleDownload}
-              className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-medium bg-[#171717] dark:bg-white text-white dark:text-[#171717] rounded-md hover:bg-[#262626] dark:hover:bg-[#E5E5E5] transition-colors"
+              className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-medium bg-ink text-white rounded-md hover:bg-ink/85 transition-colors"
             >
               <Download className="h-4 w-4" strokeWidth={1.5} />
               Download rotated PDF
             </button>
             <button
               onClick={handleReset}
-              className="sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-medium border border-[#E5E5E5] dark:border-[#333] rounded-md text-[#525252] dark:text-[#A3A3A3] hover:border-[#A3A3A3] bg-white dark:bg-[#1E1E1E] transition-colors"
+              className="sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-medium border border-hair rounded-md text-grey hover:border-ink bg-white transition-colors"
             >
               <RotateCcw className="h-4 w-4" strokeWidth={1.5} />
               Rotate another PDF
@@ -601,15 +601,15 @@ export default function PdfRotateClient() {
           </div>
 
           {/* Quick tip */}
-          <div className="flex items-start gap-2 px-4 py-3 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md bg-white dark:bg-[#1E1E1E]">
-            <FileText className="h-4 w-4 text-[#737373] shrink-0 mt-0.5" strokeWidth={1.5} />
-            <p className="text-xs text-[#737373] leading-relaxed">
+          <div className="flex items-start gap-2 px-4 py-3 border border-hair rounded-md bg-white ">
+            <FileText className="h-4 w-4 text-grey shrink-0 mt-0.5" strokeWidth={1.5} />
+            <p className="text-xs text-grey leading-relaxed">
               If you also need to reduce the file size, try{" "}
-              <Link href="/tools/pdf-compress" className="underline font-medium text-[#525252] dark:text-[#A3A3A3] hover:text-[#171717]">
+              <Link href="/tools/pdf-compress" className="underline font-medium text-grey hover:text-ink">
                 PDF Compress
               </Link>
               {" "}or split out pages you don't need with{" "}
-              <Link href="/tools/pdf-split" className="underline font-medium text-[#525252] dark:text-[#A3A3A3] hover:text-[#171717]">
+              <Link href="/tools/pdf-split" className="underline font-medium text-grey hover:text-ink">
                 PDF Split
               </Link>
               .

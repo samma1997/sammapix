@@ -35,7 +35,7 @@ function Stepper({ steps, cur }: { steps: [string, string, string]; cur: number 
   return (
     <ol className="m-0 flex list-none border-[1.5px] border-ink p-0">
       {steps.map((t, i) => {
-        const tone = i === cur ? "bg-lime text-ink" : i < cur ? "bg-ink text-white" : "bg-white text-[#A3A3A3]";
+        const tone = i === cur ? "bg-lime text-ink" : i < cur ? "bg-ink text-white" : "bg-white text-[#6B6B66]";
         return (
           <li
             key={t}

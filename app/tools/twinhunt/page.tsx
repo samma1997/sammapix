@@ -53,25 +53,25 @@ export const metadata: Metadata = {
 
 const features = [
   {
-    icon: <Search className="h-5 w-5 text-gray-700 dark:text-[#A3A3A3]" strokeWidth={1.5} />,
+    icon: <Search className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "Perceptual hashing",
     description:
       "Uses pHash (Discrete Cosine Transform) to compare images by visual content, not file bytes. Finds duplicates even after resizing, re-saving, or minor edits.",
   },
   {
-    icon: <Copy className="h-5 w-5 text-gray-700 dark:text-[#A3A3A3]" strokeWidth={1.5} />,
+    icon: <Copy className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "Near-duplicate detection",
     description:
       "Adjustable sensitivity finds exact copies (Hamming distance 0–5), very similar images (6–10), and looser matches (11–20). Tune it to your library.",
   },
   {
-    icon: <Zap className="h-5 w-5 text-gray-700 dark:text-[#A3A3A3]" strokeWidth={1.5} />,
+    icon: <Zap className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "100% client-side",
     description:
       "Every pixel is processed in your browser using Canvas API and DCT. No photo ever leaves your device. Works offline once the page is loaded.",
   },
   {
-    icon: <HardDrive className="h-5 w-5 text-gray-700 dark:text-[#A3A3A3]" strokeWidth={1.5} />,
+    icon: <HardDrive className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "Reclaim disk space",
     description:
       "TwinHunt shows you which photos to delete and how much space you would free. Actual deletion is done in your file manager- we never touch your files.",
@@ -163,7 +163,7 @@ export default function TwinHuntPage() {
 
       {/* What is TwinHunt */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
           <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">What is TwinHunt?</h2>
           <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-4">
             TwinHunt is a free browser-based duplicate photo finder that uses perceptual hashing (pHash) technology to detect visually similar and identical images. Unlike byte-level comparison, pHash finds duplicates even when photos have been resized, re-saved, or lightly edited. Processing runs at approximately 50ms per image- entirely in your browser.
@@ -176,16 +176,16 @@ export default function TwinHuntPage() {
 
       {/* How it works */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
           <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">How it works</h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {steps.map((s) => (
-              <div key={s.n} className="p-4 border border-hair bg-white">
-                <div className="h-7 w-7 rounded-full bg-paper border border-hair flex items-center justify-center mb-3">
-                  <span className="text-xs font-semibold text-grey">{s.n}</span>
+              <div key={s.n} className="rounded-2xl bg-white p-5 shadow-[inset_0_0_0_1.5px_#0A0A0A]">
+                <div className="mb-4 flex h-10 w-10 items-center justify-center bg-lime">
+                  <span className="text-[13px] md:text-sm font-semibold text-grey">{s.n}</span>
                 </div>
                 <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">{s.title}</h3>
-                <p className="text-xs text-grey leading-[1.65]">{s.desc}</p>
+                <p className="text-[13px] md:text-sm text-grey leading-[1.65]">{s.desc}</p>
               </div>
             ))}
           </div>
@@ -194,12 +194,12 @@ export default function TwinHuntPage() {
 
       {/* Features */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
           <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">What TwinHunt does</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {features.map((f) => (
-              <div key={f.title} className="p-5 border border-hair bg-white">
-                <div className="h-9 w-9 border border-hair bg-paper flex items-center justify-center mb-4">
+              <div key={f.title} className="rounded-2xl bg-white p-5 shadow-[inset_0_0_0_1.5px_#0A0A0A]">
+                <div className="mb-4 flex h-10 w-10 items-center justify-center bg-lime">
                   {f.icon}
                 </div>
                 <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">{f.title}</h3>
@@ -214,11 +214,11 @@ export default function TwinHuntPage() {
       {/*  Quick answer — AI citation hook                             */}
       {/* ============================================================ */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
-          <h3 id="quick-answer" className="text-sm font-semibold text-ink mb-3">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
+          <h3 id="quick-answer" className="text-[15px] md:text-base font-semibold text-ink mb-3">
             Quick answer
           </h3>
-          <div data-tts-skip className="bg-gray-50 border border-gray-200 p-5">
+          <div data-tts-skip className="rounded-2xl bg-paper p-5">
             <p className="text-[15px] md:text-base text-grey leading-[1.65]">
               SammaPix TwinHunt finds duplicate and near-duplicate photos in your library for free using pHash (perceptual hashing with Discrete Cosine Transform). Unlike byte-level comparison, it detects copies even after resizing, re-saving, or minor edits. Everything runs 100% in your browser using the Canvas API — no photos are uploaded to any server, and the tool works offline once the page is loaded. The free tier supports up to 50 photos per session; Pro supports up to 500.
             </p>
@@ -228,7 +228,7 @@ export default function TwinHuntPage() {
 
       {/* FAQ */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
           <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">Common questions</h2>
           <div className="space-y-5">
             {faqs.map((faq) => (
@@ -243,10 +243,10 @@ export default function TwinHuntPage() {
 
       {/* Related guide */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
-          <div className="border border-hair p-4 bg-paper">
-            <p className="text-xs text-grey uppercase tracking-wide mb-1">Related guide</p>
-            <a href="/blog/find-delete-duplicate-photos" className="text-sm font-medium text-ink hover:text-ink flex items-center gap-1">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
+          <div className="rounded-2xl bg-paper p-5">
+            <p className="font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-grey mb-1">Related guide</p>
+            <a href="/blog/find-delete-duplicate-photos" className="text-[15px] md:text-base font-bold text-ink flex items-center gap-1">
               Find and Remove Duplicate Photos Free →
             </a>
           </div>

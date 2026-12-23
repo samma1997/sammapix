@@ -735,7 +735,7 @@ export default function TravelMapClient() {
             "border-2 border-dashed rounded-lg p-12 text-center cursor-pointer transition-colors",
             isDragOver
               ? "border-ink bg-lime/50"
-              : "border-[#D4D4D4] bg-paper hover:border-ink hover:bg-paper",
+              : "border-ink bg-paper hover:border-ink hover:bg-paper",
           ].join(" ")}
           onClick={() => fileInputRef.current?.click()}
           onKeyDown={(e) => {
@@ -771,16 +771,16 @@ export default function TravelMapClient() {
                 GPS coordinates are read and plotted on your map
               </p>
             </div>
-            <p className="text-xs text-grey/70 max-w-xs leading-relaxed">
+            <p className="text-xs text-grey max-w-xs leading-relaxed">
               All processing happens in your browser- photos never leave your device
             </p>
             {isPro ? (
-              <span className="text-[11px] text-grey/70">
+              <span className="text-[11px] text-grey">
                 <span className="inline-flex items-center gap-0.5 text-[10px] font-semibold bg-ink text-white px-1.5 py-0.5 rounded mr-1">PRO</span>
                 Up to {MAX_FILES_PRO} photos
               </span>
             ) : (
-              <p className="text-[11px] text-[#C4C4C4]">
+              <p className="text-[11px] text-grey">
                 Free: up to {travelLimit} photos &middot;{" "}
                 <Link href="/dashboard/upgrade" className="underline hover:text-grey">
                   Pro: {MAX_FILES_PRO}
@@ -815,7 +815,7 @@ export default function TravelMapClient() {
                 ? "Almost there- preparing your map..."
                 : "Your map is ready!"}
             </p>
-            <p className="text-xs text-grey/70">
+            <p className="text-xs text-grey">
               This usually takes just a few seconds
             </p>
           </div>
@@ -858,11 +858,11 @@ export default function TravelMapClient() {
                 <p className="text-xs font-medium text-grey">
                   Fetching location names... {geocodingProgress.current}/{geocodingProgress.total}
                 </p>
-                <p className="text-xs text-grey/70">
+                <p className="text-xs text-grey">
                   1 request/sec (Nominatim limit)- map is already usable
                 </p>
               </div>
-              <div className="shrink-0 w-24 h-1.5 bg-[#E5E5E5] rounded-full overflow-hidden">
+              <div className="shrink-0 w-24 h-1.5 bg-hair rounded-full overflow-hidden">
                 <div
                   className="h-full bg-ink rounded-full transition-all duration-500"
                   style={{
@@ -880,7 +880,7 @@ export default function TravelMapClient() {
             <div className="border border-hair rounded-md p-4 bg-paper">
               <div className="flex items-center gap-2 mb-2">
                 <AlertCircle
-                  className="h-4 w-4 text-[#D97706] shrink-0"
+                  className="h-4 w-4 text-ink shrink-0"
                   strokeWidth={1.5}
                 />
                 <span className="text-xs font-medium text-grey">
@@ -988,7 +988,7 @@ export default function TravelMapClient() {
                             overflow: "hidden",
                             position: "relative",
                           }}
-                          className="bg-[#F0F0F0]"
+                          className="bg-paper"
                         >
                           {/* Shimmer animation */}
                           <div
@@ -999,7 +999,7 @@ export default function TravelMapClient() {
                               backgroundSize: "200% 100%",
                             }}
                           />
-                          <Camera className="h-5 w-5 text-grey/70" strokeWidth={1.5} />
+                          <Camera className="h-5 w-5 text-grey" strokeWidth={1.5} />
                         </div>
                       )}
                       {p.country && (
@@ -1061,7 +1061,7 @@ export default function TravelMapClient() {
                       className="flex items-center justify-between px-4 py-2.5"
                     >
                       <span className="text-sm text-ink">{country}</span>
-                      <span className="text-xs text-grey/70">
+                      <span className="text-xs text-grey">
                         {count} photo{count !== 1 ? "s" : ""}
                       </span>
                     </li>
@@ -1093,13 +1093,13 @@ export default function TravelMapClient() {
               )}
 
               {!isSharedView && (
-                <p className="text-xs text-grey/70 text-center leading-relaxed px-2">
+                <p className="text-xs text-grey text-center leading-relaxed px-2">
                   Use your browser&rsquo;s screenshot tool to save the map as an image
                 </p>
               )}
 
               {isSharedView && (
-                <p className="text-xs text-grey/70 text-center leading-relaxed px-2">
+                <p className="text-xs text-grey text-center leading-relaxed px-2">
                   This is a read-only shared map. Upload your own photos to create yours.
                 </p>
               )}

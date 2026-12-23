@@ -56,19 +56,19 @@ export const metadata: Metadata = {
 
 const features = [
   {
-    icon: <TrendingUp className="h-5 w-5 text-gray-700" strokeWidth={1.5} />,
+    icon: <TrendingUp className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "Universal compatibility",
     description:
       "JPG is supported by every app, email client, and operating system — including older software that can't open WebP. Convert WebP to JPG when you need maximum compatibility.",
   },
   {
-    icon: <Shield className="h-5 w-5 text-gray-700" strokeWidth={1.5} />,
+    icon: <Shield className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "Fully browser-based",
     description:
       "Conversion uses the Canvas API natively in your browser. Your WebP files never leave your device — complete privacy guaranteed.",
   },
   {
-    icon: <FileImage className="h-5 w-5 text-gray-700" strokeWidth={1.5} />,
+    icon: <FileImage className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "Batch + quality control",
     description:
       "Convert up to 20 WebPs at once. Quality slider 50-100%. Choose white or black background for transparent WebP animations or stickers.",
@@ -120,7 +120,7 @@ export default function WebpToJpgPage() {
 
       {/* Features */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
           <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Why convert WebP to JPG?
           </h2>
@@ -128,9 +128,9 @@ export default function WebpToJpgPage() {
             {features.map((f) => (
               <div
                 key={f.title}
-                className="p-5 border border-hair bg-white"
+                className="rounded-2xl bg-white p-5 shadow-[inset_0_0_0_1.5px_#0A0A0A]"
               >
-                <div className="h-9 w-9 border border-hair bg-paper flex items-center justify-center mb-4">
+                <div className="mb-4 flex h-10 w-10 items-center justify-center bg-lime">
                   {f.icon}
                 </div>
                 <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
@@ -145,7 +145,7 @@ export default function WebpToJpgPage() {
 
       {/* SEO content */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
           <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             When should you convert WebP to JPG?
           </h2>

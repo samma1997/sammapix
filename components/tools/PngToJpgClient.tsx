@@ -310,7 +310,7 @@ export default function PngToJpgClient() {
               className="hidden"
             />
             <FileImage
-              className="mx-auto h-10 w-10 text-grey/70 mb-3"
+              className="mx-auto h-10 w-10 text-grey mb-3"
               strokeWidth={1.5}
             />
             <p className="text-sm font-medium text-ink mb-1">
@@ -382,13 +382,13 @@ export default function PngToJpgClient() {
                   className="flex items-center gap-3 px-3 py-2 bg-white border border-hair rounded-md"
                 >
                   {it.status === "done" && (
-                    <CheckCircle2 className="h-4 w-4 text-emerald-500 shrink-0" strokeWidth={2} />
+                    <CheckCircle2 className="h-4 w-4 text-ink shrink-0" strokeWidth={2} />
                   )}
                   {it.status === "error" && (
-                    <XCircle className="h-4 w-4 text-red-500 shrink-0" strokeWidth={2} />
+                    <XCircle className="h-4 w-4 text-[#B42318] shrink-0" strokeWidth={2} />
                   )}
                   {(it.status === "pending" || it.status === "processing") && (
-                    <FileImage className="h-4 w-4 text-grey/70 shrink-0" strokeWidth={1.5} />
+                    <FileImage className="h-4 w-4 text-grey shrink-0" strokeWidth={1.5} />
                   )}
                   <span className="flex-1 text-xs text-ink truncate">
                     {it.file.name}
@@ -398,7 +398,7 @@ export default function PngToJpgClient() {
                     {it.status === "done" && (
                       <>
                         {" → "}
-                        <span className="text-emerald-600">
+                        <span className="text-ink">
                           {formatBytes(it.resultSize)}
                         </span>
                       </>
@@ -456,7 +456,7 @@ export default function PngToJpgClient() {
               Converting PNG → JPG...
             </p>
             <p className="text-xs text-grey">{progress}% complete</p>
-            <div className="max-w-xs mx-auto mt-4 h-1 bg-[#E5E5E5] rounded-full overflow-hidden">
+            <div className="max-w-xs mx-auto mt-4 h-1 bg-hair rounded-full overflow-hidden">
               <div
                 className="h-full bg-ink transition-all"
                 style={{ width: `${progress}%` }}
@@ -467,9 +467,9 @@ export default function PngToJpgClient() {
 
         {/* Results summary */}
         {uiState === "results" && doneCount > 0 && (
-          <div className="mt-4 p-4 bg-emerald-50 border border-emerald-200 rounded-md">
+          <div className="mt-4 p-4 bg-lime/50 border border-ink rounded-md">
             <div className="flex items-center gap-2 mb-2">
-              <CheckCircle2 className="h-5 w-5 text-emerald-600" strokeWidth={2} />
+              <CheckCircle2 className="h-5 w-5 text-ink" strokeWidth={2} />
               <span className="text-sm font-semibold text-ink">
                 Converted {doneCount} of {items.length} PNG {items.length === 1 ? "file" : "files"}
               </span>
@@ -479,8 +479,8 @@ export default function PngToJpgClient() {
               <span
                 className={`font-semibold ${
                   savedPct > 0
-                    ? "text-emerald-700"
-                    : "text-grey/70"
+                    ? "text-ink"
+                    : "text-grey"
                 }`}
               >
                 ({savedPct > 0 ? "−" : "+"}
@@ -492,9 +492,9 @@ export default function PngToJpgClient() {
 
         {/* WARNING: trasparenza persa → propone WebP */}
         {uiState === "results" && shouldSuggestWebp && (
-          <div className="mt-3 p-4 bg-yellow-50 border-l-4 border-yellow-500 rounded-md">
+          <div className="mt-3 p-4 bg-paper border-l-4 border-ink rounded-md">
             <div className="flex items-start gap-3">
-              <AlertCircle className="h-5 w-5 text-yellow-700 shrink-0 mt-0.5" strokeWidth={2} />
+              <AlertCircle className="h-5 w-5 text-ink shrink-0 mt-0.5" strokeWidth={2} />
               <div className="flex-1">
                 <p className="text-sm font-semibold text-ink mb-1">
                   {lostAlpha.length === doneItems.length
@@ -506,7 +506,7 @@ export default function PngToJpgClient() {
                 </p>
                 <a
                   href="/tools/webp"
-                  className="inline-flex items-center gap-1.5 text-xs font-medium text-yellow-900 bg-yellow-200 px-3 py-1.5 rounded-md hover:bg-yellow-300 transition-colors"
+                  className="inline-flex items-center gap-1.5 text-xs font-medium text-ink bg-yellow-200 px-3 py-1.5 rounded-md hover:bg-yellow-300 transition-colors"
                 >
                   Convert to WebP instead →
                 </a>
@@ -517,9 +517,9 @@ export default function PngToJpgClient() {
 
         {/* Pro upsell banner */}
         {showProBanner && !isPro && (
-          <div className="mt-4 p-3 bg-[#FFF8EB] border border-yellow-200 rounded-md flex items-center gap-2">
-            <AlertCircle className="h-4 w-4 text-yellow-700 shrink-0" strokeWidth={2} />
-            <p className="text-xs text-yellow-900">
+          <div className="mt-4 p-3 bg-paper border border-ink rounded-md flex items-center gap-2">
+            <AlertCircle className="h-4 w-4 text-ink shrink-0" strokeWidth={2} />
+            <p className="text-xs text-ink">
               Free tier: max {fileLimit} files per batch. Upgrade to Pro for up to {MAX_FILES_PRO}.
             </p>
           </div>

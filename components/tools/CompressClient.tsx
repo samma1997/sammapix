@@ -30,11 +30,11 @@ export default function CompressClient({ targetKB, embedded }: CompressClientPro
       {/* Target size badge — only shown on /compress-to/[size] pages */}
       {targetKB !== undefined && (
         <div className="max-w-3xl mx-auto px-4 sm:px-6 pt-4 pb-0">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-[#F5F5F5] dark:bg-[#1E1E1E] border border-[#E5E5E5] dark:border-[#2A2A2A]">
-            <span className="h-2 w-2 rounded-full bg-[#22C55E] shrink-0" />
-            <span className="text-xs font-medium text-[#525252] dark:text-[#A3A3A3]">
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-paper border border-hair ">
+            <span className="h-2 w-2 rounded-full bg-lime shrink-0" />
+            <span className="text-xs font-medium text-grey ">
               {isIt ? "Obiettivo: comprimi a" : "Target: compress to"}{" "}
-              <strong className="text-[#171717] dark:text-[#E5E5E5]">
+              <strong className="text-ink ">
                 {targetKB >= 1024 ? `${targetKB / 1024} MB` : `${targetKB} KB`}
               </strong>
               {" "}{isIt ? "— regola il cursore della qualità finché il risultato raggiunge questa dimensione" : "— adjust the quality slider until the output reaches this size"}

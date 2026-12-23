@@ -77,7 +77,7 @@ const features = [
   {
     icon: (
       <ShieldCheck
-        className="h-5 w-5 text-gray-700 dark:text-gray-400"
+        className="h-5 w-5 text-ink"
         strokeWidth={1.5}
       />
     ),
@@ -88,7 +88,7 @@ const features = [
   {
     icon: (
       <Droplets
-        className="h-5 w-5 text-gray-700 dark:text-gray-400"
+        className="h-5 w-5 text-ink"
         strokeWidth={1.5}
       />
     ),
@@ -99,7 +99,7 @@ const features = [
   {
     icon: (
       <EyeOff
-        className="h-5 w-5 text-gray-700 dark:text-gray-400"
+        className="h-5 w-5 text-ink"
         strokeWidth={1.5}
       />
     ),
@@ -183,7 +183,7 @@ export default function BlurCensorPage() {
 
       {/* Features */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
           <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Why censor images with SammaPix?
           </h2>
@@ -191,9 +191,9 @@ export default function BlurCensorPage() {
             {features.map((f) => (
               <div
                 key={f.title}
-                className="p-5 border border-hair bg-white"
+                className="rounded-2xl bg-white p-5 shadow-[inset_0_0_0_1.5px_#0A0A0A]"
               >
-                <div className="h-9 w-9 border border-hair bg-paper flex items-center justify-center mb-4">
+                <div className="mb-4 flex h-10 w-10 items-center justify-center bg-lime">
                   {f.icon}
                 </div>
                 <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
@@ -208,43 +208,43 @@ export default function BlurCensorPage() {
 
       {/* Censor styles explainer */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
           <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Blur vs pixelate vs block
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div className="px-4 py-4 border border-hair bg-paper">
+            <div className="rounded-2xl bg-paper p-5">
               <div className="flex items-center gap-2 mb-2">
-                <Droplets className="h-4 w-4 text-[#475569]" strokeWidth={1.5} />
-                <span className="text-sm font-medium text-ink">
+                <Droplets className="h-4 w-4 text-grey" strokeWidth={1.5} />
+                <span className="text-[15px] md:text-base font-bold text-ink">
                   Blur
                 </span>
               </div>
-              <p className="text-xs text-grey leading-[1.65]">
+              <p className="text-[13px] md:text-sm text-grey leading-[1.65]">
                 A soft, natural-looking smear. Ideal for faces in candid photos
                 where you want to hide identity without an obvious black box.
               </p>
             </div>
-            <div className="px-4 py-4 border border-hair bg-paper">
+            <div className="rounded-2xl bg-paper p-5">
               <div className="flex items-center gap-2 mb-2">
-                <Grid2x2 className="h-4 w-4 text-[#475569]" strokeWidth={1.5} />
-                <span className="text-sm font-medium text-ink">
+                <Grid2x2 className="h-4 w-4 text-grey" strokeWidth={1.5} />
+                <span className="text-[15px] md:text-base font-bold text-ink">
                   Pixelate
                 </span>
               </div>
-              <p className="text-xs text-grey leading-[1.65]">
+              <p className="text-[13px] md:text-sm text-grey leading-[1.65]">
                 A mosaic of large squares, the classic TV-style censor. Reads
                 clearly as redaction and works well for faces and plates alike.
               </p>
             </div>
-            <div className="px-4 py-4 border border-hair bg-paper">
+            <div className="rounded-2xl bg-paper p-5">
               <div className="flex items-center gap-2 mb-2">
-                <Square className="h-4 w-4 text-[#475569]" strokeWidth={1.5} />
-                <span className="text-sm font-medium text-ink">
+                <Square className="h-4 w-4 text-grey" strokeWidth={1.5} />
+                <span className="text-[15px] md:text-base font-bold text-ink">
                   Block
                 </span>
               </div>
-              <p className="text-xs text-grey leading-[1.65]">
+              <p className="text-[13px] md:text-sm text-grey leading-[1.65]">
                 A solid black or white rectangle. The strongest option, best for
                 text, IBANs, addresses and document numbers you must fully hide.
               </p>
@@ -255,7 +255,7 @@ export default function BlurCensorPage() {
 
       {/* Long-form SEO content */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
           <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             How to blur a face or license plate in a photo
           </h2>
@@ -291,25 +291,25 @@ export default function BlurCensorPage() {
           <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
             Common uses
           </h3>
-          <ul className="text-sm text-grey leading-relaxed space-y-2 list-none pl-0 mb-6">
+          <ul className="text-[15px] md:text-base text-grey leading-[1.65] space-y-2 list-none pl-0 mb-6">
             <li className="flex items-start gap-2">
-              <span className="text-[#475569] mt-0.5"> · </span>
+              <span className="text-grey mt-0.5"> · </span>
               Blur bystanders&apos; faces before posting street or event photos
             </li>
             <li className="flex items-start gap-2">
-              <span className="text-[#475569] mt-0.5"> · </span>
+              <span className="text-grey mt-0.5"> · </span>
               Hide license plates in a car sale listing or an accident photo
             </li>
             <li className="flex items-start gap-2">
-              <span className="text-[#475569] mt-0.5"> · </span>
+              <span className="text-grey mt-0.5"> · </span>
               Black out names, IBANs and addresses on a document screenshot
             </li>
             <li className="flex items-start gap-2">
-              <span className="text-[#475569] mt-0.5"> · </span>
+              <span className="text-grey mt-0.5"> · </span>
               Redact private messages, emails or order numbers in a screenshot
             </li>
             <li className="flex items-start gap-2">
-              <span className="text-[#475569] mt-0.5"> · </span>
+              <span className="text-grey mt-0.5"> · </span>
               Pixelate a child&apos;s face before sharing a family photo online
             </li>
           </ul>
@@ -329,7 +329,7 @@ export default function BlurCensorPage() {
 
       {/* FAQ */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
           <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Frequently asked questions
           </h2>

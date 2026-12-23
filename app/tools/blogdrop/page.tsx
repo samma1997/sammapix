@@ -115,7 +115,7 @@ export default function BlogDropPage() {
 
       {/* Features */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
           <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Why use BlogDrop?
           </h2>
@@ -123,7 +123,7 @@ export default function BlogDropPage() {
             {features.map((f) => (
               <div
                 key={f.title}
-                className="p-5 border border-hair bg-white"
+                className="rounded-2xl bg-white p-5 shadow-[inset_0_0_0_1.5px_#0A0A0A]"
               >
                 <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
                   {f.title}
@@ -149,17 +149,17 @@ export default function BlogDropPage() {
 
       {/* FAQ */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
           <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">Frequently asked questions</h2>
-          <dl className="divide-y divide-[#E5E5E5]">
+          <dl className="divide-y divide-hair">
             {[
               { q: "What CMS platforms does BlogDrop work with?", a: "BlogDrop outputs optimized WebP images with SEO filenames that work with any CMS -- WordPress, Ghost, Webflow, Squarespace, or any platform that accepts image uploads." },
               { q: "Why 1200px max width?", a: "1200px is the standard content width for most blog layouts. Images wider than 1200px add file size without any visual benefit on most screens." },
               { q: "Do I need an account?", a: "Yes, because BlogDrop includes AI Rename for SEO filenames. A free account is required for AI steps. You get 10 free AI credits per day." },
             ].map((faq) => (
               <div key={faq.q} className="py-4">
-                <dt className="text-sm font-medium text-ink mb-1">{faq.q}</dt>
-                <dd className="text-sm text-grey leading-relaxed">{faq.a}</dd>
+                <dt className="text-[15px] md:text-base font-bold text-ink mb-1">{faq.q}</dt>
+                <dd className="text-[15px] md:text-base text-grey leading-[1.65]">{faq.a}</dd>
               </div>
             ))}
           </dl>

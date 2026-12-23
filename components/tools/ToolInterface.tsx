@@ -164,19 +164,19 @@ export default function ToolInterface({ defaultMode, toolName, compactHero, embe
 
       {/* ── Features ── */}
       {!hasFiles && !embedded && (
-        <section className="py-20 px-4 sm:px-6 border-t border-gray-100">
+        <section className="py-20 px-4 sm:px-6 border-t border-hair">
           <div className="max-w-5xl mx-auto">
             <div className={cn("grid grid-cols-1 gap-6", defaultMode ? "sm:grid-cols-1 max-w-md mx-auto" : "sm:grid-cols-3")}>
               {(!defaultMode || defaultMode === "compress") && (
                 <FeatureCard
-                  icon={<Zap className="h-5 w-5 text-gray-700" strokeWidth={1.5} />}
+                  icon={<Zap className="h-5 w-5 text-ink" strokeWidth={1.5} />}
                   title={isIt ? "Compressione intelligente" : "Smart Compress"}
                   description={isIt ? "Fino all'80% più leggere. JPG, PNG, WebP, GIF. Tutto nel browser, niente da caricare." : "Up to 80% smaller. JPG, PNG, WebP, GIF. All in your browser - nothing uploaded."}
                 />
               )}
               {(!defaultMode || defaultMode === "webp") && (
                 <FeatureCard
-                  icon={<FileImage className="h-5 w-5 text-gray-700" strokeWidth={1.5} />}
+                  icon={<FileImage className="h-5 w-5 text-ink" strokeWidth={1.5} />}
                   title={isIt ? "Converti in WebP" : "Convert to WebP"}
                   description={isIt ? "Il formato di nuova generazione di Google. 30% più leggero del JPEG a parità di qualità." : "Google's next-gen format. 30% smaller than JPEG with same quality."}
                 />
@@ -198,16 +198,16 @@ export default function ToolInterface({ defaultMode, toolName, compactHero, embe
       {!hasFiles && !embedded && (
         <section className="py-12 px-4 sm:px-6">
           <div className="max-w-3xl mx-auto">
-            <div className="border border-gray-200 rounded-md p-6 bg-gray-50">
+            <div className="border border-hair rounded-md p-6 bg-paper">
               <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
-                <div className="h-10 w-10 rounded-md border border-gray-200 bg-white flex items-center justify-center shrink-0">
-                  <Lock className="h-5 w-5 text-gray-600" strokeWidth={1.5} />
+                <div className="h-10 w-10 rounded-md border border-hair bg-white flex items-center justify-center shrink-0">
+                  <Lock className="h-5 w-5 text-grey" strokeWidth={1.5} />
                 </div>
                 <div>
-                  <h3 className="font-display text-sm font-semibold text-gray-900 mb-1">
+                  <h3 className="font-display text-sm font-semibold text-ink mb-1">
                     {isIt ? "Le tue immagini non lasciano mai il browser" : "Your images never leave your browser"}
                   </h3>
-                  <p className="text-sm text-gray-500">
+                  <p className="text-sm text-grey">
                     {isIt ? "Tutta l'elaborazione avviene in locale sulla CPU del tuo dispositivo. Nessun caricamento, nessun server, nessuna conservazione dei dati. L'unica eccezione è Rinomina con AI, che invia una miniatura a Google Gemini per l'analisi." : <>All processing happens locally using your device&apos;s CPU. No uploads, no servers, no data retention. The only exception is AI Rename, which sends a thumbnail to Google Gemini for analysis.</>}
                   </p>
                 </div>
@@ -225,16 +225,16 @@ export default function ToolInterface({ defaultMode, toolName, compactHero, embe
 
       {/* ── CTA ── */}
       {!hasFiles && !isPro && !inDashboard && !embedded && (
-        <section className="py-16 px-4 sm:px-6 border-t border-gray-100">
+        <section className="py-16 px-4 sm:px-6 border-t border-hair">
           <div className="max-w-xl mx-auto text-center">
-            <h2 className="font-display text-2xl font-semibold text-gray-900 mb-3 tracking-tight">
+            <h2 className="font-display text-2xl font-semibold text-ink mb-3 tracking-tight">
               {isIt ? "Ti serve di più? Passa a Pro." : "Need more? Go Pro."}
             </h2>
-            <p className="text-gray-500 mb-6 text-sm leading-relaxed">
+            <p className="text-grey mb-6 text-sm leading-relaxed">
               {isIt ? `${MAX_FILES_PRO} file alla volta, ${AI_OPS_PRO_PER_DAY} rinomine AI al giorno, download ZIP in blocco e zero pubblicità, tutto a €8,99/mese.` : `${MAX_FILES_PRO} files at a time, ${AI_OPS_PRO_PER_DAY} AI renames a day, bulk ZIP download and zero ads, all for $${PRICE_PRO_MONTHLY}/month.`}
             </p>
             <Link href={isIt ? "/it/prezzi" : "/dashboard/upgrade"}>
-              <button className="inline-flex items-center gap-2 px-5 py-2.5 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors">
+              <button className="inline-flex items-center gap-2 px-5 py-2.5 bg-ink text-white text-sm font-medium rounded-md hover:bg-ink transition-colors">
                 {isIt ? "Vedi i prezzi" : "View pricing"}
                 <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
               </button>
@@ -348,7 +348,7 @@ function DirectiveBar({ value, onChange, isPro, onLockedClick }: DirectiveBarPro
         onClick={onLockedClick}
         className="w-full flex items-center gap-2 px-3 py-2.5 rounded-md border border-dashed border-hair bg-paper text-left hover:border-ink hover:bg-white transition-colors group"
       >
-        <Lock className="h-3.5 w-3.5 text-grey/70 shrink-0" strokeWidth={1.5} />
+        <Lock className="h-3.5 w-3.5 text-grey shrink-0" strokeWidth={1.5} />
         <span className="text-xs text-grey flex-1 truncate">
           <span className="font-medium text-grey">Custom AI directive</span>
           {" — "}
@@ -373,7 +373,7 @@ function DirectiveBar({ value, onChange, isPro, onLockedClick }: DirectiveBarPro
           Add a custom AI directive (e.g.{" "}
           <span className="italic">{placeholder}</span>)
         </span>
-        <ArrowRight className="h-3 w-3 text-grey/70" strokeWidth={1.5} />
+        <ArrowRight className="h-3 w-3 text-grey" strokeWidth={1.5} />
       </button>
     );
   }
@@ -387,7 +387,7 @@ function DirectiveBar({ value, onChange, isPro, onLockedClick }: DirectiveBarPro
         </label>
         <span
           className={`text-[10px] font-mono ${
-            charsLeft < 20 ? "text-amber-600" : "text-grey/70"
+            charsLeft < 20 ? "text-ink" : "text-grey"
           }`}
         >
           {charsLeft}
@@ -399,7 +399,7 @@ function DirectiveBar({ value, onChange, isPro, onLockedClick }: DirectiveBarPro
         rows={2}
         maxLength={200}
         placeholder="e.g. Always include the brand name if visible. Focus on color, material, and product category for ecommerce listings."
-        className="w-full px-2.5 py-2 text-sm border border-hair rounded
+        className="w-full px-2.5 py-2 text-sm border border-ink rounded
                    bg-paper text-ink
                    placeholder-grey/70
                    focus:outline-none focus:ring-2 focus:ring-ink focus:border-transparent
@@ -420,13 +420,13 @@ function DirectiveBar({ value, onChange, isPro, onLockedClick }: DirectiveBarPro
           <button
             type="button"
             onClick={() => onChange("")}
-            className="text-[10px] text-grey/70 hover:text-[#DC2626] ml-auto"
+            className="text-[10px] text-grey hover:text-[#B42318] ml-auto"
           >
             Clear
           </button>
         )}
       </div>
-      <p className="text-[10px] text-grey/70 leading-relaxed">
+      <p className="text-[10px] text-grey leading-relaxed">
         Applied to every AI rename in this batch. Max 200 characters.
       </p>
     </div>
@@ -444,20 +444,20 @@ function FeatureCard({ icon, title, description, highlight }: FeatureCardProps) 
   return (
     <div
       className={cn(
-        "p-5 border border-gray-200 rounded-md bg-white transition-colors",
+        "p-5 border border-hair rounded-md bg-white transition-colors",
         highlight && "border-hair bg-brand-light/30"
       )}
     >
       <div
         className={cn(
           "h-9 w-9 rounded-md border flex items-center justify-center mb-4",
-          highlight ? "border-hair bg-white" : "border-gray-200 bg-gray-50"
+          highlight ? "border-hair bg-white" : "border-hair bg-paper"
         )}
       >
         {icon}
       </div>
-      <h3 className="font-display text-sm font-semibold text-gray-900 mb-1.5">{title}</h3>
-      <p className="text-sm text-gray-500 leading-relaxed">{description}</p>
+      <h3 className="font-display text-sm font-semibold text-ink mb-1.5">{title}</h3>
+      <p className="text-sm text-grey leading-relaxed">{description}</p>
     </div>
   );
 }

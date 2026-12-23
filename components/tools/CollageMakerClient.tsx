@@ -387,8 +387,8 @@ export default function CollageMakerClient() {
           onClick={() => fileInputRef.current?.click()}
           className={`border-2 border-dashed rounded-md p-8 text-center cursor-pointer transition-colors ${
             isDragOver
-              ? "border-[#0EA5E9] bg-[#0EA5E915] dark:bg-[#0EA5E908]"
-              : "border-[#E5E5E5] dark:border-[#2A2A2A] bg-white dark:bg-[#1E1E1E] hover:border-[#A3A3A3]"
+              ? "border-ink bg-[#0EA5E915] "
+              : "border-hair bg-white hover:border-ink"
           }`}
         >
           <input
@@ -399,13 +399,13 @@ export default function CollageMakerClient() {
             onChange={handleFilePick}
             className="hidden"
           />
-          <FileImage className="mx-auto h-10 w-10 text-[#A3A3A3] dark:text-[#737373] mb-3" strokeWidth={1.5} />
-          <p className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5] mb-1">
+          <FileImage className="mx-auto h-10 w-10 text-grey mb-3" strokeWidth={1.5} />
+          <p className="text-sm font-medium text-ink mb-1">
             {files.length === 0
               ? "Drop your photos here or click to browse"
               : `${files.length} photo${files.length !== 1 ? "s" : ""} loaded — drop more`}
           </p>
-          <p className="text-xs text-[#737373] dark:text-[#A3A3A3]">
+          <p className="text-xs text-grey ">
             JPG, PNG, WebP, AVIF · Up to {isPro ? MAX_FILES_PRO : fileLimit} files · No upload
           </p>
         </div>
@@ -416,15 +416,15 @@ export default function CollageMakerClient() {
             {files.map((item, idx) => (
               <div
                 key={item.id}
-                className="flex items-center gap-3 px-3 py-2 bg-white dark:bg-[#1E1E1E] border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md"
+                className="flex items-center gap-3 px-3 py-2 bg-white border border-hair rounded-md"
               >
-                <span className="w-5 text-xs text-[#A3A3A3] font-mono text-right shrink-0">{idx + 1}</span>
-                <FileImage className="h-4 w-4 text-[#A3A3A3] shrink-0" strokeWidth={1.5} />
-                <span className="flex-1 text-xs text-[#171717] dark:text-[#E5E5E5] truncate">{item.file.name}</span>
-                <span className="text-xs text-[#737373] font-mono shrink-0">{formatBytes(item.file.size)}</span>
+                <span className="w-5 text-xs text-grey font-mono text-right shrink-0">{idx + 1}</span>
+                <FileImage className="h-4 w-4 text-grey shrink-0" strokeWidth={1.5} />
+                <span className="flex-1 text-xs text-ink truncate">{item.file.name}</span>
+                <span className="text-xs text-grey font-mono shrink-0">{formatBytes(item.file.size)}</span>
                 <button
                   onClick={(e) => { e.stopPropagation(); removeFile(item.id); }}
-                  className="shrink-0 p-1 rounded hover:bg-[#F5F5F5] dark:hover:bg-[#252525] text-[#A3A3A3] hover:text-[#EF4444]"
+                  className="shrink-0 p-1 rounded hover:bg-paper text-grey hover:text-[#B42318]"
                   aria-label="Remove"
                 >
                   <XCircle className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -436,14 +436,14 @@ export default function CollageMakerClient() {
 
         {/* Settings panel */}
         {files.length > 0 && (
-          <div className="bg-white dark:bg-[#1E1E1E] border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md p-4 space-y-5">
+          <div className="bg-white border border-hair rounded-md p-4 space-y-5">
 
             {/* Layout selector */}
             <div>
-              <label className="block text-xs font-medium text-[#525252] dark:text-[#A3A3A3] mb-2">
+              <label className="block text-xs font-medium text-grey mb-2">
                 Layout
                 {!hasEnough && selectedLayout && (
-                  <span className="ml-2 text-amber-500">
+                  <span className="ml-2 text-ink">
                     ({selectedLayout.cols * selectedLayout.rows - files.length} more photo{selectedLayout.cols * selectedLayout.rows - files.length !== 1 ? "s" : ""} needed)
                   </span>
                 )}
@@ -454,7 +454,7 @@ export default function CollageMakerClient() {
                     <button
                       key={l.id}
                       disabled
-                      className="px-3 py-1.5 text-xs rounded border border-[#E5E5E5] dark:border-[#2A2A2A] text-[#A3A3A3] cursor-not-allowed"
+                      className="px-3 py-1.5 text-xs rounded border border-hair text-grey cursor-not-allowed"
                     >
                       {l.label}
                     </button>
@@ -469,10 +469,10 @@ export default function CollageMakerClient() {
                         disabled={!isCompatible}
                         className={`px-3 py-1.5 text-xs rounded border transition-colors ${
                           isSelected && isCompatible
-                            ? "border-[#0EA5E9] bg-[#0EA5E910] text-[#0EA5E9] font-medium"
+                            ? "border-ink bg-[#0EA5E910] text-ink font-medium"
                             : isCompatible
-                            ? "border-[#E5E5E5] dark:border-[#2A2A2A] text-[#525252] dark:text-[#A3A3A3] hover:border-[#0EA5E9] hover:text-[#0EA5E9]"
-                            : "border-[#E5E5E5] dark:border-[#2A2A2A] text-[#D1D1D1] dark:text-[#3A3A3A] cursor-not-allowed"
+                            ? "border-hair text-grey hover:border-ink hover:text-ink"
+                            : "border-hair text-ink cursor-not-allowed"
                         }`}
                       >
                         {l.label}
@@ -481,7 +481,7 @@ export default function CollageMakerClient() {
                   })}
               </div>
               {selectedLayout && (
-                <p className="mt-1.5 text-[11px] text-[#A3A3A3]">
+                <p className="mt-1.5 text-[11px] text-grey">
                   Uses the first {selectedLayout.cols * selectedLayout.rows} photos. {files.length > selectedLayout.cols * selectedLayout.rows && `(${files.length - selectedLayout.cols * selectedLayout.rows} extra ignored)`}
                 </p>
               )}
@@ -490,8 +490,8 @@ export default function CollageMakerClient() {
             {/* Gap slider */}
             <div>
               <div className="flex items-center justify-between mb-2">
-                <label className="text-xs font-medium text-[#525252] dark:text-[#A3A3A3]">
-                  Gap between photos: <span className="text-[#171717] dark:text-[#E5E5E5] font-semibold">{gapPx}px</span>
+                <label className="text-xs font-medium text-grey ">
+                  Gap between photos: <span className="text-ink font-semibold">{gapPx}px</span>
                 </label>
               </div>
               <input
@@ -500,13 +500,13 @@ export default function CollageMakerClient() {
                 max={40}
                 value={gapPx}
                 onChange={(e) => setGapPx(Number(e.target.value))}
-                className="w-full accent-[#0EA5E9]"
+                className="w-full accent-ink"
               />
             </div>
 
             {/* Background color */}
             <div>
-              <label className="block text-xs font-medium text-[#525252] dark:text-[#A3A3A3] mb-2">
+              <label className="block text-xs font-medium text-grey mb-2">
                 Background / gap color
               </label>
               <div className="flex items-center gap-3">
@@ -522,8 +522,8 @@ export default function CollageMakerClient() {
                     onClick={() => setBgColor(preset.value)}
                     className={`w-7 h-7 rounded-md border-2 transition-all ${
                       bgColor === preset.value
-                        ? "border-[#0EA5E9] scale-110"
-                        : "border-[#E5E5E5] dark:border-[#3A3A3A] hover:border-[#A3A3A3]"
+                        ? "border-ink scale-110"
+                        : "border-hair hover:border-ink"
                     }`}
                     style={{ background: preset.value }}
                     aria-label={preset.label}
@@ -541,19 +541,19 @@ export default function CollageMakerClient() {
                   <div
                     className={`w-7 h-7 rounded-md border-2 transition-all ${
                       !["#FFFFFF","#000000","#9CA3AF"].includes(bgColor)
-                        ? "border-[#0EA5E9] scale-110"
-                        : "border-[#E5E5E5] dark:border-[#3A3A3A]"
+                        ? "border-ink scale-110"
+                        : "border-hair "
                     }`}
                     style={{ background: bgColor }}
                   />
                 </div>
-                <span className="text-xs text-[#737373] font-mono">{bgColor.toUpperCase()}</span>
+                <span className="text-xs text-grey font-mono">{bgColor.toUpperCase()}</span>
               </div>
             </div>
 
             {/* Fit mode */}
             <div>
-              <label className="block text-xs font-medium text-[#525252] dark:text-[#A3A3A3] mb-2">
+              <label className="block text-xs font-medium text-grey mb-2">
                 Photo fit
               </label>
               <div className="flex gap-2">
@@ -564,15 +564,15 @@ export default function CollageMakerClient() {
                     onClick={() => setFitMode(m)}
                     className={`px-3 py-1.5 text-xs rounded border transition-colors ${
                       fitMode === m
-                        ? "border-[#0EA5E9] bg-[#0EA5E910] text-[#0EA5E9] font-medium"
-                        : "border-[#E5E5E5] dark:border-[#2A2A2A] text-[#525252] dark:text-[#A3A3A3] hover:border-[#0EA5E9] hover:text-[#0EA5E9]"
+                        ? "border-ink bg-[#0EA5E910] text-ink font-medium"
+                        : "border-hair text-grey hover:border-ink hover:text-ink"
                     }`}
                   >
                     {m === "cover" ? "Cover (fill & crop)" : "Contain (show full)"}
                   </button>
                 ))}
               </div>
-              <p className="mt-1.5 text-[11px] text-[#A3A3A3]">
+              <p className="mt-1.5 text-[11px] text-grey">
                 {fitMode === "cover"
                   ? "Each photo fills its cell — edges may be cropped to match the aspect ratio."
                   : "Full photo is visible with letterbox/pillarbox padding in the background color."}
@@ -581,7 +581,7 @@ export default function CollageMakerClient() {
 
             {/* Output size */}
             <div>
-              <label className="block text-xs font-medium text-[#525252] dark:text-[#A3A3A3] mb-2">
+              <label className="block text-xs font-medium text-grey mb-2">
                 Output size (long side)
               </label>
               <div className="flex flex-wrap gap-2">
@@ -592,8 +592,8 @@ export default function CollageMakerClient() {
                     onClick={() => setOutputLongSide(sz)}
                     className={`px-3 py-1.5 text-xs rounded border transition-colors ${
                       outputLongSide === sz
-                        ? "border-[#0EA5E9] bg-[#0EA5E910] text-[#0EA5E9] font-medium"
-                        : "border-[#E5E5E5] dark:border-[#2A2A2A] text-[#525252] dark:text-[#A3A3A3] hover:border-[#0EA5E9] hover:text-[#0EA5E9]"
+                        ? "border-ink bg-[#0EA5E910] text-ink font-medium"
+                        : "border-hair text-grey hover:border-ink hover:text-ink"
                     }`}
                   >
                     {sz}px
@@ -604,7 +604,7 @@ export default function CollageMakerClient() {
 
             {/* Output format */}
             <div>
-              <label className="block text-xs font-medium text-[#525252] dark:text-[#A3A3A3] mb-2">
+              <label className="block text-xs font-medium text-grey mb-2">
                 Output format
               </label>
               <div className="flex gap-2">
@@ -615,20 +615,20 @@ export default function CollageMakerClient() {
                     onClick={() => setOutputFormat(fmt)}
                     className={`px-3 py-1.5 text-xs rounded border uppercase transition-colors ${
                       outputFormat === fmt
-                        ? "border-[#0EA5E9] bg-[#0EA5E910] text-[#0EA5E9] font-medium"
-                        : "border-[#E5E5E5] dark:border-[#2A2A2A] text-[#525252] dark:text-[#A3A3A3] hover:border-[#0EA5E9] hover:text-[#0EA5E9]"
+                        ? "border-ink bg-[#0EA5E910] text-ink font-medium"
+                        : "border-hair text-grey hover:border-ink hover:text-ink"
                     }`}
                   >
                     {fmt}
                   </button>
                 ))}
               </div>
-              <p className="mt-1 text-[11px] text-[#A3A3A3]">
+              <p className="mt-1 text-[11px] text-grey">
                 JPG = smaller file (92% quality). PNG = lossless, larger.
               </p>
             </div>
 
-            <div className="text-[11px] text-[#A3A3A3] border-t border-[#F0F0F0] dark:border-[#2A2A2A] pt-3">
+            <div className="text-[11px] text-grey border-t border-hair pt-3">
               All processing happens in your browser. Photos never leave your device.
             </div>
           </div>
@@ -641,7 +641,7 @@ export default function CollageMakerClient() {
               <button
                 onClick={generate}
                 disabled={!canGenerate}
-                className="flex-1 bg-[#171717] dark:bg-white text-white dark:text-[#171717] px-4 py-2.5 rounded-md text-sm font-medium hover:bg-[#262626] dark:hover:bg-[#E5E5E5] transition-colors disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                className="flex-1 bg-ink text-white px-4 py-2.5 rounded-md text-sm font-medium hover:bg-ink/85 transition-colors disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-2"
               >
                 <LayoutGrid className="h-4 w-4" strokeWidth={1.5} />
                 {uiState === "done"
@@ -652,7 +652,7 @@ export default function CollageMakerClient() {
             {uiState === "done" && resultBlob && (
               <button
                 onClick={download}
-                className="flex-1 bg-[#0EA5E9] text-white px-4 py-2.5 rounded-md text-sm font-medium hover:bg-[#0284C7] transition-colors flex items-center justify-center gap-2"
+                className="flex-1 bg-ink text-white px-4 py-2.5 rounded-md text-sm font-medium hover:bg-ink/85 transition-colors flex items-center justify-center gap-2"
               >
                 <Download className="h-4 w-4" strokeWidth={1.5} />
                 Download collage ({outputFormat.toUpperCase()})
@@ -660,7 +660,7 @@ export default function CollageMakerClient() {
             )}
             <button
               onClick={reset}
-              className="px-4 py-2.5 rounded-md text-sm font-medium text-[#737373] hover:text-[#171717] dark:hover:text-[#E5E5E5] border border-[#E5E5E5] dark:border-[#2A2A2A] hover:border-[#A3A3A3] transition-colors flex items-center gap-1.5"
+              className="px-4 py-2.5 rounded-md text-sm font-medium text-grey hover:text-ink border border-hair hover:border-ink transition-colors flex items-center gap-1.5"
             >
               <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.5} />
               Clear
@@ -671,18 +671,18 @@ export default function CollageMakerClient() {
         {/* Generating state */}
         {uiState === "generating" && (
           <div className="text-center py-10">
-            <Loader2 className="mx-auto h-10 w-10 text-[#0EA5E9] animate-spin mb-4" strokeWidth={1.5} />
-            <p className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5]">Creating your collage...</p>
-            <p className="text-xs text-[#737373] dark:text-[#A3A3A3] mt-1">Processing in your browser</p>
+            <Loader2 className="mx-auto h-10 w-10 text-ink animate-spin mb-4" strokeWidth={1.5} />
+            <p className="text-sm font-medium text-ink ">Creating your collage...</p>
+            <p className="text-xs text-grey mt-1">Processing in your browser</p>
           </div>
         )}
 
         {/* Success — preview */}
         {uiState === "done" && resultUrl && (
           <div className="space-y-3">
-            <div className="flex items-center gap-2 p-3 bg-emerald-50 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-900 rounded-md">
-              <CheckCircle2 className="h-5 w-5 text-emerald-600 dark:text-emerald-500 shrink-0" strokeWidth={2} />
-              <span className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5]">
+            <div className="flex items-center gap-2 p-3 bg-lime/50 border border-ink rounded-md">
+              <CheckCircle2 className="h-5 w-5 text-ink shrink-0" strokeWidth={2} />
+              <span className="text-sm font-semibold text-ink ">
                 Collage ready — {formatBytes(resultBlob?.size ?? 0)}
               </span>
             </div>
@@ -691,7 +691,7 @@ export default function CollageMakerClient() {
             <img
               src={resultUrl}
               alt="Collage preview"
-              className="w-full rounded-md border border-[#E5E5E5] dark:border-[#2A2A2A]"
+              className="w-full rounded-md border border-hair "
               style={{ maxHeight: 400, objectFit: "contain", background: "#F8F8F8" }}
             />
           </div>
@@ -699,17 +699,17 @@ export default function CollageMakerClient() {
 
         {/* Error state */}
         {uiState === "error" && errorMsg && (
-          <div className="flex items-center gap-2 p-3 bg-red-50 dark:bg-red-950/20 border border-red-200 dark:border-red-900 rounded-md">
-            <AlertCircle className="h-5 w-5 text-red-600 dark:text-red-500 shrink-0" strokeWidth={2} />
-            <span className="text-sm text-red-700 dark:text-red-400">{errorMsg}</span>
+          <div className="flex items-center gap-2 p-3 bg-white border border-[#B42318] rounded-md">
+            <AlertCircle className="h-5 w-5 text-[#B42318] shrink-0" strokeWidth={2} />
+            <span className="text-sm text-[#B42318] ">{errorMsg}</span>
           </div>
         )}
 
         {/* Pro banner */}
         {showProBanner && !isPro && (
-          <div className="p-3 bg-[#FFF8EB] dark:bg-yellow-950/20 border border-yellow-200 dark:border-yellow-900 rounded-md flex items-center gap-2">
-            <AlertCircle className="h-4 w-4 text-yellow-700 dark:text-yellow-500 shrink-0" strokeWidth={2} />
-            <p className="text-xs text-yellow-900 dark:text-yellow-200">
+          <div className="p-3 bg-paper border border-ink rounded-md flex items-center gap-2">
+            <AlertCircle className="h-4 w-4 text-ink shrink-0" strokeWidth={2} />
+            <p className="text-xs text-ink ">
               Free tier: max {fileLimit} photos. Upgrade to Pro for up to {MAX_FILES_PRO}.
             </p>
           </div>

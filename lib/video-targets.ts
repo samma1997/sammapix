@@ -19,15 +19,15 @@ const TARGETS: VideoTarget[] = [
   {
     slug: "whatsapp",
     platform: "WhatsApp",
-    targetMB: 16,
-    limitLabel: "16 MB",
+    targetMB: 64,
+    limitLabel: "64 MB",
     titleKeyword: "Compress Video for WhatsApp",
     metaDescription:
-      "Compress a video to send on WhatsApp without losing quality. Free, no upload, no signup. SammaPix shrinks your MP4 under WhatsApp's 16 MB limit right in your browser.",
+      "Compress a video to send on WhatsApp. Free, no upload, no signup. SammaPix shrinks your MP4 under WhatsApp's 64 MB limit right in your browser.",
     ogDescription:
-      "Shrink any video under WhatsApp's 16 MB limit in your browser. No upload, no signup, before/after compare.",
+      "Shrink any video under WhatsApp's 64 MB limit in your browser. No upload, no signup, before/after compare.",
     useCase:
-      "WhatsApp rejects videos larger than 16 MB and compresses the rest into a blurry mess. Compress it yourself first to stay sharp and under the limit.",
+      "WhatsApp limits the size of the videos you send and shrinks them its own way. Compress yours first, so you decide how it looks and it fits under the limit.",
     keywords: [
       "compress video for whatsapp",
       "whatsapp video size limit",
@@ -39,11 +39,11 @@ const TARGETS: VideoTarget[] = [
     faqs: [
       {
         q: "What is the maximum video size for WhatsApp?",
-        a: "WhatsApp limits videos to 16 MB for most accounts, which is roughly 90 seconds to 3 minutes depending on quality. Anything larger is rejected or heavily re-compressed by WhatsApp itself, which is what causes blurry sends. Compressing to 1080p with a small or balanced preset usually lands well under 16 MB.",
+        a: "WhatsApp’s help page gives 64 MB, and up to 100 MB on fast connections. It used to be 16 MB, a number many guides still repeat. To send a bigger file, send the video as a document: the limit there is 2 GB.",
       },
       {
-        q: "How do I compress a video for WhatsApp without losing quality?",
-        a: "Use the target-size mode set to 16 MB and keep the 1080p downscale on. SammaPix re-encodes the video in your browser with WebCodecs and shows the estimated size live, so you can confirm it fits before downloading. Audio is kept untouched.",
+        q: "How do I compress a video for WhatsApp and keep it looking good?",
+        a: "Use the target-size mode set to 64 MB and keep the 1080p downscale on. SammaPix re-encodes the video in your browser with WebCodecs and shows the estimated size live, so you can confirm it fits before downloading. Audio is kept untouched.",
       },
       {
         q: "Is my video uploaded anywhere?",
@@ -51,7 +51,7 @@ const TARGETS: VideoTarget[] = [
       },
       {
         q: "Why does WhatsApp make my videos blurry?",
-        a: "When a video is over the limit, WhatsApp applies its own aggressive compression with no quality control. By compressing it yourself first, you decide the trade-off and keep it sharp.",
+        a: "WhatsApp compresses videos on its own before sending them, usually to 480p or 720p. To avoid that, compress it yourself and send it as a document: WhatsApp delivers documents as they are.",
       },
     ],
     related: ["email", "discord", "instagram"],
@@ -99,19 +99,19 @@ const TARGETS: VideoTarget[] = [
   {
     slug: "discord",
     platform: "Discord",
-    targetMB: 25,
-    limitLabel: "25 MB",
+    targetMB: 10,
+    limitLabel: "10 MB",
     titleKeyword: "Compress Video for Discord",
     metaDescription:
-      "Compress a video to upload on Discord without Nitro. Free, no upload, no signup. SammaPix shrinks your MP4 under Discord's 25 MB limit right in your browser.",
+      "Compress a video to upload on Discord without Nitro. Free, no upload, no signup. SammaPix shrinks your MP4 under Discord's 10 MB limit right in your browser.",
     ogDescription:
-      "Shrink any video under Discord's 25 MB upload limit, in your browser. No upload, no signup, no Nitro.",
+      "Shrink any video under Discord's 10 MB upload limit, in your browser. No upload, no signup, no Nitro.",
     useCase:
-      "Discord limits uploads to 25 MB without Nitro. Compress your clip to share it in any server or DM without paying for a subscription.",
+      "Discord limits uploads to 10 MB without Nitro. Compress your clip to share it in any server or DM without paying for a subscription.",
     keywords: [
       "compress video for discord",
       "discord video size limit",
-      "discord 25mb limit",
+      "discord 10mb limit",
       "reduce video size for discord",
       "compress video discord no nitro",
       "upload video to discord",
@@ -119,11 +119,11 @@ const TARGETS: VideoTarget[] = [
     faqs: [
       {
         q: "What is the upload size limit on Discord?",
-        a: "Discord allows uploads up to 25 MB on the free tier (larger with Nitro). Compressing your video to 1080p under 25 MB lets you post it in any channel or DM without Nitro.",
+        a: "Discord allows uploads up to 10 MB on the free tier (larger with Nitro). Compressing your video to 1080p under 10 MB lets you post it in any channel or DM without Nitro.",
       },
       {
         q: "How do I compress a video for Discord?",
-        a: "Set the target size to 25 MB and keep the 1080p downscale on. SammaPix re-encodes the video locally with WebCodecs and shows the estimated size live so you know it will upload.",
+        a: "Set the target size to 10 MB and keep the 1080p downscale on. SammaPix re-encodes the video locally with WebCodecs and shows the estimated size live so you know it will upload.",
       },
       {
         q: "Does the video get uploaded to SammaPix?",
@@ -131,7 +131,7 @@ const TARGETS: VideoTarget[] = [
       },
       {
         q: "Will the quality drop a lot?",
-        a: "You control it. The before and after player lets you compare both versions at the same frame so you can keep it sharp while still fitting under 25 MB.",
+        a: "You control it. The before and after player lets you compare both versions at the same frame so you can keep it sharp while still fitting under 10 MB.",
       },
     ],
     related: ["whatsapp", "email", "instagram"],

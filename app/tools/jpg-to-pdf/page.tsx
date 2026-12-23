@@ -134,7 +134,7 @@ export default function JpgToPdfPage() {
       />
       <MetaViewContent contentName="JPG to PDF" contentCategory="tool" />
 
-      <main className="min-h-screen bg-white dark:bg-[#191919]">
+      <main className="min-h-screen bg-white">
         {/* Hero — Split layout */}
         <section className="flex flex-col gap-3 bg-white px-4 pb-7 pt-5 text-ink md:gap-5 md:px-14 md:pb-16 md:pt-10">
         <ToolHero
@@ -173,13 +173,13 @@ export default function JpgToPdfPage() {
               },
             ].map((s) => (
               <div key={s.step} className="text-center">
-                <div className="inline-flex items-center justify-center h-8 w-8 rounded-full bg-paper text-sm font-bold text-ink mb-3">
+                <div className="mb-3 flex h-10 w-10 items-center justify-center bg-lime font-display text-lg font-bold text-ink">
                   {s.step}
                 </div>
                 <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
                   {s.title}
                 </h3>
-                <p className="text-xs text-grey leading-[1.65]">{s.desc}</p>
+                <p className="text-[13px] md:text-sm text-grey leading-[1.65]">{s.desc}</p>
               </div>
             ))}
           </div>
@@ -204,15 +204,15 @@ export default function JpgToPdfPage() {
             {faqSchema.mainEntity.map((faq, i) => (
               <details
                 key={i}
-                className="group border border-hair"
+                className="group border-b border-ink"
               >
-                <summary className="flex items-center justify-between px-4 py-3 cursor-pointer text-sm font-medium text-ink hover:bg-paper">
+                <summary className="flex items-center justify-between px-4 py-3 cursor-pointer text-[15px] md:text-base font-bold text-ink hover:bg-paper">
                   {faq.name}
                   <span className="text-grey group-open:rotate-45 transition-transform text-lg leading-none">
                     +
                   </span>
                 </summary>
-                <div className="px-4 pb-4 text-xs text-grey leading-relaxed">
+                <div className="px-4 pb-4 text-[13px] md:text-sm text-grey leading-[1.65]">
                   {faq.acceptedAnswer.text}
                 </div>
               </details>
@@ -221,7 +221,7 @@ export default function JpgToPdfPage() {
         </section>
 
         {/* Related tools */}
-        <div className="max-w-[760px] px-[18px] md:px-14 pb-16">
+        <div>
           <RelatedTools toolId="jpg-to-pdf" />
         </div>
       </main>

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import LegalPage from "@/components/legal/LegalPage";
 import Link from "next/link";
 import { APP_URL } from "@/lib/constants";
 
@@ -20,18 +21,31 @@ export const metadata: Metadata = {
   },
 };
 
+const SECTIONS = [
+  { n: "01", label: "Acceptance" },
+  { n: "02", label: "Description of service" },
+  { n: "03", label: "Account responsibilities" },
+  { n: "04", label: "Acceptable use" },
+  { n: "05", label: "Free and Pro plans" },
+  { n: "06", label: "Your files: liability and no storage" },
+  { n: "07", label: "Payment and refunds" },
+  { n: "08", label: "AI tools disclaimer" },
+  { n: "09", label: "Subscription termination" },
+  { n: "10", label: "Intellectual property" },
+  { n: "11", label: "Third-party services" },
+  { n: "12", label: "Disclaimers" },
+  { n: "13", label: "Limitation of liability" },
+  { n: "14", label: "Indemnification" },
+  { n: "15", label: "Email communications" },
+  { n: "16", label: "Governing law" },
+  { n: "17", label: "Changes to terms" },
+  { n: "18", label: "Miscellaneous" },
+  { n: "19", label: "Contact" },
+];
+
 export default function TermsPage() {
   return (
-    <div className="mx-auto max-w-[800px] px-4 pb-16 pt-8 text-ink sm:px-6 md:pt-14">
-      <header className="mb-10 border-b-[1.5px] border-ink pb-8">
-        <p className="m-0 font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-grey">Legal · Last updated December 23, 2026</p>
-        <h1 className="m-0 mt-3 font-display text-[40px] font-bold leading-[1.02] tracking-[-0.05em] md:text-[60px]">
-          Terms <span className="bg-lime px-1.5">of Service</span>
-        </h1>
-      </header>
-
-      {/* Body */}
-      <div className="blog-art legal space-y-10">
+    <LegalPage doc="terms" locale="en" title="Terms of Service" sections={SECTIONS} start={0}>
 
         {/* 1. Acceptance */}
         <section>
@@ -535,13 +549,12 @@ export default function TermsPage() {
         </section>
 
         {/* Disclaimer */}
-        <div className="border-t border-[#E5E5E5] dark:border-[#2A2A2A] pt-6 text-xs text-[#A3A3A3] dark:text-[#737373]">
+        <div className="border-t border-[#E5E5E5] dark:border-[#2A2A2A] pt-6 text-xs text-grey dark:text-[#737373]">
           <p>
             This Terms of Service document is provided for informational purposes and reflects our current policies as of the date shown above. This document does not constitute legal advice. Consult with a qualified attorney for legal advice specific to your situation.
           </p>
         </div>
 
-      </div>
-    </div>
+    </LegalPage>
   );
 }

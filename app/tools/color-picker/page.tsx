@@ -57,19 +57,19 @@ export const metadata: Metadata = {
 
 const features = [
   {
-    icon: <Copy className="h-5 w-5 text-gray-700" strokeWidth={1.5} />,
+    icon: <Copy className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "HEX / RGB / HSL",
     description:
       "One click copies the color in your preferred format. Designers grab HEX, frontend devs RGB, creative tools HSL — all three always available.",
   },
   {
-    icon: <Palette className="h-5 w-5 text-gray-700" strokeWidth={1.5} />,
+    icon: <Palette className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "Auto palette extraction",
     description:
       "SammaPix runs k-means clustering on the image to surface the 6 most dominant colors. Great for brand matching or moodboards.",
   },
   {
-    icon: <Shield className="h-5 w-5 text-gray-700" strokeWidth={1.5} />,
+    icon: <Shield className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "Fully browser-based",
     description:
       "Everything runs on the Canvas API in your tab. Images never upload, colors never leave your device.",
@@ -121,7 +121,7 @@ export default function ColorPickerPage() {
 
       {/* Features */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
           <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Why pick colors from images in the browser?
           </h2>
@@ -129,9 +129,9 @@ export default function ColorPickerPage() {
             {features.map((f) => (
               <div
                 key={f.title}
-                className="p-5 border border-hair bg-white"
+                className="rounded-2xl bg-white p-5 shadow-[inset_0_0_0_1.5px_#0A0A0A]"
               >
-                <div className="h-9 w-9 border border-hair bg-paper flex items-center justify-center mb-4">
+                <div className="mb-4 flex h-10 w-10 items-center justify-center bg-lime">
                   {f.icon}
                 </div>
                 <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
@@ -146,15 +146,15 @@ export default function ColorPickerPage() {
 
       {/* SEO content */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
           <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             HEX, RGB, HSL &mdash; which format do you need?
           </h2>
           <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-4">
-            HEX (like <code className="text-xs bg-paper px-1 py-0.5">#A855F7</code>)
-            is the web default &mdash; short, unambiguous, works everywhere CSS runs. RGB (<code className="text-xs bg-paper px-1 py-0.5">rgb(168,
+            HEX (like <code className="bg-paper px-1.5 py-0.5 font-mono text-[13px] text-ink">#A855F7</code>)
+            is the web default &mdash; short, unambiguous, works everywhere CSS runs. RGB (<code className="bg-paper px-1.5 py-0.5 font-mono text-[13px] text-ink">rgb(168,
             85, 247)</code>) exposes red, green and blue channels independently, useful when you need to
-            mix with transparency or compute deltas. HSL (<code className="text-xs bg-paper px-1 py-0.5">hsl(270,
+            mix with transparency or compute deltas. HSL (<code className="bg-paper px-1.5 py-0.5 font-mono text-[13px] text-ink">hsl(270,
             91%, 65%)</code>) separates hue, saturation and lightness &mdash; ideal for building tint ramps or
             adjusting a color perceptually.
           </p>

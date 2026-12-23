@@ -223,7 +223,7 @@ export default function InstagramGridSplitterPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }}
       />
 
-      <main className="min-h-screen bg-white dark:bg-[#191919]">
+      <main className="min-h-screen bg-white">
         {/* Hero */}
         <section className="flex flex-col gap-3 bg-white px-4 pb-7 pt-5 text-ink md:gap-5 md:px-14 md:pb-16 md:pt-10">
         <ToolHero
@@ -282,7 +282,7 @@ export default function InstagramGridSplitterPage() {
           <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Tips for a great Instagram puzzle feed
           </h2>
-          <ul className="text-sm text-grey mb-6 leading-relaxed space-y-2 list-disc list-inside">
+          <ul className="text-[15px] md:text-base text-grey mb-6 leading-[1.65] space-y-2 list-disc list-inside">
             <li>
               Use a high-resolution image. Instagram compresses uploads, so start with at least
               1080px width per column (3240px+ for a 3-column grid).
@@ -309,9 +309,9 @@ export default function InstagramGridSplitterPage() {
             {faqSchema.mainEntity.map((q) => (
               <div
                 key={q.name}
-                className="border border-hair p-4"
+                className="rounded-2xl bg-white p-5 shadow-[inset_0_0_0_1.5px_#0A0A0A]"
               >
-                <p className="text-[15px] md:text-base font-medium text-ink mb-1">
+                <p className="text-[15px] md:text-base font-bold text-ink mb-1">
                   {q.name}
                 </p>
                 <p className="text-[15px] md:text-base text-grey">

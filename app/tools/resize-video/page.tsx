@@ -42,9 +42,9 @@ export const metadata: Metadata = {
 };
 
 const features = [
-  { icon: <Gauge className="h-5 w-5 text-gray-700" strokeWidth={1.5} />, title: "Clean presets", description: "Resize to 1080p, 720p, 480p or 360p with one tap. The aspect ratio is always preserved, so nothing gets stretched." },
-  { icon: <Shield className="h-5 w-5 text-gray-700" strokeWidth={1.5} />, title: "Nothing is uploaded", description: "The resize runs entirely in your browser via WebCodecs. Your video stays on your device, private and fast." },
-  { icon: <Zap className="h-5 w-5 text-gray-700" strokeWidth={1.5} />, title: "Smaller files too", description: "Lower resolution means a much smaller file. Dropping 4K to 1080p alone removes around 75% of the data before any quality compression." },
+  { icon: <Gauge className="h-5 w-5 text-ink" strokeWidth={1.5} />, title: "Clean presets", description: "Resize to 1080p, 720p, 480p or 360p with one tap. The aspect ratio is always preserved, so nothing gets stretched." },
+  { icon: <Shield className="h-5 w-5 text-ink" strokeWidth={1.5} />, title: "Nothing is uploaded", description: "The resize runs entirely in your browser via WebCodecs. Your video stays on your device, private and fast." },
+  { icon: <Zap className="h-5 w-5 text-ink" strokeWidth={1.5} />, title: "Smaller files too", description: "Lower resolution means a much smaller file. Dropping 4K to 1080p alone removes around 75% of the data before any quality compression." },
 ];
 
 export default function ResizeVideoPage() {
@@ -71,12 +71,12 @@ export default function ResizeVideoPage() {
       ]} proTip={{ text: "For sharing on chat or social, 720p is usually the sweet spot — clearly sharp on phones while much lighter than 1080p or 4K.", linkLabel: "Compress to a target size", linkHref: "/tools/compress-video" }} />
 
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
           <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">Why resize a video in your browser</h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {features.map((f) => (
-              <div key={f.title} className="p-5 border border-hair bg-white">
-                <div className="h-9 w-9 border border-hair bg-paper flex items-center justify-center mb-4">{f.icon}</div>
+              <div key={f.title} className="rounded-2xl bg-white p-5 shadow-[inset_0_0_0_1.5px_#0A0A0A]">
+                <div className="mb-4 flex h-10 w-10 items-center justify-center bg-lime">{f.icon}</div>
                 <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">{f.title}</h3>
                 <p className="text-[15px] md:text-base text-grey leading-[1.65]">{f.description}</p>
               </div>

@@ -268,14 +268,14 @@ export default function IcoGeneratorClient() {
     <div className="max-w-3xl mx-auto px-4 sm:px-6 pt-6 pb-16">
       {/* Error banner */}
       {error && (
-        <div className="mb-4 flex items-start justify-between gap-3 px-4 py-3 border border-[#FECACA] bg-[#FEF2F2] dark:bg-[#1C0000] dark:border-[#991B1B] rounded-md">
+        <div className="mb-4 flex items-start justify-between gap-3 px-4 py-3 border border-[#B42318] bg-white rounded-md">
           <div className="flex items-start gap-2">
-            <AlertCircle className="h-4 w-4 text-[#DC2626] shrink-0 mt-0.5" strokeWidth={1.5} />
-            <p className="text-xs text-[#B91C1C] dark:text-[#F87171]">{error}</p>
+            <AlertCircle className="h-4 w-4 text-[#B42318] shrink-0 mt-0.5" strokeWidth={1.5} />
+            <p className="text-xs text-[#B42318] ">{error}</p>
           </div>
           <button
             onClick={() => setError(null)}
-            className="shrink-0 text-[#DC2626] hover:text-[#991B1B] text-xs font-medium"
+            className="shrink-0 text-[#B42318] hover:text-[#B42318] text-xs font-medium"
             aria-label="Dismiss"
           >
             &times;
@@ -292,8 +292,8 @@ export default function IcoGeneratorClient() {
           className={[
             "border-2 border-dashed rounded-lg p-8 sm:p-12 text-center cursor-pointer transition-colors",
             isDragOver
-              ? "border-[#0EA5E9] bg-[#0EA5E9]/5"
-              : "border-[#D4D4D4] dark:border-[#444] bg-[#FAFAFA] dark:bg-[#1E1E1E] hover:border-[#A3A3A3] hover:bg-[#F5F5F5] dark:hover:bg-[#252525]",
+              ? "border-ink bg-lime/50"
+              : "border-ink bg-paper hover:border-ink hover:bg-paper ",
           ].join(" ")}
           onClick={() => fileInputRef.current?.click()}
           onKeyDown={(e) => {
@@ -317,24 +317,24 @@ export default function IcoGeneratorClient() {
             onChange={handleFileInput}
           />
           <div className="flex flex-col items-center gap-3">
-            <div className="h-12 w-12 rounded-lg border border-[#E5E5E5] dark:border-[#333] bg-white dark:bg-[#252525] flex items-center justify-center">
+            <div className="h-12 w-12 rounded-lg border border-hair bg-white flex items-center justify-center">
               <Upload
                 className={[
                   "h-6 w-6 transition-colors",
-                  isDragOver ? "text-[#0EA5E9]" : "text-[#737373]",
+                  isDragOver ? "text-ink" : "text-grey",
                 ].join(" ")}
                 strokeWidth={1.5}
               />
             </div>
             <div>
-              <p className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5] mb-1">
+              <p className="text-sm font-medium text-ink mb-1">
                 Drop an image or click to browse
               </p>
-              <p className="text-xs text-[#737373]">
+              <p className="text-xs text-grey">
                 PNG, SVG, JPG, WebP, or GIF &mdash; square source works best
               </p>
             </div>
-            <p className="text-xs text-[#A3A3A3]">
+            <p className="text-xs text-grey">
               100% in your browser &mdash; file never leaves your device &middot; max 20 MB
             </p>
           </div>
@@ -345,8 +345,8 @@ export default function IcoGeneratorClient() {
       {uiState === "preview" && sourcePreview && (
         <div className="space-y-5">
           {/* Source preview */}
-          <div className="flex items-start gap-4 p-4 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md bg-white dark:bg-[#1E1E1E]">
-            <div className="shrink-0 w-20 h-20 rounded-md overflow-hidden border border-[#E5E5E5] dark:border-[#2A2A2A] bg-[#F5F5F5] dark:bg-[#252525] flex items-center justify-center">
+          <div className="flex items-start gap-4 p-4 border border-hair rounded-md bg-white ">
+            <div className="shrink-0 w-20 h-20 rounded-md overflow-hidden border border-hair bg-paper flex items-center justify-center">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={sourcePreview}
@@ -357,15 +357,15 @@ export default function IcoGeneratorClient() {
               />
             </div>
             <div className="flex-1 min-w-0">
-              <p className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5] truncate">
+              <p className="text-sm font-medium text-ink truncate">
                 {sourceFile?.name}
               </p>
-              <p className="text-xs text-[#A3A3A3] mt-0.5">
+              <p className="text-xs text-grey mt-0.5">
                 {sourceFile ? formatBytes(sourceFile.size) : ""}
               </p>
               <button
                 onClick={handleReset}
-                className="mt-2 text-xs text-[#737373] hover:text-[#171717] dark:hover:text-[#E5E5E5] transition-colors"
+                className="mt-2 text-xs text-grey hover:text-ink transition-colors"
               >
                 Choose a different image
               </button>
@@ -373,8 +373,8 @@ export default function IcoGeneratorClient() {
           </div>
 
           {/* Size selection */}
-          <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg p-5 bg-white dark:bg-[#1E1E1E]">
-            <p className="text-xs font-medium text-[#525252] dark:text-[#A3A3A3] mb-2">
+          <div className="border border-hair rounded-lg p-5 bg-white ">
+            <p className="text-xs font-medium text-grey mb-2">
               Sizes to include in the .ico file
             </p>
             <div className="flex flex-wrap gap-2">
@@ -387,8 +387,8 @@ export default function IcoGeneratorClient() {
                     className={[
                       "px-3 py-1.5 text-xs font-medium rounded-md border transition-colors",
                       isOn
-                        ? "border-[#171717] dark:border-white bg-[#171717] dark:bg-white text-white dark:text-[#171717]"
-                        : "border-[#E5E5E5] dark:border-[#333] bg-white dark:bg-[#252525] text-[#525252] dark:text-[#A3A3A3] hover:border-[#A3A3A3]",
+                        ? "border-ink bg-ink text-white "
+                        : "border-hair bg-white text-grey hover:border-ink",
                     ].join(" ")}
                   >
                     {size}&times;{size}
@@ -396,7 +396,7 @@ export default function IcoGeneratorClient() {
                 );
               })}
             </div>
-            <p className="text-[11px] text-[#A3A3A3] mt-2">
+            <p className="text-[11px] text-grey mt-2">
               Recommended: 16, 32, 48 (browser tabs + Windows taskbar). Add 256 for modern
               high-DPI.
             </p>
@@ -406,7 +406,7 @@ export default function IcoGeneratorClient() {
           <button
             onClick={handleBuild}
             disabled={isBuilding || selectedSizes.size === 0}
-            className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-semibold bg-[#171717] dark:bg-white text-white dark:text-[#171717] rounded-md hover:bg-[#262626] dark:hover:bg-[#E5E5E5] transition-colors shadow-sm disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-semibold bg-ink text-white rounded-md hover:bg-ink/85 transition-colors shadow-sm disabled:opacity-50 disabled:cursor-not-allowed"
           >
             <Star className="h-4 w-4" strokeWidth={1.5} />
             {isBuilding
@@ -419,12 +419,12 @@ export default function IcoGeneratorClient() {
       {/* Done */}
       {uiState === "done" && resultBlob && (
         <div className="space-y-4">
-          <div className="border border-[#BBF7D0] dark:border-[#166534] bg-[#F0FDF4] dark:bg-[#052E16] rounded-lg p-8 text-center">
-            <CheckCircle2 className="h-10 w-10 text-[#16A34A] mx-auto mb-3" strokeWidth={1.5} />
-            <p className="text-sm font-semibold text-[#166534] dark:text-[#4ADE80] mb-1">
+          <div className="border border-ink bg-lime/50 rounded-lg p-8 text-center">
+            <CheckCircle2 className="h-10 w-10 text-ink mx-auto mb-3" strokeWidth={1.5} />
+            <p className="text-sm font-semibold text-ink mb-1">
               favicon.ico ready
             </p>
-            <p className="text-xs text-[#15803D] dark:text-[#86EFAC]">
+            <p className="text-xs text-ink ">
               {selectedSizes.size} size{selectedSizes.size !== 1 ? "s" : ""} &middot;{" "}
               {formatBytes(resultSize)}
             </p>
@@ -433,14 +433,14 @@ export default function IcoGeneratorClient() {
           <div className="flex flex-col sm:flex-row gap-2">
             <button
               onClick={handleDownload}
-              className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-medium bg-[#171717] dark:bg-white text-white dark:text-[#171717] rounded-md hover:bg-[#262626] dark:hover:bg-[#E5E5E5] transition-colors"
+              className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-medium bg-ink text-white rounded-md hover:bg-ink/85 transition-colors"
             >
               <Download className="h-4 w-4" strokeWidth={1.5} />
               Download favicon.ico
             </button>
             <button
               onClick={handleReset}
-              className="sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-medium border border-[#E5E5E5] dark:border-[#333] rounded-md text-[#525252] dark:text-[#A3A3A3] hover:border-[#A3A3A3] bg-white dark:bg-[#1E1E1E] transition-colors"
+              className="sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-medium border border-hair rounded-md text-grey hover:border-ink bg-white transition-colors"
             >
               <RotateCcw className="h-4 w-4" strokeWidth={1.5} />
               New favicon
@@ -448,17 +448,17 @@ export default function IcoGeneratorClient() {
           </div>
 
           {/* Integration snippet */}
-          <div className="p-5 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md bg-white dark:bg-[#1E1E1E]">
-            <p className="text-xs font-medium text-[#525252] dark:text-[#A3A3A3] mb-2">
+          <div className="p-5 border border-hair rounded-md bg-white ">
+            <p className="text-xs font-medium text-grey mb-2">
               HTML integration
             </p>
-            <pre className="text-[11px] leading-relaxed bg-[#F5F5F5] dark:bg-[#0F0F0F] text-[#171717] dark:text-[#E5E5E5] p-3 rounded overflow-x-auto">
+            <pre className="text-[11px] leading-relaxed bg-paper text-ink p-3 rounded overflow-x-auto">
               <code>{`<link rel="icon" href="/favicon.ico" sizes="any">`}</code>
             </pre>
-            <p className="text-[11px] text-[#A3A3A3] mt-2">
+            <p className="text-[11px] text-grey mt-2">
               Drop the file in your site root and add the tag to the document <code>&lt;head&gt;</code>. For modern
               dark/light-mode icons also export a PNG via{" "}
-              <Link href="/tools/svg-to-png" className="underline hover:text-[#737373]">
+              <Link href="/tools/svg-to-png" className="underline hover:text-grey">
                 SVG to PNG
               </Link>
               .

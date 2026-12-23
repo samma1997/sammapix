@@ -225,19 +225,19 @@ export default function PdfProtectClient() {
 
       {/* Protect error banner */}
       {protectError && (
-        <div className="mb-4 flex items-start justify-between gap-3 px-4 py-3 border border-[#FECACA] bg-[#FEF2F2] dark:bg-[#1C0000] dark:border-[#991B1B] rounded-md">
+        <div className="mb-4 flex items-start justify-between gap-3 px-4 py-3 border border-[#B42318] bg-white rounded-md">
           <div className="flex items-start gap-2">
-            <AlertCircle className="h-4 w-4 text-[#DC2626] shrink-0 mt-0.5" strokeWidth={1.5} />
+            <AlertCircle className="h-4 w-4 text-[#B42318] shrink-0 mt-0.5" strokeWidth={1.5} />
             <div>
-              <p className="text-xs font-medium text-[#991B1B] dark:text-[#FCA5A5] mb-0.5">
+              <p className="text-xs font-medium text-[#B42318] mb-0.5">
                 Could not protect PDF
               </p>
-              <p className="text-xs text-[#B91C1C] dark:text-[#F87171]">{protectError}</p>
+              <p className="text-xs text-[#B42318] ">{protectError}</p>
             </div>
           </div>
           <button
             onClick={() => setProtectError(null)}
-            className="shrink-0 text-[#DC2626] hover:text-[#991B1B] text-xs font-medium"
+            className="shrink-0 text-[#B42318] hover:text-[#B42318] text-xs font-medium"
             aria-label="Dismiss"
           >
             &times;
@@ -257,8 +257,8 @@ export default function PdfProtectClient() {
               className={[
                 "border-2 border-dashed rounded-lg p-8 sm:p-12 text-center cursor-pointer transition-colors",
                 isDragOver
-                  ? "border-[#EF4444] bg-[#EF4444]/5"
-                  : "border-[#D4D4D4] dark:border-[#444] bg-[#FAFAFA] dark:bg-[#1E1E1E] hover:border-[#A3A3A3] hover:bg-[#F5F5F5] dark:hover:bg-[#252525]",
+                  ? "border-[#B42318] bg-white"
+                  : "border-ink bg-paper hover:border-ink hover:bg-paper ",
               ].join(" ")}
               onClick={() => fileInputRef.current?.click()}
               onKeyDown={(e) => {
@@ -282,24 +282,24 @@ export default function PdfProtectClient() {
                 onChange={handleFileInput}
               />
               <div className="flex flex-col items-center gap-3">
-                <div className="h-12 w-12 rounded-lg border border-[#E5E5E5] dark:border-[#333] bg-white dark:bg-[#252525] flex items-center justify-center">
+                <div className="h-12 w-12 rounded-lg border border-hair bg-white flex items-center justify-center">
                   <Lock
                     className={[
                       "h-6 w-6 transition-colors",
-                      isDragOver ? "text-[#EF4444]" : "text-[#737373]",
+                      isDragOver ? "text-[#B42318]" : "text-grey",
                     ].join(" ")}
                     strokeWidth={1.5}
                   />
                 </div>
                 <div>
-                  <p className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5] mb-1">
+                  <p className="text-sm font-medium text-ink mb-1">
                     Drop a PDF or click to browse
                   </p>
-                  <p className="text-xs text-[#737373]">
+                  <p className="text-xs text-grey">
                     Adds an open-password so the file cannot be viewed without it
                   </p>
                 </div>
-                <p className="text-xs text-[#A3A3A3]">
+                <p className="text-xs text-grey">
                   100% in your browser &middot; Your PDF is never uploaded &middot; No signup
                 </p>
               </div>
@@ -308,14 +308,14 @@ export default function PdfProtectClient() {
 
           {/* Load error */}
           {loadError && (
-            <div className="mt-3 flex items-start justify-between gap-3 px-4 py-3 border border-[#FECACA] bg-[#FEF2F2] dark:bg-[#1C0000] dark:border-[#991B1B] rounded-md">
+            <div className="mt-3 flex items-start justify-between gap-3 px-4 py-3 border border-[#B42318] bg-white rounded-md">
               <div className="flex items-start gap-2">
-                <AlertCircle className="h-4 w-4 text-[#DC2626] shrink-0 mt-0.5" strokeWidth={1.5} />
-                <p className="text-xs text-[#B91C1C] dark:text-[#F87171]">{loadError}</p>
+                <AlertCircle className="h-4 w-4 text-[#B42318] shrink-0 mt-0.5" strokeWidth={1.5} />
+                <p className="text-xs text-[#B42318] ">{loadError}</p>
               </div>
               <button
                 onClick={() => setLoadError(null)}
-                className="shrink-0 text-[#DC2626] hover:text-[#991B1B] text-xs font-medium"
+                className="shrink-0 text-[#B42318] hover:text-[#B42318] text-xs font-medium"
                 aria-label="Dismiss"
               >
                 &times;
@@ -327,21 +327,21 @@ export default function PdfProtectClient() {
           {hasSource && uiState === "idle" && (
             <div className="space-y-4">
               {/* Source file card */}
-              <div className="flex items-center gap-3 px-3 py-3 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md bg-white dark:bg-[#1E1E1E]">
-                <div className="w-9 h-10 rounded-sm bg-[#EF4444]/10 border border-[#EF4444]/30 flex items-center justify-center flex-shrink-0">
-                  <FileText className="h-4 w-4 text-[#EF4444]" strokeWidth={1.5} />
+              <div className="flex items-center gap-3 px-3 py-3 border border-hair rounded-md bg-white ">
+                <div className="w-9 h-10 rounded-sm bg-white border border-[#B42318] flex items-center justify-center flex-shrink-0">
+                  <FileText className="h-4 w-4 text-[#B42318]" strokeWidth={1.5} />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <p className="text-xs font-medium text-[#171717] dark:text-[#E5E5E5] truncate">
+                  <p className="text-xs font-medium text-ink truncate">
                     {sourceFile!.name}
                   </p>
-                  <p className="text-[11px] text-[#A3A3A3] tabular-nums">
+                  <p className="text-[11px] text-grey tabular-nums">
                     {pageCount} page{pageCount !== 1 ? "s" : ""} &middot; {formatBytes(originalSize)}
                   </p>
                 </div>
                 <button
                   onClick={handleReset}
-                  className="text-[11px] text-[#A3A3A3] hover:text-[#DC2626] transition-colors shrink-0"
+                  className="text-[11px] text-grey hover:text-[#B42318] transition-colors shrink-0"
                   aria-label="Remove file and start over"
                 >
                   Change file
@@ -349,19 +349,19 @@ export default function PdfProtectClient() {
               </div>
 
               {/* Password fields */}
-              <div className="space-y-3 px-4 py-4 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md bg-white dark:bg-[#1E1E1E]">
-                <p className="text-xs font-semibold text-[#171717] dark:text-[#E5E5E5] flex items-center gap-1.5">
-                  <Lock className="h-3.5 w-3.5 text-[#EF4444]" strokeWidth={2} />
+              <div className="space-y-3 px-4 py-4 border border-hair rounded-md bg-white ">
+                <p className="text-xs font-semibold text-ink flex items-center gap-1.5">
+                  <Lock className="h-3.5 w-3.5 text-[#B42318]" strokeWidth={2} />
                   Set a password
                 </p>
-                <p className="text-xs text-[#737373] leading-relaxed -mt-1">
+                <p className="text-xs text-grey leading-relaxed -mt-1">
                   The password will be required to <strong>open</strong> the file. Encryption happens
                   in your browser — we never see the password or the document.
                 </p>
 
                 {/* Password */}
                 <div>
-                  <label htmlFor="pdf-protect-password" className="block text-[11px] font-medium text-[#525252] dark:text-[#A3A3A3] mb-1">
+                  <label htmlFor="pdf-protect-password" className="block text-[11px] font-medium text-grey mb-1">
                     Password
                   </label>
                   <div className="relative">
@@ -374,13 +374,13 @@ export default function PdfProtectClient() {
                         setPasswordError(null);
                       }}
                       placeholder="Enter a strong password"
-                      className="w-full pr-9 pl-3 py-2.5 text-sm border border-[#E5E5E5] dark:border-[#333] rounded-md bg-[#FAFAFA] dark:bg-[#252525] text-[#171717] dark:text-[#E5E5E5] placeholder-[#A3A3A3] focus:outline-none focus:ring-2 focus:ring-[#EF4444]/30 focus:border-[#EF4444]"
+                      className="w-full pr-9 pl-3 py-2.5 text-sm border border-ink rounded-md bg-paper text-ink placeholder:text-[#767676] focus:outline-none focus:ring-2 focus:ring-ink focus:border-[#B42318]"
                       autoComplete="new-password"
                     />
                     <button
                       type="button"
                       onClick={() => setShowPassword((v) => !v)}
-                      className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#A3A3A3] hover:text-[#525252] transition-colors"
+                      className="absolute right-2.5 top-1/2 -translate-y-1/2 text-grey hover:text-grey transition-colors"
                       aria-label={showPassword ? "Hide password" : "Show password"}
                     >
                       {showPassword
@@ -393,7 +393,7 @@ export default function PdfProtectClient() {
 
                 {/* Confirm password */}
                 <div>
-                  <label htmlFor="pdf-protect-confirm" className="block text-[11px] font-medium text-[#525252] dark:text-[#A3A3A3] mb-1">
+                  <label htmlFor="pdf-protect-confirm" className="block text-[11px] font-medium text-grey mb-1">
                     Confirm password
                   </label>
                   <div className="relative">
@@ -407,19 +407,19 @@ export default function PdfProtectClient() {
                       }}
                       placeholder="Re-enter the same password"
                       className={[
-                        "w-full pr-9 pl-3 py-2.5 text-sm border rounded-md bg-[#FAFAFA] dark:bg-[#252525] text-[#171717] dark:text-[#E5E5E5] placeholder-[#A3A3A3] focus:outline-none focus:ring-2 transition-colors",
+                        "w-full pr-9 pl-3 py-2.5 text-sm border rounded-md bg-paper text-ink placeholder:text-[#767676] focus:outline-none focus:ring-2 transition-colors",
                         passwordMismatch
-                          ? "border-[#EF4444] focus:ring-[#EF4444]/30 focus:border-[#EF4444]"
+                          ? "border-[#B42318] focus:ring-ink focus:border-[#B42318]"
                           : passwordsMatch
-                          ? "border-[#16A34A] focus:ring-[#16A34A]/30 focus:border-[#16A34A]"
-                          : "border-[#E5E5E5] dark:border-[#333] focus:ring-[#EF4444]/30 focus:border-[#EF4444]",
+                          ? "border-ink focus:ring-ink focus:border-ink"
+                          : "border-hair focus:ring-ink focus:border-[#B42318]",
                       ].join(" ")}
                       autoComplete="new-password"
                     />
                     <button
                       type="button"
                       onClick={() => setShowConfirm((v) => !v)}
-                      className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#A3A3A3] hover:text-[#525252] transition-colors"
+                      className="absolute right-2.5 top-1/2 -translate-y-1/2 text-grey hover:text-grey transition-colors"
                       aria-label={showConfirm ? "Hide confirm password" : "Show confirm password"}
                     >
                       {showConfirm
@@ -429,7 +429,7 @@ export default function PdfProtectClient() {
                     </button>
                   </div>
                   {confirmPassword && (
-                    <p className={`text-[11px] mt-1 ${passwordMismatch ? "text-[#DC2626]" : "text-[#16A34A]"}`}>
+                    <p className={`text-[11px] mt-1 ${passwordMismatch ? "text-[#B42318]" : "text-ink"}`}>
                       {passwordMismatch ? "Passwords do not match." : "Passwords match."}
                     </p>
                   )}
@@ -437,7 +437,7 @@ export default function PdfProtectClient() {
 
                 {/* Password error */}
                 {passwordError && (
-                  <p className="text-[11px] text-[#DC2626] flex items-center gap-1">
+                  <p className="text-[11px] text-[#B42318] flex items-center gap-1">
                     <AlertCircle className="h-3.5 w-3.5 shrink-0" strokeWidth={2} />
                     {passwordError}
                   </p>
@@ -445,9 +445,9 @@ export default function PdfProtectClient() {
               </div>
 
               {/* Important warning */}
-              <div className="flex items-start gap-2 px-4 py-3 border border-[#FECACA] bg-[#FEF2F2] dark:bg-[#1C0000] dark:border-[#991B1B] rounded-md">
-                <ShieldAlert className="h-4 w-4 text-[#DC2626] shrink-0 mt-0.5" strokeWidth={1.5} />
-                <p className="text-xs text-[#B91C1C] dark:text-[#F87171] leading-relaxed">
+              <div className="flex items-start gap-2 px-4 py-3 border border-[#B42318] bg-white rounded-md">
+                <ShieldAlert className="h-4 w-4 text-[#B42318] shrink-0 mt-0.5" strokeWidth={1.5} />
+                <p className="text-xs text-[#B42318] leading-relaxed">
                   <strong>Important:</strong> if you forget this password, the file cannot be recovered.
                   There is no reset, no backdoor, and no way for us to help — the encryption is applied
                   entirely in your browser.
@@ -458,14 +458,14 @@ export default function PdfProtectClient() {
               <button
                 onClick={handleProtect}
                 disabled={!password || !confirmPassword}
-                className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-semibold bg-[#171717] dark:bg-white text-white dark:text-[#171717] rounded-md hover:bg-[#262626] dark:hover:bg-[#E5E5E5] transition-colors shadow-sm disabled:opacity-40 disabled:cursor-not-allowed"
+                className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-semibold bg-ink text-white rounded-md hover:bg-ink/85 transition-colors shadow-sm disabled:opacity-40 disabled:cursor-not-allowed"
               >
                 <Lock className="h-4 w-4" strokeWidth={1.5} />
                 Protect PDF &rarr;
               </button>
 
               {/* Privacy note */}
-              <p className="text-center text-[11px] text-[#A3A3A3]">
+              <p className="text-center text-[11px] text-grey">
                 100% in your browser &middot; Your PDF is never uploaded &middot; No signup
               </p>
             </div>
@@ -473,13 +473,13 @@ export default function PdfProtectClient() {
 
           {/* Processing spinner */}
           {uiState === "processing" && (
-            <div className="mt-6 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg p-8 bg-white dark:bg-[#191919]">
+            <div className="mt-6 border border-hair rounded-lg p-8 bg-white ">
               <div className="flex flex-col items-center gap-3">
-                <Loader2 className="h-8 w-8 animate-spin text-[#EF4444]" strokeWidth={1.5} />
-                <p className="text-sm text-[#525252] dark:text-[#A3A3A3] font-medium">
+                <Loader2 className="h-8 w-8 animate-spin text-[#B42318]" strokeWidth={1.5} />
+                <p className="text-sm text-grey font-medium">
                   Encrypting PDF&hellip;
                 </p>
-                <p className="text-xs text-[#737373]">
+                <p className="text-xs text-grey">
                   Processing entirely in your browser, please keep the tab active.
                 </p>
               </div>
@@ -492,38 +492,38 @@ export default function PdfProtectClient() {
       {uiState === "done" && protectedBytes && (
         <div className="space-y-4">
           {/* Success card */}
-          <div className="border border-[#FECACA] dark:border-[#991B1B] bg-[#FEF2F2] dark:bg-[#1C0000] rounded-lg p-6">
+          <div className="border border-[#B42318] bg-white rounded-lg p-6">
             <div className="flex items-center gap-2 mb-4">
-              <CheckCircle2 className="h-5 w-5 text-[#EF4444] shrink-0" strokeWidth={1.5} />
-              <p className="text-sm font-semibold text-[#991B1B] dark:text-[#FCA5A5]">
+              <CheckCircle2 className="h-5 w-5 text-[#B42318] shrink-0" strokeWidth={1.5} />
+              <p className="text-sm font-semibold text-[#B42318] ">
                 PDF password-protected successfully
               </p>
             </div>
             <div className="grid grid-cols-3 gap-3 text-center">
-              <div className="p-3 rounded-md bg-white dark:bg-[#1C0000] border border-[#FECACA] dark:border-[#991B1B]">
-                <p className="text-[11px] text-[#737373] dark:text-[#A3A3A3] mb-1">Original</p>
-                <p className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] tabular-nums">
+              <div className="p-3 rounded-md bg-white border border-[#B42318] ">
+                <p className="text-[11px] text-grey mb-1">Original</p>
+                <p className="text-sm font-semibold text-ink tabular-nums">
                   {formatBytes(originalSize)}
                 </p>
               </div>
-              <div className="p-3 rounded-md bg-white dark:bg-[#1C0000] border border-[#FECACA] dark:border-[#991B1B]">
-                <p className="text-[11px] text-[#737373] dark:text-[#A3A3A3] mb-1">Protected</p>
-                <p className="text-sm font-semibold text-[#EF4444] tabular-nums">
+              <div className="p-3 rounded-md bg-white border border-[#B42318] ">
+                <p className="text-[11px] text-grey mb-1">Protected</p>
+                <p className="text-sm font-semibold text-[#B42318] tabular-nums">
                   {formatBytes(protectedBytes.byteLength)}
                 </p>
               </div>
-              <div className="p-3 rounded-md bg-white dark:bg-[#1C0000] border border-[#FECACA] dark:border-[#991B1B]">
-                <p className="text-[11px] text-[#737373] dark:text-[#A3A3A3] mb-1">Pages</p>
-                <p className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] tabular-nums">
+              <div className="p-3 rounded-md bg-white border border-[#B42318] ">
+                <p className="text-[11px] text-grey mb-1">Pages</p>
+                <p className="text-sm font-semibold text-ink tabular-nums">
                   {pageCount}
                 </p>
               </div>
             </div>
 
             {/* Reminder */}
-            <div className="mt-4 flex items-start gap-2 px-3 py-2.5 bg-white dark:bg-[#1C0000] border border-[#FECACA] dark:border-[#7F1D1D] rounded-md">
-              <ShieldAlert className="h-4 w-4 text-[#DC2626] shrink-0 mt-0.5" strokeWidth={1.5} />
-              <p className="text-[11px] text-[#B91C1C] dark:text-[#F87171] leading-relaxed">
+            <div className="mt-4 flex items-start gap-2 px-3 py-2.5 bg-white border border-[#B42318] rounded-md">
+              <ShieldAlert className="h-4 w-4 text-[#B42318] shrink-0 mt-0.5" strokeWidth={1.5} />
+              <p className="text-[11px] text-[#B42318] leading-relaxed">
                 <strong>Remember your password.</strong> If you lose it, this file cannot be recovered — there is no reset.
               </p>
             </div>
@@ -532,14 +532,14 @@ export default function PdfProtectClient() {
           <div className="flex flex-col sm:flex-row gap-2">
             <button
               onClick={handleDownload}
-              className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-medium bg-[#171717] dark:bg-white text-white dark:text-[#171717] rounded-md hover:bg-[#262626] dark:hover:bg-[#E5E5E5] transition-colors"
+              className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-medium bg-ink text-white rounded-md hover:bg-ink/85 transition-colors"
             >
               <Download className="h-4 w-4" strokeWidth={1.5} />
               Download protected PDF
             </button>
             <button
               onClick={handleReset}
-              className="sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-medium border border-[#E5E5E5] dark:border-[#333] rounded-md text-[#525252] dark:text-[#A3A3A3] hover:border-[#A3A3A3] bg-white dark:bg-[#1E1E1E] transition-colors"
+              className="sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-medium border border-hair rounded-md text-grey hover:border-ink bg-white transition-colors"
             >
               <RotateCcw className="h-4 w-4" strokeWidth={1.5} />
               Protect another PDF

@@ -158,16 +158,16 @@ async function decodeRawToBlob(
 // ── Pro Upsell Banner ─────────────────────────────────────────────────────────
 
 const ProUpsellBanner = ({ onDismiss }: { onDismiss: () => void }) => (
-  <div className="flex items-start justify-between gap-3 px-4 py-3 border border-[#FDE68A] bg-[#FFFBEB] rounded-md">
+  <div className="flex items-start justify-between gap-3 px-4 py-3 border border-ink bg-paper rounded-md">
     <div className="flex items-start gap-2">
-      <AlertCircle className="h-4 w-4 text-[#D97706] shrink-0 mt-0.5" strokeWidth={1.5} />
+      <AlertCircle className="h-4 w-4 text-ink shrink-0 mt-0.5" strokeWidth={1.5} />
       <div>
-        <p className="text-xs font-medium text-[#92400E] mb-0.5">
+        <p className="text-xs font-medium text-ink mb-0.5">
           Free plan limit reached · {MAX_FILES_FREE} files max
         </p>
-        <p className="text-xs text-[#B45309]">
+        <p className="text-xs text-ink">
           Upgrade to Pro to convert up to {MAX_FILES_PRO} RAW files at once.{" "}
-          <Link href="/dashboard/upgrade" className="underline font-medium hover:text-[#92400E]">
+          <Link href="/dashboard/upgrade" className="underline font-medium hover:text-ink">
             See Pro plans
           </Link>
         </p>
@@ -175,7 +175,7 @@ const ProUpsellBanner = ({ onDismiss }: { onDismiss: () => void }) => (
     </div>
     <button
       onClick={onDismiss}
-      className="shrink-0 text-[#D97706] hover:text-[#92400E] text-xs font-medium"
+      className="shrink-0 text-ink hover:text-ink text-xs font-medium"
       aria-label="Dismiss warning"
     >
       x
@@ -221,7 +221,7 @@ const FileCard = ({ file, onDownload }: FileCardProps) => {
               <div className="h-4 w-4 rounded-full border-2 border-ink border-t-transparent animate-spin" />
             )}
             {isError && (
-              <XCircle className="h-4 w-4 text-[#DC2626]" strokeWidth={1.5} />
+              <XCircle className="h-4 w-4 text-[#B42318]" strokeWidth={1.5} />
             )}
           </div>
         )}
@@ -233,24 +233,24 @@ const FileCard = ({ file, onDownload }: FileCardProps) => {
           {isDone ? outputFileName(file.original, file.outputFormat) : file.original.name}
         </p>
         <div className="flex items-center gap-2 mt-0.5 flex-wrap">
-          <span className="text-[11px] text-grey/70">
+          <span className="text-[11px] text-grey">
             {formatBytes(file.original.size)}
           </span>
           {isDone && file.outputBlob && (
             <>
-              <span className="text-[11px] text-grey/70">&rarr;</span>
-              <span className="text-[11px] text-[#16A34A] font-medium">
+              <span className="text-[11px] text-grey">&rarr;</span>
+              <span className="text-[11px] text-ink font-medium">
                 {formatBytes(file.outputBlob.size)}
               </span>
               {savings > 0 && (
-                <span className="text-[10px] font-semibold text-[#16A34A] bg-[#F0FDF4] border border-[#BBF7D0] px-1.5 py-0.5 rounded">
+                <span className="text-[10px] font-semibold text-ink bg-lime/50 border border-ink px-1.5 py-0.5 rounded">
                   -{savings}%
                 </span>
               )}
             </>
           )}
           {isError && (
-            <span className="text-[11px] text-[#DC2626] truncate">
+            <span className="text-[11px] text-[#B42318] truncate">
               {file.errorMessage}
             </span>
           )}
@@ -263,7 +263,7 @@ const FileCard = ({ file, onDownload }: FileCardProps) => {
       {/* Status badge + download */}
       <div className="shrink-0 flex items-center gap-1.5">
         {isDone && (
-          <CheckCircle2 className="h-4 w-4 text-[#16A34A]" strokeWidth={1.5} />
+          <CheckCircle2 className="h-4 w-4 text-ink" strokeWidth={1.5} />
         )}
         {isDone && file.outputBlob && (
           <button
@@ -293,7 +293,7 @@ const ProgressBar = ({ progress, message }: ProgressBarProps) => (
         <span className="text-xs font-medium text-grey">
           Decoding RAW files in your browser
         </span>
-        <span className="text-xs text-grey/70 tabular-nums">{progress}%</span>
+        <span className="text-xs text-grey tabular-nums">{progress}%</span>
       </div>
       <div className="w-full h-1.5 bg-paper rounded-full overflow-hidden">
         <div
@@ -309,9 +309,9 @@ const ProgressBar = ({ progress, message }: ProgressBarProps) => (
 // ── Privacy Badge ─────────────────────────────────────────────────────────────
 
 const PrivacyBadge = () => (
-  <div className="flex items-center gap-2 px-3 py-2 rounded-md border border-[#D1FAE5] bg-[#F0FDF4]">
-    <ShieldCheck className="h-4 w-4 text-[#16A34A] shrink-0" strokeWidth={1.5} />
-    <p className="text-[11px] text-[#15803D] leading-snug">
+  <div className="flex items-center gap-2 px-3 py-2 rounded-md border border-ink bg-lime/50">
+    <ShieldCheck className="h-4 w-4 text-ink shrink-0" strokeWidth={1.5} />
+    <p className="text-[11px] text-ink leading-snug">
       <strong>100% in your browser.</strong> Your RAW files never leave your device. No upload, no signup.
     </p>
   </div>
@@ -545,7 +545,7 @@ export default function RawConverterClient() {
               "border-2 border-dashed rounded-lg p-12 text-center cursor-pointer transition-colors",
               isDragOver
                 ? "border-ink bg-lime/50"
-                : "border-[#D4D4D4] bg-paper hover:border-ink hover:bg-paper",
+                : "border-ink bg-paper hover:border-ink hover:bg-paper",
             ].join(" ")}
             onClick={() => fileInputRef.current?.click()}
             onKeyDown={(e) => {
@@ -581,25 +581,25 @@ export default function RawConverterClient() {
                   CR2, CR3, NEF, ARW, DNG, RAF, ORF, RW2, PEF, SRW and more
                 </p>
               </div>
-              <p className="text-xs text-grey/70 max-w-xs leading-relaxed">
+              <p className="text-xs text-grey max-w-xs leading-relaxed">
                 Decoded entirely in your browser · no server upload · no file size limits from our side
               </p>
               {isPro ? (
-                <span className="text-[11px] text-grey/70">
+                <span className="text-[11px] text-grey">
                   <span className="inline-flex items-center gap-0.5 text-[10px] font-semibold bg-ink text-white px-1.5 py-0.5 rounded mr-1">
                     PRO
                   </span>
                   Up to {MAX_FILES_PRO} files
                 </span>
               ) : (
-                <p className="text-[11px] text-[#C4C4C4]">
+                <p className="text-[11px] text-grey">
                   Free: up to {fileLimit} files &middot;{" "}
                   <Link href="/dashboard/upgrade" className="underline hover:text-grey">
                     Pro: {MAX_FILES_PRO}
                   </Link>
                 </p>
               )}
-              <p className="text-[10px] text-grey/70 mt-1">
+              <p className="text-[10px] text-grey mt-1">
                 Large RAW files (20-100+ MB) may take 5-30 seconds per file depending on your device.
               </p>
             </div>
@@ -625,7 +625,7 @@ export default function RawConverterClient() {
             <p className="text-sm font-medium text-ink">
               {files.length} file{files.length !== 1 ? "s" : ""}
               {doneCount > 0 && (
-                <span className="ml-2 inline-flex items-center gap-1 text-[11px] font-medium bg-[#F0FDF4] text-[#16A34A] border border-[#BBF7D0] px-2 py-0.5 rounded">
+                <span className="ml-2 inline-flex items-center gap-1 text-[11px] font-medium bg-lime/50 text-ink border border-ink px-2 py-0.5 rounded">
                   <CheckCircle2 className="h-3 w-3" strokeWidth={2} />
                   {doneCount} converted
                 </span>
@@ -642,7 +642,7 @@ export default function RawConverterClient() {
           </div>
 
           {/* Toolbar */}
-          <div className="border border-gray-200 rounded-md bg-white p-4">
+          <div className="border border-hair rounded-md bg-white p-4">
             <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center">
 
               {/* Pre-conversion: Format + Quality + Convert */}
@@ -685,14 +685,14 @@ export default function RawConverterClient() {
                       value={quality}
                       onChange={(e) => setQuality(Number(e.target.value))}
                       className="flex-1 h-1.5 rounded-full appearance-none cursor-pointer
-                                 bg-[#E5E5E5]
+                                 bg-hair
                                  [&::-webkit-slider-thumb]:appearance-none
                                  [&::-webkit-slider-thumb]:w-4
                                  [&::-webkit-slider-thumb]:h-4
                                  [&::-webkit-slider-thumb]:rounded-full
                                  [&::-webkit-slider-thumb]:bg-white
                                  [&::-webkit-slider-thumb]:border
-                                 [&::-webkit-slider-thumb]:border-[#D4D4D4]
+                                 [&::-webkit-slider-thumb]:border-ink
                                  [&::-webkit-slider-thumb]:shadow-sm
                                  [&::-webkit-slider-thumb]:cursor-pointer"
                       style={{

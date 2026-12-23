@@ -197,7 +197,7 @@ export default function ApkExtractorPage() {
         />
       ))}
 
-      <main className="min-h-screen bg-white dark:bg-[#0A0A0A]">
+      <main className="min-h-screen bg-white">
         {/* ── Hero ── */}
         <section className="flex flex-col gap-3 bg-white px-4 pb-7 pt-5 text-ink md:gap-5 md:px-14 md:pb-16 md:pt-10">
         <ToolHero
@@ -234,31 +234,31 @@ export default function ApkExtractorPage() {
 
         {/* ── Internal links ── */}
         <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-          <p className="text-xs text-grey text-center mb-4">
+          <p className="text-[13px] md:text-sm text-grey text-center mb-4">
             Other archive tools you might need
           </p>
           <div className="flex flex-wrap gap-2 justify-center">
             <Link
               href="/tools/unrar"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-grey border border-hair hover:border-[#0EA5E9] hover:text-ink transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-2 text-sm font-bold text-ink shadow-[inset_0_0_0_1.5px_#0A0A0A] transition-colors duration-150 hover:bg-lime"
             >
               Open RAR Online
             </Link>
             <Link
               href="/tools/open-7z"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-grey border border-hair hover:border-[#0EA5E9] hover:text-ink transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-2 text-sm font-bold text-ink shadow-[inset_0_0_0_1.5px_#0A0A0A] transition-colors duration-150 hover:bg-lime"
             >
               Open 7z Online
             </Link>
             <Link
               href="/tools/minecraft-extractor"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-grey border border-hair hover:border-[#0EA5E9] hover:text-ink transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-2 text-sm font-bold text-ink shadow-[inset_0_0_0_1.5px_#0A0A0A] transition-colors duration-150 hover:bg-lime"
             >
               Minecraft Extractor
             </Link>
             <Link
               href="/tools/zip-creator"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-grey border border-hair hover:border-[#0EA5E9] hover:text-ink transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-2 text-sm font-bold text-ink shadow-[inset_0_0_0_1.5px_#0A0A0A] transition-colors duration-150 hover:bg-lime"
             >
               Create ZIP
             </Link>
@@ -269,11 +269,11 @@ export default function ApkExtractorPage() {
         {/*  Quick answer — AI citation hook                             */}
         {/* ============================================================ */}
         <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-          <div className="max-w-[760px]">
-            <h3 id="quick-answer" className="text-sm font-semibold text-ink mb-3">
+          <div className="[&>*:not(.grid)]:max-w-[760px]">
+            <h3 id="quick-answer" className="text-[15px] md:text-base font-semibold text-ink mb-3">
               Quick answer
             </h3>
-            <div data-tts-skip className="bg-gray-50 border border-gray-200 p-5">
+            <div data-tts-skip className="rounded-2xl bg-paper p-5">
               <p className="text-[15px] md:text-base text-grey leading-[1.65]">
                 SammaPix APK Extractor lets you open and extract an Android .apk or .xapk file online for free without installing any tools or an Android device. An APK is a standard ZIP archive — drop it and the tool opens it in your browser using JSZip, showing the full file tree including AndroidManifest.xml, classes.dex, resources, assets, and native libraries. Your file never leaves your device. You can download individual files for free; exporting everything as a ZIP requires a Day Pass or Pro plan. Note: this tool extracts raw files only and does not decompile bytecode.
               </p>

@@ -26,8 +26,8 @@ const CompressClient = dynamic(
         typeof window !== "undefined" && window.location.pathname.startsWith("/it");
       return (
         <div className="max-w-4xl mx-auto px-4 sm:px-6 pt-6 pb-16">
-          <div className="border-2 border-dashed border-[#D4D4D4] dark:border-[#444] rounded-lg p-12 text-center bg-[#FAFAFA] dark:bg-[#1E1E1E]">
-            <p className="text-sm text-[#A3A3A3]">
+          <div className="border-2 border-dashed border-ink rounded-lg p-12 text-center bg-paper ">
+            <p className="text-sm text-grey">
               {isIt ? "Caricamento dello strumento..." : "Loading compress tool..."}
             </p>
           </div>

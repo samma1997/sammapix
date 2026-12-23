@@ -313,8 +313,8 @@ export default function FlipImageClient() {
             onClick={() => fileInputRef.current?.click()}
             className={`border-2 border-dashed rounded-md p-10 text-center cursor-pointer transition-colors ${
               isDragOver
-                ? "border-[#0EA5E9] bg-[#0EA5E915] dark:bg-[#0EA5E908]"
-                : "border-[#E5E5E5] dark:border-[#2A2A2A] bg-white dark:bg-[#1E1E1E] hover:border-[#A3A3A3]"
+                ? "border-ink bg-[#0EA5E915] "
+                : "border-hair bg-white hover:border-ink"
             }`}
           >
             <input
@@ -326,13 +326,13 @@ export default function FlipImageClient() {
               className="hidden"
             />
             <FileImage
-              className="mx-auto h-10 w-10 text-[#A3A3A3] dark:text-[#737373] mb-3"
+              className="mx-auto h-10 w-10 text-grey mb-3"
               strokeWidth={1.5}
             />
-            <p className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5] mb-1">
+            <p className="text-sm font-medium text-ink mb-1">
               Drop your images here or click to browse
             </p>
-            <p className="text-xs text-[#737373] dark:text-[#A3A3A3]">
+            <p className="text-xs text-grey ">
               {isPro
                 ? `Up to ${MAX_FILES_PRO} files`
                 : `Up to ${fileLimit} files (Pro = ${MAX_FILES_PRO})`}{" "}
@@ -345,9 +345,9 @@ export default function FlipImageClient() {
         {items.length > 0 && uiState !== "processing" && (
           <div className="space-y-4">
             {/* Flip controls */}
-            <div className="bg-white dark:bg-[#1E1E1E] border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md p-4 space-y-4">
+            <div className="bg-white border border-hair rounded-md p-4 space-y-4">
               <div>
-                <label className="block text-xs font-medium text-[#525252] dark:text-[#A3A3A3] mb-2">
+                <label className="block text-xs font-medium text-grey mb-2">
                   Flip direction
                 </label>
                 <div className="flex flex-wrap gap-2">
@@ -357,8 +357,8 @@ export default function FlipImageClient() {
                     onClick={() => setFlipH((v) => !v)}
                     className={`flex items-center gap-1.5 px-3 py-1.5 text-xs rounded border transition-colors ${
                       flipH
-                        ? "border-[#0EA5E9] bg-[#0EA5E910] text-[#0EA5E9] font-medium"
-                        : "border-[#E5E5E5] dark:border-[#2A2A2A] text-[#525252] dark:text-[#A3A3A3] hover:border-[#0EA5E9] hover:text-[#0EA5E9]"
+                        ? "border-ink bg-[#0EA5E910] text-ink font-medium"
+                        : "border-hair text-grey hover:border-ink hover:text-ink"
                     }`}
                   >
                     <FlipHorizontal className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -370,8 +370,8 @@ export default function FlipImageClient() {
                     onClick={() => setFlipV((v) => !v)}
                     className={`flex items-center gap-1.5 px-3 py-1.5 text-xs rounded border transition-colors ${
                       flipV
-                        ? "border-[#0EA5E9] bg-[#0EA5E910] text-[#0EA5E9] font-medium"
-                        : "border-[#E5E5E5] dark:border-[#2A2A2A] text-[#525252] dark:text-[#A3A3A3] hover:border-[#0EA5E9] hover:text-[#0EA5E9]"
+                        ? "border-ink bg-[#0EA5E910] text-ink font-medium"
+                        : "border-hair text-grey hover:border-ink hover:text-ink"
                     }`}
                   >
                     <FlipVertical className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -379,18 +379,18 @@ export default function FlipImageClient() {
                   </button>
                 </div>
                 {canFlip && (
-                  <p className="mt-2 text-[11px] text-[#0EA5E9]">
+                  <p className="mt-2 text-[11px] text-ink">
                     {flipLabel}
                   </p>
                 )}
                 {!canFlip && (
-                  <p className="mt-2 text-[11px] text-[#A3A3A3]">
+                  <p className="mt-2 text-[11px] text-grey">
                     Select at least one flip direction above.
                   </p>
                 )}
               </div>
 
-              <div className="text-[11px] text-[#A3A3A3] border-t border-[#F0F0F0] dark:border-[#2A2A2A] pt-3">
+              <div className="text-[11px] text-grey border-t border-hair pt-3">
                 Output format matches input (JPG stays JPG, PNG stays PNG, WebP stays WebP). Files never leave your browser.
               </div>
             </div>
@@ -400,34 +400,34 @@ export default function FlipImageClient() {
               {items.map((it) => (
                 <div
                   key={it.id}
-                  className="flex items-center gap-3 px-3 py-2 bg-white dark:bg-[#1E1E1E] border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md"
+                  className="flex items-center gap-3 px-3 py-2 bg-white border border-hair rounded-md"
                 >
                   {it.status === "done" && (
-                    <CheckCircle2 className="h-4 w-4 text-emerald-500 shrink-0" strokeWidth={2} />
+                    <CheckCircle2 className="h-4 w-4 text-ink shrink-0" strokeWidth={2} />
                   )}
                   {it.status === "error" && (
-                    <XCircle className="h-4 w-4 text-red-500 shrink-0" strokeWidth={2} />
+                    <XCircle className="h-4 w-4 text-[#B42318] shrink-0" strokeWidth={2} />
                   )}
                   {(it.status === "pending" || it.status === "processing") && (
-                    <FileImage className="h-4 w-4 text-[#A3A3A3] shrink-0" strokeWidth={1.5} />
+                    <FileImage className="h-4 w-4 text-grey shrink-0" strokeWidth={1.5} />
                   )}
-                  <span className="flex-1 text-xs text-[#171717] dark:text-[#E5E5E5] truncate">
+                  <span className="flex-1 text-xs text-ink truncate">
                     {it.file.name}
                   </span>
-                  <span className="text-xs text-[#737373] dark:text-[#A3A3A3] shrink-0 font-mono">
+                  <span className="text-xs text-grey shrink-0 font-mono">
                     {formatBytes(it.originalSize)}
                   </span>
                   {it.status === "done" && (
                     <button
                       onClick={() => downloadSingle(it)}
-                      className="shrink-0 p-1.5 rounded hover:bg-[#F5F5F5] dark:hover:bg-[#252525]"
+                      className="shrink-0 p-1.5 rounded hover:bg-paper "
                       aria-label="Download"
                     >
-                      <Download className="h-3.5 w-3.5 text-[#737373]" strokeWidth={1.5} />
+                      <Download className="h-3.5 w-3.5 text-grey" strokeWidth={1.5} />
                     </button>
                   )}
                   {it.status === "error" && (
-                    <span className="text-[10px] text-red-500 shrink-0">{it.error}</span>
+                    <span className="text-[10px] text-[#B42318] shrink-0">{it.error}</span>
                   )}
                 </div>
               ))}
@@ -439,7 +439,7 @@ export default function FlipImageClient() {
                 <button
                   onClick={flipAll}
                   disabled={!canFlip}
-                  className="flex-1 bg-[#171717] dark:bg-white text-white dark:text-[#171717] px-4 py-2.5 rounded-md text-sm font-medium hover:bg-[#262626] dark:hover:bg-[#E5E5E5] transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+                  className="flex-1 bg-ink text-white px-4 py-2.5 rounded-md text-sm font-medium hover:bg-ink/85 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
                 >
                   Flip {items.length} {items.length === 1 ? "image" : "images"}
                   {canFlip
@@ -450,7 +450,7 @@ export default function FlipImageClient() {
               {uiState === "results" && doneCount > 0 && (
                 <button
                   onClick={downloadAll}
-                  className="flex-1 bg-[#171717] dark:bg-white text-white dark:text-[#171717] px-4 py-2.5 rounded-md text-sm font-medium hover:bg-[#262626] dark:hover:bg-[#E5E5E5] transition-colors flex items-center justify-center gap-2"
+                  className="flex-1 bg-ink text-white px-4 py-2.5 rounded-md text-sm font-medium hover:bg-ink/85 transition-colors flex items-center justify-center gap-2"
                 >
                   <Download className="h-4 w-4" strokeWidth={1.5} />
                   Download all ({doneCount})
@@ -458,7 +458,7 @@ export default function FlipImageClient() {
               )}
               <button
                 onClick={reset}
-                className="px-4 py-2.5 rounded-md text-sm font-medium text-[#737373] hover:text-[#171717] dark:hover:text-[#E5E5E5] border border-[#E5E5E5] dark:border-[#2A2A2A] hover:border-[#A3A3A3] transition-colors flex items-center gap-1.5"
+                className="px-4 py-2.5 rounded-md text-sm font-medium text-grey hover:text-ink border border-hair hover:border-ink transition-colors flex items-center gap-1.5"
               >
                 <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.5} />
                 Clear
@@ -471,16 +471,16 @@ export default function FlipImageClient() {
         {uiState === "processing" && (
           <div className="text-center py-12">
             <Loader2
-              className="mx-auto h-10 w-10 text-[#0EA5E9] animate-spin mb-4"
+              className="mx-auto h-10 w-10 text-ink animate-spin mb-4"
               strokeWidth={1.5}
             />
-            <p className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5] mb-2">
+            <p className="text-sm font-medium text-ink mb-2">
               Flipping images...
             </p>
-            <p className="text-xs text-[#737373] dark:text-[#A3A3A3]">{progress}% complete</p>
-            <div className="max-w-xs mx-auto mt-4 h-1 bg-[#E5E5E5] dark:bg-[#2A2A2A] rounded-full overflow-hidden">
+            <p className="text-xs text-grey ">{progress}% complete</p>
+            <div className="max-w-xs mx-auto mt-4 h-1 bg-hair rounded-full overflow-hidden">
               <div
-                className="h-full bg-[#0EA5E9] transition-all"
+                className="h-full bg-lime transition-all"
                 style={{ width: `${progress}%` }}
               />
             </div>
@@ -489,10 +489,10 @@ export default function FlipImageClient() {
 
         {/* Results summary */}
         {uiState === "results" && doneCount > 0 && (
-          <div className="mt-4 p-4 bg-emerald-50 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-900 rounded-md">
+          <div className="mt-4 p-4 bg-lime/50 border border-ink rounded-md">
             <div className="flex items-center gap-2">
-              <CheckCircle2 className="h-5 w-5 text-emerald-600 dark:text-emerald-500" strokeWidth={2} />
-              <span className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5]">
+              <CheckCircle2 className="h-5 w-5 text-ink " strokeWidth={2} />
+              <span className="text-sm font-semibold text-ink ">
                 Flipped {doneCount} of {items.length}{" "}
                 {items.length === 1 ? "image" : "images"}
               </span>
@@ -502,9 +502,9 @@ export default function FlipImageClient() {
 
         {/* Pro upsell banner (file limit) */}
         {showProBanner && !isPro && (
-          <div className="mt-4 p-3 bg-[#FFF8EB] dark:bg-yellow-950/20 border border-yellow-200 dark:border-yellow-900 rounded-md flex items-center gap-2">
-            <AlertCircle className="h-4 w-4 text-yellow-700 dark:text-yellow-500 shrink-0" strokeWidth={2} />
-            <p className="text-xs text-yellow-900 dark:text-yellow-200">
+          <div className="mt-4 p-3 bg-paper border border-ink rounded-md flex items-center gap-2">
+            <AlertCircle className="h-4 w-4 text-ink shrink-0" strokeWidth={2} />
+            <p className="text-xs text-ink ">
               Free tier: max {fileLimit} files per batch. Upgrade to Pro for up to{" "}
               {MAX_FILES_PRO}.
             </p>

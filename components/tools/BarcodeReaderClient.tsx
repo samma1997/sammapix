@@ -381,7 +381,7 @@ export default function BarcodeReaderClient() {
                   className="hidden"
                 />
                 <Barcode
-                  className="mx-auto h-10 w-10 text-grey/70 mb-3"
+                  className="mx-auto h-10 w-10 text-grey mb-3"
                   strokeWidth={1.5}
                 />
                 <p className="text-sm font-medium text-ink mb-1">
@@ -406,7 +406,7 @@ export default function BarcodeReaderClient() {
               <div className="space-y-4">
                 {/* File row */}
                 <div className="flex items-center gap-3 px-3 py-2.5 bg-white border border-hair rounded-xl">
-                  <CheckCircle2 className="h-4 w-4 text-emerald-500 shrink-0" strokeWidth={2} />
+                  <CheckCircle2 className="h-4 w-4 text-ink shrink-0" strokeWidth={2} />
                   <span className="flex-1 text-xs text-ink truncate font-medium">
                     {fileName}
                   </span>
@@ -434,7 +434,7 @@ export default function BarcodeReaderClient() {
                     onClick={() => copyResult(resultText, setCopied)}
                     className={`flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium transition-colors ${
                       copied
-                        ? "bg-emerald-500 text-white"
+                        ? "bg-lime text-ink"
                         : "bg-ink text-white hover:bg-ink/85"
                     }`}
                   >
@@ -461,7 +461,7 @@ export default function BarcodeReaderClient() {
                   </button>
                 </div>
 
-                <p className="text-[11px] text-grey/70 border-t border-[#F0F0F0] pt-3">
+                <p className="text-[11px] text-grey border-t border-hair pt-3">
                   Your image was decoded entirely in your browser — nothing was sent to any server.
                 </p>
               </div>
@@ -470,14 +470,14 @@ export default function BarcodeReaderClient() {
             {/* Error */}
             {uiState === "error" && (
               <div className="space-y-4">
-                <div className="p-4 bg-red-50 border border-red-200 rounded-xl flex items-start gap-3">
-                  <AlertCircle className="h-4 w-4 text-red-500 shrink-0 mt-0.5" strokeWidth={2} />
+                <div className="p-4 bg-white border border-[#B42318] rounded-xl flex items-start gap-3">
+                  <AlertCircle className="h-4 w-4 text-[#B42318] shrink-0 mt-0.5" strokeWidth={2} />
                   <div>
-                    <p className="text-sm font-medium text-red-700">
+                    <p className="text-sm font-medium text-[#B42318]">
                       {errorMsg}
                     </p>
                     {errorMsg.includes("No barcode found") && (
-                      <p className="text-xs text-red-600/80 mt-1">
+                      <p className="text-xs text-[#B42318]/80 mt-1">
                         Tip: make sure the barcode is unobscured and fills most of the image frame.
                       </p>
                     )}
@@ -506,7 +506,7 @@ export default function BarcodeReaderClient() {
                 <div className="border-2 border-dashed border-hair rounded-xl p-12 bg-white">
                   {cameraState === "denied" ? (
                     <>
-                      <CameraOff className="mx-auto h-10 w-10 text-red-400 mb-3" strokeWidth={1.5} />
+                      <CameraOff className="mx-auto h-10 w-10 text-[#B42318] mb-3" strokeWidth={1.5} />
                       <p className="text-sm font-medium text-ink mb-1">
                         Camera access denied
                       </p>
@@ -516,7 +516,7 @@ export default function BarcodeReaderClient() {
                     </>
                   ) : (
                     <>
-                      <Camera className="mx-auto h-10 w-10 text-grey/70 mb-3" strokeWidth={1.5} />
+                      <Camera className="mx-auto h-10 w-10 text-grey mb-3" strokeWidth={1.5} />
                       <p className="text-sm font-medium text-ink mb-1">
                         Point your camera at a barcode
                       </p>
@@ -566,7 +566,7 @@ export default function BarcodeReaderClient() {
                   <button
                     type="button"
                     onClick={stopCamera}
-                    className="text-xs text-grey hover:text-red-500 transition-colors flex items-center gap-1"
+                    className="text-xs text-grey hover:text-[#B42318] transition-colors flex items-center gap-1"
                   >
                     <CameraOff className="h-3.5 w-3.5" strokeWidth={1.5} />
                     Stop
@@ -579,7 +579,7 @@ export default function BarcodeReaderClient() {
             {cameraResult && cameraState === "idle" && (
               <div className="space-y-4">
                 <div className="flex items-center gap-3 px-3 py-2.5 bg-white border border-hair rounded-xl">
-                  <CheckCircle2 className="h-4 w-4 text-emerald-500 shrink-0" strokeWidth={2} />
+                  <CheckCircle2 className="h-4 w-4 text-ink shrink-0" strokeWidth={2} />
                   <span className="text-xs text-ink font-medium flex-1">
                     Barcode detected
                   </span>
@@ -605,7 +605,7 @@ export default function BarcodeReaderClient() {
                     onClick={() => copyResult(cameraResult, setCameraCopied)}
                     className={`flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium transition-colors ${
                       cameraCopied
-                        ? "bg-emerald-500 text-white"
+                        ? "bg-lime text-ink"
                         : "bg-ink text-white hover:bg-ink/85"
                     }`}
                   >
@@ -632,7 +632,7 @@ export default function BarcodeReaderClient() {
                   </button>
                 </div>
 
-                <p className="text-[11px] text-grey/70 border-t border-[#F0F0F0] pt-3">
+                <p className="text-[11px] text-grey border-t border-hair pt-3">
                   Camera feed is processed locally — no video frames are ever uploaded.
                 </p>
               </div>

@@ -59,19 +59,19 @@ export const metadata: Metadata = {
 
 const features = [
   {
-    icon: <Zap className="h-5 w-5 text-gray-700" strokeWidth={1.5} />,
+    icon: <Zap className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "Seconds, not minutes",
     description:
       "Most compressors re-encode with FFmpeg in WebAssembly — slow. SammaPix uses your browser's native, hardware-accelerated WebCodecs encoder, so a 2-minute 1080p clip finishes in seconds.",
   },
   {
-    icon: <Shield className="h-5 w-5 text-gray-700" strokeWidth={1.5} />,
+    icon: <Shield className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "Nothing is uploaded",
     description:
       "The whole compression runs on your device. Your video is never sent to a server — true privacy for personal clips, work footage, or anything confidential.",
   },
   {
-    icon: <Gauge className="h-5 w-5 text-gray-700" strokeWidth={1.5} />,
+    icon: <Gauge className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "See the result before you commit",
     description:
       "A live estimated size, a one-tap 'downscale to 1080p' that saves ~75%, and a synchronized before/after player so you can judge quality at the exact same frame.",
@@ -123,7 +123,7 @@ export default function CompressVideoPage() {
 
       {/* Features */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
           <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Why this video compressor is different
           </h2>
@@ -131,9 +131,9 @@ export default function CompressVideoPage() {
             {features.map((f) => (
               <div
                 key={f.title}
-                className="p-5 border border-hair bg-white"
+                className="rounded-2xl bg-white p-5 shadow-[inset_0_0_0_1.5px_#0A0A0A]"
               >
-                <div className="h-9 w-9 border border-hair bg-paper flex items-center justify-center mb-4">
+                <div className="mb-4 flex h-10 w-10 items-center justify-center bg-lime">
                   {f.icon}
                 </div>
                 <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
@@ -148,7 +148,7 @@ export default function CompressVideoPage() {
 
       {/* SEO content */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
           <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             How to compress a video without uploading it
           </h2>

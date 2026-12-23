@@ -87,10 +87,10 @@ function PageThumbnail({ canvas, pageIndex, isMarked, onToggle }: ThumbnailProps
       type="button"
       onClick={() => onToggle(pageIndex)}
       className={[
-        "relative border-2 rounded-md overflow-hidden transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#EF4444] focus:ring-offset-1",
+        "relative border-2 rounded-md overflow-hidden transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-ink focus:ring-offset-1",
         isMarked
-          ? "border-[#EF4444] ring-1 ring-[#EF4444]/40"
-          : "border-[#E5E5E5] dark:border-[#2A2A2A] hover:border-[#EF4444]/50",
+          ? "border-ink ring-1 ring-ink"
+          : "border-hair hover:border-ink",
       ].join(" ")}
       style={{ width: 100, height: 130 }}
       aria-label={isMarked ? `Unmark page ${pageIndex + 1} for removal` : `Mark page ${pageIndex + 1} for removal`}
@@ -99,13 +99,13 @@ function PageThumbnail({ canvas, pageIndex, isMarked, onToggle }: ThumbnailProps
       {/* Canvas preview */}
       <div
         ref={containerRef}
-        className="absolute inset-0 bg-white dark:bg-[#1E1E1E]"
+        className="absolute inset-0 bg-white "
       />
 
       {/* Red overlay when marked */}
       {isMarked && (
-        <div className="absolute inset-0 bg-[#EF4444]/20 flex items-center justify-center">
-          <div className="bg-[#EF4444] rounded-full p-1.5 shadow-md">
+        <div className="absolute inset-0 bg-lime/50 flex items-center justify-center">
+          <div className="bg-ink rounded-full p-1.5 shadow-md">
             <Trash2 className="h-4 w-4 text-white" strokeWidth={2} />
           </div>
         </div>
@@ -116,7 +116,7 @@ function PageThumbnail({ canvas, pageIndex, isMarked, onToggle }: ThumbnailProps
         className={[
           "absolute bottom-1 right-1 text-[9px] font-semibold rounded px-1 py-0.5 tabular-nums",
           isMarked
-            ? "bg-[#EF4444] text-white"
+            ? "bg-ink text-white"
             : "bg-black/50 text-white",
         ].join(" ")}
       >
@@ -390,17 +390,17 @@ export default function RemovePdfPagesClient() {
 
       {/* Process error banner */}
       {processError && (
-        <div className="mb-4 flex items-start justify-between gap-3 px-4 py-3 border border-[#FECACA] bg-[#FEF2F2] dark:bg-[#1C0000] dark:border-[#991B1B] rounded-md">
+        <div className="mb-4 flex items-start justify-between gap-3 px-4 py-3 border border-[#B42318] bg-white rounded-md">
           <div className="flex items-start gap-2">
-            <AlertCircle className="h-4 w-4 text-[#DC2626] shrink-0 mt-0.5" strokeWidth={1.5} />
+            <AlertCircle className="h-4 w-4 text-[#B42318] shrink-0 mt-0.5" strokeWidth={1.5} />
             <div>
-              <p className="text-xs font-medium text-[#991B1B] dark:text-[#FCA5A5] mb-0.5">Processing failed</p>
-              <p className="text-xs text-[#B91C1C] dark:text-[#F87171]">{processError}</p>
+              <p className="text-xs font-medium text-[#B42318] mb-0.5">Processing failed</p>
+              <p className="text-xs text-[#B42318] ">{processError}</p>
             </div>
           </div>
           <button
             onClick={() => setProcessError(null)}
-            className="shrink-0 text-[#DC2626] hover:text-[#991B1B] text-xs font-medium"
+            className="shrink-0 text-[#B42318] hover:text-[#B42318] text-xs font-medium"
             aria-label="Dismiss"
           >
             <X className="h-3.5 w-3.5" strokeWidth={2} />
@@ -418,8 +418,8 @@ export default function RemovePdfPagesClient() {
             className={[
               "border-2 border-dashed rounded-lg p-8 sm:p-12 text-center cursor-pointer transition-colors",
               isDragOver
-                ? "border-[#EF4444] bg-[#EF4444]/5"
-                : "border-[#D4D4D4] dark:border-[#444] bg-[#FAFAFA] dark:bg-[#1E1E1E] hover:border-[#A3A3A3] hover:bg-[#F5F5F5] dark:hover:bg-[#252525]",
+                ? "border-ink bg-lime/50"
+                : "border-ink bg-paper hover:border-ink hover:bg-paper ",
             ].join(" ")}
             onClick={() => fileInputRef.current?.click()}
             onKeyDown={(e) => {
@@ -437,35 +437,35 @@ export default function RemovePdfPagesClient() {
               onChange={handleFileInput}
             />
             <div className="flex flex-col items-center gap-3">
-              <div className="h-12 w-12 rounded-lg border border-[#E5E5E5] dark:border-[#333] bg-white dark:bg-[#252525] flex items-center justify-center">
+              <div className="h-12 w-12 rounded-lg border border-hair bg-white flex items-center justify-center">
                 <Trash2
-                  className={["h-6 w-6 transition-colors", isDragOver ? "text-[#EF4444]" : "text-[#737373]"].join(" ")}
+                  className={["h-6 w-6 transition-colors", isDragOver ? "text-ink" : "text-grey"].join(" ")}
                   strokeWidth={1.5}
                 />
               </div>
               <div>
-                <p className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5] mb-1">
+                <p className="text-sm font-medium text-ink mb-1">
                   Drop a PDF or click to browse
                 </p>
-                <p className="text-xs text-[#737373]">
+                <p className="text-xs text-grey">
                   Click pages to mark them for deletion, then remove them
                 </p>
               </div>
-              <p className="text-xs text-[#A3A3A3]">
+              <p className="text-xs text-grey">
                 100% in your browser &middot; Your PDF never leaves your device &middot; No upload, no signup
               </p>
             </div>
           </div>
 
           {loadError && (
-            <div className="mt-3 flex items-start justify-between gap-3 px-4 py-3 border border-[#FECACA] bg-[#FEF2F2] dark:bg-[#1C0000] dark:border-[#991B1B] rounded-md">
+            <div className="mt-3 flex items-start justify-between gap-3 px-4 py-3 border border-[#B42318] bg-white rounded-md">
               <div className="flex items-start gap-2">
-                <AlertCircle className="h-4 w-4 text-[#DC2626] shrink-0 mt-0.5" strokeWidth={1.5} />
-                <p className="text-xs text-[#B91C1C] dark:text-[#F87171]">{loadError}</p>
+                <AlertCircle className="h-4 w-4 text-[#B42318] shrink-0 mt-0.5" strokeWidth={1.5} />
+                <p className="text-xs text-[#B42318] ">{loadError}</p>
               </div>
               <button
                 onClick={() => setLoadError(null)}
-                className="shrink-0 text-[#DC2626] hover:text-[#991B1B] text-xs font-medium"
+                className="shrink-0 text-[#B42318] hover:text-[#B42318] text-xs font-medium"
                 aria-label="Dismiss"
               >
                 <X className="h-3.5 w-3.5" strokeWidth={2} />
@@ -477,23 +477,23 @@ export default function RemovePdfPagesClient() {
 
       {/* ── Loading thumbnails ── */}
       {uiState === "loading-thumbnails" && (
-        <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg p-8 bg-white dark:bg-[#191919]">
+        <div className="border border-hair rounded-lg p-8 bg-white ">
           <div className="mb-4">
             <div className="flex justify-between items-center mb-2">
-              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#525252] dark:text-[#A3A3A3]">
+              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-grey ">
                 <Loader2 className="h-3.5 w-3.5 animate-spin" strokeWidth={1.5} />
                 Rendering page thumbnails
               </span>
-              <span className="text-xs text-[#A3A3A3] tabular-nums">{progress}%</span>
+              <span className="text-xs text-grey tabular-nums">{progress}%</span>
             </div>
-            <div className="w-full h-1.5 bg-[#F5F5F5] dark:bg-[#333] rounded-full overflow-hidden">
+            <div className="w-full h-1.5 bg-paper rounded-full overflow-hidden">
               <div
-                className="h-full bg-[#EF4444] rounded-full transition-all duration-300"
+                className="h-full bg-ink rounded-full transition-all duration-300"
                 style={{ width: `${progress}%` }}
               />
             </div>
           </div>
-          <p className="text-xs text-[#737373]">Processing in your browser, please keep the tab active.</p>
+          <p className="text-xs text-grey">Processing in your browser, please keep the tab active.</p>
         </div>
       )}
 
@@ -501,19 +501,19 @@ export default function RemovePdfPagesClient() {
       {(uiState === "ready" || uiState === "processing") && sourceFile && (
         <div className="space-y-4">
           {/* File info */}
-          <div className="flex items-center gap-3 px-3 py-3 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md bg-white dark:bg-[#1E1E1E]">
-            <div className="w-9 h-10 rounded-sm bg-[#EF4444]/10 border border-[#EF4444]/30 flex items-center justify-center flex-shrink-0">
-              <FileText className="h-4 w-4 text-[#EF4444]" strokeWidth={1.5} />
+          <div className="flex items-center gap-3 px-3 py-3 border border-hair rounded-md bg-white ">
+            <div className="w-9 h-10 rounded-sm bg-lime/50 border border-ink flex items-center justify-center flex-shrink-0">
+              <FileText className="h-4 w-4 text-ink" strokeWidth={1.5} />
             </div>
             <div className="flex-1 min-w-0">
-              <p className="text-xs font-medium text-[#171717] dark:text-[#E5E5E5] truncate">{sourceFile.name}</p>
-              <p className="text-[11px] text-[#A3A3A3] tabular-nums">
+              <p className="text-xs font-medium text-ink truncate">{sourceFile.name}</p>
+              <p className="text-[11px] text-grey tabular-nums">
                 {pageCount} page{pageCount !== 1 ? "s" : ""} &middot; {formatBytes(sourceFile.size)}
               </p>
             </div>
             <button
               onClick={handleReset}
-              className="text-[11px] text-[#A3A3A3] hover:text-[#DC2626] transition-colors shrink-0"
+              className="text-[11px] text-grey hover:text-[#B42318] transition-colors shrink-0"
               aria-label="Remove file and start over"
             >
               Change file
@@ -521,9 +521,9 @@ export default function RemovePdfPagesClient() {
           </div>
 
           {/* Range input — optional shortcut */}
-          <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md bg-white dark:bg-[#1E1E1E] p-4">
-            <p className="text-xs font-semibold text-[#171717] dark:text-[#E5E5E5] mb-2">
-              Quick select by page number <span className="text-[#A3A3A3] font-normal">(optional)</span>
+          <div className="border border-hair rounded-md bg-white p-4">
+            <p className="text-xs font-semibold text-ink mb-2">
+              Quick select by page number <span className="text-grey font-normal">(optional)</span>
             </p>
             <div className="flex gap-2">
               <input
@@ -531,33 +531,33 @@ export default function RemovePdfPagesClient() {
                 value={rangeInput}
                 onChange={(e) => { setRangeInput(e.target.value); setRangeError(null); }}
                 placeholder={`e.g. 2, 5-7, ${pageCount}`}
-                className="flex-1 text-xs border border-[#E5E5E5] dark:border-[#333] rounded-md px-3 py-2 bg-[#FAFAFA] dark:bg-[#252525] text-[#171717] dark:text-[#E5E5E5] placeholder-[#A3A3A3] focus:outline-none focus:ring-1 focus:ring-[#EF4444] focus:border-[#EF4444]"
+                className="flex-1 text-xs border border-ink rounded-md px-3 py-2 bg-paper text-ink placeholder:text-[#767676] focus:outline-none focus:ring-1 focus:ring-ink focus:border-ink"
                 disabled={uiState === "processing"}
                 onKeyDown={(e) => { if (e.key === "Enter") handleApplyRange(); }}
               />
               <button
                 onClick={handleApplyRange}
                 disabled={uiState === "processing"}
-                className="px-3 py-2 text-xs font-medium border border-[#E5E5E5] dark:border-[#333] rounded-md bg-white dark:bg-[#1E1E1E] text-[#525252] dark:text-[#A3A3A3] hover:border-[#EF4444] hover:text-[#EF4444] transition-colors disabled:opacity-50"
+                className="px-3 py-2 text-xs font-medium border border-hair rounded-md bg-white text-grey hover:border-ink hover:text-ink transition-colors disabled:opacity-50"
               >
                 Add
               </button>
             </div>
             {rangeError && (
-              <p className="mt-1.5 text-[11px] text-[#DC2626]">{rangeError}</p>
+              <p className="mt-1.5 text-[11px] text-[#B42318]">{rangeError}</p>
             )}
-            <p className="mt-1.5 text-[11px] text-[#A3A3A3]">
+            <p className="mt-1.5 text-[11px] text-grey">
               Or click thumbnails below to mark/unmark pages individually.
             </p>
           </div>
 
           {/* Thumbnails grid */}
-          <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md bg-white dark:bg-[#1E1E1E] p-4">
+          <div className="border border-hair rounded-md bg-white p-4">
             <div className="flex items-center justify-between mb-3">
-              <p className="text-xs font-semibold text-[#171717] dark:text-[#E5E5E5]">
+              <p className="text-xs font-semibold text-ink ">
                 Select pages to delete
                 {markedCount > 0 && (
-                  <span className="ml-1.5 text-[#EF4444] font-normal">
+                  <span className="ml-1.5 text-ink font-normal">
                     ({markedCount} marked for removal)
                   </span>
                 )}
@@ -565,7 +565,7 @@ export default function RemovePdfPagesClient() {
               {markedCount > 0 && (
                 <button
                   onClick={() => setMarkedPages(new Set())}
-                  className="text-[11px] text-[#A3A3A3] hover:text-[#DC2626] transition-colors"
+                  className="text-[11px] text-grey hover:text-[#B42318] transition-colors"
                   disabled={uiState === "processing"}
                 >
                   Clear all
@@ -587,9 +587,9 @@ export default function RemovePdfPagesClient() {
 
           {/* Validation warning — all pages marked */}
           {pagesRemaining < 1 && markedCount > 0 && (
-            <div className="flex items-start gap-2 px-4 py-3 border border-[#FEF3C7] bg-[#FFFBEB] dark:bg-[#1C1400] dark:border-[#854D0E] rounded-md">
-              <AlertCircle className="h-4 w-4 text-[#D97706] shrink-0 mt-0.5" strokeWidth={1.5} />
-              <p className="text-xs text-[#92400E] dark:text-[#FCD34D]">
+            <div className="flex items-start gap-2 px-4 py-3 border border-ink bg-paper rounded-md">
+              <AlertCircle className="h-4 w-4 text-ink shrink-0 mt-0.5" strokeWidth={1.5} />
+              <p className="text-xs text-ink ">
                 You cannot remove all pages. At least 1 page must remain in the PDF. Unmark at least one page.
               </p>
             </div>
@@ -597,17 +597,17 @@ export default function RemovePdfPagesClient() {
 
           {/* Progress bar while processing */}
           {uiState === "processing" && (
-            <div className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg p-6 bg-white dark:bg-[#191919]">
+            <div className="border border-hair rounded-lg p-6 bg-white ">
               <div className="flex justify-between items-center mb-2">
-                <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#525252] dark:text-[#A3A3A3]">
+                <span className="inline-flex items-center gap-1.5 text-xs font-medium text-grey ">
                   <Loader2 className="h-3.5 w-3.5 animate-spin" strokeWidth={1.5} />
                   Removing pages
                 </span>
-                <span className="text-xs text-[#A3A3A3] tabular-nums">{progress}%</span>
+                <span className="text-xs text-grey tabular-nums">{progress}%</span>
               </div>
-              <div className="w-full h-1.5 bg-[#F5F5F5] dark:bg-[#333] rounded-full overflow-hidden">
+              <div className="w-full h-1.5 bg-paper rounded-full overflow-hidden">
                 <div
-                  className="h-full bg-[#171717] dark:bg-white rounded-full transition-all duration-300"
+                  className="h-full bg-ink rounded-full transition-all duration-300"
                   style={{ width: `${progress}%` }}
                 />
               </div>
@@ -623,8 +623,8 @@ export default function RemovePdfPagesClient() {
                 className={[
                   "w-full inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-semibold rounded-md transition-colors shadow-sm",
                   markedCount > 0 && pagesRemaining >= 1
-                    ? "bg-[#EF4444] text-white hover:bg-[#DC2626]"
-                    : "bg-[#E5E5E5] dark:bg-[#333] text-[#A3A3A3] cursor-not-allowed",
+                    ? "bg-ink text-white hover:bg-ink/85"
+                    : "bg-hair text-grey cursor-not-allowed",
                 ].join(" ")}
               >
                 <Trash2 className="h-4 w-4" strokeWidth={1.5} />
@@ -634,7 +634,7 @@ export default function RemovePdfPagesClient() {
                   ? "At least 1 page must remain"
                   : `Remove ${markedCount} page${markedCount !== 1 ? "s" : ""} — ${pagesRemaining} remaining`}
               </button>
-              <p className="text-center text-[11px] text-[#A3A3A3]">
+              <p className="text-center text-[11px] text-grey">
                 Runs 100% in your browser &middot; Nothing is uploaded
               </p>
             </div>
@@ -645,14 +645,14 @@ export default function RemovePdfPagesClient() {
       {/* ── Done ── */}
       {uiState === "done" && resultBytes && (
         <div className="space-y-4">
-          <div className="border border-[#BBF7D0] dark:border-[#166534] bg-[#F0FDF4] dark:bg-[#052E16] rounded-lg p-6">
+          <div className="border border-ink bg-lime/50 rounded-lg p-6">
             <div className="flex items-center gap-2 mb-3">
-              <CheckCircle2 className="h-5 w-5 text-[#16A34A] shrink-0" strokeWidth={1.5} />
-              <p className="text-sm font-semibold text-[#166534] dark:text-[#4ADE80]">
+              <CheckCircle2 className="h-5 w-5 text-ink shrink-0" strokeWidth={1.5} />
+              <p className="text-sm font-semibold text-ink ">
                 Pages removed successfully
               </p>
             </div>
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#166534] dark:text-[#4ADE80]">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-ink ">
               <span>{markedCount} page{markedCount !== 1 ? "s" : ""} removed</span>
               <span>{remainingCount} page{remainingCount !== 1 ? "s" : ""} remaining</span>
               <span>{formatBytes(resultBytes.byteLength)} output</span>
@@ -662,14 +662,14 @@ export default function RemovePdfPagesClient() {
           <div className="flex flex-col sm:flex-row gap-2">
             <button
               onClick={handleDownload}
-              className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-medium bg-[#171717] dark:bg-white text-white dark:text-[#171717] rounded-md hover:bg-[#262626] dark:hover:bg-[#E5E5E5] transition-colors"
+              className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-medium bg-ink text-white rounded-md hover:bg-ink/85 transition-colors"
             >
               <Download className="h-4 w-4" strokeWidth={1.5} />
               Download PDF
             </button>
             <button
               onClick={handleReset}
-              className="sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-medium border border-[#E5E5E5] dark:border-[#333] rounded-md text-[#525252] dark:text-[#A3A3A3] hover:border-[#A3A3A3] bg-white dark:bg-[#1E1E1E] transition-colors"
+              className="sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-medium border border-hair rounded-md text-grey hover:border-ink bg-white transition-colors"
             >
               <RotateCcw className="h-4 w-4" strokeWidth={1.5} />
               Remove from another PDF
@@ -677,15 +677,15 @@ export default function RemovePdfPagesClient() {
           </div>
 
           {/* Quick tip */}
-          <div className="flex items-start gap-2 px-4 py-3 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md bg-white dark:bg-[#1E1E1E]">
-            <FileText className="h-4 w-4 text-[#737373] shrink-0 mt-0.5" strokeWidth={1.5} />
-            <p className="text-xs text-[#737373] leading-relaxed">
+          <div className="flex items-start gap-2 px-4 py-3 border border-hair rounded-md bg-white ">
+            <FileText className="h-4 w-4 text-grey shrink-0 mt-0.5" strokeWidth={1.5} />
+            <p className="text-xs text-grey leading-relaxed">
               Need to reduce the file size further? Try{" "}
-              <Link href="/tools/pdf-compress" className="underline font-medium text-[#525252] dark:text-[#A3A3A3] hover:text-[#171717]">
+              <Link href="/tools/pdf-compress" className="underline font-medium text-grey hover:text-ink">
                 PDF Compress
               </Link>
               . Need to split the PDF into separate files? Use{" "}
-              <Link href="/tools/pdf-split" className="underline font-medium text-[#525252] dark:text-[#A3A3A3] hover:text-[#171717]">
+              <Link href="/tools/pdf-split" className="underline font-medium text-grey hover:text-ink">
                 PDF Split
               </Link>
               .

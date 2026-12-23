@@ -214,12 +214,12 @@ export default function CropPdfPage() {
       </section>
 
       {/* ── Related tools ── */}
-      <div className="max-w-[760px] px-[18px] md:px-14 pb-8">
+      <div>
         <RelatedTools toolId="crop-pdf" />
       </div>
 
       {/* ── SEO content ── */}
-      <div className="bg-white border-t border-hair">
+      <div className="bg-white border-t border-ink">
         <div className="max-w-[760px] px-[18px] md:px-14 py-12 space-y-10">
 
           {/* About */}
@@ -241,15 +241,15 @@ export default function CropPdfPage() {
               Points (pt) vs Percentage (%) — which to use?
             </h2>
             <div className="grid sm:grid-cols-2 gap-4">
-              <div className="px-4 py-4 border border-hair bg-white">
+              <div className="rounded-2xl bg-white p-5 shadow-[inset_0_0_0_1.5px_#0A0A0A]">
                 <p className="text-[15px] md:text-base font-semibold text-ink mb-1.5">Points (pt)</p>
-                <p className="text-xs text-grey leading-[1.65]">
+                <p className="text-[13px] md:text-sm text-grey leading-[1.65]">
                   PDF&apos;s native unit: 1 pt = 1/72 inch. A standard A4 page is 595 × 842 pt. Use pt when you know exactly how much white space to remove (e.g., &ldquo;remove 40 pt from the top&rdquo;).
                 </p>
               </div>
-              <div className="px-4 py-4 border border-hair bg-white">
+              <div className="rounded-2xl bg-white p-5 shadow-[inset_0_0_0_1.5px_#0A0A0A]">
                 <p className="text-[15px] md:text-base font-semibold text-ink mb-1.5">Percentage (%)</p>
-                <p className="text-xs text-grey leading-[1.65]">
+                <p className="text-[13px] md:text-sm text-grey leading-[1.65]">
                   Relative to each page&apos;s own size. Useful for PDFs with mixed page sizes (e.g., some A4, some letter). Setting 5% on the left removes 5% of whatever the page&apos;s width happens to be.
                 </p>
               </div>
@@ -261,7 +261,7 @@ export default function CropPdfPage() {
             <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
               When do you need to crop a PDF?
             </h2>
-            <ul className="space-y-2 text-sm text-grey leading-relaxed list-disc list-inside">
+            <ul className="space-y-2 text-[15px] md:text-base text-grey leading-[1.65] list-disc list-inside">
               <li>Removing excessive white margins added by a printer driver or scanner</li>
               <li>Cutting off headers or footers (like page URLs added by a browser when printing to PDF)</li>
               <li>Trimming scanned document borders to match the actual content area</li>
@@ -287,10 +287,10 @@ export default function CropPdfPage() {
                 <Link
                   key={t.href}
                   href={t.href}
-                  className="px-3 py-3 border border-hair bg-white hover:border-[#EF4444]/60 transition-colors"
+                  className="rounded-2xl bg-white p-4 shadow-[inset_0_0_0_1.5px_#0A0A0A] transition-colors duration-150 hover:bg-lime"
                 >
-                  <p className="text-xs font-semibold text-ink mb-0.5">{t.label}</p>
-                  <p className="text-[11px] text-grey">{t.desc}</p>
+                  <p className="text-[13px] md:text-sm font-semibold text-ink mb-0.5">{t.label}</p>
+                  <p className="text-[13px] text-grey">{t.desc}</p>
                 </Link>
               ))}
             </div>
@@ -328,9 +328,9 @@ export default function CropPdfPage() {
                   a: "The tool validates that the resulting crop box has positive width and height before applying. If your margins exceed the page dimensions, you will see a clear error message and the crop will not be applied.",
                 },
               ].map(({ q, a }) => (
-                <div key={q} className="border border-hair px-4 py-4 bg-white">
+                <div key={q} className="rounded-2xl bg-white p-5 shadow-[inset_0_0_0_1.5px_#0A0A0A]">
                   <p className="text-[15px] md:text-base font-semibold text-ink mb-1.5">{q}</p>
-                  <p className="text-xs text-grey leading-[1.65]">{a}</p>
+                  <p className="text-[13px] md:text-sm text-grey leading-[1.65]">{a}</p>
                 </div>
               ))}
             </div>

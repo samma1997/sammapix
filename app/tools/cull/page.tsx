@@ -72,19 +72,19 @@ const steps = [
 
 const features = [
   {
-    icon: <Keyboard className="h-5 w-5 text-gray-700 dark:text-[#A3A3A3]" strokeWidth={1.5} />,
+    icon: <Keyboard className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "Keyboard-first",
     description:
       "K/X review is 10x faster than clicking. Go through 100 photos in minutes without ever touching the mouse.",
   },
   {
-    icon: <FileImage className="h-5 w-5 text-gray-700 dark:text-[#A3A3A3]" strokeWidth={1.5} />,
+    icon: <FileImage className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "Works with HEIC",
     description:
       "iPhone photos in HEIC format are fully supported. Preview and cull directly- no conversion step needed.",
   },
   {
-    icon: <Shield className="h-5 w-5 text-gray-700 dark:text-[#A3A3A3]" strokeWidth={1.5} />,
+    icon: <Shield className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "100% private",
     description:
       "Photos never leave your device. Everything happens in your browser- no upload, no server, no cloud.",
@@ -135,7 +135,7 @@ export default function CullPage() {
 
       {/* What is Cull */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
           <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">What is Cull?</h2>
           <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-4">
             Cull is a free browser-based photo culling tool that lets you review photos up to 10x faster than traditional methods using keyboard shortcuts. Press K to keep a photo, X to reject it, and arrow keys to navigate. When finished, download a ZIP containing only the photos you marked as keep.
@@ -148,7 +148,7 @@ export default function CullPage() {
 
       {/* How it works */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
           <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             How it works
           </h2>
@@ -156,17 +156,17 @@ export default function CullPage() {
             {steps.map((s) => (
               <div
                 key={s.n}
-                className="p-4 border border-hair bg-white"
+                className="rounded-2xl bg-white p-5 shadow-[inset_0_0_0_1.5px_#0A0A0A]"
               >
-                <div className="h-7 w-7 rounded-full bg-paper border border-hair flex items-center justify-center mb-3">
-                  <span className="text-xs font-semibold text-grey">
+                <div className="mb-4 flex h-10 w-10 items-center justify-center bg-lime">
+                  <span className="text-[13px] md:text-sm font-semibold text-grey">
                     {s.n}
                   </span>
                 </div>
                 <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
                   {s.title}
                 </h3>
-                <p className="text-xs text-grey leading-[1.65]">
+                <p className="text-[13px] md:text-sm text-grey leading-[1.65]">
                   {s.desc}
                 </p>
               </div>
@@ -177,7 +177,7 @@ export default function CullPage() {
 
       {/* Features */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
           <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Why Cull?
           </h2>
@@ -185,9 +185,9 @@ export default function CullPage() {
             {features.map((f) => (
               <div
                 key={f.title}
-                className="p-5 border border-hair bg-white"
+                className="rounded-2xl bg-white p-5 shadow-[inset_0_0_0_1.5px_#0A0A0A]"
               >
-                <div className="h-9 w-9 border border-hair bg-paper flex items-center justify-center mb-4">
+                <div className="mb-4 flex h-10 w-10 items-center justify-center bg-lime">
                   {f.icon}
                 </div>
                 <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
@@ -204,10 +204,10 @@ export default function CullPage() {
 
       {/* Related guide */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
-          <div className="border border-hair p-4 bg-paper">
-            <p className="text-xs text-grey uppercase tracking-wide mb-1">📖 Related guide</p>
-            <a href="/blog/cull-photos-faster-workflow" className="text-sm font-medium text-ink hover:text-ink flex items-center gap-1">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
+          <div className="rounded-2xl bg-paper p-5">
+            <p className="font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-grey mb-1">📖 Related guide</p>
+            <a href="/blog/cull-photos-faster-workflow" className="text-[15px] md:text-base font-bold text-ink flex items-center gap-1">
               How to Cull Photos Fast: A Practical Workflow →
             </a>
           </div>

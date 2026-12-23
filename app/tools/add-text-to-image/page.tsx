@@ -60,19 +60,19 @@ export const metadata: Metadata = {
 
 const features = [
   {
-    icon: <Type className="h-5 w-5 text-gray-700 dark:text-gray-300" strokeWidth={1.5} />,
+    icon: <Type className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "Full text control",
     description:
       "Choose font family (Arial, Helvetica, Georgia, Times New Roman, Courier New, Verdana, Impact), size from 10 to 200 px, text color, outline color and width, opacity and optional drop shadow for readability on complex backgrounds.",
   },
   {
-    icon: <Shield className="h-5 w-5 text-gray-700 dark:text-gray-300" strokeWidth={1.5} />,
+    icon: <Shield className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "Fully private, no upload",
     description:
       "All processing happens in your browser using the native Canvas API. Your images and text never leave your device and are never stored on any server.",
   },
   {
-    icon: <CheckCircle2 className="h-5 w-5 text-gray-700 dark:text-gray-300" strokeWidth={1.5} />,
+    icon: <CheckCircle2 className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "Live preview",
     description:
       "See exactly where your text will appear as you type and adjust settings. The 3x3 position grid lets you place text in any corner, edge or center, with fine-tuned X/Y offset sliders.",
@@ -124,7 +124,7 @@ export default function AddTextToImagePage() {
 
       {/* Features */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
           <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Why add text to images in your browser?
           </h2>
@@ -132,9 +132,9 @@ export default function AddTextToImagePage() {
             {features.map((f) => (
               <div
                 key={f.title}
-                className="p-5 border border-hair bg-white"
+                className="rounded-2xl bg-white p-5 shadow-[inset_0_0_0_1.5px_#0A0A0A]"
               >
-                <div className="h-9 w-9 border border-hair bg-paper flex items-center justify-center mb-4">
+                <div className="mb-4 flex h-10 w-10 items-center justify-center bg-lime">
                   {f.icon}
                 </div>
                 <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
@@ -149,7 +149,7 @@ export default function AddTextToImagePage() {
 
       {/* SEO content */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
           <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             When do you need to add text to a photo?
           </h2>
@@ -202,8 +202,8 @@ export default function AddTextToImagePage() {
 
       {/* Internal links */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
-          <p className="text-xs text-grey leading-[1.65]">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
+          <p className="text-[13px] md:text-sm text-grey leading-[1.65]">
             After adding text, you may want to{" "}
             <Link href="/tools/stampit" className="underline hover:text-grey">
               add a logo watermark with Stamp It

@@ -330,14 +330,14 @@ export default function ColorPickerClient() {
     <div className="max-w-3xl mx-auto px-4 sm:px-6 pt-6 pb-16">
       {/* Error banner */}
       {error && (
-        <div className="mb-4 flex items-start justify-between gap-3 px-4 py-3 border border-[#FECACA] bg-[#FEF2F2] dark:bg-[#1C0000] dark:border-[#991B1B] rounded-md">
+        <div className="mb-4 flex items-start justify-between gap-3 px-4 py-3 border border-[#B42318] bg-white rounded-md">
           <div className="flex items-start gap-2">
-            <AlertCircle className="h-4 w-4 text-[#DC2626] shrink-0 mt-0.5" strokeWidth={1.5} />
-            <p className="text-xs text-[#B91C1C] dark:text-[#F87171]">{error}</p>
+            <AlertCircle className="h-4 w-4 text-[#B42318] shrink-0 mt-0.5" strokeWidth={1.5} />
+            <p className="text-xs text-[#B42318] ">{error}</p>
           </div>
           <button
             onClick={() => setError(null)}
-            className="shrink-0 text-[#DC2626] hover:text-[#991B1B] text-xs font-medium"
+            className="shrink-0 text-[#B42318] hover:text-[#B42318] text-xs font-medium"
             aria-label="Dismiss"
           >
             &times;
@@ -354,8 +354,8 @@ export default function ColorPickerClient() {
           className={[
             "border-2 border-dashed rounded-lg p-8 sm:p-12 text-center cursor-pointer transition-colors",
             isDragOver
-              ? "border-[#A855F7] bg-[#A855F7]/5"
-              : "border-[#D4D4D4] dark:border-[#444] bg-[#FAFAFA] dark:bg-[#1E1E1E] hover:border-[#A3A3A3] hover:bg-[#F5F5F5] dark:hover:bg-[#252525]",
+              ? "border-ink bg-lime/50"
+              : "border-ink bg-paper hover:border-ink hover:bg-paper ",
           ].join(" ")}
           onClick={() => fileInputRef.current?.click()}
           onKeyDown={(e) => {
@@ -379,24 +379,24 @@ export default function ColorPickerClient() {
             onChange={handleFileInput}
           />
           <div className="flex flex-col items-center gap-3">
-            <div className="h-12 w-12 rounded-lg border border-[#E5E5E5] dark:border-[#333] bg-white dark:bg-[#252525] flex items-center justify-center">
+            <div className="h-12 w-12 rounded-lg border border-hair bg-white flex items-center justify-center">
               <Upload
                 className={[
                   "h-6 w-6 transition-colors",
-                  isDragOver ? "text-[#A855F7]" : "text-[#737373]",
+                  isDragOver ? "text-ink" : "text-grey",
                 ].join(" ")}
                 strokeWidth={1.5}
               />
             </div>
             <div>
-              <p className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5] mb-1">
+              <p className="text-sm font-medium text-ink mb-1">
                 Drop an image or click to browse
               </p>
-              <p className="text-xs text-[#737373]">
+              <p className="text-xs text-grey">
                 Pick colors and extract a 6-color palette &mdash; JPG, PNG, WebP, GIF
               </p>
             </div>
-            <p className="text-xs text-[#A3A3A3]">
+            <p className="text-xs text-grey">
               100% in your browser &mdash; image never leaves your device &middot; max 20 MB
             </p>
           </div>
@@ -407,7 +407,7 @@ export default function ColorPickerClient() {
       {hasImage && (
         <div className="space-y-5">
           {/* Image canvas with eyedropper */}
-          <div className="relative border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg overflow-hidden bg-[#F5F5F5] dark:bg-[#1E1E1E]">
+          <div className="relative border border-hair rounded-lg overflow-hidden bg-paper ">
             <canvas
               ref={canvasRef}
               onMouseEnter={() => setIsHovering(true)}
@@ -424,7 +424,7 @@ export default function ColorPickerClient() {
             {/* Hover preview chip */}
             {isHovering && hoverColor && hoverPos && (
               <div
-                className="pointer-events-none absolute flex items-center gap-2 px-2 py-1 rounded-md shadow-md bg-white dark:bg-[#171717] border border-[#E5E5E5] dark:border-[#333] text-[11px] font-mono"
+                className="pointer-events-none absolute flex items-center gap-2 px-2 py-1 rounded-md shadow-md bg-white border border-hair text-[11px] font-mono"
                 style={{
                   left: Math.min(hoverPos.x + 14, displaySize.w - 110),
                   top: Math.min(hoverPos.y + 14, displaySize.h - 30),
@@ -434,7 +434,7 @@ export default function ColorPickerClient() {
                   className="inline-block w-4 h-4 rounded border border-black/10"
                   style={{ backgroundColor: hoverColor.hex }}
                 />
-                <span className="text-[#171717] dark:text-[#E5E5E5]">{hoverColor.hex}</span>
+                <span className="text-ink ">{hoverColor.hex}</span>
               </div>
             )}
           </div>
@@ -449,8 +449,8 @@ export default function ColorPickerClient() {
                   className={[
                     "px-3 py-1 text-[11px] font-medium rounded-md border transition-colors uppercase",
                     copyFormat === fmt
-                      ? "border-[#171717] dark:border-white bg-[#171717] dark:bg-white text-white dark:text-[#171717]"
-                      : "border-[#E5E5E5] dark:border-[#333] bg-white dark:bg-[#252525] text-[#525252] dark:text-[#A3A3A3] hover:border-[#A3A3A3]",
+                      ? "border-ink bg-ink text-white "
+                      : "border-hair bg-white text-grey hover:border-ink",
                   ].join(" ")}
                 >
                   {fmt}
@@ -459,7 +459,7 @@ export default function ColorPickerClient() {
             </div>
             <button
               onClick={handleReset}
-              className="inline-flex items-center gap-1.5 text-xs text-[#737373] hover:text-[#171717] dark:hover:text-[#E5E5E5] transition-colors"
+              className="inline-flex items-center gap-1.5 text-xs text-grey hover:text-ink transition-colors"
             >
               <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.5} />
               New image
@@ -468,9 +468,9 @@ export default function ColorPickerClient() {
 
           {/* Picked color card */}
           {pickedColor && (
-            <div className="p-4 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg bg-white dark:bg-[#1E1E1E] flex items-center gap-4">
+            <div className="p-4 border border-hair rounded-lg bg-white flex items-center gap-4">
               <div
-                className="w-20 h-20 rounded-md border border-[#E5E5E5] dark:border-[#333] shrink-0"
+                className="w-20 h-20 rounded-md border border-hair shrink-0"
                 style={{ backgroundColor: pickedColor.hex }}
               />
               <div className="flex-1 min-w-0 space-y-1 text-xs font-mono">
@@ -481,18 +481,18 @@ export default function ColorPickerClient() {
                     <button
                       key={fmt}
                       onClick={() => copy(text, key)}
-                      className="group flex items-center justify-between w-full px-2 py-1 rounded hover:bg-[#F5F5F5] dark:hover:bg-[#252525] transition-colors"
+                      className="group flex items-center justify-between w-full px-2 py-1 rounded hover:bg-paper transition-colors"
                     >
-                      <span className="uppercase text-[10px] text-[#A3A3A3] font-semibold mr-2 w-8 text-left">
+                      <span className="uppercase text-[10px] text-grey font-semibold mr-2 w-8 text-left">
                         {fmt}
                       </span>
-                      <span className="flex-1 text-[#171717] dark:text-[#E5E5E5] text-left tabular-nums">
+                      <span className="flex-1 text-ink text-left tabular-nums">
                         {text}
                       </span>
                       {copiedKey === key ? (
-                        <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" strokeWidth={2} />
+                        <CheckCircle2 className="h-3.5 w-3.5 text-ink" strokeWidth={2} />
                       ) : (
-                        <Copy className="h-3 w-3 text-[#A3A3A3] group-hover:text-[#737373]" strokeWidth={1.5} />
+                        <Copy className="h-3 w-3 text-grey group-hover:text-grey" strokeWidth={1.5} />
                       )}
                     </button>
                   );
@@ -503,12 +503,12 @@ export default function ColorPickerClient() {
 
           {/* Dominant palette */}
           {palette.length > 0 && (
-            <div className="p-4 border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg bg-white dark:bg-[#1E1E1E]">
+            <div className="p-4 border border-hair rounded-lg bg-white ">
               <div className="flex items-center justify-between mb-3">
-                <p className="text-xs font-medium text-[#525252] dark:text-[#A3A3A3]">
+                <p className="text-xs font-medium text-grey ">
                   Dominant palette &mdash; click to copy
                 </p>
-                <span className="text-[11px] text-[#A3A3A3]">
+                <span className="text-[11px] text-grey">
                   {copyFormat.toUpperCase()}
                 </span>
               </div>
@@ -520,14 +520,14 @@ export default function ColorPickerClient() {
                     <button
                       key={i}
                       onClick={() => copy(text, key)}
-                      className="group relative flex-1 min-w-[100px] rounded-md border border-[#E5E5E5] dark:border-[#333] overflow-hidden hover:border-[#A3A3A3] transition-colors"
+                      className="group relative flex-1 min-w-[100px] rounded-md border border-hair overflow-hidden hover:border-ink transition-colors"
                       title={`Click to copy ${text}`}
                     >
                       <div
                         className="w-full h-14"
                         style={{ backgroundColor: c.hex }}
                       />
-                      <div className="px-2 py-1 text-[10px] font-mono bg-white dark:bg-[#252525] text-[#171717] dark:text-[#E5E5E5] tabular-nums">
+                      <div className="px-2 py-1 text-[10px] font-mono bg-white text-ink tabular-nums">
                         {text}
                       </div>
                       {copiedKey === key && (
@@ -543,7 +543,7 @@ export default function ColorPickerClient() {
           )}
 
           {/* Hint */}
-          <p className="text-[11px] text-[#A3A3A3] text-center">
+          <p className="text-[11px] text-grey text-center">
             Hover to preview &middot; click to pick &middot; {sourceFile?.name}
           </p>
         </div>

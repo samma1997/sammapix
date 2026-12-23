@@ -222,33 +222,33 @@ export default function HashGeneratorPage() {
       </section>
 
       {/* ── Related tools ── */}
-      <div className="max-w-[760px] px-[18px] md:px-14 pb-8">
+      <div>
         <RelatedTools toolId="hash-generator" />
       </div>
 
       {/* ── SEO content ── */}
-      <div className="bg-white border-t border-hair">
+      <div className="bg-white border-t border-ink">
         <div className="max-w-[760px] px-[18px] md:px-14 py-12 space-y-10">
 
           {/* About */}
           <section>
-            <h2 className="font-display m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
+            <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
               Hash text or files without uploading anything
             </h2>
             <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-3">
               SHA-1, SHA-256, SHA-384 and SHA-512 are computed using the browser&apos;s native{" "}
-              <code className="text-xs font-mono bg-gray-100 px-1 py-0.5">
+              <code className="bg-paper px-1.5 py-0.5 font-mono text-[13px] text-ink">
                 crypto.subtle.digest()
               </code>{" "}
               API — no libraries, no network calls. MD5 is computed with{" "}
-              <code className="text-xs font-mono bg-gray-100 px-1 py-0.5">
+              <code className="bg-paper px-1.5 py-0.5 font-mono text-[13px] text-ink">
                 spark-md5
               </code>{" "}
               (Web Crypto does not expose MD5 because it is cryptographically broken). Everything runs locally in your tab.
             </p>
             <p className="text-[15px] md:text-base text-grey leading-[1.65]">
               You can hash any text string — passwords, API keys, JSON payloads — or any local file up to 500 MB including disk images, ISOs and archives. The file is read into your browser&apos;s memory using{" "}
-              <code className="text-xs font-mono bg-gray-100 px-1 py-0.5">
+              <code className="bg-paper px-1.5 py-0.5 font-mono text-[13px] text-ink">
                 file.arrayBuffer()
               </code>{" "}
               and then passed directly to the crypto functions. It is never sent to our servers.
@@ -257,7 +257,7 @@ export default function HashGeneratorPage() {
 
           {/* Algorithm guide */}
           <section>
-            <h2 className="font-display m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
+            <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
               Which hash algorithm should you use?
             </h2>
             <div className="grid sm:grid-cols-2 gap-4">
@@ -271,28 +271,28 @@ export default function HashGeneratorPage() {
                 {
                   algo: "SHA-512",
                   badge: "high security",
-                  badgeColor: "text-emerald-700 bg-emerald-50",
+                  badgeColor: "text-ink bg-lime/50",
                   desc: "512-bit output (128 hex chars). Stronger than SHA-256, preferred in high-security contexts. Slower on 32-bit systems but negligible on modern hardware.",
                 },
                 {
                   algo: "SHA-1",
                   badge: "deprecated",
-                  badgeColor: "text-amber-700 bg-amber-50",
+                  badgeColor: "text-ink bg-paper",
                   desc: "160-bit output (40 hex chars). Deprecated for security use — practical collision attacks exist. Still common in legacy systems and Git object IDs.",
                 },
                 {
                   algo: "MD5",
                   badge: "legacy only",
-                  badgeColor: "text-red-700 bg-red-50",
+                  badgeColor: "text-[#B42318] bg-white",
                   desc: "128-bit output (32 hex chars). Cryptographically broken. Use only for non-security checksums, file deduplication, or when a legacy system requires it.",
                 },
               ].map(({ algo, badge, badgeColor, desc }) => (
-                <div key={algo} className="px-4 py-4 border border-hair bg-white">
+                <div key={algo} className="rounded-2xl bg-white p-5 shadow-[inset_0_0_0_1.5px_#0A0A0A]">
                   <div className="flex items-center gap-2 mb-2">
                     <p className="text-[15px] md:text-base font-semibold font-mono text-ink">{algo}</p>
                     <span className={`text-[10px] font-medium px-1.5 py-0.5 rounded-full ${badgeColor}`}>{badge}</span>
                   </div>
-                  <p className="text-xs text-grey leading-[1.65]">{desc}</p>
+                  <p className="text-[13px] md:text-sm text-grey leading-[1.65]">{desc}</p>
                 </div>
               ))}
             </div>
@@ -300,10 +300,10 @@ export default function HashGeneratorPage() {
 
           {/* Use cases */}
           <section>
-            <h2 className="font-display m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
+            <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
               Common use cases
             </h2>
-            <ul className="space-y-2 text-sm text-grey">
+            <ul className="space-y-2 text-[15px] md:text-base text-grey">
               <li className="flex gap-2"><span className="text-ink font-bold shrink-0">—</span><span><strong className="text-ink">File integrity verification.</strong> Compare the SHA-256 of a downloaded ISO or installer against the checksum published by the developer to confirm the file has not been tampered with.</span></li>
               <li className="flex gap-2"><span className="text-ink font-bold shrink-0">—</span><span><strong className="text-ink">Deduplication.</strong> Hash a batch of files and compare results to find identical ones regardless of filename.</span></li>
               <li className="flex gap-2"><span className="text-ink font-bold shrink-0">—</span><span><strong className="text-ink">API development.</strong> Quickly hash request bodies, payloads or API secrets to test HMAC signatures or webhook verification logic.</span></li>
@@ -314,7 +314,7 @@ export default function HashGeneratorPage() {
 
           {/* Related tools */}
           <section>
-            <h2 className="font-display m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
+            <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
               Related tools
             </h2>
             <div className="grid sm:grid-cols-3 gap-3">
@@ -326,10 +326,10 @@ export default function HashGeneratorPage() {
                 <Link
                   key={t.href}
                   href={t.href}
-                  className="px-3 py-3 border border-hair bg-white hover:border-ink transition-colors"
+                  className="rounded-2xl bg-white p-4 shadow-[inset_0_0_0_1.5px_#0A0A0A] transition-colors duration-150 hover:bg-lime"
                 >
-                  <p className="text-xs font-semibold text-ink mb-0.5">{t.label}</p>
-                  <p className="text-[11px] text-grey">{t.desc}</p>
+                  <p className="text-[13px] md:text-sm font-semibold text-ink mb-0.5">{t.label}</p>
+                  <p className="text-[13px] text-grey">{t.desc}</p>
                 </Link>
               ))}
             </div>
@@ -337,14 +337,14 @@ export default function HashGeneratorPage() {
 
           {/* FAQ */}
           <section>
-            <h2 className="font-display m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
+            <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
               Frequently asked questions
             </h2>
             <div className="space-y-4">
               {faqSchema.mainEntity.map((q) => (
-                <div key={q.name} className="border border-hair px-4 py-4 bg-white">
+                <div key={q.name} className="rounded-2xl bg-white p-5 shadow-[inset_0_0_0_1.5px_#0A0A0A]">
                   <p className="text-[15px] md:text-base font-semibold text-ink mb-1.5">{q.name}</p>
-                  <p className="text-xs text-grey leading-[1.65]">{q.acceptedAnswer.text}</p>
+                  <p className="text-[13px] md:text-sm text-grey leading-[1.65]">{q.acceptedAnswer.text}</p>
                 </div>
               ))}
             </div>

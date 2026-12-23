@@ -63,19 +63,19 @@ export const metadata: Metadata = {
 
 const features = [
   {
-    icon: <Code className="h-5 w-5 text-gray-700 dark:text-gray-300" strokeWidth={1.5} />,
+    icon: <Code className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "4 output formats",
     description:
       "Copy as a full Data URI (data:image/…), a plain base64 string (no prefix), a CSS background-image rule, or a ready-to-paste HTML <img> tag. One click to switch format.",
   },
   {
-    icon: <Shield className="h-5 w-5 text-gray-700 dark:text-gray-300" strokeWidth={1.5} />,
+    icon: <Shield className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "Fully private, no upload",
     description:
       "All encoding and decoding runs in your browser using native FileReader and the Clipboard API. Your images never touch a server.",
   },
   {
-    icon: <CheckCircle2 className="h-5 w-5 text-gray-700 dark:text-gray-300" strokeWidth={1.5} />,
+    icon: <CheckCircle2 className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "Two-way conversion",
     description:
       "Switch to Base64 to Image mode and paste any base64 string or Data URI to preview the image instantly and download it as a file.",
@@ -127,7 +127,7 @@ export default function ImageToBase64Page() {
 
       {/* Features */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
           <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Why convert images to Base64 in the browser?
           </h2>
@@ -135,9 +135,9 @@ export default function ImageToBase64Page() {
             {features.map((f) => (
               <div
                 key={f.title}
-                className="p-5 border border-hair bg-white"
+                className="rounded-2xl bg-white p-5 shadow-[inset_0_0_0_1.5px_#0A0A0A]"
               >
-                <div className="h-9 w-9 border border-hair bg-paper flex items-center justify-center mb-4">
+                <div className="mb-4 flex h-10 w-10 items-center justify-center bg-lime">
                   {f.icon}
                 </div>
                 <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
@@ -152,7 +152,7 @@ export default function ImageToBase64Page() {
 
       {/* SEO content */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
           <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             When do developers use Base64 for images?
           </h2>
@@ -164,16 +164,16 @@ export default function ImageToBase64Page() {
           </p>
           <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-4">
             A Data URI wraps the base64 string with a MIME type prefix such as{" "}
-            <code className="text-xs bg-paper px-1 font-mono">
+            <code className="bg-paper px-1.5 py-0.5 font-mono text-[13px] text-ink">
               data:image/png;base64,
             </code>{" "}
             so browsers and apps know how to interpret the bytes. You can paste a Data URI directly
             into an{" "}
-            <code className="text-xs bg-paper px-1 font-mono">
+            <code className="bg-paper px-1.5 py-0.5 font-mono text-[13px] text-ink">
               &lt;img src&gt;
             </code>{" "}
             attribute or a CSS{" "}
-            <code className="text-xs bg-paper px-1 font-mono">
+            <code className="bg-paper px-1.5 py-0.5 font-mono text-[13px] text-ink">
               background-image
             </code>{" "}
             property without any additional file hosting.
@@ -198,7 +198,7 @@ export default function ImageToBase64Page() {
             Paste any valid base64 string or full Data URI into the decode tab and click Preview.
             The tool normalizes the input — if you provide a plain base64 string without a prefix it
             assumes{" "}
-            <code className="text-xs bg-paper px-1 font-mono">
+            <code className="bg-paper px-1.5 py-0.5 font-mono text-[13px] text-ink">
               image/png
             </code>{" "}
             — then renders the image directly in the browser. If the string is invalid, a clear
@@ -217,8 +217,8 @@ export default function ImageToBase64Page() {
 
       {/* Internal links */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
-          <p className="text-xs text-grey leading-[1.65]">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
+          <p className="text-[13px] md:text-sm text-grey leading-[1.65]">
             After encoding, you may want to{" "}
             <Link
               href="/tools/compress"

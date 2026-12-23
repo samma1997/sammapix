@@ -60,19 +60,19 @@ export const metadata: Metadata = {
 
 const features = [
   {
-    icon: <LayoutGrid className="h-5 w-5 text-gray-700 dark:text-gray-300" strokeWidth={1.5} />,
+    icon: <LayoutGrid className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "8 grid layouts",
     description:
       "Pick from 8 presets that adapt to your photo count: 1×2, 2×1, 1×3, 3×1, 2×2, 2×3, 3×2, and 3×3. Compatible layouts appear automatically based on how many photos you have loaded.",
   },
   {
-    icon: <Shield className="h-5 w-5 text-gray-700 dark:text-gray-300" strokeWidth={1.5} />,
+    icon: <Shield className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "Fully private, no upload",
     description:
       "All processing happens in your browser using the Canvas API. Your photos never reach a server and are never stored anywhere. Close the tab and they are gone.",
   },
   {
-    icon: <CheckCircle2 className="h-5 w-5 text-gray-700 dark:text-gray-300" strokeWidth={1.5} />,
+    icon: <CheckCircle2 className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "Custom gap, color, format",
     description:
       "Adjust the gap between cells (0-40 px), pick a background color for the gaps, choose cover or contain fit mode for each cell, and export as JPG (smaller) or PNG (lossless) at 720, 1080, 1440 or 2048 px.",
@@ -124,7 +124,7 @@ export default function CollageMakerPage() {
 
       {/* Features */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
           <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Why make your collage in the browser?
           </h2>
@@ -132,9 +132,9 @@ export default function CollageMakerPage() {
             {features.map((f) => (
               <div
                 key={f.title}
-                className="p-5 border border-hair bg-white"
+                className="rounded-2xl bg-white p-5 shadow-[inset_0_0_0_1.5px_#0A0A0A]"
               >
-                <div className="h-9 w-9 border border-hair bg-paper flex items-center justify-center mb-4">
+                <div className="mb-4 flex h-10 w-10 items-center justify-center bg-lime">
                   {f.icon}
                 </div>
                 <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
@@ -149,7 +149,7 @@ export default function CollageMakerPage() {
 
       {/* SEO content */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
           <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             When do you need a photo collage maker?
           </h2>
@@ -204,8 +204,8 @@ export default function CollageMakerPage() {
 
       {/* Internal links */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
-          <p className="text-xs text-grey leading-[1.65]">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
+          <p className="text-[13px] md:text-sm text-grey leading-[1.65]">
             After creating your collage, you may want to{" "}
             <Link href="/tools/instagram-grid-splitter" className="underline hover:text-grey">
               split it into an Instagram puzzle grid

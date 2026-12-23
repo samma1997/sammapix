@@ -327,7 +327,7 @@ function PreviewCanvas({ file, cfg }: PreviewCanvasProps) {
   if (!file) return null;
 
   return (
-    <div className="overflow-auto rounded-md border border-[#E5E5E5] dark:border-[#2A2A2A] bg-[#F9F9F9] dark:bg-[#1A1A1A] flex items-center justify-center" style={{ minHeight: "120px" }}>
+    <div className="overflow-auto rounded-md border border-hair bg-paper flex items-center justify-center" style={{ minHeight: "120px" }}>
       <canvas
         ref={canvasRef}
         style={{ display: "block", maxWidth: "100%", height: "auto" }}
@@ -488,8 +488,8 @@ export default function AddTextToImageClient() {
             onClick={() => fileInputRef.current?.click()}
             className={`border-2 border-dashed rounded-md p-10 text-center cursor-pointer transition-colors ${
               isDragOver
-                ? "border-[#0EA5E9] bg-[#0EA5E915] dark:bg-[#0EA5E908]"
-                : "border-[#E5E5E5] dark:border-[#2A2A2A] bg-white dark:bg-[#1E1E1E] hover:border-[#A3A3A3]"
+                ? "border-ink bg-[#0EA5E915] "
+                : "border-hair bg-white hover:border-ink"
             }`}
           >
             <input
@@ -500,13 +500,13 @@ export default function AddTextToImageClient() {
               className="hidden"
             />
             <FileImage
-              className="mx-auto h-10 w-10 text-[#A3A3A3] dark:text-[#737373] mb-3"
+              className="mx-auto h-10 w-10 text-grey mb-3"
               strokeWidth={1.5}
             />
-            <p className="text-sm font-medium text-[#171717] dark:text-[#E5E5E5] mb-1">
+            <p className="text-sm font-medium text-ink mb-1">
               Drop your image here or click to browse
             </p>
-            <p className="text-xs text-[#737373] dark:text-[#A3A3A3]">
+            <p className="text-xs text-grey ">
               JPG, PNG, WebP and more · Single image · No upload
             </p>
           </div>
@@ -519,11 +519,11 @@ export default function AddTextToImageClient() {
             <PreviewCanvas file={file} cfg={cfg} />
 
             {/* Controls panel */}
-            <div className="bg-white dark:bg-[#1E1E1E] border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md p-4 space-y-5">
+            <div className="bg-white border border-hair rounded-md p-4 space-y-5">
 
               {/* Text input */}
               <div>
-                <label className="block text-xs font-medium text-[#525252] dark:text-[#A3A3A3] mb-1.5">
+                <label className="block text-xs font-medium text-grey mb-1.5">
                   Text (multi-line supported)
                 </label>
                 <textarea
@@ -531,20 +531,20 @@ export default function AddTextToImageClient() {
                   value={text}
                   onChange={(e) => setText(e.target.value)}
                   placeholder="Your text here"
-                  className="w-full px-3 py-2 text-sm rounded-md border border-[#E5E5E5] dark:border-[#2A2A2A] bg-[#FAFAFA] dark:bg-[#151515] text-[#171717] dark:text-[#E5E5E5] resize-none focus:outline-none focus:border-[#0EA5E9] transition-colors"
+                  className="w-full px-3 py-2 text-sm rounded-md border border-ink bg-paper text-ink resize-none focus:outline-none focus:border-ink transition-colors"
                 />
               </div>
 
               {/* Font + Size row */}
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-medium text-[#525252] dark:text-[#A3A3A3] mb-1.5">
+                  <label className="block text-xs font-medium text-grey mb-1.5">
                     Font
                   </label>
                   <select
                     value={fontFamily}
                     onChange={(e) => setFontFamily(e.target.value)}
-                    className="w-full px-2 py-1.5 text-sm rounded-md border border-[#E5E5E5] dark:border-[#2A2A2A] bg-white dark:bg-[#1E1E1E] text-[#171717] dark:text-[#E5E5E5] focus:outline-none focus:border-[#0EA5E9]"
+                    className="w-full px-2 py-1.5 text-sm rounded-md border border-ink bg-white text-ink focus:outline-none focus:border-ink"
                   >
                     {FONT_OPTIONS.map((f) => (
                       <option key={f.value} value={f.value} style={{ fontFamily: f.value }}>
@@ -554,8 +554,8 @@ export default function AddTextToImageClient() {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-[#525252] dark:text-[#A3A3A3] mb-1.5">
-                    Font size: <span className="text-[#171717] dark:text-[#E5E5E5] font-semibold">{fontSize}px</span>
+                  <label className="block text-xs font-medium text-grey mb-1.5">
+                    Font size: <span className="text-ink font-semibold">{fontSize}px</span>
                   </label>
                   <input
                     type="range"
@@ -563,7 +563,7 @@ export default function AddTextToImageClient() {
                     max={200}
                     value={fontSize}
                     onChange={(e) => setFontSize(Number(e.target.value))}
-                    className="w-full accent-[#0EA5E9]"
+                    className="w-full accent-ink"
                   />
                 </div>
               </div>
@@ -571,7 +571,7 @@ export default function AddTextToImageClient() {
               {/* Colors row */}
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-medium text-[#525252] dark:text-[#A3A3A3] mb-1.5">
+                  <label className="block text-xs font-medium text-grey mb-1.5">
                     Text color
                   </label>
                   <div className="flex items-center gap-2">
@@ -584,17 +584,17 @@ export default function AddTextToImageClient() {
                         aria-label="Text color picker"
                       />
                       <div
-                        className="w-8 h-8 rounded-md border-2 border-[#E5E5E5] dark:border-[#2A2A2A]"
+                        className="w-8 h-8 rounded-md border-2 border-hair "
                         style={{ background: textColor }}
                       />
                     </div>
-                    <span className="text-xs text-[#737373] dark:text-[#A3A3A3] font-mono">
+                    <span className="text-xs text-grey font-mono">
                       {textColor.toUpperCase()}
                     </span>
                   </div>
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-[#525252] dark:text-[#A3A3A3] mb-1.5">
+                  <label className="block text-xs font-medium text-grey mb-1.5">
                     Outline color
                   </label>
                   <div className="flex items-center gap-2">
@@ -607,11 +607,11 @@ export default function AddTextToImageClient() {
                         aria-label="Outline color picker"
                       />
                       <div
-                        className="w-8 h-8 rounded-md border-2 border-[#E5E5E5] dark:border-[#2A2A2A]"
+                        className="w-8 h-8 rounded-md border-2 border-hair "
                         style={{ background: strokeColor }}
                       />
                     </div>
-                    <span className="text-xs text-[#737373] dark:text-[#A3A3A3] font-mono">
+                    <span className="text-xs text-grey font-mono">
                       {strokeColor.toUpperCase()}
                     </span>
                   </div>
@@ -621,8 +621,8 @@ export default function AddTextToImageClient() {
               {/* Stroke width + opacity row */}
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-medium text-[#525252] dark:text-[#A3A3A3] mb-1.5">
-                    Outline width: <span className="text-[#171717] dark:text-[#E5E5E5] font-semibold">{strokeWidth}px</span>
+                  <label className="block text-xs font-medium text-grey mb-1.5">
+                    Outline width: <span className="text-ink font-semibold">{strokeWidth}px</span>
                   </label>
                   <input
                     type="range"
@@ -630,12 +630,12 @@ export default function AddTextToImageClient() {
                     max={20}
                     value={strokeWidth}
                     onChange={(e) => setStrokeWidth(Number(e.target.value))}
-                    className="w-full accent-[#0EA5E9]"
+                    className="w-full accent-ink"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-[#525252] dark:text-[#A3A3A3] mb-1.5">
-                    Opacity: <span className="text-[#171717] dark:text-[#E5E5E5] font-semibold">{opacity}%</span>
+                  <label className="block text-xs font-medium text-grey mb-1.5">
+                    Opacity: <span className="text-ink font-semibold">{opacity}%</span>
                   </label>
                   <input
                     type="range"
@@ -643,7 +643,7 @@ export default function AddTextToImageClient() {
                     max={100}
                     value={opacity}
                     onChange={(e) => setOpacity(Number(e.target.value))}
-                    className="w-full accent-[#0EA5E9]"
+                    className="w-full accent-ink"
                   />
                 </div>
               </div>
@@ -655,9 +655,9 @@ export default function AddTextToImageClient() {
                     type="checkbox"
                     checked={shadowEnabled}
                     onChange={(e) => setShadowEnabled(e.target.checked)}
-                    className="w-4 h-4 accent-[#0EA5E9]"
+                    className="w-4 h-4 accent-ink"
                   />
-                  <span className="text-xs font-medium text-[#525252] dark:text-[#A3A3A3]">
+                  <span className="text-xs font-medium text-grey ">
                     Shadow (improves readability on complex backgrounds)
                   </span>
                 </label>
@@ -665,7 +665,7 @@ export default function AddTextToImageClient() {
 
               {/* Position grid 3x3 */}
               <div>
-                <label className="block text-xs font-medium text-[#525252] dark:text-[#A3A3A3] mb-2">
+                <label className="block text-xs font-medium text-grey mb-2">
                   Position
                 </label>
                 <div className="grid grid-cols-3 gap-1 w-28">
@@ -677,8 +677,8 @@ export default function AddTextToImageClient() {
                       onClick={() => setPosition(p.value)}
                       className={`w-8 h-8 rounded text-xs font-medium transition-all ${
                         position === p.value
-                          ? "bg-[#0EA5E9] text-white"
-                          : "bg-[#F5F5F5] dark:bg-[#252525] text-[#525252] dark:text-[#A3A3A3] hover:bg-[#E5E5E5] dark:hover:bg-[#2A2A2A]"
+                          ? "bg-ink text-white"
+                          : "bg-paper text-grey hover:bg-hair "
                       }`}
                     >
                       {p.label}
@@ -689,7 +689,7 @@ export default function AddTextToImageClient() {
 
               {/* Text alignment */}
               <div>
-                <label className="block text-xs font-medium text-[#525252] dark:text-[#A3A3A3] mb-2">
+                <label className="block text-xs font-medium text-grey mb-2">
                   Text alignment
                 </label>
                 <div className="flex gap-2">
@@ -700,8 +700,8 @@ export default function AddTextToImageClient() {
                       onClick={() => setAlign(a)}
                       className={`px-3 py-1.5 text-xs rounded border transition-colors capitalize ${
                         align === a
-                          ? "border-[#0EA5E9] bg-[#0EA5E910] text-[#0EA5E9] font-medium"
-                          : "border-[#E5E5E5] dark:border-[#2A2A2A] text-[#525252] dark:text-[#A3A3A3] hover:border-[#0EA5E9] hover:text-[#0EA5E9]"
+                          ? "border-ink bg-[#0EA5E910] text-ink font-medium"
+                          : "border-hair text-grey hover:border-ink hover:text-ink"
                       }`}
                     >
                       {a}
@@ -713,8 +713,8 @@ export default function AddTextToImageClient() {
               {/* Fine offset sliders */}
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-medium text-[#525252] dark:text-[#A3A3A3] mb-1.5">
-                    Horizontal offset: <span className="text-[#171717] dark:text-[#E5E5E5] font-semibold">{offsetX}px</span>
+                  <label className="block text-xs font-medium text-grey mb-1.5">
+                    Horizontal offset: <span className="text-ink font-semibold">{offsetX}px</span>
                   </label>
                   <input
                     type="range"
@@ -722,12 +722,12 @@ export default function AddTextToImageClient() {
                     max={200}
                     value={offsetX}
                     onChange={(e) => setOffsetX(Number(e.target.value))}
-                    className="w-full accent-[#0EA5E9]"
+                    className="w-full accent-ink"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-[#525252] dark:text-[#A3A3A3] mb-1.5">
-                    Vertical offset: <span className="text-[#171717] dark:text-[#E5E5E5] font-semibold">{offsetY}px</span>
+                  <label className="block text-xs font-medium text-grey mb-1.5">
+                    Vertical offset: <span className="text-ink font-semibold">{offsetY}px</span>
                   </label>
                   <input
                     type="range"
@@ -735,21 +735,21 @@ export default function AddTextToImageClient() {
                     max={200}
                     value={offsetY}
                     onChange={(e) => setOffsetY(Number(e.target.value))}
-                    className="w-full accent-[#0EA5E9]"
+                    className="w-full accent-ink"
                   />
                 </div>
               </div>
 
-              <div className="text-[11px] text-[#A3A3A3] border-t border-[#F0F0F0] dark:border-[#2A2A2A] pt-3">
+              <div className="text-[11px] text-grey border-t border-hair pt-3">
                 Uses web-safe fonts only. Output format matches input (JPG stays JPG, PNG stays PNG). Files never leave your browser.
               </div>
             </div>
 
             {/* Error */}
             {error && (
-              <div className="flex items-center gap-2 p-3 bg-red-50 dark:bg-red-950/20 border border-red-200 dark:border-red-900 rounded-md">
-                <AlertCircle className="h-4 w-4 text-red-500 shrink-0" strokeWidth={2} />
-                <p className="text-xs text-red-700 dark:text-red-300">{error}</p>
+              <div className="flex items-center gap-2 p-3 bg-white border border-[#B42318] rounded-md">
+                <AlertCircle className="h-4 w-4 text-[#B42318] shrink-0" strokeWidth={2} />
+                <p className="text-xs text-[#B42318] ">{error}</p>
               </div>
             )}
 
@@ -759,7 +759,7 @@ export default function AddTextToImageClient() {
                 <button
                   onClick={process}
                   disabled={!text.trim()}
-                  className="flex-1 bg-[#171717] dark:bg-white text-white dark:text-[#171717] px-4 py-2.5 rounded-md text-sm font-medium hover:bg-[#262626] dark:hover:bg-[#E5E5E5] transition-colors disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                  className="flex-1 bg-ink text-white px-4 py-2.5 rounded-md text-sm font-medium hover:bg-ink/85 transition-colors disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                 >
                   <Type className="h-4 w-4" strokeWidth={1.5} />
                   Add text to image
@@ -768,29 +768,29 @@ export default function AddTextToImageClient() {
 
               {isProcessing && (
                 <div className="flex-1 flex items-center justify-center gap-2 py-2.5">
-                  <Loader2 className="h-5 w-5 text-[#0EA5E9] animate-spin" strokeWidth={1.5} />
-                  <span className="text-sm text-[#737373] dark:text-[#A3A3A3]">Processing...</span>
+                  <Loader2 className="h-5 w-5 text-ink animate-spin" strokeWidth={1.5} />
+                  <span className="text-sm text-grey ">Processing...</span>
                 </div>
               )}
 
               {resultBlob && !isProcessing && (
                 <>
-                  <div className="w-full p-3 bg-emerald-50 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-900 rounded-md flex items-center gap-2">
-                    <CheckCircle2 className="h-5 w-5 text-emerald-600 dark:text-emerald-500 shrink-0" strokeWidth={2} />
-                    <span className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5]">
+                  <div className="w-full p-3 bg-lime/50 border border-ink rounded-md flex items-center gap-2">
+                    <CheckCircle2 className="h-5 w-5 text-ink shrink-0" strokeWidth={2} />
+                    <span className="text-sm font-semibold text-ink ">
                       Text added successfully
                     </span>
                   </div>
                   <button
                     onClick={download}
-                    className="flex-1 bg-[#171717] dark:bg-white text-white dark:text-[#171717] px-4 py-2.5 rounded-md text-sm font-medium hover:bg-[#262626] dark:hover:bg-[#E5E5E5] transition-colors flex items-center justify-center gap-2"
+                    className="flex-1 bg-ink text-white px-4 py-2.5 rounded-md text-sm font-medium hover:bg-ink/85 transition-colors flex items-center justify-center gap-2"
                   >
                     <Download className="h-4 w-4" strokeWidth={1.5} />
                     Download image
                   </button>
                   <button
                     onClick={() => { setResultBlob(null); if (resultUrl) URL.revokeObjectURL(resultUrl); setResultUrl(null); }}
-                    className="px-4 py-2.5 rounded-md text-sm font-medium text-[#737373] hover:text-[#171717] dark:hover:text-[#E5E5E5] border border-[#E5E5E5] dark:border-[#2A2A2A] hover:border-[#A3A3A3] transition-colors"
+                    className="px-4 py-2.5 rounded-md text-sm font-medium text-grey hover:text-ink border border-hair hover:border-ink transition-colors"
                   >
                     Edit again
                   </button>
@@ -799,7 +799,7 @@ export default function AddTextToImageClient() {
 
               <button
                 onClick={reset}
-                className="px-4 py-2.5 rounded-md text-sm font-medium text-[#737373] hover:text-[#171717] dark:hover:text-[#E5E5E5] border border-[#E5E5E5] dark:border-[#2A2A2A] hover:border-[#A3A3A3] transition-colors flex items-center gap-1.5"
+                className="px-4 py-2.5 rounded-md text-sm font-medium text-grey hover:text-ink border border-hair hover:border-ink transition-colors flex items-center gap-1.5"
               >
                 <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.5} />
                 New image

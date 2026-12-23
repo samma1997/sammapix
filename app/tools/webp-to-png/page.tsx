@@ -56,19 +56,19 @@ export const metadata: Metadata = {
 
 const features = [
   {
-    icon: <Layers className="h-5 w-5 text-gray-700" strokeWidth={1.5} />,
+    icon: <Layers className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "Transparency preserved",
     description:
       "PNG supports alpha channel natively. Your transparent WebP stickers, logos, and graphics convert without flattening — pixel-perfect.",
   },
   {
-    icon: <Shield className="h-5 w-5 text-gray-700" strokeWidth={1.5} />,
+    icon: <Shield className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "Lossless + browser-based",
     description:
       "PNG is a lossless format — no quality loss vs the WebP source. Conversion happens in your browser via Canvas API. Files never leave your device.",
   },
   {
-    icon: <FileImage className="h-5 w-5 text-gray-700" strokeWidth={1.5} />,
+    icon: <FileImage className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "Universal compatibility",
     description:
       "Every app, OS and browser opens PNG. Convert when you need to share transparent images with software that doesn't support WebP (legacy Photoshop, some CMS, email clients).",
@@ -120,7 +120,7 @@ export default function WebpToPngPage() {
 
       {/* Features */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
           <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             Why convert WebP to PNG?
           </h2>
@@ -128,9 +128,9 @@ export default function WebpToPngPage() {
             {features.map((f) => (
               <div
                 key={f.title}
-                className="p-5 border border-hair bg-white"
+                className="rounded-2xl bg-white p-5 shadow-[inset_0_0_0_1.5px_#0A0A0A]"
               >
-                <div className="h-9 w-9 border border-hair bg-paper flex items-center justify-center mb-4">
+                <div className="mb-4 flex h-10 w-10 items-center justify-center bg-lime">
                   {f.icon}
                 </div>
                 <h3 className="m-0 mb-2 mt-6 font-display text-lg font-bold tracking-[-0.02em] text-ink md:text-xl">
@@ -145,7 +145,7 @@ export default function WebpToPngPage() {
 
       {/* SEO content */}
       <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
-        <div className="max-w-[760px]">
+        <div className="[&>*:not(.grid)]:max-w-[760px]">
           <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">
             When should you convert WebP to PNG?
           </h2>
