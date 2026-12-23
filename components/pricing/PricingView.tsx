@@ -249,7 +249,7 @@ export default function PricingView() {
 
         <span id="day-pass" className="block scroll-mt-24" aria-hidden="true" />
         {/* Computer: una sola tabella */}
-        <div className="mt-8 hidden overflow-hidden rounded-2xl shadow-[inset_0_0_0_1.5px_#0A0A0A] md:grid md:grid-cols-[1.3fr_1fr_1fr_1fr]">
+        <div className="mt-8 hidden overflow-hidden rounded-2xl border-[1.5px] border-ink md:grid md:grid-cols-[1.3fr_1fr_1fr_1fr]">
           <div className="border-b-[1.5px] border-r-[1.5px] border-ink p-5 lg:hidden">{toggle}</div>
           <div className="hidden border-b-[1.5px] border-r-[1.5px] border-ink lg:block" />
           {plans.map((p, i) => (
@@ -262,12 +262,12 @@ export default function PricingView() {
           ))}
           {t.rows.map((r, ri) => (
             <React.Fragment key={r}>
-              <div className={`flex items-center gap-2.5 border-r-[1.5px] border-ink px-5 py-3.5 text-[15px] font-semibold ${ri ? "border-t border-t-hair" : ""}`}>
+              <div className={`flex items-center gap-2.5 border-r-[1.5px] border-ink px-5 py-3.5 text-[15px] font-semibold lg:px-6 ${ri ? "border-t border-t-hair" : ""}`}>
                 <PixelIcon kind={icons[ri]} size={18} />
                 {r}
               </div>
               {plans.map((p, i) => (
-                <div key={p.key} className={`px-5 py-3.5 text-[17px] font-bold ${p.cell} ${i < 2 ? "border-r-[1.5px] border-ink" : ""} ${ri ? (p.key === "pro" ? "border-t border-t-[#2E2E2E]" : "border-t border-t-hair") : ""}`}>
+                <div key={p.key} className={`px-5 py-3.5 text-[17px] font-bold lg:px-6 ${p.cell} ${i < 2 ? "border-r-[1.5px] border-ink" : ""} ${ri ? (p.key === "pro" ? "border-t border-t-[#2E2E2E]" : "border-t border-t-hair") : ""}`}>
                   {values[p.key][ri]}
                 </div>
               ))}

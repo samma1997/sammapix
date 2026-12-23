@@ -108,7 +108,7 @@ export default function OfferClient() {
 
       <section className="px-4 pb-12 md:px-14 md:pb-16" aria-labelledby="gives">
         <h2 id="gives" className="m-0 font-display text-[30px] font-bold tracking-[-0.045em] md:text-[40px]">What Pro gives you</h2>
-        <div className="mt-6 overflow-hidden rounded-2xl shadow-[inset_0_0_0_1.5px_#0A0A0A]">
+        <div className="mt-6 overflow-hidden rounded-2xl border-[1.5px] border-ink">
           <table className="w-full border-collapse text-left">
             <thead>
               <tr className="bg-ink font-mono text-[10px] font-bold uppercase tracking-[0.08em] text-white">

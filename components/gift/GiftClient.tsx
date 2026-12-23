@@ -94,7 +94,7 @@ export default function GiftClient() {
 
             <section className="flex flex-col gap-3.5">
               <h2 className={H2}>2 · How to send it</h2>
-              <div role="radiogroup" aria-label="How to send it" className="inline-flex self-start overflow-hidden rounded-full shadow-[inset_0_0_0_2px_#0A0A0A]">
+              <div role="radiogroup" aria-label="How to send it" className="inline-flex self-start overflow-hidden rounded-full border-[2px] border-ink">
                 {[true, false].map((v) => (
                   <button key={String(v)} type="button" role="radio" aria-checked={byEmail === v} onClick={() => setByEmail(v)} className={`px-[18px] py-2.5 text-sm font-bold transition-colors duration-200 ${EASE} ${byEmail === v ? "bg-ink text-white" : "text-ink hover:bg-paper"}`}>{v ? "Send by email" : "Get a link"}</button>
                 ))}

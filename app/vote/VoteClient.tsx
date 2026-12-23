@@ -309,7 +309,7 @@ export default function VoteClient() {
               <Link href="/tools" className="self-start text-[15px] font-bold underline underline-offset-4">Explore all SammaPix tools →</Link>
             </div>
 
-            <section className="overflow-hidden rounded-[18px] shadow-[inset_0_0_0_1.5px_#0A0A0A]" aria-labelledby="results">
+            <section className="overflow-hidden rounded-[18px] border-[1.5px] border-ink" aria-labelledby="results">
               <div className="flex items-center justify-between bg-ink px-5 py-3 text-white">
                 <h2 id="results" className="m-0 text-white font-mono text-[11px] font-bold uppercase tracking-[0.06em]">
                   Live results{!loadingVotes && total > 0 ? ` · ${total} vote${total !== 1 ? "s" : ""}` : ""}

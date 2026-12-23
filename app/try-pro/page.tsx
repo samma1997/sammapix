@@ -80,7 +80,7 @@ export default function TryProPage() {
 
         <div className="flex flex-col gap-5 rounded-[18px] p-6 shadow-[inset_0_0_0_2px_#0A0A0A] md:p-8">
           <div
-            className="inline-flex self-start overflow-hidden rounded-full shadow-[inset_0_0_0_2px_#0A0A0A]"
+            className="inline-flex self-start overflow-hidden rounded-full border-[2px] border-ink"
             role="group"
             aria-label="Billing period"
           >
@@ -126,7 +126,7 @@ export default function TryProPage() {
       {/* 02 · Cosa dà il Pro */}
       <section className="flex flex-col gap-7 px-[18px] py-12 md:px-14 md:py-[72px]">
         <h2 className={h2}>What Pro gives you</h2>
-        <div className="overflow-hidden rounded-[14px] shadow-[inset_0_0_0_1.5px_#0A0A0A]">
+        <div className="overflow-hidden rounded-[14px] border-[1.5px] border-ink">
           <div className="grid grid-cols-[1.4fr_1fr_1fr] gap-3 bg-ink px-[18px] py-3">
             <span />
             <span className={`${mono} text-[#A3A3A3]`}>FREE</span>
@@ -148,7 +148,7 @@ export default function TryProPage() {
       {/* 03 · La settimana gratis */}
       <section className="flex flex-col gap-7 bg-paper px-[18px] py-12 md:px-14 md:py-[72px]">
         <h2 className={h2}>How the free week works</h2>
-        <div className="grid grid-cols-1 overflow-hidden rounded-2xl shadow-[inset_0_0_0_2px_#0A0A0A] md:grid-cols-3">
+        <div className="grid grid-cols-1 overflow-hidden rounded-2xl border-[2px] border-ink md:grid-cols-3">
           {[
             { k: "TODAY", t: "$0", d: "Pro opens. Card needed, nothing charged.", lime: true },
             { k: "DAY 1 TO 7", t: "Use it for real", d: "Cancel anytime this week and you pay nothing." },

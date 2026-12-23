@@ -128,7 +128,7 @@ export default function DashboardUpgrade() {
             <span className={`${MONO} text-lime`}>Pro</span>
             {isFounding && <span className={`${MONO} bg-lime px-2 py-1 text-ink`}>Founding price · {founding!.spotsLeft} left</span>}
           </div>
-          <div role="radiogroup" aria-label="Billing" className="inline-flex self-start overflow-hidden rounded-full shadow-[inset_0_0_0_2px_#FFFFFF]">
+          <div role="radiogroup" aria-label="Billing" className="inline-flex self-start overflow-hidden rounded-full border-[2px] border-white">
             {[false, true].map((y) => (
               <button key={String(y)} type="button" role="radio" aria-checked={annual === y} onClick={() => setAnnual(y)} className={`px-[18px] py-2.5 text-sm font-bold transition-colors duration-200 ${EASE} ${annual === y ? "bg-lime text-ink" : "text-white hover:text-lime"}`}>
                 {y ? `Yearly · save ${savePercent}%` : "Monthly"}

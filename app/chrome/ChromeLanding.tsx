@@ -93,7 +93,7 @@ export default function ChromeLanding() {
           </div>
         </div>
 
-        <div className="flex min-w-0 flex-col overflow-hidden rounded-2xl bg-white shadow-[inset_0_0_0_2px_#0A0A0A]">
+        <div className="flex min-w-0 flex-col overflow-hidden rounded-2xl bg-white border-[2px] border-ink">
           <div className="flex items-center gap-2 border-b-[1.5px] border-ink bg-paper px-3.5 py-2.5">
             {[0, 1, 2].map((i) => (
               <span key={i} className="h-2.5 w-2.5 rounded-full shadow-[inset_0_0_0_1.5px_#0A0A0A]" />
@@ -111,7 +111,7 @@ export default function ChromeLanding() {
               <div className="h-[110px] rounded-md bg-[#E4E4DE]" />
             </div>
             <div className="w-full border-ink bg-paper p-3 md:w-[380px] md:border-l-[1.5px]">
-              <div className="flex flex-col overflow-hidden rounded-[14px] bg-white shadow-[inset_0_0_0_2px_#0A0A0A]">
+              <div className="flex flex-col overflow-hidden rounded-[14px] bg-white border-[2px] border-ink">
                 <div className="flex items-center gap-2.5 border-b border-ink px-3.5 py-3">
                   <Logo size={24} />
                   <Wordmark size={11} className="text-ink" />

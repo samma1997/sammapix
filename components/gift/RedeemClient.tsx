@@ -123,7 +123,7 @@ export default function RedeemClient({ code }: { code: string }) {
 
       <section className="flex flex-col gap-5 px-4 py-10 md:gap-7 md:px-14 md:py-[72px]" aria-labelledby="pro-gives">
         <h2 id="pro-gives" className="m-0 font-display text-[28px] font-bold leading-none tracking-[-0.045em] md:text-[40px]">What Pro gives you</h2>
-        <div className="overflow-hidden rounded-[14px] shadow-[inset_0_0_0_1.5px_#0A0A0A]">
+        <div className="overflow-hidden rounded-[14px] border-[1.5px] border-ink">
           <table className="w-full border-collapse text-left">
             <thead>
               <tr className="bg-ink font-mono text-[11px] uppercase tracking-[0.06em]">
