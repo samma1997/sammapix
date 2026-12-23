@@ -113,6 +113,8 @@ export default function Page() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="https://images.unsplash.com/photo-1554415707-6e8cfc93fe23?w=800&q=80"
+              width={800}
+              height={533}
               alt="Scanner and documents on a desk"
               className="w-full rounded-lg"
               loading="eager"

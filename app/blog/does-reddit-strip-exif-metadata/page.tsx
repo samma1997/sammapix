@@ -156,6 +156,8 @@ export default function DoesRedditStripExifMetadataPage() {
           <figure>
             <img
               src="https://images.pexels.com/photos/1170412/pexels-photo-1170412.jpeg?auto=compress&cs=tinysrgb&w=800&q=80"
+              width={800}
+              height={532}
               alt="Smartphone screen showing social media app representing Reddit photo upload privacy and metadata"
               className="w-full rounded-lg"
               loading="eager"

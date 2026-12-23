@@ -195,6 +195,8 @@ export default function FindDeleteDuplicatePhotosFree() {
           <figure>
             <img
               src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=800&q=80"
+              width={800}
+              height={1000}
               alt="Camera and organized photo prints on a desk representing photo library management"
               className="w-full rounded-lg"
               loading="eager"
@@ -889,6 +891,8 @@ export default function FindDeleteDuplicatePhotosFree() {
         <figure className="my-8">
           <img
             src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=800&q=80"
+            width={800}
+            height={534}
             alt="Clean minimalist landscape representing an organized and clutter-free photo library"
             className="w-full rounded-lg"
             loading="lazy"

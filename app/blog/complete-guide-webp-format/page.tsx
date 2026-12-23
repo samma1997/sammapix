@@ -126,6 +126,8 @@ export default function CompleteGuideWebpFormatPage() {
           <figure className="my-8">
                         <img
                           src="https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?w=800&q=80"
+                          width={800}
+                          height={1020}
                           alt="Web developer working on responsive design at a modern desk setup"
                           className="w-full rounded-lg"
                           loading="eager"
@@ -238,12 +240,14 @@ export default function CompleteGuideWebpFormatPage() {
             <figure className="my-8">
               <img
                 src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800&q=80"
+                width={800}
+                height={533}
                 alt="Developer coding on a laptop with multiple browser windows open"
                 className="w-full rounded-lg"
                 loading="lazy"
               />
               <figcaption className="text-xs text-grey/70 mt-2 text-center">
-                WebP is now supported by every major browser- no fallbacks needed in 2026 - Photo by Christopher Gower on Unsplash
+                WebP is now supported by every major browser, no fallbacks needed in 2026 - Photo by Christopher Gower on Unsplash
               </figcaption>
             </figure>
 
@@ -508,6 +512,8 @@ export default function CompleteGuideWebpFormatPage() {
             <figure className="my-8">
               <img
                 src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=800&q=80"
+                width={800}
+                height={533}
                 alt="Code on a computer screen showing web development in progress"
                 className="w-full rounded-lg"
                 loading="lazy"

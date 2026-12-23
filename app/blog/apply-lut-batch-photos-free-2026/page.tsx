@@ -210,6 +210,8 @@ export default function ApplyLUTBatchPage() {
           <figure>
             <img
               src="https://images.pexels.com/photos/3617500/pexels-photo-3617500.jpeg?auto=compress&w=1200"
+              width={1200}
+              height={1500}
               alt="Aurora borealis with mirrored mountains — a strong cinematic palette that survives batch LUT application"
               className="w-full rounded-lg"
               loading="eager"

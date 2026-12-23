@@ -234,6 +234,8 @@ export default function UKPassportPhotoRequirements2026Page() {
           <figure>
             <img
               src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=800&q=80"
+              width={800}
+              height={533}
               alt="UK passport and travel documents representing passport photo requirements for British passport applications"
               className="w-full rounded-lg"
               loading="eager"

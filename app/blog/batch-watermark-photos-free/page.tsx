@@ -143,7 +143,7 @@ export default function BatchWatermarkPhotosFreePage() {
                         <p className="text-sm text-grey mb-4">
                           Add text, logo, or QR code watermarks to your entire photo
                           batch in seconds with SammaPix Watermark. Runs entirely in your
-                          browser- your images never leave your device.
+                          browser, your images never leave your device.
                         </p>
                         <Link
                           href="/tools/stampit"
@@ -391,7 +391,7 @@ export default function BatchWatermarkPhotosFreePage() {
                 SammaPix StampIt
               </Link>{" "}
               is a free, browser-based batch watermark tool. It runs entirely
-              in your browser- your images never leave your device, no account
+              in your browser, your images never leave your device, no account
               is required, and there is no file count limit. Here is how to use
               it from start to finish.
             </p>
@@ -471,7 +471,7 @@ export default function BatchWatermarkPhotosFreePage() {
             <p className="text-sm text-grey leading-relaxed mb-4">
               Click &ldquo;Watermark All&rdquo; to apply your settings to every image in
               the batch simultaneously. Processing happens locally in your
-              browser- all images are processed in parallel using Web Workers,
+              browser, all images are processed in parallel using Web Workers,
               so even large batches complete in under a minute on a modern
               device. Download individual files or the entire batch as a ZIP
               archive. Original files are never modified.
@@ -497,7 +497,7 @@ export default function BatchWatermarkPhotosFreePage() {
               <p className="text-sm text-grey mb-4">
                 Drop your images into Watermark and apply text, logo, or QR code
                 watermarks to your entire photo batch in seconds. Runs entirely
-                in your browser- your files never leave your device.
+                in your browser, your files never leave your device.
               </p>
               <Link
                 href="/tools/stampit"
@@ -735,7 +735,7 @@ export default function BatchWatermarkPhotosFreePage() {
             </h3>
             <p className="text-sm text-grey leading-relaxed mb-4">
               No. Watermark processes all images entirely in your browser. Your
-              photos never leave your device- no upload, no server processing,
+              photos never leave your device, no upload, no server processing,
               no cloud storage. This is possible because modern browsers
               support the Canvas API and Web Workers, which provide the same
               image compositing capabilities as server-side processing, but

@@ -216,6 +216,8 @@ export default function AiPhotoRenamerCustomDirectivePage() {
           <figure>
             <img
               src="https://images.pexels.com/photos/4144923/pexels-photo-4144923.jpeg?auto=compress&cs=tinysrgb&w=800"
+              width={800}
+              height={534}
               alt="Person typing custom AI prompt instructions on laptop keyboard"
               className="w-full rounded-lg"
               loading="eager"
@@ -506,6 +508,8 @@ Rules for filename:
         <figure className="my-8">
           <img
             src="https://images.pexels.com/photos/4439901/pexels-photo-4439901.jpeg?auto=compress&cs=tinysrgb&w=800"
+            width={800}
+            height={533}
             alt="Ecommerce product photography on a flat lay setup with neutral background"
             className="w-full rounded-lg"
             loading="lazy"
@@ -580,6 +584,8 @@ Rules for filename:
         <figure className="my-8">
           <img
             src="https://images.pexels.com/photos/3861969/pexels-photo-3861969.jpeg?auto=compress&cs=tinysrgb&w=800"
+            width={800}
+            height={534}
             alt="Designer reviewing AI-generated content on a laptop screen"
             className="w-full rounded-lg"
             loading="lazy"

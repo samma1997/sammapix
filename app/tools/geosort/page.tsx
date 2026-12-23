@@ -79,7 +79,7 @@ const features = [
   },
   {
     icon: <Shield className="h-5 w-5 text-ink" strokeWidth={1.5} />,
-    title: "100% private- runs in your browser",
+    title: "100% private, runs in your browser",
     description:
       "GPS reading and file sorting happen entirely on your device. Your photos are never uploaded to any server.",
   },
@@ -145,7 +145,7 @@ export default function GeoSortPage() {
         <div className="[&>*:not(.grid)]:max-w-[760px]">
           <h2 className="m-0 mb-4 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] text-ink md:mb-6 md:text-[36px]">What is GeoSort?</h2>
           <p className="text-[15px] md:text-base text-grey leading-[1.65] mb-4">
-            GeoSort is a free browser-based tool that reads GPS coordinates from your photo EXIF data and automatically sorts images into folders by country. It processes all files locally- no photos are uploaded to any server. A trip of 200 photos typically requires only 2–3 location API calls due to smart geographic clustering.
+            GeoSort is a free browser-based tool that reads GPS coordinates from your photo EXIF data and automatically sorts images into folders by country. It processes all files locally, no photos are uploaded to any server. A trip of 200 photos typically requires only 2–3 location API calls due to smart geographic clustering.
           </p>
           <p className="text-[15px] md:text-base text-grey leading-[1.65]">
             It supports JPG and HEIC (iPhone format). Photos without GPS coordinates are placed in an <code className="bg-paper px-1.5 py-0.5 font-mono text-[13px] text-ink">_unsorted/</code> folder. For batches over 150 MB, GeoSort generates a CSV sorting guide instead of a ZIP to avoid re-downloading large RAW files.
@@ -321,7 +321,7 @@ export default function GeoSortPage() {
                 name: "How does GeoSort read photo location?",
                 acceptedAnswer: {
                   "@type": "Answer",
-                  text: "GeoSort reads GPS coordinates directly from your photo's EXIF data in your browser. Most smartphones and GPS-enabled cameras embed coordinates when the location setting is enabled. The tool extracts these coordinates locally- nothing leaves your device.",
+                  text: "GeoSort reads GPS coordinates directly from your photo's EXIF data in your browser. Most smartphones and GPS-enabled cameras embed coordinates when the location setting is enabled. The tool extracts these coordinates locally, nothing leaves your device.",
                 },
               },
               {

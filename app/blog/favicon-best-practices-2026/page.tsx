@@ -190,6 +190,8 @@ export default function FaviconBestPractices2026Page() {
           <figure className="my-8">
             <img
               src="https://images.pexels.com/photos/196655/pexels-photo-196655.jpeg?auto=compress&cs=tinysrgb&w=800"
+              width={800}
+              height={533}
               alt="Laptop browser with multiple tabs open, each displaying a distinct favicon in the tab bar"
               className="w-full rounded-lg"
               loading="eager"

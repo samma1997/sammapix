@@ -212,6 +212,8 @@ export default function ExtractLUTArticlePage() {
           <figure>
             <img
               src="https://images.pexels.com/photos/1647962/pexels-photo-1647962.jpeg?auto=compress&w=1200"
+              width={1200}
+              height={675}
               alt="Cinematic blue-toned landscape illustrating color grading and LUT-style color treatment"
               className="w-full rounded-lg"
               loading="eager"

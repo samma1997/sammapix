@@ -208,6 +208,8 @@ export default function HowToOpenRarFilesOnMacPage() {
           <figure>
             <img
               src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=800&q=80"
+              width={800}
+              height={640}
               alt="Apple MacBook laptop open on a desk with files on screen"
               className="w-full rounded-lg"
               loading="eager"

@@ -174,6 +174,8 @@ export default function CompressImagesWithoutLosingQualityPage() {
           <figure>
             <img
               src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=800&q=80"
+              width={800}
+              height={534}
               alt="Developer working on image optimization code on a laptop"
               className="w-full rounded-lg"
               loading="eager"
@@ -191,7 +193,7 @@ export default function CompressImagesWithoutLosingQualityPage() {
             <p className="text-sm text-grey mb-4">
               Drop your images into SammaPix Compress and reduce file sizes
               by up to 80% without visible quality loss. Runs entirely in your
-              browser- your files never leave your device. Supports JPG, PNG,
+              browser, your files never leave your device. Supports JPG, PNG,
               WebP, GIF, and AVIF.
             </p>
             <Link
@@ -443,6 +445,8 @@ export default function CompressImagesWithoutLosingQualityPage() {
         <figure className="my-8">
           <img
             src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=80"
+            width={800}
+            height={570}
             alt="Website speed optimization dashboard showing performance metrics"
             className="w-full rounded-lg"
             loading="lazy"
@@ -595,6 +599,8 @@ export default function CompressImagesWithoutLosingQualityPage() {
         <figure className="my-8">
           <img
             src="https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?w=800&q=80"
+            width={800}
+            height={530}
             alt="Data visualization representing image file optimization and size reduction"
             className="w-full rounded-lg"
             loading="lazy"

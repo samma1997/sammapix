@@ -151,6 +151,8 @@ export default function ImagePipelinesForAgentsPage() {
           <figure className="my-8">
             <img
               src="https://images.unsplash.com/photo-1526379095098-d400fd0bf935?w=800&q=80"
+              width={800}
+              height={450}
               alt="A sequence of connected steps representing an image processing pipeline"
               className="w-full rounded-lg"
               loading="eager"

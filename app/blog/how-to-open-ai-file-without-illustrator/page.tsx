@@ -113,6 +113,8 @@ export default function Page() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="https://images.unsplash.com/photo-1572044162444-ad60f128bdea?w=800&q=80"
+              width={800}
+              height={533}
               alt="Graphic designer workspace with color swatches and tablet"
               className="w-full rounded-lg"
               loading="eager"

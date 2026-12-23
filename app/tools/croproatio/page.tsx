@@ -114,7 +114,7 @@ const features = [
     icon: <Shield className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "No upload",
     description:
-      "All cropping happens locally in your browser using the Canvas API. Your photos never leave your device- fully private.",
+      "All cropping happens locally in your browser using the Canvas API. Your photos never leave your device, fully private.",
   },
 ];
 
@@ -297,7 +297,7 @@ export default function CropRatioPage() {
                 name: "Does CropRatio upload my photos?",
                 acceptedAnswer: {
                   "@type": "Answer",
-                  text: "No. All cropping happens locally in your browser using the Canvas API. Your images never leave your device- completely private, zero uploads.",
+                  text: "No. All cropping happens locally in your browser using the Canvas API. Your images never leave your device, completely private, zero uploads.",
                 },
               },
             ],
@@ -383,7 +383,7 @@ export default function CropRatioPage() {
               },
               {
                 q: "Does SammaPix upload my photos?",
-                a: "No. All cropping happens in your browser using the Canvas API. Your images never leave your device- no server, no upload. Your photos are never collected.",
+                a: "No. All cropping happens in your browser using the Canvas API. Your images never leave your device, no server, no upload. Your photos are never collected.",
               },
             ].map((faq) => (
               <div

@@ -171,6 +171,8 @@ export default function CheckRemoveExifDataPhotosPage() {
           <figure>
             <img
               src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=800&q=80"
+              width={800}
+              height={533}
               alt="Smartphone displaying a map with location pin representing GPS metadata embedded in phone photos"
               className="w-full rounded-lg"
               loading="eager"

@@ -168,6 +168,8 @@ export default function InstagramImageQualityLossFixPage() {
           <figure>
             <img
               src="https://images.unsplash.com/photo-1611162616475-46b635cb6868?w=800&q=80"
+              width={800}
+              height={600}
               alt="Phone displaying Instagram feed with photos — representing image quality and compression"
               className="w-full rounded-lg"
               loading="eager"

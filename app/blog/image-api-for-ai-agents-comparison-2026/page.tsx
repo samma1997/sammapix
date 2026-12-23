@@ -155,6 +155,8 @@ export default function ImageApiForAgentsPage() {
           <figure className="my-8">
             <img
               src="https://images.unsplash.com/photo-1517180102446-f3ece451e9d8?w=800&q=80"
+              width={800}
+              height={533}
               alt="Abstract network of connected nodes representing an AI agent calling tools"
               className="w-full rounded-lg"
               loading="eager"

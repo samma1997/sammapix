@@ -87,7 +87,7 @@ const features = [
     icon: <Shield className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "100% private",
     description:
-      "Photos never leave your device. Everything happens in your browser- no upload, no server, no cloud.",
+      "Photos never leave your device. Everything happens in your browser, no upload, no server, no cloud.",
   },
 ];
 
@@ -141,7 +141,7 @@ export default function CullPage() {
             Cull is a free browser-based photo culling tool that lets you review photos up to 10x faster than traditional methods using keyboard shortcuts. Press K to keep a photo, X to reject it, and arrow keys to navigate. When finished, download a ZIP containing only the photos you marked as keep.
           </p>
           <p className="text-[15px] md:text-base text-grey leading-[1.65]">
-            It supports JPG and HEIC (iPhone format). All processing happens locally in your browser- no photos are uploaded. Go through 100 photos in minutes without touching the mouse.
+            It supports JPG and HEIC (iPhone format). All processing happens locally in your browser, no photos are uploaded. Go through 100 photos in minutes without touching the mouse.
           </p>
         </div>
       </section>
@@ -326,7 +326,7 @@ export default function CullPage() {
                 name: "Are my photos uploaded anywhere?",
                 acceptedAnswer: {
                   "@type": "Answer",
-                  text: "No. Everything happens in your browser. Your photos stay on your device- no upload, no server, completely private. Only the photos you marked as keep are packaged into the ZIP for download.",
+                  text: "No. Everything happens in your browser. Your photos stay on your device, no upload, no server, completely private. Only the photos you marked as keep are packaged into the ZIP for download.",
                 },
               },
             ],

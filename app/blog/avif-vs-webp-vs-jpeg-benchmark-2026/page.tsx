@@ -188,6 +188,8 @@ export default function AvifVsWebpVsJpegBenchmarkPage() {
           <figure>
             <img
               src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80"
+              width={800}
+              height={533}
               alt="Camera and photo editing workspace representing image format benchmark comparing AVIF WebP and JPEG for web performance"
               className="w-full rounded-lg"
               loading="eager"

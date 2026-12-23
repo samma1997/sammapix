@@ -166,6 +166,8 @@ export default function OptimizeImagesCoreWebVitals2026Page() {
           <figure>
             <img
               src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=80"
+              width={800}
+              height={570}
               alt="Dashboard showing website performance metrics and Core Web Vitals scores"
               className="w-full rounded-lg"
               loading="eager"
@@ -182,7 +184,7 @@ export default function OptimizeImagesCoreWebVitals2026Page() {
             </h3>
             <p className="text-sm text-grey mb-4">
               Compress, convert to WebP, and resize your images in one workflow.
-              Everything runs in your browser- no upload, no signup. Supports
+              Everything runs in your browser, no upload, no signup. Supports
               JPEG, PNG, WebP, GIF, AVIF, and HEIC.
             </p>
             <div className="flex flex-wrap gap-3">

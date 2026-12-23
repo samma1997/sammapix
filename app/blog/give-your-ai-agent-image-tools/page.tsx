@@ -152,6 +152,8 @@ export default function GiveAgentImageToolsPage() {
           <figure className="my-8">
             <img
               src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?w=800&q=80"
+              width={800}
+              height={533}
               alt="A developer connecting tools to an AI assistant"
               className="w-full rounded-lg"
               loading="eager"

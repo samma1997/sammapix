@@ -649,6 +649,8 @@ export default function WebpVsAvifVsJpegPage() {
         <figure className="my-8">
           <img
             src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=80"
+            width={800}
+            height={533}
             alt="Performance analytics dashboard showing web metrics and optimization data"
             className="w-full rounded-lg"
             loading="lazy"
@@ -1166,6 +1168,8 @@ for f in *.jpg; do cwebp -q 80 "$f" -o "\${f%.jpg}.webp"; done`}</pre>
         <figure className="my-8">
           <img
             src="https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?w=800&q=80"
+            width={800}
+            height={530}
             alt="Data visualization on a laptop screen showing performance optimization metrics"
             className="w-full rounded-lg"
             loading="lazy"

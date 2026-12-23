@@ -92,7 +92,7 @@ export default function Page() {
         heroImage={
           <figure>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/demo/cull-japan.webp" alt="A photo being prepared as a WhatsApp DP" className="w-full rounded-lg" loading="eager" />
+            <img src="/demo/cull-japan.webp" width={600} height={600} alt="A photo being prepared as a WhatsApp DP" className="w-full rounded-lg" loading="eager" />
             <figcaption className="text-xs text-grey/70 mt-2 text-center">A 640×640 square, face centered — a crisp WhatsApp DP.</figcaption>
           </figure>
         }

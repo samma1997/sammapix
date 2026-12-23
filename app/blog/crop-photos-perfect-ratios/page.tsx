@@ -137,6 +137,8 @@ export default function CropPhotoPerfectRatiosPage() {
           <figure>
             <img
               src="https://images.unsplash.com/photo-1452587925148-ce544e77e70d?w=800&q=80&auto=format&fit=crop"
+              width={800}
+              height={600}
               alt="Photography composition with camera and printed photos on a wooden surface"
               className="w-full rounded-lg"
               loading="eager"

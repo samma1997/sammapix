@@ -93,7 +93,7 @@ export default function Page() {
         heroImage={
           <figure>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/demo/crop-16-9.jpg" alt="A 16:9 image being prepared as a YouTube thumbnail" className="w-full rounded-lg" loading="eager" />
+            <img src="/demo/crop-16-9.jpg" width={1672} height={941} alt="A 16:9 image being prepared as a YouTube thumbnail" className="w-full rounded-lg" loading="eager" />
             <figcaption className="text-xs text-grey/70 mt-2 text-center">1280×720, 16:9, under 2MB — the thumbnail YouTube wants.</figcaption>
           </figure>
         }

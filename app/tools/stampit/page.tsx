@@ -58,7 +58,7 @@ export const metadata: Metadata = {
 const features = [
   {
     icon: <Shield className="h-5 w-5 text-ink" strokeWidth={1.5} />,
-    title: "100% private- no upload",
+    title: "100% private, no upload",
     description:
       "All watermarking happens in your browser using the Canvas API. Your images never leave your device.",
   },
@@ -309,7 +309,7 @@ export default function StampItPage() {
                 name: "Are my images uploaded to a server?",
                 acceptedAnswer: {
                   "@type": "Answer",
-                  text: "No. All watermarking happens locally in your browser using the Canvas API. Your images never leave your device- completely private, zero uploads.",
+                  text: "No. All watermarking happens locally in your browser using the Canvas API. Your images never leave your device, completely private, zero uploads.",
                 },
               },
             ],

@@ -445,7 +445,7 @@ const CONVERSIONS: Record<string, ConversionData> = {
     faqs: [
       {
         q: "Why does WebP to JPG use the browser canvas instead of a server?",
-        a: "Modern browsers can decode WebP natively. SammaPix uses the browser's built-in image rendering to draw the WebP onto a Canvas element and re-encode it as JPEG. This means your image never leaves your device- maximum privacy.",
+        a: "Modern browsers can decode WebP natively. SammaPix uses the browser's built-in image rendering to draw the WebP onto a Canvas element and re-encode it as JPEG. This means your image never leaves your device, maximum privacy.",
       },
       {
         q: "Does converting WebP to JPG lose quality?",

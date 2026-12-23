@@ -203,6 +203,8 @@ export default function AiAltTextAccuracyTest2026Page() {
           <figure className="my-8">
             <img
               src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?w=800&q=80"
+              width={800}
+              height={533}
               alt="Computer screen showing AI model comparison data with accuracy metrics and benchmark results"
               className="w-full rounded-lg"
               loading="eager"

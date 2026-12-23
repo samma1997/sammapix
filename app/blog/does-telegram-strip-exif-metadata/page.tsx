@@ -179,6 +179,8 @@ export default function DoesTelegramStripExifMetadataPage() {
           <figure>
             <img
               src="https://images.pexels.com/photos/1851415/pexels-photo-1851415.jpeg?auto=compress&cs=tinysrgb&w=800&q=80"
+              width={800}
+              height={533}
               alt="Smartphone messenger app representing Telegram photo upload privacy and metadata handling"
               className="w-full rounded-lg"
               loading="eager"

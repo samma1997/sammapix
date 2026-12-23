@@ -188,6 +188,8 @@ export default function ExtractBrandColorsFromImage2026Page() {
           <figure className="my-8">
             <img
               src="https://images.pexels.com/photos/1292241/pexels-photo-1292241.jpeg?auto=compress&cs=tinysrgb&w=800"
+              width={800}
+              height={525}
               alt="Designer workspace with color swatches and paint samples, representing color extraction from reference imagery"
               className="w-full rounded-lg"
               loading="eager"

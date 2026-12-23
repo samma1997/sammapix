@@ -544,3 +544,10 @@ body:has(main[data-nf]) footer { display: none; }
 /* Blog: voci di elenco che hanno già la loro icona (✓, ✗): niente quadratino in più. */
 .blog-art ul > li:has(> svg:first-child)::before { display: none; }
 .blog-art ul > li:has(> svg:first-child) { padding-left: 0; }
+
+/* Barra di avanzamento al cambio pagina (components/layout/NavProgress) */
+@keyframes nav-progress { from { transform: scaleX(.08); } to { transform: scaleX(.92); } }
+.nav-progress { animation: nav-progress 6s cubic-bezier(.08, .7, .1, 1) both; }
+
+/* Foto degli articoli: spazio riservato prima che arrivino, così il testo non salta */
+figure > img.object-cover[class*="max-h-["]:not([height]) { aspect-ratio: 3 / 2; }

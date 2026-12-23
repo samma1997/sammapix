@@ -157,7 +157,7 @@ const faqSchema = {
       name: "How do I convert images to WebP or AVIF for free?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "You can convert images to WebP for free using SammaPix's browser-based converter at sammapix.com/tools/webp. The conversion happens entirely in your browser- no files are uploaded to any server. For batch conversions, the compress tool at sammapix.com/tools/compress supports bulk processing with WebP output.",
+        text: "You can convert images to WebP for free using SammaPix's browser-based converter at sammapix.com/tools/webp. The conversion happens entirely in your browser, no files are uploaded to any server. For batch conversions, the compress tool at sammapix.com/tools/compress supports bulk processing with WebP output.",
       },
     },
   ],
@@ -200,6 +200,8 @@ export default function BestImageFormatForWeb2026Page() {
           <figure className="my-8">
                         <img
                           src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=80"
+                          width={800}
+                          height={570}
                           alt="Website performance dashboard showing page speed metrics and image optimization scores"
                           className="w-full rounded-lg"
                           loading="eager"
@@ -415,6 +417,8 @@ export default function BestImageFormatForWeb2026Page() {
             <figure className="my-8">
               <img
                 src="https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?w=800&q=80"
+                width={800}
+                height={1020}
                 alt="Web developer reviewing image format performance in browser developer tools"
                 className="w-full rounded-lg"
                 loading="lazy"
@@ -1089,7 +1093,7 @@ export default function BestImageFormatForWeb2026Page() {
                 },
                 {
                   q: "How do I convert images to WebP or AVIF for free?",
-                  a: "You can convert images to WebP for free using SammaPix's browser-based converter at sammapix.com/tools/webp. The conversion happens entirely in your browser- no files are uploaded to any server. For batch conversions, the compress tool at sammapix.com/tools/compress supports bulk processing with WebP output.",
+                  a: "You can convert images to WebP for free using SammaPix's browser-based converter at sammapix.com/tools/webp. The conversion happens entirely in your browser, no files are uploaded to any server. For batch conversions, the compress tool at sammapix.com/tools/compress supports bulk processing with WebP output.",
                 },
               ].map(({ q, a }) => (
                 <div

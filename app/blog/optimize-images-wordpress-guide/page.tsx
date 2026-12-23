@@ -157,7 +157,7 @@ const steps = [
       "Drop your images into SammaPix Compress- no upload, no account required",
       "Set quality to 80% for photos, 85–90% for product or portfolio shots",
       "Batch compress an entire folder and download as ZIP in one step",
-      "Files never leave your browser- safe for client work and private content",
+      "Files never leave your browser, safe for client work and private content",
     ],
   },
   {
@@ -244,6 +244,8 @@ export default function OptimizeImagesWordPressGuidePage() {
           <figure className="my-8">
                         <img
                           src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=80"
+                          width={800}
+                          height={570}
                           alt="Website analytics dashboard showing performance metrics and Core Web Vitals"
                           className="w-full rounded-lg"
                           loading="eager"
@@ -364,6 +366,8 @@ export default function OptimizeImagesWordPressGuidePage() {
             <figure className="my-8">
               <img
                 src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=800&q=80"
+                width={800}
+                height={533}
                 alt="Photographer reviewing images on camera screen with laptop nearby"
                 className="w-full rounded-lg"
                 loading="lazy"
@@ -378,7 +382,7 @@ export default function OptimizeImagesWordPressGuidePage() {
               The correct workflow: optimize before you upload
             </h2>
             <p className="text-sm text-grey leading-relaxed mb-6">
-              The most effective approach is a four-step pre-upload workflow. Run these steps on every image before it touches your WordPress media library. All four can be done entirely in your browser- no uploads to third-party servers, no plugins required at this stage.
+              The most effective approach is a four-step pre-upload workflow. Run these steps on every image before it touches your WordPress media library. All four can be done entirely in your browser, no uploads to third-party servers, no plugins required at this stage.
             </p>
 
             <div className="space-y-6 mb-4">
@@ -483,6 +487,8 @@ export default function OptimizeImagesWordPressGuidePage() {
             <figure className="my-8">
               <img
                 src="https://images.unsplash.com/photo-1555421689-491a97ff2040?w=800&q=80"
+                width={800}
+                height={533}
                 alt="WordPress admin dashboard on a computer screen"
                 className="w-full rounded-lg"
                 loading="lazy"
@@ -567,6 +573,8 @@ export default function OptimizeImagesWordPressGuidePage() {
             <figure className="my-8">
               <img
                 src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=800&q=80"
+                width={800}
+                height={533}
                 alt="Developer reviewing website performance data on multiple screens"
                 className="w-full rounded-lg"
                 loading="lazy"

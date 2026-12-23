@@ -187,6 +187,8 @@ export default function PngToJpgVsWebp2026Page() {
           <figure className="my-8">
             <img
               src="https://images.pexels.com/photos/574071/pexels-photo-574071.jpeg?auto=compress&cs=tinysrgb&w=800"
+              width={800}
+              height={530}
               alt="Laptop screen displaying code and file formats, representing web image format decisions"
               className="w-full rounded-lg"
               loading="eager"

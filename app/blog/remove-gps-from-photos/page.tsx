@@ -59,6 +59,8 @@ export default function RemoveGpsFromPhotosPage() {
           <figure>
             <img
               src="https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?w=800&q=80"
+              width={800}
+              height={533}
               alt="Digital privacy and security concept representing hidden data in photos"
               className="w-full rounded-lg"
               loading="eager"
@@ -128,6 +130,8 @@ export default function RemoveGpsFromPhotosPage() {
         <figure className="my-8">
           <img
             src="https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?w=800&q=80"
+            width={800}
+            height={533}
             alt="Smartphone camera being used to take a photo, embedding GPS metadata"
             className="w-full rounded-lg"
             loading="lazy"
@@ -205,7 +209,7 @@ export default function RemoveGpsFromPhotosPage() {
           <Link href="/tools/exif" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">
             SammaPix EXIF Viewer
           </Link>{" "}
-          is a free, browser-based tool that reads and strips EXIF metadata from your photos entirely on your device. Your files never leave your browser- no upload to any server, no cloud processing, no account required.
+          is a free, browser-based tool that reads and strips EXIF metadata from your photos entirely on your device. Your files never leave your browser, no upload to any server, no cloud processing, no account required.
         </p>
         <p className="text-sm text-grey leading-relaxed mb-4">
           Here is the complete process, step by step.
@@ -310,6 +314,8 @@ export default function RemoveGpsFromPhotosPage() {
         <figure className="my-8">
           <img
             src="https://images.unsplash.com/photo-1585771724684-38269d6639fd?w=800&q=80"
+            width={800}
+            height={533}
             alt="Location pin on a map representing GPS coordinates embedded in photos"
             className="w-full rounded-lg"
             loading="lazy"

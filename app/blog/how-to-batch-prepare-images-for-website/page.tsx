@@ -153,6 +153,8 @@ export default function HowToBatchPrepareImagesPage() {
           <figure>
             <img
               src="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=800&q=80"
+              width={800}
+              height={534}
               alt="A folder of images being processed for the web"
               className="w-full rounded-lg"
               loading="eager"

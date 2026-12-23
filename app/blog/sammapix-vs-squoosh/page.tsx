@@ -182,6 +182,8 @@ export default function SammaPixVsSquooshPage() {
           <figure className="my-8">
             <img
               src="https://res.cloudinary.com/do9hrcwn1/image/upload/c_limit,f_auto,q_auto,w_1200/v1/sammapix/portfolio/bali-2026/49-bali-street-life-men-scooters-evening-indonesia"
+              width={1200}
+              height={1800}
               alt="Three Balinese men, one smoking, two with scooters, near a small roadside stall with bamboo blinds and string lights in Bali, Indonesia."
               className="w-full rounded-lg"
               loading="eager"
@@ -296,6 +298,8 @@ export default function SammaPixVsSquooshPage() {
         <figure className="my-8">
           <img
             src="https://res.cloudinary.com/do9hrcwn1/image/upload/c_limit,f_auto,q_auto,w_1200/v1/sammapix/portfolio/thailand/49-wat-rong-khun-white-temple-chiang-rai-thailand-fountain"
+            width={1200}
+            height={1600}
             alt="Wat Rong Khun, White Temple, Chiang Rai, Thailand. Intricate white Buddhist temple architecture, dragon sculpture, fountain, blue sky."
             className="w-full rounded-lg"
             loading="lazy"

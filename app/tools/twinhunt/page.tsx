@@ -357,7 +357,7 @@ export default function TwinHuntPage() {
                 name: "Does TwinHunt upload my photos?",
                 acceptedAnswer: {
                   "@type": "Answer",
-                  text: "No. TwinHunt processes everything entirely in your browser using the Canvas API and JavaScript. Every pixel is analyzed locally- no image data is ever transmitted to any server.",
+                  text: "No. TwinHunt processes everything entirely in your browser using the Canvas API and JavaScript. Every pixel is analyzed locally, no image data is ever transmitted to any server.",
                 },
               },
               {

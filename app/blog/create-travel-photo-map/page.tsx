@@ -128,6 +128,8 @@ export default function CreateTravelPhotoMapPage() {
           <figure>
             <img
               src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=800&q=80"
+              width={800}
+              height={632}
               alt="Travel photographer reviewing photos on camera while sitting at a scenic overlook"
               className="w-full rounded-lg"
               loading="eager"
@@ -270,7 +272,7 @@ export default function CreateTravelPhotoMapPage() {
             SammaPix Photo Map
           </Link>
           . It reads the GPS coordinates directly from your files in the
-          browser- nothing is uploaded, nothing leaves your device.
+          browser, nothing is uploaded, nothing leaves your device.
         </p>
 
         <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
@@ -328,6 +330,8 @@ export default function CreateTravelPhotoMapPage() {
         <figure className="my-8">
           <img
             src="https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=800&q=80"
+            width={800}
+            height={533}
             alt="Vintage world map spread out on a table with travel planning items"
             className="w-full rounded-lg"
             loading="lazy"
@@ -366,6 +370,8 @@ export default function CreateTravelPhotoMapPage() {
         <figure className="my-8">
           <img
             src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=800&q=80"
+            width={800}
+            height={533}
             alt="Stunning landscape view of mountains and lake from an elevated vantage point"
             className="w-full rounded-lg"
             loading="lazy"

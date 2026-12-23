@@ -135,6 +135,8 @@ export default function Page() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/demo/cull-thailand.webp"
+              width={600}
+              height={600}
               alt="A vivid travel photo — the kind of large image that needs optimizing before it goes on a website"
               className="w-full rounded-lg"
               loading="eager"

@@ -179,6 +179,8 @@ export default function WhatIsJxlPage() {
           <figure>
             <img
               src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=800&q=80"
+              width={800}
+              height={640}
               alt="Laptop showing image files, representing modern image formats"
               className="w-full rounded-lg"
               loading="eager"

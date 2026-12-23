@@ -170,6 +170,8 @@ export default function HowToOpenJarFilesPage() {
           <figure>
             <img
               src="https://images.pexels.com/photos/574071/pexels-photo-574071.jpeg?auto=compress&cs=tinysrgb&w=1200"
+              width={1200}
+              height={795}
               alt="Java code on a monitor in a developer workspace"
               className="w-full rounded-lg"
               loading="eager"

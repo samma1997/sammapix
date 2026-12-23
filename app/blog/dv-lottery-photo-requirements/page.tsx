@@ -236,6 +236,8 @@ export default function DvLotteryPhotoRequirementsPage() {
           <figure>
             <img
               src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?w=800&q=80"
+              width={800}
+              height={533}
               alt="Person reviewing official document photo requirements on a laptop representing the DV Lottery green card photo preparation process"
               className="w-full rounded-lg"
               loading="eager"

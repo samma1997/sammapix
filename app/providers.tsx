@@ -3,12 +3,15 @@
 import { SessionProvider } from "next-auth/react";
 import DayPassSuccessModal from "@/components/ui/DayPassSuccessModal";
 import DayPassBadge from "@/components/ui/DayPassBadge";
+import NavProgress from "@/components/layout/NavProgress";
 import CombosPromo from "@/components/ui/CombosPromo";
 import CombosLaunchModal from "@/components/ui/CombosLaunchModal";
 
 export function Providers({ children }: { children: React.ReactNode }) {
   return (
     <SessionProvider>
+      {/* Riscontro visivo al clic mentre si apre la pagina successiva */}
+      <NavProgress />
       {children}
       {/* Momento celebrativo post-acquisto Day Pass (globale, si attiva su ?daypass=active) */}
       <DayPassSuccessModal />

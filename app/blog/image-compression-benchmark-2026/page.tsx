@@ -207,6 +207,8 @@ export default function ImageCompressionBenchmark2026Page() {
           <figure className="my-8">
             <img
               src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800&q=80"
+              width={800}
+              height={449}
               alt="Server room with blue LED lights representing image compression processing and data optimization"
               className="w-full rounded-lg"
               loading="eager"

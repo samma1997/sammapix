@@ -140,6 +140,8 @@ export default function ReduceImageSizeForEmailPage() {
           <figure>
             <img
               src="https://images.unsplash.com/photo-1596526131083-e8c633c948d2?w=800&q=80"
+              width={800}
+              height={600}
               alt="Person composing an email on a laptop with a smartphone nearby"
               className="w-full rounded-lg"
               loading="eager"
@@ -155,7 +157,7 @@ export default function ReduceImageSizeForEmailPage() {
               Reduce image size for email- free, no signup required
             </h3>
             <p className="text-sm text-grey mb-4">
-              Drag your photos into SammaPix and compress them to under 1 MB in seconds. Batch processing, ZIP download, and everything runs in your browser- your files never leave your device.
+              Drag your photos into SammaPix and compress them to under 1 MB in seconds. Batch processing, ZIP download, and everything runs in your browser, your files never leave your device.
             </p>
             <div className="flex flex-wrap gap-3">
               <Link
@@ -300,6 +302,8 @@ export default function ReduceImageSizeForEmailPage() {
         <figure className="my-8">
           <img
             src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=800&q=80"
+            width={800}
+            height={533}
             alt="iPhone camera app open showing high resolution photo being taken"
             className="w-full rounded-lg"
             loading="lazy"
@@ -329,7 +333,7 @@ export default function ReduceImageSizeForEmailPage() {
           >
             SammaPix Compress tool
           </Link>{" "}
-          handles this entirely in your browser- your photos never leave
+          handles this entirely in your browser, your photos never leave
           your device. Drag your photo onto the drop zone, adjust the
           quality slider if needed, and download the compressed version. The
           process takes under ten seconds per photo.
@@ -463,13 +467,15 @@ export default function ReduceImageSizeForEmailPage() {
             SammaPix WebP converter
           </Link>
           . Drop in your JPEGs or PNGs and download them as WebP in seconds.
-          Everything runs in your browser- nothing is uploaded to any
+          Everything runs in your browser, nothing is uploaded to any
           server.
         </p>
 
         <figure className="my-8">
           <img
             src="https://images.unsplash.com/photo-1533750349088-cd871a92f312?w=800&q=80"
+            width={800}
+            height={533}
             alt="Close-up of image files and folders on a computer desktop"
             className="w-full rounded-lg"
             loading="lazy"
@@ -689,7 +695,7 @@ export default function ReduceImageSizeForEmailPage() {
           genuinely more practical than email attachments. Google Photos,
           iCloud shared albums, and Dropbox all let you create a link the
           recipient can use to browse and download at their own pace. Email
-          is fine for a handful of photos- for full event galleries, a link
+          is fine for a handful of photos, for full event galleries, a link
           is the better tool.
         </p>
 
@@ -708,6 +714,8 @@ export default function ReduceImageSizeForEmailPage() {
         <figure className="my-8">
           <img
             src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800&q=80"
+            width={800}
+            height={449}
             alt="Multiple image files displayed in a file manager grid view"
             className="w-full rounded-lg"
             loading="lazy"

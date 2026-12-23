@@ -772,7 +772,7 @@ export default function TravelMapClient() {
               </p>
             </div>
             <p className="text-xs text-grey max-w-xs leading-relaxed">
-              All processing happens in your browser- photos never leave your device
+              All processing happens in your browser, photos never leave your device
             </p>
             {isPro ? (
               <span className="text-[11px] text-grey">
@@ -787,6 +787,17 @@ export default function TravelMapClient() {
                 </Link>
               </p>
             )}
+          </div>
+        </div>
+      )}
+
+      {/* Nessuna foto con posizione: dirlo qui, altrimenti sembra che non succeda nulla */}
+      {uiState === "idle" && errors.length > 0 && (
+        <div role="alert" className="flex items-start gap-3 rounded-[10px] border-[1.5px] border-[#B42318] bg-white p-4 text-[#B42318]">
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" strokeWidth={1.5} />
+          <div className="text-sm">
+            {errors.map((err, i) => <p key={i} className="m-0">{err}</p>)}
+            <p className="m-0 mt-1 text-grey">Photos keep their location only if it was on when you took them. Files sent through WhatsApp or social apps usually lose it.</p>
           </div>
         </div>
       )}
@@ -812,7 +823,7 @@ export default function TravelMapClient() {
                 : progressPercent < 70
                 ? "Building your travel route..."
                 : progressPercent < 95
-                ? "Almost there- preparing your map..."
+                ? "Almost there, preparing your map..."
                 : "Your map is ready!"}
             </p>
             <p className="text-xs text-grey">

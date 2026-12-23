@@ -176,6 +176,8 @@ export default function CompressImagesWhatsappQualityPage() {
           <figure>
             <img
               src="https://images.unsplash.com/photo-1611746872915-64382b5c76da?w=800&q=80"
+              width={800}
+              height={533}
               alt="Person holding a smartphone showing WhatsApp chat with shared photos"
               className="w-full rounded-lg"
               loading="eager"
@@ -193,7 +195,7 @@ export default function CompressImagesWhatsappQualityPage() {
             <p className="text-sm text-grey mb-4">
               Drop your images into SammaPix Compress, set quality to 80, and
               get WhatsApp-ready photos in seconds. Runs entirely in your
-              browser- your files never leave your device. No signup required.
+              browser, your files never leave your device. No signup required.
             </p>
             <Link
               href="/tools/compress"
@@ -396,13 +398,13 @@ export default function CompressImagesWhatsappQualityPage() {
         </h3>
 
         <p className="text-sm text-grey leading-relaxed mb-3">
-          Most people send WhatsApp photos from their phone. The fastest workflow is to use a browser-based compression tool that works on any device- no app installation needed. You open the tool in Safari or Chrome on your phone, drop your photos in, and they are compressed locally on your device without being uploaded to any server. This is faster than cloud-based tools and completely private.
+          Most people send WhatsApp photos from their phone. The fastest workflow is to use a browser-based compression tool that works on any device, no app installation needed. You open the tool in Safari or Chrome on your phone, drop your photos in, and they are compressed locally on your device without being uploaded to any server. This is faster than cloud-based tools and completely private.
         </p>
 
         <p className="text-sm text-grey leading-relaxed mb-3">
           Tools like{" "}
           <Link href="/tools/compress" className="text-ink hover:underline">SammaPix Compress</Link>{" "}
-          use the browser&apos;s built-in Canvas API to compress images entirely on your device. The processing happens in JavaScript in your browser- your photos never leave your phone. This matters because you might be compressing personal photos, client work, or sensitive documents.
+          use the browser&apos;s built-in Canvas API to compress images entirely on your device. The processing happens in JavaScript in your browser, your photos never leave your phone. This matters because you might be compressing personal photos, client work, or sensitive documents.
         </p>
 
         {/* ── Tool CTA #1 ──────────────────────────────────── */}

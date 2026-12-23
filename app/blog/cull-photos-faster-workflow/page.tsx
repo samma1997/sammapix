@@ -136,6 +136,8 @@ export default function CullPhotosFasterWorkflowPage() {
           <figure>
             <img
               src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=800&q=80"
+              width={800}
+              height={1000}
               alt="Photographer editing and culling photos on a laptop at a desk"
               className="w-full rounded-lg"
               loading="eager"
@@ -327,6 +329,8 @@ export default function CullPhotosFasterWorkflowPage() {
         <figure className="my-8">
           <img
             src="https://images.unsplash.com/photo-1542038784456-1ea8e935640e?w=800&q=80"
+            width={800}
+            height={533}
             alt="Photographer reviewing images after a shoot"
             className="w-full rounded-lg"
             loading="lazy"

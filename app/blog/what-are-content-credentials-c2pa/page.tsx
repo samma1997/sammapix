@@ -250,6 +250,8 @@ export default function WhatAreContentCredentialsC2paPage() {
           <figure>
             <img
               src="https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=800&q=80"
+              width={800}
+              height={450}
               alt="AI-generated image concept representing content credentials and media provenance in 2026"
               className="w-full rounded-lg"
               loading="eager"

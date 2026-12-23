@@ -260,8 +260,10 @@ export default function CanadaPassportPhotoRequirements2026Page() {
         heroImage={
           <figure>
             <img
-              src="https://images.unsplash.com/photo-1621768216002-5ac171661d8c?w=800&q=80"
-              alt="Canadian passport and travel documents representing IRCC passport photo requirements 2026"
+              src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=800&q=80"
+              width={800}
+              height={632}
+              alt="Map, camera, notebook and backpack laid out before a trip"
               className="w-full rounded-lg"
               loading="eager"
             />

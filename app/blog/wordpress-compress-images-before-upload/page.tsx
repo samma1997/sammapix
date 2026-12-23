@@ -168,6 +168,8 @@ export default function WordPressCompressImagesBeforeUploadPage() {
           <figure>
             <img
               src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=80"
+              width={800}
+              height={570}
               alt="Laptop displaying website analytics dashboard representing WordPress performance optimization"
               className="w-full rounded-lg"
               loading="eager"

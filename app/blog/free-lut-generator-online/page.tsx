@@ -184,6 +184,8 @@ export default function FreeLutGeneratorOnlinePage() {
           <figure className="my-8">
             <img
               src="https://res.cloudinary.com/do9hrcwn1/image/upload/c_limit,f_auto,q_auto,w_1200/v1/sammapix/portfolio/bali-2026/06-bali-man-scooter-golden-hour-stone-carving-travel"
+              width={1200}
+              height={1800}
               alt="Smiling man on light blue scooter in Bali, wearing hoodie, sunglasses, and beaded necklace, beside ornate Balinese stone carvings at sunset."
               className="w-full rounded-lg"
               loading="eager"
@@ -302,6 +304,8 @@ export default function FreeLutGeneratorOnlinePage() {
         <figure className="my-8">
           <img
             src="https://res.cloudinary.com/do9hrcwn1/image/upload/c_limit,f_auto,q_auto,w_1200/v1/sammapix/portfolio/bali-2026/01-bali-golden-hour-walk-man-bucket-street-indonesia"
+            width={1200}
+            height={1800}
             alt="Man with bucket walks brick path, Bali sunset. Golden hour light, power lines, lush green field, construction backdrop, Indonesia."
             className="w-full rounded-lg"
             loading="lazy"

@@ -170,6 +170,8 @@ export default function PassportPhotoAtHomeFreePage() {
           <figure>
             <img
               src="https://images.unsplash.com/photo-1452421822248-d4c2b47f0c81?w=800&q=80"
+              width={800}
+              height={600}
               alt="Passport and travel documents on a map representing DIY passport photo creation at home"
               className="w-full rounded-lg"
               loading="eager"

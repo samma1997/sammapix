@@ -176,6 +176,8 @@ export default function HeicToWebpConverterGuidePage() {
           <figure>
             <img
               src="https://images.unsplash.com/photo-1512499617640-c74ae3a79d37?w=800&q=80"
+              width={800}
+              height={601}
               alt="iPhone camera being used to take a photo, producing HEIC format files"
               className="w-full rounded-lg"
               loading="eager"

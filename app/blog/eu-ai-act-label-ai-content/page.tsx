@@ -190,6 +190,8 @@ export default function EuAiActLabelAiContentPage() {
           <figure>
             <img
               src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&q=80"
+              width={800}
+              height={450}
               alt="Abstract visualization of AI-generated content showing digital patterns representing the EU AI Act labeling requirements for artificial intelligence content"
               className="w-full rounded-lg"
               loading="eager"

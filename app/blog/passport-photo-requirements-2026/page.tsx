@@ -218,7 +218,9 @@ export default function PassportPhotoRequirements2026Page() {
           <figure className="my-8">
             <img
               src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=800&q=80"
-              alt="Open passport with visa stamps representing international travel document photo requirements"
+              width={800}
+              height={632}
+              alt="Map, camera, notebook and backpack laid out before a trip"
               className="w-full rounded-lg"
               loading="eager"
             />

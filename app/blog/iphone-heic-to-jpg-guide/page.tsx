@@ -182,6 +182,8 @@ export default function IphoneHeicToJpgGuidePage() {
           <figure>
             <img
               src="https://images.unsplash.com/photo-1556656793-08538906a9f8?w=900&q=80&auto=format&fit=crop"
+              width={900}
+              height={601}
               alt="iPhone camera interface showing photo capture"
               className="w-full rounded-lg"
               loading="eager"

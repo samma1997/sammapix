@@ -153,6 +153,8 @@ export default function HowToTranscribeVideoPage() {
           <figure>
             <img
               src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?w=800&q=80"
+              width={800}
+              height={533}
               alt="A video being transcribed into text and subtitles"
               className="w-full rounded-lg"
               loading="eager"

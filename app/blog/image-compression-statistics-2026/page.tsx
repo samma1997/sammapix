@@ -197,6 +197,8 @@ export default function ImageCompressionStatistics2026Page() {
           <figure className="my-8">
             <img
               src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=80"
+              width={800}
+              height={533}
               alt="Dashboard showing web performance analytics and data charts with compression metrics"
               className="w-full rounded-lg"
               loading="eager"

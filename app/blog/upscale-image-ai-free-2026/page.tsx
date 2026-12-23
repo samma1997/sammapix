@@ -188,6 +188,8 @@ export default function UpscaleImageAIFree2026Page() {
           <figure className="my-8">
             <img
               src="https://images.pexels.com/photos/3183150/pexels-photo-3183150.jpeg?auto=compress&cs=tinysrgb&w=800"
+              width={800}
+              height={534}
               alt="Close-up of computer screen showing pixel-level image detail, representing AI upscaling and super-resolution"
               className="w-full rounded-lg"
               loading="eager"

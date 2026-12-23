@@ -425,7 +425,7 @@ export default function GeoSortClient() {
               </p>
             </div>
             <p className="text-xs text-grey max-w-xs leading-relaxed">
-              GPS metadata is read locally- photos never leave your device
+              GPS metadata is read locally, photos never leave your device
             </p>
             {isPro ? (
               <span className="text-[11px] text-grey">

@@ -179,6 +179,8 @@ export default function DoesSignalStripExifMetadataPage() {
           <figure>
             <img
               src="https://images.pexels.com/photos/4348404/pexels-photo-4348404.jpeg?auto=compress&cs=tinysrgb&w=800&q=80"
+              width={800}
+              height={543}
               alt="Smartphone screen representing Signal messenger photo privacy and EXIF metadata stripping"
               className="w-full rounded-lg"
               loading="eager"

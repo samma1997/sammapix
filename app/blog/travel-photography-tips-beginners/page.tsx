@@ -140,6 +140,8 @@ export default function TravelPhotographyTipsBeginnersPage() {
           <figure className="my-8">
               <img
                 src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=800&q=80"
+                width={800}
+                height={632}
                 alt="Traveler with camera and backpack exploring a scenic destination"
                 className="w-full rounded-lg"
                 loading="eager"
@@ -220,6 +222,8 @@ export default function TravelPhotographyTipsBeginnersPage() {
             <figure className="my-8">
               <img
                 src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=800&q=80"
+                width={800}
+                height={566}
                 alt="Golden hour sunrise over a dramatic landscape with warm directional light"
                 className="w-full rounded-lg"
                 loading="lazy"
@@ -317,6 +321,8 @@ export default function TravelPhotographyTipsBeginnersPage() {
             <figure className="my-8">
               <img
                 src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=800&q=80"
+                width={800}
+                height={533}
                 alt="Adventure travel photography in a stunning natural landscape"
                 className="w-full rounded-lg"
                 loading="lazy"

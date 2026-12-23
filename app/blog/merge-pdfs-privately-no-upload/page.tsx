@@ -187,6 +187,8 @@ export default function MergePdfsPrivatelyNoUploadPage() {
           <figure className="my-8">
             <img
               src="https://images.pexels.com/photos/955389/pexels-photo-955389.jpeg?auto=compress&cs=tinysrgb&w=800"
+              width={800}
+              height={534}
               alt="Stack of legal documents and a laptop, representing PDF privacy and secure document handling"
               className="w-full rounded-lg"
               loading="eager"

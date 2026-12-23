@@ -188,6 +188,8 @@ export default function MakeImagesLoadFasterPage() {
           <figure>
             <img
               src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=80"
+              width={800}
+              height={570}
               alt="Website performance dashboard showing load time metrics and Core Web Vitals"
               className="w-full rounded-lg"
               loading="eager"
@@ -473,6 +475,8 @@ export default function MakeImagesLoadFasterPage() {
         <figure className="my-8">
           <img
             src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=800&q=80"
+            width={800}
+            height={533}
             alt="Developer reviewing website code on a laptop with performance tools open"
             className="w-full rounded-lg"
             loading="lazy"
@@ -703,6 +707,8 @@ lazyImages.forEach((img) => observer.observe(img));`}
         <figure className="my-8">
           <img
             src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800&q=80"
+            width={800}
+            height={532}
             alt="Global network map representing CDN distribution points across continents"
             className="w-full rounded-lg"
             loading="lazy"

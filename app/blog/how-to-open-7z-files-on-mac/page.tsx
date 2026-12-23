@@ -208,6 +208,8 @@ export default function HowToOpen7zFilesOnMacPage() {
           <figure>
             <img
               src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=800&q=80"
+              width={800}
+              height={533}
               alt="MacBook laptop open on a desk showing files"
               className="w-full rounded-lg"
               loading="eager"

@@ -623,7 +623,7 @@ export default function ExifLens() {
               </p>
             </div>
             <p className="text-xs text-grey max-w-xs leading-relaxed">
-              Your photos never leave your device- all processing happens in
+              Your photos never leave your device, all processing happens in
               your browser
             </p>
             {isPro ? (

@@ -224,6 +224,8 @@ export default function HowToCheckIfImageIsAiGeneratedPage() {
           <figure>
             <img
               src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=800&q=80"
+              width={800}
+              height={1000}
               alt="Futuristic digital face illustrating the challenge of detecting AI-generated imagery in 2026"
               className="w-full rounded-lg"
               loading="eager"

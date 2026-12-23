@@ -133,6 +133,8 @@ export default function Page() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/demo/cull-france.webp"
+              width={600}
+              height={600}
               alt="A travel photo being prepared for an Instagram post"
               className="w-full rounded-lg"
               loading="eager"

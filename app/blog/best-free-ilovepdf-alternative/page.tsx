@@ -189,6 +189,8 @@ export default function BestFreeILovePDFAlternativePage() {
           <figure className="my-8">
             <img
               src="https://res.cloudinary.com/do9hrcwn1/image/upload/c_limit,f_auto,q_auto,w_1200/v1/sammapix/portfolio/thailand/10-grand-palace-yaksa-guardian-statue-bangkok-thailand"
+              width={1200}
+              height={1600}
               alt="Close-up of a vibrant red Yaksa guardian statue at Wat Phra Kaeo, Grand Palace, Bangkok, Thailand against blue sky."
               className="w-full rounded-lg"
               loading="eager"
@@ -617,6 +619,8 @@ export default function BestFreeILovePDFAlternativePage() {
         <figure className="my-8">
           <img
             src="https://res.cloudinary.com/do9hrcwn1/image/upload/c_limit,f_auto,q_auto,w_1200/v1/sammapix/portfolio/bali-2026/71-bali-bird-market-street-scene-indonesia-traditional-shop"
+            width={1200}
+            height={1800}
             alt="Bali street market scene with stacked bird cages full of small speckled birds, ornate bamboo cages hanging, and parked motorbike. Indonesia."
             className="w-full rounded-lg"
             loading="lazy"

@@ -251,6 +251,8 @@ export default function HowToAddMadeWithAiLabelPage() {
           <figure>
             <img
               src="https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=800&q=80"
+              width={800}
+              height={450}
               alt="Abstract digital art representing AI-generated imagery that requires a Made with AI disclosure label under EU AI Act Article 50"
               className="w-full rounded-lg"
               loading="eager"

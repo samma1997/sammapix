@@ -182,6 +182,8 @@ export default function BestFreeRemoveBgAlternativePage() {
           <figure className="my-8">
             <img
               src="https://res.cloudinary.com/do9hrcwn1/image/upload/c_limit,f_auto,q_auto,w_1200/v1/sammapix/portfolio/bali-2026/10-bali-old-town-barber-street-scene-scooters-indonesia"
+              width={1200}
+              height={1800}
               alt="Old Town Barber, Bali, Indonesia. Smiling local man holding door, parked scooters, friends outside barbershop."
               className="w-full rounded-lg"
               loading="eager"
@@ -319,6 +321,8 @@ export default function BestFreeRemoveBgAlternativePage() {
         <figure className="my-8">
           <img
             src="https://res.cloudinary.com/do9hrcwn1/image/upload/c_limit,f_auto,q_auto,w_1200/v1/sammapix/portfolio/bali-2026/02-balinese-construction-worker-portrait-bali-indonesia"
+            width={1200}
+            height={1800}
             alt="Smiling Balinese construction worker portrait, shirtless, sitting on concrete ledge, unfinished building interior, grey tones, Bali, Indonesia."
             className="w-full rounded-lg"
             loading="lazy"

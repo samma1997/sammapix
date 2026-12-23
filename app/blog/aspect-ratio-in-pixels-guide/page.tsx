@@ -167,6 +167,8 @@ export default function AspectRatioInPixelsGuidePage() {
           <figure>
             <img
               src="https://images.pexels.com/photos/3861969/pexels-photo-3861969.jpeg?auto=compress&cs=tinysrgb&w=1200"
+              width={1200}
+              height={800}
               alt="Phone screen showing vertical video framing in 9:16 ratio"
               className="w-full rounded-lg"
               loading="eager"

@@ -379,7 +379,7 @@ export default function ResizePackPage() {
                 name: "Are my images uploaded to a server?",
                 acceptedAnswer: {
                   "@type": "Answer",
-                  text: "No. All resizing happens entirely in your browser using the Canvas API. Your images never leave your device- nothing is uploaded to any server.",
+                  text: "No. All resizing happens entirely in your browser using the Canvas API. Your images never leave your device, nothing is uploaded to any server.",
                 },
               },
             ],

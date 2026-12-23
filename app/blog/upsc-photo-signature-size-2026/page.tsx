@@ -235,6 +235,8 @@ export default function UpscPhotoSignatureSize2026Page() {
           <figure>
             <img
               src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=800&q=80"
+              width={800}
+              height={533}
               alt="Person studying official government documents at a desk, representing UPSC civil services exam application preparation"
               className="w-full rounded-lg"
               loading="eager"

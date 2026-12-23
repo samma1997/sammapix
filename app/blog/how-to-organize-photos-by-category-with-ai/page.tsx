@@ -153,6 +153,8 @@ export default function HowToOrganizePhotosWithAiPage() {
           <figure>
             <img
               src="https://images.unsplash.com/photo-1500051638674-ff996a0ec29e?w=800&q=80"
+              width={800}
+              height={505}
               alt="A large grid of varied photos being organized into categories"
               className="w-full rounded-lg"
               loading="eager"

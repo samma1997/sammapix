@@ -66,7 +66,7 @@ const features = [
     icon: <Shield className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "Fully browser-based",
     description:
-      "Conversion uses the Canvas API natively in your browser. No files are sent to any server- your images stay private.",
+      "Conversion uses the Canvas API natively in your browser. No files are sent to any server, your images stay private.",
   },
   {
     icon: <FileImage className="h-5 w-5 text-ink" strokeWidth={1.5} />,

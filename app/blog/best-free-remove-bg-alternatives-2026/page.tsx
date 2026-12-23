@@ -132,6 +132,8 @@ export default function BestFreeRemoveBgAlternatives2026() {
           <figure>
             <img
               src="https://images.unsplash.com/photo-1542831371-29b0f74f9713?w=800&q=80"
+              width={800}
+              height={533}
               alt="Code on screen representing AI-powered image processing and background removal technology"
               className="w-full rounded-lg"
               loading="eager"

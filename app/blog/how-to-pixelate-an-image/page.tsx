@@ -93,7 +93,7 @@ export default function Page() {
         heroImage={
           <figure>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/demo/smartsort-animal-dog.webp" alt="An image being pixelated into blocks" className="w-full rounded-lg" loading="eager" />
+            <img src="/demo/smartsort-animal-dog.webp" width={240} height={240} alt="An image being pixelated into blocks" className="w-full rounded-lg" loading="eager" />
             <figcaption className="text-xs text-grey/70 mt-2 text-center">Bigger blocks censor more; smaller blocks give a retro look.</figcaption>
           </figure>
         }

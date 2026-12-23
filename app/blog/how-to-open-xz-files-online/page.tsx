@@ -169,6 +169,8 @@ export default function HowToOpenXzFilesPage() {
           <figure>
             <img
               src="https://images.pexels.com/photos/1181671/pexels-photo-1181671.jpeg?auto=compress&cs=tinysrgb&w=1200"
+              width={1200}
+              height={801}
               alt="Developer at a terminal working on a Linux system"
               className="w-full rounded-lg"
               loading="eager"

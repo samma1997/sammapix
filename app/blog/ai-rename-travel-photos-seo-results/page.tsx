@@ -166,6 +166,8 @@ export default function AiRenameTravelPhotosSeoResultsPage() {
           <figure>
             <img
               src="https://res.cloudinary.com/do9hrcwn1/image/upload/c_limit,f_auto,q_auto,w_1200/v1/sammapix/portfolio/sri-lanka/46-kandy-sri-lanka-temple-sacred-tooth-relic-daylight"
+              width={1200}
+              height={1600}
               alt="Ancient Temple of the Sacred Tooth Relic, Kandy, Sri Lanka. Intricate white walls, sacred moat reflecting sky, red tiled roof, Buddhist flags"
               className="w-full rounded-lg"
               loading="eager"
@@ -226,6 +228,8 @@ export default function AiRenameTravelPhotosSeoResultsPage() {
         <figure className="my-8">
           <img
             src="https://res.cloudinary.com/do9hrcwn1/image/upload/c_limit,f_auto,q_auto,w_1200/v1/sammapix/portfolio/sri-lanka/01-gangaramaya-temple-buddha-statues-stupa-colombo-sri-lanka"
+            width={1200}
+            height={1600}
             alt="Gangaramaya Temple, Colombo, Sri Lanka: Serene Buddha statues line terraces leading to a modern, tiered stupa under a clear sky"
             className="w-full rounded-lg"
             loading="lazy"
@@ -293,7 +297,7 @@ export default function AiRenameTravelPhotosSeoResultsPage() {
           . The tool works by sending a small thumbnail of each image to an AI
           vision model (Google Gemini), which analyzes the visual content and
           generates a descriptive filename. The original full-resolution file
-          never leaves your browser- only the thumbnail goes to the AI.
+          never leaves your browser, only the thumbnail goes to the AI.
         </p>
         <p className="text-sm text-grey leading-relaxed mb-3">
           The photos covered an extremely diverse range of subjects: Buddhist
@@ -356,6 +360,8 @@ export default function AiRenameTravelPhotosSeoResultsPage() {
         <figure className="my-8">
           <img
             src="https://res.cloudinary.com/do9hrcwn1/image/upload/c_limit,f_auto,q_auto,w_1200/v1/sammapix/portfolio/sri-lanka/34-dambulla-cave-temple-reclining-buddha-sri-lanka-murals"
+            width={1200}
+            height={1600}
             alt="Dambulla Cave Temple, Sri Lanka: Reclining Buddha, seated Buddha, vibrant ancient murals. Lotus flower offerings in sacred light"
             className="w-full rounded-lg"
             loading="lazy"
@@ -401,6 +407,8 @@ export default function AiRenameTravelPhotosSeoResultsPage() {
         <figure className="my-8">
           <img
             src="https://res.cloudinary.com/do9hrcwn1/image/upload/c_limit,f_auto,q_auto,w_1200/v1/sammapix/portfolio/sri-lanka/50-nuwara-eliya-tea-plantation-drone-sunset-sri-lanka"
+            width={1200}
+            height={1600}
             alt="Nuwara Eliya tea country sunset: man flying drone over lush green plantations, child watching, golden hour light, Sri Lanka"
             className="w-full rounded-lg"
             loading="lazy"
@@ -479,6 +487,8 @@ export default function AiRenameTravelPhotosSeoResultsPage() {
         <figure className="my-8">
           <img
             src="https://res.cloudinary.com/do9hrcwn1/image/upload/c_limit,f_auto,q_auto,w_1200/v1/sammapix/portfolio/sri-lanka/54-sri-lanka-ella-train-journey-jungle-hill-country"
+            width={1200}
+            height={1600}
             alt="Iconic blue-red Sri Lankan train winding through lush hill country jungle, man in open doorway, Ella railway journey"
             className="w-full rounded-lg"
             loading="lazy"
@@ -547,6 +557,8 @@ export default function AiRenameTravelPhotosSeoResultsPage() {
         <figure className="my-8">
           <img
             src="https://res.cloudinary.com/do9hrcwn1/image/upload/c_limit,f_auto,q_auto,w_1200/v1/sammapix/portfolio/sri-lanka/32-sri-lanka-toque-macaque-temple-spirit-wildlife"
+            width={1200}
+            height={1600}
             alt="Sri Lankan Toque Macaque monkey, pink face, shaggy hair, sits on temple wall near burning oil lamps, Sri Lanka"
             className="w-full rounded-lg"
             loading="lazy"
@@ -602,6 +614,8 @@ export default function AiRenameTravelPhotosSeoResultsPage() {
         <figure className="my-8">
           <img
             src="https://res.cloudinary.com/do9hrcwn1/image/upload/c_limit,f_auto,q_auto,w_1200/v1/sammapix/portfolio/sri-lanka/66-negombo-sri-lanka-fisherman-holding-dried-fish-portrait"
+            width={1200}
+            height={1600}
             alt="Smiling Sri Lankan fisherman in Negombo holding a large, sun-dried fish, with ocean background"
             className="w-full rounded-lg"
             loading="lazy"

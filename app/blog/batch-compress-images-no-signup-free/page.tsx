@@ -163,12 +163,14 @@ export default function BatchCompressImagesNoSignupFreePage() {
           <figure>
             <img
               src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800&q=80"
+              width={800}
+              height={449}
               alt="Close-up of a laptop screen showing code and image files being processed"
               className="w-full rounded-lg"
               loading="eager"
             />
             <figcaption className="text-xs text-grey/70 mt-2 text-center">
-              Browser-based compression processes your images locally- your files never leave your device
+              Browser-based compression processes your images locally, your files never leave your device
             </figcaption>
           </figure>
         }
@@ -368,7 +370,7 @@ export default function BatchCompressImagesNoSignupFreePage() {
         {/* ── Tool CTA #1 ──────────────────────────────────── */}
 
         <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
-          <p className="text-sm font-medium text-ink mb-2">Batch compress images in your browser- free</p>
+          <p className="text-sm font-medium text-ink mb-2">Batch compress images in your browser, free</p>
           <p className="text-sm text-grey mb-3">
             Drop up to 20 images, set quality, download. No signup, no upload, no monthly limit. Works on any device.
           </p>

@@ -107,7 +107,7 @@ export default function Page() {
         heroImage={
           <figure>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/demo/geosort-japan.webp" alt="A travel photo that may carry GPS location metadata" className="w-full rounded-lg" loading="eager" />
+            <img src="/demo/geosort-japan.webp" width={240} height={240} alt="A travel photo that may carry GPS location metadata" className="w-full rounded-lg" loading="eager" />
             <figcaption className="text-xs text-grey/70 mt-2 text-center">A holiday photo can quietly carry the exact coordinates where it was taken.</figcaption>
           </figure>
         }

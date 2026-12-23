@@ -188,6 +188,8 @@ export default function SvgToPngCompleteGuideDevelopersPage() {
           <figure className="my-8">
             <img
               src="https://images.pexels.com/photos/11035380/pexels-photo-11035380.jpeg?auto=compress&cs=tinysrgb&w=800"
+              width={800}
+              height={533}
               alt="Developer working on a laptop with code editor open, representing SVG rasterization workflow"
               className="w-full rounded-lg"
               loading="eager"

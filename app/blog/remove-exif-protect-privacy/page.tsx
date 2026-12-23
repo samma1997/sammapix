@@ -163,6 +163,8 @@ export default function RemoveExifProtectPrivacyPage() {
           <figure>
             <img
               src="https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?w=800&q=80"
+              width={800}
+              height={533}
               alt="Digital security concept with lock icon and data protection visualization"
               className="w-full rounded-lg"
               loading="eager"
@@ -175,7 +177,7 @@ export default function RemoveExifProtectPrivacyPage() {
         ctaBlock={
           <div className="bg-paper border border-hair rounded-md p-6">
             <h3 className="font-display text-base font-semibold text-ink mb-2">
-              Remove EXIF data from your photos- free
+              Remove EXIF data from your photos, free
             </h3>
             <p className="text-sm text-grey mb-4">
               SammaPix EXIF Viewer reads and strips metadata entirely in your browser. No upload, no signup, no file size limits. Your photos never leave your device.
@@ -256,7 +258,7 @@ export default function RemoveExifProtectPrivacyPage() {
 
         <h3 className="font-display text-sm font-semibold text-ink mt-6 mb-2">The John McAfee case (2012)</h3>
         <p className="text-sm text-grey leading-relaxed mb-3">
-          Vice Media published an exclusive interview with John McAfee while he was in hiding in Guatemala. The accompanying iPhone photos had GPS coordinates embedded in their EXIF data. The coordinates were publicly readable in the published images, revealing McAfee&apos;s exact location to authorities. He was found and detained shortly after. The error- leaving GPS metadata intact in published photos- was entirely avoidable.
+          Vice Media published an exclusive interview with John McAfee while he was in hiding in Guatemala. The accompanying iPhone photos had GPS coordinates embedded in their EXIF data. The coordinates were publicly readable in the published images, revealing McAfee&apos;s exact location to authorities. He was found and detained shortly after. The error- leaving GPS metadata intact in published photos, was entirely avoidable.
         </p>
 
         <h3 className="font-display text-sm font-semibold text-ink mt-6 mb-2">Military operational security</h3>
@@ -272,6 +274,8 @@ export default function RemoveExifProtectPrivacyPage() {
         <figure className="my-8">
           <img
             src="https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?w=800&q=80"
+            width={800}
+            height={533}
             alt="Person taking a photo with a smartphone outdoors"
             className="w-full rounded-lg"
             loading="lazy"
@@ -312,7 +316,7 @@ export default function RemoveExifProtectPrivacyPage() {
         </h2>
         <p className="text-sm text-grey leading-relaxed mb-4">
           <Link href="/tools/exif" className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors">SammaPix EXIF Viewer</Link>{" "}
-          processes your photos entirely in the browser- no upload, no server, no account required. Here is the complete process.
+          processes your photos entirely in the browser, no upload, no server, no account required. Here is the complete process.
         </p>
 
         <div className="space-y-4 mb-8">
@@ -383,6 +387,8 @@ export default function RemoveExifProtectPrivacyPage() {
         <figure className="my-8">
           <img
             src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=800&q=80"
+            width={800}
+            height={533}
             alt="Digital privacy concept showing a person using a secure device"
             className="w-full rounded-lg"
             loading="lazy"

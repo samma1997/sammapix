@@ -160,6 +160,8 @@ export default function ImageOptimizationChecklist2026Page() {
           <figure>
             <img
               src="https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?w=800&q=80"
+              width={800}
+              height={532}
               alt="Checklist on a desk next to a laptop showing website performance metrics"
               className="w-full rounded-lg"
               loading="eager"
@@ -176,7 +178,7 @@ export default function ImageOptimizationChecklist2026Page() {
             </h3>
             <p className="text-sm text-grey mb-4">
               SammaPix Compress reduces file sizes by 50-80% with no visible quality loss.
-              Everything runs in your browser- your files never leave your device.
+              Everything runs in your browser, your files never leave your device.
               No signup required.
             </p>
             <div className="flex flex-wrap gap-3">

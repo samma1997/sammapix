@@ -181,6 +181,8 @@ export default function SpeedUpWebsiteImageOptimizationPage() {
           <figure className="my-8">
               <img
                 src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=80"
+                width={800}
+                height={570}
                 alt="Website performance dashboard showing page speed metrics and Core Web Vitals"
                 className="w-full rounded-lg"
                 loading="eager"
@@ -398,6 +400,8 @@ export default function SpeedUpWebsiteImageOptimizationPage() {
             <figure className="my-8">
               <img
                 src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=800&q=80"
+                width={800}
+                height={533}
                 alt="Developer reviewing website performance code on a laptop screen"
                 className="w-full rounded-lg"
                 loading="lazy"
@@ -598,7 +602,7 @@ export default function SpeedUpWebsiteImageOptimizationPage() {
               >
                 SammaPix Compress tool
               </Link>{" "}
-              handles batch processing directly in the browser- drag in an
+              handles batch processing directly in the browser, drag in an
               entire folder, set your quality target, and download a ZIP of
               all compressed images. No upload to a server, no API key, no
               monthly limits. For catalogs above 50 images at a time, the
@@ -608,6 +612,8 @@ export default function SpeedUpWebsiteImageOptimizationPage() {
             <figure className="my-8">
               <img
                 src="https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?w=800&q=80"
+                width={800}
+                height={530}
                 alt="E-commerce product catalog with optimized images improving page load speed"
                 className="w-full rounded-lg"
                 loading="lazy"

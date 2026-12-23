@@ -139,6 +139,8 @@ export default function BestImageMcpServersPage() {
           <figure className="my-8">
             <img
               src="https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=800&q=80"
+              width={800}
+              height={533}
               alt="Grid of connected tools representing MCP servers an AI agent can call"
               className="w-full rounded-lg"
               loading="eager"

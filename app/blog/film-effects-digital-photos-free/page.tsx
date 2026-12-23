@@ -141,6 +141,8 @@ export default function FilmEffectsDigitalPhotosFreePage() {
           <figure>
             <img
               src="https://images.unsplash.com/photo-1495745966610-2a67f2297e5e?w=800&q=80"
+              width={800}
+              height={1200}
               alt="Vintage film camera on a wooden surface- the analog aesthetic that film effects replicate"
               className="w-full rounded-lg"
               loading="eager"
@@ -351,6 +353,8 @@ export default function FilmEffectsDigitalPhotosFreePage() {
         <figure className="my-8">
           <img
             src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=80"
+            width={800}
+            height={533}
             alt="Film photography landscape- the warm tonal rendering characteristic of iconic film stocks"
             className="w-full rounded-lg"
             loading="lazy"
@@ -722,7 +726,7 @@ export default function FilmEffectsDigitalPhotosFreePage() {
           >
             SammaPix EXIF tool
           </Link>{" "}
-          lets you view and remove EXIF data in-browser- no upload
+          lets you view and remove EXIF data in-browser, no upload
           required. You can also use it to verify that the film effect
           processing preserved your original metadata or check the
           technical details embedded in any photo you receive.

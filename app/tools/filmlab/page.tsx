@@ -101,7 +101,7 @@ export default function FilmLabPage() {
         steps={[
           {
             title: "Drop your photos",
-            desc: "Upload JPG, PNG, WebP or HEIC photos- drag and drop or click to browse. Mix any format.",
+            desc: "Upload JPG, PNG, WebP or HEIC photos, drag and drop or click to browse. Mix any format.",
           },
           {
             title: "Choose a film preset",

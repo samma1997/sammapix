@@ -176,6 +176,8 @@ export default function BestFreeTopazAlternatives2026() {
           <figure>
             <img
               src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=800&q=80"
+              width={800}
+              height={533}
               alt="Digital pixels and resolution enhancement concept — zoomed view of image data"
               className="w-full rounded-lg"
               loading="eager"

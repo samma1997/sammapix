@@ -130,6 +130,8 @@ export default function FindDeleteDuplicatePhotosPage() {
           <figure>
             <img
               src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=800&q=80"
+              width={800}
+              height={533}
               alt="Laptop showing photo management software with multiple image files"
               className="w-full rounded-lg"
               loading="eager"
@@ -145,7 +147,7 @@ export default function FindDeleteDuplicatePhotosPage() {
               Find and delete your duplicate photos now
             </h3>
             <p className="text-sm text-grey mb-4">
-              Drop your photo library into Find Duplicates and find exact and near-duplicate photos in minutes. Runs entirely in your browser- your photos never leave your device.
+              Drop your photo library into Find Duplicates and find exact and near-duplicate photos in minutes. Runs entirely in your browser, your photos never leave your device.
             </p>
             <Link
               href="/tools/twinhunt"
@@ -226,6 +228,8 @@ export default function FindDeleteDuplicatePhotosPage() {
         <figure className="my-8">
           <img
             src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=80"
+            width={800}
+            height={533}
             alt="Data analysis visualization representing hash-based duplicate detection"
             className="w-full rounded-lg"
             loading="lazy"
@@ -280,7 +284,7 @@ export default function FindDeleteDuplicatePhotosPage() {
             SammaPix TwinHunt
           </Link>{" "}
           finds both exact duplicates and near-duplicates in your photo
-          library. All processing happens in your browser- no image data
+          library. All processing happens in your browser, no image data
           is ever transmitted to any server.
         </p>
 
@@ -422,6 +426,8 @@ export default function FindDeleteDuplicatePhotosPage() {
         <figure className="my-8">
           <img
             src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=800&q=80"
+            width={800}
+            height={533}
             alt="Clean code on screen representing organized file management and deduplication"
             className="w-full rounded-lg"
             loading="lazy"

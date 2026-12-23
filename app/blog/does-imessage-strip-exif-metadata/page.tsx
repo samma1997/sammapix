@@ -156,6 +156,8 @@ export default function DoesImessageStripExifMetadataPage() {
           <figure>
             <img
               src="https://images.pexels.com/photos/7794437/pexels-photo-7794437.jpeg?auto=compress&cs=tinysrgb&w=800&q=80"
+              width={800}
+              height={1200}
               alt="iPhone screen showing Messages app representing iMessage photo metadata and EXIF privacy concerns"
               className="w-full rounded-lg"
               loading="eager"

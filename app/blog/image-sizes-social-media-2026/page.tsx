@@ -147,6 +147,8 @@ export default function ImageSizesSocialMedia2026Page() {
           <figure>
             <img
               src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=800&q=80"
+              width={800}
+              height={600}
               alt="Social media apps on a smartphone screen showing multiple platforms"
               className="w-full rounded-lg"
               loading="eager"
@@ -434,6 +436,8 @@ export default function ImageSizesSocialMedia2026Page() {
         <figure className="my-8">
           <img
             src="https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?w=800&q=80"
+            width={800}
+            height={531}
             alt="Content creator working on a laptop creating digital content"
             className="w-full rounded-lg"
             loading="lazy"
@@ -817,7 +821,7 @@ export default function ImageSizesSocialMedia2026Page() {
               },
               {
                 q: "What is the best tool to resize images for social media for free?",
-                a: "SammaPix Batch Resize lets you batch-resize images to exact pixel dimensions entirely in your browser- no upload, no account required. Crop & Ratio handles aspect-ratio cropping with a visual interface for when you need to select a specific region. Both tools are free and process your files locally without sending them to any server.",
+                a: "SammaPix Batch Resize lets you batch-resize images to exact pixel dimensions entirely in your browser, no upload, no account required. Crop & Ratio handles aspect-ratio cropping with a visual interface for when you need to select a specific region. Both tools are free and process your files locally without sending them to any server.",
               },
             ].map(({ q, a }) => (
               <div key={q}>

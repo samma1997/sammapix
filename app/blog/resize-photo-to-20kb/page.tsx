@@ -227,6 +227,8 @@ export default function ResizePhotoTo20KBPage() {
           <figure>
             <img
               src="https://images.unsplash.com/photo-1616469829581-73993eb86b02?w=800&q=80"
+              width={800}
+              height={533}
               alt="Person filling out an online government form on a laptop, representing the process of uploading a photo to an exam or job portal"
               className="w-full rounded-lg"
               loading="eager"

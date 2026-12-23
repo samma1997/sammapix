@@ -170,6 +170,8 @@ export default function WhichAppsStripPhotoMetadataPage() {
           <figure>
             <img
               src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=800&q=80"
+              width={800}
+              height={533}
               alt="Person using smartphone representing photo metadata privacy risks across messaging apps and social platforms"
               className="w-full rounded-lg"
               loading="eager"

@@ -182,6 +182,8 @@ export default function BestFreeSmallpdfAlternativePage() {
           <figure className="my-8">
             <img
               src="https://res.cloudinary.com/do9hrcwn1/image/upload/c_limit,f_auto,q_auto,w_1200/v1/sammapix/portfolio/japan/06-taito-japan-serene-bronze-buddha-statue-temple-garden"
+              width={1200}
+              height={1600}
               alt="Serene bronze Buddha statue in Taito, Japan. Meditative pose, holding lotus bud, intricate pedestal, lush green temple garden backdrop."
               className="w-full rounded-lg"
               loading="eager"
@@ -334,6 +336,8 @@ export default function BestFreeSmallpdfAlternativePage() {
         <figure className="my-8">
           <img
             src="https://res.cloudinary.com/do9hrcwn1/image/upload/c_limit,f_auto,q_auto,w_1200/v1/sammapix/portfolio/sri-lanka/31-dambulla-cave-temple-sri-lanka-pilgrimage-site-2025"
+            width={1200}
+            height={1600}
             alt="Pilgrims walk barefoot at Dambulla Cave Temple complex, Sri Lanka. Ornate white arches, rock overhang, ancient tree, paved courtyard."
             className="w-full rounded-lg"
             loading="lazy"

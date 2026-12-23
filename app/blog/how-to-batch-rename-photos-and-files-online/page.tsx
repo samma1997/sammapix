@@ -166,6 +166,8 @@ export default function HowToBatchRenamePage() {
           <figure>
             <img
               src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=800&q=80"
+              width={800}
+              height={534}
               alt="Organised folders and files on a laptop, ready for batch renaming"
               className="w-full rounded-lg"
               loading="eager"

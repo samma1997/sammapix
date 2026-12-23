@@ -172,6 +172,8 @@ export default function OptimizeImagesShopifyPage() {
           <figure>
             <img
               src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800&q=80"
+              width={800}
+              height={534}
               alt="E-commerce product photography setup representing Shopify image optimization"
               className="w-full rounded-lg"
               loading="eager"

@@ -265,6 +265,8 @@ export default function BestImageCompressionTools2026Page() {
           <figure className="my-8">
                         <img
                           src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=80"
+                          width={800}
+                          height={570}
                           alt="Website performance metrics dashboard showing page load speed improvements"
                           className="w-full rounded-lg"
                           loading="eager"
@@ -333,6 +335,8 @@ export default function BestImageCompressionTools2026Page() {
             <figure className="my-8">
               <img
                 src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=800&q=80"
+                width={800}
+                height={533}
                 alt="Laptop with code editor open showing web development workflow"
                 className="w-full rounded-lg"
                 loading="lazy"
@@ -438,6 +442,8 @@ export default function BestImageCompressionTools2026Page() {
             <figure className="my-8">
               <img
                 src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=80"
+                width={800}
+                height={533}
                 alt="Data analytics dashboard showing metrics and performance charts"
                 className="w-full rounded-lg"
                 loading="lazy"
@@ -572,7 +578,7 @@ export default function BestImageCompressionTools2026Page() {
                   },
                   {
                     q: "What is the best image compression tool that does not upload my files?",
-                    a: "SammaPix and Squoosh both process images entirely inside your browser- nothing is uploaded to any server. For Mac users who prefer a native app, ImageOptim also works entirely locally.",
+                    a: "SammaPix and Squoosh both process images entirely inside your browser, nothing is uploaded to any server. For Mac users who prefer a native app, ImageOptim also works entirely locally.",
                   },
                   {
                     q: "Does compressing an image reduce its visual quality?",

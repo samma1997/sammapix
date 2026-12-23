@@ -187,6 +187,8 @@ export default function GifToMp4StopUsingGifs2026Page() {
           <figure className="my-8">
             <img
               src="https://images.pexels.com/photos/2873486/pexels-photo-2873486.jpeg?auto=compress&cs=tinysrgb&w=800"
+              width={800}
+              height={1200}
               alt="Neon sign showing motion blur, representing the shift from static GIFs to modern video formats"
               className="w-full rounded-lg"
               loading="eager"

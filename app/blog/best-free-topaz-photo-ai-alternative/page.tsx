@@ -180,6 +180,8 @@ export default function BestFreeTopazAlternativePage() {
           <figure className="my-8">
             <img
               src="https://res.cloudinary.com/do9hrcwn1/image/upload/c_limit,f_auto,q_auto,w_1200/v1/sammapix/portfolio/japan/58-enoshima-shrine-fujisawa-japan-street-crowd-torii"
+              width={1200}
+              height={1600}
               alt="Enoshima Shrine path, Fujisawa, Japan: busy street, traditional buildings, weathered green torii gate, distant temple, crowd."
               className="w-full rounded-lg"
               loading="eager"
@@ -356,6 +358,8 @@ export default function BestFreeTopazAlternativePage() {
         <figure className="my-8">
           <img
             src="https://res.cloudinary.com/do9hrcwn1/image/upload/c_limit,f_auto,q_auto,w_1200/v1/sammapix/portfolio/japan/59-mount-fuji-fujisawa-japan-forest-landscape-cloudy-sky"
+            width={1200}
+            height={1600}
             alt="Snow-capped Mount Fuji looms over a dense, dark green forest and distant hazy mountains under a cloudy sky, Fujisawa, Japan."
             className="w-full rounded-lg"
             loading="lazy"

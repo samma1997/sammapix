@@ -183,6 +183,8 @@ export default function OrganizeTravelPhotosByCountryPage() {
           <figure>
             <img
               src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=800&auto=format&fit=crop&q=80"
+              width={800}
+              height={632}
               alt="Travel photos spread across a map- organizing travel photography by country"
               className="w-full rounded-lg"
               loading="eager"
@@ -326,7 +328,7 @@ export default function OrganizeTravelPhotosByCountryPage() {
                 SammaPix EXIF Viewer
               </Link>{" "}
               tool to inspect the full metadata of any photo directly in your
-              browser- no upload required.
+              browser, no upload required.
             </p>
 
             <p className="text-sm text-grey leading-relaxed mb-4">
@@ -382,7 +384,7 @@ export default function OrganizeTravelPhotosByCountryPage() {
               is a free, browser-based tool that reads the GPS coordinates
               embedded in your photo files, reverse-geocodes each one to a
               country and city, and groups your files accordingly. Everything
-              runs locally in your browser- no photos are ever sent to a
+              runs locally in your browser, no photos are ever sent to a
               server, and no account is required.
             </p>
 
@@ -404,7 +406,7 @@ export default function OrganizeTravelPhotosByCountryPage() {
               </li>
               <li>
                 <strong className="text-grey">Drop your photos.</strong>{" "}
-                Drag your entire trip folder- or a selection of photos- into
+                Drag your entire trip folder- or a selection of photos, into
                 the drop zone. You can add hundreds of files at once. GeoSort
                 reads only the EXIF metadata from each file; it does not
                 process the full image data for sorting.
@@ -683,7 +685,7 @@ export default function OrganizeTravelPhotosByCountryPage() {
               SammaPix Sort by Location is a free, browser-based tool that reads GPS
               EXIF data from your photos and sorts them by country or city.
               No software installation is required and no photos are uploaded
-              to a server- everything runs locally in your browser.
+              to a server, everything runs locally in your browser.
             </p>
 
             <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
@@ -714,7 +716,7 @@ export default function OrganizeTravelPhotosByCountryPage() {
             <p className="text-sm text-grey leading-relaxed mb-4">
               Yes, provided the tool runs entirely client-side. SammaPix
               Sort by Location reads EXIF metadata and performs all processing locally
-              in your browser- your actual photo files never leave your
+              in your browser, your actual photo files never leave your
               device. You can verify this by disabling your internet connection
               after the page loads; the tool continues to work.
             </p>

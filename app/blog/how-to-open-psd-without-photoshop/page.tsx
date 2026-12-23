@@ -135,6 +135,8 @@ export default function Page() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="https://images.unsplash.com/photo-1626785774573-4b799315345d?w=800&q=80"
+              width={800}
+              height={533}
               alt="Designer working on a laptop with a graphics file open"
               className="w-full rounded-lg"
               loading="eager"

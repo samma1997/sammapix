@@ -178,6 +178,8 @@ export default function HowToCreateZipOnlinePage() {
           <figure>
             <img
               src="https://images.unsplash.com/photo-1544396821-4dd40b938ad3?w=800&q=80"
+              width={800}
+              height={532}
               alt="Folders and files organised on a desk, ready to be bundled together"
               className="w-full rounded-lg"
               loading="eager"

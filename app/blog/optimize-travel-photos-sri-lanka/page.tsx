@@ -163,13 +163,15 @@ export default function OptimizeTravelPhotosSriLankaPage() {
           "71 travel photos from Sri Lanka went from 350MB+ to 65MB using a three-step browser-based workflow: Compress, AI Rename, and WebP Convert.",
           "Compression at quality 80 reduced file sizes by 75% with zero visible quality difference on screen.",
           "AI Rename transformed generic IMG_3570.JPG filenames into descriptive, SEO-friendly names like gangaramaya-temple-buddha-statues-colombo-sri-lanka.webp.",
-          "Everything ran in the browser- no uploads, no server processing, no privacy concerns with personal travel photos.",
+          "Everything ran in the browser, no uploads, no server processing, no privacy concerns with personal travel photos.",
           "The entire workflow for all 71 images took under 5 minutes, including download as a ZIP archive.",
         ]}
         heroImage={
           <figure>
             <img
               src="https://res.cloudinary.com/do9hrcwn1/image/upload/c_limit,f_auto,q_auto,w_1200/v1/sammapix/portfolio/sri-lanka/40-sigiriya-rock-fortress-panoramic-golden-hour-sri-lanka"
+              width={1200}
+              height={1600}
               alt="Panoramic view of Sigiriya Rock Fortress at golden hour, lush jungle canopy, hazy mountains in Dambulla, Sri Lanka"
               className="w-full rounded-lg"
               loading="eager"
@@ -228,6 +230,8 @@ export default function OptimizeTravelPhotosSriLankaPage() {
         <figure className="my-8">
           <img
             src="https://res.cloudinary.com/do9hrcwn1/image/upload/c_limit,f_auto,q_auto,w_1200/v1/sammapix/portfolio/sri-lanka/01-gangaramaya-temple-buddha-statues-stupa-colombo-sri-lanka"
+            width={1200}
+            height={1600}
             alt="Gangaramaya Temple, Colombo, Sri Lanka: Serene Buddha statues line terraces leading to a modern, tiered stupa under a clear sky"
             className="w-full rounded-lg"
             loading="lazy"
@@ -370,6 +374,8 @@ export default function OptimizeTravelPhotosSriLankaPage() {
         <figure className="my-8">
           <img
             src="https://res.cloudinary.com/do9hrcwn1/image/upload/c_limit,f_auto,q_auto,w_1200/v1/sammapix/portfolio/sri-lanka/34-dambulla-cave-temple-reclining-buddha-sri-lanka-murals"
+            width={1200}
+            height={1600}
             alt="Dambulla Cave Temple, Sri Lanka: Reclining Buddha, seated Buddha, vibrant ancient murals. Lotus flower offerings in sacred light"
             className="w-full rounded-lg"
             loading="lazy"
@@ -442,6 +448,8 @@ export default function OptimizeTravelPhotosSriLankaPage() {
         <figure className="my-8">
           <img
             src="https://res.cloudinary.com/do9hrcwn1/image/upload/c_limit,f_auto,q_auto,w_1200/v1/sammapix/portfolio/sri-lanka/61-coconut-tree-hill-mirissa-sri-lanka-tropical-bay-view"
+            width={1200}
+            height={1600}
             alt="Coconut Tree Hill, Mirissa, Sri Lanka. Lush palm trees overlook a turquoise bay and sandy beach under a blue sky"
             className="w-full rounded-lg"
             loading="lazy"
@@ -478,6 +486,8 @@ export default function OptimizeTravelPhotosSriLankaPage() {
         <figure className="my-8">
           <img
             src="https://res.cloudinary.com/do9hrcwn1/image/upload/c_limit,f_auto,q_auto,w_1200/v1/sammapix/portfolio/sri-lanka/49-nuwara-eliya-sri-lanka-tea-factory-wilting-leaves-worker"
+            width={1200}
+            height={1600}
             alt="Green tea leaves drying in industrial trays at a tea factory in Nuwara Eliya, Sri Lanka. Worker visible in background"
             className="w-full rounded-lg"
             loading="lazy"
@@ -540,6 +550,8 @@ export default function OptimizeTravelPhotosSriLankaPage() {
         <figure className="my-8">
           <img
             src="https://res.cloudinary.com/do9hrcwn1/image/upload/c_limit,f_auto,q_auto,w_1200/v1/sammapix/portfolio/sri-lanka/15-maharagama-sri-lanka-elephant-mahout-tropical-bond"
+            width={1200}
+            height={1600}
             alt="Mahout stands before a majestic Asian elephant in Maharagama, Sri Lanka. Lush tropical foliage and subtle golden sunlight"
             className="w-full rounded-lg"
             loading="lazy"
@@ -577,6 +589,8 @@ export default function OptimizeTravelPhotosSriLankaPage() {
         <figure className="my-8">
           <img
             src="https://res.cloudinary.com/do9hrcwn1/image/upload/c_limit,f_auto,q_auto,w_1200/v1/sammapix/portfolio/sri-lanka/66-negombo-sri-lanka-fisherman-holding-dried-fish-portrait"
+            width={1200}
+            height={1600}
             alt="Smiling Sri Lankan fisherman in Negombo holding a large, sun-dried fish, with ocean background"
             className="w-full rounded-lg"
             loading="lazy"

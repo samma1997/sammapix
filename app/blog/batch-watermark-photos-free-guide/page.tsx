@@ -170,6 +170,8 @@ export default function BatchWatermarkPhotosFreeGuidePage() {
           <figure>
             <img
               src="https://images.pexels.com/photos/1264210/pexels-photo-1264210.jpeg?auto=compress&cs=tinysrgb&w=800"
+              width={800}
+              height={533}
               alt="Camera and printed photos on desk representing photography workflow and watermark protection"
               className="w-full rounded-lg"
               loading="eager"

@@ -106,7 +106,7 @@ export default function Page() {
         heroImage={
           <figure>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/demo/compress-photo.jpg" alt="A detailed photo being compressed" className="w-full rounded-lg" loading="eager" />
+            <img src="/demo/compress-photo.jpg" width={1448} height={905} alt="A detailed photo being compressed" className="w-full rounded-lg" loading="eager" />
             <figcaption className="text-xs text-grey/70 mt-2 text-center">The same photo can be a fraction of the size and look identical.</figcaption>
           </figure>
         }

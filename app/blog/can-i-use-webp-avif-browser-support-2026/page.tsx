@@ -197,6 +197,8 @@ export default function CanIUseWebpAvif2026Page() {
           <figure className="my-8">
             <img
               src="https://images.pexels.com/photos/11035471/pexels-photo-11035471.jpeg?auto=compress&cs=tinysrgb&w=800"
+              width={800}
+              height={533}
               alt="A row of web browsers open on a screen, representing image format compatibility across browsers"
               className="w-full rounded-lg"
               loading="eager"

@@ -181,6 +181,8 @@ export default function BrowserBasedImageToolsPrivacyGuidePage() {
           <figure>
             <img
               src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80"
+              width={800}
+              height={533}
               alt="Person editing photos on a laptop in a private, secure environment"
               className="w-full rounded-lg"
               loading="eager"
@@ -526,7 +528,7 @@ export default function BrowserBasedImageToolsPrivacyGuidePage() {
         </Link>
 
         <figure className="my-8">
-          <img src="https://images.unsplash.com/photo-1516321497487-e288fb19713f?w=800&q=80" alt="Web developer inspecting browser network requests to verify no file upload occurs" className="w-full rounded-lg" loading="lazy" />
+          <img src="https://images.unsplash.com/photo-1516321497487-e288fb19713f?w=800&q=80" width={800} height={533} alt="Web developer inspecting browser network requests to verify no file upload occurs" className="w-full rounded-lg" loading="lazy" />
           <figcaption className="text-xs text-grey/70 mt-2 text-center">Verifying browser-based processing is as simple as opening the Network inspector — Photo by Unsplash</figcaption>
         </figure>
 

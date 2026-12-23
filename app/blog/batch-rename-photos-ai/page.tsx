@@ -181,6 +181,8 @@ export default function BatchRenamePhotosAIPage() {
           <figure>
             <img
               src="https://images.unsplash.com/photo-1542831371-29b0f74f9713?w=800&q=80"
+              width={800}
+              height={533}
               alt="AI technology analyzing and organizing digital photos on a computer screen"
               className="w-full rounded-lg"
               loading="eager"
@@ -352,6 +354,8 @@ export default function BatchRenamePhotosAIPage() {
         <figure className="my-8">
           <img
             src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800&q=80"
+            width={800}
+            height={533}
             alt="Hand typing keywords on a laptop keyboard for SEO optimization"
             className="w-full rounded-lg"
             loading="lazy"
@@ -536,6 +540,8 @@ export default function BatchRenamePhotosAIPage() {
         <figure className="my-8">
           <img
             src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=800&q=80"
+            width={800}
+            height={533}
             alt="Team collaborating on digital media workflow with organized files and folders"
             className="w-full rounded-lg"
             loading="lazy"
@@ -636,7 +642,7 @@ export default function BatchRenamePhotosAIPage() {
           image and generate a descriptive filename. The AI examines the visual
           content, identifies objects, people, scenes, and activities, then
           creates a concise, SEO-friendly name. Batch mode processes hundreds
-          of photos at once. All processing happens in your browser- your
+          of photos at once. All processing happens in your browser, your
           images never leave your device or are stored on any server.
         </p>
 

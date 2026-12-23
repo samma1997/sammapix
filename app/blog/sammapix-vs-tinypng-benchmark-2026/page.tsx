@@ -182,6 +182,8 @@ export default function SammaPixVsTinyPNGPage() {
           <figure className="my-8">
               <img
                 src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=80"
+                width={800}
+                height={533}
                 alt="Side-by-side comparison of two image compression tools on a computer screen"
                 className="w-full rounded-lg"
                 loading="eager"
@@ -427,6 +429,8 @@ export default function SammaPixVsTinyPNGPage() {
             <figure className="my-8">
               <img
                 src="https://images.unsplash.com/photo-1563986768609-322da13575f3?w=800&q=80"
+                width={800}
+                height={533}
                 alt="Lock icon representing data privacy and security for image files"
                 className="w-full rounded-lg"
                 loading="lazy"

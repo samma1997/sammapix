@@ -232,6 +232,8 @@ export default function FreeDuplicatePhotoFinderPage() {
           <figure className="my-8">
             <img
               src="https://res.cloudinary.com/do9hrcwn1/image/upload/c_limit,f_auto,q_auto,w_1200/v1/sammapix/portfolio/bali-2026/04-balinese-man-street-market-smile-bali-indonesia"
+              width={1200}
+              height={1800}
               alt="Joyful Balinese man in motorcycle helmet, teal jacket, holding bag at street market stall in Bali, Indonesia."
               className="w-full rounded-lg"
               loading="eager"
@@ -468,6 +470,8 @@ export default function FreeDuplicatePhotoFinderPage() {
         <figure className="my-8">
           <img
             src="https://res.cloudinary.com/do9hrcwn1/image/upload/c_limit,f_auto,q_auto,w_1200/v1/sammapix/portfolio/japan/21-japanese-ema-votive-tablets-shibuya-tokyo-japan-rainy"
+            width={1200}
+            height={1600}
             alt="Close-up of numerous wooden Japanese ema votive tablets hanging at a shrine in Shibuya, Tokyo, on a soft, rainy day."
             className="w-full rounded-lg"
             loading="lazy"

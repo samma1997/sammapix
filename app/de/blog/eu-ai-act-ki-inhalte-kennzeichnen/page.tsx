@@ -203,6 +203,8 @@ export default function Page() {
             <Link href="/portfolio">
               <img
                 src="/luca-sammarco.jpg"
+                width={1927}
+                height={2398}
                 alt="Foto von Luca Sammarco, Gründer von SammaPix, bei der Arbeit mit visuellen Inhalten"
                 className="w-full rounded-lg"
                 loading="eager"

@@ -167,6 +167,8 @@ export default function HowToOpenTarGzPage() {
           <figure>
             <img
               src="https://images.unsplash.com/photo-1629654297299-c8506221ca97?w=800&q=80"
+              width={800}
+              height={600}
               alt="Developer terminal and code on a screen"
               className="w-full rounded-lg"
               loading="eager"

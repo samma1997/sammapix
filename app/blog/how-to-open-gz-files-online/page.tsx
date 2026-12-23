@@ -169,6 +169,8 @@ export default function HowToOpenGzFilesPage() {
           <figure>
             <img
               src="https://images.pexels.com/photos/1181298/pexels-photo-1181298.jpeg?auto=compress&cs=tinysrgb&w=1200"
+              width={1200}
+              height={801}
               alt="Developer looking at code on a laptop"
               className="w-full rounded-lg"
               loading="eager"

@@ -75,7 +75,7 @@ const features = [
     icon: <Shield className="h-5 w-5 text-ink" strokeWidth={1.5} />,
     title: "100% private",
     description:
-      "GPS coordinates are extracted from EXIF data entirely inside your browser. Your photos never leave your device- only lat/lon values hit our API for location names.",
+      "GPS coordinates are extracted from EXIF data entirely inside your browser. Your photos never leave your device, only lat/lon values hit our API for location names.",
   },
   {
     icon: <Camera className="h-5 w-5 text-ink" strokeWidth={1.5} />,
@@ -100,7 +100,7 @@ const steps = [
   {
     n: "2",
     title: "GPS is read locally",
-    desc: "TravelMap reads the GPS coordinates from each photo's EXIF data entirely in your browser- no upload needed.",
+    desc: "TravelMap reads the GPS coordinates from each photo's EXIF data entirely in your browser, no upload needed.",
   },
   {
     n: "3",

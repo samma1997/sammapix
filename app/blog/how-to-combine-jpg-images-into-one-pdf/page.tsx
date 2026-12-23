@@ -163,6 +163,8 @@ export default function HowToCombineJpgIntoPdfPage() {
           <figure>
             <img
               src="https://images.unsplash.com/photo-1568667256549-094345857637?w=800&q=80"
+              width={800}
+              height={1120}
               alt="Stacked documents and photos being combined into a single PDF file"
               className="w-full rounded-lg"
               loading="eager"

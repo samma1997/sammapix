@@ -162,6 +162,8 @@ export default function WhatSizeBlogImagesPage() {
           <figure>
             <img
               src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=800&q=80"
+              width={800}
+              height={533}
               alt="A laptop showing a blog post being written with an image"
               className="w-full rounded-lg"
               loading="eager"

@@ -169,6 +169,8 @@ export default function HowToOpenCabFilesPage() {
           <figure>
             <img
               src="https://images.pexels.com/photos/2882630/pexels-photo-2882630.jpeg?auto=compress&cs=tinysrgb&w=1200"
+              width={1200}
+              height={798}
               alt="Laptop showing Windows system files and folders"
               className="w-full rounded-lg"
               loading="eager"

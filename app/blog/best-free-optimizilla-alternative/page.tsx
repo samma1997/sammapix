@@ -180,6 +180,8 @@ export default function BestFreeOptimizillaAlternativePage() {
           <figure className="my-8">
             <img
               src="https://res.cloudinary.com/do9hrcwn1/image/upload/c_limit,f_auto,q_auto,w_1200/v1/sammapix/portfolio/japan/62-fushimi-inari-taisha-kyoto-japan-boy-torii-gates"
+              width={1200}
+              height={1600}
               alt="Young boy touches vibrant orange torii gate post at Fushimi Inari Taisha, Kyoto. Japanese script visible on traditional path."
               className="w-full rounded-lg"
               loading="eager"
@@ -300,6 +302,8 @@ export default function BestFreeOptimizillaAlternativePage() {
         <figure className="my-8">
           <img
             src="https://res.cloudinary.com/do9hrcwn1/image/upload/c_limit,f_auto,q_auto,w_1200/v1/sammapix/portfolio/sri-lanka/49-nuwara-eliya-sri-lanka-tea-factory-wilting-leaves-worker"
+            width={1200}
+            height={1600}
             alt="Green tea leaves drying in industrial trays at a tea factory in Nuwara Eliya, Sri Lanka. Worker visible in background."
             className="w-full rounded-lg"
             loading="lazy"
