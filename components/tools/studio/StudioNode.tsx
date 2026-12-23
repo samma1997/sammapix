@@ -1,8 +1,10 @@
 "use client";
 
 import React, { createContext, useContext, useCallback, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import {
   Handle,
+  NodeToolbar,
   Position,
   type Node,
   type NodeProps,
@@ -66,16 +68,16 @@ export const StudioCallbacksContext = createContext<StudioCallbacks | null>(null
  */
 export const StudioSourceContext = createContext<File | null>(null);
 
-/** Come si mostrano i blocchi: compatti (impostazioni nel pannello) o con le impostazioni dentro. */
+/** Come si mostrano i blocchi: impostazioni nel pannello della pagina, o in un riquadro sopra il blocco. */
 export interface StudioView {
-  compact: boolean;
+  popover: boolean;
   selectedId: string | null;
   /** blocco appena aggiunto: si evidenzia per un attimo */
   addedId: string | null;
   /** id del blocco → numero del passo */
   steps: Map<string, number>;
 }
-export const StudioViewContext = createContext<StudioView>({ compact: false, selectedId: null, addedId: null, steps: new Map() });
+export const StudioViewContext = createContext<StudioView>({ popover: false, selectedId: null, addedId: null, steps: new Map() });
 
 const PORT_STYLE: React.CSSProperties = {
   background: "#0A0A0A",
@@ -1015,7 +1017,7 @@ export function OutputDisplay({ results, outdated }: { results?: StudioImage[]; 
           {savedPct !== null && <span className="font-mono text-xs">−{savedPct}%</span>}
         </p>
       )}
-      <div className={`nowheel grid max-h-[260px] grid-cols-3 gap-1.5 overflow-y-auto transition-opacity duration-300 ${EASE} ${outdated ? "opacity-40" : ""}`}>
+      <div className={`nowheel grid max-h-[260px] ${count === 1 ? "grid-cols-1" : "grid-cols-3"} gap-1.5 overflow-y-auto transition-opacity duration-300 ${EASE} ${outdated ? "opacity-40" : ""}`}>
         {previews.map((p, i) => (
           <button
             key={p.url}
@@ -1023,10 +1025,10 @@ export function OutputDisplay({ results, outdated }: { results?: StudioImage[]; 
             onClick={() => results[i] && downloadOne(results[i])}
             title={`Download ${p.name}`}
             aria-label={`Download ${p.name}`}
-            className="nodrag group relative aspect-square overflow-hidden rounded-lg border border-ink bg-paper"
+            className={`nodrag group relative overflow-hidden rounded-lg border border-ink bg-paper ${count === 1 ? "h-40" : "aspect-square"}`}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={p.url} alt="" loading="lazy" className="h-full w-full object-cover" />
+            <img src={p.url} alt="" loading="lazy" className={`h-full w-full ${count === 1 ? "object-contain" : "object-cover"}`} />
             <span className="absolute bottom-1 right-1 flex h-6 w-6 items-center justify-center rounded-md bg-ink text-lime">
               <Download className="h-3.5 w-3.5" strokeWidth={2.25} />
             </span>
@@ -1045,7 +1047,8 @@ export function OutputDisplay({ results, outdated }: { results?: StudioImage[]; 
       {count > 1 && !isPro && (
         <p className="m-0 text-[13px] leading-snug text-grey">Saving one photo at a time is free. One ZIP with all {count} needs a Day Pass or Pro.</p>
       )}
-      <ProUpsellModal open={zipUpsellOpen} onClose={() => setZipUpsellOpen(false)} trigger="zip" />
+      {/* Fuori dal riquadro, che altrimenti la taglierebbe. */}
+      {zipUpsellOpen && createPortal(<ProUpsellModal open={zipUpsellOpen} onClose={() => setZipUpsellOpen(false)} trigger="zip" />, document.body)}
     </div>
   );
 }
@@ -1145,7 +1148,7 @@ export function NodeSettings({ id, data, listen }: { id: string; data: StudioNod
 /** Icona, "STEP 1", nome e valore: la faccia del blocco, uguale su lavagna e telefono. */
 export function NodeFace({ data, step, row = false }: { data: StudioNodeData; step?: number; row?: boolean }) {
   const { kind, config, status, files, previewBlob, results, outdated } = data;
-  const thumb = useBlobUrl(kind === "input" ? files?.[0] : kind === "output" ? undefined : previewBlob);
+  const thumb = useBlobUrl(kind === "input" ? files?.[0] : kind === "output" ? results?.[0]?.blob : previewBlob);
   const out = kind === "output";
   const n = kind === "input" ? files?.length ?? 0 : results?.length ?? 0;
   const eyebrow = status === "running" ? "Working…" : status === "error" ? "Error" : kind === "input" ? "Input" : out ? "Output" : step ? `Step ${step}` : "Not connected";
@@ -1163,7 +1166,7 @@ export function NodeFace({ data, step, row = false }: { data: StudioNodeData; st
       <span className="flex min-w-0 flex-col gap-1">
         <span className={`font-mono text-[10px] font-bold uppercase tracking-[0.06em] ${out ? "text-lime" : status === "error" ? "text-[#B42318]" : "text-grey"}`}>{eyebrow}</span>
         <span className={`truncate font-display font-bold leading-tight ${row ? "text-base" : "text-lg"}`}>{title}</span>
-        {value && <span className={`truncate font-mono text-[10px] font-semibold uppercase tracking-[0.06em] ${out ? "text-grey" : "text-ink"}`}>{value}</span>}
+        {value && <span className={`truncate font-mono text-[10px] font-semibold uppercase tracking-[0.06em] ${out ? "text-white/75" : "text-ink"}`}>{value}</span>}
       </span>
     </span>
   );
@@ -1175,32 +1178,32 @@ function StudioNodeInner({ id, data }: NodeProps<StudioFlowNode>) {
   const { kind, status } = data;
   const spec = NODE_SPECS[kind];
   const cbs = useContext(StudioCallbacksContext);
-  const { compact, selectedId, addedId, steps } = useContext(StudioViewContext);
+  const { popover, selectedId, addedId, steps } = useContext(StudioViewContext);
   const out = kind === "output";
-  const on = compact && selectedId === id;
+  const on = selectedId === id;
 
   return (
     <div
       className={[
         `group relative text-ink transition-[background-color,box-shadow] duration-200 ${EASE}`,
-        compact ? "w-[168px] cursor-pointer p-4" : "w-[232px]",
-        compact && out ? "bg-ink text-white" : on ? "bg-lime" : "bg-white",
+        "w-[168px] cursor-pointer p-4",
+        out ? "bg-ink text-white" : on ? "bg-lime" : "bg-white",
         status === "error" ? "shadow-[0_0_0_2px_#B42318]" : status === "running" || addedId === id || (on && out) ? "shadow-[0_0_0_2px_#0A0A0A,0_0_0_6px_#CCFF4D]" : "shadow-[0_0_0_2px_#0A0A0A]",
       ].join(" ")}
     >
       {spec.inputs.length > 0 && <Handle type="target" position={Position.Left} className="studio-handle" style={PORT_STYLE} />}
 
-      {compact ? (
-        <NodeFace data={data} step={steps.get(id)} />
-      ) : (
-        <>
-          <div className={`flex cursor-grab items-center gap-2.5 px-3 py-2.5 active:cursor-grabbing ${out ? "bg-ink text-white" : "border-b-[1.5px] border-ink"}`}>
-            <span className={out ? "bg-white p-1" : ""}><PixelIcon kind={KIND_ICON[kind]} size={out ? 14 : 20} /></span>
-            <span className="min-w-0 truncate font-display text-[15px] font-bold">{spec.label}</span>
-            {status === "running" && <Loader2 className="ml-auto h-4 w-4 animate-spin" strokeWidth={2.25} />}
+      <NodeFace data={data} step={steps.get(id)} />
+
+      {popover && (
+        <NodeToolbar isVisible={on} position={Position.Top} offset={18} align={kind === "input" ? "start" : out ? "end" : "center"}>
+          <div className="nowheel nopan max-h-[350px] w-[300px] overflow-y-auto overscroll-contain bg-white p-4 text-left text-ink shadow-[0_0_0_2px_#0A0A0A,0_0_0_6px_#CCFF4D]">
+            <p className="m-0 mb-3 flex items-center gap-2 font-display text-lg font-bold leading-none tracking-[-0.02em]">
+              <PixelIcon kind={KIND_ICON[kind]} size={20} />{out ? "Your result" : kind === "input" ? "Your photos" : spec.label}
+            </p>
+            <NodeSettings id={id} data={data} />
           </div>
-          <div className="nodrag cursor-default p-3"><NodeSettings id={id} data={data} listen /></div>
-        </>
+        </NodeToolbar>
       )}
 
       {isProcessingKind(kind) && (

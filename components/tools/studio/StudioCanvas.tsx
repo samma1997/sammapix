@@ -353,13 +353,15 @@ export interface StudioCanvasProps {
 }
 
 export default function StudioCanvas({ initialGraph, disableOnboarding }: StudioCanvasProps = {}) {
-  // Nella dashboard: blocchi compatti e pannello a destra. Nelle pagine combo larghe: impostazioni dentro i blocchi.
-  // Nelle pagine combo più strette: blocchi compatti e impostazioni sotto la lavagna.
+  // Nella dashboard le impostazioni stanno nel pannello a destra. Nelle pagine combo si aprono sopra il blocco.
   const dash = !initialGraph;
   const phone = useNarrow(767);
-  const [roomy, setRoomy] = useState(false);
-  const compact = dash || !roomy;
-  const gap = compact ? 224 : 288;
+  const gap = 224;
+  // Sopra la fila resta lo spazio per il riquadro del blocco scelto.
+  const frame = useMemo(
+    () => ({ padding: dash ? 0.14 : ({ top: "384px", bottom: "64px", left: "28px", right: "28px" } as const), maxZoom: 1 }),
+    [dash]
+  );
   const flow = useRef<ReactFlowInstance<StudioFlowNode, Edge> | null>(null);
   const { data: session, status: sessionStatus } = useSession();
   const user = session?.user as { plan?: string } | undefined;
@@ -382,17 +384,16 @@ export default function StudioCanvas({ initialGraph, disableOnboarding }: Studio
 
   // Dopo ogni cambio di blocchi, riporta tutta la catena nella vista.
   const refit = useCallback(() => {
-    setTimeout(() => flow.current?.fitView({ padding: 0.14, maxZoom: 1, duration: 320 }), 60);
-  }, []);
+    setTimeout(() => flow.current?.fitView({ ...frame, duration: 320 }), 60);
+  }, [frame]);
 
-  // Cambia la larghezza dei blocchi: si rimettono in fila alla distanza giusta.
-  const lastGap = useRef(gap);
-  React.useEffect(() => {
-    if (lastGap.current === gap) return;
-    lastGap.current = gap;
-    setNodes((prev) => lineUp(prev, edges, gap));
-    refit();
-  }, [gap, edges, setNodes, refit]);
+  // Pagine combo: passando sopra un blocco si apre il suo riquadro, senza cliccare.
+  const hover = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const peek = useCallback((e: React.MouseEvent, id: string) => {
+    clearTimeout(hover.current);
+    if (e.buttons === 0) hover.current = setTimeout(() => setSelectedId(id), 160);
+  }, []);
+  React.useEffect(() => () => clearTimeout(hover.current), []);
 
   // Il blocco aggiunto lampeggia. Sul telefono la catena sta sopra: la pagina ci torna da sola.
   React.useEffect(() => {
@@ -856,7 +857,7 @@ export default function StudioCanvas({ initialGraph, disableOnboarding }: Studio
     let width = 0;
     const ro = new ResizeObserver(([entry]) => {
       const w = Math.round(entry.contentRect.width);
-      if (w > 0 && w !== width) { setRoomy(w >= 1150); refit(); }
+      if (w > 0 && w !== width) refit();
       width = w;
     });
     ro.observe(el);
@@ -868,8 +869,8 @@ export default function StudioCanvas({ initialGraph, disableOnboarding }: Studio
   const chain = useMemo(() => chainOf(nodes, edges), [nodes, edges]);
   const stepIds = (chain ?? nodes).filter((n) => isProcessingKind(n.data.kind) && (chain || edges.some((e) => e.target === n.id))).map((n) => n.id).join(",");
   const view = useMemo(
-    () => ({ compact, selectedId, addedId, steps: new Map(stepIds.split(",").filter(Boolean).map((id, i) => [id, i + 1])) }),
-    [compact, selectedId, addedId, stepIds]
+    () => ({ popover: !dash && !phone, selectedId, addedId, steps: new Map(stepIds.split(",").filter(Boolean).map((id, i) => [id, i + 1])) }),
+    [dash, phone, selectedId, addedId, stepIds]
   );
   const stepCount = nodes.filter((n) => isProcessingKind(n.data.kind)).length;
   const selected = nodes.find((n) => n.id === selectedId);
@@ -981,6 +982,9 @@ export default function StudioCanvas({ initialGraph, disableOnboarding }: Studio
       onNodesChange={onNodesChange}
       onEdgesChange={onEdgesChange}
       onNodeClick={(_, n) => setSelectedId(n.id)}
+      onNodeMouseEnter={dash ? undefined : (e, n) => peek(e, n.id)}
+      onNodeMouseLeave={() => clearTimeout(hover.current)}
+      onNodeDragStart={() => clearTimeout(hover.current)}
       onConnect={onConnect}
       isValidConnection={isValidConnection}
       onBeforeDelete={async ({ nodes: gone, edges: cut }) => {
@@ -992,7 +996,7 @@ export default function StudioCanvas({ initialGraph, disableOnboarding }: Studio
       defaultEdgeOptions={DEFAULT_EDGE_OPTIONS}
       connectionRadius={45}
       fitView
-      fitViewOptions={{ padding: 0.14, maxZoom: 1 }}
+      fitViewOptions={frame}
       minZoom={0.2}
       zoomOnScroll={false}
       preventScrolling={false}
@@ -1020,6 +1024,9 @@ export default function StudioCanvas({ initialGraph, disableOnboarding }: Studio
                   <XIcon className="h-4 w-4" strokeWidth={2.25} />
                 </button>
               )}
+              {n.id === selectedId && (
+                <div className="border-t-2 border-ink bg-white p-3 text-ink"><NodeSettings id={n.id} data={n.data} listen={n.data.kind === "input"} /></div>
+              )}
               {n.data.kind === "input" && n.id !== selectedId && <div className="px-3 pb-3"><InputPicker files={n.data.files} nodeId={n.id} listen /></div>}
             </div>
           </React.Fragment>
@@ -1027,7 +1034,6 @@ export default function StudioCanvas({ initialGraph, disableOnboarding }: Studio
       </div>
       {strips}
       <div className="flex flex-wrap items-center justify-between gap-3 border-t border-ink pt-3.5">{counter}{runButton}</div>
-      <div className="rounded-[14px] p-4 shadow-[inset_0_0_0_1.5px_#0A0A0A]">{settings}</div>
       {dash && <div><TemplatesDropdown onSelect={loadTemplate} /></div>}
       <Palette onAdd={addNode} wrap />
       {footNote}
@@ -1052,7 +1058,7 @@ export default function StudioCanvas({ initialGraph, disableOnboarding }: Studio
                 <TemplatesDropdown onSelect={loadTemplate} />
                 <div className="flex items-center gap-[18px]">{counter}{runButton}</div>
               </div>
-              <div ref={watchSize} className={`flex min-h-0 flex-none ${dash ? "h-[720px]" : roomy ? "h-[580px]" : "h-[500px]"}`}>
+              <div ref={watchSize} className={`flex min-h-0 flex-none ${dash ? "h-[720px]" : "h-[620px]"}`}>
                 <aside className={`shrink-0 overflow-y-auto overscroll-contain border-r border-ink ${dash ? "w-[230px] px-[22px] py-6" : "w-[190px] p-4"}`}>
                   <Palette onAdd={addNode} />
                 </aside>
@@ -1076,13 +1082,15 @@ export default function StudioCanvas({ initialGraph, disableOnboarding }: Studio
                     }}
                   >
                     {canvas}
+                    {!dash && !showUpsell && !notice && !showAiRenameWarning && (
+                      <p className="pointer-events-none absolute bottom-4 right-5 m-0 pl-20 text-right text-[13px] leading-snug text-grey">Point at a block to see its result and change it.</p>
+                    )}
                     <div className="absolute inset-x-5 bottom-5 z-10 flex flex-col gap-2 pl-10 empty:hidden">{strips}</div>
                   </div>
                   {dash && <div className="flex items-center justify-between gap-4 border-t border-ink px-6 py-3.5">{footNote}</div>}
                 </div>
                 {dash && <aside className="w-[300px] shrink-0 overflow-y-auto overscroll-contain border-l border-ink px-[22px] py-6">{settings}</aside>}
               </div>
-              {!dash && compact && <div className="border-t-[1.5px] border-ink p-5">{settings}</div>}
               {dash && <div className="border-t border-ink" />}
             </div>
           )}
