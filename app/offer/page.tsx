@@ -6,7 +6,7 @@ import OfferClient from "./OfferClient";
 export const metadata: Metadata = {
   title: "Your first year of Pro for $29 | SammaPix",
   description:
-    "A one-time offer for SammaPix subscribers: your first year of Pro for $29 instead of $108.",
+    "A one-time offer for SammaPix subscribers: your first year of Pro for $29 instead of $65.",
   robots: { index: false, follow: false },
 };
 

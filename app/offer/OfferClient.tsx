@@ -1,98 +1,36 @@
 "use client";
 
+// Landing offerta email (rebrand 2026, tavola «Offerta email · Modello M»).
+// A ogni campagna si cambiano SOLO i 3 campi qui sotto: prezzo del primo anno,
+// data di fine, codice sconto (+ il link Stripe che lo applica). Da scaduta il conto
+// alla rovescia sparisce e il bottone porta ai Prezzi.
 import { useEffect, useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
-import {
-  ArrowRight,
-  Check,
-  Shield,
-  Zap,
-  Sparkles,
-  Layers,
-  Wand2,
-  FileText,
-} from "lucide-react";
-import { TOOLS } from "@/lib/tools-metadata";
+import { AI_OPS_FREE_PER_DAY, AI_OPS_PRO_PER_DAY, MAX_FILES_PRO, MAX_FILES_REGISTERED, MAX_FILE_SIZE_FREE, MAX_FILE_SIZE_PRO } from "@/lib/constants";
+import { FREE_API_OPS_PER_DAY, PRO_API_OPS_PER_DAY } from "@/lib/api/daily";
 
-// Scadenza offerta: 24 agosto 2026 23:59:59 UTC (allineata a expires_at del promo COMEBACK55 su Stripe)
-const DEADLINE = Date.parse("2026-08-24T23:59:59Z");
-const PAY_URL =
-  "https://buy.stripe.com/eVqfZhgCO4h2bYj5NJbII02?prefilled_promo_code=COMEBACK55";
+// ── I 3 campi della campagna ────────────────────────────────────────────────
+const PRICE = "$29"; // prezzo del primo anno
+const DEADLINE = Date.parse("2026-08-24T23:59:59Z"); // fine (allineata a expires_at del promo su Stripe)
+const CODE = "COMEBACK55"; // codice sconto, già applicato dal link qui sotto
+const PAY_URL = `https://buy.stripe.com/eVqfZhgCO4h2bYj5NJbII02?prefilled_promo_code=${CODE}`;
+// ────────────────────────────────────────────────────────────────────────────
 
-const ALL_TOOLS = Object.values(TOOLS);
-const TOOL_TOTAL = ALL_TOOLS.length;
+const YEARLY = "$65";
+const MB = (b: number) => `${Math.round(b / 1024 / 1024)} MB`;
+const pad = (n: number) => String(n).padStart(2, "0");
 
-const CAT = {
-  optimize: { icon: Zap, color: "#6366F1", bg: "#EEF0FF" },
-  ai: { icon: Sparkles, color: "#A855F7", bg: "#F6EEFF" },
-  organize: { icon: Layers, color: "#0EA5E9", bg: "#E8F6FE" },
-  edit: { icon: Wand2, color: "#F97316", bg: "#FFF2E8" },
-  content: { icon: FileText, color: "#10B981", bg: "#E8FAF2" },
-} as const;
-
-const SHOWCASE = [
-  {
-    tool: "Remove Background",
-    blurb: "One click. No watermark. Unlimited on Pro.",
-    before: "/demo/remove-bg-original.png",
-    after: "/demo/remove-bg-transparent.png",
-    checker: true,
-  },
-  {
-    tool: "Upscale to 4K",
-    blurb: "Turn small photos into sharp, print-ready images.",
-    before: "/demo/upscale-original.jpg",
-    after: "/demo/upscale-2x.jpg",
-    checker: false,
-  },
-  {
-    tool: "FilmLab film looks",
-    blurb: "Cinematic and vintage grades in a click.",
-    before: "/demo/filmlab-raw.jpg",
-    after: "/demo/filmlab-faded.jpg",
-    checker: false,
-  },
+const ROWS: [string, string, string][] = [
+  ["AI credits a day", String(AI_OPS_FREE_PER_DAY), String(AI_OPS_PRO_PER_DAY)],
+  ["Files at once", String(MAX_FILES_REGISTERED), String(MAX_FILES_PRO)],
+  ["File size", MB(MAX_FILE_SIZE_FREE), MB(MAX_FILE_SIZE_PRO)],
+  ["Node Studio steps", "3", "No limit"],
+  ["API free units a day", String(FREE_API_OPS_PER_DAY), String(PRO_API_OPS_PER_DAY)],
 ];
 
-const UNLOCKS = [
-  "Unlimited AI Rename (instead of 5/day)",
-  "Batch resize & compress 100+ files at once",
-  "Upscale to 4K, print-ready",
-  "Remove Background, unlimited, no watermark",
-  "Photo Cull, FilmLab, Color Match + every Pro tool",
-];
-
-function pad(n: number) {
-  return String(n).padStart(2, "0");
-}
-
-function Cta({ expired, block }: { expired: boolean; block?: boolean }) {
+function Price({ dark = false }: { dark?: boolean }) {
   return (
-    <a
-      href={expired ? "/pricing" : PAY_URL}
-      className={`${block ? "block w-full" : "inline-block"} bg-[#6366F1] hover:bg-[#5457E5] text-white font-semibold text-[15px] px-8 py-4 rounded-lg transition-colors text-center shadow-lg shadow-[#6366F1]/25`}
-    >
-      {expired ? "See Pro plans" : "Get Pro for $29 →"}
-    </a>
-  );
-}
-
-function ToolPill({ id }: { id: string }) {
-  const t = TOOLS[id];
-  if (!t) return null;
-  const c = CAT[t.category] ?? CAT.optimize;
-  const Icon = c.icon;
-  return (
-    <span className="inline-flex items-center gap-3 whitespace-nowrap bg-white border border-[#E5E5E5] rounded-full pl-2.5 pr-6 py-2.5 mx-2.5 shadow-sm">
-      <span
-        className="flex items-center justify-center h-11 w-11 rounded-full shrink-0"
-        style={{ backgroundColor: c.bg }}
-      >
-        <Icon className="h-6 w-6" style={{ color: c.color }} strokeWidth={2} />
-      </span>
-      <span className="text-[17px] font-semibold text-[#171717]">{t.name}</span>
-    </span>
+    <span className={`inline-block px-1.5 ${dark ? "text-lime" : "bg-lime shadow-[inset_0_0_0_2px_#0A0A0A]"}`}>{PRICE}</span>
   );
 }
 
@@ -109,210 +47,119 @@ export default function OfferClient() {
   const expired = remaining !== null && remaining <= 0;
   const d = remaining ?? 0;
   const units = [
-    { v: Math.floor(d / 86400000), l: "days" },
-    { v: Math.floor((d % 86400000) / 3600000), l: "hrs" },
-    { v: Math.floor((d % 3600000) / 60000), l: "min" },
-    { v: Math.floor((d % 60000) / 1000), l: "sec" },
+    { v: Math.floor(d / 86400000), l: "Days" },
+    { v: Math.floor((d % 86400000) / 3600000), l: "Hrs" },
+    { v: Math.floor((d % 3600000) / 60000), l: "Min" },
+    { v: Math.floor((d % 60000) / 1000), l: "Sec" },
   ];
+  const ends = new Date(DEADLINE).toLocaleDateString("en-US", { month: "long", day: "numeric", timeZone: "UTC" });
+  const kick = expired ? "This offer has ended" : `For SammaPix subscribers · until ${ends}`;
+  const cta = expired ? "See Pro plans" : `Get Pro for ${PRICE}`;
+  const href = expired ? "/pricing" : PAY_URL;
+  const note = expired
+    ? `Pro is ${YEARLY} a year or $9 a month — or a Day Pass for $2.99.`
+    : `Code ${CODE} is applied at checkout.`;
 
-  // Split tools into 3 rows for the marquee
-  const rows = [0, 1, 2].map((r) => ALL_TOOLS.filter((_, i) => i % 3 === r));
+  const ctaClass =
+    "inline-flex h-14 items-center justify-center rounded-xl bg-lime px-6 text-[16px] font-bold text-ink shadow-[inset_0_0_0_2px_#0A0A0A] transition-colors duration-150 ease-[cubic-bezier(.32,.72,0,1)] hover:bg-ink hover:text-lime";
 
   return (
-    <main className="bg-white overflow-x-hidden">
-      <style>{`
-        @keyframes marquee-l { from { transform: translateX(0) } to { transform: translateX(-50%) } }
-        @keyframes marquee-r { from { transform: translateX(-50%) } to { transform: translateX(0) } }
-        .mq { display:flex; width:max-content; will-change:transform }
-        .mq-l { animation: marquee-l 60s linear infinite }
-        .mq-r { animation: marquee-r 75s linear infinite }
-        .mq-l2 { animation: marquee-l 90s linear infinite }
-      `}</style>
-
-      {/* HERO */}
-      <section className="max-w-3xl mx-auto px-5 pt-16 pb-8 text-center">
-        <p className="text-lg font-semibold text-[#171717] tracking-tight mb-8">
-          Samma<span className="text-[#6366F1]">Pix</span>
-        </p>
-        <span className="inline-block bg-[#EEF0FF] text-[#4F46E5] text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-5">
-          Subscribers only
-        </span>
-        <h1 className="text-[34px] sm:text-[46px] leading-[1.03] font-bold text-[#171717] tracking-tight mb-4">
-          Your first year of Pro for <span className="text-[#6366F1]">$29</span>
-        </h1>
-        <p className="text-[16px] leading-relaxed text-[#525252] mb-7 max-w-xl mx-auto">
-          Unlock all {TOOL_TOTAL} tools. The ones that remove backgrounds, upscale
-          to 4K, and batch-process hundreds of photos. For less than a coffee a month.
-        </p>
-
-        {/* Prezzo in evidenza */}
-        <div className="inline-flex items-baseline gap-3 mb-6">
-          <span className="text-2xl text-[#C4C4C4] line-through">$108</span>
-          <span className="text-6xl font-extrabold text-[#171717] tracking-tight">$29</span>
-          <span className="text-base text-[#525252] font-medium">first year</span>
+    <main className="bg-white text-ink">
+      <section className="grid gap-8 px-4 pb-14 pt-8 md:grid-cols-[1.1fr_1fr] md:items-center md:gap-14 md:px-14 md:pb-20 md:pt-16">
+        <div>
+          <p className="m-0 inline-block bg-lime px-2 py-1 font-mono text-[11px] font-bold uppercase tracking-[0.06em] shadow-[inset_0_0_0_1.5px_#0A0A0A]">
+            {kick}
+          </p>
+          <h1 className="m-0 mt-5 font-display text-[40px] font-bold leading-[0.98] tracking-[-0.05em] md:text-[68px]">
+            Your first year
+            <br />
+            of Pro for <Price />.
+          </h1>
+          <p className="m-0 mt-4 max-w-[540px] text-[16px] leading-[1.5] text-grey md:text-[18px]">
+            A one-time offer for people on the SammaPix list. More AI a day, bigger batches, no limit on Node Studio steps.
+          </p>
         </div>
 
-        {/* Countdown */}
-        {!expired && (
-          <div className="flex gap-2 justify-center max-w-sm mx-auto mb-7">
-            {units.map((u) => (
-              <div key={u.l} className="flex-1 bg-[#0F1115] rounded-lg py-3">
-                <div className="text-2xl font-bold text-white tabular-nums leading-none">
-                  {remaining === null ? "--" : pad(u.v)}
-                </div>
-                <div className="text-[10px] uppercase tracking-wide text-[#8B8B8B] mt-1.5">{u.l}</div>
-              </div>
-            ))}
+        <div className="rounded-2xl p-5 shadow-[inset_0_0_0_2px_#0A0A0A] md:p-8">
+          <div className="flex flex-wrap items-end gap-3">
+            <span className="font-display text-[26px] font-bold text-grey line-through">{YEARLY}</span>
+            <span className="font-display text-[56px] font-bold leading-none tracking-[-0.05em] md:text-[68px]">
+              <Price />
+            </span>
+            <span className="pb-1 text-[16px] text-grey">first year</span>
           </div>
-        )}
+          <p className="m-0 mt-3 text-[14px] text-grey">Then {YEARLY} a year. Cancel anytime.</p>
 
-        <Cta expired={expired} />
-        <p className="text-xs text-[#A3A3A3] mt-3">Cancel anytime · renews at $65/year</p>
-      </section>
-
-      {/* MARQUEE — tutti i tool che scorrono */}
-      <section className="py-8 border-y border-[#F0F0F0] bg-[#FAFAFB]">
-        <p className="text-center text-xs font-semibold uppercase tracking-wider text-[#A3A3A3] mb-6">
-          {TOOL_TOTAL} tools, all in your browser
-        </p>
-        <div className="space-y-3">
-          {rows.map((row, i) => (
-            <div key={i} className="relative">
-              <div className={`mq ${i === 0 ? "mq-l" : i === 1 ? "mq-r" : "mq-l2"}`}>
-                {[...row, ...row].map((t, k) => (
-                  <ToolPill key={t.id + k} id={t.id} />
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* SHOWCASE prima/dopo (la parte che piace) */}
-      <section className="max-w-5xl mx-auto px-5 py-14">
-        <p className="text-center text-xs font-semibold uppercase tracking-wider text-[#A3A3A3] mb-10">
-          See what Pro does to your photos
-        </p>
-        <div className="space-y-12">
-          {SHOWCASE.map((s, i) => (
-            <div key={s.tool} className={`flex flex-col ${i % 2 ? "md:flex-row-reverse" : "md:flex-row"} gap-6 items-center`}>
-              <div className="grid grid-cols-2 gap-2 w-full md:w-3/5">
-                <figure className="relative">
-                  <div className="relative aspect-[1448/905] rounded-lg overflow-hidden border border-[#E5E5E5]">
-                    <Image src={s.before} alt={`${s.tool} before`} fill className="object-cover" sizes="(max-width:768px) 50vw, 300px" />
-                  </div>
-                  <figcaption className="absolute top-2 left-2 bg-white/90 text-[#525252] text-[10px] font-semibold uppercase tracking-wide px-2 py-0.5 rounded">Before</figcaption>
-                </figure>
-                <figure className="relative">
-                  <div
-                    className="relative aspect-[1448/905] rounded-lg overflow-hidden border border-[#E5E5E5]"
-                    style={s.checker ? {
-                      backgroundImage: "linear-gradient(45deg,#e5e5e5 25%,transparent 25%),linear-gradient(-45deg,#e5e5e5 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#e5e5e5 75%),linear-gradient(-45deg,transparent 75%,#e5e5e5 75%)",
-                      backgroundSize: "16px 16px",
-                      backgroundPosition: "0 0,0 8px,8px -8px,-8px 0",
-                    } : undefined}
-                  >
-                    <Image src={s.after} alt={`${s.tool} after`} fill className="object-cover" sizes="(max-width:768px) 50vw, 300px" />
-                  </div>
-                  <figcaption className="absolute top-2 left-2 bg-[#6366F1] text-white text-[10px] font-semibold uppercase tracking-wide px-2 py-0.5 rounded">After</figcaption>
-                </figure>
-              </div>
-              <div className="w-full md:w-2/5 text-center md:text-left">
-                <h3 className="text-xl font-bold text-[#171717] tracking-tight mb-2">{s.tool}</h3>
-                <p className="text-[15px] leading-relaxed text-[#525252]">{s.blurb}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* PRICE + unlocks */}
-      <section className="max-w-xl mx-auto px-5 py-8">
-        <div className="bg-[#F5F5FF] border border-[#E0E0FF] rounded-2xl p-8 text-center">
-          <span className="inline-block bg-[#6366F1] text-white text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-4">Subscribers only</span>
-          <div className="mb-1">
-            <span className="text-lg text-[#A3A3A3] line-through mr-2">$108</span>
-            <span className="text-5xl font-bold text-[#171717] tracking-tight">$29</span>
-          </div>
-          <p className="text-[15px] text-[#525252] mb-5">for your <strong>first year</strong> of Pro</p>
           {!expired && (
-            <div className="flex gap-1.5 justify-center max-w-xs mx-auto mb-5">
+            <div className="mt-5 grid grid-cols-4 gap-2 md:grid-cols-1" aria-label="Time left" role="timer">
               {units.map((u) => (
-                <div key={u.l} className="flex-1 bg-white border border-[#E0E0FF] rounded-md py-2">
-                  <div className="text-lg font-bold text-[#171717] tabular-nums leading-none">{remaining === null ? "--" : pad(u.v)}</div>
-                  <div className="text-[9px] uppercase tracking-wide text-[#A3A3A3] mt-1">{u.l}</div>
+                <div key={u.l} className="flex flex-col items-center rounded-xl py-3 shadow-[inset_0_0_0_1.5px_#0A0A0A]">
+                  <span className="font-display text-[26px] font-bold tabular-nums leading-none md:text-[30px]">{pad(u.v)}</span>
+                  <span className="mt-1 font-mono text-[9px] font-bold uppercase tracking-[0.08em] text-grey">{u.l}</span>
                 </div>
               ))}
             </div>
           )}
-          <Cta expired={expired} block />
-          <p className="text-xs text-[#A3A3A3] mt-3">Discount applied automatically · code <strong>COMEBACK55</strong></p>
-        </div>
 
-        <ul className="space-y-2.5 mt-8">
-          {UNLOCKS.map((u) => (
-            <li key={u} className="flex items-start gap-2.5">
-              <Check className="h-4 w-4 text-[#6366F1] mt-0.5 shrink-0" strokeWidth={2.5} />
-              <span className="text-sm text-[#525252] leading-relaxed">{u}</span>
-            </li>
+          <a href={href} className={`${ctaClass} mt-5 w-full`}>{cta}</a>
+          <p className="m-0 mt-4 text-[13px] text-grey">{note}</p>
+        </div>
+      </section>
+
+      <section className="px-4 pb-12 md:px-14 md:pb-16" aria-labelledby="gives">
+        <h2 id="gives" className="m-0 font-display text-[30px] font-bold tracking-[-0.045em] md:text-[40px]">What Pro gives you</h2>
+        <div className="mt-6 overflow-hidden rounded-2xl shadow-[inset_0_0_0_1.5px_#0A0A0A]">
+          <table className="w-full border-collapse text-left">
+            <thead>
+              <tr className="bg-ink font-mono text-[10px] font-bold uppercase tracking-[0.08em] text-white">
+                <th className="px-4 py-3 font-bold"><span className="sr-only">Feature</span></th>
+                <th className="px-4 py-3 font-bold">Free</th>
+                <th className="px-4 py-3 font-bold text-lime">Pro</th>
+              </tr>
+            </thead>
+            <tbody>
+              {ROWS.map(([l, f, p]) => (
+                <tr key={l} className="border-t-[1.5px] border-ink first:border-t-0">
+                  <th scope="row" className="px-4 py-4 text-[14px] font-medium">{l}</th>
+                  <td className="px-4 py-4 text-[14px] text-grey">{f}</td>
+                  <td className="px-4 py-4 font-display text-[18px] font-bold">{p}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="m-0 mt-4 text-[12px] text-grey">Every tool works on Free too. All tools that don’t need AI run in your browser on every plan.</p>
+      </section>
+
+      <section className="bg-paper px-4 py-12 md:px-14 md:py-16" aria-labelledby="risk">
+        <h2 id="risk" className="m-0 font-display text-[30px] font-bold tracking-[-0.045em] md:text-[40px]">No risk</h2>
+        <div className="mt-6 grid gap-6 md:grid-cols-3">
+          {[
+            ["7-day money-back", "On your first paid subscription, if Pro isn’t for you."],
+            ["Cancel anytime", "From your account, on the billing page."],
+            ["Just today?", "A Day Pass gives you Pro for 24 hours, $2.99, paid once."],
+          ].map(([t, s]) => (
+            <div key={t} className="border-t-2 border-ink pt-4">
+              <p className="m-0 font-display text-[20px] font-bold tracking-[-0.02em]">{t}</p>
+              <p className="m-0 mt-1 text-[14px] text-grey">{s}</p>
+            </div>
           ))}
-        </ul>
-
-        <div className="flex items-center justify-center gap-6 mt-8 text-xs text-[#737373]">
-          <span className="flex items-center gap-1.5"><Shield className="h-3.5 w-3.5 text-[#6366F1]" strokeWidth={2} /> 100% in your browser</span>
-          <span className="flex items-center gap-1.5"><Zap className="h-3.5 w-3.5 text-[#6366F1]" strokeWidth={2} /> Nothing uploaded</span>
         </div>
       </section>
 
-      {/* TUTTI I TOOL — griglia completa */}
-      <section className="max-w-5xl mx-auto px-5 py-14">
-        <h2 className="text-center text-2xl font-bold text-[#171717] tracking-tight mb-2">Everything you unlock</h2>
-        <p className="text-center text-sm text-[#737373] mb-10">All {TOOL_TOTAL} tools. One plan. No upload, ever.</p>
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5">
-          {ALL_TOOLS.map((t) => {
-            const c = CAT[t.category] ?? CAT.optimize;
-            const Icon = c.icon;
-            return (
-              <div key={t.id} className="flex items-start gap-2.5 p-3 rounded-lg border border-[#EEEEEE] bg-white hover:border-[#D4D4FF] transition-colors">
-                <span className="flex items-center justify-center h-7 w-7 rounded-md shrink-0" style={{ backgroundColor: c.bg }}>
-                  <Icon className="h-4 w-4" style={{ color: c.color }} strokeWidth={2} />
-                </span>
-                <div className="min-w-0">
-                  <p className="text-[13px] font-semibold text-[#171717] leading-tight truncate">{t.name}</p>
-                  <p className="text-[11px] text-[#A3A3A3] leading-tight mt-0.5 line-clamp-2">{t.shortDesc}</p>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-        <div className="text-center mt-10">
-          <Cta expired={expired} />
-        </div>
-      </section>
-
-      {/* FOUNDER note */}
-      <section className="max-w-xl mx-auto px-5 py-10">
-        <div className="flex gap-4 items-start bg-[#FAFAFA] border border-[#EEEEEE] rounded-xl p-6">
-          <Image src="/luca-sammarco.jpg" alt="Luca Sammarco" width={48} height={48} className="rounded-full object-cover shrink-0" />
+      <section className="px-4 py-8 md:px-14 md:py-10">
+        <div className="flex flex-col gap-5 rounded-2xl bg-ink p-6 text-white md:flex-row md:items-center md:justify-between md:px-9">
           <div>
-            <p className="text-[15px] leading-relaxed text-[#525252] mb-2">
-              &ldquo;I built SammaPix because I was tired of uploading my photos to
-              sketchy sites just to compress or convert them. Everything here runs
-              in your browser. This offer is my thank-you to the people who&apos;ve
-              been here from the start.&rdquo;
+            <p className="m-0 font-mono text-[10px] font-bold uppercase tracking-[0.08em] text-lime">{expired ? "Offer ended" : `Ends ${ends}`}</p>
+            <p className="m-0 mt-2 font-display text-[28px] font-bold leading-none tracking-[-0.04em] md:text-[36px]">
+              Your first year of Pro for <Price dark />.
             </p>
-            <p className="text-sm font-semibold text-[#171717]">Luca — founder of SammaPix</p>
           </div>
-        </div>
-        <p className="text-xs text-[#A3A3A3] leading-relaxed text-center mt-6">
-          73% off the normal $108/year (paid monthly). Renews at $65/year after the
-          first year. Cancel anytime in two clicks, no questions asked.
-        </p>
-        <div className="mt-6 pt-6 border-t border-[#EEEEEE] flex items-center justify-center gap-2 text-xs text-[#A3A3A3]">
-          <Link href="/" className="hover:text-[#525252]">SammaPix</Link>
-          <span>·</span>
-          <Link href="/pricing" className="hover:text-[#525252]">All plans</Link>
-          <ArrowRight className="h-3 w-3" strokeWidth={1.5} />
+          {expired ? (
+            <Link href="/pricing" className={`${ctaClass} shrink-0 shadow-none hover:bg-white hover:text-ink`}>{cta}</Link>
+          ) : (
+            <a href={href} className={`${ctaClass} shrink-0 shadow-none hover:bg-white hover:text-ink`}>{cta}</a>
+          )}
         </div>
       </section>
     </main>
