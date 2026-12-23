@@ -27,15 +27,15 @@ export default function BlogClient() {
   }, [query, activeCategory]);
 
   return (
-    <div className="bg-[#FAFAFA] dark:bg-[#191919] min-h-screen">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 py-16">
+    <div className="min-h-screen bg-white text-ink">
+      <div className="mx-auto max-w-[1100px] px-4 py-10 md:px-14 md:py-14">
 
         {/* Header */}
         <div className="mb-10">
-          <h1 className="text-2xl font-semibold text-[#171717] dark:text-[#E5E5E5] tracking-tight mb-2">
+          <h1 className="m-0 font-display text-[40px] font-bold leading-none tracking-[-0.05em] md:text-[64px]">
             Blog
           </h1>
-          <p className="text-sm text-[#737373] dark:text-[#A3A3A3]">
+          <p className="m-0 mt-3 text-[16px] text-grey md:text-[18px]">
             Guides and tips for photographers
           </p>
         </div>
@@ -52,7 +52,7 @@ export default function BlogClient() {
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search articles..."
             aria-label="Search articles"
-            className="border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-md pl-9 pr-9 py-2.5 text-sm w-full focus:border-[#6366F1] focus:outline-none bg-white dark:bg-[#1E1E1E] text-[#171717] dark:text-[#E5E5E5] placeholder:text-[#A3A3A3] dark:placeholder:text-[#737373]"
+            className="border-[1.5px] border-ink rounded-[10px] pl-9 pr-9 py-3 text-[15px] w-full focus:border-ink focus:outline-none bg-white dark:bg-[#1E1E1E] text-[#171717] dark:text-[#E5E5E5] placeholder:text-[#A3A3A3] dark:placeholder:text-[#737373]"
           />
           {query && (
             <button
@@ -71,10 +71,10 @@ export default function BlogClient() {
             <button
               key={cat}
               onClick={() => setActiveCategory(cat)}
-              className={`px-3 py-1.5 text-xs rounded-full border transition-colors whitespace-nowrap flex-shrink-0 ${
+              className={`px-3.5 py-1.5 text-[13px] font-bold rounded-full border-[1.5px] transition-colors whitespace-nowrap flex-shrink-0 ${
                 activeCategory === cat
-                  ? "bg-[#171717] dark:bg-white text-white dark:text-[#171717] border-[#171717] dark:border-white"
-                  : "border-[#E5E5E5] dark:border-[#2A2A2A] text-[#525252] dark:text-[#A3A3A3] hover:border-[#A3A3A3] dark:hover:border-[#444]"
+                  ? "bg-lime text-ink border-ink"
+                  : "border-ink text-ink hover:bg-paper"
               }`}
             >
               {cat}
@@ -119,12 +119,12 @@ export default function BlogClient() {
 
         {/* Articles grid */}
         {filtered.length > 0 && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {filtered.map((post) => (
               <Link
                 key={post.slug}
                 href={`/blog/${post.slug}`}
-                className="group block bg-white dark:bg-[#1E1E1E] border border-[#E5E5E5] dark:border-[#2A2A2A] rounded-lg overflow-hidden hover:border-[#A3A3A3] dark:hover:border-[#444] hover:shadow-sm transition-all"
+                className="group block bg-white dark:bg-[#1E1E1E] rounded-2xl overflow-hidden shadow-[0_0_0_1.5px_#0A0A0A] transition-transform duration-200 ease-[cubic-bezier(.32,.72,0,1)] hover:-translate-y-0.5"
               >
                 {/* Cover image or gradient fallback */}
                 <div className={`relative h-28 sm:h-32 bg-gradient-to-br ${TAG_GRADIENTS[post.tags[0]]} flex items-end px-4 pb-2 overflow-hidden`}>
@@ -137,13 +137,13 @@ export default function BlogClient() {
                       sizes="(max-width: 640px) 100vw, 50vw"
                     />
                   )}
-                  <span className="relative z-10 text-[10px] font-semibold bg-white/80 dark:bg-[#1E1E1E]/80 backdrop-blur-sm text-[#525252] dark:text-[#A3A3A3] px-2 py-0.5 rounded border border-[#E5E5E5]/50 dark:border-[#333]/50 uppercase tracking-wide">
+                  <span className="relative z-10 font-mono text-[10px] font-bold uppercase tracking-[0.06em] bg-lime text-ink px-2 py-0.5 border border-[#E5E5E5]/50 dark:border-[#333]/50 uppercase tracking-wide">
                     {post.tags[0]}
                   </span>
                 </div>
 
                 <div className="p-4">
-                  <h2 className="text-sm font-semibold text-[#171717] dark:text-[#E5E5E5] leading-snug mb-2 line-clamp-2 group-hover:text-[#404040] dark:group-hover:text-white transition-colors">
+                  <h2 className="font-display text-[18px] tracking-[-0.02em] font-bold text-[#171717] dark:text-[#E5E5E5] leading-snug mb-2 line-clamp-2 group-hover:text-[#404040] dark:group-hover:text-white transition-colors">
                     {post.title}
                   </h2>
                   <p className="text-xs text-[#737373] dark:text-[#A3A3A3] leading-relaxed mb-4 line-clamp-2">
