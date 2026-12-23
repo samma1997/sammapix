@@ -39,8 +39,10 @@ export async function generateMetadata({
   const name = countryTitle(preset.label);
   const dims = preset.label.match(/\(([^)]+)\)/)?.[1] || "";
 
-  const title = `${name} Passport Photo Online Free — ${dims}`;
-  const description = `Create a ${name} passport photo (${dims}, ${preset.widthPx}×${preset.heightPx}px). Auto background removal & smart crop. 100% free, browser-based — your photo stays private.`;
+  const base = name.replace(/ passport$/i, "");
+  const visa = /visa$/i.test(name);
+  const title = `${visa ? `${name} Photo` : `${base} Passport Photo`} Online Free — ${dims}`;
+  const description = `Create a ${visa ? `${name} photo` : `${base} passport photo`} (${dims}, ${preset.widthPx}×${preset.heightPx}px). Auto background removal & smart crop. 100% free, browser-based — your photo stays private.`;
 
   return {
     title,
@@ -102,11 +104,11 @@ export default async function PassportPhotoCountryPage({
   const softwareSchema = {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    name: `SammaPix ${name} Passport Photo Maker`,
+    name: `SammaPix ${what.replace(/ photo$/, " Photo").replace(/ passport /, " Passport ")} Maker`,
     applicationCategory: "UtilitiesApplication",
     operatingSystem: "Any (browser-based)",
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-    description: `Create ${name} passport photos (${dims}) online for free. Auto background removal, smart crop, exact dimensions.`,
+    description: `Create a ${what} (${dims}) online for free. Auto background removal, smart crop, exact dimensions.`,
     url: `${APP_URL}/passport-photo/${country}`,
   };
 
@@ -116,26 +118,26 @@ export default async function PassportPhotoCountryPage({
     mainEntity: [
       {
         "@type": "Question",
-        name: `What size is a ${name} passport photo?`,
+        name: `What size is a ${what}?`,
         acceptedAnswer: {
           "@type": "Answer",
-          text: `A ${name} passport photo must be ${dims} (${preset.widthPx}×${preset.heightPx} pixels at 300 DPI). SammaPix automatically crops and resizes your photo to these exact dimensions.`,
+          text: `A ${what} must be ${dims} (${preset.widthPx}×${preset.heightPx} pixels at 300 DPI). SammaPix automatically crops and resizes your photo to these exact dimensions.`,
         },
       },
       {
         "@type": "Question",
-        name: `Does a ${name} passport photo need a white background?`,
+        name: `Does a ${what} need a white background?`,
         acceptedAnswer: {
           "@type": "Answer",
-          text: `Yes, most ${name} passport and visa photos require a plain white or off-white background. SammaPix automatically removes the background and replaces it with pure white.`,
+          text: `Most countries ask for a plain white or off-white background; check the official rules for your ${what}. SammaPix automatically removes the background and replaces it with pure white.`,
         },
       },
       {
         "@type": "Question",
-        name: `Can I make a ${name} passport photo at home?`,
+        name: `Can I make a ${what} at home?`,
         acceptedAnswer: {
           "@type": "Answer",
-          text: `Yes. Take a photo with your phone against any background, upload it to SammaPix, and the AI will remove the background, center your face, and resize to the exact ${name} passport photo dimensions. No need to visit a photo studio.`,
+          text: `Yes. Take a photo with your phone against any background, upload it to SammaPix, and the AI will remove the background, center your face, and resize to the exact ${what} dimensions. No need to visit a photo studio.`,
         },
       },
       {
@@ -187,7 +189,7 @@ export default async function PassportPhotoCountryPage({
 
         <section className="px-4 py-12 md:px-14 md:py-16" aria-labelledby="req">
           <h2 id="req" className="m-0 font-display text-[28px] font-bold tracking-[-0.045em] md:text-[40px]">{What} requirements</h2>
-          <div className="mt-6 overflow-hidden rounded-xl shadow-[inset_0_0_0_1.5px_#0A0A0A]">
+          <div className="mt-6 overflow-hidden rounded-xl border-[1.5px] border-ink">
             <table className="w-full border-collapse text-left text-[15px]">
               <tbody>
                 {[

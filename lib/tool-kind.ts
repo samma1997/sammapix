@@ -26,7 +26,7 @@ import type { StageText } from "@/components/tool-ui/ToolStage";
 // Mandano sempre una copia del file al nostro server (API /api/ai/*, /api/heic-convert).
 const SERVER = ["alt-text", "ai-rename", "image-to-text", "transcribe", "extract-document", "smartsort", "ai-organize", "heic"];
 // Lavorano nel browser, ma le foto HEIC che il browser non sa leggere vanno al server (/api/heic-preview).
-const HEIC_FALLBACK = ["cull", "exif", "filmlab", "travelmap", "twinhunt"];
+const HEIC_FALLBACK = ["weblift", "blogdrop", "cull", "exif", "filmlab", "travelmap", "twinhunt"];
 
 const NOUN: Record<ToolKind, string> = { img: "photos", pdf: "PDF", vid: "video", arch: "archive", app: "file" };
 const NOUN_BY_ID: Record<string, string> = {

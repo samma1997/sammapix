@@ -44,16 +44,16 @@ const config: Config = {
           light: "#F6F6F1",
         },
         success: {
-          DEFAULT: "#16A34A",
-          light: "#DCFCE7",
+          DEFAULT: "#0A0A0A",
+          light: "#CCFF4D",
         },
         error: {
-          DEFAULT: "#DC2626",
-          light: "#FEE2E2",
+          DEFAULT: "#B42318",
+          light: "#FFFFFF",
         },
         warning: {
-          DEFAULT: "#D97706",
-          light: "#FEF3C7",
+          DEFAULT: "#0A0A0A",
+          light: "#F6F6F1",
         },
       },
       borderRadius: {

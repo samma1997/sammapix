@@ -547,7 +547,7 @@ export default function CompressImagesWhatsappQualityPage() {
         <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
           <p className="text-sm font-medium text-ink mb-2">iPhone photos in HEIC format?</p>
           <p className="text-sm text-grey mb-3">
-            Convert HEIC to JPG first, then compress for WhatsApp. Both tools run in your browser- no upload, no signup.
+            Convert HEIC to JPG first, then compress for WhatsApp. No signup, nothing to install.
           </p>
           <div className="flex flex-wrap gap-3">
             <Link href="/tools/heic" className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-ink">

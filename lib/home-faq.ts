@@ -24,7 +24,7 @@ export const HOME_FAQ: { icon: PixelKind; question: string; answer: string }[] =
     icon: "lock",
     question: "How does SammaPix protect my privacy?",
     answer:
-      "Most tools work inside your browser, so your file never leaves your device. The AI tools are the exception: they send a copy to Google Gemini through our server. AI Rename and AI Alt Text send a reduced copy (up to 1024 and 512 px), the others the whole file. The HEIC converter can also use our server for small files.",
+      "Most tools work inside your browser, so your file never leaves your device. The AI tools are the exception: they send a copy to Google Gemini through our server. AI Rename and AI Alt Text send a reduced copy (up to 512 px), the others the whole file. The HEIC converter can also use our server for small files.",
   },
   {
     icon: "user",
@@ -71,7 +71,7 @@ export const HOME_FAQ_IT: typeof HOME_FAQ = [
     icon: "lock",
     question: "Come protegge la mia privacy SammaPix?",
     answer:
-      "Quasi tutti gli strumenti lavorano dentro il tuo browser, quindi il file non esce dal tuo dispositivo. Fanno eccezione gli strumenti AI: mandano una copia a Google Gemini passando dal nostro server. AI Rename e AI Alt Text mandano una copia ridotta (fino a 1024 e 512 px), gli altri il file intero. Anche il convertitore HEIC può usare il nostro server per i file piccoli.",
+      "Quasi tutti gli strumenti lavorano dentro il tuo browser, quindi il file non esce dal tuo dispositivo. Fanno eccezione gli strumenti AI: mandano una copia a Google Gemini passando dal nostro server. AI Rename e AI Alt Text mandano una copia ridotta (fino a 512 px), gli altri il file intero. Anche il convertitore HEIC può usare il nostro server per i file piccoli.",
   },
   {
     icon: "user",

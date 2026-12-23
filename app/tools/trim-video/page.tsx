@@ -13,7 +13,6 @@ import dynamic from "next/dynamic";
 const ToolStage = dynamic(() => import("@/components/tool-ui/ToolStage"));
 
 const TOOL_URL = `${APP_URL}/tools/trim-video`;
-const ACCENT = "#D97706";
 
 export const metadata: Metadata = {
   title: "Trim Video Online — Cut a Clip, Free, No Upload",

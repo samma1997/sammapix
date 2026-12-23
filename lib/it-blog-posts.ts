@@ -77,7 +77,7 @@ export const IT_POSTS: ItPost[] = [
     slug: "come-convertire-heic-in-jpg",
     title: "Come convertire HEIC in JPG, gratis e senza programmi",
     description:
-      "Le foto iPhone in HEIC non si aprono su Windows. Ecco come convertirle in JPG nel browser, gratis e senza upload.",
+      "Le foto iPhone in HEIC non si aprono su Windows. Ecco come convertirle in JPG online, gratis e senza installare nulla.",
     date: "6 luglio 2026",
     tag: "Guida",
   },

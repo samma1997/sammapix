@@ -670,8 +670,7 @@ export default function ScanQrCodeFromImagePage() {
         <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
           <p className="text-sm font-medium text-ink mb-2">All QR tools, all in your browser — no account for any</p>
           <p className="text-sm text-grey mb-3">
-            Read QR codes from images, generate QR codes, convert HEIC to JPEG — without uploading anything anywhere.
-            No server. No signup. No watermark.
+            Read QR codes from images and generate your own, without uploading anything. No signup. No watermark.
           </p>
           <div className="flex flex-wrap gap-3">
             <Link href="/tools/qr-code-reader" className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-ink">

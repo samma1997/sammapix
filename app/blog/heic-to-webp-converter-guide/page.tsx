@@ -126,7 +126,7 @@ const faqSchema = {
       name: "Can I convert HEIC to WebP on my iPhone?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Yes. You can use a browser-based converter like SammaPix directly in Safari or Chrome on your iPhone. Open the HEIC Converter tool, select your photos from the camera roll, and convert them to WebP without installing any app. The conversion runs entirely on your device- your photos are never uploaded to a server. This works on any iPhone running iOS 14 or later.",
+        text: "Yes. You can use a browser-based converter like SammaPix directly in Safari or Chrome on your iPhone. Open the HEIC Converter tool, select your photos from the camera roll, and convert them to WebP without installing any app. Photos up to 4.4 MB are converted on our server and sent back, not stored; bigger ones are converted in your browser. This works on any iPhone running iOS 14 or later.",
       },
     },
     {
@@ -188,12 +188,11 @@ export default function HeicToWebpConverterGuidePage() {
         ctaBlock={
           <div className="bg-paper border border-hair rounded-md p-6">
             <h3 className="font-display text-base font-semibold text-ink mb-2">
-              Convert HEIC to WebP- free, no upload needed
+              Convert HEIC to WebP, free
             </h3>
             <p className="text-sm text-grey mb-4">
               Drop your iPhone photos into SammaPix HEIC Converter and get
-              WebP files in seconds. Runs entirely in your browser- your
-              photos never leave your device. No signup required.
+              WebP files back. Photos up to 4.4 MB are converted on our server and not stored, bigger ones in your browser. No signup required.
             </p>
             <div className="flex flex-wrap items-center gap-3">
               <Link
@@ -301,7 +300,7 @@ export default function HeicToWebpConverterGuidePage() {
         <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
           <p className="text-sm font-medium text-ink mb-2">Convert your HEIC photos to WebP</p>
           <p className="text-sm text-grey mb-3">
-            Use SammaPix to convert HEIC photos directly to WebP, skipping JPG entirely. Browser-based, no upload needed, no signup required.
+            Use SammaPix to convert HEIC photos directly to WebP, skipping JPG entirely. Nothing to install, no signup required.
           </p>
           <div className="flex flex-wrap gap-3">
             <Link href="/tools/heic" className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-ink">
@@ -590,7 +589,7 @@ export default function HeicToWebpConverterGuidePage() {
         <div data-tts-skip className="bg-paper border border-hair rounded-md p-5 mb-8">
           <p className="text-sm font-medium text-ink mb-2">Complete HEIC to web workflow</p>
           <p className="text-sm text-grey mb-3">
-            Convert, resize, strip metadata, and compress- all in your browser. No upload, no signup, no software to install.
+            Convert, resize, strip metadata, and compress. No signup, no software to install.
           </p>
           <div className="flex flex-wrap gap-3">
             <Link href="/tools/heic" className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-ink">
@@ -638,7 +637,7 @@ export default function HeicToWebpConverterGuidePage() {
         </ol>
 
         <p className="text-sm text-grey leading-relaxed mb-3">
-          The entire process runs in your browser. No files are uploaded to any server, which makes it fast even for large batches- the speed depends on your device&apos;s processor, not your internet connection. A modern MacBook can convert 50 HEIC photos to WebP in under 30 seconds.
+          Photos up to 4.4 MB are converted on our server and sent back, not stored; bigger ones are converted in your browser. Everything after the conversion (resizing, compressing) runs in your browser.
         </p>
 
         <p className="text-sm text-grey leading-relaxed mb-3">

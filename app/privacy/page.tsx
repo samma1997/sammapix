@@ -125,7 +125,7 @@ export default function PrivacyPage() {
           </p>
           <ul className="mt-2 pl-5 list-disc space-y-1">
             <li>
-              <strong className="text-[#404040] dark:text-[#D4D4D4]">AI Rename</strong> — sends a reduced copy of the image (at most 1024 pixels on the longest side) and generates a descriptive, SEO-friendly filename.
+              <strong className="text-[#404040] dark:text-[#D4D4D4]">AI Rename</strong> — sends a reduced copy of the image (at most 512 pixels on the longest side) and generates a descriptive, SEO-friendly filename.
             </li>
             <li>
               <strong className="text-[#404040] dark:text-[#D4D4D4]">AI Alt Text</strong> — sends a reduced copy of the image (at most 512 pixels on the longest side) and generates an accessibility description.

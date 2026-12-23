@@ -147,7 +147,7 @@ const howToSchema = {
   "@type": "HowTo",
   name: "How to Find Duplicate Photos Free Online",
   description:
-    "Use SammaPix TwinHunt to find and remove duplicate and near-duplicate photos entirely in your browser. No upload required. Supports JPG, PNG, WebP, and HEIC.",
+    "Use SammaPix TwinHunt to find and remove duplicate and near-duplicate photos entirely in your browser. No upload required. Supports JPG, PNG, WebP, and HEIC (HEIC photos your browser can't read go through our server).",
   totalTime: "PT5M",
   tool: {
     "@type": "SoftwareApplication",
@@ -248,7 +248,7 @@ export default function FreeDuplicatePhotoFinderPage() {
               Find duplicate photos free, right now
             </h3>
             <p className="text-sm text-grey mb-4">
-              Drop your photos into TwinHunt. Perceptual hashing runs in your browser in seconds. No upload, no account required. Supports JPG, PNG, WebP, and HEIC.
+              Drop your photos into TwinHunt. Perceptual hashing runs in your browser in seconds. No upload, no account required. Supports JPG, PNG, WebP, and HEIC (HEIC photos your browser can&apos;t read go through our server).
             </p>
             <Link
               href="/tools/twinhunt"

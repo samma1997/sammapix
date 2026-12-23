@@ -129,7 +129,7 @@ export default function PrivacyItPage() {
           </p>
           <ul className="mt-2 pl-5 list-disc space-y-1">
             <li>
-              <strong className="text-[#404040] dark:text-[#D4D4D4]">AI Rinomina</strong> — invia una copia ridotta dell&apos;immagine (al massimo 1024 pixel sul lato più lungo) e genera un nome file descrittivo e ottimizzato per la SEO.
+              <strong className="text-[#404040] dark:text-[#D4D4D4]">AI Rinomina</strong> — invia una copia ridotta dell&apos;immagine (al massimo 512 pixel sul lato più lungo) e genera un nome file descrittivo e ottimizzato per la SEO.
             </li>
             <li>
               <strong className="text-[#404040] dark:text-[#D4D4D4]">AI Alt Text</strong> — invia una copia ridotta dell&apos;immagine (al massimo 512 pixel sul lato più lungo) e genera una descrizione di accessibilità.

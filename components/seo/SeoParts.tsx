@@ -19,11 +19,11 @@ export function Crumbs({ items }: { items: { label: string; href?: string }[] })
 export function SeoTitle({ main, mark }: { main: string; mark?: string }) {
   return (
     <h1 className="m-0 mt-3 font-display text-[36px] font-bold leading-[1.02] tracking-[-0.05em] md:text-[52px]">
-      {main}
+      <span className="relative z-[1]">{main}</span>
       {mark && (
         <>
           {" "}
-          <span className="bg-lime px-1.5 box-decoration-clone">{mark}</span>
+          <span className="box-decoration-clone bg-[linear-gradient(#CCFF4D,#CCFF4D)] bg-[length:100%_84%] bg-bottom bg-no-repeat px-1.5">{mark}</span>
         </>
       )}
     </h1>

@@ -38,7 +38,7 @@ const Slider = React.forwardRef<
         <SliderPrimitive.Track className="relative h-1.5 w-full grow overflow-hidden rounded-full bg-hair dark:bg-[#3A3A3A]">
           <SliderPrimitive.Range className="absolute h-full bg-ink rounded-full dark:bg-[#E5E5E5]" />
         </SliderPrimitive.Track>
-        <SliderPrimitive.Thumb className="block h-4 w-4 rounded-full border border-hair bg-white shadow-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand hover:border-hair hover:shadow dark:border-[#525252] dark:bg-[#2A2A2A] dark:hover:border-[#A3A3A3]" />
+        <SliderPrimitive.Thumb className="block h-5 w-5 rounded-full border-[1.5px] border-ink bg-lime transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand dark:border-[#525252] dark:bg-[#2A2A2A] dark:hover:border-[#A3A3A3]" />
       </SliderPrimitive.Root>
     </div>
   );

@@ -11,7 +11,7 @@ const EN_URL = `${APP_URL}/blog/iphone-heic-to-jpg-guide`;
 export const metadata: Metadata = {
   title: "Come convertire HEIC in JPG, gratis e senza programmi (2026)",
   description:
-    "Le foto iPhone in HEIC non si aprono su Windows. Ecco come convertire HEIC in JPG nel browser, gratis e senza caricare nulla, da Windows, Mac, iPhone o Android.",
+    "Le foto iPhone in HEIC non si aprono su Windows. Ecco come convertire HEIC in JPG online, gratis e senza installare nulla, da Windows, Mac, iPhone o Android.",
   alternates: {
     canonical: URL,
     languages: { it: URL, en: EN_URL, "x-default": EN_URL },
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Come convertire HEIC in JPG, gratis e senza programmi (2026)",
     description:
-      "Le foto iPhone in HEIC non si aprono su Windows. Convertile in JPG nel browser, gratis e senza upload.",
+      "Le foto iPhone in HEIC non si aprono su Windows. Convertile in JPG online, gratis e senza installare nulla.",
     url: URL,
     type: "article",
     locale: "it_IT",
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Come convertire HEIC in JPG, gratis e senza programmi (2026)",
     description:
-      "Le foto iPhone in HEIC non si aprono su Windows. Convertile in JPG nel browser, gratis e senza upload.",
+      "Le foto iPhone in HEIC non si aprono su Windows. Convertile in JPG online, gratis e senza installare nulla.",
     creator: "@lucasammarco",
   },
 };
@@ -51,7 +51,7 @@ const articleSchema = {
   inLanguage: "it",
   headline: "Come convertire HEIC in JPG, gratis e senza programmi (2026)",
   description:
-    "Guida pratica per convertire le foto HEIC dell’iPhone in JPG direttamente nel browser, gratis e senza upload. Funziona da Windows 10 e 11, Mac, iPhone e Android.",
+    "Guida pratica per convertire le foto HEIC dell’iPhone in JPG direttamente online, gratis e senza installare nulla. Funziona da Windows 10 e 11, Mac, iPhone e Android.",
   url: URL,
   datePublished: "2026-07-06",
   dateModified: "2026-07-06",
@@ -104,7 +104,7 @@ const faqSchema = {
       name: "Come convertire HEIC in JPG su Windows 10 e 11?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Non serve installare nessun programma. Apri il browser, vai su SammaPix, trascina i file HEIC e scarica i JPG. La conversione avviene nel browser, quindi funziona uguale su Windows 10 e Windows 11, senza codec da installare e senza caricare le foto su un server.",
+        text: "Non serve installare nessun programma. Apri il browser, vai su SammaPix, trascina i file HEIC e scarica i JPG. Funziona uguale su Windows 10 e Windows 11, senza codec da installare.",
       },
     },
     {
@@ -128,7 +128,7 @@ const faqSchema = {
       name: "Le mie foto vengono caricate su un server durante la conversione?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "No. SammaPix converte le immagini direttamente nel tuo browser. Le foto non lasciano mai il dispositivo, quindi puoi convertire anche foto personali in tutta privacy, senza registrazione.",
+        text: "Le foto fino a 4,4 MB vengono convertite sul nostro server, rimandate indietro e non conservate; quelle più grandi nel tuo browser. Non serve registrarsi.",
       },
     },
   ],
@@ -145,7 +145,7 @@ export default function ComeConvertireHeicInJpgPage() {
         locale="it"
         title="Come convertire HEIC in JPG, gratis e senza programmi (2026)"
         slug={SLUG}
-        description="Hai ricevuto delle foto dall’iPhone e sul computer non si aprono. Quasi sempre è colpa del formato HEIC, che Windows non riconosce. Questa guida spiega cos’è l’HEIC e come trasformarlo in JPG nel browser, gratis e senza caricare nulla, da qualsiasi dispositivo."
+        description="Hai ricevuto delle foto dall’iPhone e sul computer non si aprono. Quasi sempre è colpa del formato HEIC, che Windows non riconosce. Questa guida spiega cos’è l’HEIC e come trasformarlo in JPG online, gratis e senza installare nulla, da qualsiasi dispositivo."
         date="2026-07-06"
         dateFormatted="6 luglio 2026"
         tags={["Workflow", "Tools"]}
@@ -163,7 +163,7 @@ export default function ComeConvertireHeicInJpgPage() {
         summary={[
           "HEIC è il formato con cui l’iPhone salva le foto: occupa meno spazio del JPG ma non si apre su molti programmi, soprattutto su Windows.",
           "Per usare le foto ovunque conviene convertirle in JPG, che è compatibile con tutto.",
-          "Su SammaPix la conversione avviene nel browser, gratis e senza upload, quindi funziona uguale su Windows, Mac, iPhone e Android.",
+          "Su SammaPix la conversione avviene dal browser, gratis e senza installare nulla, quindi funziona uguale su Windows, Mac, iPhone e Android.",
           "Convertendo a qualità alta la foto resta identica da vedere, guadagni solo compatibilità.",
           "Puoi anche impostare l’iPhone perché scatti direttamente in JPG, evitando il problema alla radice.",
         ]}
@@ -186,7 +186,7 @@ export default function ComeConvertireHeicInJpgPage() {
         ctaBlock={
           <div className="bg-paper border border-hair rounded-md p-6">
             <h3 className="font-display text-base font-semibold text-ink mb-2">
-              Converti i tuoi HEIC in JPG, gratis e senza caricare nulla
+              Converti i tuoi HEIC in JPG, gratis e senza installare nulla
             </h3>
             <p className="text-sm text-grey mb-4">
               Trascina i file HEIC in SammaPix e scarica i JPG in pochi secondi.
@@ -250,11 +250,9 @@ export default function ComeConvertireHeicInJpgPage() {
           <li>Scarica le foto convertite. Fatto.</li>
         </ol>
         <p>
-          Il dettaglio che conta è che tutto avviene sul tuo dispositivo. Le foto
-          non vengono inviate a nessun server, le elabora il browser. Questo lo
-          rende velocissimo, perché non c’è nessun caricamento da aspettare, e
-          privato, perché puoi convertire anche foto personali senza che escano
-          dal tuo computer o telefono.
+          Una cosa da sapere sulla privacy: le foto fino a 4,4 MB vengono convertite
+          sul nostro server, rimandate indietro e non conservate. Quelle più grandi
+          le converte il tuo browser, sul tuo dispositivo.
         </p>
 
         <h2 id="su-windows" className="text-xl font-semibold text-ink mt-10 mb-3 tracking-tight">
@@ -332,9 +330,8 @@ export default function ComeConvertireHeicInJpgPage() {
         <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">Come convertire HEIC in JPG su Windows 10 e 11?</h3>
         <p>
           Non serve installare nessun programma. Apri il browser, vai su
-          SammaPix, trascina i file HEIC e scarica i JPG. La conversione avviene
-          nel browser, quindi funziona uguale su Windows 10 e 11, senza codec e
-          senza caricare le foto.
+          SammaPix, trascina i file HEIC e scarica i JPG. Funziona uguale
+          su Windows 10 e 11, senza codec da installare.
         </p>
 
         <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">Convertire HEIC in JPG fa perdere qualità?</h3>

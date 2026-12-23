@@ -142,7 +142,7 @@ const faqSchema = {
       name: "Is there a free way to convert HEIC to JPG without software?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Yes. SammaPix HEIC Converter runs entirely in your browser- no downloads, no account, no upload to any server. Drop your HEIC files and download JPGs instantly. It supports batch conversion and processes files locally on your device.",
+        text: "Yes. SammaPix HEIC Converter opens in your browser, with nothing to install and no account. Drop your HEIC files and download JPGs, one by one or in a batch. Photos up to 4.4 MB are converted on our server and sent back, not stored; bigger ones are converted in your browser.",
       },
     },
   ],
@@ -155,7 +155,7 @@ export default function IphoneHeicToJpgGuidePage() {
       <BlogArticleLayout
         title="How to Convert iPhone HEIC Photos to JPG Free (No Software)"
         slug="iphone-heic-to-jpg-guide"
-        description="You just transferred photos from your iPhone and now nothing will open them. The .heic extension is Apple's default since iOS 11- and while it saves storage on your phone, it breaks compatibility with nearly everything else. This guide covers every method to convert HEIC to JPG free, including a browser-based option that requires zero software and zero uploads."
+        description="You just transferred photos from your iPhone and now nothing will open them. The .heic extension is Apple's default since iOS 11- and while it saves storage on your phone, it breaks compatibility with nearly everything else. This guide covers every method to convert HEIC to JPG free, including an online option that requires zero software."
         date="2026-02-12"
         dateFormatted="February 12, 2026"
         tags={["Tools"]}
@@ -165,7 +165,7 @@ export default function IphoneHeicToJpgGuidePage() {
           { id: "heic-vs-jpg", title: "HEIC vs JPG: an honest comparison" },
           { id: "method-1-iphone-settings", title: "Method 1: Change your iPhone camera settings (prevent HEIC at source)" },
           { id: "method-2-mac-preview", title: "Method 2: Convert using Mac Preview (no extra software)" },
-          { id: "method-3-browser", title: "Method 3: Convert HEIC to JPG free in your browser (no software, no upload)" },
+          { id: "method-3-browser", title: "Method 3: Convert HEIC to JPG free online (no software)" },
           { id: "step-by-step-sammapix", title: "Step-by-step: convert HEIC to JPG with SammaPix" },
           { id: "why-sammapix", title: "Why use SammaPix to convert HEIC to JPG free?" },
           { id: "after-converting", title: "What to do with your JPG files after converting" },
@@ -175,7 +175,7 @@ export default function IphoneHeicToJpgGuidePage() {
           "HEIC uses HEVC (H.265) compression to store photos at roughly half the file size of JPEG while maintaining comparable visual quality.",
           "Windows does not natively support HEIC without an optional codec - most non-Apple software requires JPG for compatibility.",
           "Changing iPhone Settings > Camera > Formats to \"Most Compatible\" prevents HEIC at source but doubles storage usage.",
-          "SammaPix HEIC Converter runs entirely in your browser with no downloads, no account, and no uploads to any server.",
+          "SammaPix HEIC Converter needs no download and no account. Photos up to 4.4 MB are converted on our server and sent back, not stored; bigger ones are converted in your browser.",
           "Converting HEIC to JPG at quality 80-90% produces output visually indistinguishable from the original for sharing and web use.",
         ]}
         heroImage={
@@ -197,7 +197,7 @@ export default function IphoneHeicToJpgGuidePage() {
               Convert HEIC to JPG free- right now
             </h3>
             <p className="text-sm text-grey mb-4">
-              Drop your iPhone HEIC photos into SammaPix and get JPGs instantly. Batch conversion, ZIP download, no upload, no account. Files never leave your browser.
+              Drop your iPhone HEIC photos into SammaPix and get JPGs instantly. Batch conversion, ZIP download, no account. Photos up to 4.4 MB are converted on our server and not stored, bigger ones in your browser.
             </p>
             <Link
               href="/tools/heic"
@@ -220,7 +220,7 @@ export default function IphoneHeicToJpgGuidePage() {
             <Link href="/tools/heic" className="text-ink underline underline-offset-2">
               SammaPix HEIC to JPG
             </Link>
-            : drop the .heic files in your browser and download JPGs instantly — conversion runs locally, nothing is uploaded. HEIC (High Efficiency Image Container) is Apple&apos;s default format since iOS 11; it produces photos roughly half the size of JPG at the same quality, but most Windows software, older apps, and many upload forms do not support it.
+            : drop the .heic files and download the JPGs, with nothing to install. HEIC (High Efficiency Image Container) is Apple&apos;s default format since iOS 11; it produces photos roughly half the size of JPG at the same quality, but most Windows software, older apps, and many upload forms do not support it.
           </p>
         </div>
 
@@ -458,19 +458,14 @@ export default function IphoneHeicToJpgGuidePage() {
 
         {/* Section 5 */}
         <h2 className="font-display text-lg font-semibold text-ink mt-10 mb-3" id="method-3-browser">
-          Method 3: Convert HEIC to JPG free in your browser (no software, no upload)
+          Method 3: Convert HEIC to JPG free online (no software)
         </h2>
         <p className="text-sm text-grey leading-relaxed mb-3">
           For Windows users, non-Mac users, or anyone who wants to convert HEIC to JPG
-          free without installing anything, a browser-based converter is the most practical
-          option. The key word is <em>browser-based</em>- not every online tool is equal.
+          free without installing anything, an online converter is the most practical option. Before you pick one, check what it does with your photos.
         </p>
         <p className="text-sm text-grey leading-relaxed mb-3">
-          Most online HEIC converters upload your files to a remote server for processing.
-          That means your photos- which may contain personal content, location data, and
-          identifiable information- leave your device and are stored on a third-party server,
-          even if temporarily. For a family album or travel photos, this is a privacy concern
-          worth taking seriously.
+          Most online HEIC converters send your files to a server. Your photos may contain personal content and location data, so it matters whether the service keeps them, and for how long. For a family album or travel photos, this is worth checking.
         </p>
         <p className="text-sm text-grey leading-relaxed mb-3">
           According to the{" "}
@@ -482,22 +477,17 @@ export default function IphoneHeicToJpgGuidePage() {
           >
             Web File System Access API
           </a>
-          {" "}documentation and modern browser capabilities, client-side image processing
-          is now fully practical in the browser without any server involvement. File decoding,
-          pixel transformation, and re-encoding to JPEG can all happen locally using
-          JavaScript APIs- your files never leave your device.
+          {" "}documentation, modern browsers can also work on image files locally. HEIC is a special case: Safari can read it, most other browsers need an extra decoder.
         </p>
         <p className="text-sm text-grey leading-relaxed mb-3">
-          This is exactly how{" "}
+          Here is how{" "}
           <Link
             href="/tools/heic"
             className="text-ink underline underline-offset-2 decoration-[#A3A3A3] hover:decoration-grey transition-colors"
           >
             SammaPix HEIC Converter
           </Link>
-          {" "}works. Processing is done entirely on your device inside the browser tab.
-          No account required. No file size limit imposed by server bandwidth. No waiting
-          for upload progress bars.
+          {" "}works. Photos up to 4.4 MB are sent to our server, converted, sent back and not stored. Bigger photos are decoded in your browser. No account required.
         </p>
 
         {/* Section 6: Step by step SammaPix */}
@@ -506,7 +496,7 @@ export default function IphoneHeicToJpgGuidePage() {
         </h2>
         <p className="text-sm text-grey leading-relaxed mb-3">
           This method works on Windows, Mac, Linux, Android, and any device with a modern
-          browser. No installation, no account, no file upload.
+          browser. No installation, no account.
         </p>
 
         <div className="space-y-4 mb-8">
@@ -519,7 +509,7 @@ export default function IphoneHeicToJpgGuidePage() {
             {
               step: "2",
               title: "Add your HEIC files",
-              body: "Drag and drop your .heic files onto the drop zone, or click to browse and select files from your device. You can add a single file or an entire batch at once- there is no per-session file limit.",
+              body: "Drag and drop your .heic files onto the drop zone, or click to browse and select files from your device. You can add a single file or a batch at once: 20 photos without an account, 50 with a free one, 500 with Pro.",
             },
             {
               step: "3",
@@ -529,7 +519,7 @@ export default function IphoneHeicToJpgGuidePage() {
             {
               step: "4",
               title: "Convert",
-              body: "Click Convert. All processing happens locally in your browser tab. For a batch of 20–30 photos, conversion typically completes in a few seconds depending on your device speed.",
+              body: "Click Convert. Small photos are converted on our server, photos over 4.4 MB in your browser. The time depends on how many photos you drop and on their size.",
             },
             {
               step: "5",
@@ -556,7 +546,7 @@ export default function IphoneHeicToJpgGuidePage() {
         >
           <div>
             <p className="text-xs font-medium text-grey/70 uppercase tracking-wide mb-1">
-              Free- no upload, no account
+              Free, no account
             </p>
             <p className="text-sm font-semibold text-white leading-snug">
               Convert HEIC to JPG now - SammaPix HEIC Converter
@@ -580,16 +570,16 @@ export default function IphoneHeicToJpgGuidePage() {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6 mt-4">
           {[
             {
-              title: "No upload- total privacy",
-              detail: "Your files never leave your device. Conversion happens locally in your browser tab using JavaScript APIs. SammaPix cannot see, store, or access your photos.",
+              title: "Nothing is stored",
+              detail: "Photos up to 4.4 MB are converted on our server, sent back and not stored. Bigger ones are converted in your browser.",
             },
             {
               title: "Batch conversion",
-              detail: "Convert your entire iPhone photo library in one session. Drop hundreds of files at once, convert, and download as a single ZIP archive.",
+              detail: "Drop several photos at once: 20 without an account, 50 with a free one, 500 with Pro.",
             },
             {
-              title: "No file size limits",
-              detail: "Server-based tools cap file sizes to control bandwidth costs. Since SammaPix processes files locally, there is no per-file size restriction imposed by a server.",
+              title: "Big photos too",
+              detail: "Up to 20 MB per photo for free and 50 MB with Pro.",
             },
             {
               title: "No account required",
@@ -702,7 +692,7 @@ export default function IphoneHeicToJpgGuidePage() {
               },
               {
                 q: "Is there a free way to convert HEIC to JPG without software?",
-                a: "Yes. SammaPix HEIC Converter runs entirely in your browser- no downloads, no account, no upload to any server. Drop your HEIC files and download JPGs instantly. It supports batch conversion and processes files locally on your device.",
+                a: "Yes. SammaPix HEIC Converter opens in your browser, with nothing to install and no account. Drop your HEIC files and download JPGs, one by one or in a batch. Photos up to 4.4 MB are converted on our server and sent back, not stored; bigger ones are converted in your browser.",
               },
               {
                 q: "Can I convert HEIC to JPG on Windows without downloading anything?",
