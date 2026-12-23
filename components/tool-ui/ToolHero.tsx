@@ -1,15 +1,15 @@
 // Pagina tool · testa (rebrand 2026, tavola "Pagina tool · B · Passo 1 e passo 2 affiancati"):
 // percorso in mono, titolo grande, sottotitolo grigio, chip con i dati veri del tool a destra.
 import Link from "next/link";
-import { KIND_LABEL, type ToolKind } from "@/lib/tool-kind";
+import { KIND_LABEL, KIND_LABEL_IT, type ToolKind } from "@/lib/tool-kind";
 
-export default function ToolHero({ kind, name, title, sub, chips }: { kind: ToolKind; name: string; title: string; sub: React.ReactNode; chips: string[] }) {
+export default function ToolHero({ kind, name, title, sub, chips, it = false }: { kind: ToolKind; name: string; title: string; sub: React.ReactNode; chips: string[]; it?: boolean }) {
   return (
     <div className="flex flex-col gap-3 md:gap-5">
       <nav aria-label="Breadcrumb" className="flex flex-wrap gap-2 font-mono text-[10px] font-semibold uppercase tracking-[0.04em] text-grey md:text-xs">
-        <Link href="/tools" className="hover:text-ink">Tools</Link>
+        <Link href={it ? "/it" : "/tools"} className="hover:text-ink">{it ? "Strumenti" : "Tools"}</Link>
         <span aria-hidden="true">/</span>
-        <span>{KIND_LABEL[kind]}</span>
+        <span>{(it ? KIND_LABEL_IT : KIND_LABEL)[kind]}</span>
         <span aria-hidden="true">/</span>
         <span className="text-ink">{name}</span>
       </nav>

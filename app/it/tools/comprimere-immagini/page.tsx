@@ -1,18 +1,25 @@
+// Comprimi immagini (versione italiana, rebrand 2026): stesse parti della pagina inglese
+// /tools/compress (ToolHero + ToolStage + ToolFaq). La vecchia pagina diceva "nessun limite
+// di file nella versione gratuita": falso, il limite è MAX_FILES_FREE (Pro: MAX_FILES_PRO).
 import React from "react";
 import type { Metadata } from "next";
-import Link from "next/link";
-import { Shield, Minimize2, Layers, Zap } from "lucide-react";
+import dynamic from "next/dynamic";
 import CompressClient from "@/components/tools/CompressClient";
-import CompressHeroDemo from "@/components/tools/CompressHeroDemo";
-import { APP_URL } from "@/lib/constants";
+import ToolHero from "@/components/tool-ui/ToolHero";
+import ToolFaq from "@/components/tool-ui/ToolFaq";
+import { toolKind, stageTextIt } from "@/lib/tool-kind";
+import { APP_URL, MAX_FILES_FREE, MAX_FILES_PRO, MAX_FILE_SIZE_FREE, MAX_FILE_SIZE_PRO } from "@/lib/constants";
+
+const ToolStage = dynamic(() => import("@/components/tool-ui/ToolStage"));
 
 const EN_URL = `${APP_URL}/tools/compress`;
 const IT_URL = `${APP_URL}/it/tools/comprimere-immagini`;
+const MB = Math.round(MAX_FILE_SIZE_FREE / (1024 * 1024));
+const DESCRIPTION = `Riduci il peso di JPG, PNG e WebP direttamente nel browser, senza caricare le foto su un server. Gratis, ${MAX_FILES_FREE} foto alla volta, senza registrazione.`;
 
 export const metadata: Metadata = {
   title: "Comprimi Immagini Online Gratis",
-  description:
-    "Riduci il peso di JPG, PNG e WebP direttamente nel browser, senza caricare le foto su alcun server. Gratis, senza limiti di file e con privacy totale.",
+  description: DESCRIPTION,
   keywords: [
     "comprimere immagini online",
     "ridurre dimensione foto",
@@ -21,91 +28,59 @@ export const metadata: Metadata = {
     "ridurre peso immagini",
     "comprimere png online",
     "comprimere webp gratis",
-    "ridurre dimensione immagine",
-    "compressione immagini browser",
-    "comprimere foto online gratis",
   ],
-  alternates: {
-    canonical: IT_URL,
-    languages: {
-      en: EN_URL,
-      it: IT_URL,
-      "x-default": EN_URL,
-    },
-  },
+  alternates: { canonical: IT_URL, languages: { en: EN_URL, it: IT_URL, "x-default": EN_URL } },
   openGraph: {
     title: "Comprimi Immagini Online Gratis | SammaPix",
-    description:
-      "Riduci il peso di JPG, PNG e WebP direttamente nel browser, senza caricare le foto su alcun server. Gratis, senza limiti di file e con privacy totale.",
+    description: DESCRIPTION,
     url: IT_URL,
     siteName: "SammaPix",
     locale: "it_IT",
     type: "website",
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "SammaPix, comprimi immagini online gratis",
-      },
-    ],
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "SammaPix, comprimi immagini online gratis" }],
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "Comprimi Immagini Online Gratis | SammaPix",
-    description:
-      "Riduci il peso di JPG, PNG e WebP nel browser, senza upload. Gratis e con privacy totale.",
-  },
+  twitter: { card: "summary_large_image", title: "Comprimi Immagini Online Gratis | SammaPix", description: DESCRIPTION },
 };
 
-const features = [
+const POINTS = [
   {
-    Icon: Shield,
-    title: "Le foto non lasciano mai il tuo dispositivo",
-    body: "La compressione avviene interamente nel browser tramite Canvas API. Nessun file viene trasmesso a server esterni: la tua privacy è protetta dall'inizio alla fine.",
+    title: "Le foto restano sul tuo dispositivo",
+    body: "La compressione avviene nel browser. Il file non viene inviato a nessun server.",
   },
   {
-    Icon: Minimize2,
-    title: "Fino al 90% in meno di peso, qualità visibilmente invariata",
-    body: "L'algoritmo riduce il peso del file in modo significativo senza che la differenza si noti a occhio nudo. Perfetto per siti web, email e social media.",
+    title: "Fino al 90% in meno di peso",
+    body: "Con qualità 80 la differenza di solito non si vede a occhio nudo. Puoi scegliere la qualità da 60 a 95.",
   },
   {
-    Icon: Layers,
-    title: "JPG, PNG e WebP in un solo strumento",
-    body: "Puoi comprimere i tre formati più diffusi senza cambiare strumento o convertire i file. Il formato originale viene mantenuto nel risultato finale.",
+    title: "JPG, PNG, WebP, GIF, AVIF e HEIC",
+    body: "Un solo strumento per i formati più diffusi.",
   },
   {
-    Icon: Zap,
-    title: "Gratis, senza limiti di file e senza registrazione",
-    body: "Non c'è un numero massimo di immagini da elaborare nella versione gratuita. Puoi usare lo strumento ogni volta che ne hai bisogno, senza creare un account.",
+    title: `${MAX_FILES_FREE} foto alla volta, gratis`,
+    body: `Senza account: ${MAX_FILES_FREE} foto alla volta, fino a ${MB} MB l’una. Con Pro o Day Pass: ${MAX_FILES_PRO} alla volta e download ZIP.`,
   },
 ];
 
-const faqs = [
+const FAQS = [
   {
-    question: "Come funziona la compressione delle immagini nel browser?",
-    answer:
-      "SammaPix usa la Canvas API del browser per elaborare le immagini localmente sul tuo dispositivo. Il processo avviene interamente in locale, senza trasmettere nulla a server esterni. Carichi l'immagine, il browser la elabora e scarichi il file compresso in pochi secondi.",
+    q: "Come funziona la compressione nel browser?",
+    a: "Carichi l’immagine nella pagina, il browser la comprime sul tuo computer o telefono e scarichi il file più leggero. Il file non passa da nessun server.",
   },
   {
-    question: "Le mie foto vengono caricate su qualche server?",
-    answer:
-      "No. A differenza di strumenti come TinyPNG o iLoveIMG, SammaPix non trasmette le tue immagini a nessun server. Tutto avviene nel browser, sul tuo computer o smartphone. È la scelta ideale per chi lavora con foto personali, documenti riservati o immagini aziendali.",
+    q: "Le mie foto vengono caricate su un server?",
+    a: "No. Con questo strumento la compressione avviene tutta nel browser. Altri servizi, come TinyPNG, caricano le foto sui propri server.",
   },
   {
-    question: "Qual è la differenza tra SammaPix e TinyPNG?",
-    answer:
-      "TinyPNG carica le tue immagini sui propri server per comprimerle e poi te le restituisce scaricabili. SammaPix elabora tutto nel browser senza mai spostare i file. Il vantaggio concreto è la privacy: le foto rimangono sul tuo dispositivo per tutta la durata del processo.",
+    q: "Posso comprimere più immagini insieme?",
+    a: `Sì: ${MAX_FILES_FREE} alla volta nella versione gratuita, ${MAX_FILES_PRO} con Pro o Day Pass, che aggiungono anche il download di tutto in un unico ZIP.`,
   },
   {
-    question: "Posso comprimere più immagini insieme?",
-    answer:
-      "Sì. Puoi aggiungere più file in una sola sessione e comprimerli tutti senza dover ripetere il processo per ogni singola immagine. Non c'è un numero massimo di file nella versione gratuita.",
+    q: "Si nota la differenza di qualità?",
+    a: "Con qualità 80 nella maggior parte dei casi no. Puoi confrontare l’originale e il file compresso prima di scaricarlo.",
   },
   {
-    question: "Si nota la differenza di qualità dopo la compressione?",
-    answer:
-      "La riduzione di qualità è progettata per essere impercettibile a occhio nudo nella grande maggioranza dei casi. Il peso del file cala in modo significativo mentre l'immagine rimane visibilmente identica all'originale. Puoi confrontare i due file prima di scaricare il risultato.",
+    q: "C’è un limite di peso?",
+    a: `Gratis fino a ${MB} MB per foto. Con Pro o Day Pass fino a ${Math.round(MAX_FILE_SIZE_PRO / (1024 * 1024))} MB.`,
   },
 ];
 
@@ -115,11 +90,8 @@ export default function ComprimereImmaginiPage() {
     "@graph": [
       {
         "@type": "FAQPage",
-        mainEntity: faqs.map((f) => ({
-          "@type": "Question",
-          name: f.question,
-          acceptedAnswer: { "@type": "Answer", text: f.answer },
-        })),
+        inLanguage: "it",
+        mainEntity: FAQS.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
       },
       {
         "@type": "BreadcrumbList",
@@ -132,79 +104,36 @@ export default function ComprimereImmaginiPage() {
   };
 
   return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+    <main>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      {/* Hero */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-6 sm:pt-8 pb-2">
-        <nav aria-label="Breadcrumb" className="text-xs text-gray-400 dark:text-[#737373] mb-4">
-          <Link href="/it" className="hover:text-gray-600 dark:hover:text-[#A3A3A3]">
-            SammaPix
-          </Link>
-          <span className="mx-2" aria-hidden="true">
-            /
-          </span>
-          <span className="text-gray-600 dark:text-[#A3A3A3]">Comprimi immagini</span>
-        </nav>
-
-        <div className="grid lg:grid-cols-2 gap-8 items-center">
-          <div>
-            <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-gray-900 dark:text-[#E5E5E5]">
-              Comprimi le immagini online, gratis e senza caricarle su nessun server
-            </h1>
-            <p className="mt-3 text-base text-gray-600 dark:text-[#A3A3A3] leading-relaxed">
-              JPG, PNG e WebP vengono compressi direttamente nel tuo browser. Le foto non lasciano
-              mai il dispositivo e la qualità rimane visibilmente intatta.
-            </p>
-            <p className="mt-3 text-sm text-gray-500 dark:text-[#737373] leading-relaxed">
-              Ridurre il peso delle immagini non dovrebbe costare nulla né mettere a rischio la tua
-              privacy. Con SammaPix puoi comprimere JPG, PNG e WebP fino al 90% in meno, tutto nel
-              browser, senza registrazione e senza caricare nulla su server esterni.
-            </p>
-          </div>
-          <div className="hidden lg:block">
-            <CompressHeroDemo />
-          </div>
-        </div>
+      <section className="flex flex-col gap-3 bg-white px-4 pb-7 pt-5 text-ink md:gap-5 md:px-14 md:pb-16 md:pt-10">
+        <ToolHero
+          it
+          kind={toolKind("compress")}
+          name="Comprimi"
+          title="Comprimi le immagini online."
+          sub={`Riduci il peso di JPG, PNG, WebP, GIF, AVIF e HEIC fino al 90% senza perdita visibile. ${MAX_FILES_FREE} foto alla volta gratis (${MAX_FILES_PRO} con Pro). Tutto nel browser, senza caricare niente e senza registrazione.`}
+          chips={["Gratis", "Senza account", "Niente upload", "6 formati"]}
+        />
+        <ToolStage kind={toolKind("compress")} text={stageTextIt("compress")}>
+          <CompressClient />
+        </ToolStage>
       </section>
 
-      {/* Tool (widget condiviso, invariato) */}
-      <CompressClient />
-
-      {/* Features */}
-      <section className="py-12 px-4 sm:px-6 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <div className="max-w-5xl mx-auto grid sm:grid-cols-2 gap-6">
-          {features.map((f) => (
-            <div key={f.title} className="flex gap-3">
-              <f.Icon className="h-5 w-5 text-gray-400 dark:text-[#737373] shrink-0 mt-0.5" strokeWidth={1.75} />
-              <div>
-                <h3 className="text-sm font-medium text-gray-900 dark:text-[#E5E5E5]">{f.title}</h3>
-                <p className="mt-1 text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed">{f.body}</p>
-              </div>
+      <section className="border-t border-ink bg-white px-[18px] py-9 text-ink md:px-14 md:py-16">
+        <h2 className="m-0 font-display text-[26px] font-bold leading-[1.05] tracking-[-0.04em] md:text-[40px]">Perché comprimere qui.</h2>
+        <div className="mt-6 grid border-l border-t border-ink md:mt-9 md:grid-cols-2">
+          {POINTS.map((p) => (
+            <div key={p.title} className="border-b border-r border-ink p-5 md:p-7">
+              <h3 className="m-0 font-display text-lg font-bold tracking-[-0.02em] md:text-[22px]">{p.title}</h3>
+              <p className="m-0 mt-2 text-[15px] leading-[1.55] text-grey md:text-base">{p.body}</p>
             </div>
           ))}
         </div>
       </section>
 
-      {/* FAQ */}
-      <section className="py-12 px-4 sm:px-6 border-t border-[#E5E5E5] dark:border-[#2A2A2A]">
-        <div className="max-w-3xl mx-auto">
-          <h2 className="text-xl font-semibold text-gray-900 dark:text-[#E5E5E5] mb-6">
-            Domande frequenti
-          </h2>
-          <div className="space-y-6">
-            {faqs.map((f) => (
-              <div key={f.question}>
-                <h3 className="text-sm font-medium text-gray-900 dark:text-[#E5E5E5]">{f.question}</h3>
-                <p className="mt-1.5 text-sm text-gray-600 dark:text-[#A3A3A3] leading-relaxed">{f.answer}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-    </>
+      <ToolFaq title="Domande." items={FAQS} />
+    </main>
   );
 }

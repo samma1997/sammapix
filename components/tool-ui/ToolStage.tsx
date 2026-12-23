@@ -17,7 +17,10 @@ export type StageText = {
   note: string; // riga sotto il bottone: solo cose vere
   ghost: string; // "Your files will show up here"
   ghostText: string; // "Then download one file, or all of them as ZIP."
+  // Scritte fisse del riquadro: mancano = inglese. Le pagine /it passano quelle italiane.
+  labels?: { start: string; pick: string; drop: string; letGo: string; or: string; step2: string };
 };
+const EN_LABELS = { start: "STEP 1 · START HERE", pick: "Pick your", drop: "Drop your", letGo: "Let go — it opens right away", or: "or", step2: "Step 2" };
 
 const GHOST: Record<ToolKind, { k: "img" | "pdf" | "vid" | "arch" | "app"; w: number }[]> = {
   arch: [{ k: "img", w: 160 }, { k: "pdf", w: 120 }, { k: "vid", w: 140 }],
@@ -125,6 +128,7 @@ export default function ToolStage({ kind, text, children }: { kind: ToolKind; te
     return <div ref={toolRef} className="tool-run">{children}</div>;
   }
 
+  const L = text.labels ?? EN_LABELS;
   return (
     <div className="flex flex-col gap-3 md:gap-4">
       <Stepper steps={text.steps} cur={phase} />
@@ -136,16 +140,16 @@ export default function ToolStage({ kind, text, children }: { kind: ToolKind; te
             onClick={() => pickRef.current?.click()}
             className={`group flex flex-col items-center gap-3.5 rounded-2xl px-[18px] py-7 text-center shadow-[inset_0_0_0_2px_#0A0A0A] transition-colors duration-[250ms] ease-[cubic-bezier(.32,.72,0,1)] md:items-start md:justify-center md:gap-[18px] md:rounded-[18px] md:p-10 md:text-left md:shadow-[inset_0_0_0_2.5px_#0A0A0A] ${drop}`}
           >
-            <span className="font-mono text-[11px] font-bold tracking-[0.06em] md:text-[13px]">STEP 1 · START HERE</span>
+            <span className="font-mono text-[11px] font-bold tracking-[0.06em] md:text-[13px]">{L.start}</span>
             <span className="flex items-center gap-5">
               <PixelIcon kind={kind} size={54} className="hidden md:block [&_path]:transition-colors group-hover:[&_path:first-child]:fill-white" />
               <span className="font-display text-[19px] font-bold leading-[1.05] tracking-[-0.03em] md:text-[34px]">
-                <span className="md:hidden">Pick your {text.noun}</span>
-                <span className="hidden md:inline">{over ? "Let go — it opens right away" : <>Drop your {text.noun}<br />here</>}</span>
+                <span className="md:hidden">{L.pick} {text.noun}</span>
+                <span className="hidden md:inline">{over ? L.letGo : <>{L.drop} {text.noun}{text.labels ? null : <><br />here</>}</>}</span>
               </span>
             </span>
             <span className="flex items-center gap-3.5 text-base font-semibold">
-              <span className="hidden md:inline">or</span>
+              <span className="hidden md:inline">{L.or}</span>
               <span className="inline-flex h-14 items-center justify-center whitespace-nowrap rounded-xl bg-ink px-7 text-[17px] font-bold text-white transition-colors duration-[250ms] group-hover:bg-lime group-hover:text-ink md:h-16 md:text-lg">
                 {text.button}
               </span>
@@ -154,7 +158,7 @@ export default function ToolStage({ kind, text, children }: { kind: ToolKind; te
           </button>
 
           <div className="flex flex-col gap-1.5 px-1 md:rounded-[18px] md:px-8 md:py-7 md:shadow-[inset_0_0_0_1.5px_#D4D4CF]">
-            <span className="font-mono text-[10px] font-bold uppercase tracking-[0.06em] text-grey md:text-xs">Step 2 · {text.ghost}</span>
+            <span className="font-mono text-[10px] font-bold uppercase tracking-[0.06em] text-grey md:text-xs">{L.step2} · {text.ghost}</span>
             {GHOST[kind].map((g, i) => (
               <div key={i} className="flex items-center gap-3 border-b border-hair px-1 py-3 opacity-35" aria-hidden="true">
                 <PixelIcon kind={g.k} size={18} className="md:hidden" />

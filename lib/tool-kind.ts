@@ -58,3 +58,27 @@ export function stageText(id: string): StageText {
     ghostText: "Then pick the settings and download the result.",
   };
 }
+
+// ── Versione italiana (pagine /it) ──
+export const KIND_LABEL_IT: Record<ToolKind, string> = { arch: "ARCHIVI", img: "IMMAGINI", pdf: "PDF", vid: "VIDEO", app: "APP E DISCHI" };
+const NOUN_IT: Record<ToolKind, string> = { img: "foto", pdf: "PDF", vid: "video", arch: "archivio", app: "file" };
+export function stageTextIt(id: string, noun?: string): StageText {
+  const kind = toolKind(id);
+  const n = noun ?? NOUN_IT[kind];
+  const note = id === "heic"
+    ? "Le foto fino a 4,4 MB vengono convertite sul nostro server, quelle più grandi nel tuo browser"
+    : SERVER.includes(id)
+    ? "Una copia va al nostro server per fare il lavoro"
+    : HEIC_FALLBACK.includes(id)
+      ? "Lavora nel tuo browser · le foto HEIC che non sa leggere vanno al nostro server"
+      : "Lavora nel tuo browser · non carica niente";
+  return {
+    steps: [`Scegli le ${n}`, "Imposta", "Scarica"],
+    noun: n,
+    button: `Scegli le ${n}`,
+    note,
+    ghost: "I file compariranno qui",
+    ghostText: "Poi scegli le impostazioni e scarica il risultato.",
+    labels: { start: "PASSO 1 · INIZIA QUI", pick: "Scegli le", drop: "Trascina qui le", letGo: "Lascia andare, si apre subito", or: "oppure", step2: "Passo 2" },
+  };
+}
