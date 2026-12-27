@@ -36,6 +36,7 @@ export default function Navbar() {
 
         <nav className="ml-auto hidden items-center gap-[22px] text-sm font-semibold md:flex">
           <Link href="/tools" className="hover:underline">{t("All tools", "Tutti gli strumenti")}</Link>
+          <Link href={pricingHref} className="hover:underline">{t("Pricing", "Prezzi")}</Link>
           {alt && (
             <Link href={alt.href} className="font-mono text-xs font-bold text-grey hover:text-ink" aria-label={alt.locale === "it" ? "Passa all'italiano" : "Switch to English"}>
               {alt.locale.toUpperCase()}

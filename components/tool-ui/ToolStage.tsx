@@ -8,6 +8,8 @@
 // (già provata) e la pagina ha un solo modo di cominciare. accept e multiple si leggono dal tool.
 import { useCallback, useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
+import { signIn, useSession } from "next-auth/react";
+import { trackEvent } from "@/lib/analytics";
 import PixelIcon from "@/components/brand/PixelIcon";
 import type { ToolKind } from "@/lib/tool-kind";
 import { HANDOFF_EVENT, filesThatFit, keepFiles, takeHandoff, useKeptFiles } from "@/lib/dashboard/file-handoff";
@@ -50,6 +52,26 @@ function Stepper({ steps, cur }: { steps: [string, string, string]; cur: number 
         );
       })}
     </ol>
+  );
+}
+
+// Accesso gratis con Google, sempre in vista sotto il passo 1. Il bottone uguale dei tool
+// (FreeSignupAdBar) sta dentro children, quindi nascosto finché non c'è un file.
+function StageSignIn({ it, tool }: { it: boolean; tool: string }) {
+  const { status } = useSession();
+  const path = usePathname() ?? "/";
+  if (status === "authenticated") return null;
+  return (
+    <button
+      type="button"
+      onClick={() => {
+        trackEvent("free_signup_click", { source: "stage", tool });
+        signIn("google", { callbackUrl: path });
+      }}
+      className="inline-flex min-h-[48px] w-full items-center justify-center rounded-xl bg-white px-4 text-[15px] font-bold text-ink shadow-[inset_0_0_0_1.5px_#0A0A0A] transition-colors duration-200 ease-[cubic-bezier(.32,.72,0,1)] hover:bg-ink hover:text-white"
+    >
+      {it ? "Accedi gratis con Google e togli la pubblicità" : "Sign in free with Google and remove ads"}
+    </button>
   );
 }
 
@@ -219,6 +241,8 @@ export default function ToolStage({ kind, text, children, slug: given }: { kind:
           />
         </div>
       )}
+
+      {phase === 0 && <StageSignIn it={!!text.labels} tool={slug ?? path ?? ""} />}
 
       {phase > 0 && (
         <div className="flex items-center justify-end">

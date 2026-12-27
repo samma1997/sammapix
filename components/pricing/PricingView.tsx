@@ -7,6 +7,7 @@
 import React, { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useSession } from "next-auth/react";
 import { useQueryParams } from "@/lib/use-query-params";
 import CheckoutButton from "@/components/ui/CheckoutButton";
 import MetaAddToWishlist from "@/components/tracking/MetaAddToWishlist";
@@ -103,6 +104,9 @@ function PaymentBanners({ isIt }: { isIt: boolean }) {
 export default function PricingView() {
   const pathname = usePathname() ?? "";
   const isIt = pathname.startsWith("/it");
+  // «Start free» porta ad accedere; chi è già dentro va agli strumenti.
+  const { status } = useSession();
+  const home = isIt ? "/it" : "/tools";
   const curr = isIt ? "€" : "$";
   const num = (s: string) => (isIt ? s.replace(".", ",") : s);
 
@@ -168,7 +172,7 @@ export default function PricingView() {
   const plans: { key: PlanKey; name: string; price: string; per: React.ReactNode; head: string; cell: string; cta: React.ReactNode }[] = [
     {
       key: "free", name: t.free, price: `${curr}0`, per: t.forever, head: "bg-white text-ink", cell: "bg-white text-ink",
-      cta: <Link href={isIt ? "/it" : "/tools"} className={`${btn} bg-ink text-white hover:bg-lime hover:text-ink`}>{t.startFree}</Link>,
+      cta: <Link href={status === "authenticated" ? home : `/auth/signin?callbackUrl=${encodeURIComponent(home)}`} className={`${btn} bg-ink text-white hover:bg-lime hover:text-ink`}>{t.startFree}</Link>,
     },
     {
       key: "day", name: t.day, price: `${curr}${num("2.99")}`, per: t.h24, head: "bg-lime text-ink", cell: "bg-[#F4FFDB] text-ink",
