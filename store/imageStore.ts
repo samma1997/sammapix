@@ -26,6 +26,8 @@ interface ImageStoreState {
   settings: ImageSettings;
   isProcessing: boolean;
   isZipping: boolean;
+  /** Set on compress-to pages: files are compressed on their own down to this size. */
+  targetBytes?: number;
 
   // Daily image usage
   dailyImagesUsed: number;
@@ -42,6 +44,7 @@ interface ImageStoreState {
   downloadFile: (id: string) => void;
   downloadAll: () => Promise<void>;
   setQuality: (quality: number) => void;
+  setTargetBytes: (bytes?: number) => void;
   setConvertToWebP: (value: boolean) => void;
   setAiRenameEnabled: (value: boolean) => void;
   setAiRenameLocale: (locale: string) => void;
@@ -155,6 +158,7 @@ export const useImageStore = create<ImageStoreState>()(
             quality: settings.quality,
             convertToWebP: settings.convertToWebP,
             removeExif: true,
+            targetBytes: get().targetBytes,
           },
           (progress) => {
             updateItem(id, { progress });
@@ -181,6 +185,7 @@ export const useImageStore = create<ImageStoreState>()(
           compressedName,
           savedBytes: result.savedBytes,
           savedPercent: result.savedPercent,
+          resizedTo: result.resizedTo,
           compressedPreviewUrl,
         });
 
@@ -246,6 +251,10 @@ export const useImageStore = create<ImageStoreState>()(
 
     setQuality: (quality: number) => {
       set((state) => { state.settings.quality = quality; });
+    },
+
+    setTargetBytes: (bytes?: number) => {
+      set((state) => { state.targetBytes = bytes; });
     },
 
     setConvertToWebP: (value: boolean) => {

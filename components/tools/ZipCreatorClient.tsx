@@ -284,7 +284,7 @@ export default function ZipCreatorClient() {
                 </div>
                 <button
                   onClick={() => removeItem(it.id)}
-                  className="opacity-0 group-hover:opacity-100 text-grey hover:text-[#B42318] transition-all shrink-0"
+                  className="opacity-0 group-hover:opacity-100 [@media(hover:none)]:opacity-100 text-grey hover:text-[#B42318] transition-all shrink-0"
                   aria-label={`Remove ${it.path}`}
                 >
                   <X size={15} strokeWidth={1.5} />

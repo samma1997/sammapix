@@ -11,6 +11,8 @@ export interface CompressConfig {
   convertToWebP: boolean;
   maxWidthOrHeight?: number;
   removeExif?: boolean;
+  /** Reach this size or less, whatever quality it takes (compress-to pages). */
+  targetBytes?: number;
 }
 
 function qualityToDecimal(quality: number): number {
@@ -24,6 +26,8 @@ export async function compressImage(
 ): Promise<CompressionResult> {
   const originalSize = file.size;
   onProgress?.(10);
+
+  if (config.targetBytes) return compressToTarget(file, config.targetBytes, onProgress);
 
   let resultBlob: Blob;
   let outputFormat: ImageFormat;
@@ -113,6 +117,86 @@ export async function compressImage(
     savedPercent,
     format: outputFormat,
   };
+}
+
+/**
+ * Finds the best quality that fits in `target` bytes. Lossy formats lower the quality
+ * first and lose pixels only below quality 50; PNG has no quality, so it loses pixels.
+ */
+async function compressToTarget(
+  file: File,
+  target: number,
+  onProgress?: (progress: number) => void
+): Promise<CompressionResult> {
+  const finish = (blob: Blob, format: ImageFormat, resizedTo?: string): CompressionResult => {
+    onProgress?.(100);
+    return { blob, originalSize: file.size, compressedSize: blob.size, ...calculateSavings(file.size, blob.size), format, resizedTo };
+  };
+  if (file.size <= target) return finish(file, getMimeOutputFormat(file.type));
+  if (file.type === "image/gif") {
+    throw new Error("GIFs are not supported here: only the first frame would be kept");
+  }
+
+  const bitmap = await createImageBitmap(file); // applies EXIF orientation
+  const { width, height } = bitmap;
+  const canvas = document.createElement("canvas");
+  const ctx = canvas.getContext("2d");
+  if (!ctx) throw new Error("Canvas context not available");
+
+  let mime = file.type === "image/png" || file.type === "image/webp" ? file.type : "image/jpeg";
+  const encode = (quality: number) =>
+    new Promise<Blob>((resolve, reject) =>
+      canvas.toBlob((b) => (b ? resolve(b) : reject(new Error("Could not compress this photo"))), mime, quality)
+    );
+
+  // iPhone browsers cannot draw more than about 16 megapixels.
+  const start = Math.min(1, Math.sqrt(16_000_000 / (width * height)));
+  let scale = start;
+  try {
+    for (let round = 0; round < 10; round++) {
+      canvas.width = Math.max(1, Math.round(width * scale));
+      canvas.height = Math.max(1, Math.round(height * scale));
+      const draw = () => {
+        if (mime === "image/jpeg") {
+          ctx.fillStyle = "#FFFFFF";
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+        }
+        ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+      };
+      draw();
+      onProgress?.(20 + round * 7);
+
+      let best = await encode(0.92);
+      if (mime === "image/webp" && best.type !== "image/webp") {
+        mime = "image/jpeg"; // Safari cannot write WebP
+        draw();
+        best = await encode(0.92);
+      }
+      if (best.size > target && mime !== "image/png") {
+        const top = best.size;
+        best = await encode(0.5);
+        if (best.size <= target) {
+          let low = 0.5;
+          let high = 0.92;
+          for (let i = 0; i < 5 && top > target; i++) {
+            const mid = (low + high) / 2;
+            const b = await encode(mid);
+            if (b.size <= target) {
+              best = b;
+              low = mid;
+            } else high = mid;
+          }
+        }
+      }
+      if (best.size <= target) {
+        return finish(best, getMimeOutputFormat(mime), scale < 1 ? `${canvas.width} × ${canvas.height}` : undefined);
+      }
+      scale *= Math.min(0.9, Math.max(0.3, Math.sqrt(target / best.size) * 0.97));
+    }
+  } finally {
+    bitmap.close();
+  }
+  throw new Error("This photo cannot be made that small");
 }
 
 // Canvas hard limit is ~16k px a side and memory grows with w*h, so we only

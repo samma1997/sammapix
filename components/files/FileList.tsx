@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { Download, Trash2, ImageOff, Lock } from "lucide-react";
 import { useImageStore } from "@/store/imageStore";
@@ -17,7 +17,7 @@ interface FileListProps {
 }
 
 export default function FileList({ onAiRename, onDownloadSuccess }: FileListProps) {
-  const { items, clearAll, downloadAll, downloadFile, isZipping } = useImageStore();
+  const { items, clearAll, downloadAll, downloadFile, isZipping, targetBytes } = useImageStore();
   const isIt = (usePathname() || "").startsWith("/it");
   const { data: session } = useSession();
   const isPro = (session?.user as { plan?: string })?.plan === "pro";
@@ -27,6 +27,13 @@ export default function FileList({ onAiRename, onDownloadSuccess }: FileListProp
   // Una foto sola: il pulsante grande scarica quella, gratis. Lo ZIP serve solo da due in su.
   const busy = items.some((i) => i.status !== "done" && i.status !== "error");
   const single = doneFiles.length === 1 && !busy ? doneFiles[0] : null;
+
+  // On a phone the result can land below the screen: bring the button into view.
+  const singleRef = useRef<HTMLButtonElement>(null);
+  const singleId = single?.id;
+  useEffect(() => {
+    if (singleId) singleRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }, [singleId]);
 
   if (items.length === 0) {
     return (
@@ -88,14 +95,20 @@ export default function FileList({ onAiRename, onDownloadSuccess }: FileListProp
             "animate-slide-up"
           )}
         >
+          {single && targetBytes && single.savedBytes === 0 && (
+            <p className="text-sm text-ink">
+              {isIt ? "Questa foto è già sotto il limite, non l'abbiamo toccata." : "This photo is already under the limit, so we left it as it is."}
+            </p>
+          )}
           {single ? (
             <button
+              ref={singleRef}
               type="button"
               onClick={() => {
                 downloadFile(single.id);
                 onDownloadSuccess?.();
               }}
-              className="inline-flex min-h-[56px] w-full items-center justify-center gap-2.5 bg-lime px-8 text-[17px] font-bold text-ink shadow-[inset_0_0_0_2px_#0A0A0A] transition-colors duration-200 ease-[cubic-bezier(.32,.72,0,1)] hover:bg-ink hover:text-white sm:ml-auto sm:w-auto"
+              className="mb-3 inline-flex min-h-[56px] w-full scroll-mb-24 items-center justify-center gap-2.5 bg-lime px-8 text-[17px] font-bold text-ink shadow-[inset_0_0_0_2px_#0A0A0A] transition-colors duration-200 ease-[cubic-bezier(.32,.72,0,1)] hover:bg-ink hover:text-white sm:ml-auto sm:w-auto"
             >
               <Download className="h-5 w-5" strokeWidth={2} />
               {isIt ? "Scarica" : "Download"}

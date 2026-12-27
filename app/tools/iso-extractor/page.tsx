@@ -61,7 +61,7 @@ const jsonLd = [
     "@type": "SoftwareApplication",
     name: "ISO Extractor",
     description:
-      "Browse and extract files from an ISO disc image entirely in your browser. Supports ISO9660 disc images. View the file list, download individual files, or export everything as a ZIP archive. No upload required — your files never leave your device.",
+      "Browse and extract files from an ISO disc image entirely in your browser. Supports ISO9660 and UDF disc images. View the file list, download individual files, or export everything as a ZIP archive. No upload required — your files never leave your device.",
     url: `${APP_URL}/tools/iso-extractor`,
     applicationCategory: "UtilitiesApplication",
     operatingSystem: "Web Browser",
@@ -78,7 +78,7 @@ const jsonLd = [
     },
     featureList: [
       "100% client-side processing — no upload ever",
-      "Supports ISO9660 disc images",
+      "Supports ISO9660 and UDF disc images",
       "Browse the full file and folder tree inside the ISO",
       "Download individual files with one click",
       "Export everything as a single .zip archive",
@@ -94,7 +94,7 @@ const jsonLd = [
         name: "Do I need to mount the ISO to extract files?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "No. This tool reads the ISO disc image directly in your browser using libarchive (WebAssembly). You can browse and extract files without mounting the image, burning a disc, or installing any software.",
+          text: "No. This tool reads the ISO disc image directly in your browser. You can browse and extract files without mounting the image, burning a disc, or installing any software.",
         },
       },
       {
@@ -126,7 +126,7 @@ const jsonLd = [
         name: "What disc formats does this tool support?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "This tool uses libarchive which supports the ISO9660 filesystem used by the vast majority of ISO files (software CDs/DVDs, Linux distros, Windows installers, game discs). Some disc images that use only the UDF filesystem (common on Blu-ray and some DVDs) may not be readable. If your ISO does not open, it is likely UDF-only.",
+          text: "ISO9660 (software CDs, Linux distros, older discs) and UDF (Windows installers, many DVDs). Files are read straight from the image, so images of several GB work too. Copy-protected or encrypted discs, such as many commercial movies and games, cannot be opened.",
         },
       },
       {
@@ -217,18 +217,15 @@ export default function IsoExtractorPage() {
             How does it work?
           </h2>
           <p className="text-[15px] md:text-base text-grey leading-[1.65]">
-            This tool uses libarchive compiled to WebAssembly to read the ISO9660 filesystem
-            directly in your browser. ISO9660 is the standard filesystem used on the vast majority
-            of disc images — operating system installers (Windows, Linux, macOS), software CDs,
-            and many game discs. The library parses the on-disc directory tree and extracts each
-            file into memory so you can download exactly what you need without mounting the image
-            or running any software.
+            This tool reads the file list of the disc image directly in your browser, then takes
+            only the parts you ask for. The image is not copied into memory, so discs of several
+            GB open too. You download exactly what you need without mounting the image or
+            installing any software.
           </p>
           <p className="text-[15px] md:text-base text-grey leading-[1.65] mt-3">
-            Note: some disc images (particularly Blu-ray and certain DVDs) use the UDF filesystem
-            instead of or in addition to ISO9660. UDF-only discs may not be readable with this
-            tool. If your ISO does not open, it is likely UDF-only — you will need dedicated
-            desktop software such as 7-Zip or IsoBuster for those.
+            It understands the two standard disc filesystems: ISO9660, used by software CDs and
+            Linux distributions, and UDF, used by Windows installers and many DVDs. Copy-protected
+            or encrypted discs, such as many commercial movies and games, cannot be opened.
           </p>
         </section>
 

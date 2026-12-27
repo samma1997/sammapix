@@ -23,6 +23,7 @@ export interface CompressClientProps {
   embedded?: boolean;
 }
 
+// 1 KB counted as 1000 bytes: the file is under the limit whichever way a form counts it.
 export default function CompressClient({ targetKB, embedded }: CompressClientProps = {}) {
   const isIt = (usePathname() || "").startsWith("/it");
   return (
@@ -37,13 +38,13 @@ export default function CompressClient({ targetKB, embedded }: CompressClientPro
               <strong className="text-ink ">
                 {targetKB >= 1024 ? `${targetKB / 1024} MB` : `${targetKB} KB`}
               </strong>
-              {" "}{isIt ? "— regola il cursore della qualità finché il risultato raggiunge questa dimensione" : "— adjust the quality slider until the output reaches this size"}
+              {" "}{isIt ? "o meno. Scegli la foto, al resto pensiamo noi." : "or less. Pick a photo, we do the rest."}
             </span>
           </div>
         </div>
       )}
 
-      <ToolInterface defaultMode="compress" toolName="compress" compactHero embedded={embedded} />
+      <ToolInterface defaultMode="compress" toolName="compress" compactHero embedded={embedded} targetBytes={targetKB ? targetKB * 1000 : undefined} />
 
       {/* Next-step suggestions- shown automatically when all files are done */}
       <section className="px-4 sm:px-6 pb-2">

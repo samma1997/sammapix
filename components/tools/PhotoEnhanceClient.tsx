@@ -182,6 +182,7 @@ export default function PhotoEnhanceClient() {
           prev.map((f) => (f.id === target.id ? { ...f, progress: pct } : f))
         );
       };
+      const startedAt = Date.now();
       try {
         const result = await enhancePhoto(target.file, onProgress);
         const url = URL.createObjectURL(result.blob);
@@ -202,9 +203,12 @@ export default function PhotoEnhanceClient() {
         trackEvent("photo_enhance_one_done", {
           size_in: result.originalSize,
           size_out: result.outputSize,
+          engine: result.engine,
+          seconds: Math.round((Date.now() - startedAt) / 1000),
         });
       } catch (e) {
         const msg = e instanceof Error ? e.message : "Failed";
+        trackEvent("photo_enhance_error", { message: msg.slice(0, 90), seconds: Math.round((Date.now() - startedAt) / 1000) });
         setFiles((prev) =>
           prev.map((f) =>
             f.id === target.id
@@ -244,6 +248,7 @@ export default function PhotoEnhanceClient() {
     const processedCount = filesRef.current.filter((f) => f.status === "done").length;
     if (processedCount > 0) {
       recordBatchRun("photo_enhance", processedCount);
+      trackEvent("tool_used", { tool_name: "photo-enhance", files_count: processedCount });
       const isLoggedIn = !!session?.user?.email;
       const decision = shouldShowUpsell("photo_enhance", isLoggedIn, isPro);
       if (decision.showModal) {
@@ -453,6 +458,7 @@ export default function PhotoEnhanceClient() {
                   {f.status === "error" && f.error && (
                     <span className="text-[#B42318]"> · {f.error}</span>
                   )}
+                  {f.status === "processing" && ` · ${f.progress < 35 ? "Loading the AI, only the first time" : `${f.progress}%`}`}
                 </p>
                 {f.status === "processing" && (
                   <div className="h-0.5 w-full bg-paper rounded overflow-hidden mt-1">

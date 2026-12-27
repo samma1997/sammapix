@@ -499,7 +499,7 @@ export default function IpaExtractorClient() {
                 {!entry.isDir && entry.blob && (
                   <button
                     onClick={() => downloadSingle(entry)}
-                    className="opacity-0 group-hover:opacity-100 inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium text-ink border border-ink rounded-md hover:bg-lime/50 transition-all"
+                    className="inline-flex min-h-11 shrink-0 md:min-h-0 items-center gap-1 px-3 py-2 text-xs font-medium text-ink border border-ink rounded-md hover:bg-lime/50 transition-colors"
                     aria-label={`Download ${basename(entry.name)}`}
                   >
                     <Download size={11} strokeWidth={1.5} />

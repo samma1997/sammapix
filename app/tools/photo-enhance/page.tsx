@@ -67,7 +67,7 @@ const faqs = [
   {
     question: "How does the AI photo enhancer work?",
     answer:
-      "SammaPix uses Swin2SR, an open-source vision transformer trained on millions of photo pairs. The model removes JPEG compression artifacts, sharpens blur, and upscales images 2x. Everything runs directly in your browser using WebGPU or WebAssembly. Your photos never leave your device.",
+      "SammaPix uses Swin2SR, an open-source vision transformer, when your device's graphics chip supports it, and a lighter ESRGAN model on older browsers. The model removes JPEG compression artifacts, sharpens blur, and upscales images 2x. Everything runs directly in your browser. Your photos never leave your device.",
   },
   {
     question: "Is it really free? Any signup needed?",
@@ -82,12 +82,12 @@ const faqs = [
   {
     question: "How long does it take?",
     answer:
-      "It depends on your computer and on the size of the photo. Count from a few seconds to a minute or more per photo. The first photo takes longer because the AI model (about 25 MB) is loaded first, then your browser keeps it.",
+      "It depends on your device and on the size of the photo. On a recent computer or phone count from a few seconds to about half a minute per photo, on older devices it can take longer. The first photo takes longer because the AI model (about 8 MB) is loaded first, then your browser keeps it.",
   },
   {
     question: "What format is the output?",
     answer:
-      "Output is always PNG at 2x the input dimensions (after the 1024px input cap). PNG is lossless, preserving the AI enhancement without any compression damage. If you need a smaller file for the web, run the result through our free Compress tool.",
+      "Output is always PNG at 2x the input size. Photos longer than 1024px are first reduced to 1024px, so the result is up to 2048px on the long side. PNG is lossless, preserving the AI enhancement without any compression damage. If you need a smaller file for the web, run the result through our free Compress tool.",
   },
   {
     question: "Does it remove scratches or restore black-and-white photos to color?",
@@ -103,7 +103,7 @@ const howToSteps = [
   },
   {
     title: "Click Enhance",
-    desc: "The AI processes the whole batch sequentially in your browser. Each photo takes ~5-15s.",
+    desc: "The AI processes the whole batch sequentially in your browser, one photo after the other.",
   },
   {
     title: "Download as ZIP",
@@ -265,7 +265,7 @@ export default function PhotoEnhancePage() {
           </h3>
           <div data-tts-skip className="rounded-2xl bg-paper p-5">
             <p className="text-[15px] md:text-base text-grey leading-[1.65]">
-              SammaPix AI Photo Enhancer is a free, browser-based batch tool that improves photo quality using Swin2SR, an open-source vision transformer. It removes JPEG compression artifacts, sharpens grain and soft details, and upscales images 2x — processing up to 20 photos at once on the free tier (500 on Pro). The AI runs entirely in your browser via WebGPU or WebAssembly, so your photos never leave your device. Output is lossless PNG at 2x the input dimensions.
+              SammaPix AI Photo Enhancer is a free, browser-based batch tool that improves photo quality using Swin2SR, an open-source vision transformer. It removes JPEG compression artifacts, sharpens grain and soft details, and upscales images 2x — processing up to 20 photos at once on the free tier (500 on Pro). The AI runs entirely in your browser, so your photos never leave your device. Output is lossless PNG at 2x the input dimensions.
             </p>
           </div>
         </div>

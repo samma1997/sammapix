@@ -39,6 +39,8 @@ export interface ProcessedFile {
   // Computed
   savedBytes?: number;
   savedPercent?: number;
+  /** Set when the photo had to be made smaller in pixels to reach the target size. */
+  resizedTo?: string;
 }
 
 export interface FileQueueItem {
@@ -54,4 +56,5 @@ export interface CompressionResult {
   savedBytes: number;
   savedPercent: number;
   format: ImageFormat;
+  resizedTo?: string;
 }

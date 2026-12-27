@@ -17,6 +17,7 @@ import JSZip from "jszip";
 import { saveAs } from "file-saver";
 import { useSession } from "next-auth/react";
 import { trackEvent } from "@/lib/analytics";
+import { readDisc } from "@/lib/disc-reader";
 import {
   incrementDownloadCount,
   shouldShowSuccessUpsell,
@@ -36,9 +37,15 @@ interface IsoEntry {
   name: string;
   size: number;
   isDir: boolean;
-  buffer?: ArrayBuffer;
+  buffer?: Blob; // a slice of the image: bytes are read only on download
   status: "pending" | "ready" | "error";
 }
+
+// Above this the browser cannot build one ZIP in memory.
+const ZIP_MAX_BYTES = 1.5 * 1024 ** 3;
+// The fallback engine copies the whole image into memory.
+const FALLBACK_MAX_BYTES = 1024 ** 3;
+const ROWS_SHOWN = 300;
 
 type UIState = "idle" | "loading" | "extracting" | "results" | "error";
 
@@ -47,7 +54,8 @@ type UIState = "idle" | "loading" | "extracting" | "results" | "error";
 function formatBytes(bytes: number): string {
   if (bytes < 1024) return `${bytes} B`;
   if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
-  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+  if (bytes < 1024 ** 3) return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+  return `${(bytes / 1024 ** 3).toFixed(1)} GB`;
 }
 
 function basename(path: string): string {
@@ -100,6 +108,7 @@ export default function IsoExtractorClient() {
   const [sourceFile, setSourceFile] = useState<File | null>(null);
   const [entries, setEntries]     = useState<IsoEntry[]>([]);
   const [progress, setProgress]   = useState(0);
+  const [search, setSearch]       = useState("");
   const [errorMsg, setErrorMsg]   = useState("");
   const [dragOver, setDragOver]   = useState(false);
   const [zipBuilding, setZipBuilding] = useState(false);
@@ -130,8 +139,24 @@ export default function IsoExtractorClient() {
     setSourceFile(file);
 
     let archive: LibArchiveObj | null = null;
+    const gb = Math.round((file.size / 1024 ** 3) * 10) / 10;
 
     try {
+      const disc = await readDisc(file).catch((err) => {
+        trackEvent("iso_extractor_error", { message: String(err?.message ?? err).slice(0, 90), gb, step: "reader" });
+        return null;
+      });
+      if (cancelRef.current) return;
+      if (disc && disc.length > 0) {
+        setEntries(disc.map((f) => ({ name: f.path, size: f.size, isDir: false, buffer: f.blob, status: f.blob.size === f.size ? "ready" : "error" })));
+        setUiState("results");
+        setProgress(100);
+        trackEvent("tool_used", { tool_name: "iso-extractor", files_count: disc.length });
+        trackEvent("iso_extractor_done", { files: disc.length });
+        return;
+      }
+      if (file.size > FALLBACK_MAX_BYTES) throw new Error("unreadable");
+
       archive = await openArchive(file);
 
       // ISO images are never password-protected, but we do a quick check
@@ -158,8 +183,7 @@ export default function IsoExtractorClient() {
       if (filesArray.length === 0) {
         await archive.close();
         setErrorMsg(
-          "No files found inside the ISO image. " +
-          "Some disc images use the UDF filesystem which may not be readable; ISO9660 images work best."
+          "No files found inside this disc image."
         );
         setUiState("error");
         return;
@@ -189,8 +213,7 @@ export default function IsoExtractorClient() {
       if (filteredTotal === 0) {
         await archive.close();
         setErrorMsg(
-          "No extractable files found. " +
-          "Some disc images use the UDF filesystem which may not be readable; ISO9660 images work best."
+          "No files found inside this disc image."
         );
         setUiState("error");
         return;
@@ -225,7 +248,7 @@ export default function IsoExtractorClient() {
             name: item.fullName,
             size: buf.byteLength,
             isDir: false,
-            buffer: buf,
+            buffer: new Blob([buf]),
             status: "ready",
           };
         } catch {
@@ -247,21 +270,8 @@ export default function IsoExtractorClient() {
     } catch (err: unknown) {
       try { await archive?.close(); } catch { /* ignore */ }
       if (cancelRef.current) return;
-      const msg = err instanceof Error ? err.message : "Could not read ISO image.";
-      // UDF-only discs will throw; give a friendly hint
-      if (
-        msg.toLowerCase().includes("udf") ||
-        msg.toLowerCase().includes("format") ||
-        msg.toLowerCase().includes("parse") ||
-        msg.toLowerCase().includes("read")
-      ) {
-        setErrorMsg(
-          "Could not read this disc image. " +
-          "Some disc images use the UDF filesystem which may not be readable; ISO9660 images work best."
-        );
-      } else {
-        setErrorMsg(msg || "Could not read ISO image.");
-      }
+      trackEvent("iso_extractor_error", { message: (err instanceof Error ? err.message : String(err)).slice(0, 90), gb, step: "fallback" });
+      setErrorMsg("Could not read this disc image. It may be damaged, not fully downloaded, or in a format we do not support.");
       setUiState("error");
     }
   }, []);
@@ -271,7 +281,8 @@ export default function IsoExtractorClient() {
   const handleFile = useCallback(
     (file: File) => {
       if (!file.name.toLowerCase().endsWith(".iso")) {
-        setErrorMsg("Please select a valid .iso file.");
+        trackEvent("iso_extractor_error", { message: "not iso", step: "pick" });
+        setErrorMsg("This is not an .iso file. Please choose a file that ends in .iso.");
         setUiState("error");
         return;
       }
@@ -352,6 +363,7 @@ export default function IsoExtractorClient() {
     setEntries([]);
     setProgress(0);
     setErrorMsg("");
+    setSearch("");
   }, []);
 
   // ── Derived ───────────────────────────────────────────────────────────────
@@ -360,6 +372,8 @@ export default function IsoExtractorClient() {
   const dirEntries   = entries.filter((e) => e.isDir);
   const readyEntries = entries.filter((e) => !e.isDir && e.status === "ready");
   const totalUnpacked = totalBytes(entries);
+  const query = search.trim().toLowerCase();
+  const found = query ? entries.filter((e) => e.name.toLowerCase().includes(query)) : entries;
 
   // ── JSX ───────────────────────────────────────────────────────────────────
 
@@ -405,7 +419,7 @@ export default function IsoExtractorClient() {
             Files never leave your device. 100% in-browser.
           </span>
           <p className="text-xs text-grey mt-1">
-            ISO9660 disc images supported. No mount, no burn needed.
+            ISO9660 and UDF discs, large ones too. No mount, no burn needed.
           </p>
         </div>
       )}
@@ -449,8 +463,7 @@ export default function IsoExtractorClient() {
             {errorMsg || "Could not open this disc image."}
           </p>
           <p className="text-xs text-grey ">
-            Some disc images use the UDF filesystem which may not be readable;
-            ISO9660 images work best.
+            We read ISO9660 and UDF discs. Copy-protected or encrypted discs cannot be opened.
           </p>
           <button
             onClick={handleReset}
@@ -486,6 +499,12 @@ export default function IsoExtractorClient() {
             </div>
           </div>
 
+          {fileEntries.some((e) => e.status === "error") && (
+            <p className="rounded-xl border border-[#B42318] px-4 py-3 text-sm text-ink">
+              Some files are missing from this image. It is probably not fully downloaded: download the .iso again to get them.
+            </p>
+          )}
+
           {/* Actions row */}
           <div className="flex items-center justify-between gap-2">
             <p className="text-xs text-grey ">
@@ -509,7 +528,7 @@ export default function IsoExtractorClient() {
           </div>
 
           {/* Download all as ZIP — moment of value */}
-          {fileEntries.length > 1 && (
+          {fileEntries.length > 1 && totalUnpacked <= ZIP_MAX_BYTES && (
             <div className="flex items-center gap-3 px-4 py-3.5 bg-white border border-hair rounded-xl">
               <div className="w-9 h-9 rounded-lg bg-lime/50 flex items-center justify-center shrink-0">
                 <FolderArchive size={17} className="text-ink" strokeWidth={1.75} />
@@ -539,9 +558,20 @@ export default function IsoExtractorClient() {
             </div>
           )}
 
+          {entries.length > 20 && (
+            <input
+              type="search"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder={`Search ${fileEntries.length} files`}
+              aria-label="Search files"
+              className="w-full rounded-xl border border-ink bg-white px-4 py-3 text-base text-ink placeholder:text-grey"
+            />
+          )}
+
           {/* File list */}
           <div className="border border-hair rounded-xl overflow-hidden divide-y divide-hair ">
-            {entries.map((entry) => (
+            {found.slice(0, ROWS_SHOWN).map((entry) => (
               <div
                 key={entry.name}
                 className={[
@@ -575,12 +605,14 @@ export default function IsoExtractorClient() {
                 {!entry.isDir && entry.status === "ready" && entry.buffer ? (
                   <button
                     onClick={() => downloadSingle(entry)}
-                    className="opacity-0 group-hover:opacity-100 inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium text-ink border border-ink rounded-md hover:bg-lime/50 transition-all"
+                    className="inline-flex min-h-11 shrink-0 md:min-h-0 items-center gap-1 px-3 py-2 text-xs font-medium text-ink border border-ink rounded-md hover:bg-lime/50 transition-colors"
                     aria-label={`Download ${basename(entry.name)}`}
                   >
                     <Download size={11} strokeWidth={1.5} />
                     Download
                   </button>
+                ) : entry.status === "error" ? (
+                  <span className="shrink-0 text-xs font-medium text-[#B42318]">Incomplete</span>
                 ) : !entry.isDir && entry.status === "pending" ? (
                   <Loader2
                     size={14}
@@ -591,6 +623,13 @@ export default function IsoExtractorClient() {
               </div>
             ))}
           </div>
+
+          {found.length > ROWS_SHOWN && (
+            <p className="text-sm text-ink text-center">
+              Showing {ROWS_SHOWN} of {found.length}. Use the search to find a file.
+            </p>
+          )}
+          {found.length === 0 && <p className="text-sm text-ink text-center">No file matches your search.</p>}
 
           <p className="text-xs text-grey text-center">
             Folder structure is preserved exactly as stored on the disc.

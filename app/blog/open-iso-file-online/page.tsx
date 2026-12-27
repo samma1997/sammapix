@@ -187,7 +187,7 @@ const faqSchema = {
       name: "Can I open a Windows install ISO to get files out of it?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Yes, for files in the ISO9660 layer. Windows install ISOs (from Microsoft's official download page) use a hybrid ISO9660+UDF filesystem. The browser tool reads the ISO9660 layer, which gives you access to many of the setup files. For the main installation data inside the install.wim or install.esd file (which is a separate archive format within the ISO), you would need a desktop tool like 7-Zip or DISM to extract the Windows image payload.",
+        text: "Yes. Windows install ISOs (from Microsoft's official download page) store their files in UDF, and the browser tool reads it, including images of several GB. For the main installation data inside the install.wim or install.esd file (which is a separate archive format within the ISO), you would need a desktop tool like 7-Zip or DISM to extract the Windows image payload.",
       },
     },
     {
@@ -254,7 +254,7 @@ export default function OpenIsoFileOnlinePage() {
           "Double-clicking an ISO on Windows or macOS mounts it as a virtual drive — useful for running installers, but unnecessary if you just need files out of it.",
           "Extraction means reading the disc image and downloading the files inside. Mounting means attaching the ISO to the OS as a virtual disc. Burning writes it to physical media. For file access, extraction is the direct path.",
           "The browser-based ISO tool reads ISO9660 disc images without mounting or burning. No upload. No virtual drive. No install required.",
-          "ISO9660 is the standard for software installers, Linux distributions, and classic PC games. UDF-only discs (some DVDs/Blu-rays) and console ISOs require desktop tools.",
+          "ISO9660 is the standard for software installers, Linux distributions, and classic PC games. UDF, used by Windows installers and many DVDs, opens too. Console ISOs and copy-protected discs require other tools.",
           "You can browse the full file tree, download individual files, or export all ISO contents as a ZIP.",
           "Verify no upload with your browser DevTools: open the Network panel and confirm zero outgoing requests while the tool processes your file.",
         ]}
@@ -443,7 +443,7 @@ export default function OpenIsoFileOnlinePage() {
               <tr>
                 <td className="p-3 border border-hair text-grey font-medium">Open UDF-only disc images</td>
                 <td className="p-3 border border-hair text-grey">No</td>
-                <td className="p-3 border border-hair text-grey">Only ISO9660 (and hybrid ISO9660+UDF via the ISO9660 layer). UDF-only needs 7-Zip or IsoBuster.</td>
+                <td className="p-3 border border-hair text-grey">Yes, UDF and ISO9660. Copy-protected or encrypted discs cannot be opened.</td>
               </tr>
               <tr>
                 <td className="p-3 border border-hair text-grey font-medium">Open console game ISOs</td>
@@ -508,7 +508,7 @@ export default function OpenIsoFileOnlinePage() {
         </ol>
 
         <p className="text-sm text-grey leading-relaxed mb-3">
-          If the tool shows an error about the filesystem not being recognised, the ISO likely uses UDF or a proprietary format rather than ISO9660. See the alternatives section below for the right tool in that case.
+          If the tool shows an error about the filesystem not being recognised, the ISO is probably damaged, not fully downloaded, or in a proprietary format rather than ISO9660 or UDF. See the alternatives section below for the right tool in that case.
         </p>
 
         {/* ── Section 5: ISO9660 explained ─────────────────────────────────── */}
@@ -540,7 +540,7 @@ export default function OpenIsoFileOnlinePage() {
             <strong className="text-ink">ISO9660 + Rock Ridge extension:</strong> adds Unix permissions, symlinks, and long filenames for Linux compatibility. Linux live discs and installers commonly use Rock Ridge. Files are accessible; Unix-specific metadata is not preserved on download.
           </li>
           <li className="text-sm text-grey ml-5 mb-2 list-disc">
-            <strong className="text-ink">Hybrid ISO9660 + UDF:</strong> many modern disc images include both layers for maximum compatibility. The browser tool reads the ISO9660 layer. File access works normally.
+            <strong className="text-ink">Hybrid ISO9660 + UDF:</strong> many modern disc images include both layers for maximum compatibility. The browser tool reads the UDF layer first, which holds the full file list, and falls back to ISO9660.
           </li>
         </ul>
 
@@ -630,7 +630,7 @@ export default function OpenIsoFileOnlinePage() {
         </p>
 
         <p className="text-sm text-grey leading-relaxed mb-3">
-          <strong className="text-ink">Best for:</strong> UDF-only discs, console game ISOs, proprietary formats, very large disc images, repeated batch use.
+          <strong className="text-ink">Best for:</strong> console game ISOs, proprietary formats, saving every file of a very large disc at once, repeated batch use.
         </p>
 
         <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
@@ -638,7 +638,7 @@ export default function OpenIsoFileOnlinePage() {
         </h3>
 
         <p className="text-sm text-grey leading-relaxed mb-3">
-          Open in any browser, drop the ISO, browse the file tree, download files or export as ZIP. No installation. No upload. ISO9660 and hybrid ISO9660+UDF supported. Works on any device with a browser.
+          Open in any browser, drop the ISO, browse the file tree, download files or export as ZIP. No installation. No upload. ISO9660 and UDF supported. Works on any device with a browser.
         </p>
 
         <p className="text-sm text-grey leading-relaxed mb-3">

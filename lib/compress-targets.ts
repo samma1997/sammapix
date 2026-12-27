@@ -141,7 +141,7 @@ const ALL_TARGETS: CompressTarget[] = [
     faqs: [
       {
         q: "How do I compress an image to exactly 5 KB?",
-        a: "First resize your image to a very small dimension (under 150×150 px) using our Resize tool. Then open the Compress tool, set quality to 20-40%, and download. For icons and logos, PNG with reduced colors often works better than JPEG.",
+        a: "Choose your image in the tool above: it lowers the quality, and the pixels when needed, until the file fits. For icons and logos you get a sharper result if you first resize the image to under 150×150 px with our Resize tool.",
       },
       {
         q: "What can I use a 5 KB image for?",
@@ -189,7 +189,7 @@ const ALL_TARGETS: CompressTarget[] = [
     faqs: [
       {
         q: "How do I compress an image to exactly 10 KB?",
-        a: "Upload your image to SammaPix Compress and lower the quality slider until the output shows 10 KB or less. If the image is too large, resize it to under 400 px first using our Resize tool, then compress again.",
+        a: "Choose your image in the tool above. It compresses the photo down to 10 KB or less on its own, then you download it. Large photos also lose pixels to fit such a small size, so for more control resize to under 400 px first with our Resize tool.",
       },
       {
         q: "Is 10 KB enough for a web thumbnail?",
@@ -237,7 +237,7 @@ const ALL_TARGETS: CompressTarget[] = [
     faqs: [
       {
         q: "How do I compress a photo to exactly 15 KB?",
-        a: "Open SammaPix Compress, drop your image, and adjust the quality slider downward. For a typical 2-5 MB phone photo, quality 35-55% will usually land around 15 KB. If not, resize the image to under 500 px first.",
+        a: "Choose your image in the tool above and it brings the file down to 15 KB or less on its own. A 2-5 MB phone photo also has to become smaller in pixels to fit: the tool tells you the new size. For more control, resize to under 500 px first.",
       },
       {
         q: "Is 15 KB good enough for a profile picture?",
@@ -381,7 +381,7 @@ const ALL_TARGETS: CompressTarget[] = [
     faqs: [
       {
         q: "How do I compress an image to exactly 20 KB?",
-        a: "Upload your image to SammaPix Compress, set the target quality slider low (around 30-50%), and download. If the file is still too large, reduce the resolution first using our Resize tool, then compress again.",
+        a: "Choose your image in the tool above. It finds the best quality that fits the limit, makes the photo smaller in pixels only when quality alone is not enough, and gives you the file to download.",
       },
       {
         q: "Will compressing to 20 KB ruin my image quality?",
@@ -420,7 +420,7 @@ const ALL_TARGETS: CompressTarget[] = [
     useCase:
       "Ideal for government forms, visa applications, and official document uploads where a strict 25 KB limit is enforced.",
     tips: [
-      "Many visa portals require exactly 25 KB — set quality to 40-60% and verify the output size before uploading.",
+      "Many visa portals require exactly 25 KB — this tool brings the photo under it on its own.",
       "Resize to 500×500 px first, then compress — this combination consistently hits the 25 KB target.",
       "If JPEG compression is not enough, convert to WebP and then back to JPEG at lower quality for a smaller file.",
       "Remove EXIF metadata (GPS, camera info) to shave an extra 2-5 KB off the file size.",
@@ -428,7 +428,7 @@ const ALL_TARGETS: CompressTarget[] = [
     faqs: [
       {
         q: "How can I compress a photo to under 25 KB for a visa application?",
-        a: "Use SammaPix Compress with the quality slider set to around 40-55%. If the result is still over 25 KB, resize the image to 500×500 px first, then compress again. Most visa portals accept JPEG format.",
+        a: "Choose the photo in the tool above and it comes out at 25 KB or less. If the portal also asks for exact pixels, resize the photo first with our Resize tool, then compress it here. Most visa portals accept JPEG format.",
       },
       {
         q: "Is 25 KB enough for a clear photo?",
@@ -484,7 +484,7 @@ const ALL_TARGETS: CompressTarget[] = [
       },
       {
         q: "Can I batch compress multiple images to 50 KB?",
-        a: "Yes. Use SammaPix Compress to upload multiple images at once. Set the quality slider to your target, compress all, and download them individually or as a ZIP file.",
+        a: "Yes. Choose several images together and each one is compressed to the target on its own. Download them one by one for free, or all together as a ZIP with a Day Pass or Pro.",
       },
       {
         q: "What format works best at 50 KB?",
@@ -525,11 +525,11 @@ const ALL_TARGETS: CompressTarget[] = [
     faqs: [
       {
         q: "How do I compress an image to 100 KB without losing quality?",
-        a: "Open SammaPix Compress, drop your image, and lower the quality slider until output meets 100 KB — for most photos that means quality 50-65% on JPEG or 60-75% on WebP. For images larger than 3000 px on the long edge, resize to 1200 px first; the resize alone often gets you to 100 KB at quality 80%. SammaPix runs entirely in your browser using the Canvas API — your image never uploads to a server.",
+        a: "Choose your image in the tool above. It finds the highest quality that fits in 100 KB and, only if the photo is very large, also makes it smaller in pixels. SammaPix runs entirely in your browser using the Canvas API — your image never uploads to a server.",
       },
       {
         q: "SammaPix vs TinyPNG for 100 KB compression: which is better?",
-        a: "TinyPNG produces excellent automatic results around 100-200 KB but uploads every image to its servers and limits free use to 5 MB per file. SammaPix gives you a quality slider to hit exactly 100 KB on any file size, runs 100% in your browser (zero upload), and has no per-file size limit on the free tier. For privacy-sensitive photos or batch work, SammaPix wins. For one-off automatic optimization without configuring a slider, TinyPNG is faster.",
+        a: "TinyPNG produces excellent automatic results around 100-200 KB but uploads every image to its servers and limits free use to 5 MB per file. SammaPix brings the photo to 100 KB or less on its own, runs 100% in your browser (zero upload), and takes files up to 20 MB for free. If you need a precise size or do not want to upload the photo, use SammaPix. If you only want a lighter file and the exact size does not matter, TinyPNG works well too.",
       },
       {
         q: "Is 100 KB good quality for a website?",
@@ -773,7 +773,7 @@ const ALL_TARGETS: CompressTarget[] = [
       },
       {
         q: "How do I compress an image to exactly 2 MB?",
-        a: "Upload your image to SammaPix Compress and set quality to 90-95%. Most high-resolution photos (4000+ px) will compress to around 2 MB at these settings. Adjust the quality slider until you hit your target.",
+        a: "Choose your image in the tool above: it finds the highest quality that fits in 2 MB, usually with no visible difference, and you download the result. A photo already under 2 MB is left exactly as it is.",
       },
       {
         q: "Is 2 MB suitable for email attachments?",
@@ -913,7 +913,7 @@ const ALL_TARGETS: CompressTarget[] = [
     faqs: [
       {
         q: "How do I compress my photo to under 35 KB for an exam form?",
-        a: "Resize the photo to the required dimensions (commonly 200×230 px for Indian exam forms), then open SammaPix Compress and set quality to around 60-70% until the output reads 35 KB or less. Download as JPEG — this is the format most portals require.",
+        a: "Resize the photo to the required dimensions first (commonly 200×230 px for Indian exam forms), then choose it in the tool above: it comes out at 35 KB or less. Download as JPEG — this is the format most portals require.",
       },
       {
         q: "Which exams require a 35 KB photo?",
@@ -925,7 +925,7 @@ const ALL_TARGETS: CompressTarget[] = [
       },
       {
         q: "The portal rejected my photo for being too large — what now?",
-        a: "Re-open the image in SammaPix, lower the quality slider a few more points, and confirm the output is comfortably under 35 KB (aim for 30-33 KB to leave margin). Also ensure the dimensions match the form's pixel requirements, as some portals check both.",
+        a: "Check the dimensions and the format: many portals refuse a photo of the right weight with the wrong pixels, or a PNG instead of a JPEG. If the file is still refused, compress it to 30 KB to leave some margin.",
       },
     ],
     related: ["20kb", "25kb", "45kb", "50kb"],
@@ -1057,7 +1057,7 @@ const ALL_TARGETS: CompressTarget[] = [
     faqs: [
       {
         q: "How do I compress an image to 70 KB?",
-        a: "Open SammaPix Compress, drop the image, and lower the quality slider until the output reads 70 KB or just below. For larger source photos, resize to under 600 px first, then fine-tune the quality.",
+        a: "Choose the image in the tool above and it comes out at 70 KB or less, with the best quality that fits. For larger source photos, resizing to under 600 px first keeps more detail.",
       },
       {
         q: "Is 70 KB good for a blog thumbnail?",
@@ -1345,7 +1345,7 @@ const ALL_TARGETS: CompressTarget[] = [
     faqs: [
       {
         q: "How do I compress a photo to under 3 MB?",
-        a: "Open SammaPix Compress and lower the quality slider to around 90-94% — most high-resolution photos drop under 3 MB while staying visually identical. If needed, resize to about 4000 px on the long edge first.",
+        a: "Choose your image in the tool above: it finds the highest quality that fits in 3 MB, usually with no visible difference. A photo already under 3 MB is left exactly as it is.",
       },
       {
         q: "Why do upload forms limit files to 3 MB?",

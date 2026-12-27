@@ -169,7 +169,7 @@ export default async function CompressToSizePage({
 
       <div className="px-4 md:px-14">
         <QuickAnswer>
-          To compress an image to <b>{target.sizeLabel}</b> ({bytes} bytes) for free, drop it in the tool below, lower the quality until the file is at or under {target.sizeLabel} and download. It runs in your browser: no upload, no signup, no watermark.
+          To compress an image to <b>{target.sizeLabel}</b> ({bytes} bytes) for free, drop it in the tool below: it comes out at {target.sizeLabel} or less on its own, then you download it. It runs in your browser: no upload, no signup, no watermark.
         </QuickAnswer>
       </div>
 
@@ -183,7 +183,7 @@ export default async function CompressToSizePage({
         title={`How to compress to ${target.sizeLabel}`}
         steps={[
           "Drop your image in the tool above. JPEG, PNG, WebP and GIF work.",
-          `Lower the quality until the file is at or under ${target.sizeLabel}. Lower quality means a smaller file.`,
+          `The tool finds the best quality that fits in ${target.sizeLabel}. A photo already under the limit is left as it is.`,
           "Download the compressed image. Compression runs in your browser.",
         ]}
       />

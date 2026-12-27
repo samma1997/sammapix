@@ -7,7 +7,7 @@
  * responsive while the model processes the image.
  *
  * Protocol:
- *   main → worker: { type: "enhance", imageBitmap, maxInputDim }
+ *   main → worker: { type: "enhance", imageBitmap, maxInputDim, device }
  *   worker → main: { type: "progress", value: number }
  *                | { type: "done", imageData, width, height }
  *                | { type: "error", message: string }
@@ -19,16 +19,20 @@ declare const self: DedicatedWorkerGlobalScope;
 
 env.allowLocalModels = false;
 
+export type EnhanceDevice = "webgpu" | "wasm";
+
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 let cachedPipeline: any = null;
 
+// The light Swin2SR (about 8 MB). The "classical" one took about 30 s per tile on the CPU:
+// minutes per photo on a computer, and almost nobody finished on a phone.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-async function getPipeline(): Promise<any> {
+async function getPipeline(device: EnhanceDevice): Promise<any> {
   if (cachedPipeline) return cachedPipeline;
-  cachedPipeline = await pipeline(
-    "image-to-image",
-    "Xenova/swin2SR-classical-sr-x2-64"
-  );
+  cachedPipeline = await pipeline("image-to-image", "Xenova/swin2SR-lightweight-x2-64", {
+    device,
+    dtype: device === "webgpu" ? "fp32" : "q8", // fp16 fails on this model
+  });
   return cachedPipeline;
 }
 
@@ -36,15 +40,16 @@ interface EnhanceMessage {
   type: "enhance";
   imageBitmap: ImageBitmap;
   maxInputDim: number;
+  device: EnhanceDevice;
 }
 
 self.addEventListener("message", async (e: MessageEvent<EnhanceMessage>) => {
   if (e.data?.type !== "enhance") return;
-  const { imageBitmap, maxInputDim } = e.data;
+  const { imageBitmap, maxInputDim, device } = e.data;
 
   try {
     self.postMessage({ type: "progress", value: 5 });
-    const upscaler = await getPipeline();
+    const upscaler = await getPipeline(device);
     self.postMessage({ type: "progress", value: 35 });
 
     // Downscale very large inputs to keep memory + inference under control.

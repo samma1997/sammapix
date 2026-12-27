@@ -64,7 +64,7 @@ export default async function ComprimiADimensioneLeafPage({
   const faqs = [
     {
       q: `Come comprimo un'immagine a ${size}?`,
-      a: `Trascina la foto nello strumento qui sopra e regola la qualità finché il file scende a ${size} o meno. Tutto avviene nel browser, senza caricare nulla su alcun server.`,
+      a: `Trascina la foto nello strumento qui sopra: la porta da solo a ${size} o meno, poi la scarichi. Tutto avviene nel browser, senza caricare nulla su alcun server.`,
     },
     {
       q: "Le mie foto vengono caricate su un server?",
@@ -104,7 +104,7 @@ export default async function ComprimiADimensioneLeafPage({
 
   const steps = [
     `Apri lo strumento e trascina la tua immagine nell'area di caricamento. Sono supportati JPG, PNG, WebP e GIF.`,
-    `Regola il cursore della qualità finché il peso del file arriva a ${size} o meno. Qualità più bassa, file più leggero.`,
+    `Lo strumento trova la qualità migliore che sta in ${size}. Se la foto è già sotto il limite, resta com'è.`,
     `Scarica subito l'immagine compressa. Tutto avviene nel browser: le tue foto non lasciano mai il dispositivo.`,
   ];
 

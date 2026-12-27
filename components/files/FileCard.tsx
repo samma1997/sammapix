@@ -81,10 +81,12 @@ export default function FileCard({ file, onAiRename, onDownloadSuccess }: FileCa
           <div className="flex items-center gap-2 mt-0.5">
             {isDone && file.compressedSize !== undefined ? (
               <>
-                <span className="text-xs text-grey dark:text-[#525252] line-through">
-                  {formatBytes(file.originalSize)}
-                </span>
-                <span className="text-xs text-grey dark:text-[#A3A3A3]">
+                {file.compressedSize !== file.originalSize && (
+                  <span className="whitespace-nowrap text-xs text-grey dark:text-[#525252] line-through">
+                    {formatBytes(file.originalSize)}
+                  </span>
+                )}
+                <span className="whitespace-nowrap text-xs text-grey dark:text-[#A3A3A3]">
                   {formatBytes(file.compressedSize)}
                 </span>
                 {file.savedPercent !== undefined && file.savedPercent > 0 && (
@@ -99,6 +101,10 @@ export default function FileCard({ file, onAiRename, onDownloadSuccess }: FileCa
               </span>
             )}
           </div>
+
+          {file.resizedTo && (
+            <p className="mt-0.5 text-xs text-grey">Now {file.resizedTo} pixels, to fit the size</p>
+          )}
 
           {/* Progress bar */}
           {isProcessing && (

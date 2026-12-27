@@ -1067,7 +1067,7 @@ export default function AiOrganizeClient() {
                           </span>
                         )}
                         <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors flex items-center justify-center">
-                          <Eye className="h-5 w-5 text-white opacity-0 group-hover:opacity-100 transition-opacity" strokeWidth={1.5} />
+                          <Eye className="h-5 w-5 text-white opacity-0 group-hover:opacity-100 [@media(hover:none)]:opacity-100 transition-opacity" strokeWidth={1.5} />
                         </div>
                       </div>
 
@@ -1101,7 +1101,7 @@ export default function AiOrganizeClient() {
                             </p>
                             <button
                               onClick={() => startEditName(f.id, f.aiSuggestedName ?? f.name)}
-                              className="p-0.5 text-grey hover:text-ink shrink-0 opacity-0 group-hover:opacity-100 transition-opacity"
+                              className="p-0.5 text-grey hover:text-ink shrink-0 opacity-0 group-hover:opacity-100 [@media(hover:none)]:opacity-100 transition-opacity"
                             >
                               <Pencil className="h-3 w-3" strokeWidth={1.5} />
                             </button>
@@ -1112,7 +1112,7 @@ export default function AiOrganizeClient() {
                           <span className="text-[10px] text-grey">{formatFileSize(f.file.size)}</span>
                           <button
                             onClick={() => removeFile(f.id)}
-                            className="p-0.5 text-grey hover:text-[#B42318] opacity-0 group-hover:opacity-100 transition-all"
+                            className="p-0.5 text-grey hover:text-[#B42318] opacity-0 group-hover:opacity-100 [@media(hover:none)]:opacity-100 transition-all"
                           >
                             <Trash2 className="h-3 w-3" strokeWidth={1.5} />
                           </button>

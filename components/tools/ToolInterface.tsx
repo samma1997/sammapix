@@ -31,9 +31,11 @@ interface ToolInterfaceProps {
    *  third-party ad, big Go-Pro CTA) so the tool can live inline inside an article.
    *  The drop zone + the batch/ZIP Pro gate stay — that is the real conversion path. */
   embedded?: boolean;
+  /** Compress on its own, as soon as a photo is chosen, down to this size. */
+  targetBytes?: number;
 }
 
-export default function ToolInterface({ defaultMode, toolName, compactHero, embedded }: ToolInterfaceProps) {
+export default function ToolInterface({ defaultMode, toolName, compactHero, embedded, targetBytes }: ToolInterfaceProps) {
   const {
     items,
     aiRenameFile,
@@ -44,6 +46,9 @@ export default function ToolInterface({ defaultMode, toolName, compactHero, embe
     clearAll,
     settings,
     setAiRenameDirective,
+    setTargetBytes,
+    processAll,
+    isProcessing,
   } = useImageStore();
   const { data: session } = useSession();
   const isPro = (session?.user as { plan?: string })?.plan === "pro";
@@ -69,6 +74,16 @@ export default function ToolInterface({ defaultMode, toolName, compactHero, embe
       setAiRenameEnabled(true);
     }
   }, [defaultMode, setConvertToWebP, setAiRenameEnabled]);
+
+  useEffect(() => {
+    setTargetBytes(targetBytes);
+    return () => setTargetBytes(undefined);
+  }, [targetBytes, setTargetBytes]);
+
+  const hasQueued = items.some((i) => i.status === "queued");
+  useEffect(() => {
+    if (targetBytes && hasQueued && !isProcessing) void processAll();
+  }, [targetBytes, hasQueued, isProcessing, processAll]);
 
   useEffect(() => {
     if (session?.user?.email) {
@@ -132,7 +147,7 @@ export default function ToolInterface({ defaultMode, toolName, compactHero, embe
           <DropZone toolName={toolName} onLimitReached={handleFilesLimit} />
 
           {/* Settings toolbar- appare dopo upload */}
-          {hasFiles && (
+          {hasFiles && !targetBytes && (
             <div className="mt-3">
               <SettingsToolbar onAiRenameClick={() => handleAiRenameClick()} mode={defaultMode} />
             </div>

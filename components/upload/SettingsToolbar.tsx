@@ -200,7 +200,7 @@ export default function SettingsToolbar({ onAiRenameClick, showWebPToggle = fals
         <Button
           variant="primary"
           size="md"
-          className="shrink-0"
+          className="min-h-[52px] w-full shrink-0 text-base font-bold sm:min-h-11 sm:w-auto"
           disabled={!hasQueuedItems || isProcessing}
           loading={isProcessing}
           onClick={processAll}

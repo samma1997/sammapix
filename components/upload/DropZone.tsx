@@ -92,13 +92,16 @@ export default function DropZone({ onFilesAdded, className, toolName = "compress
   });
 
   const canAddMore = items.length < maxFiles;
+  // Once there are photos the next step matters more: the drop area becomes a thin strip.
+  const slim = items.length > 0;
 
   return (
     <div
       {...getRootProps()}
       className={cn(
         "relative flex flex-col items-center justify-center gap-3",
-        "w-full py-14 px-6 rounded-lg cursor-pointer",
+        "w-full px-6 rounded-lg cursor-pointer",
+        slim ? "py-4" : "py-14",
         "border-[1.5px] border-dashed border-hair bg-paper",
         "transition-all duration-150",
         isDragActive && !isDragReject && "border-brand border-solid bg-brand-light",
@@ -114,6 +117,7 @@ export default function DropZone({ onFilesAdded, className, toolName = "compress
       <div
         className={cn(
           "flex items-center justify-center h-10 w-10 rounded-lg border border-hair bg-white transition-colors",
+          slim && "hidden",
           isDragActive && !isDragReject && "border-brand bg-brand-light",
           isDragReject && "border-error bg-error-light"
         )}
@@ -165,12 +169,12 @@ export default function DropZone({ onFilesAdded, className, toolName = "compress
         ) : (
           <>
             <p className="text-sm font-medium text-ink">
-              {isIt ? "Trascina qui le immagini o " : "Drop images here or "}
+              {slim ? "" : isIt ? "Trascina qui le immagini o " : "Drop images here or "}
               <span className="text-ink underline underline-offset-2">
-                {isIt ? "clicca per caricare" : "click to upload"}
+                {slim ? (isIt ? "Aggiungi altre foto" : "Add more photos") : isIt ? "clicca per caricare" : "click to upload"}
               </span>
             </p>
-            <p className="text-xs text-grey mt-1">
+            <p className={cn("text-xs text-grey mt-1", slim && "hidden")}>
               {isIt ? `PNG, JPG, WebP, GIF, HEIC, fino a ${Math.round(maxFileSize / (1024 * 1024))}MB ciascuno` : `PNG, JPG, WebP, GIF, HEIC, up to ${Math.round(maxFileSize / (1024 * 1024))}MB each`}
             </p>
             {heicNote && (
@@ -178,7 +182,7 @@ export default function DropZone({ onFilesAdded, className, toolName = "compress
                 {heicNote}
               </p>
             )}
-            <div onClick={(e) => e.stopPropagation()}>
+            <div className={cn(slim && "hidden")} onClick={(e) => e.stopPropagation()}>
             <ImportSourceButtons
               onFilesImported={async (files) => {
                 const valid = await prepareFiles(files);

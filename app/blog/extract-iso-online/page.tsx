@@ -179,7 +179,7 @@ const faqSchema = {
       name: "What is the difference between ISO9660 and UDF?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "ISO9660 is the original CD-ROM filesystem standard from 1988. It is widely supported and used for software installers, Linux distributions, and many game discs. UDF (Universal Disc Format) is a newer standard used primarily for DVDs, Blu-rays, and some modern disc images. The browser-based ISO extractor supports ISO9660 disc images. If your ISO uses UDF exclusively, the browser tool may not be able to read it — use 7-Zip or IsoBuster on the desktop for UDF-only disc images.",
+        text: "ISO9660 is the original CD-ROM filesystem standard from 1988. It is widely supported and used for software installers, Linux distributions, and many game discs. UDF (Universal Disc Format) is a newer standard used primarily for DVDs, Blu-rays, and some modern disc images. The browser-based ISO extractor reads both. Copy-protected or encrypted discs cannot be opened.",
       },
     },
     {
@@ -187,7 +187,7 @@ const faqSchema = {
       name: "Can I extract a Linux ISO or Windows installer ISO?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Yes, for the purposes of extracting files from inside the image. Linux distribution ISOs (Ubuntu, Debian, Fedora) and Windows installer ISOs use ISO9660 or a hybrid ISO9660/UDF filesystem. The browser tool can read the ISO9660 layer and let you access individual files — useful for grabbing a driver file, a config file, or checking the contents without burning or mounting. Note: extracting files from an ISO does not install the operating system or make the installer run.",
+        text: "Yes, for the purposes of extracting files from inside the image. Linux distribution ISOs (Ubuntu, Debian, Fedora) and Windows installer ISOs use ISO9660 or a hybrid ISO9660/UDF filesystem. The browser tool reads both layers and lets you access individual files — useful for grabbing a driver file, a config file, or checking the contents without burning or mounting. Note: extracting files from an ISO does not install the operating system or make the installer run.",
       },
     },
     {
@@ -211,7 +211,7 @@ const faqSchema = {
       name: "How does this compare to 7-Zip or IsoBuster for extracting ISOs?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "7-Zip and IsoBuster are desktop applications with broader format support. 7-Zip handles ISO9660 and some UDF. IsoBuster is the most comprehensive disc image tool, supporting dozens of formats including UDF, HFS+, and proprietary console filesystems. The browser-based ISO extractor handles ISO9660 and does not require installation — ideal for quickly grabbing a file from a standard software or Linux ISO without installing anything. For complex or proprietary disc images, 7-Zip or IsoBuster are the better choice.",
+        text: "7-Zip and IsoBuster are desktop applications with broader format support. 7-Zip handles ISO9660 and some UDF. IsoBuster is the most comprehensive disc image tool, supporting dozens of formats including UDF, HFS+, and proprietary console filesystems. The browser-based ISO extractor handles ISO9660 and UDF and does not require installation — ideal for quickly grabbing a file from a standard software or Linux ISO without installing anything. For complex or proprietary disc images, 7-Zip or IsoBuster are the better choice.",
       },
     },
     {
@@ -252,7 +252,7 @@ export default function ExtractIsoOnlinePage() {
         ]}
         summary={[
           "An ISO file is a complete disc image — a byte-for-byte snapshot of a CD, DVD, or other optical disc, including its filesystem. You do not need to burn it or mount it to access the files inside.",
-          "ISO9660 is the standard filesystem used for software installers, Linux distributions, and many game discs. UDF is a newer standard used for DVDs and Blu-rays — UDF-only ISOs may not open in the browser tool.",
+          "ISO9660 is the standard filesystem used for software installers, Linux distributions, and many game discs. UDF is a newer standard used for Windows installers, DVDs and Blu-rays. The browser tool reads both.",
           "The SammaPix ISO Extractor parses ISO9660 directly in your browser using a client-side filesystem reader. No upload, no virtual drive, no install.",
           "You can browse the full file and folder tree, download individual files, or export everything as a ZIP archive.",
           "Console game ISOs and proprietary disc formats are not ISO9660 — use dedicated desktop tools for those.",
@@ -379,7 +379,7 @@ export default function ExtractIsoOnlinePage() {
               <tr>
                 <td className="p-3 border border-hair text-grey font-medium">UDF (Universal Disc Format)</td>
                 <td className="p-3 border border-hair text-grey">DVDs, Blu-rays, modern Windows 7/10/11 install ISOs. Some are hybrid ISO9660+UDF.</td>
-                <td className="p-3 border border-hair text-grey">Not supported if UDF-only. Hybrid ISOs with both ISO9660 and UDF layers work via the ISO9660 layer. Use 7-Zip or IsoBuster for UDF-only images.</td>
+                <td className="p-3 border border-hair text-grey">Supported, also for images of several GB. Copy-protected or encrypted discs cannot be opened.</td>
               </tr>
               <tr>
                 <td className="p-3 border border-hair text-grey font-medium">Proprietary console filesystems</td>
@@ -391,7 +391,7 @@ export default function ExtractIsoOnlinePage() {
         </div>
 
         <p className="text-sm text-grey leading-relaxed mb-3">
-          The honest summary: if your ISO came from a software installer, a Linux distribution, or a classic PC game, the browser tool will almost certainly work. If it came from a modern DVD or Blu-ray authoring workflow, or from a game console, check whether it is a hybrid ISO9660+UDF (which works) or UDF-only (which requires a desktop tool). When in doubt, try the browser tool first — it will tell you if it cannot parse the filesystem.
+          The honest summary: if your ISO came from a software installer, a Linux distribution, or a classic PC game, the browser tool will almost certainly work. A Windows installer or an unprotected DVD image in UDF works too. Game console discs and copy-protected movies usually do not. When in doubt, try the browser tool first — it will tell you if it cannot parse the filesystem.
         </p>
 
         {/* ── Section 3: How browser extraction works ──────────────────────── */}
@@ -552,7 +552,7 @@ export default function ExtractIsoOnlinePage() {
               <tr>
                 <td className="p-3 border border-hair text-grey font-medium">Filesystem support</td>
                 <td className="p-3 border border-hair text-grey">7-Zip: ISO9660, UDF. IsoBuster: ISO9660, UDF, HFS+, console formats, and dozens more.</td>
-                <td className="p-3 border border-hair text-grey">ISO9660 (+ Joliet and Rock Ridge extensions). UDF-only not supported.</td>
+                <td className="p-3 border border-hair text-grey">ISO9660 (+ Joliet and Rock Ridge extensions). UDF.</td>
               </tr>
               <tr>
                 <td className="p-3 border border-hair text-grey font-medium">Privacy</td>
@@ -584,7 +584,7 @@ export default function ExtractIsoOnlinePage() {
         </div>
 
         <p className="text-sm text-grey leading-relaxed mb-3">
-          The browser tool covers the vast majority of everyday ISO extraction tasks. Desktop applications are necessary for UDF-only discs, console ISOs, and very large archives where RAM is constrained.
+          The browser tool covers the vast majority of everyday ISO extraction tasks. Desktop applications are necessary for console ISOs, copy-protected discs, and saving every file of a very large disc at once.
         </p>
 
         {/* ── Section 7: Verify no upload ───────────────────────────────────── */}
@@ -651,11 +651,11 @@ export default function ExtractIsoOnlinePage() {
         </p>
 
         <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
-          UDF-only disc images
+          Copy-protected discs
         </h3>
 
         <p className="text-sm text-grey leading-relaxed mb-3">
-          Some modern DVD and Blu-ray images use UDF exclusively, without an ISO9660 layer. The browser tool cannot read these. Use 7-Zip (free, Windows and Linux) or IsoBuster (Windows, has a free tier) to extract UDF disc images. On macOS, the built-in Disk Utility can mount UDF images and give you access to the files.
+          Many commercial movie and game discs are encrypted. The browser tool may list their files, but it cannot remove the protection, so the files will not play. Plain UDF images, such as Windows installers and discs you made yourself, open normally.
         </p>
 
         <h3 className="font-display text-base font-semibold text-ink mt-6 mb-2">
