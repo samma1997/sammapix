@@ -6,7 +6,7 @@ import { Download, Trash2, ImageOff, Lock } from "lucide-react";
 import { useImageStore } from "@/store/imageStore";
 import { Button } from "@/components/ui/button";
 import FileCard from "./FileCard";
-import { cn } from "@/lib/utils";
+import { cn, formatBytes } from "@/lib/utils";
 import { useSession } from "next-auth/react";
 import ProUpsellModal from "@/components/ui/ProUpsellModal";
 
@@ -17,13 +17,16 @@ interface FileListProps {
 }
 
 export default function FileList({ onAiRename, onDownloadSuccess }: FileListProps) {
-  const { items, clearAll, downloadAll, isZipping } = useImageStore();
+  const { items, clearAll, downloadAll, downloadFile, isZipping } = useImageStore();
   const isIt = (usePathname() || "").startsWith("/it");
   const { data: session } = useSession();
   const isPro = (session?.user as { plan?: string })?.plan === "pro";
   const [showUpsell, setShowUpsell] = useState(false);
   const doneFiles = items.filter((i) => i.status === "done");
   const hasDoneFiles = doneFiles.length > 0;
+  // Una foto sola: il pulsante grande scarica quella, gratis. Lo ZIP serve solo da due in su.
+  const busy = items.some((i) => i.status !== "done" && i.status !== "error");
+  const single = doneFiles.length === 1 && !busy ? doneFiles[0] : null;
 
   if (items.length === 0) {
     return (
@@ -85,6 +88,20 @@ export default function FileList({ onAiRename, onDownloadSuccess }: FileListProp
             "animate-slide-up"
           )}
         >
+          {single ? (
+            <button
+              type="button"
+              onClick={() => {
+                downloadFile(single.id);
+                onDownloadSuccess?.();
+              }}
+              className="inline-flex min-h-[56px] w-full items-center justify-center gap-2.5 bg-lime px-8 text-[17px] font-bold text-ink shadow-[inset_0_0_0_2px_#0A0A0A] transition-colors duration-200 ease-[cubic-bezier(.32,.72,0,1)] hover:bg-ink hover:text-white sm:ml-auto sm:w-auto"
+            >
+              <Download className="h-5 w-5" strokeWidth={2} />
+              {isIt ? "Scarica" : "Download"}
+              {single.compressedSize !== undefined && <span className="text-sm font-medium">{formatBytes(single.compressedSize)}</span>}
+            </button>
+          ) : (
           <div className="flex items-center justify-between">
             <p className="text-xs text-grey dark:text-[#525252]">
               {doneFiles.length} {doneFiles.length === 1 ? (isIt ? "file pronto" : "file ready") : (isIt ? "file pronti" : "files ready")}
@@ -101,6 +118,7 @@ export default function FileList({ onAiRename, onDownloadSuccess }: FileListProp
               {isZipping ? (isIt ? "Creazione ZIP..." : "Zipping...") : (isIt ? "Scarica tutto in ZIP" : "Download all ZIP")}
             </Button>
           </div>
+          )}
         </div>
       )}
 
